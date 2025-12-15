@@ -1,0 +1,1576 @@
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:w="urn:schemas-microsoft-com:office:word"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<head>
+<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+<meta name=ProgId content=Word.Document>
+<meta name=Generator content="Microsoft Word 11">
+<meta name=Originator content="Microsoft Word 11">
+<link rel=File-List
+href="RAGE%20-%20WR306%20API%20and%20other%20changes%20release%20notes_files/filelist.xml">
+<title>RAGE users,</title>
+<!--[if gte mso 9]><xml>
+ <o:DocumentProperties>
+  <o:Author>Michael Erickson</o:Author>
+  <o:LastAuthor>Michael Erickson</o:LastAuthor>
+  <o:Revision>2</o:Revision>
+  <o:TotalTime>1</o:TotalTime>
+  <o:Created>2009-01-09T01:40:00Z</o:Created>
+  <o:LastSaved>2009-01-09T01:40:00Z</o:LastSaved>
+  <o:Pages>1</o:Pages>
+  <o:Words>2839</o:Words>
+  <o:Characters>16188</o:Characters>
+  <o:Company>Rockstar San Diego</o:Company>
+  <o:Lines>134</o:Lines>
+  <o:Paragraphs>37</o:Paragraphs>
+  <o:CharactersWithSpaces>18990</o:CharactersWithSpaces>
+  <o:Version>11.9999</o:Version>
+ </o:DocumentProperties>
+</xml><![endif]--><!--[if gte mso 9]><xml>
+ <w:WordDocument>
+  <w:PunctuationKerning/>
+  <w:ValidateAgainstSchemas/>
+  <w:SaveIfXMLInvalid>false</w:SaveIfXMLInvalid>
+  <w:IgnoreMixedContent>false</w:IgnoreMixedContent>
+  <w:AlwaysShowPlaceholderText>false</w:AlwaysShowPlaceholderText>
+  <w:Compatibility>
+   <w:BreakWrappedTables/>
+   <w:SnapToGridInCell/>
+   <w:WrapTextWithPunct/>
+   <w:UseAsianBreakRules/>
+   <w:DontGrowAutofit/>
+  </w:Compatibility>
+  <w:BrowserLevel>MicrosoftInternetExplorer4</w:BrowserLevel>
+ </w:WordDocument>
+</xml><![endif]--><!--[if gte mso 9]><xml>
+ <w:LatentStyles DefLockedState="false" LatentStyleCount="156">
+ </w:LatentStyles>
+</xml><![endif]-->
+<style>
+<!--
+ /* Style Definitions */
+ p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{mso-style-parent:"";
+	margin:0in;
+	margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:12.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";}
+@page Section1
+	{size:8.5in 11.0in;
+	margin:1.0in 1.25in 1.0in 1.25in;
+	mso-header-margin:.5in;
+	mso-footer-margin:.5in;
+	mso-paper-source:0;}
+div.Section1
+	{page:Section1;}
+ /* List Definitions */
+ @list l0
+	{mso-list-id:-2;
+	mso-list-type:simple;
+	mso-list-template-ids:1869497974;}
+@list l0:level1
+	{mso-level-start-at:0;
+	mso-level-number-format:bullet;
+	mso-level-text:*;
+	mso-level-tab-stop:none;
+	mso-level-number-position:left;
+	margin-left:0in;
+	text-indent:0in;}
+@list l0:level1 lfo1
+	{mso-level-numbering:continue;
+	mso-level-text:\F0B7;
+	mso-level-tab-stop:none;
+	mso-level-number-position:left;
+	mso-level-legacy:yes;
+	mso-level-legacy-indent:0in;
+	mso-level-legacy-space:0in;
+	margin-left:0in;
+	text-indent:0in;
+	font-family:Symbol;}
+ol
+	{margin-bottom:0in;}
+ul
+	{margin-bottom:0in;}
+-->
+</style>
+<!--[if gte mso 10]>
+<style>
+ /* Style Definitions */
+ table.MsoNormalTable
+	{mso-style-name:"Table Normal";
+	mso-tstyle-rowband-size:0;
+	mso-tstyle-colband-size:0;
+	mso-style-noshow:yes;
+	mso-style-parent:"";
+	mso-padding-alt:0in 5.4pt 0in 5.4pt;
+	mso-para-margin:0in;
+	mso-para-margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:10.0pt;
+	font-family:"Times New Roman";
+	mso-ansi-language:#0400;
+	mso-fareast-language:#0400;
+	mso-bidi-language:#0400;}
+</style>
+<![endif]-->
+</head>
+
+<body lang=EN-US style='tab-interval:.5in'>
+
+<div class=Section1>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'>RAGE users,<o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='color:black'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='color:black'>Below are notes regarding
+API and other structural changes that are part of the WR306 release of
+RAGE.<span style='mso-spacerun:yes'>  </span>This list is intended to capture
+changes that end-users of Rage should be aware of – e.g. changes to API,
+functionality, module structure, resource versions, command-lines, code
+semantics, supported external tools, etc.<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='font-size:10.0pt;font-family:Arial;
+color:blue'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'>Tested with: <b>SDK 240 </b>(from p4 ps3sdk/dev) and <b>XDK
+7776</b> <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><b><span style='color:black'><o:p>&nbsp;</o:p></span></b></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'>_____________________________________________<span
+style='color:blue'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='color:blue'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><b><span style='font-family:Arial;color:blue'>Miscellaneous</span></b><span
+style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>([180545]<span style='mso-spacerun:yes'> 
+</span>art bspy rockstar) 12-19-08 NM drop integration <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='font-size:10.0pt;font-family:Arial;
+color:blue'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='font-size:10.0pt;font-family:Arial;
+color:blue'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><b><span style='font-family:Arial;color:blue'>Tools</span></b><span
+style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>([180643]<span
+style='mso-spacerun:yes'>  </span>Rage) </span>Added a MAXscript utility file
+for manipulating user properties of nodes <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>([180319]<span style='mso-spacerun:yes'> 
+</span>rexMaxToGeneric rexMaxUtility) Added ability to add bone tags in MAX by
+using the user defined properties of an object. Example: bonetags=wheel_0 <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>([180673]<span
+style='mso-spacerun:yes'>  </span>sample_simpleworld) </span>Adding an option
+to the animation manager that allows the user to disable/enable animation
+looping. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>([180949]<span style='mso-spacerun:yes'> 
+</span>sample_simpleworld) Adding ability to use the space key to toggle
+playback/pause of an animation (note: the render window must be in focus for
+this to work correctly). <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>([180422]<span
+style='mso-spacerun:yes'>  </span>creature sample_simpleworld) </span>Updating
+viewer to enhance support for previewing animations that contain mover tracks. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>([180980]<span style='mso-spacerun:yes'> 
+</span>sample_simpleworld) Adding an on-screen HUD for animation to display the
+filename of the currently playing anim, the current frame, and phase. This display
+can be disabled by unchecking &quot;Show Animation HUD&quot; in the Camera
+bank. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>([181360]<span style='mso-spacerun:yes'> 
+</span>FColladaSWIG) Added casting functions for EffectProfiles <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>([180916]<span style='mso-spacerun:yes'> 
+</span>EventEditorControls)<o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><b>API CHANGES</b> <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Added EventEditorControl.CurrentTime property <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Added EventEditorControl.TrackControls property <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Added EventEditorControl.EventControls property <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Added EventEditorControl.SetPhaseRange function <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Added EventEditorControl.SetDisplayRange
+function <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Added EventEditorControl.SetDisplayView function
+<o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Added EventEditorControl.FindTrack functions <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Added EventEditorControl.FindEvent functions <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Added TrackControl.FindEvent functions <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>([181144]<span style='mso-spacerun:yes'> 
+</span>ragScriptEditorShared)<o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><b>CHANGES</b> <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Added a Thread.Sleep(0) after every file is
+processed in an attempt to relieve the resource contention that Andy Gardner
+has reported. Interestingly, the search is slightly faster with these changes,
+at least on my computer. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>([181086]<span style='mso-spacerun:yes'> 
+</span>EventEditorControls)<o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><b>USER INTERFACE CHANGES</b> <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Highlight the EventControl when it is in focus <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Ensure that the user cannot resize the
+EventControl smaller than 8 pixels wide. This will keep it visible at the
+current or greater zoom levelr, and also prevents the user from resizing one
+side past the other. If the user needs to shrink it further, they can zoom in. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><b>BUGS FIXED</b> <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>ArgumentOutOfRangeException when setting
+EventControl.TabIndex in TrackControl.AddEvent(...). <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>TrackControl.AddEvent(...) wasn't adding the
+EventControls in the correct order in TrackControl.Controls. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='font-size:10.0pt;font-family:Arial;
+color:blue'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='font-size:10.0pt;font-family:Arial;
+color:blue'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><b><span style='font-family:Arial;color:blue'>Graphics</span></b><span
+style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>([181389]<span style='mso-spacerun:yes'> 
+</span>grpostfx) Initial commit of the Jimmy SSAO (just outputs the occlusion
+term when enabled). Controlled via #define RAGE_SSAO <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='font-size:10.0pt;font-family:Arial;
+color:blue'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='font-size:10.0pt;font-family:Arial;
+color:blue'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='font-size:10.0pt;font-family:Arial;
+color:blue'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><b><span style='font-family:Arial;color:blue'>Parser</span></b><span
+style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>([180891]<span style='mso-spacerun:yes'> 
+</span>parser RageCore)<o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Added some utilities for supporting
+&quot;external structures&quot; in the parser. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>An external structure is one which was defined
+with a &lt;structdef&gt; but hasn't been linked in to the current project/tool.
+The parser now has the ability to manipulate these structures the same as if
+they came from &lt;structdef&gt;s that were linked in. An example of where this
+is useful is a rage tool that needs to read and write game data files, but
+those game data files contain game-specific objects, or game-specific
+subclasses of rage objects. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Now those objects can survive the round trip
+from loading to construction to saving. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>In addition, since there is no difference to the
+parser between an internal and external structure, anything you can normally do
+to a parsable object (creating widgets for it, using visitors to query or
+validate data, etc) you can do with externally defined structures too. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>To use this - save the structure metadata from
+your game with PARSER.SaveStructureMetadata. Then the tool can load it with
+PARSER.LoadStructureMetadata. You can optionally restrict the loading to just
+those &lt;structdef&gt;s for classes derived from one base class. Once that's
+done you can load, save, create instances, etc. of any structure that was
+loaded from the structure metadata (.psm) file. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>extstructure.h/.cpp contains the necessary
+support code. It has to do a few things - since we can't use templates to
+create factory functions we need to create generic factory functions. If the
+external structure is derived from an internal structure it will call the base
+internal structures placement new so that virtual functions resolve as well as
+we can manage. We also need to patch some of the internal structures' functors.
+Specifically, when we call &quot;GetConcreteStructure()&quot; on a derived
+external structure from a base internal pointer to get the derived parStructure,
+we can't rely on virtual calls to get us the right parStructure. So any
+external structure created by the parser gets put in a map from address to
+parStructure*. We patch all of it's base class' GetStructureCB functors to make
+them check this map first, and then do their normal virtual function call. <span
+style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Added a placement factory functor to all
+parStructures too - for placement new-ing after allocating a block of raw
+memory (for external structures) and hopefully for other useful things in the
+future. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>([180888]<span style='mso-spacerun:yes'> 
+</span>parCodeGen)<o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Added two new commands for maintaining a
+dictionary of all of the &lt;structdef&gt; tags in your project, using a sqlite
+database instead of a flat file. Earlier code using a flat file had some
+problems (possibly concurrency related) on the monkeys and was probably slower
+than the DB code since it had to do more XML parsing. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>-structdb=C:\metadata.db - writes all
+&lt;structdef&gt;s to a sqlite3 database <br>
+(the table it writes to is <span style='font-size:10.0pt;font-family:"Courier New"'>CREATE
+TABLE StructDefs (Name PRIMARY KEY, Xml)</span>) <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>-dumpstructdb=C:\metadata.db - prints out all of
+the structdefs in the specified database. Suggested usage: <span
+style='font-size:10.0pt;font-family:"Courier New"'>main.py
+--dumpstructdb=C:\metadata.db &gt; output.xml</span> <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>([180958]<span
+style='mso-spacerun:yes'>  </span>parser)<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>Reworked some of the
+external structure code - the problem was that when loading in external
+structures derived from an internal structure, if the external structures
+contained references to other external structure (e.g. a game specific subclass
+of a rage class contained a game-specific structure or pointer to that
+structure) we wouldn't be able to resolve that reference. This was also a
+problem just loading data from a file (regardless of derivation of the
+structures) if the structures appeared in the file in the wrong order. <o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>So now we make use of
+the string -&gt; parStructure conversion that's already happening when loading
+a parStructure from a file. If the string is registered with the parser we
+stop, otherwise we check to see if we're loading metadata from an external
+file. If so, search that file for the metadata </span>and load the referenced
+parStructure first. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>([181073]<span style='mso-spacerun:yes'> 
+</span>parser)<o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>External structure bug and leak fixes <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>All parMember*::Data classes now have a PreLoad
+function. These classes are POD classes so can't have a constructor, but we
+need to init some char*s to NULL when we create one of those classes
+dynamically by loading in ext. structure data, otherwise when we try to clean
+up we'd delete uninitialized data. So now they all have a PreLoad function
+which calls their Init method to NULL everything out. (normally the parser
+could init members missing from the file we're loading from but in this case
+its __BANK only data the parser doesn't know about) <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Created a nearly-empty subclass of parStructure,
+parExtStructure. For parStructure and parRTStructure, they either point to
+static data for the m_Name string or point to a shared name pool. For external
+structures we need to delete the m_Name in the destructor. It was that or add a
+flag to parStructure (which is still an option) <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>After loading an external structure, we have to
+mark all of the member's data as non-static so it gets deleted when the
+structure does. <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Bug fixes: external structures weren't getting
+registered right and needed to fix the Shutdown order so that the
+ExternalStructure containers are still around when we delete parStructures. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>([181038]<span style='mso-spacerun:yes'> 
+</span>parser)<span style='font-family:"Courier New"'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Fixed some problems with parForEachInstance - it
+was calling the callback on NULL instances. <span style='font-family:"Courier New"'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Here is some sample code for using it. I have a
+parStructure which contains a number of parMembers (some of which contain their
+own parMembers). I need to clear the FLAG_STATIC field for every parMember in
+there. <span style='font-family:"Courier New"'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='font-size:10.0pt;font-family:"Courier New"'>void
+MarkOneMemberNonStatic(parMember&amp; mem) <br>
+{ <br>
+mem.GetCommonData()-&gt;m_Flags &amp;= ~(1 &lt;&lt; parMember::MEMBER_STATIC); <br>
+} <br>
+<br>
+void MarkAllMemberDataNonStatic(parStructure&amp; str) <br>
+{ <br>
+parForEachInstance(str, atDelegate&lt;void (parMember&amp;)&gt;(&amp;MarkOneMemberNonStatic));
+<br>
+} </span><o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Added a helper class - parNonGenericVisitor. A
+regular parInstanceVisitor calls a chain of virtual functions. If you haven't
+overridden FloatMember, the default calls SimpleMember, which then calls
+AnyMember. It's flexible because you can choose what types you want to handle
+as specific types, and what you want to handle as a group. But it also means a
+lot of unnecessary virtual function calls if all you want to do is override
+StructMember()s. parNonGenericVisitor takes the opposite approach, none of the
+more specific Member functions call into their more generic ones. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Added some WIP for new utility functions that
+use parInstanceVisitor. None of these work yet but I've had the code sitting
+around for a while and want it in p4. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>* parFindTotalSize - gets the total size of an
+object and any subobjects. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>* parDeepCopy - makes a deep copy of any
+parsable data structure. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>* parFindMemberFromPath - takes a string
+containing a C-style object path
+(&quot;Creature.Inventory.Weapons[0].ReloadSpeed&quot;) and returns the
+parMember describing that member and a pointer to the actual data <span
+style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>* parFindValueFromPath - same as above, but
+returns a reference to the actual value. <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='font-family:Arial;color:blue'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='font-size:10.0pt;font-family:Arial;
+color:blue'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><b><span style='font-family:Arial;color:blue'>Scripting</span></b><span
+style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>([180957]<span
+style='mso-spacerun:yes'>  </span>script)<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><b><span style='color:black'>==== INTEGRATED
+180952 ====</span></b><span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>Change 180952 by
+tshepherd@SANW-TSHEPHERD1 on 2009/01/05 10:32:52 <o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>Added map of native
+hash codes to function names protected by define. <o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>Added functionality to
+trace script native calls (handy in tracking down crashes coming from script
+function calls - including the infamous stack overflow issues (C++ and
+sanScript). <o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='font-size:10.0pt;font-family:Arial;
+color:blue'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='font-size:10.0pt;font-family:Arial;
+color:blue'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><b><span style='font-family:Arial;color:blue'>Events</span></b><span
+style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>([181423]<span style='mso-spacerun:yes'> 
+</span>event) Added widgets for event instance when adding widgets for the
+event set. <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='font-size:10.0pt;font-family:Arial;
+color:blue'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='font-size:10.0pt;font-family:Arial;
+color:blue'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><b><span style='font-family:Arial;color:blue'>Networking</span></b><span
+style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>([180406]<span
+style='mso-spacerun:yes'>  </span>rlineservices) </span>Added target gamer name
+to submissions, added commit and submission web services for testing. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>([180785]<span style='mso-spacerun:yes'> 
+</span>coreservice rlineservices Sql TitleTableGen TitleManager)<o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Significant refactor: <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Moved anything dealing with global DB to
+src/core, as that is independent of subsystems like rline. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Moved all DB code into separate files, and
+streamlined access to global and title DBs. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Moved all functionality from TitleTableGen to
+core and rline (TTG will be removed soon). <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Combined some rline web services, and created a
+separate coreservice for managing title registration. <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Moved XBL constants into Xbl class, and XLAST
+parsing into Xlast. <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='font-size:10.0pt;font-family:Arial;
+color:blue'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='font-size:10.0pt;font-family:Arial;
+color:blue'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><b><span style='font-family:Arial;color:blue'>Physics</span></b><span
+style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>([180816]<span style='mso-spacerun:yes'> 
+</span>pharticulated) Added Copy to articulated body parts <span
+style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>([180793]<span style='mso-spacerun:yes'> 
+</span>physics) Added new triangle-triangle narrowphase (for BVH node vs BVH
+node CD) and a #define to control it. So far it's way faster than going all the
+way into GJK and the penetration depth solver but the contact points it's
+returning aren't quite right (but they're good enough to keep things from
+falling through the splash bound in my test case). <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>([180536]<span style='mso-spacerun:yes'> 
+</span>pheffects) Added a controller to cloth data to displace the two vertices
+on a given edge, for hanging cloth pulling on rope <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>([180784]<span style='mso-spacerun:yes'> 
+</span>fragment) Added a fragInst::PoseBoundsFromSkeleton version that takes
+skeleton and bound arguments instead of using the owned ones (for computing
+muscle targets) <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>([180787]<span style='mso-spacerun:yes'> 
+</span>fragment) Added a fragInst::PoseArticulatedBodyFromBounds version that
+takes bound and body arguments instead of using the owned ones (for computing
+muscle targets) <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>([180830]<span style='mso-spacerun:yes'> 
+</span>fragment) Added SetMusclesFromSkeleton to fragInst, which takes a posed
+skeleton and sets the muscle target angles and target speeds to move physically
+toward the given pose <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>([180539]<span style='mso-spacerun:yes'> 
+</span>fragment) Added feature requested by Jonathan Ashcroft: optionally
+update local matrices of skeleton when performing
+SyncSkeletonToArticulatedBody. <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>([181215]<span style='mso-spacerun:yes'> 
+</span>physics)<o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>When the new force solver is on, change velocity
+due to force during PreCollide, so that the solver can react to the force and
+result in a zero velocity. This was done in the old solver using the
+&quot;force velocity,&quot; but that is not accessed currently by the new
+solver. Changing the velocity itself should work just as well and be faster as
+well as involve changing less code. <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Note that the velocity computed here does not
+get integrated into the position, so collisions with a stationary resting
+object are now better. It also seems like the bullet house comes to rest
+faster.<o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>[181126]<span style='mso-spacerun:yes'> 
+</span>pharticulated)<o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Added validate physics to more muscle torque
+calculations <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Added m_ to joint's twist and lean angle members
+<span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>([181407]<span style='mso-spacerun:yes'> 
+</span>pheffects) Added ComputeRopeLength to cloth <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>([181331]<span style='mso-spacerun:yes'> 
+</span>viewcollision) Made viewcollision initialize shape tests with null
+intersection pointers when the maximum number of intersections is zero <span
+style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>([180427]<span
+style='mso-spacerun:yes'>  </span>vehdyna) </span>Enabled
+vehWheel::s_WheelBoundRotationZ flag to support wheel bounds coming out of MAX <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>([180780]<span style='mso-spacerun:yes'> 
+</span>vehdyna) TireRadius default: 0.35 <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>([180781]<span style='mso-spacerun:yes'> 
+</span>vehdyna)<o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>UpdateBound() from RDR.<span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>BoundGravity default: 1.4 <span
+style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='font-size:10.0pt;font-family:Arial;
+color:blue'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='font-size:10.0pt;font-family:Arial;
+color:blue'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><b><span style='font-family:Arial;color:blue'>Animation</span></b><span
+style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>([180984]<span
+style='mso-spacerun:yes'>  </span>Move.Core Diagram Controls) </span>layers can
+be hidden/unhidden <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>([181258]<span style='mso-spacerun:yes'> 
+</span>crextra)<o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Disabled port custom expression calls. Will
+remove from Rage post 1.12. <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Port functions are project custom code (used to
+be hard coded, now just generate data driven expressions at runtime). Migration
+path is to move this contents of these function into the project code, and
+generate the data driven expressions there now. <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='font-size:10.0pt;font-family:Arial;
+color:blue'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='font-size:10.0pt;font-family:Arial;
+color:blue'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='font-size:10.0pt;font-family:Arial;
+color:blue'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><b><span style='font-family:Arial;color:blue'>Particles</span></b><span
+style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>([180671]<span
+style='mso-spacerun:yes'>  </span>rmptfx)</span><o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Implemented new feature (infinitely looping
+particles) <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Located in the PlaybackRate behavior -if ticked,
+particles will loop indefinitely until Reset or Stop is called on the
+effectinst. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Changed ptxeffectInst::m_InternalFlags to an
+atFixedBitSet. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>TODO Note: had to make it public (ptxu_age.frag
+needs access to it) <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Added INSTANCE_STOPPED flag. to ptxeffectist <span
+style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>added bitset member FLAG_LOOP to ptdpoint
+structure <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>([180695]<span style='mso-spacerun:yes'> 
+</span>ParticleEditor rmptfx exes)<o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Interface version upped to 3.36 <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Fix for converion bug: Sorting type was not
+being converted /and sorting was not implemented for behaviors. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Added m_SortType to ptxrulebehavior for easier
+extension of sorting methods in the future. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Added conversion code <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Added sorting code <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>default new behaviorrules to not sorted (as old
+rules did) <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>rearranged ptxd_drawsprite::DrawPoints (do
+global stuff like Asserting/checking for points/sorting) out side of the
+individual drawtype calls <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Hooked up ptxd_drawsprite and ptxd_drawmodel
+with sorting <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Interface now magically reports cpu sorting time
+again! <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>([180764]<span style='mso-spacerun:yes'> 
+</span>rmptfx) m_bKeyThetaOnEmitTime added to rotation behavior. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>([180765]<span style='mso-spacerun:yes'> 
+</span>rmptfx) Convert m_bKeyThetaOnEmitTime from legacy. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>([180777]<span style='mso-spacerun:yes'> 
+</span>rmptfx)<o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Added a (non-parsable) debug-draw-physics member
+to ptxu_physics behavior (note that it won't draw on PS3 if behaviors run on
+SPU, since __PFDRAW is not on, on SPU). Tested+working. <span style='color:
+black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Swapped the application order of these two
+behaviors: Size and Physics (Size needs to come first in order for physics to
+find the correct radius!). <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>([180845]<span style='mso-spacerun:yes'> 
+</span>rmptfx)<o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Fixed a bug with behavior matrix weight. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>[was not a conversion error] <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>removed 1 frame update from
+ptxrulebehavior::InitPoint. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>problem was that emitter rules relied on
+updating before their spawned points so that domains could be positioned and
+orientated correctly. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>moved code into initpoint for behaviors which
+were depending on the 1 frame update <br>
+[rotation and size) <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>added missing code to matrixweight initpoint
+which did between frame interpolation for moving emit domains <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>reorderd behavior update order (moved matrix
+weight later) to match the same order sprites+models were using<o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>fixed a typeo in matrixweight constructor which
+was not initalizing m_UseEffectMatrixWeight.<span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>added initbehaviors to
+ptxxrulebehavior::PrepEvoData <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>([180667]<span
+style='mso-spacerun:yes'>  </span>ParticleEditor rmptfx)</span><o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>__ASSERT_ON_LOAD_LEGACY should go *before* the
+legacy conversion happens. It also is needed in one other place inside
+ptxmanager.cpp. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Un-hid a profile window stat that seemed to get
+hidden upon a profile window size shrink a while back -- total behavior update
+time. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Added grcGpuTimer's around the particle draw
+code, added stat to profile window. <b>grcGpuTimer's are currently commented
+out since they randomly crash sample_viewer..?</b> <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Bumped the interface version #, since
+communication has changed. <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>([180654]<span
+style='mso-spacerun:yes'>  </span>sample_ptxbehaviors rmptfx)</span><o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Brought the sample behavior out of the stone age
+and up to date. Also made it resourcable just for completeness. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Tested and shows up in sample_viewer upon adding
+a &quot;RMPTFX_REGISTER_BEHAVIOR(...)&quot;. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Got rid of these from ptxconfig.h, since the
+sample behavior no longer has to do with lights: <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>__RMPTFX_BEHAVIOR_LIGHTS <span style='color:
+black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>__RMPTFX_BEHAVIOR_LIGHTS_ONLY <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>([180859]<span style='mso-spacerun:yes'> 
+</span>rmptfx)<o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Added GenerateUniqueClonedPtxRuleName to
+ptxmanager -hooked up to cloning ptxrules <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>-cloned ptxrules will now have a name similar to
+the way windows names duplicate files <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:76.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>&quot;copy_of_name&quot; <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:76.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>&quot;copy_(2)_of_name&quot; <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:76.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>etc. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>cloned ptxrules were copying the reference count
+and could therefore never be removed <br>
+a cloned rule's ref count is now = 1 (owned by the manager) <span
+style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>-added SetReferences&quot; to ptxrule <span
+style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>([180462]<span
+style='mso-spacerun:yes'>  </span>rmptfx)</span><o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>ptxmanager no longer calls
+rule-&gt;postload(&quot;&quot;) when creating a new rule. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>fix for RDR2 and creating new ptxsprites (init
+was being called twice) <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>also cleaned up ptxrulebehavior Initshader to
+use the proper ptxmsg channel system <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>behavior::Init should only ever be called once
+-from ptxmanager.createnewptxrule <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>behavior::postload should only ever be called
+after loading a rule file via xml or resources.<o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>([180869]<span style='mso-spacerun:yes'> 
+</span>ParticleEditor rmptfx exes)<o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Upped interface version to 3.37 <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Modified the mesh loading code in both the
+editor and c++ side to allow loading particle models from any directory (the
+same way textures work) <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Added interface only code around infinite life
+feature (so you can turn it on/off dynamically) <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>removed comments from ptxconfig.h <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>([180895]<span style='mso-spacerun:yes'> 
+</span>ParticleEditor rmptfx exes)<o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Upped particle interface version to 3.38 <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Need to set a slider's value _after_ setting the
+min/max ranges or the value could become clipped (was the case with physical
+range) <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Added min/max ranges to all the behavior sliders
+(float&amp;int) <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Added ptxBehavior::WriteFloat and WriteInt as
+helper functions for writing behavior definitions to the interface <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>modified behaviors to use these helper functions
+(with appropriate ranges) <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>modified noise behavior to use tick boxes
+instead of sliders for the &quot;restrict noise&quot; feature -to match how it
+was done previously <br>
+<span style='mso-spacerun:yes'> </span><span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='font-size:10.0pt;font-family:Arial;
+color:blue'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='font-size:10.0pt;font-family:Arial;
+color:blue'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='mso-layout-grid-align:none;text-autospace:none'><span
+style='font-size:10.0pt;font-family:Arial;color:blue'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal><o:p>&nbsp;</o:p></p>
+
+</div>
+
+</body>
+
+</html>

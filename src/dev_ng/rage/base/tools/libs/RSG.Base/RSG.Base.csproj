@@ -1,0 +1,326 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.30729</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{B7441053-E1C0-47DE-B9B1-3B1E8F1F46EE}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RSG.Base</RootNamespace>
+    <AssemblyName>RSG.Base</AssemblyName>
+    <SccProjectName>
+    </SccProjectName>
+    <SccLocalPath>
+    </SccLocalPath>
+    <SccAuxPath>
+    </SccAuxPath>
+    <SccProvider>
+    </SccProvider>
+    <SignAssembly>true</SignAssembly>
+    <AssemblyOriginatorKeyFile>Key.snk</AssemblyOriginatorKeyFile>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <OldToolsVersion>4.0</OldToolsVersion>
+    <UpgradeBackupLocation>
+    </UpgradeBackupLocation>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <TargetFrameworkProfile>
+    </TargetFrameworkProfile>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisIgnoreBuiltInRuleSets>false</CodeAnalysisIgnoreBuiltInRuleSets>
+    <CodeAnalysisIgnoreBuiltInRules>false</CodeAnalysisIgnoreBuiltInRules>
+    <WarningLevel>4</WarningLevel>
+    <WarningsNotAsErrors>0612;0618</WarningsNotAsErrors>
+    <TreatWarningsAsErrors>True</TreatWarningsAsErrors>
+    <ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>None</ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|AnyCPU'">
+    <OutputPath>bin\Release\</OutputPath>
+    <Optimize>true</Optimize>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisIgnoreBuiltInRuleSets>false</CodeAnalysisIgnoreBuiltInRuleSets>
+    <CodeAnalysisIgnoreBuiltInRules>false</CodeAnalysisIgnoreBuiltInRules>
+    <DebugType>pdbonly</DebugType>
+    <DebugSymbols>true</DebugSymbols>
+    <WarningLevel>4</WarningLevel>
+    <WarningsNotAsErrors>0612;0618</WarningsNotAsErrors>
+    <TreatWarningsAsErrors>True</TreatWarningsAsErrors>
+    <ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>None</ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Management" />
+    <Reference Include="System.Runtime.Remoting" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="ArrayComparer.cs" />
+    <Compile Include="Attributes\AssemblyHelpLinkAttribute.cs" />
+    <Compile Include="Attributes\DisplayIconAttribute.cs" />
+    <Compile Include="Attributes\FieldDisplayNameAttribute.cs" />
+    <Compile Include="Attributes\FieldGuidAttribute.cs" />
+    <Compile Include="Attributes\FriendlyNameAttribute.cs" />
+    <Compile Include="Attributes\MissingAttributeException.cs" />
+    <Compile Include="Attributes\RegexAttribute.cs" />
+    <Compile Include="Attributes\RegistryKeyAttribute.cs" />
+    <Compile Include="Attributes\RuntimeNameAttribute.cs" />
+    <Compile Include="Attributes\ToolPathAttribute.cs" />
+    <Compile Include="Attributes\UserConfigPathAttribute.cs" />
+    <Compile Include="Attributes\XmlAttributeNameAttribute.cs" />
+    <Compile Include="Attributes\XmlConstantAttribute.cs" />
+    <Compile Include="Collections\IReadOnlyObservableSet.cs" />
+    <Compile Include="Collections\Range.cs" />
+    <Compile Include="Collections\DataContractSerialisableDictionary.cs" />
+    <Compile Include="Command\ICommandLineTool.cs" />
+    <Compile Include="Command\ICommandLineToolTask.cs" />
+    <Compile Include="Conversion\BigEndianBitConverter.cs" />
+    <Compile Include="Collections\AggregatedObservableCollection.cs" />
+    <Compile Include="Collections\BinaryTree.cs" />
+    <Compile Include="Collections\INotifyCollectionChanging.cs" />
+    <Compile Include="Collections\NodeList.cs" />
+    <Compile Include="Collections\ObservableStack.cs" />
+    <Compile Include="Collections\ObservableCollection.cs" />
+    <Compile Include="Collections\ObservableDictionary.cs" />
+    <Compile Include="Collections\ObservableSortedDictionary.cs" />
+    <Compile Include="Collections\Pair.cs" />
+    <Compile Include="Collections\PriorityQueue.cs" />
+    <Compile Include="Collections\QuadTree.cs" />
+    <Compile Include="Collections\ReadOnlyObservableCollection.cs" />
+    <Compile Include="Collections\Set.cs" />
+    <Compile Include="Collections\Tree.cs" />
+    <Compile Include="Collections\UserData.cs" />
+    <Compile Include="CommandLineParser.cs" />
+    <Compile Include="Command\ExecuteCommand.cs" />
+    <Compile Include="Command\IncrediBuild.cs" />
+    <Compile Include="Command\Status.cs" />
+    <Compile Include="Drawing\Colours.cs" />
+    <Compile Include="Drawing\ColourSpaceConv.cs" />
+    <Compile Include="Drawing\HSLColor.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Drawing\HSVColor.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Drawing\rageImage.cs" />
+    <Compile Include="Conversion\EndianBitConverter.cs" />
+    <Compile Include="Drawing\RGBColor.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Endianness.cs" />
+    <Compile Include="Extensions\Guid.cs" />
+    <Compile Include="Extensions\IDictionary.cs" />
+    <Compile Include="Extensions\IUniversalLogExtensions.cs" />
+    <Compile Include="Extensions\TimeSpanExtensions.cs" />
+    <Compile Include="Extensions\XmlReaderExtensions.cs" />
+    <Compile Include="FileSize.cs" />
+    <Compile Include="IO\Base64EncodeDecode.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="IO\EndianBinaryReader.cs" />
+    <Compile Include="IO\EndianBinaryWriter.cs" />
+    <Compile Include="Conversion\EndianConverter.cs" />
+    <Compile Include="Extensions\DateTime.cs" />
+    <Compile Include="Extensions\Enum.cs" />
+    <Compile Include="Extensions\EventHandler.cs" />
+    <Compile Include="Extensions\ICollection.cs" />
+    <Compile Include="Extensions\IEnumerable.cs" />
+    <Compile Include="Extensions\IOExceptionExtensions.cs" />
+    <Compile Include="Extensions\IPAddress.cs" />
+    <Compile Include="Extensions\LongExtensions.cs" />
+    <Compile Include="Extensions\ProcessExtensions.cs" />
+    <Compile Include="Extensions\Stream.cs" />
+    <Compile Include="Extensions\StringExtensions.cs" />
+    <Compile Include="Extensions\Type.cs" />
+    <Compile Include="InstanceProxy.cs" />
+    <Compile Include="IO\cFileUtil.cs" />
+    <Compile Include="IO\FileMD5.cs" />
+    <Compile Include="IO\FileUtilities.cs" />
+    <Compile Include="IO\IniFile.cs" />
+    <Compile Include="IO\IniFileSaveOption.cs" />
+    <Compile Include="IO\StringConversion.cs" />
+    <Compile Include="IO\Wildcard.cs" />
+    <Compile Include="Conversion\LittleEndianBitConverter.cs" />
+    <Compile Include="Language\ISyntaxError.cs" />
+    <Compile Include="Language\ISymbolTable{S,T}.cs" />
+    <Compile Include="Language\IAstNode.cs" />
+    <Compile Include="Language\IErrorHandler.cs" />
+    <Compile Include="Language\IPosition.cs" />
+    <Compile Include="Language\IScope.cs" />
+    <Compile Include="Language\ISymbol.cs" />
+    <Compile Include="Language\ISymbolTable{S}.cs" />
+    <Compile Include="Language\ISymbol{T}.cs" />
+    <Compile Include="Language\LogErrorHandler.cs" />
+    <Compile Include="Language\StoreErrorHandler.cs" />
+    <Compile Include="Logging\ConsoleLog.cs" />
+    <Compile Include="Logging\EmailUtilities.cs" />
+    <Compile Include="Logging\ExceptionFormatter.cs" />
+    <Compile Include="Logging\IExceptionFormatter.cs" />
+    <Compile Include="Logging\ILog.cs" />
+    <Compile Include="Logging\ILogFileTarget.cs" />
+    <Compile Include="Logging\ILogTarget.cs" />
+    <Compile Include="Logging\LogLevel.cs" />
+    <Compile Include="Logging\ThreadedConsoleLog.cs" />
+    <Compile Include="Logging\ThreadedLogTargetBase.cs" />
+    <Compile Include="Logging\Universal\InMemoryUniversalLogTarget.cs" />
+    <Compile Include="Logging\LogFactory.cs" />
+    <Compile Include="Logging\LogTargetBase.cs" />
+    <Compile Include="Logging\ProfileContext.cs" />
+    <Compile Include="Logging\Universal\IUniversalLog.cs" />
+    <Compile Include="Logging\Universal\IUniversalLogTarget.cs" />
+    <Compile Include="Logging\Log.cs" />
+    <Compile Include="Logging\LogMessageEventArgs.cs" />
+    <Compile Include="Logging\rageHtmlLog.cs" />
+    <Compile Include="Logging\rageHtmlLogII.cs" />
+    <Compile Include="Logging\Universal\ThreadedUniversalLogFile.cs" />
+    <Compile Include="Logging\Universal\UniversalLog.cs" />
+    <Compile Include="Logging\Universal\UniversalLogFile.cs" />
+    <Compile Include="Logging\LogXmlInfo.cs" />
+    <Compile Include="Logging\Universal\UniversalLogFileBufferedMessage.cs" />
+    <Compile Include="Logging\VSOutputLogTarget.cs" />
+    <Compile Include="Math\BoundingBox2.cs" />
+    <Compile Include="Math\BoundingBox3.cs" />
+    <Compile Include="Math\BoundingCircle.cs" />
+    <Compile Include="Math\BoundingSphere.cs" />
+    <Compile Include="Math\Colour.cs" />
+    <Compile Include="Math\Constants.cs" />
+    <Compile Include="Math\cRounding.cs" />
+    <Compile Include="Math\Matrix22.cs" />
+    <Compile Include="Math\Matrix33.cs" />
+    <Compile Include="Math\Matrix34.cs" />
+    <Compile Include="Math\Matrix44.cs" />
+    <Compile Include="Math\OBoundingBox2.cs" />
+    <Compile Include="Math\OBoundingBox3.cs" />
+    <Compile Include="Math\Plane.cs" />
+    <Compile Include="Math\Quaternion.cs" />
+    <Compile Include="IO\FindUtil.cs" />
+    <Compile Include="Math\Utils.cs" />
+    <Compile Include="Math\Vector2.cs" />
+    <Compile Include="Math\Vector3.cs" />
+    <Compile Include="Math\Vector4.cs" />
+    <Compile Include="Net\IRestQuery.cs" />
+    <Compile Include="Net\RequestMethod.cs" />
+    <Compile Include="Net\RestConnection.cs" />
+    <Compile Include="Net\RestExceptions.cs" />
+    <Compile Include="Net\RestQuery.cs" />
+    <Compile Include="Net\SubnetMask.cs" />
+    <Compile Include="Net\ThreadManager.cs" />
+    <Compile Include="Net\WebService.cs" />
+    <Compile Include="OS\ExitCode.cs" />
+    <Compile Include="OS\Getopt.cs" />
+    <Compile Include="Plugins\iPlugin.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Plugins\iPluginSettings.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Plugins\PluginLoader.cs" />
+    <Compile Include="Net\RemoteConnection.cs" />
+    <Compile Include="Profiling\IProfiler.cs" />
+    <Compile Include="Profiling\ITask.cs" />
+    <Compile Include="Profiling\Profiler.cs" />
+    <Compile Include="Profiling\ProfilerFactory.cs" />
+    <Compile Include="Profiling\StubProfiler.cs" />
+    <Compile Include="Profiling\StubTask.cs" />
+    <Compile Include="Profiling\Task.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="rageCommandLineParser.cs" />
+    <Compile Include="Reflection\AssemblyInfo.cs" />
+    <Compile Include="Reflection\GraphicsInfo.cs" />
+    <Compile Include="Reflection\IWMIInfo.cs" />
+    <Compile Include="Reflection\MemoryInfo.cs" />
+    <Compile Include="Reflection\ProcessorInfo.cs" />
+    <Compile Include="Reflection\SystemInfo.cs" />
+    <Compile Include="SCM\Perforce.cs" />
+    <Compile Include="SCM\SourceControlProvider.cs" />
+    <Compile Include="ApplicationInstanceManager.cs" />
+    <Compile Include="Security\Cryptography\Hash.cs" />
+    <Compile Include="Security\Cryptography\Hash16.cs" />
+    <Compile Include="Security\Cryptography\Hash16U.cs" />
+    <Compile Include="Security\Cryptography\OneAtATime.cs" />
+    <Compile Include="StructuralEqualityComparer.cs" />
+    <Compile Include="SystemSpecs\GraphicsInfo.cs" />
+    <Compile Include="SystemSpecs\MemoryInfo.cs" />
+    <Compile Include="SystemSpecs\ProcessorInfo.cs" />
+    <Compile Include="SystemSpecs\SystemInfo.cs" />
+    <Compile Include="Tasks\ActionTask.cs" />
+    <Compile Include="Tasks\CompositeTask.cs" />
+    <Compile Include="Tasks\EventProgress.cs" />
+    <Compile Include="Tasks\IProgress.cs" />
+    <Compile Include="Tasks\ITask.cs" />
+    <Compile Include="Tasks\ITaskContext.cs" />
+    <Compile Include="Tasks\TaskBase.cs" />
+    <Compile Include="Tasks\TaskContext.cs" />
+    <Compile Include="Tasks\TaskProgress.cs" />
+    <Compile Include="Tasks\TaskStatus.cs" />
+    <Compile Include="Textures\DDS\DDSFormatException.cs" />
+    <Compile Include="Textures\DDS\Header.cs" />
+    <Compile Include="Textures\DDS\PixelFormat.cs" />
+    <Compile Include="Threading\NamedTask.cs" />
+    <Compile Include="TryResult{T}.cs" />
+    <Compile Include="Utf8StringWriter.cs" />
+    <Compile Include="Utils.cs" />
+    <Compile Include="Win32\API.cs" />
+    <Compile Include="Win32\cConsole.cs" />
+    <Compile Include="Win32\cFileAssociation.cs" />
+    <Compile Include="Win32\cMemoryMappedFile.cs" />
+    <Compile Include="Win32\cProgramHandler.cs" />
+    <Compile Include="Win32\cRegistry.cs" />
+    <Compile Include="Win32\EnumWindows.cs" />
+    <Compile Include="Win32\IniFile.cs" />
+    <Compile Include="Win32\RegistryWOW6432.cs" />
+    <Compile Include="Xml\ParameterCollection.cs" />
+    <Compile Include="Xml\ParameterDictionary.cs" />
+    <Compile Include="Xml\rageSerializableObjects.cs" />
+    <Compile Include="Xml\Parameters.cs" />
+    <Compile Include="Xml\Utils.cs" />
+    <Compile Include="Xml\XmlSerialisation.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\debug16.png" />
+    <Resource Include="Resources\error16.png" />
+    <Resource Include="Resources\exception16.png" />
+    <Resource Include="Resources\information16.png" />
+    <Resource Include="Resources\profile16.png" />
+    <Resource Include="Resources\warning16.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\error16cyan.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\warning16cyan.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Key.snk" />
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+  </PropertyGroup>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

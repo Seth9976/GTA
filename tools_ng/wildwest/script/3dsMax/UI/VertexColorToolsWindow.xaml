@@ -1,0 +1,165 @@
+﻿<Grid Name="Root" Width="Auto" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+        xmlns:system="clr-namespace:System;assembly=mscorlib"
+        SnapsToDevicePixels="True" Background="{DynamicResource BackgroundBrush}"
+        DataContext="{Binding}"
+      >
+    <Grid.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="X:\gta5\tools_ng\wildwest\script\3dsMax\UI\Resources\Base.xaml"></ResourceDictionary>
+            </ResourceDictionary.MergedDictionaries>
+            <Style x:Key="RadioButtonStyle" TargetType="RadioButton">
+                <Setter Property="Margin" Value="4" />
+                <Setter Property="Foreground" Value="White" />
+            </Style>
+        </ResourceDictionary>
+    </Grid.Resources>
+    <Grid.RowDefinitions>
+        <RowDefinition Height="30"></RowDefinition>
+        <RowDefinition Height="Auto"></RowDefinition>
+        <RowDefinition></RowDefinition>
+        <RowDefinition></RowDefinition>
+    </Grid.RowDefinitions>
+    <Frame Grid.Row="0" Content="{StaticResource ToolHeader}" />
+    <TabControl Grid.Row="1">
+        <TabItem Header="General">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition></RowDefinition>
+                </Grid.RowDefinitions>
+                <Grid Grid.Row="0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition></RowDefinition>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition></ColumnDefinition>
+                        <ColumnDefinition></ColumnDefinition>
+                    </Grid.ColumnDefinitions>
+                    <Button Grid.Row="0" Grid.Column="0" Content="Vertex Paint Modifier" Name="VertexPaint" ToolTip="Add Vertex Paint Modifier"/>
+                    <Button Grid.Row="0" Grid.Column="1" Content="Vertex Channel Projector" Name="VertexChannelProjector"/>
+                </Grid>
+            </Grid>
+        </TabItem>
+        <TabItem Header="Props">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition></RowDefinition>
+                </Grid.RowDefinitions>
+                <Grid Grid.Row="0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition></ColumnDefinition>
+                        <ColumnDefinition></ColumnDefinition>
+                    </Grid.ColumnDefinitions>
+                    <Button Grid.Column="0" Content="Mesh Tint Tool"/>
+                    <Button Grid.Column="1" Content="Prop Tint Randomiser"/>
+                </Grid>
+            </Grid>
+        </TabItem>
+        <TabItem Header="Peds">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition></RowDefinition>
+                </Grid.RowDefinitions>
+                <Button Grid.Row="0" Content="Ped Dirt Baker"/>
+            </Grid>
+        </TabItem>
+        <TabItem Header="Maps">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition></RowDefinition>
+                    <RowDefinition></RowDefinition>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition></ColumnDefinition>
+                    <ColumnDefinition></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+                <Button Grid.Row="0" Grid.Column="0" Content="Water Tool" Name="WaterTool"/>
+                <Button Grid.Row="0" Grid.Column="1" Content="Water Paint Copier" Name="WaterPaintCopier"/>
+                <Button Grid.Row="1" Content="Terrain Palette"/>
+            </Grid>
+        </TabItem>
+        <TabItem Header="Baking">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition></RowDefinition>
+                </Grid.RowDefinitions>
+                <Button Grid.Row="0" Content="Uber Baking Tool"/>
+            </Grid>
+        </TabItem>
+    </TabControl>
+    <Expander Grid.Row="2" Header="Display/Edit" Foreground="White" Background="#333" IsExpanded="True">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition></RowDefinition>
+                <RowDefinition></RowDefinition>
+                <RowDefinition></RowDefinition>
+                <RowDefinition></RowDefinition>
+                <RowDefinition></RowDefinition>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition></ColumnDefinition>
+                <ColumnDefinition></ColumnDefinition>
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding Path=InfoText}" Name="InfoPanel" Foreground="White" Margin="4"/>
+            <ComboBox Grid.Row="0" Grid.Column="1" SelectedIndex="{Binding Path=ChannelIndex}" ItemsSource="{Binding Path=FullChannelList}" Name="ChannelComboBox" ToolTip="Select Current Channel" VerticalAlignment="Center" />
+            <CheckBox Grid.Row="1" Grid.Column="0" Name="CB_ShowVC" Foreground="White" Margin="4" IsChecked="{Binding Path=ShowVertexColors}" >Show Vertex Colors</CheckBox>
+            <CheckBox Grid.Row="1" Grid.Column="1" Name="CB_ShowTexture" Foreground="White" Margin="4" IsChecked="{Binding Path=ShowTextures}" >Show Textures</CheckBox>
+            <Separator Grid.Row="1" Grid.ColumnSpan="2" VerticalAlignment="Bottom"/>
+            <Button Grid.Row="2" Grid.Column="0" Content="Pick Color From Mesh" Name="PickColorFromMesh" ToolTip="Get Vertex Color From Selected Mesh"/>
+            <Button Grid.Row="2" Grid.Column="1" Content="Get Color From Selected" Name="GetColorFromSelected" ToolTip="Get Vertex Color From Selected Vertices"/>
+            <Grid Grid.Row="3" Grid.Column="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="25"></ColumnDefinition>
+                    <ColumnDefinition></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+                <Button Grid.Row="0" Grid.Column="0" Grid.RowSpan="1" Template="{StaticResource BasicButtonControlTemplate}"  Name="ColorPicker" ToolTip="Click To Select Color" Margin="4">
+                    <Rectangle Fill="{Binding Path=SwatchColor}"/>
+                </Button>
+                <ComboBox Grid.Row="0" Grid.Column="1" Name="ActionCombo" SelectedIndex="{Binding Path=ActionIndex}" ItemsSource="{Binding Path=ActionList}" ToolTip="Select Action"  VerticalAlignment="Center" />
+            </Grid>
+            <Button Grid.Row="3" Grid.Column="0" Content="Apply Action" Name="ApplyAction" ToolTip="Execute Action Shown To The Right Using Chosen Color"/>
+            <Button Grid.Row="4" Grid.Column="0" Content="Select By Color" Name="SelectByColor" ToolTip="Select verts/faces using the current color"/>
+            <Grid Grid.Row="4" Grid.Column="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition></ColumnDefinition>
+                    <ColumnDefinition></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Range (0-255)" Grid.Column="0" TextAlignment="Center" VerticalAlignment="Center" Margin="4"/>
+                <TextBox  Grid.Column="1" Name="RangeField" Text="{Binding Path=RangeField}" VerticalAlignment="Center"/>
+            </Grid>
+        </Grid>
+    </Expander>
+    <Expander Grid.Row="3" Header="Channel Manager" Foreground="White" IsExpanded="True">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition></RowDefinition>
+                <RowDefinition></RowDefinition>
+                <RowDefinition></RowDefinition>
+                <RowDefinition></RowDefinition>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition></ColumnDefinition>
+                <ColumnDefinition></ColumnDefinition>
+            </Grid.ColumnDefinitions>
+            <ListBox Grid.Row="0" Grid.RowSpan="4" Grid.Column="0" Name="ChanMan" Background="LightGray" ItemsSource="{Binding Path=ChannelDataList}">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Name="ChannelItem" Text="{Binding Path=Text}" Background="{Binding Path=StatusColor}" Margin="1" Padding="2" />
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+            <RadioButton GroupName="RB_ChanMan" Grid.Row="0" Grid.Column="1" Style="{StaticResource ResourceKey=RadioButtonStyle}" IsChecked="{Binding Path=ShowGeometryChannels}">Geometry Channels</RadioButton>
+            <RadioButton GroupName="RB_ChanMan" Grid.Row="1" Grid.Column="1" Style="{StaticResource ResourceKey=RadioButtonStyle}" IsChecked="{Binding Path=ShowCollisionChannels}">Collision Channels</RadioButton>
+            <Grid Grid.Row="2" Grid.Column="3">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition></ColumnDefinition>
+                    <ColumnDefinition Width="25"></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+                <Button Grid.Column="0" Content="Add Channel" Name="AddChannel" ToolTip="Add Map Channel Indicated To The Right"/>
+                <TextBox  Grid.Column="1" Name="ChannelField" Text="{Binding Path=ChannelField}" VerticalAlignment="Center"/>
+            </Grid>
+            <Button Grid.Row="3" Grid.Column="1" Content="Delete Channel" Name="DeleteChannel" ToolTip="Delete Channel Selected On The Left"/>
+        </Grid>
+    </Expander>
+</Grid>

@@ -1,0 +1,456 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR161 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.2900.2802" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Michael Erickson<BR><B>Sent:</B> Thursday, January 19, 2006 
+6:49 PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> 
+RAGE - WR161 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P><FONT face="Times New Roman">RAGE users,</FONT> </P>
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the WR161 release of RAGE.&nbsp; 
+</FONT><BR><FONT face="Times New Roman" color=#000000>This list is intended to 
+capture changes that end-users of Rage should be aware of – e.g. changes to 
+</FONT><BR><FONT face="Times New Roman" color=#000000>API, functionality, module 
+structure, resource versions, command-lines, code semantics, supported external 
+tools, etc.&nbsp; </FONT></P>
+<P><FONT face=Tahoma 
+size=2>_____________________________________________<BR></FONT><BR><B><FONT 
+face=Arial color=#0000ff>Miscellaneous</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(build) </FONT>
+  <UL>
+    <LI><FONT face="Times New Roman">Better judgment prevents me from just 
+    jumping in and removing all separate offline resource configurations (which 
+    means I can also eliminate all references to __RSC, __RSCXENON, and 
+    __RSCPSN), but I did suffer all day getting this stuff debugged, so I gotta 
+    do something.</FONT> 
+    <LI><FONT face="Times New Roman">So I'm nuking the three PSNRsc* 
+    configurations that never really did anything anyway. Now that 32bit pointer 
+    support is confirmed there's no reason to have these.</FONT> 
+    <LI><FONT face="Times New Roman">Loading time of large solutions should be 
+    slightly faster than before. Note that eventually all __RSC-related symbols 
+    can go away, along with the other three XenonRSC* configurations, but we'll 
+    wait on that.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(system) New class sysSharedHeap and new 
+  template sysSharedPtr; these transparently manage taking an object between PPU 
+  and SPU address spaces on PS3, and are no-ops on other platforms.</FONT> 
+  <LI><FONT 
+  face="Times New Roman">base\samples\sample_games\sample_bejeweled.sln - Added 
+  sample_games/sample_bejeweled</FONT> 
+  <LI><FONT face="Times New Roman">(string) Added initValue param to 
+  atStringHash(). Defaults to zero. This can be used to initialize the key to a 
+  known value when computing the hash. Useful for computing incremental hashes 
+  or when you might not want to compute the hash for an entire string all at 
+  once. Also useful for resolving hash collisions - when a collision occurs, 
+  rehash the string using the previous hash as an initial value.</FONT> 
+  <LI><FONT face="Times New Roman">(flash) </FONT>
+  <UL>
+    <LI><FONT face="Times New Roman">Added counter to flash symbol to track how 
+    often they are accessed each frame (so that we can construct the linked list 
+    in a more efficient way)</FONT> 
+    <LI><FONT face="Times New Roman">Reversed the order in which the symbol 
+    table linked list is built (so we can guarantee highly accessed symbols are 
+    at the head of the list)\</FONT> 
+    <LI><FONT face="Times New Roman">Added a function to dump symbol access 
+    counts out to a file&nbsp; </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">(bin)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Binding returns true if successful</FONT> 
+    <LI><FONT face="Times New Roman">TextWidget searches for "string" property 
+    instead of "value"</FONT> 
+    <LI><FONT face="Times New Roman">Disabled creation of trail emitters from 
+    context menu</FONT> 
+    <LI><FONT face="Times New Roman">Added interface elements to access onbirth 
+    and on death spawn events</FONT> 
+    <LI><FONT face="Times New Roman">Added interface elements for shader 
+    assignment</FONT> 
+    <LI><FONT face="Times New Roman">New binaries for particle tuner</FONT> 
+  </LI></UL>
+  <LI><FONT face="Times New Roman">(diag) Added optional tag to Report so that 
+  you can mark up the output. Rewrote tracker_local to use std::map, making it 
+  an order of magnitude or two faster on large datasets.</FONT> 
+  <LI><FONT face="Times New Roman">(aicore, cammach, rmworld) </FONT>
+  <UL>
+    <LI><FONT face="Times New Roman">Added a 3rd parameter (YAXIS) to various 
+    calls to LookAt because the function signature of LookAt has recently 
+    changed. All old calls passing 2 parameters don't do anymore what they used 
+    to. This should fix various problems. The one I am aware of was a broken 
+    debug function to draw a vision cone.</FONT> 
+    <LI><FONT face="Times New Roman">Please note, that I have only gone through 
+    the files that are being used by RDR. There are probably additional LookAt 
+    calls that need fixing.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(sample_wilderness, grshadowmap)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Ported RDR2 skyhat/skydome.</FONT> 
+    <LI><FONT face="Times New Roman">Created "GFX Demo" widget bank and moved 
+    speedtree and speedgrass controls to it.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(sample_simpleworld) Added the ability for 
+  sample_simpleworld to pickup a userdata field from an entity list</FONT> 
+  <LI><FONT face="Times New Roman">(sample_wilderness)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Now water renders properly. still needs 
+    reflection and refraction buffer to be set.</FONT> 
+    <LI><FONT face="Times New Roman">Added the atmospheric scattering sky 
+    dome.</FONT> 
+    <LI><FONT face="Times New Roman">Added a couple of flags for code 
+    control:</FONT> 
+    <LI><FONT face="Times New Roman">IGNORE_SPEEDTREES if you want things to 
+    loads faster or if it crashes.</FONT> 
+    <LI><FONT face="Times New Roman">DRAW_OLD_SKYHAT to switch between Adam's 
+    implementation and mine</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(sample_wilderness)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added time control widget for DSerafim's 
+    skyhat</FONT> 
+    <LI><FONT face="Times New Roman">Created xml definitions for loading skyhat, 
+    speedtree, speedgrass, and water (just for fun).</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(flash) Added support for standard 
+  ActionScript atan, acos, and asin.</FONT> 
+  <LI><FONT face="Times New Roman">(file) Removed fiDevice::Paging. Added 
+  fiDevice::GetResourceInfo. Note that an upcoming change will revise the header 
+  format of ALL rage resource files (allowing for split resources and compressed 
+  resources even as standalone files)</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Resource versions</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>bumped RORC to 21 in 
+  base\src\rmcore drawable.h during weekly build solution tests.</FONT> 
+<BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tester / samples / vewiers</FONT></B> 
+<UL>
+  <LI><FONT 
+  face="Times New Roman">base\samples\sample_games\sample_bejeweled.sln - See 
+  Miscellaneous</FONT> 
+  <LI><FONT face="Times New Roman">suite\samples\sample_rope\sample_rope.sln - 
+  See Graphics</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tools</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(GeoEdit) Changed the seperator character for 
+  generating unique type names from " " to "_" because the generated names 
+  weren't valid XML element names.</FONT> 
+  <LI><FONT face="Times New Roman">(GeoEdit) </FONT>
+  <UL>
+    <LI><FONT face="Times New Roman">Split GeoProject.RebuildProjectTrees into 
+    RebuildProjectTemplateTree and RebuildProjectTypeTree, so that the full 
+    template hierarchy is available when loading types.</FONT> 
+    <LI><FONT face="Times New Roman">Added icons to the 
+    GeoProject.MemberStatusImages list for type-only and instance-only 
+    data</FONT> 
+    <LI><FONT face="Times New Roman">Added an option in the type-only context 
+    menu to open the data definer.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(GeoEdit)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Removed some of the string refs from one 
+    geo to another once loading is finished.</FONT> 
+    <LI><FONT face="Times New Roman">Also added an Open Project... menu item. 
+    Choose one file in the project dir and all files in there will be 
+    loaded.</FONT><B></B> </LI></UL>
+  <LI><FONT face="Times New Roman">(tools/ainavgation)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added a mechanism for instanced objects 
+    (that are not props) to register with the incremental nav mesh builder as 
+    source objects, when loading through rmworld. I was afraid that rmworld 
+    would never know anything about their bounds and they only work through some 
+    new level system, which is kind of true, but I found a way to deal with it. 
+    rmwFactory::CreateType() still gets called for them, so in the mesh 
+    builder's subclass of that I register the names and matrices when the level 
+    loads, and add them as navBuildSourceObjectPhysInst objects in 
+    navBuildSourceObjectSet. After that, they will be treated the same as any 
+    other phBound-based data, incl. the difference check that the incremental 
+    mesh builder does.</FONT> 
+    <LI><FONT face="Times New Roman">One awkward thing is that what gets passed 
+    in to rmworld's CreateType() function is just the name of the directory. To 
+    find the name of the actual .bnd file, I currently check for the bound.txt 
+    file, and just grab the single token I expect to find there as the file n 
+    ame. A more sophisticated approach would be to load the entity.type file , 
+    which would support multiple .bnd files with transformations from the 
+    parent, but I'll try to get by without that for now.</FONT> 
+    <LI><FONT face="Times New Roman">Note that this doesn't affect the old-style 
+    mesh builder, which is only externally used without rmworld at this 
+    point.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(misctools) Support optional tag for Report. 
+  Rebuilt exe with new algo</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Graphics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(shaders)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added a few more newlines at end of 
+    files</FONT> 
+    <LI><FONT face="Times New Roman">Added cube map shader, gem shader, and 
+    gem_refraction shaders</FONT> 
+    <LI><FONT face="Times New Roman">Cleanedup warnings in wood shader, 
+    noise.fxh, and colors.fxh</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(grcore, grconvert)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Rearranged some code so that we can now 
+    generate Xenon textures offline from a normal Win32 build. The goal here is 
+    to eliminate the six "resource compiler" configurations and the annoying 
+    spattering of __RSC checks throughout rage code.</FONT> 
+    <LI><FONT face="Times New Roman">Specifically: There's a new 
+    grcTextureXenonProxy class which contains all of the data members that used 
+    to live in grcTextureXeon; DeclareStruct moved here as well. The Init 
+    function moved to a separate new library, grconvert, so that we can safely 
+    use a nonstandard include path to see the Xenon-compatible headers 
+    first.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(grmodel) added "Exists" static function 
+  which returns true if a specified shader template has been preloaded</FONT> 
+  <LI><FONT face="Times New Roman">(speedtree)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added lod blending for leaves which softens 
+    the popping on lod changes</FONT> 
+    <LI><FONT face="Times New Roman">Adjusted tree billboard generation to use 
+    the view direction of the current camera</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(grmodel) Added explicit accessor to enable 
+  or disable creation of per-model bounding sphere information. RDR2 needed this 
+  even though it doesn't use per-packet bounding spheres. To avoid breaking 
+  existing code, it defaults to</FONT><B> <FONT 
+  face="Times New Roman">on</FONT></B><FONT face="Times New Roman">, so the rage 
+  maya shader tool should explicitly turn it off for the performance 
+  boost.</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added void 
+    grmModel::SetGenerateModelBoundSpheres(bool enable).</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(grshadowmap) </FONT>
+  <UL>
+    <LI><FONT face="Times New Roman">New feature: ping-pong shadow map rendering 
+    support on the 360. So far these files feature the following 360-specific 
+    features:<BR>- predicated tiled shadow maps (functions are in 
+    device_d3d.cpp)<BR>- ping-pong rendering<BR>- depth bias slope render states 
+    on 360</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">suite\samples\sample_rope\sample_rope.sln - 
+  New Module grrope and sample which draws rope to demonstrate. Added ability 
+  the render an object using up to a 40 segment curve to transform it using the 
+  vertex shader. This could be used for lampposts, railings, etc. This is used 
+  for the rope and is shown in an example rope sample in 
+  suite\samples\sample_rope. which also uses grrope to make it easier to use. 
+  Note the sample also demonstrates a cheap motion blur for the rope as 
+  well.<BR></FONT></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>RAG and Bank</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(ragParticleEditor)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added sliders for model rule:<BR>Initial 
+    Size<BR>Initial Size var<BR>Rotation Speed Var</FONT> 
+    <LI><FONT face="Times New Roman">Added "new" and "open" to the effect list's 
+    context menu</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(ragWidgetPage)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added WidgetPagePlugIn, a new class 
+    implementing ragCore.IViewPlugIn. It can be subclassed to make it easier to 
+    create a plug-in that displays WidgetPage objects (like the particle editor 
+    does)</FONT> 
+    <LI><FONT face="Times New Roman">WidgetPagePlugIn takes care of adding a 
+    menu item to the plug in menu, creating the dockable windows, telling the 
+    windows to update their bindings when the widget list changes, etc.</FONT> 
+    <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Scripting</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(script) scrThread::GetThread returns NULL as 
+  intended when passed an id of zero.</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>AI</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(ainavigation tools/ainavtools 
+  tools/ainavigationbuild)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added a flag to navPropType, which can be 
+    used to indicate that this prop should be included in the static navigation 
+    data.</FONT> 
+    <LI><FONT face="Times New Roman">Changed navBuildMesh::AddBound() to use 
+    phBoundComposite::GetCurrentMatrix() instead of GetLocalMatrix(). Before, 
+    when I first set it up, I wasn't clear on that they were separate, but I had 
+    some crashes and it looks like GetCurrentMatrix() is what's used internally 
+    (in phBoundComposite::TestProbe(), Draw(), etc). I think it's correct now, 
+    though in my fragInst-related test case they all seem to be identity 
+    matrices which made me somewhat worried.</FONT> 
+    <LI><FONT face="Times New Roman">Changed navBuildMesh::AddBound() to use 
+    phBoundComposite::GetCurrentMatrix() instead of GetLocalMatrix(). Before, 
+    when I first set it up, I wasn't clear on that they were separate, but I had 
+    some crashes and it looks like GetCurrentMatrix() is what's used internally 
+    (in phBoundComposite::TestProbe(), Draw(), etc). I think it's correct now, 
+    though in my fragInst-related test case they all seem to be identity 
+    matrices which made me somewhat worried.</FONT> 
+    <LI><FONT face="Times New Roman">Created a new subclass of 
+    navBuildSourceObject, for a fragInst that's already loaded and inserted, but 
+    that which you want to include in its original location when building the 
+    mesh. This is useful for props that have been set up to not break.</FONT> 
+    <LI><FONT face="Times New Roman">Made navBuildSourceRmWorld::Init() create 
+    the new navBuildSourceObjectFragInst objects for props that have been set up 
+    to be included in the mesh.</FONT> 
+    <LI><FONT face="Times New Roman">I tried several other solutions to the 
+    problem, but got stuck every time (though at least once it was probably 
+    because of a now solved problem with navBuildMesh::AddBound()). In the end, 
+    the current solution turned out to actually be one of the simplest and least 
+    intrusive ones.</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Resouring / Paging / Streaming</FONT> </B>
+<UL>
+  <LI><FONT face="Times New Roman">(rorc) </FONT>
+  <UL>
+    <LI><FONT face="Times New Roman">rorc now depends on grconvert and links 
+    with Xenon libraries even on Win32 Debug/Release target so that a single 
+    executable can work. Thanks to Fredrik for driving some of the early work on 
+    this and proving that it's feasible. One dicey thing here -- we always link 
+    with the debug Xenon conversion libraries to avoid a name collision with the 
+    (non-debug) "native" PC d3d libraries. Since rorc doesn't actually ever 
+    create a graphics device this should not be an issue.</FONT> 
+    <LI><FONT face="Times New Roman">You should now specify 
+    -platform={pc,xenon,psn} after the required parameters to specify the target 
+    platform at runtime. Default is pc.</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">NOTE that code based on rorc (such as 
+      srorc) needs to be re-synched up.</FONT><B></B><B></B> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(rorc) Added -autotexdict flag to force rorc 
+  to use automatic texture dictionary creation logic; allows normal drawables to 
+  work without a separate texture dictionary.</FONT> 
+  <LI><FONT face="Times New Roman">(paging)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Removed Attach call, it 
+    didn't do anything anyway.</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>Removed pgRscHeader struct in 
+    favor of new datResourceHeader struct which contains more information. All 
+    existing resource files are invalid and will need to be regenerated; the 
+    file formats intentionally differ enough that mixing new/old code and 
+    old/new data will always fail.</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>pgRscHeader structure is 
+      gone (shouldn't be used in higher-level code anyway). New structure 
+      datResourceHeader should be used instead; note that "Size" member is now 
+      "TotalSize". "Format" is now "Magic" and should equal 
+      datResourceHeader::c_MAGIC, not pgRscBuilder::CurrentFormatVersion.</FONT> 
+      </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>(srorc) Added post_makefile.bat 
+  to srorc, a necessary step to generating Xenon resources on the PC. This 
+  causes the Win32 build to link against the correct Xenon libraries.</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>(paging) Added (disabled) code 
+  which will, in offline optimized builds, attempt to compress the resource heap 
+  before saving it. The intent here is to compress the majority of our data as 
+  early as possible in the pipeline (incurring the cost on the person changing 
+  it without significantly affecting iteration time) so that even in the absence 
+  of packfiles studio network bandwidth (and asset update time) is 
+  minimized.</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Networking</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(rline)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Fixed defect in reading achievements</FONT> 
+
+    <LI><FONT face="Times New Roman">Added 
+    rlAcheivementReader:ComputeBufferSize() to compute the size of the buffer 
+    required for reading achievements.</FONT> 
+    <LI><FONT face="Times New Roman">Added rlAchievementReader::GetAchievement() 
+    to retrieve a given achievement after successfully reading achievements from 
+    Live.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(snet) Added variant of SendMessage that 
+  takes a netAddress instead of a rlPeerDescriptor. Can be used to send a 
+  message to a peer with no established connection.</FONT> 
+  <LI><FONT face="Times New Roman">(net) Added flags parameter to 
+  netConnection::RebindAddress() and netConnectionManager::RebindAddress(). The 
+  flags specify whether to rebind addresses on previously queued 
+  messages.</FONT> 
+  <LI><FONT face="Times New Roman">(rline) Added rlXErrorMsg() - prints error 
+  messages resulting from XOnline* calls.</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(physics) Added function to switch to 
+  AccLCP</FONT> 
+  <LI><FONT face="Times New Roman">(physics) Added SetInstanceB() and 
+  SetComponentA/B() methods.</FONT> 
+  <LI><FONT face="Times New Roman">(physics) </FONT>
+  <UL>
+    <LI><FONT face="Times New Roman">Added a parameter to control the scaling of 
+    the number of objects for certain scenes.</FONT> 
+    <LI><FONT face="Times New Roman">Added a wall demo, which makes use of the 
+    scaling parameter to show different wall setups.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(sample_physics) hooked up graphics display 
+  for cloth</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added data binding between the controls and 
+    the member data<BR>(currently doesn't support inheritance or composite 
+    values)</FONT> 
+    <LI><FONT face="Times New Roman">Added loading/saving for GeoTypes and 
+    instances. Also added a GeoProject.ProjectDirectory. This is where all types 
+    and templates get loaded from and saved to.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(vehdyna)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">ComputeConstants()</FONT> 
+    <LI><FONT face="Times New Roman">Call CalcWheelBounds() just in case wheel 
+    TireRadius has changed</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(rline)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Exposed the following xbox live session 
+    creation 
+    flags:<BR>CREATE_MATCHMAKING_DISABLED<BR>CREATE_PRESENCE_DISABLED<BR>CREATE_INVITES_DISABLED<BR>CREATE_JOIN_VIA_PRESENCE_DISABLED<BR>CREATE_JOIN_IN_PROGRESS_DISABLED</FONT> 
+    </LI></UL>
+  <LI><FONT face="Times New Roman">(sample_physics) added parameter to control 
+  the wind strength</FONT> 
+  <LI><FONT face="Times New Roman">(vehdyna) ::Lerp() - Interpolate the min/max 
+  value of TireWidth and TireRadius too.</FONT> 
+  <LI><FONT face="Times New Roman">(vehdyna) Added "Drift" to the tune Metadata 
+  definition.</FONT> 
+  <LI><FONT face="Times New Roman">(vehdyna) Added KPH to EKG, and divided range 
+  of RPM by ten.</FONT> 
+  <LI><FONT face="Times New Roman">(vehdyna) Initialize phInst::m_Matrix to 
+  identity (because the phInst constructor does not initialize its 
+  matrix).</FONT> 
+  <LI><FONT face="Times New Roman">(physics) added widget to control # of LCP 
+  solver iterations</FONT> 
+  <LI><FONT face="Times New Roman">(rope) Added Teleport to rope, for moving 
+  without a physical reaction</FONT> 
+  <LI><FONT face="Times New Roman">(vehdyna)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added tune value for AngDrag to remove hard 
+    coded performance constant.</FONT> 
+    <LI><FONT face="Times New Roman">Changed the intepretation of AngInertia. 
+    The drivetrain inertia is no longer grouped in with the wheel 
+    inertia.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(physics, sample_physics, qa_physics, 
+  sample_simpleworld) Added phSimulator::InitClass and 
+  phSimulator::ShutdownClass, which are now responsible for creating and 
+  destroying the system tasks. I fixed all the references to them in RAGE 
+  itself.&nbsp; You should now call phSimulator::InitClass instead of 
+  phContactMgr::CreateSystemTasks, and you should call 
+  phSimulator::ShutdownTasks during shutdown.</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Terrain</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(grass) Added support for lit grass using a 
+  normal map</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Animation</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(mfruntime)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Stopped construction of the temporary anim 
+    frame factory in Pong when the global hierarchy is set in the motion clip 
+    factory.</FONT> 
+    <LI><FONT face="Times New Roman">The temporary anim frame factory was 
+    allocating 30Mb per character, when used with the new Pong skeleton with 110 
+    facial bones. It appears that, at runtime at least, temporary anim frames 
+    are never used.</FONT> 
+    <LI><FONT face="Times New Roman">This reduces the resource usage of the 
+    locomotion controller down to around 7Mb (with a skeleton that has 110 face 
+    bones), down from around 37Mb. The current characters (without large face 
+    bone counts) in Pong are using around 12Mb, so this not only reduces 
+    resource sizes to something reasonable for high facial bone count skeletons, 
+    it actually reduces them to below the current resource size for existing 
+    characters!</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(cranimation) Enabled FASTER_FRAME_INIT for 
+  crAnimation library</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Particles</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Default speed scalar to 1</FONT> 
+    <LI><FONT face="Times New Roman">Initial work on hooking up shaders</FONT> 
+    <LI><FONT face="Times New Roman">Shader name var is now used to hook system 
+    to a shader</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added on death event.</FONT> 
+    <LI><FONT face="Times New Roman">Updated ptxmodels to support events and 
+    domains.</FONT> 
+    <LI><FONT face="Times New Roman">Updated ptxshader system to support 
+    widgets.</FONT> 
+    <LI><FONT face="Times New Roman">Hardcoded some shader vars until I get 
+    presets in.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added profile timers and counters particle 
+    for emitter rules (num active points and update, draw, and sort 
+    times)</FONT> </LI></UL></LI></UL></BODY></HTML>

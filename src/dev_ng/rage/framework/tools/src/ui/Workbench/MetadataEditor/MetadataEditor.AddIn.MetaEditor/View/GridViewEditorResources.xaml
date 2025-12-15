@@ -1,0 +1,1190 @@
+﻿<ResourceDictionary x:Class="RandomlyNameClassToFixBug1"
+                    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:ctrl="clr-namespace:RSG.Base.Windows.Controls;assembly=RSG.Base.Windows"
+                    xmlns:ctrls="clr-namespace:RSG.Base.Windows.Controls;assembly=RSG.Base.Windows"
+                    xmlns:local="clr-namespace:MetadataEditor.AddIn.MetaEditor.View"
+                    xmlns:ovm="clr-namespace:MetadataEditor.AddIn.MetaEditor.BasicViewModel"
+                    xmlns:s="clr-namespace:System;assembly=mscorlib"
+                    xmlns:vm="clr-namespace:MetadataEditor.AddIn.MetaEditor.GridViewModel">
+
+    <Style TargetType="ctrls:FloatUpDown">
+        <Setter Property="IsEnabled"
+                Value="True" />
+        <Setter Property="Foreground"
+                Value="Black" />
+        <Setter Property="Opacity"
+                Value="1.0" />
+        <Setter Property="BorderThickness"
+                Value="0" />
+        <Setter Property="Background"
+                Value="White" />
+        <Setter Property="Padding"
+                Value="3,0,0,0" />
+        <Setter Property="Minimum"
+                Value="{Binding Model.Definition.Minimum}" />
+        <Setter Property="Maximum"
+                Value="{Binding Model.Definition.Maximum}" />
+        <Setter Property="Increment"
+                Value="{Binding Model.Definition.Step}" />
+        <Setter Property="SelectAllOnGotFocus"
+                Value="True" />
+        <Setter Property="TextAlignment"
+                Value="Left" />
+        <Setter Property="DecimalPlaces"
+                Value="{Binding Model.Definition.DecimalPlaces}" />
+        <Setter Property="KeyboardNavigation.IsTabStop"
+                Value="True" />
+        <Setter Property="VerticalAlignment"
+                Value="Top" />
+        <Style.Triggers>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="IsMouseOver" Value="False" />
+                    <Condition Property="IsFocused" Value="False" />
+                </MultiTrigger.Conditions>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type ctrls:FloatUpDown}">
+                            <TextBlock VerticalAlignment="{TemplateBinding VerticalAlignment}"
+                                       Background="White"
+                                       FontFamily="{TemplateBinding FontFamily}"
+                                       FontSize="{TemplateBinding FontSize}"
+                                       FontStyle="{TemplateBinding FontStyle}"
+                                       FontWeight="{TemplateBinding FontWeight}"
+                                       Foreground="{TemplateBinding Foreground}"
+                                       Padding="3,1,0,0"
+                                       Text="{Binding DisplayText,
+                                                      RelativeSource={RelativeSource TemplatedParent},
+                                                      Mode=TwoWay,
+                                                      UpdateSourceTrigger=PropertyChanged}" />
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </MultiTrigger>
+            <DataTrigger Binding="{Binding Model.InheritParent}"
+                         Value="True">
+                <Setter Property="IsEnabled"
+                        Value="False" />
+                <Setter Property="Opacity"
+                        Value="0.8" />
+                <Setter Property="Foreground"
+                        Value="Gray" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <DataTemplate x:Key="InnerStructure">
+        <DataTemplate.Resources>
+            <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+            <local:SingleEnumerableConverter x:Key="SingleEnumerableConverter" />
+            <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}"
+                             Color="Transparent" />
+            <SolidColorBrush x:Key="{x:Static SystemColors.HighlightTextBrushKey}"
+                             Color="Black" />
+        </DataTemplate.Resources>
+        <Grid Background="White">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Orientation="Vertical">
+                <Border BorderBrush="{x:Static SystemColors.ControlBrush}"
+                        BorderThickness="1">
+                    <TextBlock Width="256"
+                               Height="24"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               Background="{x:Static SystemColors.ControlLightBrush}"
+                               Padding="2,2,0,0"
+                               Text="Name" />
+                </Border>
+                <TextBox Width="256"
+                         Text="{Binding TunableName}" />
+            </StackPanel>
+
+            <DataGrid Grid.Column="1"
+                      Width="Auto"
+                      HorizontalAlignment="Left"
+                      AutoGenerateColumns="False"
+                      Background="Transparent"
+                      BorderBrush="Black"
+                      BorderThickness="1,0,0,0"
+                      CanUserReorderColumns="False"
+                      CanUserResizeColumns="True"
+                      CanUserSortColumns="False"
+                      HeadersVisibility="Column"
+                      ItemsSource="{Binding Converter={StaticResource SingleEnumerableConverter}}"
+                      ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                      ScrollViewer.VerticalScrollBarVisibility="Auto"
+                      SelectionMode="Single"
+                      VirtualizingStackPanel.VirtualizationMode="Standard"
+                      local:DataGridColumns.ColumnSource="{Binding Columns}">
+                <DataGrid.Resources>
+                    <Style x:Key="CellFocusVisual">
+                        <Setter Property="Control.Template">
+                            <Setter.Value>
+                                <ControlTemplate>
+                                    <Border>
+                                        <Rectangle Stroke="#00000000"
+                                                   StrokeDashArray="1 2"
+                                                   StrokeThickness="0" />
+                                    </Border>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+
+                    <DataTemplate DataType="{x:Type vm:ArrayTunableViewModel}">
+                        <Button HorizontalAlignment="Stretch"
+                                VerticalAlignment="Stretch"
+                                HorizontalContentAlignment="Center"
+                                VerticalContentAlignment="Center"
+                                Command="{Binding EditCommand}"
+                                Content="Edit Array" />
+                    </DataTemplate>
+
+                    <DataTemplate DataType="{x:Type vm:MapTunableViewModel}">
+                        <Button HorizontalAlignment="Stretch"
+                                VerticalAlignment="Stretch"
+                                HorizontalContentAlignment="Center"
+                                VerticalContentAlignment="Center"
+                                Command="{Binding EditCommand}"
+                                Content="Edit Tunable" />
+                    </DataTemplate>
+
+                </DataGrid.Resources>
+                <DataGrid.CellStyle>
+                    <Style TargetType="DataGridCell">
+                        <Setter Property="BorderThickness"
+                                Value="0" />
+                        <Setter Property="FocusVisualStyle"
+                                Value="{StaticResource CellFocusVisual}" />
+                    </Style>
+                </DataGrid.CellStyle>
+            </DataGrid>
+        </Grid>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:StructureTunableViewModel}">
+        <DataTemplate.Resources>
+            <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+            <local:SingleEnumerableConverter x:Key="SingleEnumerableConverter" />
+            <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}"
+                             Color="Transparent" />
+            <SolidColorBrush x:Key="{x:Static SystemColors.HighlightTextBrushKey}"
+                             Color="Black" />
+        </DataTemplate.Resources>
+        <Grid Background="White">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Orientation="Horizontal">
+                <ToggleButton Name="ToggleButtonExpander"
+                              MinWidth="10"
+                              IsChecked="{Binding IsExpanded,
+                                                  Mode=TwoWay,
+                                                  UpdateSourceTrigger=PropertyChanged}">
+                    <ToggleButton.Style>
+                        <Style TargetType="ToggleButton">
+                            <Setter Property="VerticalAlignment"
+                                    Value="Stretch" />
+                            <Setter Property="Height"
+                                    Value="Auto" />
+                            <Style.Triggers>
+                                <Trigger Property="IsChecked" Value="True">
+                                    <Setter Property="VerticalAlignment"
+                                            Value="Stretch" />
+                                    <Setter Property="Height"
+                                            Value="Auto" />
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ToggleButton.Style>
+                </ToggleButton>
+            </StackPanel>
+
+            <DataGrid Grid.Column="1"
+                      Width="Auto"
+                      HorizontalAlignment="Left"
+                      AutoGenerateColumns="False"
+                      Background="Transparent"
+                      BorderBrush="Black"
+                      BorderThickness="1,0,0,0"
+                      CanUserReorderColumns="False"
+                      CanUserResizeColumns="True"
+                      CanUserSortColumns="False"
+                      HeadersVisibility="Column"
+                      ItemsSource="{Binding Converter={StaticResource SingleEnumerableConverter}}"
+                      ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                      ScrollViewer.VerticalScrollBarVisibility="Auto"
+                      SelectionMode="Single"
+                      VirtualizingStackPanel.VirtualizationMode="Standard"
+                      Visibility="{Binding ElementName=ToggleButtonExpander,
+                                           Path=IsChecked,
+                                           Converter={StaticResource BoolToVisibility}}"
+                      local:DataGridColumns.ColumnSource="{Binding Columns}">
+                <DataGrid.Resources>
+                    <Style x:Key="CellFocusVisual">
+                        <Setter Property="Control.Template">
+                            <Setter.Value>
+                                <ControlTemplate>
+                                    <Border>
+                                        <Rectangle Stroke="#00000000"
+                                                   StrokeDashArray="1 2"
+                                                   StrokeThickness="0" />
+                                    </Border>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+
+                    <DataTemplate DataType="{x:Type vm:ArrayTunableViewModel}">
+                        <Button HorizontalAlignment="Stretch"
+                                VerticalAlignment="Stretch"
+                                HorizontalContentAlignment="Center"
+                                VerticalContentAlignment="Center"
+                                Command="{Binding EditCommand}"
+                                Content="Edit Array" />
+                    </DataTemplate>
+
+                    <DataTemplate DataType="{x:Type vm:MapTunableViewModel}">
+                        <Button HorizontalAlignment="Stretch"
+                                VerticalAlignment="Stretch"
+                                HorizontalContentAlignment="Center"
+                                VerticalContentAlignment="Center"
+                                Command="{Binding EditCommand}"
+                                Content="Edit Tunable" />
+                    </DataTemplate>
+
+                </DataGrid.Resources>
+                <DataGrid.CellStyle>
+                    <Style TargetType="DataGridCell">
+                        <Setter Property="BorderThickness"
+                                Value="0" />
+                        <Setter Property="FocusVisualStyle"
+                                Value="{StaticResource CellFocusVisual}" />
+                    </Style>
+                </DataGrid.CellStyle>
+            </DataGrid>
+        </Grid>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:ArrayTunableViewModel}">
+        <DataTemplate.Resources>
+            <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}"
+                             Color="Transparent" />
+            <SolidColorBrush x:Key="{x:Static SystemColors.HighlightTextBrushKey}"
+                             Color="Black" />
+        </DataTemplate.Resources>
+        <DockPanel>
+            <DataGrid Grid.Column="1"
+                      Width="Auto"
+                      HorizontalAlignment="Left"
+                      AutoGenerateColumns="False"
+                      Background="Transparent"
+                      BorderBrush="Black"
+                      BorderThickness="1,0,0,0"
+                      CanUserReorderColumns="False"
+                      CanUserResizeColumns="True"
+                      CanUserSortColumns="False"
+                      HeadersVisibility="All"
+                      ItemsSource="{Binding Children}"
+                      ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                      ScrollViewer.IsDeferredScrollingEnabled="True"
+                      ScrollViewer.VerticalScrollBarVisibility="Visible"
+                      SelectionMode="Single"
+                      VirtualizingStackPanel.VirtualizationMode="Standard"
+                      local:DataGridColumns.ColumnSource="{Binding Columns}">
+                <DataGrid.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <VirtualizingStackPanel local:SmoothScrollingBehavior.IsEnabled="True" />
+                    </ItemsPanelTemplate>
+                </DataGrid.ItemsPanel>
+
+                <DataGrid.Resources>
+                    <Style x:Key="CellFocusVisual">
+                        <Setter Property="Control.Template">
+                            <Setter.Value>
+                                <ControlTemplate>
+                                    <Border>
+                                        <Rectangle Stroke="#00000000"
+                                                   StrokeDashArray="1 2"
+                                                   StrokeThickness="0" />
+                                    </Border>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+
+                    <DataTemplate DataType="{x:Type vm:ArrayTunableViewModel}">
+                        <Button HorizontalAlignment="Stretch"
+                                VerticalAlignment="Stretch"
+                                HorizontalContentAlignment="Center"
+                                VerticalContentAlignment="Center"
+                                Command="{Binding EditCommand}"
+                                Content="Edit Array" />
+                    </DataTemplate>
+
+                    <DataTemplate DataType="{x:Type vm:MapTunableViewModel}">
+                        <Button HorizontalAlignment="Stretch"
+                                VerticalAlignment="Stretch"
+                                HorizontalContentAlignment="Center"
+                                VerticalContentAlignment="Center"
+                                Command="{Binding EditCommand}"
+                                Content="Edit Map" />
+                    </DataTemplate>
+
+                </DataGrid.Resources>
+                <DataGrid.CellStyle>
+                    <Style TargetType="DataGridCell">
+                        <Setter Property="BorderThickness"
+                                Value="0" />
+                        <Setter Property="FocusVisualStyle"
+                                Value="{StaticResource CellFocusVisual}" />
+                    </Style>
+                </DataGrid.CellStyle>
+                <DataGrid.RowHeaderTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type DataGridRow}}, UpdateSourceTrigger=PropertyChanged, Path=DataContext.Model.TunableKey.Value}" />
+                    </DataTemplate>
+                </DataGrid.RowHeaderTemplate>
+            </DataGrid>
+        </DockPanel>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:PointerTunableViewModel}">
+        <ContentControl Content="{Binding Value, UpdateSourceTrigger=PropertyChanged, Mode=OneWay}">
+            <ContentControl.ContentTemplateSelector>
+                <vm:GridViewTemplateSelector />
+            </ContentControl.ContentTemplateSelector>
+        </ContentControl>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:MapTunableViewModel}">
+        <ItemsControl ItemsSource="{Binding Members}">
+            <ItemsControl.ItemTemplateSelector>
+                <vm:GridViewTemplateSelector />
+            </ItemsControl.ItemTemplateSelector>
+        </ItemsControl>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:StringValueViewModel}">
+        <TextBox VerticalAlignment="Top"
+                 Text="{Binding Model.Value,
+                                Mode=TwoWay,
+                                UpdateSourceTrigger=PropertyChanged}">
+            <TextBox.Style>
+                <Style TargetType="TextBox">
+                    <Setter Property="IsEnabled"
+                            Value="True" />
+                    <Setter Property="Foreground"
+                            Value="Black" />
+                    <Setter Property="Opacity"
+                            Value="1.0" />
+                    <Setter Property="BorderThickness"
+                            Value="0" />
+                    <Setter Property="Background"
+                            Value="White" />
+                    <Setter Property="Padding"
+                            Value="3,0,0,0" />
+                    <Style.Triggers>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsMouseOver" Value="False" />
+                                <Condition Property="IsFocused" Value="False" />
+                            </MultiTrigger.Conditions>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="{x:Type TextBox}">
+                                        <TextBlock VerticalAlignment="{TemplateBinding VerticalAlignment}"
+                                                   Background="White"
+                                                   FontFamily="{TemplateBinding FontFamily}"
+                                                   FontSize="{TemplateBinding FontSize}"
+                                                   FontStyle="{TemplateBinding FontStyle}"
+                                                   FontWeight="{TemplateBinding FontWeight}"
+                                                   Foreground="{TemplateBinding Foreground}"
+                                                   Padding="5,0,0,0"
+                                                   Text="{TemplateBinding Text}"
+                                                   TextWrapping="{TemplateBinding TextWrapping}" />
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </MultiTrigger>
+                        <DataTrigger Binding="{Binding Model.InheritParent}"
+                                     Value="True">
+                            <Setter Property="IsEnabled"
+                                    Value="False" />
+                            <Setter Property="Opacity"
+                                    Value="0.8" />
+                            <Setter Property="Foreground"
+                                    Value="Gray" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </TextBox.Style>
+        </TextBox>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:StringTunableViewModel}">
+        <TextBox VerticalAlignment="Top"
+                 Text="{Binding Model.Value,
+                                Mode=TwoWay,
+                                UpdateSourceTrigger=PropertyChanged}">
+            <TextBox.Style>
+                <Style TargetType="TextBox">
+                    <Setter Property="IsEnabled"
+                            Value="True" />
+                    <Setter Property="Foreground"
+                            Value="Black" />
+                    <Setter Property="Opacity"
+                            Value="1.0" />
+                    <Setter Property="BorderThickness"
+                            Value="0" />
+                    <Setter Property="Background"
+                            Value="White" />
+                    <Setter Property="Padding"
+                            Value="3,0,0,0" />
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding Model.InheritParent}"
+                                     Value="True">
+                            <Setter Property="IsEnabled"
+                                    Value="False" />
+                            <Setter Property="Opacity"
+                                    Value="0.8" />
+                            <Setter Property="Foreground"
+                                    Value="Gray" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </TextBox.Style>
+        </TextBox>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:BoolTunableViewModel}">
+        <ComboBox VerticalAlignment="Top"
+                  SelectedValue="{Binding Model.Value,
+                                          Mode=TwoWay,
+                                          UpdateSourceTrigger=PropertyChanged}"
+                  SelectedValuePath="Tag">
+            <ComboBoxItem Name="TrueValueItem"
+                          Content="True">
+                <ComboBoxItem.Tag>
+                    <s:Boolean>True</s:Boolean>
+                </ComboBoxItem.Tag>
+            </ComboBoxItem>
+            <ComboBoxItem Name="FalseValueItem"
+                          Content="False">
+                <ComboBoxItem.Tag>
+                    <s:Boolean>False</s:Boolean>
+                </ComboBoxItem.Tag>
+            </ComboBoxItem>
+            <ComboBox.Style>
+                <Style TargetType="ComboBox">
+                    <Setter Property="IsEnabled"
+                            Value="True" />
+                    <Setter Property="Foreground"
+                            Value="Black" />
+                    <Setter Property="Opacity"
+                            Value="1.0" />
+                    <Setter Property="BorderThickness"
+                            Value="0" />
+                    <Style.Triggers>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsMouseOver" Value="False" />
+                                <Condition Property="IsFocused" Value="False" />
+                            </MultiTrigger.Conditions>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="{x:Type ComboBox}">
+                                        <TextBlock Name="TextBlock"
+                                                   Margin="0,3,3,0"
+                                                   Background="White"
+                                                   FontFamily="{TemplateBinding FontFamily}"
+                                                   FontSize="{TemplateBinding FontSize}"
+                                                   FontStyle="{TemplateBinding FontStyle}"
+                                                   FontWeight="{TemplateBinding FontWeight}"
+                                                   Foreground="{TemplateBinding Foreground}"
+                                                   Padding="4,0,0,0" />
+                                        <ControlTemplate.Triggers>
+                                            <DataTrigger Binding="{Binding ElementName=TrueValueItem,
+                                                                           Path=IsSelected}"
+                                                         Value="True">
+                                                <Setter TargetName="TextBlock"
+                                                        Property="Text"
+                                                        Value="True" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding ElementName=FalseValueItem,
+                                                                           Path=IsSelected}"
+                                                         Value="True">
+                                                <Setter TargetName="TextBlock"
+                                                        Property="Text"
+                                                        Value="False" />
+                                            </DataTrigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </MultiTrigger>
+                        <DataTrigger Binding="{Binding Model.InheritParent}"
+                                     Value="True">
+                            <Setter Property="IsEnabled"
+                                    Value="False" />
+                            <Setter Property="Opacity"
+                                    Value="0.8" />
+                            <Setter Property="Foreground"
+                                    Value="Gray" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </ComboBox.Style>
+        </ComboBox>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:IntegerTunableViewModel}">
+        <ctrls:IntegerUpDown VerticalAlignment="Top"
+                             Increment="{Binding Model.Definition.Step}"
+                             Maximum="{Binding Model.Definition.Maximum}"
+                             Minimum="{Binding Model.Definition.Minimum}"
+                             SelectAllOnGotFocus="True"
+                             TextAlignment="Left"
+                             Value="{Binding Model.Value,
+                                             Mode=TwoWay,
+                                             UpdateSourceTrigger=PropertyChanged}">
+            <ctrls:IntegerUpDown.Style>
+                <Style TargetType="ctrls:IntegerUpDown">
+                    <Setter Property="IsEnabled"
+                            Value="True" />
+                    <Setter Property="Foreground"
+                            Value="Black" />
+                    <Setter Property="Opacity"
+                            Value="1.0" />
+                    <Setter Property="BorderThickness"
+                            Value="0" />
+                    <Setter Property="Background"
+                            Value="White" />
+                    <Setter Property="Padding"
+                            Value="3,0,0,0" />
+                    <Style.Triggers>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsMouseOver" Value="False" />
+                                <Condition Property="IsFocused" Value="False" />
+                            </MultiTrigger.Conditions>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="{x:Type ctrls:IntegerUpDown}">
+                                        <TextBlock VerticalAlignment="{TemplateBinding VerticalAlignment}"
+                                                   Background="White"
+                                                   FontFamily="{TemplateBinding FontFamily}"
+                                                   FontSize="{TemplateBinding FontSize}"
+                                                   FontStyle="{TemplateBinding FontStyle}"
+                                                   FontWeight="{TemplateBinding FontWeight}"
+                                                   Foreground="{TemplateBinding Foreground}"
+                                                   Padding="3,1,0,0"
+                                                   Text="{Binding DisplayText,
+                                                                  RelativeSource={RelativeSource TemplatedParent},
+                                                                  Mode=TwoWay,
+                                                                  UpdateSourceTrigger=PropertyChanged}" />
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </MultiTrigger>
+                        <DataTrigger Binding="{Binding Model.InheritParent}"
+                                     Value="True">
+                            <Setter Property="IsEnabled"
+                                    Value="False" />
+                            <Setter Property="Opacity"
+                                    Value="0.8" />
+                            <Setter Property="Foreground"
+                                    Value="Gray" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </ctrls:IntegerUpDown.Style>
+        </ctrls:IntegerUpDown>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:FloatTunableViewModel}">
+        <ctrls:FloatUpDown Value="{Binding Model.Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:Float16TunableViewModel}">
+        <ctrls:FloatUpDown Value="{Binding Model.Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:EnumTunableViewModel}">
+        <ComboBox VerticalAlignment="Top"
+                  ItemsSource="{Binding Model.Definition.Values.Keys}"
+                  SelectedItem="{Binding Model.ValueAsString,
+                                         Mode=TwoWay}">
+            <ComboBox.Style>
+                <Style TargetType="ComboBox">
+                    <Setter Property="IsEnabled"
+                            Value="True" />
+                    <Setter Property="Foreground"
+                            Value="Black" />
+                    <Setter Property="Opacity"
+                            Value="1.0" />
+                    <Setter Property="BorderThickness"
+                            Value="0" />
+                    <Style.Triggers>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsMouseOver" Value="False" />
+                                <Condition Property="IsFocused" Value="False" />
+                            </MultiTrigger.Conditions>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="{x:Type ComboBox}">
+                                        <TextBlock Margin="0,3,3,0"
+                                                   Background="White"
+                                                   FontFamily="{TemplateBinding FontFamily}"
+                                                   FontSize="{TemplateBinding FontSize}"
+                                                   FontStyle="{TemplateBinding FontStyle}"
+                                                   FontWeight="{TemplateBinding FontWeight}"
+                                                   Foreground="{TemplateBinding Foreground}"
+                                                   Padding="4,0,0,0"
+                                                   Text="{Binding Model.ValueAsString}" />
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </MultiTrigger>
+                        <DataTrigger Binding="{Binding Model.InheritParent}"
+                                     Value="True">
+                            <Setter Property="IsEnabled"
+                                    Value="False" />
+                            <Setter Property="Opacity"
+                                    Value="0.8" />
+                            <Setter Property="Foreground"
+                                    Value="Gray" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </ComboBox.Style>
+        </ComboBox>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:ColourTunableViewModel}">
+        <ctrls:ColorPicker HorizontalAlignment="Stretch"
+                           VerticalAlignment="Stretch"
+                           Foreground="Black"
+                           KeyboardNavigation.IsTabStop="True"
+                           SelectedColor="{Binding Model.Value}">
+            <ctrls:ColorPicker.Style>
+                <Style TargetType="ctrls:ColorPicker">
+                    <Setter Property="IsEnabled"
+                            Value="True" />
+                    <Setter Property="Foreground"
+                            Value="Black" />
+                    <Setter Property="Opacity"
+                            Value="1.0" />
+                    <Setter Property="BorderThickness"
+                            Value="0" />
+                    <Setter Property="AdvancedMode"
+                            Value="True" />
+                    <Style.Triggers>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsMouseOver" Value="False" />
+                                <Condition Property="IsFocused" Value="False" />
+                            </MultiTrigger.Conditions>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="{x:Type ctrls:ColorPicker}">
+                                        <Rectangle MinWidth="{TemplateBinding MinWidth}"
+                                                   HorizontalAlignment="Stretch"
+                                                   VerticalAlignment="Stretch">
+                                            <Rectangle.Fill>
+                                                <SolidColorBrush Color="{Binding Model.Value}" />
+                                            </Rectangle.Fill>
+                                        </Rectangle>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </MultiTrigger>
+                        <DataTrigger Binding="{Binding Model.InheritParent}"
+                                     Value="True">
+                            <Setter Property="IsEnabled"
+                                    Value="False" />
+                            <Setter Property="Opacity"
+                                    Value="0.8" />
+                            <Setter Property="Foreground"
+                                    Value="Gray" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </ctrls:ColorPicker.Style>
+        </ctrls:ColorPicker>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:Vector2TunableViewModel}">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"
+                                  MinWidth="39" />
+                <ColumnDefinition Width="*"
+                                  MinWidth="39" />
+            </Grid.ColumnDefinitions>
+
+            <ctrls:FloatUpDown Grid.Column="0"
+                               BorderThickness="1,1,0,1"
+                               Value="{Binding Model.X,
+                                               Mode=TwoWay,
+                                               UpdateSourceTrigger=PropertyChanged}" />
+            <ctrls:FloatUpDown Grid.Column="1"
+                               BorderThickness="1,1,1,1"
+                               Value="{Binding Model.Y,
+                                               Mode=TwoWay,
+                                               UpdateSourceTrigger=PropertyChanged}" />
+        </Grid>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:Vector3TunableViewModel}">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"
+                                  MinWidth="39" />
+                <ColumnDefinition Width="*"
+                                  MinWidth="39" />
+                <ColumnDefinition Width="*"
+                                  MinWidth="39" />
+            </Grid.ColumnDefinitions>
+
+            <ctrls:FloatUpDown Grid.Column="0"
+                               BorderThickness="1,1,0,1"
+                               Value="{Binding Model.X,
+                                               Mode=TwoWay,
+                                               UpdateSourceTrigger=PropertyChanged}" />
+            <ctrls:FloatUpDown Grid.Column="1"
+                               BorderThickness="1,1,0,1"
+                               Value="{Binding Model.Y,
+                                               Mode=TwoWay,
+                                               UpdateSourceTrigger=PropertyChanged}" />
+            <ctrls:FloatUpDown Grid.Column="2"
+                               BorderThickness="1,1,1,1"
+                               Value="{Binding Model.Z,
+                                               Mode=TwoWay,
+                                               UpdateSourceTrigger=PropertyChanged}" />
+        </Grid>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:Vector4TunableViewModel}">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"
+                                  MinWidth="39" />
+                <ColumnDefinition Width="*"
+                                  MinWidth="39" />
+                <ColumnDefinition Width="*"
+                                  MinWidth="39" />
+                <ColumnDefinition Width="*"
+                                  MinWidth="39" />
+            </Grid.ColumnDefinitions>
+
+            <ctrls:FloatUpDown Grid.Column="0"
+                               BorderThickness="1,1,0,1"
+                               Value="{Binding Model.X,
+                                               Mode=TwoWay,
+                                               UpdateSourceTrigger=PropertyChanged}" />
+            <ctrls:FloatUpDown Grid.Column="1"
+                               BorderThickness="1,1,0,1"
+                               Value="{Binding Model.Y,
+                                               Mode=TwoWay,
+                                               UpdateSourceTrigger=PropertyChanged}" />
+            <ctrls:FloatUpDown Grid.Column="2"
+                               BorderThickness="1,1,0,1"
+                               Value="{Binding Model.Z,
+                                               Mode=TwoWay,
+                                               UpdateSourceTrigger=PropertyChanged}" />
+            <ctrls:FloatUpDown Grid.Column="3"
+                               BorderThickness="1,1,1,1"
+                               Value="{Binding Model.W,
+                                               Mode=TwoWay,
+                                               UpdateSourceTrigger=PropertyChanged}" />
+        </Grid>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:Matrix33TunableViewModel}">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"
+                                  MinWidth="39" />
+                <ColumnDefinition Width="*"
+                                  MinWidth="39" />
+                <ColumnDefinition Width="*"
+                                  MinWidth="39" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <ctrls:FloatUpDown Grid.Row="0"
+                               Grid.Column="0"
+                               BorderThickness="1"
+                               Value="{Binding Model.XX,
+                                               Mode=TwoWay,
+                                               UpdateSourceTrigger=PropertyChanged}" />
+            <ctrls:FloatUpDown Grid.Row="0"
+                               Grid.Column="1"
+                               BorderThickness="1"
+                               Value="{Binding Model.XY,
+                                               Mode=TwoWay,
+                                               UpdateSourceTrigger=PropertyChanged}" />
+            <ctrls:FloatUpDown Grid.Row="0"
+                               Grid.Column="2"
+                               BorderThickness="1"
+                               Value="{Binding Model.XZ,
+                                               Mode=TwoWay,
+                                               UpdateSourceTrigger=PropertyChanged}" />
+
+            <ctrls:FloatUpDown Grid.Row="1"
+                               Grid.Column="0"
+                               BorderThickness="1"
+                               Value="{Binding Model.YX,
+                                               Mode=TwoWay,
+                                               UpdateSourceTrigger=PropertyChanged}" />
+            <ctrls:FloatUpDown Grid.Row="1"
+                               Grid.Column="1"
+                               BorderThickness="1"
+                               Value="{Binding Model.YY,
+                                               Mode=TwoWay,
+                                               UpdateSourceTrigger=PropertyChanged}" />
+            <ctrls:FloatUpDown Grid.Row="1"
+                               Grid.Column="2"
+                               BorderThickness="1"
+                               Value="{Binding Model.YZ,
+                                               Mode=TwoWay,
+                                               UpdateSourceTrigger=PropertyChanged}" />
+
+            <ctrls:FloatUpDown Grid.Row="2"
+                               Grid.Column="0"
+                               BorderThickness="1"
+                               Value="{Binding Model.ZX,
+                                               Mode=TwoWay,
+                                               UpdateSourceTrigger=PropertyChanged}" />
+            <ctrls:FloatUpDown Grid.Row="2"
+                               Grid.Column="1"
+                               BorderThickness="1"
+                               Value="{Binding Model.ZY,
+                                               Mode=TwoWay,
+                                               UpdateSourceTrigger=PropertyChanged}" />
+            <ctrls:FloatUpDown Grid.Row="2"
+                               Grid.Column="2"
+                               BorderThickness="1"
+                               Value="{Binding Model.ZZ,
+                                               Mode=TwoWay,
+                                               UpdateSourceTrigger=PropertyChanged}" />
+        </Grid>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:Matrix34TunableViewModel}">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"
+                                  MinWidth="39" />
+                <ColumnDefinition Width="*"
+                                  MinWidth="39" />
+                <ColumnDefinition Width="*"
+                                  MinWidth="39" />
+                <ColumnDefinition Width="*"
+                                  MinWidth="39" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <ctrls:FloatUpDown Grid.Row="0"
+                               Grid.Column="0"
+                               BorderThickness="1"
+                               Value="{Binding Model.XX,
+                                               Mode=TwoWay,
+                                               UpdateSourceTrigger=PropertyChanged}" />
+            <ctrls:FloatUpDown Grid.Row="0"
+                               Grid.Column="1"
+                               BorderThickness="1"
+                               Value="{Binding Model.XY,
+                                               Mode=TwoWay,
+                                               UpdateSourceTrigger=PropertyChanged}" />
+            <ctrls:FloatUpDown Grid.Row="0"
+                               Grid.Column="2"
+                               BorderThickness="1"
+                               Value="{Binding Model.XZ,
+                                               Mode=TwoWay,
+                                               UpdateSourceTrigger=PropertyChanged}" />
+            <ctrls:FloatUpDown Grid.Row="0"
+                               Grid.Column="3"
+                               BorderThickness="1"
+                               Value="{Binding Model.XW,
+                                               Mode=TwoWay,
+                                               UpdateSourceTrigger=PropertyChanged}" />
+
+            <ctrls:FloatUpDown Grid.Row="1"
+                               Grid.Column="0"
+                               BorderThickness="1"
+                               Value="{Binding Model.YX,
+                                               Mode=TwoWay,
+                                               UpdateSourceTrigger=PropertyChanged}" />
+            <ctrls:FloatUpDown Grid.Row="1"
+                               Grid.Column="1"
+                               BorderThickness="1"
+                               Value="{Binding Model.YY,
+                                               Mode=TwoWay,
+                                               UpdateSourceTrigger=PropertyChanged}" />
+            <ctrls:FloatUpDown Grid.Row="1"
+                               Grid.Column="2"
+                               BorderThickness="1"
+                               Value="{Binding Model.YZ,
+                                               Mode=TwoWay,
+                                               UpdateSourceTrigger=PropertyChanged}" />
+            <ctrls:FloatUpDown Grid.Row="1"
+                               Grid.Column="3"
+                               BorderThickness="1"
+                               Value="{Binding Model.YW,
+                                               Mode=TwoWay,
+                                               UpdateSourceTrigger=PropertyChanged}" />
+
+            <ctrls:FloatUpDown Grid.Row="2"
+                               Grid.Column="0"
+                               BorderThickness="1"
+                               Value="{Binding Model.ZX,
+                                               Mode=TwoWay,
+                                               UpdateSourceTrigger=PropertyChanged}" />
+            <ctrls:FloatUpDown Grid.Row="2"
+                               Grid.Column="1"
+                               BorderThickness="1"
+                               Value="{Binding Model.ZY,
+                                               Mode=TwoWay,
+                                               UpdateSourceTrigger=PropertyChanged}" />
+            <ctrls:FloatUpDown Grid.Row="2"
+                               Grid.Column="2"
+                               BorderThickness="1"
+                               Value="{Binding Model.ZZ,
+                                               Mode=TwoWay,
+                                               UpdateSourceTrigger=PropertyChanged}" />
+            <ctrls:FloatUpDown Grid.Row="2"
+                               Grid.Column="3"
+                               BorderThickness="1"
+                               Value="{Binding Model.ZW,
+                                               Mode=TwoWay,
+                                               UpdateSourceTrigger=PropertyChanged}" />
+        </Grid>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:Matrix44TunableViewModel}">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"
+                                  MinWidth="39" />
+                <ColumnDefinition Width="*"
+                                  MinWidth="39" />
+                <ColumnDefinition Width="*"
+                                  MinWidth="39" />
+                <ColumnDefinition Width="*"
+                                  MinWidth="39" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <ctrls:FloatUpDown Grid.Row="0"
+                               Grid.Column="0"
+                               BorderThickness="1"
+                               Value="{Binding Model.XX,
+                                               Mode=TwoWay,
+                                               UpdateSourceTrigger=PropertyChanged}" />
+            <ctrls:FloatUpDown Grid.Row="0"
+                               Grid.Column="1"
+                               BorderThickness="1"
+                               Value="{Binding Model.XY,
+                                               Mode=TwoWay,
+                                               UpdateSourceTrigger=PropertyChanged}" />
+            <ctrls:FloatUpDown Grid.Row="0"
+                               Grid.Column="2"
+                               BorderThickness="1"
+                               Value="{Binding Model.XZ,
+                                               Mode=TwoWay,
+                                               UpdateSourceTrigger=PropertyChanged}" />
+            <ctrls:FloatUpDown Grid.Row="0"
+                               Grid.Column="3"
+                               BorderThickness="1"
+                               Value="{Binding Model.XW,
+                                               Mode=TwoWay,
+                                               UpdateSourceTrigger=PropertyChanged}" />
+
+            <ctrls:FloatUpDown Grid.Row="1"
+                               Grid.Column="0"
+                               BorderThickness="1"
+                               Value="{Binding Model.YX,
+                                               Mode=TwoWay,
+                                               UpdateSourceTrigger=PropertyChanged}" />
+            <ctrls:FloatUpDown Grid.Row="1"
+                               Grid.Column="1"
+                               BorderThickness="1"
+                               Value="{Binding Model.YY,
+                                               Mode=TwoWay,
+                                               UpdateSourceTrigger=PropertyChanged}" />
+            <ctrls:FloatUpDown Grid.Row="1"
+                               Grid.Column="2"
+                               BorderThickness="1"
+                               Value="{Binding Model.YZ,
+                                               Mode=TwoWay,
+                                               UpdateSourceTrigger=PropertyChanged}" />
+            <ctrls:FloatUpDown Grid.Row="1"
+                               Grid.Column="3"
+                               BorderThickness="1"
+                               Value="{Binding Model.YW,
+                                               Mode=TwoWay,
+                                               UpdateSourceTrigger=PropertyChanged}" />
+
+            <ctrls:FloatUpDown Grid.Row="2"
+                               Grid.Column="0"
+                               BorderThickness="1"
+                               Value="{Binding Model.ZX,
+                                               Mode=TwoWay,
+                                               UpdateSourceTrigger=PropertyChanged}" />
+            <ctrls:FloatUpDown Grid.Row="2"
+                               Grid.Column="1"
+                               BorderThickness="1"
+                               Value="{Binding Model.ZY,
+                                               Mode=TwoWay,
+                                               UpdateSourceTrigger=PropertyChanged}" />
+            <ctrls:FloatUpDown Grid.Row="2"
+                               Grid.Column="2"
+                               BorderThickness="1"
+                               Value="{Binding Model.ZZ,
+                                               Mode=TwoWay,
+                                               UpdateSourceTrigger=PropertyChanged}" />
+            <ctrls:FloatUpDown Grid.Row="2"
+                               Grid.Column="3"
+                               BorderThickness="1"
+                               Value="{Binding Model.ZW,
+                                               Mode=TwoWay,
+                                               UpdateSourceTrigger=PropertyChanged}" />
+
+            <ctrls:FloatUpDown Grid.Row="3"
+                               Grid.Column="0"
+                               BorderThickness="1"
+                               Value="{Binding Model.WX,
+                                               Mode=TwoWay,
+                                               UpdateSourceTrigger=PropertyChanged}" />
+            <ctrls:FloatUpDown Grid.Row="3"
+                               Grid.Column="1"
+                               BorderThickness="1"
+                               Value="{Binding Model.WY,
+                                               Mode=TwoWay,
+                                               UpdateSourceTrigger=PropertyChanged}" />
+            <ctrls:FloatUpDown Grid.Row="3"
+                               Grid.Column="2"
+                               BorderThickness="1"
+                               Value="{Binding Model.WZ,
+                                               Mode=TwoWay,
+                                               UpdateSourceTrigger=PropertyChanged}" />
+            <ctrls:FloatUpDown Grid.Row="3"
+                               Grid.Column="3"
+                               BorderThickness="1"
+                               Value="{Binding Model.WW,
+                                               Mode=TwoWay,
+                                               UpdateSourceTrigger=PropertyChanged}" />
+        </Grid>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:VecBoolVTunableViewModel}">
+        <StackPanel VerticalAlignment="Top"
+                    Orientation="Horizontal">
+            <CheckBox Width="22"
+                      Height="22"
+                      IsChecked="{Binding Model.X,
+                                          Mode=TwoWay}"
+                      IsTabStop="True" />
+            <CheckBox Width="22"
+                      Height="22"
+                      Margin="5,0,0,0"
+                      IsChecked="{Binding Model.Y,
+                                          Mode=TwoWay}"
+                      IsTabStop="True" />
+            <CheckBox Width="22"
+                      Height="22"
+                      Margin="5,0,0,0"
+                      IsChecked="{Binding Model.Z,
+                                          Mode=TwoWay}"
+                      IsTabStop="True" />
+            <CheckBox Width="22"
+                      Height="22"
+                      Margin="5,0,0,0"
+                      IsChecked="{Binding Model.W,
+                                          Mode=TwoWay}"
+                      IsTabStop="True" />
+        </StackPanel>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:BitsetTunableViewModel}">
+        <local:ComboWithCheckboxes HorizontalAlignment="Stretch"
+                                   VerticalAlignment="Top"
+                                   DefaultText="Choose Bitset Values..."
+                                   ItemsSource="{Binding Values}">
+            <local:ComboWithCheckboxes.Resources>
+                <DataTemplate DataType="{x:Type vm:BitsetTunableValueViewModel}">
+                    <TextBlock Margin="5,0,0,0"
+                               VerticalAlignment="Center"
+                               Text="{Binding DisplayName}" />
+                </DataTemplate>
+            </local:ComboWithCheckboxes.Resources>
+            <local:ComboWithCheckboxes.Style>
+                <Style TargetType="local:ComboWithCheckboxes">
+                    <Setter Property="IsEnabled"
+                            Value="True" />
+                    <Setter Property="Foreground"
+                            Value="Black" />
+                    <Setter Property="Opacity"
+                            Value="1.0" />
+                    <Setter Property="BorderThickness"
+                            Value="0" />
+                    <Style.Triggers>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsMouseOver" Value="False" />
+                                <Condition Property="IsFocused" Value="False" />
+                            </MultiTrigger.Conditions>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="{x:Type local:ComboWithCheckboxes}">
+                                        <TextBlock Margin="0,3,3,0"
+                                                   Background="White"
+                                                   FontFamily="{TemplateBinding FontFamily}"
+                                                   FontSize="{TemplateBinding FontSize}"
+                                                   FontStyle="{TemplateBinding FontStyle}"
+                                                   FontWeight="{TemplateBinding FontWeight}"
+                                                   Foreground="{TemplateBinding Foreground}"
+                                                   Padding="4,0,0,0"
+                                                   Text="{TemplateBinding Text}" />
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </MultiTrigger>
+                        <DataTrigger Binding="{Binding Model.InheritParent}"
+                                     Value="True">
+                            <Setter Property="IsEnabled"
+                                    Value="False" />
+                            <Setter Property="Opacity"
+                                    Value="0.8" />
+                            <Setter Property="Foreground"
+                                    Value="Gray" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </local:ComboWithCheckboxes.Style>
+        </local:ComboWithCheckboxes>
+    </DataTemplate>
+</ResourceDictionary>

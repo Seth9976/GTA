@@ -1,0 +1,151 @@
+#
+# PG3 sample definition for multiple samples at this directory level.
+#
+
+Solution sample_parser {
+
+	Include %RS_TOOLSROOT%\etc\projgen\sample.slnTargets
+	Include %RS_TOOLSROOT%\etc\projgen\sample.slnRules	
+
+	Projects {
+		
+		#
+		# Id		Unsuffixed Path
+		#
+		sample_parser sample_parser { 
+			Include %RAGE_DIR%\base\src\vcproj\ragecore\ragecore.slndeps					
+		}			
+
+		sample_bigstructure 	sample_bigstructure { 
+			Include %RAGE_DIR%\base\src\vcproj\ragecore\ragecore.slndeps					
+			Include %RAGE_DIR%\base\src\vcproj\ragegraphics\ragegraphics.slndeps	
+			Dependencies {
+				sample_parser sample_parser
+				RageBaseSample %RAGE_DIR%\base\samples\vcproj\RageBaseSample\RageBaseSample
+				sample_rmcore %RAGE_DIR%\base\samples\sample_rmcore\sample_rmcore
+			}
+		}				
+
+		sample_datainheritance sample_datainheritance { 
+			Include %RAGE_DIR%\base\src\vcproj\ragecore\ragecore.slndeps
+			Dependencies {
+				sample_parser sample_parser
+			}
+		}
+		
+		sample_multipleinheritance sample_multipleinheritance { 
+			Include %RAGE_DIR%\base\src\vcproj\ragecore\ragecore.slndeps					
+			Dependencies {
+				sample_parser sample_parser
+			}
+		}				
+
+		sample_numericarray sample_numericarray { 
+			Include %RAGE_DIR%\base\src\vcproj\ragecore\ragecore.slndeps					
+			Dependencies {
+				sample_parser sample_parser
+			}
+		}	
+		
+		sample_pointerarray sample_pointerarray { 
+			Dependencies {
+				sample_parser sample_parser
+			}
+		}
+		
+		sample_prealloc sample_prealloc { 
+			Include %RAGE_DIR%\base\src\vcproj\ragecore\ragecore.slndeps					
+			Dependencies {
+				sample_parser sample_parser
+			}
+		}			
+		
+		sample_psoload sample_psoload { 
+			Include %RAGE_DIR%\base\src\vcproj\ragecore\ragecore.slndeps					
+			Dependencies {
+				sample_parser sample_parser
+			}
+		}	
+		
+		sample_psosave sample_psosave { 
+			Include %RAGE_DIR%\base\src\vcproj\ragecore\ragecore.slndeps					
+			Dependencies {
+				sample_parser sample_parser
+			}
+		}	
+		
+		sample_pull sample_pull { 
+			Include %RAGE_DIR%\base\src\vcproj\ragecore\ragecore.slndeps					
+			Dependencies {
+				sample_parser sample_parser
+			}
+		}		
+
+		sample_push sample_push { 
+			Include %RAGE_DIR%\base\src\vcproj\ragecore\ragecore.slndeps					
+			Dependencies {
+				sample_parser sample_parser
+			}
+		}		
+		
+		sample_rest sample_rest { 
+			Include %RAGE_DIR%\base\src\vcproj\ragecore\ragecore.slndeps					
+			Dependencies {
+				sample_parser sample_parser
+			}
+		}		
+
+		sample_rtstruct sample_rtstruct { 
+			Include %RAGE_DIR%\base\src\vcproj\ragecore\ragecore.slndeps					
+			Dependencies {
+				sample_parser sample_parser
+			}
+		}		
+
+		sample_schema_unittests sample_schema_unittests { 
+			Include %RAGE_DIR%\base\src\vcproj\ragecore\ragecore.slndeps					
+			Dependencies {
+				sample_parser sample_parser
+			}
+		}		
+		
+		sample_struct sample_struct { 
+			Include %RAGE_DIR%\base\src\vcproj\ragecore\ragecore.slndeps					
+			Dependencies {
+				sample_parser sample_parser
+			}
+		}		
+
+		sample_tree sample_tree { 
+			Include %RAGE_DIR%\base\src\vcproj\ragecore\ragecore.slndeps					
+			Dependencies {
+				sample_parser sample_parser
+			}
+		}		
+
+		sample_visitor sample_visitor { 
+			Include %RAGE_DIR%\base\src\vcproj\ragecore\ragecore.slndeps					
+			Dependencies {
+				sample_parser sample_parser
+			}
+		}		
+
+		sample_widgets sample_widgets { 
+			Include %RAGE_DIR%\base\src\vcproj\ragecore\ragecore.slndeps
+			Include %RAGE_DIR%\base\src\vcproj\ragegraphics\ragegraphics.slndeps					
+			Dependencies {
+				sample_parser sample_parser
+				RageBaseSample %RAGE_DIR%\base\samples\vcproj\RageBaseSample\RageBaseSample
+				sample_rmcore %RAGE_DIR%\base\samples\sample_rmcore\sample_rmcore
+			}
+		}		
+
+		sample_write sample_write { 
+			Include %RAGE_DIR%\base\src\vcproj\ragecore\ragecore.slndeps					
+			Dependencies {
+				sample_parser sample_parser
+			}
+		}		
+
+	}
+}

@@ -1,0 +1,16 @@
+--- !ruby/object:RI::MethodDescription 
+aliases: []
+
+block_params: 
+comment: 
+- !ruby/struct:SM::Flow::P 
+  body: Passes if <tt>object</tt>.instance_of?(<tt>klass</tt>). When <tt>klass</tt> is an array of classes, it passes if any class satisfies +object.instance_of?(class).
+- !ruby/struct:SM::Flow::P 
+  body: "Example:"
+- !ruby/struct:SM::Flow::VERB 
+  body: "  assert_instance_of(String, 'foo')            # -&gt; pass\n  assert_instance_of([Fixnum, NilClass], 100)  # -&gt; pass\n  assert_instance_of([Numeric, NilClass], 100) # -&gt; fail\n"
+full_name: Test::Unit::Assertions#assert_instance_of
+is_singleton: false
+name: assert_instance_of
+params: (klass, object, message="")
+visibility: public

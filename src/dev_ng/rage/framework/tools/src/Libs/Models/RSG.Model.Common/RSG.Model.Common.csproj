@@ -1,0 +1,231 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{655A3C0A-4114-4490-84F0-63DB23932A25}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RSG.Model.Common</RootNamespace>
+    <AssemblyName>RSG.Model.Common</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile>
+    </TargetFrameworkProfile>
+    <SccProjectName>
+    </SccProjectName>
+    <SccLocalPath>
+    </SccLocalPath>
+    <SccAuxPath>
+    </SccAuxPath>
+    <SccProvider>
+    </SccProvider>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Animation\Animation.cs" />
+    <Compile Include="Animation\Clip.cs" />
+    <Compile Include="Animation\ClipDictionary.cs" />
+    <Compile Include="Animation\ClipDictionaryCategory.cs" />
+    <Compile Include="Animation\ClipDictionaryCollection.cs" />
+    <Compile Include="Animation\IAnimation.cs" />
+    <Compile Include="Animation\IAnimationFactory.cs" />
+    <Compile Include="Animation\IClip.cs" />
+    <Compile Include="Animation\IClipDictionary.cs" />
+    <Compile Include="Animation\IClipDictionaryCollection.cs" />
+    <Compile Include="Animation\ICutscene.cs" />
+    <Compile Include="Animation\ICutsceneCollection.cs" />
+    <Compile Include="Animation\ICutscenePart.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Animation\ICutscenePlatformSectionStat.cs" />
+    <Compile Include="Animation\ICutscenePlatformStat.cs" />
+    <Compile Include="Animation\StreamableCutsceneStat.cs" />
+    <Compile Include="AssetBase.cs" />
+    <Compile Include="AssetContainerBase.cs" />
+    <Compile Include="CharacterCategory.cs" />
+    <Compile Include="DataSource.cs" />
+    <Compile Include="Extensions\ILevelExtensions.cs" />
+    <Compile Include="Extensions\IMapSectionExtensions.cs" />
+    <Compile Include="FileAssetBase.cs" />
+    <Compile Include="FileAssetContainerBase.cs" />
+    <Compile Include="IAsset.cs" />
+    <Compile Include="ICharacter.cs" />
+    <Compile Include="ICharacterCategoryCollection.cs" />
+    <Compile Include="ICharacterCollection.cs" />
+    <Compile Include="ICharacterFactory.cs" />
+    <Compile Include="IFileAsset.cs" />
+    <Compile Include="IGeometryStats.cs" />
+    <Compile Include="IGeometryStatsCollection.cs" />
+    <Compile Include="IGeometryStatsFactory.cs" />
+    <Compile Include="IHasAssetChildren.cs" />
+    <Compile Include="IHasLevel.cs" />
+    <Compile Include="IHasUserData.cs" />
+    <Compile Include="IHasTextureChildren.cs" />
+    <Compile Include="ILevel.cs" />
+    <Compile Include="ILevelCollection.cs" />
+    <Compile Include="IPlatformCollection.cs" />
+    <Compile Include="IPlatformFactory.cs" />
+    <Compile Include="ILevelFactory.cs" />
+    <Compile Include="IMemoryStat.cs" />
+    <Compile Include="IShader.cs" />
+    <Compile Include="IStatStreamingCoordinator.cs" />
+    <Compile Include="IStreamableObject.cs" />
+    <Compile Include="ITexture.cs" />
+    <Compile Include="IVehicle.cs" />
+    <Compile Include="IVehicleCollection.cs" />
+    <Compile Include="IVehicleFactory.cs" />
+    <Compile Include="IWeapon.cs" />
+    <Compile Include="IWeaponCollection.cs" />
+    <Compile Include="IWeaponFactory.cs" />
+    <Compile Include="Map\CollisionInfo.cs" />
+    <Compile Include="Map\CollisionType.cs" />
+    <Compile Include="Map\IChainingGraph.cs" />
+    <Compile Include="Map\IMapSectionStatistic.cs" />
+    <Compile Include="Map\MapDrawableLODLevel.cs" />
+    <Compile Include="Map\IArchetype.cs" />
+    <Compile Include="Map\IArchetypeExtension.cs" />
+    <Compile Include="Map\ICarGen.cs" />
+    <Compile Include="Map\IDrawableArchetype.cs" />
+    <Compile Include="Map\IEntity.cs" />
+    <Compile Include="Map\IFragmentArchetype.cs" />
+    <Compile Include="Map\IHasEntityChildren.cs" />
+    <Compile Include="Map\IInteriorArchetype.cs" />
+    <Compile Include="Map\IMapDrawableLOD.cs" />
+    <Compile Include="Map\IPortal.cs" />
+    <Compile Include="Map\IRoom.cs" />
+    <Compile Include="Map\IMapArchetype.cs" />
+    <Compile Include="Map\IMapArea.cs" />
+    <Compile Include="Map\IMapFactory.cs" />
+    <Compile Include="Map\IMapHierarchy.cs" />
+    <Compile Include="Map\IMapNode.cs" />
+    <Compile Include="Map\IMapObjectWithTransform.cs" />
+    <Compile Include="Map\IMapSection.cs" />
+    <Compile Include="Map\ISimpleMapArchetype.cs" />
+    <Compile Include="Map\ISpawnPoint.cs" />
+    <Compile Include="Map\IStatedAnimArchetype.cs" />
+    <Compile Include="Map\LodLevel.cs" />
+    <Compile Include="Map\NeighbourMode.cs" />
+    <Compile Include="Map\SectionType.cs" />
+    <Compile Include="Map\StatGroup.cs" />
+    <Compile Include="Map\StatEntityType.cs" />
+    <Compile Include="Map\StatKey.cs" />
+    <Compile Include="Map\StatLodLevel.cs" />
+    <Compile Include="Map\StreamableArchetypeStat.cs" />
+    <Compile Include="Map\StreamableEntityStat.cs" />
+    <Compile Include="Map\StreamableFragmentArchetypeStat.cs" />
+    <Compile Include="Map\StreamableInteriorArchetypeStat.cs" />
+    <Compile Include="Map\StreamableMapArchetypeStat.cs" />
+    <Compile Include="Map\StreamableMapSectionStat.cs" />
+    <Compile Include="Map\StreamableRoomStat.cs" />
+    <Compile Include="Map\StreamableSimpleMapArchetypeStat.cs" />
+    <Compile Include="Map\StreamableStatedAnimArchetypeStat.cs" />
+    <Compile Include="GameText\IGameTextCollection.cs" />
+    <Compile Include="GameText\IGameTextEntry.cs" />
+    <Compile Include="GameText\IGameTextSection.cs" />
+    <Compile Include="GameText\Language.cs" />
+    <Compile Include="Mission\IMission.cs" />
+    <Compile Include="Mission\IMissionCheckpoint.cs" />
+    <Compile Include="Mission\IMissionCollection.cs" />
+    <Compile Include="Mission\Mission.cs" />
+    <Compile Include="Mission\MissionCategory.cs" />
+    <Compile Include="Mission\MissionCheckpoint.cs" />
+    <Compile Include="Mission\MissionCollection.cs" />
+    <Compile Include="Mission\MissionAttemptResult.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="RadioStation\IRadioStation.cs" />
+    <Compile Include="RadioStation\IRadioStationCollection.cs" />
+    <Compile Include="RadioStation\RadioStation.cs" />
+    <Compile Include="RadioStation\RadioStationCollection.cs" />
+    <Compile Include="Report\IReportContext.cs" />
+    <Compile Include="Report\IReport.cs" />
+    <Compile Include="Report\ReportTypeAttribute.cs" />
+    <Compile Include="StatStreamingCoordinatorBase.cs" />
+    <Compile Include="StreamableAssetBase.cs" />
+    <Compile Include="StreamableAssetContainerBase.cs" />
+    <Compile Include="StreamableCharacterStat.cs" />
+    <Compile Include="StreamableLevelStat.cs" />
+    <Compile Include="StreamableStat.cs" />
+    <Compile Include="StreamableVehicleStat.cs" />
+    <Compile Include="Util\LevelTaskContext.cs" />
+    <Compile Include="Util\SectionTaskContext.cs" />
+    <Compile Include="VehicleCategory.cs" />
+    <Compile Include="StreamableWeaponStats.cs" />
+    <Compile Include="Weapon\WeaponCategory.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\libs\RSG.Base.ConfigParser\RSG.Base.ConfigParser_2010.vcxproj">
+      <Project>{29AC4660-B27E-4AE1-9970-A6A3D4F7CC37}</Project>
+      <Name>RSG.Base.ConfigParser %28Visual Studio 2010%29</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\libs\RSG.Base.Configuration\RSG.Base.Configuration.csproj">
+      <Project>{7ff0f5e8-a94b-49a4-b659-9e3e5fc34cf7}</Project>
+      <Name>RSG.Base.Configuration</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\libs\RSG.Base\RSG.Base.csproj">
+      <Project>{B7441053-E1C0-47DE-B9B1-3B1E8F1F46EE}</Project>
+      <Name>RSG.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\libs\RSG.Bounds\RSG.Bounds.csproj">
+      <Project>{4FFFB39C-4961-413A-BDEF-6FB635A8DE44}</Project>
+      <Name>RSG.Bounds</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\libs\RSG.Platform\RSG.Platform.csproj">
+      <Project>{275ACB60-6C3D-4BF1-A0E0-EA2475E3F2B4}</Project>
+      <Name>RSG.Platform</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\ui\libs\RSG.Base.Editor\RSG.Base.Editor.csproj">
+      <Project>{BC3CD024-C941-417B-895B-A4AC8679F4E4}</Project>
+      <Name>RSG.Base.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\RSG.SceneXml\RSG.SceneXml.csproj">
+      <Project>{E4058F19-0739-47BB-BAAE-FC094C7EC4A9}</Project>
+      <Name>RSG.SceneXml</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Character\" />
+    <Folder Include="Vehicle\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

@@ -1,0 +1,101 @@
+﻿<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added deMesh::FaceInfo::inoutWedgeIndices (used along with inoutVtx)<br><br>deMesh::FindOrAddVtx now returns the index of the matching wedge on the vertex<br><br>AddNewFace takes an array of 3 int wedge indices corresponding to the three verts.<br><br>Added deMesh::CombineVerts(a,b), which copies b's wedges to a, points all the incoming edges around b to a, and sets the PROCESSED flag on a and the PENDING_DELETION flag on b.<br><br>Added deMesh::DrawTexCoords, for drawing the tex coords on a mesh as CPVs<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added m_DiscontinuityScale, it works the same way m_DihedralScale does, but only affects discontinuous edges, so that we can preserve the shape of discontinuity curves.<br><br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>api changes from current release</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>datResource::Init is removed; shouldn't have been used anywhere.<br><br>datResource ctor now accepts the original address directly as the second parameter instead of the fixup; simplifies higher-level code slightly.<br><br>datResource::GetFixup now requires the original value of the pointer we want to retrieve the fixup for.  (This is rarely called directly)<br><br>
+<br>
+</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added mshMaterial::SameNongeometricData. This function returns true if the material formats for two mshMaterials are the same.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>added calculateFromTimeCorrespondecesWithMasterclock()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Event players' CreateParameters function renamed to CreateParameterList. Added new evtParamList to replace the use of cmValueSet in event, breaking the dependency of event on cammach.<br><br>Added atAny, a discriminated union based on boost::any (earlier today, actually).</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>bhMovementContext no longer exists. If you need its functionality, implement it with a subclass of bhPositionFilter.<br><br>bhCombatCoverFinder::Update() no longer takes a bhMovementContext reference. If you actually used it for something, call bhCombatCoverContext::SetPositionFilter() before Update() with your bhPositionFilter.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added parRTStructure::AddOwningPtr, so that runtime defined structures can contain pointers to base classes and the parser can load and save derived classes.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>crBoneOffsets can now be offline resourced.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Edge models can now be offline resourced.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>parAttribute::GetStringRepr now takes a size argument for the size of the buffer. On win32 builds, asserts that the size is large enough to hold the string (using _scprintf).<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added GetAvailablePayloadBitSize()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added Peak*() methods.  These permit reading a value from the bit buffer without affecting the read cursor.<br><br>Added SetWriteBitPos()<br><br>Overloaded SetWriteBuffer() and SetReadBuffer() to take a bit offset into the caller-provided buffer.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Changed rlStatsQuery to rlStatsView</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New iterator atBinTree::ConstIterator returned by the const version of atBinTree::CreateIterator.<br><br>atBinTree now has DeclareStruct.<br><br>atBinTrees on objects that lack resource constructors should be resource constructed with NULL fixup function pointers arguments. See the examples in the actor directory with this commit.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>We can now generate Xenon resources offline for event sets and event instances.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New offline resource compiler srorc for generating offline resources at the suite level, can generate Xenon fragment type resources on the PC.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>getOrderedTagVector() is now const</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added:<br><br>rlGamerProfile::GetDifficulty()<br>rlGamerProfile::GetVoiceVolume()<br>rlGamerProfile::IsVoiceMuted()<br>rlGamerProfile::IsVoiceThruSpeakers()<br><br></p>
+<!--END_BLOCK:API CHANGES-->

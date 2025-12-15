@@ -1,0 +1,31 @@
+Project Water
+Template max_configurations.xml
+
+OutputFileName Water.dlo
+ConfigurationType dll
+
+WarningsAsErrors false
+WarningLevel 3
+
+Define BILLBOARD_EXPORTS
+
+EmbeddedLibAll odbc32.lib odbccp32.lib core.lib geom.lib gfx.lib mesh.lib maxutil.lib maxscrpt.lib paramblk2.lib comctl32.lib
+
+Files {
+	Folder "Header Files" { 
+		resource.h
+		Water.h
+		WaterHelper.h
+		WaterCalmingHelper.h
+	}
+	Folder "Resource Files" {	
+		Water.rc
+	}
+	Folder "Source Files" {
+		DLLEntry.cpp
+		Water.cpp
+		Water.def
+		WaterHelper.cpp
+		WaterCalmingHelper.cpp
+	}	
+}

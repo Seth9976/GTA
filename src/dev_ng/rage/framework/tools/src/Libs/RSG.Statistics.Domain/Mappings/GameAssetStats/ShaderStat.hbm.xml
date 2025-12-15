@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping assembly="RSG.Statistics.Domain" namespace="RSG.Statistics.Domain.Entities.GameAssetStats" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ShaderStat">
+    <!-- EntityBase Properties -->
+    <id name="Id" generator="native" />
+    <property name="CreatedOn" not-null="true" />
+
+    <!-- ShaderStat Properties -->
+    <many-to-one name="Shader" column="ShaderId" not-null="false" />
+    <many-to-one name="GameAssetStatBase" column="GameAssetStatBaseId" not-null="false" />
+
+    <!-- TextureStat refrences -->
+    <bag name="TextureStats" inverse="true" cascade="all">
+      <key column="ShaderStatId" />
+      <one-to-many class="TextureStat" />
+    </bag>
+  </class>
+</hibernate-mapping>

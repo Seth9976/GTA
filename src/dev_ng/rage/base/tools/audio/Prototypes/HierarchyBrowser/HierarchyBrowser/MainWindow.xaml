@@ -1,0 +1,122 @@
+﻿<Window x:Class="HierarchyBrowser.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:HierarchyBrowser"
+        xmlns:viewModel="clr-namespace:HierarchyBrowser.ViewModel"
+        xmlns:model="clr-namespace:HierarchyBrowser.Model"
+        xmlns:graphsharpControls="clr-namespace:GraphSharp.Controls;assembly=GraphSharp.Controls"
+        xmlns:tree="clr-namespace:GraphSharp.Algorithms.Layout.Simple.Tree;assembly=GraphSharp"
+        xmlns:hierarchical="clr-namespace:GraphSharp.Algorithms.Layout.Simple.Hierarchical;assembly=GraphSharp"
+        xmlns:zoom="clr-namespace:WPFExtensions.Controls;assembly=WPFExtensions"
+        Title="MainWindow" Height="350" Width="525"
+        KeyDown="Window_KeyDown">
+    <Window.DataContext>
+        <!-- Declaratively create an instance of our SoundHierarchyEditorViewModel -->
+        <viewModel:SoundHierarchyEditorViewModel />
+    </Window.DataContext>
+
+    <Window.Resources>
+
+        <Style TargetType="{x:Type graphsharpControls:VertexControl}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type graphsharpControls:VertexControl}">
+                        <Border x:Name="vertexBorder" BorderBrush="Gray" 
+                                    Background="LightGray"
+							        BorderThickness="2"
+							        CornerRadius="10,10,10,10"
+                                    MouseDown="vertexBorder_MouseDown"
+                                    MouseUp="vertexBorder_MouseUp">
+                        <ContentPresenter Content="{TemplateBinding Vertex}" ContentTemplate="{TemplateBinding Vertex}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <DataTrigger Binding="{Binding Path=Vertex.IsSelected, RelativeSource={RelativeSource Self}}" Value="True">
+                                <Setter TargetName="vertexBorder" Property="Background" Value="LightBlue"/>
+                                <Setter Property="Panel.ZIndex" Value="99"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding Path=Vertex.IsSelected, RelativeSource={RelativeSource Self}}" Value="False">
+                                <Setter TargetName="vertexBorder" Property="Background" Value="LightGray"/>
+                                <Setter Property="Panel.ZIndex" Value="0"/>
+                            </DataTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="{x:Type graphsharpControls:EdgeControl}">
+            <EventSetter Event="MouseDown" Handler="EdgeControl_MouseDown" />
+        </Style>
+
+
+
+        <DataTemplate DataType="{x:Type model:SimpleSound}">
+            <StackPanel Margin="5">
+                <Button Content="SimpleSound                              &#10;Collapsed Overview&#10;Changed properties: " Click="Button_Click" Height="200"/>
+            </StackPanel>
+            <!--<StackPanel Orientation="Vertical" Margin="5">
+                    <TextBlock Text="SimpleSound" Foreground="White"/>
+                    <Image x:Name="img" Source="../icons/soundtypes/simplesound.ico" Width="20" Height="20" />
+                    <TextBlock Text="{Binding Path=Wave}" Foreground="White" />
+                    <TextBlock Text="{Binding Path=Bank}" Foreground="White" />
+                </StackPanel>-->
+            
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type model:RandomizedSound}">
+                <StackPanel Orientation="Vertical" Margin="5">
+                    <TextBlock Text="RandomizedSound"/>
+                    <Image x:Name="img" Source="../icons/soundtypes/RandomizedSound.ico" Width="20" Height="20" />
+                    <TextBlock Text="{Binding Path=Description}" Foreground="White" />
+                    <Slider Minimum="0" TickFrequency="1" Maximum="20" IsSnapToTickEnabled="True" Value="{Binding Path=HistorySpace, Mode=TwoWay}" />
+                </StackPanel>
+        </DataTemplate>
+
+    </Window.Resources>
+
+
+    <DockPanel>
+
+        <WrapPanel Orientation="Horizontal"
+                   DockPanel.Dock="Top">
+            <WrapPanel.Resources>
+                <Style TargetType="{x:Type Button}">
+                    <Setter Property="Margin"
+                            Value="0,0,5,0" />
+                    <Setter Property="Padding"
+                            Value="5" />
+                </Style>
+            </WrapPanel.Resources>
+            <Button Content="Generate new graph"
+                    Command="{Binding GenerateGraph}" />
+            <Button Content="Relayout"
+                    Click="Button_Click_1" />
+            <ComboBox Grid.Column="1"
+					ItemsSource="{Binding Path=LayoutAlgorithmFactory.AlgorithmTypes, ElementName=graphLayout}"
+					SelectedValue="{Binding Path=LayoutAlgorithmType}" />
+        </WrapPanel>
+
+        <ProgressBar Value="{Binding ElementName=layout,Path=LayoutStatusPercent,Mode=OneWay}" 
+                     Height="30"
+                     DockPanel.Dock="Bottom"/>
+
+        <Grid x:Name="graphGrid" MouseDown="graphGrid_MouseDown" MouseUp="graphGrid_MouseUp" MouseMove="graphGrid_MouseMove" Background="Transparent">
+            <zoom:ZoomControl x:Name="zoomControl">
+                <model:SoundHierarchyLayout x:Name="graphLayout"
+                                LayoutAlgorithmType="{Binding Path=LayoutAlgorithmType, Mode=OneWay}"
+                                OverlapRemovalConstraint="Must"
+                                OverlapRemovalAlgorithmType="FSA"
+                                Graph="{Binding Path=Graph}"
+                                AsyncCompute="true"
+                                ShowAllStates="false"
+                                HighlightAlgorithmType="Simple">
+                    <model:SoundHierarchyLayout.LayoutParameters>
+                        <tree:SimpleTreeLayoutParameters Direction="LeftToRight"></tree:SimpleTreeLayoutParameters>
+                    </model:SoundHierarchyLayout.LayoutParameters>
+                </model:SoundHierarchyLayout>
+            </zoom:ZoomControl>
+            <Canvas>
+                <Rectangle x:Name="selectionBox" Visibility="Collapsed" Stroke="Blue" StrokeThickness="1" Fill="LightBlue" Opacity="0.5" />
+            </Canvas>
+        </Grid>
+    </DockPanel>
+</Window>

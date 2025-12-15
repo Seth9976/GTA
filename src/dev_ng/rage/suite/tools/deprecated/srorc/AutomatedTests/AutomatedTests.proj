@@ -1,0 +1,38 @@
+<Project  xmlns="http://schemas.microsoft.com/developer/msbuild/2003" >
+
+  <PropertyGroup>
+    <!--- Set srorc as property could have a which group to select debug / release versions -->
+    <basePath>$(RAGE_ROOT_FOLDER)</basePath>
+    <grassParams>-platform=xenon -batchSize=3768 -version -msbuild  -shaderpath=t:\rage\assets -uncompressed</grassParams>
+    <grassVersion>.1</grassVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!--                                 Compile Test Samples                       -->
+    <BuildInfo Include="Crap">
+      <SlnFile>$(basePath)\suite\tools\srorc\srorc_2005.sln"</SlnFile>
+      <BuildConfig>"Beta|Win32"</BuildConfig>
+      <ResultingBinary>rage\suite\tools\srorc\win32_beta\srorc_win32_beta.exe</ResultingBinary>
+    </BuildInfo>
+
+
+ <DataFileCompareTestInfo Include="particle_grass.grs">
+      <CommandLineToRun>$(basePath)\suite\tools\srorc\win32_beta\srorc_win32_beta.exe $(MSBuildProjectDirectory)\source\particle_grass.grs $(MSBuildProjectDirectory)\output\particle_grass  $(grassParams)</CommandLineToRun>
+      <ExpectedResultImageFile>$(MSBuildProjectDirectory)\control\particle_grass.xgrs$(grassVersion)</ExpectedResultImageFile>
+      <ActualResultImageFile>$(MSBuildProjectDirectory)\output\particle_grass.xgrs$(grassVersion)</ActualResultImageFile>
+    </DataFileCompareTestInfo>
+  <DataFileCompareTestInfo Include="particle_grass_100k.grs">
+      <CommandLineToRun>$(basePath)\suite\tools\srorc\win32_beta\srorc_win32_beta.exe $(MSBuildProjectDirectory)\source\particle_grass_100k.grs $(MSBuildProjectDirectory)\output\particle_grass_100k $(grassParams)</CommandLineToRun>
+      <ExpectedResultImageFile>$(MSBuildProjectDirectory)\control\particle_grass_100k.xgrs$(grassVersion)</ExpectedResultImageFile>
+      <ActualResultImageFile>$(MSBuildProjectDirectory)\output\particle_grass_100k.xgrs$(grassVersion)</ActualResultImageFile>
+    </DataFileCompareTestInfo> 
+    </ItemGroup>
+  
+ <!-- <Target Name="TestEveryThing" DependsOnTargets="BuildSolution; DataFileCompareTest"> -->
+  <Target Name="TestEveryThing" />
+  
+
+  <Import Project="$(basePath)/qa/AutomatedTests/AutomatedTests.targets" />
+
+</Project>
+

@@ -1,0 +1,1029 @@
+<html>
+
+<head>
+<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+<meta name=Generator content="Microsoft Word 11 (filtered)">
+<title>From:</title>
+<style>
+<!--
+ /* Font Definitions */
+ @font-face
+	{font-family:Tahoma;
+	panose-1:2 11 6 4 3 5 4 4 2 4;}
+@font-face
+	{font-family:"Times New \(W1\)";
+	panose-1:2 2 6 3 5 4 5 2 3 4;}
+ /* Style Definitions */
+ p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin:0in;
+	margin-bottom:.0001pt;
+	font-size:12.0pt;
+	font-family:"Times New Roman";}
+ /* Page Definitions */
+ @page Section1
+	{size:8.5in 11.0in;
+	margin:1.0in 1.25in 1.0in 1.25in;}
+div.Section1
+	{page:Section1;}
+ /* List Definitions */
+ ol
+	{margin-bottom:0in;}
+ul
+	{margin-bottom:0in;}
+-->
+</style>
+
+</head>
+
+<body lang=EN-US style='text-justify-trim:punctuation'>
+
+<div class=Section1>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='color:black'>Below are notes regarding API and other
+structural changes that are part of the WR156 release of RAGE.  </span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='color:black'>This list is intended to capture changes that
+end-users of Rage should be aware of – e.g. changes to </span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='color:black'>API, functionality, module structure, resource
+versions, command-lines, code semantics, supported external tools, etc.  </span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><b><span style='font-family:Arial;color:navy'>&nbsp;</span></b></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-size:10.0pt;font-family:Tahoma'>_____________________________________________<br>
+<br>
+</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><b><span style='font-family:Arial;color:blue'>Miscellaneous</span></b></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>(STLport summary)</span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>First off: STLport is now supposed to
+be used by rage projects. Unfortunately it wasn't possible to provide a simple
+switch each project can flip on its own. Once you get the latest commits to the
+R* build system it will point to STLport instead of the native include files -
+at least for PS3 and PSP. There are also files under rage\suite that won't compile
+without STLport (because of the old vector alignment problem).<br>
+The good news is all games in production at R* San Diego have been tested with
+this port and they seem to compile and link. Due to XDK differences I have so
+far only been able to test 2 out of the 3 games but those seemed to run as
+expected.</span><s><span style='font-family:"Times New \(W1\)";color:black'><br>
+</span></s><span style='color:black'><br>
+STLport and its library should be functioning on PC, 360, PS3 and PSP. The main
+focus of the library port was to get string streams working. Some other
+features are likely to work also (e.g. complex numbers). File streams seem to
+wor k on the PC, however don't expect them to ever work on any of the consoles.
+stdio is not working - that includes cout, cin, cerr and clog. Instead please
+use rage io functions instead. Locale support is there but very rudimentary. It
+does not look at the machine's settings or anything else. It's what STLport
+calls a standard compliant dummy implementation.<br>
+<br>
+On PC and 360 you may notice that on exiting a program that's using the STLport
+library a few small memory leaks are being reported. They aren't real memory
+leaks. STLport uses 'initialization on first use' for a few things and stores
+pointers to the data in staticly allocated classes. The destructor of these
+classes is only getting called after the MS memory leak test, which of course
+causes pseudo memory leaks. I have tried to remove them but with very limited
+success - it would need a thourough redisign of a few tasty pieces of code to
+fix the remaining pseudo leaks.<br>
+<br>
+Multi threading support (in STL typical limited fashion) is now enabled on all
+platforms. It is based on atomic functions defined in rage. Please note that on
+PSP these functions aren't actually atomic, meaning there is no real multi
+threading support on that platform as of now. This also implies any program
+that uses STL needs rage/src in its include path.<br>
+<br>
+STLport debugging features are now enabled for __DEV builds on all platforms.
+They should let you know when an iterator goes out of bounds etc. If it causes
+unacceptable slow down you can deactivate this feature in
+stlport\STLport-5.0RC5\stlport\stl_user_config.h. Just comment out the
+definition of _STLP_DEBUG<br>
+<br>
+Some people have asked about using hash containers. I have not tried any of
+them and frankly know practically nothing about them. However in theory they
+should work and most importantly it is safe to use them now that we have one
+implementation of STL on all platforms - it doesn't matter anymore that they
+aren't actually part of the C++ sta ndard.<br>
+<br>
+Just so you are warned ... Experimenting with iostreams I often got the compile
+error listed below printed out dozens of time. I have no idea why or what it
+means but it seems to be bogus since it always comes with another error above
+or below it and once that other error is fixed the apparently bogus message
+goes away also. So please just ignore it.<br>
+<br>
+c:\soft\rage\STLport-5.0RC5\stlport\stdexcept(108) : see reference to class
+template instantiation 'stlpd_std::basic_string&lt;_CharT,_Traits,_Alloc&gt;'
+being compiled<br>
+with<br>
+[<br>
+_CharT=char,<br>
+_Traits=stlpd_std::char_traits&lt;char&gt;,<br>
+_Alloc=stlpd_std::allocator&lt;char&gt;<br>
+]<br>
+<br>
+And in case you are looking for me - I will be hiding under my desk<br>
+- Gunter</span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>(STLport summary) If you use our build
+system, XPROJ now includes STLport by default. Furthermore, if your
+makefile.bat references RAGE_CORE_LIBS (which it really ought to by now) then
+stlport is included there.  So for projects using the rage build system, a
+genprojallall ought to be sufficient after switching to the next RAGE release.</span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>(input) </span>The Microsoft DirectX
+guys actually did something kinda cool -- they made the PC version of XInput
+totally source-code compatible with the Xenon version, so it's only a few
+define checks to use the Xenon library code verbatim on PC builds. It's
+controlled by xinput_config.h but is disabled by default because ONLY XInput
+controllers work. This is kept in a small separate header file for project
+branching pleasure.<br>
+<br>
+<span style='color:black'>The main thing XInput gives us over DirectInput is
+the ability to read the two trigger buttons properly (with the DI driver,
+pulling both triggers at once causes them to register zero because they're on
+the same axis). It probably has better disconnect and vibration support as
+well.</span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>This also requires a relatively recent
+DirectX SDK. I know October 2005 has it, not sure about anything older.</span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>And I checked, vibration works just
+fine on your PC!</span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>(system) Added the following atomic
+functions for PC, 360, PS3 and PSP (the implementations for the latter aren't
+actually atomic):</span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>sysInterlockedExchange</span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>sysInterlockedExchangePointer</span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>sysInterlockedIncrement</span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>sysInterlockedDecrement</span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>(system) Added
+std::exception::_Doraise() dummy to the already existing
+std::exception::_Raise() so the PS3 linker is happy. Sony declares these
+functions but doesn't implement them if exceptions are disabled.</span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>(bink) Added a parameter to pass in
+extra flags to the BinkOpen function</span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>BEFORE:<br>
+bwMovie(fiStream* pStream);<br>
+static bwMovie* Create(fiStream* pStream);<br>
+void SetMovie(fiStream* pStream);</span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>AFTER:<br>
+bwMovie(fiStream* pStream, u32 extraFlags=0);<br>
+static bwMovie* Create(fiStream* pStream, u32 extraFlags=0);<br>
+void SetMovie(fiStream* pStream, u32 extraFlags=0);</span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>(build) Added SN VSI.Net configurations
+so that people can experiment with VSI.Net (up on xena). It does not appear to
+be license-constrained and we no longer need rage\build in the devstudio path
+(just switch to the SN PS3... configuration instead -- do a rebuild all the
+first time). Unfortunately contrary to documentation claims it doesn't seem to
+work with Incredibuild, waiting to hear back on that. As a bonus, it looks like
+it might also use both cpus (if you have them) to improve compilation speed.</span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>(build)</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>New macro PRINTF_LIKE_N for flagging printf-style functions:</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Debugf1(int level,const char *fmt,...) PRINTF_LIKE_N(2);</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>The value is the index of the last fixed parameter.</p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='color:black'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><b><span style='font-family:Arial;color:blue'>Resource versions</span></b></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-size:10.0pt;font-family:Symbol;color:black'>·<span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='font-size:10.0pt;font-family:Arial;color:black'>Bumped
+RORC to 16</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-size:10.0pt;font-family:Arial;color:black'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><b><span style='font-family:Arial;color:blue'>Tester / samples / vewiers</span></b></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>base\tools\rageMayaRollada\rageMayaRollada.sln - See Tools</p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-size:10.0pt;font-family:Arial;color:blue'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><b><span style='font-family:Arial;color:blue'>Tools</span></b></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>base\tools\rageMayaRollada\rageMayaRollada.sln - A new Maya
+plugin that generates a new file type, Rollada, a version of Collada with added
+Rage bits.</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>(rageSillyLongName,
+rageReplaceReferencesToUnknownTransformsWithReferencesToRexExportDataNodesInMayaBinaryFile)</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added Files:<br>
+rageSillyLongName/</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Removed Files:<br>
+rageReplaceReferencesToUnknownTransformsWithReferencesToRexExportDataNodesInMayaBinaryFile/</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>(prttools)</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added optional parameter &quot;alwaysRender&quot; to
+prtGeometry::Render()</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added pltLightMapDirect::InitClass(), which loads the
+&quot;allblack&quot; shader when rendering geometry for the direct lightmaps</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Direct lightmaps have the ability to render geometry instead of
+rendering the triangles in immediate mode (turned off for now)</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>pltLightMapDirect::RenderFromLightPOVBetter() checks to make sure
+that a triangle isn't too small - if it is, skip processing of that triangle</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>(rageCollada) A new library that can be used for reading in
+Collada and Rollada files. (<b>base\tools</b>\rageCollada)</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>(GeoEdit)</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added GeoTypeDataItemControl files to CVS</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added a tree view to the edit panel, and added some values to the
+rows in the multiedit panel</p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='color:black'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><b><span style='font-family:Arial;color:blue'>ATL</span></b></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>(atl) Added some new functions to atBitSet, similar to ones
+already added to atFixedBitSet, for computing unions and intersections.</p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-size:10.0pt;font-family:Arial;color:black'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><b><span style='font-family:Arial;color:blue'>Vector</span></b></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>&nbsp;</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'>&nbsp;</p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><b><span style='font-family:Arial;color:blue'>Graphics</span></b></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>(grcore, grmodel) Removed -nod3dmanage option, it's implicit now
+that I got Alt+Enter working again. All grcTexturePC's are kept in a linked
+list and are destroyed and properly recreated from backing store. Shaders are
+also all reloaded on Alt+Enter which forces the texture assignments to be
+properly updated; switched call order around in grmSetup so that texture
+callback is properly installed before the grceffect callback.</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>(grspeedtree_rmdraw) Added #include &lt;string&gt; so that
+operator &lt;&lt; is properly defined between ostream and string. Apparently
+with windows standard includes the operator gets defined as a side effect of
+including some other file, but under STLport it doesn't and therefore needs
+&lt;string&gt; which is where the operator is supposed to live.</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>(grcore)</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Implemented cross platform vertex declaration on Xenon, PC, and
+PS3</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Implemented cross platform versions of grcDevice::SetIndices,
+grcDevice::SetStreamSource, grcDevice::ClearStreamSource,
+grcDevice::DrawIndexedPrimitive, grcDevice::DrawPrimitive, and grcDevice::DrawPrimitiveUp
+on Xenon, PC, and PS3</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added SetVarImmediate functions to grcEffect on PSN targets. This
+function can be used to set variables on the currently bound
+effect/technique/pass.</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Removed dependency on grcore/state.h from grcore/fvf.h</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added vertexdecl.h to the grcore module. This contains
+information for bulding the new cross platform vertex declarations.</p>
+
+<p class=MsoNormal style='margin-left:76.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>-- grcDevice changes --<br>
+Now available on all platforms<br>
+<br>
+grcEntry grcVertexDeclaration* CreateVertexDeclaration(const grcVertexElement
+*pVertexElements, int elementCount);<br>
+grcEntry Result SetVertexDeclaration(const grcVertexDeclaration *pDecl);<br>
+grcEntry Result GetVertexDeclaration(grcVertexDeclaration **ppDecl);<br>
+<br>
+grcEntry void SetIndices(const grcIndexBuffer&amp; pBuffer);<br>
+<br>
+grcEntry void SetStreamSource(u32 streamNumber,const grcVertexBuffer&amp;
+pStreamData,u32 offsetInBytes,u32 stride);<br>
+grcEntry void ClearStreamSource(u32 streamNumber);<br>
+<br>
+grcEntry void DrawIndexedPrimitive(grcDrawMode dm, int startIndex, int
+indexCount);<br>
+grcEntry void DrawPrimitive(grcDrawMode dm, int startVertex, int vertexCount);<br>
+grcEntry void DrawPrimitiveUP(grcDrawMode dm, int vertexCount, void*
+vertexData, int vertexSize);<br>
+<br>
+<br>
+-- grcEffect changes --<br>
+Available only on PS3<br>
+<br>
+// PURPOSE: Set a shader constant directly on the currently bound effect
+/technique/pass<br>
+// PARAMS: handle - Variable handle<br>
+// value - Value of the variable to set<br>
+// count - Number of elements in the array (for array overloads)<br>
+// NOTES: These functions are only to be used after the effect has already been
+bound<br>
+void SetVarImmediate(grcEffectVar handle,const Vector4 *value,int count);<br>
+void SetVarImmediate(grcEffectVar handle,const Matrix44 &amp;value);<br>
+void SetVarImmediate(grcEffectVar handle,const Matrix44 *value,int count);</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>(speedtree, speedwind, sample_speedtree, speedtreert) Initial
+speedtree implementation on PS3. Everything should work the same on PS3 as on
+Xenon just slightly slower on PS3.</p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'>&nbsp;</p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><b><span style='font-family:Arial;color:blue'>Parser</span></b></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>&nbsp;</p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-size:10.0pt;font-family:Arial;color:blue'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><b><span style='font-family:Arial;color:blue'>RAG and Bank</span></b></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>(ragParticleEditor) </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added new interface elements to particle tuner:</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>DrawDirectional toggle and potential &quot;extras&quot; toggle</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>(ragComponent, bin, ragScriptEditor)</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Completed the Find/Replace and Find/Replace in Files dialog
+boxes. </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Find/Replace functionality is now very close to what you would
+find in .NET:</p>
+
+<p class=MsoNormal style='margin-left:76.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Find/Replace/Replace All in current document, all open documents,
+or entire project</p>
+
+<p class=MsoNormal style='margin-left:76.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Mark All in current document and all open documents</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Find/Replace in Files functionality is now very close to what you
+would find in .NET:</p>
+
+<p class=MsoNormal style='margin-left:76.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Match case</p>
+
+<p class=MsoNormal style='margin-left:76.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Match whole word</p>
+
+<p class=MsoNormal style='margin-left:76.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Look in: directory, current document, all open documents, entire
+project</p>
+
+<p class=MsoNormal style='margin-left:76.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Find Next, Replace, and Replace All buttons</p>
+
+<p class=MsoNormal style='margin-left:76.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>File extention searches</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>(ragParticleEditor) Animated textures:</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added Animate textures checkbox and random texture checkbox</p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'>&nbsp;</p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><b><span style='font-family:Arial;color:blue'>Scripting</span></b></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>(script)</span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>scrThread::CreateThread functions
+accept an optional parameter specifying the desired stack size; must be the
+size passed to AllocateThreads or AddThreadStack during startup.</span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>New function scrThread::AddThreadStack
+lets you specify different stack sizes so that you can have (say) a very large
+stack for your master thread, and many small stacks for object threads.</span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>New functions GetStack and GetStackSize
+are necessary for serialization because the stack is no longer part of the main
+serialization block now.</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='color:black'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><b><span style='font-family:Arial;color:blue'>AI</span></b></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>(aicover)</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Copied what was in bhHotspotContext into bhCombatCoverContext, so
+it no longer has to derive from it.</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Removed unused attribute bhCombatCoverContext::m_ShooterPos.</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Removed 'aicover/hotspotfinder.[h/cpp]', incl. the
+bhHotspotFinder, bhHotspotContext, and bhLookPointContext classes, which were
+not used at the Rage level at this time (or anywhere else for that matter,
+AFAIK).</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>(ainav, ainavigation, ainavtools, aicover, ainavigationbuild) 
+Added the new navActorCapabilities class that is used where navActorDimensions
+was previously. The navActorDimensions class is now a member of
+navActorCapabilities along with an additional tuning value which specifies the
+maximum incline an NPC is willing to traverse.</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>(ainav)</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Removed navActorDimensions::sm_Default, as navActorCapabilities
+now contains a navActorDimensions, and there is a
+navActorCapabilities::sm_Default.</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Changed a use of navActorDimensions::GetDefault() to navActorCapabilities::GetDefault().GetDimensions().
+It was just in some visualization code, so using the &quot;wrong&quot; one
+before was no disaster.</p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><b><span style='font-family:Arial;color:black'>&nbsp;</span></b></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><b><span style='font-family:Arial;color:blue'>Resouring / Paging /
+Streaming </span></b></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><b><span style='color:black'>&nbsp;</span></b></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><b><span style='font-family:Arial;color:blue'>Events</span></b></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'>&nbsp;</p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><b><span style='font-family:Arial;color:blue'>Networking</span></b></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>(snet) Added
+hsmState::GetCurrentEvent() (suite\src\snet\hsm)</span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>(rline) Added rlSchema_T::operator=()
+(base\src\rline\rlschema.h)</span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>(snet) Added const versions of
+FindCxnByPeer() and FindCxnById() (suite\src\snet\connectionmanager)</span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>(net)</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added maxQueuedMessages parameter to
+netConnectionManager::Init(). This value is used to create a pool from which
+messages are allocated for connection message queues.</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Previously each connection allocated its own message pool, which
+is potentially wasteful.</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>(rline) Removed rlGamer::GetIp() (base\src\rline\rlgamer)</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>(rline) Added rlPeerDescriptor::SetXNADDR() 
+(base\src\rline\rlpeerdescriptor.)</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>(rline)</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Removed rlSession::GetPeerIp()</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Removed rlSession::GetHostIp()</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>base\src\rline\rlsession</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>(snet) </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Factored out snConnectionManager so it is now global to all
+sessions.</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Renamed snSessionManager to snSession.</p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='color:black'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><b><span style='font-family:Arial;color:blue'>Audio</span></b></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>(audiocontrol, audiocommand) </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added support for an optional extra sysMemAllocator to be passed
+into audManager::StartDriver() to be used for all non-bank audio allocations.
+If present, this allocator will be made current prior to calling
+xact2System::Update() and then restored immediately afterward. Since
+xact2System::Update() does all command processing as well as calling XACTDoWork(),
+all of XACT's internal (non-bank) allocations will come from this allocator.</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>audControls no longer dynamically allocate strings for storing
+debug sound names. Instead, 32 bytes is statically allocated (in __BANK builds
+only) for each control's name. </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>These changes allow audio to play nicely when the main game heap
+is locked.</p>
+
+<p class=MsoNormal style='margin-left:76.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>void audManager::StartDriver(int streamBufferSize, const char*
+WIN32_ONLY(configFilePath), sysMemAllocator* WIN32_ONLY(audioAllocator),
+sysMemAllocator* WIN32_ONLY(extraAllocator))</p>
+
+<p class=MsoNormal style='margin-left:76.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>void audControlMgr::Start(const int streamBufferSize, const char*
+configFilePath, sysMemAllocator* audioAllocator, sysMemAllocator*
+extraAllocator)</p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Arial;color:black'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><b><span style='font-family:Arial;color:blue'>Physics</span></b></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>(veh_dyna) PreApplyImpacts() - Enable code to test disabling
+contacts. (migrate\src\veh_dyna\chassis.cpp)</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>(veh_dyna) Added PreApplyImpacts() to test discarding/modifying
+contacts. (suite\samples\sample_vehicle\instance)</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>(veh_dyna) PreApplyImpacts/PreComputeImpacts()</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Assert(GetVehicle)</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>vehChassis::Impact() only called for valid impacts (i.e. not
+disabled impacts)</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>(veh_dyna) Allocate() - Register all necessary parsers
+(migrate\src\veh_dyna|chassis.cpp)</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>(veh_dyna) PreComputeImpact() - Lateral wheel impact
+work-in-progress.</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>(sample_physics, viewfragnm)</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added a widget bank to be able to apply behaviors to the
+characters in viewfragnm. It's very primitive right now, the only actual
+parameter you can specify is the boolean &quot;start&quot; param.</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added callbacks to the physics demo world for pre- and post-
+physics simulator update. This allows the NaturalMotion steps to be done
+correctly regardless of oversampling, pausing, etc.</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>(veh_dyna, vehbase) Vehicle library name changes (removed
+underscore)</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>veh_base =&gt; vehbase</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>veh_dyna =&gt; vehdyna</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='color:black'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><b><span style='font-family:Arial;color:blue'>Terrain</span></b></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>(demesh) Initialized the material-&gt;Priority, since it could
+crash in mshMaterial::Triangulate(); if it happened to be -1</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='color:black'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><b><span style='font-family:Arial;color:blue'>Animation</span></b></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>(mfruntime, mffactory) </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Major refactoring so that all things related to a
+parameterization/sampler need only be specified in one central place
+(exportblenddatbase). expect this to be data-driven in the future</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Bumped version of blenddatabase file format to 5, which now
+includes all sampler/parameterspace specific information</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Benddatabase entries now contain the blendgroup they belong to</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added option to ignore blendgroups when doing k-nearest searching</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added mfIParmeterization::{fillDimensionInfo() and
+getParameterDimension()} and implemented in all parameter samplers</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Modified StrafeAimLoop/StrafeNoAimLoopSampler to sample in one
+simple MF (instead of a composite)</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added proper Parameter interpolation depending on type (scalar,
+angle, binary)</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Extended mfAngle class to handle wrapping parameterspaces and
+added mfAngleRadians/mfAngleDegrees</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Changed naming from interpolate() to Lerp() to be consistent</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added persistence for mfIParameterization's</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Fixed parameter interpolation start after a
+mfSimpleParameterizedMotion::reset()</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>(mffactory, mfruntime) </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added IdleAim/IdleNoAim:<br>
+mffactory/exportblenddatabase.cpp<br>
+mffactory/idleaimsampler.cpp<br>
+mffactory/idleaimsampler.h<br>
+mffactory/makefile.bat<br>
+mffactory/mffactory.vcproj<br>
+mfruntime\simpleparameterizedmotion.cpp</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Removed use of WildMagic:<br>
+mffactory/makefile.bat<br>
+mffactory/registrationcurvecalculator.h<br>
+mffactory/timealignmentbuilder.cpp<br>
+mfruntime\alignment.h<br>
+mfruntime\registrationcurve.h</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added support for specific AimBone:<br>
+mffactory/shootdodgesampler.h<br>
+mffactory/shootdodgesampler.cpp</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-size:10.0pt;font-family:Symbol'>·<span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Fixed compile error due to checkin by ClemensB<br>
+mfruntime\registeredplaybackblender.cpp</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='font-size:10.0pt;font-family:Arial'>(cranimation) </span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added some #defines that compile crAnimList and crAnimPoolManager
+out of Rage.</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>No projects have reported that they are using these classes
+anymore, and nothing *seems* to break if they are removed. </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>If no one complains after the next weekly release has gone out
+(and a couple of weeks have passed), then I'll remove the code from Rage for
+good.</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>crAnimList [REMOVED]</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>crAnimPoolManager [REMOVED]</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>(mfruntime, mffactory, mfcore)</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Removed motion family dependency on wild magic!</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>With these changes the three motion families modules, mfcore,
+mfruntime and mffactory will compile without including or needing to link with
+wild magic.</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>These changes have been tested with and without the
+PONG_MOTIONFAMILIES define enabled.</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Further clean up will be required as old #defined out code (such
+as the non-Rage splines) will no longer compile without wild magic - and so
+should be removed for clarity.</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>(mfruntime) It appears that &lt;iterator&gt; must be explicitly
+included here now when using STLport.</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>IMPORTANT - You may need to add #include &lt;iterator&gt; in
+higher level project code once you switch to STLport.</p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'>&nbsp;</p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><b><span style='font-family:Arial;color:blue'>Particles</span></b></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>(rmptfx) Particle shapes:</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Directional drawing</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added Directional drawing keyframe which controls
+top,bottom,left,right</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added Directional Vel keyframe for independant
+top,bottom,left,right scalars based on velocity</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added DrawDirectional toggle to interface</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>(rmptfx) Animated textures:</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added ability to use sequential and random mode animated textures
+based on a keyframe-able rate</p>
+
+<p class=MsoNormal style='margin-left:1.25in;text-indent:-1.25in;text-autospace:
+none'><span style='font-size:10.0pt;font-family:Arial;color:black'>&nbsp;</span></p>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,618 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:attvmdl="clr-namespace:RSG.AnimClipEditor.ViewModel.PropertyAttribute"
+                    xmlns:local="clr-namespace:RSG.AnimClipEditor.View"
+                    xmlns:mgdclip="clr-namespace:RSG.ManagedRage.ClipAnimation;assembly=RSG.ManagedRage"
+                    xmlns:rsgwin="clr-namespace:RSG.Base.Windows.Controls;assembly=RSG.Base.Windows"
+                    xmlns:sd="clr-namespace:System.ComponentModel;assembly=WindowsBase"
+                    xmlns:vmodel="clr-namespace:RSG.AnimClipEditor.ViewModel">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="ClipEventGraph.xaml" />
+        <ResourceDictionary Source="ClipEventEdit.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <DataTemplate x:Key="ClipEventDataTemplate"
+                  DataType="{x:Type vmodel:ClipEventViewModel}">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="150" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="5" />
+            </Grid.ColumnDefinitions>
+
+            <Rectangle Grid.Column="0"
+                       Width="150"
+                       Height="{Binding Height}"
+                       Panel.ZIndex="100"
+                       Fill="#595959" />
+
+            <local:TagTabHeader Grid.Column="0"
+                                Height="{Binding Height}"
+                                Panel.ZIndex="100"
+                                Background="{Binding Colour}" />
+            <local:TagTab Grid.Column="1"
+                          Height="{Binding Height}"
+                          Panel.ZIndex="50"
+                          Background="{Binding Colour}"
+                          Template="{StaticResource ClipEventTemplate}" />
+        </Grid>
+    </DataTemplate>
+
+    <DataTemplate x:Key="PropertyAttributeEditView">
+        <TextBlock Margin="0,4,0,0"
+                   Text="{Binding UIName}"
+                   ToolTip="{Binding UIDescription}" />
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vmodel:PropertyAttributeBaseViewModel}">
+        <ContentPresenter ContentTemplate="{StaticResource PropertyAttributeEditView}" />
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type attvmdl:IntViewModel}">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <ContentPresenter Grid.Row="0"
+                              Grid.Column="0"
+                              ContentTemplate="{StaticResource PropertyAttributeEditView}" />
+            <rsgwin:DecimalUpDown Grid.Row="0"
+                                  Grid.Column="1"
+                                  Margin="15,0,0,0"
+                                  DecimalPlaces="0"
+                                  Increment="1"
+                                  Value="{Binding Value}" />
+        </Grid>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type attvmdl:BoolViewModel}">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <ContentPresenter Grid.Row="0"
+                              Grid.Column="0"
+                              ContentTemplate="{StaticResource PropertyAttributeEditView}" />
+            <CheckBox Grid.Row="0"
+                      Grid.Column="1"
+                      IsChecked="{Binding Value}">
+                <CheckBox.Style>
+                    <Style TargetType="CheckBox">
+                        <Setter Property="Visibility"
+                                Value="Visible" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsApartOfRadioGroup}"
+                                         Value="True">
+                                <Setter Property="Visibility"
+                                        Value="Collapsed" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </CheckBox.Style>
+            </CheckBox>
+            <RadioButton Grid.Row="0"
+                         Grid.Column="1"
+                         Margin="0,5,0,0"
+                         GroupName="{Binding RadioButtonGroupName}"
+                         IsChecked="{Binding Value}">
+                <RadioButton.Style>
+                    <Style TargetType="RadioButton">
+                        <Setter Property="Visibility"
+                                Value="Collapsed" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsApartOfRadioGroup}"
+                                         Value="True">
+                                <Setter Property="Visibility"
+                                        Value="Visible" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </RadioButton.Style>
+            </RadioButton>
+        </Grid>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type attvmdl:StringViewModel}">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <ContentPresenter Grid.Row="0"
+                              Grid.Column="0"
+                              ContentTemplate="{StaticResource PropertyAttributeEditView}" />
+            <ComboBox x:Name="FavList"
+                      Grid.Row="0"
+                      Grid.Column="1"
+                      Margin="15,0,0,0"
+                      ItemsSource="{Binding FavoriteValues}"
+                      SelectedValue="{Binding Value,
+                                              Mode=TwoWay}">
+                <ComboBox.Style>
+                    <Style BasedOn="{StaticResource ResourceKey={x:Type ComboBox}}"
+                           TargetType="ComboBox">
+                        <Setter Property="Visibility"
+                                Value="Visible" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding FavoriteValues.Count}"
+                                         Value="0">
+                                <Setter Property="Visibility"
+                                        Value="Collapsed" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding FavoriteValues}"
+                                         Value="{x:Null}">
+                                <Setter Property="Visibility"
+                                        Value="Collapsed" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ComboBox.Style>
+            </ComboBox>
+            <TextBox Grid.Row="0"
+                     Grid.Column="1"
+                     Text="{Binding Value,
+                                    Mode=TwoWay,
+                                    UpdateSourceTrigger=PropertyChanged}">
+                <TextBox.InputBindings>
+                    <KeyBinding Key="Enter"
+                                Command="{Binding EnterCommand}" />
+                </TextBox.InputBindings>
+                <TextBox.Style>
+                    <Style BasedOn="{StaticResource ResourceKey={x:Type TextBox}}"
+                           TargetType="TextBox">
+                        <Setter Property="Margin"
+                                Value="15,0,18,0" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding FavoriteValues.Count}"
+                                         Value="0">
+                                <Setter Property="Margin"
+                                        Value="15,0,0,0" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding FavoriteValues}"
+                                         Value="{x:Null}">
+                                <Setter Property="Margin"
+                                        Value="15,0,0,0" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBox.Style>
+            </TextBox>
+        </Grid>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type attvmdl:FloatViewModel}">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <ContentPresenter Grid.Row="0"
+                              Grid.Column="0"
+                              ContentTemplate="{StaticResource PropertyAttributeEditView}" />
+
+            <rsgwin:DecimalUpDown Grid.Row="0"
+                                  Grid.Column="1"
+                                  Margin="15,0,0,0"
+                                  DecimalPlaces="3"
+                                  Increment="0.1"
+                                  Maximum="{Binding Max}"
+                                  Minimum="{Binding Min}"
+                                  Value="{Binding Value}" />
+        </Grid>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type attvmdl:HashStringViewModel}">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <ContentPresenter Grid.Row="0"
+                              Grid.Column="0"
+                              ContentTemplate="{StaticResource PropertyAttributeEditView}" />
+            <ComboBox x:Name="FavList"
+                      Grid.Row="0"
+                      Grid.Column="1"
+                      Margin="15,0,0,0"
+                      ItemsSource="{Binding FavoriteValues}"
+                      SelectedValue="{Binding Value,
+                                              Mode=TwoWay}">
+                <ComboBox.Style>
+                    <Style BasedOn="{StaticResource ResourceKey={x:Type ComboBox}}"
+                           TargetType="ComboBox">
+                        <Setter Property="Visibility"
+                                Value="Visible" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding FavoriteValues.Count}"
+                                         Value="0">
+                                <Setter Property="Visibility"
+                                        Value="Collapsed" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding FavoriteValues}"
+                                         Value="{x:Null}">
+                                <Setter Property="Visibility"
+                                        Value="Collapsed" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ComboBox.Style>
+            </ComboBox>
+            <TextBox Grid.Row="0"
+                     Grid.Column="1"
+                     Text="{Binding Value,
+                                    Mode=TwoWay,
+                                    UpdateSourceTrigger=PropertyChanged}">
+                <TextBox.InputBindings>
+                    <KeyBinding Key="Enter"
+                                Command="{Binding EnterCommand}" />
+                </TextBox.InputBindings>
+                <TextBox.Style>
+                    <Style BasedOn="{StaticResource ResourceKey={x:Type TextBox}}"
+                           TargetType="TextBox">
+                        <Setter Property="Margin"
+                                Value="15,0,18,0" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding FavoriteValues.Count}"
+                                         Value="0">
+                                <Setter Property="Margin"
+                                        Value="15,0,0,0" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding FavoriteValues}"
+                                         Value="{x:Null}">
+                                <Setter Property="Margin"
+                                        Value="15,0,0,0" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBox.Style>
+            </TextBox>
+        </Grid>
+    </DataTemplate>
+
+    <DataTemplate x:Key="SimplePropertyEditView"
+                  DataType="{x:Type vmodel:PropertyViewModel}">
+        <ItemsControl ItemsSource="{Binding Path=PropertyAttributes}" />
+    </DataTemplate>
+
+    <DataTemplate x:Key="PropertyEditView"
+                  DataType="{x:Type vmodel:PropertyViewModel}">
+        <Grid>
+            <Grid.Resources>
+                <CollectionViewSource x:Key="PropertyItemSource"
+                                      Source="{Binding Path=PropertyAttributes}" />
+            </Grid.Resources>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <Label Grid.Row="0"
+                   Content="Attributes"
+                   FontWeight="Bold" />
+            <ItemsControl Grid.Row="1"
+                          Margin="0,5,0,0"
+                          HorizontalAlignment="Stretch"
+                          HorizontalContentAlignment="Stretch"
+                          DataContext="{StaticResource PropertyItemSource}"
+                          Foreground="White"
+                          ItemsSource="{Binding}" />
+
+            <StackPanel Grid.Row="1"
+                        Margin="0,5,0,0">
+                <Label Content="(No attributes to edit)" />
+                <StackPanel.Style>
+                    <Style TargetType="StackPanel">
+                        <Setter Property="Visibility"
+                                Value="Collapsed" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding PropertyAttributes.Count}"
+                                         Value="0">
+                                <Setter Property="Visibility"
+                                        Value="Visible" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding PropertyAttributes}"
+                                         Value="{x:Null}">
+                                <Setter Property="Visibility"
+                                        Value="Visible" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </StackPanel.Style>
+            </StackPanel>
+        </Grid>
+    </DataTemplate>
+
+    <DataTemplate x:Key="TagEditView"
+                  DataType="{x:Type vmodel:TagViewModel}">
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled"
+                      Padding="5"
+                      VerticalScrollBarVisibility="Auto">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition />
+                </Grid.RowDefinitions>
+
+                <Label Grid.Row="0"
+                       Margin="0,0,0,0"
+                       Content="{Binding Name}"
+                       ContentStringFormat="{}{0} Tag Properties"
+                       FontSize="14"
+                       FontWeight="Bold" />
+                <StackPanel Grid.Row="1"
+                            Margin="0,5,0,0">
+                    <StackPanel.Style>
+                        <Style TargetType="StackPanel">
+                            <Setter Property="Visibility"
+                                    Value="Visible" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding CanEditPosition}"
+                                             Value="False">
+                                    <Setter Property="Visibility"
+                                            Value="Collapsed" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </StackPanel.Style>
+                    <Label Content="Position"
+                           FontWeight="Bold" />
+                </StackPanel>
+
+                <Grid Grid.Row="2"
+                      Margin="0,5,0,0">
+                    <Grid.Style>
+                        <Style TargetType="Grid">
+                            <Setter Property="Visibility"
+                                    Value="Visible" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding CanEditPosition}"
+                                             Value="False">
+                                    <Setter Property="Visibility"
+                                            Value="Collapsed" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Grid.Style>
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1*" />
+                        <ColumnDefinition Width="2*" />
+                        <ColumnDefinition Width="2*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <Label Grid.Row="0"
+                           Grid.Column="1"
+                           Margin="0,0,0,4">
+                        <Label.Style>
+                            <Style BasedOn="{StaticResource {x:Type Label}}"
+                                   TargetType="{x:Type Label}">
+                                <Setter Property="Content"
+                                        Value="Frame" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Clip.ShowDurationInMilliseconds}"
+                                                 Value="True">
+                                        <Setter Property="Content"
+                                                Value="Millisecond" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Label.Style>
+                    </Label>
+
+                    <Label Grid.Row="0"
+                           Grid.Column="2"
+                           Margin="3,0,0,4"
+                           Content="Phase" />
+                    <Label Grid.Row="1"
+                           Grid.Column="0"
+                           Margin="0,3,15,0"
+                           HorizontalAlignment="Stretch"
+                           HorizontalContentAlignment="Right"
+                           Content="Start" />
+
+                    <rsgwin:DecimalUpDown Grid.Row="1"
+                                          Grid.Column="1"
+                                          Margin="0,0,2,0">
+                        <rsgwin:DecimalUpDown.Style>
+                            <Style BasedOn="{StaticResource {x:Type rsgwin:DecimalUpDown}}"
+                                   TargetType="{x:Type rsgwin:DecimalUpDown}">
+                                <Setter Property="Value"
+                                        Value="{Binding Path=StartAsFrame,
+                                                        Mode=TwoWay}" />
+                                <Setter Property="DecimalPlaces"
+                                        Value="3" />
+                                <Setter Property="Increment"
+                                        Value="0.01" />
+                                <Setter Property="Minimum"
+                                        Value="{Binding Path=TimeData.Start}" />
+                                <Setter Property="Maximum"
+                                        Value="{Binding Path=TimeData.End}" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Clip.ShowDurationInMilliseconds}"
+                                                 Value="True">
+                                        <Setter Property="Minimum"
+                                                Value="{Binding MinimumMillisecond}" />
+                                        <Setter Property="Maximum"
+                                                Value="{Binding MaximumMillisecond}" />
+                                        <Setter Property="Value"
+                                                Value="{Binding Path=StartAsMillisecond,
+                                                                Mode=TwoWay}" />
+                                        <Setter Property="DecimalPlaces"
+                                                Value="0" />
+                                        <Setter Property="Increment"
+                                                Value="1" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </rsgwin:DecimalUpDown.Style>
+                    </rsgwin:DecimalUpDown>
+                    <rsgwin:DecimalUpDown Grid.Row="1"
+                                          Grid.Column="2"
+                                          Margin="3,0,0,0"
+                                          DecimalPlaces="3"
+                                          Increment="0.001"
+                                          Value="{Binding Path=Start,
+                                                          Mode=TwoWay}" />
+
+                    <Label Grid.Row="3"
+                           Grid.Column="0"
+                           Margin="0,3,15,0"
+                           HorizontalAlignment="Stretch"
+                           HorizontalContentAlignment="Right"
+                           Content="Length" />
+
+                    <rsgwin:DecimalUpDown Grid.Row="3"
+                                          Grid.Column="1"
+                                          Margin="0,0,2,0">
+                        <rsgwin:DecimalUpDown.Style>
+                            <Style BasedOn="{StaticResource {x:Type rsgwin:DecimalUpDown}}"
+                                   TargetType="{x:Type rsgwin:DecimalUpDown}">
+                                <Setter Property="Value"
+                                        Value="{Binding Path=LengthAsFrames,
+                                                        Mode=TwoWay}" />
+                                <Setter Property="DecimalPlaces"
+                                        Value="3" />
+                                <Setter Property="Increment"
+                                        Value="0.01" />
+                                <Setter Property="Minimum"
+                                        Value="{Binding Path=TimeData.Start}" />
+                                <Setter Property="Maximum"
+                                        Value="{Binding Path=TimeData.End}" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Clip.ShowDurationInMilliseconds}"
+                                                 Value="True">
+                                        <Setter Property="Minimum"
+                                                Value="{Binding MinimumMillisecond}" />
+                                        <Setter Property="Maximum"
+                                                Value="{Binding MaximumMillisecond}" />
+                                        <Setter Property="Value"
+                                                Value="{Binding Path=LengthAsMilliseconds,
+                                                                Mode=TwoWay}" />
+                                        <Setter Property="DecimalPlaces"
+                                                Value="0" />
+                                        <Setter Property="Increment"
+                                                Value="1" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </rsgwin:DecimalUpDown.Style>
+                    </rsgwin:DecimalUpDown>
+
+
+                    <Label Grid.Row="2"
+                           Grid.Column="0"
+                           Margin="0,3,15,0"
+                           HorizontalAlignment="Stretch"
+                           HorizontalContentAlignment="Right"
+                           Content="End" />
+
+                    <rsgwin:DecimalUpDown Grid.Row="2"
+                                          Grid.Column="1"
+                                          Margin="0,0,2,0">
+                        <rsgwin:DecimalUpDown.Style>
+                            <Style BasedOn="{StaticResource {x:Type rsgwin:DecimalUpDown}}"
+                                   TargetType="{x:Type rsgwin:DecimalUpDown}">
+                                <Setter Property="Value"
+                                        Value="{Binding Path=EndAsFrame,
+                                                        Mode=TwoWay}" />
+                                <Setter Property="DecimalPlaces"
+                                        Value="3" />
+                                <Setter Property="Increment"
+                                        Value="0.01" />
+                                <Setter Property="Minimum"
+                                        Value="{Binding Path=TimeData.Start}" />
+                                <Setter Property="Maximum"
+                                        Value="{Binding Path=TimeData.End}" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Clip.ShowDurationInMilliseconds}"
+                                                 Value="True">
+                                        <Setter Property="Minimum"
+                                                Value="{Binding MinimumMillisecond}" />
+                                        <Setter Property="Maximum"
+                                                Value="{Binding MaximumMillisecond}" />
+                                        <Setter Property="Value"
+                                                Value="{Binding Path=EndAsMillisecond,
+                                                                Mode=TwoWay}" />
+                                        <Setter Property="DecimalPlaces"
+                                                Value="0" />
+                                        <Setter Property="Increment"
+                                                Value="1" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </rsgwin:DecimalUpDown.Style>
+                    </rsgwin:DecimalUpDown>
+                    <rsgwin:DecimalUpDown Grid.Row="2"
+                                          Grid.Column="2"
+                                          Margin="3,0,0,0"
+                                          DecimalPlaces="3"
+                                          Increment="0.001"
+                                          Value="{Binding Path=End,
+                                                          Mode=TwoWay}" />
+
+                </Grid>
+
+                <ContentControl Grid.Row="3"
+                                Margin="0,5,0,0"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Stretch"
+                                Content="{Binding Property}"
+                                ContentTemplate="{StaticResource PropertyEditView}">
+
+                    <ContentControl.Style>
+                        <Style TargetType="ContentControl">
+                            <Setter Property="Visibility"
+                                    Value="Visible" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding CanEditAttributes}"
+                                             Value="False">
+                                    <Setter Property="Visibility"
+                                            Value="Collapsed" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ContentControl.Style>
+                </ContentControl>
+            </Grid>
+        </ScrollViewer>
+    </DataTemplate>
+</ResourceDictionary>

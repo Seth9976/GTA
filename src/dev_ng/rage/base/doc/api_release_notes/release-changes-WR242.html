@@ -1,0 +1,768 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR242 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.2900.3132" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Michael Erickson<BR><B>Sent:</B> Thursday, August 16, 2007 
+3:28 PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> 
+RAGE - WR242 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P><FONT face="Times New Roman">RAGE users,</FONT> </P>
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the WR242 release of RAGE.&nbsp; 
+</FONT><BR><FONT face="Times New Roman" color=#000000>This list is intended to 
+capture changes that end-users of Rage should be aware of – e.g. changes to 
+</FONT><BR><FONT face="Times New Roman" color=#000000>API, functionality, module 
+structure, resource versions, command-lines, code semantics, supported external 
+tools,</FONT><FONT face="Times New Roman" color=#0000ff></FONT> <FONT 
+face="Times New Roman" color=#000000>etc.&nbsp; </FONT></P>
+<P><FONT 
+face="Times New Roman">_____________________________________________</FONT> </P>
+<P><B><FONT face=Arial color=#0000ff>Miscellaneous</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([111157]&nbsp; console io plugins cell gcm 
+  include gcm_tool loopback bin Cg cgb lib etc)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Upgrade to SDK 190_002. Includes new 
+    versions of replay and hud. Didn't touch custom network (np) or audio stuff. 
+    </FONT>
+    <LI><B><FONT face="Times New Roman">REQUIRES</FONT></B><FONT 
+    face="Times New Roman"> flash upgrade</FONT><B> <FONT 
+    face="Times New Roman">AND</FONT></B><FONT face="Times New Roman"> a CP 
+    update (reftool_120.bin). </FONT>
+    <LI><FONT face="Times New Roman">One minor rage change to go with this, 
+    because some replay "notify" functions appear to be gone. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">([111139]&nbsp; system)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Swapped out the stale PS2 dma macros with 
+    some PS3 versions to hopefully help standardize the zillion different 
+    versions of "safe dma" macros I've seen in gta and rage code. </FONT>
+    <LI><FONT face="Times New Roman">Design considerations: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Parameter types are identical, except 
+      that the tid and rid values (which must always be zero according to Sony) 
+      are left off. I intentionally didn't use default parameters here to 
+      guarantee no change of extraneous code growth. </FONT>
+      <LI><FONT face="Times New Roman">I try to assert on everything I can think 
+      of, even stuff that will immediately throw an MFC fault. </FONT>
+      <LI><FONT face="Times New Roman">I assert on some things that do NOT cause 
+      MFC faults but have been the sources of nasty bugs in my code -- in 
+      particular, a local store address must be between 8k and 256k (no DMA'ing 
+      over the SPURS kernel!) and any PPU address must be larger than 256k (to 
+      avoid confusion with a valid SPU address). </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">You can switch over to these macros by 
+    doing a search/replace on cellDma to sysDma, and then delete the ,0,0 last 
+    two parameters to most of the functions.</FONT> 
+    <LI><FONT face="Times New Roman">Feedback appreciated on any error 
+    conditions I may have missed, and anything I'm asserting too tightly 
+    on.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([111183]&nbsp; sample_system 
+  system)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Some more tweaks -- we no longer hand 
+    blocks that were already locked back to the caller. However, once we *do* 
+    hand the blocks back, we lock both the source and destination. This prevents 
+    subsequent calls from accidentally trying to move the same block, but the 
+    caller is now responsible for unlocking the source and/or destination 
+    themselves as appropriate.</FONT> 
+    <LI><FONT face="Times New Roman">The sample program wasn't unlocking the 
+    blocks after initial allocation, which is important now that we don't 
+    process locked blocks.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([111036]&nbsp; profile)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/102001?ac=10"><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>102001</FONT></U></B></A><B><U></U></B><U></U><U></U> 
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 102001 by 
+    charles@CEUBA on 2007/05/29 13:57:43</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added support for profile 
+      draw buttons with user-defined callbacks; added interface to 
+      enable/disable all members of a pfDrawGroup; added convenience button to 
+      turn on/off all BoundFlags.</FONT> </LI></UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/102008?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>102008</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 102008 by 
+    charles@CEUBA on 2007/05/29 14:43:09</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added pfdraw filtering by 
+      include flags; renamed BoundFlags group to TypeFlagFilter; if the 
+      TypeFlagFilter group is disabled, no filtering will take place.</FONT> 
+      </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([111338]&nbsp; atl math RageCore 
+  vector)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added the atStackAllocatedArray class. 
+    </FONT>
+    <LI><FONT face="Times New Roman">PURPOSE: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Sometimes you need to pass an atArray 
+      into a function in order to return a variable amount of data,<BR>but you 
+      don't want the performance penalty of a dynamic allocation. 
+      atStackAllocatedArray is derived<BR>from atArray, so you can use it as a 
+      drop-in replacement. But beware, if the code you pass the<BR>atArray to 
+      tries to reallocate the array, you will suffer a horrible death. So use 
+      with care. </FONT>
+      <LI><FONT face="Times New Roman">Also added the Half4 class (Xenon 
+      optimized vector of 4 16 bit floats, will try to optimize for PS3 later). 
+      </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([111423]&nbsp; ps3tmapiInterface TestApp 
+  TestApp2 PS3 sampleBuilder consoleExecPS3)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">PS3 Target interface rewrite. </FONT>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">The PS3Target class is now Event-driven, 
+      but the user must still call Update() on a regular interval (like in a 
+      thread). </FONT>
+      <LI><FONT face="Times New Roman">Added PS3TargetComponent to handle the 
+      above inconvenience. It<I> must</I> be added to a Control through the 
+      Designer, however, in order to operate 
+    properly.<BR></FONT><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Graphics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([111149]&nbsp; grcore rmcore) Switched over 
+  to new sysDma... macros. Global float variables finally work; had to pad 
+  grcEffect::Parameter out to multiple of 16 bytes to simplify code; the globals 
+  are read directly from ppu memory and written back when modified. The spu-side 
+  patch code was totally wrong too, it was processing all patches in the program 
+  for every parameter instead of just the patches specific to that 
+  parameter!</FONT> 
+  <LI><FONT face="Times New Roman">([111531]&nbsp; grcore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Replay capture heartbeats are put into a 
+    small double-buffered context, and the SPU patches them into the command 
+    stream via a custom command handler that jumps out and back. Replay captures 
+    now work with new spu-based fifo system, as long as you don't use -novblank. 
+    We assert to catch this if it ever comes up. Ugly, but it works!</FONT> 
+    <LI><FONT face="Times New Roman">(Also shows that the new setup still has 
+    some serious latency issues; a wilderness demo capture that measured at 60ms 
+    of gpu time according to -frametime only cost about 40ms when measured by 
+    replay). </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">([111509]&nbsp; grcore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Fixed nonstandard tabbing in these files. 
+    Documented behavior change. </FONT>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <UL>
+      <LI><FONT 
+      face="Times New Roman">grcImage::SaveJPEG(fiStream*,int)</FONT><B> <FONT 
+      face="Times New Roman">no longer</FONT></B><FONT face="Times New Roman"> 
+      closes the stream object itself, this must be done by the caller. This 
+      allows the caller to check the final size of the file. Intended use is to 
+      create a large memory stream, save to it, and make sure the final result 
+      is below some smaller threshold and then repeat with a lower quality if it 
+      isn't. "Proper" error recovery in libjpeg would require longjmp, which I 
+      don't really trust. The version that accepts a filename is 
+      unchanged.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([111675]&nbsp; grmodel)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/111636?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>111636</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 111636 by 
+    mkrehan@sanw-mkrehan-alt2 on 2007/08/14 18:23:33</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added the option to render 
+      individual MTL or SPS objects in wireframe mode for debugging.</FONT> 
+      <UL>
+        <LI><FONT face="Times New Roman" color=#000000>The wireframe mode toggle 
+        widget is added by grmShaderFx::AddShaderWidgets(), the same place where 
+        "Flash Instances" is added. appr/de</FONT> </LI></UL></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([111665]&nbsp; shaderlib)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/111663?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>111663</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 111663 by 
+    tjohnstone@thomjohnston-001 on 2007/08/15 06:15:47</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added 3 handy 
+      functions:</FONT> 
+      <UL>
+        <LI><FONT face="Times New Roman" color=#000000>[PS3 ONLY] 
+        rageUnpack4Ubyte (unpacks a float to 4 unsigned bytes - can be used in 
+        vertex programs but use pack_4ubyte in fragment programs)</FONT> 
+        <LI><FONT face="Times New Roman" color=#000000>[PS3 ONLY] 
+        rageDepthUnpack (given a D24S8 depth value sampled from an 8888 texture 
+        alias, will return the depth as a floating point value)</FONT> 
+        <LI><FONT face="Times New Roman" color=#000000>rageTexDepth2D (given a 
+        2D sampler and a set of UVs, do a texture lookup and return the result 
+        of rageDepthUnpack)</FONT> </LI></UL></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([111751]&nbsp; grcore) Added 
+  grcDevice::PatchDepthBufferForVertexProgram and 
+  grcDevice::UnPatchDepthBufferForVertexProgram for aliasing a depth buffer as a 
+  F32 texture, so we can read it in a vertex program</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>AI</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([111437]&nbsp; aicore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated change #108897 from RDR2 branch: 
+    </FONT>
+    <LI><FONT face="Times New Roman">Added functions to aiGuid which are (more 
+    or less) necessary to make use of the "reserved slots". </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">([111438]&nbsp; aicore RageSuiteAi)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated change #108899 from RDR2 branch, 
+    and rewizzed: </FONT>
+    <LI><FONT face="Times New Roman">Added classes to support storing positions 
+    relative to some frame of reference that may not be the global space. These 
+    can be used to make AI navigation and behavior code work better on moving 
+    objects, where storing a world space position would be problematic. The 
+    basic data class that the user would store is a 16 byte aligned vector, 
+    where x, y, and z are the relative coordinates, and the w component 
+    identifies the frame of reference. The identification uses the aiGuid 
+    template. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">([111439]&nbsp; ainavigationbuild)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated change #109259 from RDR2 branch: 
+    </FONT>
+    <LI><FONT face="Times New Roman">Refactored some nav mesh builder code by 
+    extracting path object related (grid independent) code from 
+    navBuildChunkGraphGrid to a base class, navBuildChunkGraphWithPathObjects. 
+    Created a new subclass of that, which implements a graph structure 
+    containing a single node representing the whole world, instead of 
+    subdividing it into a grid. The existing navBuildChunkGraphGridSingleFile 
+    class would save all the chunks in a single file, but that file would still 
+    contain multiple chunks. The primary intent of the new class is to support 
+    building a single nav mesh chunk for a movable object - just using a grid 
+    with a cell size cranked up to be larger than the object wouldn't be 
+    sufficient for an object centered at the origin, since the grid cell 
+    boundaries would still split it up into four chunks. The new class can't 
+    actually save the data just yet, just build it. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">([111440]&nbsp; ainavigationbuild)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated change #109283 from RDR2 branch: 
+    </FONT>
+    <LI><FONT face="Times New Roman">Added a mechanism to enable the new single 
+    chunk mode of the nav mesh builder tool. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">([111441]&nbsp; ainav ainavigation)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated change #109516 from RDR2 branch: 
+    </FONT>
+    <LI><FONT face="Times New Roman">Added a virtual function to navLevelSimple, 
+    which performs the streaming that was previously done from Update(). 
+    Subclasses can override this to add additional streaming functionality that 
+    can add/remove data to the navigation system while it's safe, which wouldn't 
+    necessarily be the case if the user just added an override for Update(). 
+    </FONT>
+    <LI><FONT face="Times New Roman">Added a default constructor to navMeshChunk 
+    (and navMeshChunkSubgrid), and a function to do the initialization normally 
+    done by the constructor. Also added a shutdown function to be symmetric with 
+    the initialization. </FONT>
+    <LI><FONT face="Times New Roman">Added direct access to navMeshChunk 
+    pointers in navSpaceMesh, as well as to the chunk data container. </FONT>
+    <LI><FONT face="Times New Roman">This is all work in progress for better 
+    supporting addition of navMeshChunk and navMeshChunkData objects 
+    dynamically. There is no change in existing behavior or data. </FONT>
+    <LI><B><FONT face="Times New Roman">API changes</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added 
+      navSpaceMesh::GetChunkDataContainer() </FONT>
+      <LI><FONT face="Times New Roman">Added navMeshChunk::navMeshChunk() 
+</FONT>
+      <LI><FONT face="Times New Roman">Added navMeshChunk::Init(const 
+      navMeshChunkDataRec &amp;) </FONT>
+      <LI><FONT face="Times New Roman">Added navMeshChunk::Shutdown() </FONT>
+      <LI><FONT face="Times New Roman">Added 
+      navMeshChunkSubgrid::navMeshChunkSubgrid() </FONT>
+      <LI><FONT face="Times New Roman">Added navSpaceMesh::GetChunkPointer(int) 
+      </FONT>
+      <LI><FONT face="Times New Roman">Added navSpaceMesh::SetChunkPointer(int, 
+      navMeshChunk *) </FONT>
+      <LI><FONT face="Times New Roman">Added navLevelSimple::StreamingUpdate() 
+      </FONT>
+      <LI><FONT face="Times New Roman">Made all constructors of navMeshChunk and 
+      navMeshChunkSubgrid explicit. </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([111449]&nbsp; ainavigationbuild)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated change #109282 from RDR2 branch: 
+    </FONT>
+    <LI><FONT face="Times New Roman">Implemented the function for saving the 
+    data from the new single chunk nav mesh build feature. It is saved out as a 
+    single chunk navSpaceMesh, as opposed to a full navSearchHierarchyGridWorld 
+    or a loose navMeshChunkData object. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">([111450]&nbsp; ainav ainavigation)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated change #110302 from RDR2 branch: 
+    </FONT>
+    <LI><FONT face="Times New Roman">Made a few relatively minor changes that 
+    let the user build a navigation resource which contains a number of extra 
+    navMeshChunk objects and have extra space in the chunk data array. The idea 
+    is that a user can load up other navMeshChunkData objects, tell the 
+    navSpaceMesh's chunk data container to point to them, and make use of the 
+    extra navMeshChunk objects to dynamically add mesh chunks, for example 
+    attached to movable objects. </FONT>
+    <LI><B><FONT face="Times New Roman">API changes</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">navHierarchyGridWorldRscChunk::Init() and 
+      navHierarchyGridWorldRscChunk::LoadFromMultipleFiles() take two additional 
+      parameters, which are optional and default to the previous behavior. 
+      </FONT>
+      <LI><FONT face="Times New Roman">The non-const version of 
+      navSpaceMesh::GetChunk() is now public. </FONT>
+      <LI><FONT face="Times New Roman">Added an accessor to set 
+      navMeshChunk::m_ChunkDataIndex. </FONT>
+      <LI><FONT face="Times New Roman">There were no data changes, existing 
+      resources should work. </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([111456]&nbsp; ainav)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated change #110463 from RDR2 branch: 
+    </FONT>
+    <LI><FONT face="Times New Roman">Added a constant to navMeshChunk for 
+    indicating that there is no valid file index, and made 
+    navStreamingMeshDataManager check for that. </FONT>
+    <LI><B><FONT face="Times New Roman">API changes:</FONT></B> 
+    <UL>
+      <LI><FONT face="Times New Roman">Added navMeshChunk::kFileIndexInvalid. 
+      </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([111457]&nbsp; ainavigation)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated change #110464 from RDR2 branch: 
+    </FONT>
+    <LI><FONT face="Times New Roman">Made navSpaceWorld tolerant to nodes which 
+    have an unrecognized type (not grid cell or "room"). In that case (where an 
+    assert would have failed before), GetMeshChunkIndexForNode() calls a new 
+    virtual function that a subclass can override. </FONT>
+    <LI><FONT face="Times New Roman">Modified a few functions in 
+    navSpaceHierarchyRooms and navSearchHierarchyGridWorld to just call 
+    navSpaceWorld::GetMeshChunkIndexForNode() instead of duplicating the logic 
+    for checking if it's a grid cell or room and looking it up in the 
+    corresponding data structure. This also makes them work for new types of 
+    nodes added by subclasses. </FONT>
+    <LI><FONT face="Times New Roman">Various other minor changes to 
+    navSpaceWorld, some cosmetic and some rearrangement of branches for expected 
+    minor performance benefits. </FONT>
+    <LI><B><FONT face="Times New Roman">API changes</FONT></B> 
+    <UL>
+      <LI><FONT face="Times New Roman">Added 
+      navSpaceWorld::GetMeshChunkIndexForNodeDerived(). </FONT>
+      <LI><FONT face="Times New Roman">Added navSpaceWorld::eChunkFirstUser, as 
+      the first chunk type number that a subclass can safely use. 
+    </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([111459]&nbsp; ainav ainavigation)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated change #110728 from RDR2 branch: 
+    </FONT>
+    <LI><FONT face="Times New Roman">Made navPoint contain an 
+    aiFrameOfReferencePosition instead of a Vector3. This should allow users to 
+    store the point relative to some object in the world, so that if it's used 
+    with a pathfinding query, the system can compensate for the movement of the 
+    object between the time the pathfinding query was submitted and when it's 
+    actually being processed. </FONT>
+    <LI><FONT face="Times New Roman">Did some minor formatting changes in 
+    'locus.[h/cpp]'. </FONT>
+    <LI><FONT face="Times New Roman">Made a few changes to places where 
+    navPoint::GetPosition() is used, either to make it compile after the return 
+    value type change or just to avoid some temporary objects from being 
+    created. </FONT>
+    <LI><B><FONT face="Times New Roman">API changes</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">navPoint::GetPosition() now returns a 
+      Vector3::Return ("typically" __vector4) instead of a const Vector3&amp;. 
+      </FONT>
+      <LI><FONT face="Times New Roman">Added AccessFrameOfReferencePosition(), 
+      GetFrameOfReferencePosition(), and SetFrameOfReferencePosition() member 
+      functions of navPoint. </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([111465]&nbsp; aicore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated change #110848 from RDR2 branch: 
+    </FONT>
+    <LI><FONT face="Times New Roman">Changed aiUpdatePosition to contain an 
+    aiFrameOfReferencePosition instead of a Vector3, and adapted its interface 
+    so it can be used for points that are not in world space. </FONT>
+    <LI><FONT face="Times New Roman">I also removed the __ASSERT-only 
+    aiUpdatePosition::m_FlagPositionValid. I believe aiFrameOfReferencePosition 
+    will already detect the condition it used to warn for, as it makes a 
+    difference between a position being invalid and a position being in world 
+    space, squeezed in in the 4th component of the vector. In __ASSERT builds, 
+    the size of the class is down from 32 bytes to 16. It should also be noted 
+    that I don't think I've ever seen the asserts using this member variable 
+    actually fail in practice. </FONT>
+    <LI><B><FONT face="Times New Roman">API changes</FONT></B> 
+    <UL>
+      <LI><FONT face="Times New Roman">Changed aiUpdatePosition::GetPosition() 
+      to return a Vector3::Return instead of a const Vector3&amp;, as the 
+      position may have to be computed. </FONT>
+      <LI><FONT face="Times New Roman">Added 
+      aiUpdatePosition::GetFrameOfReferencePosition(). </FONT>
+      <LI><FONT face="Times New Roman">Added 
+      aiUpdatePosition::ShouldUpdate(const aiFrameOfReferencePosition &amp;pos, 
+      float maxDist). </FONT>
+      <LI><FONT face="Times New Roman">Added aiUpdatePosition::Update(const 
+      aiFrameOfReferencePosition &amp;pos). </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([111466]&nbsp; ainav ainavigation)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated change #110960 from RDR2 branch: 
+    </FONT>
+    <LI><FONT face="Times New Roman">Added an optional parameter to 
+    navSpace::GetLinkVertices(), which is a pointer to an 
+    aiFrameOfReferenceGuid. If this is set and the function returns true, the 
+    frame of reference for that link will be returned there and the positions 
+    that it returns will be relative to that frame of reference. If this pointer 
+    is NULL, the positions returned will always be in world space. </FONT>
+    <LI><FONT face="Times New Roman">Added some documentation for 
+    navSpace::GetLinkVertices(). </FONT>
+    <LI><FONT face="Times New Roman">Stripped out some commented out code from 
+    navSpaceMesh::AddToPath(), removed an unnecessary check, and reordered the 
+    branches to maybe be more friendly for instruction fetches in the common 
+    case. </FONT>
+    <LI><B><FONT face="Times New Roman">API changes</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">navSpace::GetLinkVertices() now has an 
+      extra parameter, defaulting to NULL. For callers, this should not change 
+      anything, but any subclass of navSpace that implements GetLinkVertices() 
+      will need to add the new parameter. </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([111467]&nbsp; ainav)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated change #111071 from RDR2 branch: 
+    </FONT>
+    <LI><FONT face="Times New Roman">Added accessors for getting positions in 
+    the navPathAction class (or rather, in the navPathActionData... structs it 
+    contains). The position returned by these functions will be in world space, 
+    while the member variables could possibly be relative to some other frame of 
+    reference. </FONT>
+    <LI><FONT face="Times New Roman">Made use of the new functions for getting 
+    navPathAction positions. This ensures that once they may be relative, the 
+    navigation system will behave the same while I convert over relevant parts 
+    to make better use of the frame of reference stuff. </FONT>
+    <LI><B><FONT face="Times New Roman">API changes</FONT></B> 
+    <UL>
+      <LI><FONT face="Times New Roman">Added 
+      navPathActionDataGoToPoint::GetPositionInWorldSpace(). </FONT>
+      <LI><FONT face="Times New Roman">Added 
+      navPathActionDataGoToPoint::SetPositionWorldSpace(). </FONT>
+      <LI><FONT face="Times New Roman">Added 
+      navPathActionDataGoWithinSpan::GetLeftInWorldSpace() and 
+      GetRightInWorldSpace(). </FONT>
+      <LI><FONT face="Times New Roman">Added 
+      navPathActionDataRoundCorner::GetCornerPositionInWorldSpace(). </FONT>
+      <LI><FONT face="Times New Roman">Added 
+      navPathActionDataRoundCorner::SetCornerPositionWorldSpace(). 
+    </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([111468]&nbsp; ainav)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated change #111074 from RDR2 branch: 
+    </FONT>
+    <LI><FONT face="Times New Roman">Added an array of aiFrameOfReferenceGuids 
+    and some related member variables to navSpaceMesh. This is a parallel array 
+    with m_Chunks, except that it can cover just a part of the full range of 
+    chunk indices. Allocating it like this means that we can keep it optional 
+    for users that don't need this feature, and don't need to waste space for a 
+    bunch of world space identifiers for the expected great majority of 
+    navMeshChunks that don't move. </FONT>
+    <LI><FONT face="Times New Roman">I also added 16 bytes of 0-initialized data 
+    in navSpaceMesh, for future use. Since a game would typically only have one 
+    of these objects, the memory cost should be insignificant, and it makes it a 
+    little easier to extend navSpaceMesh without requiring a resource rebuild if 
+    just a couple of member variables have to be added. </FONT>
+    <LI><FONT face="Times New Roman">Added accessors to get and set the 
+    aiFrameOfReferenceGuid for a given nav mesh chunk, and to get information 
+    about the range of chunks that the array covers.</FONT> 
+    <LI><FONT face="Times New Roman">Increased the resource version for 
+    navigation data. </FONT>
+    <LI><B><FONT face="Times New Roman">API changes</FONT></B> 
+    <UL>
+      <LI><FONT face="Times New Roman">Added the following functions in 
+      navSpaceMesh: </FONT>
+      <LI><FONT face="Times New Roman">InitChunkFrameOfReferenceArray() </FONT>
+      <LI><FONT face="Times New Roman">FreeChunkFrameOfReferenceArray() </FONT>
+      <LI><FONT face="Times New Roman">GetFrameOfReferenceForChunk() </FONT>
+      <LI><FONT face="Times New Roman">SetFrameOfReferenceForChunk() </FONT>
+      <UL>
+        <LI><B><FONT face="Times New Roman">* Navigation resources will need to 
+        be rebuilt.*</FONT></B><FONT face="Times New Roman"> 
+    </FONT></LI></UL></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([111472]&nbsp; aicore ainav 
+  ainavigation)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated change #111135 from RDR2 branch: 
+    </FONT>
+    <LI><FONT face="Times New Roman">Added a virtual function 
+    navSpace::GetNodeFrameOfReference() and implemented it for 
+    navSpacePathObjects, navSpaceHierarchy, and navSpaceMesh. </FONT>
+    <LI><FONT face="Times New Roman">navPoint::AddToPath() now adds to the path 
+    using the frame of reference of the destination node. This is a little odd 
+    in the case when the navPoint itself also has a potentially different frame 
+    of reference, but I think it's the right thing to do. </FONT>
+    <LI><FONT face="Times New Roman">Added an aiFrameOfReferenceGuid to the 
+    navPathActionData... structs that contain positions. If set to something 
+    else than the world space ID, the position member variables will be relative 
+    to that frame of reference, but within the navigation system that's been 
+    taken care of already by using accessors to obtain world space positions. 
+    </FONT>
+    <LI><FONT face="Times New Roman">Added an aiFrameOfReferenceGuid parameter 
+    to the relevant navPathAction::Action...() functions, as well as to the 
+    wrapper functions in navPath. They all have default values, so existing code 
+    should function like before. </FONT>
+    <LI><FONT face="Times New Roman">With these changes, an AI actor can find a 
+    basic path on a movable nav mesh chunk, and the path returned to the user 
+    will move with the mesh chunk. At the moment, this only works correctly with 
+    path postprocessing disabled. </FONT>
+    <LI><B><FONT face="Times New Roman">API changes</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added GetNodeFrameOfReference() in 
+      navSpace, navSpacePathObjects, navSpaceHierarchy, and navSpaceMesh. 
+</FONT>
+      <LI><FONT face="Times New Roman">Added some accessors to 
+      aiFrameOfReferencePosition. </FONT>
+      <LI><FONT face="Times New Roman">Various Action...() functions in 
+      navPathActionData... and navPathAction classes now take an 
+      aiFrameOfReferenceGuid as the last parameter, defaulting to world space. 
+      </FONT>
+      <LI><FONT face="Times New Roman">Positional member variables in 
+      navPathActionData... structs may now be relative coordinates, but only 
+      when pathfinding on movable mesh chunks. </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([111473]&nbsp; aicore ainav)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated change #111280 from RDR2 branch: 
+    </FONT>
+    <LI><FONT face="Times New Roman">Made navPathPostProcessor work with path 
+    waypoints that are relative to some frame of reference, preserving that 
+    information in the resulting path. Should work both for the simple 
+    point-to-point postprocessing and the corner rounding, though in my tests so 
+    far all waypoints on the path have either all been in world space, or 
+    relative to a single other frame of reference. </FONT>
+    <LI><FONT face="Times New Roman">Due to how a lot of the code used by 
+    navPathPostProcessor is shared with navPathExec, navPathExec also has much 
+    better frame of reference awareness now. </FONT>
+    <LI><B><FONT face="Times New Roman">API changes</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added 
+      aiFrameOfReferencePosition::RelativeToWorld() (static). </FONT>
+      <LI><FONT face="Times New Roman">Added 
+      navPathActionDataGoToPoint::GetFrameOfReferencePosition(). </FONT>
+      <LI><FONT face="Times New Roman">Declared 
+      aiFrameOfReferencePosition::RelativeToWorld() to return a Vector3::Return 
+      instead of a __vector4. </FONT>
+      <LI><FONT face="Times New Roman">navPathWaypointFinder::FindWaypoint() now 
+      takes an aiFrameOfReferencePosition instead of a Vector3 for the input and 
+      output positions, and returns only one corner position, not two, as only 
+      one would have any real meaning for the user, depending on the turn 
+      direction. Also, that corner position is relative to the same frame of 
+      reference as the output position (though this will be the world space if 
+      that's the only frame of reference). This function is probably only called 
+      from navPathExec and navPathPostprocessor. </FONT>
+      <LI><FONT face="Times New Roman">navPathExec::CurrentWaypointGet() now 
+      returns a Vector3::Return instead of a const Vector3 &amp;.</FONT> 
+      <LI><FONT face="Times New Roman">Added 
+      navPathExec::CurrentWaypointGetAsFrameOfRefPos(). </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([111573]&nbsp; ainav ainavigation 
+  airesourcecompiler)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Moved the navStreamingMeshDataWriter class 
+    out from 'ainavigation/gridworld.cpp', over to the tool side, in 
+    'airesourcecompiler/meshstreamwriter.h'. </FONT>
+    <LI><FONT face="Times New Roman">Moved other resource-building code in 
+    'ainavigation/gridworld.cpp' to 'airesourcecompiler/meshstreamwriter.h'. 
+    </FONT>
+    <LI><FONT face="Times New Roman">Added ai::g_NavMeshExt, declared in 
+    'ainavigation/resourceversions.h' and defined in 
+    'ainavigation/gridworld.cpp' for now, to replace the s_NavMeshExt that was 
+    in 'gridworld.cpp'. navStreamingMeshDataWriter is otherwise independent from 
+    navLevelGridWorld, so I didn't want to make it a static member variable 
+    there. </FONT>
+    <LI><FONT face="Times New Roman">Added a 'post_makefile.bat' to 
+    'airesourcecompiler', to make 'airc' link with some compression libraries. I 
+    haven't confirmed it, but I think it probably didn't link before I messed 
+    with it today. </FONT>
+    <LI><B><FONT face="Times New Roman">API changes</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">navLevelGridWorld::BuildResources(), 
+      which was virtual, is gone. Resource compilers should instead call the new 
+      function ai::BuildGridWorldResources(), as declared in 
+      'airesourcecompiler/gridworldwriter.h'. If something was actually making 
+      use of it being virtual, it should be possible to override 
+      aiResourceCompiler::BuildResource() instead, and in most cases just 
+      overriding CreateRscChunk() should be enough. </FONT>
+      <LI><FONT face="Times New Roman">navStreamingMeshDataWriter is now inside 
+      the rage::ai namespace instead of the global one, though it was declared 
+      in a .cpp file before so it shouldn't make much difference. </FONT>
+      <LI><FONT face="Times New Roman">navLevelGridWorld::CreateRscChunk() is 
+      now public, so we can create resource compilers that are well separated 
+      from the runtime code.</FONT> 
+      <LI><FONT face="Times New Roman">Note that this should not affect how MC4 
+      resources are built, as the static resource building functions in 
+      navLevelSimpleMesh were left alone. Would still be nice to move them over 
+      to the tool side though.</FONT> <BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Networking</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([111167]&nbsp; snet)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/111166?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>111166</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 111166 by 
+    kbaca@KEVINBACA-001 on 2007/08/10 07:46:17</FONT></U> 
+    <LI><B><FONT face="Times New Roman" color=#000000>API CHANGES</FONT></B> 
+    <UL>
+      <LI><FONT face="Times New Roman" 
+      color=#000000>snSession<BR>=========<BR>Added IsInMatch() - returns true 
+      if there is a match in progress and the given gamer is in the 
+      match.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([111322]&nbsp; rline)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">rlSystemUi<BR>==========<BR>Added 
+      ShowGamerFeedbackUi() - On Xbox shows the player review UI. Has no affect 
+      on non-xbox platforms.</FONT> <BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([111119]&nbsp; phbound) While writing my PPP 
+  today I had an epiphany that loading curved bounds from files would work fine 
+  if I just re-enabled this code. It's actually perfectly all right if we don't 
+  know about the curved edges/faces in the bound when we quantize the vertex 
+  locations because we're not going to be un-quantizing anything other than the 
+  vertex locations and we're no longer directly using the bounding box min when 
+  unquantizing so it's all right if they've changed later (and, in this case, 
+  it's important for them to change because they need to include additional 
+  features of the bound for proper collision).</FONT> 
+  <LI><FONT face="Times New Roman">([111040]&nbsp; phcore physics)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/102008?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>102008</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 102008 by 
+    charles@CEUBA on 2007/05/29 14:43:09</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added pfdraw filtering by 
+      include flags; renamed BoundFlags group to TypeFlagFilter; if the 
+      TypeFlagFilter group is disabled, no filtering will take place.</FONT> 
+      </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([111083]&nbsp; viewfragnm)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/111082?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>111082</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 111082 by 
+    charles@CEUBA on 2007/08/09 14:58:21</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added support for integer 
+      and Vector3 parameter types.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([111553]&nbsp; phbullet physics)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrate Change 111548 by 
+    efoss@efoss-north-002 on 2007/08/14 10:44:44</FONT> 
+    <LI><FONT face="Times New Roman">Made normal filtering runtime switchable, 
+    and defaulted it to off. It is the cause of prop fallthroughs we have been 
+    seeing for a while. Also moved the define for it into the cpp file in case 
+    we want to turn it off at compile time more easily later.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([111315]&nbsp; physics)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrate Change 111313 by 
+    efoss@efoss-north-002b on 2007/08/13 06:38:31 </FONT>
+    <LI><FONT face="Times New Roman">Converted shape objects to use the same 
+    composite iteration method as other shape tests, handled in the shape test 
+    itself instead of the collision code. This allows a retest to test just the 
+    bound hit on the original TestInLevel, instead of retesting the entire car 
+    for each contact.</FONT> 
+    <LI><FONT face="Times New Roman">Added debug drawing to retests, in a 
+    slightly more bluish color scheme.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([111676]&nbsp; phbound phbullet vector) 
+  Added a VEC3_THIRD and VEC3_QUARTER because I believe that they're common 
+  enough for their presence to be warranted. I also changed over a few places to 
+  use them. I have boundpolyhedron.cpp checked out for other reasons so I 
+  haven't committed the change there and there were at least other places that 
+  declared static vectors like these that should also be switched over.</FONT> 
+  <LI><FONT face="Times New Roman">([111760]&nbsp; phbound)\</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added solid drawing for curved geometry 
+    bounds, and made faces with outward curvature draw a grid of triangles on 
+    the curved surface</FONT> 
+    <LI><FONT face="Times New Roman">Set the curvature center for flat polygons 
+    on curved geometry bounds, just for bound drawing</FONT> 
+<BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Particles</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([111158]&nbsp; rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">RMPTFXMGR.Update() now calls new funcitons 
+    UpdateBegin and UpdateEnd. </FONT>
+    <LI><FONT face="Times New Roman">Instead of calling Update, on PS3 you can 
+    call UpdateBegin which starts some SPU jobs to handle the update. Then call 
+    UpdateEnd() later on to process any effects that the SPUs couldn't handle 
+    and finish up.</FONT> 
+    <LI><FONT face="Times New Roman">Also added a drawable stringmap similar to 
+    the textures stringmap, so we don't create more than one of each drawable 
+    when they're multiply referenced</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([111146]&nbsp; rmptfx) SPU update on by 
+  default </FONT>
+  <LI><FONT face="Times New Roman">([111522]&nbsp; rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added m_LODScale to ptxeffectinst for 
+    procedural control over LOD and culldistance ranges</FONT> 
+    <LI><FONT face="Times New Roman">Added SetLODScalar and GetLODScalar 
+    Accessors</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([111525]&nbsp; rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Pass down parent effect inst's procedural 
+    control values to any spawned effect instances: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">collision set </FONT>
+      <LI><FONT face="Times New Roman">lod scalar </FONT>
+      <LI><FONT face="Times New Roman">color tint</FONT> 
+      <LI><FONT face="Times New Roman">alpha tint</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([111312]&nbsp; rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added new ptxmodel property RotationSpeed 
+    </FONT>
+    <LI><FONT face="Times New Roman">-use this prop to specify the exact 
+    rotation speed (tuned over particle life) </FONT>
+    <LI><B><FONT face="Times New Roman">breaks resources</FONT></B> 
+    <LI><FONT face="Times New Roman">moved u8 m_RndRotVel from sprite specific 
+    to particle generic </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">([111754]&nbsp; rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Switch back to std::sort for particle 
+    sorting. </FONT>
+    <LI><FONT face="Times New Roman">Added widget for toggling between back to 
+    radix sort. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">([111756]&nbsp; ParticleEditor sample_rmptfx 
+  rmptfx exes)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Upped interface communication version to 
+    3.24 </FONT>
+    <LI><B><FONT face="Times New Roman">breaks resources</FONT></B> 
+    <LI><FONT face="Times New Roman">Added callback functors to 
+    ptxeffectinstance: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">SetOnStartFunctor </FONT>
+      <LI><FONT face="Times New Roman">SetOnStopFunctor </FONT>
+      <LI><FONT face="Times New Roman">SetOnRecycleFunctor </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">Added default effect instance callback 
+    functors to ptxmanager </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">SetDefaultFxInstOnStartFunctor </FONT>
+      <LI><FONT face="Times New Roman">SetDefaultFxInstOnStopFunctor </FONT>
+      <LI><FONT face="Times New Roman">SetDefaultFxInstOnRecycleFunctor 
+      </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">If artist ticks the new "use default 
+    callbacks" tickbox then all instances using that effectrule will set their 
+    internal callback functors automatically to the default ones within the 
+    manager provided by your game.</FONT> 
+    <LI><FONT face="Times New Roman">Sample viewer provides an example of this, 
+    setting the default callback to simple display messages.</FONT> 
+  <BR></LI></UL></LI></UL></BODY></HTML>

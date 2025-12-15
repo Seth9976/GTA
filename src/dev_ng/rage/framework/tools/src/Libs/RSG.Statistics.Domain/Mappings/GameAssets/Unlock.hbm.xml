@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping assembly="RSG.Statistics.Domain" namespace="RSG.Statistics.Domain.Entities.GameAssets" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="Unlock" table="UnlockTable">
+    <!-- DomainEntityBase Properties -->
+    <id name="Id" generator="native" />
+    <property name="CreatedOn" not-null="true" />
+
+    <!-- Unlock Properties -->
+    <property name="Name" not-null="true" />
+    <property name="Rank" not-null="false" />
+    <many-to-one name="UnlockType" column="UnlockTypeId" not-null="true" />
+  </class>
+</hibernate-mapping>

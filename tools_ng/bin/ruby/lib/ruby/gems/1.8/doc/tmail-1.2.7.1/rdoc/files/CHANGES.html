@@ -1,0 +1,337 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!DOCTYPE html 
+     PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+     "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+  <title>File: CHANGES</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+  <meta http-equiv="Content-Script-Type" content="text/javascript" />
+  <link rel="stylesheet" href=".././rdoc-style.css" type="text/css" media="screen" />
+  <script type="text/javascript">
+  // <![CDATA[
+
+  function popupCode( url ) {
+    window.open(url, "Code", "resizable=yes,scrollbars=yes,toolbar=no,status=no,height=150,width=400")
+  }
+
+  function toggleCode( id ) {
+    if ( document.getElementById )
+      elem = document.getElementById( id );
+    else if ( document.all )
+      elem = eval( "document.all." + id );
+    else
+      return false;
+
+    elemStyle = elem.style;
+    
+    if ( elemStyle.display != "block" ) {
+      elemStyle.display = "block"
+    } else {
+      elemStyle.display = "none"
+    }
+
+    return true;
+  }
+  
+  // Make codeblocks hidden by default
+  document.writeln( "<style type=\"text/css\">div.method-source-code { display: none }</style>" )
+  
+  // ]]>
+  </script>
+
+</head>
+<body>
+
+
+
+  <div id="fileHeader">
+    <h1>CHANGES</h1>
+    <table class="header-table">
+    <tr class="top-aligned-row">
+      <td><strong>Path:</strong></td>
+      <td>CHANGES
+      </td>
+    </tr>
+    <tr class="top-aligned-row">
+      <td><strong>Last Update:</strong></td>
+      <td>Mon Nov 22 13:50:01 +0000 2010</td>
+    </tr>
+    </table>
+  </div>
+  <!-- banner header -->
+
+  <div id="bodyContent">
+
+
+
+  <div id="contextContent">
+
+    <div id="description">
+      <h3>1.2.7.1 / 2010-02-07</h3>
+<ul>
+<li>Fixed stray ruby-debug
+
+</li>
+<li>Re indented RChardet, and handled old syntax
+
+</li>
+</ul>
+<h3>1.2.3.1 / 2008-04-11</h3>
+<ul>
+<li>Closed 19429 - Installing <a href="../classes/TMail.html">TMail</a> on
+Windows with the gem
+
+</li>
+</ul>
+<h3>1.2.3 / 2008-04-11</h3>
+<ul>
+<li>Closed 18881 - <a href="../classes/TMail.html">TMail</a> goes into an
+endless loop if sent an crafted email
+
+</li>
+<li>Closed 19203 - <a href="../classes/TMail.html">TMail</a> errors in Ruby
+1.9.1 on invalid multibyte chars.
+
+</li>
+<li>Closed 18814 - Fixed attchment.rb failing on mail part that had a nil
+content-type
+
+</li>
+<li>Closed 18516 - Fix TMail::Mail#preamble, and add preamble= (Charles Lowe)
+(233)
+
+</li>
+<li>Applied patch 18515 to remove ftools from test case (Charles Lowe) (232)
+
+</li>
+<li>A lot of documentation patches to the mail and utils and net files. Also
+added &quot;log/BugTrackingLog.txt&quot; for myself as my bug log got
+clobbered by the new changelog.txt format. (231)
+
+</li>
+</ul>
+<h3>1.2.2 / 2008-03-07</h3>
+<ul>
+<li>Fixed install bug with gem pacakge (1.2.1 was not compiling on gem install)
+
+</li>
+<li>A <em>LOT</em> more documentation&#8230;!
+
+</li>
+<li>More documentation - (Mikel)
+
+</li>
+<li>Applied Ruby 1.9 patches to the library - All tests passing now - (Mikel)
+
+</li>
+<li>Closed 17719 - Fixed UNIXMbox code - readonly was not working and raising
+an exception. Now works.
+
+</li>
+<li>Closed 18038 - Multiple froms not being parsed correctly, added a test case
+to cover this and show the correct handling - (Mikel)
+
+</li>
+</ul>
+<h3>1.2.1 / 2008-01-11</h3>
+<ul>
+<li>More documentation (Mikel)
+
+</li>
+<li>Added 15 test cases from the Rails ActionMailer to <a
+href="../classes/TMail.html">TMail</a>
+
+</li>
+<li>Changed mailscanner to tmailscanner (mailscanner is copyrighted)
+
+</li>
+<li>Closed Bug - Handled quote boundary being gready on content-type header (M.
+Mondragon)
+
+</li>
+<li>Closed 16025 - Fixed scanner.rb so it passes same tests as scanner.c
+
+</li>
+<li>Closed 16283 - Handled incorrect decoding of attachments (M. Aoki - garyo)
+
+</li>
+<li>Closed 16899 - HeaderField.new_from_port and added test cases to cover this
+code (Maarten O.)
+
+</li>
+<li>Closed 16900 - UNIXMbox.fromaddr missing port param and does not return
+Envelope Sender (Maarten O.)
+
+</li>
+</ul>
+<h3>1.2.0 / 2007-11-29</h3>
+<ul>
+<li>5 major enhancements:
+
+<ul>
+<li>Extensive documentation work. (mikel)
+
+</li>
+<li>Renamed scanner_c.c to mailscanner.c. (trans)
+
+</li>
+<li>Removed base64 c extension. It&#8216;s speed benefit was negligable (only
+0.2 sec over 10000 sizable encode/decode runs) (trans)
+
+</li>
+<li>Closed 15445 - TMail::Mail#create_forward now returns a new Mail object
+that has the original mail as an encoded 7 bit multipart attachment. Also
+moved create_forward and create_reply from tmail/net into tmail/interface
+as it makes more sense to have it there. (mikel)
+
+</li>
+<li>Closed 15643 - TMail::Mail#reply_addresses was returning an empty array if
+reply_to was set to nil (ie, the header field existed but was empty)
+instead of returning the from address or default. (mikel)
+
+</li>
+<li>Closed 16025 - <a href="../classes/TMail.html">TMail</a> scanner.rb would
+not parse ATOM chars correctly making it fail tests where the C version
+passed them. Fixed this by updating the Scanner.rb version to be in step
+with the C version (there was an extra @ symbol in the ATOM CHARS
+definition that was not in the C version.) (mikel)
+
+</li>
+<li>Fixed scanner.rb so that it would pass the same tests that the C version
+does - had a sundry @ symbol inside of the ATOM CHARS
+
+</li>
+</ul>
+</li>
+<li>3 minor enhancements:
+
+<ul>
+<li>Renamed scanner_c.c to tmailscanner.c (trans)
+
+</li>
+<li>Changed TMail::Mail#sender to have a default &quot;default&quot; value of
+nil to be in alignment with all the other interface methods (mikel)
+
+</li>
+<li>Made base64_decode and base64_encode into ! versions as they are
+destructive on the mail body (encodes the body to base64 or decodes it),
+made aliases for base64_decode and base64_encode to point back to the bang
+versions. Doing this with a view to change base64_encode to a non
+destructive version (returns the encoded body) in future versions. (mikel)
+
+</li>
+</ul>
+</li>
+</ul>
+<h3>1.1.1 / 2007-11-05</h3>
+<ul>
+<li>3 major enhancement:
+
+<ul>
+<li>Created unified package, for installation in any platform.
+
+</li>
+<li>Added require_arch.rb to facilitate multi-platform support.
+
+</li>
+<li>If compilation fails, set NORUBYEXT=&quot;true&quot; and reinstall.
+
+</li>
+</ul>
+</li>
+<li>3 minor enhancement:
+
+<ul>
+<li>Fixed line wrapping of long header fields so that they wrap at the correct
+whitespace points.
+
+</li>
+<li>Fixed bug where re-assigning the mail.body to existing mail object that
+already had a parsed body would not re-parse the body.
+
+</li>
+<li>Started documenting the source code&#8230; lots more to do.
+
+</li>
+</ul>
+</li>
+</ul>
+<h3>1.1.0 / 2007-10-28</h3>
+<ul>
+<li>1 minor enhancements:
+
+<ul>
+<li>Changed the quoting of paramaters in the header fields to wrap double
+quotes around fields that are needed to be quoted.
+
+</li>
+<li>Removed keeping double quotes around a filename that does not need double
+quotes per RFC 1521
+
+</li>
+<li>More clean up and getting tests passing. Now standing at 2 failures out of
+3366 assertions. One is the incorrect handling of &quot;@&quot;@test.com
+(returns @@test.com) and the other is a japanese encoding issue.
+
+</li>
+</ul>
+</li>
+</ul>
+<h3>1.0.0 / 2007-10-28</h3>
+<ul>
+<li>1 major enhancement:
+
+<ul>
+<li><a href="../classes/TMail.html">TMail</a> is now released as a GEM!
+
+</li>
+</ul>
+</li>
+<li>2 minor enhancements:
+
+<ul>
+<li>Fixed bug 15077 - <a href="../classes/TMail.html">TMail</a> now recognizes
+attachments as soon as they are added to the body.
+
+</li>
+<li>Refactored handling of quotations in header fields - now cleaner
+
+</li>
+</ul>
+</li>
+</ul>
+
+    </div>
+
+
+   </div>
+
+
+  </div>
+
+
+    <!-- if includes -->
+
+    <div id="section">
+
+
+
+
+
+      
+
+
+    <!-- if method_list -->
+
+
+  </div>
+
+
+<div id="validator-badges">
+  <p><small><a href="http://validator.w3.org/check/referer">[Validate]</a></small></p>
+</div>
+
+</body>
+</html>

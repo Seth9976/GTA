@@ -1,0 +1,20 @@
+USING "rage_builtins.sch"
+USING "globals.sch"
+
+#IF IS_FINAL_BUILD
+	SCRIPT 
+	ENDSCRIPT
+#ENDIF
+
+#IF IS_DEBUG_BUILD
+
+	USING "veh_play_widget.sch"
+	
+	SCRIPT
+		WHILE (TRUE	)
+			WAIT(0)
+			DO_VEHICLE_REC_PLAYBACK_WIDGET(TRUE)
+		ENDWHILE
+	ENDSCRIPT
+
+#ENDIF

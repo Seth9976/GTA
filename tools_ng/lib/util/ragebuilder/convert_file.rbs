@@ -1,0 +1,30 @@
+--
+-- File:: convert_file.rbs
+-- Description:: Top-level individual file conversion script for Ragebuilder.
+--
+
+require("convert.rbs")
+
+build = get_param("build")
+shader = get_param("shader")
+shaderdb = get_param("shaderdb")
+src = get_param("src")
+dst = get_param("dst")
+platform = get_param("platform")
+folder = get_param("folder")
+temporary = get_param("temporary")
+rebuild = get_param("rebuild")
+options = get_param("options")
+toolsconfig = get_param("toolsconfig")
+materials = get_param("materials")
+procedurals = get_param("procedurals")
+core_assets = get_param("core_assets")
+assets = get_param("assets")
+metadata_definitions = get_param("metadata_definitions")
+
+temporary = temporary == "true"
+rebuild = rebuild == "true"
+
+convert2(src, dst, platform, build, materials, procedurals, shader, shaderdb, options, "X:/gta5/tools_ng/etc", core_assets, assets, metadata_definitions)
+
+-- convert_file.rbs

@@ -1,0 +1,352 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR239 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.2900.3132" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Michael Erickson<BR><B>Sent:</B> Tuesday, July 24, 2007 3:04 
+PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> RAGE 
+- WR239 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P><FONT face="Times New Roman">RAGE users,</FONT> </P>
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the WR239 release of RAGE.&nbsp; 
+</FONT><BR><FONT face="Times New Roman" color=#000000>This list is intended to 
+capture changes that end-users of Rage should be aware of – e.g. changes to 
+</FONT><BR><FONT face="Times New Roman" color=#000000>API, functionality, module 
+structure, resource versions, command-lines, code semantics, supported external 
+tools,</FONT><FONT face="Times New Roman" color=#0000ff></FONT> <FONT 
+face="Times New Roman" color=#000000>etc.&nbsp; </FONT></P>
+<P><FONT 
+face="Times New Roman">_____________________________________________</FONT> </P>
+<P><B><FONT face=Arial color=#0000ff>Miscellaneous</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([108440]&nbsp; bin grcore fx2cgtranslator 
+  exes)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Major update of the effect framework to 
+    support Sony Cgb format (Cg doesn't work on an SPU).</FONT><B> <FONT 
+    face="Times New Roman">You will need to recompile all shaders. The best way 
+    to do this is a full rebuild.</FONT></B><FONT face="Times New Roman"> 
+</FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Broke config defines into a separate file 
+      for easier sharing. </FONT>
+      <LI><FONT face="Times New Roman">Moved a bunch of Win32-specific code in 
+      effect_common into effect_d3d where it belonged. </FONT>
+      <LI><FONT face="Times New Roman">INCR and DECR stencil states in effect 
+      compiler renamed to INCRWRAP and DECRWRAP to match the underlying 
+      definitions. </FONT>
+      <LI><FONT face="Times New Roman">Cgb format parameter overhead is much 
+      less, and we completely strip most of it out and reformat it to serve our 
+      purposes. Furthermore, we store the fragment microcode compressed in 
+      memory and decompress on the SPU when using SPU shader patching. I hope to 
+      save well over a megabyte on GTA4 between Cgb being smaller in general, 
+      and storing compressed ucode.</FONT> 
+      <LI><FONT face="Times New Roman">User plane clipping is temporarily busted 
+      because the output attribute mask in a vertex shader has been removed from 
+      Cgb for some reason</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([108403]&nbsp; HelpGeneratorCore bin)</FONT> 
+
+  <UL>
+    <LI><B><FONT face="Times New Roman">NEW FEATURES</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Added capability to process more than one 
+      dtx file per directory. Unfortunately, you cannot control where the topics 
+      from the second file are placed in the Table of Contents, but you can 
+      still use the &lt;GROUP&gt; tag to place them under topics defines in the 
+      main dtx file. NOTE: If there is more than one topic with the same name, 
+      Doc-O-Matic only shows the contents of the one that was defined 
+      last.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([108317]&nbsp; VisualObjDump 
+  Properties) Added tool that lets you load objdump data from an elf into a grid 
+  view, lets you sort and filter it.</FONT> 
+  <LI><FONT face="Times New Roman">([108679]&nbsp; input)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/108675?ac=10"><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>108675</FONT></U></B></A><B><U></U></B><U></U><U></U> 
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 108675 by 
+    adam@ADAMFOWLER-001 on 2007/07/23 13:23:56</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>TCR requires keyboard 
+      support in the final build</FONT> 
+      <UL>
+        <LI><FONT face="Times New Roman" color=#000000>TCR # 043 TID Keyboard 
+        Support</FONT> 
+        <UL>
+          <LI><FONT face="Times New Roman" color=#000000>Requirement Games that 
+          support a virtual keyboard must also accept input from a physical text 
+          input device (TID).</FONT> </LI></UL></LI></UL></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([108683]&nbsp; file)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>INTEGRATED</FONT> <FONT 
+    face="Times New Roman">CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/108625?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>108625</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 108625 by 
+    graeme.williamson@graemewilliamson_rage on 2007/07/23 10:52:51</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Xenon</FONT> 
+      <UL>
+        <LI><FONT face="Times New Roman" color=#000000>GetCreator functions for 
+        Xenon - required for TCRs</FONT> 
+        <LI><FONT face="Times New Roman" color=#000000>ALLOWPROFILE_TRANSFER of 
+        save game files on non-FINAL builds. Could be useful during development 
+        for getting save files from QA.</FONT> </LI></UL>
+      <LI><FONT face="Times New Roman" color=#000000>PS3</FONT> 
+      <UL>
+        <LI><FONT face="Times New Roman" color=#000000>GetError() implemented 
+        for PS3</FONT> 
+        <LI><FONT face="Times New Roman" color=#000000>Three new 
+        functions</FONT> 
+        <LI><FONT face="Times New Roman" color=#000000>SetCheckForUserBindErrors 
+        - probably of limited use as it would require all players to have 
+        registered with the PLAYSTATION Network before allowing them to save the 
+        game</FONT> 
+        <LI><FONT face="Times New Roman" color=#000000>SetSaveGameTitle - and 
+        changed the displayname of the individual save games from title to 
+        subtitle</FONT> 
+        <LI><FONT face="Times New Roman" 
+        color=#000000>SetMaxNumberOfSaveGameFilesToEnumerate - if more than 16 
+        files are expected</FONT> </LI></UL></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([108420]&nbsp; VisualObjDump) double click 
+  on a .text line and you get a disassembly window. </FONT>
+  <LI><FONT face="Times New Roman">([108565]&nbsp; lib geom libedgegeom grcore 
+  build)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Edge work in progress: (Nicolas) </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">fixed a buffer ordering issue that caused 
+      memory corruption when using software indices and/or larger output 
+      flavours. there seems to be a serious bug there :-( </FONT>
+      <LI><FONT face="Times New Roman">added set/get accessors for the freeptr 
+      that checks it against the io buffer boundaries. (size of io/scratch 
+      buffers are new parameters of edgeGeomInitialize). </FONT>
+      <LI><FONT face="Times New Roman">cleaned up the vertex cache invalidation 
+      code </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">Rage/edge integration: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">temporarily fixed build issues that 
+      caused some edge spu validation functions not to be called on debug/beta 
+      builds; this should be fixed on the edge side by not using inlines there.. 
+      </FONT>
+      <LI><FONT face="Times New Roman">reduced spurious wakeups (no need to set 
+      the readycount again after releasing the guard) </FONT>
+      <LI><FONT face="Times New Roman">better yielding (synchronisation with 
+      patcher etc) : lwsync before the sendevent job, then sync after it. 
+      </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([108566]&nbsp; edgegeomcompiler)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Edge (Nicolas): </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">enabled software index compression for 
+      non gpu-native built-in flavours</FONT> 
+      <LI><FONT face="Times New Roman">flavour handling is currently in 3 
+      different places :-( that really needs refactoring, but unfortunately I 
+      spent my afternoon on this unexpected memory corruption bug...</FONT> 
+      <BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tools</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([108700]&nbsp; rageShaderMaya)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">(Approved by TL &amp; KR)Dev: Rage Shader 
+    Maya </FONT>
+    <LI><FONT face="Times New Roman">1. Maya breaks the connections to the node 
+    when it is attempting to load/create a different scene. This triggered the 
+    "breakConnectionToAttrib" code causing MTLGEOs to be considered as changed 
+    when they were not.</FONT> 
+    <LI><FONT face="Times New Roman">2. remove delete of UVsets from create uv 
+    sets function</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([108701]&nbsp; grcore grcustom 
+  rageShaderMaya rageShaderViewer)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">(Approved by TL &amp; KR)Dev: viewer 
+    lighting </FONT>
+    <LI><FONT face="Times New Roman">1. (3) Point lights supported </FONT>
+    <LI><FONT face="Times New Roman">2. Draw light positions </FONT>
+    <LI><FONT face="Times New Roman">3. Enable/Disable of active lights 
+    supported and in widgets</FONT> 
+    <LI><FONT face="Times New Roman">4. Toggles for global effect variables 
+    based on MayaViewerGlobalEffectOptions from moduleSettings.xml</FONT> 
+    <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Graphics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([108495]&nbsp; geom grcore grmodel 
+  RageGraphics)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Edge integration work in progress: 
+    (Nicolas) </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">geometry.cpp is still messy, but contains 
+      proper binding code instead of hardcodes </FONT>
+      <LI><FONT face="Times New Roman">flavor selection code is very very 
+      limited and I'm currently working on it </FONT>
+      <LI><FONT face="Times New Roman">partially refactored job management (now 
+      in grcore/edge_jobs.cpp). uses a dynamic (live) jobchain of single jobs 
+      instead of joblists. spu cost is a bit higher but overall it behaves 
+      better on my tests </FONT>
+      <LI><FONT face="Times New Roman">edge is not compiled by default (see 
+      effect_config.h) </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">Notes: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">These changes haven't been tested on 
+      other platforms.</FONT> 
+      <LI><FONT face="Times New Roman">Vproj is untested / hand edited in 
+      notepad, as my local vcproj would break other builds</FONT> 
+  </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([108298]&nbsp; RageSuiteGraphics)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/108176?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>108176</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 108176 by 
+    mkrehan@SANW-MKREHAN on 2007/07/18 15:42:02</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Removed the cloth module 
+      from RageSuiteGraphics - it has been moved to RageSuiteMisc because of its 
+      dependency with the fragment module and had accidentally not been deleted 
+      from its old location.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>This should fix link errors 
+      when using IncrediLink.</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman" color=#000000>appr/ef</FONT> 
+  <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Parser</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([108506]&nbsp; parser) Out-of-lined 
+  parManager::Register. On PS3 it (and more importantly it's call to 
+  atMap::Insert) was getting inlined in all of the generated parser_Register 
+  functions, more than doubling the size of some of the functions.</FONT> 
+  <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Networking</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([108616]&nbsp; rline lsprluploadproxy 
+  sample_snet)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Fixed bug in rlUpload::ReadRecordsByRank; 
+    it was ignoring records that had only been rated once. </FONT>
+    <LI><FONT face="Times New Roman">Added 64 byte userdata field to 
+    rlUploadRecord. This is used by titles to tag records with useful browsing 
+    information, so info can be displayed after a query without needing to 
+    download each file. MC4's LSP server has been updated, as have the Sake 
+    tables.</FONT> 
+    <LI><FONT face="Times New Roman">Added displaying userdata field in records 
+    details of sample_session UI.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([108560]&nbsp; diag)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">diagSpew<BR>========<BR>Added 
+      SetTimestampEnabled()/IsTimestampEnabled() - Enables/disables timestamping 
+      debug output.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([108319]&nbsp; rline 
+  sample_snet)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Improved the argument 
+    checking to rlGamespySake requests.</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>rlUpload functions check for 
+    invalid arguments and fail gracefully, so invalid arguments will not cause 
+    the debug proxy server to assert.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([108608]&nbsp; rline)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/108607?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>108607</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 108607 by 
+    kbaca@KEVINBACA-001 on 2007/07/23 08:46:20</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Changed a memcpy to a 
+      placement new. On PS3 this significantly decreases code size because the 
+      memcpy was inlined and was unaligned meaning it copied one byte at a 
+      time.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([108453]&nbsp; rline system sample_snet 
+  avchat)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">COUNTOF is now an alias of NELEM.</FONT> 
+      <BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([108699]&nbsp; phbullet)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Made a minor change to the comparison 
+    function used for sorting polygons while building BVHs to improve BVH 
+    splitting. Now, a second axis is used to resolve ties along the primary sort 
+    axis. This results in better clustering of 'border' polygons which can 
+    result in tighter nodes further down. </FONT>
+    <LI><FONT face="Times New Roman">In my test case, this change reduced the 
+    BVHMidPhase time by about 10%. For collisions, BVHMidPhase is nearly 
+    insignificant (&lt; 2% of collision time), however, so the change probably 
+    won't be noticable there. Would probably be more noticable for shape tests. 
+    </FONT>
+    <LI><FONT face="Times New Roman">Also added code to consider the centroid of 
+    the polygons themselves (rather than just the centroids of the AABBs of the 
+    polygons) as a further tie-breaker, but that doesn't seem to be so important 
+    so it's disabled for now.</FONT> 
+    <LI><FONT face="Times New Roman">Additionally, there is some functionality 
+    for doing a search for an better splitting point than the median, but it's 
+    debatable whether that's actually advantageous and it needs to be 
+    investigated more so that's disabled as well.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([108532]&nbsp; phbound phcore)</FONT><FONT 
+  face="Times New Roman" color=#000000></FONT> <FONT 
+  face="Times New Roman">Added the most useful BVH debug drawing yet. It's 
+  somewhat difficult to describe exactly what it does, but effectively it allows 
+  you to adjust a scroll bar and see how the polygons get partitioned at each 
+  level in the hierarchy. Toggle it on with the "BVHDepthColoring" 
+  widget.</FONT> 
+  <LI><FONT face="Times New Roman">([108461]&nbsp; fragment) Add an optional 
+  recycling sphere to the fragment manager (disabled unless explicitly enabled). 
+  If enabled, fragments are recycled based on distance from the recycling sphere 
+  instead of their distance inside/outside the view frustrum. Necessary to make 
+  fragment recycling consistant during replay as the replay viewport is 
+  different from the original viewport.</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([108396]&nbsp; diag 
+  physics)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Allow continuing debug replay 
+    testing on data divergence (not on stack trace divergence). </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Reset m_NumCompositeManifolds 
+    inside ReleaseManifold(). I think this fixes the accounting error that was 
+    causing the number of manifolds available in the pool to exceed the total 
+    number.</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>Removed some debug replay 
+    logging from the manifold for variables that aren't always 
+    initialized.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([108350]&nbsp; vehdyna)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/108349?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>108349</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 108349 by 
+    roorda@JROOR-mc4soft on 2007/07/19 14:59:46</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Wheel Intersections - Set 
+      the wheel impact normal to the surface normal while the impact velocity is 
+      still only in the direction of the suspension travel.</FONT> 
+    <BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Particles</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([108457]&nbsp; rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Directional sprites are better than ever 
+    </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">they now use their last position to 
+      determin orientation </FONT>
+      <LI><FONT face="Times New Roman">updated spu vertex buffer builder</FONT> 
+      </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([108448]&nbsp; rmptfx) Added procedural 
+  alphatint scalar to effectinstances</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([108318]&nbsp; rmptfx) Added 
+  Reset() method to reset the scratchpad (useful for reusable scratchpads) 
+  </FONT><BR></LI></UL></BODY></HTML>

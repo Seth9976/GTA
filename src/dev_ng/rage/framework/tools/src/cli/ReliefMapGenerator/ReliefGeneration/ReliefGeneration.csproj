@@ -1,0 +1,95 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{CDA479FD-BEE4-4B95-96E0-69FCF46AE127}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>ReliefGeneration</RootNamespace>
+    <AssemblyName>ReliefGeneration</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="BoundsFile.cs" />
+    <Compile Include="BoundsReporter.cs" />
+    <Compile Include="Bucket.cs" />
+    <Compile Include="ProcessedZipFile.cs" />
+    <Compile Include="Ray.cs" />
+    <Compile Include="Raycast.cs" />
+    <Compile Include="RaycastProcessor.cs" />
+    <Compile Include="RayProcessorArgs.cs" />
+    <Compile Include="ReliefDataGenerator.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Triangle.cs" />
+    <Compile Include="TriangleBucket.cs" />
+    <Compile Include="TriangleCollection.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\..\..\..\..\..\..\3rdParty\dev\cli\DotNetZip\Zip Partial DLL\Zip Partial DLL.csproj">
+      <Project>{D3B0AD67-44D8-4B3D-BED9-CE1FD6DE2C5A}</Project>
+      <Name>Zip Partial DLL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\..\..\..\..\3rdParty\dev\cli\DotNetZip\Zlib\ZlibDotNet.csproj">
+      <Project>{9816BA86-9250-4C00-A912-25F07F8677D1}</Project>
+      <Name>ZlibDotNet</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\libs\RSG.Base.ConfigParser\RSG.Base.ConfigParser_2010.vcxproj">
+      <Project>{29AC4660-B27E-4AE1-9970-A6A3D4F7CC37}</Project>
+      <Name>RSG.Base.ConfigParser</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\libs\RSG.Base.Configuration\RSG.Base.Configuration.csproj">
+      <Project>{7FF0F5E8-A94B-49A4-B659-9E3E5FC34CF7}</Project>
+      <Name>RSG.Base.Configuration</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\libs\RSG.Base\RSG.Base.csproj">
+      <Project>{B7441053-E1C0-47DE-B9B1-3B1E8F1F46EE}</Project>
+      <Name>RSG.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\libs\RSG.Bounds\RSG.Bounds.csproj">
+      <Project>{4FFFB39C-4961-413A-BDEF-6FB635A8DE44}</Project>
+      <Name>RSG.Bounds</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\libs\RSG.Platform\RSG.Platform.csproj">
+      <Project>{275ACB60-6C3D-4BF1-A0E0-EA2475E3F2B4}</Project>
+      <Name>RSG.Platform</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

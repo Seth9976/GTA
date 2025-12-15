@@ -1,0 +1,28 @@
+﻿<UserControl x:Class="MathOperationEditor.OperationElementEditor"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:MathOperationEditor="clr-namespace:MathOperationEditor">
+	<UserControl.Resources>
+		<Style x:Key="OperationsStyle"
+		       TargetType="{x:Type ComboBox}">
+			<Setter Property="HorizontalAlignment"
+			        Value="Center"/>
+			<Setter Property="VerticalAlignment"
+			        Value="Center"/>
+			<Setter Property="Margin"
+			        Value="5,5,5,5"/>
+			<Setter Property="MinWidth"
+			        Value="100"/>
+			<Setter Property="ItemsSource"
+			        Value="{Binding Source={x:Static MathOperationEditor:MathOpType.AllOperations}}"/>
+		</Style>
+	</UserControl.Resources>
+
+	<Border BorderThickness="2"
+	        BorderBrush="Black"
+	        Background="WhiteSmoke">
+		<ComboBox x:Name="operations"
+		          SelectionChanged="OnSelectionChanged"
+		          Style="{StaticResource OperationsStyle}"/>
+	</Border>
+</UserControl>

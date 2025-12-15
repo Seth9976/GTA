@@ -1,0 +1,22 @@
+﻿using System;
+using System.Windows;
+using System.Windows.Data;
+
+namespace Rave.CurveEditor2.Curves
+{
+	public class AxisToMarginConvertor : IMultiValueConverter
+	{
+		public object Convert(object[] values, Type targetType,
+			object parameter, System.Globalization.CultureInfo culture)
+		{
+			return new Thickness(System.Convert.ToDouble(values[0]),
+				System.Convert.ToDouble(values[1]),
+				0, 0);
+		}
+		public object[] ConvertBack(object value, Type[] targetTypes,
+			object parameter, System.Globalization.CultureInfo culture)
+		{
+			throw new NotSupportedException("Cannot convert back");
+		}
+	}
+}

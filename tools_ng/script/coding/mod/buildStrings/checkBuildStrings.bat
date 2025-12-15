@@ -1,0 +1,1 @@
+@%RS_TOOLSROOT%\bin\python\App\python .\checkBuildStrings.py %*

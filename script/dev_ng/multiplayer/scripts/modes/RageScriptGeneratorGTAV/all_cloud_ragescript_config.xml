@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RageScriptConfig>
+    <Files>
+        <Files>$(script)/multiplayer/include/public/freemode_content_generics/fm_content_generic_structs_shared.sch</Files>
+    </Files>
+    <BaseDirectory>$(script)</BaseDirectory>
+    <OutputDebugDirectory>$(script)/multiplayer/scripts/modes/RageScriptGeneratorGTAV/Temp</OutputDebugDirectory>
+    <AlgorithmData>
+        <RageAlgorithmData>
+            <AlgorithmType>Cloud</AlgorithmType>
+            <TemplateFile>$(script)/multiplayer/scripts/modes/RageScriptGeneratorGTAV/Templates/cloud_creator_template.sch</TemplateFile>
+            <Controllers>
+                <ControllerData>
+                    <ControllerType>Creator</ControllerType>
+                    <StructName>MISSION_PLACEMENT_DATA</StructName>
+                    <Handle>sPlacementData</Handle>
+                    <VariableName>sPlacementData</VariableName>
+                    <Name>CREATOR</Name>
+                    <OutputFile>$(script)/multiplayer/include/public/Freemode_Content_Generics/fm_content_generic_structs_shared_output.sch</OutputFile>
+                    <GetCloudDefinitionCall>GET_CLOUD_*NAME*_DATA_*NUMBER*(DATAFILE_DICT &amp;*NAMEDICT*, *StructName* &amp;*VariableName*)</GetCloudDefinitionCall>
+                    <GetCloudCall>GET_CLOUD_*NAME*_DATA_*NUMBER*(*NAMEDICT*, *VariableName*)</GetCloudCall>
+                    <SetCloudDefinitionCall>SET_CLOUD_*NAME*_DATA_*NUMBER*(DATAFILE_DICT &amp;*NAMEDICT*, *StructName* &amp;*VariableName*)</SetCloudDefinitionCall>
+                    <SetCloudCall>SET_CLOUD_*NAME*_DATA_*NUMBER*(*NAMEDICT*, *VariableName*)</SetCloudCall>
+                </ControllerData>
+            </Controllers>
+        </RageAlgorithmData>
+    </AlgorithmData>
+</RageScriptConfig>

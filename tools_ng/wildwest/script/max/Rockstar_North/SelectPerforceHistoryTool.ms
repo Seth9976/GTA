@@ -1,0 +1,1 @@
+fileIn ( RsConfigGetWildWestDir() + "script/3dsmax/General_tools/rsSelectPerforceHistoryTool.ms" )

@@ -1,0 +1,109 @@
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>ComputeSkinMtx now accepts a float4 instead of an int4.  Numerous instances of an IndexVector were deleted from calling code since it's now done internally.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added RebindMaster()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added:<b><br>rage::SPEAKER_ROUTING_LFE_ONLY<br>rage::SPEAKER_ROUTING_REAR_STEREO_LFE<br></b></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added to dcamCam:<br>virtual void Frame(const spdSphere& frameSphere) = 0;</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added DrawIndexedPrimitive()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added SetEdgeModel()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>The default material can now be loaded and saved.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>By default, profile draw items' Begin automatically turns off lighting and sets the world matrix to identity. Parameters were added to override this behavior</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>added grcTexture::SetEffectInfo()<br><br>this function is called when an effect is selecting this grcTexture. the idea is that through this function grcTexture gets a chance to know in which effect(s) this texture is used. this can be helpful if you had a streamable-texture that would update the texture-pointer in all effects that use this texture, once the texture has become resident.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added GetPriority()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added WriteBits(), WriteBitsAt()<br>Added ReadBits(), ReadBitsAt()<br>Added PeekBits(), PeekBitsAt()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added GetBaseBitOffset()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added ReadBits(), WriteBits()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>SetWriteBuffer() and SetReadBuffer() now take all buffer sizes and offsets in bits instead of bytes.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>All functions that previously took a netSyncData parameter now take a netBitBuffer parameter.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added:<br><b>PARAM_HIGHGAIN</b>,<br><b>PARAM_LOWGAIN</b>, and<br><b>PARAM_SLOPE</b><br>to the <b>rage::EffectParameters</b> enum.<br><br>Added:<br><b>FILTER_MODE_LOW_SHELF</b>,<br><b>FILTER_MODE_HIGH_SHELF</b>, and<br><b>FILTER_MODE_DUAL_SHELF</b><br>to the <b>rage::FilterModes</b> enum.<br><br>Changed:<br><b>PARAM_HIGHCUT</b> to <b>PARAM_HIGHCUTFREQ</b> and<br><b>PARAM_LOWCUT</b> to <b>PARAM_LOWCUTFREQ</b><br>in the <b>rage::EffectParamters</b> enum</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Inst behaviors can now override UpdateConstraint to control the way they react to constraints.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>crSkeleton::ResetOffsets() [ADDED]</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added GetUnclippedWindow() - returns unclipped viewport parameters, whereas GetWindow() returns possibly clipped viewport parameters.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added macros BIT_SET, BIT_CLEAR, BIT_ISSET</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Converted macros BIT_SET, BIT_CLEAR, BIT_ISSET to template functions in order to handle u64.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added grcbsAlphaSubtract, which is defined as:<br>GRCDEVICE.SetRenderState(D3DRS_SRCBLEND, D3DBLEND_SRCALPHA);<br>GRCDEVICE.SetRenderState(D3DRS_DESTBLEND, D3DBLEND_ONE);<br>GRCDEVICE.SetRenderState(D3DRS_BLENDOP, D3DBLENDOP_REVSUBTRACT);<br><br></p>
+<!--END_BLOCK:API CHANGES-->

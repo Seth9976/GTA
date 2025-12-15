@@ -1,0 +1,25 @@
+Project DllInject
+
+ConfigurationType exe
+
+RootDirectory .
+
+ForceInclude ..\..\game\basetypes.h
+ForceInclude ..\..\game\game_config.h
+
+IncludePath $(RAGE_DIR)\framework\tools\src\cli\
+IncludePath $(RAGE_DIR)\base\src
+IncludePath $(RAGE_DIR)\3rdParty
+
+Files {
+	main.cpp
+	rage_stubs.cpp
+	..\..\rage\base\src\system\param.cpp
+	..\..\rage\base\src\system\param.h
+}
+
+Libraries {
+#	%RAGE_DIR%\base\src\vcproj\RageCore\RageCore
+#	%RAGE_DIR%\base\src\vcproj\RageGraphics\RageGraphics
+#	%RAGE_DIR%\base\src\vcproj\RageNet\RageNet
+}

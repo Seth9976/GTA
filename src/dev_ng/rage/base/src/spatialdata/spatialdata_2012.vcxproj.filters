@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="tools_ng\etc\projgen">
+      <UniqueIdentifier>{C3FD447F-C90D-6CF0-75B0-C1EC4BCE7A67}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="aabb.h" />
+    <ClInclude Include="aabb_inline.h" />
+    <ClInclude Include="bkdtree.h" />
+    <ClInclude Include="convexhull2d.h" />
+    <ClInclude Include="grid2d.h" />
+    <ClInclude Include="kdop2d.h" />
+    <ClInclude Include="mnbvh.h" />
+    <ClInclude Include="plane.h" />
+    <ClInclude Include="spatialdata.h" />
+    <ClInclude Include="sphere.h" />
+    <ClInclude Include="transposedplaneset.h" />
+    <ClInclude Include="quadtree.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="aabb.cpp" />
+    <ClCompile Include="bkdtree.cpp" />
+    <ClCompile Include="convexhull2d.cpp" />
+    <ClCompile Include="grid2d.cpp" />
+    <ClCompile Include="mnbvh.cpp" />
+    <ClCompile Include="plane.cpp" />
+    <ClCompile Include="spatialdata.cpp" />
+    <ClCompile Include="sphere.cpp" />
+    <ClCompile Include="transposedplaneset.cpp" />
+    <ClCompile Include="quadtree.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="metadata.psc" />
+    <CustomBuild Include="grid2d.psc" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="spatialdata.dtx" />
+  </ItemGroup>
+</Project>

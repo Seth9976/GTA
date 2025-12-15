@@ -1,0 +1,59 @@
+﻿<!--
+    <copyright file="ImageViewer.xaml" company="Rockstar">
+    Copyright © Rockstar Games 2014. All rights reserved
+    </copyright>
+-->
+
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:rsg="http://schemas.rockstargames.com/2013/xaml/editor"
+                    xmlns:local="clr-namespace:RSG.Rag.View"
+                    xmlns:vm="clr-namespace:RSG.Rag.ViewModel.Widgets;assembly=RSG.Rag.ViewModel">
+
+    <rsg:BooleanToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+    <rsg:InvertedBooleanToVisibilityConverter x:Key="InvertedBoolToVisibilityConverter" />
+    
+    <rsg:FilepathToCachedBitmapSourceConverter x:Key="BitmapCachingConverter" />
+    <BitmapImage UriSource="../Resources/blankImage128.png" x:Key="BlankImage" />
+    
+    <DataTemplate DataType="{x:Type vm:ImageViewerViewModel}">
+        <local:WidgetControl NameDock="Top">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                
+                <Image Source="{Binding Path=Filename,
+                                        Converter={StaticResource BitmapCachingConverter},
+                                        TargetNullValue={StaticResource BlankImage}}"
+                       Visibility="{Binding Path=FilenameValid,
+                                            Converter={StaticResource BoolToVisibilityConverter}}"
+                       MaxHeight="400"
+                       MinHeight="100"
+                       MinWidth="100"
+                       Grid.Row="0"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment ="Center" />
+                    
+                <Image Source="{StaticResource BlankImage}"
+                       Visibility="{Binding Path=FilenameValid,
+                                           Converter={StaticResource InvertedBoolToVisibilityConverter}}"
+                       Width="128"
+                       Height="128"
+                       Grid.Row="0"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment ="Center" />
+
+                <Label Grid.Row="1"
+                       HorizontalAlignment="Center"
+                       Visibility="{Binding Path=FilenameValid,
+                                            Converter={StaticResource BoolToVisibilityConverter}}">
+                    <Hyperlink Command="{Binding OpenFileCommand}">
+                        <TextBlock Text="{Binding Filename}" />
+                    </Hyperlink>
+                </Label>
+            </Grid>
+        </local:WidgetControl>
+    </DataTemplate>
+</ResourceDictionary>

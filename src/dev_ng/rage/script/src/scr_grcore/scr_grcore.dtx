@@ -1,0 +1,171 @@
+
+@@Overview
+* Origin Of Module Name *
+Insert origin of module name here.
+
+* Overview *
+Insert overview here.
+
+@@Components
+Here's a table listing the primary components of this module.
+
+@@Relationships
+Insert text with inheritance and dependency info for the
+classes in this library.  Ideally, include UML diagrams
+(as a GIF) followed by any additional explanations.
+
+##BEGIN COMMAND-LINE-SECTION is automatically generated - do not edit this section!
+##END COMMAND-LINE-SECTION is automatically generated - do not edit this section!
+
+@@Working Examples
+##BEGIN SAMPLES-SECTION is automatically generated - do not edit this section!
+@@sample_scr_generic Sample
+<GROUP Working Examples>
+
+This purpose of this sample is to demonstrate how to use Scripts (created
+using the Script Editor and compiled with the Script Compiler) in the rage
+game engine.
+
+The sample is broken into several steps:
+1. Decide whether to run this sample in managed or unmanaged mode.
+2. Initialize the scripting engine
+3. Register additional commands
+4. Create a thread
+5. Update the script threads
+6. Update the script debuggers
+7. Delete the debuggers.
+8. Tear down the script engine.
+
+* Decide whether to run this sample in managed or unmanaged mode. *
+This compile flag is used to switch this sample's script debuggers between managed and unmanaged mode.
+<CODE>
+
+#define UNMANAGED_DEBUGGER 1
+</CODE>
+
+* Initialize the scripting engine *
+Initialize the scrProgram and scrThread classes
+<CODE>
+
+scrProgram::InitClass();
+scrThread::InitClass(127);
+scrThread::AllocateThreads(20);
+
+</CODE>
+In managed mode, you must also initialize the debugger class.
+<CODE>
+
+#if __BANK && !UNMANAGED_DEBUGGER
+scrDebugger::InitClass( 20, false );
+#endif
+</CODE>
+
+* Register additional commands *
+Register the builtin commands.
+<CODE>
+
+scrThread::RegisterBuiltinCommands();
+
+</CODE>
+Register the commands that are unique to this sample.
+<CODE>
+
+rageScriptBindings::Register_grcore(const_cast<grcSetup&>(*m_Setup));
+</CODE>
+
+* Create a thread *
+To load and debug a script in unmanaged mode, create the scrThread and a scrDebugger.
+<CODE>
+
+#if __BANK
+#if UNMANAGED_DEBUGGER
+for (int i = 0; i < m_numScripts; ++i)
+{
+m_debuggers[i] = new scrDebugger( progNames[i], scrThread::CreateThread(progNames[i]) );
+scrThread::LoadGlobalVariableInfo( progNames[i] );
+}
+</CODE>
+To load and debug a script in managed mode, create the scrThread and a scrDebugger, and register that debugger.
+<CODE>
+
+#else
+for (int i=0; i < m_numScripts; i++)
+{
+scrDebugger::RegisterDebugger( new scrDebugger(progNames[i],scrThread::CreateThread(progNames[i])) );
+scrThread::LoadGlobalVariableInfo( progNames[i] );
+}
+#endif // UNMANAGED_DEBUGGER
+</CODE>
+To load a script when __BANK is disabled, just create the scrThread.
+<CODE>
+
+#else
+for (int i=0; i < m_numScripts; i++)
+{
+scrThread::CreateThread( progNames[i] );
+scrThread::LoadGlobalVariableInfo( progNames[i] );
+}
+#endif // __BANK
+</CODE>
+
+* Update the script threads *
+Call the scrThread update function.
+<CODE>
+
+scrThread::UpdateAll(0);
+</CODE>
+
+* Update the script debuggers *
+In unmanaged mode, you must update each one individually
+<CODE>
+
+#if __BANK
+#if UNMANAGED_DEBUGGER
+for (int i = 0; i < m_numScripts; ++i)
+{
+m_debuggers[i]->Update();
+}
+</CODE>
+In managed mode, you can update all of them with one function call.
+<CODE>
+
+#else
+scrDebugger::UpdateAll();
+#endif // UNMANAGED_DEBUGGER
+#endif // __BANK
+</CODE>
+
+* Delete the debuggers. *
+In unmanaged mode, you must delete the debuggers individually.
+<CODE>
+
+#if __BANK
+#if UNMANAGED_DEBUGGER
+for (int i = 0; i < m_numScripts; ++i)
+{
+delete m_debuggers[i];
+}
+</CODE>
+In managed mode, you can tear down everything with 2 function calls.
+<CODE>
+
+#else
+scrDebugger::KillAllDebuggers();
+scrDebugger::ShutdownClass();
+#endif // UNMANAGED_DEBUGGER
+#endif // __BANK
+
+</CODE>
+
+
+* Tear down the script engine. *
+Shutdown the scrThread and scrProgram classes
+<CODE>
+
+scrThread::KillAllThreads();
+scrThread::ShutdownClass();
+scrProgram::ShutdownClass();
+</CODE>
+
+
+##END SAMPLES-SECTION is automatically generated - do not edit this section!

@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<client>
+  <endpoint name="DeploymentVersionConsumer"
+            address="net.tcp://127.0.0.1:9000/DeploymentService/DeploymentVersions.svc"
+            binding="netTcpBinding"
+            bindingConfiguration="defaultNetTcpBinding"
+            contract="RSG.Deployment.Consumers.ServiceContracts.IDeploymentVersionServiceAsync"/>
+</client>

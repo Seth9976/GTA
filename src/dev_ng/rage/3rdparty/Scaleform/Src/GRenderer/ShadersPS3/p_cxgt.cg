@@ -1,0 +1,18 @@
+void main (
+    uniform sampler2D   tex,
+    uniform float4      cmul,
+    uniform float4      cadd,
+
+    float4          color : COLOR,
+    float4          factor : TEXCOORD4,
+    float2          tc0 : TEXCOORD0,
+
+    out float4      ocolor : COLOR)
+{
+    float4 c = lerp (color.abgr, tex2D (tex, tc0), factor.g);
+    c = cmul * c + cadd;
+    c.a = c.a * factor.r;
+    ocolor = c;
+}
+    
+    

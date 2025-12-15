@@ -1,0 +1,19 @@
+<?xml version='1.0'?>
+<!-- 
+ 	File: %RS_TOOLSCONFIG%/automation/notifcations/MapExportNotifications.xml
+ 	
+	Author: David Muir <david.muir@rockstarnorth.com>
+ 	Date: 10 December 2012
+-->
+<recipients>
+	<branches>
+		<branch name="dev">
+			<emailrecipients>
+				<emailrecipient name="$owner" email="" rule="errors,warnings,completed"/>
+				<emailrecipient name="Travis Primm" email="travis.primm@rockstarsandiego.com" rule="all"/>
+				<emailrecipient name="Kevin Weinberg" email="kevin.weinberg@rockstarsandiego.com" rule="all"/>
+				<emailrecipient name="Geoffrey Barber" email="geoffrey.barber@rockstarsandiego.com" rule="all"/>
+			</emailrecipients>
+		</branch>
+	</branches>
+</recipients>

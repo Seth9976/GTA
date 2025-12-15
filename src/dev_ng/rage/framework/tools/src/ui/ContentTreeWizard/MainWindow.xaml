@@ -1,0 +1,40 @@
+﻿<rsg:RsMainWindow x:Class="ContentTreeWizard.MainWindow"
+                  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                  xmlns:rsg="http://schemas.rockstargames.com/2013/xaml/editor"
+                  xmlns:pages="clr-namespace:ContentTreeWizard.WizardPages"
+                  xmlns:res="clr-namespace:ContentTreeWizard.Resources"
+                  Width="680"
+                  Height="500" 
+                  WindowStartupLocation="CenterScreen"
+                  TextOptions.TextFormattingMode="Display"
+                  UseLayoutRounding="True"
+                  ShowHelpButton="True"
+                  ShowMainMenu="False"
+                  ShowToolBarTray="False"
+                  ShowStatusBar="False"
+                  CanMinimiseWindow="False"
+                  CanMaximiseWindow="False">
+
+    <!-- Command Bindings -->
+    <rsg:RsWindow.CommandBindings>
+        <CommandBinding Command="rsg:WizardCommands.Next"
+                        Executed="WizardNext" />
+        <CommandBinding Command="rsg:WizardCommands.Previous"
+                        Executed="WizardPrevious" />
+        <CommandBinding Command="rsg:WizardCommands.Cancel"
+                        Executed="WizardCancel" />
+        <CommandBinding Command="rsg:WizardCommands.Finish"
+                        Executed="WizardFinish" />
+    </rsg:RsWindow.CommandBindings>
+
+    <rsg:Wizard x:Name="Wizard" ShowPageProgress="False" Margin="0,0,7,5">
+        <rsg:Wizard.Pages>
+            <pages:IntroductionPage />
+            <pages:BranchSelectionPage AllowNext="{Binding ProjectAndBranchSelected}" />
+            <pages:FileSelectionPage AllowNext="{Binding FilesSelected}" />
+            <pages:TargetFolderPage />
+            <pages:SummaryPage />
+        </rsg:Wizard.Pages>
+    </rsg:Wizard>
+</rsg:RsMainWindow>

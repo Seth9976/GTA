@@ -1,0 +1,42 @@
+﻿ <!DOCTYPE html>
+<html>
+    <head>
+        <title>@ViewBag.Title</title>
+    	<meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width" />
+		<!-- IE set to latest comp mode -->
+   		<meta http-equiv="X-UA-Compatible" content="IE=edge" >
+
+        <link rel="shortcut icon" href="@Url.Content("~/Content/images/rockstar-icon.png")" />
+
+        <!-- Import Styles -->
+        @Styles.Render("~/Content/themes/smoothness/jqueryuitheme")
+        @Styles.Render("~/Content/shared/generic")
+
+        <!-- Import Scripts -->
+        @Scripts.Render("~/bundles/jquery")
+        @Scripts.Render("~/bundles/jqueryui")
+
+        <script type="text/javascript">
+            var msMinVersion = 10;
+            var mozMinVersion = 4;
+            var unsupportedBrowserPage = "@Url.Content("~/Content/UnsupportedBrowser.html")";
+        </script>
+        @Scripts.Render("~/bundles/detect-browser")
+
+        @Scripts.Render("~/bundles/d3js")
+
+        @Scripts.Render("~/bundles/antiscroll")
+        @Scripts.Render("~/bundles/generic")
+
+    </head>
+
+    <body>
+        @RenderPage("_EmptyNavigation.cshtml")
+
+        <div id="content">
+            @RenderBody()
+        </div>
+    </body>
+
+</html>

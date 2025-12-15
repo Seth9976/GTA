@@ -1,0 +1,358 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!DOCTYPE html 
+     PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+     "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+  <title>Module: Wx</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+  <meta http-equiv="Content-Script-Type" content="text/javascript" />
+  <link rel="stylesheet" href=".././rdoc-style.css" type="text/css" media="screen" />
+  <script type="text/javascript">
+  // <![CDATA[
+
+  function popupCode( url ) {
+    window.open(url, "Code", "resizable=yes,scrollbars=yes,toolbar=no,status=no,height=150,width=400")
+  }
+
+  function toggleCode( id ) {
+    if ( document.getElementById )
+      elem = document.getElementById( id );
+    else if ( document.all )
+      elem = eval( "document.all." + id );
+    else
+      return false;
+
+    elemStyle = elem.style;
+    
+    if ( elemStyle.display != "block" ) {
+      elemStyle.display = "block"
+    } else {
+      elemStyle.display = "none"
+    }
+
+    return true;
+  }
+  
+  // Make codeblocks hidden by default
+  document.writeln( "<style type=\"text/css\">div.method-source-code { display: none }</style>" )
+  
+  // ]]>
+  </script>
+
+</head>
+<body>
+
+
+
+    <div id="classHeader">
+        <table class="header-table">
+        <tr class="top-aligned-row">
+          <td><strong>Module</strong></td>
+          <td class="class-name-in-header">Wx</td>
+        </tr>
+        <tr class="top-aligned-row">
+            <td><strong>In:</strong></td>
+            <td>
+                <a href="../files/lib/wx/accessors_rb.html">
+                lib/wx/accessors.rb
+                </a>
+        <br />
+                <a href="../files/lib/wx/classes/dataformat_rb.html">
+                lib/wx/classes/dataformat.rb
+                </a>
+        <br />
+                <a href="../files/lib/wx/classes/functions_rb.html">
+                lib/wx/classes/functions.rb
+                </a>
+        <br />
+                <a href="../files/lib/wx/helpers_rb.html">
+                lib/wx/helpers.rb
+                </a>
+        <br />
+                <a href="../files/lib/wx/keyword_ctors_rb.html">
+                lib/wx/keyword_ctors.rb
+                </a>
+        <br />
+                <a href="../files/lib/wx/keyword_defs_rb.html">
+                lib/wx/keyword_defs.rb
+                </a>
+        <br />
+                <a href="../files/lib/wx/version_rb.html">
+                lib/wx/version.rb
+                </a>
+        <br />
+            </td>
+        </tr>
+
+        </table>
+    </div>
+  <!-- banner header -->
+
+  <div id="bodyContent">
+
+
+
+  <div id="contextContent">
+
+    <div id="description">
+      <h1>WxSugar - Keyword Constructors Classes</h1>
+<p>
+This extension defines the keyword parameters for <tt>new</tt> methods for
+widgets, windows and frames. It&#8216;s for use with *Keyword Constructors*
+and is no use on its own - except if you are looking for a bug or want to
+add a missing class.
+</p>
+<p>
+For each class, the parameters <b>must</b> be declared in the order that
+they are supplied to wxRuby. A parameter is specified by a symbol name,
+and, optionally, a default argument which will of whatever type the wxRuby
+core library accepts. Because hashes are unordered in Ruby 1.8, if a
+default argument is specified, this must be the last in a list of
+parameters.
+</p>
+<p>
+Some common parameters to constructors such as size, position, title, id
+and so forth always have a standard default argumnet, which is defined in
+keyword_ctors. In these cases, it is not necessary to supply the default
+argument in the definition.
+</p>
+
+    </div>
+
+
+   </div>
+
+    <div id="method-list">
+      <h3 class="section-bar">Methods</h3>
+
+      <div class="name-list">
+      <a href="#M000001">args_as_list</a>&nbsp;&nbsp;
+      <a href="#M000003">define_keyword_ctors</a>&nbsp;&nbsp;
+      <a href="#M000002">find_const</a>&nbsp;&nbsp;
+      </div>
+    </div>
+
+  </div>
+
+
+    <!-- if includes -->
+    <div id="includes">
+      <h3 class="section-bar">Included Modules</h3>
+
+      <div id="includes-list">
+        <span class="include-name"><a href="Wx/KeywordConstructor.html">Wx::KeywordConstructor</a></span>
+      </div>
+    </div>
+
+    <div id="section">
+
+    <div id="class-list">
+      <h3 class="section-bar">Classes and Modules</h3>
+
+      Module <a href="Wx/KeywordConstructor.html" class="link">Wx::KeywordConstructor</a><br />
+Class <a href="Wx/AcceleratorTable.html" class="link">Wx::AcceleratorTable</a><br />
+Class <a href="Wx/Animation.html" class="link">Wx::Animation</a><br />
+Class <a href="Wx/App.html" class="link">Wx::App</a><br />
+Class <a href="Wx/ArtProvider.html" class="link">Wx::ArtProvider</a><br />
+Class <a href="Wx/AuiNotebook.html" class="link">Wx::AuiNotebook</a><br />
+Class <a href="Wx/Bitmap.html" class="link">Wx::Bitmap</a><br />
+Class <a href="Wx/BusyCursor.html" class="link">Wx::BusyCursor</a><br />
+Class <a href="Wx/CheckListBox.html" class="link">Wx::CheckListBox</a><br />
+Class <a href="Wx/Choice.html" class="link">Wx::Choice</a><br />
+Class <a href="Wx/ClientDC.html" class="link">Wx::ClientDC</a><br />
+Class <a href="Wx/Clipboard.html" class="link">Wx::Clipboard</a><br />
+Class <a href="Wx/Colour.html" class="link">Wx::Colour</a><br />
+Class <a href="Wx/ComboBox.html" class="link">Wx::ComboBox</a><br />
+Class <a href="Wx/CommandEvent.html" class="link">Wx::CommandEvent</a><br />
+Class <a href="Wx/ControlWithItems.html" class="link">Wx::ControlWithItems</a><br />
+Class <a href="Wx/DC.html" class="link">Wx::DC</a><br />
+Class <a href="Wx/DataFormat.html" class="link">Wx::DataFormat</a><br />
+Class <a href="Wx/DataObject.html" class="link">Wx::DataObject</a><br />
+Class <a href="Wx/DataObjectSimple.html" class="link">Wx::DataObjectSimple</a><br />
+Class <a href="Wx/Event.html" class="link">Wx::Event</a><br />
+Class <a href="Wx/EvtHandler.html" class="link">Wx::EvtHandler</a><br />
+Class <a href="Wx/Font.html" class="link">Wx::Font</a><br />
+Class <a href="Wx/GenericDirCtrl.html" class="link">Wx::GenericDirCtrl</a><br />
+Class <a href="Wx/Grid.html" class="link">Wx::Grid</a><br />
+Class <a href="Wx/HBoxSizer.html" class="link">Wx::HBoxSizer</a><br />
+Class <a href="Wx/HelpController.html" class="link">Wx::HelpController</a><br />
+Class <a href="Wx/HelpControllerHelpProvider.html" class="link">Wx::HelpControllerHelpProvider</a><br />
+Class <a href="Wx/HelpProvider.html" class="link">Wx::HelpProvider</a><br />
+Class <a href="Wx/HtmlHelpController.html" class="link">Wx::HtmlHelpController</a><br />
+Class <a href="Wx/HtmlWindow.html" class="link">Wx::HtmlWindow</a><br />
+Class <a href="Wx/Icon.html" class="link">Wx::Icon</a><br />
+Class <a href="Wx/IconBundle.html" class="link">Wx::IconBundle</a><br />
+Class <a href="Wx/Image.html" class="link">Wx::Image</a><br />
+Class <a href="Wx/ImageList.html" class="link">Wx::ImageList</a><br />
+Class <a href="Wx/ListBox.html" class="link">Wx::ListBox</a><br />
+Class <a href="Wx/ListCtrl.html" class="link">Wx::ListCtrl</a><br />
+Class <a href="Wx/Locale.html" class="link">Wx::Locale</a><br />
+Class <a href="Wx/MediaCtrl.html" class="link">Wx::MediaCtrl</a><br />
+Class <a href="Wx/Menu.html" class="link">Wx::Menu</a><br />
+Class <a href="Wx/MenuItem.html" class="link">Wx::MenuItem</a><br />
+Class <a href="Wx/Notebook.html" class="link">Wx::Notebook</a><br />
+Class <a href="Wx/Object.html" class="link">Wx::Object</a><br />
+Class <a href="Wx/PaintDC.html" class="link">Wx::PaintDC</a><br />
+Class <a href="Wx/Point.html" class="link">Wx::Point</a><br />
+Class <a href="Wx/PreviewFrame.html" class="link">Wx::PreviewFrame</a><br />
+Class <a href="Wx/Rect.html" class="link">Wx::Rect</a><br />
+Class <a href="Wx/RichTextCtrl.html" class="link">Wx::RichTextCtrl</a><br />
+Class <a href="Wx/SimpleHelpProvider.html" class="link">Wx::SimpleHelpProvider</a><br />
+Class <a href="Wx/Size.html" class="link">Wx::Size</a><br />
+Class <a href="Wx/Sizer.html" class="link">Wx::Sizer</a><br />
+Class <a href="Wx/Sound.html" class="link">Wx::Sound</a><br />
+Class <a href="Wx/SplitterWindow.html" class="link">Wx::SplitterWindow</a><br />
+Class <a href="Wx/StandardPaths.html" class="link">Wx::StandardPaths</a><br />
+Class <a href="Wx/TextCtrl.html" class="link">Wx::TextCtrl</a><br />
+Class <a href="Wx/TextUrlEvent.html" class="link">Wx::TextUrlEvent</a><br />
+Class <a href="Wx/Timer.html" class="link">Wx::Timer</a><br />
+Class <a href="Wx/ToolBar.html" class="link">Wx::ToolBar</a><br />
+Class <a href="Wx/ToolBarTool.html" class="link">Wx::ToolBarTool</a><br />
+Class <a href="Wx/TreeCtrl.html" class="link">Wx::TreeCtrl</a><br />
+Class <a href="Wx/VBoxSizer.html" class="link">Wx::VBoxSizer</a><br />
+Class <a href="Wx/Validator.html" class="link">Wx::Validator</a><br />
+Class <a href="Wx/Window.html" class="link">Wx::Window</a><br />
+Class <a href="Wx/XmlResource.html" class="link">Wx::XmlResource</a><br />
+
+    </div>
+
+    <div id="constants-list">
+      <h3 class="section-bar">Constants</h3>
+
+      <div class="name-list">
+        <table summary="Constants">
+        <tr class="top-aligned-row context-row">
+          <td class="context-item-name">DF_TEXT</td>
+          <td>=</td>
+          <td class="context-item-value">DataFormat.new( DATA_FORMAT_ID_TEXT )</td>
+        </tr>
+        <tr class="top-aligned-row context-row">
+          <td class="context-item-name">DF_BITMAP</td>
+          <td>=</td>
+          <td class="context-item-value">DataFormat.new( DATA_FORMAT_ID_BITMAP )</td>
+        </tr>
+        <tr class="top-aligned-row context-row">
+          <td class="context-item-name">DF_METAFILE</td>
+          <td>=</td>
+          <td class="context-item-value">DataFormat.new( DATA_FORMAT_ID_METAFILE )</td>
+        </tr>
+        <tr class="top-aligned-row context-row">
+          <td class="context-item-name">DF_FILENAME</td>
+          <td>=</td>
+          <td class="context-item-value">DataFormat.new( DATA_FORMAT_ID_FILENAME )</td>
+        </tr>
+        <tr class="top-aligned-row context-row">
+          <td class="context-item-name">DF_UNICODETEXT</td>
+          <td>=</td>
+          <td class="context-item-value">DataFormat.new( DATA_FORMAT_ID_UNICODETEXT )</td>
+        </tr>
+        <tr class="top-aligned-row context-row">
+          <td class="context-item-name">Parameter</td>
+          <td>=</td>
+          <td class="context-item-value">Struct.new( :name, :default )</td>
+          <td width="3em">&nbsp;</td>
+          <td class="context-item-desc">
+A named parameter in a <a href="Wx.html">Wx</a> named-arg parameter list
+
+</td>
+        </tr>
+        <tr class="top-aligned-row context-row">
+          <td class="context-item-name">WXRUBY_VERSION</td>
+          <td>=</td>
+          <td class="context-item-value">'2.8.11'</td>
+        </tr>
+        </table>
+      </div>
+    </div>
+
+
+
+      
+
+
+    <!-- if method_list -->
+    <div id="methods">
+      <h3 class="section-bar">Public Class methods</h3>
+
+      <div id="method-M000001" class="method-detail">
+        <a name="M000001"></a>
+
+        <div class="method-heading">
+          <a href="Wx.src/M000001.html" target="Code" class="method-signature"
+            onclick="popupCode('Wx.src/M000001.html');return false;">
+          <span class="method-name">args_as_list</span><span class="method-args">(param_spec, *mixed_args)</span>
+          </a>
+        </div>
+      
+        <div class="method-description">
+          <p>
+Convert mixed positional / named args into a list to be passed to an
+underlying API method. <tt>param_spec</tt> is an Array of Parameter structs
+containing the keyword name and default value for each possible argument.
+<tt>mixed_args</tt> is an array which may optionally end with a set of
+named arguments
+</p>
+        </div>
+      </div>
+
+      <div id="method-M000003" class="method-detail">
+        <a name="M000003"></a>
+
+        <div class="method-heading">
+          <a href="Wx.src/M000003.html" target="Code" class="method-signature"
+            onclick="popupCode('Wx.src/M000003.html');return false;">
+          <span class="method-name">define_keyword_ctors</span><span class="method-args">(klass_name, &amp;block)</span>
+          </a>
+        </div>
+      
+        <div class="method-description">
+          <p>
+accepts a string unadorned name of a WxWidgets class, and block, which
+defines the constructor parameters and style flags for that class. If the
+named class exists in the available WxRuby, the block is run and the class
+may use keyword constructors. If the class is not available, the block is
+ignored.
+</p>
+        </div>
+      </div>
+
+      <div id="method-M000002" class="method-detail">
+        <a name="M000002"></a>
+
+        <div class="method-heading">
+          <a href="Wx.src/M000002.html" target="Code" class="method-signature"
+            onclick="popupCode('Wx.src/M000002.html');return false;">
+          <span class="method-name">find_const</span><span class="method-args">(sought, prefix = &quot;&quot;)</span>
+          </a>
+        </div>
+      
+        <div class="method-description">
+          <p>
+Given an integer constant <tt>int_const</tt>, returns an array <a
+href="Wx.html">Wx</a> constant names which have this value. If a string
+<tt>prefix</tt> is supplied, find only constants whose names begin with
+this prefix. For example, passing &quot;EVT&quot; would return only
+constants with a name like Wx::EVT_XXX
+</p>
+<p>
+This is primarily useful for debugging, when an unknown constant is
+returned, eg as an event type id.
+</p>
+        </div>
+      </div>
+
+
+    </div>
+
+
+  </div>
+
+
+<div id="validator-badges">
+  <p><small><a href="http://validator.w3.org/check/referer">[Validate]</a></small></p>
+</div>
+
+</body>
+</html>

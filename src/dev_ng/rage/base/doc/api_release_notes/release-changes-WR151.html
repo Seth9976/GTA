@@ -1,0 +1,472 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE></TITLE>
+<META http-equiv=Content-Type content="text/html; charset=us-ascii">
+<META content="MSHTML 6.00.2800.1522" name=GENERATOR></HEAD>
+<BODY><B>Subject:</B> RAGE - WR151 API and other changes release notes<BR><!-- Converted from text/plain format --><FONT face=Arial 
+size=2></FONT><BR><FONT size=2>
+<P>RAGE users, </P>
+<P>Below are notes regarding API and other structural changes that are part of 
+the WR151 release of RAGE. This list is intended to capture changes that 
+end-users of Rage should be aware of - e.g. changes to API, functionality, 
+module structure, resource versions, command-lines, code semantics, supported 
+external tools, etc.</P>
+<P>_____________________________________________</P>
+<P>&nbsp;</P>
+<P>Miscellaneous </P>
+<P>* (data) On __RSCPSN builds, datBase has a hidded pad u32 in it to account 
+for the pointer size difference in the virtual pointer. Now would be a great 
+time to make sure that any classes with virtual functions derive from datBase! 
+Also added appropriate padding to datRef and datOwner under __RSCPSN builds as 
+well. </P>
+<P>* (build, forceinclude) - Renamed RscDebug/Beta/Release to 
+XenonRscDebug/Beta/Release. Added PSNDebug/Beta/Release configurations. 
+Forceinclude filenames changed as well (win32_xenonrscdebug.h, 
+win32_psnrscbeta.h, etc). Added two new symbols to all builds: __RSCXENON and 
+__RSCPSN, which can be used to specify which type of resource build is being 
+created. </P>
+<P>* (diag, system) Added basic implementation of a 'local' tracker. Push 
+function now requires a flag to indicate whether the string is static or not so 
+we know whether we need to copy it into a private string heap or not. Added 
+Report function which dumps the current state out to TTY -- it's already pretty 
+useful even without proper hierarchy information. </P>
+<P>* New command line flag -trackertty logs tracker activity to TTY (for 
+eventual parsing by an external offline tool). New command line flag 
+-trackerlocal creates a local tracker object. Xenon memory managers enhanced to 
+patch into our tracker so that D3D allocations get centrally logged as well. 
+</P>
+<P>* New command line flag -trackertty logs tracker activity to TTY (for 
+eventual parsing by an external offline tool). New command line flag 
+-trackerlocal creates a local tracker object. </P>
+<P>* (diag, system) More tracker improvements; now caches the tracker id in the 
+caller for improved lookup times. Displays amount of memory allocated at 
+startup; can now supply maxPointers on the command line, ie -trackerlocal=100000 
+to allocate space for that many pointers (default is 65536, there is 
+8+sizeof(void*) bytes of overhead per pointer). </P>
+<P>* Internal Push function now requires a reference to a static diagTrackerId 
+(currently a u8) which is assumed to be initialied to zero. It will contain the 
+tag id after the first push call. This is hidden from the caller at present. 
+</P>
+<P>* (diag) Display total number of pointers being tracked, also document where 
+to set a breakpoint such that all untracked memory will be caught so that you 
+can add more RAGE_TRACK calls to your code. </P>
+<P>* (system) New class sysSpinLock; faster than a critical section when you 
+know contention will be pretty low. </P>
+<P>* base\src\system\spinlock </P>
+<P>* (grcore, system, file [TAG: sony_050]) - Since SN Systems says they 
+probably won't have 050 support done until next week, I'm committing my changes 
+(which compile and link but are otherwise totally untested) onto a branch for 
+safe-keeping in case anybody else is interested. </P>
+<P>* (system, file, bin, systrayrfs) </P>
+<P>* Upped SysTrayRfs version number to 1.16 because of exec support. </P>
+<P>* New SysTrayRfs executable with exec support. </P>
+<P>* Excised old coreRawExec code. </P>
+<P>* Added fiRemoteExec which is handled by the server on the target platform. 
+</P>
+<P>* Added sysExec which lets you invoke a process on the host pc (even on 
+Xenon, if rfs is running). </P>
+<P>* If you invoke sysExec with an older version of SysTrayRfs running, you will 
+get a fatal abort "remoteRequest -- unknown command 39" and you'll know it's 
+time to upgrade. </P>
+<P>* int sysExec(const char *commandLine). </P>
+<P>* (system, file) PS3 builds will now attempt to connect back to the host pc 
+(the machine specified by -localhost, which is automatically added by our run 
+wrapper and is also used by rag) on rfs port 9002. (Hint: Add "SysTrayRfs.exe 
+9002" as another startup shortcut). </P>
+<P></P>
+<P>Resource versions </P>
+<P>* Bumped RORC to 14 </P>
+<P></P>
+<P>Tester / samples / vewiers </P>
+<P>* base\tools\rageAnimCompareWrapper/rageAnimCompareWrapper.sln - See Tools 
+</P>
+<P>* base\samples\sample_spatialdata\sample_bdam_iter.sln - See Tools </P>
+<P>* base\tools\ragParticleEditor\ragParticleEditor.sln - See RAG </P>
+<P></P>
+<P>Tools </P>
+<P>* base\samples\sample_spatialdata\sample_bdam_iter.sln - Added utility that 
+takes a bdam tree location and prints out all the child nodes under it </P>
+<P>* base\tools\rageAnimCompareWrapper/rageAnimCompareWrapper.sln - Kevin 
+(rageAnimCompareWrapper) - Added a tool for wrapping around James' AnimComparer 
+to allow you to apply it to multiple animations and get a list of similarities. 
+</P>
+<P>* (xlast2c) Generate IsSet* accessors for each schema field so that 
+applications can easily check which fields have been specified. </P>
+<P>* (sample_simpleworld) </P>
+<P>* Adding the following: </P>
+<P>* Position / Rotation manipulators for orienting entities in the world </P>
+<P>* Frame rate control for animation preview. </P>
+<P>* "Global" Texture loading. (see note below) </P>
+<P>* Support has been added for loading a pre-defined list of "global" textures. 
+These are textures referenced by some shaders, but not directly by the loaded 
+entities themselves. This feature adds two new command line options: </P>
+<P>* -gtlistpath : Path to where the "globaltex.list" file resides </P>
+<P>* -gtpath : Optional path to specify where to load global textures from (if 
+they do not reside in the same directory as textures referenced by the loaded 
+entity). </P>
+<P>* The "globaltex.list" file is a text file that contains a list of shader 
+reference name / file name pairs. For example one such file might contain the 
+following two lines </P>
+<P>* __groundmap ground_ma </P>
+<P>* __skymap sky_map </P>
+<P>* When an entity is loaded, in addition to the textures referenced by the 
+entity, the viewer would attempt to load the textures "ground_map.dds", and 
+"sky_map.dds", setting their texture reference names to "__groundmap" and 
+"__skymap" respectively. </P>
+<P>* (crtools) </P>
+<P>* Added command line animation comparision tool: </P>
+<P>* animcompare -skel=a.skel 
+-anim=a.anim[;start|end|time=x|frame=x|phase=x|search],b.anim... [-csv] 
+[-best|worst] [-samplerate=x] [-noroot] </P>
+<P>* The tool compares animations and returns a measure of how similar they are. 
+You can compare particular points in either or both animations, or search the 
+animations (using an optional sample rate provided) to find the best or worst 
+matching points. You can optionally remove the effects of the root from the 
+comparison. </P>
+<P>* This tool provides a mechanism for verifying that animation sequences (or 
+even looped animations) that are supposed to match up are in fact doing so. You 
+could invoke this tool repeatedly from a script that understands which of your 
+animation assets are supposed to connect together in your game, the results 
+could be ranked in order of similarity - giving your animators a list of where 
+the most probl ematic blends are likely to be. </P>
+<P>* (rageToolCommandCenter, ShellExtensions) Added Windows Shell integration 
+for type files and anim files. (Possibly buggy.) </P>
+<P>* (prttools) </P>
+<P>* Lowered FOV for progressive radiosity </P>
+<P>* Turned off lighting for objects during lexel rendering (uses only 
+lightmaps) </P>
+<P>* Turned back on the 4 block optimization </P>
+<P>* Lightmaps are saved out as "lightmap_01" </P>
+<P>* Second texture set is correctly read back into the mesh </P>
+<P>* (rageRexExportDataNode) Added a compile flag that gets around a bug in 
+Maya7.0. </P>
+<P>* (boundtools) Added some progress messages to octree grid creation tool, 
+makeot. </P>
+<P></P>
+<P>ATL </P>
+<P>* (data, atl) Added new datPointer template, whose job is to basically behave 
+like a normal pointer in all respects, except that on __RSCPSN builds it lives 
+in a union with a u64 in it to get the size right for the target platform. When 
+passing this to a function that needs a pointer by reference, just pass in the 
+.ptr element directly instead. </P>
+<P></P>
+<P>Vector </P>
+<P>Graphics </P>
+<P>* (rmcore) - Added profile drawing of bounding boxes for rmcDrawable objects. 
+</P>
+<P>* rmcLodGroup::GetBoundingBox is now a const method. </P>
+<P>* (grlspshadowmap) - Now able to draw into a shadow map. </P>
+<P>* base\doc\shared\graphics - Adding diagrams for netsynch module 
+documentation. </P>
+<P>* (shader) Added a shader variable for the billboard up vector. </P>
+<P>* (grspeedtree_rmDraw) Added a static member function to gstSpeedTreeData to 
+set the up vector in the billboard leaf shader. </P>
+<P>* (grcore, system, diag, sample_rmcore, grmodel) Removed references to 
+now-removed RageNew macro. Move system/tracker.h over to diag/tracker.h because 
+that seemed a more appropriate place (there's already a lot of stuff in system, 
+and the tracker class will have at least a few concrete sublcasses) </P>
+<P>* (grcore) Renamed float versions SetDefaultSampler/RenderState to 
+SetDefaultFloatSampler/RenderState for clarity and to avoid overload ambiguity 
+problems. </P>
+<P>* (grmodel, bin) Added functionality to allow more than one shader project in 
+a solution. </P>
+<P>* makeshaderworkspace can now take an optional parameter to specifiy the name 
+of the project that shows up in devstudio. If no parameter is specified then the 
+old behavior is used which generates a project named shaders. </P>
+<P>* Added functionality to be able to have multiple preload lists for shaders. 
+</P>
+<P>* grmShaderFactory PreloadShaders( const char *path, bool resetindex = true ) 
+</P>
+<P>* New second parameter to specify wether to reset the shader index or now. If 
+false then current index will be used instead of starting at the beginning. </P>
+<P>* To load multiple shader preload lists you would do the following. </P>
+<P>* PreloadShaders("ShaderPath1"); Start at first index</P>
+<P>PreloadShaders("ShaderPath2", false); Start at next index after shaders from 
+ShaderPath1 </P>
+<P>* (grcore) Added some special-purpose accessors for Wolfgang and his shadow 
+stuff. They have very explicit restrictions on use, refer to the documentation 
+for details. </P>
+<P>* // PURPOSE: Sets camera and view matrix associated with this viewport</P>
+<P>// PARAMS: camMtx - New camera matrix to use</P>
+<P>// viewMtx - New view matrix to use</P>
+<P>// NOTES: This is for special cases like shadows where you want to 
+specify</P>
+<P>// the camera and view matrices directly, and as a full 4x4 matrix.</P>
+<P>// Sphere culling WILL work using this newly specified matrix.</P>
+<P>void SetCameraMtx(const Matrix44 &amp;camMtx,const Matrix44 
+&amp;viewMtx);</P>
+<P></P>
+<P>// PURPOSE: Sets current projection matrix directly for certain special 
+effects.</P>
+<P>// You should generally call GetProjection first and then multiply in</P>
+<P>// your additional transform, because the projection matrix is partially</P>
+<P>// platform-dependent.</P>
+<P>// PARAMS: projMtx - New projection matrix to use.</P>
+<P>// NOTES: The sphere culling line equations will NOT be properly updated if 
+you</P>
+<P>// use this function, so don't expect sphere culling to work. Call</P>
+<P>// ResetPerspective to regenerate the most recently use d perspective 
+matrix</P>
+<P>// and make it active.</P>
+<P>void SetProjection(const Matrix44 &amp;projMtx);</P>
+<P></P>
+<P>// PURPOSE: Restore the previous perspective matrix</P>
+<P>// NOTES: Intended for use after calling SetProjection directly.</P>
+<P>void ResetPerspective(); </P>
+<P>* (grmodel, rmcore) Exposed CPU skinning to the rmcDrawable level. Call 
+rmcDrawable::EnableCPUSkinning before calling rmcDrawable::Load. You then need 
+to call rmcDrawable::Skin with the appropriate matrices and lod index for the 
+models to be skinned. </P>
+<P>* (grcore) New field added to grcTextureFactory' s CreateParams structure, to 
+allow disabling of hierarchial Z buffer on Xenon. Default to enabled. </P>
+<P>* (rmworld) Added a userDraw functor as an argument to rmwWorld::DrawStart() 
+</P>
+<P>* (grcore) Added enumerants for CULL_BACK and CULL_FRONT because rage default 
+winding is opposite of drect3d's, unfortunately. Explicitly call 
+grcEffect::SetDefaultRenderState(grcersCULLMODE, grcRSV::CULL_BACK) so that 
+behavior is consistent (normally default cull state is CCW under d3d but we need 
+CW). </P>
+<P>* (shaders) Added CULL_FRONT and CULL_BACK #defines to be consistent with the 
+runtime code, since that's clearer IMO than "CW" or "CCW" in the pass 
+definition. </P>
+<P></P>
+<P>Parser </P>
+<P>* (parse) - Added optional argument to xmlTree::Save that specifies whether 
+or not to split nodes onto multiple lines. Default is true (DO split nodes onto 
+multiple lines), so all existing code is functionally unchanged. </P>
+<P>* (parse) - Pass bool splitNodesOntoMultipleLines to child node Save(). </P>
+<P></P>
+<P>RAG and Bank </P>
+<P>* (rag) Hooked up remaining UI items for particle editor panels. New, open, 
+save, etc should all be working now. </P>
+<P>* (rag) Added a TextPromptDialog, for displaying a dialog with a text input 
+box. </P>
+<P>* (ragKeyframeEditor) </P>
+<P>* Added KeyCurve.m_Show, to turn drawing on and off for a curve. </P>
+<P>* Channels w/o labels no longer get drawn, and their value ranges don't get 
+computed when finding an adaptive range. </P>
+<P>* Added a minimum range for the adaptive range, to prevent problems if the 
+actual range was constant or very small. </P>
+<P>* The zero line is now drawn with dashes. </P>
+<P>* (rag) Added formatting info for the profile labels </P>
+<P>* WidgetPage.SetLabel no longer converts the widget value to a string </P>
+<P>* Before adding it to the label string (so we can put formatting info in the 
+string passed to SetLabel) </P>
+<P>* (rag) </P>
+<P>* Added new method WidgetPage.ReferenceGroup. Calling it will add a reference 
+to a group node. Do this if you need to know when any of the children of the 
+group are changed by the remote app. RemoveBindings() will also remove group 
+references. </P>
+<P>* Added WidgetPage.Dispose to remove bindings when the object is disposed. 
+</P>
+<P>* Used ReferenceGroup in the particle system panels to get profiling info. 
+</P>
+<P>* (bin, rag, Xenon, ragCore) </P>
+<P>* At Dave's request, systrayrfs is reset when rag exits or the xenon 
+application dies </P>
+<P>* Added a right click pause menu option in the output text boxes - select 
+this and you can pause and continue output so you can scroll back and examine 
+output easily (useful for testers and programmers) </P>
+<P>* (ragWidgets) Updated the rag widgets to have the new ragWidgets namespace. 
+Added project files. </P>
+<P>* (ragWidgetPage) Moved WidgetPage into its own module </P>
+<P>* (ragParticleEditor) Moved particle editor into its own module </P>
+<P>* base\tools\ragParticleEditor\ragParticleEditor.sln - Added a ViewPlugIn 
+class that implements IViewPlugIn, so rag will know this is a plugin. </P>
+<P>* (rag) Added new interfaces: </P>
+<P>* IDockableView - interface for a panel that can be docked on any side of the 
+rag screen. rag.WidgetViewBase implements this interface. And any plug in that 
+creates dockable controls must create controls implementing this interface. </P>
+<P>* IDockableViewManager - interface for adding dockable views to the 
+application. rag.DockableViewManager implements this interface. </P>
+<P>* IViewPlugIn - interface for "view" style plug ins. Also contains 
+PlugInHostData class containing all data the host (rag) provides to the plug in. 
+</P>
+<P>* IWidgetPlugIn - interface for "widget" style plug ins. </P>
+<P>* (rag) Moved InitFinishedHandler definition to ragCore.IBankManager </P>
+<P>* (rag) </P>
+<P>* Rag refactoring to add additional plug in support </P>
+<P>* Some functions (like serialization) that took a BankManager before now take 
+a ragCore.IBankManager </P>
+<P>* The ClearView() methods in the WidgetView subclasses are now public. </P>
+<P>* Moved a lot of static functions from WidgetViewBase into 
+DockableViewManager. DockableViewManager now contains IDockableView objects 
+instead of WidgetViewBase objects. </P>
+<P>* Moved menu items around. There are now two new top level menus, "Windows" 
+that lists all of the open windows and "Plugins" that lists commands provided by 
+available plugins. </P>
+<P>* MainWindow.LoadDlls now looks in each assembly it's loading for classes 
+that implement IWidgetPlugIn or IViewPlugIn, and makes instances of those 
+classes. It continues to look for classes named External as well. </P>
+<P>* After all applications are loaded, the plugins will be initted. The plugins 
+get pointers to all the bank managers, the menu bar, the plugin menu, and the 
+dockable view manag er. </P>
+<P>* Moved WidgetView.CreateDel to WidgetViewBase.CreateDel. Also, 
+DockableViewManager.CreateView now takes a created WidgetViewBase instead of 
+taking a factory delegate and calling it. So we call the factory del. before 
+calling CreateView now. </P>
+<P></P>
+<P>Scripting </P>
+<P>* (scriptcompiler, script) </P>
+<P>* You can also do very limited assignments and append operations to 
+TEXT_LABEL</P>
+<P>objects. You can assign or append strings or text labels or integer 
+expressions</P>
+<P>directly to text labels.</P>
+<P></P>
+<P>TEXT_LABEL A, B</P>
+<P>A = "Some string"</P>
+<P>B = A</P>
+<P>A = 7</P>
+<P>A += B</P>
+<P>A += "Some string"</P>
+<P>A += 7 </P>
+<P>* Note that "A = A + B" will NOT work, you must use the += operator 
+explicitly to do any appending. </P>
+<P>* (scriptcompiler, script) </P>
+<P>* CreateThread and StartNewThreadOverride now accept two more parameters, a 
+pointer to an arg structure and the count of bytes in the arg structure. </P>
+<P>* New script command START_NEW_THREAD_WITH_ARGS. </P>
+<P>* Can now declare a reference to a generic object via "STRUCT &amp;whatever" 
+in a formal arg list (used by START_NEW_THREAD_WITH_ARGS). </P>
+<P>* Can now apply COUNT_OF to any type, not just an ENUM; in that case, it 
+returns the number of VM words in the type (for use with 
+START_NEW_THREAD_WITH_ARGS). </P>
+<P>* The toplevel SCRIPT block can now accept a single parameter by value (no 
+arrays, although you could put an array in a structure). This is implemented as 
+a final hidden member variable that can contain caller-specified parameters. 
+</P>
+<P>* Refer to test34.sc and test35.sc for an example of passing args to other 
+threads. </P>
+<P>* Removed scrThread::Attach, it was only used in one place right before a 
+Reset; instead, passed the value into Reset as well as the new argStruct and 
+argStructSize parameters. If the parameter block sizes match, the arg block is 
+copied into the end of the member variable storage on the VM stack (if there are 
+no args, the arg struct will inherit all zeros instead so a script could use 
+that to detect whether it was invoked with any parameters or not). </P>
+<P>* (scriptcompiler, script) - Added SIZE_OF operator for clarity so that 
+COUNT_OF isn't massively overloaded. SIZE_OF (unlike COUNT_OF) works on a 
+typename or a variable. Updated documentation and example code to include how to 
+pass parameters to scripts from both the scripting language and C++ code. </P>
+<P>* (bin, SanScriptParser) Added SIZE_OF keyword for syntax highlighting and 
+intellisense </P>
+<P></P>
+<P>AI </P>
+<P>* (aicover) - Added an optional parameter to bhHotspotManager::InitClass() 
+for specifying the maximum number of cover locations that need to be 
+simultaneously active and identifiable. The default is 2048, which is the same 
+as what you would get before. </P>
+<P>* ( tools/ainavigationbuild)- Did some more refactoring of 
+'ainavigationbuild', by splitting out parts (really, most) of 'source.[h/cpp]' 
+into 'checksum.[h/cpp]' and 'sourceobject.[h/cpp]'. Changes to other files are 
+just matching #include and forward declaration updates. </P>
+<P></P>
+<P>Resouring / Paging / Streaming </P>
+<P>Events </P>
+<P>* (eventtypes) Stop event should only stop infinitly looping effects now </P>
+<P>* (event) </P>
+<P>* Added ParamExists method for safe checking of existing parameters </P>
+<P>* Modified particle event to use whatever position info is supplied in runner 
+instance data </P>
+<P></P>
+<P>Networking </P>
+<P>* (net) </P>
+<P>* Added netCloseMessage and netKillMessage message types. </P>
+<P>* netCloseMessage is delivered to message handlers when a connection is 
+closed. </P>
+<P>* netKillMessage is delivered to message handlers when a connection is 
+kiiled/destroyed. </P>
+<P>* (sample_net_physics, sample_physics) </P>
+<P>* Removed duplicate files in samples_net_physics which now reside in 
+suite/samples/samples_netsynch </P>
+<P>* Modified demoworld to support alternate fixed frame rate mode. When active 
+will be inidcated by + sign next to the realtime frame time. Used only in 
+multiplayer samples, no accessor from UI. </P>
+<P>* (net) Enabled fake drop and fake latency for all but __FINAL builds. </P>
+<P>* (rline) Added maxLocalGamers parameter to rlSessionFinder::Find() </P>
+<P>* (rline) Added rlStatsWriter::WriteScore() - writes relative score of a 
+gamer at session end. Used for comupting rankings. </P>
+<P></P>
+<P>Audio </P>
+<P>Physics </P>
+<P>* (phcore) Add read/write/widget support to material flag defaults in 
+material files. </P>
+<P>* (colliders) Added GetInvTorqueMassMatrix to all three collider types, for 
+finding the velocity change at a point from an angular impulse, or the angular 
+velocity change from an impulse at a point, for use by rotational constraints 
+</P>
+<P>* (phbound) </P>
+<P>* Add support to stored a set of default material flags with each material. 
+These aren't currently being loaded from the material files yet though. </P>
+<P>* Add support to the all bound structures to support per-material material 
+flags. Add support to the boundgeom class to maintain per-polygon material 
+flags. </P>
+<P>* Add support to the material manager to map material flag names to their 
+values and back. This lets bound and material files store the flags by name. 
+</P>
+<P>* (pheffects) Moved a threshold value for the radius speed at which to 
+deactivate an explosion, from being hardcoded in 
+phInstBehaviorExplosion::IsActive() to being a member variable of 
+phExplosionType. I needed the value for some other computations and didn't want 
+to duplicate it. </P>
+<P>* (physics) Added ::rage:: qualifiers to marco PHSIM an PHLEVEL so they would 
+work in other namespaces. </P>
+<P>* (constraints) </P>
+<P>* Made the contact manager set the lcp input matrix for fixed rotation 
+constraints interacting with collisions and other constraints </P>
+<P>* Simplified the contact manager's finding of off-diagonal input matrix 
+blocks for the lcp solver for articulated bodies to find the matrix block and 
+negate it when needed, instead of negating sections when needed, to match the 
+procedure for non-articulated bodies </P>
+<P>* Stopped fixed rotation constraints from using the contact's local matrix 
+when setting the lcp input vector for push solving, and made them recover from 
+pushes in one frame instead of 40% per frame like collisions </P>
+<P>* Made the contact manager set contact local matrices to identity for fixed 
+rotation constraints </P>
+<P>* (pheffects) Added PreApplyForce() virtual function to 
+phInstBehaviorExplosion which does nothing in the base class. Its purpose is for 
+derived classes to use if they want to make any last minute adjustments to the 
+explosive force that is going to be imparted. </P>
+<P>* Added virtual void phInstBehaviorExplosion::PreApplyForce(Vector3 
+&amp;forceToApply) const. </P>
+<P>* (polytree) - Renamed phPolytree::Geom to m_Geom </P>
+<P>* (veh_dyna) Init() - Change mode check for scale instead of skew from 
+c-axis.y &lt; 0.7 to fabsf(c-axis.y) &gt; 0.7 </P>
+<P>* (phbound, phcore) Merge the bound flags into the material ID and add 
+functions to the materialmanager to extract the flags from the ID. </P>
+<P>* Your material manager initialization code should now look something like 
+this: </P>
+<P>* phMaterialMgrImpl&lt;phMaterial, phMaterialMgrFlag&gt;::Create();</P>
+<P>MATERIALMGRFLAG.RegisterFlag("CAN_WALK", MTL_CAN_WALK);</P>
+<P>// register other flags hear</P>
+<P>MATERIALMGRFLAG.Load(); </P>
+<P>* And you can now set/check flags like this: </P>
+<P>* phMaterialMgr::Id materialId = MATERIALMGRFLAG.SetFlags(materialId, 
+flags);</P>
+<P>phMaterialFlags flags = MATERIALMGRFLAG.GetFlags(materialId); </P>
+<P></P>
+<P>Terrain </P>
+<P>Animation </P>
+<P>* (sample_cranimation) </P>
+<P>* Added support for loading multiple animations from the command line. </P>
+<P>* To use specify multiple animation filenames (including any path), in a 
+comma seperated list on the -anim command line parameter, ie: 
+-anim=a.anim,c:\temp\b.anim,test\c.anim </P>
+<P>* You can include upto eight animations (the maximum that the anim viewer can 
+currently deal with). If there are any spaces in the file names\paths then 
+you'll need to quote the filenames. </P>
+<P></P>
+<P>Particles </P>
+<P>* (rmptfx) Added distanced based culling feature </P>
+<P>* (rmptfx) Keyframe widget now can store 4 text labels (1 for each channel), 
+the number of channels in use, and a min and max Y value. It sends this to rag 
+in its RemoteCreate method. </P>
+<P>* (rmptfx) Changed name of keyframe editor widgets from "Keyframe Editor" to 
+"SpawnRate" and "PlaybackRate" </P>
+<P>* (rmptfx) Default location for particles is now assets\tune\rmptfx </P>
+<P>* Rmptfx tuning files default location changed to rage\assets\tune\rmptfx 
+from rage\assets\rmptfx </P>
+<P></P>
+<P>&nbsp;</P>
+<P>&nbsp;</P>
+<P>&nbsp;</P>
+<P>&nbsp;</P></FONT></BODY></HTML>

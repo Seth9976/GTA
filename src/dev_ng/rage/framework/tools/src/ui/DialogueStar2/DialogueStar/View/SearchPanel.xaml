@@ -1,0 +1,227 @@
+﻿<UserControl x:Class="DialogueStar.View.SearchPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:root="clr-namespace:DialogueStar"
+             xmlns:views="clr-namespace:DialogueStar.View"
+             xmlns:model="clr-namespace:RSG.Model.Dialogue;assembly=RSG.Model.Dialogue"
+             xmlns:controls="clr-namespace:RSG.Base.Windows.Controls;assembly=RSG.Base.Windows"
+             mc:Ignorable="d" 
+             d:DesignHeight="150" d:DesignWidth="1000">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="../Themes/DialogueStar.Generic.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    
+    <Grid Background="Transparent">
+        <Border CornerRadius="2,2,0,0" BorderThickness="1,1,1,1" BorderBrush="Transparent">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1" >
+                    <GradientStop Color="#4D6082" Offset="0"/>
+                    <GradientStop Color="#3D5277" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Background>
+
+            <DockPanel LastChildFill="True">
+                
+                <DockPanel Height="26" DockPanel.Dock="Top" LastChildFill="False">
+                    <Image Source="{StaticResource SearchIcon}" Width="16" Margin="10,0,0,0" Height="16" DockPanel.Dock="Left"/>
+                    <Label Content="Search Panel" DockPanel.Dock="Left" Foreground="White"/>
+                    <Label Content="Search Range:" DockPanel.Dock="Left" Foreground="White" Margin="20,0,0,0"/>
+                    
+                    <ComboBox Width="150" Height="22" SelectedValuePath="Content"
+                              SelectedValue="{Binding Mode=TwoWay, RelativeSource={RelativeSource AncestorType=UserControl, AncestorLevel=1}, Path=SearchRange, UpdateSourceTrigger=PropertyChanged}">
+                        <ComboBoxItem Content="Current File">
+                            <ComboBoxItem.Style>
+                                <Style TargetType="{x:Type ComboBoxItem}">
+                                    <Setter Property="IsEnabled" Value="True"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Source={x:Static root:App.Controller}, Path=SelectedDialogue}" Value="{x:Null}">
+                                            <Setter Property="IsEnabled" Value="False"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </ComboBoxItem.Style>
+                        </ComboBoxItem>
+                        <ComboBoxItem Content="All Opened Files" IsEnabled="{Binding Source={x:Static root:App.Controller}, Path=Missions.Count, Converter={StaticResource IntegerToBooleanConverter}, UpdateSourceTrigger=PropertyChanged}"/>
+                        <ComboBoxItem Content="All DStar Files" IsEnabled="True"/>
+                    </ComboBox>
+
+                    <Label Content="Ignore Case:" DockPanel.Dock="Left" Foreground="White" Margin="20,0,0,0"/>
+                    <CheckBox Name="IgnoreCaseCheck" VerticalAlignment="Center" IsChecked="True"/>
+
+                    <Button Name="Close" Style="{StaticResource ToolBarButtonStyle}" DockPanel.Dock="Right" Margin="0,0,10,0" 
+                            Tag="{StaticResource CloseControlIcon}" Click="Close_Click"/>
+                </DockPanel>
+
+                <DockPanel Background="#CCCCCC">
+                    <Border Margin="2,5,0,5" Background="#DDDDDD" CornerRadius="10" DockPanel.Dock="Left">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <Button Name="Run" Grid.Row="0" Width="70" Content="Run" Height="22" Margin="0,5,5,0" VerticalAlignment="Top" HorizontalAlignment="Right"
+                                Click="Run_Click" IsEnabled="{Binding Mode=OneWay, UpdateSourceTrigger=PropertyChanged, RelativeSource={RelativeSource AncestorLevel=1, AncestorType={x:Type UserControl}}, Path=ValidSearch}"/>
+                            <ScrollViewer Grid.Row="1"  CanContentScroll="True" VerticalScrollBarVisibility="Auto" Margin="2,2,0,5">
+                                <ItemsControl Name="ControlStackPanel" ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                          ItemsSource="{Binding RelativeSource={RelativeSource AncestorType=UserControl, AncestorLevel=1}, Path=SearchParameters, UpdateSourceTrigger=PropertyChanged}">
+                                </ItemsControl>
+                            </ScrollViewer>
+                        </Grid>
+                    </Border>
+
+                    <Border Margin="2,5,0,5" Background="#DDDDDD" CornerRadius="10" DockPanel.Dock="Left">
+                        <DockPanel>
+                            <Label DockPanel.Dock="Top">
+                                <Label.Content>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="Search Results"/>
+                                        <TextBlock Text=" ( "/>
+                                        <TextBlock Text="{Binding UpdateSourceTrigger=PropertyChanged, RelativeSource={RelativeSource AncestorLevel=1, AncestorType={x:Type UserControl}}, Path=SearchResults.Count}"/>
+                                        <TextBlock Text=" )"/>
+                                    </StackPanel>
+                                </Label.Content>
+                            </Label>
+                            <DataGrid DockPanel.Dock="Top" Margin="5,-5,5,5" AutoGenerateColumns="False" SelectionMode="Single" 
+                                  ItemsSource="{Binding UpdateSourceTrigger=PropertyChanged, RelativeSource={RelativeSource AncestorLevel=1, AncestorType={x:Type UserControl}}, Path=SearchResults}"
+                                  CanUserAddRows="False" CanUserDeleteRows="False" CanUserReorderColumns="False" CanUserResizeColumns="True"
+                                  CanUserResizeRows="False" CanUserSortColumns="False" MouseDoubleClick="DataGrid_MouseDoubleClick">
+
+                                <DataGrid.Columns>
+                                    
+                                    <DataGridTemplateColumn Header="Filename" Width="*" IsReadOnly="True">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBox HorizontalAlignment="Stretch" VerticalAlignment="Stretch" BorderThickness="0,0,0,0" IsUndoEnabled="False"  Focusable="False">
+                                                    <TextBox.Style>
+                                                        <Style TargetType="{x:Type TextBox}">
+                                                            <Setter Property="Background" Value="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type DataGridRow}}, Path=IsSelected, Converter={StaticResource BoolToBrushConverter}}"/>
+                                                            <Setter Property="Foreground" Value="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type DataGridRow}}, Path=IsSelected, Converter={StaticResource BoolToTextBrushConverter}}"/>
+                                                            <Style.Triggers>
+                                                                <Trigger Property="IsFocused" Value="True">
+                                                                    <Setter Property="Background" Value="White"/>
+                                                                    <Setter Property="Foreground" Value="Black"/>
+                                                                </Trigger>
+                                                                <MultiDataTrigger>
+                                                                    <MultiDataTrigger.Conditions>
+                                                                        <Condition Binding="{Binding Path=Key.ModelObject, Converter={StaticResource MissionDialogueToBooleanConverter}}" Value="True"/>
+                                                                        <Condition Binding="{Binding Path=Key.ModelObject.Filename.Length, Converter={StaticResource IntegerToBooleanConverter}}" Value="False"/>
+                                                                    </MultiDataTrigger.Conditions>
+                                                                    <Setter Property="Text" Value="{Binding Data, Path=Key.ModelObject.Name}"/>
+                                                                </MultiDataTrigger>
+                                                                <MultiDataTrigger>
+                                                                    <MultiDataTrigger.Conditions>
+                                                                        <Condition Binding="{Binding Path=Key.ModelObject, Converter={StaticResource MissionDialogueToBooleanConverter}}" Value="True"/>
+                                                                        <Condition Binding="{Binding Path=Key.ModelObject.Filename.Length, Converter={StaticResource IntegerToBooleanConverter}}" Value="True"/>
+                                                                    </MultiDataTrigger.Conditions>
+                                                                    <Setter Property="Text" Value="{Binding Data, Path=Key.ModelObject.Filename}"/>
+                                                                </MultiDataTrigger>
+
+                                                                <MultiDataTrigger>
+                                                                    <MultiDataTrigger.Conditions>
+                                                                        <Condition Binding="{Binding Path=Key.ModelObject, Converter={StaticResource ConversationToBooleanConverter}}" Value="True"/>
+                                                                        <Condition Binding="{Binding Path=Key.ModelObject.Mission.Filename.Length, Converter={StaticResource IntegerToBooleanConverter}}" Value="False"/>
+                                                                    </MultiDataTrigger.Conditions>
+                                                                    <Setter Property="Text" Value="{Binding Data, Path=Key.ModelObject.Mission.Name}"/>
+                                                                </MultiDataTrigger>
+                                                                <MultiDataTrigger>
+                                                                    <MultiDataTrigger.Conditions>
+                                                                        <Condition Binding="{Binding Path=Key.ModelObject, Converter={StaticResource ConversationToBooleanConverter}}" Value="True"/>
+                                                                        <Condition Binding="{Binding Path=Key.ModelObject.Mission.Filename.Length, Converter={StaticResource IntegerToBooleanConverter}}" Value="True"/>
+                                                                    </MultiDataTrigger.Conditions>
+                                                                    <Setter Property="Text" Value="{Binding Data, Path=Key.ModelObject.Mission.Filename}"/>
+                                                                </MultiDataTrigger>
+
+                                                                <MultiDataTrigger>
+                                                                    <MultiDataTrigger.Conditions>
+                                                                        <Condition Binding="{Binding Path=Key.ModelObject, Converter={StaticResource LineToBooleanConverter}}" Value="True"/>
+                                                                        <Condition Binding="{Binding Path=Key.ModelObject.Conversation.Mission.Filename.Length, Converter={StaticResource IntegerToBooleanConverter}}" Value="False"/>
+                                                                    </MultiDataTrigger.Conditions>
+                                                                    <Setter Property="Text" Value="{Binding Data, Path=Key.ModelObject.Conversation.Mission.Name}"/>
+                                                                </MultiDataTrigger>
+                                                                <MultiDataTrigger>
+                                                                    <MultiDataTrigger.Conditions>
+                                                                        <Condition Binding="{Binding Path=Key.ModelObject, Converter={StaticResource LineToBooleanConverter}}" Value="True"/>
+                                                                        <Condition Binding="{Binding Path=Key.ModelObject.Conversation.Mission.Filename.Length, Converter={StaticResource IntegerToBooleanConverter}}" Value="True"/>
+                                                                    </MultiDataTrigger.Conditions>
+                                                                    <Setter Property="Text" Value="{Binding Data, Path=Key.ModelObject.Conversation.Mission.Filename}"/>
+                                                                </MultiDataTrigger>
+
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBox.Style>
+                                                </TextBox>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+
+                                    <DataGridTemplateColumn Header="Conversation Index" Width="120" IsReadOnly="True">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBox HorizontalAlignment="Stretch" VerticalAlignment="Stretch" BorderThickness="0,0,0,0" IsUndoEnabled="False"  Focusable="False">
+                                                    <TextBox.Style>
+                                                        <Style TargetType="{x:Type TextBox}">
+                                                            <Setter Property="Background" Value="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type DataGridRow}}, Path=IsSelected, Converter={StaticResource BoolToBrushConverter}}"/>
+                                                            <Setter Property="Foreground" Value="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type DataGridRow}}, Path=IsSelected, Converter={StaticResource BoolToTextBrushConverter}}"/>
+                                                            <Setter Property="Text" Value="N/A"/>
+                                                            <Style.Triggers>
+                                                                <Trigger Property="IsFocused" Value="True">
+                                                                    <Setter Property="Background" Value="White"/>
+                                                                    <Setter Property="Foreground" Value="Black"/>
+                                                                </Trigger>
+                                                                <DataTrigger Binding="{Binding Path=Key.ModelObject, Converter={StaticResource LineToBooleanConverter}}" Value="True">
+                                                                    <Setter Property="Text" Value="{Binding Path=Value.Key, Mode=OneWay}"/>
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding Path=Key.ModelObject, Converter={StaticResource ConversationToBooleanConverter}}" Value="True">
+                                                                    <Setter Property="Text" Value="{Binding Path=Value.Key, Mode=OneWay}"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBox.Style>
+                                                </TextBox>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                    
+                                    <DataGridTemplateColumn Header="Line Index" Width="70" IsReadOnly="True">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBox HorizontalAlignment="Stretch" VerticalAlignment="Stretch" BorderThickness="0,0,0,0" IsUndoEnabled="False"  Focusable="False">
+                                                    <TextBox.Style>
+                                                        <Style TargetType="{x:Type TextBox}">
+                                                            <Setter Property="Background" Value="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type DataGridRow}}, Path=IsSelected, Converter={StaticResource BoolToBrushConverter}}"/>
+                                                            <Setter Property="Foreground" Value="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type DataGridRow}}, Path=IsSelected, Converter={StaticResource BoolToTextBrushConverter}}"/>
+                                                            <Setter Property="Text" Value="N/A"/>
+                                                            <Style.Triggers>
+                                                                <Trigger Property="IsFocused" Value="True">
+                                                                    <Setter Property="Background" Value="White"/>
+                                                                    <Setter Property="Foreground" Value="Black"/>
+                                                                </Trigger>
+                                                                <DataTrigger Binding="{Binding Path=Key.ModelObject, Converter={StaticResource LineToBooleanConverter}}" Value="True">
+                                                                    <Setter Property="Text" Value="{Binding Path=Value.Value, Mode=OneWay}"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBox.Style>
+                                                </TextBox>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                    
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </DockPanel>
+                    </Border>
+                </DockPanel>
+            </DockPanel>
+        </Border>
+    </Grid>
+    
+    
+</UserControl>

@@ -1,0 +1,382 @@
+@@Overview
+* Origin Of Module Name *
+This module provides the interface layer between the
+scripting system used in the game-engine and the Rag windows
+interface. Hence, it is called "scriptgui".
+
+* Overview *
+The primary element of this module is the Script Debugger
+(scrDebugger). When an instance of scrDebugger is created, a
+script (scrThread) is associated with it. The scrDebugger and
+the scrThread instances are linked, but neither entirely own
+the other.
+
+
+
+There are two ways to use the scrDebugger: in an unmanaged
+and a managed mode. The way you construct the scrDebugger
+determines its mode, therefore you can create both managed
+and unmanaged debuggers within the same program, provided
+that you have called scrDebugger::InitClass before attempting
+to create a managed debugger.
+
+
+
+There are 3 main differences between the modes. First, in
+managed mode, a widget bank called "rage - Script" is created
+with the Global Variables list and other options that affect
+all managed debuggers. Secondly, managed mode handles all of
+the tedious looping through your debuggers to call their
+update functions and such. Third, any Break All Threads breakpoints
+that are created will show up in a registered debuggers.  
+And lastly, in managed mode, scrThreads created from the same 
+script file are grouped under the same bank.
+
+* Unmanaged Code Example *
+In unmanaged mode, you interact with your scrDebugger objects
+through their instance (i.e. non-static) functions.
+
+1) Load your scripts and create their debuggers
+<code>
+    for (int i = 0; i \< m_numScripts; ++i)
+    {
+\#if __BANK
+        // save off your debugger instances
+        m_debuggers[i] = new scrDebugger( scriptNames[i], scrThread::CreateThread(scriptNames[i]) );
+\#else
+        scrThread::CreateThread( scriptNames[i] );
+\#endif
+
+        // optional.  not every script is going to have a globals file, but it's ok to call this for every one
+        scrThread::LoadGlobalVariableInfo( scriptNames[i] );
+    }
+</code>
+2) Update the scripts and debuggers
+<code>
+    // alternatively, you could have called Update on your individual scrThread instances
+    scrThread::UpdateAll( 0 );
+
+\#if __BANK
+    for (int i = 0; i \< m_numScripts; ++i)
+    {
+        m_debuggers[i]-\>Update();
+    }
+\#endif
+</code>
+3) Cleanup at the end of your program
+<code>
+\#if __BANK
+    for (int i = 0; i \< m_numScripts; ++i)
+    {
+        delete m_debuggers[i];
+    }
+\#endif
+
+    scrThread::KillAllThreads();
+    ...
+</code>
+
+
+
+* Managed Code Example *
+Opposite of the Unmanaged mode, you call only static
+functions of scrDebugger.
+
+1) Initialize the scrDebugger class after initializing
+scrProgram and scrThread
+<code>
+    scrProgram::InitClass();
+    scrThread::InitClass(127);
+    scrThread::AllocateThreads(20);
+\#if __BANK
+    scrDebugger::InitClass( 20, false );
+\#endif
+</code>
+2) Load your scripts and create their debuggers
+<code>
+    for (int i = 0; i \< m_numScripts; i++)
+    {
+\#if __BANK
+        // no need to save off a copy of your debugger
+        scrDebugger::RegisterDebugger( new scrDebugger(scriptNames[i],scrThread::CreateThread(scriptNames[i])) );
+\#else
+        scrThread::CreateThread( scriptNames[i] );
+\#endif
+
+        // optional.  not every script is going to have a globals file, but it's ok to call this for every one
+        scrThread::LoadGlobalVariableInfo( scriptNames[i] );
+    }
+</code>
+3) Update the scripts and debuggers
+<code>
+    // alternatively, you could have called Update on your individual scrThread instances
+    scrThread::UpdateAll( 0 );
+
+\#if __BANK
+    scrDebugger::UpdateAll();
+\#endif
+</code>
+4) Cleanup at the end of your program
+<code>
+    scrDebugger::KillAllDebuggers();
+    scrDebugger::ShutdownClass();
+
+    scrThread::KillAllThreads();
+    ...
+</code>
+
+@@Components
+debugger - Script Debugger interface
+
+widgeteditor - Script Editor interface for displaying a
+script file in Rag inside the debugger
+
+
+
+Each script that is loaded with a debugger will have the
+following widgets:
+
+* Kill button *
+Click this to immediately terminate the thread. If this
+scrDebugger is being run in Managed Mode and "Kill Debugger
+Upon Completion" is checked, the debugger widget group will
+also disappear.
+
+* Kill Debugger Upon Completion toggle *
+Functions only when this scrDebugger is being run in Managed
+Mode.
+
+
+
+When this is checked, the debugger widget group will be
+destroyed when the program exits normally or is forcefully
+terminated with the Kill button. If a thread has already
+completed, toggling this back on will cause the debugger
+widgets to immediately disappear.
+
+* Global Variables tree list *
+This will only be seen in here Unmanaged Mode. In Managed
+Mode, this is placed on the "rage - Script" bank.
+
+
+
+All global variables are placed here. You can drop and paste
+(Ctrl+V) variables from other Global Variable tree lists (if
+that is possible) and from any Static Variables tree list. Items
+are automatically removed as the originating scrDebuggers are
+destroyed.
+
+* Static Variables tree list *
+All static variables for the script appear here. You can drag
+and copy (Ctrl+C) variables from here and place them on the
+Global Variables tree list.
+
+* Local Variables tree list *
+Variables for the current stack frame of the running script
+are found here. At this time, you cannot drag or copy them to
+the Global Variables tree list.
+
+* Call Stack list *
+This is a list of the current Call Stack.
+
+* Script Editor widget *
+Here, you will find the script file (text) in a read-only
+\version of the Script Editor. There are buttons on the
+toolbar to pause, play, and step through the script.
+
+@@Relationships
+This module depends on the following rage libraries:
+
+atl
+
+bank
+
+data
+
+file
+
+script
+
+string
+
+system
+
+##BEGIN COMMAND-LINE-SECTION is automatically generated - do not edit this section!
+##END COMMAND-LINE-SECTION is automatically generated - do not edit this section!
+
+@@Working Examples
+##BEGIN SAMPLES-SECTION is automatically generated - do not edit this section!
+##END SAMPLES-SECTION is automatically generated - do not edit this section!
+
+@@ScriptDebuggerRagBank
+<title Script Debugger Rag Bank>
+
+When a scrDebugger object is created, and Rag is running, a
+Bank is created with the name of the script. This enables the
+user to debug a running script.
+
+
+
+Under the Bank, is a group named after the Thread ID. In
+managed mode (see <link Overview>), all threads from the same
+script will be grouped under one Bank.
+
+@@ScriptDebuggerTop
+<title Debugging Options>
+<GROUP ScriptDebuggerRagBank>
+
+Each Thread group starts with two items:
+
+
+
+<image scriptdebugger_top>
+
+* Kill Button *
+Immediately terminates a running script.
+
+* Kill Debugger Upon Thread Completion *
+When checked, this Widget Group is removed when the script
+terminates. If there are no more Threads under the script
+Bank, the Bank is also removed.
+
+@@ScriptDebuggerGlobals
+<title Global Variables>
+<GROUP ScriptDebuggerRagBank>
+
+If the scrDebugger is created with the bDisplayGlobals
+parameter set to true, then the Global Variables tree list
+will appear under the Thread Widget Group. When it is false,
+the only way to view the Global Variables, is to use Managed
+Mode. See <link Overview>.
+
+
+
+<image scriptdebugger_globals>
+
+
+
+In this tree list, the user can expand and collapse
+Structures, edit the Value column, drop items from other tree
+lists (locals, static, etc), and delete items.
+
+@@ScriptDebuggerLocals
+<title Local Variables>
+<GROUP ScriptDebuggerRagBank>
+
+The Local Variables tree list displays variables for the
+current stack frame. It will only contain items when the
+script is paused.
+
+
+
+<image scriptdebugger_locals> 
+
+
+
+This tree list is setup very similarly to the Global
+Variables tree list, however, no deleting or adding of items
+is allowed.
+
+@@ScriptDebuggerStatics
+<GROUP ScriptDebuggerRagBank>
+<title Static Variables>
+
+The Static Variables widget is also a tree list, but unlike
+the Global Variables, no deleting or adding of items is
+allowed. The widget will not be created if a script has no
+static variables.
+
+@@ScriptDebuggerCallstack
+<title Callstack>
+<GROUP ScriptDebuggerRagBank>
+
+The Callstack list displays the function(s) where the current
+program counter resides.  
+
+When the debugger is paused, you may double-click the different lines to walk the callstack.
+
+
+
+<image scriptdebugger_callstack>  
+
+@@ScriptDebuggerStatus
+<title Status Bar>
+<GROUP ScriptDebuggerRagBank>
+
+The Status Bar display the current state of the script.
+
+
+
+<image scriptdebugger_status> 
+
+
+
+It will indicate if the script is Running, Waiting (at a WAIT
+command), Aborted (or exited), or Stopped (at a breakpoint).
+
+@@ScriptDebuggerEditor
+<title Editor>
+<GROUP ScriptDebuggerRagBank>
+
+The Editor portion of the Script Debugger Bank contains most
+\of the functionality that is important to the user. It
+contains a set of ToolStrips and an Editor window that comes
+straight from the Script Editor, albeit in read-only mode.
+Here the user can view the location of the current program
+counter, toggle breakpoints, pause a script, and start it up
+again.
+
+
+
+<image scriptdebugger_editor>
+
+In the box that says "Script Editor:", a right-click context
+menu provides the standard Widget options such as "Hide/Show
+Help Pane" and "Show Widget in its Own View".
+
+
+
+In addition to several useful ToolStrip buttons such as Open,
+Print, Copy, Find, along with Bookmark and Outlining buttons,
+there is a special Debugger ToolStrip.
+
+
+
+<b>Debugger ToolStrip</b>
+  * Toggle Breakpoint (F9)
+  * Toggle Breakpoint All Threads (Shift + F9)
+  * Continue (F5)
+  * Pause (F12)
+  * Step Into (F11)
+  * Step Over (F10)
+  * Step Out (Shift + F11)
+  * Options Dropdown Menu:
+    * Show Line Numbers
+    * Highlight Enums (currently non-functional)
+    * Highlight QuickInfo Popups
+    * Start Automatic Outlining
+    * Start Manual Outlining
+    * Stop Outlining
+    * Change Includes
+
+The Change Includes menu item will launch a dialog where the
+user can view and change the Include File and/or Include
+Path. This is especially useful if the last project the user
+had open in the Script Editor is not the same project that
+the current script is a part of. After changing one of the
+Includes, the current Script Debugger will be refreshed to
+reflect the changes. All other Debuggers will need to be
+refreshed manually by clicking the Refresh Intellisense
+button. Any new Debuggers will assume the current settings.
+
+
+
+<b>Other Features</b>
+  * Breakpoints can also be toggled by clicking the mouse in
+    the left-hand margin of the document.
+  * Ctrl+F will bring up the Find/Replace dialog box (with
+    Replace functionality disabled).
+  * Ctrl+G will bring up the Go To Line dialog box.
+  * Alt+G will attempt to find the definition of a keyword,
+    \or open a USING file.
+

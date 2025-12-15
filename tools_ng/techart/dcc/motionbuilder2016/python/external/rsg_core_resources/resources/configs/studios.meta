@@ -1,0 +1,981 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Rockstar Games Studio Data
+  This file contains data per-studio that is used across our tool chain.
+  
+  This file is safe to integrate across tools branches.
+-->
+<StudioFile>
+  <Studios>
+    <Item type="Studio">
+      <Key>north</Key>
+      <FriendlyName>R* North</FriendlyName>
+      <AbbreviatedName>RSGEDI</AbbreviatedName>
+      <SubnetMasks>
+        <SubnetMask>10.10.0.0/16</SubnetMask>
+        <SubnetMask>10.170.6.0/24</SubnetMask>
+        <SubnetMask>10.127.132.0/24</SubnetMask>
+      </SubnetMasks>
+      <Domain>rockstarnorth.com</Domain>
+      <PerforceServers>
+        <Item type="StudioPerforceServer">
+          <Alias>DefaultPerforceServer</Alias>
+          <Server>rsgperforce:1666</Server>
+          <SwarmServer>rsgedip4r1</SwarmServer>
+        </Item>
+        <Item type="StudioAutomationDataServer">
+          <Alias>AutomationDataServer</Alias>
+          <Server>rsgperforce:1210</Server>
+          <SwarmServer>rsgedip4r5</SwarmServer>
+        </Item>
+        <Item type="StudioMocapServer">
+          <Alias>MocapServer</Alias>
+          <Server>rsgperforce:1777</Server>
+          <SwarmServer>rsgedip4r1</SwarmServer>
+        </Item>
+      </PerforceServers>
+
+      <!-- OLD DATA -->
+      <PerforceServer>rsgperforce:1666</PerforceServer>
+      <PerforceAutomationDataServer>rsgperforce:1210</PerforceAutomationDataServer>
+      <PerforceMocapServer>rsgperforce:1777</PerforceMocapServer>
+      <PerforceSwarmServer>rsgedip4r1</PerforceSwarmServer>
+      <PerforceSwarmAutomationDataServer>rsgedip4r5</PerforceSwarmAutomationDataServer>
+      <!-- END OF OLD DATA -->
+
+      <NetworkDrive>N:\RSGEDI</NetworkDrive>
+      <DistributedNetworkPath>\\rsgedinas1</DistributedNetworkPath>
+      <ActiveDirectoryDomain>ROCKSTAR</ActiveDirectoryDomain>
+      <ExchangeServer>smtp.rockstar.t2.corp</ExchangeServer>
+      <AutomatedUsername>buildernorth</AutomatedUsername>
+      <AutomatedFriendlyName>Builder North</AutomatedFriendlyName>
+      <TimeZoneId>GMT Standard Time</TimeZoneId>
+      <BugstarId>9</BugstarId>
+    </Item>
+    <Item type="Studio">
+      <Key>newyork</Key>
+      <FriendlyName>R* New York</FriendlyName>
+      <AbbreviatedName>RSGNYC</AbbreviatedName>
+      <SubnetMasks>
+        <SubnetMask>10.1.0.0/16</SubnetMask>
+        <SubnetMask>10.127.3.0/24</SubnetMask>
+      </SubnetMasks>
+      <Domain>rockstarnewyork.com</Domain>
+      <PerforceServers>
+        <Item type="StudioPerforceServer">
+          <Alias>DefaultPerforceServer</Alias>
+          <Server>rsgperforce:1666</Server>
+          <SwarmServer>rsgedip4r1</SwarmServer>
+        </Item>
+        <Item type="StudioAutomationDataServer">
+          <Alias>AutomationDataServer</Alias>
+          <Server>rsgperforce:1210</Server>
+          <SwarmServer>rsgedip4r5</SwarmServer>
+        </Item>
+        <Item type="StudioMocapServer">
+          <Alias>MocapServer</Alias>
+          <Server>rsgperforce:1777</Server>
+          <SwarmServer>rsgedip4r1</SwarmServer>
+        </Item>
+      </PerforceServers>
+
+      <!-- OLD DATA -->
+      <PerforceServer>rsgperforce:1666</PerforceServer>
+      <PerforceAutomationDataServer>rsgperforce:1210</PerforceAutomationDataServer>
+      <PerforceMocapServer>rsgperforce:1777</PerforceMocapServer>
+      <PerforceSwarmServer>rsgedip4r1</PerforceSwarmServer>
+      <PerforceSwarmAutomationDataServer>rsgedip4r5</PerforceSwarmAutomationDataServer>
+      <!-- END OF OLD DATA -->
+
+      <NetworkDrive>N:\RSGNYC</NetworkDrive>
+      <DistributedNetworkPath>\\rsgnycdfs1</DistributedNetworkPath>
+      <ActiveDirectoryDomain>ROCKSTAR</ActiveDirectoryDomain>
+      <ExchangeServer>smtp-na.rockstar.t2.corp</ExchangeServer>
+      <AutomatedUsername>svcrsgnycvmx</AutomatedUsername>
+      <AutomatedFriendlyName>Builder New York</AutomatedFriendlyName>
+      <TimeZoneId>Eastern Standard Time</TimeZoneId>
+      <BugstarId>12</BugstarId>
+    </Item>
+    <Item type="Studio">
+      <Key>sandiego</Key>
+      <FriendlyName>R* San Diego</FriendlyName>
+      <AbbreviatedName>RSGSAN</AbbreviatedName>
+      <SubnetMasks>
+        <SubnetMask>10.0.0.0/16</SubnetMask>
+      </SubnetMasks>
+      <Domain>rockstarsandiego.com</Domain>
+      <PerforceServers>
+        <Item type="StudioPerforceServer">
+          <Alias>DefaultPerforceServer</Alias>
+          <Server>rsgperforce:1666</Server>
+          <SwarmServer>rsgedip4r1</SwarmServer>
+        </Item>
+        <Item type="StudioAutomationDataServer">
+          <Alias>AutomationDataServer</Alias>
+          <Server>rsgperforce:1210</Server>
+          <SwarmServer>rsgedip4r5</SwarmServer>
+        </Item>
+        <Item type="StudioMocapServer">
+          <Alias>MocapServer</Alias>
+          <Server>rsgperforce:1777</Server>
+          <SwarmServer>rsgedip4r1</SwarmServer>
+        </Item>
+      </PerforceServers>
+
+      <!-- OLD DATA -->
+      <PerforceServer>rsgperforce:1666</PerforceServer>
+      <PerforceAutomationDataServer>rsgperforce:1210</PerforceAutomationDataServer>
+      <PerforceMocapServer>rsgperforce:1777</PerforceMocapServer>
+      <PerforceSwarmServer>rsgedip4r1</PerforceSwarmServer>
+      <PerforceSwarmAutomationDataServer>rsgedip4r5</PerforceSwarmAutomationDataServer>
+      <!-- END OF OLD DATA -->
+
+      <NetworkDrive>N:\RSGSAN</NetworkDrive>
+      <DistributedNetworkPath>\\rsgsannas1</DistributedNetworkPath>
+      <ActiveDirectoryDomain>ROCKSTAR</ActiveDirectoryDomain>
+      <ExchangeServer>smtp-na.rockstar.t2.corp</ExchangeServer>
+      <AutomatedUsername>svcrsgsanvmbuilder</AutomatedUsername>
+      <AutomatedFriendlyName>Builder San Diego</AutomatedFriendlyName>
+      <TimeZoneId>Pacific Standard Time</TimeZoneId>
+      <BugstarId>14</BugstarId>
+    </Item>
+    <Item type="Studio">
+      <Key>newengland</Key>
+      <FriendlyName>R* New England</FriendlyName>
+      <AbbreviatedName>RSGNWE</AbbreviatedName>
+      <SubnetMasks>
+        <SubnetMask>10.24.0.0/16</SubnetMask>
+      </SubnetMasks>
+      <Domain>rockstarnewengland.com</Domain>
+      <PerforceServers>
+        <Item type="StudioPerforceServer">
+          <Alias>DefaultPerforceServer</Alias>
+          <Server>rsgperforce:1666</Server>
+          <SwarmServer>rsgedip4r1</SwarmServer>
+        </Item>
+        <Item type="StudioAutomationDataServer">
+          <Alias>AutomationDataServer</Alias>
+          <Server>rsgperforce:1210</Server>
+          <SwarmServer>rsgedip4r5</SwarmServer>
+        </Item>
+      </PerforceServers>
+
+      <!-- OLD DATA -->
+      <PerforceServer>rsgperforce:1666</PerforceServer>
+      <PerforceAutomationDataServer>rsgperforce:1210</PerforceAutomationDataServer>
+      <PerforceMocapServer/>
+      <PerforceSwarmServer>rsgedip4r1</PerforceSwarmServer>
+      <PerforceSwarmAutomationDataServer>rsgedip4r5</PerforceSwarmAutomationDataServer>
+      <!-- END OF OLD DATA -->
+
+      <NetworkDrive>N:\RSGNWE</NetworkDrive>
+      <DistributedNetworkPath>\\rsgnwedfs1</DistributedNetworkPath>
+      <ActiveDirectoryDomain>ROCKSTAR</ActiveDirectoryDomain>
+      <ExchangeServer>smtp-na.rockstar.t2.corp</ExchangeServer>
+      <TimeZoneId>Eastern Standard Time</TimeZoneId>
+      <BugstarId>19</BugstarId>
+    </Item>
+    <Item type="Studio">
+      <Key>toronto</Key>
+      <FriendlyName>R* Toronto</FriendlyName>
+      <AbbreviatedName>RSGTOR</AbbreviatedName>
+      <SubnetMasks>
+        <SubnetMask>10.2.0.0/16</SubnetMask>
+        <SubnetMask>10.127.1.0/24</SubnetMask>
+        <SubnetMask>10.127.6.0/24</SubnetMask>
+        <SubnetMask>10.127.7.0/24</SubnetMask>
+      </SubnetMasks>
+      <Domain>rockstartoronto.com</Domain>
+      <PerforceServers>
+        <Item type="StudioPerforceServer">
+          <Alias>DefaultPerforceServer</Alias>
+          <Server>rsgperforce:1666</Server>
+          <SwarmServer>rsgedip4r1</SwarmServer>
+        </Item>
+        <Item type="StudioAutomationDataServer">
+          <Alias>AutomationDataServer</Alias>
+          <Server>rsgperforce:1210</Server>
+          <SwarmServer>rsgedip4r5</SwarmServer>
+        </Item>
+        <Item type="StudioMocapServer">
+          <Alias>MocapServer</Alias>
+          <Server>rsgperforce:1777</Server>
+          <SwarmServer>rsgedip4r1</SwarmServer>
+        </Item>
+      </PerforceServers>
+
+      <!-- OLD DATA -->
+      <PerforceServer>rsgperforce:1666</PerforceServer>
+      <PerforceAutomationDataServer>rsgperforce:1210</PerforceAutomationDataServer>
+      <PerforceMocapServer>rsgperforce:1777</PerforceMocapServer>
+      <PerforceSwarmServer>rsgedip4r1</PerforceSwarmServer>
+      <PerforceSwarmAutomationDataServer>rsgedip4r5</PerforceSwarmAutomationDataServer>
+      <!-- END OF OLD DATA -->
+
+      <NetworkDrive>N:\RSGTOR</NetworkDrive>
+      <DistributedNetworkPath>\\rsgtordfs1</DistributedNetworkPath>
+      <ActiveDirectoryDomain>ROCKSTAR</ActiveDirectoryDomain>
+      <ExchangeServer>smtp-na.rockstar.t2.corp</ExchangeServer>
+      <AutomatedUsername>SvcRsgtorBuilder</AutomatedUsername>
+      <AutomatedFriendlyName>Builder Toronto</AutomatedFriendlyName>
+      <TimeZoneId>Eastern Standard Time</TimeZoneId>
+      <BugstarId>17</BugstarId>
+    </Item>
+    <Item type="Studio">
+      <Key>london</Key>
+      <FriendlyName>R* London</FriendlyName>
+      <AbbreviatedName>RSGLDN</AbbreviatedName>
+      <SubnetMasks>
+        <SubnetMask>10.39.0.0/16</SubnetMask>
+      </SubnetMasks>
+      <Domain>rockstarlondon.com</Domain>
+      <PerforceServers>
+        <Item type="StudioPerforceServer">
+          <Alias>DefaultPerforceServer</Alias>
+          <Server>rsgperforce:1666</Server>
+          <SwarmServer>rsgedip4r1</SwarmServer>
+        </Item>
+        <Item type="StudioAutomationDataServer">
+          <Alias>AutomationDataServer</Alias>
+          <Server>rsgperforce:1210</Server>
+          <SwarmServer>rsgedip4r5</SwarmServer>
+        </Item>
+        <Item type="StudioMocapServer">
+          <Alias>MocapServer</Alias>
+          <Server>rsgperforce:1777</Server>
+          <SwarmServer>rsgedip4r1</SwarmServer>
+        </Item>
+      </PerforceServers>
+
+      <!-- OLD DATA -->
+      <PerforceServer>rsgperforce:1666</PerforceServer>
+      <PerforceAutomationDataServer>rsgperforce:1210</PerforceAutomationDataServer>
+      <PerforceMocapServer>rsgperforce:1777</PerforceMocapServer>
+      <PerforceSwarmServer>rsgedip4r1</PerforceSwarmServer>
+      <PerforceSwarmAutomationDataServer>rsgedip4r5</PerforceSwarmAutomationDataServer>
+      <!-- END OF OLD DATA -->
+
+      <NetworkDrive>N:\RSGLDN</NetworkDrive>
+      <DistributedNetworkPath>\\rsgldnfs1</DistributedNetworkPath>
+      <ActiveDirectoryDomain>ROCKSTAR</ActiveDirectoryDomain>
+      <ExchangeServer>smtp.rockstar.t2.corp</ExchangeServer>
+      <AutomatedUsername>svcrsgldnexporter</AutomatedUsername>
+      <AutomatedFriendlyName>Builder London</AutomatedFriendlyName>
+      <TimeZoneId>GMT Standard Time</TimeZoneId>
+      <BugstarId>18</BugstarId>
+    </Item>
+    <Item type="Studio">
+      <Key>lincoln</Key>
+      <FriendlyName>R* Lincoln</FriendlyName>
+      <AbbreviatedName>RSGLIN</AbbreviatedName>
+      <SubnetMasks>
+        <SubnetMask>10.4.0.0/16</SubnetMask>
+      </SubnetMasks>
+      <Domain>rockstarlincoln.com</Domain>
+      <PerforceServers>
+        <Item type="StudioPerforceServer">
+          <Alias>DefaultPerforceServer</Alias>
+          <Server>rsgperforce:1666</Server>
+          <SwarmServer>rsgedip4r1</SwarmServer>
+        </Item>
+        <Item type="StudioAutomationDataServer">
+          <Alias>AutomationDataServer</Alias>
+          <Server>rsgperforce:1210</Server>
+          <SwarmServer>rsgedip4r5</SwarmServer>
+        </Item>
+        <Item type="StudioMocapServer">
+          <Alias>MocapServer</Alias>
+          <Server>rsgperforce:1777</Server>
+          <SwarmServer>rsgedip4r1</SwarmServer>
+        </Item>
+      </PerforceServers>
+
+      <!-- OLD DATA -->
+      <PerforceServer>rsgperforce:1666</PerforceServer>
+      <PerforceAutomationDataServer>rsgperforce:1210</PerforceAutomationDataServer>
+      <PerforceMocapServer>rsgperforce:1777</PerforceMocapServer>
+      <PerforceSwarmServer>rsgedip4r1</PerforceSwarmServer>
+      <PerforceSwarmAutomationDataServer>rsgedip4r5</PerforceSwarmAutomationDataServer>
+      <!-- END OF OLD DATA -->
+
+      <NetworkDrive>N:\RSGLIN</NetworkDrive>
+      <DistributedNetworkPath>\\rsglinfs1</DistributedNetworkPath>
+      <ActiveDirectoryDomain>ROCKSTAR</ActiveDirectoryDomain>
+      <ExchangeServer>smtp.rockstar.t2.corp</ExchangeServer>
+      <TimeZoneId>GMT Standard Time</TimeZoneId>
+      <BugstarId>10</BugstarId>
+    </Item>
+    <Item type="Studio">
+      <Key>India</Key>
+      <FriendlyName>R* India</FriendlyName>
+      <AbbreviatedName>RSGIND</AbbreviatedName>
+      <SubnetMasks>
+        <SubnetMask>10.42.0.0/16</SubnetMask>
+        <SubnetMask>10.242.32.0/24</SubnetMask>
+      </SubnetMasks>
+      <Domain>rockstarindia.com</Domain>
+      <PerforceServers>
+        <Item type="StudioPerforceServer">
+          <Alias>DefaultPerforceServer</Alias>
+          <Server>rsgperforce:1666</Server>
+          <SwarmServer>rsgedip4r1</SwarmServer>
+        </Item>
+        <Item type="StudioAutomationDataServer">
+          <Alias>AutomationDataServer</Alias>
+          <Server>rsgperforce:1210</Server>
+          <SwarmServer>rsgedip4r5</SwarmServer>
+        </Item>
+        <Item type="StudioMocapServer">
+          <Alias>MocapServer</Alias>
+          <Server>rsgperforce:1777</Server>
+          <SwarmServer>rsgedip4r1</SwarmServer>
+        </Item>
+      </PerforceServers>
+
+      <!-- OLD DATA -->
+      <PerforceServer>rsgperforce:1666</PerforceServer>
+      <PerforceAutomationDataServer>rsgperforce:1210</PerforceAutomationDataServer>
+      <PerforceMocapServer>rsgperforce:1777</PerforceMocapServer>
+      <PerforceSwarmServer>rsgedip4r1</PerforceSwarmServer>
+      <PerforceSwarmAutomationDataServer>rsgedip4r5</PerforceSwarmAutomationDataServer>
+      <!-- END OF OLD DATA -->
+
+      <NetworkDrive>N:\RSGIND</NetworkDrive>
+      <DistributedNetworkPath>\\rsginddfs1</DistributedNetworkPath>
+      <ActiveDirectoryDomain>ROCKSTAR</ActiveDirectoryDomain>
+      <ExchangeServer>smtp.rockstar.t2.corp</ExchangeServer>
+      <TimeZoneId>India Standard Time</TimeZoneId>
+      <BugstarId>2139219</BugstarId>
+    </Item>
+    <!--
+		This shouldn't be needed now we have multiple subnet masks per studio.
+		Leaving here for old applications that haven't been rebuilt since that
+		change went in.
+	-->
+    <Item type="Studio">
+      <Key>lincolnJubilee</Key>
+      <FriendlyName>R* Lincoln (Jubilee House)</FriendlyName>
+      <AbbreviatedName>RSGLIN</AbbreviatedName>
+      <SubnetMasks>
+        <SubnetMask>10.4.0.0/16</SubnetMask>
+      </SubnetMasks>
+      <Domain>rockstarlincoln.com</Domain>
+      <PerforceServers>
+        <Item type="StudioPerforceServer">
+          <Alias>DefaultPerforceServer</Alias>
+          <Server>rsgperforce:1666</Server>
+          <SwarmServer>rsgedip4r1</SwarmServer>
+        </Item>
+        <Item type="StudioAutomationDataServer">
+          <Alias>AutomationDataServer</Alias>
+          <Server>rsgperforce:1210</Server>
+          <SwarmServer>rsgedip4r5</SwarmServer>
+        </Item>
+      </PerforceServers>
+
+      <!-- OLD DATA -->
+      <PerforceServer>rsgperforce:1666</PerforceServer>
+      <PerforceAutomationDataServer>rsgperforce:1210</PerforceAutomationDataServer>
+      <PerforceMocapServer/>
+      <PerforceSwarmServer>rsgedip4r1</PerforceSwarmServer>
+      <PerforceSwarmAutomationDataServer>rsgedip4r5</PerforceSwarmAutomationDataServer>
+      <!-- END OF OLD DATA -->
+
+      <NetworkDrive>N:\RSGLIN</NetworkDrive>
+      <DistributedNetworkPath>\\rsglindfs1</DistributedNetworkPath>
+      <ActiveDirectoryDomain>ROCKSTAR</ActiveDirectoryDomain>
+      <ExchangeServer>smtp.rockstar.t2.corp</ExchangeServer>
+      <TimeZoneId>GMT Standard Time</TimeZoneId>
+      <BugstarId>10</BugstarId>
+    </Item>
+    <Item type="Studio">
+      <Key>leeds</Key>
+      <FriendlyName>R* Leeds</FriendlyName>
+      <AbbreviatedName>RSGLDS</AbbreviatedName>
+      <SubnetMasks>
+        <SubnetMask>10.40.0.0/16</SubnetMask>
+      </SubnetMasks>
+      <Domain>rockstarleeds.com</Domain>
+      <PerforceServers>
+        <Item type="StudioPerforceServer">
+          <Alias>DefaultPerforceServer</Alias>
+          <Server>rsgperforce:1666</Server>
+          <SwarmServer>rsgedip4r1</SwarmServer>
+        </Item>
+        <Item type="StudioAutomationDataServer">
+          <Alias>AutomationDataServer</Alias>
+          <Server>rsgperforce:1210</Server>
+          <SwarmServer>rsgedip4r5</SwarmServer>
+        </Item>
+      </PerforceServers>
+
+      <!-- OLD DATA -->
+      <PerforceServer>rsgperforce:1666</PerforceServer>
+      <PerforceAutomationDataServer>rsgperforce:1210</PerforceAutomationDataServer>
+      <PerforceMocapServer/>
+      <PerforceSwarmServer>rsgedip4r1</PerforceSwarmServer>
+      <PerforceSwarmAutomationDataServer>rsgedip4r5</PerforceSwarmAutomationDataServer>
+      <!-- END OF OLD DATA -->
+
+      <NetworkDrive>N:\RSGLDS</NetworkDrive>
+      <DistributedNetworkPath>\\rsgldsdfs1</DistributedNetworkPath>
+      <ExchangeServer>smtp.rockstar.t2.corp</ExchangeServer>
+      <ActiveDirectoryDomain>ROCKSTAR</ActiveDirectoryDomain>
+      <AutomatedUsername>rsgldsprop</AutomatedUsername>
+      <AutomatedFriendlyName>Builder Leeds</AutomatedFriendlyName>
+      <TimeZoneId>GMT Standard Time</TimeZoneId>
+      <BugstarId>16</BugstarId>
+    </Item>
+	<Item type="Studio">
+      <Key>dundee</Key>
+      <FriendlyName>R* Dundee</FriendlyName>
+      <AbbreviatedName>RSGDND</AbbreviatedName>
+      <SubnetMasks>
+        <SubnetMask>10.127.144.0/24</SubnetMask>
+		<SubnetMask>10.107.32.0/20</SubnetMask>
+      </SubnetMasks>
+      <Domain>rockstardundee.com</Domain>
+      <PerforceServers>
+        <Item type="StudioPerforceServer">
+          <Alias>DefaultPerforceServer</Alias>
+          <Server>rsgperforce:1666</Server>
+          <SwarmServer>rsgedip4r1</SwarmServer>
+        </Item>
+        <Item type="StudioAutomationDataServer">
+          <Alias>AutomationDataServer</Alias>
+          <Server>rsgperforce:1210</Server>
+          <SwarmServer>rsgedip4r4</SwarmServer>
+        </Item>
+      </PerforceServers>
+
+      <!-- OLD DATA -->
+      <PerforceServer>rsgperforce:1666</PerforceServer>
+      <PerforceAutomationDataServer>rsgperforce:1210</PerforceAutomationDataServer>
+      <PerforceMocapServer>rsgperforce:1777</PerforceMocapServer>
+      <PerforceSwarmServer>rsgedip4r1</PerforceSwarmServer>
+      <PerforceSwarmAutomationDataServer>rsgedip4r4</PerforceSwarmAutomationDataServer>
+      <!-- END OF OLD DATA -->
+
+      <NetworkDrive>N:\RSGDND</NetworkDrive>
+      <DistributedNetworkPath>\\rsgedinas1</DistributedNetworkPath>
+      <ActiveDirectoryDomain>ROCKSTAR</ActiveDirectoryDomain>
+      <ExchangeServer>smtp.rockstar.t2.corp</ExchangeServer>
+      <AutomatedUsername>buildernorth</AutomatedUsername>
+      <AutomatedFriendlyName>Builder North</AutomatedFriendlyName>
+      <TimeZoneId>GMT Standard Time</TimeZoneId>
+      <BugstarId>9</BugstarId>
+    </Item>
+    <Item type="Studio">
+      <Key>glencove</Key>
+      <FriendlyName>R* Glencove</FriendlyName>
+      <AbbreviatedName>RSGLIC</AbbreviatedName>
+      <SubnetMasks>
+        <SubnetMask>10.36.0.0/16</SubnetMask>
+      </SubnetMasks>
+      <Domain>rockstarleeds.com</Domain>
+      <PerforceServers>
+        <Item type="StudioPerforceServer">
+          <Alias>DefaultPerforceServer</Alias>
+          <Server>rsgperforce:1666</Server>
+          <SwarmServer>rsgedip4r1</SwarmServer>
+        </Item>
+        <Item type="StudioAutomationDataServer">
+          <Alias>AutomationDataServer</Alias>
+          <Server>rsgperforce:1210</Server>
+          <SwarmServer>rsgedip4r5</SwarmServer>
+        </Item>
+        <Item type="StudioMocapServer">
+          <Alias>MocapServer</Alias>
+          <Server>rsgperforce:1777</Server>
+          <SwarmServer>rsgedip4r1</SwarmServer>
+        </Item>
+      </PerforceServers>
+
+
+      <!-- OLD DATA -->
+      <PerforceServer>rsgperforce:1666</PerforceServer>
+      <PerforceAutomationDataServer>rsgperforce:1210</PerforceAutomationDataServer>
+      <PerforceMocapServer>rsgperforce:1777</PerforceMocapServer>
+      <PerforceSwarmServer>rsgedip4r1</PerforceSwarmServer>
+      <PerforceSwarmAutomationDataServer>rsgedip4r5</PerforceSwarmAutomationDataServer>
+      <!-- END OF OLD DATA -->
+
+      <NetworkDrive>N:\RSGLIC</NetworkDrive>
+      <DistributedNetworkPath>\\rsglicdfs1</DistributedNetworkPath>
+      <ActiveDirectoryDomain>ROCKSTAR</ActiveDirectoryDomain>
+      <ExchangeServer>smtp-na.rockstar.t2.corp</ExchangeServer>
+      <TimeZoneId>Eastern Standard Time</TimeZoneId>
+      <BugstarId>19</BugstarId>
+    </Item>
+    <Item type="Studio">
+      <Key>technicolor</Key>
+      <FriendlyName>Technicolor</FriendlyName>
+      <AbbreviatedName>TECHNICOLOR</AbbreviatedName>
+      <SubnetMasks>
+        <SubnetMask>10.242.80.0/24</SubnetMask>
+      </SubnetMasks>
+      <Domain>ANG.INT</Domain>
+      <PerforceServers>
+        <Item type="StudioPerforceServer">
+          <Alias>DefaultPerforceServer</Alias>
+          <Server>rsgperforce:1666</Server>
+          <SwarmServer>rsgedip4r1</SwarmServer>
+        </Item>
+        <Item type="StudioAutomationDataServer">
+          <Alias>AutomationDataServer</Alias>
+          <Server>rsgperforce:1210</Server>
+          <SwarmServer>rsgedip4r5</SwarmServer>
+        </Item>
+        <Item type="StudioMocapServer">
+          <Alias>MocapServer</Alias>
+          <Server>rsgperforce:1777</Server>
+          <SwarmServer>rsgedip4r1</SwarmServer>
+        </Item>
+      </PerforceServers>
+
+      <!-- OLD DATA -->
+      <PerforceServer>rsgperforce:1666</PerforceServer>
+      <PerforceAutomationDataServer>rsgperforce:1210</PerforceAutomationDataServer>
+      <PerforceMocapServer>rsgperforce:1777</PerforceMocapServer>
+      <PerforceSwarmServer>rsgedip4r1</PerforceSwarmServer>
+      <PerforceSwarmAutomationDataServer>rsgedip4r5</PerforceSwarmAutomationDataServer>
+      <!-- END OF OLD DATA -->
+
+      <NetworkDrive>N:\TECHNICOLOR</NetworkDrive>
+      <DistributedNetworkPath>\\rsgtechnicolordfs1</DistributedNetworkPath>
+      <ActiveDirectoryDomain>ANG.INT</ActiveDirectoryDomain>
+      <ExchangeServer>smtp.rockstar.t2.corp</ExchangeServer>
+      <TimeZoneId>India Standard Time</TimeZoneId>
+      <BugstarId>2139219</BugstarId>
+    </Item>
+    <Item type="Studio">
+      <Key>bethpage</Key>
+      <FriendlyName>R* Bethpage</FriendlyName>
+      <AbbreviatedName>RSGLIC</AbbreviatedName>
+      <SubnetMasks>
+        <SubnetMask>10.41.0.0/16</SubnetMask>
+      </SubnetMasks>
+      <Domain>rockstargames.com</Domain>
+      <PerforceServers>
+        <Item type="StudioPerforceServer">
+          <Alias>DefaultPerforceServer</Alias>
+          <Server>rsgperforce:1666</Server>
+          <SwarmServer>rsgedip4r1</SwarmServer>
+        </Item>
+        <Item type="StudioAutomationDataServer">
+          <Alias>AutomationDataServer</Alias>
+          <Server>rsgperforce:1210</Server>
+          <SwarmServer>rsgedip4r5</SwarmServer>
+        </Item>
+        <Item type="StudioMocapServer">
+          <Alias>MocapServer</Alias>
+          <Server>rsgperforce:1777</Server>
+          <SwarmServer>rsgedip4r1</SwarmServer>
+        </Item>
+      </PerforceServers>
+
+      <!-- OLD DATA -->
+      <PerforceServer>rsgperforce:1666</PerforceServer>
+      <PerforceAutomationDataServer>rsgperforce:1210</PerforceAutomationDataServer>
+      <PerforceMocapServer>rsgperforce:1777</PerforceMocapServer>
+      <PerforceSwarmServer>rsgedip4r1</PerforceSwarmServer>
+      <PerforceSwarmAutomationDataServer>rsgedip4r5</PerforceSwarmAutomationDataServer>
+      <!-- END OF OLD DATA -->
+
+      <NetworkDrive>N:\RSGLIC</NetworkDrive>
+      <DistributedNetworkPath>\\rsglicdfs1</DistributedNetworkPath>
+      <ActiveDirectoryDomain>ROCKSTAR</ActiveDirectoryDomain>
+      <ExchangeServer>smtp-na.rockstar.t2.corp</ExchangeServer>
+      <TimeZoneId>Eastern Standard Time</TimeZoneId>
+      <BugstarId>19</BugstarId>
+    </Item>
+    <Item type="Studio">
+      <Key>OriginalForce</Key>
+      <FriendlyName>OriginalForce</FriendlyName>
+      <AbbreviatedName>OriginalForce</AbbreviatedName>
+      <SubnetMasks>
+        <SubnetMask>192.168.8.0/24</SubnetMask>
+      </SubnetMasks>
+      <Domain>of3d.com</Domain>
+      <PerforceServers>
+        <Item type="StudioPerforceServer">
+          <Alias>DefaultPerforceServer</Alias>
+          <Server>rsgperforce:1666</Server>
+          <SwarmServer>rsgedip4r1</SwarmServer>
+        </Item>
+        <Item type="StudioAutomationDataServer">
+          <Alias>AutomationDataServer</Alias>
+          <Server>rsgperforce:1210</Server>
+          <SwarmServer>rsgedip4r5</SwarmServer>
+        </Item>
+        <Item type="StudioMocapServer">
+          <Alias>MocapServer</Alias>
+          <Server>rsgperforce:1777</Server>
+          <SwarmServer>rsgedip4r1</SwarmServer>
+        </Item>
+      </PerforceServers>
+
+      <!-- OLD DATA -->
+      <PerforceServer>rsgperforce:1666</PerforceServer>
+      <PerforceAutomationDataServer>rsgperforce:1210</PerforceAutomationDataServer>
+      <PerforceMocapServer>rsgperforce:1777</PerforceMocapServer>
+      <PerforceSwarmServer>rsgedip4r1</PerforceSwarmServer>
+      <PerforceSwarmAutomationDataServer>rsgedip4r5</PerforceSwarmAutomationDataServer>
+      <!-- END OF OLD DATA -->
+
+      <NetworkDrive>N:\OFORCE</NetworkDrive>
+      <DistributedNetworkPath>\\rsgoforcefs1</DistributedNetworkPath>
+      <ActiveDirectoryDomain>of3d</ActiveDirectoryDomain>
+      <ExchangeServer>smtp.rockstar.t2.corp</ExchangeServer>
+      <TimeZoneId>China Standard Time</TimeZoneId>
+      <BugstarId>250909</BugstarId>
+    </Item>
+    <Item type="Studio">
+      <Key>newark</Key>
+      <FriendlyName>R* ADC Datacenter</FriendlyName>
+      <AbbreviatedName>RSGADC</AbbreviatedName>
+      <SubnetMasks>
+        <SubnetMask>10.171.0.0/16</SubnetMask>
+        <SubnetMask>10.191.0.0/16</SubnetMask>
+		<SubnetMask>10.128.12.0/22</SubnetMask>
+      </SubnetMasks>
+      <Domain>rockstargames.com</Domain>
+      <PerforceServers>
+        <Item type="StudioPerforceServer">
+          <Alias>DefaultPerforceServer</Alias>
+          <Server>rsgperforce:1666</Server>
+          <SwarmServer>rsgedip4r1</SwarmServer>
+        </Item>
+        <Item type="StudioAutomationDataServer">
+          <Alias>AutomationDataServer</Alias>
+          <Server>rsgperforce:1210</Server>
+          <SwarmServer>rsgedip4r5</SwarmServer>
+        </Item>
+        <Item type="StudioMocapServer">
+          <Alias>MocapServer</Alias>
+          <Server>rsgperforce:1777</Server>
+          <SwarmServer>rsgedip4r1</SwarmServer>
+        </Item>
+      </PerforceServers>
+
+      <!-- OLD DATA -->
+      <PerforceServer>rsgperforce:1666</PerforceServer>
+      <PerforceAutomationDataServer>rsgperforce:1210</PerforceAutomationDataServer>
+      <PerforceMocapServer>rsgperforce:1777</PerforceMocapServer>
+      <PerforceSwarmServer>rsgedip4r1</PerforceSwarmServer>
+      <PerforceSwarmAutomationDataServer>rsgedip4r5</PerforceSwarmAutomationDataServer>
+      <!-- END OF OLD DATA -->
+
+      <NetworkDrive>N:\RSGADC</NetworkDrive>
+      <DistributedNetworkPath>\\rsgadcnas1</DistributedNetworkPath>
+      <AutomatedUsername>svcrsgautoamerc</AutomatedUsername>
+      <AutomatedFriendlyName>Americas Automation RC Reporter</AutomatedFriendlyName>
+      <ActiveDirectoryDomain>ROCKSTAR</ActiveDirectoryDomain>
+      <ExchangeServer>smtp-na.rockstar.t2.corp</ExchangeServer>
+      <TimeZoneId>Eastern Standard Time</TimeZoneId>
+      <BugstarId>2139219</BugstarId>
+    </Item>
+    <Item type="Studio">
+      <Key>slough</Key>
+      <FriendlyName>R* EDC Datacenter</FriendlyName>
+      <AbbreviatedName>RSGEDC</AbbreviatedName>
+      <SubnetMasks>
+        <SubnetMask>10.181.0.0/16</SubnetMask>
+        <SubnetMask>10.191.0.0/16</SubnetMask>
+		<SubnetMask>10.128.28.0/22</SubnetMask>
+      </SubnetMasks>
+      <Domain>rockstargames.com</Domain>
+      <PerforceServers>
+        <Item type="StudioPerforceServer">
+          <Alias>DefaultPerforceServer</Alias>
+          <Server>rsgperforce:1666</Server>
+          <SwarmServer>rsgedip4r1</SwarmServer>
+        </Item>
+        <Item type="StudioAutomationDataServer">
+          <Alias>AutomationDataServer</Alias>
+          <Server>rsgperforce:1210</Server>
+          <SwarmServer>rsgedip4r5</SwarmServer>
+        </Item>
+        <Item type="StudioMocapServer">
+          <Alias>MocapServer</Alias>
+          <Server>rsgperforce:1777</Server>
+          <SwarmServer>rsgedip4r1</SwarmServer>
+        </Item>
+      </PerforceServers>
+
+      <!-- OLD DATA -->
+      <PerforceServer>rsgperforce:1666</PerforceServer>
+      <PerforceAutomationDataServer>rsgperforce:1210</PerforceAutomationDataServer>
+      <PerforceMocapServer>rsgperforce:1777</PerforceMocapServer>
+      <PerforceSwarmServer>rsgedip4r1</PerforceSwarmServer>
+      <PerforceSwarmAutomationDataServer>rsgedip4r5</PerforceSwarmAutomationDataServer>
+      <!-- END OF OLD DATA -->
+
+      <NetworkDrive>N:\RSGEDC</NetworkDrive>
+      <DistributedNetworkPath>\\rsgedcnas1</DistributedNetworkPath>
+      <AutomatedUsername>buildernorth</AutomatedUsername>
+      <AutomatedFriendlyName>Builder North</AutomatedFriendlyName>
+      <ActiveDirectoryDomain>ROCKSTAR</ActiveDirectoryDomain>
+      <ExchangeServer>smtp.rockstar.t2.corp</ExchangeServer>
+      <TimeZoneId>GMT Standard Time</TimeZoneId>
+      <BugstarId>9</BugstarId>
+    </Item>
+	<Item type="Studio">
+      <Key>SV4</Key>
+      <FriendlyName>R* SV4 Datacenter</FriendlyName>
+      <AbbreviatedName>SV4</AbbreviatedName>
+      <SubnetMasks>
+        <SubnetMask>10.128.44.0/22</SubnetMask>
+      </SubnetMasks>
+      <Domain>rockstarsandiego.com</Domain>
+      <PerforceServers>
+        <Item type="StudioPerforceServer">
+          <Alias>DefaultPerforceServer</Alias>
+          <Server>rsgperforce:1666</Server>
+          <SwarmServer>rsgedip4r1</SwarmServer>
+        </Item>
+        <Item type="StudioAutomationDataServer">
+          <Alias>AutomationDataServer</Alias>
+          <Server>rsgperforce:1210</Server>
+          <SwarmServer>rsgedip4r5</SwarmServer>
+        </Item>
+        <Item type="StudioMocapServer">
+          <Alias>MocapServer</Alias>
+          <Server>rsgperforce:1777</Server>
+          <SwarmServer>rsgedip4r1</SwarmServer>
+        </Item>
+      </PerforceServers>
+
+      <!-- OLD DATA -->
+      <PerforceServer>rsgperforce:1666</PerforceServer>
+      <PerforceAutomationDataServer>rsgperforce:1210</PerforceAutomationDataServer>
+      <PerforceMocapServer>rsgperforce:1777</PerforceMocapServer>
+      <PerforceSwarmServer>rsgedip4r1</PerforceSwarmServer>
+      <PerforceSwarmAutomationDataServer>rsgedip4r5</PerforceSwarmAutomationDataServer>
+      <!-- END OF OLD DATA -->
+
+      <NetworkDrive>N:\RSGSAN</NetworkDrive>
+      <DistributedNetworkPath>\\rsgsannas1</DistributedNetworkPath>
+      <ActiveDirectoryDomain>ROCKSTAR</ActiveDirectoryDomain>
+      <ExchangeServer>smtp-na.rockstar.t2.corp</ExchangeServer>
+      <AutomatedUsername>svcrsgsanvmbuilder</AutomatedUsername>
+      <AutomatedFriendlyName>Builder San Diego</AutomatedFriendlyName>
+      <TimeZoneId>Pacific Standard Time</TimeZoneId>
+      <BugstarId>14</BugstarId>
+    </Item>
+    <Item type="Studio">
+      <Key>India-hsr</Key>
+      <FriendlyName>R* India</FriendlyName>
+      <AbbreviatedName>RSGHSR</AbbreviatedName>
+      <SubnetMasks>
+        <SubnetMask>10.44.0.0/16</SubnetMask>
+      </SubnetMasks>
+      <Domain>rockstarindia.com</Domain>
+      <PerforceServers>
+        <Item type="StudioPerforceServer">
+          <Alias>DefaultPerforceServer</Alias>
+          <Server>rsgperforce:1666</Server>
+          <SwarmServer>rsgedip4r1</SwarmServer>
+        </Item>
+        <Item type="StudioAutomationDataServer">
+          <Alias>AutomationDataServer</Alias>
+          <Server>rsgperforce:1210</Server>
+          <SwarmServer>rsgedip4r5</SwarmServer>
+        </Item>
+        <Item type="StudioMocapServer">
+          <Alias>MocapServer</Alias>
+          <Server>rsgperforce:1777</Server>
+          <SwarmServer>rsgedip4r1</SwarmServer>
+        </Item>
+      </PerforceServers>
+
+      <!-- OLD DATA -->
+      <PerforceServer>rsgperforce:1666</PerforceServer>
+      <PerforceAutomationDataServer>rsgperforce:1210</PerforceAutomationDataServer>
+      <PerforceMocapServer>rsgperforce:1777</PerforceMocapServer>
+      <PerforceSwarmServer>rsgedip4r1</PerforceSwarmServer>
+      <PerforceSwarmAutomationDataServer>rsgedip4r5</PerforceSwarmAutomationDataServer>
+      <!-- END OF OLD DATA -->
+
+      <NetworkDrive>N:\RSGIND</NetworkDrive>
+      <DistributedNetworkPath>\\rsginddfs1</DistributedNetworkPath>
+      <AutomatedUsername>svcrsgautoame</AutomatedUsername>
+      <!--When resolving file from rc_xx to release please ensure these fields do not change.-->
+      <AutomatedFriendlyName>Americas Automation Reporter</AutomatedFriendlyName>
+      <!--When resolving file from rc_xx to release please ensure these fields do not change.-->
+      <ActiveDirectoryDomain>ROCKSTAR</ActiveDirectoryDomain>
+      <ExchangeServer>smtp.rockstar.t2.corp</ExchangeServer>
+      <TimeZoneId>India Standard Time</TimeZoneId>
+      <BugstarId>2139219</BugstarId>
+    </Item>
+    
+    <!-- Global Protect VPN On-Demand -->
+    <Item type="Studio">
+      <Key>vpndemand</Key>
+      <FriendlyName>VPN On-Demand</FriendlyName>
+      <AbbreviatedName>VPNONDEM</AbbreviatedName>
+      <SubnetMasks>
+        <SubnetMask>10.169.32.0/21</SubnetMask> <!-- SD -->
+        <SubnetMask>10.179.32.0/21</SubnetMask> <!-- ADC -->
+        <SubnetMask>10.189.32.0/21</SubnetMask> <!-- EDC -->
+        <SubnetMask>10.42.125.0/24</SubnetMask> <!-- India -->
+      </SubnetMasks>
+      <Domain>rockstargames.com</Domain>
+      <PerforceServers>
+        <Item type="StudioPerforceServer">
+          <Alias>DefaultPerforceServer</Alias>
+          <Server>rsgperforce:1666</Server>
+          <SwarmServer>rsgedip4r1</SwarmServer>
+        </Item>
+        <Item type="StudioAutomationDataServer">
+          <Alias>AutomationDataServer</Alias>
+          <Server>rsgperforce:1210</Server>
+          <SwarmServer>rsgedip4r5</SwarmServer>
+        </Item>
+        <Item type="StudioMocapServer">
+          <Alias>MocapServer</Alias>
+          <Server>rsgperforce:1777</Server>
+          <SwarmServer>rsgedip4r1</SwarmServer>
+        </Item>
+      </PerforceServers>
+      
+      <!-- OLD DATA -->
+      <PerforceServer>rsgperforce:1666</PerforceServer>
+      <PerforceAutomationDataServer>rsgperforce:1210</PerforceAutomationDataServer>
+      <PerforceMocapServer>rsgperforce:1777</PerforceMocapServer>
+      <PerforceSwarmServer>rsgedip4r1</PerforceSwarmServer>
+      <PerforceSwarmAutomationDataServer>rsgedip4r5</PerforceSwarmAutomationDataServer>
+      <!-- END OF OLD DATA -->
+      
+      <NetworkDrive/>
+      <ActiveDirectoryDomain>ROCKSTAR</ActiveDirectoryDomain>
+      <ExchangeServer>smtp-na.rockstar.t2.corp</ExchangeServer>
+      <TimeZoneId>Universal Standard Time</TimeZoneId>
+    </Item>
+    
+    <!-- Global Protect VPN Always-On -->
+    <Item type="Studio">
+      <Key>vpnalways</Key>
+      <FriendlyName>VPN Always-On</FriendlyName>
+      <AbbreviatedName>VPNALWAYS</AbbreviatedName>
+      <SubnetMasks>        
+        <SubnetMask>10.169.48.0/21</SubnetMask> <!-- SD -->
+        <SubnetMask>10.179.48.0/21</SubnetMask> <!-- ADC -->
+        <SubnetMask>10.189.48.0/21</SubnetMask> <!-- EDC -->
+        <SubnetMask>10.42.126.0/24</SubnetMask> <!-- India -->
+      </SubnetMasks>
+      <Domain>rockstargames.com</Domain>
+      <PerforceServers>
+        <Item type="StudioPerforceServer">
+          <Alias>DefaultPerforceServer</Alias>
+          <Server>rsgperforce:1666</Server>
+          <SwarmServer>rsgedip4r1</SwarmServer>
+        </Item>
+        <Item type="StudioAutomationDataServer">
+          <Alias>AutomationDataServer</Alias>
+          <Server>rsgperforce:1210</Server>
+          <SwarmServer>rsgedip4r5</SwarmServer>
+        </Item>
+        <Item type="StudioMocapServer">
+          <Alias>MocapServer</Alias>
+          <Server>rsgperforce:1777</Server>
+          <SwarmServer>rsgedip4r1</SwarmServer>
+        </Item>
+      </PerforceServers>
+      
+      <!-- OLD DATA -->
+      <PerforceServer>rsgperforce:1666</PerforceServer>
+      <PerforceAutomationDataServer>rsgperforce:1210</PerforceAutomationDataServer>
+      <PerforceMocapServer>rsgperforce:1777</PerforceMocapServer>
+      <PerforceSwarmServer>rsgedip4r1</PerforceSwarmServer>
+      <PerforceSwarmAutomationDataServer>rsgedip4r5</PerforceSwarmAutomationDataServer>
+      <!-- END OF OLD DATA -->
+      
+      <NetworkDrive/>
+      <ActiveDirectoryDomain>ROCKSTAR</ActiveDirectoryDomain>
+      <ExchangeServer>smtp-na.rockstar.t2.corp</ExchangeServer>
+      <TimeZoneId>Universal Standard Time</TimeZoneId>
+    </Item>    
+    
+    <!-- Meraki VPN Setup -->
+    <Item type="Studio">
+      <Key>vpnmeraki</Key>
+      <FriendlyName>Meraki VPN</FriendlyName>
+      <AbbreviatedName>MERAKIVPN</AbbreviatedName>
+      <SubnetMasks>        
+        <SubnetMask>10.127.0.0/16</SubnetMask>
+      </SubnetMasks>
+      <Domain>rockstargames.com</Domain>
+      <PerforceServers>
+        <Item type="StudioPerforceServer">
+          <Alias>DefaultPerforceServer</Alias>
+          <Server>rsgperforce:1666</Server>
+          <SwarmServer>rsgedip4r1</SwarmServer>
+        </Item>
+        <Item type="StudioAutomationDataServer">
+          <Alias>AutomationDataServer</Alias>
+          <Server>rsgperforce:1210</Server>
+          <SwarmServer>rsgedip4r5</SwarmServer>
+        </Item>
+        <Item type="StudioMocapServer">
+          <Alias>MocapServer</Alias>
+          <Server>rsgperforce:1777</Server>
+          <SwarmServer>rsgedip4r1</SwarmServer>
+        </Item>
+      </PerforceServers>
+      
+      <!-- OLD DATA -->
+      <PerforceServer>rsgperforce:1666</PerforceServer>
+      <PerforceAutomationDataServer>rsgperforce:1210</PerforceAutomationDataServer>
+      <PerforceMocapServer>rsgperforce:1777</PerforceMocapServer>
+      <PerforceSwarmServer>rsgedip4r1</PerforceSwarmServer>
+      <PerforceSwarmAutomationDataServer>rsgedip4r5</PerforceSwarmAutomationDataServer>
+      <!-- END OF OLD DATA -->
+      
+      <NetworkDrive/>
+      <ActiveDirectoryDomain>ROCKSTAR</ActiveDirectoryDomain>
+      <ExchangeServer>smtp-na.rockstar.t2.corp</ExchangeServer>
+      <TimeZoneId>Universal Standard Time</TimeZoneId> <!-- User Dependent -->
+    </Item>
+	
+	<Item type="Studio">
+      <Key>VDI</Key>
+      <FriendlyName>R* VDI</FriendlyName>
+      <AbbreviatedName>RSGVDI</AbbreviatedName>
+      <SubnetMasks>
+        <SubnetMask>10.189.224.0/22</SubnetMask>
+      </SubnetMasks>
+      <Domain>rockstargames.com</Domain>
+      <PerforceServers>
+        <Item type="StudioPerforceServer">
+          <Alias>DefaultPerforceServer</Alias>
+          <Server>rsgperforce:1666</Server>
+          <SwarmServer>rsgedip4r1</SwarmServer>
+        </Item>
+        <Item type="StudioAutomationDataServer">
+          <Alias>AutomationDataServer</Alias>
+          <Server>rsgperforce:1210</Server>
+          <SwarmServer>rsgedip4r5</SwarmServer>
+        </Item>
+        <Item type="StudioMocapServer">
+          <Alias>MocapServer</Alias>
+          <Server>rsgperforce:1777</Server>
+          <SwarmServer>rsgedip4r1</SwarmServer>
+        </Item>
+      </PerforceServers>
+
+      <!-- OLD DATA -->
+      <PerforceServer>rsgperforce:1666</PerforceServer>
+      <PerforceAutomationDataServer>rsgperforce:1210</PerforceAutomationDataServer>
+      <PerforceMocapServer>rsgperforce:1777</PerforceMocapServer>
+      <PerforceSwarmServer>rsgedip4r1</PerforceSwarmServer>
+      <PerforceSwarmAutomationDataServer>rsgedip4r5</PerforceSwarmAutomationDataServer>
+      <!-- END OF OLD DATA -->
+
+      <NetworkDrive/>
+      <ActiveDirectoryDomain>ROCKSTAR</ActiveDirectoryDomain>
+      <ExchangeServer>smtp-na.rockstar.t2.corp</ExchangeServer>
+      <TimeZoneId>Universal Standard Time</TimeZoneId> <!-- User Dependent -->
+    </Item>
+  </Studios>
+</StudioFile>

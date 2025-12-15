@@ -1,0 +1,257 @@
+
+//---------------------------------------------------------------------------
+// The Installed event is sent after the feature Grand Theft Auto 5
+// is installed.
+//---------------------------------------------------------------------------
+export prototype GrandTheftAuto5_Installed();
+
+function GrandTheftAuto5_Installed()
+	NUMBER nResult;
+	BOOL bDesktop, bStartMenu;	
+begin
+
+	//MessageBox("INSTALLED", INFORMATION);
+
+end;
+
+export prototype InstallFont();
+
+function InstallFont()
+string szFontName, szKey, svResult;
+number nResult;
+begin
+
+szKey = "SOFTWARE\\MICROSOFT\\WINDOWS";
+szFontName = SUPPORTDIR ^ "HELVETICANEUELTCOM-MDCN.TTF";
+
+GetSystemInfo(OS, nResult, svResult);
+
+if (nResult = IS_WINDOWSNT) then
+	szKey = szKey+" NT";
+	endif;
+	
+	szKey = szKey+"\\CURRENTVERSION\\FONTS";
+	
+	RegDBSetDefaultRoot (HKEY_LOCAL_MACHINE);
+	
+	RegDBSetKeyValueEx(szKey, "TESTTHISYO", REGDB_STRING, szFontName, -1);
+	
+nResult = RemoveFontResource(szFontName);
+nResult = AddFontResource(szFontName);
+
+end;
+
+
+
+/*
+
+prototype AddRedistrubutables();  
+    
+function  AddRedistrubutables()
+
+string	szINSTALL_ERROR_1, szINSTALL_ERROR_2;   
+string	szFileName, szResult, szAppName, szError;  
+int		nResult; 
+int		iFirstPass;
+
+// CO. This is where The Redistributable files are installed
+
+// GFW LIVE Redistributable
+// Works for XP SP 2+ and Vista+
+#define NAME_ReadMe      	SRCDIR ^ "LANG_README\\English\\ReadMe.txt"
+#define LANG_ReadME_FR		SRCDIR ^ "LANG_README\\French\\ReadMe.txt"	 
+#define LANG_ReadME_GR		SRCDIR ^ "LANG_README\\German\\ReadMe.txt"	
+#define LANG_ReadME_IT		SRCDIR ^ "LANG_README\\Italian\\ReadMe.txt"	
+#define LANG_ReadME_JP		SRCDIR ^ "LANG_README\\Japanese\\ReadMe.txt"	
+#define LANG_ReadME_RU		SRCDIR ^ "LANG_README\\Russian\\ReadMe.txt"	
+#define LANG_ReadME_SP		SRCDIR ^ "LANG_README\\Spanish\\ReadMe.txt"	
+#define LANG_ReadME_PO		SRCDIR ^ "LANG_README\\Polish\\ReadMe.txt"	
+#define LANG_ReadME_BR		SRCDIR ^ "LANG_README\\Portuguese\\ReadMe.txt"	
+ 
+#define LANG_DEST_EN		"LANG_README\\English"
+#define LANG_DEST_FR		"LANG_README\\French"	 
+#define LANG_DEST_GR		"LANG_README\\German"	
+#define LANG_DEST_IT		"LANG_README\\Italian"	
+#define LANG_DEST_JP		"LANG_README\\Japanese"	
+#define LANG_DEST_RU		"LANG_README\\Russian"	
+#define LANG_DEST_SP		"LANG_README\\Spanish"	
+#define LANG_DEST_PO		"LANG_README\\Polish"	
+#define LANG_DEST_BR		"LANG_README\\Portuguese"	
+	
+// DirectX June 2008 redistributable
+#define NAME_DX      		"Redistributables\\DirectX\\DXSETUP.exe"
+#define LAUNCH_DX 			SRCDIR ^ NAME_DX
+#define LAUNCH_CMDLINE_DX	"/silent"
+
+// Visual C++ run-time redistributable
+#define NAME_VC      		"Redistributables\\vcredist_x86.exe" 
+#define LAUNCH_VC			SRCDIR ^ NAME_VC    
+#define LAUNCH_CMDLINE_VC	"/q" 
+
+// Rockstar Game Social Club
+#define NAME_RGSC      		"Redistributables\\RGSC\\Social Club Setup.exe" 
+#define LAUNCH_RGSC			SRCDIR ^ NAME_RGSC    
+#define LAUNCH_CMDLINE_RGSC	"/Silent" 
+ 
+// Rockstar Game Social Club
+#define NAME_DOTNET86      		"Redistributables\\DotNet\\x86\\dotnetfx.exe" 
+#define NAME_DOTNET64      		"Redistributables\\DotNet\\x64\\NetFx64.exe" 
+#define LAUNCH_DOTNET86			SRCDIR ^ NAME_DOTNET86  
+#define LAUNCH_DOTNET64			SRCDIR ^ NAME_DOTNET64   
+#define LAUNCH_CMDLINE_DOTNET	"/q"               //:a /c:\"install.exe /q\""  
+  
+begin
+    iFirstPass = 1;
+
+    //if IsXP() == FALSE then	
+		GamesExplorerAdd();
+	//endif;
+
+	 
+INSERT_DISK1:
+	if iFirstPass < 1 then
+		if REMOVEALLMODE == 0 then
+		    nResult = 0;
+			SetDialogTitle ( DLG_ENTER_DISK, @ISD_INSTALLER_TITLE ); 
+		    nResult = EnterDisk( @ISD_INSTERDISK1, szFileName );
+		    if (nResult < 0) then
+		    	goto INSERT_DISK1;     
+		    endif;
+		endif;
+	endif;
+	
+	iFirstPass = 0;
+		  
+	if REMOVEALLMODE == 0 then		
+           
+	    // Copy REadME Files.
+	    if (XCopyFile(NAME_ReadMe, TARGETDIR ^ LANG_DEST_EN, COMP_NORMAL ) < 0 ) then
+	        //MessageBox ("Unable to copy"+ NAME_ReadMe +".",SEVERE);
+	    endif;
+
+	    if (XCopyFile(LANG_ReadME_FR, TARGETDIR ^ LANG_DEST_FR, COMP_NORMAL ) < 0 ) then
+	        //MessageBox ("Unable to copy"+ NAME_ReadMe +".",SEVERE);
+	    endif;
+	    
+	    if (XCopyFile(LANG_ReadME_GR, TARGETDIR ^ LANG_DEST_GR, COMP_NORMAL ) < 0 ) then
+	        //MessageBox ("Unable to copy"+ NAME_ReadMe +".",SEVERE);
+	    endif;
+	    
+	    if (XCopyFile(LANG_ReadME_IT, TARGETDIR ^ LANG_DEST_IT, COMP_NORMAL ) < 0 ) then
+	        //MessageBox ("Unable to copy"+ NAME_ReadMe +".",SEVERE);
+	    endif;
+	    
+	    //if (XCopyFile(LANG_ReadME_JP, TARGETDIR ^ LANG_DEST_JP, COMP_NORMAL ) < 0 ) then
+	        //MessageBox ("Unable to copy"+ NAME_ReadMe +".",SEVERE);
+	    //endif;
+	    
+	    if (XCopyFile(LANG_ReadME_RU, TARGETDIR ^ LANG_DEST_RU, COMP_NORMAL ) < 0 ) then
+	        //MessageBox ("Unable to copy"+ NAME_ReadMe +".",SEVERE);
+	    endif;
+	    
+	    if (XCopyFile(LANG_ReadME_SP, TARGETDIR ^ LANG_DEST_SP, COMP_NORMAL ) < 0 ) then
+	        //MessageBox ("Unable to copy"+ NAME_ReadMe +".",SEVERE);
+	    endif;
+	        
+		if (XCopyFile(LANG_ReadME_PO, TARGETDIR ^ LANG_DEST_PO, COMP_NORMAL ) < 0 ) then
+	        //MessageBox ("Unable to copy"+ NAME_ReadMe +".",SEVERE);
+	    endif;
+	    
+	    if (XCopyFile(LANG_ReadME_BR, TARGETDIR ^ LANG_DEST_BR, COMP_NORMAL ) < 0 ) then
+	        //MessageBox ("Unable to copy"+ NAME_ReadMe +".",SEVERE);
+	    endif;
+	    				
+	    // DirectX June 2008 redistributable
+	    // NOTE: (Reboot cases only apply for core DirectX components: we require XP SP2 or later, which already includes core components)  	    
+	    SdShowMsg ( @ISD_SILENT_INSTALL_DX, TRUE );
+	    if (LaunchAppAndWait (LAUNCH_DX, LAUNCH_CMDLINE_DX, LAAW_OPTION_WAIT | LAAW_OPTION_SHOW_HOURGLASS | LAAW_OPTION_USE_CALLBACK) < 0) then 
+	      szFileName = NAME_DX;
+	      szAppName =   LAUNCH_DX;
+	      SdShowMsg ( @ISD_SILENT_INSTALL_DX, FALSE );
+	      goto INSERT_DISK1;
+	    else
+    		if ( !LAAW_PARAMETERS.nLaunchResult = 0 ) then
+    			SdShowMsg ( @ISD_SILENT_INSTALL_DX, FALSE );
+    			NumToStr(szResult ,LAAW_PARAMETERS.nLaunchResult);
+    			MessageBox( szResult +": " + @ISD_ERROR_MSG1 + NAME_DX + @ISD_ERROR_MSG2 + LAUNCH_DX , SEVERE ); 
+	    		endif;
+	    endif;                                         
+	    SdShowMsg ( @ISD_SILENT_INSTALL_DX, FALSE );
+	    
+	    /*
+		if IsXP() then
+			
+			// set key root
+			RegDBSetDefaultRoot(HKEY_LOCAL_MACHINE);
+
+			//Registry path
+			// Check if it doesn't exist
+			//if( RegDBKeyExist( "SOFTWARE\Microsoft\NET Framework Setup\NDP\v2.0.50727" ) < 0 ) then
+	
+				// DOTNET redistributable
+				SdShowMsg ( @ISD_SILENT_INSTALL_DOTNET, TRUE );
+				
+				if SYSINFO.bIsWow64 then
+					szAppName =   LAUNCH_DOTNET64; 
+				  else
+					szAppName =   LAUNCH_DOTNET86;
+				  endif;		
+				
+				if (LaunchAppAndWait (szAppName, LAUNCH_CMDLINE_DOTNET, LAAW_OPTION_WAIT | LAAW_OPTION_SHOW_HOURGLASS | LAAW_OPTION_USE_CALLBACK) < 0) then 
+				  SdShowMsg ( @ISD_SILENT_INSTALL_DOTNET, FALSE );
+				  goto INSERT_DISK1;
+				else
+					if ( !LAAW_PARAMETERS.nLaunchResult = 0 ) then
+						SdShowMsg ( @ISD_SILENT_INSTALL_DOTNET, FALSE );
+						NumToStr(szResult ,LAAW_PARAMETERS.nLaunchResult);
+						MessageBox( szResult +": " + @ISD_ERROR_MSG1 + szAppName + @ISD_ERROR_MSG2 + szAppName, SEVERE ); 
+						endif;
+				endif;                                         
+				SdShowMsg ( @ISD_SILENT_INSTALL_DOTNET, FALSE );
+			//endif;
+	    endif;	    
+	    
+	    	 
+		// Visual C++ run-time redistributable                                    
+	    SdShowMsg ( @ISD_SILENT_INSTALL_VC, TRUE );
+	    if (LaunchAppAndWait (LAUNCH_VC, LAUNCH_CMDLINE_VC, LAAW_OPTION_WAIT | LAAW_OPTION_SHOW_HOURGLASS | LAAW_OPTION_USE_CALLBACK) < 0) then 
+	     	szFileName = NAME_VC; 
+	     	szAppName =   LAUNCH_VC;
+	     	SdShowMsg ( @ISD_SILENT_INSTALL_VC, FALSE );
+	      	goto INSERT_DISK1;
+	    else
+	    	if ( !LAAW_PARAMETERS.nLaunchResult = 0 ) then
+    			SdShowMsg ( @ISD_SILENT_INSTALL_VC, FALSE );
+    			NumToStr(szResult ,LAAW_PARAMETERS.nLaunchResult);
+    			MessageBox( szResult +": " + @ISD_ERROR_MSG1 + NAME_VC + @ISD_ERROR_MSG2 + LAUNCH_VC , SEVERE ); 
+	    	endif;
+	    endif; 
+                    
+	    SdShowMsg ( @ISD_SILENT_INSTALL_VC, FALSE );
+		
+		// RGSC                                    
+	    SdShowMsg ( @ISD_SILENT_INSTALL_RGSC, TRUE );
+	    if (LaunchAppAndWait (LAUNCH_RGSC, LAUNCH_CMDLINE_RGSC, LAAW_OPTION_WAIT | LAAW_OPTION_SHOW_HOURGLASS | LAAW_OPTION_USE_CALLBACK) < 0) then 
+	     	szFileName = NAME_RGSC; 
+	     	szAppName =   LAUNCH_RGSC;
+	     	SdShowMsg ( @ISD_SILENT_INSTALL_RGSC, FALSE );
+	      	goto INSERT_DISK1;
+	    else
+			nResult	= LAAW_PARAMETERS.nLaunchResult;
+	    	
+	    	if ( !LAAW_PARAMETERS.nLaunchResult = 0 ) then
+    			if ( !nResult = 922 ) then
+					SdShowMsg ( @ISD_SILENT_INSTALL_RGSC, FALSE );
+					NumToStr(szResult ,LAAW_PARAMETERS.nLaunchResult);
+					MessageBox( szResult +": " + @ISD_ERROR_MSG1 + NAME_RGSC + @ISD_ERROR_MSG2 + LAUNCH_RGSC , SEVERE ); 
+				endif;	
+	    	endif;
+	    endif; 
+                    
+	    SdShowMsg ( @ISD_SILENT_INSTALL_RGSC, FALSE );
+	    
+	endif;   
+end;
+
+*/
+

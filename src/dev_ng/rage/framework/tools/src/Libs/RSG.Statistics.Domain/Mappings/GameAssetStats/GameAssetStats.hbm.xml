@@ -1,0 +1,229 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping assembly="RSG.Statistics.Domain" namespace="RSG.Statistics.Domain.Entities.GameAssetStats" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="GameAssetStatBase">
+
+    <!-- EntityBase Properties -->
+    <id name="Id" generator="native" />
+    <property name="CreatedOn" not-null="true" />
+
+    <!-- GameAssetStatBase Properties -->
+    <many-to-one name="Build" column="BuildId" not-null="true" />
+    
+    <!-- ShaderStat references -->
+    <bag name="ShaderStats" inverse="true" cascade="all">
+      <key column="GameAssetStatBaseId" />
+      <one-to-many class="ShaderStat" />
+    </bag>
+    
+    <!-- Sub-classes -->
+    <!-- Archetype Stats -->
+    <joined-subclass name="ArchetypeStat">
+      <key column="Id"/>
+      <many-to-one name="Archetype" column="ArchetypeId" not-null="true" />
+      <many-to-one name="MapSectionStat" column="MapSectionStatId" not-null="true" />
+
+      <property name="BoundingBoxMin" not-null="true">
+        <type name="NHibernate.Spatial.Type.GeometryType, NHibernate.Spatial"/>
+      </property>
+      <property name="BoundingBoxMax" not-null="true">
+        <type name="NHibernate.Spatial.Type.GeometryType, NHibernate.Spatial"/>
+      </property>
+
+      <property name="LodDistance" not-null="true" />
+      <property name="ExportGeometrySize" not-null="true" />
+      
+      <bag name="TxdExportSizes" inverse="true" cascade="all">
+        <key column="ReferencedStatId" />
+        <!-- NHibernate doesn't handle generic types very well.  We need to use the full assembly qualified name for this to work... -->
+        <one-to-many class="TxdExportSizeStat`1[RSG.Statistics.Domain.Entities.GameAssetStats.ArchetypeStat, RSG.Statistics.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]" />
+      </bag>
+
+      <property name="PolygonCount" not-null="true" />
+      <property name="CollisionPolygonCount" not-null="true" />
+
+      <bag name="CollisionTypePolygonCounts" inverse="true" cascade="all">
+        <key column="ReferencedStatId" />
+        <!-- NHibernate doesn't handle generic types very well.  We need to use the full assembly qualified name for this to work... -->
+        <one-to-many class="CollisionPolyStat`1[RSG.Statistics.Domain.Entities.GameAssetStats.ArchetypeStat, RSG.Statistics.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]" />
+      </bag>
+
+      <property name="HasAttachedLight" not-null="true" />
+      <property name="HasExplosiveEffect" not-null="true" />
+
+      <!-- For stated anim components -->
+      <set name="StatedAnimStats" table="StatedAnimArchetypeStat_ArchetypeStat" inverse="true" lazy="true">
+        <key column="ArchetypeStatId" not-null="true"/>
+        <many-to-many class="RSG.Statistics.Domain.Entities.GameAssetStats.StatedAnimArchetypeStat" column="StatedAnimArchetypeStatId"/>
+      </set>
+      
+      <!-- Additional joined sub-classes for different archetypes-->
+      <!-- Drawable Archetypes -->
+      <joined-subclass name="DrawableArchetypeStat">
+        <key column="Id"/>
+        <property name="IsDynamic" not-null="true" />
+        <property name="CollisionGroup" not-null="true" />
+        <property name="ForceBakeCollision" not-null="true" />
+        <property name="NeverBakeCollision" not-null="true" />
+        <bag name="DrawableLods" inverse="true" cascade="all">
+          <key column="ArchetypeStatId" />
+          <one-to-many class="DrawableLodStat" />
+        </bag>
+        <bag name="SpawnPointStats" inverse="true" cascade="all">
+          <key column="ArchetypeStatId" />
+          <one-to-many class="SpawnPointStat" />
+        </bag>
+      </joined-subclass>
+
+      <!-- Fragment Archetypes -->
+      <joined-subclass name="FragmentArchetypeStat">
+        <key column="Id"/>
+        <property name="IsDynamic" not-null="true" />
+        <property name="CollisionGroup" not-null="true" />
+        <property name="ForceBakeCollision" not-null="true" />
+        <property name="NeverBakeCollision" not-null="true" />
+        <property name="FragmentCount" not-null="true" />
+        <property name="IsCloth" not-null="true" />
+        <bag name="DrawableLods" inverse="true" cascade="all">
+          <key column="ArchetypeStatId" />
+          <one-to-many class="DrawableLodStat" />
+        </bag>
+        <bag name="SpawnPointStats" inverse="true" cascade="all">
+          <key column="ArchetypeStatId" />
+          <one-to-many class="SpawnPointStat" />
+        </bag>
+      </joined-subclass>
+
+      <!-- Interior Archetypes -->
+      <joined-subclass name="InteriorArchetypeStat">
+        <key column="Id"/>
+
+        <bag name="RoomStats" inverse="true" cascade="all">
+          <key column="InteriorStatId" />
+          <one-to-many class="RoomStat" />
+        </bag>
+        
+        <bag name="PortalStats" inverse="true" cascade="all">
+          <key column="InteriorStatId" />
+          <one-to-many class="PortalStat" />
+        </bag>
+
+        <bag name="EntityStats" inverse="true" cascade="all">
+          <key column="InteriorStatId" />
+          <one-to-many class="EntityStat" />
+        </bag>
+      </joined-subclass>
+      
+      <!-- Stated Anim Archetypes -->
+      <joined-subclass name="StatedAnimArchetypeStat">
+        <key column="Id"/>
+
+        <set name="ComponentArchetypeStats" table="StatedAnimArchetypeStat_ArchetypeStat" lazy="true">
+          <key column="StatedAnimArchetypeStatId" not-null="true"/>
+          <many-to-many class="RSG.Statistics.Domain.Entities.GameAssetStats.ArchetypeStat" column="ArchetypeStatId"/>
+        </set>
+      </joined-subclass>
+    </joined-subclass>
+    
+    <!-- Character Stats -->
+    <joined-subclass name="CharacterStat" table="GameCharacterStat">
+      <key column="Id"/>
+      <many-to-one name="Character" column="CharacterId" not-null="true" />
+
+      <property name="BoneCount" not-null="true" />
+      <property name="CollisionCount" not-null="true" />
+      <property name="PolyCount" not-null="true" />
+      <property name="ClothPolyCount" not-null="true" />
+      <property name="ClothCount" not-null="true" />
+
+      <!-- CharacterPlatformStat Reference -->
+      <bag name="CharacterPlatformStats" inverse="true" cascade="all">
+        <key column="CharacterStatId" />
+        <one-to-many class="CharacterPlatformStat" />
+      </bag>
+    </joined-subclass>
+
+    <!-- Room Stats -->
+    <joined-subclass name="RoomStat">
+      <key column="Id"/>
+      <many-to-one name="Room" column="RoomId" not-null="true" />
+
+      <many-to-one name="InteriorStat" column="InteriorStatId" not-null="true" />
+
+      <property name="BoundingBoxMin" not-null="true">
+        <type name="NHibernate.Spatial.Type.GeometryType, NHibernate.Spatial"/>
+      </property>
+      <property name="BoundingBoxMax" not-null="true">
+        <type name="NHibernate.Spatial.Type.GeometryType, NHibernate.Spatial"/>
+      </property>
+
+      <bag name="TxdExportSizes" inverse="true" cascade="all">
+        <key column="ReferencedStatId" />
+        <!-- NHibernate doesn't handle generic types very well.  We need to use the full assembly qualified name for this to work... -->
+        <one-to-many class="TxdExportSizeStat`1[RSG.Statistics.Domain.Entities.GameAssetStats.RoomStat, RSG.Statistics.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]" />
+      </bag>
+
+      <property name="PolygonCount" not-null="true" />
+      <property name="CollisionPolygonCount" not-null="true" />
+
+      <bag name="CollisionTypePolygonCounts" inverse="true" cascade="all">
+        <key column="ReferencedStatId" />
+        <!-- NHibernate doesn't handle generic types very well.  We need to use the full assembly qualified name for this to work... -->
+        <one-to-many class="CollisionPolyStat`1[RSG.Statistics.Domain.Entities.GameAssetStats.RoomStat, RSG.Statistics.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]" />
+      </bag>
+
+      <bag name="EntityStats" inverse="true" cascade="all">
+        <key column="RoomStatId" />
+        <one-to-many class="EntityStat" />
+      </bag>
+    </joined-subclass>
+    
+    <!-- Vehicle Stats -->
+    <joined-subclass name="VehicleStat">
+      <key column="Id"/>
+      <many-to-one name="Vehicle" column="VehicleId" not-null="true" />
+
+      <property name="BoneCount" not-null="true" />
+      <property name="CollisionCount" not-null="true" />
+      <property name="PolyCount" not-null="true" />
+      <property name="DoorCount" not-null="true" />
+      <property name="ElevatorCount" not-null="true" />
+      <property name="ExtraCount" not-null="true" />
+      <property name="HandlebarCount" not-null="true" />
+      <property name="HasLod1" not-null="true" />
+      <property name="HasLod2" not-null="true" />
+      <property name="LightCount" not-null="true" />
+      <property name="PropellerCount" not-null="true" />
+      <property name="RotorCount" not-null="true" />
+      <property name="RudderCount" not-null="true" />
+      <property name="SeatCount" not-null="true" />
+      <property name="WheelCount" not-null="true" />
+      
+      <!-- VehiclePlatformStat Reference -->
+      <bag name="VehiclePlatformStats" inverse="true" cascade="all">
+        <key column="VehicleStatId" />
+        <one-to-many class="VehiclePlatformStat" />
+      </bag>
+    </joined-subclass>
+
+    <!-- Weapon Stats -->
+    <joined-subclass name="WeaponStat">
+      <key column="Id"/>
+      <many-to-one name="Weapon" column="WeaponId" not-null="true" />
+
+      <property name="BoneCount" not-null="true" />
+      <property name="CollisionCount" not-null="true" />
+      <property name="PolyCount" not-null="true" />
+      <property name="GripCount" not-null="true" />
+      <property name="MagazineCount" not-null="true" />
+      <property name="AttachmentCount" not-null="true" />
+      <property name="LodPolyCount" not-null="true" />
+      <property name="HasLod" not-null="true" />
+
+      <!-- WeaponPlatformStat Reference -->
+      <bag name="WeaponPlatformStats" inverse="true" cascade="all">
+        <key column="WeaponStatId" />
+        <one-to-many class="WeaponPlatformStat" />
+      </bag>
+    </joined-subclass>
+  </class>
+</hibernate-mapping>

@@ -1,0 +1,111 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{35980E0B-2335-4A6B-A124-956A94771BC6}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RSG.UniversalLog.View</RootNamespace>
+    <AssemblyName>RSG.UniversalLog.View</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Commands\CopyAction.cs" />
+    <Compile Include="Commands\FilterByFileAction.cs" />
+    <Compile Include="Commands\FilterByLogLevelAction.cs" />
+    <Compile Include="Commands\SearchAction.cs" />
+    <Compile Include="InitialSortMember.cs" />
+    <Compile Include="LogMessageTextBlock.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="TextBlockTrimmingExtension.cs" />
+    <Compile Include="UniversalLogCommandIds.cs" />
+    <Compile Include="UniversalLogControl.xaml.cs">
+      <DependentUpon>UniversalLogControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UniversalLogStatusControl.xaml.cs">
+      <DependentUpon>UniversalLogStatusControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserVisibilityAwareDataGridRowsPresenter.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\libs\RSG.Base\RSG.Base.csproj">
+      <Project>{b7441053-e1c0-47de-b9b1-3b1e8f1f46ee}</Project>
+      <Name>RSG.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RSG.Editor.Controls\RSG.Editor.Controls.csproj">
+      <Project>{46a3d480-2e10-4fe7-9437-dd296cabae1a}</Project>
+      <Name>RSG.Editor.Controls</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RSG.Editor\RSG.Editor.csproj">
+      <Project>{98738eba-2919-433a-a584-94f074cd463a}</Project>
+      <Name>RSG.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RSG.UniversalLog.Commands\RSG.UniversalLog.Commands.csproj">
+      <Project>{43e45bba-b2d6-44bf-abd8-2c5d0f74ceeb}</Project>
+      <Name>RSG.UniversalLog.Commands</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RSG.UniversalLog.ViewModel\RSG.UniversalLog.ViewModel.csproj">
+      <Project>{41f3fc37-89ec-4214-90fa-cc31ce8937f8}</Project>
+      <Name>RSG.UniversalLog.ViewModel</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Include="UniversalLogControl.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UniversalLogStatusControl.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PostBuildEvent>
+    </PostBuildEvent>
+  </PropertyGroup>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

@@ -1,0 +1,365 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR254 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.2900.3199" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Michael Erickson<BR><B>Sent:</B> Thursday, November 15, 2007 
+4:20 PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> 
+RAGE - WR254 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P><FONT face="Times New Roman">RAGE users,</FONT> </P>
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the WR254 release of RAGE.</FONT><FONT 
+face=Arial color=#0000ff size=2>&nbsp;</FONT> <FONT face="Times New Roman" 
+color=#000000>This list is intended to capture changes that end-users of Rage 
+should be aware of – e.g. changes to</FONT><FONT face=Arial color=#0000ff 
+size=2></FONT> <FONT face="Times New Roman" color=#000000>API, functionality, 
+module structure, resource</FONT><FONT face=Arial color=#0000ff size=2></FONT> 
+<FONT face="Times New Roman" color=#000000>versions, command-lines, code 
+semantics, supported external tools,</FONT><FONT face="Times New Roman" 
+color=#0000ff></FONT> <FONT face="Times New Roman" color=#000000>etc.</FONT></P>
+<P><FONT 
+face="Times New Roman">_____________________________________________</FONT> </P>
+<P><B><FONT face=Arial color=#0000ff>Miscellaneous</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([122005]&nbsp; atl audioeffecttypes diag 
+  file input paging parsercore string system text tools)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Revised rage unicode support. </FONT><FONT 
+    face="Times New Roman" size=5>GAME CODE CHANGES WILL BE 
+    NECESSARY</FONT><FONT face="Times New Roman"> </FONT>
+    <LI><B><FONT face="Times New Roman">API Changes</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added new type rage::char16. This will be 
+      the standard rage wide character type - always 16 bit, unlike wchar_t 
+      which is 16 bit on current platforms but 32 bit under some compilers (gcc 
+      for linux, e.g.) and _TCHAR which can be 8 bit if you #include 
+      &lt;tchar.h&gt; before "string\unicode.h". </FONT>
+      <LI><FONT face="Times New Roman">Removed WideStringLength - use wcslen() 
+      instead </FONT>
+      <LI><FONT face="Times New Roman">Removed all of the _tcs* functions - use 
+      wcs*() instead. _tcs* functions, _TCHAR and _T() are still available on 
+      __WIN32PC builds. </FONT>
+      <LI><FONT face="Times New Roman">Added assertions to A2W and W2A that the 
+      strings are 7-bit Ascii. For extended characters use UTF8_TO_WIDE and 
+      WIDE_TO_UTF8 </FONT>
+      <LI><FONT face="Times New Roman">Renamed A2WHelper and W2AHelper to 
+      AsciiToWide and WideToAscii </FONT>
+      <LI><FONT face="Times New Roman">Removed our implementations of the _tcs* 
+      functions for GCC. GCC has implementations for the wcs* functions.</FONT> 
+      <LI><FONT face="Times New Roman">Added a batchsub script, unicodesubs.txt, 
+      to help with game code conversion.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([122531]&nbsp; 
+  MemTrackerControls ragMemTracker Properties ragProfiler ragTreeList ragUi 
+  ragWidgets qa Plugins)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Figured it was finally time to move 
+    ragTreeList into ragUi and ragWidgets. The game-side code has been in bank 
+    this whole time, but with the latest TreeList now insisting the license info 
+    be embedded in the .exe, this makes things easier all around. </FONT>
+    <LI><B><FONT face="Times New Roman">CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Moved ragTreeList files to ragUi and 
+      ragWidgets. </FONT>
+      <LI><FONT face="Times New Roman">Added GlacialTreeList to Rag.csproj's 
+      references and add its license info to licenses.licx. </FONT>
+      <LI><FONT face="Times New Roman">Removed the license key from all 
+      GlacialTreeList constructors so that it is now forced to use the embedded 
+      license info. </FONT>
+      <LI><FONT face="Times New Roman">For ragProfiler and ragMemTracker, 
+      reference the GlacialTreeList.dll from tools\base\exes\rag so it's always 
+      in sync.</FONT> <BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tools</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([121912]&nbsp; rageColladaCompileLib 
+  rageMeshMerge rageRigidSkinning rageTriangulate rageColladaLib 
+  rageDiplomat)</FONT><FONT face="Times New Roman" color=#000000></FONT> <FONT 
+  face="Times New Roman">rigid skinning conditioner now creates skins that 
+  reference every bone in the heirarchy. this isn't needed for the skinning to 
+  work but the fragments require the whole heirarchy, so it makes creating a 
+  fragment easier and cleaner (not that it was worth it because it's still a 
+  damn mess anyway). script diplomat treaties are now a template so you can 
+  define yourself what treaty proposition should be called. collada compiler had 
+  to change to do 2 passes over some nodes to build up data so it can generate 
+  fragments. added necessary script treaties so the correct data can be found. 
+  lod groups weren't being written into the type file when the mesh was skinned. 
+  couple of hacks for fragmenet. the mesh index in the type file is fixed to get 
+  this up and running (no way to find the bone index properly), fragments don't 
+  like when you export the bounds with a centroid offset. prop looks expoloded. 
+  serialize skeleton now takes in a list of bones rather than trying to figure 
+  out the hierarchy itslelf. wasn't correctly calculating the position of bounds 
+  in the type file. compiling now only supports one skeleton rather than 
+  many.</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([122168]&nbsp; 
+  fragTuneToFragGeo GEOTemplates)</FONT> <FONT face="Times New Roman">Adding 
+  support for storing self collision information in the geo based fragment tune 
+  files.</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([122158]&nbsp; 
+  fragTuneToFragGeo)</FONT> <FONT face="Times New Roman">Initial check-in of 
+  tool to convert fragment .tune files to GEO based tuning files.</FONT> 
+  <LI><FONT face="Times New Roman">([122465]&nbsp; FCDocument FUtils 
+  FColladaSWIG rageColladaCompileLib rageColladaConditioners rageFragment ) lua 
+  exports for FUDaeEnums, FCDGeometry &amp; FCDGeometryMesh. ability to return a 
+  pointer from lua back up into script host. conditioner to generate texture 
+  tangent basis. asset compiler support for tangents and multiple uv sets. 
+  commented out some unused declarations in FCollada because they were causing 
+  link errors.</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Graphics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([121872]&nbsp; rmcore)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 121776 
+    ====</FONT></B> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Change 121776 by 
+      mkrehan@SANW-MKREHAN on 2007/11/07 18:40:33 </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Added the option to only 
+      load certain LODs of an rmcDrawable (or rmcLodGroup) through a bitmask 
+      when loading from an ASCII file. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>This can also be controlled 
+      through rmcDrawableBase::SetLodLoadFilter() which is useful in an 
+      environment where the rmcLodGroup is loaded through a callback.</FONT> 
+      </LI></UL>
+    <LI><FONT face="Times New Roman" color=#000000>appr/de</FONT> 
+  <BR><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Parser</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([122006]&nbsp; sample_parser parser 
+  parsercore parCodeGen)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Unrolled-back this change: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added atString and wide character 
+      (UTF-16) support to parser.<BR>XML metadata for these are:</FONT> 
+      <LI><FONT face="Courier New" size=2>&lt;string name="m_Str" 
+      type="atString"/&gt;</FONT> 
+      <LI><FONT face="Times New Roman">where "type" can also be "atWideString", 
+      "wide_member" or "wide_pointer" </FONT>
+      <LI><FONT face="Times New Roman">In XML files, wide strings must use the 
+      content="utf16" attribute and be utf-8 encoded.</FONT><FONT face=Arial 
+      color=#0000ff size=2>&nbsp;</FONT> <FONT face="Times New Roman">Normally 
+      the parser will handle this all for you, but in case your XML file is 
+      generated from another tool, make sure it's saved as UTF-8. </FONT>
+      <LI><FONT face="Times New Roman">Added parTreeNode::FindDataEncoding(). 
+      Returns the enum value corresponding to the content="" attribute (if 
+      specified). </FONT>
+      <LI><FONT face="Times New Roman">Added a new constructor for parTreeNode 
+      and for parElement that take a const char* name and a (optional) bool, for 
+      setting the name of the node's element (basically the first thing anyone 
+      does when creating a parTreeNode anyways) </FONT>
+      <LI><FONT face="Times New Roman">Added a new parser setting, 
+      WRITE_UTF8_BOM. If set, this writes the UTF-8 encoded version of the 
+      UTF-16 byte order mark (0xEF 0xBB 0xBF) before writing the XML header or 
+      the rest of the file. This is not on by default since it's generally not 
+      recommended but some programs like WordPad don't detect that a file is 
+      UTF-8 encoded without it. Notepad and Visual Studio don't need it. </FONT>
+      <LI><FONT face="Times New Roman">Shouldn't affect users of the parser 
+      module but... </FONT>
+      <LI><FONT face="Times New Roman">The parMember*::GetSubtype() functions 
+      now return a parMember*::SubType instead of a u8, which means any switch 
+      statements depending on the subtype need to check all cases or have a 
+      default. It also means all parMember subclasses need to define a SubType 
+      enum, even if it's empty.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([122379]&nbsp; parser RageCore 
+  parCodeGen)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Parser eats its own tail. The parser 
+    metadata (parStructure and parMember) is now itself parsable. I added this 
+    after wanting to have a visitor that would visit metadata so that a game 
+    could output any of its &lt;structdef&gt;s to a file. Since this is really 
+    just visiting instances of the metadata classes and serializing data, and 
+    the format isn't too important (it doesn't have to look like the 
+    &lt;structdef&gt;s you write) why not use the parser itself. </FONT>
+    <LI><FONT face="Times New Roman">So now any parser visitor can operate on 
+    structure metadata, as well as on structure instances. In particular a game 
+    can output its metadata, and another tool could load that file and create 
+    all of the parStructure and parMember instances it needs without needing the 
+    object itself. By fixing up factory functions after the load we should be 
+    able to create instances of objects that the parser can operate on (load, 
+    save, add widgets, etc) without needing to link with game specific code. 
+    </FONT>
+    <LI><FONT face="Times New Roman">Note that this is all __DEV only. If we 
+    need this kind of reflection in non-dev builds we can add it but I haven't 
+    thought of a use case for it yet. </FONT>
+    <LI><FONT face="Times New Roman">&lt;enum&gt;s aren't yet handled, and no 
+    callbacks get serialized. Also the output format is likely to change (some 
+    of the type and subtype fields may change to enums for readability) </FONT>
+    <LI><FONT face="Times New Roman">To resolve some #include order problems, 
+    all of the macros the parser uses (PARSER, REGISTER_PARSABLE_CLASS, 
+    PAR_PARSABLE, etc.) have been moved to macros.h. macros.h is included in 
+    manager.h so client code shouldn't be affected.</FONT> 
+    <LI><FONT face="Times New Roman">Also the generated code now #includes 
+    manager.h, which is should have been doing anyway since it uses the 
+    parManager object.</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>RAG and Bank</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([121815]&nbsp; overview_rag grcore rag 
+  ragCore chm)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Application Window changes </FONT>
+    <LI><B><FONT face="Times New Roman">USER INTERFACE CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Changed "Maximize" menu option to "Fill 
+      Window". It's a more accurate name. Functionality remains the same. 
+</FONT>
+      <LI><FONT face="Times New Roman">Added "Fit to Window" menu option. 
+      Expands the Display Area to fit the window at the current aspect ratio. 
+      The behavior of the "Maintain Aspect Ratio" and "Lock Resolution" settings 
+      still apply when later resizing the window. </FONT>
+      <LI><FONT face="Times New Roman">Added "Game Resolution" menu option. If 
+      the "rage - Gfx" bank is created, and "Screen Width" and "Screen Height" 
+      widgets are created in it, this menu option is selectable. It will set the 
+      Display Area to the screen resolution of the game. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added 
+      IRageApplication.RenderWindowResolution property</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([121838]&nbsp; ragCore ragQuickScreenshot 
+  Xenon)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">USER INTERFACE CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added "Take Screenshot with Console" 
+      option to the Plugins -&gt; Screenshots menu. Uses the Sensor to take a 
+      screen shot with the hardware instead of in-game systems. Currently 
+      enabled only for Xenon. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added Sensor.CanTakeScreenShot virtual 
+      property. </FONT>
+      <LI><FONT face="Times New Roman">Added Sensor.SaveScreenShot(...) virtual 
+      function.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([122359]&nbsp; graphics 
+  overview_rag sample_bank bank RageCore rag ragUi ragWidgets</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Implemented Angle Widget. </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Accepts float*. You specify the units: 
+      degrees, radians, or fraction (0 = 0 degrees, and 1 = 360 degrees). 
+</FONT>
+      <LI><FONT face="Times New Roman">Accepts Vector2*. </FONT>
+      <LI><FONT face="Times New Roman">Optionally specify the min and max angles 
+      (assumes the unts of those angles matches the units specified). 
+      </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">Uses the Slider or Vector control to edit 
+    the angle, or a dial to manipulate the value with the mouse. </FONT>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added bkBank::AddAngle(...) functions 
+      that take float* or Vector2*. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">MISC</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">In ControlBase's Add/Remove EventHandler 
+      functions, when looping over a Control's children, if the child is a 
+      ControlBase, call its appropriate Add/Remove EventHandler function. That 
+      way we can more easily retain functionality when creating new 
+      ControlBase-derived controls that use other ControlBase-derived controls. 
+      </FONT>
+      <LI><FONT face="Times New Roman">Extended bkPacket's widget type list 
+      capacity to 45.</FONT> <BR><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Resourcing / Paging / Streaming</FONT><FONT 
+face="Times New Roman" color=#0000ff></FONT> </B>
+<UL>
+  <LI><FONT face="Times New Roman">([121864]&nbsp; paging)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 121774 
+    ====</FONT></B> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Change 121774 by 
+      mkrehan@SANW-MKREHAN on 2007/11/07 18:32:28 </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Added GetObjectUnsafe(), 
+      which allows you to get m_Object even while the state is not officially 
+      RESIDENT yet. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>This can be useful while a 
+      streamable is being placed, at which point its m_Object is the proper 
+      address but GetObject() refuses to return it because the state is not 
+      RESIDENT. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Obviously, this function 
+      should only ever be used in special circumstances - it is possible that 
+      the returned pointer contains data that hasn't been fixed up yet.</FONT> 
+      </LI></UL>
+    <LI><FONT face="Times New Roman" color=#000000>appr/de</FONT> 
+  <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Networking</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([122093]&nbsp; xlast2c 
+  exes)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 122092 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 122092 by 
+    kbaca@KEVINBACA-001 on 2007/11/12 03:12:34 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Key and stat items in 
+      altlas.xml files now have a desc attribute that contains the friendly name 
+      of the XLAST property referenced by the unfriendly key/stat name. 
+      </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([122116]&nbsp; rline)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 122115 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 122115 by 
+    kbaca@KEVINBACA-001 on 2007/11/12 09:37:06</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Default debug level for 
+      rline is now 2 in all builds.</FONT> <BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([121851]&nbsp; physics)</FONT> 
+  <FONT face="Times New Roman">Justin helped me develop this new feature: assert 
+  when two objects are inserted into the level with the same type and the exact 
+  same matrix. The assert is harmless and ignorable, but it will make our games 
+  better. Objects being placed right on top of each other is a fairly common art 
+  mistake.</FONT> 
+  <LI><FONT face="Times New Roman">([121873]&nbsp; fragment)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated from MC4 branch: </FONT>
+    <LI><FONT face="Times New Roman">Change 121867 by jlink@JLINK-sandiego on 
+    2007/11/08 14:08:52 </FONT>
+    <LI><FONT face="Times New Roman">We now use a pointer to the matrix of 
+    breaking group's first bone in the skeleton of the piece that is breaking 
+    off to pass to event player. </FONT>
+    <LI><FONT face="Times New Roman">Previously we were pointing to the matrix 
+    of the *parent of the* breaking group's first in the skeleton of the 
+    *original instance*. That doesn't always work so well because that bone's 
+    matrix might get zero'd out if its group breaks off.<BR>Also added a few 
+    comments</FONT> 
+    <LI><FONT face="Times New Roman">Testables: Running into gas pumps should 
+    trigger explosion particle effects consistently. Strictly speaking, if you 
+    bump it really gently it should be possible to not trigger the explosion 
+    particle effects, but other than that they should always happen. Also be on 
+    the lookout for any undesirable changes in any other props that might be set 
+    up to have particle effects trigger when something breaks.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([121934]&nbsp; vehdyna)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 121925 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 121925 by 
+    roorda@SANW-JROORDA-mc4soft on 2007/11/08 19:41:59 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added ComputeScale()</FONT> 
+
+      <LI><FONT face="Times New Roman" color=#000000>Added vehWheel* 
+      accessors</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([122296]&nbsp; physics)</FONT> 
+
+  <UL>
+    <LI><FONT face="Times New Roman">Added new feature to phLevelNew. When 
+    objects go out of the bounds of the physics level, they can now be stored in 
+    a special 'node' that will pass all spatial node culling operations. That 
+    means that objects that are outside of the level will now be able to be 
+    found by culling operations and, if using the level as the broadphase, 
+    collide together as well. Previously objects outside of the physics level 
+    bounds would kept around but silently swept under the rug as they were not 
+    present anywhere in the octree.</FONT> 
+    <LI><FONT face="Times New Roman">This behavior is controlled by a #define in 
+    levelnew.h,</FONT> 
+    <LI><FONT face="Times New Roman">"LEVELNEW_USE_EVERYWHERE_NODE" and there's 
+    no reason to enable it unless you really need it.</FONT> 
+</LI></UL></LI></UL></BODY></HTML>

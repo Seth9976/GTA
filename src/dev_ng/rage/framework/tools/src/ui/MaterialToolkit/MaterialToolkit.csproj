@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{495D0A5B-A2E4-4212-910E-968DBF957F99}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>MaterialToolkit</RootNamespace>
+    <AssemblyName>MaterialToolkit</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>..\..\..\..\..\..\..\..\tools_ng\bin\MaterialToolkit\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>true</Prefer32Bit>
+    <WarningLevel>4</WarningLevel>
+    <WarningsNotAsErrors>0612;0618</WarningsNotAsErrors>
+    <TreatWarningsAsErrors>True</TreatWarningsAsErrors>
+    <ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>None</ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <OutputPath>..\..\..\..\..\..\..\..\tools_ng\bin\MaterialToolkit\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>true</Prefer32Bit>
+    <WarningLevel>4</WarningLevel>
+    <WarningsNotAsErrors>0612;0618</WarningsNotAsErrors>
+    <TreatWarningsAsErrors>True</TreatWarningsAsErrors>
+    <ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>None</ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>Resources\MaterialToolkit.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Commands\AddTextureAction.cs" />
+    <Compile Include="Commands\CancelConvertAction.cs" />
+    <Compile Include="Commands\ForceTextureExportOptionAction.cs" />
+    <Compile Include="Commands\LocalConvertAction.cs" />
+    <Compile Include="Commands\MaterialToolkitCommands.cs" />
+    <Compile Include="Commands\MaterialToolkitIcons.cs" />
+    <Compile Include="Commands\QueueOnAssetBuilderAction.cs" />
+    <Compile Include="Commands\RefreshAction.cs" />
+    <Compile Include="Commands\RemoveTextureAction.cs" />
+    <Compile Include="Commands\RemoveTextureCommandArgs.cs" />
+    <Compile Include="ICommandOptions.cs" />
+    <Compile Include="Resources\CommandStringTable.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>CommandStringTable.resx</DependentUpon>
+    </Compile>
+    <Compile Include="SceneViewModel.cs" />
+    <Compile Include="TextureUtil.cs" />
+    <Compile Include="TextureViewModel.cs" />
+    <Page Include="MainWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="App.cs" />
+    <Compile Include="MainWindow.xaml.cs">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="MainWindowDataContext.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\CommandStringTable.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>CommandStringTable.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <AppDesigner Include="Properties\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config">
+      <SubType>Designer</SubType>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\..\..\..\..\..\3rdParty\dev\libs\p4api.net-2014.1\p4api.net\p4api.net.csproj">
+      <Project>{1305abf0-eea0-464f-99d5-7fd5be5e4956}</Project>
+      <Name>p4api.net</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Base.Configuration\RSG.Base.Configuration.csproj">
+      <Project>{7ff0f5e8-a94b-49a4-b659-9e3e5fc34cf7}</Project>
+      <Name>RSG.Base.Configuration</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Base\RSG.Base.csproj">
+      <Project>{b7441053-e1c0-47de-b9b1-3b1e8f1f46ee}</Project>
+      <Name>RSG.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.GraphML\RSG.GraphML.csproj">
+      <Project>{7e085414-08fd-4301-878a-2b410e6742c0}</Project>
+      <Name>RSG.GraphML</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Interop.Microsoft\RSG.Interop.Microsoft.csproj">
+      <Project>{d60a927e-ab34-4307-b06f-c075f349ad0d}</Project>
+      <Name>RSG.Interop.Microsoft</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Interop.Perforce\RSG.Interop.Perforce.csproj">
+      <Project>{3ec0c597-c3eb-48e1-b98a-5339da2a91c8}</Project>
+      <Name>RSG.Interop.Perforce</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Libs\RSG.Pipeline.Content\RSG.Pipeline.Content.csproj">
+      <Project>{28af7948-04dc-46bd-a276-0cd96eb67be9}</Project>
+      <Name>RSG.Pipeline.Content</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Libs\RSG.Pipeline.Core\RSG.Pipeline.Core.csproj">
+      <Project>{33e5b420-02ea-4a0d-a642-a098a055413d}</Project>
+      <Name>RSG.Pipeline.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Libs\RSG.SceneXml\RSG.SceneXml.csproj">
+      <Project>{e4058f19-0739-47bb-baae-fc094c7ec4a9}</Project>
+      <Name>RSG.SceneXml</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Libs\RSG.Services.Common\RSG.Services.Common.csproj">
+      <Project>{1d1d79d6-82b8-4cba-96c0-d2a0185908b4}</Project>
+      <Name>RSG.Services.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Libs\RSG.Statistics.Client2\RSG.Statistics.Client2.csproj">
+      <Project>{e7485a71-df5c-452f-bd9c-3faeaf5e8e20}</Project>
+      <Name>RSG.Statistics.Client2</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Libs\RSG.Statistics.Common\RSG.Statistics.Common.csproj">
+      <Project>{35ae14cc-a3d8-4596-a3e6-cc647abd885a}</Project>
+      <Name>RSG.Statistics.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\libs\RSG.Editor.Controls.Perforce\RSG.Editor.Controls.Perforce.csproj">
+      <Project>{3f075bc5-b26b-41d1-8154-8f7ba8d1baea}</Project>
+      <Name>RSG.Editor.Controls.Perforce</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\libs\RSG.Editor.Controls\RSG.Editor.Controls.csproj">
+      <Project>{46a3d480-2e10-4fe7-9437-dd296cabae1a}</Project>
+      <Name>RSG.Editor.Controls</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\libs\RSG.Editor\RSG.Editor.csproj">
+      <Project>{98738eba-2919-433a-a584-94f074cd463a}</Project>
+      <Name>RSG.Editor</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\addTexture16.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\removeSelected16.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\localConvert16.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\notUsed16.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\database16.png" />
+    <Resource Include="Resources\local16.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\notInDatabase16.png" />
+    <Resource Include="Resources\notInLocal16.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\refresh16.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\MaterialToolkit.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\queueOnAssetBuilder16.png" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

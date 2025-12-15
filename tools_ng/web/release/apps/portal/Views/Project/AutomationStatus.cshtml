@@ -1,0 +1,64 @@
+﻿@model ToolsPortal.ViewModels.BaseViewModel
+
+@{
+    //Layout = "~/Views/Shared/_AutomationLayout.cshtml";
+    ViewBag.Title = @Model.Title + " :: Services Status";
+    ViewBag.ContentTitle = @Model.Title + " :: Automation :: <span class='last'> Services Status </span>";
+    //ViewBag.ContentDescription = "Type: " + @Model.ServiceType + " - ServerHost: " + @Model.ServerHost;
+
+    ViewBag.AutomationStatusID = "automation-status";
+    ViewBag.ServerClassname = "server";
+    ViewBag.ServerUrlClassname = "server-url";
+    ViewBag.StatusClassname = "status";
+    ViewBag.JobsClassname = "jobs";
+}
+
+<table class="title-only">
+    <tbody>
+        <tr>
+            <th class="title">Automation Services Status as of @DateTime.UtcNow UTC</th>
+        </tr>
+    </tbody>
+</table>
+
+<table id="@ViewBag.AutomationStatusID" class="tablesorter">
+    <thead>
+        <tr>
+            <th>Server</th>
+            <th>Studio</th>
+            <th>Type</th>
+            <th>Status</th>
+            <th>Jobs</th>
+        </tr>
+    </thead>
+    <tbody>
+    @{
+        int i = 0;
+        foreach (var @AutomationService in @Model.AutomationServices) {
+            <tr>
+                <td class="@ViewBag.ServerClassname">
+                    <a href="@Url.Action("Automation", new {id = @i++})" title="View @AutomationService.ServerHost in Automation Client">
+                        @AutomationService.FriendlyName
+                    </a>
+                    <span class="hidden @ViewBag.ServerUrlClassname">@AutomationService.WebHost</span>
+                </td>
+                <td>@AutomationService.Studio.FriendlyName</td>
+                <td>@AutomationService.ServiceType</td>
+                <td class="middle @ViewBag.StatusClassname">
+                    <img src="@Url.Content("~/Content/images/red-line-loader.gif")" alt="Loading" />
+                </td>
+                <td class="middle @ViewBag.JobsClassname">-</td>
+            </tr>
+        }
+    }
+    </tbody>
+</table>
+
+@Scripts.Render("~/bundles/automation-status")
+	
+<script type="text/javascript">
+    $(document).ready(function() {
+        updateAutomationStatus("@ViewBag.AutomationStatusID", "@ViewBag.ServerClassname", "@ViewBag.ServerUrlClassname",
+                               "@ViewBag.StatusClassname", "@ViewBag.JobsClassname");
+    });
+</script>

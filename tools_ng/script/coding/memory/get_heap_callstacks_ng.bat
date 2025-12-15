@@ -1,0 +1,1 @@
+C:\python27\python X:/gta5/tools_ng/script/coding/memory/compare_heaps.py --storage-details --callstacks %2 "%1/Game Virtual.txt" "%1/Replay Allocator.txt" "%1/Frag Cache.txt"

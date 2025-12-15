@@ -1,0 +1,124 @@
+﻿<rsg:RsUserControl x:Class="RSG.Automation.View.ClientDataGridControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:rsg="http://schemas.rockstargames.com/2013/xaml/editor"
+             xmlns:local="clr-namespace:RSG.Automation.View"
+             xmlns:cmds="clr-namespace:RSG.Automation.Commands;assembly=RSG.Automation.Commands"
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="300">
+
+    <UserControl.Resources>
+        <rsg:VisibilityToBooleanConverter x:Key="VisibilityToBooleanConverter" />
+        <rsg:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+        <rsg:InvertedBooleanToVisibilityConverter x:Key="InvertedBooleanToVisibilityConverter" />
+
+        <rsg:RsContextMenu x:Key="DataGridColumnHeaderContextMenu"
+                           ItemsSource="{Binding RelativeSource={RelativeSource AncestorType={x:Type DataGrid}},
+                                                 Path=Columns}">
+            <rsg:RsContextMenu.ItemContainerStyle>
+                <Style BasedOn="{StaticResource {x:Type rsg:RsMenuItem}}"
+                       TargetType="rsg:RsMenuItem">
+                    <Setter Property="IsCheckable"
+                            Value="True" />
+                    <Setter Property="Header"
+                            Value="{Binding Header}" />
+                    <Setter Property="IsChecked"
+                            Value="{Binding Visibility,
+                                            Converter={StaticResource VisibilityToBooleanConverter}}" />
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding Header}"
+                                     Value="{x:Null}">
+                            <Setter Property="Header"
+                                    Value="{Binding Path=(ToolTipService.ToolTip)}" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding Header}"
+                                     Value="Name">
+                            <Setter Property="IsEnabled"
+                                    Value="False" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </rsg:RsContextMenu.ItemContainerStyle>
+        </rsg:RsContextMenu>
+
+        <Style BasedOn="{StaticResource {x:Type DataGridColumnHeader}}"
+               TargetType="{x:Type DataGridColumnHeader}">
+            <Setter Property="ContextMenu"
+                    Value="{StaticResource DataGridColumnHeaderContextMenu}" />
+        </Style>
+
+        <!--<Style BasedOn="{StaticResource {x:Type DataGridRow}}"
+               TargetType="{x:Type DataGridRow}">
+            <Setter Property="rsg:ContextMenuProperties.ContextMenuIdentifier"
+                    Value="{Binding Source={x:Static cmds:AutomationMonitorCommandIds.ClientHeaderContextMenu}}" />
+        </Style>-->
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <DataGrid Name="DataGrid"
+                  ItemsSource="{Binding Clients}"
+                  AutoGenerateColumns="False"
+                  BorderThickness="0"
+                  CanUserReorderColumns="True"
+                  CanUserResizeRows="False"
+                  GridLinesVisibility="None"
+                  HeadersVisibility="Column"
+                  IsTextSearchEnabled="True"
+                  SelectionMode="Extended"
+                  SelectionUnit="FullRow"
+                  TextSearch.TextPath="Name"
+                  VirtualizingStackPanel.IsVirtualizing="True"
+                  VirtualizingStackPanel.ScrollUnit="Pixel"
+                  VirtualizingStackPanel.VirtualizationMode="Standard"
+                  Visibility="{Binding HasClients, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <DataGrid.Columns>
+                <DataGridTextColumn x:Name="ClientIDColumn"
+                                    Width="250"
+                                    Binding="{Binding Id}"
+                                    Header="Client ID"
+                                    IsReadOnly="True"
+                                    SortMemberPath="Name"
+                                    ToolTipService.ToolTip="Unique Client identifier." />
+                <DataGridTextColumn x:Name="ClientStateColumn"
+                                    Width="70"
+                                    Binding="{Binding State}"
+                                    Header="State"
+                                    IsReadOnly="True"
+                                    SortMemberPath="State"
+                                    ToolTipService.ToolTip="Current Client state." />
+                <DataGridTextColumn x:Name="ClientHostColumn"
+                                    Width="100"
+                                    Binding="{Binding ServiceConnection.Host}"
+                                    Header="Host"
+                                    IsReadOnly="True"
+                                    SortMemberPath="Host"
+                                    ToolTipService.ToolTip="Client hostname and port information." />
+                <DataGridTextColumn x:Name="ClientAssignedJobColumn"
+                                    Width="250"
+                                    Binding="{Binding AssignedJob}"
+                                    Header="Assigned Job"
+                                    IsReadOnly="True"
+                                    SortMemberPath="AssignedJob"
+                                    ToolTipService.ToolTip="Client currently assigned job (if available)." />
+                <DataGridTextColumn x:Name="ClientCapability"
+                                    Width="250"
+                                    Binding="{Binding Capability.Type}"
+                                    Header="Capability"
+                                    IsReadOnly="True"
+                                    SortMemberPath="Capability"
+                                    ToolTipService.ToolTip="Client capability." />
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <TextBlock Text="No Clients."
+                   VerticalAlignment="Center"
+                   HorizontalAlignment="Center"
+                   Visibility="{Binding Path=HasClients, Converter={StaticResource InvertedBooleanToVisibilityConverter}}" />
+    </Grid>
+</rsg:RsUserControl>

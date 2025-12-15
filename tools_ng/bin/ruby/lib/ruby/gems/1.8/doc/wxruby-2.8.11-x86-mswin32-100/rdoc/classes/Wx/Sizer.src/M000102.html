@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!DOCTYPE html 
+     PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+     "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html>
+<head>
+  <title>add_item (Wx::Sizer)</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+  <link rel="stylesheet" href="../../.././rdoc-style.css" type="text/css" media="screen" />
+</head>
+<body class="standalone-code">
+  <pre><span class="ruby-comment cmt"># File lib/wx/classes/sizer.rb, line 11</span>
+  <span class="ruby-keyword kw">def</span> <span class="ruby-identifier">add_item</span>(<span class="ruby-identifier">item</span>, <span class="ruby-operator">*</span><span class="ruby-identifier">mixed_args</span>)
+
+    <span class="ruby-keyword kw">begin</span>
+      <span class="ruby-identifier">args</span> = <span class="ruby-constant">Wx</span><span class="ruby-operator">::</span><span class="ruby-identifier">args_as_list</span>(<span class="ruby-constant">ADD_ITEM_PARAMS</span>, <span class="ruby-operator">*</span><span class="ruby-identifier">mixed_args</span>)
+    <span class="ruby-keyword kw">rescue</span> =<span class="ruby-operator">&gt;</span> <span class="ruby-identifier">err</span>
+      <span class="ruby-identifier">err</span>.<span class="ruby-identifier">set_backtrace</span>(<span class="ruby-identifier">caller</span>)
+      <span class="ruby-constant">Kernel</span>.<span class="ruby-identifier">raise</span> <span class="ruby-identifier">err</span>
+    <span class="ruby-keyword kw">end</span>
+
+    <span class="ruby-identifier">full_args</span> = []
+
+    <span class="ruby-comment cmt"># extract the width and the height in the case of a spacer</span>
+    <span class="ruby-comment cmt"># defined as an array</span>
+    <span class="ruby-keyword kw">if</span> <span class="ruby-identifier">item</span>.<span class="ruby-identifier">kind_of?</span>(<span class="ruby-constant">Array</span>)
+      <span class="ruby-constant">Kernel</span>.<span class="ruby-identifier">raise</span> <span class="ruby-constant">ArgumentError</span>,
+        <span class="ruby-value str">&quot;Invalid Sizer specification : [width, height] expected&quot;</span> <span class="ruby-keyword kw">if</span> <span class="ruby-identifier">item</span>.<span class="ruby-identifier">size</span> <span class="ruby-operator">!=</span> <span class="ruby-value">2</span>
+      <span class="ruby-identifier">full_args</span> <span class="ruby-operator">&lt;&lt;</span> <span class="ruby-identifier">item</span>[<span class="ruby-value">0</span>] <span class="ruby-operator">&lt;&lt;</span> <span class="ruby-identifier">item</span>[<span class="ruby-value">1</span>]
+    <span class="ruby-keyword kw">else</span>
+      <span class="ruby-identifier">full_args</span> <span class="ruby-operator">&lt;&lt;</span> <span class="ruby-identifier">item</span>
+    <span class="ruby-keyword kw">end</span>
+
+    <span class="ruby-comment cmt"># update the full arguments list with the optional arguments (except index)</span>
+    <span class="ruby-identifier">idx</span> = <span class="ruby-identifier">args</span>.<span class="ruby-identifier">shift</span>
+    <span class="ruby-identifier">full_args</span>.<span class="ruby-identifier">concat</span>(<span class="ruby-identifier">args</span>)
+
+    <span class="ruby-comment cmt"># Call add to append if default position</span>
+    <span class="ruby-keyword kw">if</span> <span class="ruby-identifier">idx</span> <span class="ruby-operator">==</span> <span class="ruby-value">-1</span>
+      <span class="ruby-identifier">add</span>(<span class="ruby-operator">*</span><span class="ruby-identifier">full_args</span>)
+    <span class="ruby-keyword kw">else</span>
+      <span class="ruby-identifier">insert</span>(<span class="ruby-identifier">idx</span>, <span class="ruby-operator">*</span><span class="ruby-identifier">full_args</span>)
+    <span class="ruby-keyword kw">end</span>
+  <span class="ruby-keyword kw">end</span></pre>
+</body>
+</html>

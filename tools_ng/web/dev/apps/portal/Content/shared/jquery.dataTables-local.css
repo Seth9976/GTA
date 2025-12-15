@@ -1,0 +1,107 @@
+/* Local modifications to jquery dataTables css so the library's original stays intact */
+table.dataTable {
+    margin: 0;
+}
+
+table.dataTable.no-footer {
+    border-bottom: none;
+    border-left: none;
+}
+
+table.dataTable tbody th,
+table.dataTable tbody td,
+table.dataTable th,
+table.dataTable td {
+    padding: 2px 5px;
+}
+
+table.dataTable tr.odd { background-color: transparent; }
+table.dataTable tr.even { background-color: transparent; }
+table.dataTable thead th { 
+    font-weight: normal; 
+    padding: 3px 14px 3px 6px;
+}
+
+table.dataTable tr.odd td.sorting_1, table.dataTable tr.even td.sorting_1 { background-color: rgba(130, 136, 144, 0.2); }
+table.dataTable tr.odd td.sorting_2, table.dataTable tr.even td.sorting_2 { background-color: rgba(130, 136, 144, 0.15); }
+table.dataTable tr.odd td.sorting_3, table.dataTable tr.even td.sorting_3 { background-color: rgba(130, 136, 144, 0.1); }
+
+.sorting { background: #E6E6E6 url('../images/sort-bg.png') no-repeat center right !important; }
+.sorting_asc { background: rgba(130, 136, 144, 0.5) url('../images/sort-asc.png') no-repeat center right !important; }
+.sorting_desc { background: rgba(130, 136, 144, 0.5) url('../images/sort-desc.png') no-repeat center right !important; }
+
+.sorting_disabled, 
+.sorting_disabled:hover { 
+    cursor: default; 
+    padding-right: 3px !important;
+}
+.sorting_asc_disabled { background: url('../images/sort_asc_disabled.png') no-repeat center right; }
+.sorting_desc_disabled { background: url('../images/sort_desc_disabled.png') no-repeat center right; }
+
+.dataTables_wrapper .dataTables_paginate .paginate_button.current {
+    background: transparent;     
+    text-decoration: underline;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+    color: #333333 !important;
+    border: 1px solid #cacaca;
+    background-color: white;
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, white), color-stop(100%, gainsboro));
+    /* Chrome,Safari4+ */
+    background: -webkit-linear-gradient(top, white 0%, gainsboro 100%);
+    /* Chrome10+,Safari5.1+ */
+    background: -moz-linear-gradient(top, white 0%, gainsboro 100%);
+    /* FF3.6+ */
+    background: -ms-linear-gradient(top, white 0%, gainsboro 100%);
+    /* IE10+ */
+    background: -o-linear-gradient(top, white 0%, gainsboro 100%);
+    /* Opera 11.10+ */
+    background: linear-gradient(to bottom, white 0%, gainsboro 100%);
+    /* W3C */
+}
+
+/*
+.paginate_enabled_previous { background: url('../images/back_enabled.png') no-repeat top left; }
+.paginate_enabled_previous:hover { background: url('../images/back_enabled_hover.png') no-repeat top left; }
+.paginate_disabled_previous { background: url('../images/back_disabled.png') no-repeat top left; }
+
+.paginate_enabled_next { background: url('../images/forward_enabled.png') no-repeat top right; }
+.paginate_enabled_next:hover { background: url('../images/forward_enabled_hover.png') no-repeat top right; }
+.paginate_disabled_next { background: url('../images/forward_disabled.png') no-repeat top right; }
+*/
+
+.ui-tabs .ui-tabs-panel {
+    background: none repeat scroll 0 0 transparent;
+    border-width: 0;
+    display: block;
+    /* padding: 1em 1.4em; */
+   padding: 1em 0em;
+}
+
+.ui-tabs-anchor {
+    outline: none;
+}
+
+/* JQuery UI overwrite */
+.ui-widget-header {
+   	background: transparent;
+   	border: 0;
+    border-bottom: 1px solid #D4D8DE;
+    
+    color: #222;
+    font-weight: bold;
+}
+
+.ui-widget-content {
+	border: 0;
+}
+
+.dataTables_wrapper .dataTables_scroll
+{
+    clear: none;
+}
+
+.dataTables_wrapper.no-footer .dataTables_scrollBody {
+    border-bottom: none;
+}

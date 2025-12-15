@@ -1,0 +1,30 @@
+Project RemoteConsole
+Template motionbuilder_configurations.xml
+
+IncludePath ..
+IncludePath $(RAGE_DIR)\base\src
+IncludePath $(RAGE_DIR)\suite\src
+IncludePath $(RAGE_DIR)\base\tools\libs
+IncludePath $(RAGE_DIR)\base\tools\dcc\libs
+IncludePath $(RAGE_DIR)\suite\tools\dcc\libs
+IncludePath $(RAGE_DIR)\base\tools\libs
+IncludePath $(RAGE_DIR)\suite\tools\libs
+IncludePath $(RAGE_DIR)\suite\tools\dcc\motionbuilder
+IncludePath $(RAGE_DIR)\framework\tools\src\dcc\libs
+IncludePath $(RAGE_DIR)\framework\src
+IncludePath BOOST
+IncludePath LIBXML
+
+ConfigurationType dll
+
+Define _USRDLL
+Define USER_OBJECT_EXPORTS
+
+ForceInclude forceinclude.h
+
+Files {
+	DllMain.h
+	Entry.cpp
+	RemoteConsolePlugin.cpp
+	RemoteConsolePlugin.h
+}

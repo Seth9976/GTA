@@ -1,0 +1,40 @@
+# Unity config file - v1.0 
+# - defines 'unity' compilation units for a project/solution.
+#
+# Top Tips
+#  Regex
+#   - Regexs can be of a form that include folders and exclude specific files / file patterns.
+#      - eg. ^(((\.*|\w:)\/)*)(ai|animation)\/(((?!exclusions_can\.|go_here\.).)*)(\.)(cpp|c)$
+#      - Interactive regexp help? :- http://www.rubular.com/
+#  Commands
+#   - In addition to regexs global exclusions are supported making it easy to see what is being excluded.
+#   - Ideally nothing should need to be excluded, too many exclusions will lead to a slow build.
+#   - Leave a comment why something is excluded.
+#   - Comment out 'set enabled' to disable the unity build.
+#  Design
+#   - Coupling related systems within each compilation unit can lead to better build speed.
+#   - Evenly balancing the number of matched files across each compilation is also good practice.
+# https://devstar.rockstargames.com/wiki/index.php/Unity_Build
+
+set enabled
+
+# on Durango, files that make use of WinRT and C++/CX are isolated into their own unit
+# since they use file-specific compile options
+
+# compilation units ( unity files ) : unity_id, regexp, regexps_option
+winrt_files.winrt                   ^.*\.winrt\.(cpp|c)$                                                    i
+atl_bank_data                       ^(((\.*|\w:)\/)*)(atl|bank|data)\/(.*)(\.)(cpp|c)$                      i
+diag_file                           ^(((\.*|\w:)\/)*)(diag|file)\/(.*)(\.)(cpp|c)$                          i
+forceinclude_math_mathext_paging    ^(((\.*|\w:)\/)*)(forceinclude|math|mathext|paging)\/(.*)(\.)(cpp|c)$   i
+parser_parsercore                   ^(((\.*|\w:)\/)*)(parser|parsercore)\/(.*)(\.)(cpp|c)$                  i
+profile_qa_string_zlib              ^(((\.*|\w:)\/)*)(profile|qa|string|zlib)\/(.*)(\.)(cpp|c)$             i
+system                              ^(((\.*|\w:)\/)*)(system)\/(.*)(\.)(cpp|c)$                             i
+vector_vectormath_video             ^(((\.*|\w:)\/)*)(vector|vectormath|video)\/(.*)(\.)(cpp|c)$            i
+
+# Do not incude mongoose.cpp in the unity build. It uses lots of #defines to rename standard functions and I don't want to pollute the global namespace
+set exclude llsc_xbox360.cpp
+set exclude mallocstub.cpp
+set exclude mongoose.cpp
+set exclude task_psn.cpp
+set exclude tmcommands_ms.cpp
+set exclude pool.cpp

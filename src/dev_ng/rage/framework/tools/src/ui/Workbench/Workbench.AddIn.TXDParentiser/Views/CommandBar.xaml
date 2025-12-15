@@ -1,0 +1,14 @@
+﻿<UserControl x:Class="Workbench.AddIn.TXDParentiser.Views.CommandBar"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <UserControl.Resources>
+        <ResourceDictionary Source="CommandBarResources.xaml" />
+    </UserControl.Resources>
+
+    <Border Background="#BCC7D8" Height="24" Width="Auto">
+        <ContentControl ContentTemplate="{StaticResource CommandsTemplate}" Content="{Binding}">
+        </ContentControl>
+    </Border>
+    
+</UserControl>

@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Options>
+	
+	<Option name="CommandlineArgs" value="@commandline.txt"/>
+
+	<Option name="CheckingCertificates" value="false"/>
+
+
+	<Option name="ProductionPatchServer" value="http://patches.rockstargames.com"/>
+
+	<Option name="TempFolder" value="Rockstar Games\"/>
+
+	<Option name="DevInstallDirectory" value="."/>
+
+	<Option name="DevInstallFilenameBeta" value="game_win64_beta.exe"/>
+	<Option name="DevInstallFilenameBankRelease" value="game_win64_bankrelease.exe"/>
+	<Option name="DevInstallFilenameRelease" value="game_win64_release.exe"/>
+	<Option name="DevInstallFilenameFinal" value="GTA5.exe"/>
+
+	<Option name="DevInstallFilenameDefault" value="GTA5.exe"/>
+
+	<Option name="LauncherName" value="GTAVLauncher.exe"/>
+
+	<Option name="FinalInstallFilename" value="GTA5.exe"/>
+
+	<!-- Bootstrap -->
+	<Option name="BootstrapVersionPathProd" value="/prod/gtav/prelauncher_version.xml"/>
+
+	<Option name="BootstrapExeNameWithoutExtension" value="PlayGTAV"/>
+
+	<!-- Launcher -->
+	<Option name="LauncherVersionPathProd" value="/prod/gtav/launcher_version.xml"/>
+
+	<Option name="LauncherExeNameWithoutExtension" value="GTAVLauncher"/>
+
+	<Option name="OnlineConfigPathProd" value="/prod/gtav/launcher_online_config.xml"/>
+
+	<Option name="ReleaseDatePathProd" value="/prod/gtav/release_date.xml"/>
+
+	<Option name="VersioningPathProd" value="/prod/gtav/versioning.xml"/>
+
+	<Option name="MtlVersioningPathProd" value="/prod/gtav/mtl_versioning.xml"/>
+
+	<!-- Social Club -->
+	<Option name="RGSCVersionPathProd" value="/prod/socialclub/sc_installer_version_2.xml"/>
+	
+	<!-- Steam -->
+	<Option name="SteamAppId" value="271590" />
+
+	<!-- Game -->
+	<Option name="GameVersionPathProd" value="/prod/gtav/gtav_version.xml"/>
+
+	<Option name="GameInstallPathRegistryKey32" value="SOFTWARE\Rockstar Games\Grand Theft Auto V"/>
+	<Option name="GameInstallPathRegistryKey64" value="SOFTWARE\Wow6432Node\Rockstar Games\Grand Theft Auto V"/>
+	<Option name="GameInstallPathRegistryValueName" value="InstallFolder"/>
+
+	<Option name="GameDownloadLocationPathProd" value="/prod/gtav/DigitalData/Content/manifest"/>
+
+	<!-- DLC -->
+	<Option name="DLCVersionPathProd" value="/prod/gtav/dlc_version.xml"/>
+
+	<!-- Folders -->
+	<Option name="AppDataSubfolderCompanyName" value="\Rockstar Games"/>
+	<Option name="AppDataSubfolderProductName" value="\GTA V"/>
+
+	<Option name="DocumentsSubfolderCompanyName" value="\Rockstar Games"/>
+	<Option name="DocumentsSubfolderProductName" value="\GTA V"/>
+
+
+	<!-- Title name -->
+	<Option name="TitleName" value="GTA V"/>
+	<Option name="TitleNameShort" value="GTA V"/>
+	<Option name="TitleNameLong" value="Grand Theft Auto V"/>
+  
+  
+	<!-- Background image filename -->
+	<Option name="BackgroundImageFilename" value="launcher_background.jpg"/>
+	<Option name="SplashImageFilename" value="launcher_splash.png"/>
+
+	<!-- Loading bar -->
+	<Option name="LoadingBarForegroundR" value="102"/>
+	<Option name="LoadingBarForegroundG" value="151"/>
+	<Option name="LoadingBarForegroundB" value="104"/>
+	<Option name="LoadingBarBackgroundR" value="52"/>
+	<Option name="LoadingBarBackgroundG" value="78"/>
+	<Option name="LoadingBarBackgroundB" value="53"/>
+
+
+	<!-- Text colours -->
+	<Option name="TextColourR" value="0"/>
+	<Option name="TextColourG" value="0"/>
+	<Option name="TextColourB" value="0"/>
+
+	<!-- Background colour -->
+	<Option name="BackgroundR" value="255"/>
+	<Option name="BackgroundG" value="255"/>
+	<Option name="BackgroundB" value="255"/>
+
+	<!-- Button text colour -->
+	<Option name="ButtonTextColourR" value="255"/>
+	<Option name="ButtonTextColourG" value="255"/>
+	<Option name="ButtonTextColourB" value="255"/>
+
+	<!-- Button background colour -->
+	<Option name="ButtonBackgroundR" value="184"/>
+	<Option name="ButtonBackgroundG" value="184"/>
+	<Option name="ButtonBackgroundB" value="184"/>
+
+	<!-- ROS settings -->
+	<Option name="RosScVersion" value="11"/>
+	<Option name="RosTitleVersion" value="11"/>
+	<Option name="RosTitleName" value="gta5"/>
+	<Option name="RosTitleDirectory" value="GTA V"/>
+
+	<!-- IPC settings -->
+	<Option name="IpcPipeName" value="\\.\pipe\GTAVLauncher_Pipe"/>
+
+	<!-- Dependencies -->
+	<Dependency value="KERNEL32.DLL"/>
+	<Dependency value="USER32.DLL"/>
+	<Dependency value="DWMAPI.DLL"/>
+	<Dependency value="BINK2W64.DLL"/>
+	<Dependency value="DSOUND.DLL"/>
+	<Dependency value="MFREADWRITE.DLL"/>
+	<Dependency value="WS2_32.DLL"/>
+	<Dependency value="DBGHELP.DLL"/>
+	<Dependency value="WINMM.DLL"/>
+	<Dependency value="PSAPI.DLL"/>
+	<Dependency value="COMCTL32.DLL"/>
+	<Dependency value="DINPUT8.DLL"/>
+	<Dependency value="XINPUT1_3.DLL"/>
+	<Dependency value="D3DX11_43.DLL"/>
+	<Dependency value="D3DCOMPILER_43.DLL"/>
+	<Dependency value="RPCRT4.DLL"/>
+	<Dependency value="VERSION.DLL"/>
+	<Dependency value="GDI32.DLL"/>
+	<Dependency value="COMDLG32.DLL"/>
+	<Dependency value="ADVAPI32.DLL"/>
+	<Dependency value="SHELL32.DLL"/>
+	<Dependency value="OLE32.DLL"/>
+	<Dependency value="OLEAUT32.DLL"/>
+
+</Options>

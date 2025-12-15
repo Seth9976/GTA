@@ -1,0 +1,1127 @@
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:w="urn:schemas-microsoft-com:office:word"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<head>
+<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+<meta name=ProgId content=Word.Document>
+<meta name=Generator content="Microsoft Word 11">
+<meta name=Originator content="Microsoft Word 11">
+<link rel=File-List
+href="RAGE%20-%20WB313%20API%20and%20other%20changes%20release%20notes_files/filelist.xml">
+<title>RAGE users,</title>
+<!--[if gte mso 9]><xml>
+ <o:DocumentProperties>
+  <o:Author>Michael Erickson</o:Author>
+  <o:LastAuthor>Michael Erickson</o:LastAuthor>
+  <o:Revision>2</o:Revision>
+  <o:TotalTime>1</o:TotalTime>
+  <o:Created>2009-02-28T01:05:00Z</o:Created>
+  <o:LastSaved>2009-02-28T01:05:00Z</o:LastSaved>
+  <o:Pages>1</o:Pages>
+  <o:Words>2241</o:Words>
+  <o:Characters>12777</o:Characters>
+  <o:Company>Rockstar San Diego</o:Company>
+  <o:Lines>106</o:Lines>
+  <o:Paragraphs>29</o:Paragraphs>
+  <o:CharactersWithSpaces>14989</o:CharactersWithSpaces>
+  <o:Version>11.9999</o:Version>
+ </o:DocumentProperties>
+</xml><![endif]--><!--[if gte mso 9]><xml>
+ <w:WordDocument>
+  <w:PunctuationKerning/>
+  <w:ValidateAgainstSchemas/>
+  <w:SaveIfXMLInvalid>false</w:SaveIfXMLInvalid>
+  <w:IgnoreMixedContent>false</w:IgnoreMixedContent>
+  <w:AlwaysShowPlaceholderText>false</w:AlwaysShowPlaceholderText>
+  <w:Compatibility>
+   <w:BreakWrappedTables/>
+   <w:SnapToGridInCell/>
+   <w:WrapTextWithPunct/>
+   <w:UseAsianBreakRules/>
+   <w:DontGrowAutofit/>
+  </w:Compatibility>
+  <w:BrowserLevel>MicrosoftInternetExplorer4</w:BrowserLevel>
+ </w:WordDocument>
+</xml><![endif]--><!--[if gte mso 9]><xml>
+ <w:LatentStyles DefLockedState="false" LatentStyleCount="156">
+ </w:LatentStyles>
+</xml><![endif]-->
+<style>
+<!--
+ /* Style Definitions */
+ p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{mso-style-parent:"";
+	margin:0in;
+	margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:12.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";}
+@page Section1
+	{size:8.5in 11.0in;
+	margin:1.0in 1.25in 1.0in 1.25in;
+	mso-header-margin:.5in;
+	mso-footer-margin:.5in;
+	mso-paper-source:0;}
+div.Section1
+	{page:Section1;}
+ /* List Definitions */
+ @list l0
+	{mso-list-id:-2;
+	mso-list-type:simple;
+	mso-list-template-ids:293648596;}
+@list l0:level1
+	{mso-level-start-at:0;
+	mso-level-number-format:bullet;
+	mso-level-text:*;
+	mso-level-tab-stop:none;
+	mso-level-number-position:left;
+	margin-left:0in;
+	text-indent:0in;}
+@list l0:level1 lfo1
+	{mso-level-numbering:continue;
+	mso-level-text:\F0B7;
+	mso-level-tab-stop:none;
+	mso-level-number-position:left;
+	mso-level-legacy:yes;
+	mso-level-legacy-indent:0in;
+	mso-level-legacy-space:0in;
+	margin-left:0in;
+	text-indent:0in;
+	font-family:Symbol;}
+ol
+	{margin-bottom:0in;}
+ul
+	{margin-bottom:0in;}
+-->
+</style>
+<!--[if gte mso 10]>
+<style>
+ /* Style Definitions */
+ table.MsoNormalTable
+	{mso-style-name:"Table Normal";
+	mso-tstyle-rowband-size:0;
+	mso-tstyle-colband-size:0;
+	mso-style-noshow:yes;
+	mso-style-parent:"";
+	mso-padding-alt:0in 5.4pt 0in 5.4pt;
+	mso-para-margin:0in;
+	mso-para-margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:10.0pt;
+	font-family:"Times New Roman";
+	mso-ansi-language:#0400;
+	mso-fareast-language:#0400;
+	mso-bidi-language:#0400;}
+</style>
+<![endif]-->
+</head>
+
+<body lang=EN-US style='tab-interval:.5in'>
+
+<div class=Section1>
+
+<p class=MsoNormal style='tab-stops:.5in 1.0in 1.5in 2.0in 2.5in 3.0in 3.5in 4.0in 4.5in 5.0in 5.5in 6.0in 6.5in 7.0in 7.5in 8.0in 8.5in 9.0in 9.5in 10.0in 10.5in 11.0in 11.5in 12.0in 12.5in 13.0in 13.5in 14.0in 14.5in 15.0in 15.5in 16.0in;
+mso-layout-grid-align:none;text-autospace:none'><span style='font-size:10.0pt;
+font-family:Arial;color:blue'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'>RAGE users,<o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='color:black'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='color:black'>Below are notes regarding
+API and other structural changes that are part of the WB313 release of
+RAGE.<span style='mso-spacerun:yes'>  </span>This list is intended to capture
+changes that end-users of Rage should be aware of – e.g. changes to API,
+functionality, module structure, resource versions, command-lines, code
+semantics, supported external tools, etc.<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='font-size:10.0pt;font-family:Arial;
+color:blue'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'>Tested with<span style='color:black'>: <b>SDK 250 </b>(from
+</span>p4 ps3sdk/dev) and <b><span style='color:black'>XDK 7978.3 <o:p></o:p></span></b></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><b><span style='color:black'><o:p>&nbsp;</o:p></span></b></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'>_____________________________________________<span
+style='color:blue'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='color:blue'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><b><span style='font-family:Arial;color:blue'>Miscellaneous</span></b><span
+style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>([188153]<span
+style='mso-spacerun:yes'>  </span>input) </span>Keyboard now generates EVENTQ
+events on 360 and PS3 when plugged in locally (should be consistent with RAG
+behavior). Most rage code doesn't actually drain the EVENTQ every frame, but it
+would be the optimum mechanism for in-game console, text chat, etc. <span
+style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>([188549]<span
+style='mso-spacerun:yes'>  </span>naturalmotion) </span>NM_DOCS_20_02_09 <span
+style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>([188567]<span style='mso-spacerun:yes'> 
+</span>rockstar viewfragnm NaturalMotion) Integrated latest naturalmotion from
+nm_drop_integration branch. <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>([188720]<span
+style='mso-spacerun:yes'>  </span>system)</span><o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Reorganization to bring in R*N specific
+additions. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>1) Moved the point of the __debugbreak() to the
+actual failing command, rather than the validation code. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>2) Added a verbose mode SYS_DMA_VEERBOSE, that
+add __FILE__ and __LINE__ to the assert messages. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>3) Added LS validation when
+SYS_DMA_VALIDATION==2, which enables checksums on readonly ls sections, and
+checks DMAs access writeable areas only. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>4) Added breakpoints as something not linked to
+validation (LS breakpoints did not work without validation). <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>5) Added EA breakpoints/LS breakpoints based on
+Put/Get. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>6) Added SYS_DMA_BLOCKING - makes all Dma's
+blocking, for debugging purposes. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>7) Added tag/mask validation to check we're not
+using tag 31 (reserved by spurs for jobs at least), can be disabled with
+SYS_DMA_TASK==1. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>8) Used mfc commands where useful, however
+cellDmaLargeCmd is always linked in (spurs?), and Matt's version was causing
+bloat with , so I dropped it in favour of that. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>9) Filled out the ..andWait to all types of DMA,
+instead of the few that were there. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>10) Timing around all dma commands and waits. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>And some minor bits and pieces. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Some tests were done to make sure the code
+doesn't cause bloat, and doesn't cause slowdown against drawablespu.job. The
+new numbers were better than the existing code. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>The cost of individual features based on
+drawablespu.job: <br>
+SYS_DMA_BOOKMARKS - 3% bloat <br>
+SYS_DMA_BREAKPOINTS - 8% bloat <br>
+SYS_DMA_TIMING - 2.5% bloat <br>
+SYS_DMA_VALIDATION==1 - 12% bloat <br>
+SYS_DMA_VALIDATION==2 - 15% bloat <br>
+SYS_DMA_VALIDATION== 1 + SYS_DMA_VERBOSE = 15% bloat <br>
+SYS_DMA_VALIDATION== 2 + SYS_DMA_VERBOSE = 20% bloat <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>([189127]<span style='mso-spacerun:yes'> 
+</span>grcore input profile)<o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Moved the local console enable to escape; key
+now does triple duty, enable console, clear input if there is any, and disable
+console. Figured this would avoid confusion when people accidentally hit the
+grave accent and couldn't get rid of it... <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>... which is important because now toggling the
+local console masks all ioMapper keyboard input (unless it's tied to an axis).
+Only affects ioMapper, but other code is free to poll the same flag. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Also added grcSetup::IsLocalConsoleActive which
+higher-level code can poll if necessary, although it tends to be
+!ioMapper::GetEnableEnabled in practice. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Maybe the flag should be built into ioKeyboard
+itself, and have all Get... functions check it as well? Another option would be
+a notion of game versus debug input like GTA4 has in higher-level code. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>In any case, now when the console is enabled,
+you should see fewer, if any, debug keypresses making it thru and confusing
+matters. <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>([188337]<span
+style='mso-spacerun:yes'>  </span>xbCat)</span><o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Handy tool for automated testing Xenon apps. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Copy the TTY output from a console to stdout,
+optionally rebooting and launching an executable <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>usage: <br>
+xbcat [options] [executable [args]] <br>
+<br>
+/X:target IP address or name of target console <br>
+/R Title reboot (fast) <br>
+/C Cold reboot (slow) <br>
+/T:seconds Timeout before exiting with an error code <br>
+/M:regex Regex to match before exiting successfully <br>
+/? Display this message <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='font-size:10.0pt;font-family:Arial;
+color:blue'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='font-size:10.0pt;font-family:Arial;
+color:blue'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><b><span style='font-family:Arial;color:blue'>Graphics</span></b><span
+style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>([188154]<span
+style='mso-spacerun:yes'>  </span>grcore)</span><o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Implemented basic -localconsole support; use `
+(backquote) to enable and disable, prompt appears at lower part of screen. <span
+style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>This functionality will likely interfere with
+application-level use of the EVENTQ class; if so, we'll need to either move
+this functionality elsewhere and/or allow an EVENTQ drained at higher level to
+pass events to this code. <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>([187892]<span style='mso-spacerun:yes'> 
+</span>grrope) Made rope rendering use mapped vertex indices from the cloth, to
+fix drawing rope with pinned vertices <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>([188358]<span
+style='mso-spacerun:yes'>  </span>shaderlib)</span><o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Lowered max matrices per mesh from 48 to 40. I
+tried a few assets, like rage_male, and they didn't use more than 20. Complex
+test cases might go over that and will no longer load until re-exported. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>This frees up 24 precious constant buffer slots,
+moving the skinning matrices up from 100 up to 124. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Been meaning to make this change for a while,
+want to do it now before somebody really needs it. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Although one could argue that the REAL limit
+should be 256 bones per buffer (or per model?) and we should subdivide to the
+per-platform limit at loading/resource time instead of export time anyway (but
+that would complicate blendshape data correlation, etc). <span
+style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>([188611]<span
+style='mso-spacerun:yes'>  </span>grcore grass) </span>Added per instance
+visibility checking <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>([188447]<span
+style='mso-spacerun:yes'>  </span>bin fx2cgtranslator)</span><o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>For non-global float constants (ie not bools or
+samplers), autoallocator will automatically attempt to adjust the current
+&quot;next object pointer&quot; past anything already allocated. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Note that it won't search for gaps anywhere in
+the register address space, because I'm worried that will cause more problems
+than it solves. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>In other words, it looks from the current
+next-to-be-used-slot up to the end of memory for a gap of sufficient size. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>([189015]<span style='mso-spacerun:yes'> 
+</span>grcore)<o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Implement custom tabstop support (\b## jumps to
+column ##, where ## is one or more decimal digits). Final value is relative to
+the left margin, and is modified by the character cell width (which is often
+much larger than the average character when using a proportional font) and the
+current render scale. See updated docs for more details. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>([189059]<span style='mso-spacerun:yes'> 
+</span>grcore grmodel<o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Lowered the number of FVF data types from 16 to
+8, keeping only the ones we're actually using. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Had to do this because we went up to 18 possible
+channel types, and were accidentally overflowing the u64 we used to store 4*18
+elements. Now it's 3*18 elements. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Fixes skinned rendering on x64. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Binormals were probably totally screwed up; but
+we rarely store them (computing them from tangent / normal in the shader) so
+nobody noticed. <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Had to bump RORC_VERSION since grcFVF is a
+resourced object. <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='font-size:10.0pt;font-family:Arial;
+color:blue'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='font-size:10.0pt;font-family:Arial;
+color:blue'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><b><span style='font-family:Arial;color:blue'>Events</span></b><span
+style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>([187989]<span
+style='mso-spacerun:yes'>  </span>EventEditorControls) </span>Adding support
+for frame-snapping when editing the start/end times of an event. <span
+style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>([188090]<span
+style='mso-spacerun:yes'>  </span>EventEditorControls) </span>Adding the
+ability to snap to the current time when editing an events start/end values. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>([189098]<span style='mso-spacerun:yes'> 
+</span>EventEditorControls ragEventEditor crextra) Update to allow for
+scrubbing the time in an animation by dragging an event in the clip editor
+(hotkey is holding 'S' while dragging an event). <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='font-size:10.0pt;font-family:Arial;
+color:blue'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='font-size:10.0pt;font-family:Arial;
+color:blue'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='font-size:10.0pt;font-family:Arial;
+color:blue'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><b><span style='font-family:Arial;color:blue'>Networking</span></b><span
+style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>([188145]<span
+style='mso-spacerun:yes'>  </span>Sg) </span>Added SendFullErrorInfo setting to
+sgconfig.xml. If false, clients only get Success=false reply to RPC calls,
+instead of Error info. Should only be set to true for development cluster.
+Defaults to false. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>([188076]<span
+style='mso-spacerun:yes'>  </span>EnvDb Sg) </span>Account.LoginUser() now takes
+IPEndpoint, instead of an Endpooint, for the associated SG.<span
+style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>([188155]<span
+style='mso-spacerun:yes'>  </span>EnvServices SocialClubServices Properties
+EnvDb)</span><o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Added argument checking to
+AccountXuidLink.QueryCreate. <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Initial checkin of SocialClubServices, which
+will be services we expose to the Social Club. Initially contains methods to
+QueryCreate xuid links, and ability to create and query mailbox messages. <span
+style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='font-size:10.0pt;font-family:Arial;
+color:blue'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><b><span style='font-family:Arial;color:blue'>Physics</span></b><span
+style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>([188856]<span style='mso-spacerun:yes'> 
+</span>sample_physics pheffects physics)<o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Improved physics locking mechanism for the
+purpose of reducing contention. Currently only working on the 360 and disabled
+by default (controlled via a #define in lockconfig.h) until I can test it in
+RDR2. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Some motivation for why these changes were made:
+<o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Previously the physics level was locking rather
+aggressively. In order to prevent multiple threads from changing data out from
+underneath each other most operations involving the physics level were made
+mutually exclusive so that other threads would have to wait. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>As an example of the problems this would cause,
+two threads would not both be permitted to perform a shapetest at the same time
+(even though they are only reading data) as whichever one got there first would
+lock the other one out until it was done. A similar thing would occur if the
+PPU tried to perform a shapetest while the SPU was running a shapetest task. <br>
+The one exception to this mutual exclusion rule was that shape test tasks
+(whether running on threads on the 360 or on the SPUs on the PS3) would
+coordinate so as not to lock each other out. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>A somewhat more sophisticated version of the
+mechanism that prevented shape test tasks from fighting is now used for all
+physics level locking. <br>
+Details of this mechanism are explained in lockconfig.h. <span
+style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>([189092]<span style='mso-spacerun:yes'> 
+</span>pheffects) Added rope radius to cloth, so that the cloth instance
+behavior can access it (no new resources needed) <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='font-size:10.0pt;font-family:Arial;
+color:blue'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='font-size:10.0pt;font-family:Arial;
+color:blue'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><b><span style='font-family:Arial;color:blue'>Terrain</span></b><span
+style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>([188321]<span
+style='mso-spacerun:yes'>  </span>demesh demeshtools)</span><o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Added two new deMesh functions - ExpandGrid
+takes the existing vertex grid and expand it if necessary. Also added a new,
+simpler way to join two meshes together - deMesh::Combine(). We previously used
+deMesh::Stitch, which would find two adjacent boundary faces in the two meshes
+and then zip the boundaries together. This should be roughly
+O(src_boundary_edges + src_boundary_loops * dest_verts). The new algorithm
+inserts each face one at a time into the mesh, rebuilding the topology of the
+source mesh rather than joining the two. It should be O(src_verts *
+dest_verts). The old stitch algorithm is faster in big-O time since we can
+never have more boundary loops than verts - but in practice suffers from lots
+of corner cases (merging two pieces of bow-tie geometry together, for example)
+and has to do a lot of extra validation work. So the new algorithm actually
+ends up being faster on some of the real world meshes RDR has - and isn't
+affected by the same corner cases. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Switched uses of deMesh::Stitch() over to use
+deMesh::Combine() - in the demesh_merge tool and internally (when loading
+multiple meshes from a .type file) <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Also added a -snap snapping distance option to
+demesh_view, and draw the coords of the selected vertices if you get close
+enough. <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>([188366]<span
+style='mso-spacerun:yes'>  </span>demesh demeshtools)</span><o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Refactored how we create demeshes from
+entity.type files a bit. Now instead of building a seperate demesh for each
+material and Combine()ing them we add all the faces from all the mshMeshes into
+the main mesh. This speeds up conversion of entity.type files by a factor of
+about 3x to 8x. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Changed how PickNearest works so that instead of
+returning the 'face edge' for the closest face it returns the edge whose Start
+vertex is nearest the pick ray. Makes it easier to click from one edge to
+another in demesh_view to compare their attributes, especially because... <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>We now display more attributes for the Start
+wedge of the picked edge - including wedge ID, material ID, material name, CPV0
+and Normal0. <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>([188368]<span
+style='mso-spacerun:yes'>  </span>demeshtools)</span><o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Added a -stitch option to demesh_merge, to use
+the Stitch() algorithm instead of the Combine() algorithm. If you are
+reasonably sure your geometry isn't too crazy (no bowties getting merged with
+other bowties or something) it can be way faster than Combine. <span
+style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Doing 3 Combine()s on 4 full rdr tiles took
+9600ms. 3 Stitch()es took 440ms <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>([189155]<span style='mso-spacerun:yes'> 
+</span>demesh)<o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Added a new file - deconfig.h, that just has one
+#define in it now, DESIMPLIFY_DOUBLEPRECISION. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>The old behavior was to use doubles for all of
+the error measurement, since we're doing a lot of transformations on vectors
+that could be pretty far from the origin and can be dealing with fairly small
+error values (we used floats before, but the simplification quality was lower).
+But now you can switch floats on and off. It looks to be a pretty subtle
+difference now - some more skinny triangles when using floats, and we can
+probably elimintate almost all of the difference if we can pre-translate more
+of the data near the origin before doing error measurement. <span
+style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>The motivation for using floats is twofold. We
+could be precomputing and storing the error quadrics at each vert, and this
+takes less memory with floats. And with floats we could switch to the new vector
+lib to get faster math (right now everything is scalar) <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>([188918]<span style='mso-spacerun:yes'> 
+</span>demesh demeshtools)<o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Added a deVertex::Unsharpen() method that will
+remove any sharp edges that are not material boundaries. The resulting vert
+attributes are a weighted average of the original attributes*. Right now there
+are no tolerance settings, all possible sharp edges on that vert will be
+removed. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Added -unsharpen to demesh_merge, to unsharpen
+all vertices. <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>* The weight is based on the size of angle for
+the adjacent faces. There's also code there for doing weighting based on face
+area - not sure which is better. <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='font-size:10.0pt;font-family:Arial;
+color:blue'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='font-size:10.0pt;font-family:Arial;
+color:blue'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><b><span style='font-family:Arial;color:blue'>Animation</span></b><span
+style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>([188456]<span
+style='mso-spacerun:yes'>  </span>crskeleton)</span><o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Integrated changes from RDR2 branch of Rage. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Allow skeletons to exist without local bones,
+saving on storage. Useful in some limited circumstances (RDR2 use them when
+characters die and become static). Skeletons without local bones would be
+limited to operations in global space only (ie rendering), and can't be used
+with most other systems (ie physics, animation, ik etc). <span
+style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Thanks to Tim Laubach R* San Diego for making
+these changes. <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>([188539]<span
+style='mso-spacerun:yes'>  </span>exprtools)</span><o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Enabled expression packing. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Aggregates individual crExpression objects,
+packing them into 64k blocks (or other size, as specified by -maxpacksize)
+using list operators. Improves PS3 performance, and some future optimizations
+that are being explored. <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Can be disabled by specifying -nopack on
+makeexpression command line. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>([189053]<span style='mso-spacerun:yes'> 
+</span>cranimation)<o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Added new style of Get value functions to
+crFrameDof. Returns true if valid, and sets non-const reference passed in as
+parameter. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><b>API CHANGES</b> <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>crFrameDof::Get[Vector3|Quaternion|Float|Int]
+[ADDED - new style, previous styles unchanged] <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>([189049]<span style='mso-spacerun:yes'> 
+</span>cranimation)<o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Added crFrameDof[Const]Accessor classes. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Allow access to dofs via index enumeration. Not
+recommended method of access, but useful for performance reasons in some
+circumstances. These classes prevent a proliferation of friends to the frame
+class and concentrate assumptions about the internal layout of the frame class
+(which is likely to change in the future). Will probably extend (or add
+seperately) iteration in the future. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><b>API CHANGES</b> <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>crFrameDof[Const]Accessor [ADDED] <span
+style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='font-size:10.0pt;font-family:Arial;
+color:blue'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='font-size:10.0pt;font-family:Arial;
+color:blue'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><b><span style='font-family:Arial;color:blue'>Particles</span></b><span
+style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>([188680]<span
+style='mso-spacerun:yes'>  </span>rmptfx) </span>Added effectinstance and
+emitterinstance pointers to the ptxRenderSetup callback <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>([188871]<span style='mso-spacerun:yes'> 
+</span>rmptfx)<o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Behaviors are now added and kept to ptxules if
+evolutions exist on their members. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>they are added in post load, detected during
+validation and when evolutions are deleted. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>In this way behaviors will be auto added to the
+process chain while evolutions keep them there. <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Added various accessors to ids and searching
+functions <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='font-size:10.0pt;font-family:Arial;
+color:blue'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='font-size:10.0pt;font-family:Arial;
+color:blue'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><o:p>&nbsp;</o:p></p>
+
+<p class=MsoNormal><o:p>&nbsp;</o:p></p>
+
+</div>
+
+</body>
+
+</html>

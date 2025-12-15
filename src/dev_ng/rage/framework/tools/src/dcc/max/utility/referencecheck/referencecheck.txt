@@ -1,0 +1,20 @@
+Project refcheck
+Template max_configurations.xml
+
+OutputFileName refcheck.dlu
+ConfigurationType dll
+
+WarningsAsErrors false
+WarningLevel 3
+
+EmbeddedLibAll comctl32.lib odbc32.lib odbccp32.lib core.lib geom.lib maxutil.lib 
+
+Files {
+	Folder "Resource Files" {
+		RefCheck.rc
+	}
+	Folder "Source Files" {
+		RefCheck.cpp
+		RefCheck.def
+	}	
+}

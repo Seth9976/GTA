@@ -1,0 +1,399 @@
+<html>
+
+<head>
+<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+<meta name=Generator content="Microsoft Word 11 (filtered)">
+<title>RAGE users,</title>
+<style>
+<!--
+ /* Style Definitions */
+ p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin:0in;
+	margin-bottom:.0001pt;
+	font-size:12.0pt;
+	font-family:"Times New Roman";}
+@page Section1
+	{size:8.5in 11.0in;
+	margin:1.0in 1.25in 1.0in 1.25in;}
+div.Section1
+	{page:Section1;}
+ /* List Definitions */
+ ol
+	{margin-bottom:0in;}
+ul
+	{margin-bottom:0in;}
+-->
+</style>
+
+</head>
+
+<body lang=EN-US>
+
+<div class=Section1>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'>RAGE users,</p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='color:black'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='color:black'>Below are notes regarding API and other
+structural changes that are part of the WB355 release of RAGE.  This list is
+intended to capture changes that end-users of Rage should be aware of – e.g.
+changes to API, functionality, module structure, resource versions,
+command-lines, code semantics, supported external tools, etc.</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-size:10.0pt;font-family:Arial;color:blue'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='color:black'>Tested with: <b>SDK 300 </b>(from </span>p4
+ps3sdk/dev) and <b><span style='color:black'>XDK 8276.0 </span></b></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><b><span style='color:black'>&nbsp;</span></b></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'>_________________________________________</p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='color:blue'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><b><span style='font-family:Arial;color:blue'>Resource versions</span></b></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>([238624]  rmcore) </span>bumped RORC
+to 80 in base/srcrmcore/drawable.cpp</p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-size:10.0pt;font-family:Arial;color:blue'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-size:10.0pt;font-family:Arial;color:blue'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><b><span style='font-family:Arial;color:blue'>Tools</span></b></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>([238001]  MetadataEditor
+rexMBAnimExportCommon rexMBRage UserObjects)</span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>UserObjects DLL now has the Anim Markup Data user object. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Metadata Editor now it's own plug-in DLL. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Made a series of fixes on the way to how we handle saving clips
+from the Metadata Editor; notify users when corrupt data will be saved. </p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-size:10.0pt;font-family:Arial;color:blue'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-size:10.0pt;font-family:Arial;color:blue'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-size:10.0pt;font-family:Arial;color:blue'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><b><span style='font-family:Arial;color:blue'>Graphics</span></b></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>([237470]  grcore grmodel rmcore)</span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><b><span style='color:black'>==== INTEGRATED 237466 ====</span></b></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Change 237466 by
+tjohnstone@sanw-tjohnstone on 2009/12/10 17:23:20 </span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Added memory dump of the current
+drawable and geometry to the ring buffer timeout. This way we can see if
+they've been deleted, plus we now have an address to chase up on the PPU. </span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Buddy checked by Ray K. </span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-size:10.0pt;font-family:Arial;color:blue'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-size:10.0pt;font-family:Arial;color:blue'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-size:10.0pt;font-family:Arial;color:blue'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><b><span style='font-family:Arial;color:blue'>Scripting</span></b></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>([238050]  lib script)</span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Also includes some validation of
+load/store addresses and the program counter in __DEV || __BANK builds so we
+have a little more safety in BankRelease but Release is still fast as possible.
+</span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><b><span style='color:black'>==== INTEGRATED 238045 ====</span></b></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Change 238045 by
+etherton@sanw-detherton on 2009/12/14 13:14:21 </span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Make sure FP and PC are correct any
+time we leave the interpreter, even if it's just temporarily for a native call.
+Fixes Jimmy crash on player death during a mission. </span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Re-enabled all the other stuff we'd
+shut off temporarily. But if problems come back, reverting the thread.cpp part
+of this submit will be painless. </span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>&quot;documented&quot; a magic constant
+that higher-level Jimmy code was depending upon; it hasn't changed, but I don't
+like magic numbers in situations like this. </span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Couldn't find anybody on IM to buddy
+this, so hopefully I didn't screw it up. </span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-size:10.0pt;font-family:Arial;color:blue'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-size:10.0pt;font-family:Arial;color:blue'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='color:blue'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><b><span style='font-family:Arial;color:blue'>Networking</span></b></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>([237625]  rline) </span>Added
+RL_IS_VALID_LOCAL_GAMER_INDEX() macro. </p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>([237626]  rline sample_snet) </span>rlFriendsReader::Read()
+now takes the index of the local gamer requesting the read, instead of the
+gamerinfo of the local gamer. </p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>([237630]  rline snet) </span>Added
+some extra checks that the local gamer index passed to several functions is a
+valid index. </p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>([237631]  rline) </span>The privilege
+checking functions of rlGamerInfo now take a parameter of type PrivilegeType
+that determines whether the privilege being checked applies to everyone or just
+to friends only. </p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>([237641]  rline)</span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>The internal FriendInfo class was made non-copy-able. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added a function to explicitly copy FriendInfo instances. It
+ensures memory pointers are properly managed during the copy. </p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>([238482]  net rline snet) </span>Removed
+explicit debug channel settings in favor of defaults. </p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>([238363]  data rline RageCore
+rldbconsole sample_snet exes) </span>Added datBase64. Added more debug output
+to sake update record request. Updated rldbconsole to latest code, and fixed
+bugs in it. rlDbValue::ToString()/FromString() uses base-64 for binary now.
+Fixed bug with derived schema classes not correctly releasing memory. Updated
+rldbconsole.exe to v1.4. </p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-size:10.0pt;font-family:Arial;color:blue'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-size:10.0pt;font-family:Arial;color:blue'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><b><span style='font-family:Arial;color:blue'>Audio</span></b></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>([237536]  audiohardware) </span>Integrated
+latest changes from Agent - most importantly voice/filter pooling in xaudio2 \</p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>([237560]  audiohardware) </span>Latest
+changes integrated into rdr migrate branch - most important being the pooling
+of xaudio2 voices/filters </p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>([237818]  audmetadatabuilder
+libmetadata metadatacompiler audprojectsettings Rave.Plugins rave ObjectBrowser
+CustomNodes PropertiesEditor ...)</span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Changes integrated from RDR2 branch </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Bug fix for metadata compiler in the build manager where it would
+fail to compile template objects </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Metadata compiler support for Vector3 and Vector4 data type </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Metadata compiler now respects default values for flags and
+bitfields if they are set to true </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Support include paths for code generation </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Fix for rave crash involving pressing a certain key when in the
+scrollable tree view (I can't remember exactly what it was) </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Support for bank references in game objects (drag a bank or wave
+to it) </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Support for enter key as a double click in the object browser </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Compensate for 8 byte metadata header shift when modifying Rave
+objects at runtime and re-writing them across the pipe </p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-size:10.0pt;font-family:Arial;color:blue'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-size:10.0pt;font-family:Arial;color:blue'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><b><span style='font-family:Arial;color:blue'>Physics</span></b></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>([237376]  physics) </span>Made shape
+tests use component index numbers when initializing bound cullers, to fix saved
+cull data on bounds with multiple parts </p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-size:10.0pt;font-family:Arial;color:blue'>&nbsp;</span></p>
+
+<p class=MsoNormal style='text-autospace:none'><span style='font-size:10.0pt;
+font-family:Arial;color:blue'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-size:10.0pt;font-family:Arial;color:blue'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><b><span style='font-family:Arial;color:blue'>Animation</span></b></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>([237589]  sample_cranimation
+sample_crbody sample_geo sample_rmcore cranimation crbody creature crskeleton
+grmodel rmcore ...) </span>Cleanup skeletondata and bonedata : remove unused
+methods and members, remove useless includes, change comments, simplify
+interface, move joint limit debug inside jlimit sample </p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>([238259]  cranimation crskeleton
+rmcore RageGraphics crtools sample_clip sample_parameterizedmotion crclip
+crextra crparameterizedmotion ...)</span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Move properties classes from crclip to crskeleton </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Add properties to skeletondata </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Remove names from resourced properties </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Add a new tool, makeproperties, to generate properties files </p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>([238059]  Move Core Database Anchors
+Logical Properties Transitional PropertyEditor Rockstar.MoVE.DesignSurface
+Unhappy Prototypes ...)</span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>a</span>dded anchor group. really
+replaces anchor pair even though both still exist. means you can have more than
+one property per property. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>changed export to take in parent motion tree for things that
+needed it rather than trying to derive it from dependency injected properties
+that have lost the plot. makes exporting a lot more reliable. </p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+</div>
+
+</body>
+
+</html>

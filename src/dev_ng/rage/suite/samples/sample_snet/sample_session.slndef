@@ -1,0 +1,29 @@
+#
+# PG3 sample definition for multiple samples at this directory level.
+#
+
+Solution sample_session {
+
+	Include %RS_TOOLSROOT%\etc\projgen\sample.slnTargets
+	Include %RS_TOOLSROOT%\etc\projgen\sample.slnRules	
+
+	Projects {
+		
+		#
+		# Id		Unsuffixed Path
+		#
+		
+		sample_session 	sample_session { 
+			Include %RAGE_DIR%\base\src\vcproj\ragecore\ragecore.slndeps
+			
+			Dependencies { 
+				RageAudio	%RAGE_DIR%\base\src\vcproj\rageaudio\rageaudio
+				RageGraphics	%RAGE_DIR%\base\src\vcproj\ragegraphics\ragegraphics
+				RageNet		%RAGE_DIR%\base\src\vcproj\ragenet\ragenet
+				snet		%RAGE_DIR%\suite\src\snet\snet
+				avchat		%RAGE_DIR%\suite\src\avchat\avchat
+				sample_snet %RAGE_DIR%\suite\samples\sample_snet\sample_snet
+			}
+		}
+	}
+}

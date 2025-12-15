@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--perforce-xml-version=1.0-->
+<CustomToolDefList varName="customtooldeflist">
+ <CustomToolDef>
+  <Definition>
+   <Name>Revert Unchanged</Name>
+   <Command>X:\gta5\tools_ng\p4\RevertUnchanged.bat</Command>
+   <Arguments>%C</Arguments>
+   <Shortcut></Shortcut>
+   <InitDir>X:\gta5\tools_ng\p4</InitDir>
+  </Definition>
+  <Console>
+   <CloseOnExit>true</CloseOnExit>
+  </Console>
+  <AddToContext>true</AddToContext>
+  <Refresh>true</Refresh>
+ </CustomToolDef>
+ <CustomToolDef>
+  <Definition>
+   <Name>Show Shelved Changes</Name>
+   <Command>X:\gta5\tools_ng\p4\ShowShelvedChanges.bat</Command>
+   <Arguments>%C</Arguments>
+   <Shortcut></Shortcut>
+  </Definition>
+  <Console>
+   <CloseOnExit>true</CloseOnExit>
+  </Console>
+  <AddToContext>true</AddToContext>
+ </CustomToolDef>
+ <CustomToolDef>
+  <Definition>
+   <Name>Copy CL Id</Name>
+   <Command>cmd.exe</Command>
+   <Arguments>/c echo %C| CLIP</Arguments>
+   <Shortcut></Shortcut>
+  </Definition>
+  <AddToContext>true</AddToContext>
+ </CustomToolDef>
+ <CustomToolDef>
+  <Definition>
+   <Name>Exchange Shelve</Name>
+   <Command>X:\gta5\tools_ng\p4\ExchangeShelve.bat</Command>
+   <Arguments>%f</Arguments>
+   <Shortcut></Shortcut>
+  </Definition>
+  <Console>
+   <CloseOnExit>false</CloseOnExit>
+  </Console>
+  <AddToContext>true</AddToContext>
+ </CustomToolDef>
+</CustomToolDefList>

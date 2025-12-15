@@ -1,0 +1,71 @@
+<div id="big-header">
+	<div id="first-row">	
+		
+		<fieldset id="freemode-categories-field" class="freemode">
+			<legend title="Filter by selected Mission Categories">Categories: </legend>
+			<select id="freemode-categories" multiple="multiple"></select>
+		</fieldset>
+		
+		<fieldset id="freemode-ugcstatus-field" class="freemode">
+			<legend title="Filter by selected Mission Categories">UGC Status: </legend>
+			<select id="freemode-ugcstatus" class="single"></select>
+		</fieldset>
+		
+		<fieldset id="creators-field" class="freemode">
+			<legend title="Filter by specified User">Creators: </legend>
+			<input type="text" name="creators" id="creators" class="token-input single-input" />
+		</fieldset>
+		
+		<fieldset id="flags-field" class="freemode">
+			<legend title="Enable/Disable flags">Flags: </legend>
+			
+			<div>
+				<input type="checkbox" name="latest-versions-only" id="latest-versions-only" val="" />
+				<label for="latest-versions-only" class="checkbox">Latest Versions Only<label>
+			</div>
+			
+			<br />
+			
+			<div>
+				<input type="checkbox" name="include-deleted" id="include-deleted" val="" />
+				<label for="include-deleted" class="checkbox">Include Deleted<label>
+			</div>
+			
+		</fieldset>
+					
+		<fieldset  id="created-dates-field" class="freemode">
+			<legend title="Filter by specified Date range"><span>Created Date:</span></legend>
+			
+			<div class="clear">
+				<label for="created-date-from">From: </label>
+				<input type="text" name="created-date-from" id="created-date-from" />
+			</div>
+			
+			<div class="clear">
+				<label for="created-date-to">To: </label>
+				<input type="text" name="created-date-to" id="created-date-to" />
+			</div>
+			
+			<br />
+						
+			<div>
+				<input id="created-utc-force" type="checkbox" value="">
+				<label for="created-utc-force" title="Check to treat input as UTC">UTC Input</label>
+			<div>
+				
+		</fieldset>
+			
+		<div id="filter-field">
+		
+			<br />
+			
+			<input id="filter-force" type="checkbox" value="" checked="checked" class="hidden">
+			<label for="filter-force" title="Check to force recaching of the report" class="hidden">Force</label>
+
+			<br />
+				
+			<input type="button" name="filter" id="filter" value="Filter" title="Click to filter by the current selection" />
+		</div>
+	</div>
+		
+</div>

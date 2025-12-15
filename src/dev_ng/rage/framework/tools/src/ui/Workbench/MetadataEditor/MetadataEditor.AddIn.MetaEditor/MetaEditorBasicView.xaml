@@ -1,0 +1,99 @@
+﻿<wblayout:DocumentBase x:Class="MetadataEditor.AddIn.MetaEditor.MetaEditorBasicView"
+                       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                       xmlns:converters="clr-namespace:RSG.Base.Windows.Converters;assembly=RSG.Base.Windows"
+                       xmlns:extensions="clr-namespace:RSG.Base.Windows.Extensions;assembly=RSG.Base.Windows"
+                       xmlns:local="clr-namespace:MetadataEditor.AddIn.MetaEditor"
+                       xmlns:lvlayout="clr-namespace:RSG.Base.Windows.Controls.ListViewLayout;assembly=RSG.Base.Windows"
+                       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                       xmlns:meta="clr-namespace:RSG.Metadata.Data;assembly=RSG.Metadata"
+                       xmlns:metaView="clr-namespace:MetadataEditor.AddIn.View;assembly=MetadataEditor.AddIn"
+                       xmlns:metamodel="clr-namespace:RSG.Metadata.Model;assembly=RSG.Metadata"
+                       xmlns:metavm="clr-namespace:MetadataEditor.AddIn.MetaEditor.ViewModel"
+                       xmlns:view="clr-namespace:MetadataEditor.AddIn.MetaEditor.View"
+                       xmlns:wblayout="clr-namespace:Workbench.AddIn.UI.Layout;assembly=Workbench.AddIn"
+                       Title="Meta Editor"
+                       Icon="{DynamicResource Icon}"
+                       x:TypeArguments="metavm:MetaFileViewModel">
+
+    <ContentControl.Resources>
+        <ResourceDictionary Source="MetaEditorBasicViewResources.xaml" />
+    </ContentControl.Resources>
+
+    <Grid Background="White"
+          DockPanel.Dock="Top">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+
+        <Border BorderBrush="#828790"
+                BorderThickness="1"
+                CornerRadius="0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <!--  Tree View  -->
+                <ContentControl x:Name="treeView"
+                                Content="{Binding}"
+                                ContentTemplate="{StaticResource TreeViewTemplate}">
+                    <ContentControl.Style>
+                        <Style TargetType="{x:Type ContentControl}">
+                            <Setter Property="Visibility"
+                                    Value="Visible" />
+
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding ElementName=Gridview,
+                                                               Path=IsChecked}"
+                                             Value="True">
+                                    <Setter Property="Visibility"
+                                            Value="Collapsed" />
+                                </DataTrigger>
+                            </Style.Triggers>
+
+                        </Style>
+                    </ContentControl.Style>
+                </ContentControl>
+
+                <!--  Grid View  -->
+                <view:GridViewEditor x:Name="gridView"
+                                     DataContext="{Binding}">
+                    <view:GridViewEditor.Style>
+                        <Style TargetType="{x:Type view:GridViewEditor}">
+                            <Setter Property="Visibility"
+                                    Value="Collapsed" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding ElementName=Gridview,
+                                                               Path=IsChecked}"
+                                             Value="True">
+                                    <Setter Property="Visibility"
+                                            Value="Visible" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </view:GridViewEditor.Style>
+                </view:GridViewEditor>
+
+                <StackPanel Grid.Row="1"
+                            Orientation="Horizontal">
+                    <RadioButton Name="Treeview"
+                                 Margin="5,2,0,2"
+                                 Content="Tree View"
+                                 GroupName="ViewSelector"
+                                 IsChecked="True" />
+                    <RadioButton Name="Gridview"
+                                 Margin="5,2,0,2"
+                                 Content="Grid View"
+                                 GroupName="ViewSelector" />
+                </StackPanel>
+
+            </Grid>
+        </Border>
+    </Grid>
+</wblayout:DocumentBase>

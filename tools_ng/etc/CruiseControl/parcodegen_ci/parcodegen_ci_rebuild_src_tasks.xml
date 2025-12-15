@@ -1,0 +1,138 @@
+<tasks xmlns:cb="urn:ccnet.config.builder">
+
+	<cb:scope path_env ="$(path);C:\Program Files (x86)\Microsoft Visual Studio 9.0\Common7\IDE;C:\Program Files (x86)\Microsoft Visual Studio 9.0\VC\BIN;C:\Program Files (x86)\Microsoft Visual Studio 9.0\Common7\Tools;C:\Windows\Microsoft.NET\Framework\v3.5;C:\Windows\Microsoft.NET\Framework\v2.0.50727;C:\Program Files (x86)\Microsoft Visual Studio 9.0\VC\VCPackages;C:\Windows\Microsoft.NET\Framework\v4.0.30319; C:\Program Files (x86)\Microsoft Visual Studio 9.0\Common7\IDE;C:\Program Files\MicrosoftVisual Studio 9.0\VC\bin"  >
+
+		<exec>
+			<executable>ruby</executable>
+			<buildArgs>$(RS_TOOLSROOT)\lib\util\perforce\p4_sync.rb $(toolp4root)/...#head</buildArgs>
+			<abortOnFail>false</abortOnFail>
+			<description>Syncing tools</description>
+			<buildTimeoutSeconds>1200</buildTimeoutSeconds>
+		</exec>
+
+
+		<exec 	executable="ruby.exe" 
+			baseDirectory="$(RS_TOOLSLIB)\util\parcodegen_ci"
+			buildArgs="parcodegen_ci.rb --project=$(RS_PROJECT) --branch=$(buildbranch) --dest_folder='$(drive)\$(game)\assets\metadata\definitions' --pre_convert_script  '$(drive)\$(game)\src\$(srcbranch)\game\*.cpp'"  
+			description="Rebuild."
+			buildTimeoutSeconds="60000">
+			
+			<environment>
+				<variable>
+					<name>PATH</name>
+					<value>$(path_env)</value>
+				</variable>
+			</environment>			
+
+			</exec>	
+
+		<exec 	executable="ruby.exe" 
+			baseDirectory="$(RS_TOOLSLIB)\util\parcodegen_ci"
+			buildArgs="parcodegen_ci.rb --project=$(RS_PROJECT) --branch=$(buildbranch) --dest_folder='$(drive)\$(game)\assets\metadata\definitions' --pre_convert_script '$(drive)\$(game)\src\$(srcbranch)\game\*.c'"  
+			description="Rebuild."
+			buildTimeoutSeconds="60000">
+			
+			<environment>
+				<variable>
+					<name>PATH</name>
+					<value>$(path_env)</value>
+				</variable>
+			</environment>			
+
+			</exec>	
+
+		<exec 	executable="ruby.exe" 
+			baseDirectory="$(RS_TOOLSLIB)\util\parcodegen_ci"
+			buildArgs="parcodegen_ci.rb --project=$(RS_PROJECT) --branch=$(buildbranch) --dest_folder='$(drive)\$(game)\assets\metadata\definitions' --pre_convert_script '$(drive)\$(game)\src\$(srcbranch)\rage\framework\src\*.cpp'"  
+			description="Rebuild."
+			buildTimeoutSeconds="60000">
+			
+			<environment>
+				<variable>
+					<name>PATH</name>
+					<value>$(path_env)</value>
+				</variable>
+			</environment>			
+
+			</exec>	
+
+		<exec 	executable="ruby.exe" 
+			baseDirectory="$(RS_TOOLSLIB)\util\parcodegen_ci"
+			buildArgs="parcodegen_ci.rb --project=$(RS_PROJECT) --branch=$(buildbranch) --dest_folder='$(drive)\$(game)\assets\metadata\definitions' --pre_convert_script '$(drive)\$(game)\src\$(srcbranch)\rage\framework\src\*.c'"  
+			description="Rebuild."
+			buildTimeoutSeconds="60000">
+			
+			<environment>
+				<variable>
+					<name>PATH</name>
+					<value>$(path_env)</value>
+				</variable>
+			</environment>			
+
+			</exec>	
+
+		<exec 	executable="ruby.exe" 
+			baseDirectory="$(RS_TOOLSLIB)\util\parcodegen_ci"
+			buildArgs="parcodegen_ci.rb --project=$(RS_PROJECT) --branch=$(buildbranch) --dest_folder='$(drive)\$(game)\assets\metadata\definitions' --pre_convert_script '$(drive)\$(game)\src\$(srcbranch)\rage\base\src\*.cpp'"  
+			description="Rebuild."
+			buildTimeoutSeconds="60000">
+			
+			<environment>
+				<variable>
+					<name>PATH</name>
+					<value>$(path_env)</value>
+				</variable>
+			</environment>			
+
+			</exec>	
+
+		<exec 	executable="ruby.exe" 
+			baseDirectory="$(RS_TOOLSLIB)\util\parcodegen_ci"
+			buildArgs="parcodegen_ci.rb --project=$(RS_PROJECT) --branch=$(buildbranch) --dest_folder='$(drive)\$(game)\assets\metadata\definitions' --pre_convert_script '$(drive)\$(game)\src\$(srcbranch)\rage\base\src\*.c'"  
+			description="Rebuild."
+			buildTimeoutSeconds="60000">
+			
+			<environment>
+				<variable>
+					<name>PATH</name>
+					<value>$(path_env)</value>
+				</variable>
+			</environment>			
+
+			</exec>	
+		<exec 	executable="ruby.exe" 
+			baseDirectory="$(RS_TOOLSLIB)\util\parcodegen_ci"
+			buildArgs="parcodegen_ci.rb --project=$(RS_PROJECT) --branch=$(buildbranch) --dest_folder='$(drive)\$(game)\assets\metadata\definitions' --pre_convert_script '$(drive)\$(game)\src\$(srcbranch)\rage\suite\src\*.cpp'"  
+			description="Rebuild."
+			buildTimeoutSeconds="60000">
+			
+			<environment>
+				<variable>
+					<name>PATH</name>
+					<value>$(path_env)</value>
+				</variable>
+			</environment>			
+
+			</exec>	
+
+		<exec 	executable="ruby.exe" 
+			baseDirectory="$(RS_TOOLSLIB)\util\parcodegen_ci"
+			buildArgs="parcodegen_ci.rb --project=$(RS_PROJECT) --branch=$(buildbranch) --dest_folder='$(drive)\$(game)\assets\metadata\definitions' --pre_convert_script '$(drive)\$(game)\src\$(srcbranch)\rage\suite\src\*.c'"  
+			description="Rebuild."
+			buildTimeoutSeconds="60000">
+			
+			<environment>
+				<variable>
+					<name>PATH</name>
+					<value>$(path_env)</value>
+				</variable>
+			</environment>			
+
+			</exec>	
+
+
+	</cb:scope>
+</tasks>
+
+
+

@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!DOCTYPE html 
+     PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+     "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+  <title>File: README</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+  <meta http-equiv="Content-Script-Type" content="text/javascript" />
+  <link rel="stylesheet" href=".././rdoc-style.css" type="text/css" media="screen" />
+  <script type="text/javascript">
+  // <![CDATA[
+
+  function popupCode( url ) {
+    window.open(url, "Code", "resizable=yes,scrollbars=yes,toolbar=no,status=no,height=150,width=400")
+  }
+
+  function toggleCode( id ) {
+    if ( document.getElementById )
+      elem = document.getElementById( id );
+    else if ( document.all )
+      elem = eval( "document.all." + id );
+    else
+      return false;
+
+    elemStyle = elem.style;
+    
+    if ( elemStyle.display != "block" ) {
+      elemStyle.display = "block"
+    } else {
+      elemStyle.display = "none"
+    }
+
+    return true;
+  }
+  
+  // Make codeblocks hidden by default
+  document.writeln( "<style type=\"text/css\">div.method-source-code { display: none }</style>" )
+  
+  // ]]>
+  </script>
+
+</head>
+<body>
+
+
+
+  <div id="fileHeader">
+    <h1>README</h1>
+    <table class="header-table">
+    <tr class="top-aligned-row">
+      <td><strong>Path:</strong></td>
+      <td>README
+      </td>
+    </tr>
+    <tr class="top-aligned-row">
+      <td><strong>Last Update:</strong></td>
+      <td>Mon Oct 11 11:20:46 +0100 2010</td>
+    </tr>
+    </table>
+  </div>
+  <!-- banner header -->
+
+  <div id="bodyContent">
+
+
+
+  <div id="contextContent">
+
+    <div id="description">
+      <h2>Description</h2>
+<pre>
+   Implements a simple Getopt::Std class for command line parsing, as well
+   as a Getopt::Long class for more advanced command line parsing.
+</pre>
+<h2>Prerequisites</h2>
+<pre>
+   Ruby 1.8.0 or later.
+</pre>
+<h2>Installation</h2>
+<pre>
+   rake test (optional)
+   rake install (non-gem) or rake install_gem (gem)
+</pre>
+<h2>Synopsis</h2>
+<h3><a href="../classes/Getopt/Std.html">Getopt::Std</a></h3>
+<pre>
+   require 'getopt/std'
+
+   # Look for -o with argument, and -I and -D boolean arguments
+   opt = Getopt::Std.getopts(&quot;o:ID&quot;)
+
+   if opt[&quot;I&quot;]
+      # Do something if -I passed
+
+   if opt[&quot;D&quot;]
+      # Do something if -D passed
+
+   if opt[&quot;o&quot;]
+      case opt[&quot;o&quot;]
+         # blah, blah, blah
+      end
+   end
+</pre>
+<h3><a href="../classes/Getopt/Long.html">Getopt::Long</a></h3>
+<pre>
+   require 'getopt/long'
+
+   opt = Getopt::Long.getopts(
+      [&quot;--foo&quot;, &quot;-f&quot;, Getopt::BOOLEAN],
+      [&quot;--bar&quot;, &quot;-b&quot;, Getopt::REQUIRED]
+   )
+
+   # Or, to save your fingers some typing:
+   #
+   # require &quot;getopt/long&quot;
+   # include Getopt
+   # opt = Long.getopts(
+   #    [&quot;--foo&quot;, &quot;-f&quot;, BOOLEAN],
+   #    [&quot;--bar&quot;, &quot;-b&quot;, REQUIRED]
+   # )
+
+   if opt[&quot;foo&quot;]
+      # Do something if --foo or -f passed
+
+   if opt[&quot;b&quot;]
+      # Do something if --bar or -b passed
+</pre>
+<h2>Class Methods</h2>
+<p>
+Std.getopts(switches)
+</p>
+<pre>
+   Takes a series of single character switches that can be accepted on the
+   command line.  Those characters followed by a ':' require an argument. The
+   rest are considered boolean switches.  Returns a hash, with the switches
+   as the key (sans the leading '-').  For boolean switches, the value is
+   either true or false.  Switches that were not passed on the command line
+   do not appear in the hash.
+
+   In the event that a switch that accepts an argument appears multiple times
+   the value for that key becomes an array of values.
+</pre>
+<p>
+Long.getopts(switches)
+</p>
+<pre>
+   Takes an array of switches beginning with &quot;--&quot; followed by one or more
+   alphanumeric or hyphen characters, or &quot;-&quot; followed by a single character.
+   The type of argument, if any, can be specified as BOOLEAN, OPTIONAL,
+   REQUIRED or INCREMENT.
+
+   The array should be in the form:
+
+   # long form, short form (alias), option type
+   [&quot;--long&quot;, &quot;-l&quot;, Getopt::OPTION]
+
+   Note that only the long form is required.  If the short form is not
+   specified, it will automatically be set to the first letter of the long
+   switch.  If multiple long switches with the same first character are
+   listed without short switches, only the first long switch gets the short
+   switch alias.
+
+   If the argument type is not specified, the default is BOOLEAN.
+
+   For the truly lazy, you can also pass a string of long switches (with
+   no short switches or argument types).
+
+   See the 'examples' directory for more examples.
+</pre>
+<h2><a href="../classes/Getopt/Long.html">Getopt::Long</a> argument types</h2>
+<p>
+REQUIRED
+</p>
+<pre>
+   If the option is specified on the command line, it must be followed by
+   a non-blank argument.  This argument cannot be another switch. If this
+   switch appears multiple times, the values are collected into an array.
+</pre>
+<p>
+BOOLEAN
+</p>
+<pre>
+   If the option is specified on the command line, its value is set to true.
+   It must not be followed by a non-blank argument, excluding other switches.
+   Attempting to pass a boolean switch more than once will raise an error.
+</pre>
+<p>
+OPTIONAL
+</p>
+<pre>
+   If the option is specified on the command line, it may or may not accept
+   an argument, excluding other valid switches.  If an argument is present,
+   it's value is set to that argument.  If an argument is not present, it's
+   value is set to nil.
+</pre>
+<p>
+INCREMENT
+</p>
+<pre>
+   If the option is specified on the command line, its value is incremented
+   by one for each appearance on the command line, or set to 1 if it appears
+   only once.
+</pre>
+<h2>Future Plans</h2>
+<pre>
+   Add support for negatable options so that you can do &quot;--no-foo&quot;, for
+   example.
+
+   Add support for numeric types, so that you don't have to manually convert
+   strings to numbers.
+
+   Allow shortcut characters for the option types, e.g. &quot;?&quot; for BOOLEAN, &quot;+&quot;
+   for INCREMENT, etc.
+</pre>
+<h2>Known Bugs</h2>
+<h3><a href="../classes/Getopt/Std.html">Getopt::Std</a></h3>
+<pre>
+   You cannot squish switches that require arguments with the argument itself.
+   For example, if you do Getopt::Std.getopts(&quot;o:ID&quot;), it will not parse
+   &quot;-IDohello&quot; properly.  Instead, you must do &quot;-IDo hello&quot;.  Or, you can just
+   separate the argument, e.g. &quot;-I -D -o hello&quot;.
+</pre>
+<h3><a href="../classes/Getopt/Long.html">Getopt::Long</a></h3>
+<pre>
+   If you mix and match compressed switches with separate, optional switches
+   the optional switch will be set to true instead of nil if it separated
+   from the compressed switches.
+</pre>
+<h3>Reporting Bugs</h3>
+<pre>
+   If you find any other bugs, please log them on the project
+   page at http://www.rubyforge.org/projects/shards.
+</pre>
+<h2>Other Issues</h2>
+<pre>
+   Neither class attempts to be POSIX compliant in any way, shape or form.
+   And I don't care!
+</pre>
+<h2>Notes From the Author</h2>
+<pre>
+   My main gripe with the getoptlong library currently in the standard library
+   is that it doesn't return a hash, yet gives you partial hash behavior.  This
+   was both confusing and annoying, since the first thing I do (along with
+   everyone else) is collect the results into a hash for later processing.
+
+   My main gripe with the optparse library (also in the standard library) is
+   that it treats command line processing like event processing.  It's too
+   complex, when 90% of the time all you want to do is slurp the command line
+   options into a hash.
+
+   So, I did something utterly novel with this library.  I collected the command
+   line options ... (wait for it) ... into a hash!  Then I give that hash to
+   you, aliases and all.  I did get some ideas from Perl's Getopt::Long library,
+   but this is in no way a port of that module (which supports POSIX parsing, GNU
+   parsing, more option types, etc).  My goal was to provide the functionality
+   that I felt would cover the vast majority of common cases, yet still provide
+   a little extra spice with switch types (REQUIRED, OPTIONAL, etc).
+
+   There are a few extra things I plan to add (see the 'Future Plans' above) but
+   I do not plan on this library ever becoming as feature rich as, say, Perl's
+   Getopt::Long module.
+
+   If you plan to write a full fledged command line application, e.g. you plan
+   on implementing a full help system, gobs of command line options and tons of
+   switches, consider Jim Freeze's 'commandline' package, available on
+   RubyForge.
+</pre>
+<h2>Warranty</h2>
+<pre>
+   This package is provided &quot;as is&quot; and without any express or
+   implied warranties, including, without limitation, the implied
+   warranties of merchantability and fitness for a particular purpose.
+</pre>
+<h2>License</h2>
+<pre>
+   Artistic 2.0
+</pre>
+<h2>Copyright</h2>
+<pre>
+   (C) 2005-2009, Daniel J. Berger
+   All Rights Reserved
+</pre>
+<h2>Author</h2>
+<pre>
+   Daniel J. Berger
+</pre>
+
+    </div>
+
+
+   </div>
+
+
+  </div>
+
+
+    <!-- if includes -->
+
+    <div id="section">
+
+
+
+
+
+      
+
+
+    <!-- if method_list -->
+
+
+  </div>
+
+
+<div id="validator-badges">
+  <p><small><a href="http://validator.w3.org/check/referer">[Validate]</a></small></p>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<title></title>
+	<meta charset="utf-8" />
+	<!-- IE set to latest comp mode -->
+   	<meta http-equiv="X-UA-Compatible" content="IE=edge" >
+	
+	<link rel="shortcut icon" href="/images/rockstar.png" />
+	
+	<!-- Page specific styles -->
+	<link rel="stylesheet" type="text/css" href="/shared/css/generic.css" />
+	<link rel="stylesheet" type="text/css" href="/stats/css/single-chart.css" />
+	
+	<!-- JQuery and JQuery UI -->
+	<script type="text/javascript" src="/js/libs/jquery-1.8.2.min.js"></script>
+	<script type="text/javascript" src="/libs/jquery-ui-1.8.23/js/jquery-ui-1.8.23.custom.min.js"></script>
+	<link rel="stylesheet" type="text/css" href="/libs/jquery-ui-1.8.23/css/ui-lightness/jquery-ui-1.8.23.custom.css" />	
+	<link rel="stylesheet" type="text/css" href="/shared/css/jquery-ui-local.css" />
+	<!-- timepicker addon -->
+	<script type="text/javascript" src="/libs/jquery-ui-1.8.23/addons/jquery-ui-timepicker-addon.js"></script>
+		
+	<!-- Detect and old browsers  before loading any new libraries that will crash IE -->
+	<script type="text/javascript" src="/js/detect_browser_error.js"></script>	
+		
+	<!-- d3js and nvd3 -->
+	<script type="text/javascript" src="/js/libs/d3.v2.js"></script>
+	
+	<script type="text/javascript" src="/libs/nvd3/nv.d3.min.js"></script>
+	<link rel="stylesheet" type="text/css" href="/libs/nvd3/nv.d3.css" />
+	<link rel="stylesheet" type="text/css" href="/shared/css/nv.d3-local.css" />
+	
+	<!-- blockUI plugin -->
+	<script type="text/javascript" src="/js/libs/jquery.blockUI.js"></script>
+	
+	<!-- sexy-alert-box plugin -->
+	<script type="text/javascript" src="/libs/sexy-alert-box/sexyalertbox.v1.2.jquery.mini.js"></script>
+	<link rel="stylesheet" type="text/css" href="/libs/sexy-alert-box/sexyalertbox.css" />
+	
+	<!-- Token Input plugin-->
+	<script type="text/javascript" src="/libs/jquery-tokeninput/jquery.tokeninput.js"></script>
+	<link rel="stylesheet" type="text/css" href="/libs/jquery-tokeninput/token-input.css" />
+	<link rel="stylesheet" type="text/css" href="/libs/jquery-tokeninput/token-input-facebook.css" />
+	<!-- Local mods-->
+	<link rel="stylesheet" type="text/css" href="/shared/css/token-input-facebook-local.css" />
+	
+</head>
+
+<body>
+	
+	<div id="header"></div>
+	<div id="navigation"></div>
+	
+	<div id="content">
+	
+		<fieldset id="chart">
+			<legend>Graph: </legend>
+		</fieldset>
+	
+		<div id="chart-options">
+	
+			<fieldset id="stat-list">
+		    	<legend>Available Stats: </legend>
+				
+				<label for="stat-options-filter">Filter list :</label>
+				<input type="text" name="stat-options-filter" id="stat-options-filter" value="" />
+		
+				<select id="stat-options" name="stat-options" multiple="multiple"></select>
+				<!--<select id="stat-options"></select>-->
+				
+			</fieldset>
+	
+			<fieldset id="graph-type">
+		    	<legend>Graph Type:</legend>
+         		
+        		<input type="radio" name="graph-type-radio" id="graph-type-radio-1" value="line" checked="checked" />
+        		<label for="graph-type-radio-1">Line Graph</label>
+	
+				<br />
+	
+        		<input type="radio" name="graph-type-radio" id="graph-type-radio-2" value="pie" />
+        		<label for="graph-type-radio-2">Pie Chart</label>
+	        
+	        	<br />
+
+        		<input type="radio" name="graph-type-radio" id="graph-type-radio-3" value="bar" />
+        		<label for="graph-type-radio-3">Bar Chart</label>
+	        
+        		<br />
+
+        		<input type="radio" name="graph-type-radio" id="graph-type-radio-4" value="hor-bar" />
+        		<label for="graph-type-radio-4">Horizontal Bar Chart</label>
+    		</fieldset>
+    
+    		<fieldset id="bucket-options">
+	    		<legend>Bucket Options:</legend>
+    		
+	    		<div id="bucket-options-left">
+    				<input type="radio" name="bucket-options-radio" id="bucket-options-radio-1" value="bucketSize" checked="checked" />
+        			<label for="bucket-options-radio-1">Bucket Size</label>
+	        
+					<br />
+	
+	        		<input type="radio" name="bucket-options-radio" id="bucket-options-radio-2" value="bucketCount" />
+    	    		<label for="bucket-options-radio-2">Bucket Count</label>
+       			</div>
+       	
+       			<div id="bucket-options-right">
+		        	<input type="number" name="bucket-options-input" id="bucket-options-input" value="10" min="1"/>
+    	    	</div>
+        
+    		</fieldset>
+    	
+  		</div> <!-- end of #chart-options -->
+    
+    </div>
+	
+	<script type="text/javascript" src="/project/project.js"></script>
+	<script type="text/javascript" src="/js/configs/root-config.js"></script>
+	<script type="text/javascript" src="/shared/js/generic.js"></script>
+	<script type="text/javascript" src="/shared/js/ReportRequest.js"></script>
+	<script type="text/javascript" src="/js/all-stats.js"></script>
+	<script type="text/javascript">
+		$(document).ready(function() {
+   			init();
+   			initSvg("chart");
+   			initPage();
+ 		});
+ 	</script>
+	
+</body>
+
+</html>

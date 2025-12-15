@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping assembly="RSG.Statistics.Domain" namespace="RSG.Statistics.Domain.Entities.Playthrough" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="PlaythroughSession">
+    <!-- DomainEntityBase Properties -->
+    <id name="Id" generator="native" />
+    <property name="CreatedOn" not-null="true" />
+
+    <!-- PlaythroughSession Properties -->
+    <property name="ModifiedOn" not-null="true" />
+    <many-to-one name="Build" column="BuildId" not-null="true" />
+    <many-to-one name="Platform" column="PlatformId" not-null="true" fetch="join" />
+    <many-to-one name="User" column="UserId" not-null="true" />
+    <property name="FriendlyName" />
+    <property name="Start" not-null="true" />
+    <property name="TimeSpentPlaying" not-null="true" />
+
+    <bag name="MissionAttempts" inverse="true" cascade="all">
+      <key column="PlaythroughSessionId" />
+      <one-to-many class="PlaythroughMissionAttempt" />
+    </bag>
+  </class>
+</hibernate-mapping>

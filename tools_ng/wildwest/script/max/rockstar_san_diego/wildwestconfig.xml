@@ -1,0 +1,64 @@
+<?xml version="1.0" ?>
+<!--
+	File:: wildwestconfig.xml
+	Description:: Studio wildwest config file to specify what files or folders to exclude from 
+	regeneration script as well as allowing overrides to set tooltips, button names etc.
+
+	Date:: 21 December 2010	
+	Help:: https://devstar.rockstargames.com/wiki/index.php/Wildwest_Tutorial
+	
+-->
+<config>
+	<!-- Files/Directory location relative to the studio wildwest folder.
+		Can specify individual files to omit or entire folders.  Ruby's fnmatch is used on these.
+	-->	
+	<excludeItems>
+	</excludeItems>
+	
+	<!-- Overrides defaults created by the script (which just uses the formatted filename (capital letters and underscores
+		replaced by spaces) for tooltip and button text.
+		It's possible to enter maxscript to be used rather than the default behaviour which generates a simple
+		filein call in the rswildwest.mcr file to the file to load.
+	E.g:
+	<attributes>	
+		<macroscript file='character/c_charsetup.ms' toolTip='' icon='' maxscriptBody='' buttonText='Character Setup'/>
+	</attributes>
+	
+	Note: Only have the two attributes tags, with multiple macroscript elements within those (same as adding items to the excludeItems list above)
+	-->
+	<attributes>
+
+		<!-- Shading -->
+		<macroscript file='Shading/sdDsplyShdMat.ms' tooltip='' icon='' maxscriptBody='' buttonText='Display Shaded Material' />
+		<macroscript file='Shading/sdDsplyShdObj.ms' tooltip='' icon='' maxscriptBody='' buttonText='Display Shaded Object' />
+		<macroscript file='Shading/sdDsplyVertAlpha.ms' tooltip='' icon='' maxscriptBody='' buttonText='Display Vertex Alpha' />
+		<macroscript file='Shading/sdDsplyVertColorOff.ms' tooltip='' icon='' maxscriptBody='' buttonText='Display Vertex Color Off' />
+		<macroscript file='Shading/sdDsplyVertColorOn.ms' tooltip='' icon='' maxscriptBody='' buttonText='Display Vertex Color On' />
+		<macroscript file='Shading/sdDsplyWir.ms' tooltip='' icon='' maxscriptBody='' buttonText='Display Wireframe' />
+
+		<!-- Modeling -->
+		<macroscript file='Modeling/sdCenterPivot.ms' tooltip='' icon='' maxscriptBody='' buttonText='Center Pivot' />
+		<macroscript file='Modeling/sdCollapseStack.ms' tooltip='' icon='' maxscriptBody='' buttonText='Collapse Stack' />
+		<macroscript file='Modeling/sdCombinePoly.ms' tooltip='' icon='' maxscriptBody='' buttonText='Combine Poly' />
+		<macroscript file='Modeling/sdConvertAllMeshToPoly.ms' tooltip='' icon='' maxscriptBody='' buttonText='Convert All Mesh to Poly' />
+		<macroscript file='Modeling/sdConvertAllPolyToMesh.ms' tooltip='' icon='' maxscriptBody='' buttonText='Convert All Poly to Mesh' />
+		<macroscript file='Modeling/sdCreateBox.ms' tooltip='' icon='' maxscriptBody='' buttonText='Create Box' />
+		<macroscript file='Modeling/sdDuplicate.ms' tooltip='' icon='' maxscriptBody='' buttonText='Duplicate' />
+		<macroscript file='Modeling/sdExtrudeFaceZero.ms' tooltip='' icon='' maxscriptBody='' buttonText='Extrude Face with Zero Length' />
+		<macroscript file='Modeling/sdHardenEdge.ms' tooltip='' icon='' maxscriptBody='' buttonText='Harden Edge' />
+		<macroscript file='Modeling/sdHardSoftEdges.ms' tooltip='' icon='' maxscriptBody='' buttonText='Hard Soft Edges' />
+		<macroscript file='Modeling/sdInset.ms' tooltip='' icon='' maxscriptBody='' buttonText='Inset' />
+		<macroscript file='Modeling/sdResetHierarchy.ms' tooltip='' icon='' maxscriptBody='' buttonText='Reset Hierarchy' />
+		<macroscript file='Modeling/sdResetViewports.ms' tooltip='' icon='' maxscriptBody='' buttonText='Reset Viewports' />
+		<macroscript file='Modeling/sdResetXform.ms' tooltip='' icon='' maxscriptBody='' buttonText='Reset X-Forms' />
+		<macroscript file='Modeling/sdShowAllSubobjs.ms' tooltip='' icon='' maxscriptBody='' buttonText='Show All Sub-Objects' />
+		<macroscript file='Modeling/sdSoftenEdge.ms' tooltip='' icon='' maxscriptBody='' buttonText='Soften Edge' />
+		<macroscript file='Modeling/sdTogSnapAxisConstraint.ms' tooltip='' icon='' maxscriptBody='' buttonText='Toggle Snap Axis Constraint' />
+		<macroscript file='Modeling/sdTriangulate.ms' tooltip='' icon='' maxscriptBody='' buttonText='Triangulate' />
+		<macroscript file='Modeling/sdUnwrapEdit.ms' tooltip='' icon='' maxscriptBody='' buttonText='Unwrap Edit' />
+		<macroscript file='Modeling/sdWeldClose.ms' tooltip='' icon='' maxscriptBody='' buttonText='Weld Close' />
+		<macroscript file='Modeling/sdWeldFar.ms' tooltip='' icon='' maxscriptBody='' buttonText='Weld Far' />
+		<macroscript file='Modeling/uvstructuremapper.ms' tooltip='' icon='' maxscriptBody='' buttonText='UV Structure Mapping' />
+		<macroscript file='Design\vehiclePathToolkit.ms' tooltip='' icon='' maxscriptBody='' buttonText='Vehicle Path Toolkit' />
+	</attributes>
+</config>

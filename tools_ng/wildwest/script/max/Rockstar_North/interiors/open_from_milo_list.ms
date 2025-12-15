@@ -1,0 +1,1 @@
+filein (RsConfigGetWildwestDir() + "script/3dsMax/Maps/Interiors/Open_From_Milo_List.ms")

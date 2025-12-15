@@ -1,0 +1,1252 @@
+<html xmlns:v="urn:schemas-microsoft-com:vml"
+xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:w="urn:schemas-microsoft-com:office:word"
+xmlns:x="urn:schemas-microsoft-com:office:excel"
+xmlns:p="urn:schemas-microsoft-com:office:powerpoint"
+xmlns:a="urn:schemas-microsoft-com:office:access"
+xmlns:dt="uuid:C2F41010-65B3-11d1-A29F-00AA00C14882"
+xmlns:s="uuid:BDC6E3F0-6DA3-11d1-A2A3-00AA00C14882"
+xmlns:rs="urn:schemas-microsoft-com:rowset" xmlns:z="#RowsetSchema"
+xmlns:b="urn:schemas-microsoft-com:office:publisher"
+xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"
+xmlns:c="urn:schemas-microsoft-com:office:component:spreadsheet"
+xmlns:odc="urn:schemas-microsoft-com:office:odc"
+xmlns:oa="urn:schemas-microsoft-com:office:activation"
+xmlns:html="http://www.w3.org/TR/REC-html40"
+xmlns:q="http://schemas.xmlsoap.org/soap/envelope/"
+xmlns:rtc="http://microsoft.com/officenet/conferencing" xmlns:D="DAV:"
+xmlns:Repl="http://schemas.microsoft.com/repl/"
+xmlns:mt="http://schemas.microsoft.com/sharepoint/soap/meetings/"
+xmlns:x2="http://schemas.microsoft.com/office/excel/2003/xml"
+xmlns:ppda="http://www.passport.com/NameSpace.xsd"
+xmlns:ois="http://schemas.microsoft.com/sharepoint/soap/ois/"
+xmlns:dir="http://schemas.microsoft.com/sharepoint/soap/directory/"
+xmlns:ds="http://www.w3.org/2000/09/xmldsig#"
+xmlns:dsp="http://schemas.microsoft.com/sharepoint/dsp"
+xmlns:udc="http://schemas.microsoft.com/data/udc"
+xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+xmlns:sub="http://schemas.microsoft.com/sharepoint/soap/2002/1/alerts/"
+xmlns:ec="http://www.w3.org/2001/04/xmlenc#"
+xmlns:sp="http://schemas.microsoft.com/sharepoint/"
+xmlns:sps="http://schemas.microsoft.com/sharepoint/soap/"
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+xmlns:udcs="http://schemas.microsoft.com/data/udc/soap"
+xmlns:udcxf="http://schemas.microsoft.com/data/udc/xmlfile"
+xmlns:udcp2p="http://schemas.microsoft.com/data/udc/parttopart" xmlns:st="&#1;"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<head>
+<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+<meta name=ProgId content=Word.Document>
+<meta name=Generator content="Microsoft Word 11">
+<meta name=Originator content="Microsoft Word 11">
+<link rel=File-List
+href="RAGE%20-%20WB361%20API%20and%20other%20changes%20release%20notes_files/filelist.xml">
+<title>RAGE users,</title>
+<!--[if gte mso 9]><xml>
+ <o:DocumentProperties>
+  <o:Author>Michael Erickson</o:Author>
+  <o:LastAuthor>Michael Erickson</o:LastAuthor>
+  <o:Revision>2</o:Revision>
+  <o:TotalTime>1</o:TotalTime>
+  <o:Created>2010-02-05T00:58:00Z</o:Created>
+  <o:LastSaved>2010-02-05T00:58:00Z</o:LastSaved>
+  <o:Pages>1</o:Pages>
+  <o:Words>1997</o:Words>
+  <o:Characters>11383</o:Characters>
+  <o:Company>Rockstar San Diego</o:Company>
+  <o:Lines>94</o:Lines>
+  <o:Paragraphs>26</o:Paragraphs>
+  <o:CharactersWithSpaces>13354</o:CharactersWithSpaces>
+  <o:Version>11.9999</o:Version>
+ </o:DocumentProperties>
+</xml><![endif]--><!--[if gte mso 9]><xml>
+ <w:WordDocument>
+  <w:SpellingState>Clean</w:SpellingState>
+  <w:GrammarState>Clean</w:GrammarState>
+  <w:PunctuationKerning/>
+  <w:ValidateAgainstSchemas/>
+  <w:SaveIfXMLInvalid>false</w:SaveIfXMLInvalid>
+  <w:IgnoreMixedContent>false</w:IgnoreMixedContent>
+  <w:AlwaysShowPlaceholderText>false</w:AlwaysShowPlaceholderText>
+  <w:Compatibility>
+   <w:BreakWrappedTables/>
+   <w:SnapToGridInCell/>
+   <w:WrapTextWithPunct/>
+   <w:UseAsianBreakRules/>
+   <w:DontGrowAutofit/>
+  </w:Compatibility>
+  <w:BrowserLevel>MicrosoftInternetExplorer4</w:BrowserLevel>
+ </w:WordDocument>
+</xml><![endif]--><!--[if gte mso 9]><xml>
+ <w:LatentStyles DefLockedState="false" LatentStyleCount="156">
+ </w:LatentStyles>
+</xml><![endif]-->
+<style>
+<!--
+ /* Style Definitions */
+ p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{mso-style-parent:"";
+	margin:0in;
+	margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:12.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";}
+span.SpellE
+	{mso-style-name:"";
+	mso-spl-e:yes;}
+span.GramE
+	{mso-style-name:"";
+	mso-gram-e:yes;}
+@page Section1
+	{size:8.5in 11.0in;
+	margin:1.0in 1.25in 1.0in 1.25in;
+	mso-header-margin:.5in;
+	mso-footer-margin:.5in;
+	mso-paper-source:0;}
+div.Section1
+	{page:Section1;}
+ /* List Definitions */
+ @list l0
+	{mso-list-id:-2;
+	mso-list-type:simple;
+	mso-list-template-ids:-1882299986;}
+@list l0:level1
+	{mso-level-start-at:0;
+	mso-level-number-format:bullet;
+	mso-level-text:*;
+	mso-level-tab-stop:none;
+	mso-level-number-position:left;
+	margin-left:0in;
+	text-indent:0in;}
+@list l0:level1 lfo1
+	{mso-level-numbering:continue;
+	mso-level-text:\F0B7;
+	mso-level-tab-stop:none;
+	mso-level-number-position:left;
+	mso-level-legacy:yes;
+	mso-level-legacy-indent:0in;
+	mso-level-legacy-space:0in;
+	margin-left:0in;
+	text-indent:0in;
+	font-family:Symbol;}
+ol
+	{margin-bottom:0in;}
+ul
+	{margin-bottom:0in;}
+-->
+</style>
+<!--[if gte mso 10]>
+<style>
+ /* Style Definitions */
+ table.MsoNormalTable
+	{mso-style-name:"Table Normal";
+	mso-tstyle-rowband-size:0;
+	mso-tstyle-colband-size:0;
+	mso-style-noshow:yes;
+	mso-style-parent:"";
+	mso-padding-alt:0in 5.4pt 0in 5.4pt;
+	mso-para-margin:0in;
+	mso-para-margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:10.0pt;
+	font-family:"Times New Roman";
+	mso-ansi-language:#0400;
+	mso-fareast-language:#0400;
+	mso-bidi-language:#0400;}
+</style>
+<![endif]-->
+</head>
+
+<body lang=EN-US style='tab-interval:.5in'>
+
+<div class=Section1>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'>RAGE users,<o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='color:black'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='color:black'>Below are notes regarding
+API and other structural changes that are part of the WB361 release of <span
+class=GramE>RAGE.</span><span style='mso-spacerun:yes'>  </span>This list is
+intended to capture changes that end-users of Rage should be aware of – e.g.
+changes to API, functionality, module structure, resource versions,
+command-lines, code semantics, supported external tools, etc.<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='font-size:10.0pt;font-family:Arial;
+color:blue'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='color:black'>Tested with: <b>SDK 300 </b>(from
+</span>p4 ps3sdk/dev) and <b><span style='color:black'>XDK 9328.9 <o:p></o:p></span></b></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><b><span style='color:black'><o:p>&nbsp;</o:p></span></b></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'>_________________________________________<span
+style='color:blue'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='color:blue'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><b><span style='font-family:Arial;color:blue'>Miscellaneous</span></b><span
+style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>([246129]<span
+style='mso-spacerun:yes'>  </span><span class=SpellE>CruiseControl</span>
+rage-tools shared tools <span class=SpellE>Tools</span>)</span><o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Development Tools Cruise Control Build moved to
+the new framework. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Added MS Build support to the Cruise Control
+.NET framework to run existing project and targets files. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Began refactoring the Development Tools build by
+moving new variables up; still a major work in progress. rage\shared folder
+contains files that are used across rage builds. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Removed new framework-driven Cruise Control
+files since we're sticking with the MS Build method. <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>References to <span class=SpellE>kweinberg's</span>
+machine remains; will be ported to the sanb-rg-tool1 build machine. <span
+style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>([246395]<span
+style='mso-spacerun:yes'>  </span>lib script)<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><b><span style='color:black'>==== INTEGRATED
+246390 ====</span></b><span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>Change 246390 by <span
+class=SpellE>etherton@sanw-detherton</span> on 2010/01/29 15:44:51 <o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>Integration below, and
+also: <o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:76.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>Fixed dumbass bug
+where original script core didn't use manifest constant for native <span
+class=SpellE>insn</span> size and subtracted off the wrong value. <o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:76.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>Fixed even bigger
+dumbass bug where the manifest constant had the wrong value. Sigh. And I'd <span
+class=GramE>forgot</span> to implement the new native <span class=SpellE>opcode</span>
+table in the small script core. <o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:76.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>Fixed problem where
+unknown natives weren't getting cleared out, causing crashes when the script
+ran. <o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:76.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>Pass <span
+class=SpellE>scrPageTable</span> object into small script core instead of
+adding more parameters. <o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><b><span style='color:black'>==== INTEGRATED 246173
+====</span></b><span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>Change 246173 by <span
+class=SpellE>etherton@sanw-detherton</span> on 2010/01/28 23:58:19 <o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>Another significant
+overhaul of the scripting engine; total cumulative memory footprint dropped
+from 43M to 36M for debug scripts. (31M to 25M on release scripts) <o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:76.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>Reinstated single-byte
+<span class=SpellE>opcodes</span> for -1...7 constants <o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:76.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>No longer does the
+screwy &quot;jump around subprograms&quot; logic, which in turn decreased the
+maximum jump distance and let me switch from <span class=GramE>a</span> u24 to
+an s16 for all jumps. <o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:76.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>We still support
+programs up to 1M in size (which rdr2init is getting *really* close to, sigh)
+by creating 16 different CALL <span class=SpellE>opcodes</span> to give us four
+more bits over the 16 we have as an immediate (was 24 before). <o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:76.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>Subprogram return has
+an optimized form that's two bytes shorter in common cases <o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:76.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>Support for 24 bit
+constants; not expected to be used much, but is convenient for function
+pointers to functions that haven't been emitted yet. <o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:76.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>Natives are now tabled
+in a directory, meaning that any native called more than once saves the overhead
+(the native <span class=SpellE>opcode</span> compressed two separate byte <span
+class=SpellE>immediates</span> and a 32 bit hash into two total bytes
+supporting up to 1k unique natives per script). <o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:76.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>This also means that
+scripts load faster on big-endian platforms, because we no longer need to scan
+the entire script to fix up native calls. This also means it's much easier to
+support 64bit machines in the future since only the directory changes size. <o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:76.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>Switch statements use
+signed addresses now too. <o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:76.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>Script pages are 16k
+instead of 4k, but the last page is only as big as it needs to be (should make
+small scripts take only a single page total now). Fewer bytes lost to padding
+as we jump across the page breaks. <o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>I have *not* fixed the
+<span class=SpellE>threadrun</span> version yet. I've tested that RDR2 scripts
+all compile with these changes. Script object file changed, and RORC_VERSION
+changed too. <o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><b><span style='color:black'>==== INTEGRATED
+246247 ====</span></b><span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>Change 246247 by <span
+class=SpellE>etherton@sanw-detherton</span> on 2010/01/29 09:57:53 <o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>Added short forms for
+small floating point constants (since otherwise they're very expensive); Saves
+about 280k across all RDR2 scripts, 44k on rdr2init alone. <o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>Updated the small
+script core with all the new and changed instructions. (this fixes <span
+class=SpellE>qaitems</span> release build) <o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>Taught peephole
+optimizer about the short-form <span class=SpellE>int</span> constant <span
+class=SpellE>insns</span> so that it can turn them into ADD_U8 or ADD_U8_LOAD
+variants; no savings in space, but does return us to the previous <span
+class=SpellE>insn</span> count. </span><o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>([247388]<span style='mso-spacerun:yes'> 
+</span><span class=SpellE>rageBuildTasks</span> <span class=SpellE>rageUsefulCSharpToolClasses</span>
+<span class=SpellE>CruiseControl</span> tools)<o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span class=SpellE>Refactored</span> submission
+portion of the C# Perforce API. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Users can check out files as they please, where
+the first check-out of a group will take a description for a <span
+class=SpellE>changeilst</span>. Automatically a new changelist will be created.
+No longer do we blindly submit whatever is in the default changelist. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>An internal changelist structure is now in the
+Perforce API so a sequence of check-outs can occur with one <span class=GramE>submit</span>
+automatically pointed to that changelist. When a changelist is submitted, the
+internal structure is reset. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span class=SpellE>CheckOutFile</span> is a new
+task available in the <span class=SpellE>Rage.Build.Tasks</span> MS Build
+library. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Added the ability to convert to local paths from
+Perforce (workspace) paths, given a workspace. Perforce paths to local paths
+also supported. <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Changed the Rage Tools Maintenance Build to use
+this new API, cleaning up some minor issues with the build system running on
+people's machine. <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>([247286]<span
+style='mso-spacerun:yes'>  </span>input system)<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><b><span style='color:black'>==== INTEGRATED
+247269 ====</span></b><span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>Change 247269 by <span
+class=SpellE>etherton@sanw-detherton</span> on 2010/02/03 08:03:01 <o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>Added utility to get
+the <span class=SpellE>sysParam</span> by name, not just its value. Submitting
+this separately because it's a big rebuild. <o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><b><span style='color:black'>==== INTEGRATED
+247284 ====</span></b><span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>Change 247284 by <span
+class=SpellE>etherton@sanw-detherton</span> on 2010/02/03 09:36:43 <o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>The toggles, they do
+something! <o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>New feature --
+toggle0, toggle1, toggle2, and toggle3 parameters accept the name of another
+parameter (usual rules apply -- don't care about trailing s, case insensitive)
+which is wired up in any non-final build as a debug toggle. <o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>The debug toggles are on
+Shift-F9 thru Shift-F12 on both platforms. Furthermore, on PS3 they are hooked
+up to the dip switches (but should correctly default to &quot;off&quot; on <span
+class=SpellE>testkits</span>). On PS3, we only examine the dipswitch state when
+it changes, so you can still toggle on the keyboard if you want. <o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>([246060]<span
+style='mso-spacerun:yes'>  </span>math)<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>Added scalar float
+epsilon compare, <span class=SpellE>IsClose</span> (as <span class=SpellE>AreNearlyEqual</span>
+doesn't do what you'd imagine it does, if both floats are &lt; 1.0). <o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>Will convert animation
+code that mistakenly uses <span class=SpellE>AreNearlyEqual</span> over to <span
+class=SpellE>IsClose</span> in subsequent commits. <o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><b><span style='color:black'>API CHANGES</span></b><span
+style='color:black'> <o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span class=SpellE><span style='color:black'>rage::IsClose</span></span><span
+style='color:black'> [ADDED to <span class=SpellE>simplemath.h</span>] <o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='font-size:10.0pt;font-family:Arial;
+color:blue'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='font-size:10.0pt;font-family:Arial;
+color:blue'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><b><span style='font-family:Arial;color:blue'>Testers
+/ samples / <span class=SpellE>vewiers</span></span></b><span style='color:
+black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>([246776]<span
+style='mso-spacerun:yes'>  </span><span class=SpellE>sample_gizmo</span> gizmo)</span><o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Made several improvements to the Gizmo sample. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>1. Translation gizmo has proper arrow tips. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>2. Translation gizmo has a box in the center
+like Maya, which can be used to move it. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>3. Added support and example of dynamic gizmo
+selection by having a list of boxes and only adding a gizmo if the mouse is
+over the box.<o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>4. Added a key to toggle dynamic gizmo's from
+translation to rotation. <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>5. &quot;Best&quot; gizmo determined to show
+users which gizmo will be moved on mouse-click. <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='font-size:10.0pt;font-family:Arial;
+color:blue'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='font-size:10.0pt;font-family:Arial;
+color:blue'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><b><span style='font-family:Arial;color:blue'>Scripting</span></b><span
+style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>([246173]<span
+style='mso-spacerun:yes'>  </span>script <span class=SpellE>scriptcompiler</span>
+<span class=SpellE>scriptrc</span>)</span><o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Another significant overhaul of the scripting
+engine; total cumulative memory footprint dropped from 43M to 36M for debug
+scripts. (31M to 25M on release scripts) <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Reinstated single-byte <span class=SpellE>opcodes</span>
+for -1...7 constants <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>No longer does the screwy &quot;jump around
+subprograms&quot; logic, which in turn decreased the maximum jump distance and
+let me switch from <span class=GramE>a</span> u24 to an s16 for all jumps. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>We still support programs up to 1M in size
+(which rdr2init is getting *really* close to, sigh) by creating 16 different
+CALL <span class=SpellE>opcodes</span> to give us four more bits over the 16 we
+have as an immediate (was 24 before). <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Subprogram return has an optimized form that's
+two bytes shorter in common cases <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Support for 24 bit constants; not expected to be
+used much, but is convenient for function pointers to functions that haven't
+been emitted yet. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Natives are now tabled in a directory, meaning
+that any native called more than once saves the overhead (the native <span
+class=SpellE>opcode</span> compressed two separate byte <span class=SpellE>immediates</span>
+and a 32 bit hash into two total bytes supporting up to 1k unique natives per
+script). <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>This also means that scripts load faster on
+big-endian platforms, because we no longer need to scan the entire script to
+fix up native calls. This also means it's much easier to support 64bit machines
+in the future since only the directory changes size. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Switch statements use signed addresses now too. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Script pages are 16k instead of 4k, but the last
+page is only as big as it needs to be (should make small scripts take only a
+single page total now). Fewer bytes lost to padding as we jump across the page
+breaks. <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>I have *not* fixed the <span class=SpellE>threadrun</span>
+version yet. I've tested that RDR2 scripts all compile with these changes.
+Script object file changed, and RORC_VERSION changed too. <span
+style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>([246247]<span
+style='mso-spacerun:yes'>  </span>script <span class=SpellE>scriptcompiler</span>)</span><o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Added short forms for small floating point
+constants (since otherwise they're very expensive); Saves about 280k across all
+RDR2 scripts, 44k on rdr2init alone. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Updated the small script core with all the new
+and changed instructions. (this fixes <span class=SpellE>qaitems</span> release
+build) <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Taught peephole optimizer about the short-form <span
+class=SpellE>int</span> constant <span class=SpellE>insns</span> so that it can
+turn them into ADD_U8 or ADD_U8_LOAD variants; no savings in space, but does
+return us to the previous <span class=SpellE>insn</span> count. <span
+style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='font-size:10.0pt;font-family:Arial;
+color:blue'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='font-size:10.0pt;font-family:Arial;
+color:blue'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='color:blue'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><b><span style='font-family:Arial;color:blue'>Networking</span></b><span
+style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>([246146]<span
+style='mso-spacerun:yes'>  </span><span class=SpellE>rline</span> <span
+class=SpellE>sample_snet</span>)</span><o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Removed stat flushing in <span class=SpellE>ReportStatsTask</span>
+in <span class=SpellE>rlMatch</span>. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Changed <span class=SpellE>rlProfileStats</span>
+to use a task manager. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Changed <span class=SpellE>rlProfileStats</span>
+to use an <span class=SpellE>rlProfileStatsWriter</span> in the delegate for
+writing. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Added <span class=SpellE>rlProfileStats::<span
+class=GramE>ReadByGamer</span></span><span class=GramE>(</span>). <span
+style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Added some missing includes to <span
+class=SpellE>rltask.h</span>. <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>([246836<span
+class=GramE>]<span style='mso-spacerun:yes'>  </span>net</span> <span
+class=SpellE>rline</span> <span class=SpellE>sample_snet</span> <span
+class=SpellE>snet</span>) </span>All <span class=SpellE>netHardware</span>
+methods are now static. <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>([246687<span
+class=GramE>]<span style='mso-spacerun:yes'>  </span>net</span>) </span><span
+class=SpellE>IsLinkConnected</span>() now returns false until we have both a
+network cable and can retrieve a MAC address. <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>([246229]<span
+style='mso-spacerun:yes'>  </span><span class=SpellE>rline</span> <span
+class=SpellE>sample_snet</span>)</span><o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Social Club: <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Changed all references from EULA to Terms of
+Service <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Added date of birth, country, and zip code to
+the account creation service <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Added support for the unlock content service <span
+style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Added error code for invalid passwords <span
+style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>([246966]<span
+style='mso-spacerun:yes'>  </span><span class=SpellE>rline</span> <span
+class=SpellE>sample_snet</span>) </span>changed <span class=SpellE>rlSocialClub::CreateAccount</span>()
+to take the user's Age instead of Date of Birth <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>([247455]<span style='mso-spacerun:yes'> 
+</span><span class=SpellE>rline</span>) Added <span class=SpellE>rlSocialClub::IsConnectedToSocialClub</span>(const
+unsigned <span class=SpellE>localGamerIndex</span>) <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>([247084<span
+class=GramE>]<span style='mso-spacerun:yes'>  </span><span class=SpellE>rline</span></span>
+<span class=SpellE>sample_snet</span>) Added new <span class=SpellE>accessors</span>
+to <span class=SpellE>rlDbReadResults</span>, and workaround for cases where
+you need a non-prefixed table name. Updated <span class=SpellE>rlProfileStats</span>
+to allow reading. <o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='font-size:10.0pt;font-family:Arial;
+color:blue'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='font-size:10.0pt;font-family:Arial;
+color:blue'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><b><span style='font-family:Arial;color:blue'>Physics</span></b><span
+style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>([246019]<span style='mso-spacerun:yes'> 
+</span><span class=SpellE>phcore</span> physics <span class=SpellE>viewcollision</span>)
+Added line drawing for physics level cull shapes <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>([246957]<span
+style='mso-spacerun:yes'>  </span>fragment) </span>Changed the order of
+fragment type loading to load cloth before initializing the composite bound, to
+add a bound for cloth only when necessary <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>([247044]<span
+style='mso-spacerun:yes'>  </span><span class=SpellE>phbound</span>) </span>Added
+radius around local origin to bound curved geometry's <span class=SpellE>CalculateExtents</span>
+<span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>([247469]<span style='mso-spacerun:yes'> 
+</span><span class=SpellE>phcore</span> physics)<o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Added <span class=SpellE>bvh</span> cull drawing
+to shape tests <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Fixed swept sphere tests on curved geometry
+bounds <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Fixed object shape test cull boxes <span
+style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Removed the rest of the unused box shape tests <span
+style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='font-size:10.0pt;font-family:Arial;
+color:blue'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><span style='font-size:10.0pt;font-family:Arial;
+color:blue'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-layout-grid-align:
+none;text-autospace:none'><b><span style='font-family:Arial;color:blue'>Animation</span></b><span
+style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>([246054]<span style='mso-spacerun:yes'> 
+</span><span class=SpellE>cranimation</span> <span class=SpellE>crtools</span>)<o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Extended <span class=SpellE>animdump</span> to
+support dumping friendly names for tracks. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Automatically now outputs a track name field.
+Decodes built in track types, and prints out string name. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Also, if skeleton file is provided (using
+optional new -<span class=SpellE>skel</span> &lt;.<span class=SpellE>skel</span>
+filename&gt; parameter) will print the bone name of any matching bone
+translation, rotation or scale track ids. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Finally delivered on a long requested feature by
+Jonathon Ashcroft R*North :) <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><b>API CHANGES</b> <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span class=SpellE>crAnimTrack::ConvertTrackIndexToName</span>
+[ADDED] <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>([246775]<span
+style='mso-spacerun:yes'>  </span><span class=SpellE>crmotiontree</span>)</span><o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Stripped out number of old dead code paths. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Added new <span class=SpellE>ValidateTasks</span>
+call, to check for <span class=SpellE>certian</span> types of corrupt task
+list. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Also added two new defines (in <span
+class=SpellE>composeroptimzied.cpp</span>): <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>DEBUG_OPTIMIZATION - validates the task list
+once post optimization in __DEV builds. <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>DEBUG_OPTIMIZATION_DETAILED - disabled by <span
+class=SpellE>detfault</span>, but checks in between each modification to the
+task list by any of the optimization steps. Very expensive, but should identify
+the immediate source of a bad <span class=SpellE>optimziation</span>... <span
+style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>([246946<span
+class=GramE>]<span style='mso-spacerun:yes'>  </span><span class=SpellE>crmotiontree</span></span>)
+</span>Automatically delete and recreate on demand frame buffer in composer if
+signature of underlying creature or skeleton changes. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>([247064]<span
+style='mso-spacerun:yes'>  </span><span class=SpellE>crmotiontree</span>)</span><o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Intermediate frames no longer need
+scatter/gather steps, if PPU frame they are transferring is packed (and the
+transfer operation is not robust - <span class=SpellE>ie</span> SPU and PPU
+signatures match, all <span class=SpellE>DOFs</span> are identical). <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Avoids DMA list operations (and the building of
+the list). When PPU frame is packed and not robust, and
+PACKED_FRAME_DOFS_CONTIGUOUS is enabled, all <span class=SpellE>DOFs</span>
+will be contiguous in memory, so a large get/put operation can be used instead.
+<o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Most frames transfers will ultimately fall into
+this category, as all frame stack transfers are not robust, and are typically
+packed (if allocated using the standard frame buffers). <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>([247066]<span
+style='mso-spacerun:yes'>  </span><span class=SpellE>cranimation</span>)</span><o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Enabled packed contiguous frames by default. <span
+style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Disable via PACKED_FRAME_DOFS_CONTIGUOUS define
+at top of <span class=SpellE>frame.h</span> if any problems occur.<o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='color:black'>([247028]<span
+style='mso-spacerun:yes'>  </span><span class=SpellE>cranimation</span>)</span><o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Sort <span class=SpellE>DOFs</span> within
+packed frame so they are contiguous <span class=SpellE>wrt</span> track/id sort
+order. <o:p></o:p></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Great for cache coherency on all platforms, as
+most frame operations are performed in track/id order. In addition, packed
+contiguous layout will also enable easier transfer to/from SPU (coming soon, in
+a future commit). Makes initial packed frame construction a little higher, but
+more than pays for itself with improved cache performance over lifetime of
+frame. <span style='color:black'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;mso-list:l0 level1 lfo1;
+mso-layout-grid-align:none;text-autospace:none'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol;color:black'><span style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Disabled by default for now, by
+PACKED_FRAME_DOFS_CONTIGUOUS define at top of <span class=SpellE>frame.cpp</span>.<span
+style='color:black'><o:p></o:p></span></p>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,55 @@
+<?xml version='1.0'?>
+<!-- 
+	File: ThisPath
+	Description: GTA5 DLC project configuration.
+	
+	Author: David Muir <david.muir@rockstarnorth.com>
+	Date: 22 November 2012
+-->
+<project name="WeaponName" cache="$(root)/cache">
+
+  <branches default="dev">
+    <!--
+			Main Development Branch
+		-->
+    <branch name="dev" art="$(root)/art" anim="$(art)/anim" assets="$(root)/assets" export="$(assets)/export" processed="$(assets)/processed" build="$(root)/build/$(branch)" metadata="$(assets)/metadata" definitions="$(metadata)/definitions" common="$(build)/common" shaders="$(common)/shaders" code="$(root)/src/$(branch)" ragecode="$(root)/src/$(branch)/rage" script="$(root)/script/dev" preview="$(build)/preview" audio="$(root)/audio/$(branch)" tune="$(assets)/fragments" text="$(assets)/GameText" maptexdir="maps_half">
+			<targets>
+				<target platform="win32" path="$(build)/pc" shaders="$(shaders)/win32_30" shader_ext="fxc" code_platform="PC" build_label_prefix="pc" />
+				<target platform="win64" path="$(build)/x64" shaders="$(shaders)/win32_30" shader_ext="fxc" code_platform="x64" build_label_prefix="x64" />
+				<target platform="xbox360" path="$(build)/xbox360" shaders="$(shaders)/fxl_final" shader_ext="fxc" code_platform="Xbox 360" build_label_prefix="360" />
+				<target platform="ps3" path="$(build)/ps3" shaders="$(shaders)/psn" shader_ext="cgx" code_platform="PS3" build_label_prefix="PS3" />
+			</targets>
+			<rage>
+				<ragebuilders>			
+					<ragebuilder platform="xbox360" exe="$(toolsbin)/ragebuilder_0378.exe" options="compressResources!1#texMinValue!32#triStrip!0#" />
+					<ragebuilder platform="ps3" exe="$(toolsbin)/ragebuilder_0378.exe" options="compressResources!1#texMinValue!1#triStrip!0#" />
+					<ragebuilder platform="win32" exe="$(toolsbin)/ragebuilder_0378.exe" options="compressResources!1#texMinValue!32#texMaxValue!1024#triStrip!0#" />
+					<ragebuilder platform="win64" exe="$(toolsbin)/ragebuilder_x64_0378.exe" options="compressResources!1#texMinValue!32#texMaxValue!512#triStrip!0#" />
+				</ragebuilders>
+			</rage>
+			<content>$(root)/dlc_content.xml</content>
+		</branch>
+				
+		<!--
+			Main Release Branch
+		-->
+		<branch name="release" art="$(root)/art" anim="$(art)/anim" assets="$(root)/assets" build="$(root)/build/$(branch)" export="$(assets)/export" processed="$(assets)/processed" metadata="$(assets)/metadata" definitions="$(metadata)/definitions" common="$(build)/common" shaders="$(common)/shaders" code="$(root)/src/$(branch)" ragecode="$(root)/src/$(branch)/rage" script="$(root)/script/dev" preview="$(build)/preview" audio="$(root)/audio/$(branch)" tune="$(assets)/fragments" text="$(assets)/GameText" maptexdir="maps_half">
+			<targets>
+				<target platform="win32" path="$(build)/pc" shaders="$(shaders)/win32_30" shader_ext="fxc" code_platform="PC" build_label_prefix="pc" />
+				<target platform="win64" path="$(build)/x64" shaders="$(shaders)/win32_30" shader_ext="fxc" code_platform="x64" build_label_prefix="x64" />
+				<target platform="xbox360" path="$(build)/xbox360" shaders="$(shaders)/fxl_final" shader_ext="fxc" code_platform="Xbox 360" build_label_prefix="360" />
+				<target platform="ps3" path="$(build)/ps3" shaders="$(shaders)/psn" shader_ext="cgx" code_platform="PS3" build_label_prefix="PS3" />
+			</targets>
+			<rage>
+				<ragebuilders>			
+					<ragebuilder platform="xbox360" exe="$(toolsbin)/ragebuilder_0378.exe" options="compressResources!1#texMinValue!32#triStrip!0#" />
+					<ragebuilder platform="ps3" exe="$(toolsbin)/ragebuilder_0378.exe" options="compressResources!1#texMinValue!1#triStrip!0#" />
+					<ragebuilder platform="win32" exe="$(toolsbin)/ragebuilder_0378.exe" options="compressResources!1#texMinValue!32#texMaxValue!512#triStrip!0#" />
+          <ragebuilder platform="win64" exe="$(toolsbin)/ragebuilder_x64_0378.exe" options="compressResources!1#texMinValue!32#texMaxValue!512#triStrip!0#" />
+        </ragebuilders>
+			</rage>
+			<content>$(root)/dlc_content.xml</content>
+		</branch>	
+	</branches>
+
+</project>

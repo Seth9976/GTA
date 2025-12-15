@@ -1,0 +1,386 @@
+<?xml version='1.0'?>
+<!-- 
+ 	File: %RS_TOOLSCONFIG%/automation/AutomationServices.xml
+	Description: Project Automation-Services Directory.
+ 	
+	Author: David Muir <david.muir@rockstarnorth.com>
+ 	Date: 11 September 2013
+ 	
+  This configuration file lists all of the project's Automation Services.
+  It is used by the Automation Monitor, 3dsmax and MotionBuilder to
+  display Automation Service information to users.
+-->
+<AutomationServices>
+	<Services>
+		<!--===========================-->
+		<!-- North Automation Services -->
+		<!--===========================-->
+		
+		<!-- North Command Runners -->
+		<Service>
+			<Type>CommandRunner</Type>
+			<Studio>north</Studio>
+			<FriendlyName>Command Runner</FriendlyName>
+			<Visible>true</Visible>
+			<ServerHost>net.tcp://rsgedicom1:7010</ServerHost>
+			<WebHost>https://rsgedicom1:8081</WebHost>
+			<Views>
+				<View>
+					<Name>Character Art Asset Tracker</Name>
+					<WebAlias>CharacterArtAssetTracker</WebAlias>
+					<ViewMode>JobMatrix</ViewMode>
+					<!-- Filter the current view's jobs based on that property/value -->
+					<FilterKey>CommandName</FilterKey>
+					<FilterValue>CharacterArtAssetTracker</FilterValue>
+				</View>			
+				<View>
+					<Name>Enum Maker</Name>
+					<WebAlias>EnumMakerNorth</WebAlias>
+					<ViewMode>JobMatrix</ViewMode>
+					<!-- Filter the current view's jobs based on that property/value -->
+					<FilterKey>CommandName</FilterKey>
+					<FilterValue>EnumMaker</FilterValue>
+				</View>
+				<View>
+					<Name>Enum Maker Network NG</Name>
+					<WebAlias>EnumMakerNetworkNGNorth</WebAlias>
+					<ViewMode>JobMatrix</ViewMode>
+					<!-- Filter the current view's jobs based on that property/value -->
+					<FilterKey>CommandName</FilterKey>
+					<FilterValue>EnumMakerNetworkNG</FilterValue>
+				</View>
+				<View>
+					<Name>Shader Builder</Name>
+					<WebAlias>ShaderBuilderNorth</WebAlias>
+					<ViewMode>JobMatrix</ViewMode>
+					<!-- Filter the current view's jobs based on that property/value -->
+					<FilterKey>CommandName</FilterKey>
+					<FilterValue>ShaderBuilder</FilterValue>
+				</View>
+				<View>
+					<Name>SceneXML NG</Name>
+					<WebAlias>SceneXMLNorth</WebAlias>
+					<ViewMode>JobMatrix</ViewMode>
+					<!-- Filter the current view's jobs based on that property/value -->
+					<FilterKey>CommandName</FilterKey>
+					<FilterValue>SceneXml</FilterValue>
+				</View>
+			</Views>
+		</Service>		
+		
+		<!-- North Asset Builders -->
+		<Service>
+			<Type>AssetBuilder</Type>
+			<Studio>north</Studio>
+			<FriendlyName>Asset Builder (Dev NG Live)</FriendlyName>
+			<Visible>true</Visible>
+			<ServerHost>net.tcp://RSGEDIABLD24:7010</ServerHost>
+			<WebHost>https://RSGEDIABLD24:8081</WebHost>
+			<Views>
+				<View>
+					<Name>Asset Builder (Dev NG Live)</Name>
+					<WebAlias>AssetBuilderDevNgLive</WebAlias>
+				</View>
+			</Views>
+			<Console>
+				<Branch>dev</Branch>
+				<Arguments>-branch $(branch) -host $(host)</Arguments>
+			</Console>
+		</Service>
+		<Service>
+			<Type>AssetBuilder</Type>
+			<Studio>north</Studio>
+			<FriendlyName>Asset Builder (NextGen DLC)</FriendlyName>
+			<Visible>true</Visible>
+			<ServerHost>net.tcp://RSGEDIABLD1:7010</ServerHost>
+			<WebHost>https://RSGEDIABLD1:8081</WebHost>
+			<Views>
+				<View>
+					<Name>Asset Builder (NextGen DLC)</Name>
+					<WebAlias>AssetBuilderNextGenDLCNorth</WebAlias>
+				</View>
+			</Views>
+			<Console>
+				<Branch>dev_ng</Branch>
+				<Arguments>-branch $(branch) -host $(host)</Arguments>
+			</Console>
+		</Service>
+		<Service>
+			<Type>AssetBuilder</Type>
+			<Studio>north</Studio>
+			<FriendlyName>Asset Builder (NG TU)</FriendlyName>
+			<Visible>true</Visible>
+			<ServerHost>net.tcp://RSGEDIABLD10:7010</ServerHost>
+			<WebHost>https://RSGEDIABLD10:8081</WebHost>
+			<Views>
+				<View>
+					<Name>Asset Builder (NG TU)</Name>
+					<WebAlias>AssetBuilderNGTUNorth</WebAlias>
+				</View>
+			</Views>
+			<Console>
+				<Branch>dev_ng</Branch>
+				<Arguments>-branch $(branch) -host $(host)</Arguments>
+			</Console>
+		</Service>
+		<Service>
+			<Type>AssetBuilder</Type>
+			<Studio>newark</Studio>
+			<FriendlyName>Asset Builder (Gen9_SGA_DLC)</FriendlyName>
+			<Visible>true</Visible>
+			<ServerHost>net.tcp://RSGADCAB10:7010</ServerHost>
+			<WebHost>https://RSGADCAB10:8081</WebHost>
+			<Views>
+				<View>
+					<Name>Asset Builder (Gen9 SGA DLC)</Name>
+					<WebAlias>AssetBuilderGen9_SGA_DLC</WebAlias>
+				</View>
+			</Views>
+			<Console>
+				<Branch>dev_gen9_sga</Branch>
+				<Arguments>-branch $(branch) -host $(host)</Arguments>
+			</Console>
+		</Service>
+		<Service>
+			<Type>AssetBuilder</Type>
+			<Studio>newark</Studio>
+			<FriendlyName>Asset Builder (Gen9 Trailer)</FriendlyName>
+			<Visible>true</Visible>
+			<ServerHost>net.tcp://RSGADCAB32:7010</ServerHost>
+			<WebHost>https://RSGADCAB32:8081</WebHost>
+			<Views>
+				<View>
+					<Name>Asset Builder (Gen9_Trailer)</Name>
+					<WebAlias>AssetBuilderGen9Trailer</WebAlias>
+				</View>
+			</Views>
+			<Console>
+				<Branch>dev_gen9_trailer</Branch>
+				<Arguments>-branch $(branch) -host $(host)</Arguments>
+			</Console>
+		</Service>
+		<Service>
+			<Type>AssetBuilder</Type>
+			<Studio>newark</Studio>
+			<FriendlyName>Asset Builder (Gen9_SGA_Core)</FriendlyName>
+			<Visible>true</Visible>
+			<ServerHost>net.tcp://RSGADCAB24:7010</ServerHost>
+			<WebHost>https://RSGADCAB24:8081</WebHost>
+			<Views>
+				<View>
+					<Name>Asset Builder (Gen9_SGA_Core)</Name>
+					<WebAlias>AssetBuilderGen9SGACore</WebAlias>
+				</View>
+			</Views>
+			<Console>
+				<Branch>dev_gen9_sga_disc</Branch>
+				<Arguments>-branch $(branch) -host $(host)</Arguments>
+			</Console>
+		</Service>
+		<Service>
+			<Type>AssetBuilder</Type>
+			<Studio>newark</Studio>
+			<FriendlyName>Asset Builder (TU Gen9 SGA)</FriendlyName>
+			<Visible>true</Visible>
+			<ServerHost>net.tcp://RSGADCAB31:7010</ServerHost>
+			<WebHost>https://RSGADCAB31:8081</WebHost>
+			<Views>
+				<View>
+					<Name>Asset Builder (TU Gen9 SGA)</Name>
+					<WebAlias>AssetBuilderTUGen9SGANorth</WebAlias>
+				</View>
+			</Views>
+			<Console>
+				<Branch>titleupdate_gen9_sga</Branch>
+				<Arguments>-branch $(branch) -host $(host)</Arguments>
+			</Console>
+		</Service>
+		<Service>
+			<Type>AssetBuilder</Type>
+			<Studio>newark</Studio>
+			<FriendlyName>Asset Builder (TU Gen9 SGA Live)</FriendlyName>
+			<Visible>true</Visible>
+			<ServerHost>net.tcp://RSGADCAB49:7010</ServerHost>
+			<WebHost>https://RSGADCAB49:8081</WebHost>
+			<Views>
+				<View>
+					<Name>Asset Builder (TU Gen9 SGA Live)</Name>
+					<WebAlias>AssetBuilderTUGen9SGALiveNorth</WebAlias>
+				</View>
+			</Views>
+			<Console>
+				<Branch>titleupdate_gen9_sga_live</Branch>
+				<Arguments>-branch $(branch) -host $(host)</Arguments>
+			</Console>
+		</Service>
+		<Service>
+			<Type>AssetBuilder</Type>
+			<Studio>newark</Studio>
+			<FriendlyName>Asset Builder (Gen9_BVH_Core)</FriendlyName>
+			<Visible>true</Visible>
+			<ServerHost>net.tcp://RSGADCAB205:7010</ServerHost>
+			<WebHost>https://RSGADCAB205:8081</WebHost>
+			<Views>
+				<View>
+					<Name>Asset Builder (Gen9_BVH_Core)</Name>
+					<WebAlias>AssetBuilderGen9BVHCore</WebAlias>
+				</View>
+			</Views>
+			<Console>
+				<Branch>dev_gen9_bvh_disc</Branch>
+				<Arguments>-branch $(branch) -host $(host)</Arguments>
+			</Console>
+		</Service>
+		<Service>
+			<Type>AssetBuilder</Type>
+			<Studio>newark</Studio>
+			<FriendlyName>Asset Builder (TU Gen9 BVH)</FriendlyName>
+			<Visible>true</Visible>
+			<ServerHost>net.tcp://RSGADCAB204:7010</ServerHost>
+			<WebHost>https://RSGADCAB204:8081</WebHost>
+			<Views>
+				<View>
+					<Name>Asset Builder (TU Gen9 BVH)</Name>
+					<WebAlias>AssetBuilderTUGen9BVHNorth</WebAlias>
+				</View>
+			</Views>
+			<Console>
+				<Branch>titleupdate_dev_gen9_bvh</Branch>
+				<Arguments>-branch $(branch) -host $(host)</Arguments>
+			</Console>
+		</Service>
+		<!-- North Integrators -->
+		<Service>
+			<Type>Integrator</Type>
+			<Studio>newark</Studio>
+			<FriendlyName>Integrator</FriendlyName>
+			<Visible>true</Visible>
+			<ServerHost>net.tcp://rsgadcait3:7010</ServerHost>
+			<WebHost>https://rsgadcait3:8081</WebHost>
+			<Views>
+				<View>
+					<Name>Integrator</Name>
+					<WebAlias>Integrator</WebAlias>
+					<ViewMode>JobMatrixStatic</ViewMode>
+					<AllowAnonymous>True</AllowAnonymous>
+				</View>
+			</Views>
+		</Service>
+	  
+		<!-- ADC CodeBuilders -->
+		<Service>
+			<Type>CodeBuilder</Type>
+			<Studio>newark</Studio>
+			<FriendlyName>Code Builder (NextGen)</FriendlyName>
+			<Visible>true</Visible>
+			<ServerHost>net.tcp://RSGADCCB879:7010</ServerHost>
+			<WebHost>https://RSGADCCB879:8081</WebHost>
+			<Views>
+				<View>
+					<Name>Code Builder (NextGen)</Name>
+					<WebAlias>CodeBuilderNGADC</WebAlias>
+					<ViewMode>JobMatrixStatic</ViewMode>
+					<AllowAnonymous>True</AllowAnonymous>
+				</View>
+			</Views>
+		</Service>
+		<Service>
+			<Type>CodeBuilder</Type>
+			<Studio>north</Studio>
+			<FriendlyName>Code Builder (dev_ng_live)</FriendlyName>
+			<Visible>true</Visible>
+			<ServerHost>net.tcp://RSGEDICB14:7010</ServerHost>
+			<WebHost>https://RSGEDICB14:8081</WebHost>
+			<Views>
+				<View>
+					<Name>Code Builder (dev_ng_live)</Name>
+					<WebAlias>CodeBuilderNorthDevNGLive</WebAlias>
+					<ViewMode>JobMatrixStatic</ViewMode>
+					<AllowAnonymous>True</AllowAnonymous>
+				</View>
+			</Views>
+		</Service>
+    	<Service>
+			<Type>CodeBuilder</Type>
+			<Studio>newark</Studio>
+			<FriendlyName>Code Builder (Gen9)</FriendlyName>
+			<Visible>true</Visible>
+			<ServerHost>net.tcp://RSGADCCB62:7010</ServerHost>
+			<WebHost>https://RSGADCCB62:8081</WebHost>
+			<Views>
+				<View>
+					<Name>Code Builder (Gen9)</Name>
+					<WebAlias>CodeBuilderGen9ADC</WebAlias>
+					<ViewMode>JobMatrixStatic</ViewMode>
+					<AllowAnonymous>True</AllowAnonymous>
+				</View>
+			</Views>
+		</Service>
+    	<Service>
+			<Type>CodeBuilder</Type>
+			<Studio>newark</Studio>
+			<FriendlyName>Code Builder (Gen9 SGA)</FriendlyName>
+			<Visible>true</Visible>
+			<ServerHost>net.tcp://RSGADCCB161:7010</ServerHost>
+			<WebHost>https://RSGADCCB161:8081</WebHost>
+			<Views>
+				<View>
+					<Name>Code Builder (Gen9 SGA)</Name>
+					<WebAlias>CodeBuilderGen9SGAADC</WebAlias>
+					<ViewMode>JobMatrixStatic</ViewMode>
+					<AllowAnonymous>True</AllowAnonymous>
+				</View>
+			</Views>
+		</Service>
+		<!-- North ScriptBuilders -->
+		<Service>
+			<Type>ScriptBuilder</Type>
+			<Studio>newark</Studio>
+			<FriendlyName>Script Builder (NextGen)</FriendlyName>
+			<Visible>true</Visible>
+			<ServerHost>net.tcp://RSGADCSCR20:7010</ServerHost>
+			<WebHost>https://RSGADCSCR20:8081</WebHost>
+			<Views>
+				<View>
+					<Name>Script Builder (NextGen)</Name>
+					<WebAlias>ScriptBuilderNGADC</WebAlias>
+					<ViewMode>JobMatrix</ViewMode>
+				</View>
+			</Views>
+		</Service>
+		
+		<Service>
+			<Type>ScriptBuilder</Type>
+			<Studio>north</Studio>
+			<FriendlyName>Script Builder (dev_ng_live)</FriendlyName>
+			<Visible>true</Visible>
+			<ServerHost>net.tcp://rsgediscr5:7010</ServerHost>
+			<WebHost>https://rsgediscr5:8081</WebHost>
+			<Views>
+				<View>
+					<Name>Script Builder (dev_ng_live)</Name>
+					<WebAlias>ScriptBuilderNorthDevNGLive</WebAlias>
+					<ViewMode>JobMatrix</ViewMode>
+				</View>
+			</Views>
+		</Service>
+
+		<!-- North Cutscene Network Exporters -->
+		<Service>
+			<Type>CutsceneNetworkExport</Type>
+			<Studio>north</Studio>
+			<FriendlyName>Cutscene Network Exporter (NextGen DLC)</FriendlyName>
+			<Visible>true</Visible>
+			<ServerHost>net.tcp://RSGEDICSP1:7010</ServerHost>
+			<WebHost>https://RSGEDICSP1:8081</WebHost>
+			<Views>
+				<View>
+					<Name>Cutscene Network Exporter (NextGen DLC)</Name>
+					<WebAlias>CutsceneNetworkExporterNorthDevNGDLC</WebAlias>
+					<ViewMode>JobMatrix</ViewMode>
+				</View>
+			</Views>
+		</Service>
+	</Services>
+	
+</AutomationServices>

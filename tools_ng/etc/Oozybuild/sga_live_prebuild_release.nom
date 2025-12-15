@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ProjectControl version="1.0">
+	<project root="x:\gta5\"/>
+	
+	<!-- Paths to executables -->
+	<exe>
+	</exe>
+	
+	<continuous>
+		<mailer ini="mailer.ini"/>
+		<!-- <slack ini="slack.ini"/> -->
+		<p4 ini="p4.ini"/>
+		
+		<data name="Checkout Files">
+			<batch name="Checkout files">
+				<command dir="tools_ng\script\util\BuildDept\GTA5_GEN9_BuildTool_V2\Batchfiles_Automation" cmd="PreBuild_Files_Checkout.bat" args="dev_gen9_sga_live_release"/>
+			</batch>
+		</data>
+		
+		<branch src="dev_gen9_sga_live" titleupdate="dev_gen9_sga_live" platform="Prospero;Scarlett">
+			<data name="Generate Cache Files $(src)" packagename="$(src)">
+				<task name="Start SysTrayRFS" function="StartProcess" args="x:\gta5\tools_ng\bin\SysTrayRfs.exe"/>
+				<batch name="Generate PS5 Debug Cache">
+					<command dir="tools_ng\script\util\BuildDept\GTA5_GEN9_BuildTool_V2\Batchfiles_Automation" cmd="Run_PS5.bat" args="bankrelease dev_gen9_sga_live"/>
+				</batch>
+				<batch name="Generate PS5 Release Cache">
+					<command dir="tools_ng\script\util\BuildDept\GTA5_GEN9_BuildTool_V2\Batchfiles_Automation" cmd="Run_PS5.bat" args="release dev_gen9_sga_live"/>
+				</batch>
+				<batch name="Generate XBSX Debug Cache">
+					<command dir="tools_ng\script\util\BuildDept\GTA5_GEN9_BuildTool_V2\Batchfiles_Automation" cmd="Run_Scarlett.bat" args="bankrelease_clang dev_gen9_sga_live"/>
+				</batch>
+				<batch name="Generate XBSX Release Cache">
+					<command dir="tools_ng\script\util\BuildDept\GTA5_GEN9_BuildTool_V2\Batchfiles_Automation" cmd="Run_Scarlett.bat" args="release_clang dev_gen9_sga_live"/>
+				</batch>
+			</data>
+		</branch>
+		
+		<branch src="dev_gen9_sga_live" titleupdate="dev_gen9_sga_live" platform="prospero" basedir="N:\Projects\GTA5\Package\dev_gen9_sga_live\v171.8-dev_gen9_sga_live\prospero\" baselayoutfile="N:\Projects\GTA5\Package\dev_gen9_sga_live\v171.8-dev_gen9_sga_live\prospero\game\GTA5.gp5" lastpassedpkg="N:\Projects\GTA5\Package\dev_gen9_sga_live\v268.1-dev_gen9_sga_live\prospero\installer\GTAV_ROW-01003000.pkg.remastered.pkg">
+			<data name="TitleUpdate Packages $(src)" packagename="$(src)">
+				<batch name="$(platform) TitleUpdate Package">
+					<command dir="build\disk_images\gen9" cmd="bin\Packager.exe" args="-project gta5 -branch $(src) -tu -basedir $(basedir) -basefile $(baselayoutfile) -prior $(lastpassedpkg) -targets $(platform) -region eu -automated $(installer) -master"/>
+					<outputs path="build\disk_images\gen9\package\$(src)\gta5-$(platform).update" destination="$(platform)"/>
+					<outputs path="build\disk_images\gen9\_launchers\CopyAndDeploy$(platform).bat" destination=".\"/>
+					<outputs path="build\disk_images\gen9\_launchers\DeployLatest$(platform)Daily.bat" destination="..\"/>
+				</batch>
+				<task name="Write $(platform) CL info" function="WriteCLInfo" args="$(src) build\disk_images\gen9\package\$(src)\gta5-$(platform).update">
+					<outputs path="build\disk_images\gen9\package\$(src)\gta5-$(platform).update\bugs.log" destination=".\"/>
+					<outputs path="build\disk_images\gen9\package\$(src)\gta5-$(platform).update\changes.log" destination=".\"/>
+				</task>
+			</data>
+		</branch>
+		
+		<branch src="dev_gen9_sga_live" titleupdate="dev_gen9_sga_live" platform="scarlett" basedir="N:\Projects\GTA5\Package\dev_gen9_sga_live\v171.8-dev_gen9_sga_live\scarlett\" baselayoutfile="N:\Projects\GTA5\Package\dev_gen9_sga_live\v171.8-dev_gen9_sga_live\scarlett\game\mapping.xml" lastpassedpkg="N:\Projects\GTA5\Package\dev_gen9_sga_live\v268.1-dev_gen9_sga_live\scarlett\installer\RockstarGamesInc.GrandTheftAutoV_1.3.0.0_neutral__k2ss7vbb13xte_xs.xvc">
+			<data name="TitleUpdate Packages $(src)" packagename="$(src)">
+				<batch name="$(platform) TitleUpdate Package">
+					<command dir="build\disk_images\gen9" cmd="bin\Packager.exe" args="-project gta5 -branch $(src) -tu -basedir $(basedir) -basefile $(baselayoutfile) -prior $(lastpassedpkg) -targets $(platform) -region eu -automated $(installer) -master"/>
+					<outputs path="build\disk_images\gen9\package\$(src)\gta5-$(platform).update" destination="$(platform)"/>
+					<outputs path="build\disk_images\gen9\_launchers\CopyAndDeploy$(platform).bat" destination=".\"/>
+					<outputs path="build\disk_images\gen9\_launchers\DeployLatest$(platform)Daily.bat" destination="..\"/>
+				</batch>
+				<task name="Write $(platform) CL info" function="WriteCLInfo" args="$(src) build\disk_images\gen9\package\$(src)\gta5-$(platform).update">
+					<outputs path="build\disk_images\gen9\package\$(src)\gta5-$(platform).update\bugs.log" destination=".\"/>
+					<outputs path="build\disk_images\gen9\package\$(src)\gta5-$(platform).update\changes.log" destination=".\"/>
+				</task>
+			</data>
+		</branch>
+		
+		<branch src="dev_gen9_sga_live">
+			<data name="Update package list $(src)">
+				<batch name="Update package lists">
+					<command dir="tools_ng\script\util\BuildDept\GTA5_GEN9_BuildTool_V2\Batchfiles_Automation" cmd="Update_RPF_Package_lists.bat" args="dev_gen9_sga_live"/>
+				</batch>
+			</data>
+		</branch>
+		
+		<branch src="dev_gen9_sga_live" titleupdate="dev_gen9_sga_live">
+			<data name="Copy Prebuild Titleupdate Packages $(src)">
+				<batch name="Copy Prebuild TitleUpdate Packages">
+					<command dir="tools_ng\script\util\BuildDept\GTA5_GEN9_BuildTool_V2\PackageDistro" cmd="copytostaging.bat" args="dev_gen9_sga_live"/>
+				</batch>
+			</data>
+		</branch>
+		
+		<branch src="dev_gen9_sga_live" titleupdate="dev_gen9_sga_live">
+			<data name="Copy Titleupdate Packages to North $(src)">
+				<batch name="Copy Titleupdate Packages to North">
+					<command dir="tools_ng\script\util\BuildDept\GTA5_GEN9_BuildTool_V2\PackageDistro" cmd="copytonorth.bat" args="dev_gen9_sga_live"/>
+				</batch>
+			</data>
+		</branch>
+		
+		<branch src="dev_gen9_sga_live">
+			<data name="Label Build $(src)" packagename="$(src)">
+				<batch name="Label Prebuild">
+					<command dir="tools_ng\script\util\BuildDept\GTA5_GEN9_BuildTool_V2\Batchfiles_Automation" cmd="PreBuild_Label.bat" args="dev_gen9_sga_live"/>
+				</batch>
+				<batch name="Label Current">
+					<command dir="tools_ng\script\util\BuildDept\GTA5_GEN9_BuildTool_V2\Batchfiles_Automation" cmd="GTA5_GEN9_Current Label.bat" args="dev_gen9_sga_live"/>
+				</batch>
+				<batch name="Label Version XXX">
+					<command dir="tools_ng\script\util\BuildDept\GTA5_GEN9_BuildTool_V2\Batchfiles_Automation" cmd="GTA5_GEN9_version_xxx label.bat" args="dev_gen9_sga_live"/>
+				</batch>
+			</data>
+		</branch>
+		
+		<branch src="dev_gen9_sga_live">
+			<data name="Upload Symbols BackTrace $(src)" >
+				<batch name="Upload Symbols BackTrace" >
+					<command dir="tools_ng\script\util\BuildDept\GTA5_GEN9_BuildTool_V2\Batchfiles_Automation" cmd="Upload_Symbols_BackTrace.bat" args="dev_gen9_sga_live" />
+				</batch>
+			</data>
+		</branch>
+		
+		<branch src="dev_gen9_sga_live" titleupdate="dev_gen9_sga_live">
+			<data name="Generate Master Packages $(src)" packagename="$(src)">
+				<batch name="Generate Prospero Shared Binary">
+					<command dir="build\disk_images\gen9\package\$(src)\gta5-prospero.update" cmd="MakeProsperoInstallPack_ROW.bat" args="-master"/>
+				</batch>
+				<batch name="Generate Scarlett XVC">
+					<command dir="build\disk_images\gen9\package\$(src)\gta5-scarlett.update" cmd="MakeScarlettInstallPack_ROW.bat" args=""/>
+				</batch>
+			</data>
+		</branch>
+		
+		<branch src="dev_gen9_sga_live" titleupdate="dev_gen9_sga_live" platform="Prospero;Scarlett">
+			<data name="Copy TU Master Packages $(src)" packagename="$(src)">
+				<batch name="Copy Prospero TU Master to Distro">
+					<command dir="tools_ng\script\util\BuildDept\GTA5_GEN9_BuildTool_V2\Batchfiles_Automation" cmd="Copy_TU_Masters_To_Distribution.bat" args="dev_gen9_sga_live Prospero"/>
+				</batch>
+				<batch name="Copy Scarlett TU Master to Distro">
+					<command dir="tools_ng\script\util\BuildDept\GTA5_GEN9_BuildTool_V2\Batchfiles_Automation" cmd="Copy_TU_Masters_To_Distribution.bat" args="dev_gen9_sga_live Scarlett"/>
+				</batch>
+			</data>
+		</branch>
+		
+	</continuous>
+</ProjectControl>

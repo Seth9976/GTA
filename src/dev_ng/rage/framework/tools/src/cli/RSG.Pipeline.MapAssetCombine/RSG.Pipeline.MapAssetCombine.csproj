@@ -1,0 +1,125 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--PG3 generated (at some point in time - it *may* have been handedited since).-->
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">x64</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{EAF74824-8E19-4BA0-B51A-32D2E0F55920}</ProjectGuid>
+    <OutputType>Exe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RSG.Pipeline.MapAssetCombine</RootNamespace>
+    <AssemblyName>RSG.Pipeline.MapAssetCombine</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>rockstar.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <PlatformTarget>x64</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\..\..\..\..\..\..\..\tools_ng\ironlib\bin\maps\</OutputPath>
+    <DefineConstants>DEBUG;TRACE;__VS2012</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <PlatformTarget>x64</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>..\..\..\..\..\..\..\..\tools_ng\ironlib\bin\maps\</OutputPath>
+    <DefineConstants>TRACE;__VS2012</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Program.cs" />
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\..\..\..\..\..\..\3rdparty\dev\cli\DotNetZip\Zip Partial DLL\Zip Partial DLL.csproj">
+      <Project>{D3B0AD67-44D8-4B3D-BED9-CE1FD6DE2C5A}</Project>
+      <Name>Zip Partial DLL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\..\..\..\..\3rdparty\dev\cli\DotNetZip\Zlib\ZlibDotNet.csproj">
+      <Project>{9816BA86-9250-4C00-A912-25F07F8677D1}</Project>
+      <Name>ZlibDotNet</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Base.ConfigParser\RSG.Base.ConfigParser_2010.vcxproj">
+      <Project>{29AC4660-B27E-4AE1-9970-A6A3D4F7CC37}</Project>
+      <Name>RSG.Base.ConfigParser_2010</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Base.Configuration\RSG.Base.Configuration.csproj">
+      <Project>{7FF0F5E8-A94B-49A4-B659-9E3E5FC34CF7}</Project>
+      <Name>RSG.Base.Configuration</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Base\RSG.Base.csproj">
+      <Project>{B7441053-E1C0-47DE-B9B1-3B1E8F1F46EE}</Project>
+      <Name>RSG.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.ObjectLinks\RSG.ObjectLinks.csproj">
+      <Project>{6d384a52-b3cd-431f-b1b0-bd7b0393bf1e}</Project>
+      <Name>RSG.ObjectLinks</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\ui\libs\RSG.Base.Windows\RSG.Base.Windows.csproj">
+      <Project>{4B2601C3-4665-43DC-ACDA-4877A2317B02}</Project>
+      <Name>RSG.Base.Windows</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Libs\RSG.Pipeline.Content\RSG.Pipeline.Content.csproj">
+      <Project>{28AF7948-04DC-46BD-A276-0CD96EB67BE9}</Project>
+      <Name>RSG.Pipeline.Content</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Libs\RSG.Pipeline.Core\RSG.Pipeline.Core.csproj">
+      <Project>{33E5B420-02EA-4A0D-A642-A098A055413D}</Project>
+      <Name>RSG.Pipeline.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Libs\RSG.Pipeline.Services.Map\RSG.Pipeline.Services.Map.csproj">
+      <Project>{ac938bbd-c8d5-45e6-b2c7-689828d8b247}</Project>
+      <Name>RSG.Pipeline.Services.Map</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Libs\RSG.Pipeline.Services\RSG.Pipeline.Services.csproj">
+      <Project>{4AF854CD-9D6A-475A-8FD8-11CFCFEE76BF}</Project>
+      <Name>RSG.Pipeline.Services</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Libs\RSG.SceneXml.MapExport\RSG.SceneXml.MapExport.csproj">
+      <Project>{38242338-8F27-4165-A3F9-B382C66C26D7}</Project>
+      <Name>RSG.SceneXml.MapExport</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Libs\RSG.SceneXml\RSG.SceneXml.csproj">
+      <Project>{E4058F19-0739-47BB-BAAE-FC094C7EC4A9}</Project>
+      <Name>RSG.SceneXml</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="rockstar.ico" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PostBuildEvent>
+    </PostBuildEvent>
+  </PropertyGroup>
+</Project>

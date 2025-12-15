@@ -1,0 +1,363 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR270 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.6000.16608" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Michael Erickson<BR><B>Sent:</B> Thursday, April 03, 2008 
+4:24 PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> 
+RAGE - WR270 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P><FONT face="Times New Roman">RAGE users,</FONT> </P>
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the WR270 release of RAGE.&nbsp; This 
+list is intended to capture changes that end-users of Rage should be aware of – 
+e.g. changes to API, functionality, module structure, resource versions, 
+command-lines, code semantics, supported external tools, etc.</FONT></P>
+<P><FONT 
+face="Times New Roman">_____________________________________________</FONT> </P>
+<P><B><FONT face=Arial color=#0000ff>Miscellaneous</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([140544]&nbsp; cell console io 
+  plugins gcm include gcm_tool loopback bin Cg cgb etc daisy fiber snd3 spurs) 
+  Final release of SDK 220.002, should match our flash roms. </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>([140439]&nbsp; 
+  Rage.Build.Compilers)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>acquiring lod info for a 
+    drawable was just plain wrong. instead of basing it off meshes that would be 
+    written out it was using nodes. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>added some error output to 
+    mesh compiler to report when it finds instances without geometries and when 
+    meshes are trying to be built from a node when it contains no geometry. 
+    </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([140436]&nbsp; FMath 
+  Rage.Build.Compilers Rage.Build.Compiler.Core Rage.Build.Process 
+  Rage.Build.Util)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>added copy constructor and 
+    cast from float to FMVector. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>changed pass by value vector 
+    in listener handler to an array of pointers (no need to build up a vector 
+    just to pass it through) </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>fix for mesh count in type 
+    file. rather than just tracking nodes it now tracks geometry. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>more work in progress to 
+    polygon iterator. can now combine sources with a transform, stride and 
+    materials are correctly referenced. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>mesh combiner now removes old 
+    instance geometries and scene nodes and transforms parent to origin. 
+    </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([140097]&nbsp; naturalmotion) 
+  27-Mar-2008 NM drop. Wiki:</FONT> <A 
+  href="https://rsgsanwiki.rockstar.t2.corp/index.php?title=NaturalMotion/TechnicalInformation/APIRevHist/03/27/2008"><U></U><U><FONT 
+  face="Times New Roman" 
+  color=#0000ff>https://rsgsanwiki.rockstar.t2.corp/index.php?title=NaturalMotion/TechnicalInformation/APIRevHist/03/27/2008</FONT></U></A><FONT 
+  face="Times New Roman" color=#000000> </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>([140088]&nbsp; sample_system) 
+  Simple memory test, currently just tests setting 367M of memory to 0 and then 
+  to 0xFF </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>([140096]&nbsp; art bspy 
+  rockstar NaturalMotion) 27-Mar-2008 NM drop.</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([140132]&nbsp; 
+  Rage.Build.Compilers) Added support for writing fragments information to 
+  DrawableComiler. </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>([140297]&nbsp; gcmreplay lib) 
+  SDK-220-compatible version of replay, supports up to 249M of VRAM now.</FONT> 
+  <LI><FONT face="Times New Roman">([140747]&nbsp; bin ppu info ppu-lv2 lib 
+  4.1.1 fno-exceptions fno-rtti man1 man7 ldscripts LC_MESSAGES)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">gcc 4.1.1 as shipped in PS3 SDK 220. Tested 
+    with head of rage and MC4.</FONT> 
+    <LI><FONT face="Times New Roman">NOTE that this is</FONT><B> <FONT 
+    face="Times New Roman">definitely incompatible</FONT></B><FONT 
+    face="Times New Roman"> with GTA4 PS3, so if you want to compile GTA4 on PS3 
+    you'll need to make sure you use North's sdk on x: (change SCE_PS3_ROOT) 
+    </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([140543]&nbsp; 
+  Rage.Build.Compilers Rage.Build.Convert Rage.Build.Serialization)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>fixed a bug in the material 
+    indexing. it was totally wrong. now does it properly by mapping material 
+    semantics from a set of polygons to actual materials, finding the material 
+    for the polygon group semantic and then getting a material index from the 
+    global list of materials. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>mesh listener now only tracks 
+    materials rather than the material, node, instance etc that it came from 
+    (was half the problem). </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>passing a list of materials 
+    and instances through to most mesh conversion functions now. instances so 
+    the current geometry can resolve its materials, materials so the resolved 
+    material can be found in the material cache for the drawable.</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>material finder in mesh 
+    conversion</FONT> <BR><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tester / samples / vewiers</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([140820]&nbsp; sample_simpleworld)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added crClip support to RvAnimMgr and 
+    rmcSampleSimpleWorld </FONT>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">In RvAnimMgr, added "Clip" functions, 
+      mirroring all of the "Animation" functions. </FONT>
+      <LI><FONT face="Times New Roman">In rmcSampleSimpleworld, added "Clip" 
+      functions, mirroring all of the "Animation" functions. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">USER INTERFACE CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added buttons to the<I> rage - 
+      SampleSimpleWorld -&gt; Animation</I> group for the Clips.</FONT> 
+      <LI><FONT face="Times New Roman">On a</FONT><I> <FONT 
+      face="Times New Roman">SimpleWorld Entities</FONT></I><FONT 
+      face="Times New Roman"> subgroup for an animatable entity, toggle between 
+      Animation and Clip mode with the "Use Anim Index" check box. Select the 
+      Clip to play with the Clip Index slider. </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([140530]&nbsp; 
+  sample_simpleworld)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>API 
+    CHANGES</FONT></B><FONT face="Times New Roman" color=#000000></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added accessors to 
+      RvAnimMgr for Frame-based values. Fixed up the internals for the 
+      time-based ones. Addresses some confusion I just encountered 
+      with</FONT><I> <FONT face="Times New Roman" 
+      color=#000000>time</FONT></I><FONT face="Times New Roman" color=#000000> 
+      vs.</FONT><I> <FONT face="Times New Roman" 
+      color=#000000>frame</FONT></I><FONT face="Times New Roman" 
+      color=#000000>.</FONT> <BR><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tools</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([140735]&nbsp; rageMayaLuaConfig)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">The markup file now combines all markup for 
+    a node under a single tag. </FONT>
+    <LI><FONT face="Times New Roman">Removed Lua file output. </FONT>
+    <LI><FONT face="Times New Roman">Re-factored markup writing into 
+    rageMayaMarkupWriter. </FONT>
+    <LI><FONT face="Times New Roman">Re-factored Maya attribute manipulation 
+    into rageMayaAttribute.</FONT> 
+    <LI><FONT face="Times New Roman">Added some helper functions for finding and 
+    creating markup elements.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([140390]&nbsp; rexMBRage) 
+  Adding support for using animation control files.</FONT> 
+  <LI><FONT face="Times New Roman">([140811]&nbsp; rageToolsInstaller2 
+  rageToolBuilderScripts plugins)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">BUGS FIXED</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Fixed the rexMBRage build configurations 
+      and added 75Ext2 </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Moved the motionbuilder plugins to 
+      versioned subfolders</FONT> 
+      <LI><FONT face="Times New Roman">Modified the Rage Tools Installer to 
+      match</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([140695]&nbsp; rexMBRage) 
+  Adding an entry to the OpenReality tool menu for the animation exporter, and 
+  changing the name of the option for the cut-scene exporter to "REX Rage 
+  Cut-scene exporter"</FONT> 
+  <LI><FONT face="Times New Roman">([141009]&nbsp; rexMayaToGeneric rexRAGE 
+  plug-ins scripts)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Update of animated normal map export, to 
+    support updated IM animated normal map shader node in Maya, and hashing of 
+    the animated normal map exprName attributes to generate the proper bone id 
+    mappings on export.</FONT> 
+    <LI><FONT face="Times New Roman">Note : This commit replaces the old version 
+    of the IM animated normal plugin with the new version (which has been 
+    renamed from AnimatedNormalMapShader.mll to AnimNormalMap.mll).</FONT> 
+    <BR><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Vector</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([140997]&nbsp; physics vectormath) Renamed 
+  the new vector library's quaternion _ORIGIN to Q_IDENTITY</FONT> 
+<BR><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Graphics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([140923]&nbsp; shaders sample_motiontree) 
+  Added intensity control for 2nd wrinkle map</FONT> <BR><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Parser</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([140998]&nbsp; parsercore) Added 
+  parStreamInXml::AddCommonGameStrings(), a way to send a list of common 
+  (statically allocated) strings to point to instead of allocating new space. 
+  </FONT>
+  <LI><FONT face="Times New Roman">([141047]&nbsp; parCodeGen)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Changed parser stringkey generation so we 
+    can generate keys for strings that aren't C++ identifiers. </FONT>
+    <LI><FONT face="Times New Roman">PAR_STRINGKEY(mystr) works as normal, and 
+    will effectively be replaced at</FONT><B> <FONT 
+    face="Times New Roman">compile time</FONT></B><FONT face="Times New Roman"> 
+    with the hash of "mystr". </FONT>
+    <LI><FONT face="Times New Roman">You can also add a comment in your code 
+    now:</FONT> 
+    <UL>
+      <LI><FONT face="Courier New" size=2>/*<BR>&lt;stringkey name="g_MyStr" 
+      string="a test string"&gt;<BR>*/</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman">This will create a const int g_MyStr whose 
+    value is a hash of "a test string".</FONT> <BR><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>AI</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>(</FONT><FONT 
+  face="Times New Roman" color=#000000>[140230]&nbsp; aicover)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 140226 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 140226 by 
+    fredrik@sanw-ffarnstrom on 2008/03/27 18:02:01</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added a parameter to 
+      bhCombatCoverShooter, which specifies the distance between the low cover 
+      surface and the position where the actor should be. Unless it's changed 
+      from its default, it will behave like before, which is it will use the 
+      distance stored within the bhCombatCoverLocationTypePoint.</FONT> 
+      <BR><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Resourcing / Paging / Streaming</FONT><FONT 
+face="Times New Roman" color=#0000ff></FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([140819]&nbsp; paging)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 140815 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 140815 by 
+    mkrehan@SANW-MKREHAN01 on 2008/04/01 17:26:29</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Assert when exceeding the 
+      limits of the resource heap during the creation of a resource. Results in 
+      a nice memory trasher if not caught.</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman">appr/de</FONT> 
+    <LI><FONT face="Times New Roman">(Note that this code is using an AssertMsgf 
+    to detect the out-of-memory situation. If you're of the "release build 
+    resource compiler" persuasion, you might want to change that to Quitf. You 
+    might also want to reconsider your choice of using release builds for 
+    resource compilers while you're at it.) </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([140819]&nbsp; paging)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 140815 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 140815 by 
+    mkrehan@SANW-MKREHAN01 on 2008/04/01 17:26:29</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Assert when exceeding the 
+      limits of the resource heap during the creation of a resource. Results in 
+      a nice memory trasher if not caught.</FONT> 
+<BR><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([140506]&nbsp; phbound)</FONT> 
+
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Fixed a few places that were 
+    treating non-polygonal primitives as polygons during loading.</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>Added support for drawing 
+    non-polygonal sphere primitives. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([140318]&nbsp; pheffects 
+  cloth)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Added vertex unpinning to 
+    environment cloth, cloth bridge, verlet cloth and cloth controller </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Added documentation and 
+    changed names in verlet cloth </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Corrected inlining in cloth 
+    bridge </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([140038]&nbsp; 
+  actiontree)\</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 140033 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 140033 by 
+    charles@SANW-CEUBANKS on 2008/03/27 10:18:03 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Simplified the various 
+      *_MIN_MAX_DATAMEMBER macros.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>Add matching 
+      TRACK_PARAMETER_sMIN_sMAX and DEFINE_sMIN_sMAX macros, for datamembers 
+      whose min/max values are controlled by a static member variable.</FONT> 
+      <BR><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Animation</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([140141]&nbsp; cranimation) 
+  Added new lossless version static compression tolerance object. Made base 
+  class non-abstract, and lossless. </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>([140646]&nbsp; creature) Add 
+  support for remapping animated normal map mask channels </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>([140146]&nbsp; crtools)</FONT> 
+
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Changes to the command line 
+    animation tools. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Added a crtools module. This 
+    means that all tools now share a common library, which project specific 
+    tools can also access to leverage the underlying code for their own 
+    purposes. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Not 100% sure about the 
+    structure/api of this yet. Currently major operations in tools are split out 
+    into functions in namespace in seperate "core" files. Thinking about 
+    reorganising this so operations are classes, rather than namespaces... 
+    regardless, current structure will give projects access to the code, and any 
+    change would not be that disruptive for any new users (and could probably be 
+    completely hidden by maintaining a backwards compatiable call). </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Restructured animcombine and 
+    animcompress - R*North requested these as a priority, to allow their 
+    functionality to be built into ragebuilder. Will progressively work through 
+    the other tools, as time allows. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([140450]&nbsp; bank grcore 
+  sample_atmoscatt sample_simpleworld sample_wilderness)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>CHANGES</FONT></B><FONT 
+    face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Refactored the internals of 
+      RvAnimMgr to do all of the animation work, and to do it in the correct, 
+      MotionTree way. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Refactored the internals of 
+      SimpleWorldDrawableEntity to be able to use a crCreature to support blend 
+      shapes and animated normal maps. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>SimpleWorldFragmentEntity 
+      is now derived from SimpleWorldFragDrawableEntity (which is in turn 
+      derived from SimpleWorldDrawableEntity). No more SimpleWorldNonMovable. 
+      </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>API 
+    CHANGES</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added 
+      rmcSimpleWorldManager::InitFileListLoader() virtual function. Moved all of 
+      the FILELISTLOADER init to there so make sure it happens before Init(...). 
+      </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Removed 
+      SimpleWorld::DrawNonMovables(). </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Removed 
+      SimpleWorld::DrawFragmentBounds(). Each FragDrawable and Fragment Entity 
+      has its own "</FONT><FONT face="Times New Roman" color=#000000>Draw 
+      Bounds" widget now. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Operations on the RvAnimMgr 
+      can now use an id, as well as an index. Required to support removing an 
+      animation from the manager. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>BUGS FIXED</FONT></B><FONT 
+    face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Fixed a memory leak in 
+      bkConsole. grcSetup no longer needs to store it in a member variable, just 
+      use bkConsole::GetInstance() (after calling bkConsole::InitClass(...), of 
+      course). </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([140649]&nbsp; animnormalmap) 
+  Add command tool for munging animated normal map masks and creating a remap 
+  file </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>([140963]&nbsp; 
+  exprtools)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Restructured makeexpression 
+    tool. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Convert and optimize calls 
+    now exposed in exprtools lib, funcitonality can be added into project 
+    specific tools. As with crTools, have gone for simple namespace for the 
+    moment - likely to change in future... </FONT><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Particles</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([140360]&nbsp; file 
+  rageViewer) Added the option to output all file access, useful in tools that 
+  are manipulating a lot of files</FONT> <BR></LI></UL></BODY></HTML>

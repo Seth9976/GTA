@@ -1,0 +1,205 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.30729</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{CB1D9949-95C0-4A6B-A428-D021301419E3}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RSG.Model.Map</RootNamespace>
+    <AssemblyName>RSG.Model.Map</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>
+    </SccProjectName>
+    <SccLocalPath>
+    </SccLocalPath>
+    <SccAuxPath>
+    </SccAuxPath>
+    <SccProvider>
+    </SccProvider>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <OldToolsVersion>4.0</OldToolsVersion>
+    <UpgradeBackupLocation />
+    <TargetFrameworkProfile>
+    </TargetFrameworkProfile>
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x64\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisIgnoreBuiltInRuleSets>false</CodeAnalysisIgnoreBuiltInRuleSets>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <OutputPath>bin\x64\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisIgnoreBuiltInRuleSets>false</CodeAnalysisIgnoreBuiltInRuleSets>
+    <CodeAnalysisIgnoreBuiltInRules>false</CodeAnalysisIgnoreBuiltInRules>
+    <CodeAnalysisFailOnMissingRules>false</CodeAnalysisFailOnMissingRules>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.XML" />
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Filters\AreaFilters.cs" />
+    <Compile Include="Filters\LevelFilters.cs" />
+    <Compile Include="IMapComponent.cs" />
+    <Compile Include="IMapContainer.cs" />
+    <Compile Include="Level.cs" />
+    <Compile Include="LevelDictionary.cs" />
+    <Compile Include="LevelVectorMap.cs" />
+    <Compile Include="MapArea.cs" />
+    <Compile Include="MapDefinition.cs" />
+    <Compile Include="MapInstance.cs" />
+    <Compile Include="MapMilo.cs" />
+    <Compile Include="MapSection.cs" />
+    <Compile Include="Prop.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="SceneManager.cs" />
+    <Compile Include="Statistics\Base.cs" />
+    <Compile Include="Statistics\InteriorFile.cs" />
+    <Compile Include="Statistics\IReferences.cs" />
+    <Compile Include="Statistics\MapContainer.cs" />
+    <Compile Include="Statistics\MapStatistics.cs" />
+    <Compile Include="Statistics\PropFile.cs" />
+    <Compile Include="Statistics\PropGroup.cs" />
+    <Compile Include="Statistics\SingleReference.cs" />
+    <Compile Include="Texture.cs" />
+    <Compile Include="TextureDictionary.cs" />
+    <Compile Include="TextureDictionarySet.cs" />
+    <Compile Include="Utilities\ISearchable.cs" />
+    <Compile Include="Filters\MapFilters.cs" />
+    <Compile Include="Utilities\Search.cs" />
+    <Compile Include="Utilities\StaticMapHelperFunctions.cs" />
+    <Compile Include="ViewModel\IMapSectionViewModel.cs" />
+    <Compile Include="ViewModel\IMapViewModelComponent.cs" />
+    <Compile Include="ViewModel\IMapViewModelContainer.cs" />
+    <Compile Include="ViewModel\InteriorSectionViewModel.cs" />
+    <Compile Include="ViewModel\IUserDataViewModel.cs" />
+    <Compile Include="ViewModel\LevelDictionaryViewModel.cs" />
+    <Compile Include="ViewModel\LevelViewModel.cs" />
+    <Compile Include="ViewModel\MapAreaViewModel.cs" />
+    <Compile Include="ViewModel\MapDefinitionViewModel.cs" />
+    <Compile Include="ViewModel\MapInstanceViewModel.cs" />
+    <Compile Include="ViewModel\MapMiloViewModel.cs" />
+    <Compile Include="ViewModel\MapSectionViewModel.cs" />
+    <Compile Include="ViewModel\MapSectionViewModelFactory.cs" />
+    <Compile Include="ViewModel\PropGroupSectionViewModel.cs" />
+    <Compile Include="ViewModel\PropSectionViewModel.cs" />
+    <Compile Include="ViewModel\TextureDictionarySetViewModel.cs" />
+    <Compile Include="ViewModel\TextureDictionaryViewModel.cs" />
+    <Compile Include="ViewModel\TextureViewModel.cs" />
+    <Compile Include="ViewModel\ThumbnailManager.cs" />
+    <Compile Include="ViewModel\UserDataViewModelBase.cs" />
+    <Compile Include="ViewModel\ViewModelUtilities.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\libs\RSG.Base.ConfigParser\RSG.Base.ConfigParser_2010.vcxproj">
+      <Project>{29AC4660-B27E-4AE1-9970-A6A3D4F7CC37}</Project>
+      <Name>RSG.Base.ConfigParser %28Visual Studio 2010%29</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\libs\RSG.Base\RSG.Base.csproj">
+      <Project>{B7441053-E1C0-47DE-B9B1-3B1E8F1F46EE}</Project>
+      <Name>RSG.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\ui\libs\RSG.Base.Editor\RSG.Base.Editor.csproj">
+      <Project>{BC3CD024-C941-417B-895B-A4AC8679F4E4}</Project>
+      <Name>RSG.Base.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\RSG.Pipeline.Content\RSG.Pipeline.Content.csproj">
+      <Project>{28af7948-04dc-46bd-a276-0cd96eb67be9}</Project>
+      <Name>RSG.Pipeline.Content</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\RSG.Pipeline.Core\RSG.Pipeline.Core.csproj">
+      <Project>{33e5b420-02ea-4a0d-a642-a098a055413d}</Project>
+      <Name>RSG.Pipeline.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\RSG.SceneXml\RSG.SceneXml.csproj">
+      <Project>{E4058F19-0739-47BB-BAAE-FC094C7EC4A9}</Project>
+      <Name>RSG.SceneXml</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include=".NETFramework,Version=v4.0,Profile=Client">
+      <Visible>False</Visible>
+      <ProductName>Microsoft .NET Framework 4 Client Profile %28x86 and x64%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1 Client Profile</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Windows.Installer.3.1">
+      <Visible>False</Visible>
+      <ProductName>Windows Installer 3.1</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="TXDHierarchy\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

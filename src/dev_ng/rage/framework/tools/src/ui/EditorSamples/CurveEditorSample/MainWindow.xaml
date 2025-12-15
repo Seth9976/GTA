@@ -1,0 +1,60 @@
+﻿<rsg:RsMainWindow x:Class="CurveEditorSample.MainWindow"
+                  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                  xmlns:rsg="http://schemas.rockstargames.com/2013/xaml/editor"
+                  xmlns:local="clr-namespace:CurveEditorSample"
+                  Title=""
+                  Height="350"
+                  Width="525">
+
+    <rsg:RsMainWindow.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+    </rsg:RsMainWindow.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="24" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="150" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Temporary listbox for displaying the list of available curves. -->
+        <TextBlock Grid.Row="0"
+                   Grid.Column="0"
+                   Text="Curve List:"
+                   FontSize="18"
+                   FontWeight="Bold" />
+
+        <ListBox Grid.Row="1"
+                 Grid.Column="0"
+                 ItemsSource="{Binding Curves}"
+                 SelectionMode="Extended"
+                 Name="CurveList">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Text="{Binding Model.Name}" />
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <GridSplitter Grid.RowSpan="2"
+                      Grid.Column="1"
+                      HorizontalAlignment="Center"
+                      VerticalAlignment="Stretch"
+                      Background="Black"
+                      ShowsPreview="True"
+                      Width="5" />
+
+        <rsg:CurveEditor Name="MainEditor"
+                         Grid.RowSpan="2"
+                         Grid.Column="2"
+                         ItemsSource="{Binding Curves}"
+                         Visibility="{Binding Path=Loaded,
+                                              Converter={StaticResource BooleanToVisibilityConverter}}" />
+    </Grid>
+</rsg:RsMainWindow>

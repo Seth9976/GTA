@@ -1,0 +1,39 @@
+<Objects>
+  <MixerScene name="MP_HELI_CAM_FILTERING">
+    <ReferenceCount>0</ReferenceCount>
+    <SceneBank>NULL_SOUND</SceneBank>
+    <PlayerCarDialogueFrontend>yes</PlayerCarDialogueFrontend>
+    <StealthScene>no</StealthScene>
+    <PatchGroup>
+      <Patch>MP_HELI_CAM_FILTERING_MAIN_base</Patch>
+    </PatchGroup>
+    <PatchGroup>
+      <Patch>MP_HELI_CAM_FILTERING_BG_base</Patch>
+    </PatchGroup>
+    <PatchGroup>
+      <Patch>MP_HELI_CAM_FILTERING_BLEND_base</Patch>
+    </PatchGroup>
+    <PatchGroup>
+      <Patch>MP_HELI_CAM_FILTERING_GUNS_Patch</Patch>
+    </PatchGroup>
+  </MixerScene>
+  <MixerPatch name="MP_HELI_CAM_FILTERING_GUNS_Patch" folder="MP_HELI_CAM_FILTERING_COMPONENTS">
+    <PreDelay>0.0</PreDelay>
+    <Duration>0.0</Duration>
+    <ApplyFactorCurve>LINEAR_RISE</ApplyFactorCurve>
+    <ApplyVariable>apply</ApplyVariable>
+    <ApplySmoothRate>0.0</ApplySmoothRate>
+    <DisabledInPauseMenu>yes</DisabledInPauseMenu>
+    <DoesPausedTransitions>no</DoesPausedTransitions>
+    <MixCategories>
+      <Name>GUNS_SVK_NPC</Name>
+      <Volume>-600</Volume>
+      <VolumeInvert>INPUT_DO_NOTHING</VolumeInvert>
+      <LPFCutoff>1000</LPFCutoff>
+      <HPFCutoff>0</HPFCutoff>
+      <Frequency>1.0</Frequency>
+      <PitchInvert>INPUT_DO_NOTHING</PitchInvert>
+      <Rolloff>0.5</Rolloff>
+    </MixCategories>
+  </MixerPatch>
+</Objects>

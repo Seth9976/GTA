@@ -1,0 +1,41 @@
+<?xml version='1.0'?>
+<!-- 
+ 	File: %RS_TOOLSCONFIG%/automation/notifcations/ScriptBuilderNotifications.xml
+ 	
+	Author: Derek Ward <derek@rockstarnorth.com>
+ 	Date: 25 March 2014
+-->
+<recipients>
+	<branches> 
+		<branch name="dev">
+			<emailrecipients>
+				<emailrecipient name="$owner" email="" rule="errors,warnings,completed"/>
+				<emailrecipient name="$associated" email="" rule="errors,warnings,completed"/>
+				<emailrecipient name="liam.anderson" email="liam.anderson@rockstarnorth.com" rule="alerts,errors,warnings,completed"/>
+			</emailrecipients>
+			<emailredirects>
+				<emailredirect redirectpattern="buildernorth@rockstarnorth.com" name="tools" email="*tools@rockstarnorth.com"></emailredirect>
+			</emailredirects>						
+		</branch>
+		<branch name="dev_Live">
+			<emailrecipients>
+				<emailrecipient name="$owner" email="" rule="errors,warnings,completed"/>
+				<emailrecipient name="$associated" email="" rule="errors,warnings,completed"/>
+				<emailrecipient name="liam.anderson" email="liam.anderson@rockstarnorth.com" rule="alerts,errors,warnings,completed"/>
+			</emailrecipients>
+			<emailredirects>
+				<emailredirect redirectpattern="buildernorth@rockstarnorth.com" name="tools" email="*tools@rockstarnorth.com"></emailredirect>
+			</emailredirects>						
+		</branch>		
+		<branch name="dev_ng">
+			<emailrecipients>		
+				<emailrecipient name="$owner" email="" rule="errors,warnings,completed"/>
+				<emailrecipient name="$associated" email="" rule="errors,warnings,completed"/>
+				<emailrecipient name="liam.anderson" email="liam.anderson@rockstarnorth.com" rule="alerts,errors,warnings,completed"/>
+			</emailrecipients>
+			<emailredirects>
+				<emailredirect redirectpattern="buildernorth@rockstarnorth.com" name="tools" email="*tools@rockstarnorth.com"></emailredirect>
+			</emailredirects>						
+		</branch>
+	</branches>
+</recipients>	

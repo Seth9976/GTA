@@ -1,0 +1,20 @@
+Project rexMaxRage
+Template max_configurations.xml
+
+ConfigurationType library
+
+Define RSTMAXMTL_DLL
+Define USING_RAGE
+
+ForceInclude ForceInclude.h
+
+IncludePath $(RAGE_DIR)\base\src
+IncludePath $(RAGE_DIR)\base\tools\dcc\libs
+IncludePath $(RAGE_DIR)\base\tools\dcc\max
+IncludePath $(RAGE_DIR)\base\tools\libs
+
+Files {
+	ForceInclude.h
+	Wrapper.cpp
+	Wrapper.h
+}

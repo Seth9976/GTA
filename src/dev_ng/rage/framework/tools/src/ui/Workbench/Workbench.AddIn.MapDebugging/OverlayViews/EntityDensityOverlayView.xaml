@@ -1,0 +1,150 @@
+﻿<UserControl x:Class="Workbench.AddIn.MapDebugging.OverlayViews.EntityDensityOverlayView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             xmlns:local="clr-namespace:Workbench.AddIn.MapDebugging.Overlays"
+             xmlns:ctrls="clr-namespace:RSG.Base.Windows.Controls;assembly=RSG.Base.Windows"
+             xmlns:ext="clr-namespace:RSG.Base.Windows.Extensions;assembly=RSG.Base.Windows"
+             xmlns:converters="clr-namespace:RSG.Base.Windows.Converters;assembly=RSG.Base.Windows"
+             mc:Ignorable="d" 
+             d:DesignHeight="500" d:DesignWidth="300">
+
+    <UserControl.Resources>
+        <ObjectDataProvider x:Key="EnumEntityFilter" MethodName="GetValues" ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type TypeName="local:EntityFilter"/>
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+
+        <ObjectDataProvider x:Key="EnumEntityDensityResolution" MethodName="GetValues" ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type TypeName="local:EntityDensityResolution"/>
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+
+        <converters:BoolToVisibilityConverter x:Key="InvBoolToVisibilityConverter" Collapse="True" />
+        <converters:UIntInterpolationConverter x:Key="InterpolationConverter" />
+        <converters:EnumFriendlyNameConverter x:Key="friendlyNameConverter" />
+    </UserControl.Resources>
+    
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <DockPanel LastChildFill="False" Margin="5">
+            <Border DockPanel.Dock="Top" BorderThickness="1" BorderBrush="LightGray">
+                <StackPanel Orientation="Vertical">
+                    <TextBlock Text="Data Options" FontWeight="Bold" Padding="5" Background="LightBlue" />
+
+                    <Grid Margin="5">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="5" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="85" />
+                            <ColumnDefinition Width="200" />
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Entity Type:" FontWeight="Bold" VerticalAlignment="Center"/>
+                        <ComboBox Grid.Row="0" Grid.Column="1" Width="200" HorizontalAlignment="Left"
+                            ItemsSource="{Binding Source={StaticResource EnumEntityFilter}}"  SelectedValue="{Binding SelectedEntityFilter, Mode=TwoWay}"
+                            IsTextSearchEnabled="True">
+                            <ComboBox.Resources>
+                                <DataTemplate DataType="{x:Type local:EntityFilter}">
+                                    <TextBlock Text="{Binding Path=., Converter={StaticResource friendlyNameConverter}}" />
+                                </DataTemplate>
+                            </ComboBox.Resources>
+                        </ComboBox>
+
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Content Filter:" FontWeight="Bold" VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding CurrentContentFilter, TargetNullValue='&lt;&lt;no filter&gt;&gt;'}" TextWrapping="Wrap" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <Border DockPanel.Dock="Top" BorderThickness="1" BorderBrush="LightGray" Margin="0,10,0,0">
+                <StackPanel Orientation="Vertical">
+                    <TextBlock Text="Render Options" FontWeight="Bold" Padding="5" Background="LightBlue" />
+
+                    <DockPanel Margin="5" LastChildFill="False">
+                        <DockPanel DockPanel.Dock="Top" LastChildFill="False">
+                            <TextBlock Text="Resolution:" FontWeight="Bold" VerticalAlignment="Center"/>
+                            <ComboBox Margin="5,0,0,0" Width="200" HorizontalAlignment="Left"
+                                ItemsSource="{Binding Source={StaticResource EnumEntityDensityResolution}}" SelectedItem="{Binding SelectedResolution, Mode=TwoWay}"
+                                IsTextSearchEnabled="True">
+                                <ComboBox.Resources>
+                                    <DataTemplate DataType="{x:Type local:EntityDensityResolution}">
+                                        <TextBlock Text="{Binding Path=., Converter={StaticResource friendlyNameConverter}}" />
+                                    </DataTemplate>
+                                </ComboBox.Resources>
+                            </ComboBox>
+                        </DockPanel>
+
+                        <DockPanel DockPanel.Dock="Top" Margin="0,5,0,0" LastChildFill="False">
+                            <CheckBox DockPanel.Dock="Left" Content="Show only if over the limit" IsChecked="{Binding OnlyGreaterThan}" VerticalAlignment="Center" />
+                            <ctrls:UnsignedIntegerUpDown DockPanel.Dock="Left" Margin="5,0,0,0" Width="100" Minimum="0" Value="{Binding GreaterThanLimit, UpdateSourceTrigger=LostFocus}" ext:InputBindingsManager.UpdateBindingOnEnter="ctrls:UnsignedIntegerUpDown.Value" />
+                        </DockPanel>
+                        <DockPanel DockPanel.Dock="Top" Margin="0,5,0,0" LastChildFill="False">
+                            <CheckBox DockPanel.Dock="Left" Content="Show only if greater than average." IsChecked="{Binding OnlyGreaterThanAverage}" VerticalAlignment="Center" />
+                            <TextBlock DockPanel.Dock="Left" Margin="5,0,0,0" Text="{Binding AverageValue, StringFormat='({0})'}" VerticalAlignment="Center" />
+                        </DockPanel>
+                    </DockPanel>
+                </StackPanel>
+            </Border>
+
+            <Border DockPanel.Dock="Top" BorderThickness="1" BorderBrush="LightGray" Margin="0,10,0,0">
+                <StackPanel Orientation="Vertical">
+                    <TextBlock Text="Gradient Legend" FontWeight="Bold" Padding="5" Background="LightBlue" />
+
+                    <DockPanel Margin="5" LastChildFill="False">
+                        <Rectangle DockPanel.Dock="Top" Height="20">
+                            <Rectangle.Fill>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1.0,0" >
+                                    <GradientStop Color="#FF00FF00" />
+                                    <GradientStop Color="#FFFFFF00" Offset="0.5" />
+                                    <GradientStop Color="#FFFF0000" Offset="1.0" />
+                                </LinearGradientBrush>
+                            </Rectangle.Fill>
+                        </Rectangle>
+                        <Grid DockPanel.Dock="Top" Margin="0,5,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <ctrls:UnsignedIntegerUpDown Grid.Column="0" Width="60" Minimum="0" Value="{Binding LowColorValue, UpdateSourceTrigger=LostFocus}" ext:InputBindingsManager.UpdateBindingOnEnter="ctrls:UnsignedIntegerUpDown.Value" />
+                            <TextBlock Grid.Column="2">
+                                <TextBlock.Text>
+                                    <MultiBinding Converter="{StaticResource InterpolationConverter}" ConverterParameter="0.5"  StringFormat="{}{0:##}">
+                                        <Binding Path="LowColorValue"/>
+                                        <Binding Path="HighColorValue" />
+                                    </MultiBinding>
+                                </TextBlock.Text>
+                            </TextBlock>
+                            <ctrls:UnsignedIntegerUpDown Grid.Column="4" Width="60" Minimum="0" Value="{Binding HighColorValue, UpdateSourceTrigger=LostFocus}" ext:InputBindingsManager.UpdateBindingOnEnter="ctrls:UnsignedIntegerUpDown.Value" />
+                        </Grid>
+
+                        <DockPanel DockPanel.Dock="Top" Margin="0,10,0,0" LastChildFill="False">
+                            <TextBlock DockPanel.Dock="Left" Text="Min Value:" />
+                            <TextBlock DockPanel.Dock="Left" Margin="5,0,0,0" Text="{Binding MinValue, StringFormat='({0})'}" />
+                        </DockPanel>
+                        
+                        <DockPanel DockPanel.Dock="Top" Margin="0,5,0,0" LastChildFill="False">
+                            <TextBlock DockPanel.Dock="Left" Text="Max Value:" />
+                            <TextBlock DockPanel.Dock="Left" Margin="5,0,0,0" Text="{Binding MaxValue, StringFormat='({0})'}" />
+                        </DockPanel>
+                    </DockPanel>
+                </StackPanel>
+            </Border>
+            
+            <Button DockPanel.Dock="Top" Command="{Binding RefreshOverlayCommand}" Content="Refresh Overlay" Margin="0,5,0,0" Width="100" HorizontalAlignment="Left"/>
+            <TextBlock DockPanel.Dock="Top" Margin="0,5,0,0" Foreground="Red" TextWrapping="Wrap"
+                           Text="Render options have changed." FontSize="10"
+                           Visibility="{Binding OverlayDirty, Converter={StaticResource InvBoolToVisibilityConverter}}" />
+        </DockPanel>
+    </ScrollViewer>
+</UserControl>

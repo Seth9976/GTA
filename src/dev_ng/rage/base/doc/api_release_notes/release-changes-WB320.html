@@ -1,0 +1,1040 @@
+<html>
+
+<head>
+<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+<meta name=Generator content="Microsoft Word 11 (filtered)">
+<title>RAGE users,</title>
+
+<style>
+<!--
+ /* Font Definitions */
+ @font-face
+	{font-family:Tahoma;
+	panose-1:2 11 6 4 3 5 4 4 2 4;}
+ /* Style Definitions */
+ p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin:0in;
+	margin-bottom:.0001pt;
+	font-size:12.0pt;
+	font-family:"Times New Roman";}
+@page Section1
+	{size:8.5in 11.0in;
+	margin:1.0in 1.25in 1.0in 1.25in;}
+div.Section1
+	{page:Section1;}
+ /* List Definitions */
+ ol
+	{margin-bottom:0in;}
+ul
+	{margin-bottom:0in;}
+-->
+</style>
+
+</head>
+
+<body lang=EN-US>
+
+<div class=Section1>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'>RAGE users,</p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='color:black'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='color:black'>Below are notes regarding API and other
+structural changes that are part of the WB320 release of RAGE.  This list is
+intended to capture changes that end-users of Rage should be aware of – e.g.
+changes to API, functionality, module structure, resource versions,
+command-lines, code semantics, supported external tools, etc.</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-size:10.0pt;font-family:Arial;color:blue'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'>Tested with<span style='color:black'>: <b>SDK 250 </b>(from </span>p4
+ps3sdk/dev) and <b><span style='color:black'>XDK 7978.3 </span></b></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><b><span style='color:black'>&nbsp;</span></b></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'>_____________________________________________</p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='color:blue'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><b><span style='font-family:Arial;color:blue'>Miscellaneous</span></b></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>([197423]  system)</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Param parsing can now remove quotes from quoted strings*. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-size:10.0pt;font-family:Symbol'>·<span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>So for example if you had: </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='font-size:10.0pt;font-family:"Courier New"'>-file
+&quot;C:\Documents and Settings\rschaaf\My Documents\My
+Pictures\sand-x3dv014-image6.jpg&quot; </span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-size:10.0pt;font-family:Symbol'>·<span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>You'd be able to do this: </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='font-size:10.0pt;font-family:"Courier New"'>const
+char* filename; <br>
+PARAM_file.Get(filename); <br>
+ASSET.Open(filename, &quot;jpg&quot;); </span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Previously in some cases the 'filename' string would still have
+the quotes in it so the file wouldn't be found. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Note that this generally* does <b>not</b> work when using
+-file=&quot;...&quot; syntax with the equals instead of using two arguments. If
+you try to do it now it's a fatal error. </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>On Win32PC on the actual command line (not response files) the OS
+already stripped the quotes for us. So no change in behavior there. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>([197483]  TinyXML qa_physics sample_atl sample_audio sample_bank
+sample_cranimation sample_crbody sample_creature sample_curve ...)</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Updated PS3 Profile config to use -mcallprof=1 flag that Tuner
+270.1 can use to do better hierarchical profiling. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added PS3 SNC Debug config since the optimizer is crashing in
+physics code. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Update the &quot;how to add a new config&quot; notes that were a
+couple of years out of date. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Rewizzed all projects. </p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-size:10.0pt;font-family:Arial;color:blue'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-size:10.0pt;font-family:Arial;color:blue'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><b><span style='font-family:Arial;color:blue'>Testers / samples / vewiers</span></b></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>([197311]  sample_cloth)</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added a page to sample_cloth with curtains colliding with a
+window frame </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added wind strength to sample_cloth widgets </p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-size:10.0pt;font-family:Arial;color:blue'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-size:10.0pt;font-family:Arial;color:blue'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><b><span style='font-family:Arial;color:blue'>Tools</span></b></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>([196839]  text LocalizedTextControls SubtitleEditor
+SubtitleEditorCore SubtitleExporter)</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><b>CHANGES</b> </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Run-Time: Added StringTable Variable-handling to the
+txtFormattedStringParser. WARNING: Does not handle circular dependencies. The
+Subtitle Editor checks for that and will prevent export if any are found.
+Unknown variables are replaced with &quot;???&quot;. </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Subtitle Editor: Added Variable-handling to the
+DefaultLocalizedTextRenderer. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><b>USER INTERFACE CHANGES</b> </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Subtitle Editor: A warning dialog appears if a circular
+dependency is detected after editing a Localized Text string. </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Subtitle Editor: The exporter fails if one or more circular
+dependencies are detected. </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Subtitle Editor: To help prevent circular dependencies, the
+available items added to the Insert Variables Dialog no longer include any
+Localized Text Data that are dependent on the item to which we are inserting
+the variable. </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Subtitle Editor: Count the errors and report them when exporting.
+</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><b>API CHANGES</b> </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Run-Time: Added
+txtFormattedStringParser::SetGetStringTableVariableFunc(...). This is for
+resolving external game-specific variables. </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Subtitle Editor: Added the
+LocalizedTextDataColection.ValidateVariableUsage(...),
+IncludesThisVariable(...) and ResolveVariables(...) functions. </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Subtitle Editor: Added the LocalizedTextDataColection to
+ILocalizedTextRenderer.Render. Use it to resolve variables. </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Subtitle Editor: Changed the return type of
+ILocalizedTextRenderer.Render and ILocalizedTextExporter.Export to return the
+number of errors found. </p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>([196666]  creature overview_rexMBRage sample_cutscene cutfile
+cutscene rexMBAnimExportCommon rexMBRage)</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><b>API CHANGES</b> </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added NearDrawDistance and FarDrawDistance fields to
+cutfCameraObject. </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Created the EditCameraObjectAttributesPopup to display the new
+cutfCameraObject fields. </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added cutsAnimatedCameraEntity::GetFaceZoomNearDrawDistance() and
+GetFaceZoomFarDrawDistance() accessors. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><b>CHANGES</b> </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>If the value passed to
+crCreatureComponentCamera::SetNearClip(...) or SetFarClip(...) is less than or
+equal to zero, use the hard-coded default values. </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>At the start and restart of a scene, the
+crCreatureComponentCamera's clip distances are set from the new
+cutfCameraObject fields. Draw Distance events, if any, can later change them. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><b>USER INTERFACE CHANGES</b> </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>The Near Clip and Far Clip properties on Motion Builder's cameras
+are now exported to the cut file (after dividing by 100 to convert to the
+game's units). </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added separate draw distances for the face zoom under the Face
+Debug widget group. </p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>([197038]  rexMBAnimExportCommon rexMBRage)</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><b>USER INTERFACE CHANGES</b> </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Rex Rage Effects Window: Create DOF Objects: Must select a camera
+and it must have an interest (requiring a camera named &quot;Camera&quot; is
+way too restrictive). The names of the created DOF Objects will have the
+camera's name in them. If the selected camera already has DOF Objects, new ones
+are not created for it. </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>NOTE: The Cutscene Export is backwards compatible with DOF
+Objects that do not contain their associated camera's name. </p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>([196888]  LocalizedTextControls SubtitleEditor
+SubtitleEditorCore</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><b>USER INTERFACE CHANGES</b> </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added a Help Provider to the main form and all dialogs. </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added the Help Button to a few of the dialogs. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><b>API CHANGES</b> </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added the HelpNamespace property to all dialogs. The calling form
+should set it to the application's help file. </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added the HelpProvider property (set only) to all controls used
+on dialogs, allowing the controls to set themselves up with the dialog's
+HelpProvider. The dialog should call it with its HelpProvider after the
+HelpNamespace has been set. </p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>([196869]  EventEditorControls LocalizedTextControls
+rageUsefulCSharpToolClasses SubtitleEditor SubtitleEditorCore)</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><b>BUGS FIXED</b> </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>The equality check in rageSerializableList&lt;T&gt; did not call
+each item's <i>bool Equals ( T other )</i> or <i>bool Equals(
+IRageClonableObject other )</i> function. Needed to override <i>bool Equals(
+object obj )</i>. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><b>API CHANGES</b> </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Removed IRageClonableObject.Equals( IRageClonableObject other )
+function. Redundant now that I'm overriding the object version. </p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>([197290]  sample_cutscene cutfile rexMBAnimExportCommon
+rexMBRage)</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><b>API CHANGES</b> </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added the CUTSCENE_CAMERA_CUT_EVENT. Dispatched to the
+cutfCameraObject so it can inform the game of camera cuts, if needed. </p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>([196860]  LocalizedTextControls)</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><b>API CHANGES</b> </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Removed LocalizedTextFontOption.Size property. </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added LocalizedTextFontOption.Font property. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><b>CHANGES</b> </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-size:10.0pt;font-family:Symbol;color:blue'>·<span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Since the FontName doesn't always match a System Font name, you
+now provide the name of the game font, as well as the System Font itself (which
+contains the info for size, style, etc.). <br>
+<br>
+</p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-size:10.0pt;font-family:Arial;color:blue'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><b><span style='font-family:Arial;color:blue'>Graphics</span></b></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>([196663]  grcore)</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added IsAABBVisible versions of tests which only check for
+&quot;is visible at all&quot;. Computing the tri-state actually adds a fair
+amount of math and a lot of code doesn't care and just checks against !=
+cullOutside. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>(We have to identify the closest corner by testing the plane
+normal against zero, and then check that corner against the plane itself to
+determine if it's outside or not. If we want the exact result, we also have to
+determine the furthest corner and check it as well; 99% of the time, both corners
+have the same result anyway). </p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>([196676]  sample_rmcore grmodel)</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Removed the model cull mode. Replaced it with a
+&quot;cullback&quot; that RDR2 added. Except my version returns a full cull
+status, which is important because getting the trivial accept right is
+important to avoid extra testing overhead. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Basically, there is no built-in cull test in the model code;
+instead, we supply &quot;stock&quot; callbacks that will do sphere or AABB cull
+tests, or you can switch in your own. AABB is the default now. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>I also did some experiments with trying a &quot;always
+visible&quot; callback to save some testing, but branch prediction works well
+and avoids the relatively expensive call through a pointer. I also tried
+computing the local near/far plane on every SetWorld call as well, and using
+the eight-plane version of GetAABBCullStatus, but that turned out to be more
+expensive. In other words, sphere cull the entire drawable against all six
+planes, then do a model test against only four planes. </p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>([196767]  grcore grmodel)</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Implemented per-model culling on SPU. Doesn't support the general
+callback method the PPU does, and it's always
+AABB-versus-local-space-cull-matrices. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Because I was too lazy to get viewport_inline to compile on SPU,
+I just cut/paste the function I needed :( </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Need to send LocalLRTB down to the SPU now, of course. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Just does the &quot;is visible&quot; test without doing a trivial
+accept first because the math is so fast and branches are more expensive. And
+I'm lazy. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Still does a trivial reject on the first (master) AABB though. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>SPU job time for sample_shaderper PS3 Release drops from about
+2.03ms to 1.66ms with these changes. </p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>([196877]  grmodel)</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Actually enable the code I wrote about two years ago to limit max
+chunk size resulting from geometry. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Note that this <b>WILL</b> cause problems with any blendshape
+buffers that would have gone over the new 256k limit, because the mesh will be
+subdivided differently than it was before! That's why I'm <span
+style='color:black'>turning it on, so we can start looking for problems. </span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Plus, there's little proof that any of
+this code actually worked at all, since it doesn't look like it ever got used. </span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Also pasted a bunch of optimization
+notes I made for myself -- I was able to shave off a few tens of microseconds
+here or there trying various things, but different combinations of
+optimizations produced somewhat arbitrary performance fluctuations. </span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><b><span style='color:black'>==== INTEGRATED 196855 ====</span></b></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Change 196855 by
+etherton@SANW-DETHERTON3-soft on 2009/04/10 14:50:41 </span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>The masking done in grmModel_Packetize
+was totally wrong. It should work properly now. </span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Locally enabling it for RDR2's version
+of rorc (you just initialize grmModel::sm_PacketLimit to something like
+256*1024) at least produced a valid resource without crashing (and rscls
+verifies the chunk size is only 256k now)</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>([196894]  sample_rmcore grcore grmodel rmcore shaderlib
+RageGraphics)</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Broken skinning method configuration out into its own file to
+limit number of files that need to rebuild. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Pulled unnecessary rage_constants.h includes out of viewport.h
+and state.h, also to limit rebuilds. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Reworked grmMatrixSet to support a third method - matrices in a
+vertex texture. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Default method is still to use constant buffers, not vertex
+buffers or textures. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>This is intended for 360, because on RDR2 I was seeing us spend a
+lot of time copying matrices into constant buffers. It seems like we really
+need to get command buffers working on RDR2 because that's by far the fastest
+way to cut down CPU render time. But command buffers, predicated tiling, and
+skinning all don't play well together because we need to inherit different sets
+of matrices. It certainly helps that in addition to making command buffers
+possible with skinning, the cpu copying load is greatly reduced as well. The
+grmMatrixSet's do need to be double-buffered even on 360 now, but PS3 EDGE
+already required it anyway. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Pong shipped with either MTX_IN_VB, or maybe _IN_VB_HALF, can't
+remember which. I looked at it again a few years later and for whatever reason
+it seemed slower so I gave up on it. Now, several XeDK's later, it seems like a
+big win: </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Basic performance numbers, 360 Release <br>
+-file t:/rage/assets/rage_male/rage_male.type -anim
+t:/rage/assets/animation/motion/male_wlk.anim -many=10 </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Baseline: CPU draw time 15.86ms, GPU render time 4.905ms
+(probably due to ringbuffer stalls) <br>
+MTX_IN_VB=1 CPU draw time 0.96ms, GPU render time 5.139ms <br>
+<b>+MTX_IN_VB_HALF=1 CPU draw time 1.02ms, GPU render time 4.784ms</b> <br>
+MTX_IN_TEX=1 CPU draw time 0.95ms, GPU render time 6.835ms <br>
+<b>+MTX_IN_TEX_HALF=1 CPU draw time 0.94ms, GPU render time 4.804ms</b> </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>The texture method is a tiny bit cleaner because it doesn't
+require a hidden second vertex stream, rendering it at least slightly
+incompatible with blendshapes. It's wayyy slower when using full 128bit
+textures. Note that our CPU-side code for generating half4x3 matrices isn't
+360-optimized at all, so the extra cpu draw hit will probably disappear. Also
+keep in mind that the basline cpu draw performance is massively bloated
+presumably due to flooding the ringbuffer. </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>I sort of prefer the texture method even though it's slightly
+slower because we're unlikely to use all four vertex textures on skinned
+objects and there's a decent chance of getting it working on the PC as well
+(although who knows how performant it will be on most hardware). The biggest
+disadvantage of the texture method is that its driver object is 13 words
+instead of only eight, and causes more bloating in grmMatrixSet. grmMatrixSet
+always has the fixed driver overhead in it now because I want to keep it before
+the matrix array so that it's in the same cache line as everything else we
+need. If, after further testing, we decide the vertex stream method is
+otherwise superior to the texture method, we can yank it out and reduce the
+overhead from 80 bytes down to 48 with some creative packing. </p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>([196931]  sample_rmcore grmodel)</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Some cleanup of the matrixset code </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Its public interface now depends on the config file, so that our
+results are now typesafe. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Ah, the dangers of taking performance numbers from remote desktop
+screenshots -- I didn't realize the animation was walking toward the camera,
+which affects the pixel fill and skews the results. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added flag to freeze animation after one frame to stabilize the
+numbers. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Reran the performance numbers to avoid ringbuffer flooding
+skewing the &quot;old sk00l&quot; results too much. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Baseline: CPU draw time 0.46ms, GPU render time 2.167ms <br>
+MTX_IN_VB=1 CPU draw time 0.34ms, GPU render time 2.212ms <br>
++MTX_IN_VB_HALF=1 CPU draw time 0.35ms, GPU render time 1.967ms <br>
+MTX_IN_TEX=1 CPU draw time 0.34ms, GPU render time 2.734ms <br>
++MTX_IN_TEX_HALF=1 CPU draw time 0.35ms, GPU render time 1.998ms </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>So as long as you're using half-precision, either method is a win
+on both fronts (although the CPU update code could use some love). </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Note that we already store the world position in full 32 bits to
+deal with shadow precision issues, so this method should scale to full open
+worlds. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>To clarify <span style='font-family:Tahoma'>–</span> I reran with
+36 instances instead of 100 instances, which is why the numbers are so much
+lower than before. That was the highest value I could use without spiking the
+CPU update time.</p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>([196982]  sample_rmcore shaderlib)</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Realized that predication was still enabled for vertex buffer
+skinning path -- then realized that predication is a win for float4 matrices
+but a lose for half4 matrices, and adjusted the code accordingly. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>This pulls &quot;matrix in vertex buffer&quot; pretty well ahead
+of the texture method (although I suppose it would be best to test with something
+that already uses a second vertex stream). </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>(Texture method also requires 4k alignment on matrixsets, which
+sorta blows) </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Consolidated more code, and moved rigid skin xform function to
+where it belongs in rage_skin.fxh. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>(See sample_drawable for updated timings) </p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>([196649]  sample_rmcore grmodel)</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Changed &quot;use model bound sphere&quot; to a tri-state; none,
+spheres, and AABB's. Exposed as a widget in sample_drawable </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Tested new AABB paths within sample_drawable; they appear to work
+and be strictly better than spheres, although I'll leave spheres in for now. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Fixed some long-standing vis bugs in sample_Drawable -- it was
+testing the center of the scene, not the instance, for drawable-level culling,
+and was passing in the wrong matrix for non-skinned multiple-instance models. </p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>([197067]  grmodel rmcore shaderlib)</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Turned MTX_IN_VB_HALF on by default, and adjusted resource
+compilation accordingly to allocate the correct (smaller) amount of space. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Basically abandoned the MTX_IN_TEX support at the matrixset level
+at least, because games typically allocate matrixsets out of a large buffer and
+the 4k alignment restriction would have been too onerous particularly for small
+objects. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>(The grmMatrixSet &quot;header&quot; is now 48 bytes, down from
+80, and uses some creative allocation strategies to avoid extra overhead for
+the D3Ddriver header, and also recycles part of it on PS3 for EDGE support) </p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>([197196]  grmodel) Added static member functions
+grmMatrixSet::Allocate / Free for allocating blocks of memory suitable for
+placement-new'd matrixsets. </p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-size:10.0pt;font-family:Arial;color:blue'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-size:10.0pt;font-family:Arial;color:blue'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><b><span style='font-family:Arial;color:blue'>Scripting</span></b></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>([197190]  scr_grcore script)</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Switched over from ATSTRINGHASH to new SCRHASH that pretty much
+does the same thing. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Reason -- this allows us to change our command mapping for script
+native functions independently of the rest of the game engine for security
+reasons. (In fact, this facility was already in place, but I broke it a few
+minutes ago trying to centralize a few things). </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>We can now switch over to a much more exhaustive (or at least,
+just different) hashing algorithm for native functions without impacting the
+rest of the engine by just rebuilding the compiler and recompiling all scripts.
+</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>(But, we haven't actually done this yet, this just makes it
+easier to do in the future without a bunch of retrofitting) </p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>([197235]  system script scriptgui)</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><b>API CHANGES</b> </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added sysStack::PrePrintStackTrace and PostPrintStackTrace
+function pointers to do work before and after the stack trace is printed in
+sysStack::PrintStackTrace(). </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added scrThread::SetIsInNativeFunction(...). Used by the
+scrWrapper macros to tell scrThread when we are about to invoke a native
+function. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><b>CHANGES</b> </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>The scrThread class registers a sysStack::PrePrintStackTrace
+function. If we're in a native function when our PrePrintStackTrace function is
+called, we call scrThread::PrintStackTrace() on the current thread, if any. </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Reformatted the output in scrDebugger::ScriptFaultHandler(...) so
+it looks more like the stack trace. </p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-size:10.0pt;font-family:Arial;color:blue'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-size:10.0pt;font-family:Arial;color:blue'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-size:10.0pt;font-family:Arial;color:blue'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><b><span style='font-family:Arial;color:blue'>Networking</span></b></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>([196852]  Diag RlineCleaner Properties RlineCleanerService Sg)</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added Diag.EventLogHelper, for writing events to windows log. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added optional thread ID to Diag.Log output. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Changed RlineCleanerService so it can run as both a console and
+windows service app. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Moved console trace listeners to App.config files, for both
+RlineCleanerService and the SG. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Removed Verbose from SgConfig.xml, obsolete with App.config
+change. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Removed obsolete RlineCleaner project. </p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>([196762]  Rline RlineCleaner RlineCleanerService Properties)</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>First pass at RlineCleaner windows service. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Moved Cleaner.cs back into rline, so console and service versions
+of RlineCleaner share same logic. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added check in Mailbox.QueryMailboxInfo() for missing metadata,
+for titles not configured to use mailboxes. </p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>([196671]  rline EnvServices SocialClubServices sample_snet)</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added convenience macros and methods to rlRockonTitleId for
+extracting the franchise, volume, and platform IDs from a title ID. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Updated sample_session to corrected rockstardev Rockon title IDs.
+</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Removed unnecessary SqlTransactionScopes from account linking
+services. </p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>([197292]  Sg)</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added code to allow SG to run as either a console or windows
+service app. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>The app.config has two important settings: SgConfigFilename and
+SgServiceWorkingDirectory. To allow working either way, leave them to their
+current values (&quot;../../sgconfig.xml&quot; and &quot;.&quot;,
+respectively), and clear your working directory in the SG Visual Studio
+properties (i.e. run out of the exe dir). </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>To run as a service, go to the exe's dir and run
+&quot;installutil sg.exe&quot;. You'll need to manually configure it to run
+Automatic, and set the recovery options. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Also note that if the service crashes, a Just In Time debugger
+dialog will popup unless you set
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\.NETFramework\DbgJITDebugLaunchSetting to
+0. </p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-size:10.0pt;font-family:Arial;color:blue'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-size:10.0pt;font-family:Arial;color:blue'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><b><span style='font-family:Arial;color:blue'>Animation</span></b></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>([196686]  crmotiontree)</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added templated batch iteration to the motion tree iterators. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Should help cut down on recursion in deep trees. Disabled by
+default, until tested. See CRMT_ITERATE_BATCH in iterator.h to enable, and to
+set maximum depth (note, this algorithm will still recurse it max depth
+exceeded, but will do so in maximum depth sized chunks). </p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>([197047]  crextra) Enabled use of expression accelerators by
+default. </p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>([197524]  cranimation creature crclip crextra crmotiontree
+crparameterizedmotion)</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Changes to InitClass and ShutdownClass for all cr modules. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added guarding called bool as static to all classes, and reset
+the bool in the ShutdownClass function. This allows repeated
+InitClass/ShutdownClass calls to work. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Requested by Jonathon Ashcroft R* North. </p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>([197545]  crmotiontree)</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added main thread update assist in motion tree scheduler. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>During a WaitOnAllUpdatesComplete - the main thread can now
+optionally assist in updating the remaining motion trees. The main thread
+temporarily becomes a worker thread (in non asynchronous worker thread modes ie
+not PS3), but it only continues until the queue is exhausted - it doesn't block
+when the queue is empty as a normal worker thread would, instead it just exits.
+</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Inspired by change from Fredrik Farnstrom R* San Diego. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><b>API CHANGES</b> </p>
+
+<p class=MsoNormal style='margin-left:55.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>crmtMotionTreeScheduler::WaitOnAllUpdatesComplete [CHANGED -
+optional parameter to assist in updates, default false, preserves existing
+behaviour]</p>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,44 @@
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added _uvector4 type, and _vmuleq, _vneqeq, and _vmag2 helper intrinsics.  Implemented __vcmpgtfp, __vdot3fp, and __vdot4fp on PS3.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added pgDictionary::Push and Pop.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>If you used rmwDrawBucketInfo::DestroyCommandBuffers or rmwDrawBucketInfo::ScheduleDestroyCommandBuffers and deleted the command buffer set you passed it (=good programmer), then you have to remove the deletion code or else you'll double-delete the set. If you hadn't been deleting the set (=bad programmer), then congratulations, you have one memory leak less.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added VEC_PERM_[XYZW] #defines which should be used in Vec3VecSwizzle and friends instead of the magic numbers 0, 1, 2, 3.  This is necessary because there is no vpermi instruction on standard altivec (like PS3) so we need a vperm driven by a full 128 bit value.<br><br>Added _vsplatf pseudointrinsic which accepts a float and returns a "splatted" __vector4.  <br><br>Added _vscalar pseudointrinsic which accepts a __vector4 and returns a scalar float.  NOTE that this function assumes the input __vector4 contains the same data in all four channels.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New class atInUnionFind implements an optimal union/find algorithm in an intrusive container format.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added QA_CHECK() macro.  QA_CHECK() is used to test a condition in a unit test and fail the entire unit test if the condition is false.  if QA_ASSERT_ON_FAIL is #defined and is non-zero, QA_CHECK() will also assert if the condition is false.  QA_ASSERT_ON_FAIL is useful when developing new unit tests.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Changed netDebugLevel() to netGetDebugLevel()<br>Added netSetDebugLevel()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>sysInterlocked* functions now take unsigned parameters instead of sysSpinLockToken parameters.<br><br>Added sysInterlockedExchangePointer()<br><br>Added sysInterlockedCompareExchangePointer()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>- audEngine::InitWaveSlots no longer exists.<br><br>- InitializeAudio now takes an audio configuration path instead of a root audio path.<br></p>
+<!--END_BLOCK:API CHANGES-->

@@ -1,0 +1,384 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR223 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.2900.3059" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Michael Erickson<BR><B>Sent:</B> Thursday, April 12, 2007 
+3:32 PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> 
+RAGE - WR223 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P><FONT face="Times New Roman">RAGE users,</FONT> </P>
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the WR223 release of RAGE.&nbsp; 
+</FONT><BR><FONT face="Times New Roman" color=#000000>This list is intended to 
+capture changes that end-users of Rage should be aware of – e.g. changes to 
+</FONT><BR><FONT face="Times New Roman" color=#000000>API, functionality, module 
+structure, resource versions, command-lines, code semantics, supported external 
+tools,</FONT><FONT face="Times New Roman" color=#0000ff></FONT> <FONT 
+face="Times New Roman" color=#000000>etc.&nbsp; </FONT></P>
+<P><FONT 
+face="Times New Roman">_____________________________________________<BR></FONT><BR><B><FONT 
+face=Arial color=#0000ff>Tester / samples / vewiers</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([96171]&nbsp; MaxLODSample textures) Adding 
+  a sample file demonstrating how to set up basic LOD's in MAX.</FONT> 
+<BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tools</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([95817]&nbsp; rageShaderMaya scripts) Added 
+  a global variable to turn on/off vertex colouring in Maya.</FONT> 
+  <LI><FONT face="Times New Roman">([95630]&nbsp; rageShaderMaterial 
+  rageShaderMaya scripts) Added the ability to turn Vertex Colour Sets on and 
+  off in the viewer</FONT> 
+  <LI><FONT face="Times New Roman">([96048]&nbsp; 
+  rageUsefulCSharpToolClasses)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added rageNXN.UndoCheckOutFile function 
+      </FONT>
+      <LI><FONT face="Times New Roman">Added ragePerforce.RevertFile function 
+      </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">BUGS FIXED</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">In the latest version of AlienBrain 
+      NxNXMLParameter, "ShowMainDialog" is deprecated in favor of "ShowDialog". 
+      Now, both parameters are set for backwards compatibility. 
+    </FONT><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Graphics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([95615]&nbsp; shadercontrollers)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added support to use a 2-10-10-10 texture 
+    for reflection and refraction.</FONT> 
+    <LI><FONT face="Times New Roman">Added a separate function to create the 
+    reflection viewport.</FONT> 
+    <LI><FONT face="Times New Roman">Made some functions const.</FONT> 
+    <LI><FONT face="Times New Roman">Added BeginReflectionDraw(): This function 
+    should be called before using a water shader. It sets up some necessary 
+    samplers. This was done (and still is done) when the reflection and 
+    refraction maps are drawn, but that's not a good place - lots of things 
+    </FONT><FONT face="Times New Roman" color=#000000>happen inbetween, and they 
+    could undo those sampler states. In fact, the shadow maps do.</FONT> 
+</LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([95811]&nbsp; 
+  shadercontrollers)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>INTEGRATED CHANGESET 
+    </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/95807?ac=10"><B><U><FONT 
+    face="Times New Roman" 
+    color=#000000>95807</FONT></U></B></A><B><U></U></B><U></U><U></U> 
+    <UL>
+      <LI><U><FONT face="Times New Roman" color=#000000>Change 95807 by 
+      mkrehan@SANW-MKREHAN on 2007/04/06 17:36:27</FONT></U> 
+      <LI><FONT face="Times New Roman" color=#000000>Split up the procedural 
+      reflection draw into DrawReflectionMap() and DrawRefractionMap(). Some 
+      applications might need to call them separately in case they render a 
+      shadow map for each one.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>The existing call, Draw(), 
+      still behaves like before and internally calls DrawReflectionMap() and 
+      DrawRefractionMap().</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman" color=#000000>Forgot to mention in the 
+    original changeset: I also added an optional override for the depth texture 
+    in case a different depth texture is to be used for the refraction and water 
+    fog. This is useful if the water is</FONT> <FONT 
+    face="Times New Roman">rendered into an off-screen render target.</FONT> 
+    </LI></UL>
+  <LI><FONT face="Times New Roman">([96107]&nbsp; grcore) Implemented 
+  Acquire/ReleaseThreadOwnership for PS3. We no longer use the master GCM 
+  context pointer; instead, we cache a pointer to it in TLS and when a thread 
+  releases the GPU we just NULL out its context pointer to trap any invalid 
+  access immediately with no extra checking necessary. We also keep track of 
+  which thread owns the GPU, but only for assertions.</FONT> 
+  <LI><FONT face="Times New Roman">([96137]&nbsp; grcore)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added grcDevice::InsertFence, 
+      BlockOnFence, and IsFencePending. Should allow higher-level multithreaded 
+      rendering, etc, to be cleaner. </FONT>
+      <LI><FONT face="Times New Roman">Note that IsFencePending returns true if 
+      the fence is NOT ready yet, which I think is kind of confusing but is 
+      consistent with the Xenon API. IsFencePending always returns true on PC, 
+      and BlockOnFence is a no-op on PC. </FONT>
+      <LI><FONT face="Times New Roman">Needs testing, particularly on 
+      PS3.</FONT> <BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Scripting</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([95828]&nbsp; overview_scripteditor 
+  ragScriptEditor ragScriptEditorShared)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">BUGS FIXED</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Ctrl+P was in conflict between the<I> 
+      Print</I> and<I> Go To Previous Bookmark</I> commands. Removed the 
+      shortcut from the<I> Print</I> command. </FONT>
+      <LI><FONT face="Times New Roman">Ctrl+L was in conflict between 
+      the</FONT><I> <FONT face="Times New Roman">Cut Line to 
+      Clipboard</FONT></I><FONT face="Times New Roman"> and</FONT><I> <FONT 
+      face="Times New Roman">Clear Bookmarks</FONT></I><FONT 
+      face="Times New Roman"> commands. Changed</FONT><I> <FONT 
+      face="Times New Roman">Clear Bookmarks</FONT></I><FONT 
+      face="Times New Roman"> to Ctrl+Alt+L for added safety. </FONT>
+      <LI><FONT face="Times New Roman">Shift+Insert was in conflict between 
+      the</FONT><I> <FONT face="Times New Roman">Insert Code 
+      Snippet</FONT></I><FONT face="Times New Roman"> and</FONT><I> <FONT 
+      face="Times New Roman">Paste From Clipboard</FONT></I><FONT 
+      face="Times New Roman"> commands. Removed the</FONT><I> <FONT 
+      face="Times New Roman">Shift+Insert Paste From Clipboard</FONT></I><FONT 
+      face="Times New Roman"> command because that operation can be done with 
+      Ctrl+V. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">USER INTERFACE CHANGES</FONT></B><FONT 
+    face="Times New Roman">\ </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">After removing the</FONT><I> <FONT 
+      face="Times New Roman">Shift+Insert Paste From Clipboard</FONT></I><FONT 
+      face="Times New Roman"> command, it seemed appropriate to remove two other 
+      duplicates: Ctrl+Insert for</FONT><I> <FONT face="Times New Roman">Copy to 
+      Clipboard</FONT></I><FONT face="Times New Roman"> and Shift+Delete 
+      for</FONT><I> <FONT face="Times New Roman">Cut to 
+      Clipboard</FONT></I><FONT face="Times New Roman">. Ctrl+C still copies and 
+      Ctrl+X still cuts. </FONT>
+      <LI><FONT face="Times New Roman">Added</FONT><I> <FONT 
+      face="Times New Roman">Document Editor Keyboard Commands</FONT></I><FONT 
+      face="Times New Roman"> topic to help file. </FONT>
+      <LI><FONT face="Times New Roman">Added</FONT><I> <FONT 
+      face="Times New Roman">Window Navigation Keyboard Commands</FONT></I><FONT 
+      face="Times New Roman"> topic to help file. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">TESTABLES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Ctrl+PageDown and Ctrl+PageUp are in 
+      conflict between Dockable Window navigation and moving the caret in the 
+      Editor window (navigation takes precedence). I'm speaking with the 
+      SandDock people to see if I can resolve this so it can behave like Visual 
+      Studio.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([95920]&nbsp; scripts) Adding the CPV Fury 
+  tool to the rage tools menu.</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>AI</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([95988]&nbsp; ainav ainavigation)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated change #95983, from RDR2 branch: 
+    </FONT>
+    <LI><FONT face="Times New Roman">Made several changes to the data structures 
+    in navSpaceMesh and related classes. </FONT>
+    <LI><FONT face="Times New Roman">The bool flags in navMeshChunk are now 
+    represented internally as bits in a u16. I had a need to add another flag 
+    but didn't want to increase the memory footprint, and I figure going bool:1 
+    might make cross-platform resourcing messier. </FONT>
+    <LI><FONT face="Times New Roman">Removed the atDNode that was inside of 
+    navMeshChunk. Instead, there is now an array of indices in navSpaceMesh that 
+    stores this information. This is enough to reduce the memory footprint of 
+    navMeshChunk by 16 bytes. The array in navSpaceMesh will need some memory, 
+    but only 2 bytes per chunk that may be currently streamed in (and locked), 
+    which should be considerably less for a large world. </FONT>
+    <LI><FONT face="Times New Roman">Moved the flag indicating that a 
+    navMeshChunk needs to be reset, from navMeshChunkSubgrid to navMeshChunk. 
+    Resetting chunks is a concept that already exists at the 
+    navSpaceMesh/navMeshChunk level, so it makes some sense to have the concept 
+    of an optional reset there too. </FONT>
+    <LI><FONT face="Times New Roman">Added an array to navSpaceMesh for keeping 
+    track of the indices of the chunks that need to be reset, and made use of it 
+    in BeforeSearch(). </FONT>
+    <LI><FONT face="Times New Roman">Increased the navigation resource version, 
+    as these changes have made existing resources incompatible. </FONT>
+    <LI><FONT face="Times New Roman">Added a profiling timer for 
+    navSpaceMesh::BeforeSearch(). </FONT>
+    <LI><B><FONT face="Times New Roman">Performance changes:</FONT></B> 
+    <UL>
+      <LI><FONT face="Times New Roman">This can be a major optimization for 
+      games that have a large number of chunks, as before every time a new 
+      navigation query was being processed, it would loop over all the 
+      navMeshChunk objects and call Reset() on them. In our game we've got more 
+      than 7k of these and it could take several ms to do this, mostly due to a 
+      huge number of L1 cache misses. Running it on a separate thread was 
+      obscuring most of this cost, but as in some cases this would happen 
+      several times per frame, I expect that the thrashed L1 cache would have 
+      had a significant negative effect on over all performance. </FONT>
+      <LI><FONT face="Times New Roman">It should also save some unstreamed 
+      memory, at least 12 bytes per chunk or more if the reset/streaming arrays 
+      are made smaller than the total number of chunks. </FONT>
+      <LI><FONT face="Times New Roman">Calls to navSpaceMesh::StreamingUnlock() 
+      may be more expensive than before, but I believe this function may not be 
+      in use at all. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">API changes:</FONT></B> 
+    <UL>
+      <LI><FONT face="Times New Roman">Several navigation data load functions 
+      now take an optional parameter for whether the new runtime arrays should 
+      be allocated automatically. In most cases, there should be no need to 
+      change the user code, but if custom resource builders are used they may 
+      need to be set to prevent the allocation of these arrays. Both the 
+      DeclareStruct() function and resource constructors should catch this (with 
+      a failed assert) if it's a problem. Also, users that have many more 
+      navMeshChunk objects than what's actually in use at any given time may 
+      want to </FONT>
+      <LI><FONT 
+      face="Times New Roman">navLevelGridWorld::InternalHierarchySetup() now 
+      takes an additional parameter, which has a reasonable default value. This 
+      function is called from inside the virtual HierarchySetup(), and the user 
+      can now control how large to make the newly introduced chunk index arrays 
+      for streaming and resetting. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">You will need new navigation resources 
+    for this.</FONT></B> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Networking</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([96023]&nbsp; common rline xlast2c 
+  sample_snet snet exes)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Stats writing and reading on the PS3: 
+    </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">rlSession caches stats for each gamer. 
+      Only the last value written is cached. </FONT>
+      <LI><FONT face="Times New Roman">These cached stats are automatically 
+      submitted when the rlSession ends, or when a player leaves early (as 
+      required by Atlas). </FONT>
+      <LI><FONT face="Times New Roman">Reading by rank and gamer implemented for 
+      PS3. </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">Arbitrated sessions for Xenon and PS3. 
+    snStartTask now goes through these steps: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Host does arbitration initialization. 
+      This is mostly necessary for the PS3, as you must create a session with 
+      Atlas and get information that must be distributed to each participant. 
+      </FONT>
+      <LI><FONT face="Times New Roman">Host sends out "register for arbitration" 
+      messages to every peer. Peers respond with arbitration info the host will 
+      need later. </FONT>
+      <LI><FONT face="Times New Roman">Host then asks the arbitration service to 
+      finalize the list of peers that it will accept. </FONT>
+      <LI><FONT face="Times New Roman">Host then drops any peers that aren't on 
+      that list, tells remaining peers to do the same, and then communicates 
+      peer arbitration info that peers will need to report stats for each other 
+      (required for PS3). </FONT>
+      <LI><FONT face="Times New Roman">Host starts session at the rlSession 
+      level. </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">Updated rlGamespyTitleId to take Atlas rule 
+    set version, and pointer to ATLAS_GET_KEY() function (defined in the files 
+    created by the Atlas web tool). Currently these files require some manual 
+    tweaking; I am working with Gamespy on getting this issue resolved. </FONT>
+    <LI><FONT face="Times New Roman">Updated XLAST2C output to allow 
+    Leaderboard::GetFieldNameFromFieldId() to also return names for UpdateRecord 
+    field. This is total kludge that is necessary on the PS3 when writing stats. 
+    </FONT>
+    <LI><FONT face="Times New Roman">Eliminate possible multiple define of 
+    GSI_COMMON_DEBUG</FONT> 
+    <LI><FONT face="Times New Roman">Minor cleanup in platform-specific enums in 
+    rl.h</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([96001]&nbsp; rline)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Added rlStats::WriteScore() - writes 
+      relative score which is used to compute skill.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([96041]&nbsp; snet) When creating a session, 
+  host will add themselves to a public slot if available, and a private slot 
+  otherwise.</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Audio</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([96267]&nbsp; rave SoundBrowser Nodes 
+  SoundHeirarchyViewer) Added functionality to collapse sound names in the sound 
+  browser and sound heirarchy<BR></FONT><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([95815]&nbsp; sample_physics atl 
+  pharticulated phbullet physics RageCore vector)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API ADDITION</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added a Matrix33 class. This can be used 
+      to reduce memory size of objects for better cache friendlyness, etc. 
+      </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">PERFORMANCE CHANGE</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Optmizations and memory reductions for 
+      physics system. About 3% faster for the rigid-body system.</FONT> 
+    </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([95814]&nbsp; phbound) Added a new static 
+  bound option, SetOctreeAsBVH, which tells the system to treat all Octrees as 
+  BVH's when loading from ASCII. This is so we can test out BVH bounds in games 
+  without having to reexport anything.</FONT> 
+  <LI><FONT face="Times New Roman">([95916]&nbsp; sample_physics roofend) Added 
+  new physics demo page with an homage to Bullet: my impression of the </FONT><A 
+  href="http://www.continuousphysics.com/ftp/pub/test/physics/movies/bullet_house_demolition_realtime.mov"><U><FONT 
+  face="Times New Roman" color=#0000ff>Bullet House</FONT></U></A><FONT 
+  face="Times New Roman">. It's a little intense for actual game use, but it 
+  looks pretty cool when falling down.</FONT> 
+  <LI><FONT face="Times New Roman">([95648]&nbsp; fragment) Added frag cache 
+  heap debug bank widget to fragmanager</FONT> 
+  <LI><FONT face="Times New Roman">([95583]&nbsp; phbullet phspurs)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Changed the normal used by the penetration 
+    solvers to determine the world space points of deepest penetration (from the 
+    one used for depenetration to the one returned by GJK) because the depth 
+    value we're using with it is along that normal.</FONT> 
+    <LI><FONT face="Times New Roman">This seems to fix the problem that I was 
+    catching with the triangle penetration depth solver where the collision 
+    normals were indicating an edge collision but the collision points were not 
+    on the edge. This was causing the normal clamping to not always be working 
+    properly because the normal clamping checks for proximity to a triangle edge 
+    to determine whether to clamp. (Note that normal clamping still doesn't work 
+    quite right but that's due to a separate problem that will be fixed by my 
+    next submission.)</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([95954]&nbsp; phbullet)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Made it so that the triangle penetration 
+    solver knows about edge normals and uses them when testing directions in 
+    which to resolve penetration. This is better because then the penetration 
+    solver won't pick an axis to resolve penetration that pushes the other 
+    object into a neighboring triangle as long as the edge normals are set up 
+    properly (which I also added to 
+    btConvexTriangleCallback::ProcessTriangle()). </FONT>
+    <LI><FONT face="Times New Roman">All of this is controlled by a #define 
+    EDGE_NORMALS_IN_TRIANGLE_SHAPE in phbullet/TriangleShape.h so that it can be 
+    disabled for trouble-shooting purposes. It is being committed 
+    enabled.</FONT> 
+    <LI><FONT face="Times New Roman">With this commit we're getting closer to 
+    being able to get rid of normal clamping which I think will be a positive 
+    thing. I still need to make one more improvement before I actually do that, 
+    however.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([96028]&nbsp; phbound phcore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added a pseudo implementation of 
+    phBoundBVH::CullSpherePolys that just wraps a call to 
+    phBoundBVH::CullSphereOOBB. Added phBoundCuller::SetBoxDataFromSphere to 
+    support that function.</FONT> 
+    <LI><FONT face="Times New Roman">Added phPolygon::RemoveVertex() that 
+    removes a vert from a quad to turn it into a tri (does not recalc 
+    normal).</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Animation</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([95797]&nbsp; crmotiontree)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Basic pushing down of filters. Pushes down 
+    higher level filters to cull work out of lower level parts of the tree. 
+    </FONT>
+    <LI><FONT face="Times New Roman">Needs further work. In particular, can only 
+    push down to leaf nodes that don't already have a filter (it should instead 
+    draw from a pool of combining crFrameFilters to allow multiple filters to be 
+    pushed down onto a single leaf node). </FONT>
+    <LI><FONT face="Times New Roman">Produced nearly 50% performance improvement 
+    in my test case (though projects won't get anything like that sort of gain). 
+    However, it does mean a single filter, controlling the lod of character (ie 
+    culling out face bones/hands) can be placed at top of the tree, which will 
+    now be pushed down and save a huge amount of computation. This is a 
+    relatively easy thing to add in a project, controlled by say character 
+    distance, or visibility, but it will produce a large saving in the total 
+    cost of updating all characters. </FONT><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Particles</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([95904]&nbsp; rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added some API calls to ptxmanager for 
+    [get/set] [depth/frame] buffers </FONT>
+    <LI><FONT face="Times New Roman">Ensure we don't send down null textures to 
+    the shader </FONT>
+    <LI><FONT face="Times New Roman">Added backwards compatibility to load 
+    ptxrules from ptxemitrules </FONT></LI></UL></LI></UL></BODY></HTML>

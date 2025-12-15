@@ -1,0 +1,72 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2012
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CurveEditorSample", "ui\EditorSamples\CurveEditorSample\CurveEditorSample.csproj", "{14AF6C2B-A66E-4DDC-B8A0-C70CFCA25CE4}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Core", "Core", "{BB3A45D0-9CAF-49BC-B4F1-ADE90A5135DC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RSG.Base", "..\..\..\base\tools\libs\RSG.Base\RSG.Base.csproj", "{B7441053-E1C0-47DE-B9B1-3B1E8F1F46EE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RSG.Interop.Microsoft", "..\..\..\base\tools\libs\RSG.Interop.Microsoft\RSG.Interop.Microsoft.csproj", "{D60A927E-AB34-4307-B06F-C075F349AD0D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RSG.Editor", "ui\libs\RSG.Editor\RSG.Editor.csproj", "{98738EBA-2919-433A-A584-94F074CD463A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RSG.Editor.Controls", "ui\libs\RSG.Editor.Controls\RSG.Editor.Controls.csproj", "{46A3D480-2E10-4FE7-9437-DD296CABAE1A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RSG.Editor.Controls.CurveEditor", "ui\libs\RSG.Editor.Controls.CurveEditor\RSG.Editor.Controls.CurveEditor.csproj", "{78E36DC0-71B6-439E-9C60-67BF3F194B81}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RSG.Editor.Controls.ZoomCanvas", "ui\libs\RSG.Editor.Controls.ZoomCanvas\RSG.Editor.Controls.ZoomCanvas.csproj", "{0C58B1C3-B626-45E6-8327-C9A2572FBFCB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GameViewportSample", "ui\EditorSamples\GameViewportSample\GameViewportSample.csproj", "{2EDC882C-68C5-488A-A512-73E443DC63F7}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{14AF6C2B-A66E-4DDC-B8A0-C70CFCA25CE4}.Debug|x64.ActiveCfg = Debug|x64
+		{14AF6C2B-A66E-4DDC-B8A0-C70CFCA25CE4}.Debug|x64.Build.0 = Debug|x64
+		{14AF6C2B-A66E-4DDC-B8A0-C70CFCA25CE4}.Release|x64.ActiveCfg = Release|x64
+		{14AF6C2B-A66E-4DDC-B8A0-C70CFCA25CE4}.Release|x64.Build.0 = Release|x64
+		{B7441053-E1C0-47DE-B9B1-3B1E8F1F46EE}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{B7441053-E1C0-47DE-B9B1-3B1E8F1F46EE}.Debug|x64.Build.0 = Debug|Any CPU
+		{B7441053-E1C0-47DE-B9B1-3B1E8F1F46EE}.Release|x64.ActiveCfg = Release|Any CPU
+		{B7441053-E1C0-47DE-B9B1-3B1E8F1F46EE}.Release|x64.Build.0 = Release|Any CPU
+		{D60A927E-AB34-4307-B06F-C075F349AD0D}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{D60A927E-AB34-4307-B06F-C075F349AD0D}.Debug|x64.Build.0 = Debug|Any CPU
+		{D60A927E-AB34-4307-B06F-C075F349AD0D}.Release|x64.ActiveCfg = Release|Any CPU
+		{D60A927E-AB34-4307-B06F-C075F349AD0D}.Release|x64.Build.0 = Release|Any CPU
+		{98738EBA-2919-433A-A584-94F074CD463A}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{98738EBA-2919-433A-A584-94F074CD463A}.Debug|x64.Build.0 = Debug|Any CPU
+		{98738EBA-2919-433A-A584-94F074CD463A}.Release|x64.ActiveCfg = Release|Any CPU
+		{98738EBA-2919-433A-A584-94F074CD463A}.Release|x64.Build.0 = Release|Any CPU
+		{46A3D480-2E10-4FE7-9437-DD296CABAE1A}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{46A3D480-2E10-4FE7-9437-DD296CABAE1A}.Debug|x64.Build.0 = Debug|Any CPU
+		{46A3D480-2E10-4FE7-9437-DD296CABAE1A}.Release|x64.ActiveCfg = Release|Any CPU
+		{46A3D480-2E10-4FE7-9437-DD296CABAE1A}.Release|x64.Build.0 = Release|Any CPU
+		{78E36DC0-71B6-439E-9C60-67BF3F194B81}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{78E36DC0-71B6-439E-9C60-67BF3F194B81}.Debug|x64.Build.0 = Debug|Any CPU
+		{78E36DC0-71B6-439E-9C60-67BF3F194B81}.Release|x64.ActiveCfg = Release|Any CPU
+		{78E36DC0-71B6-439E-9C60-67BF3F194B81}.Release|x64.Build.0 = Release|Any CPU
+		{0C58B1C3-B626-45E6-8327-C9A2572FBFCB}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{0C58B1C3-B626-45E6-8327-C9A2572FBFCB}.Debug|x64.Build.0 = Debug|Any CPU
+		{0C58B1C3-B626-45E6-8327-C9A2572FBFCB}.Release|x64.ActiveCfg = Release|Any CPU
+		{0C58B1C3-B626-45E6-8327-C9A2572FBFCB}.Release|x64.Build.0 = Release|Any CPU
+		{2EDC882C-68C5-488A-A512-73E443DC63F7}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{2EDC882C-68C5-488A-A512-73E443DC63F7}.Debug|x64.Build.0 = Debug|Any CPU
+		{2EDC882C-68C5-488A-A512-73E443DC63F7}.Release|x64.ActiveCfg = Release|Any CPU
+		{2EDC882C-68C5-488A-A512-73E443DC63F7}.Release|x64.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{B7441053-E1C0-47DE-B9B1-3B1E8F1F46EE} = {BB3A45D0-9CAF-49BC-B4F1-ADE90A5135DC}
+		{D60A927E-AB34-4307-B06F-C075F349AD0D} = {BB3A45D0-9CAF-49BC-B4F1-ADE90A5135DC}
+		{98738EBA-2919-433A-A584-94F074CD463A} = {BB3A45D0-9CAF-49BC-B4F1-ADE90A5135DC}
+		{46A3D480-2E10-4FE7-9437-DD296CABAE1A} = {BB3A45D0-9CAF-49BC-B4F1-ADE90A5135DC}
+		{78E36DC0-71B6-439E-9C60-67BF3F194B81} = {BB3A45D0-9CAF-49BC-B4F1-ADE90A5135DC}
+		{0C58B1C3-B626-45E6-8327-C9A2572FBFCB} = {BB3A45D0-9CAF-49BC-B4F1-ADE90A5135DC}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,67 @@
+<?xml version='1.0'?>
+<!-- 
+	File: %RS_TOOLSCONFIG%/deployments.xml
+	Description: GTA5 top-level deployment server configuration.
+	
+	Author: Liam Anderson <liam.anderson@rockstarnorth.com>
+	Date: 06 May, 2014
+-->
+<deployments>
+	<!-- Server List -->
+	<servers default="dev">
+		<!-- Main dev label server -->
+		<server name="dev"
+			address="rsgsansta3"
+			http_port="80"
+			https_port="443"
+			tcp_port="9000"
+			db_name="toolslabeler"
+			db_location="rsgsansta1"
+			db_username="label_user"
+			db_password="B0bL4b3l"
+			command_timeout="1200"
+			using_iis="true"
+			dialect="NHibernate.Dialect.MySQLDialect"
+			driver="NHibernate.Driver.MySqlDataDriver"
+			db_table_prefix="rdr3dev"
+			read_only="false"
+			debug_mode="false"/>
+		
+		<!-- Local development server (console hosted) -->
+		<server name="local"
+			address="localhost"
+			http_port="8080"
+			https_port="8081"
+			tcp_port="9090"
+			db_name="deployment_rdr"
+			db_location="localhost"
+			db_username="root"
+			db_password="password"
+			command_timeout="1200"
+			using_iis="false"
+			dialect="NHibernate.Dialect.MySQLDialect"
+			driver="NHibernate.Driver.MySqlDataDriver"
+			db_table_prefix="rdr3dev"
+			read_only="false"
+			debug_mode="true"/>
+			
+		<!-- Local development server (IIS) -->
+		<server name="local_iis"
+			address="localhost"
+			http_port="80"
+			https_port="443"
+			tcp_port="9000"
+			db_name="deployment_rdr"
+			db_location="localhost"
+			db_username="root"
+			db_password="password"
+			command_timeout="1200"
+			using_iis="true"
+			dialect="NHibernate.Dialect.MySQLDialect"
+			driver="NHibernate.Driver.MySqlDataDriver"
+			db_table_prefix="rdr3dev"
+			read_only="false"
+			debug_mode="true"/>
+	</servers>
+</deployments>
+

@@ -1,0 +1,176 @@
+<tasks xmlns:cb="urn:ccnet.config.builder">
+	<cb:scope 	logfile="$(log_dir)/$(level)_$(ip_log_file).log" 
+			build_dir = "$(drive)\$(game)\build\$(buildbranch)"
+			build_name="psn_beta"	
+			pub_folder="$(RS_ASSETS)\cruisecontrol_builds\texturetester\$(build_name)"
+			stats_file = "analysis.zip"
+			stats_capture_dir = "$(build_dir)"
+			stats_capture_full_path = "$(stats_capture_dir)\$(stats_file)"					
+			msg_prefix = "[colourise=black]INFO_MSG:"
+			msg_timeout = "60"
+			exe = "game_psn_$(build_config)_snc.self"
+			exe_full_path="$(drive)\$(game)\build\$(buildbranch)\$(exe)"
+			art_build_latest = "$(artifacts_dir)\builds\latest"
+		  >
+
+		<exec 	executable="cmd.exe" buildArgs='/C echo "$(msg_prefix) *** SYNC SCRIPTS ***"' buildTimeoutSeconds="$(msg_timeout)"/>
+
+		<exec>
+			<executable>ruby</executable>
+			<buildArgs>$(RS_TOOLSROOT)\lib\util\perforce\p4_sync.rb $(toolp4root)/...#head</buildArgs>
+			<abortOnFail>false</abortOnFail>
+			<description>Syncing tools</description>
+		</exec>
+
+
+		<exec 	executable="cmd.exe" buildArgs='/C echo "$(msg_prefix) *** SYNC BUILDS ***"' buildTimeoutSeconds="$(msg_timeout)"/>
+
+		<exec>
+			<executable>ruby</executable>
+			<buildArgs>$(RS_TOOLSROOT)\lib\util\perforce\p4_sync.rb $(gamep4root)/assets/cruisecontrol_builds/$(function)/$(build_name)/...#head</buildArgs>
+			<abortOnFail>false</abortOnFail>
+			<description>Syncing tools</description>
+		</exec>
+
+		<exec 	executable="cmd.exe" buildArgs='/C echo "$(msg_prefix) *** KILL SYSTRAY ***"' buildTimeoutSeconds="$(msg_timeout)"/>
+
+		<exec 	executable="ruby" 	                       
+			buildArgs="$(scripts_dir)\kill_process.rb --process_name=systrayrfs.exe"   
+			description="Killing SysTrayRfs"
+			abortOnFail="true"			
+			buildTimeoutSeconds="60" />
+
+		<exec 	executable="cmd.exe" buildArgs='/C echo "$(msg_prefix) *** PING DEVKIT ***"' buildTimeoutSeconds="$(msg_timeout)"/>
+
+		<exec 	executable="ruby" 	                       
+			buildArgs="$(scripts_dir)\ping.rb --ip_address=$(ip) --retries=10"   
+			description="Pinging devkit"
+			abortOnFail="true"			
+			buildTimeoutSeconds="60"/>
+
+		<exec 	executable="cmd.exe" buildArgs='/C echo "$(msg_prefix) *** START TARGETMANGER ***"' buildTimeoutSeconds="$(msg_timeout)"/>
+
+		<exec 	executable="ruby" 	                       
+			buildArgs="$(scripts_dir)\kill_process.rb --process_name=ps3tm.exe"   
+			description="Killing PS3 Target Manager"
+			abortOnFail="true"			
+			buildTimeoutSeconds="3600" />
+
+		<exec 	executable="cmd.exe" buildArgs='/C echo "$(msg_prefix) *** CONNECT TARGETMANGER TO DEVKIT ***"' buildTimeoutSeconds="$(msg_timeout)"/>
+
+		<exec 	executable="ps3tm.exe"          
+			buildArgs="-t $(ip) -c"   
+			description="Connecting to devkit with Target manager"
+			abortOnFail="true"
+			buildTimeoutSeconds="-1"/>
+
+		<exec 	executable="cmd.exe" buildArgs='/C echo "$(msg_prefix) *** START SYSTRAY ***"' buildTimeoutSeconds="$(msg_timeout)"/>
+
+		<exec 	executable="$(RS_TOOLSBIN)\systrayrfs.exe"          
+			buildArgs="-trusted"   
+			description="Starting up SysTrayRfs"
+			abortOnFail="true"
+			buildTimeoutSeconds="-1"/>
+
+		<exec 	executable="cmd.exe" buildArgs='/C echo "$(msg_prefix) *** START RAG ***"' buildTimeoutSeconds="$(msg_timeout)"/>
+
+		<exec 	executable="ruby"          
+			buildArgs="$(scripts_dir)\run_process.rb --executable=%RS_TOOLSBIN%\rag\rag.exe"   
+			description="Starting up RAG if required"
+			abortOnFail="true"
+			buildTimeoutSeconds="-1"/>
+
+		<exec 	executable="cmd.exe" buildArgs='/C echo "$(msg_prefix) *** MAKE LOG DIR ***"' buildTimeoutSeconds="$(msg_timeout)"/>
+
+		<exec 	executable="cmd.exe"          
+			buildArgs="/C mkdir $(log_dir)"   
+			description="Making log_dir"
+			abortOnFail="true"
+			buildTimeoutSeconds="-1"/>
+
+		<exec 	executable="cmd.exe" buildArgs='/C echo "$(msg_prefix) *** CHECK SELF EXISTS ***"' buildTimeoutSeconds="$(msg_timeout)"/>
+
+		<exec 	executable="cmd.exe" 
+			buildArgs="/C dir $(exe_full_path)"  
+			description="Checking Self Exists"
+			abortOnFail="true"
+			buildTimeoutSeconds="3600"/>
+
+		<exec 	executable="cmd.exe" buildArgs='/C echo "$(msg_prefix) *** ERASE LAST LOG ***"' buildTimeoutSeconds="$(msg_timeout)"/>
+
+		<exec 	executable="cmd.exe"          
+			buildArgs="/C echo _ > $(logfile)"   
+			description="Erase last log"
+			abortOnFail="false"
+			buildTimeoutSeconds="-1"/>		
+
+		<exec 	executable="cmd.exe" buildArgs='/C echo "$(msg_prefix) *** LAUNCH GAME ***"' buildTimeoutSeconds="$(msg_timeout)"/>
+		
+		<exec 	executable="cmd.exe" 
+			buildArgs="$(RS_TOOLSROOT)\TextureAnalysis\run_label.bat"  
+			description="Running Game On Devkit"
+			buildTimeoutSeconds="36000"/>		
+
+		<exec 	executable="cmd.exe" buildArgs='/C echo "$(msg_prefix) *** PARSE LOG ***"' buildTimeoutSeconds="$(msg_timeout)"/>
+
+		<exec 	executable="ruby" 	                       
+			buildArgs="$(scripts_dir)\smoketest\spit_error.rb --callstack --filename=$(logfile) $(errorsarenotfail)"   
+			description="Parsing Logfile And Spitting Errors"
+			buildTimeoutSeconds="1000"/>
+
+		<exec 	executable="cmd.exe" buildArgs='/C echo "$(msg_prefix) *** CHECK analysis.zip EXISTS ***"' buildTimeoutSeconds="$(msg_timeout)"/>
+
+		<exec 	executable="ruby"
+			buildArgs="$(scripts_dir)\smoketest\check_files.rb $(stats_capture_full_path)"
+			description="CHECK STATS.XML EXISTS"
+			abortOnFail="false"
+			buildTimeoutSeconds="1000"/>
+
+		<exec 	executable="cmd.exe" buildArgs='/C echo "$(msg_prefix) *** ROBOCOPY CAPTURE DATA TO ARTIFACT BUILD DIR ***"' buildTimeoutSeconds="$(msg_timeout)"/>
+
+		<exec 	executable="cmd.exe"
+			buildArgs="/C robocopy $(stats_capture_dir) $(art_build_latest) $(stats_file)"
+			description="ROBOCOPY CAPTURE DATA TO ARTIFACT BUILD DIR"
+			abortOnFail="false"
+			buildTimeoutSeconds="3600"/>
+			
+		<exec 	executable="cmd.exe" buildArgs='/C echo "$(msg_prefix) *** ROBOCOPY JPGS TO ARTIFACT BUILD DIR ***"' buildTimeoutSeconds="$(msg_timeout)"/>
+
+		<exec 	executable="cmd.exe"
+			buildArgs="/C robocopy $(stats_capture_dir) $(art_build_latest) *.jpg"
+			description="ROBOCOPY JPGS TO ARTIFACT BUILD DIR"
+			abortOnFail="false"
+			buildTimeoutSeconds="3600"/>	
+
+		<exec 	executable="cmd.exe" buildArgs='/C echo "$(msg_prefix) *** KILL SYSTRAY ***"' buildTimeoutSeconds="$(msg_timeout)"/>
+
+		<exec 	executable="ruby" 	                       
+			buildArgs="$(scripts_dir)\kill_process.rb --process_name=systrayrfs.exe"  
+			description="Killing SysTrayRfs"
+			buildTimeoutSeconds="1000"/>
+
+		<exec 	executable="cmd.exe" buildArgs='/C echo "$(msg_prefix) *** DISCONNECT TARGET MANAGER ***"' buildTimeoutSeconds="$(msg_timeout)"/>
+
+		<exec 	executable="ps3tm.exe"          
+			buildArgs="-t $(ip) -d"   
+			description="Disconnecting to devkit with Target manager"
+			abortOnFail="true"
+			buildTimeoutSeconds="-1"/>
+
+		<exec 	executable="cmd.exe" buildArgs='/C echo "$(msg_prefix) *** MOVE LAST LOG ***"' buildTimeoutSeconds="$(msg_timeout)"/>
+
+		<exec 	executable="cmd.exe"          
+			buildArgs="/C move /Y $(logfile) $(logfile).lastread"   
+			description="Move last log to prevent stale logs"
+			abortOnFail="false"
+			buildTimeoutSeconds="-1"/>	
+		
+		<exec 	executable="cmd.exe" buildArgs='/C echo "$(msg_prefix) *** MOVE LAST $(stats_capture_full_path) ***"' buildTimeoutSeconds="$(msg_timeout)"/>
+		
+		<exec 	executable="cmd.exe"          
+			buildArgs="/C move /Y $(stats_capture_full_path) $(stats_capture_full_path).last"   
+			description="Move last log to prevent stale logs"
+			abortOnFail="false"
+			buildTimeoutSeconds="-1"/>						
+	</cb:scope>
+</tasks>

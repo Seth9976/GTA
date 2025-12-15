@@ -1,0 +1,266 @@
+//Microsoft Developer Studio generated resource script.
+//
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#include "afxres.h"
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// English (U.S.) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
+#ifdef _WIN32
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+#pragma code_page(1252)
+#endif //_WIN32
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "#include ""afxres.h""\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "\r\n"
+    "\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// String Table
+//
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_LIBDESCRIPTION      "UVW machine"
+    IDS_CATEGORY            "Rockstar North"
+    IDS_CLASS_NAME          "UVWmachine"
+    IDS_PARAMS              "Parameters"
+    IDS_VERSION             "3.0.3"
+END
+
+#endif    // English (U.S.) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+/////////////////////////////////////////////////////////////////////////////
+// English (U.K.) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENG)
+#ifdef _WIN32
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_UK
+#pragma code_page(1252)
+#endif //_WIN32
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog
+//
+
+IDD_VTX_PANEL DIALOG DISCARDABLE  0, 0, 108, 156
+STYLE WS_CHILD | WS_VISIBLE
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL         "Translate",IDC_MOUSETRANSLATE_BUTTON,"CustButton",
+                    WS_TABSTOP,20,17,66,13
+    CONTROL         "",IDC_UCOORD_EDIT,"CustEdit",WS_TABSTOP,21,49,23,10
+    CONTROL         "",IDC_UCOORD_SPIN,"SpinnerControl",0x0,45,49,7,10
+    CONTROL         "",IDC_VCOORD_EDIT,"CustEdit",WS_TABSTOP,64,49,23,10
+    CONTROL         "",IDC_VCOORD_SPIN,"SpinnerControl",0x0,88,49,7,10
+    CTEXT           "Written by Adam Fowler DMA Design 1999",
+                    IDC_EXPORT_TEXT_1,13,91,81,16
+    CTEXT           "Version 1.0",IDC_VERSION,29,141,50,8
+    CONTROL         111,IDC_DMAMAN_STATIC,"Static",SS_BITMAP,37,110,32,30
+    LTEXT           "U:",IDC_UCOORD_LABEL,13,49,8,8
+    LTEXT           "V:",IDC_VCOORD_LABEL,57,49,8,8
+    GROUPBOX        "Explicit UV",IDC_EXPLICIT_STATIC,4,37,100,28
+    GROUPBOX        "Mouse operations",IDC_MOUSE_STATIC,4,7,100,29
+END
+
+IDD_FACE_PANEL DIALOG DISCARDABLE  0, 0, 108, 448
+STYLE WS_CHILD | WS_VISIBLE
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL         "Face selection",IDC_FACE_TOOLBAR,"CustToolbar",
+                    WS_TABSTOP,8,12,48,17
+    GROUPBOX        "Selection:",IDC_SELECTION_STATIC,4,3,100,32
+    CONTROL         "By Vertex",IDC_BYVERTEX_CHECK,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,58,16,43,8
+    GROUPBOX        "Face Operations",IDC_EDIT_STATIC,4,37,100,29
+    PUSHBUTTON      "Rotate",IDC_ROTATE_BUTTON,20,47,66,13
+    CTEXT           "Written by Adam Fowler Modified by Greg Smith Rockstar North\n 1999 - 2004",
+                    IDC_EXPORT_TEXT_1,15,360,81,31
+    CTEXT           "Version 1.1",IDC_VERSION,29,429,50,8
+    CONTROL         111,IDC_DMAMAN_STATIC,"Static",SS_BITMAP,39,394,32,30
+    GROUPBOX        "Vertex Operations",IDC_STATIC,4,68,100,59
+    PUSHBUTTON      "Rotate 90°",IDC_ROTATE90_BUTTON,20,80,66,13
+    PUSHBUTTON      "Flip U coordinates",IDC_FLIPU_BUTTON,20,94,66,13
+    PUSHBUTTON      "Flip V coordinates",IDC_FLIPV_BUTTON,20,108,66,13
+    GROUPBOX        "Explicit UVs",IDC_STATIC,5,290,100,66
+    CONTROL         "",IDC_UCOORD_EDIT,"CustEdit",WS_TABSTOP,21,301,23,10
+    CONTROL         "",IDC_UCOORD_SPIN,"SpinnerControl",0x0,45,301,7,10
+    LTEXT           "U:",IDC_UCOORD_LABEL,13,302,8,8
+    CONTROL         "",IDC_VCOORD_EDIT,"CustEdit",WS_TABSTOP,65,301,23,10
+    CONTROL         "",IDC_VCOORD_SPIN,"SpinnerControl",0x0,89,301,7,10
+    LTEXT           "V:",IDC_VCOORD_LABEL,57,302,8,8
+    CONTROL         "",IDC_UCOORD_EDIT2,"CustEdit",WS_TABSTOP,21,313,23,10
+    CONTROL         "",IDC_UCOORD_SPIN2,"SpinnerControl",0x0,45,313,7,10
+    LTEXT           "U:",IDC_UCOORD_LABEL2,13,314,8,8
+    CONTROL         "",IDC_VCOORD_EDIT2,"CustEdit",WS_TABSTOP,65,313,23,10
+    CONTROL         "",IDC_VCOORD_SPIN2,"SpinnerControl",0x0,89,313,7,10
+    LTEXT           "V:",IDC_VCOORD_LABEL2,57,314,8,8
+    CONTROL         "",IDC_UCOORD_EDIT3,"CustEdit",WS_TABSTOP,21,326,23,10
+    CONTROL         "",IDC_UCOORD_SPIN3,"SpinnerControl",0x0,45,326,7,10
+    LTEXT           "U:",IDC_UCOORD_LABEL3,13,327,8,8
+    CONTROL         "",IDC_VCOORD_EDIT3,"CustEdit",WS_TABSTOP,65,326,23,10
+    CONTROL         "",IDC_VCOORD_SPIN3,"SpinnerControl",0x0,89,326,7,10
+    LTEXT           "V:",IDC_VCOORD_LABEL3,57,327,8,8
+    CONTROL         "",IDC_UCOORD_EDIT4,"CustEdit",WS_TABSTOP,21,338,23,10
+    CONTROL         "",IDC_UCOORD_SPIN4,"SpinnerControl",0x0,45,338,7,10
+    LTEXT           "U:",IDC_UCOORD_LABEL4,13,340,8,8
+    CONTROL         "",IDC_VCOORD_EDIT4,"CustEdit",WS_TABSTOP,65,338,23,10
+    CONTROL         "",IDC_VCOORD_SPIN4,"SpinnerControl",0x0,89,338,7,10
+    LTEXT           "V:",IDC_VCOORD_LABEL4,57,340,8,8
+    GROUPBOX        "Mouse operations",IDC_MOUSE_STATIC,4,129,100,156
+    CONTROL         "",IDC_UORIGIN_EDIT,"CustEdit",WS_TABSTOP,23,265,23,10
+    CONTROL         "",IDC_UORIGIN_SPIN,"SpinnerControl",0x0,47,265,7,10
+    LTEXT           "U:",IDC_UORIGIN_LABEL,15,266,8,8
+    CONTROL         "",IDC_VORIGIN_EDIT,"CustEdit",WS_TABSTOP,67,265,23,10
+    CONTROL         "",IDC_VORIGIN_SPIN,"SpinnerControl",0x0,91,265,7,10
+    LTEXT           "V:",IDC_VORIGIN_LABEL,59,266,8,8
+    LTEXT           "Rotate/Scale Origin:",IDC_ORIGIN_STATIC,15,255,82,8
+    CONTROL         "Rotate",IDC_MOUSEROTATE_BUTTON,"CustButton",WS_TABSTOP,
+                    20,190,66,13
+    CONTROL         "Scale",IDC_MOUSESCALE_BUTTON,"CustButton",WS_TABSTOP,20,
+                    205,66,13
+    CONTROL         "Translate",IDC_MOUSETRANSLATE_BUTTON,"CustButton",
+                    WS_TABSTOP,20,145,66,13
+    CONTROL         "Translate U",IDC_MOUSETRANSLATEU_BUTTON,"CustButton",
+                    WS_TABSTOP,20,160,66,13
+    CONTROL         "Translate V",IDC_MOUSETRANSLATEV_BUTTON,"CustButton",
+                    WS_TABSTOP,20,175,66,13
+    CONTROL         "Scale U",IDC_MOUSESCALEU_BUTTON,"CustButton",WS_TABSTOP,
+                    20,220,66,13
+    CONTROL         "Scale V",IDC_MOUSESCALEV_BUTTON,"CustButton",WS_TABSTOP,
+                    20,235,66,13
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// DESIGNINFO
+//
+
+#ifdef APSTUDIO_INVOKED
+GUIDELINES DESIGNINFO DISCARDABLE 
+BEGIN
+    IDD_VTX_PANEL, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 101
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 149
+    END
+
+    IDD_FACE_PANEL, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 101
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 441
+    END
+END
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Bitmap
+//
+
+IDB_FACESEL             BITMAP  DISCARDABLE     "facesel.bmp"
+IDB_FACESEL_MASK        BITMAP  DISCARDABLE     "facesel_.bmp"
+IDB_DMAMAN              BITMAP  DISCARDABLE     "dmaman48x48.bmp"
+
+#ifndef _MAC
+/////////////////////////////////////////////////////////////////////////////
+//
+// Version
+//
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 3,0,3,0
+ PRODUCTVERSION 3,0,0,0
+ FILEFLAGSMASK 0x3fL
+#ifdef _DEBUG
+ FILEFLAGS 0x1L
+#else
+ FILEFLAGS 0x0L
+#endif
+ FILEOS 0x40004L
+ FILETYPE 0x2L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "080904b0"
+        BEGIN
+            VALUE "Comments", "\0"
+            VALUE "CompanyName", "Rockstar North\0"
+            VALUE "FileDescription", "UVWmachine\0"
+            VALUE "FileVersion", "3.0.3\0"
+            VALUE "InternalName", "UVWmachine\0"
+            VALUE "LegalCopyright", "Copyright © Rockstar North 1999 - 2004\0"
+            VALUE "LegalTrademarks", "\0"
+            VALUE "OriginalFilename", "UVWmachine.dlm\0"
+            VALUE "PrivateBuild", "\0"
+            VALUE "ProductName", "3d Studio Max\0"
+            VALUE "ProductVersion", "5.0\0"
+            VALUE "SpecialBuild", "\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x809, 1200
+    END
+END
+
+#endif    // !_MAC
+
+#endif    // English (U.K.) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+
+
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+

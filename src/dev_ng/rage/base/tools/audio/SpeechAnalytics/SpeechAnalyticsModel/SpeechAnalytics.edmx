@@ -1,0 +1,402 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="speech_analyticsModel.Store" Alias="Self" Provider="MySql.Data.MySqlClient" ProviderManifestToken="5.6" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityContainer Name="speech_analyticsModelStoreContainer">
+          <EntitySet Name="LogFile" EntityType="speech_analyticsModel.Store.LogFile" store:Type="Tables" Schema="speech_analytics" />
+          <EntitySet Name="SpeechLogEntry" EntityType="speech_analyticsModel.Store.SpeechLogEntry" store:Type="Tables" Schema="speech_analytics" />
+          <EntitySet Name="SpeechWaveAsset" EntityType="speech_analyticsModel.Store.SpeechWaveAsset" store:Type="Tables" Schema="speech_analytics" />
+          <EntitySet Name="VoiceAssignment" EntityType="speech_analyticsModel.Store.VoiceAssignment" store:Type="Tables" Schema="speech_analytics" />
+          <AssociationSet Name="SpeechLogEntryToLogFile" Association="speech_analyticsModel.Store.SpeechLogEntryToLogFile">
+            <End Role="LogFile" EntitySet="LogFile" />
+            <End Role="SpeechLogEntry" EntitySet="SpeechLogEntry" />
+          </AssociationSet>
+          <AssociationSet Name="VoiceAssignmentToLogFile" Association="speech_analyticsModel.Store.VoiceAssignmentToLogFile">
+            <End Role="LogFile" EntitySet="LogFile" />
+            <End Role="VoiceAssignment" EntitySet="VoiceAssignment" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="LogFile">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="FileFormatVersionID" Type="uint" />
+          <Property Name="ConsoleID" Type="uint" />
+          <Property Name="SpeechDataCL" Type="uint" />
+          <Property Name="DateTimeSessionStarted" Type="datetime" />
+          <Property Name="Platform" Type="uint" />
+          <Property Name="BuildType" Type="uint" />
+          <Property Name="BuildVersion" Type="varchar" MaxLength="255" />
+          <Property Name="Gamertag" Type="varchar" MaxLength="255" />
+          <Property Name="CommandLine" Type="varchar" MaxLength="1020" />
+        </EntityType>
+        <EntityType Name="SpeechLogEntry">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="LogFileID" Type="int" Nullable="false" />
+          <Property Name="PrepareTime" Type="uint" />
+          <Property Name="PlayTime" Type="uint" />
+          <Property Name="ModelNameHash" Type="uint" />
+          <Property Name="VoiceNameHash" Type="uint" />
+          <Property Name="RequestedContextHash" Type="uint" />
+          <Property Name="ContextHash" Type="uint" />
+          <Property Name="PrepareDuration" Type="uint" />
+          <Property Name="DistanceFromMic" Type="uint" />
+          <Property Name="AngleToMic" Type="uint" />
+          <Property Name="VariationNumber" Type="uint" />
+          <Property Name="SpeechType" Type="uint" />
+          <Property Name="AudioType" Type="uint" />
+          <Property Name="Audibility" Type="uint" />
+          <Property Name="StopReason" Type="uint" />
+          <Property Name="PercentagePlayed" Type="uint" />
+          <Property Name="StartOffset" Type="uint" />
+          <Property Name="GameLoudnessLevelRMS" Type="int" />
+          <Property Name="GameLoudnessLevelLUFS" Type="int" />
+          <Property Name="Placeholder" Type="bit" />
+          <Property Name="DebugTriggered" Type="bit" />
+          <Property Name="Succeeded" Type="bit" />
+          <Property Name="HasLipsync" Type="bit" />
+          <Property Name="HasGestures" Type="bit" />
+          <Property Name="WasForced" Type="bit" />
+          <Property Name="WasBackupContext" Type="bit" />
+          <Property Name="WasContextModifiedBySelector" Type="bit" />
+        </EntityType>
+        <EntityType Name="SpeechWaveAsset">
+          <Key>
+            <PropertyRef Name="AssetPath" />
+          </Key>
+          <Property Name="AssetPath" Type="varchar" Nullable="false" MaxLength="255" />
+          <Property Name="WaveName" Type="varchar" Nullable="false" MaxLength="255" />
+          <Property Name="WaveNameHash" Type="uint" />
+          <Property Name="PackName" Type="varchar" MaxLength="255" />
+          <Property Name="Context" Type="varchar" MaxLength="255" />
+          <Property Name="ContextHash" Type="uint" />
+          <Property Name="VoiceName" Type="varchar" MaxLength="255" />
+          <Property Name="VoiceNameHash" Type="int" />
+          <Property Name="VariationNumber" Type="uint" />
+          <Property Name="DateAdded" Type="datetime" />
+          <Property Name="DateDeleted" Type="datetime" />
+          <Property Name="DateModified" Type="datetime" />
+          <Property Name="AddedCL" Type="uint" Nullable="false" />
+          <Property Name="DeletedCL" Type="uint" />
+          <Property Name="ModifiedCL" Type="uint" />
+          <Property Name="IsPlaceholder" Type="bit" />
+        </EntityType>
+        <EntityType Name="VoiceAssignment">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="LogFileID" Type="int" Nullable="false" />
+          <Property Name="PedModelNameHash" Type="uint" />
+          <Property Name="R2PVGNameHash" Type="uint" />
+          <Property Name="PVGNameHash" Type="uint" />
+          <Property Name="VoiceNameHash" Type="uint" />
+          <Property Name="ContextHash" Type="uint" />
+          <Property Name="DistanceFromMic" Type="uint" />
+          <Property Name="AngleToMic" Type="uint" />
+          <Property Name="PositionX" Type="int" />
+          <Property Name="PositionY" Type="int" />
+          <Property Name="PositionZ" Type="int" />
+          <Property Name="Ethnicity" Type="uint" />
+          <Property Name="EthnicitySource" Type="uint" />
+          <Property Name="PedVoiceGroupSource" Type="uint" />
+          <Property Name="PedVoiceSource" Type="uint" />
+        </EntityType>
+        <Association Name="SpeechLogEntryToLogFile">
+          <End Role="LogFile" Type="speech_analyticsModel.Store.LogFile" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="SpeechLogEntry" Type="speech_analyticsModel.Store.SpeechLogEntry" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LogFile">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="SpeechLogEntry">
+              <PropertyRef Name="LogFileID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="VoiceAssignmentToLogFile">
+          <End Role="LogFile" Type="speech_analyticsModel.Store.LogFile" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="VoiceAssignment" Type="speech_analyticsModel.Store.VoiceAssignment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LogFile">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="VoiceAssignment">
+              <PropertyRef Name="LogFileID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="speech_analyticsModel" Alias="Self" p1:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:p1="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="speech_analyticsEntities" p1:LazyLoadingEnabled="true">
+          <EntitySet Name="SpeechWaveAssets" EntityType="speech_analyticsModel.SpeechWaveAsset" />
+          <EntitySet Name="LogFiles" EntityType="speech_analyticsModel.LogFile" />
+          <EntitySet Name="SpeechLogEntries" EntityType="speech_analyticsModel.SpeechLogEntry" />
+          <EntitySet Name="VoiceAssignments" EntityType="speech_analyticsModel.VoiceAssignment" />
+          <AssociationSet Name="SpeechLogEntryToLogFile" Association="speech_analyticsModel.SpeechLogEntryToLogFile">
+            <End Role="LogFile" EntitySet="LogFiles" />
+            <End Role="SpeechLogEntry" EntitySet="SpeechLogEntries" />
+          </AssociationSet>
+          <AssociationSet Name="VoiceAssignmentToLogFile" Association="speech_analyticsModel.VoiceAssignmentToLogFile">
+            <End Role="LogFile" EntitySet="LogFiles" />
+            <End Role="VoiceAssignment" EntitySet="VoiceAssignments" />
+          </AssociationSet>
+          </EntityContainer>
+        <EntityType Name="SpeechWaveAsset">
+          <Key>
+            <PropertyRef Name="AssetPath" />
+          </Key>
+          <Property Name="AssetPath" Type="String" Nullable="false" MaxLength="255" Unicode="false" FixedLength="false" />
+          <Property Name="WaveName" Type="String" Nullable="false" MaxLength="255" Unicode="false" FixedLength="false" />
+          <Property Name="WaveNameHash" Type="Int64" />
+          <Property Name="PackName" Type="String" MaxLength="255" Unicode="false" FixedLength="false" />
+          <Property Name="Context" Type="String" MaxLength="255" Unicode="false" FixedLength="false" />
+          <Property Name="ContextHash" Type="Int64" />
+          <Property Name="VoiceName" Type="String" MaxLength="255" Unicode="false" FixedLength="false" />
+          <Property Name="VoiceNameHash" Type="Int32" />
+          <Property Name="VariationNumber" Type="Int64" />
+          <Property Name="DateAdded" Type="DateTime" Precision="0" />
+          <Property Name="DateDeleted" Type="DateTime" Precision="0" />
+          <Property Name="DateModified" Type="DateTime" Precision="0" />
+          <Property Name="AddedCL" Type="Int64" Nullable="false" />
+          <Property Name="DeletedCL" Type="Int64" />
+          <Property Name="ModifiedCL" Type="Int64" />
+          <Property Name="IsPlaceholder" Type="Boolean" />
+        </EntityType>
+        <EntityType Name="LogFile">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Type="Int32" Name="ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int64" Name="FileFormatVersionID" />
+          <Property Type="Int64" Name="ConsoleID" />
+          <Property Type="Int64" Name="SpeechDataCL" />
+          <Property Type="DateTime" Name="DateTimeSessionStarted" Precision="0" />
+          <Property Type="Int64" Name="Platform" />
+          <Property Type="Int64" Name="BuildType" />
+          <Property Type="String" Name="BuildVersion" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="Gamertag" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CommandLine" MaxLength="1020" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="SpeechLogEntries" Relationship="speech_analyticsModel.SpeechLogEntryToLogFile" FromRole="LogFile" ToRole="SpeechLogEntry" />
+          <NavigationProperty Name="VoiceAssignments" Relationship="speech_analyticsModel.VoiceAssignmentToLogFile" FromRole="LogFile" ToRole="VoiceAssignment" />
+        </EntityType>
+        <EntityType Name="SpeechLogEntry">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Type="Int32" Name="ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="LogFileID" Nullable="false" />
+          <Property Type="Int64" Name="PrepareTime" />
+          <Property Type="Int64" Name="PlayTime" />
+          <Property Type="Int64" Name="ModelNameHash" />
+          <Property Type="Int64" Name="VoiceNameHash" />
+          <Property Type="Int64" Name="RequestedContextHash" />
+          <Property Type="Int64" Name="ContextHash" />
+          <Property Type="Int64" Name="PrepareDuration" />
+          <Property Type="Int64" Name="DistanceFromMic" />
+          <Property Type="Int64" Name="AngleToMic" />
+          <Property Type="Int64" Name="VariationNumber" />
+          <Property Type="Int64" Name="SpeechType" />
+          <Property Type="Int64" Name="AudioType" />
+          <Property Type="Int64" Name="Audibility" />
+          <Property Type="Int64" Name="StopReason" />
+          <Property Type="Int64" Name="PercentagePlayed" />
+          <Property Type="Int64" Name="StartOffset" />
+          <Property Type="Int32" Name="GameLoudnessLevelRMS" />
+          <Property Type="Int32" Name="GameLoudnessLevelLUFS" />
+          <Property Type="Boolean" Name="Placeholder" />
+          <Property Type="Boolean" Name="DebugTriggered" />
+          <Property Type="Boolean" Name="Succeeded" />
+          <Property Type="Boolean" Name="HasLipsync" />
+          <Property Type="Boolean" Name="HasGestures" />
+          <Property Type="Boolean" Name="WasForced" />
+          <Property Type="Boolean" Name="WasBackupContext" />
+          <Property Type="Boolean" Name="WasContextModifiedBySelector" />
+          <NavigationProperty Name="LogFile" Relationship="speech_analyticsModel.SpeechLogEntryToLogFile" FromRole="SpeechLogEntry" ToRole="LogFile" />
+        </EntityType>
+        <EntityType Name="VoiceAssignment">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Type="Int32" Name="ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="LogFileID" Nullable="false" />
+          <Property Type="Int64" Name="PedModelNameHash" />
+          <Property Type="Int64" Name="R2PVGNameHash" />
+          <Property Type="Int64" Name="PVGNameHash" />
+          <Property Type="Int64" Name="VoiceNameHash" />
+          <Property Type="Int64" Name="ContextHash" />
+          <Property Type="Int64" Name="DistanceFromMic" />
+          <Property Type="Int64" Name="AngleToMic" />
+          <Property Type="Int32" Name="PositionX" />
+          <Property Type="Int32" Name="PositionY" />
+          <Property Type="Int32" Name="PositionZ" />
+          <Property Type="Int64" Name="Ethnicity" />
+          <Property Type="Int64" Name="EthnicitySource" />
+          <Property Type="Int64" Name="PedVoiceGroupSource" />
+          <Property Type="Int64" Name="PedVoiceSource" />
+          <NavigationProperty Name="LogFile" Relationship="speech_analyticsModel.VoiceAssignmentToLogFile" FromRole="VoiceAssignment" ToRole="LogFile" />
+        </EntityType>
+        <Association Name="SpeechLogEntryToLogFile">
+          <End Type="speech_analyticsModel.LogFile" Role="LogFile" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="speech_analyticsModel.SpeechLogEntry" Role="SpeechLogEntry" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LogFile">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="SpeechLogEntry">
+              <PropertyRef Name="LogFileID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="VoiceAssignmentToLogFile">
+          <End Type="speech_analyticsModel.LogFile" Role="LogFile" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="speech_analyticsModel.VoiceAssignment" Role="VoiceAssignment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LogFile">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="VoiceAssignment">
+              <PropertyRef Name="LogFileID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="speech_analyticsModelStoreContainer" CdmEntityContainer="speech_analyticsEntities">
+          <EntitySetMapping Name="SpeechWaveAssets">
+            <EntityTypeMapping TypeName="speech_analyticsModel.SpeechWaveAsset">
+              <MappingFragment StoreEntitySet="SpeechWaveAsset">
+                <ScalarProperty Name="AssetPath" ColumnName="AssetPath" />
+                <ScalarProperty Name="WaveName" ColumnName="WaveName" />
+                <ScalarProperty Name="WaveNameHash" ColumnName="WaveNameHash" />
+                <ScalarProperty Name="PackName" ColumnName="PackName" />
+                <ScalarProperty Name="Context" ColumnName="Context" />
+                <ScalarProperty Name="ContextHash" ColumnName="ContextHash" />
+                <ScalarProperty Name="VoiceName" ColumnName="VoiceName" />
+                <ScalarProperty Name="VoiceNameHash" ColumnName="VoiceNameHash" />
+                <ScalarProperty Name="VariationNumber" ColumnName="VariationNumber" />
+                <ScalarProperty Name="DateAdded" ColumnName="DateAdded" />
+                <ScalarProperty Name="DateDeleted" ColumnName="DateDeleted" />
+                <ScalarProperty Name="DateModified" ColumnName="DateModified" />
+                <ScalarProperty Name="AddedCL" ColumnName="AddedCL" />
+                <ScalarProperty Name="DeletedCL" ColumnName="DeletedCL" />
+                <ScalarProperty Name="ModifiedCL" ColumnName="ModifiedCL" />
+                <ScalarProperty Name="IsPlaceholder" ColumnName="IsPlaceholder" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="LogFiles">
+            <EntityTypeMapping TypeName="speech_analyticsModel.LogFile">
+              <MappingFragment StoreEntitySet="LogFile">
+                <ScalarProperty Name="CommandLine" ColumnName="CommandLine" />
+                <ScalarProperty Name="Gamertag" ColumnName="Gamertag" />
+                <ScalarProperty Name="BuildVersion" ColumnName="BuildVersion" />
+                <ScalarProperty Name="BuildType" ColumnName="BuildType" />
+                <ScalarProperty Name="Platform" ColumnName="Platform" />
+                <ScalarProperty Name="DateTimeSessionStarted" ColumnName="DateTimeSessionStarted" />
+                <ScalarProperty Name="SpeechDataCL" ColumnName="SpeechDataCL" />
+                <ScalarProperty Name="ConsoleID" ColumnName="ConsoleID" />
+                <ScalarProperty Name="FileFormatVersionID" ColumnName="FileFormatVersionID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SpeechLogEntries">
+            <EntityTypeMapping TypeName="speech_analyticsModel.SpeechLogEntry">
+              <MappingFragment StoreEntitySet="SpeechLogEntry">
+                <ScalarProperty Name="WasContextModifiedBySelector" ColumnName="WasContextModifiedBySelector" />
+                <ScalarProperty Name="WasBackupContext" ColumnName="WasBackupContext" />
+                <ScalarProperty Name="WasForced" ColumnName="WasForced" />
+                <ScalarProperty Name="HasGestures" ColumnName="HasGestures" />
+                <ScalarProperty Name="HasLipsync" ColumnName="HasLipsync" />
+                <ScalarProperty Name="Succeeded" ColumnName="Succeeded" />
+                <ScalarProperty Name="DebugTriggered" ColumnName="DebugTriggered" />
+                <ScalarProperty Name="Placeholder" ColumnName="Placeholder" />
+                <ScalarProperty Name="GameLoudnessLevelLUFS" ColumnName="GameLoudnessLevelLUFS" />
+                <ScalarProperty Name="GameLoudnessLevelRMS" ColumnName="GameLoudnessLevelRMS" />
+                <ScalarProperty Name="StartOffset" ColumnName="StartOffset" />
+                <ScalarProperty Name="PercentagePlayed" ColumnName="PercentagePlayed" />
+                <ScalarProperty Name="StopReason" ColumnName="StopReason" />
+                <ScalarProperty Name="Audibility" ColumnName="Audibility" />
+                <ScalarProperty Name="AudioType" ColumnName="AudioType" />
+                <ScalarProperty Name="SpeechType" ColumnName="SpeechType" />
+                <ScalarProperty Name="VariationNumber" ColumnName="VariationNumber" />
+                <ScalarProperty Name="AngleToMic" ColumnName="AngleToMic" />
+                <ScalarProperty Name="DistanceFromMic" ColumnName="DistanceFromMic" />
+                <ScalarProperty Name="PrepareDuration" ColumnName="PrepareDuration" />
+                <ScalarProperty Name="ContextHash" ColumnName="ContextHash" />
+                <ScalarProperty Name="RequestedContextHash" ColumnName="RequestedContextHash" />
+                <ScalarProperty Name="VoiceNameHash" ColumnName="VoiceNameHash" />
+                <ScalarProperty Name="ModelNameHash" ColumnName="ModelNameHash" />
+                <ScalarProperty Name="PlayTime" ColumnName="PlayTime" />
+                <ScalarProperty Name="PrepareTime" ColumnName="PrepareTime" />
+                <ScalarProperty Name="LogFileID" ColumnName="LogFileID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="VoiceAssignments">
+            <EntityTypeMapping TypeName="speech_analyticsModel.VoiceAssignment">
+              <MappingFragment StoreEntitySet="VoiceAssignment">
+                <ScalarProperty Name="PedVoiceSource" ColumnName="PedVoiceSource" />
+                <ScalarProperty Name="PedVoiceGroupSource" ColumnName="PedVoiceGroupSource" />
+                <ScalarProperty Name="EthnicitySource" ColumnName="EthnicitySource" />
+                <ScalarProperty Name="Ethnicity" ColumnName="Ethnicity" />
+                <ScalarProperty Name="PositionZ" ColumnName="PositionZ" />
+                <ScalarProperty Name="PositionY" ColumnName="PositionY" />
+                <ScalarProperty Name="PositionX" ColumnName="PositionX" />
+                <ScalarProperty Name="AngleToMic" ColumnName="AngleToMic" />
+                <ScalarProperty Name="DistanceFromMic" ColumnName="DistanceFromMic" />
+                <ScalarProperty Name="ContextHash" ColumnName="ContextHash" />
+                <ScalarProperty Name="VoiceNameHash" ColumnName="VoiceNameHash" />
+                <ScalarProperty Name="PVGNameHash" ColumnName="PVGNameHash" />
+                <ScalarProperty Name="R2PVGNameHash" ColumnName="R2PVGNameHash" />
+                <ScalarProperty Name="PedModelNameHash" ColumnName="PedModelNameHash" />
+                <ScalarProperty Name="LogFileID" ColumnName="LogFileID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="True" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

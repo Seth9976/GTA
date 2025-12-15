@@ -1,0 +1,486 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR235 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.2900.3132" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Michael Erickson<BR><B>Sent:</B> Thursday, June 28, 2007 3:55 
+PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> RAGE 
+- WR235 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P><FONT face="Times New Roman">RAGE users,</FONT> </P>
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the WR23</FONT><FONT 
+face="Times New Roman" color=#0000ff>5</FONT><FONT face="Times New Roman" 
+color=#000000> release of RAGE.&nbsp; </FONT><BR><FONT face="Times New Roman" 
+color=#000000>This list is intended to capture changes that end-users of Rage 
+should be aware of – e.g. changes to </FONT><BR><FONT face="Times New Roman" 
+color=#000000>API, functionality, module structure, resource versions, 
+command-lines, code semantics, supported external tools,</FONT><FONT 
+face="Times New Roman" color=#0000ff></FONT> <FONT face="Times New Roman" 
+color=#000000>etc.&nbsp; </FONT></P>
+<P><FONT 
+face="Times New Roman">_____________________________________________</FONT> </P>
+<P><B><FONT face=Arial color=#0000ff>Miscellaneous</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([104942]&nbsp; profile)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/104829?ac=10"><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>104829</FONT></U></B></A><B><U></U></B><U></U><U></U> 
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 104829 by 
+    mkrehan@SANW-MKREHAN on 2007/06/20 16:32:49</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>The EKG often shows 9-digit 
+      numbers, so now it's using the prettyprinter to make them much more 
+      readable.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>(The EKG internally works 
+      with floats, but so far, the printf format has stripped off all digits 
+      behind the period, so casting it to an integer should not cause any actual 
+      loss of precision.)</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>appr/de</FONT> 
+  </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([105666]&nbsp; diag) Replace param 
+  -debugassertsoff with -debugassertson, with the corresponding change in the 
+  default. In other words, you now have to use -debugassertson to get debug 
+  asserts. Use it if you are running in the REAL debugger and want debug 
+  asserts.</FONT> 
+  <LI><FONT face="Times New Roman">([105626]&nbsp; data) Added new struct macro, 
+  STRUCT_DYNAMIC_ARRAY_MULT to "declare an array of "ct*mult" elements (ct must 
+  be a member variable located later in the structure, mult can be any 
+  constant". This is useful because it allows you to not have to have a member 
+  variable for the sole purpose of storing the size of a dynamic array if the 
+  size is a multiple of a member variable that you already have.</FONT> 
+  <LI><FONT face="Times New Roman">([105707]&nbsp; system zlib build)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/105706?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>105706</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 105706 by 
+    sony1.prog@sony1.prog on 2007/06/27 12:41:10</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Spurs changes</FONT> 
+      <UL>
+        <LI><FONT face="Times New Roman" color=#000000>move to Job 2.0 </FONT>
+        <LI><FONT face="Times New Roman" color=#000000>made jobs &amp; tasks 
+        debuggable (-Wl,-q is not incompatible with --gc-sections anymore, 
+        hurrah!)</FONT> 
+        <LI><FONT face="Times New Roman" color=#000000>more joblist with 
+        different priorites</FONT> 
+        <LI><FONT face="Times New Roman" color=#000000>moved the fragment 
+        patching job to the main group to avoid dolby preemptions</FONT> 
+        <LI><FONT face="Times New Roman" color=#000000>moved zlib to the 
+        secondary group and switch to edge asm implemation of inffast</FONT> 
+        <UL>
+          <LI><FONT face="Times New Roman" color=#000000>(by Nicolas Serres from 
+          Sony ATG)</FONT> <BR></LI></UL></LI></UL></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Resource versions</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">Bumped RORC to 60 in 
+  base\src\rmcore\drawable.cpp during weekly build solution tests.</FONT> 
+  <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Graphics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([105477]&nbsp; grcore grmodel rmcore)</FONT> 
+
+  <UL>
+    <LI><FONT face="Times New Roman">Reworked FVF class to store channel size 
+    info in a single u64 instead of the crazy bit arithmetic that was there 
+    before. Reorganized the existing data types a bit, and allocated the five 
+    remaining unused types for tenative use by edge spu formats. Fvf size is 
+    back down to 16 again. </FONT>
+    <LI><FONT face="Times New Roman">Massively reworked grmModel/grmGeometry. 
+    grmModel no longer has virtuals (other than a dtor) and the virtualness is 
+    down in grmGeometry. Model now owns an array of pointers to geometries 
+    instead of the geometry array itself, cleaning up a few other hacks and most 
+    importantly, allowing me to shunt in edge-compatible data here. This will 
+    also allow me to remove a bunch of other overhead safely for 98% of the game 
+    data (well, 100% for GTA and MC4, which don't use cloth) in the 
+    future.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([105460]&nbsp; grcore ptcore rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added support for platform specific (PS3) 
+    vertex attribute formats. </FONT>
+    <LI><FONT face="Times New Roman">Started to compress down particle vertex 
+    format since it currently weighs in at a whopping 112bytes. 
+  </FONT><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>AI</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([105756]&nbsp; ainav) Added 
+  m_DrawPolygonMaterialIndices to navmesh draw options structure and widgets. 
+  </FONT><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Resourcing / Paging / Streaming</FONT><FONT 
+face="Times New Roman" color=#0000ff></FONT> </B>
+<UL>
+  <LI><FONT face="Times New Roman">([105438]&nbsp; paging)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/105282?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>105282</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 105282 by 
+    greg.smith@greg on 2007/06/25 05:38:58</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>you need to explicitly 
+      state the compression type in xcompress or you get a breakpoint in a debug 
+      build</FONT> <BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Networking</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([105278]&nbsp; rline sample_snet)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">rlStats<BR>=======<BR>ReadByGamer() now 
+      takes an array of rlGamerHandle instead of an array of rlGamerInfo. This 
+      permits reading stats for gamers retrieved from friends lists, recent 
+      players lists, etc., where the full gamer info is not available.</FONT> 
+      </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([105156]&nbsp; rline sample_snet)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Fixed mismatch bug in rlSession (startcount 
+    wasn't decremented when session ended, causing assert if player tries to 
+    start session again). </FONT>
+    <LI><FONT face="Times New Roman">Added "inprogress" and "nojoininprogress" 
+    query keys to PS3 session search. Sessions that are in progress and disallow 
+    JIP will not show in session searches. </FONT>
+    <LI><FONT face="Times New Roman">PS3 sessions that do not allow join in 
+    progress (i.e. arbitrated sessions) no longer stop advertising when session 
+    is started; instead they simply update their advertisement (so the keys 
+    described above get updated). This change was made because if someone had a 
+    stale query result and tried to join the arbitrated session after it 
+    started, they would hang there for 30 seconds until NN timed out (because 
+    the session was no longer listed with Gamespy's servers). Now the player 
+    will immediately be rejected by the session host. </FONT>
+    <LI><FONT face="Times New Roman">Removed some unnecessary includes in 
+    rlnp.h, and fixed spelling of RECIPIENT :)</FONT> 
+    <LI><FONT face="Times New Roman">Added options for 0 public and 1 private 
+    slots to sample_session UI, and Start button only enables if there is at 
+    least 1 slot in either.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([105475]&nbsp; sample_snet snet)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">When the host ends the session he no longer 
+    commands all other peers to also end the session. This is necessary in the 
+    case where the host wishes to leave the session, but not end the session for 
+    the remaining peers. He first calls End() to flush stats, then leaves. 
+    </FONT>
+    <LI><FONT face="Times New Roman">It is now the app's responsibilty to 
+    broadcast an End command from the host to the peers if that is what is 
+    desired.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([105510]&nbsp; sample_net net)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Network time synchronization now correctly 
+    handles host migration. </FONT>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT 
+      face="Times New Roman">netTymeSync<BR>===========<BR>GetServerTime() is 
+      now GetTime().<BR>HasSamples() is now HasSynched().</FONT> 
+</LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([105694]&nbsp; net) Wildcard port numbers 
+  (value of zero) are now permitted on PS3 with UDPP2P protocol.</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([105625]&nbsp; snet)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">snSession<BR>=========<BR>Changed 
+      GetPeerAddress() to GetPeerNetAddress() to be more specific about the 
+      address being retrieved.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([105818]&nbsp; rline 
+  sample_snet)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added SceNpScorePassphrase parameter to 
+    rlNpTitleId constructor.</FONT> 
+    <LI><FONT face="Times New Roman">Communication id, ticketing id, and 
+    passphrase id are now all optional parameters.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([105819]&nbsp; rline) Added 
+  host's NP id as a binary room attribute. This permits the host's NP id to be 
+  returned in room queries, which in turn permits QOS to the host without having 
+  to first join the room.</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([105369]&nbsp; phbound phbullet 
+  physics)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Made collision normal filtering only 
+    exclude edge collisions when there is a neighboring polygon on the edge, so 
+    that objects can collide on terrain edges that are on only one 
+    polygon</FONT> 
+    <LI><FONT face="Times New Roman">Added edges-resolve-along-face-normal to 
+    shape test's TestObject</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([105384]&nbsp; physics)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added collider velocities and angular 
+    velocities to contacts, set when the collider or the manifold is set, so 
+    that they can be modified for vehicles to change the effective velocities in 
+    collisions</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([105289]&nbsp; phbullet phspurs 
+  physics)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Modified the collision result interface to 
+    optionally accept a collision point with separated A and B. Collisions like 
+    that are normal with CCD, so we had been working around the problem two 
+    different ways: on the PPU we were sidestepping the result class and on the 
+    SPU we were modifying the collision normal so we could use the single-point 
+    interface (since on the SPU the manifold DMA is done in the result 
+    class).</FONT> 
+    <LI><FONT face="Times New Roman">Now all that stuff is unified between PPU 
+    and SPU, CCD and DCD. This will hopefully fix a bug I noticed in GTA, and 
+    also make it easier to activate contact filtering with CCD.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([105258]&nbsp; phbullet phspurs 
+  physics)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">CCD working on SPU. This covers all known 
+    cases, composites, concave, and so on. For bonus points, the "force CCD" and 
+    "auto CCD" widgets are hooked up and work for the SPU version also.</FONT> 
+    </LI></UL>
+  <LI><FONT face="Times New Roman">([105005]&nbsp; phspurs)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Found a smoking gun in the SPU BVH 
+    collision code. Probably in the course of the code getting moved around some 
+    time ago, a byte buffer got turned into an array of actual objects (and a 
+    way over-sized one at that) resulting in a lot of constructor calls. To top 
+    it all off, that array of objects was located inside of a loop (but granted, 
+    it probably wasn't going to have more than one iteration except for BVH 
+    bounds with particularly large numbers of polygons). I switched it over to 
+    be an array of bytes and reliably shaved an incredible *26.9% to 32.4%* off 
+    of ***total collision time*** in my test case, which was 50 car-shapes 
+    bounds falling on a 3768 poly GTA BVH bound.*</FONT> 
+    <LI><FONT face="Times New Roman">* In case you're interested in the details 
+    of how I arrived at these numbers, my experiment was as follows: I ran the 
+    given test case 5 consecutive times and recorded the total collide time 
+    (taken up by phSimulator::Collide()) for the first 2000 frames and for the 
+    second 2000 frames (incidentally, the second 2000 frames always gave much 
+    more consistent results between runs than the first 2000). Of those five 
+    samples I then threw out the highest and the lowest and take the average of 
+    the remaining. Using that method, the first 2000 frames showed a collide 
+    time reduction of 32.4% and the second 2000 frames showed a collide time 
+    reduction of 26.9%.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([105508]&nbsp; physics)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Combined phContact's 
+    ComputeWorldPointsFromLocal and IncrementLifetime into RefreshContactPoint, 
+    and added copying of the two object velocities</FONT> 
+    <LI><FONT face="Times New Roman">Added accessors for phManifold's instances 
+    and colliders</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([105529]&nbsp; physics) Added velocity and 
+  angular velocity accessors by instance index in contacts</FONT> 
+  <LI><FONT face="Times New Roman">([105587]&nbsp; physics) Added velocity and 
+  angular velocity setters to the contact iterator</FONT> 
+  <LI><FONT face="Times New Roman">([105445]&nbsp; phbound phcore 
+  physics)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Changed m_NumActivePolygons and 
+    m_NumActiveVertices from ints to u16s, and then reordered a few things to 
+    pack them better in the class. This was to make room for my new compressed 
+    vertices pointer without increasing the size of phBoundPolyhedron. I guess I 
+    just could have added my pointer as the size of this class isn't a big 
+    concern, but that would have added 16 bytes due to alignment 
+    requirements.</FONT> 
+    <LI><FONT face="Times New Roman">This, of course, breaks resources (as I 
+    will be doing several times over in my next few commits), so I bumped the 
+    resource version number, although there's no reason for anybody to want to 
+    pick us this change without at least some of the coming ones.</FONT> 
+</LI></UL>
+  <LI><FONT face="Times New Roman">([105633]&nbsp; sample_physics 
+  phbound)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">First version of compressed vertices (96 
+    bits a piece, 25% less than before). </FONT>
+    <LI><FONT face="Times New Roman">There is a #define in polyhedron.h, 
+    COMPRESSED_VERTEX_METHOD that controls whether compressed-vertex-related 
+    code is even compiled in (there is a small hit in 
+    phBoundPolyhedron::GetVertex() because we have do an if to determine whether 
+    to decompress a vertex or not), and then a static function/member in 
+    phBoundPolyhedron that determines whether a given bound will be loaded with 
+    a compressed vertex array. This flag is off by default but BVH bounds turn 
+    it on before they load and then turn it back off afterward. </FONT>
+    <LI><FONT face="Times New Roman">Nonetheless, all of this is currently 
+    disabled since it doesn't work on the SPU. If you want to enable it, just 
+    change COMPRESSED_VERTEX_METHOD to 1. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">([105650]&nbsp; phbound)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added support for 48-bit compressed 
+    vertices (COMPRESSED_VERTEX_METHOD == 2). Works fine and saves a ton more 
+    memory but it's a little bit slower than compressed vertex method 1 and 
+    uncompressed vertices. </FONT>
+    <LI><FONT face="Times New Roman">As an added bonus, I used some intrinsics 
+    code from Vector3Array to speed up decompression for method 1 just a little 
+    bit, but just enough to make it use around 1% less collision time than with 
+    uncompressed vertices. </FONT>
+    <LI><FONT face="Times New Roman">Next up, use intrinsics to improve the 
+    performance of 48-bit compressed vertices.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([105739]&nbsp; physics vehdyna)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added post-collision target velocity to 
+    contacts, in place of collider velocities and angular velocities, for 
+    vehicles to control collision response </FONT>
+    <LI><FONT face="Times New Roman">Made the contact manager modify 
+    post-collision target velocities with target velocities from the 
+    contacts</FONT> 
+    <LI><FONT face="Times New Roman">Added commented-out bottoming-out collision 
+    modification to vehChassis </FONT><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Animation</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([105300]&nbsp; cranimation 
+  crmotiontree)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Improved packing of animations. </FONT>
+    <LI><FONT face="Times New Roman">Only 16-byte align data that strictly needs 
+    to be aligned that way. 4-byte align all other allocations. Track in 
+    seperate parts of the animation miniheap, so the unaligned allocations (aka 
+    4-byte aligned) are all contiguously packed, followed by all the aligned 
+    (16-byte) allocations. </FONT>
+    <LI><FONT face="Times New Roman">Saves about 10% on overall animation 
+    runtime storage requirements, when re-resourcing. over a basket of GTA 
+    animations. Likely to save a bit more when re-exported - by reducing 
+    overhead, more animation data will fit in a block, thereby increasing 
+    compression ratios on longer animations... </FONT>
+    <LI><FONT face="Times New Roman">Requires a resource version change, 
+    regenerate all resources containing crAnimation structures. Requires 
+    re-export of .anim files to gain full benefit (but not strictly 
+    necessary).</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([105837]&nbsp; 
+  crmotiontree)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Asynchronous motion tree scheduler worker 
+    threads. </FONT>
+    <LI><FONT face="Times New Roman">This is an alternative model of scheduler 
+    worker thread for the PS3. Seems to work out 10-25% faster on the PS3 (by 
+    eliminating large quantites of PPU thread switching, and removing need for 
+    some thread safety on shared objects), but considerably slower than existing 
+    model for 360. </FONT>
+    <LI><FONT face="Times New Roman">Asynchronous worker threads work by having 
+    a single worker thread that acts as a dispatcher of multiple motion tree 
+    updates, simultaneously. Worker thread loops around grabbing items off of 
+    queue and polling trees currently in update to see if they are complete, 
+    need further PPU update, or are still waiting on task system to return 
+    results. This differs from the old model, which would block a PPU thread 
+    when waiting on the task system. </FONT>
+    <LI><FONT face="Times New Roman">New model is disabled for the moment, until 
+    tested further. Will eventually be enabled by default for PS3 builds only. 
+    Defaults to managing up to 6 simultaneous tree updates. </FONT>
+    <LI><FONT face="Times New Roman">Also included in this commit is a compile 
+    time option to disable thread safety on frame buffers, which got tangled 
+    with this commit (see other commit for more discussion of this). This is off 
+    by default. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([105838]&nbsp; cranimation 
+  crmotiontree)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Provided compile time option to disable 
+    thread safety on various shared animation objects. </FONT>
+    <LI><FONT face="Times New Roman">On the PS3, with a single async worker 
+    thread, thread safe access to some of these objects may no longer be 
+    required - project specific though, it depends on exact usage details, some 
+    projects may still be using some/all of these objects in the main thread 
+    too. </FONT>
+    <LI><FONT face="Times New Roman">All objects remain thread safe by default. 
+    </FONT>
+    <LI><FONT face="Times New Roman">Frame buffer's implementation of this 
+    included in different commit, as mixed up in same file as async worker 
+    thread commit. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([105843]&nbsp; 
+  cranimation)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Deprecated RDR's integration of a function 
+    that already existed (with a slightly different name). </FONT>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">crAnimation::GetRefCount [DEPRECATED, use 
+      already existing GetRef() instead] </FONT><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Particles</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([105370]&nbsp; rmptfx RageSuiteMisc)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">[Brought forward from change 105341] 
+</FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">From Peter </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman">Added new options to rmptfx (disabled 
+        by default, they can be enabled in ptxconfig.h) </FONT>
+        <LI><FONT face="Times New Roman">__RMPTFX_LIGHTS adds an optional light 
+        manager interface (that a game must subclass and implement functions 
+        for) that provides hooks to send point light data with particles. 
+</FONT>
+        <LI><FONT face="Times New Roman">__RMPTFX_FARCLAMPING adds an additional 
+        option to directional sprites. A way to fix the sprite size to a given 
+        length (similar to anchor to spawn pos, but essentially anchors the 
+        other end of the particle). This is a per-effect-instance property. 
+        Enabling it will affect all directional particles in that 
+        instance.</FONT> </LI></UL></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([105125]&nbsp; ptcore ParticleEditor rmptfx 
+  exes)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Upped Interface and system communication 
+    version to 3.18 </FONT>
+    <LI><FONT face="Times New Roman">Added ability to specify 1 frame normal 
+    maps for multiple frame animating textures </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">usefull when you want a sphere normal map 
+      for each frame of a smoke animation for example. </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">Now sending normal map uv set via 
+    TEXCOORD1</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([105715]&nbsp; rmptfx) Support 
+  unaligned DMAs with the ScratchPad class.</FONT> 
+  <LI><FONT face="Times New Roman">([105687]&nbsp; rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Moved effect auto LOD distance fading into 
+    effect rule and store the value (float) in the effect inst. </FONT>
+    <LI><FONT face="Times New Roman">avoid recalculating it for each emitterinst 
+    within. </FONT>
+    <LI><FONT face="Times New Roman">Only reset the spawn dist counter if 
+    starting the effect for the first time (not on loops) </FONT>
+    <LI><FONT face="Times New Roman">protect the #include "ptxlights.h" call in 
+    ptxeffect inst with #if __RMPTFX_LIGHTS </FONT>
+    <LI><FONT face="Times New Roman">started minor cleanup of ptxsprite inner 
+    draw loop for SPU optimization</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([105824]&nbsp; rmptfx 
+  sample_rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added a UseCount to ptxFxList to record how 
+    many instances are in use for a given list. This is incremented and 
+    decremented in ActivateInstance and DeactivateInstance. </FONT>
+    <LI><FONT face="Times New Roman">Renamed rmPtfxManager::FindIsListInUse() to 
+    rmPtfxManager::IsListInUse because we don't need to do an O(N) traversal 
+    anymore. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([105830]&nbsp; ParticleEditor 
+  rmptfx exes)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added new features: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Restrict Noise (X,Y,Z) </FONT>
+      <LI><FONT face="Times New Roman">Keyframeable/Evolvable Dataspheres at the 
+      effect level </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">Upped resource version for ptxeffectrule 
+    and ptxrule </FONT>
+    <LI><FONT face="Times New Roman">Upped system communication to 3.19</FONT> 
+    </LI></UL>
+  <LI><FONT face="Times New Roman">([105808]&nbsp; ParticleEditor) If multiple 
+  copies of a rule are loaded, the interface displays a count of the number of 
+  duplicates. </FONT>
+  <LI><FONT face="Times New Roman">([105812]&nbsp; rmptfx)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/105741?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>105741</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 105741 by 
+    rschaaf@rschaaf_north2 on 2007/06/27 15:14:20</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Effect rules that are 
+      loaded from resources now have pointers back to the ptxFxList they are 
+      part of. We use this for the following two new manager functions:</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>StopEffectInstancesInList - 
+      stops all the effect instances that use rules from the given 
+      .fxlist</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>FindIsListInUse - checks 
+      all effect instances to see if the given fxlist is in use</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>UnloadFxList now calls 
+      StopEffectInstancesInList before removing the resource.</FONT> 
+    </LI></UL></LI></UL></LI></UL></BODY></HTML>

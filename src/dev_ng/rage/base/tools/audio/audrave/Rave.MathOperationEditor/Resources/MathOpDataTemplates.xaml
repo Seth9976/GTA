@@ -1,0 +1,467 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:MathOperationEditor="clr-namespace:MathOperationEditor"
+                    x:Class="MathOperationEditor.Resources.MathOpDataTemplates">
+	<ResourceDictionary.MergedDictionaries>
+		<ResourceDictionary Source="Elements.xaml"/>
+	</ResourceDictionary.MergedDictionaries>
+
+	<Style x:Key="PopupStyle"
+	       TargetType="{x:Type Popup}">
+		<Setter Property="Placement"
+		        Value="Bottom"/>
+		<Setter Property="StaysOpen"
+		        Value="False"/>
+	</Style>
+
+	<Style x:Key="VariableOrConstantPopupStyle"
+	       TargetType="{x:Type Popup}"
+	       BasedOn="{StaticResource PopupStyle}">
+		<Setter Property="IsOpen"
+		        Value="{Binding Path=IsEditing, Mode=TwoWay}"/>
+	</Style>
+
+	<Style x:Key="OperationPopupStyle"
+	       TargetType="{x:Type Popup}"
+	       BasedOn="{StaticResource PopupStyle}">
+		<Setter Property="IsOpen"
+		        Value="{Binding Path=IsEditingOperation, Mode=TwoWay}"/>
+	</Style>
+
+	<Style x:Key="ErrorStyle"
+	       TargetType="{x:Type ItemsControl}">
+		<Setter Property="Background"
+		        Value="Orange"/>
+        <Setter Property="ToolTip"
+                Value="This is an invalid variable reference"/>
+	</Style>
+
+	<Style x:Key="ResultErrorStyle"
+	       TargetType="{x:Type ItemsControl}"
+	       BasedOn="{StaticResource ErrorStyle}">
+		<Style.Triggers>
+			<DataTrigger Binding="{Binding Path=Result.IsPermittedValue}"
+			             Value="True">
+				<Setter Property="Background"
+				        Value="Transparent"/>
+                <Setter Property="ToolTip" Value="{x:Null}"/>
+			</DataTrigger>
+		</Style.Triggers>
+	</Style>
+
+    <Style x:Key="Param1ErrorStyle"
+	       TargetType="{x:Type ItemsControl}"
+	       BasedOn="{StaticResource ErrorStyle}">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding Path=Param1.IsPermittedValue}"
+			             Value="True">
+                <Setter Property="Background"
+				        Value="Transparent"/>
+                <Setter Property="ToolTip" Value="{x:Null}"/>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="Param2ErrorStyle"
+	       TargetType="{x:Type ItemsControl}"
+	       BasedOn="{StaticResource ErrorStyle}">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding Path=Param2.IsPermittedValue}"
+			             Value="True">
+                <Setter Property="Background"
+				        Value="Transparent"/>
+                <Setter Property="ToolTip" Value="{x:Null}"/>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="Param3ErrorStyle"
+	       TargetType="{x:Type ItemsControl}"
+	       BasedOn="{StaticResource ErrorStyle}">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding Path=Param3.IsPermittedValue}"
+			             Value="True">
+                <Setter Property="Background"
+				        Value="Transparent"/>
+                <Setter Property="ToolTip" Value="{x:Null}"/>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <DataTemplate x:Key="FST0">
+		<StackPanel Orientation="Horizontal">
+			<ItemsControl Style="{StaticResource ResultErrorStyle}">
+				<Button Content="{Binding Path=Result.Value}"
+                        ContextMenu="{Binding Path=Result.ValueContextMenu}"
+				        ToolTip="{Binding Path=Operation.ResultTooltip}"
+				        Style="{StaticResource ArgumentLinkButtonStyle}"
+				        Click="OnResultClicked"/>
+				<Popup DataContext="{Binding Path=Result}"
+				       Style="{StaticResource VariableOrConstantPopupStyle}"
+                       Opened="OnVariableOrConstantPopupOpened"
+				       Closed="OnVariableOrConstantPopupClosed">
+					<MathOperationEditor:VariableOrConstantElementEditor/>
+				</Popup>
+			</ItemsControl>
+
+			<TextBlock Text="="
+			           Style="{StaticResource MarginTextBlockStyle}"/>
+
+			<ItemsControl>
+				<Button Content="{Binding Path=Operation}"
+				        ToolTip="{Binding Path=Operation.Tooltip}"
+				        FontSize="15"
+				        Style="{StaticResource OperationLinkButtonStyle}"
+				        Click="OnOperationClicked"/>
+				<Popup DataContext="{Binding}"
+				       Style="{StaticResource OperationPopupStyle}"
+				       Closed="OnOperationPopupClosed">
+					<MathOperationEditor:OperationElementEditor/>
+				</Popup>
+			</ItemsControl>
+
+			<TextBlock Text="()"
+			           Style="{StaticResource MarginTextBlockStyle}"/>
+		</StackPanel>
+	</DataTemplate>
+
+	<DataTemplate x:Key="FST1">
+		<StackPanel Orientation="Horizontal">
+			<ItemsControl Style="{StaticResource ResultErrorStyle}">
+				<Button Content="{Binding Path=Result.Value}"
+                        ContextMenu="{Binding Path=Result.ValueContextMenu}"
+				        ToolTip="{Binding Path=Operation.ResultTooltip}"
+				        Style="{StaticResource ArgumentLinkButtonStyle}"
+				        Click="OnResultClicked"/>
+				<Popup DataContext="{Binding Path=Result}"
+				       Style="{StaticResource VariableOrConstantPopupStyle}"
+                       Opened="OnVariableOrConstantPopupOpened"
+				       Closed="OnVariableOrConstantPopupClosed">
+					<MathOperationEditor:VariableOrConstantElementEditor/>
+				</Popup>
+			</ItemsControl>
+
+			<TextBlock Text="="
+			           Style="{StaticResource MarginTextBlockStyle}"/>
+
+			<ItemsControl>
+				<Button Content="{Binding Path=Operation}"
+				        ToolTip="{Binding Path=Operation.Tooltip}"
+				        FontSize="15"
+				        Style="{StaticResource OperationLinkButtonStyle}"
+				        Click="OnOperationClicked"/>
+				<Popup DataContext="{Binding}"
+				       Style="{StaticResource OperationPopupStyle}"
+				       Closed="OnOperationPopupClosed">
+					<MathOperationEditor:OperationElementEditor/>
+				</Popup>
+			</ItemsControl>
+
+			<TextBlock Text="("
+			           Style="{StaticResource MarginTextBlockStyle}"/>
+
+			<ItemsControl Style="{StaticResource Param1ErrorStyle}">
+				<Button Content="{Binding Path=Param1.Value}"
+                        ContextMenu="{Binding Path=Param1.ValueContextMenu}"
+				        ToolTip="{Binding Path=Operation.Param1Tooltip}"
+				        Style="{StaticResource ArgumentLinkButtonStyle}"
+				        Click="OnParam1Clicked"/>
+				<Popup DataContext="{Binding Path=Param1}"
+				       Style="{StaticResource VariableOrConstantPopupStyle}"
+                       Opened="OnVariableOrConstantPopupOpened"
+				       Closed="OnVariableOrConstantPopupClosed">
+					<MathOperationEditor:VariableOrConstantElementEditor/>
+				</Popup>
+			</ItemsControl>
+
+			<TextBlock Text=")"
+			           Style="{StaticResource MarginTextBlockStyle}"/>
+		</StackPanel>
+	</DataTemplate>
+
+	<DataTemplate x:Key="FST2">
+		<StackPanel Orientation="Horizontal">
+			<ItemsControl Style="{StaticResource ResultErrorStyle}">
+				<Button Content="{Binding Path=Result.Value}"
+                        ContextMenu="{Binding Path=Result.ValueContextMenu}"
+				        ToolTip="{Binding Path=Operation.ResultTooltip}"
+				        Style="{StaticResource ArgumentLinkButtonStyle}"
+				        Click="OnResultClicked"/>
+				<Popup DataContext="{Binding Path=Result}"
+				       Style="{StaticResource VariableOrConstantPopupStyle}"
+                       Opened="OnVariableOrConstantPopupOpened"
+				       Closed="OnVariableOrConstantPopupClosed">
+					<MathOperationEditor:VariableOrConstantElementEditor/>
+				</Popup>
+			</ItemsControl>
+
+			<TextBlock Text="="
+			           Style="{StaticResource MarginTextBlockStyle}"/>
+
+			<ItemsControl>
+				<Button Content="{Binding Path=Operation}"
+				        ToolTip="{Binding Path=Operation.Tooltip}"
+				        FontSize="15"
+				        Style="{StaticResource OperationLinkButtonStyle}"
+				        Click="OnOperationClicked"/>
+				<Popup DataContext="{Binding}"
+				       Style="{StaticResource OperationPopupStyle}"
+				       Closed="OnOperationPopupClosed">
+					<MathOperationEditor:OperationElementEditor/>
+				</Popup>
+			</ItemsControl>
+
+			<TextBlock Text="("
+			           Style="{StaticResource MarginTextBlockStyle}"/>
+
+			<ItemsControl Style="{StaticResource Param1ErrorStyle}">
+				<Button Content="{Binding Path=Param1.Value}"
+                        ContextMenu="{Binding Path=Param1.ValueContextMenu}"
+				        ToolTip="{Binding Path=Operation.Param1Tooltip}"
+				        Style="{StaticResource ArgumentLinkButtonStyle}"
+				        Click="OnParam1Clicked"/>
+				<Popup DataContext="{Binding Path=Param1}"
+				       Style="{StaticResource VariableOrConstantPopupStyle}"
+                       Opened="OnVariableOrConstantPopupOpened"
+				       Closed="OnVariableOrConstantPopupClosed">
+					<MathOperationEditor:VariableOrConstantElementEditor/>
+				</Popup>
+			</ItemsControl>
+
+			<TextBlock Text=","
+			           Style="{StaticResource MarginTextBlockStyle}"/>
+
+			<ItemsControl Style="{StaticResource Param2ErrorStyle}">
+				<Button Content="{Binding Path=Param2.Value}"
+                        ContextMenu="{Binding Path=Param2.ValueContextMenu}"
+				        ToolTip="{Binding Path=Operation.Param2Tooltip}"
+				        Style="{StaticResource ArgumentLinkButtonStyle}"
+				        Click="OnParam2Clicked"/>
+				<Popup DataContext="{Binding Path=Param2}"
+				       Style="{StaticResource VariableOrConstantPopupStyle}"
+                       Opened="OnVariableOrConstantPopupOpened"
+				       Closed="OnVariableOrConstantPopupClosed">
+					<MathOperationEditor:VariableOrConstantElementEditor/>
+				</Popup>
+			</ItemsControl>
+
+			<TextBlock Text=")"
+			           Style="{StaticResource MarginTextBlockStyle}"/>
+		</StackPanel>
+	</DataTemplate>
+
+	<DataTemplate x:Key="FST3">
+		<StackPanel Orientation="Horizontal">
+			<ItemsControl Style="{StaticResource ResultErrorStyle}">
+				<Button Content="{Binding Path=Result.Value}"
+                        ContextMenu="{Binding Path=Result.ValueContextMenu}"
+				        ToolTip="{Binding Path=Operation.ResultTooltip}"
+				        Style="{StaticResource ArgumentLinkButtonStyle}"
+				        Click="OnResultClicked"/>
+				<Popup DataContext="{Binding Path=Result}"
+				       Style="{StaticResource VariableOrConstantPopupStyle}"
+                       Opened="OnVariableOrConstantPopupOpened"
+				       Closed="OnVariableOrConstantPopupClosed">
+					<MathOperationEditor:VariableOrConstantElementEditor/>
+				</Popup>
+			</ItemsControl>
+
+			<TextBlock Text="="
+			           Style="{StaticResource MarginTextBlockStyle}"/>
+
+			<ItemsControl>
+				<Button Content="{Binding Path=Operation}"
+				        ToolTip="{Binding Path=Operation.Tooltip}"
+				        FontSize="15"
+				        Style="{StaticResource OperationLinkButtonStyle}"
+				        Click="OnOperationClicked"/>
+				<Popup DataContext="{Binding}"
+				       Style="{StaticResource OperationPopupStyle}"
+				       Closed="OnOperationPopupClosed">
+					<MathOperationEditor:OperationElementEditor/>
+				</Popup>
+			</ItemsControl>
+
+			<TextBlock Text="("
+			           Style="{StaticResource MarginTextBlockStyle}"/>
+
+			<ItemsControl Style="{StaticResource Param1ErrorStyle}">
+				<Button Content="{Binding Path=Param1.Value}"
+                        ContextMenu="{Binding Path=Param1.ValueContextMenu}"
+				        ToolTip="{Binding Path=Operation.Param1Tooltip}"
+				        Style="{StaticResource ArgumentLinkButtonStyle}"
+				        Click="OnParam1Clicked"/>
+				<Popup DataContext="{Binding Path=Param1}"
+				       Style="{StaticResource VariableOrConstantPopupStyle}"
+                       Opened="OnVariableOrConstantPopupOpened"
+				       Closed="OnVariableOrConstantPopupClosed">
+					<MathOperationEditor:VariableOrConstantElementEditor/>
+				</Popup>
+			</ItemsControl>
+
+			<TextBlock Text=","
+			           Style="{StaticResource MarginTextBlockStyle}"/>
+
+			<ItemsControl Style="{StaticResource Param2ErrorStyle}">
+				<Button Content="{Binding Path=Param2.Value}"
+                        ContextMenu="{Binding Path=Param2.ValueContextMenu}"
+				        ToolTip="{Binding Path=Operation.Param2Tooltip}"
+				        Style="{StaticResource ArgumentLinkButtonStyle}"
+				        Click="OnParam2Clicked"/>
+				<Popup DataContext="{Binding Path=Param2}"
+				       Style="{StaticResource VariableOrConstantPopupStyle}"
+                       Opened="OnVariableOrConstantPopupOpened"
+				       Closed="OnVariableOrConstantPopupClosed">
+					<MathOperationEditor:VariableOrConstantElementEditor/>
+				</Popup>
+			</ItemsControl>
+
+			<TextBlock Text=","
+			           Style="{StaticResource MarginTextBlockStyle}"/>
+
+			<ItemsControl Style="{StaticResource Param3ErrorStyle}">
+				<Button Content="{Binding Path=Param3.Value}"
+                        ContextMenu="{Binding Path=Param3.ValueContextMenu}"
+				        ToolTip="{Binding Path=Operation.Param3Tooltip}"
+				        Style="{StaticResource ArgumentLinkButtonStyle}"
+				        Click="OnParam3Clicked"/>
+				<Popup DataContext="{Binding Path=Param3}"
+				       Style="{StaticResource VariableOrConstantPopupStyle}"
+                       Opened="OnVariableOrConstantPopupOpened"
+				       Closed="OnVariableOrConstantPopupClosed">
+					<MathOperationEditor:VariableOrConstantElementEditor/>
+				</Popup>
+			</ItemsControl>
+
+			<TextBlock Text=")"
+			           Style="{StaticResource MarginTextBlockStyle}"/>
+		</StackPanel>
+	</DataTemplate>
+
+	<DataTemplate x:Key="OST1">
+		<StackPanel Orientation="Horizontal">
+			<ItemsControl Style="{StaticResource ResultErrorStyle}">
+				<Button Content="{Binding Path=Result.Value}"
+                        ContextMenu="{Binding Path=Result.ValueContextMenu}"
+				        ToolTip="{Binding Path=Operation.ResultTooltip}"
+				        Style="{StaticResource ArgumentLinkButtonStyle}"
+				        Click="OnResultClicked"/>
+				<Popup DataContext="{Binding Path=Result}"
+				       Style="{StaticResource VariableOrConstantPopupStyle}"
+                       Opened="OnVariableOrConstantPopupOpened"
+				       Closed="OnVariableOrConstantPopupClosed">
+					<MathOperationEditor:VariableOrConstantElementEditor/>
+				</Popup>
+			</ItemsControl>
+
+			<TextBlock x:Name="equElement"
+			           Text="="
+			           Style="{StaticResource MarginTextBlockStyle}"/>
+
+			<ItemsControl>
+				<Button Content="{Binding Path=Operation}"
+				        ToolTip="{Binding Path=Operation.Tooltip}"
+				        FontSize="18"
+				        Style="{StaticResource OperationLinkButtonStyle}"
+				        Click="OnOperationClicked"/>
+				<Popup DataContext="{Binding}"
+				       Style="{StaticResource OperationPopupStyle}"
+				       Closed="OnOperationPopupClosed">
+					<MathOperationEditor:OperationElementEditor/>
+				</Popup>
+			</ItemsControl>
+
+			<ItemsControl Style="{StaticResource Param1ErrorStyle}">
+				<Button Content="{Binding Path=Param1.Value}"
+                        ContextMenu="{Binding Path=Param1.ValueContextMenu}"
+				        ToolTip="{Binding Path=Operation.Param1Tooltip}"
+				        Style="{StaticResource ArgumentLinkButtonStyle}"
+				        Click="OnParam1Clicked"/>
+				<Popup DataContext="{Binding Path=Param1}"
+				       Style="{StaticResource VariableOrConstantPopupStyle}"
+                       Opened="OnVariableOrConstantPopupOpened"
+				       Closed="OnVariableOrConstantPopupClosed">
+					<MathOperationEditor:VariableOrConstantElementEditor/>
+				</Popup>
+			</ItemsControl>
+		</StackPanel>
+		<DataTemplate.Triggers>
+			<DataTrigger Binding="{Binding Path=Operation.Type}"
+			             Value="Set">
+				<Setter TargetName="equElement"
+				        Property="Visibility"
+				        Value="Collapsed"/>
+			</DataTrigger>
+		</DataTemplate.Triggers>
+	</DataTemplate>
+
+	<DataTemplate x:Key="OST2">
+		<StackPanel Orientation="Horizontal">
+			<ItemsControl Style="{StaticResource ResultErrorStyle}">
+				<Button Content="{Binding Path=Result.Value}"
+                        ContextMenu="{Binding Path=Result.ValueContextMenu}"
+				        ToolTip="{Binding Path=Operation.ResultTooltip}"
+				        Style="{StaticResource ArgumentLinkButtonStyle}"
+				        Click="OnResultClicked"/>
+				<Popup DataContext="{Binding Path=Result}"
+				       Style="{StaticResource VariableOrConstantPopupStyle}"
+                       Opened="OnVariableOrConstantPopupOpened"
+				       Closed="OnVariableOrConstantPopupClosed">
+					<MathOperationEditor:VariableOrConstantElementEditor/>
+				</Popup>
+			</ItemsControl>
+
+			<TextBlock Text="="
+			           Style="{StaticResource MarginTextBlockStyle}"/>
+
+			<ItemsControl Style="{StaticResource Param1ErrorStyle}">
+				<Button Content="{Binding Path=Param1.Value}"
+                        ContextMenu="{Binding Path=Param1.ValueContextMenu}"
+				        ToolTip="{Binding Path=Operation.Param1Tooltip}"
+				        Style="{StaticResource ArgumentLinkButtonStyle}"
+				        Click="OnParam1Clicked"/>
+				<Popup DataContext="{Binding Path=Param1}"
+				       Style="{StaticResource VariableOrConstantPopupStyle}"
+                       Opened="OnVariableOrConstantPopupOpened"
+				       Closed="OnVariableOrConstantPopupClosed">
+					<MathOperationEditor:VariableOrConstantElementEditor/>
+				</Popup>
+			</ItemsControl>
+
+			<ItemsControl>
+				<Button Content="{Binding Path=Operation}"
+				        ToolTip="{Binding Path=Operation.Tooltip}"
+				        FontSize="18"
+				        Style="{StaticResource OperationLinkButtonStyle}"
+				        Click="OnOperationClicked"/>
+				<Popup DataContext="{Binding}"
+				       Style="{StaticResource OperationPopupStyle}"
+				       Closed="OnOperationPopupClosed">
+					<MathOperationEditor:OperationElementEditor/>
+				</Popup>
+			</ItemsControl>
+
+			<ItemsControl Style="{StaticResource Param2ErrorStyle}">
+				<Button Content="{Binding Path=Param2.Value}"
+                        ContextMenu="{Binding Path=Param2.ValueContextMenu}"
+				        ToolTip="{Binding Path=Operation.Param2Tooltip}"
+				        Style="{StaticResource ArgumentLinkButtonStyle}"
+				        Click="OnParam2Clicked"/>
+				<Popup DataContext="{Binding Path=Param2}"
+				       Style="{StaticResource VariableOrConstantPopupStyle}"
+                       Opened="OnVariableOrConstantPopupOpened"
+				       Closed="OnVariableOrConstantPopupClosed">
+					<MathOperationEditor:VariableOrConstantElementEditor/>
+				</Popup>
+			</ItemsControl>
+		</StackPanel>
+	</DataTemplate>
+
+	<MathOperationEditor:MathOpDataTemplateSelector x:Key="MathOpTemplateSelector"
+	                                                FST0="{StaticResource FST0}"
+	                                                FST1="{StaticResource FST1}"
+	                                                FST2="{StaticResource FST2}"
+	                                                FST3="{StaticResource FST3}"
+	                                                OST1="{StaticResource OST1}"
+	                                                OST2="{StaticResource OST2}"/>
+</ResourceDictionary>

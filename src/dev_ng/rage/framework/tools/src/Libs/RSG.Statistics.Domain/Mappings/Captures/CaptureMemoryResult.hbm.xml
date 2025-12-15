@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<hibernate-mapping assembly="RSG.Statistics.Domain" namespace="RSG.Statistics.Domain.Entities.Captures" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="CaptureMemoryResult">
+    <!-- DomainEntityBase Properties -->
+    <id name="Id" generator="native" />
+    <property name="CreatedOn" not-null="true" />
+
+    <!-- CaptureResultBase Properties -->
+    <many-to-one name="Session" column="SessionId" not-null="true" />
+    <many-to-one name="Zone" column="ZoneId" not-null="true" />
+
+    <property name="Location" not-null="false">
+      <type name="NHibernate.Spatial.Type.GeometryType, NHibernate.Spatial"/>
+    </property>
+
+    <!-- CaptureMemoryResult Properties -->
+    <many-to-one name="BucketName" column="BucketNameId" not-null="true" fetch="join" />
+    
+    <property name="MinimumGamePhysical" not-null="true" />
+    <property name="AverageGamePhysical" not-null="true" />
+    <property name="MaximumGamePhysical" not-null="true" />
+    <property name="GamePhysicalStandardDeviation" not-null="true" />
+
+    <property name="MinimumGameVirtual" not-null="true" />
+    <property name="AverageGameVirtual" not-null="true" />
+    <property name="MaximumGameVirtual" not-null="true" />
+    <property name="GameVirtualStandardDeviation" not-null="true" />
+
+    <property name="MinimumResourcePhysical" not-null="true" />
+    <property name="AverageResourcePhysical" not-null="true" />
+    <property name="MaximumResourcePhysical" not-null="true" />
+    <property name="ResourcePhysicalStandardDeviation" not-null="true" />
+
+    <property name="MinimumResourceVirtual" not-null="true" />
+    <property name="AverageResourceVirtual" not-null="true" />
+    <property name="MaximumResourceVirtual" not-null="true" />
+    <property name="ResourceVirtualStandardDeviation" not-null="true" />
+  </class>
+</hibernate-mapping>

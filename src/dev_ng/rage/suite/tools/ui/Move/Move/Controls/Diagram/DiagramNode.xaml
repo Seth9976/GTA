@@ -1,0 +1,696 @@
+﻿<UserControl x:Class="Rage.Move.DiagramNode"
+   xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+   xmlns:d="http://schemas.microsoft.com/expression/blend/2006"
+   xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+   xmlns:local="clr-namespace:Rage.Move"
+   xmlns:core="clr-namespace:Rage.Move.Core;assembly=Move.Core"
+   xmlns:props="clr-namespace:Rage.Move.Core.Dg.Properties;assembly=Move.Core"
+   xmlns:utils="clr-namespace:Rage.Move.Utils;assembly=Move.Utils"
+   xmlns:sys="clr-namespace:System;assembly=mscorlib"
+   Template="{DynamicResource DiagramNodeTemplate}">
+    <UserControl.Resources>
+        <Style x:Key="{x:Type local:AnimationSourceItem}" TargetType="{x:Type local:AnimationSourceItem}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type local:AnimationSourceItem}">
+                        <Grid>
+                            <Ellipse x:Name="Marker" Width="3" Height="3" HorizontalAlignment="Left" Margin="5,0,0,0" Fill="{DynamicResource AnimationMarkerBrush}" />
+                            <Ellipse x:Name="PART_ReceiverGrapple" Width="3" Height="3" HorizontalAlignment="Left" Margin="-3,0,0,0" Fill="{DynamicResource GrappleBrush}" />
+                            <Ellipse x:Name="PART_ReceiverPoint" Width="1" Height="1" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="-3,0.5,0,0" Fill="{DynamicResource GrappleBrush}" />
+                            <TextBlock Text="{Binding Path=Label, FallbackValue=Label}" HorizontalAlignment="Left" Margin="15,0,0,0" Style="{DynamicResource HeaderStyle}"/>
+                        </Grid>
+                        <!--
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="Source">
+                                <Trigger.Value>
+                                    <props:AnimationDataType>Filename</props:AnimationDataType>
+                                </Trigger.Value>
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                        -->
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
+        <Style x:Key="{x:Type local:AnimationResultItem}" TargetType="{x:Type local:AnimationResultItem}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type local:AnimationResultItem}">
+                        <Grid>
+                            <Ellipse x:Name="Marker" Width="3" Height="3" HorizontalAlignment="Right" Margin="0,0,5,0" Fill="{DynamicResource AnimationMarkerBrush}" />
+                            <Ellipse Width="3" Height="3" HorizontalAlignment="Right" Margin="0,0,-3,0" Fill="{DynamicResource GrappleBrush}" />
+                            <Ellipse x:Name="PART_SenderPoint" Width="1" Height="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0.5,-3,0" Fill="{DynamicResource GrappleBrush}" />
+                            <TextBlock Text="{Binding Path=Label, FallbackValue=Label}" HorizontalAlignment="Right" Margin="0,0,15,0" Style="{DynamicResource HeaderStyle}"/>
+                        </Grid>
+                    </ControlTemplate> 
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="{x:Type local:BooleanSourceItem}" TargetType="{x:Type local:BooleanSourceItem}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type local:BooleanSourceItem}">
+                        <Grid>
+                            <Ellipse x:Name="Marker" Width="3" Height="3" HorizontalAlignment="Left" Margin="5,0,0,0" Fill="{DynamicResource BooleanMarkerBrush}" />
+                            <Ellipse x:Name="PART_ReceiverGrapple" Width="3" Height="3" HorizontalAlignment="Left" Margin="-3,0,0,0" Fill="{DynamicResource GrappleBrush}" />
+                            <Ellipse x:Name="PART_ReceiverPoint" Width="1" Height="1" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="-3,0.5,0,0" Fill="{DynamicResource GrappleBrush}" />
+                            <TextBlock Text="{Binding Path=Label, FallbackValue=Label}" HorizontalAlignment="Left" Margin="15,0,0,0" Style="{DynamicResource HeaderStyle}"/>
+                        </Grid>
+                        <!--
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="Source">
+                                <Trigger.Value>
+                                    <props:BooleanDataType>Boolean</props:BooleanDataType>
+                                </Trigger.Value>
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                        -->
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+<!--
+        <Style x:Key="{x:Type local:BooleanResultItem}" TargetType="{x:Type local:BooleanResultItem}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type local:BooleanResultItem}">
+                        <Grid>
+                            <Ellipse x:Name="Marker" Width="3" Height="3" HorizontalAlignment="Right" Margin="0,0,5,0" Fill="{DynamicResource BooleanMarkerBrush}" />
+                            <Ellipse Width="3" Height="3" HorizontalAlignment="Right" Margin="0,0,-3,0" Fill="{DynamicResource GrappleBrush}" />
+                            <Ellipse x:Name="PART_SenderPoint" Width="1" Height="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0.5,-3,0" Fill="{DynamicResource GrappleBrush}" />
+                            <TextBlock Text="{Binding Path=Label, FallbackValue=Label}" HorizontalAlignment="Right" Margin="0,0,15,0" Style="{DynamicResource HeaderStyle}"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+-->
+        <Style x:Key="{x:Type local:RealSourceItem}" TargetType="{x:Type local:RealSourceItem}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type local:RealSourceItem}">
+                        <Grid>
+                            <Ellipse x:Name="Marker" Width="3" Height="3" HorizontalAlignment="Left" Margin="5,0,0,0" Fill="{DynamicResource RealMarkerBrush}" />
+                            <Ellipse x:Name="PART_ReceiverGrapple" Width="3" Height="3" HorizontalAlignment="Left" Margin="-3,0,0,0" Fill="{DynamicResource GrappleBrush}" />
+                            <Ellipse x:Name="PART_ReceiverPoint" Width="1" Height="1" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="-3,0.5,0,0" Fill="{DynamicResource GrappleBrush}" />
+                            <TextBlock Text="{Binding Path=Label, FallbackValue=Label}" HorizontalAlignment="Left" Margin="15,0,0,0" Style="{DynamicResource HeaderStyle}"/>
+                        </Grid>
+                        <!--
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="Source">
+                                <Trigger.Value>
+                                    <props:RealDataType>Real</props:RealDataType>
+                                </Trigger.Value>
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                        -->
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!--
+        <Style x:Key="{x:Type local:WeightSourceItem}" TargetType="{x:Type local:WeightSourceItem}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type local:WeightSourceItem}">
+                        <Grid>
+                            <Ellipse x:Name="Marker" Width="3" Height="3" HorizontalAlignment="Left" Margin="5,0,0,0" Fill="{DynamicResource RealMarkerBrush}" />
+                            <Ellipse x:Name="PART_ReceiverGrapple" Width="3" Height="3" HorizontalAlignment="Left" Margin="-3,0,0,0" Fill="{DynamicResource GrappleBrush}" />
+                            <Ellipse x:Name="PART_ReceiverPoint" Width="1" Height="1" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="-3,0.5,0,0" Fill="{DynamicResource GrappleBrush}" />
+                            <TextBlock Text="{Binding Path=Label, FallbackValue=Label}" HorizontalAlignment="Left" Margin="15,0,0,0" Style="{DynamicResource HeaderStyle}"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="Source">
+                                <Trigger.Value>
+                                    <props:WeightDataType>Weight</props:WeightDataType>
+                                </Trigger.Value>
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+-->        
+<!--
+        <Style x:Key="{x:Type local:RealResultItem}" TargetType="{x:Type local:RealResultItem}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type local:RealResultItem}">
+                        <Grid>
+                            <Ellipse x:Name="Marker" Width="3" Height="3" HorizontalAlignment="Right" Margin="0,0,5,0" Fill="{DynamicResource RealMarkerBrush}" />
+                            <Ellipse Width="3" Height="3" HorizontalAlignment="Right" Margin="0,0,-3,0" Fill="{DynamicResource GrappleBrush}" />
+                            <Ellipse x:Name="PART_SenderPoint" Width="1" Height="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0.5,-3,0" Fill="{DynamicResource GrappleBrush}" />
+                            <TextBlock Text="{Binding Path=Label, FallbackValue=Label}" HorizontalAlignment="Right" Margin="0,0,15,0" Style="{DynamicResource HeaderStyle}"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+-->
+        <Style x:Key="{x:Type local:ClipSourceItem}" TargetType="{x:Type local:ClipSourceItem}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type local:ClipSourceItem}">
+                        <Grid>
+                            <Ellipse x:Name="Marker" Width="3" Height="3" HorizontalAlignment="Left" Margin="5,0,0,0" Fill="{DynamicResource ClipMarkerBrush}" />
+                            <Ellipse x:Name="PART_ReceiverGrapple" Width="3" Height="3" HorizontalAlignment="Left" Margin="-3,0,0,0" Fill="{DynamicResource GrappleBrush}" />
+                            <Ellipse x:Name="PART_ReceiverPoint" Width="1" Height="1" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="-3,0.5,0,0" Fill="{DynamicResource GrappleBrush}" />
+                            <TextBlock Text="{Binding Path=Label, FallbackValue=Value}" HorizontalAlignment="Left" Margin="15,0,0,0" Style="{DynamicResource HeaderStyle}"/>
+                        </Grid>
+                        <!--
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="Source">
+                                <Trigger.Value>
+                                    <props:ClipDataType>Filename</props:ClipDataType>
+                                </Trigger.Value>
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                        -->
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
+        <Style x:Key="{x:Type local:ClipResultItem}" TargetType="{x:Type local:ClipResultItem}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type local:ClipResultItem}">
+                        <Grid>
+                            <Ellipse x:Name="Marker" Width="3" Height="3" HorizontalAlignment="Right" Margin="0,0,5,0" Fill="{DynamicResource ClipMarkerBrush}"/>
+                            <Ellipse Width="3" Height="3" HorizontalAlignment="Right" Margin="0,0,-3,0" Fill="{DynamicResource GrappleBrush}" />
+                            <Ellipse x:Name="PART_SenderPoint" Width="1" Height="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0.5,-3,0" Fill="{DynamicResource GrappleBrush}" />
+                            <TextBlock Text="{Binding Path=Label, FallbackValue=Label}" HorizontalAlignment="Right" Margin="0,0,15,0" Style="{DynamicResource HeaderStyle}"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
+        <Style x:Key="{x:Type local:ExpressionSourceItem}" TargetType="{x:Type local:ExpressionSourceItem}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type local:ExpressionSourceItem}">
+                        <Grid>
+                            <Ellipse x:Name="Marker" Width="3" Height="3" HorizontalAlignment="Left" Margin="5,0,0,0" Fill="{DynamicResource ExpressionsMarkerBrush}"/>
+                            <Ellipse x:Name="PART_ReceiverGrapple" Width="3" Height="3" HorizontalAlignment="Left" Margin="-3,0,0,0" Fill="{DynamicResource GrappleBrush}" />
+                            <Ellipse x:Name="PART_ReceiverPoint" Width="1" Height="1" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="-3,0.5,0,0" Fill="{DynamicResource GrappleBrush}" />
+                            <TextBlock Text="{Binding Path=Label, FallbackValue=Value}" HorizontalAlignment="Left" Margin="15,0,0,0" Style="{DynamicResource HeaderStyle}"/>
+                        </Grid>
+                        <!--
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="Source">
+                                <Trigger.Value>
+                                    <props:ExpressionsDataType>Filename</props:ExpressionsDataType>
+                                </Trigger.Value>
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                        -->
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
+        <Style x:Key="{x:Type local:ExpressionResultItem}" TargetType="{x:Type local:ExpressionResultItem}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type local:ExpressionResultItem}">
+                        <Grid>
+                            <Ellipse x:Name="Marker" Width="3" Height="3" HorizontalAlignment="Right" Margin="0,0,5,0" Fill="{DynamicResource ExpressionsMarkerBrush}"/>
+                            <Ellipse Width="3" Height="3" HorizontalAlignment="Right" Margin="0,0,-3,0" Fill="{DynamicResource GrappleBrush}" />
+                            <Ellipse x:Name="PART_SenderPoint" Width="1" Height="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0.5,-3,0" Fill="{DynamicResource GrappleBrush}" />
+                            <TextBlock Text="{Binding Path=Label, FallbackValue=Label}" HorizontalAlignment="Right" Margin="0,0,15,0" Style="{DynamicResource HeaderStyle}"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
+        <Style x:Key="{x:Type local:FilterSourceItem}" TargetType="{x:Type local:FilterSourceItem}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type local:FilterSourceItem}">
+                        <Grid>
+                            <Ellipse x:Name="Marker" Width="3" Height="3" HorizontalAlignment="Left" Margin="5,0,0,0" Fill="{DynamicResource FilterMarkerBrush}"/>
+                            <Ellipse x:Name="PART_ReceiverGrapple" Width="3" Height="3" HorizontalAlignment="Left" Margin="-3,0,0,0" Fill="{DynamicResource GrappleBrush}" />
+                            <Ellipse x:Name="PART_ReceiverPoint" Width="1" Height="1" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="-3,0.5,0,0" Fill="{DynamicResource GrappleBrush}" />
+                            <TextBlock Text="{Binding Path=Label, FallbackValue=Value}" HorizontalAlignment="Left" Margin="15,0,0,0" Style="{DynamicResource HeaderStyle}"/>
+                        </Grid>
+                        <!--
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="Source">
+                                <Trigger.Value>
+                                    <props:FilterDataType>Filter</props:FilterDataType>
+                                </Trigger.Value>
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                        -->
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
+        <Style x:Key="{x:Type local:FilterResultItem}" TargetType="{x:Type local:FilterResultItem}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type local:FilterResultItem}">
+                        <Grid>
+                            <Ellipse x:Name="Marker" Width="3" Height="3" HorizontalAlignment="Right" Margin="0,0,5,0" Fill="{DynamicResource FilterMarkerBrush}"/>
+                            <Ellipse Width="3" Height="3" HorizontalAlignment="Right" Margin="0,0,-3,0" Fill="{DynamicResource GrappleBrush}" />
+                            <Ellipse x:Name="PART_SenderPoint" Width="1" Height="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0.5,-3,0" Fill="{DynamicResource GrappleBrush}" />
+                            <TextBlock Text="{Binding Path=Label, FallbackValue=Label}" HorizontalAlignment="Right" Margin="0,0,15,0" Style="{DynamicResource HeaderStyle}"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
+        <Style x:Key="{x:Type local:FrameSourceItem}" TargetType="{x:Type local:FrameSourceItem}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type local:FrameSourceItem}">
+                        <Grid>
+                            <Ellipse x:Name="Marker" Width="3" Height="3" HorizontalAlignment="Left" Margin="5,0,0,0" Fill="{DynamicResource FrameMarkerBrush}"/>
+                            <Ellipse x:Name="PART_ReceiverGrapple" Width="3" Height="3" HorizontalAlignment="Left" Margin="-3,0,0,0" Fill="{DynamicResource GrappleBrush}" />
+                            <Ellipse x:Name="PART_ReceiverPoint" Width="1" Height="1" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="-3,0.5,0,0" Fill="{DynamicResource GrappleBrush}" />
+                            <TextBlock Text="{Binding Path=Label, FallbackValue=Value}" HorizontalAlignment="Left" Margin="15,0,0,0" Style="{DynamicResource HeaderStyle}"/>
+                        </Grid>
+                        <!--
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="Source">
+                                <Trigger.Value>
+                                    <props:FrameDataType>Frame</props:FrameDataType>
+                                </Trigger.Value>
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                        -->
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style> 
+        
+        <Style x:Key="{x:Type local:FrameResultItem}" TargetType="{x:Type local:FrameResultItem}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type local:FrameResultItem}">
+                        <Grid>
+                            <Ellipse x:Name="Marker" Width="3" Height="3" HorizontalAlignment="Right" Margin="0,0,5,0" Fill="{DynamicResource FrameMarkerBrush}"/>
+                            <Ellipse Width="3" Height="3" HorizontalAlignment="Right" Margin="0,0,-3,0" Fill="{DynamicResource GrappleBrush}" />
+                            <Ellipse x:Name="PART_SenderPoint" Width="1" Height="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0.5,-3,0" Fill="{DynamicResource GrappleBrush}" />
+                            <TextBlock Text="{Binding Path=Label, FallbackValue=Label}" HorizontalAlignment="Right" Margin="0,0,15,0" Style="{DynamicResource HeaderStyle}"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
+        <Style x:Key="{x:Type local:ParameterizedMotionSourceItem}" TargetType="{x:Type local:ParameterizedMotionSourceItem}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type local:ParameterizedMotionSourceItem}">
+                        <Grid>
+                            <Ellipse x:Name="Marker" Width="3" Height="3" HorizontalAlignment="Left" Margin="5,0,0,0" Fill="{DynamicResource ParameterizedMotionMarkerBrush}"/>
+                            <Ellipse x:Name="PART_ReceiverGrapple" Width="3" Height="3" HorizontalAlignment="Left" Margin="-3,0,0,0" Fill="{DynamicResource GrappleBrush}" />
+                            <Ellipse x:Name="PART_ReceiverPoint" Width="1" Height="1" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="-3,0.5,0,0" Fill="{DynamicResource GrappleBrush}" />
+                            <TextBlock Text="{Binding Path=Label, FallbackValue=Value}" HorizontalAlignment="Left" Margin="15,0,0,0" Style="{DynamicResource HeaderStyle}"/>
+                        </Grid>
+                        <!--
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="Source">
+                                <Trigger.Value>
+                                    <props:ParameterizedMotionDataType>Filename</props:ParameterizedMotionDataType>
+                                </Trigger.Value>
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                        -->
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
+        <Style x:Key="{x:Type local:ParameterizedMotionResultItem}" TargetType="{x:Type local:ParameterizedMotionResultItem}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type local:ParameterizedMotionResultItem}">
+                        <Grid>
+                            <Ellipse x:Name="Marker" Width="3" Height="3" HorizontalAlignment="Right" Margin="0,0,5,0" Fill="{DynamicResource ParameterizedMotionMarkerBrush}"/>
+                            <Ellipse Width="3" Height="3" HorizontalAlignment="Right" Margin="0,0,-3,0" Fill="{DynamicResource GrappleBrush}" />
+                            <Ellipse x:Name="PART_SenderPoint" Width="1" Height="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0.5,-3,0" Fill="{DynamicResource GrappleBrush}" />
+                            <TextBlock Text="{Binding Path=Label, FallbackValue=Label}" HorizontalAlignment="Right" Margin="0,0,15,0" Style="{DynamicResource HeaderStyle}"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
+        <Style x:Key="{x:Type local:MessageSourceItem}" TargetType="{x:Type local:MessageSourceItem}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type local:MessageSourceItem}">
+                        <Grid>
+                            <Ellipse x:Name="Marker" Width="3" Height="3" HorizontalAlignment="Left" Margin="5,0,0,0" Fill="{DynamicResource SignalMarkerBrush}"/>
+                            <Ellipse x:Name="PART_ReceiverGrapple" Width="3" Height="3" HorizontalAlignment="Left" Margin="-3,0,0,0" Fill="{DynamicResource GrappleBrush}" />
+                            <Ellipse x:Name="PART_ReceiverPoint" Width="1" Height="1" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="-3,0.5,0,0" Fill="{DynamicResource GrappleBrush}" />
+                            <TextBlock Text="{Binding Path=Label, FallbackValue=Value}" HorizontalAlignment="Left" Margin="15,0,0,0" Style="{DynamicResource HeaderStyle}"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
+        <Style x:Key="{x:Type local:MessageResultItem}" TargetType="{x:Type local:MessageResultItem}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type local:MessageResultItem}">
+                        <Grid>
+                            <Ellipse x:Name="Marker" Width="3" Height="3" HorizontalAlignment="Right" Margin="0,0,5,0" Fill="{DynamicResource SignalMarkerBrush}"/>
+                            <Ellipse Width="3" Height="3" HorizontalAlignment="Right" Margin="0,0,-3,0" Fill="{DynamicResource GrappleBrush}" />
+                            <Ellipse x:Name="PART_SenderPoint" Width="1" Height="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0.5,-3,0" Fill="{DynamicResource GrappleBrush}" />
+                            <TextBlock Text="{Binding Path=Label, FallbackValue=Label}" HorizontalAlignment="Right" Margin="0,0,15,0" Style="{DynamicResource HeaderStyle}"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
+        <Style x:Key="{x:Type local:SignalSourceItem}" TargetType="{x:Type local:SignalSourceItem}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type local:SignalSourceItem}">
+                        <Grid>
+                            <Ellipse x:Name="Marker" Width="3" Height="3" HorizontalAlignment="Left" Margin="5,0,0,0" Fill="{DynamicResource SignalMarkerBrush}"/>
+                            <Ellipse x:Name="PART_ReceiverGrapple" Width="3" Height="3" HorizontalAlignment="Left" Margin="-3,0,0,0" Fill="{DynamicResource GrappleBrush}" />
+                            <Ellipse x:Name="PART_ReceiverPoint" Width="1" Height="1" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="-3,0.5,0,0" Fill="{DynamicResource GrappleBrush}" />
+                            <TextBlock Text="{Binding Path=Label, FallbackValue=Value}" HorizontalAlignment="Left" Margin="15,0,0,0" Style="{DynamicResource HeaderStyle}"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
+        <Style x:Key="{x:Type local:SignalResultItem}" TargetType="{x:Type local:SignalResultItem}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type local:SignalResultItem}">
+                        <Grid>
+                            <Ellipse x:Name="Marker" Width="3" Height="3" HorizontalAlignment="Right" Margin="0,0,5,0" Fill="{DynamicResource SignalMarkerBrush}"/>
+                            <Ellipse Width="3" Height="3" HorizontalAlignment="Right" Margin="0,0,-3,0" Fill="{DynamicResource GrappleBrush}" />
+                            <Ellipse x:Name="PART_SenderPoint" Width="1" Height="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0.5,-3,0" Fill="{DynamicResource GrappleBrush}" />
+                            <TextBlock Text="{Binding Path=Label, FallbackValue=Label}" HorizontalAlignment="Right" Margin="0,0,15,0" Style="{DynamicResource HeaderStyle}"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="{x:Type local:SignalPassthroughItem}" TargetType="{x:Type local:SignalPassthroughItem}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type local:SignalPassthroughItem}">
+                        <Grid>
+                            <Ellipse Width="3" Height="3" HorizontalAlignment="Left" Margin="5,0,0,0" Fill="{DynamicResource SignalMarkerBrush}" />
+                            <Ellipse x:Name="PART_ReceiverGrapple" Width="3" Height="3" HorizontalAlignment="Left" Margin="-3,0,0,0" Fill="{DynamicResource GrappleBrush}"/>
+                            <Ellipse x:Name="PART_ReceiverPoint" Width="1" Height="1" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="-3,0.5,0,0" Fill="{DynamicResource GrappleBrush}"/>
+                            <Ellipse Width="3" Height="3" HorizontalAlignment="Right" Margin="0,0,5,0" Fill="{DynamicResource SignalMarkerBrush}" />
+                            <Ellipse Width="3" Height="3" HorizontalAlignment="Right" Margin="0,0,-3,0" Fill="{DynamicResource GrappleBrush}" />
+                            <Ellipse x:Name="PART_SenderPoint" Width="1" Height="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0.5,-3,0" Fill="{DynamicResource GrappleBrush}" />
+                            <TextBlock Text="{Binding Path=Label, FallbackValue=Label}" HorizontalAlignment="Left" Margin="15,0,0,0" Style="{DynamicResource HeaderStyle}"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
+        <Style x:Key="{x:Type local:TransformSourceItem}" TargetType="{x:Type local:TransformSourceItem}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type local:TransformSourceItem}">
+                        <Grid>
+                            <Ellipse x:Name="Marker" Width="3" Height="3" HorizontalAlignment="Left" Margin="5,0,0,0" Fill="{DynamicResource TransformMarkerBrush}"/>
+                            <Ellipse x:Name="PART_ReceiverGrapple" Width="3" Height="3" HorizontalAlignment="Left" Margin="-3,0,0,0" Fill="{DynamicResource GrappleBrush}" />
+                            <Ellipse x:Name="PART_ReceiverPoint" Width="1" Height="1" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="-3,0.5,0,0" Fill="{DynamicResource GrappleBrush}" />
+                            <TextBlock Text="{Binding Path=Label, FallbackValue=Value}" HorizontalAlignment="Left" Margin="15,0,0,0" Style="{DynamicResource HeaderStyle}"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
+        <Style x:Key="{x:Type local:TransformResultItem}" TargetType="{x:Type local:TransformResultItem}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type local:TransformResultItem}">
+                        <Grid>
+                            <Ellipse x:Name="Marker" Width="3" Height="3" HorizontalAlignment="Right" Margin="0,0,5,0" Fill="{DynamicResource TransformMarkerBrush}"/>
+                            <Ellipse Width="3" Height="3" HorizontalAlignment="Right" Margin="0,0,-3,0" Fill="{DynamicResource GrappleBrush}" />
+                            <Ellipse x:Name="PART_SenderPoint" Width="1" Height="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0.5,-3,0" Fill="{DynamicResource GrappleBrush}" />
+                            <TextBlock Text="{Binding Path=Label, FallbackValue=Label}" HorizontalAlignment="Right" Margin="0,0,15,0" Style="{DynamicResource HeaderStyle}"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
+        <Style x:Key="{x:Type local:TransformPassthroughItem}" TargetType="{x:Type local:TransformPassthroughItem}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type local:TransformPassthroughItem}">
+                        <Grid>
+                            <Ellipse Width="3" Height="3" HorizontalAlignment="Left" Margin="5,0,0,0" Fill="{DynamicResource TransformMarkerBrush}" />
+                            <Ellipse x:Name="PART_ReceiverGrapple" Width="3" Height="3" HorizontalAlignment="Left" Margin="-3,0,0,0" Fill="{DynamicResource GrappleBrush}"/>
+                            <Ellipse x:Name="PART_ReceiverPoint" Width="1" Height="1" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="-3,0.5,0,0" Fill="{DynamicResource GrappleBrush}"/>
+                            <Ellipse Width="3" Height="3" HorizontalAlignment="Right" Margin="0,0,5,0" Fill="{DynamicResource TransformMarkerBrush}" />
+                            <Ellipse Width="3" Height="3" HorizontalAlignment="Right" Margin="0,0,-3,0" Fill="{DynamicResource GrappleBrush}" />
+                            <Ellipse x:Name="PART_SenderPoint" Width="1" Height="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0.5,-3,0" Fill="{DynamicResource GrappleBrush}" />
+                            <TextBlock Text="{Binding Path=Label, FallbackValue=Label}" HorizontalAlignment="Left" Margin="15,0,0,0" Style="{DynamicResource HeaderStyle}"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="{x:Type local:ChannelMenuItem}" TargetType="{x:Type local:ChannelMenuItem}">
+            <Setter Property="Foreground" Value="#FFFFFFFF"/>
+            <Setter Property="HorizontalContentAlignment" Value="{Binding Path=HorizontalContentAlignment, RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}"/>
+            <Setter Property="VerticalContentAlignment" Value="{Binding Path=VerticalContentAlignment, RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{DynamicResource FontColor}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type local:ChannelMenuItem}">
+                        <Border x:Name="Border" Background="{TemplateBinding Background}" BorderBrush="{x:Null}" BorderThickness="1,1,1,1" CornerRadius="3,3,3,3" Margin="0,0,10,0">
+                            <Grid HorizontalAlignment="Stretch">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Rectangle Grid.Column="0" Width="8" Height="8" Fill="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Color}" Margin="10,2,0,1"/>
+                                <TextBlock Grid.Column="1" Text="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Label}" Margin="5,2,10,1"/>
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsHighlighted" Value="true">
+                                <Setter Property="Background" TargetName="Border" Value="{DynamicResource MenuIsHighlightedBrush}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.HighlightTextBrushKey}}"/>
+                                <Setter Property="BorderBrush" TargetName="Border" Value="#FF000000"/>
+                            </Trigger>
+
+                            <Trigger Property="IsKeyboardFocused" Value="true">
+                                <Setter Property="Background" TargetName="Border" Value="{DynamicResource MenuPressedBrush}"/>
+                            </Trigger>
+
+                            <Trigger Property="IsPressed" Value="true">
+                                <Setter Property="Background" TargetName="Border" Value="{DynamicResource MenuPressedBrush}"/>
+                            </Trigger>
+
+                            <Trigger Property="IsEnabled" Value="false">
+                                <Setter Property="Foreground" Value="{DynamicResource DisabledMenuForegroundBrush}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
+        <ControlTemplate x:Key="ChannelTemplate" TargetType="local:Channel">
+            <Grid Width="8" Height="8" MouseDown="Channel_MouseDown" Background="{TemplateBinding Background}">
+                <Grid.ContextMenu>
+                    <ContextMenu>
+                        <local:ChannelMenuItem x:Name="ChannelMenuItemOne" Label="Channel 1" Color="{DynamicResource ChannelOneBrush}"/>
+                        <local:ChannelMenuItem x:Name="ChannelMenuItemTwo" Label="Channel 2" Color="{DynamicResource ChannelTwoBrush}"/>
+                        <local:ChannelMenuItem x:Name="ChannelMenuItemThree" Label="Channel 3" Color="{DynamicResource ChannelThreeBrush}"/>
+                        <local:ChannelMenuItem x:Name="ChannelMenuItemFour" Label="Channel 4" Color="{DynamicResource ChannelFourBrush}"/>
+                        <local:ChannelMenuItem x:Name="ChannelMenuItemFive" Label="Channel 5" Color="{DynamicResource ChannelFiveBrush}"/>
+                        <local:ChannelMenuItem x:Name="ChannelMenuItemSix" Label="Channel 6" Color="{DynamicResource ChannelSixBrush}"/>
+                        <local:ChannelMenuItem x:Name="ChannelMenuItemSeven" Label="Channel 7" Color="{DynamicResource ChannelSevenBrush}"/>
+                    </ContextMenu>
+                </Grid.ContextMenu>
+            </Grid>
+        </ControlTemplate>
+
+        <ControlTemplate x:Key="DiagramNodeTemplate" TargetType="local:DiagramNode">
+            <ControlTemplate.Resources>
+                <Style x:Key="CollapserButtonStyle" TargetType="{x:Type local:Collapser}">
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="{x:Type Button}">
+                                <Grid Margin="0,0,6,0" x:Name="ArrowPanel" VerticalAlignment="Center">
+                                    <Path x:Name="ArrowPanelPath" Fill="{TemplateBinding Foreground}" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5" Data="M-1.0089707E-11,0.0050000012 L8.03125,-3.5155176E-24 3.9995833,4.095 z" Height="4.095">
+                                        <Path.RenderTransform>
+                                            <RotateTransform x:Name="ArrowPanelPathRotation" Angle="{Binding Path=Angle, RelativeSource={RelativeSource TemplatedParent}}"/>
+                                        </Path.RenderTransform>
+                                    </Path>
+                                </Grid>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+                
+                <Style x:Key="{x:Type local:ClosedAnchorSourceItem}" TargetType="{x:Type local:ClosedAnchorSourceItem}">
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="{x:Type local:ClosedAnchorSourceItem}">
+                                <Grid>
+                                    <Ellipse Width="3" Height="3" HorizontalAlignment="Left" Margin="-3,0,0,0">
+                                        <Ellipse.Fill>
+                                            <SolidColorBrush Color="LightSlateGray"/>
+                                        </Ellipse.Fill>
+                                    </Ellipse>
+                                    <Ellipse x:Name="PART_ReceiverPoint" Width="1" Height="1" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="-3,0.5,0,0">
+                                        <Ellipse.Fill>
+                                            <SolidColorBrush Color="LightSlateGray"/>
+                                        </Ellipse.Fill>
+                                    </Ellipse>
+                                </Grid>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+                
+                <Style x:Key="{x:Type local:ClosedAnchorResultItem}" TargetType="{x:Type local:ClosedAnchorResultItem}">
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="{x:Type local:ClosedAnchorResultItem}">
+                                <Grid>
+                                    <Ellipse Width="3" Height="3" HorizontalAlignment="Right" Margin="0,0,-3,0">
+                                        <Ellipse.Fill>
+                                            <SolidColorBrush Color="LightSlateGray"/>
+                                        </Ellipse.Fill>
+                                    </Ellipse>
+                                    <Ellipse x:Name="PART_SenderPoint" Width="1" Height="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0.5,-3,0">
+                                        <Ellipse.Fill>
+                                            <SolidColorBrush Color="LightSlateGray"/>
+                                        </Ellipse.Fill>
+                                    </Ellipse>
+                                </Grid>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </ControlTemplate.Resources>
+            <StackPanel>
+                <Grid Grid.IsSharedSizeScope="True">
+                    <Border x:Name="PART_Header" DockPanel.Dock="Top" Background="{DynamicResource InputBackgroundBrush}" Width="74" BorderThickness="1,1,1,0" CornerRadius="5,5,0,0" BorderBrush="{DynamicResource BorderBrush}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition SharedSizeGroup="header0"/>
+                                <ColumnDefinition SharedSizeGroup="header1"/>
+                                <ColumnDefinition SharedSizeGroup="header2"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="1" Text="{Binding Path=Label, FallbackValue=LogicNode}" Style="{DynamicResource HeaderStyle}" Height="8" Margin="5,3,5,3" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource HeaderFontColor}"/>
+                        </Grid>
+                    </Border>
+                    <local:ClosedAnchorSourceItem x:Name="ClosedSourceItem" Visibility="{Binding Path=AnchorVisibility}" />
+                    <local:ClosedAnchorResultItem x:Name="ClosedResultItem" Visibility="{Binding Path=AnchorVisibility}" />
+                    <local:Drag/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" SharedSizeGroup="header0"/>
+                            <ColumnDefinition SharedSizeGroup="header1"/>
+                            <ColumnDefinition SharedSizeGroup="header2"/>
+                        </Grid.ColumnDefinitions>
+                        <local:Channel x:Name="PART_Channel" Grid.Column="0" Margin="5,0,0,0" Background="Black" Template="{DynamicResource ChannelTemplate}" Visibility="{Binding Path=ChannelVisibility, RelativeSource={RelativeSource TemplatedParent}}" HorizontalAlignment="Left"/>
+                    </Grid>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition SharedSizeGroup="header0"/>
+                            <ColumnDefinition Width="*" SharedSizeGroup="header1"/>
+                            <ColumnDefinition Width="Auto" SharedSizeGroup="header2"/>
+                        </Grid.ColumnDefinitions>
+                        <local:Collapser x:Name="PART_Collapser" Style="{DynamicResource CollapserButtonStyle}" Grid.Column="2"  Visibility="{Binding Path=CollapserVisibility, RelativeSource={RelativeSource TemplatedParent}}" Click="Collapser_Click"/>
+                    </Grid>
+                </Grid>
+                <Border x:Name="PART_Details" DockPanel.Dock="Top" Style="{DynamicResource DetailsBorderStyle}" Margin="0,0,0,0" Background="{DynamicResource InputBackgroundBrush}" BorderThickness="0,1,0,1" CornerRadius="0,0,0,0" Padding="0,0,0,0" Height="Auto" Visibility="Visible">
+                    <StackPanel x:Name="PART_Anchors" HorizontalAlignment="Stretch"/>
+                </Border>
+                <Border x:Name="PART_Footer" DockPanel.Dock="Top" Background="{DynamicResource InputBackgroundBrush}" Style="{DynamicResource BorderStyle}" BorderThickness="1,0,1,1" CornerRadius="0,0,5,5" Height="5" Opacity="1" />
+            </StackPanel>
+            <ControlTemplate.Triggers>
+                <Trigger Property="IsLayered" Value="True">
+                    <Setter Property="Background" TargetName="PART_Header" Value="{Binding Path=Layer}"/>
+                    <Setter Property="Background" TargetName="PART_Details" Value="{Binding Path=Layer}"/>
+                    <Setter Property="Background" TargetName="PART_Footer" Value="{Binding Path=Layer}"/>
+                </Trigger>
+                <Trigger Property="Selected" Value="True">
+                    <Setter Property="Background" TargetName="PART_Header" Value="{DynamicResource SelectedBackgroundBrush}"/>
+                    <Setter Property="Background" TargetName="PART_Details" Value="{DynamicResource SelectedBackgroundBrush}"/>
+                    <Setter Property="Background" TargetName="PART_Footer" Value="{DynamicResource SelectedBackgroundBrush}"/>
+                </Trigger>
+                <Trigger Property="Channel">
+                    <Trigger.Value>
+                        <utils:ChannelIndex>Channel1</utils:ChannelIndex>
+                    </Trigger.Value>
+                    <Setter Property="Background" TargetName="PART_Channel" Value="{DynamicResource ChannelOneBrush}"/>
+                </Trigger>
+                <Trigger Property="Channel">
+                    <Trigger.Value>
+                        <utils:ChannelIndex>Channel2</utils:ChannelIndex>
+                    </Trigger.Value>
+                    <Setter Property="Background" TargetName="PART_Channel" Value="{DynamicResource ChannelTwoBrush}"/>
+                </Trigger>
+                <Trigger Property="Channel">
+                    <Trigger.Value>
+                        <utils:ChannelIndex>Channel3</utils:ChannelIndex>
+                    </Trigger.Value>
+                    <Setter Property="Background" TargetName="PART_Channel" Value="{DynamicResource ChannelThreeBrush}"/>
+                </Trigger>
+                <Trigger Property="Channel">
+                    <Trigger.Value>
+                        <utils:ChannelIndex>Channel4</utils:ChannelIndex>
+                    </Trigger.Value>
+                    <Setter Property="Background" TargetName="PART_Channel" Value="{DynamicResource ChannelFourBrush}"/>
+                </Trigger>
+                <Trigger Property="Channel">
+                    <Trigger.Value>
+                        <utils:ChannelIndex>Channel5</utils:ChannelIndex>
+                    </Trigger.Value>
+                    <Setter Property="Background" TargetName="PART_Channel" Value="{DynamicResource ChannelFiveBrush}"/>
+                </Trigger>
+                <Trigger Property="Channel">
+                    <Trigger.Value>
+                        <utils:ChannelIndex>Channel6</utils:ChannelIndex>
+                    </Trigger.Value>
+                    <Setter Property="Background" TargetName="PART_Channel" Value="{DynamicResource ChannelSixBrush}"/>
+                </Trigger>
+                <Trigger Property="Channel">
+                    <Trigger.Value>
+                        <utils:ChannelIndex>Channel7</utils:ChannelIndex>
+                    </Trigger.Value>
+                    <Setter Property="Background" TargetName="PART_Channel" Value="{DynamicResource ChannelSevenBrush}"/>
+                </Trigger>
+            </ControlTemplate.Triggers>
+        </ControlTemplate>
+        
+    </UserControl.Resources>
+</UserControl>

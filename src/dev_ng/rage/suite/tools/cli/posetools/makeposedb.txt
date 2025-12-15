@@ -1,0 +1,17 @@
+Project makeposedb
+ConfigurationType exe
+
+Template tool_configurations.xml
+BuildTemplate $(toolsroot)/etc/projgen/rageToolssss.build
+
+Files {
+	makeposedb.cpp
+}
+
+Libraries {
+	..\..\..\..\..\rage\suite\src\crposedb\crposedb
+	..\..\..\..\..\rage\base\src\vcproj\RageCore\RageCore
+	..\..\..\..\..\rage\base\src\vcproj\RageCreature\RageCreature
+	..\..\..\..\..\rage\base\src\vcproj\RageGraphics\RageGraphics
+	..\..\..\..\..\rage\suite\src\vcproj\RageSuiteCreature\RageSuiteCreature
+}

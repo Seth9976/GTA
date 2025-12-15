@@ -1,0 +1,884 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+	<ItemGroup>
+		<Filter Include="crclip">
+			<UniqueIdentifier>{654BFD8D-5592-4696-B71C-268D78DF615E}</UniqueIdentifier>
+		</Filter>
+		<Filter Include="crextra">
+			<UniqueIdentifier>{6275AB0E-FF38-489C-B946-5C03B1ACC85E}</UniqueIdentifier>
+		</Filter>
+		<Filter Include="crmotiontree">
+			<UniqueIdentifier>{13BBB447-6AAB-4B34-B9F1-92A7A44D1461}</UniqueIdentifier>
+		</Filter>
+		<Filter Include="crparameterizedmotion">
+			<UniqueIdentifier>{D83AFAA6-6964-44BA-92CF-5ED7EB94BF23}</UniqueIdentifier>
+		</Filter>
+		<Filter Include="crstyletransfer">
+			<UniqueIdentifier>{97AFB7AF-5257-43CA-97CA-C57850BE5A26}</UniqueIdentifier>
+		</Filter>
+		<Filter Include="crclip\Clips">
+			<UniqueIdentifier>{992D5A18-076C-4736-9A0F-FE497713BAAA}</UniqueIdentifier>
+		</Filter>
+		<Filter Include="crclip\Compositor">
+			<UniqueIdentifier>{E46771EE-9799-4D41-A96B-8BB333E4722A}</UniqueIdentifier>
+		</Filter>
+		<Filter Include="crextra\Expressions">
+			<UniqueIdentifier>{8EC03FB5-F3BD-41E7-AA18-D369091341CD}</UniqueIdentifier>
+		</Filter>
+		<Filter Include="crmotiontree\Nodes">
+			<UniqueIdentifier>{5F82EAD2-66B2-4103-B5FB-6C7222EBE754}</UniqueIdentifier>
+		</Filter>
+		<Filter Include="crmotiontree\Requests">
+			<UniqueIdentifier>{D079FE88-B458-4513-AC96-0776FEBCAE14}</UniqueIdentifier>
+		</Filter>
+		<Filter Include="crmotiontree\Managers">
+			<UniqueIdentifier>{CC3FBA5C-A9B7-41CF-A6FE-1C9E04878FE9}</UniqueIdentifier>
+		</Filter>
+		<Filter Include="crmotiontree\Dependency">
+			<UniqueIdentifier>{7A142361-C2D1-4CDC-816D-5B4D96C174FF}</UniqueIdentifier>
+		</Filter>
+		<Filter Include="crmotiontree\Fragments">
+			<UniqueIdentifier>{C4F0A260-51B7-403B-A5EC-0CAFD2897A6E}</UniqueIdentifier>
+		</Filter>
+		<Filter Include="crparameterizedmotion\Common">
+			<UniqueIdentifier>{3506407C-BEDA-43AD-8108-54C6D6C3A84A}</UniqueIdentifier>
+		</Filter>
+		<Filter Include="crparameterizedmotion\Runtime">
+			<UniqueIdentifier>{9D51BBDB-5955-42D7-B1D0-24708A528BFB}</UniqueIdentifier>
+		</Filter>
+		<Filter Include="crparameterizedmotion\ParameterizedMotion">
+			<UniqueIdentifier>{FB770854-8CFF-442C-AAF1-D15C0C89132E}</UniqueIdentifier>
+		</Filter>
+		<Filter Include="crparameterizedmotion\Samplers">
+			<UniqueIdentifier>{081B0BA6-9C92-464C-80E2-E3E17A45EA54}</UniqueIdentifier>
+		</Filter>
+		<Filter Include="crparameterizedmotion\Factory">
+			<UniqueIdentifier>{CA421516-DCA4-4B60-BA1C-6316E1317DF8}</UniqueIdentifier>
+		</Filter>
+		<Filter Include="crparameterizedmotion\Refactor">
+			<UniqueIdentifier>{2442411E-6EB5-4CBD-9EB6-A35C584A1A9B}</UniqueIdentifier>
+		</Filter>
+	</ItemGroup>
+	<ItemGroup>
+		<ClInclude Include="..\..\crclip\clip.h">
+			<Filter>crclip\Clips</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crclip\clipanimation.h">
+			<Filter>crclip\Clips</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crclip\clipserialanimations.h">
+			<Filter>crclip\Clips</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crclip\clipplayer.h">
+			<Filter>crclip\Clips</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crclip\clips.h">
+			<Filter>crclip\Clips</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crclip\clipdictionary.h">
+			<Filter>crclip\Clips</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crclip\clipanimationexpression.h">
+			<Filter>crclip\Clips</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crclip\framecompositor.h">
+			<Filter>crclip\Compositor</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crextra\bonespring.h">
+			<Filter>crextra</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crextra\mover.h">
+			<Filter>crextra</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crextra\posematcher.h">
+			<Filter>crextra</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crextra\componentevent.h">
+			<Filter>crextra</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crextra\framedatafactory.h">
+			<Filter>crextra</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crextra\gesturerecognition.h">
+			<Filter>crextra</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crextra\expressions.h">
+			<Filter>crextra\Expressions</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crextra\expression.h">
+			<Filter>crextra\Expressions</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crextra\expressionops.h">
+			<Filter>crextra\Expressions</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crextra\expressionopmacros.h">
+			<Filter>crextra\Expressions</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crextra\expressionpacker.h">
+			<Filter>crextra\Expressions</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crextra\expressionplayer.h">
+			<Filter>crextra\Expressions</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crextra\expressionstream.h">
+			<Filter>crextra\Expressions</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\motiontree.h">
+			<Filter>crmotiontree</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\motiontree_config.h">
+			<Filter>crmotiontree</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\crmtdiag.h">
+			<Filter>crmotiontree</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\updater.h">
+			<Filter>crmotiontree</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\iterator.h">
+			<Filter>crmotiontree</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\observer.h">
+			<Filter>crmotiontree</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\synchronizer.h">
+			<Filter>crmotiontree</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\framebuffers.h">
+			<Filter>crmotiontree</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\complexplayer.h">
+			<Filter>crmotiontree</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\nodefactory.h">
+			<Filter>crmotiontree</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\motiontreescheduler.h">
+			<Filter>crmotiontree</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\node.h">
+			<Filter>crmotiontree\Nodes</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\nodeanimation.h">
+			<Filter>crmotiontree\Nodes</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\nodeblend.h">
+			<Filter>crmotiontree\Nodes</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\nodeaddsubtract.h">
+			<Filter>crmotiontree\Nodes</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\nodeframe.h">
+			<Filter>crmotiontree\Nodes</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\nodefilter.h">
+			<Filter>crmotiontree\Nodes</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\nodemirror.h">
+			<Filter>crmotiontree\Nodes</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\nodeik.h">
+			<Filter>crmotiontree\Nodes</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\nodeblendn.h">
+			<Filter>crmotiontree\Nodes</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\nodeclip.h">
+			<Filter>crmotiontree\Nodes</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\nodestyle.h">
+			<Filter>crmotiontree\Nodes</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\nodepm.h">
+			<Filter>crmotiontree\Nodes</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\nodecustom.h">
+			<Filter>crmotiontree\Nodes</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\nodeextrapolate.h">
+			<Filter>crmotiontree\Nodes</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\nodeexpression.h">
+			<Filter>crmotiontree\Nodes</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\nodeproxy.h">
+			<Filter>crmotiontree\Nodes</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\nodecapture.h">
+			<Filter>crmotiontree\Nodes</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\nodeaddn.h">
+			<Filter>crmotiontree\Nodes</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\nodeidentity.h">
+			<Filter>crmotiontree\Nodes</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\nodepose.h">
+			<Filter>crmotiontree\Nodes</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\nodemerge.h">
+			<Filter>crmotiontree\Nodes</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\nodemergen.h">
+			<Filter>crmotiontree\Nodes</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\nodestate.h">
+			<Filter>crmotiontree\Nodes</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\nodeinvalid.h">
+			<Filter>crmotiontree\Nodes</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\nodejointlimit.h">
+			<Filter>crmotiontree\Nodes</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\request.h">
+			<Filter>crmotiontree\Requests</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\requestanimation.h">
+			<Filter>crmotiontree\Requests</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\requestblend.h">
+			<Filter>crmotiontree\Requests</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\requestaddsubtract.h">
+			<Filter>crmotiontree\Requests</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\requestframe.h">
+			<Filter>crmotiontree\Requests</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\requestfilter.h">
+			<Filter>crmotiontree\Requests</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\requestmirror.h">
+			<Filter>crmotiontree\Requests</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\requestik.h">
+			<Filter>crmotiontree\Requests</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\requestblendn.h">
+			<Filter>crmotiontree\Requests</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\requestclip.h">
+			<Filter>crmotiontree\Requests</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\requeststyle.h">
+			<Filter>crmotiontree\Requests</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\requestpm.h">
+			<Filter>crmotiontree\Requests</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\requestcustom.h">
+			<Filter>crmotiontree\Requests</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\requestextrapolate.h">
+			<Filter>crmotiontree\Requests</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\requestexpression.h">
+			<Filter>crmotiontree\Requests</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\requestproxy.h">
+			<Filter>crmotiontree\Requests</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\requestcapture.h">
+			<Filter>crmotiontree\Requests</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\requestaddn.h">
+			<Filter>crmotiontree\Requests</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\requestidentity.h">
+			<Filter>crmotiontree\Requests</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\requestpose.h">
+			<Filter>crmotiontree\Requests</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\requestmerge.h">
+			<Filter>crmotiontree\Requests</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\requestmergen.h">
+			<Filter>crmotiontree\Requests</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\requeststate.h">
+			<Filter>crmotiontree\Requests</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\requestinvalid.h">
+			<Filter>crmotiontree\Requests</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\requestjointlimit.h">
+			<Filter>crmotiontree\Requests</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\manager.h">
+			<Filter>crmotiontree\Managers</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\managersinglestate.h">
+			<Filter>crmotiontree\Managers</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\managermixer.h">
+			<Filter>crmotiontree\Managers</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\managerdrv.h">
+			<Filter>crmotiontree\Managers</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\dependencybuilder.h">
+			<Filter>crmotiontree\Dependency</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crmotiontree\dependencybuilderdata.h">
+			<Filter>crmotiontree\Dependency</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crparameterizedmotion\crpmdiag.h">
+			<Filter>crparameterizedmotion\Common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crparameterizedmotion\resourceversions.h">
+			<Filter>crparameterizedmotion\Common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crparameterizedmotion\colormapper.h">
+			<Filter>crparameterizedmotion\Common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crparameterizedmotion\angle.h">
+			<Filter>crparameterizedmotion\Common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crparameterizedmotion\weights.h">
+			<Filter>crparameterizedmotion\Common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crparameterizedmotion\serializationhelper.h">
+			<Filter>crparameterizedmotion\Common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crparameterizedmotion\image.h">
+			<Filter>crparameterizedmotion\Common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crparameterizedmotion\spline.h">
+			<Filter>crparameterizedmotion\Common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crparameterizedmotion\motioncontroller.h">
+			<Filter>crparameterizedmotion\Common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crparameterizedmotion\pointcloud.h">
+			<Filter>crparameterizedmotion\Runtime</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crparameterizedmotion\pointcloudtransform.h">
+			<Filter>crparameterizedmotion\Runtime</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crparameterizedmotion\registrationcurve.h">
+			<Filter>crparameterizedmotion\Runtime</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crparameterizedmotion\registrationcurveplayer.h">
+			<Filter>crparameterizedmotion\Runtime</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crparameterizedmotion\blenddatabase.h">
+			<Filter>crparameterizedmotion\Runtime</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crparameterizedmotion\parameter.h">
+			<Filter>crparameterizedmotion\Runtime</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crparameterizedmotion\parameterization.h">
+			<Filter>crparameterizedmotion\Runtime</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crparameterizedmotion\parameterinterpolator.h">
+			<Filter>crparameterizedmotion\Runtime</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crparameterizedmotion\parameterizedmotion.h">
+			<Filter>crparameterizedmotion\ParameterizedMotion</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crparameterizedmotion\parameterizedmotionsimple.h">
+			<Filter>crparameterizedmotion\ParameterizedMotion</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crparameterizedmotion\parameterizedmotionvariable.h">
+			<Filter>crparameterizedmotion\ParameterizedMotion</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crparameterizedmotion\parameterizedmotiondictionary.h">
+			<Filter>crparameterizedmotion\ParameterizedMotion</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crparameterizedmotion\parameterizedmotionplayer.h">
+			<Filter>crparameterizedmotion\ParameterizedMotion</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crparameterizedmotion\parametersampler.h">
+			<Filter>crparameterizedmotion\Samplers</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crparameterizedmotion\parametersampleraim.h">
+			<Filter>crparameterizedmotion\Samplers</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crparameterizedmotion\parametersamplerclip.h">
+			<Filter>crparameterizedmotion\Samplers</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crparameterizedmotion\parametersamplerdirectional.h">
+			<Filter>crparameterizedmotion\Samplers</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crparameterizedmotion\parametersamplerspatial.h">
+			<Filter>crparameterizedmotion\Samplers</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crparameterizedmotion\parametersamplerlocomotion.h">
+			<Filter>crparameterizedmotion\Samplers</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crparameterizedmotion\parametersamplercombiner.h">
+			<Filter>crparameterizedmotion\Samplers</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crparameterizedmotion\distancegrid.h">
+			<Filter>crparameterizedmotion\Factory</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crparameterizedmotion\pointcloudcache.h">
+			<Filter>crparameterizedmotion\Factory</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crparameterizedmotion\slope.h">
+			<Filter>crparameterizedmotion\Factory</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crparameterizedmotion\timealignment.h">
+			<Filter>crparameterizedmotion\Factory</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crparameterizedmotion\dynamicprogramming.h">
+			<Filter>crparameterizedmotion\Factory</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crparameterizedmotion\registrationcurvecalculator.h">
+			<Filter>crparameterizedmotion\Factory</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crparameterizedmotion\blenddatabasecalculator.h">
+			<Filter>crparameterizedmotion\Factory</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crparameterizedmotion\parametertranslator.h">
+			<Filter>crparameterizedmotion\Refactor</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crparameterizedmotion\parameterizedmotioncomposite.h">
+			<Filter>crparameterizedmotion\Refactor</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crstyletransfer\style.h">
+			<Filter>crstyletransfer</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crstyletransfer\styleplayer.h">
+			<Filter>crstyletransfer</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crstyletransfer\stylegenerator.h">
+			<Filter>crstyletransfer</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crstyletransfer\styleframe.h">
+			<Filter>crstyletransfer</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\crstyletransfer\correspondencegenerator.h">
+			<Filter>crstyletransfer</Filter>
+		</ClInclude>
+	</ItemGroup>
+	<ItemGroup>
+		<ClCompile Include="..\..\crclip\clip.cpp">
+			<Filter>crclip\Clips</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crclip\clipanimation.cpp">
+			<Filter>crclip\Clips</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crclip\clipserialanimations.cpp">
+			<Filter>crclip\Clips</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crclip\clipplayer.cpp">
+			<Filter>crclip\Clips</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crclip\clips.cpp">
+			<Filter>crclip\Clips</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crclip\clipdictionary.cpp">
+			<Filter>crclip\Clips</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crclip\clipanimationexpression.cpp">
+			<Filter>crclip\Clips</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crclip\framecompositor.cpp">
+			<Filter>crclip\Compositor</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crextra\bonespring.cpp">
+			<Filter>crextra</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crextra\mover.cpp">
+			<Filter>crextra</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crextra\posematcher.cpp">
+			<Filter>crextra</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crextra\componentevent.cpp">
+			<Filter>crextra</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crextra\framedatafactory.cpp">
+			<Filter>crextra</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crextra\gesturerecognition.cpp">
+			<Filter>crextra</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crextra\expressions.cpp">
+			<Filter>crextra\Expressions</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crextra\expression.cpp">
+			<Filter>crextra\Expressions</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crextra\expressionops.cpp">
+			<Filter>crextra\Expressions</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crextra\expressionopmacros.cpp">
+			<Filter>crextra\Expressions</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crextra\expressionpacker.cpp">
+			<Filter>crextra\Expressions</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crextra\expressionplayer.cpp">
+			<Filter>crextra\Expressions</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crextra\expressionstream.cpp">
+			<Filter>crextra\Expressions</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\motiontree.cpp">
+			<Filter>crmotiontree</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\crmtdiag.cpp">
+			<Filter>crmotiontree</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\updater.cpp">
+			<Filter>crmotiontree</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\iterator.cpp">
+			<Filter>crmotiontree</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\observer.cpp">
+			<Filter>crmotiontree</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\synchronizer.cpp">
+			<Filter>crmotiontree</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\framebuffers.cpp">
+			<Filter>crmotiontree</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\complexplayer.cpp">
+			<Filter>crmotiontree</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\nodefactory.cpp">
+			<Filter>crmotiontree</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\motiontreescheduler.cpp">
+			<Filter>crmotiontree</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\node.cpp">
+			<Filter>crmotiontree\Nodes</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\nodeanimation.cpp">
+			<Filter>crmotiontree\Nodes</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\nodeblend.cpp">
+			<Filter>crmotiontree\Nodes</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\nodeaddsubtract.cpp">
+			<Filter>crmotiontree\Nodes</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\nodeframe.cpp">
+			<Filter>crmotiontree\Nodes</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\nodefilter.cpp">
+			<Filter>crmotiontree\Nodes</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\nodemirror.cpp">
+			<Filter>crmotiontree\Nodes</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\nodeik.cpp">
+			<Filter>crmotiontree\Nodes</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\nodeblendn.cpp">
+			<Filter>crmotiontree\Nodes</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\nodeclip.cpp">
+			<Filter>crmotiontree\Nodes</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\nodestyle.cpp">
+			<Filter>crmotiontree\Nodes</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\nodepm.cpp">
+			<Filter>crmotiontree\Nodes</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\nodecustom.cpp">
+			<Filter>crmotiontree\Nodes</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\nodeextrapolate.cpp">
+			<Filter>crmotiontree\Nodes</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\nodeexpression.cpp">
+			<Filter>crmotiontree\Nodes</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\nodeproxy.cpp">
+			<Filter>crmotiontree\Nodes</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\nodecapture.cpp">
+			<Filter>crmotiontree\Nodes</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\nodeaddn.cpp">
+			<Filter>crmotiontree\Nodes</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\nodeidentity.cpp">
+			<Filter>crmotiontree\Nodes</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\nodepose.cpp">
+			<Filter>crmotiontree\Nodes</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\nodemerge.cpp">
+			<Filter>crmotiontree\Nodes</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\nodemergen.cpp">
+			<Filter>crmotiontree\Nodes</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\nodestate.cpp">
+			<Filter>crmotiontree\Nodes</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\nodeinvalid.cpp">
+			<Filter>crmotiontree\Nodes</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\nodejointlimit.cpp">
+			<Filter>crmotiontree\Nodes</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\request.cpp">
+			<Filter>crmotiontree\Requests</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\requestanimation.cpp">
+			<Filter>crmotiontree\Requests</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\requestblend.cpp">
+			<Filter>crmotiontree\Requests</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\requestaddsubtract.cpp">
+			<Filter>crmotiontree\Requests</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\requestframe.cpp">
+			<Filter>crmotiontree\Requests</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\requestfilter.cpp">
+			<Filter>crmotiontree\Requests</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\requestmirror.cpp">
+			<Filter>crmotiontree\Requests</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\requestik.cpp">
+			<Filter>crmotiontree\Requests</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\requestblendn.cpp">
+			<Filter>crmotiontree\Requests</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\requestclip.cpp">
+			<Filter>crmotiontree\Requests</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\requeststyle.cpp">
+			<Filter>crmotiontree\Requests</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\requestpm.cpp">
+			<Filter>crmotiontree\Requests</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\requestcustom.cpp">
+			<Filter>crmotiontree\Requests</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\requestextrapolate.cpp">
+			<Filter>crmotiontree\Requests</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\requestexpression.cpp">
+			<Filter>crmotiontree\Requests</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\requestproxy.cpp">
+			<Filter>crmotiontree\Requests</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\requestcapture.cpp">
+			<Filter>crmotiontree\Requests</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\requestaddn.cpp">
+			<Filter>crmotiontree\Requests</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\requestidentity.cpp">
+			<Filter>crmotiontree\Requests</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\requestpose.cpp">
+			<Filter>crmotiontree\Requests</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\requestmerge.cpp">
+			<Filter>crmotiontree\Requests</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\requestmergen.cpp">
+			<Filter>crmotiontree\Requests</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\requeststate.cpp">
+			<Filter>crmotiontree\Requests</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\requestinvalid.cpp">
+			<Filter>crmotiontree\Requests</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\requestjointlimit.cpp">
+			<Filter>crmotiontree\Requests</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\manager.cpp">
+			<Filter>crmotiontree\Managers</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\managersinglestate.cpp">
+			<Filter>crmotiontree\Managers</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\managermixer.cpp">
+			<Filter>crmotiontree\Managers</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\managerdrv.cpp">
+			<Filter>crmotiontree\Managers</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\dependencybuilder.cpp">
+			<Filter>crmotiontree\Dependency</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crmotiontree\dependencybuilderdata.cpp">
+			<Filter>crmotiontree\Dependency</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crparameterizedmotion\crpmdiag.cpp">
+			<Filter>crparameterizedmotion\Common</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crparameterizedmotion\colormapper.cpp">
+			<Filter>crparameterizedmotion\Common</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crparameterizedmotion\angle.cpp">
+			<Filter>crparameterizedmotion\Common</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crparameterizedmotion\weights.cpp">
+			<Filter>crparameterizedmotion\Common</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crparameterizedmotion\motioncontroller.cpp">
+			<Filter>crparameterizedmotion\Common</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crparameterizedmotion\pointcloud.cpp">
+			<Filter>crparameterizedmotion\Runtime</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crparameterizedmotion\pointcloudtransform.cpp">
+			<Filter>crparameterizedmotion\Runtime</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crparameterizedmotion\registrationcurve.cpp">
+			<Filter>crparameterizedmotion\Runtime</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crparameterizedmotion\registrationcurveplayer.cpp">
+			<Filter>crparameterizedmotion\Runtime</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crparameterizedmotion\blenddatabase.cpp">
+			<Filter>crparameterizedmotion\Runtime</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crparameterizedmotion\parameter.cpp">
+			<Filter>crparameterizedmotion\Runtime</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crparameterizedmotion\parameterization.cpp">
+			<Filter>crparameterizedmotion\Runtime</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crparameterizedmotion\parameterinterpolator.cpp">
+			<Filter>crparameterizedmotion\Runtime</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crparameterizedmotion\parameterizedmotion.cpp">
+			<Filter>crparameterizedmotion\ParameterizedMotion</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crparameterizedmotion\parameterizedmotionsimple.cpp">
+			<Filter>crparameterizedmotion\ParameterizedMotion</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crparameterizedmotion\parameterizedmotionvariable.cpp">
+			<Filter>crparameterizedmotion\ParameterizedMotion</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crparameterizedmotion\parameterizedmotiondictionary.cpp">
+			<Filter>crparameterizedmotion\ParameterizedMotion</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crparameterizedmotion\parameterizedmotionplayer.cpp">
+			<Filter>crparameterizedmotion\ParameterizedMotion</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crparameterizedmotion\parametersampler.cpp">
+			<Filter>crparameterizedmotion\Samplers</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crparameterizedmotion\parametersampleraim.cpp">
+			<Filter>crparameterizedmotion\Samplers</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crparameterizedmotion\parametersamplerclip.cpp">
+			<Filter>crparameterizedmotion\Samplers</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crparameterizedmotion\parametersamplerdirectional.cpp">
+			<Filter>crparameterizedmotion\Samplers</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crparameterizedmotion\parametersamplerspatial.cpp">
+			<Filter>crparameterizedmotion\Samplers</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crparameterizedmotion\parametersamplerlocomotion.cpp">
+			<Filter>crparameterizedmotion\Samplers</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crparameterizedmotion\parametersamplercombiner.cpp">
+			<Filter>crparameterizedmotion\Samplers</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crparameterizedmotion\distancegrid.cpp">
+			<Filter>crparameterizedmotion\Factory</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crparameterizedmotion\pointcloudcache.cpp">
+			<Filter>crparameterizedmotion\Factory</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crparameterizedmotion\timealignment.cpp">
+			<Filter>crparameterizedmotion\Factory</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crparameterizedmotion\dynamicprogramming.cpp">
+			<Filter>crparameterizedmotion\Factory</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crparameterizedmotion\registrationcurvecalculator.cpp">
+			<Filter>crparameterizedmotion\Factory</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crparameterizedmotion\blenddatabasecalculator.cpp">
+			<Filter>crparameterizedmotion\Factory</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crparameterizedmotion\parametertranslator.cpp">
+			<Filter>crparameterizedmotion\Refactor</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crparameterizedmotion\parameterizedmotioncomposite.cpp">
+			<Filter>crparameterizedmotion\Refactor</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crstyletransfer\style.cpp">
+			<Filter>crstyletransfer</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crstyletransfer\styleplayer.cpp">
+			<Filter>crstyletransfer</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crstyletransfer\stylegenerator.cpp">
+			<Filter>crstyletransfer</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crstyletransfer\styleframe.cpp">
+			<Filter>crstyletransfer</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crstyletransfer\correspondencegenerator.cpp">
+			<Filter>crstyletransfer</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\crstyletransfer\styletests.cpp">
+			<Filter>crstyletransfer</Filter>
+		</ClCompile>
+	</ItemGroup>
+	<ItemGroup>
+		<CustomBuild Include="..\..\crmotiontree\dependency_add.frag">
+			<Filter>crmotiontree\Fragments</Filter>
+		</CustomBuild>
+		<CustomBuild Include="..\..\crmotiontree\dependency_animation.frag">
+			<Filter>crmotiontree\Fragments</Filter>
+		</CustomBuild>
+		<CustomBuild Include="..\..\crmotiontree\dependency_blend.frag">
+			<Filter>crmotiontree\Fragments</Filter>
+		</CustomBuild>
+		<CustomBuild Include="..\..\crmotiontree\dependency_compose.frag">
+			<Filter>crmotiontree\Fragments</Filter>
+		</CustomBuild>
+		<CustomBuild Include="..\..\crmotiontree\dependency_expression.frag">
+			<Filter>crmotiontree\Fragments</Filter>
+		</CustomBuild>
+		<CustomBuild Include="..\..\crmotiontree\dependency_filter.frag">
+			<Filter>crmotiontree\Fragments</Filter>
+		</CustomBuild>
+		<CustomBuild Include="..\..\crmotiontree\dependency_frame.frag">
+			<Filter>crmotiontree\Fragments</Filter>
+		</CustomBuild>
+		<CustomBuild Include="..\..\crmotiontree\dependency_identity.frag">
+			<Filter>crmotiontree\Fragments</Filter>
+		</CustomBuild>
+		<CustomBuild Include="..\..\crmotiontree\dependency_ik.frag">
+			<Filter>crmotiontree\Fragments</Filter>
+		</CustomBuild>
+		<CustomBuild Include="..\..\crmotiontree\dependency_invalid.frag">
+			<Filter>crmotiontree\Fragments</Filter>
+		</CustomBuild>
+		<CustomBuild Include="..\..\crmotiontree\dependency_inversepose.frag">
+			<Filter>crmotiontree\Fragments</Filter>
+		</CustomBuild>
+		<CustomBuild Include="..\..\crmotiontree\dependency_merge.frag">
+			<Filter>crmotiontree\Fragments</Filter>
+		</CustomBuild>
+		<CustomBuild Include="..\..\crmotiontree\dependency_normalize.frag">
+			<Filter>crmotiontree\Fragments</Filter>
+		</CustomBuild>
+		<CustomBuild Include="..\..\crmotiontree\dependency_pose.frag">
+			<Filter>crmotiontree\Fragments</Filter>
+		</CustomBuild>
+		<CustomBuild Include="..\..\crmotiontree\dependency_physical.frag">
+			<Filter>crmotiontree\Fragments</Filter>
+		</CustomBuild>
+	</ItemGroup>
+</Project>

@@ -1,0 +1,138 @@
+﻿<UserControl 
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2006"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:local="clr-namespace:Rage.Move"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib"
+    x:Class="Rage.Move.DiagramState"
+    Template="{DynamicResource DiagramStateTemplate}">
+    <UserControl.Resources>
+        <ControlTemplate x:Key="AnchorSourceItemTemplate" TargetType="local:AnchorSourceItem">
+            <Grid>
+                <Ellipse x:Name="Marker" Width="3" Height="3" HorizontalAlignment="Left" Margin="5,0,0,0">
+                    <Ellipse.Fill>
+                        <SolidColorBrush Color="Chartreuse"/>
+                    </Ellipse.Fill>
+                </Ellipse>
+                <Ellipse Width="3" Height="3" HorizontalAlignment="Left" Margin="-3,0,0,0">
+                    <Ellipse.Fill>
+                        <SolidColorBrush Color="LightSlateGray"/>
+                    </Ellipse.Fill>
+                </Ellipse>
+                <Ellipse x:Name="PART_ReceiverPoint" Width="1" Height="1" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="-3,0.5,0,0">
+                    <Ellipse.Fill>
+                        <SolidColorBrush Color="LightSlateGray"/>
+                    </Ellipse.Fill>
+                </Ellipse>
+                <TextBlock Text="{Binding Path=Label, FallbackValue=Label}" HorizontalAlignment="Left" Margin="15,0,0,0" Style="{DynamicResource HeaderStyle}"/>
+            </Grid>
+        </ControlTemplate>
+
+        <ControlTemplate x:Key="AnchorResultItemTemplate" TargetType="local:AnchorResultItem">
+            <Grid>
+                <Ellipse x:Name="Marker" Width="3" Height="3" HorizontalAlignment="Right" Margin="0,0,5,0">
+                    <Ellipse.Fill>
+                        <SolidColorBrush Color="LemonChiffon"/>
+                    </Ellipse.Fill>
+                </Ellipse>
+                <Ellipse Width="3" Height="3" HorizontalAlignment="Right" Margin="0,0,-3,0">
+                    <Ellipse.Fill>
+                        <SolidColorBrush Color="LightSlateGray"/>
+                    </Ellipse.Fill>
+                </Ellipse>
+                <Ellipse x:Name="PART_SenderPoint" Width="1" Height="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0.5,-3,0">
+                    <Ellipse.Fill>
+                        <SolidColorBrush Color="LightSlateGray"/>
+                    </Ellipse.Fill>
+                </Ellipse>
+                <TextBlock Text="{Binding Path=Label, FallbackValue=Label}" HorizontalAlignment="Right" Margin="0,0,15,0" Style="{DynamicResource HeaderStyle}"/>
+            </Grid>
+        </ControlTemplate>
+
+        <ControlTemplate x:Key="AnchorPassthroughItemTemplate" TargetType="local:AnchorPassthroughItem">
+            <Grid>
+                <Ellipse Width="3" Height="3" HorizontalAlignment="Left" Margin="5,0,0,0">
+                    <Ellipse.Fill>
+                        <SolidColorBrush Color="DarkKhaki"/>
+                    </Ellipse.Fill>
+                </Ellipse>
+                <Ellipse Width="3" Height="3" HorizontalAlignment="Left" Margin="-3,0,0,0">
+                    <Ellipse.Fill>
+                        <SolidColorBrush Color="LightSlateGray"/>
+                    </Ellipse.Fill>
+                </Ellipse>
+                <Ellipse x:Name="PART_ReceiverPoint" Width="1" Height="1" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="-3,0.5,0,0">
+                    <Ellipse.Fill>
+                        <SolidColorBrush Color="LightSlateGray"/>
+                    </Ellipse.Fill>
+                </Ellipse>
+                <Ellipse Width="3" Height="3" HorizontalAlignment="Right" Margin="0,0,5,0">
+                    <Ellipse.Fill>
+                        <SolidColorBrush Color="DarkKhaki"/>
+                    </Ellipse.Fill>
+                </Ellipse>
+                <Ellipse Width="3" Height="3" HorizontalAlignment="Right" Margin="0,0,-3,0">
+                    <Ellipse.Fill>
+                        <SolidColorBrush Color="LightSlateGray"/>
+                    </Ellipse.Fill>
+                </Ellipse>
+                <Ellipse x:Name="PART_SenderPoint" Width="1" Height="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0.5,-3,0">
+                    <Ellipse.Fill>
+                        <SolidColorBrush Color="LightSlateGray"/>
+                    </Ellipse.Fill>
+                </Ellipse>
+                <TextBlock Text="{Binding Path=Label, FallbackValue=Label}" HorizontalAlignment="Left" Margin="15,0,0,0" Style="{DynamicResource HeaderStyle}"/>
+            </Grid>
+        </ControlTemplate>
+        
+        <ControlTemplate x:Key="CathodeTemplate" TargetType="local:Cathode">
+            <Grid Width="8" Height="8">
+                <Rectangle Fill="Lavender" StrokeThickness="1" Stroke="#AA000080"/>
+            </Grid>
+        </ControlTemplate>
+        
+        <ControlTemplate x:Key="DiagramStateTemplate" TargetType="local:DiagramState">
+            <Grid>
+                <StackPanel>
+                    <Grid>
+                        <Border DockPanel.Dock="Top" x:Name="PART_Header" Background="{DynamicResource BackgroundBrush}" Width="74" BorderThickness="1,1,1,0" CornerRadius="0,0,0,0" Height="Auto" BorderBrush="{DynamicResource BorderBrush}">
+                            <DockPanel x:Name="DiagramStateHeader">
+                                <TextBlock x:Name="NameHeader" Text="{Binding Path=Label, FallbackValue=Dag State}" Style="{DynamicResource HeaderStyle}" Height="8" Margin="10,3,30,8" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource HeaderFontColor}"/>
+                            </DockPanel>
+                        </Border>
+                        <local:Drag x:Name="Drag" />
+                        <local:Cathode x:Name="PART_Cathode"  HorizontalAlignment="Right" Template="{DynamicResource CathodeTemplate}"/>
+                    </Grid>
+                    <Border DockPanel.Dock="Top" x:Name="PART_Details" Background="{DynamicResource BackgroundBrush}" Width="74" BorderThickness="1,1,1,0" CornerRadius="0,0,0,0" Height="Auto" BorderBrush="{DynamicResource BorderBrush}">
+                        <StackPanel x:Name="PART_Anchors" HorizontalAlignment="Stretch"/>
+                    </Border>
+                </StackPanel>
+            </Grid>
+            <ControlTemplate.Triggers>
+                <Trigger Property="Selected" Value="True">
+                    <Setter Property="Background" TargetName="PART_Header" Value="{DynamicResource SelectedBackgroundBrush}"/>
+                    <Setter Property="Background" TargetName="PART_Details" Value="{DynamicResource SelectedBackgroundBrush}"/>
+                </Trigger>
+            </ControlTemplate.Triggers>
+        </ControlTemplate>
+
+    </UserControl.Resources>
+    <!--
+    <Grid>
+        <Grid>
+            <StackPanel>
+                <Border DockPanel.Dock="Top" x:Name="PART_Header" Background="{DynamicResource BackgroundBrush}" Width="74" BorderThickness="1,1,1,0" CornerRadius="0,0,0,0" Height="Auto" BorderBrush="{DynamicResource BorderBrush}">
+                    <DockPanel x:Name="DiagramStateHeader">
+                        <TextBlock x:Name="NameHeader" Text="{Binding Path=Name, FallbackValue=Dag State}" Style="{DynamicResource HeaderStyle}" Height="8" Margin="10,3,30,8" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource HeaderFontColor}"/>
+                    </DockPanel>
+                </Border>
+                <Border DockPanel.Dock="Top" x:Name="PART_Details" Background="{DynamicResource BackgroundBrush}" Width="74" BorderThickness="1,1,1,0" CornerRadius="0,0,0,0" Height="Auto" BorderBrush="{DynamicResource BorderBrush}">
+                    <StackPanel x:Name="PART_Anchors" HorizontalAlignment="Stretch"/>
+                </Border>
+            </StackPanel>      
+            <local:Drag x:Name="Drag" />
+        </Grid>
+    </Grid>
+    -->
+</UserControl>

@@ -1,0 +1,116 @@
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>sysMemSimpleAllocator(int heapSize, bool usePhysicalMemory = false);</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New function rmcDrawable::GetBlendShapeCount</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>- Fixed blendshape sample to be compatible with new blendshape api changes.</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>scrThread::Info no long has pointer to owning thread or thread state, just get them directly via scrThread::GetCurrentThread if you need that.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added:<br><br>void audControl::Prime()<br>bool audControl::IsLoadedOnHardware()<br>virtual void audVoice::Prime(audBankEntry*) <br>void audVoiceStream::Prime(audBankEntry*)<br>void audStream::Prime(int bankNum, int streamID)<br>bool xact2Sound::Prime(unsigned int BankNum, unsigned int SoundCueIndex);</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>static void SetUseGeomBoundSpheres(bool enable);<br><br>grcCullStatus IsModelSphereVisible(const Vector4 &sphere,float *outZ = NULL) const;<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>added parameters "probeOnly" (default false) and "readOnly" (default true) to xmlTree::Load() and xmlNode::Load() (the version that takes a file name); these parameters are passed down to ASSET.Open()<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>grcSetup::AddBug can be invoked explicitly and is also a built-in widget button.  grcSetup::SetBugInfo is used to specify other information.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>While it is not yet enforced, all references to grcDevice:: functions should be changed to GRCDEVICE. instead for future compatibility.  grcDevice will likely become a pure virtual class on some platforms.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>navBuildMeshActorSize::Init() takes a new optional boolean parameter. The default is the same behavior as before.<br><br>Changed navBuildMeshActorSize::TestFloorConnection() arguments/return value.<br><br>Removed navBuildConnections::SetMaxSize(). Use navBuildConnections::GetConnection().SetMaxSize().<br><br>
+<br>
+Removed these functions in navBuildMesh:<br>	ConnectionsMerge()<br>	ConnectionsRemoveOnlyForActorsSmallerThan()<br>	ConnectionsSetMaxSize<br>Use navBuildMesh::ConnectionsGet() and call corresponding functions in navBuildConnections directly instead.<br><br>
+<br>
+<br>
+</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>navMeshChunk::AddToPath() no longer exists.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>bool crAnimation::UsesBoneIDs() const [ADDED]<br>bool crAnimation::Create(u16 numFrames, float duration, const Vector3& stride=VEC3_IDENTITY, bool looped=false, bool mover=false, bool normalized=false, bool boneids=false); [CHANGED]<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<br>
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>Changed systray notify text from "RAG" to "RAG (sockets)" so people can tell they're running the newer version of RAG.<br><br>
+Flipped the switch so that RAG communicates via sockets instead of named pipes.<br>
+Uses sockets now for named pipes.<br><br>
+sysNamedPipe class now uses tcp/ip under the hood.  Added accessor which returns number of bytes waiting to read.<br><br>
+Pass server name from RFS.DAT on to sysNamedPipe::InitClass.<br><br>
+Named pipe API changes.<br><br>
+Named pipe API changes.<br><br>
+Disabled some server code for now.<br><br>
+New version of rag.exe; this requires latest code in order to work, because it now communicates via sockets instead of named pipes.</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>sysNamedPipe::Open now only accepts the port number.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>navNodeStorage::Start() now takes a navSpaceParameters pointer.<br><br>
+</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p><b>sample_nahiersearch</b> now uses these parameters:<br><i>source</i>:  The path to the .nav file from which to build the navigation resource.<br><i>resource</i>: The path to the resource to load (or build, if it's not built already).<br><br>(These replace "level" and "districts", although those might reappear if/when we reinstate rmworld.)<br><br>Clients of navLevelGridWorld must call navLevelGridWorld::LoadData (now public) after calling Init.  LoadData takes two parameters: the path to the source .nav file, and the path to its corresponding resource file, to be loaded or built from the .nav.<br><br>(The LoadData functionality could've been rolled into the Init function, but Init is virtual from navLevel and I didn't want to push the filename parameters down to the navLevel's Init.)<br><br>Removed navLevelGridWorld::SetLevelName.<br>
+</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>static void* xact2System::Allocate(size_t size, int alignment = -1, void** freeMe = NULL);</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>grcmShaderFactory::ResourcePageIn now two separate names, PlaceShader and PlaceShaderGroup.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>* grcDevice::SetIndices() takes a reference instead of a pointer<br>* grcDevice::SetStreamSource()'s second parameter is a reference instead of a pointer<br>* added grcDevice::ClearStreamSource() which basically does a grcDeviceHandle-&gt;SetStreamSource(streamNumber,NULL,0,0)<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>grmModelFactory::ResourcePageIn now PlaceModel.  grcTextureFactory::ResourcePageIn now PlaceTexture.</p>
+<!--END_BLOCK:API CHANGES-->

@@ -1,0 +1,891 @@
+﻿<ContentControl x:Class="RSG.AnimClipEditor.View.ClipEditor"
+                xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:ad="clr-namespace:AvalonDock;assembly=AvalonDock"
+                xmlns:components="clr-namespace:RSG.AnimClipEditor.View.Components"
+                xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                xmlns:local="clr-namespace:RSG.AnimClipEditor.View"
+                xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                xmlns:mgr="clr-namespace:RSG.AnimClipEditor"
+                xmlns:model="clr-namespace:RSG.AnimClipEditor.DataModel"
+                xmlns:pbViewer="clr-namespace:RSG.PlaybackControl;assembly=RSG.PlaybackControl"
+                xmlns:rsgControls="clr-namespace:RSG.Base.Windows.Controls;assembly=RSG.Base.Windows"
+                xmlns:rsgwin="clr-namespace:RSG.Base.Windows.Controls;assembly=RSG.Base.Windows"
+                x:Name="ClipEditorControl"
+                d:DesignHeight="500"
+                d:DesignWidth="1200"
+                mc:Ignorable="d">
+    <ContentControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="..\Resources\Shared.xaml" />
+                <ResourceDictionary Source="..\Resources\TimeSlider.xaml" />
+                <ResourceDictionary Source="..\Resources\DataTemplates.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </ContentControl.Resources>
+
+    <ContentControl.CommandBindings>
+        <CommandBinding CanExecute="Delete_CanExecute"
+                        Command="Delete"
+                        Executed="Delete_Executed" />
+    </ContentControl.CommandBindings>
+
+    <ContentControl.InputBindings>
+        <KeyBinding Key="Delete"
+                    Command="Delete" />
+        <KeyBinding Key="Enter"
+                    Command="{local:CommandBinding AddTagCommand}" />
+        <KeyBinding Key="Left"
+                    Command="{local:CommandBinding StepBackwardsCommand}" />
+        <KeyBinding Key="Right"
+                    Command="{local:CommandBinding StepRightCommand}" />
+    </ContentControl.InputBindings>
+
+    <Grid Name="MainGrid"
+          HorizontalAlignment="Stretch"
+          VerticalAlignment="Stretch">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="0" />
+        </Grid.RowDefinitions>
+
+        <!--  The actual tracks and track headers  -->
+        <Border BorderBrush="{DynamicResource ShadeBrush}"
+                BorderThickness="3,3,3,0"
+                CornerRadius="0">
+            <Border.InputBindings>
+                <KeyBinding Key="D1"
+                            Command="{local:CommandBinding AddTagShortcutCommand}"
+                            CommandParameter="0" />
+                <KeyBinding Key="D2"
+                            Command="{local:CommandBinding AddTagShortcutCommand}"
+                            CommandParameter="1" />
+                <KeyBinding Key="D3"
+                            Command="{local:CommandBinding AddTagShortcutCommand}"
+                            CommandParameter="2" />
+                <KeyBinding Key="D4"
+                            Command="{local:CommandBinding AddTagShortcutCommand}"
+                            CommandParameter="3" />
+                <KeyBinding Key="D5"
+                            Command="{local:CommandBinding AddTagShortcutCommand}"
+                            CommandParameter="4" />
+                <KeyBinding Key="D6"
+                            Command="{local:CommandBinding AddTagShortcutCommand}"
+                            CommandParameter="5" />
+                <KeyBinding Key="D7"
+                            Command="{local:CommandBinding AddTagShortcutCommand}"
+                            CommandParameter="6" />
+                <KeyBinding Key="D8"
+                            Command="{local:CommandBinding AddTagShortcutCommand}"
+                            CommandParameter="7" />
+                <KeyBinding Key="D9"
+                            Command="{local:CommandBinding AddTagShortcutCommand}"
+                            CommandParameter="8" />
+                <KeyBinding Key="NumPad1"
+                            Command="{local:CommandBinding AddTagShortcutCommand}"
+                            CommandParameter="0" />
+                <KeyBinding Key="NumPad2"
+                            Command="{local:CommandBinding AddTagShortcutCommand}"
+                            CommandParameter="1" />
+                <KeyBinding Key="NumPad3"
+                            Command="{local:CommandBinding AddTagShortcutCommand}"
+                            CommandParameter="2" />
+                <KeyBinding Key="NumPad4"
+                            Command="{local:CommandBinding AddTagShortcutCommand}"
+                            CommandParameter="3" />
+                <KeyBinding Key="NumPad5"
+                            Command="{local:CommandBinding AddTagShortcutCommand}"
+                            CommandParameter="4" />
+                <KeyBinding Key="NumPad6"
+                            Command="{local:CommandBinding AddTagShortcutCommand}"
+                            CommandParameter="5" />
+                <KeyBinding Key="NumPad7"
+                            Command="{local:CommandBinding AddTagShortcutCommand}"
+                            CommandParameter="6" />
+                <KeyBinding Key="NumPad8"
+                            Command="{local:CommandBinding AddTagShortcutCommand}"
+                            CommandParameter="7" />
+                <KeyBinding Key="NumPad9"
+                            Command="{local:CommandBinding AddTagShortcutCommand}"
+                            CommandParameter="8" />
+                <KeyBinding Key="OemComma"
+                            Command="{local:CommandBinding MoveToPreviousTagCommand}" />
+                <KeyBinding Key="OemPeriod"
+                            Command="{local:CommandBinding MoveToNextTagCommand}" />
+            </Border.InputBindings>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <Grid Background="Transparent">
+                    <Grid.ContextMenu>
+                        <ContextMenu DataContext="{Binding Path=PlacementTarget, RelativeSource={RelativeSource Self}}">
+                            <MenuItem Header="Add Tag Track"
+                                      IsEnabled="{Binding Path=DataContext.Loaded,
+                                                          UpdateSourceTrigger=PropertyChanged}"
+                                      SubmenuOpened="MenuItem_SubmenuOpened">
+                                <MenuItem Header="Dummy" />
+                            </MenuItem>
+                            <MenuItem Command="{Binding Path=DataContext.AddTagCommand}"
+                                      Header="Add Tag At Current Position To Selected Tracks"
+                                      InputGestureText="Enter" />
+                            <Separator />
+                            <MenuItem Command="{Binding Path=DataContext.CopyTracksCommand}"
+                                      Header="Copy Track(s)" />
+                            <MenuItem Command="{Binding Path=DataContext.CopySelectedTracksCommand}"
+                                      Header="Copy Selected Track(s)" />
+                            <MenuItem Command="{Binding Path=DataContext.CopyTagsOnSelectedTracksCommand}"
+                                      Header="Copy Tag(s) on Selected Track(s)" />
+                            <MenuItem Command="{Binding Path=DataContext.CopySelectedTagsOnSelectedTracksCommand}"
+                                      Header="Copy Selected Tag(s) on Selected Track(s)" />
+                            <Separator />
+                            <MenuItem Command="{Binding Path=DataContext.PasteMergeCommand}"
+                                      Header="Paste with Merge" />
+                            <MenuItem Command="{Binding Path=DataContext.PasteOverwriteCommand}"
+                                      Header="Paste with Overwrite" />
+                            <Separator />
+                            <MenuItem Command="{Binding Path=DataContext.ExportAudioTrackCommand}"
+                                      Header="Export Audio Track Tags" />
+                            <MenuItem Command="{Binding Path=DataContext.ImportAudioTrackCommand}"
+                                      Header="Import Audio Track Tags" />
+                        </ContextMenu>
+                    </Grid.ContextMenu>
+                    <ListBox Name="TagTracksList"
+                             BorderThickness="0"
+                             ItemTemplate="{StaticResource ClipEventDataTemplate}"
+                             ItemsSource="{Binding Path=TagTracks}"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                             ScrollViewer.VerticalScrollBarVisibility="Visible"
+                             SelectionChanged="ListBox_SelectionChanged"
+                             SelectionMode="Extended">
+                        <ListBox.ItemContainerStyle>
+                            <Style TargetType="ListBoxItem">
+                                <Setter Property="Margin"
+                                        Value="0,1,0,1" />
+                                <Setter Property="IsSelected"
+                                        Value="{Binding IsSelected,
+                                                        Mode=TwoWay}" />
+                                <Setter Property="HorizontalContentAlignment"
+                                        Value="Stretch" />
+                                <Setter Property="HorizontalAlignment"
+                                        Value="Stretch" />
+                                <Setter Property="Padding"
+                                        Value="0" />
+                                <EventSetter Event="MouseDoubleClick"
+                                             Handler="TracksDoubleClicked" />
+                            </Style>
+                        </ListBox.ItemContainerStyle>
+                    </ListBox>
+                </Grid>
+
+                <TextBlock Grid.Row="1"
+                           Width="Auto"
+                           Margin="8,4,0,0"
+                           Background="{x:Null}"
+                           Foreground="White">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <!--  Default phase (frames) pair  -->
+                            <Setter Property="Text">
+                                <Setter.Value>
+                                    <MultiBinding StringFormat="{}{0:0.000}(fr {1:0.000})">
+                                        <Binding Path="CurrentPhasePosition"
+                                                 UpdateSourceTrigger="PropertyChanged" />
+                                        <Binding Path="CurrentFramePosition"
+                                                 UpdateSourceTrigger="PropertyChanged" />
+                                    </MultiBinding>
+                                </Setter.Value>
+                            </Setter>
+                            <!--  phase (milliseconds) pair if showing duration in milliseconds  -->
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding ShowDurationInMilliseconds}"
+                                             Value="True">
+                                    <Setter Property="Text">
+                                        <Setter.Value>
+                                            <MultiBinding StringFormat="{}{0:0.000}(ms {1:0.000})">
+                                                <Binding Path="CurrentPhasePosition"
+                                                         UpdateSourceTrigger="PropertyChanged" />
+                                                <Binding Path="CurrentMillisecondsPosition"
+                                                         UpdateSourceTrigger="PropertyChanged" />
+                                            </MultiBinding>
+                                        </Setter.Value>
+                                    </Setter>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+
+                <Rectangle Grid.Row="1"
+                           Width="17"
+                           Height="23"
+                           Margin="1,-3,1,0"
+                           HorizontalAlignment="Right"
+                           VerticalAlignment="Stretch"
+                           Fill="#595959"
+                           SnapsToDevicePixels="True" />
+
+                <DockPanel Grid.Row="0"
+                           Grid.RowSpan="2">
+                    <Slider Name="TimeLine"
+                            Margin="147,0,19,0"
+                            HorizontalAlignment="Stretch"
+                            DockPanel.Dock="Bottom"
+                            Foreground="#1FF5F5"
+                            IsSnapToTickEnabled="{Binding SnapToFrame,
+                                                          UpdateSourceTrigger=PropertyChanged}"
+                            Maximum="{Binding MaximumFrameCount,
+                                              UpdateSourceTrigger=PropertyChanged}"
+                            TickFrequency="1"
+                            Value="{Binding CurrentFramePosition,
+                                            Mode=TwoWay,
+                                            UpdateSourceTrigger=PropertyChanged}">
+                        <Slider.Style>
+                            <Style TargetType="Slider">
+                                <Setter Property="IsEnabled"
+                                        Value="True" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsPlaying}"
+                                                 Value="True">
+                                        <Setter Property="IsEnabled"
+                                                Value="False" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Slider.Style>
+                        <Slider.Template>
+                            <ControlTemplate TargetType="{x:Type Slider}">
+                                <Grid>
+
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="*" />
+                                        <!--  <RowDefinition Height="9" />  -->
+                                    </Grid.RowDefinitions>
+
+                                    <Grid Margin="10,0,10,0"
+                                          SnapsToDevicePixels="True">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition />
+                                            <ColumnDefinition />
+                                            <ColumnDefinition />
+                                            <ColumnDefinition />
+                                            <ColumnDefinition />
+                                            <ColumnDefinition />
+                                            <ColumnDefinition />
+                                            <ColumnDefinition />
+                                            <ColumnDefinition />
+                                            <ColumnDefinition />
+                                        </Grid.ColumnDefinitions>
+
+                                        <components:TimeLineSection Grid.Column="0"
+                                                                    Height="20"
+                                                                    Margin="0,0,0,0"
+                                                                    VerticalAlignment="Bottom"
+                                                                    FontSize="10"
+                                                                    Foreground="#A1A09B"
+                                                                    Value="0.1" />
+                                        <components:TimeLineSection Grid.Column="1"
+                                                                    Height="20"
+                                                                    Margin="0,0,0,0"
+                                                                    VerticalAlignment="Bottom"
+                                                                    FontSize="10"
+                                                                    Foreground="#A1A09B"
+                                                                    Value="0.2" />
+                                        <components:TimeLineSection Grid.Column="2"
+                                                                    Height="20"
+                                                                    Margin="0,0,0,0"
+                                                                    VerticalAlignment="Bottom"
+                                                                    FontSize="10"
+                                                                    Foreground="#A1A09B"
+                                                                    Value="0.3" />
+                                        <components:TimeLineSection Grid.Column="3"
+                                                                    Height="20"
+                                                                    Margin="0,0,0,0"
+                                                                    VerticalAlignment="Bottom"
+                                                                    FontSize="10"
+                                                                    Foreground="#A1A09B"
+                                                                    Value="0.4" />
+                                        <components:TimeLineSection Grid.Column="4"
+                                                                    Height="20"
+                                                                    Margin="0,0,0,0"
+                                                                    VerticalAlignment="Bottom"
+                                                                    FontSize="10"
+                                                                    Foreground="#A1A09B"
+                                                                    Value="0.5" />
+                                        <components:TimeLineSection Grid.Column="5"
+                                                                    Height="20"
+                                                                    Margin="0,0,0,0"
+                                                                    VerticalAlignment="Bottom"
+                                                                    FontSize="10"
+                                                                    Foreground="#A1A09B"
+                                                                    Value="0.6" />
+                                        <components:TimeLineSection Grid.Column="6"
+                                                                    Height="20"
+                                                                    Margin="0,0,0,0"
+                                                                    VerticalAlignment="Bottom"
+                                                                    FontSize="10"
+                                                                    Foreground="#A1A09B"
+                                                                    Value="0.7" />
+                                        <components:TimeLineSection Grid.Column="7"
+                                                                    Height="20"
+                                                                    Margin="0,0,0,0"
+                                                                    VerticalAlignment="Bottom"
+                                                                    FontSize="10"
+                                                                    Foreground="#A1A09B"
+                                                                    Value="0.8" />
+                                        <components:TimeLineSection Grid.Column="8"
+                                                                    Height="20"
+                                                                    Margin="0,0,0,0"
+                                                                    VerticalAlignment="Bottom"
+                                                                    FontSize="10"
+                                                                    Foreground="#A1A09B"
+                                                                    Value="0.9" />
+                                        <components:TimeLineSection Grid.Column="9"
+                                                                    Height="20"
+                                                                    Margin="0,0,0,0"
+                                                                    VerticalAlignment="Bottom"
+                                                                    FontSize="10"
+                                                                    Foreground="#A1A09B"
+                                                                    Value="1.0" />
+                                    </Grid>
+
+
+                                    <Track x:Name="PART_Track"
+                                           Grid.Row="0"
+                                           Grid.RowSpan="2">
+                                        <Track.Thumb>
+                                            <Thumb x:Name="Thumb"
+                                                   Width="20"
+                                                   Margin="0"
+                                                   Background="Transparent"
+                                                   BorderThickness="0"
+                                                   Foreground="{TemplateBinding Foreground}"
+                                                   Padding="0">
+                                                <Thumb.Style>
+                                                    <Style TargetType="Thumb">
+                                                        <Setter Property="Template">
+                                                            <Setter.Value>
+                                                                <ControlTemplate TargetType="Thumb">
+                                                                    <Grid>
+                                                                        <Grid.RowDefinitions>
+                                                                            <RowDefinition Height="*" />
+                                                                            <RowDefinition Height="Auto" />
+                                                                        </Grid.RowDefinitions>
+
+                                                                        <!--
+                                                                            <Rectangle Name="VerticalMarker"
+                                                                            Width="2"
+                                                                            Margin="0,0,0,13"
+                                                                            VerticalAlignment="Stretch"
+                                                                            Fill="{TemplateBinding Foreground}"
+                                                                            SnapsToDevicePixels="True" />
+                                                                        -->
+                                                                        <Path Grid.Row="1"
+                                                                              Cursor="Hand"
+                                                                              Data="M0,10 L20,10 10,0 0,10"
+                                                                              Fill="{TemplateBinding Foreground}" />
+                                                                    </Grid>
+                                                                </ControlTemplate>
+                                                            </Setter.Value>
+                                                        </Setter>
+                                                    </Style>
+                                                </Thumb.Style>
+                                            </Thumb>
+                                        </Track.Thumb>
+                                    </Track>
+                                </Grid>
+                            </ControlTemplate>
+                        </Slider.Template>
+                    </Slider>
+                </DockPanel>
+
+                <Canvas Name="MarkerCanvas"
+                        Grid.Row="0"
+                        Margin="0,0,24,0"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Stretch"
+                        Background="{x:Null}"
+                        ClipToBounds="True"
+                        SnapsToDevicePixels="True">
+                    <Rectangle Canvas.Left="{Binding FrameMarkerCanvasLeft,
+                                                     UpdateSourceTrigger=PropertyChanged}"
+                               Canvas.Top="0"
+                               Width="2"
+                               Height="{Binding ElementName=MarkerCanvas,
+                                                Path=ActualHeight}"
+                               Margin="0,0,0,0"
+                               Fill="Red" />
+                </Canvas>
+            </Grid>
+        </Border>
+
+        <!--  Commands  -->
+        <Border Grid.Row="1"
+                BorderBrush="{DynamicResource ShadeBrush}"
+                BorderThickness="3"
+                CornerRadius="0">
+            <Border.InputBindings>
+                <KeyBinding Key="OemComma"
+                            Command="{local:CommandBinding MoveToPreviousTagCommand}" />
+                <KeyBinding Key="OemPeriod"
+                            Command="{local:CommandBinding MoveToNextTagCommand}" />
+            </Border.InputBindings>
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Left"
+                            Orientation="Horizontal">
+                    <Button Width="80"
+                            Height="22"
+                            Margin="5,5,5,5">
+                        <Button.Style>
+                            <Style BasedOn="{StaticResource {x:Type Button}}"
+                                   TargetType="Button">
+                                <Setter Property="Content"
+                                        Value="Connect" />
+                                <Setter Property="Command"
+                                        Value="{Binding ConnectCommand}" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsConnected,
+                                                                   UpdateSourceTrigger=PropertyChanged}"
+                                                 Value="True">
+                                        <Setter Property="Content"
+                                                Value="Disconnect" />
+                                        <Setter Property="Command"
+                                                Value="{Binding DisconnectCommand}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+
+                    <Button Width="80"
+                            Height="22"
+                            Margin="0,5,5,5"
+                            Command="{Binding SaveCommand}"
+                            Content="{Binding SaveButtonContent}"
+                            IsEnabled="{Binding DirtyState}"
+                            ToolTip="Save clip" />
+
+                    <Button Width="80"
+                            Height="22"
+                            Margin="0,5,5,5"
+                            Command="{Binding PreviewCommand}"
+                            Content="Preview"
+                            ToolTip="Preview Clip by Rebuilding the Exported Zip File" />
+
+                    <Button Width="80"
+                            Height="22"
+                            Margin="0,5,5,5"
+                            Command="{Binding RefreshCommand}"
+                            Content="Refresh"
+                            ToolTip="Refresh A Connected Clip by Reloading the Clip in Memory" />
+
+                    <Button Width="60"
+                            Height="22"
+                            Margin="0,5,5,5"
+                            Command="{Binding StepBackwardsCommand}"
+                            Content="|&lt;"
+                            ToolTip="Step to Previous Frame" />
+
+                    <Button Width="60"
+                            Height="22"
+                            Margin="0,5,5,5">
+                        <Button.Style>
+                            <Style BasedOn="{StaticResource {x:Type Button}}"
+                                   TargetType="Button">
+                                <Setter Property="Content"
+                                        Value="&lt;" />
+                                <Setter Property="ToolTip"
+                                        Value="Play Backwards" />
+                                <Setter Property="Command"
+                                        Value="{Binding RewindCommand}" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsPlayingBackwards,
+                                                                   UpdateSourceTrigger=PropertyChanged}"
+                                                 Value="True">
+                                        <Setter Property="Content"
+                                                Value="||" />
+                                        <Setter Property="ToolTip"
+                                                Value="Pause" />
+                                        <Setter Property="Command"
+                                                Value="{Binding PauseCommand}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+
+                    <Button Width="60"
+                            Height="22"
+                            Margin="0,5,5,5">
+                        <Button.Style>
+                            <Style BasedOn="{StaticResource {x:Type Button}}"
+                                   TargetType="Button">
+                                <Setter Property="Content"
+                                        Value="&gt;" />
+                                <Setter Property="ToolTip"
+                                        Value="Play Forwards" />
+                                <Setter Property="Command"
+                                        Value="{Binding PlayCommand}" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsPlayingForwards,
+                                                                   UpdateSourceTrigger=PropertyChanged}"
+                                                 Value="True">
+                                        <Setter Property="Content"
+                                                Value="||" />
+                                        <Setter Property="ToolTip"
+                                                Value="Pause" />
+                                        <Setter Property="Command"
+                                                Value="{Binding PauseCommand}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+
+                    <Button Width="60"
+                            Height="22"
+                            Margin="0,5,5,5"
+                            Command="{Binding StepForwardsCommand}"
+                            Content="&gt;|"
+                            ToolTip="Step to Next Frame" />
+
+                    <ToggleButton Width="80"
+                                  Height="22"
+                                  Margin="0,5,5,5"
+                                  Content="Snap"
+                                  IsChecked="{Binding SnapToFrame}"
+                                  ToolTip="Snaps All Operations to a Whole Frame" />
+
+                    <ToggleButton Width="80"
+                                  Height="22"
+                                  Margin="0,5,5,5"
+                                  Content="Milliseconds"
+                                  IsChecked="{Binding ShowDurationInMilliseconds}" />
+
+                    <ToggleButton Width="80"
+                                  Height="22"
+                                  Margin="0,5,5,5"
+                                  Content="Identify Tags"
+                                  IsChecked="{Binding IdentifyTags}" />
+
+                    <Label VerticalAlignment="Center"
+                           Content="Scale:" />
+                </StackPanel>
+                <Grid>
+                    <Rectangle Height="5"
+                               Margin="5,0,5,0"
+                               Fill="Black" />
+                    <Slider Margin="0,0,0,0"
+                            VerticalAlignment="Center"
+                            Maximum="100"
+                            Minimum="1"
+                            MouseDoubleClick="Slider_MouseDoubleClick"
+                            ToolTip="Double click to zoom to extents"
+                            Value="{Binding PixelsPerFrame,
+                                            UpdateSourceTrigger=PropertyChanged,
+                                            Mode=TwoWay}" />
+                </Grid>
+            </DockPanel>
+        </Border>
+
+        <!--  Defined Tags  -->
+        <Border Grid.Row="2"
+                Height="35"
+                BorderBrush="{DynamicResource ShadeBrush}"
+                BorderThickness="3,0,3,3"
+                CornerRadius="0"
+                Padding="0,0,3,0">
+            <Border.InputBindings>
+                <KeyBinding Key="D1"
+                            Command="{local:CommandBinding AddTagShortcutCommand}"
+                            CommandParameter="0" />
+                <KeyBinding Key="D2"
+                            Command="{local:CommandBinding AddTagShortcutCommand}"
+                            CommandParameter="1" />
+                <KeyBinding Key="D3"
+                            Command="{local:CommandBinding AddTagShortcutCommand}"
+                            CommandParameter="2" />
+                <KeyBinding Key="D4"
+                            Command="{local:CommandBinding AddTagShortcutCommand}"
+                            CommandParameter="3" />
+                <KeyBinding Key="D5"
+                            Command="{local:CommandBinding AddTagShortcutCommand}"
+                            CommandParameter="4" />
+                <KeyBinding Key="D6"
+                            Command="{local:CommandBinding AddTagShortcutCommand}"
+                            CommandParameter="5" />
+                <KeyBinding Key="D7"
+                            Command="{local:CommandBinding AddTagShortcutCommand}"
+                            CommandParameter="6" />
+                <KeyBinding Key="D8"
+                            Command="{local:CommandBinding AddTagShortcutCommand}"
+                            CommandParameter="7" />
+                <KeyBinding Key="D9"
+                            Command="{local:CommandBinding AddTagShortcutCommand}"
+                            CommandParameter="8" />
+                <KeyBinding Key="NumPad1"
+                            Command="{local:CommandBinding AddTagShortcutCommand}"
+                            CommandParameter="0" />
+                <KeyBinding Key="NumPad2"
+                            Command="{local:CommandBinding AddTagShortcutCommand}"
+                            CommandParameter="1" />
+                <KeyBinding Key="NumPad3"
+                            Command="{local:CommandBinding AddTagShortcutCommand}"
+                            CommandParameter="2" />
+                <KeyBinding Key="NumPad4"
+                            Command="{local:CommandBinding AddTagShortcutCommand}"
+                            CommandParameter="3" />
+                <KeyBinding Key="NumPad5"
+                            Command="{local:CommandBinding AddTagShortcutCommand}"
+                            CommandParameter="4" />
+                <KeyBinding Key="NumPad6"
+                            Command="{local:CommandBinding AddTagShortcutCommand}"
+                            CommandParameter="5" />
+                <KeyBinding Key="NumPad7"
+                            Command="{local:CommandBinding AddTagShortcutCommand}"
+                            CommandParameter="6" />
+                <KeyBinding Key="NumPad8"
+                            Command="{local:CommandBinding AddTagShortcutCommand}"
+                            CommandParameter="7" />
+                <KeyBinding Key="NumPad9"
+                            Command="{local:CommandBinding AddTagShortcutCommand}"
+                            CommandParameter="8" />
+                <KeyBinding Key="OemComma"
+                            Command="{local:CommandBinding MoveToPreviousTagCommand}" />
+                <KeyBinding Key="OemPeriod"
+                            Command="{local:CommandBinding MoveToNextTagCommand}" />
+            </Border.InputBindings>
+            <ItemsControl local:GridUtils.ItemsSource="{Binding DefinedTags}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <Grid local:GridUtils.ItemsPerColumn="1" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Button Height="22"
+                                Margin="5,0,2,0"
+                                HorizontalAlignment="Stretch"
+                                Command="{Binding Command}"
+                                Content="{Binding Name}"
+                                ToolTip="{Binding Description}"
+                                Visibility="{Binding ButtonVisibility}" />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </Border>
+
+        <!--  Hide/Show Properties  -->
+        <Button Name="ShowHideButton"
+                Grid.Row="3"
+                Margin="-5,0,-5,0"
+                HorizontalAlignment="Stretch"
+                Click="Button_Click"
+                Content="Show Properties" />
+
+        <!--  Properties  -->
+        <Grid Grid.Row="4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+
+            <!--  Clip Properties  -->
+            <Border BorderBrush="{DynamicResource ShadeBrush}"
+                    BorderThickness="3,3,0,3"
+                    CornerRadius="0">
+                <Grid Background="Transparent">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Grid.ContextMenu>
+                        <ContextMenu DataContext="{Binding Path=PlacementTarget, RelativeSource={RelativeSource Self}}">
+                            <MenuItem Header="Add Clip Property"
+                                      IsEnabled="{Binding DataContext.Loaded,
+                                                          UpdateSourceTrigger=PropertyChanged}"
+                                      SubmenuOpened="ClipPropertiesSubmenuOpened">
+                                <MenuItem Header="Dummy" />
+                            </MenuItem>
+                        </ContextMenu>
+                    </Grid.ContextMenu>
+
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Grid.Row="0"
+                                   Margin="5,5,0,0"
+                                   FontSize="14"
+                                   FontWeight="Bold"
+                                   Foreground="White"
+                                   Text="Clip Properties" />
+                    </StackPanel>
+
+                    <ListBox Name="ClipPropertiesListBox"
+                             Grid.Row="1"
+                             Margin="0,10,0,0"
+                             HorizontalAlignment="Stretch"
+                             HorizontalContentAlignment="Stretch"
+                             Background="Transparent"
+                             BorderThickness="0"
+                             ItemsSource="{Binding ClipPropertyAttributes}"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                             ScrollViewer.VerticalScrollBarVisibility="Auto"
+                             SelectionMode="Extended">
+                        <ListBox.CommandBindings>
+                            <CommandBinding Command="Delete"
+                                            Executed="DeleteClipPropertyExecuted" />
+                        </ListBox.CommandBindings>
+                        <ListBox.ItemContainerStyle>
+                            <Style TargetType="ListBoxItem">
+                                <Setter Property="Padding"
+                                        Value="5,0,5,0" />
+                                <Setter Property="Margin"
+                                        Value="0,1,0,1" />
+                                <Setter Property="Foreground"
+                                        Value="White" />
+                                <Setter Property="Background"
+                                        Value="#3D3D3D" />
+                                <Setter Property="HorizontalContentAlignment"
+                                        Value="Stretch" />
+                                <Setter Property="VerticalContentAlignment"
+                                        Value="Stretch" />
+                            </Style>
+                        </ListBox.ItemContainerStyle>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel>
+                                    <TextBlock Margin="0,5,0,0"
+                                               FontWeight="Bold"
+                                               Text="{Binding Name}" />
+                                    <ItemsControl Margin="0,5,0,5"
+                                                  HorizontalAlignment="Stretch"
+                                                  HorizontalContentAlignment="Stretch"
+                                                  IsEnabled="{Binding Path=Enabled}"
+                                                  ItemsSource="{Binding Path=PropertyAttributes}" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Grid>
+            </Border>
+
+            <Grid Grid.Column="1">
+                <ad:ResizingPanel Orientation="Vertical">
+                    <!--  Tag list  -->
+                    <Border BorderBrush="{DynamicResource ShadeBrush}"
+                            BorderThickness="3,3,0,3"
+                            CornerRadius="0">
+                        <Grid Background="Transparent">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Grid.Row="0"
+                                           Margin="5,5,0,0"
+                                           FontSize="14"
+                                           FontWeight="Bold"
+                                           Foreground="White"
+                                           Text="Track Tag List" />
+                            </StackPanel>
+
+                            <ListBox x:Name="TagTrackList"
+                                     Grid.Row="1"
+                                     Margin="0,10,0,0"
+                                     HorizontalAlignment="Stretch"
+                                     HorizontalContentAlignment="Stretch"
+                                     Background="Transparent"
+                                     BorderThickness="0"
+                                     ItemsSource="{Binding Path=SelectedTagTrackTags,
+                                                           UpdateSourceTrigger=PropertyChanged}"
+                                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                     ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                     SelectionMode="Extended">
+                                <ListBox.ItemContainerStyle>
+                                    <Style TargetType="ListBoxItem">
+                                        <Setter Property="Padding"
+                                                Value="5,0,5,0" />
+                                        <Setter Property="Margin"
+                                                Value="0,1,0,1" />
+                                        <Setter Property="Foreground"
+                                                Value="White" />
+                                        <Setter Property="Background"
+                                                Value="#3D3D3D" />
+                                        <Setter Property="HorizontalContentAlignment"
+                                                Value="Stretch" />
+                                        <Setter Property="VerticalContentAlignment"
+                                                Value="Stretch" />
+                                    </Style>
+                                </ListBox.ItemContainerStyle>
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel>
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
+
+                                                <Label Grid.Column="0"
+                                                       Margin="5,7,5,0"
+                                                       Content="{Binding PositionNumber}"
+                                                       FontWeight="Bold" />
+                                                <Label Grid.Column="1"
+                                                       Margin="5,7,5,0"
+                                                       Content="{Binding Name}"
+                                                       FontWeight="Bold" />
+                                                <rsgwin:DecimalUpDown Grid.Column="2"
+                                                                      Margin="5,5,5,5"
+                                                                      DecimalPlaces="3"
+                                                                      Increment="0.001"
+                                                                      Value="{Binding Start}" />
+                                            </Grid>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </Grid>
+                    </Border>
+
+                    <!--  Tag Properties  -->
+                    <Border Grid.Column="1"
+                            BorderBrush="{DynamicResource ShadeBrush}"
+                            BorderThickness="3,3,3,3"
+                            CornerRadius="0">
+                        <Border.InputBindings>
+                            <KeyBinding Key="Enter"
+                                        Command="{Binding EnterCommand}" />
+                        </Border.InputBindings>
+                        <ContentControl Content="{Binding CombinedSelectedTag}">
+                            <ContentControl.Style>
+                                <Style TargetType="ContentControl">
+                                    <Setter Property="ContentTemplate"
+                                            Value="{StaticResource TagEditView}" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding CombinedSelectedTag}"
+                                                     Value="{x:Null}">
+                                            <Setter Property="ContentTemplate">
+                                                <Setter.Value>
+                                                    <DataTemplate>
+                                                        <Grid />
+                                                    </DataTemplate>
+                                                </Setter.Value>
+                                            </Setter>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </ContentControl.Style>
+                        </ContentControl>
+                    </Border>
+                </ad:ResizingPanel>
+            </Grid>
+        </Grid>
+    </Grid>
+</ContentControl>

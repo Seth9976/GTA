@@ -1,0 +1,114 @@
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New preprocessor symbols __RSCXENON and __RSCPSN.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>rmcLodGroup::GetBoundingBox is now a const method.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>api changes from current release</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added virtual void phInstBehaviorExplosion::PreApplyForce(Vector3 &forceToApply) const.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>// PURPOSE:	Sets camera and view matrix associated with this viewport<br>// PARAMS:	camMtx - New camera matrix to use<br>//			viewMtx - New view matrix to use<br>// NOTES:	This is for special cases like shadows where you want to specify<br>//			the camera and view matrices directly, and as a full 4x4 matrix.<br>//			Sphere culling WILL work using this newly specified <br>matrix.<br>void SetCameraMtx(const Matrix44 &camMtx,const Matrix44 &viewMtx);<br><br>// PURPOSE:	Sets current projection matrix directly for certain special effects.<br>//			You should generally call GetProjection first and then multiply in<br>//			your additional transform, because the projection matrix is partially<br>//			platform-dependent.<br>// PARAMS:	projMtx - New projection matrix to use.<br>// NOTES:	The sphere culling line equations will NOT be properly updated if you<br>//			use this function, so don't expect sphere culling to work.  Call<br>//			ResetPerspective to regenerate the most recently used perspective matrix <br>//			and make it active.<br>void SetProjection(const Matrix44 &projMtx);<br><br>// PURPOSE:	Restore the previous perspective matrix<br>// NOTES:	Intended for use after calling SetProjection directly.<br>void ResetPerspective();<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New class datPointer.  Switched atArray over to use it as a sanity test.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>new class sysSpinLock; faster than a critical section when you know contention will be pretty low.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>new field added to grcTextureFactory' s CreateParams structure, to allow disabling of hierarchial Z buffer on Xenon. Default to enabled.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>RageNew macro (which was never heavily used) is now gone.<br><br>
+</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added the following functions to the bounds classes:<br><br>phMaterialFlags phBound::GetMaterialFlags (int materialIndex) const;<br>phMaterialFlags phBound::GetMaterialFlagsFromPartIndex (int partIndex, int component) const;<br><br>Added a highlightFlags parameter to draw which lets the viewbounds tool highlight a specific flag in red.<br><br>Added the following functions to the materialmgr class to support the name&lt;-&gt;value mapping of material flags:<br><br>void phMaterialMgr::AddFlag(const char* name, phMaterialFlags flag);<br>phMaterialFlags phMaterialMgr::GetFlag(const char* name) const;<br>const char* phMaterialMgr::GetFlagName(phMaterialFlags flag) const;<br><br><br><br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>bhHotSpotManager::InitClass() has a new optional parameter.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Renamed float versions SetDefaultSampler/RenderState to SetDefaultFloatSampler/RenderState for clarity and to avoid overload ambiguity problems.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>grmShaderFactory PreloadShaders( const char *path, bool resetindex = true )<br><br>New second parameter to specify wether to reset the shader index or now. If false then current index will be used instead of starting at the beginning.<br><br>To load multiple shader preload lists you would do the following.<br><br>PreloadShaders("ShaderPath1");  Start at first index<br>PreloadShaders("ShaderPath2", false); Start at next index after shaders from ShaderPath1</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>diagTracker::Push now requires a second flag to indicate whether the string is static or not (always the case with the RAGE_TRACK macro).<br><br>diagTracker::Report added.<br><br>
+New command line flag -trackertty logs tracker activity to TTY (for eventual parsing by an external offline tool).  New command line flag -trackerlocal creates a local tracker object. </p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Internal Push function now requires a reference to a static diagTrackerId (currently a u8) which is assumed to be initialied to zero.  It will contain the tag id after the first push call.  This is hidden from the caller at present.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>You can also do very limited assignments and append operations to TEXT_LABEL<br>objects.  You can assign or append strings or text labels or integer expressions<br>directly to text labels.<br><CODE><br>	TEXT_LABEL A, B<br>	A = "Some string"<br>	B = A<br>	A = 7<br>	A += B<br>	A += "Some string"<br>	A += 7<br></CODE><br><br>Note that "A = A + B" will NOT work, you must use the += operator explicitly to do any appending.<br><br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Rmptfx tuning files default location changed to rage\assets\tune\rmptfx from rage\assets\rmptfx</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>CreateThread and StartNewThreadOverride now accept two more parameters, a pointer to an arg structure and the count of bytes in the arg structure.<br><br>New script command START_NEW_THREAD_WITH_ARGS.<br><br>Can now declare a reference to a generic object via "STRUCT &whatever" in a formal arg list (used by START_NEW_THREAD_WITH_ARGS).<br><br>Can now apply COUNT_OF to any type, not just an ENUM; in that case, it returns the number of VM words in the type (for use with START_NEW_THREAD_WITH_ARGS).<br><br>The toplevel SCRIPT block can now accept a single parameter by value (no arrays, although you could put an array in a structure).  This is implemented as a final hidden member variable that can contain caller-specified parameters.<br><br>Refer to test34.sc and test35.sc for an example of passing args to other threads.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added maxLocalGamers parameter to rlSessionFinder::Find()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added rlStatsWriter::WriteScore() - writes relative score of a gamer at session end.  Used for comupting rankings.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>This hopefully finishes my changes to the material flag stuff for now.  Your material manager initialization code should now look something like this:<br><br>phMaterialMgrImpl&lt;phMaterial, phMaterialMgrFlag&gt;::Create();<br>MATERIALMGRFLAG.RegisterFlag("CAN_WALK", MTL_CAN_WALK);<br>// register other flags hear<br>MATERIALMGRFLAG.Load();<br><br>And you can now set/check flags like this:<br><br>phMaterialMgr::Id materialId = MATERIALMGRFLAG.SetFlags(materialId, flags);<br>phMaterialFlags flags = MATERIALMGRFLAG.GetFlags(materialId);<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New sysExec command is supported.  If you invoke sysExec with an older version of SysTrayRfs running, you will get a fatal abort "remoteRequest -- unknown command 39" and you'll know it's time to upgrade.<br><br>
+<br>
+<br>
+int sysExec(const char *commandLine).</p>
+<!--END_BLOCK:API CHANGES-->

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ProjectControl version="1.0">
+	<project root="x:\gta5\"/>
+	
+	<!-- Paths to executables -->
+	<exe>
+	</exe>
+	
+	<continuous>
+		<mailer ini="mailer.ini"/>
+		<!-- <slack ini="slack.ini"/> -->
+		<p4 ini="p4.ini"/>
+		
+		<branch src="dev_gen9_sga_live" branch="dev_gen9_sga_live">
+			<data name="Grab package">
+				<command name="Copy package to local" dir="tools_ng\script\util\BuildDept\GTA5_GEN9_BuildTool_V2\Batchfiles_Automation" cmd="Copy_Package_To_Local.bat" args="$(branch)"/>
+			</data>
+		</branch>
+		
+		<branch src="dev_gen9_sga_live" titleupdate="dev_gen9_sga_live">
+			<data name="Generate Master Packages $(src)" packagename="$(src)">
+				<batch name="Generate Prospero Shared Binary">
+					<command dir="tools_ng\script\util\BuildDept\GTA5_GEN9_BuildTool_V2\Batchfiles_Automation" cmd="Build_Masters.bat" args="$(src) prospero"/>
+				</batch>
+				<batch name="Generate Scarlett XVC">
+					<command dir="tools_ng\script\util\BuildDept\GTA5_GEN9_BuildTool_V2\Batchfiles_Automation" cmd="Build_Masters.bat" args="$(src) scarlett"/>
+				</batch>
+			</data>
+		</branch>
+		
+		<branch src="dev_gen9_sga_live" titleupdate="dev_gen9_sga_live" platform="Prospero;Scarlett">
+			<data name="Copy TU Master Packages $(src)" packagename="$(src)">
+				<batch name="Copy Prospero TU Master to Distro">
+					<command dir="tools_ng\script\util\BuildDept\GTA5_GEN9_BuildTool_V2\Batchfiles_Automation" cmd="Copy_DND_Masters_To_Distribution.bat" args="dev_gen9_sga_live Prospero"/>
+				</batch>
+				<batch name="Copy Scarlett TU Master to Distro">
+					<command dir="tools_ng\script\util\BuildDept\GTA5_GEN9_BuildTool_V2\Batchfiles_Automation" cmd="Copy_DND_Masters_To_Distribution.bat" args="dev_gen9_sga_live Scarlett"/>
+				</batch>
+			</data>
+		</branch>
+		
+	</continuous>
+</ProjectControl>

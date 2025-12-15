@@ -1,0 +1,384 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FrameDumpSettingsManager>
+  <MacroWidgets>
+    <Macro Name="SYSTEM:BANKS">
+      <Widget Path="Cut Scene Debug/Toggle Cut Scene Debug bank"></Widget>
+      <Widget Path="Peds/Create Peds widgets"></Widget>
+      <Widget Path="Scene/Create Scene widgets"></Widget>
+      <Widget Path="TimeCycle/Create Timecycle Widgets"></Widget>
+      <Widget Path="Marketing Tools/Character Controls/Add Controls"></Widget>
+      <Widget Path="Renderer/Create Renderer widgets" Delay="3.0"></Widget>
+      <Widget Path="Renderer/Post FX/Create PostFX widgets" Delay="1.0"></Widget>
+    </Macro>
+    <Macro Name="SYSTEM:RELOAD">
+      <Widget Path="TimeCycle/Cycle Editor/Edit Controls/Edit">True</Widget>
+      <Widget Path="TimeCycle/Cycle Editor/Edit Controls/Time Sample">12:00</Widget>
+      <Widget Path="TimeCycle/Cycle Editor/Edit Controls/Cycle">EXTRASUNNY</Widget>
+      <Widget Path="Cut Scene Debug/Current Scene/Play Back/Current Frame" Delay="1.0">0</Widget>
+      <Widget Path="Renderer/Post FX/Continuous Frame Capture/Use cutscene name for path">True</Widget>
+      <Widget Path="Renderer/Post FX/Continuous Frame Capture/Wait for cutscene start">True</Widget>
+      <Widget Path="Renderer/Post FX/Continuous Frame Capture/Continuous Frame Capture">True</Widget>
+      <Widget Path="Renderer/Post FX/Continuous Frame Capture/Cutscene Mode">True</Widget>
+      <Widget Path="Renderer/Post FX/Adaptive DOF/Enabled">False</Widget>
+    </Macro>
+    <Macro Name="DOORS:OPEN LEFT">
+      <Widget Path="Objects/Doors/Unlock All Doors"></Widget>
+      <Widget Path="Objects/Doors/Target Ratio">1.00</Widget>
+      <Widget Path="Objects/Doors/Force All Doors' Target Ratio">True</Widget>
+    </Macro>
+    <Macro Name="DOORS:OPEN RIGHT">
+      <Widget Path="Objects/Doors/Unlock All Doors"></Widget>
+      <Widget Path="Objects/Doors/Target Ratio">-1.00</Widget>
+      <Widget Path="Objects/Doors/Force All Doors' Target Ratio">True</Widget>
+    </Macro>
+    <Macro Name="HIDE:PLAYER AS RAT">
+      <Widget Path="Marketing Tools/Character Controls/Character/Select Model">a_c_rat</Widget>
+    </Macro>
+    <Macro Name="MISC:PICKER SETUP">
+      <Widget Path="Picker/Enable Picker With Default Settings"></Widget>
+      <Widget Path="Picker/Picker Options/Show//hide mode">Hide Entities in List</Widget>
+      <Widget Path="Picker/Picker Options/Display bounds of selected entity">False</Widget>
+      <Widget Path="Picker/Picker Options/Picker Type">Intersecting Entities</Widget>
+      <Widget Path="Picker/Picker Options/Intersecting Entities/Spherical Search">True</Widget>
+    </Macro>
+    <Macro Name="MISC:PICKER HIDE">
+      <Widget Path="Picker/Picker Options/Show//hide enabled">True</Widget>
+      <Widget Path="Picker/Picker Options/Enable UI">False</Widget>
+    </Macro>
+    <Macro Name="MAP:AGENCY INTERIOR">
+      <Widget Path="_LiveEdit_/Bugstar/Warp Player x y z h vx vy vz">124.4 -732.8 263.9 0 0 0</Widget>
+      <Widget Path="_LiveEdit_/Bugstar/Warp now"></Widget>
+    </Macro>
+    <Macro Name="MAP:ARCADE DERELICT">
+      <Widget Path="Renderer/Portals/Entity Sets/Get closest interior"></Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Inactive sets">entity_set_arcade_set_derelict</Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Inactive sets">entity_set_arcade_set_derelict_carpet</Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Inactive sets">entity_set_arcade_set_derelict_clean_up</Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Flush out current interior"></Widget>
+    </Macro>
+    <Macro Name="MAP:ARCADE BASEMENT WALL">
+      <Widget Path="Renderer/Portals/Entity Sets/Get closest interior"></Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Inactive sets">set_plan_wall</Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Flush out current interior"></Widget>
+    </Macro>
+    <Macro Name="MAP:ARCADE INTERIOR">
+      <Widget Path="Renderer/Portals/Entity Sets/Get closest interior"></Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Inactive sets">entity_set_arcade_set_retro</Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Inactive sets">entity_set_arcade_set_ceiling_beams</Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Inactive sets">entity_set_placeholder_games</Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Inactive sets">entity_set_trophy_cabinet</Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Flush out current interior"></Widget>
+    </Macro>
+    <Macro Name="MAP:ARCADE PLANNING">
+      <Widget Path="Renderer/Portals/Entity Sets/Get closest interior"></Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Inactive sets">set_plan_setup</Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Flush out current interior"></Widget>
+    </Macro>
+    <Macro Name="MAP:ARCADE PRE PLANNING">
+      <Widget Path="Renderer/Portals/Entity Sets/Get closest interior"></Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Inactive sets">set_plan_pre_setup</Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Flush out current interior"></Widget>
+    </Macro>
+    <Macro Name="MAP:ARCADE HEIST PLANNING">
+      <Widget Path="Renderer/Portals/Entity Sets/Get closest interior"></Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Inactive sets">set_plan_casino</Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Inactive sets">set_plan_computer</Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Inactive sets">set_plan_hacker</Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Inactive sets">set_plan_mechanic</Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Inactive sets">set_plan_plans</Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Inactive sets">set_plan_scribbles</Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Inactive sets">set_plan_setup</Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Inactive sets">set_plan_vault</Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Inactive sets">set_plan_wall</Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Inactive sets">set_plan_weapons</Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Flush out current interior"></Widget>
+    </Macro>
+    <Macro Name="MAP:ARENA INTERIOR">
+      <Widget Path="Renderer/Portals/MLO debug/MLO Target" Delay="1.0">Activate</Widget>
+      <Widget Path="Scene/Map Data/IMAP">xs_arena_interior_mod</Widget>
+      <Widget Path="Scene/Map Data/Load Now" Delay="1.0"></Widget>
+      <Widget Path="Renderer/Portals/MLO debug/MLO">001 !:_   xs_x18_int_mod                    (id:1068)</Widget>
+      <Widget Path="Renderer/Portals/MLO debug/Warp player to target" Delay="1.0"></Widget>
+      <Widget Path="Renderer/Portals/MLO debug/'Disable' selected MLO completely" Delay="1.0">True</Widget>
+      <Widget Path="Renderer/Portals/MLO debug/'Disable' selected MLO completely" Delay="1.0">False</Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Get closest interior"></Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Inactive sets">set_int_mod_shell_def</Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Inactive sets">set_arena_peds</Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Flush out current interior"></Widget>
+    </Macro>
+    <Macro Name="MAP:ARENA STANDS">
+      <Widget Path="Renderer/Portals/MLO debug/MLO Target" Delay="1.0">Activate</Widget>
+      <Widget Path="Scene/Map Data/IMAP">xs_arena_interior</Widget>
+      <Widget Path="Scene/Map Data/Load Now" Delay="1.0"></Widget>
+      <Widget Path="Renderer/Portals/MLO debug/MLO">005 !:_   xs_x18_int_01                     (id:1064)</Widget>
+      <Widget Path="Renderer/Portals/MLO debug/'Disable' selected MLO completely" Delay="1.0">True</Widget>
+      <Widget Path="Renderer/Portals/MLO debug/'Disable' selected MLO completely" Delay="1.0">False</Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Get closest interior"></Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Inactive sets">set_animation_seats</Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Flush out current interior"></Widget>
+      <Widget Path="Cut Scene Debug/Current Scene/Scene Properties/Enable scene origin editing">True</Widget>
+      <Widget Path="Cut Scene Debug/Current Scene/Scene Properties/Scene Offset" Delay="1.0">2800.0,-3900.0,100.0</Widget>
+      <Widget Path="Cut Scene Debug/Current Scene/Scene Properties/Scene Offset">2800.0,-3800.0,100.0</Widget>
+    </Macro>
+    <Macro Name="MAP:CASINO PENTHOUSE">
+      <Widget Path="Scene/Map Data/IMAP" Delay="10.0">vw_casino_penthouse</Widget>
+      <Widget Path="Scene/Map Data/Load Now" Delay="1.0"></Widget>
+      <Widget Path="Renderer/Portals/MLO debug/MLO Target" Delay="1.0">Activate</Widget>
+      <Widget Path="Renderer/Portals/MLO debug/MLO">040 !:_   vw_dlc_casino_apart               (id:1073)</Widget>
+      <Widget Path="Renderer/Portals/MLO debug/Warp player to target" Delay="1.0"></Widget>
+      <Widget Path="Renderer/Portals/MLO debug/'Disable' selected MLO completely" Delay="1.0">True</Widget>
+      <Widget Path="Renderer/Portals/MLO debug/'Disable' selected MLO completely" Delay="1.0">False</Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Get closest interior"></Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Inactive sets">set_pent_tint_shell</Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Inactive sets">set_pent_bar_clutter</Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Inactive sets">set_pent_bar_light_0</Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Inactive sets">set_pent_bar_light_01</Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Inactive sets">set_pent_arcade_modern</Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Flush out current interior"></Widget>
+    </Macro>
+    <Macro Name="MAP:CLUB ROOMS">
+	  <Widget Path="Renderer/Portals/Entity Sets/Get closest interior"></Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Inactive sets">int01_ba_style01</Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Inactive sets">int02_ba_equipment_upgrade</Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Flush out current interior"></Widget>
+      <Widget Path="Renderer/Portals/MLO debug/MLO Target" Delay="1.0">Activate</Widget>
+	  <Widget Path="Renderer/Portals/MLO debug/MLO" Delay="3.0">820  :C   ba_dlc_int_01_ba                  (id:1061)</Widget>
+      <Widget Path="Renderer/Portals/MLO debug/'Cap' selected MLO to shell only entities" Delay="1.0">False</Widget>
+      <Widget Path="Renderer/Portals/MLO debug/MLO" Delay="3.0">819  :C   ba_dlc_int_02_ba                  (id:1062)</Widget>
+      <Widget Path="Renderer/Portals/MLO debug/'Cap' selected MLO to shell only entities" Delay="1.0">False</Widget>
+      <Widget Path="Renderer/Portals/MLO debug/Warp player to target" Delay="3.0"></Widget>
+    </Macro>
+    <Macro Name="MAP:ROCKFORD PLAZA">
+      <Widget Path="Scene/Map Data/IMAP Group">ch_cutscene_mall</Widget>
+      <Widget Path="Scene/Map Data/Request IMAP Group" Delay="1.0"></Widget>
+    </Macro>
+    <Macro Name="MAP:XMAS HEIST PLANROOM">
+      <Widget Path="Renderer/Portals/Entity Sets/Get closest interior"></Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Inactive sets">set_int_02_shell</Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Flush out current interior"></Widget>
+      <Widget Path="Renderer/Mesh Palette Tinting/Force Tint Palette">True</Widget>
+      <Widget Path="Renderer/Mesh Palette Tinting/Tint Palette Selector">1</Widget>
+      <Widget Path="Renderer/Portals/MLO debug/MLO Target" Delay="1.0">Activate</Widget>
+      <Widget Path="Renderer/Portals/MLO debug/MLO" Delay="3.0">031  :C   xm_x17dlc_int_02                  (id:1052)</Widget>
+      <Widget Path="Renderer/Portals/MLO debug/'Cap' selected MLO to shell only entities">False</Widget>
+    </Macro>
+    <Macro Name="MAP:XMAS HEIST BASE">
+      <Widget Path="Renderer/Portals/MLO debug/MLO Target" Delay="1.0">Activate</Widget>
+      <Widget Path="Renderer/Portals/MLO debug/MLO" Delay="3.0">028  :C   xm_x17dlc_int_base_loop           (id:1026   grp:47)</Widget>
+      <Widget Path="Renderer/Portals/MLO debug/'Cap' selected MLO to shell only entities">False</Widget>
+      <Widget Path="Renderer/Portals/MLO debug/Warp player to target" Delay="3.0"></Widget>
+    </Macro>
+    <Macro Name="MAP:XMAS HEIST SILO">
+      <Widget Path="Renderer/Portals/MLO debug/MLO Target" Delay="1.0">Activate</Widget>
+      <Widget Path="Renderer/Portals/MLO debug/MLO" Delay="3.0">023  :C   xm_x17dlc_int_silo_01             (id:1057   grp:47)</Widget>
+      <Widget Path="Renderer/Portals/MLO debug/'Cap' selected MLO to shell only entities">False</Widget>
+      <Widget Path="Renderer/Portals/MLO debug/Warp player to target" Delay="3.0"></Widget>
+    </Macro>
+    <Macro Name="MAP:XMAS HEIST SUB">
+      <Widget Path="Renderer/Portals/MLO debug/MLO Target" Delay="1.0">Activate</Widget>
+      <Widget Path="Renderer/Portals/MLO debug/MLO" Delay="3.0">021  :C   xm_x17dlc_int_sub                 (id:1059)</Widget>
+      <Widget Path="Renderer/Portals/MLO debug/'Cap' selected MLO to shell only entities">False</Widget>
+      <Widget Path="Renderer/Portals/MLO debug/Warp player to target" Delay="3.0"></Widget>
+    </Macro>
+    <Macro Name="MAP:XMAS HEIST FACILITY">
+      <Widget Path="Renderer/Portals/MLO debug/MLO Target" Delay="1.0">Activate</Widget>
+      <Widget Path="Renderer/Portals/MLO debug/MLO" Delay="3.0">030  :D   xm_x17dlc_int_facility            (id:1055)</Widget>
+      <Widget Path="Renderer/Portals/MLO debug/'Disable' selected MLO completely">False</Widget>
+      <Widget Path="Renderer/Portals/MLO debug/Warp player to target" Delay="3.0"></Widget>
+    </Macro>
+    <Macro Name="MAP:TUNER AUTO SHOP">
+      <Widget Path="Renderer/Portals/Entity Sets/Get closest interior"></Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Inactive sets">entity_set_car_lift_cutscene</Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Inactive sets">entity_set_style_1</Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Inactive sets">entity_set_tints</Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Flush out current interior"></Widget>
+    </Macro>
+  </MacroWidgets>
+  <SceneWidgets>
+    <Scene Name="arena_int*">
+      <Macro>MAP:ARENA INTERIOR</Macro>
+    </Scene>
+    <Scene Name="bigscr*">
+      <Macro>MAP:ARENA STANDS</Macro>
+    </Scene>
+    <Scene Name="club*">
+      <Macro>MAP:CLUB ROOMS</Macro>
+    </Scene>
+    <Scene Name="club_intro*">
+      <Macro>DOORS:OPEN RIGHT</Macro>
+    </Scene>
+    <Scene Name="club_intro_p7*">
+      <Macro>MISC:PICKER SETUP</Macro>
+      <Widget Path="Picker/Picker Options/Intersecting Entities/Search filter">ba_prop_door_elevator</Widget>
+      <Widget Path="PICKER CLICK">50,50</Widget>
+      <Macro>MISC:PICKER HIDE</Macro>
+      <Widget Path="Cut Scene Debug/Start or End Selected Cut scene" Delay="1.0"></Widget>
+      <Widget Path="Cut Scene Debug/Start or End Selected Cut scene" Delay="1.0"></Widget>
+    </Scene>
+    <Scene Name="fix_pro_mcs1_*">
+      <Macro>MAP:CASINO PENTHOUSE</Macro>
+    </Scene>
+    <Scene Name="fix_set_mcs1_*">
+      <Macro>MAP:AGENCY INTERIOR</Macro>
+    </Scene>
+    <Scene Name="fix_stu_mcs1_p1_*">
+      <Widget Path="TimeCycle/Cycle Editor/Edit Controls/Time Sample" Delay="6.0">12:00</Widget>
+    </Scene>
+    <Scene Name="fix_trip3_ext_p1_*">
+      <Widget Path="Renderer/Post FX/Continuous Frame Capture/Bink Mode">True</Widget>
+    </Scene>
+    <Scene Name="gen9_mig_int_p1_*">
+      <Macro>DOORS:OPEN LEFT</Macro>
+      <Widget Path="Objects/Doors/Unlock All Doors" Start="20"></Widget>
+    </Scene>
+    <Scene Name="hs3_arc_int*">
+      <Macro>MAP:ARCADE DERELICT</Macro>
+    </Scene>
+    <Scene Name="hs3_arc_int_p3*">
+      <Macro>MAP:ARCADE PRE PLANNING</Macro>
+    </Scene>
+    <Scene Name="hs3_arc_int_p4*">
+      <Macro>MAP:ARCADE BASEMENT WALL</Macro>
+      <Macro>MAP:ARCADE PRE PLANNING</Macro>
+    </Scene>
+    <Scene Name="hs3_arc_int_p5*">
+      <Macro>MAP:ARCADE BASEMENT WALL</Macro>
+      <Macro>MAP:ARCADE PRE PLANNING</Macro>
+    </Scene>
+    <Scene Name="hs3_cel_arc*">
+      <Macro>MAP:ARCADE INTERIOR</Macro>
+    </Scene>
+    <Scene Name="hs3_ext_p1*">
+      <Widget Path="TimeCycle/Cycle Editor/Edit Controls/Time Sample">22:00</Widget>
+    </Scene>
+    <Scene Name="hs3_pln_int_p1*">
+      <Macro>MAP:ARCADE INTERIOR</Macro>
+      <Widget Path="Renderer/Portals/Entity Sets/Active sets">entity_set_placeholder_games</Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Inactive sets">entity_set_arcade_set_streetx4</Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Flush out current interior"></Widget>
+    </Scene>
+    <Scene Name="hs3_pln_int_p2*">
+      <Macro>MAP:ARCADE PLANNING</Macro>
+    </Scene>
+    <Scene Name="hs3_prp*">
+      <Macro>MAP:ROCKFORD PLAZA</Macro>
+    </Scene>
+    <Scene Name="hs3f_int1_p1*">
+      <Macro>MAP:ARCADE INTERIOR</Macro>
+    </Scene>
+    <Scene Name="hs3f_int1_p2*">
+      <Macro>MAP:ARCADE HEIST PLANNING</Macro>
+    </Scene>
+    <Scene Name="hs3f_int2*">
+      <Macro>MAP:ARCADE HEIST PLANNING</Macro>
+    </Scene>
+    <Scene Name="hs4f_main_ext_p1_*">
+      <Macro>DOORS:OPEN LEFT</Macro>
+    </Scene>
+    <Scene Name="iaa*">
+      <Macro>MAP:XMAS HEIST PLANROOM</Macro>
+      <Macro>DOORS:OPEN RIGHT</Macro>
+    </Scene>
+    <Scene Name="iaaj_ext*">
+      <Macro>MAP:XMAS HEIST FACILITY</Macro>
+      <Macro>DOORS:OPEN RIGHT</Macro>
+    </Scene>
+    <Scene Name="iaaj_ext_p2*">
+      <Widget Path="TimeCycle/Cycle Editor/Edit Controls/Time Sample">22:00</Widget>
+    </Scene>
+    <Scene Name="mpcas2_int*">
+      <Macro>DOORS:OPEN RIGHT</Macro>
+    </Scene>
+    <Scene Name="mpcas3_int_p1*">
+      <Macro>DOORS:OPEN RIGHT</Macro>
+    </Scene>
+	<Scene Name="mpcas4_int*">
+      <Macro>DOORS:OPEN LEFT</Macro>
+      <Widget Path="Renderer/Portals/Entity Sets/Get closest interior"></Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Inactive sets">casino_manager_workout</Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Flush out current interior"></Widget>
+    </Scene>
+    <Scene Name="mpcas5_ext*">
+	  <Macro>DOORS:OPEN LEFT</Macro>
+	  <Widget Path="Renderer/Portals/Entity Sets/Get closest interior"></Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Inactive sets">casino_manager_workout</Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Flush out current interior"></Widget>
+    </Scene>
+    <Scene Name="mpcas5_int*">
+	  <Widget Path="Renderer/Portals/Entity Sets/Get closest interior"></Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Inactive sets">casino_manager_workout</Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Flush out current interior"></Widget>
+      <Macro>DOORS:OPEN RIGHT</Macro>
+	  <Widget Path="Objects/Doors/Target Ratio" Start="2900">1.00</Widget>
+	  <Widget Path="Objects/Doors/Target Ratio" Start="3192">0.01</Widget>
+    </Scene>
+    <Scene Name="mpcas6_mcs1*">
+      <Macro>DOORS:OPEN RIGHT</Macro>
+    </Scene>
+    <Scene Name="mpcas1_ext*">
+      <Widget Path="Renderer/Portals/Entity Sets/Get closest interior"></Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Flush out current interior"></Widget>
+    </Scene>
+    <Scene Name="mpsui_int_p1*">
+      <Macro>DOORS:OPEN RIGHT</Macro>
+    </Scene>
+    <Scene Name="mpsui_OLD*">
+      <Widget Path="Scene/Map Data/IMAP Group">vw_casino_penthouse</Widget>
+      <Widget Path="Scene/Map Data/Request IMAP Group" Delay="2.0"></Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Get closest interior"></Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Inactive sets">set_pent_pattern_01</Widget>
+      <Widget Path="Renderer/Portals/Entity Sets/Flush out current interior"></Widget>
+    </Scene>
+    <Scene Name="sil_int*">
+      <Macro>MAP:XMAS HEIST PLANROOM</Macro>
+      <Macro>DOORS:OPEN RIGHT</Macro>
+    </Scene>
+    <Scene Name="silj_mcs1_p1*">
+      <Macro>MAP:XMAS HEIST BASE</Macro>
+      <Macro>DOORS:OPEN LEFT</Macro>
+      <Widget Path="TimeCycle/Cycle Editor/Edit Controls/Time Sample">22:00</Widget>
+      <Widget Path="Picker/Enable Picker With Default Settings" Delay="30.0"></Widget>
+      <Widget Path="Picker/Picker Options/Enable UI">False</Widget>
+      <Widget Path="Picker/Picker Options/Display bounds of selected entity">False</Widget>
+    </Scene>
+    <Scene Name="silj_mcs2_p1*">
+      <Macro>MAP:XMAS HEIST SILO</Macro>
+      <Widget Path="Picker/Enable Picker With Default Settings" Delay="30.0"></Widget>
+      <Widget Path="Picker/Picker Options/Enable UI">False</Widget>
+      <Widget Path="Picker/Picker Options/Display bounds of selected entity">False</Widget>
+    </Scene>
+    <Scene Name="subj_mcs0_p0*">
+      <Widget Path="Renderer/Post FX/Adaptive DOF/Enabled" Delay="30.0">False</Widget>
+    </Scene>
+    <Scene Name="subj_mcs1*">
+      <Macro>MAP:XMAS HEIST SUB</Macro>
+      <Macro>DOORS:OPEN RIGHT</Macro>
+    </Scene>
+    <Scene Name="subj_mcs0_p1*">
+      <Macro>MAP:XMAS HEIST SUB</Macro>
+      <Macro>DOORS:OPEN RIGHT</Macro>
+    </Scene>
+    <Scene Name="sub_int*">
+      <Macro>MAP:XMAS HEIST PLANROOM</Macro>
+      <Macro>DOORS:OPEN RIGHT</Macro>
+    </Scene>
+    <Scene Name="tun_shop*">
+      <Macro>MAP:TUNER AUTO SHOP</Macro>
+    </Scene>
+    <Scene Name="tun_meet_int*">
+      <Widget Path="Script/AM_MP_CAR_MEET/Cutscene Peds and Vehicles/Hide">True</Widget>
+    </Scene>
+    <Scene Name="tunf_iaa_mcs1_*">
+      <Macro>MAP:XMAS HEIST FACILITY</Macro>
+    </Scene>
+    <Scene Name="tunf_uni_vlt_*">
+      <Widget Path="Scene/Map Data/IMAP Group">finbank</Widget>
+      <Widget Path="Scene/Map Data/Request IMAP Group" Delay="1.0"></Widget>
+      <Macro>MISC:PICKER SETUP</Macro>
+      <Widget Path="Picker/Picker Options/Intersecting Entities/Search filter">v_ilev_fin_vaultdoor</Widget>
+      <Macro>MISC:PICKER HIDE</Macro>
+      <Widget Path="Cut Scene Debug/Start or End Selected Cut scene" Delay="1.0"></Widget>
+      <Widget Path="Cut Scene Debug/Start or End Selected Cut scene" Delay="1.0"></Widget>
+    </Scene>
+  </SceneWidgets>
+</FrameDumpSettingsManager>

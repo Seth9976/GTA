@@ -1,0 +1,230 @@
+
+@@Overview
+* Origin Of Module Name *
+Insert origin of module name here.
+
+* Overview *
+Insert overview here.
+
+@@Components
+Here's a table listing the primary components of this module.
+
+@@Relationships
+Insert text with inheritance and dependency info for the
+classes in this library.  Ideally, include UML diagrams
+(as a GIF) followed by any additional explanations.
+
+##BEGIN COMMAND-LINE-SECTION is automatically generated - do not edit this section!
+@@Command Line Options
+<TABLE>
+Parameter Name  In File      Description                                                                                  
+--------------  -----------  -------------------------------------------------------------------------------------------  
+fastonly        qaitems.cpp  will only run fast tests allowing for fast tests locally and more stringent tests offline    
+qadraw          qaitems.cpp  Draw drawable qa items                                                                       
+resultsfile     qaitems.cpp  The location of the file to put the results in (defaulting to qaresults).                    
+runname         qaitems.cpp  The name to apply to the current run in the log file (defaults to the RAGE release number).  
+showerrors      qaitems.cpp  outputs fails as errors                                                                      
+testname        qaitems.cpp  Only run the test specified in this parameter.                                               
+xmlformat       qaitems.cpp  saves results in xml format                                                                  
+xmllog          qaitems.cpp  outputs in xml log                                                                           
+</TABLE>
+##END COMMAND-LINE-SECTION is automatically generated - do not edit this section!
+
+@@Working Examples
+##BEGIN SAMPLES-SECTION is automatically generated - do not edit this section!
+@@Animation Sample
+<GROUP Working Examples>
+
+This sample shows how to load an animation, pose a skeleton, and render a skinned model.
+The sample is broken into several steps:
+1. Load our animation.
+2. Initialize our animation frame.
+3. Request frame data from the animation.
+4. Pose the skeleton.
+5. Compute the global matrices of the skeleton bones.
+6. Goto the next frame.
+
+* Load our animation. *
+Call <c>crAnimation::AllocateAndLoad()</c> with the animation name and it'll
+return you a loaded animation.
+<CODE>
+
+m_Animation=crAnimation::AllocateAndLoad(animName);
+m_AnimPlayer=new crSimpleAnimPlayer(m_Animation);
+
+ASSET.PushFolder("$/../../sample_event");
+//PARSER.LoadObjectPtr(animName, "evt", m_EventTimeline);
+ASSET.PopFolder();
+m_EventTimeline = new evtTimeline;
+m_EventTimeline->SortByTime();
+
+Assert(m_EventTimeline);
+bool controlPlayhead = true; // Since we only have one player, it should control the playhead
+m_EventPlayer->SetTimeline(*m_EventTimeline, controlPlayhead);
+m_EventPlayer->GetSkeleton() = const_cast<const crSkeleton*>(&GetSkeleton());
+
+#if __BANK
+bkBank& eventBank=bkManager::GetInstance().CreateBank("Event Bank");
+
+PARSER.AddWidgets(eventBank, m_EventTimeline);
+m_EventTimeline->AddWidgets(eventBank);
+
+m_EventTimeline->SetMaxTime(m_Animation->Convert30FrameToTime(m_Animation->GetNum30Frames()-1));
+
+eventBank.AddButton("Save Timeline", datCallback(MFA(evtSampleAnimation::SaveTimeline), this));
+
+bkBank& profBank=bkManager::GetInstance().CreateBank("Profile");
+GetRageProfiler().AddWidgets(profBank);
+#endif
+
+m_EventPlayer->Start(0.0f);
+
+</CODE>
+
+
+* Initialize our animation frame. *
+If we need to get a single frame from the animation, we must have a data
+structure that will store it.  We create an instance of <c>crAnimFrame</c>
+to store this data.
+<CODE>
+
+m_Frame=new crAnimFrame;
+
+</CODE>
+Initialize the animation frame based on the degrees of freedom
+found in the skeleton.
+<CODE>
+
+m_Frame->InitCreateBoneAndMoverDofs(GetSkeleton().GetSkeletonData(), false);
+
+</CODE>
+
+* Request frame data from the animation. *
+
+* Pose the skeleton. *
+Now we take the frame data and pose the bones in the skeleton.  To do this, just pass the
+a reference to the skeleton to be posed.
+<CODE>
+
+m_Frame->Pose(GetSkeleton());
+
+</CODE>
+
+* Compute the global matrices of the skeleton bones. *
+Updating the skeleton will compute the global matrices which will be used for rendering the skinned object.
+<CODE>
+
+GetSkeleton().Update();
+
+</CODE>
+
+* Goto the next frame. *
+Now we goto the next frame.  We do this by multiplying the game clock with the playback rate.
+<CODE>
+
+m_AnimPlayer->SetRate(GetPlaybackRate());
+m_AnimPlayer->Update(TIME.GetSeconds());
+
+m_EventPlayer->GetPosition() = ORIGIN;
+m_EventPlayer->GetAnimBlendAmout() = 1.0f;
+m_EventPlayer->GetAnimBlendSpeed() = 0.0f;
+m_EventPlayer->GetAnimSpeed() = GetPlaybackRate();
+m_EventPlayer->GetDrawable() = &GetDrawable();
+
+m_EventPlayer->Update(m_AnimPlayer->GetTime());
+
+</CODE>
+
+
+@@Animation Sample
+<GROUP Working Examples>
+
+This sample shows how to load an animation, pose a skeleton, and render a skinned model.
+The sample is broken into several steps:
+1. Load our animation.
+2. Initialize our animation frame.
+3. Request frame data from the animation.
+4. Pose the skeleton.
+5. Compute the global matrices of the skeleton bones.
+6. Goto the next frame.
+
+* Load our animation. *
+Call <c>crAnimation::AllocateAndLoad()</c> with the animation name and it'll
+return you a loaded animation.
+<CODE>
+
+m_Animation=crAnimation::AllocateAndLoad(animName);
+m_AnimPlayer=new crSimpleAnimPlayer(m_Animation);
+
+ASSET.PushFolder("$/../../sample_event");
+PARSER.LoadObjectPtr(animName, "evt", m_EventTimeline);
+ASSET.PopFolder();
+
+Assert(m_EventTimeline);
+bool controlPlayhead = true; // Since we only have one player, it should control the playhead
+m_EventPlayer->SetTimeline(*m_EventTimeline, controlPlayhead);
+
+#if __BANK
+bkBank& eventBank=bkManager::GetInstance().CreateBank("Event Bank");
+m_EventTimeline->AddWidgets(eventBank);
+
+PARSER.AddWidgets(eventBank, m_EventTimeline);
+
+m_EventTimeline->SetMaxTime(m_Animation->GetDuration());
+#endif
+
+m_EventPlayer->Start(0.0f);
+
+InitAudio();
+
+</CODE>
+
+
+* Initialize our animation frame. *
+If we need to get a single frame from the animation, we must have a data
+structure that will store it.  We create an instance of <c>crAnimFrame</c>
+to store this data.
+<CODE>
+
+m_Frame=new crAnimFrame;
+
+</CODE>
+Initialize the animation frame based on the degrees of freedom
+found in the skeleton.
+<CODE>
+
+m_Frame->InitCreateBoneAndMoverDofs(GetSkeleton().GetSkeletonData(), false);
+
+</CODE>
+
+* Request frame data from the animation. *
+
+* Pose the skeleton. *
+Now we take the frame data and pose the bones in the skeleton.  To do this, just pass the
+a reference to the skeleton to be posed.
+<CODE>
+
+m_Frame->Pose(GetSkeleton());
+
+</CODE>
+
+* Compute the global matrices of the skeleton bones. *
+Updating the skeleton will compute the global matrices which will be used for rendering the skinned object.
+<CODE>
+
+GetSkeleton().Update();
+
+</CODE>
+
+* Goto the next frame. *
+Now we goto the next frame.  We do this by multiplying the game clock with the playback rate.
+<CODE>
+
+m_AnimPlayer->SetRate(GetPlaybackRate());
+m_AnimPlayer->Update(TIME.GetSeconds());
+m_EventPlayer->Update(m_AnimPlayer->GetTime());
+
+</CODE>
+
+
+##END SAMPLES-SECTION is automatically generated - do not edit this section!

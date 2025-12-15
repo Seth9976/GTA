@@ -1,0 +1,469 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="tools\etc\projgen">
+      <UniqueIdentifier>{0AE06369-23A8-83EF-265D-D98989E1C0C3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Trio\Effect">
+      <UniqueIdentifier>{29D1024D-EE20-9B02-3747-A7963DE86CF6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Trio\Emitter">
+      <UniqueIdentifier>{8583C0EC-6C53-D5E1-7282-FC895F8CCC73}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Trio\Point">
+      <UniqueIdentifier>{8557E099-A721-0B3E-88A1-DFAFC91E39AD}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Trio">
+      <UniqueIdentifier>{7E769BE2-D31E-4506-72F5-AF2969CF8521}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Keyframe">
+      <UniqueIdentifier>{60AC1BAF-581D-6D09-2B7F-BAEE6362B44F}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Graphics">
+      <UniqueIdentifier>{E2343B09-8B90-E765-87E5-4624AF12A625}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Domain">
+      <UniqueIdentifier>{11AD075F-0DF4-FD3F-B275-9019D4D4ED1E}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Config">
+      <UniqueIdentifier>{67A6706C-2460-D6FE-F3F7-FB1DB024040F}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Interface">
+      <UniqueIdentifier>{8BB284B2-FF28-6A3E-B0AD-361E2C08E3E6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="SPU">
+      <UniqueIdentifier>{A29E1085-49FC-A08A-18FC-03CF639172C8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Other">
+      <UniqueIdentifier>{BDD48695-C809-39B0-233E-C1BD29F3EC8D}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Behaviours\Draw">
+      <UniqueIdentifier>{648F1804-3F20-B95B-9399-1CA836A1223B}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Behaviours\Update">
+      <UniqueIdentifier>{B4CC97B4-27D2-8D9E-C1C8-73555DC4EB60}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Behaviours">
+      <UniqueIdentifier>{D8310D4B-6500-6EC2-D420-02E3C0D3D802}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="ptxeffectinst.h">
+      <Filter>Trio\Effect</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxeffectrule.h">
+      <Filter>Trio\Effect</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxeffectspawning.h">
+      <Filter>Trio\Effect</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxemitterinst.h">
+      <Filter>Trio\Emitter</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxemitterrule.h">
+      <Filter>Trio\Emitter</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxparticlerule.h">
+      <Filter>Trio\Point</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxpoint.h">
+      <Filter>Trio\Point</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxkeyframe.h">
+      <Filter>Keyframe</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxkeyframeprop.h">
+      <Filter>Keyframe</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxkeyframewidget.h">
+      <Filter>Keyframe</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxclipregion.h">
+      <Filter>Graphics</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxdrawcommon.h">
+      <Filter>Graphics</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxdraw.h">
+      <Filter>Graphics</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxdrawlist.h">
+      <Filter>Graphics</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxshader.h">
+      <Filter>Graphics</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxshadervar.h">
+      <Filter>Graphics</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxrendersetup.h">
+      <Filter>Graphics</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxrenderstate.h">
+      <Filter>Graphics</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxdomain.h">
+      <Filter>Domain</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxconfig.h">
+      <Filter>Config</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxbytebuff.h">
+      <Filter>Interface</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxinterface.h">
+      <Filter>Interface</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxtcpcomm.h">
+      <Filter>Interface</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxspudraw.h">
+      <Filter>SPU</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxspudebug.h">
+      <Filter>SPU</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxspupositioncallback.h">
+      <Filter>SPU</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxspuscratchpad.h">
+      <Filter>SPU</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxspuupdate.h">
+      <Filter>SPU</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxbiaslink.h">
+      <Filter>Other</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxchannel.h">
+      <Filter>Other</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxcollision.h">
+      <Filter>Other</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxdebug.h">
+      <Filter>Other</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxdrawable.h">
+      <Filter>Other</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxevent.h">
+      <Filter>Other</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxevolution.h">
+      <Filter>Other</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxfxlist.h">
+      <Filter>Other</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxiterators.h">
+      <Filter>Other</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxlist.h">
+      <Filter>Other</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxmanager.h">
+      <Filter>Other</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxmisc.h">
+      <Filter>Other</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxrandomtable.h">
+      <Filter>Other</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxtimeline.h">
+      <Filter>Other</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxbehaviour.h">
+      <Filter>Behaviours</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxbehaviourcommon.h">
+      <Filter>Behaviours</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxbehaviourfrag.h">
+      <Filter>Behaviours</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxbehaviours.h">
+      <Filter>Behaviours</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxd_drawmodel.h">
+      <Filter>Behaviours\Draw</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxd_drawsprite.h">
+      <Filter>Behaviours\Draw</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxd_drawtrail.h">
+      <Filter>Behaviours\Draw</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxu_acceleration.h">
+      <Filter>Behaviours\Update</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxu_attractor.h">
+      <Filter>Behaviours\Update</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxu_age.h">
+      <Filter>Behaviours\Update</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxu_animatetexture.h">
+      <Filter>Behaviours\Update</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxu_collision.h">
+      <Filter>Behaviours\Update</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxu_colour.h">
+      <Filter>Behaviours\Update</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxu_dampening.h">
+      <Filter>Behaviours\Update</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxu_matrixweight.h">
+      <Filter>Behaviours\Update</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxu_noise.h">
+      <Filter>Behaviours\Update</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxu_rotation.h">
+      <Filter>Behaviours\Update</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxu_size.h">
+      <Filter>Behaviours\Update</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxu_velocity.h">
+      <Filter>Behaviours\Update</Filter>
+    </ClInclude>
+    <ClInclude Include="ptxu_wind.h">
+      <Filter>Behaviours\Update</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="ptxeffectinst.cpp">
+      <Filter>Trio\Effect</Filter>
+    </ClCompile>
+    <ClCompile Include="ptxeffectrule.cpp">
+      <Filter>Trio\Effect</Filter>
+    </ClCompile>
+    <ClCompile Include="ptxeffectspawning.cpp">
+      <Filter>Trio\Effect</Filter>
+    </ClCompile>
+    <ClCompile Include="ptxemitterinst.cpp">
+      <Filter>Trio\Emitter</Filter>
+    </ClCompile>
+    <ClCompile Include="ptxemitterrule.cpp">
+      <Filter>Trio\Emitter</Filter>
+    </ClCompile>
+    <ClCompile Include="ptxparticlerule.cpp">
+      <Filter>Trio\Point</Filter>
+    </ClCompile>
+    <ClCompile Include="ptxkeyframe.cpp">
+      <Filter>Keyframe</Filter>
+    </ClCompile>
+    <ClCompile Include="ptxkeyframeprop.cpp">
+      <Filter>Keyframe</Filter>
+    </ClCompile>
+    <ClCompile Include="ptxkeyframewidget.cpp">
+      <Filter>Keyframe</Filter>
+    </ClCompile>
+    <ClCompile Include="ptxclipregion.cpp">
+      <Filter>Graphics</Filter>
+    </ClCompile>
+    <ClCompile Include="ptxdraw.cpp">
+      <Filter>Graphics</Filter>
+    </ClCompile>
+    <ClCompile Include="ptxshader.cpp">
+      <Filter>Graphics</Filter>
+    </ClCompile>
+    <ClCompile Include="ptxshadervar.cpp">
+      <Filter>Graphics</Filter>
+    </ClCompile>
+    <ClCompile Include="ptxrendersetup.cpp">
+      <Filter>Graphics</Filter>
+    </ClCompile>
+    <ClCompile Include="ptxrenderstate.cpp">
+      <Filter>Graphics</Filter>
+    </ClCompile>
+    <ClCompile Include="ptxdomain.cpp">
+      <Filter>Domain</Filter>
+    </ClCompile>
+    <ClCompile Include="ptxbytebuff.cpp">
+      <Filter>Interface</Filter>
+    </ClCompile>
+    <ClCompile Include="ptxinterface.cpp">
+      <Filter>Interface</Filter>
+    </ClCompile>
+    <ClCompile Include="ptxtcpcomm.cpp">
+      <Filter>Interface</Filter>
+    </ClCompile>
+    <ClCompile Include="ptxspudraw.cpp">
+      <Filter>SPU</Filter>
+    </ClCompile>
+    <ClCompile Include="ptxspufuncs.cpp">
+      <Filter>SPU</Filter>
+    </ClCompile>
+    <ClCompile Include="ptxspupositioncallback.cpp">
+      <Filter>SPU</Filter>
+    </ClCompile>
+    <ClCompile Include="ptxspuupdate.cpp">
+      <Filter>SPU</Filter>
+    </ClCompile>
+    <ClCompile Include="ptxbiaslink.cpp">
+      <Filter>Other</Filter>
+    </ClCompile>
+    <ClCompile Include="ptxcollision.cpp">
+      <Filter>Other</Filter>
+    </ClCompile>
+    <ClCompile Include="ptxdebug.cpp">
+      <Filter>Other</Filter>
+    </ClCompile>
+    <ClCompile Include="ptxdrawable.cpp">
+      <Filter>Other</Filter>
+    </ClCompile>
+    <ClCompile Include="ptxevent.cpp">
+      <Filter>Other</Filter>
+    </ClCompile>
+    <ClCompile Include="ptxevolution.cpp">
+      <Filter>Other</Filter>
+    </ClCompile>
+    <ClCompile Include="ptxfxlist.cpp">
+      <Filter>Other</Filter>
+    </ClCompile>
+    <ClCompile Include="ptxiterators.cpp">
+      <Filter>Other</Filter>
+    </ClCompile>
+    <ClCompile Include="ptxmanager.cpp">
+      <Filter>Other</Filter>
+    </ClCompile>
+    <ClCompile Include="ptxmisc.cpp">
+      <Filter>Other</Filter>
+    </ClCompile>
+    <ClCompile Include="ptxrandomtable.cpp">
+      <Filter>Other</Filter>
+    </ClCompile>
+    <ClCompile Include="ptxtimeline.cpp">
+      <Filter>Other</Filter>
+    </ClCompile>
+    <ClCompile Include="ptxbehaviour.cpp">
+      <Filter>Behaviours</Filter>
+    </ClCompile>
+    <ClCompile Include="ptxd_drawmodel.cpp">
+      <Filter>Behaviours\Draw</Filter>
+    </ClCompile>
+    <ClCompile Include="ptxd_drawsprite.cpp">
+      <Filter>Behaviours\Draw</Filter>
+    </ClCompile>
+    <ClCompile Include="ptxd_drawtrail.cpp">
+      <Filter>Behaviours\Draw</Filter>
+    </ClCompile>
+    <ClCompile Include="ptxu_acceleration.cpp">
+      <Filter>Behaviours\Update</Filter>
+    </ClCompile>
+    <ClCompile Include="ptxu_attractor.cpp">
+      <Filter>Behaviours\Update</Filter>
+    </ClCompile>
+    <ClCompile Include="ptxu_age.cpp">
+      <Filter>Behaviours\Update</Filter>
+    </ClCompile>
+    <ClCompile Include="ptxu_animatetexture.cpp">
+      <Filter>Behaviours\Update</Filter>
+    </ClCompile>
+    <ClCompile Include="ptxu_collision.cpp">
+      <Filter>Behaviours\Update</Filter>
+    </ClCompile>
+    <ClCompile Include="ptxu_collision_common.cpp">
+      <Filter>Behaviours\Update</Filter>
+    </ClCompile>
+    <ClCompile Include="ptxu_colour.cpp">
+      <Filter>Behaviours\Update</Filter>
+    </ClCompile>
+    <ClCompile Include="ptxu_dampening.cpp">
+      <Filter>Behaviours\Update</Filter>
+    </ClCompile>
+    <ClCompile Include="ptxu_matrixweight.cpp">
+      <Filter>Behaviours\Update</Filter>
+    </ClCompile>
+    <ClCompile Include="ptxu_noise.cpp">
+      <Filter>Behaviours\Update</Filter>
+    </ClCompile>
+    <ClCompile Include="ptxu_rotation.cpp">
+      <Filter>Behaviours\Update</Filter>
+    </ClCompile>
+    <ClCompile Include="ptxu_size.cpp">
+      <Filter>Behaviours\Update</Filter>
+    </ClCompile>
+    <ClCompile Include="ptxu_velocity.cpp">
+      <Filter>Behaviours\Update</Filter>
+    </ClCompile>
+    <ClCompile Include="ptxu_wind.cpp">
+      <Filter>Behaviours\Update</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="ptxu_acceleration.frag" />
+    <CustomBuild Include="ptxu_acceleration_load.frag" />
+    <CustomBuild Include="ptxu_attractor.frag" />
+    <CustomBuild Include="ptxu_attractor_load.frag" />
+    <CustomBuild Include="ptxu_age.frag" />
+    <CustomBuild Include="ptxu_age_load.frag" />
+    <CustomBuild Include="ptxu_animatetexture.frag" />
+    <CustomBuild Include="ptxu_animatetexture_load.frag" />
+    <CustomBuild Include="ptxu_collision.frag" />
+    <CustomBuild Include="ptxu_collision_load.frag" />
+    <CustomBuild Include="ptxu_colour.frag" />
+    <CustomBuild Include="ptxu_colour_load.frag" />
+    <CustomBuild Include="ptxu_dampening.frag" />
+    <CustomBuild Include="ptxu_dampening_load.frag" />
+    <CustomBuild Include="ptxu_matrixweight.frag" />
+    <CustomBuild Include="ptxu_matrixweight_load.frag" />
+    <CustomBuild Include="ptxu_noise.frag" />
+    <CustomBuild Include="ptxu_noise_load.frag" />
+    <CustomBuild Include="ptxu_rotation.frag" />
+    <CustomBuild Include="ptxu_rotation_load.frag" />
+    <CustomBuild Include="ptxu_size.frag" />
+    <CustomBuild Include="ptxu_size_load.frag" />
+    <CustomBuild Include="ptxu_velocity.frag" />
+    <CustomBuild Include="ptxu_velocity_load.frag" />
+    <CustomBuild Include="ptxu_wind.frag" />
+    <CustomBuild Include="ptxu_wind_load.frag" />
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="ptxspuupdate.job" />
+    <CustomBuild Include="ptxSpuDrawSprite.job" />
+    <CustomBuild Include="ptxSpuDrawTrail.job" />
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="ptxbehaviour.psc" />
+    <CustomBuild Include="ptxbiaslink.psc" />
+    <CustomBuild Include="ptxdomain.psc" />
+    <CustomBuild Include="ptxdrawable.psc" />
+    <CustomBuild Include="ptxeffectrule.psc" />
+    <CustomBuild Include="ptxeffectspawning.psc" />
+    <CustomBuild Include="ptxemitterrule.psc" />
+    <CustomBuild Include="ptxevent.psc" />
+    <CustomBuild Include="ptxevolution.psc" />
+    <CustomBuild Include="ptxkeyframe.psc" />
+    <CustomBuild Include="ptxkeyframeprop.psc" />
+    <CustomBuild Include="ptxparticlerule.psc" />
+    <CustomBuild Include="ptxrenderstate.psc" />
+    <CustomBuild Include="ptxshader.psc" />
+    <CustomBuild Include="ptxshadervar.psc" />
+    <CustomBuild Include="ptxtimeline.psc" />
+    <CustomBuild Include="ptxd_drawmodel.psc" />
+    <CustomBuild Include="ptxd_drawsprite.psc" />
+    <CustomBuild Include="ptxd_drawtrail.psc" />
+    <CustomBuild Include="ptxu_acceleration.psc" />
+    <CustomBuild Include="ptxu_attractor.psc" />
+    <CustomBuild Include="ptxu_age.psc" />
+    <CustomBuild Include="ptxu_animatetexture.psc" />
+    <CustomBuild Include="ptxu_colour.psc" />
+    <CustomBuild Include="ptxu_collision.psc" />
+    <CustomBuild Include="ptxu_dampening.psc" />
+    <CustomBuild Include="ptxu_matrixweight.psc" />
+    <CustomBuild Include="ptxu_noise.psc" />
+    <CustomBuild Include="ptxu_rotation.psc" />
+    <CustomBuild Include="ptxu_size.psc" />
+    <CustomBuild Include="ptxu_velocity.psc" />
+    <CustomBuild Include="ptxu_wind.psc" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="rmptfx.dtx" />
+  </ItemGroup>
+</Project>

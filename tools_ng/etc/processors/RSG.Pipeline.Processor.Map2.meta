@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ParameterCollection>
+  <ParameterDictionaries>
+    <Item key="RSG.Pipeline.Processor.Map2.PreProcess" type="ParameterDictionary">
+      <Description>Map Pipeline PreProcess (MKII) Parameters</Description>
+      <Parameters>
+        <Item key="Force Processed Map Zip Creation" type="PODParameter">
+          <Type>Boolean</Type>
+          <Value>true</Value>
+        </Item>
+        <Item key="Map Cache Directory" type="PODParameter">
+          <Type>String</Type>
+          <Value>$(cache)/$(branch)/maps</Value>
+        </Item>
+      </Parameters>
+    </Item>
+    <Item key="RSG.Pipeline.Processor.Map2.MetadataProcessor" type="ParameterDictionary">
+      <Description>Map Pipeline Metadata Serialiser (MKII) Parameters</Description>
+      <Parameters>
+        <Item key="Non Serialised TimeCycle Types" type="PODParameter">
+          <Type>String</Type>
+          <Value>StreetLighting;StreetLightingJunction;StreetLightingTraffic</Value>
+        </Item>
+      </Parameters>
+    </Item>
+    <Item key="RSG.Pipeline.Processor.Map2.BoundsProcessor" type="ParameterDictionary">
+      <Description>Map Pipeline Bounds (MKII) Parameters</Description>
+      <Parameters>
+      </Parameters>
+    </Item>
+  </ParameterDictionaries>
+</ParameterCollection>

@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<behaviors>
+  <endpointBehaviors>
+    <behavior name="webHttp">
+      <webHttp helpEnabled="true" defaultOutgoingResponseFormat="Xml" automaticFormatSelectionEnabled="true"/>
+    </behavior>
+  </endpointBehaviors>
+
+  <serviceBehaviors>
+    <behavior name="ServiceBehaviour">
+      <serviceMetadata httpGetEnabled="true" httpsGetEnabled="true" />
+      <serviceDebug includeExceptionDetailInFaults="true"/>
+      <dataContractSerializer maxItemsInObjectGraph="2147483646"/>
+    </behavior>
+  </serviceBehaviors>
+</behaviors>

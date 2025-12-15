@@ -1,0 +1,439 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR258 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.2900.3199" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Michael Erickson<BR><B>Sent:</B> Thursday, December 13, 2007 
+2:45 PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> 
+RAGE - WR258 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P><FONT face="Times New Roman">RAGE users,</FONT> </P>
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the WR258 release of RAGE.&nbsp; This 
+list is intended to capture changes that end-users of Rage should be aware of – 
+e.g. changes to API, functionality, module structure, resource versions, 
+command-lines, code semantics, supported external tools, etc.</FONT></P>
+<P><FONT 
+face="Times New Roman">_____________________________________________</FONT> </P>
+<P><B><FONT face=Arial color=#0000ff>Miscellaneous</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([125603]&nbsp; data 
+  RageCore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Initial cut of generic marker class. You 
+    can instrument your code by simply adding RAGE_FUNC(); to the first line of 
+    every non-trivial member function you care about. </FONT>
+    <LI><FONT face="Times New Roman">It's thread-safe, and designed for minimal 
+    overhead. Implementation details may change; it uses a function pointer for 
+    code minimization, but virtuals might be easier to extend (albeit require an 
+    extra load of the vtbl). </FONT>
+    <LI><FONT face="Times New Roman">Contexts logically form a stack, and they 
+    exclusively and inclusively measure whatever you want (as long as it's a 
+    single u32). Each context also specifies a current output level (error, 
+    warning, print, debug trace) so it should be possible to hierarchically 
+    enable and disable debug spew while still using the normal Displayf/Errorf 
+    functions.</FONT> 
+    <LI><FONT face="Times New Roman">In theory this could provide a wrapper 
+    around many other classes -- diagLog..., diagTracker, PIXBegin/End, PF_...., 
+    and so on. By design, this interface is very, very simple and depends on 
+    nothing else, making it easy to add to code without worrying about 
+    dependency problems. Also, I want to keep references to marker.h out of any 
+    other header files, so that enabling and disabling the feature requires only 
+    minimal recompilation. The marker feature currently completely compiles out 
+    on anything other than __DEV builds.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([125428]&nbsp; rageBuildTasks) </FONT>
+  <UL>
+    <LI><B><FONT face="Times New Roman">CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added SetupEnvironment task. Calling 
+      base/bin/setx just wasn't cutting it. </FONT>
+      <LI><FONT face="Times New Roman">Removed the SetEnvironmentVariable calls 
+      in BuildSolution. </FONT>
+      <LI><FONT face="Times New Roman">Set XBECOPY_SUPPRESS_COPY before and 
+      after in BuildSolution. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">BUGS FIXED</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">In SyncPerforce, I wasn't resolving the 
+      ChangesFilename correctly so it was getting saved to the wrong 
+      location.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([125641]&nbsp; data)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>More fussing about with this 
+    code, trying to pare it down to its essentials. </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Ripped out the printf 
+      control, I decided it doesn't belong here -- rather, printouts are 
+      logically channel-based and there's little use to turning them off and on 
+      hierarchically. For example, if I load a model in AI code but AI messages 
+      are turned off, should I still see an error from the model loader if the 
+      filename was bad? </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Context only has a single 
+      value, no attempt to manage inclusive / exclusive behavior. Inclusive is 
+      generally what you want anyway. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Contexts form a linked list 
+      on first use. This means there is no external storage required, at all, so 
+      the system will scale to a few contexts (think SPU code) and all the way 
+      up to thousands if necessary. Uses interlocked functions to avoid locking 
+      overhead. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>No longer a single global 
+      function pointer; calls through pointers like this take at least three 
+      instructions, while a normal call only takes one, particularly for the pop 
+      command which doesn't ever need extra parameters.</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman" color=#000000>I decided that if somebody 
+    wants to swap in a completely different implementation that doesn't use any 
+    existing infrastructure, they'd do that by either replacing marker.cpp in 
+    higher-level code, or marker.h entirely on their branch (Deja Tools would 
+    probably do the latter, since there's no Context required locally at all if 
+    I understand correctly).</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([125616]&nbsp; data)</FONT> 
+  <FONT face="Times New Roman">Intentionally error out if the header is included 
+  more than once; I want to make sure this is only included in toplevel .cpp 
+  files, so that the feature is relatively cheap to turn on and off without 
+  incurring a huge rebuild. Also allow the enable #define to be overridden; this 
+  allows us to further wrap this code per subsystem if necessary to keep its 
+  total memory and </FONT><FONT face="Times New Roman" color=#000000>performance 
+  overhead to an absolute minimum. (ie physics/marker.h, rmcore/marker.h, 
+  etc)</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([126045]&nbsp; lib 
+  sample_rmcore data system build)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">DejaTools integrated into our heap 
+    tracking. RAGE_FUNC properly wired to their context macro as well, examples 
+    added to sample_drawable. </FONT>
+    <LI><FONT face="Times New Roman">Works great on all three platforms. Rewiz 
+    to pick up lib changes on PS3 coming soon; couldn't use embedded library 
+    functionality because of a relative path issue in rage megaprojects. We link 
+    with DejaLib on all PS3 builds except Final, so it should be easy to turn on 
+    and off in any build (it's enabled for __DEV builds only right now, but by 
+    design it's simple to turn on and off with minimal code rebuilding). 
+    </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([126077]&nbsp; sample_atl 
+  sample_audio sample_bank sample_cranimation sample_crbody sample_creature 
+  sample_curve sample_data sample_file ...)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">rnew -&gt; rage_new </FONT>
+    <LI><FONT face="Times New Roman">aligned_new -&gt; rage_aligned_new </FONT>
+    <LI><FONT face="Times New Roman">added rage_heap_new, rage_heap_aligned_new, 
+    and rage_placement_new. </FONT>
+    <LI><FONT face="Times New Roman">Fixed batchsubs and parCodeGen to 
+    understand the new name.</FONT> 
+    <LI><FONT face="Times New Roman">Changed RAGE_ENABLE_RNEW config #define to 
+    RAGE_ENABLE_RAGE_NEW.</FONT> <BR><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tools</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([125572]&nbsp; rageBuildTasks 
+  rageUsefulCSharpToolClasses rageToolBuilderScripts )</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>API 
+    CHANGES</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added 
+      ragePerforce.ragePerforceUser class to pair a username and email address 
+      </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Added 
+      ragePerforce.GetUsers() function to retrieve a list of ragePerforceUsers 
+      for a given Port. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Added BuildEmailsConfigFile 
+      task to rebuild the config-*StandardEmails.xml files. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Added SubmitPerforce task 
+      to submit those files after they've been rebuilt. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>CHANGES</FONT></B><FONT 
+    face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>I forgot that p4 commands 
+      don't execute well from a post-build step, so I moved those from 
+      RageBuildTasks.csproj to install.bat, which you have to call manually to 
+      check out and copy the binaries to rage\qa\rageToolBuilderScripts. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Moved the 
+      config-*toolsProjects.xml and config-toolsStandardEmails.xml to 
+      rage\qa\rageToolBuilderScripts and fixed the paths in tools_ccnet.config. 
+      Seems a more appropriate location. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Adjusted the 
+      config-*toolsProjects.xml to always start build_tools.proj from the dev 
+      directory, setting the "baseDir" buildArgs property to the correct folder. 
+      In build_tools.proj, use "baseDir" to load build_tools.targets. This will 
+      make sure we are using the latest and greatest MSBuild project and 
+      RageBuildTasks when we build the targets for each code line.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>Added the 
+      RebuildEmailConfigFiles target to build_tools.proj and calling from the 
+      SANW-FRG04 SYSTEM REBOOT CruiseControl project.</FONT> 
+    <BR><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>ATL</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([125760]&nbsp; atl paging 
+  fragmentnm)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 125752 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 125752 by 
+    fredrik@sanw-ffarnstrom on 2007/12/10 14:19:53</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Removed duplicate use of 
+      RAGE_TRACKING_TALLY() and RAGE_TRACKING_UNTALLY(). It used to be the case 
+      that you had to invoke this manually if calling Allocate() or Free() on 
+      sysMemAllocator, but as of 7/22/2007 or so, Allocate() and Free() already 
+      do it internally. This should fix some memory tracking issues. Not sure 
+      what the effects would have been with other tracker implementations, but 
+      with Deja Insight it resulted in a large number of errors due to it 
+      thinking memory got allocated/freed twice.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([126111]&nbsp; atl) Added Construct and 
+  Destruct member functions to the template that invoke the (default) ctor and 
+  dtor for you. You can achieve the same result with IMPLEMENT_CLASS_NEW_DELETE, 
+  but that requires the class know that it lives in a pool. If you need to 
+  invoke a non-default ctor, you need to either use IMPLEMENT_CLASS_NEW_DELETE 
+  or call New() and then invoke placement new yourself.</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Vector</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([125441]&nbsp; 
+  sample_vectormath grcore RageCore vector vectormath)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added a Vector4(float) constructor. </FONT>
+    <LI><FONT face="Times New Roman">Brought SplattedV and VecBoolV out of 
+    VMath::AoS:: (and into VMath::).</FONT> 
+    <LI><FONT face="Times New Roman">Start of VMath::SoA::.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([125726]&nbsp; 
+  sample_vectormath vectormath)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Some SoA additions. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Eliminated default params 
+    from *_Imp() function versions. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Found that passing 
+    pass-in-reg structures as parameters AFTER passing intrin types sometimes 
+    keeps the struct from passing by register. This only seems to happen in SoA 
+    (where a lot of intrin params are passed by value, then a pass-in-reg 
+    struct). </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Test case: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>BAD:<BR><BR>VecBoolV_Out 
+      IsCloseNone_Imp(VEC4V_SOA_DECL(inVector1), VEC4V_SOA_DECL(inVector2), 
+      Vec1V_In eps)<BR>{...} </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>GOOD:<BR><BR>VecBoolV_Out 
+      IsCloseNone_Imp(VEC4V_SOA_DECL(inVector1), VEC4V_SOA_DECL(inVector2), 
+      Vec::Vector_4V_In eps)<BR>{...}</FONT> <BR><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Graphics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([125359]&nbsp; grcore grmodel 
+  shaderMaterial) Added buttons to save and load MTL Geo Instances and Mtl Geo 
+  Types at run time.</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([125983]&nbsp; 
+  rageShaderMaterial shaderMaterial)</FONT> <FONT face="Times New Roman">Added 
+  support for the thumbnail and swatch data to the new mtls</FONT> 
+<BR><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>RAG and Bank</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([125761]&nbsp; ragUi 
+  ragWidgets GeoEdit)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>API 
+    CHANGES</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Changed all Minimum, 
+      Maximum, and Step properties on ControlSlider, ControlVector, and 
+      ControlMatrix from float to decimal. We were doing too many 
+      float/double/decimal conversions and I think that was causing 
+      ArgumentOutOfRange exceptions. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Added SetRange() function 
+      to ControlSlider, ControlVector, and ControlMatrix. Accepts float values 
+      and performs safe conversions from float to decimal.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>Added SetStep() function to 
+      ControlSlider, ControlVector, and ControlMatrix. Accepts a float value and 
+      performs a safe conversion from float to decimal.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([126075]&nbsp; rag)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">BUGS FIXED</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">In my ThreadException handler, I was only 
+      handling exceptions if the MainWindow existed. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added an ErrorDialog.ReportException() 
+      override that doesn't require the Control to be passed 
+      in.<BR></FONT><BR><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>AI</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([125759]&nbsp; 
+  ainavigation)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 125459 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 125459 by 
+    fredrik@sanw-ffarnstrom on 2007/12/06 20:18:13 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Made 
+      navConstraintBox::FindPolygonal2dShapeOnPlane() call 
+      navObstacleBox::FindPolygonal2dShapeOnPlane() like before, but reverse the 
+      direction of the vertices. That way, a user that looks at the edges of 
+      that polygon will find the left/right vertices in the same order when 
+      approaching the constrained volume for navConstraintBox and 
+      navObstacleBox. This is still a bit arguable, but at least it fits better 
+      with the only known user of the function. </FONT>
+      <LI><B><FONT face="Times New Roman" color=#000000>API 
+      changes</FONT></B><FONT face="Times New Roman" color=#000000></FONT> 
+      <UL>
+        <LI><FONT face="Times New Roman" color=#000000>Calls to 
+        navConstraintBox::FindPolygonal2dShapeOnPlane() will return the vertices 
+        in the other order compared to before.</FONT> 
+    <BR><BR></LI></UL></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Networking</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([125510]&nbsp; rline)</FONT> 
+  <FONT face="Times New Roman">Increased max number of schema keys used in GS 
+  matchmaking from 25 to 32 (MC4 needed 28).</FONT> 
+  <LI><FONT face="Times New Roman">([126130]&nbsp; rline xlast2c 
+  xlsprluploadproxy sample_snet exes)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added support for Gamespy's 1000 field Sake 
+    workaround to XLAST2C and rlGamespy code. This removes the need for 
+    specifying whether to use an EXISTS field or a nonzero rating to determine 
+    if the player has an entry for a leaderboard. Note that the parameters for 
+    rlGamespyTitleId have changed. </FONT>
+    <LI><FONT face="Times New Roman">Added rlUpload::ReadRecord(), which allows 
+    reading a single record whose ID you know (most likely from a previous Read 
+    call). This is mostly useful for refreshing a record. Added a Refresh option 
+    to sample_session UI (when viewing a record) to test. </FONT>
+    <LI><FONT face="Times New Roman">Fixed some bugs introduced to arbitrated 
+    sessions by recent changes to rlSession::SetJoinable(). </FONT>
+    <LI><FONT face="Times New Roman">Added tracking of active rlGamespyMatch 
+    instances to rlGamespy, in the same way rlGamespySakeRequests are tracked. 
+    This is so matches can be destroyed when Gamespy goes offline, and so 
+    Gamespy callbacks can't reference nonexistent matches (which would have been 
+    a very difficult to discover crash).</FONT> 
+    <LI><FONT face="Times New Roman">Removed some whitespace chars in composed 
+    server query string, to keep us further under the 255 char limit.</FONT> 
+    <BR><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([126129]&nbsp; physics) 
+</FONT>
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 126098 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 126098 by 
+    jlink@JLINK-sandiego on 2007/12/12 13:19:15 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added new member and 
+      accessor to phBroadphase to indicate whether the broadphase is incremental 
+      or not. Incremental is intended to refer to whether the broadphase adds 
+      pairs as changes occur or makes a single pass to find changes later on. 
+      The 3-axis sweep and prune broadphase is incremental in that it detects 
+      overlapping pairs at the point at which they are moved into an overlapping 
+      condition. The level broadphase is not incremental - it performs a single 
+      pass to detect collisions using the physics level. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>The reason for making this 
+      distinction is so that the physics level doesn't perform an unnecessary 
+      location and addition of overlapping pairs when an object is activated. 
+      </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>For the level broadphase 
+      this change results in faster activations (and probably better performance 
+      during collision detection on the frame when something was activated) 
+      because we don't bother finding overlapping pairs unnecessarily and we 
+      don't then later have to deal with them.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>Currently I've left all of 
+      the broadphases except for the level broadphase marked as incremental even 
+      though some of them most certainly are not.</FONT> 
+    <BR><BR><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Animation</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([125709]&nbsp; crtools)</FONT> 
+
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Added animcompress command 
+    line tool.</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>Doesn't do anything yet, but 
+    will be able to convert uncompressed .anim files into compressed ones, with 
+    a variety of configuration options (matching those currently only available 
+    from the Rex exporter).</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([125947]&nbsp; crtools)</FONT> 
+  <FONT face="Times New Roman">Rearranged way simple compression is configured 
+  in animcompress. Added support for setting default compression/decompression 
+  costs. </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>([125964]&nbsp; 
+  cranimation)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added support for complex rule based anim 
+    tolerance. Allows specification of error tolerance for individual tracks/ids 
+    (with wildcards). If no match, reverts to functionality of simple anim 
+    tolerance (which is the base class). </FONT>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">crAnimToleranceComplex [ADDED]</FONT> 
+      </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([126174]&nbsp; crtools)</FONT> 
+
+  <UL>
+    <LI><FONT face="Times New Roman">Improved validation of input values for 
+    compression rules. </FONT>
+    <LI><FONT face="Times New Roman">Animcompress and the new complex 
+    compression class seem to be working properly. The command line options for 
+    animcompress are: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">-help </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman">Displays help </FONT></LI></UL>
+      <LI><FONT face="Times New Roman">-anim &lt;source animation filename&gt; 
+      </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman">Required </FONT></LI></UL>
+      <LI><FONT face="Times New Roman">-out &lt;output animation filename&gt; 
+      </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman">Optional, if not supplied, will attempt 
+        to overwrite source file instead </FONT></LI></UL>
+      <LI><FONT face="Times New Roman">-maxblocksize &lt;max block size in 
+      bytes&gt; </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman">Use to optimize animation chunking, so 
+        largest frames per chunk is selected while block memory usage remains 
+        below runtime limit (usually 65536). </FONT></LI></UL>
+      <LI><FONT face="Times New Roman">-compressionrotation &lt;compression 
+      tolerance&gt; </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman">Specify default compression tolerance 
+        on rotation tracks (usually 0.0005) </FONT></LI></UL>
+      <LI><FONT face="Times New Roman">-compressiontranslation &lt;compression 
+      tolerance&gt; </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman">Specify default compression tolerance 
+        on translation tracks (usually 0.0005) </FONT></LI></UL>
+      <LI><FONT face="Times New Roman">-compressiondefault &lt;compression 
+      tolerance&gt; </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman">Specify default compression tolerance 
+        on all other tracks (except root/mover) (usually 0.001) </FONT></LI></UL>
+      <LI><FONT face="Times New Roman">-compressioncost &lt;compression cost&gt; 
+      </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman">Specify maximum cost during offline 
+        compression (usually 100, as exhaustive as possible) </FONT></LI></UL>
+      <LI><FONT face="Times New Roman">-decompressioncost &lt;decompression 
+      cost&gt; </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman">Specify maximum cost during runtime 
+        decompression (usually 40, medium decompression cost) </FONT></LI></UL>
+      <LI><FONT face="Times New Roman">-compressionrules &lt;compression 
+      rules&gt; </FONT>
+      <UL>
+        <UL>
+          <LI><FONT face="Times New Roman">Compression rules take the form of 
+          &lt;track text&gt;,&lt;id text&gt;,&lt;compression tolerance&gt;; 
+          </FONT>
+          <LI><FONT face="Times New Roman">They are semicolon seperated, and 
+          there's no limit to how many can be specified, the order is important 
+          though (as they are evaluated in order and they support things like 
+          wildcards). </FONT>
+          <LI><FONT face="Times New Roman">&lt;track text&gt; can be either a 
+          track type name (ie bonetranslation, moverrotation, blendshape etc), 
+          or a integer (preceded by a #) or * for a wildcard to catch all track 
+          types. </FONT>
+          <LI><FONT face="Times New Roman">&lt;id text&gt; can be either a bone 
+          name (ie thumb_l) or a partial bone name (ie thumb*, finger_?_?_r) or 
+          a bone or other id (preceded by a #) or a * for a wildcard to catch 
+          all. It can be followed by a + (in the case of bone related tracks) to 
+          include all child bones in this rule (ie arm*+ would catch the left 
+          and right arm, and all bones below it including hands, fingers etc). 
+          &lt;compression tolerance&gt; the compression tolerance to use for 
+          track/id combinations caught by this rule (must be &gt;= 0.0).</FONT> 
+          </LI></UL></UL></LI></UL></LI></UL></LI></UL></BODY></HTML>

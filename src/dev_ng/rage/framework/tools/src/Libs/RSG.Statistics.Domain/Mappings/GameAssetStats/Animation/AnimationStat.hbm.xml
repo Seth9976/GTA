@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping assembly="RSG.Statistics.Domain" namespace="RSG.Statistics.Domain.Entities.GameAssetStats.Animation" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="AnimationStat">
+    <!-- DomainEntityBase Properties -->
+    <id name="Id" generator="native" />
+    <property name="CreatedOn" not-null="true" />
+
+    <!-- AnimationStat Properties -->
+    <many-to-one name="Build" column="BuildId" not-null="true" />
+    <many-to-one name="Asset" column="AnimationId" not-null="true" />
+    <many-to-one name="ClipStat" column="ClipStatId" not-null="true" />
+  </class>
+</hibernate-mapping>

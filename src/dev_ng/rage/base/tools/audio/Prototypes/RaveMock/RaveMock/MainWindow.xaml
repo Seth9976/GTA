@@ -1,0 +1,298 @@
+﻿<Window x:Class="RaveMock.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ad="http://schemas.xceed.com/wpf/xaml/avalondock"
+        xmlns:avalonDockProperties="clr-namespace:Xceed.Wpf.AvalonDock.Properties;assembly=Xceed.Wpf.AvalonDock"
+        xmlns:avalonDockConverters="clr-namespace:Xceed.Wpf.AvalonDock.Converters;assembly=Xceed.Wpf.AvalonDock"
+        xmlns:shell="clr-namespace:Microsoft.Windows.Shell;assembly=Xceed.Wpf.AvalonDock"
+        Title="MainWindow" Height="350" Width="525">
+
+    <Window.Resources>
+        <avalonDockConverters:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+        <Style TargetType="ad:AnchorablePaneTitle" BasedOn="{StaticResource {x:Type ad:AnchorablePaneTitle}}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate>
+                        <Border Background="{TemplateBinding Background}"
+                            BorderBrush="{DynamicResource {x:Static ad:AeroColors.BaseColor5Key}}"
+                            BorderThickness="0,0,0,1"
+                            Padding="0,2,0,1">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <ad:DropDownControlArea 
+                                DropDownContextMenu="{Binding Model.Root.Manager.AnchorableContextMenu, RelativeSource={RelativeSource TemplatedParent}}"
+                                DropDownContextMenuDataContext="{Binding Path=LayoutItem, RelativeSource={RelativeSource TemplatedParent}}">
+                                    <ContentPresenter 
+                                    x:Name="Header"            
+                                    Margin="2,0,0,0"
+                                    Content="{Binding Model, RelativeSource={RelativeSource TemplatedParent}}" 
+                                    ContentTemplate="{Binding Model.Root.Manager.AnchorableTitleTemplate, RelativeSource={RelativeSource TemplatedParent}}"
+                                    ContentTemplateSelector="{Binding Model.Root.Manager.AnchorableTitleTemplateSelector, RelativeSource={RelativeSource TemplatedParent}}"/>
+                                </ad:DropDownControlArea>
+
+
+                                <ad:DropDownButton
+                                x:Name="MenuDropDownButton"
+                                VerticalAlignment="Center"
+                                Style="{StaticResource {x:Static ToolBar.ToggleButtonStyleKey}}"
+                                Focusable="False"
+                                Grid.Column="1"
+                                Padding="1"
+                                    Height="15"
+                                    Width="15"
+                                DropDownContextMenu="{Binding Model.Root.Manager.AnchorableContextMenu, RelativeSource={RelativeSource TemplatedParent}}"
+                                DropDownContextMenuDataContext="{Binding Path=LayoutItem, RelativeSource={RelativeSource TemplatedParent}}"
+                                ToolTip="{x:Static avalonDockProperties:Resources.Anchorable_CxMenu_Hint}"
+                                >
+                                    <Image x:Name="PART_ImgMenuPin" Source="/Xceed.Wpf.AvalonDock.Themes.Aero;component/Images/pinmenu_dark.png" />
+                                </ad:DropDownButton>
+
+                                <Button x:Name="PART_AutoHidePin" 
+                                Grid.Column="1" 
+                                Focusable="False"
+                                Padding="1"
+                                    Height="15"
+                                    Width="15"
+                                Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="Center"
+                                Command="{Binding Path=LayoutItem.AutoHideCommand, RelativeSource={RelativeSource TemplatedParent}}" 
+                                Visibility="{Binding Path=IsEnabled, RelativeSource={RelativeSource Self}, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}"
+                                ToolTip="{x:Static avalonDockProperties:Resources.Anchorable_BtnAutoHide_Hint}"
+                                >
+                                    <Image x:Name="PART_ImgAutoHidePin" Source="/Xceed.Wpf.AvalonDock.Themes.Aero;component/Images/pinautohide_dark.png" />
+                                </Button>
+                                <Button x:Name="PART_HidePin" 
+                                Grid.Column="3" 
+                                Focusable="False"
+                                Padding="1"
+                                Height="15"
+                                Width="15"
+                                Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="Center"
+                                Command="{Binding Path=LayoutItem.HideCommand, RelativeSource={RelativeSource TemplatedParent}}" 
+                                Visibility="{Binding Path=IsEnabled, RelativeSource={RelativeSource Self}, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}"
+                                ToolTip="{x:Static avalonDockProperties:Resources.Anchorable_BtnClose_Hint}">
+                                    <Image x:Name="PART_ImgHidePin" Source="/Xceed.Wpf.AvalonDock.Themes.Aero;component/Images/pinclose_dark.png"/>
+                                </Button>
+
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <DataTrigger Binding="{Binding Model.IsAutoHidden, RelativeSource={RelativeSource Mode=Self}}" Value="True">
+                                <Setter Property="LayoutTransform" TargetName="PART_AutoHidePin">
+                                    <Setter.Value>
+                                        <RotateTransform Angle="90"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding Model.IsActive, RelativeSource={RelativeSource Mode=Self}}" Value="True">
+                                <Setter Property="Background" Value="{x:Static SystemColors.HighlightBrush}" />
+                            </DataTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="{x:Type ad:LayoutAnchorableFloatingWindowControl}" TargetType="{x:Type ad:LayoutAnchorableFloatingWindowControl}">
+            <Setter Property="Background" Value="{DynamicResource {x:Static ad:AeroColors.BaseColor5Key}}"/>
+            <Setter Property="shell:WindowChrome.WindowChrome">
+                <Setter.Value>
+                    <shell:WindowChrome
+                    ResizeBorderThickness="10"
+                    CaptionHeight="18"
+                    CornerRadius="7"
+                    GlassFrameThickness="0"/>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type ad:LayoutAnchorableFloatingWindowControl}">
+                        <Grid>
+                            <Border x:Name="WindowBorder" 
+                                BorderThickness="4"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{DynamicResource {x:Static ad:AeroColors.BaseColor16Key}}">
+                                <Grid >
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="18"/>
+                                        <RowDefinition Height="*"/>
+                                    </Grid.RowDefinitions>
+                                    <Border x:Name="Header" 
+                                        CornerRadius="1,1,0,0"
+                                        Padding="2,0,2,0"
+                                        Background="{DynamicResource {x:Static ad:AeroColors.BaseColor16Key}}">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <Border
+                                            Visibility="{Binding Path=Model.IsSinglePane, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                <ad:DropDownControlArea 
+                                                DropDownContextMenu="{Binding Model.Root.Manager.AnchorableContextMenu, RelativeSource={RelativeSource TemplatedParent}}"
+                                                DropDownContextMenuDataContext="{Binding Path=SingleContentLayoutItem, RelativeSource={RelativeSource TemplatedParent}}">
+                                                    <ContentPresenter
+                                                      Content="{Binding Model.SinglePane.SelectedContent, RelativeSource={RelativeSource TemplatedParent}}" 
+                                                      ContentTemplate="{Binding Model.Root.Manager.AnchorableTitleTemplate, RelativeSource={RelativeSource TemplatedParent}}"
+                                                      ContentTemplateSelector="{Binding Model.Root.Manager.AnchorableTitleTemplateSelector, RelativeSource={RelativeSource TemplatedParent}}"/>
+                                                </ad:DropDownControlArea>
+                                            </Border>
+
+                                            <ad:DropDownButton
+                                            x:Name="SinglePaneContextMenu"
+                                            shell:WindowChrome.IsHitTestVisibleInChrome="True"
+                                            Visibility="{Binding Path=Model.IsSinglePane, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource BoolToVisibilityConverter}}"
+                                            Style="{StaticResource {x:Static ToolBar.ToggleButtonStyleKey}}"
+                                            Focusable="False"
+                                            Grid.Column="1"
+                                            VerticalAlignment="Center"
+                                            HorizontalAlignment="Center"
+                                            VerticalContentAlignment="Center"
+                                            HorizontalContentAlignment="Center"
+                                            DropDownContextMenu="{Binding Model.Root.Manager.AnchorableContextMenu, RelativeSource={RelativeSource TemplatedParent}}"
+                                            DropDownContextMenuDataContext="{Binding Path=SingleContentLayoutItem, RelativeSource={RelativeSource TemplatedParent}}"
+                                            ToolTip="{x:Static avalonDockProperties:Resources.Anchorable_CxMenu_Hint}">
+                                                <Image x:Name="PART_ImgPinMenu" Stretch="None" Source="/Xceed.Wpf.AvalonDock.Themes.Aero;component/Images/PinMenu_Dark.png" Width="13"/>
+                                            </ad:DropDownButton>
+
+                                            <Button 
+                                            x:Name="PART_PinMaximize"
+                                            shell:WindowChrome.IsHitTestVisibleInChrome="True"
+                                            Focusable="False"
+                                            Visibility="{Binding IsMaximized, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource InverseBoolToVisibilityConverter}}"
+                                            Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"
+                                            VerticalAlignment="Center"
+                                            HorizontalAlignment="Center"
+                                            VerticalContentAlignment="Center"
+                                            HorizontalContentAlignment="Center"
+                                            Command="{x:Static shell:SystemCommands.MaximizeWindowCommand}"
+                                            CommandParameter="{Binding RelativeSource={RelativeSource TemplatedParent}}"
+                                            ToolTip="{x:Static avalonDockProperties:Resources.Window_Maximize}"
+                                            Grid.Column="2">
+                                                <Image x:Name="PART_ImgPinMaximize" Source="/Xceed.Wpf.AvalonDock.Themes.Aero;component/Images/PinMaximize_Dark.png" Width="13"/>
+                                            </Button>
+
+                                            <Button 
+                                            x:Name="PART_PinRestore"
+                                            shell:WindowChrome.IsHitTestVisibleInChrome="True"
+                                            Focusable="False"
+                                            Visibility="{Binding IsMaximized, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource BoolToVisibilityConverter}}"
+                                            Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"
+                                            VerticalAlignment="Center"
+                                            HorizontalAlignment="Center"
+                                            Command="{x:Static shell:SystemCommands.RestoreWindowCommand}"
+                                            CommandParameter="{Binding RelativeSource={RelativeSource TemplatedParent}}"
+                                            ToolTip="{x:Static avalonDockProperties:Resources.Window_Restore}"
+                                            Grid.Column="2">
+                                                <Image  x:Name="PART_ImgPinRestore" Source="/Xceed.Wpf.AvalonDock.Themes.Aero;component/Images/PinRestore_Dark.png" Width="13"/>
+                                            </Button>
+
+                                            <Button 
+                                            x:Name="PART_PinClose"
+                                            shell:WindowChrome.IsHitTestVisibleInChrome="True"
+                                            Focusable="False"
+                                            Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"
+                                            VerticalAlignment="Center"
+                                            HorizontalAlignment="Center"
+                                            Visibility="{Binding Path=IsEnabled, RelativeSource={RelativeSource Self}, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}"
+                                            Command="{Binding HideWindowCommand, RelativeSource={RelativeSource TemplatedParent}}"
+                                            ToolTip="{x:Static avalonDockProperties:Resources.Anchorable_BtnClose_Hint}"
+                                            Grid.Column="3">
+                                                <Image x:Name="PART_ImgPinClose" Source="/Xceed.Wpf.AvalonDock.Themes.Aero;component/Images/PinClose_Dark.png" Width="13"/>
+                                            </Button>
+                                        </Grid>
+                                    </Border>
+                                    <ContentPresenter
+                                    Content="{TemplateBinding Content}" Grid.Row="1"/>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="WindowState" Value="Maximized">
+                                <Setter Property="Padding" Value="3" TargetName="WindowBorder"/>
+                            </Trigger>
+                            <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Model.SinglePane.SelectedContent.IsActive}" Value="True">
+                                <Setter Property="Background" Value="{DynamicResource {x:Static ad:AeroColors.BaseColor15Key}}" TargetName="Header"/>
+                            </DataTrigger>
+                            <Trigger Property="IsMouseOver" SourceName="SinglePaneContextMenu" Value="True">
+                                <Setter Property="Source" TargetName="PART_ImgPinMenu" Value="/Xceed.Wpf.AvalonDock.Themes.Aero;component/Images/PinMenu_Black.png"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" SourceName="SinglePaneContextMenu" Value="True">
+                                <Setter Property="Source" TargetName="PART_ImgPinMenu" Value="/Xceed.Wpf.AvalonDock.Themes.Aero;component/Images/PinMenu_Black.png"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" SourceName="PART_PinMaximize" Value="True">
+                                <Setter Property="Source" TargetName="PART_ImgPinMaximize" Value="/Xceed.Wpf.AvalonDock.Themes.Aero;component/Images/PinMaximize_Black.png"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" SourceName="PART_PinRestore" Value="True">
+                                <Setter Property="Source" TargetName="PART_ImgPinRestore" Value="/Xceed.Wpf.AvalonDock.Themes.Aero;component/Images/PinRestore_Black.png"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" SourceName="PART_PinClose" Value="True">
+                                <Setter Property="Source" TargetName="PART_ImgPinClose" Value="/Xceed.Wpf.AvalonDock.Themes.Aero;component/Images/PinClose_Black.png"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+
+
+
+    </Window.Resources>
+
+    <Grid>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="24"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <ToolBar HorizontalAlignment="Stretch">
+            <Button x:Name="saveLayout" Click="SaveLayout_OnClick">save layout</Button>
+            <Button Name="loadLayout" Click="LoadLayout_OnClick">load layout</Button>
+        </ToolBar>
+
+        <ad:DockingManager x:Name="dockManager" 
+		                   Grid.Row="1">
+            <ad:LayoutRoot>
+                <ad:LayoutPanel Orientation="Vertical">
+                    <ad:LayoutPanel Orientation="Horizontal">
+                        <ad:LayoutAnchorablePane x:Name="LeftPane">
+                            <ad:LayoutAnchorable IsVisible="False"/>
+                        </ad:LayoutAnchorablePane>
+                        <ad:LayoutAnchorablePane x:Name="MiddlePane">
+                            <ad:LayoutAnchorable IsVisible="False"/>
+                        </ad:LayoutAnchorablePane>
+                        <ad:LayoutAnchorablePane x:Name="RightPane">
+                            <ad:LayoutAnchorable/>
+                        </ad:LayoutAnchorablePane>
+                    </ad:LayoutPanel>
+                    <ad:LayoutAnchorablePane x:Name="BottomPane">
+                        <ad:LayoutAnchorable/>
+                    </ad:LayoutAnchorablePane>
+                </ad:LayoutPanel>
+            </ad:LayoutRoot>
+            <!--
+            AvalonDoc 1.3 code
+               <ad:ResizingPanel Orientation="Vertical">
+				<ad:ResizingPanel Orientation="Horizontal">
+					<ad:DockablePane x:Name="LeftPane"/>
+					<ad:DockablePane x:Name="MiddlePane"/>
+					<ad:DockablePane x:Name="RightPane"/>
+				</ad:ResizingPanel>
+				<ad:DockablePane x:Name="BottomPane"/>
+			</ad:ResizingPanel>-->
+
+        </ad:DockingManager>
+    </Grid>
+</Window>

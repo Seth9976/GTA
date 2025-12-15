@@ -1,0 +1,16 @@
+--- !ruby/object:RI::MethodDescription 
+aliases: []
+
+block_params: 
+comment: 
+- !ruby/struct:SM::Flow::P 
+  body: Passes if expression &quot;<tt>expected</tt> <tt>operator</tt> <tt>actual</tt>&quot; is true.
+- !ruby/struct:SM::Flow::P 
+  body: "Example:"
+- !ruby/struct:SM::Flow::VERB 
+  body: "  assert_compare(1, &quot;&lt;&quot;, 10)  # -&gt; pass\n  assert_compare(1, &quot;&gt;=&quot;, 10) # -&gt; fail\n"
+full_name: Test::Unit::Assertions#assert_compare
+is_singleton: false
+name: assert_compare
+params: (expected, operator, actual, message=nil)
+visibility: public

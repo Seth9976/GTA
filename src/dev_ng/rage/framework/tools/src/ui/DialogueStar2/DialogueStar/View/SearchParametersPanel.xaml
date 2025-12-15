@@ -1,0 +1,187 @@
+﻿<UserControl x:Class="DialogueStar.View.SearchParametersPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:root="clr-namespace:DialogueStar"
+             xmlns:system="clr-namespace:System;assembly=System"
+             xmlns:controls="clr-namespace:RSG.Base.Windows.Controls;assembly=RSG.Base.Windows"
+             mc:Ignorable="d" 
+             d:DesignHeight="22" d:DesignWidth="1000">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="../Themes/DialogueStar.Generic.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    
+    <Grid>
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,0">
+
+            <ComboBox Name="SearchAttribute" Width="160" Height="22" HorizontalAlignment="Left" ItemTemplate="{StaticResource SearchAttributeCombo}"
+                              ItemsSource="{Binding Source={x:Static root:App.Controller}, Path=SearchAttributes}" SelectedValuePath="AttributeName"
+                              SelectedValue ="{Binding Mode=OneWayToSource, UpdateSourceTrigger=PropertyChanged, RelativeSource={RelativeSource AncestorLevel=1, AncestorType={x:Type UserControl}}, Path=SearchField}"
+                              SelectedItem="{Binding Mode=OneWayToSource, UpdateSourceTrigger=PropertyChanged, RelativeSource={RelativeSource AncestorLevel=1, AncestorType={x:Type UserControl}}, Path=SelectedSearchAttribute}"
+                              MaxDropDownHeight="100">
+            </ComboBox>
+            <ComboBox Name="SearchOptionCombo" Width="120" HorizontalAlignment="Left" Margin="10,0,0,0"
+                        ItemsSource="{Binding ElementName=SearchAttribute, Path=SelectedItem.AttributeSearchOptions}"
+                        SelectedItem="{Binding Mode=OneWayToSource, UpdateSourceTrigger=PropertyChanged, RelativeSource={RelativeSource AncestorLevel=1, AncestorType={x:Type UserControl}}, Path=SearchOption}">
+                <ComboBox.Style>
+                    <Style TargetType="{x:Type ComboBox}">
+                        <Setter Property="Visibility" Value="Visible"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding ElementName=SearchAttribute, Path=SelectedItem}" Value="{x:Null}">
+                                <Setter Property="Visibility" Value="Hidden"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ComboBox.Style>
+            </ComboBox>
+            
+            <ComboBox Width="200"  HorizontalAlignment="Left" Margin="10,0,0,0"
+                      SelectedItem="{Binding Mode=OneWayToSource, UpdateSourceTrigger=PropertyChanged, RelativeSource={RelativeSource AncestorLevel=1, AncestorType={x:Type UserControl}}, Path=SearchText}">
+                <ComboBox.Style>
+                    <Style TargetType="{x:Type ComboBox}">
+                        <Setter Property="Visibility" Value="Visible"/>
+                        <Setter Property="ItemsSource" Value="{Binding ElementName=SearchAttribute, Path=SelectedItem.SearchValues}"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding ElementName=SearchAttribute, Path=SelectedItem.SearchType}" Value="{x:Null}">
+                                <Setter Property="Visibility" Value="Hidden"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding ElementName=SearchOptionCombo, Path=SelectedItem}" Value="{x:Null}">
+                                <Setter Property="Visibility" Value="Hidden"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding ElementName=SearchTextBox, Path=Visibility}" Value="Visible">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding ElementName=SearchNumericBox, Path=Visibility}" Value="Visible">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ComboBox.Style>
+            </ComboBox>
+            <TextBox Name="SearchTextBox" Margin="10,0,0,0" Width="200" TextChanged="SearchTextBox_TextChanged"
+                     Text="{Binding Mode=OneWayToSource, UpdateSourceTrigger=PropertyChanged, RelativeSource={RelativeSource AncestorLevel=1, AncestorType={x:Type UserControl}}, Path=SearchText}">
+                <TextBox.Style>
+                    <Style TargetType="{x:Type TextBox}">
+                        <Setter Property="Visibility" Value="Visible"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding ElementName=SearchAttribute, Path=SelectedItem.SearchType}" Value="{x:Null}">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding ElementName=SearchAttribute, Path=SelectedItem.SearchType}" Value="Search_None_Type">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding ElementName=SearchAttribute, Path=SelectedItem.SearchType}" Value="Search_Boolean_Type">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding ElementName=SearchAttribute, Path=SelectedItem.SearchType}" Value="Search_Numeric_Type">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding ElementName=SearchAttribute, Path=SelectedItem.SearchType}" Value="Search_Enum_Type">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </DataTrigger>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding ElementName=SearchAttribute, Path=SelectedItem.SearchType}" Value="Search_String_Type"/>
+                                    <Condition Binding="{Binding ElementName=SearchOptionCombo, Path=SelectedItem}" Value="{x:Null}"/>
+                                </MultiDataTrigger.Conditions>
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </MultiDataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBox.Style>
+            </TextBox>
+            <controls:NumericUpDown Name="SearchNumericBox" Minimum="0" Maximum="9" Width="200" Margin="10,0,0,0"
+                                    Value="{Binding Mode=OneWayToSource, UpdateSourceTrigger=PropertyChanged, 
+                                    RelativeSource={RelativeSource AncestorLevel=1, AncestorType={x:Type UserControl}}, Path=NumericSearchText}">
+                <controls:NumericUpDown.Style>
+                    <Style TargetType="{x:Type controls:NumericUpDown}">
+                        <Setter Property="Visibility" Value="Visible"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding ElementName=SearchAttribute, Path=SelectedItem.SearchType}" Value="{x:Null}">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding ElementName=SearchAttribute, Path=SelectedItem.SearchType}" Value="Search_None_Type">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding ElementName=SearchAttribute, Path=SelectedItem.SearchType}" Value="Search_Boolean_Type">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding ElementName=SearchAttribute, Path=SelectedItem.SearchType}" Value="Search_String_Type">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding ElementName=SearchAttribute, Path=SelectedItem.SearchType}" Value="Search_Enum_Type">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </DataTrigger>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding ElementName=SearchAttribute, Path=SelectedItem.SearchType}" Value="Search_Numeric_Type"/>
+                                    <Condition Binding="{Binding ElementName=SearchOptionCombo, Path=SelectedItem}" Value="{x:Null}"/>
+                                </MultiDataTrigger.Conditions>
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </MultiDataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </controls:NumericUpDown.Style>
+            </controls:NumericUpDown>
+            
+            
+            <Button Margin="10,0,0,0" Style="{StaticResource ToolBarButtonStyle}" 
+                            Tag="{StaticResource AddIcon}" Click="AddButton_Click"/>
+            <Button Name="Delete" Width="24" Height="24" Click="DeleteButton_Click" >
+                <Button.Style>
+                    <Style TargetType="{x:Type Button}">
+                        <Setter Property="Background" Value="Transparent"/>
+                        <Setter Property="IsEnabled" Value="True"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="{x:Type Button}">
+
+                                    <Border Name="ImageBorder" Padding="1" BorderThickness="1" CornerRadius="2" 
+                                                    BorderBrush="Transparent" Background="Transparent">
+
+                                        <root:AutoGreyscaleImage x:Name="ButtonImage" Width="16" Height="16" 
+                                                                         Source="{StaticResource DeleteIcon}"/>
+
+                                    </Border>
+
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="ImageBorder" Property="BorderBrush" Value="DodgerBlue" />
+                                            <Setter TargetName="ImageBorder" Property="Background">
+                                                <Setter.Value>
+                                                    <SolidColorBrush>
+                                                        <SolidColorBrush.Color>
+                                                            <Color A="200" R="194" G="224" B="255" />
+                                                        </SolidColorBrush.Color>
+                                                    </SolidColorBrush>
+                                                </Setter.Value>
+                                            </Setter>
+                                        </Trigger>
+                                        <Trigger Property="IsPressed" Value="True">
+                                            <Setter TargetName="ImageBorder" Property="BorderBrush" Value="DodgerBlue" />
+                                            <Setter TargetName="ImageBorder" Property="Background" Value="LightSkyBlue" />
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType={x:Type UserControl}, AncestorLevel=2, Mode=FindAncestor}, 
+                                         Path=SearchParameters.Count, UpdateSourceTrigger=PropertyChanged}" Value="1" >
+                                <Setter Property="IsEnabled" Value="False"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+            </Button>
+
+        </StackPanel>
+    </Grid>
+</UserControl>

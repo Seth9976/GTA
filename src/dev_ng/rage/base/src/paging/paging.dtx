@@ -1,0 +1,42 @@
+
+@@Overview
+* Origin Of Module Name *
+Paging stands for "PAGING handling".
+
+* Overview *
+The paging module provides for the construction of resource heaps
+and the asynchronous loading of resource heaps from large pre-constructed
+pagefiles.  It also includes a templated handle class which allows any code
+to easily reference streamable data.
+
+@@Components
+Here's a table listing the primary components of this module.
+
+@@Relationships
+Insert text with inheritance and dependency info for the
+classes in this library.  Ideally, include UML diagrams
+(as a GIF) followed by any additional explanations.
+
+##BEGIN COMMAND-LINE-SECTION is automatically generated - do not edit this section!
+@@Command Line Options
+<TABLE>
+Parameter Name         In File             Description                                                                                                                         
+---------------------  ------------------  ----------------------------------------------------------------------------------------------------------------------------------  
+displaystreamingqueue  basicscheduler.cpp  Enable on screen streaming queue debug display                                                                                      
+dumplargest            rscbuilder.cpp      Dump largest allocation seen in every resource build                                                                                
+dumpleaks              rscbuilder.cpp      Flag to turn the leak dump off or on (off by default)                                                                               
+fastCompression        rscbuilder.cpp      Use fast zlib compression, even on Xenon                                                                                            
+fullstreamingspew      streamable.cpp      If set, warning/error messages regarding the streamer running out of memory will print whenever encountered, which could be A LOT.  
+nohdcaching            streamer.cpp        Disable hard drive caching                                                                                                          
+nowarnresourcefree     rscbuilder.cpp      Don't warn when attempting to free memory from a resource heap being constructed.                                                   
+savealloctrace         rscbuilder.cpp      Save a memory allocation trace with each resource heap.                                                                             
+synchronous            streamer.cpp        pgStreamer performs all read requests synchronously                                                                                 
+uncompressed           rscbuilder.cpp      Disable resource heap compression (on by default now)                                                                               
+</TABLE>
+##END COMMAND-LINE-SECTION is automatically generated - do not edit this section!
+
+@@Working Examples
+##BEGIN SAMPLES-SECTION is automatically generated - do not edit this section!
+@@ Sample
+<GROUP Working Examples>
+##END SAMPLES-SECTION is automatically generated - do not edit this section!

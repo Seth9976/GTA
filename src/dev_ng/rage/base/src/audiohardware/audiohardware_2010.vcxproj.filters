@@ -1,0 +1,360 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="tools_ng\etc\projgen">
+      <UniqueIdentifier>{C3FD447F-C90D-6CF0-75B0-C1EC4BCE7A67}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Mixer">
+      <UniqueIdentifier>{1A37B9AF-FF35-10A2-8F42-130721BF9374}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Tasks">
+      <UniqueIdentifier>{BF5E8085-8748-9081-0149-3BD1A7507415}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Win32Decoders">
+      <UniqueIdentifier>{384AA5FB-0EBF-C98D-D48A-810FE30321A8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Jobs">
+      <UniqueIdentifier>{55CD9DB3-AE08-AFB4-2373-B806B5110300}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="channel.h" />
+    <ClInclude Include="debug.h" />
+    <ClInclude Include="driver.h" />
+    <ClInclude Include="driverutil.h" />
+    <ClInclude Include="virtualisation.h" />
+    <ClInclude Include="voicemgr.h" />
+    <ClInclude Include="waveslot.h" />
+    <ClInclude Include="config.h" />
+    <ClInclude Include="driverconfig.h" />
+    <ClInclude Include="streamingwaveslot.h" />
+    <ClInclude Include="driverdefs.h" />
+    <ClInclude Include="wavedefs.h" />
+    <ClInclude Include="waveref.h" />
+    <ClInclude Include="voicesettings.h" />
+    <ClInclude Include="cmdbuffer.h">
+      <Filter>Mixer</Filter>
+    </ClInclude>
+    <ClInclude Include="connection.h">
+      <Filter>Mixer</Filter>
+    </ClInclude>
+    <ClInclude Include="decoder.h">
+      <Filter>Mixer</Filter>
+    </ClInclude>
+    <ClInclude Include="decodemgr.h">
+      <Filter>Mixer</Filter>
+    </ClInclude>
+    <ClInclude Include="decoder_xma.h">
+      <Filter>Mixer</Filter>
+    </ClInclude>
+    <ClInclude Include="decoder_xbonexma.h">
+      <Filter>Mixer</Filter>
+    </ClInclude>
+    <ClInclude Include="decoder_adpcm.h">
+      <Filter>Mixer</Filter>
+    </ClInclude>
+    <ClInclude Include="decoder_ps4mp3.h">
+      <Filter>Mixer</Filter>
+    </ClInclude>
+    <ClInclude Include="decoder_pcm.h">
+      <Filter>Mixer</Filter>
+    </ClInclude>
+    <ClInclude Include="decoder_spu.h">
+      <Filter>Mixer</Filter>
+    </ClInclude>
+    <ClInclude Include="device.h">
+      <Filter>Mixer</Filter>
+    </ClInclude>
+    <ClInclude Include="device_xaudio_pc.h">
+      <Filter>Mixer</Filter>
+    </ClInclude>
+    <ClInclude Include="device_xboxone.h">
+      <Filter>Mixer</Filter>
+    </ClInclude>
+    <ClInclude Include="device_360.h">
+      <Filter>Mixer</Filter>
+    </ClInclude>
+    <ClInclude Include="device_orbis.h">
+      <Filter>Mixer</Filter>
+    </ClInclude>
+    <ClInclude Include="device_pc.h">
+      <Filter>Mixer</Filter>
+    </ClInclude>
+    <ClInclude Include="device_ps3.h">
+      <Filter>Mixer</Filter>
+    </ClInclude>
+    <ClInclude Include="device_asio.h">
+      <Filter>Mixer</Filter>
+    </ClInclude>
+    <ClInclude Include="dspeffect.h">
+      <Filter>Mixer</Filter>
+    </ClInclude>
+    <ClInclude Include="streamplayer.h">
+      <Filter>Mixer</Filter>
+    </ClInclude>
+    <ClInclude Include="framebuffercache.h">
+      <Filter>Mixer</Filter>
+    </ClInclude>
+    <ClInclude Include="framebufferpool.h">
+      <Filter>Mixer</Filter>
+    </ClInclude>
+    <ClInclude Include="grainplayer.h">
+      <Filter>Mixer</Filter>
+    </ClInclude>
+    <ClInclude Include="granularmix.h">
+      <Filter>Mixer</Filter>
+    </ClInclude>
+    <ClInclude Include="granularsubmix.h">
+      <Filter>Mixer</Filter>
+    </ClInclude>
+    <ClInclude Include="grainplayerjob.h">
+      <Filter>Mixer</Filter>
+    </ClInclude>
+    <ClInclude Include="grainplayerjobdeps.h">
+      <Filter>Mixer</Filter>
+    </ClInclude>
+    <ClInclude Include="lffreelist.h">
+      <Filter>Mixer</Filter>
+    </ClInclude>
+    <ClInclude Include="midi.h">
+      <Filter>Mixer</Filter>
+    </ClInclude>
+    <ClInclude Include="mixer.h">
+      <Filter>Mixer</Filter>
+    </ClInclude>
+    <ClInclude Include="mixervoice.h">
+      <Filter>Mixer</Filter>
+    </ClInclude>
+    <ClInclude Include="mp3util.h">
+      <Filter>Mixer</Filter>
+    </ClInclude>
+    <ClInclude Include="pcmsource.h">
+      <Filter>Mixer</Filter>
+    </ClInclude>
+    <ClInclude Include="pcmsource_interface.h">
+      <Filter>Mixer</Filter>
+    </ClInclude>
+    <ClInclude Include="pcmsourcejob.h">
+      <Filter>Mixer</Filter>
+    </ClInclude>
+    <ClInclude Include="ringbuffer.h">
+      <Filter>Mixer</Filter>
+    </ClInclude>
+    <ClInclude Include="sourcesubmix.h">
+      <Filter>Mixer</Filter>
+    </ClInclude>
+    <ClInclude Include="src_linear.h">
+      <Filter>Mixer</Filter>
+    </ClInclude>
+    <ClInclude Include="submix.h">
+      <Filter>Mixer</Filter>
+    </ClInclude>
+    <ClInclude Include="submixcache.h">
+      <Filter>Mixer</Filter>
+    </ClInclude>
+    <ClInclude Include="submixjob.h">
+      <Filter>Mixer</Filter>
+    </ClInclude>
+    <ClInclude Include="syncsource.h">
+      <Filter>Mixer</Filter>
+    </ClInclude>
+    <ClInclude Include="voicemixjob.h">
+      <Filter>Mixer</Filter>
+    </ClInclude>
+    <ClInclude Include="vramhelper.h">
+      <Filter>Mixer</Filter>
+    </ClInclude>
+    <ClInclude Include="waveplayer.h">
+      <Filter>Mixer</Filter>
+    </ClInclude>
+    <ClInclude Include="waveplayerjob.h">
+      <Filter>Mixer</Filter>
+    </ClInclude>
+    <ClInclude Include="virtualisationjob.h">
+      <Filter>Tasks</Filter>
+    </ClInclude>
+    <ClInclude Include="ima_adpcm.h">
+      <Filter>Win32Decoders</Filter>
+    </ClInclude>
+    <ClInclude Include="mediareader.h">
+      <Filter>Win32Decoders</Filter>
+    </ClInclude>
+    <ClInclude Include="qtstreamreader.h">
+      <Filter>Win32Decoders</Filter>
+    </ClInclude>
+    <ClInclude Include="wmstreamreader.h">
+      <Filter>Win32Decoders</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="driver.cpp" />
+    <ClCompile Include="driverutil.cpp" />
+    <ClCompile Include="virtualisation.cpp" />
+    <ClCompile Include="voicemgr.cpp" />
+    <ClCompile Include="waveslot.cpp" />
+    <ClCompile Include="config.cpp" />
+    <ClCompile Include="driverconfig.cpp" />
+    <ClCompile Include="streamingwaveslot.cpp" />
+    <ClCompile Include="waveref.cpp" />
+    <ClCompile Include="cmdbuffer.cpp">
+      <Filter>Mixer</Filter>
+    </ClCompile>
+    <ClCompile Include="connection.cpp">
+      <Filter>Mixer</Filter>
+    </ClCompile>
+    <ClCompile Include="decodemgr.cpp">
+      <Filter>Mixer</Filter>
+    </ClCompile>
+    <ClCompile Include="decoder_xma.cpp">
+      <Filter>Mixer</Filter>
+    </ClCompile>
+    <ClCompile Include="decoder_xbonexma.cpp">
+      <Filter>Mixer</Filter>
+    </ClCompile>
+    <ClCompile Include="decoder_adpcm.cpp">
+      <Filter>Mixer</Filter>
+    </ClCompile>
+    <ClCompile Include="decoder_ps4mp3.cpp">
+      <Filter>Mixer</Filter>
+    </ClCompile>
+    <ClCompile Include="decoder_pcm.cpp">
+      <Filter>Mixer</Filter>
+    </ClCompile>
+    <ClCompile Include="decoder_spu.cpp">
+      <Filter>Mixer</Filter>
+    </ClCompile>
+    <ClCompile Include="device.cpp">
+      <Filter>Mixer</Filter>
+    </ClCompile>
+    <ClCompile Include="device_xaudio_pc.cpp">
+      <Filter>Mixer</Filter>
+    </ClCompile>
+    <ClCompile Include="device_xboxone.cpp">
+      <Filter>Mixer</Filter>
+    </ClCompile>
+    <ClCompile Include="device_360.cpp">
+      <Filter>Mixer</Filter>
+    </ClCompile>
+    <ClCompile Include="device_orbis.cpp">
+      <Filter>Mixer</Filter>
+    </ClCompile>
+    <ClCompile Include="device_pc.cpp">
+      <Filter>Mixer</Filter>
+    </ClCompile>
+    <ClCompile Include="device_ps3.cpp">
+      <Filter>Mixer</Filter>
+    </ClCompile>
+    <ClCompile Include="device_asio.cpp">
+      <Filter>Mixer</Filter>
+    </ClCompile>
+    <ClCompile Include="dspeffect.cpp">
+      <Filter>Mixer</Filter>
+    </ClCompile>
+    <ClCompile Include="streamplayer.cpp">
+      <Filter>Mixer</Filter>
+    </ClCompile>
+    <ClCompile Include="framebuffercache.cpp">
+      <Filter>Mixer</Filter>
+    </ClCompile>
+    <ClCompile Include="framebufferpool.cpp">
+      <Filter>Mixer</Filter>
+    </ClCompile>
+    <ClCompile Include="grainplayer.cpp">
+      <Filter>Mixer</Filter>
+    </ClCompile>
+    <ClCompile Include="granularmix.cpp">
+      <Filter>Mixer</Filter>
+    </ClCompile>
+    <ClCompile Include="granularsubmix.cpp">
+      <Filter>Mixer</Filter>
+    </ClCompile>
+    <ClCompile Include="grainplayerjob.cpp">
+      <Filter>Mixer</Filter>
+    </ClCompile>
+    <ClCompile Include="midi.cpp">
+      <Filter>Mixer</Filter>
+    </ClCompile>
+    <ClCompile Include="mixervoice.cpp">
+      <Filter>Mixer</Filter>
+    </ClCompile>
+    <ClCompile Include="pcmsource.cpp">
+      <Filter>Mixer</Filter>
+    </ClCompile>
+    <ClCompile Include="pcmsource_interface.cpp">
+      <Filter>Mixer</Filter>
+    </ClCompile>
+    <ClCompile Include="ringbuffer.cpp">
+      <Filter>Mixer</Filter>
+    </ClCompile>
+    <ClCompile Include="sourcesubmix.cpp">
+      <Filter>Mixer</Filter>
+    </ClCompile>
+    <ClCompile Include="src_linear.cpp">
+      <Filter>Mixer</Filter>
+    </ClCompile>
+    <ClCompile Include="submix.cpp">
+      <Filter>Mixer</Filter>
+    </ClCompile>
+    <ClCompile Include="submixcache.cpp">
+      <Filter>Mixer</Filter>
+    </ClCompile>
+    <ClCompile Include="submixjob.cpp">
+      <Filter>Mixer</Filter>
+    </ClCompile>
+    <ClCompile Include="syncsource.cpp">
+      <Filter>Mixer</Filter>
+    </ClCompile>
+    <ClCompile Include="voicemixjob.cpp">
+      <Filter>Mixer</Filter>
+    </ClCompile>
+    <ClCompile Include="vramhelper.cpp">
+      <Filter>Mixer</Filter>
+    </ClCompile>
+    <ClCompile Include="waveplayer.cpp">
+      <Filter>Mixer</Filter>
+    </ClCompile>
+    <ClCompile Include="waveplayerjob.cpp">
+      <Filter>Mixer</Filter>
+    </ClCompile>
+    <ClCompile Include="virtualisationjob.cpp">
+      <Filter>Tasks</Filter>
+    </ClCompile>
+    <ClCompile Include="ima_adpcm.cpp">
+      <Filter>Win32Decoders</Filter>
+    </ClCompile>
+    <ClCompile Include="mediareader.cpp">
+      <Filter>Win32Decoders</Filter>
+    </ClCompile>
+    <ClCompile Include="qtstreamreader.cpp">
+      <Filter>Win32Decoders</Filter>
+    </ClCompile>
+    <ClCompile Include="wmstreamreader.cpp">
+      <Filter>Win32Decoders</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="VirtualisationJob.job">
+      <Filter>Jobs</Filter>
+    </CustomBuild>
+    <CustomBuild Include="VoicemixJob.job">
+      <Filter>Jobs</Filter>
+    </CustomBuild>
+    <CustomBuild Include="SubmixJob.job">
+      <Filter>Jobs</Filter>
+    </CustomBuild>
+    <CustomBuild Include="WavePlayerJob.job">
+      <Filter>Jobs</Filter>
+    </CustomBuild>
+    <CustomBuild Include="grainplayerjob.job">
+      <Filter>Jobs</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="mixing_vmath.inl">
+      <Filter>Mixer</Filter>
+    </ClInclude>
+    <ClInclude Include="voicefilter_vmath.inl">
+      <Filter>Mixer</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>

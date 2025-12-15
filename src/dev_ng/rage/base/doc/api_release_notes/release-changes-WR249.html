@@ -1,0 +1,418 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR249 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.2900.3157" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Michael Erickson<BR><B>Sent:</B> Thursday, October 04, 2007 
+6:23 PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> 
+RAGE - WR249 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P><FONT face="Times New Roman">RAGE users,</FONT> </P>
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the WR249 release of RAGE.&nbsp; 
+</FONT><BR><FONT face="Times New Roman" color=#000000>This list is intended to 
+capture changes that end-users of Rage should be aware of – e.g. changes to 
+</FONT><BR><FONT face="Times New Roman" color=#000000>API, functionality, module 
+structure, resource versions, command-lines, code semantics, supported external 
+tools,</FONT><FONT face="Times New Roman" color=#0000ff></FONT> <FONT 
+face="Times New Roman" color=#000000>etc.&nbsp; </FONT></P>
+<P><FONT 
+face="Times New Roman">_____________________________________________</FONT> </P>
+<P><B><FONT face=Arial color=#0000ff>Miscellaneous</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([117504]&nbsp; systrayrfs exes) Added -port= 
+  command line option to set the socket port on which rfs listens. </FONT>
+  <LI><FONT face="Times New Roman">([117515]&nbsp; bink)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/117514?ac=10"><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>117514</FONT></U></B></A><B><U></U></B><U></U><U></U> 
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 117514 by 
+    alastair.macgregor@ali-rage on 2007/09/28 06:50:04</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added skip frame 
+      functionality to keep the video in sync with audio when the framerate 
+      drops. Enable with SetShouldSkip(true).</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>Also added SetVolume() to 
+      allow the game</FONT> <FONT face="Times New Roman" color=#808080>to 
+      control the playback audio volume.</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman">Bonus feature: Actually test the member 
+    variable that was explicitly added to see if we should skip frames or 
+    not.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([117831]&nbsp; mcRender system)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API change</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Changed IF_NotAssert( a ) as it wouldn't 
+      work corect on non assert builds. Now you pass in the operation to do if 
+      the assert fails, i.e.</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman">If_NotAssert( ptr , return false ); // if 
+    ptr is null in assert builds it will return</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tools</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([117401]&nbsp; rageSyncFolderTester 
+  Properties)</FONT> <FONT face="Times New Roman">A tool to get the times taken 
+  to sync two folders using a variety of different methods.</FONT> 
+  <LI><FONT face="Times New Roman">([118070]&nbsp; rageColladaLib) Adding 
+  support for writing out scale orients into the skel file, and fixing a bug in 
+  the bone indexing.</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Graphics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([117467]&nbsp; grcore)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/117267?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>117267</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <UL>
+      <LI><U><FONT face="Times New Roman" color=#000000>Change 117267 by 
+      mkrehan@SANW-MKREHAN on 2007/09/26 16:47:12</FONT></U> 
+      <LI><FONT face="Times New Roman" color=#000000>In a __RESOURCECOMPILER 
+      environment, vertex buffer locks and unlocks will always assume that 
+      IsBuildingResource() is true.</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman" color=#000000>appr/tj</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([117819]&nbsp; shadercontrollers)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API Change</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Skyhat draw now takes in a value to 
+      signify wether it is a cheap render or a high quality one. This is useful 
+      for reflections where features such as the moon aren't as 
+      important.<BR></FONT><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Parser</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([117899]&nbsp; parser)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Re-enabled parsing of std::string on 
+    PS3</FONT> 
+    <LI><FONT face="Times New Roman">(was removed a while back because of linker 
+    problems that have apparently since been fixed)</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>RAG and Bank</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([117538]&nbsp; sample_bank bank grcore input 
+  ragMemTracker ragCore scriptgui event rmptfx)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">USER INTERFACE CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added "rage - Bank" bank when not 
+      connecting to Rag at the start of the game. Legacy (but MIA until now): 
+      contains Bank position and number of lines to display. Only created if the 
+      game is launched without Rag. </FONT>
+      <LI><FONT face="Times New Roman">Added "Start Rag" to "rage - Bank" bank 
+      if the game is started without Rag. Click it from the text-based widgets 
+      to launch Rag at any point during the game. </FONT>
+      <LI><FONT face="Times New Roman">Added INPUT handling to sample_widgets so 
+      that the text-based widgets can be explored. </FONT>
+      <LI><FONT face="Times New Roman">NOTES: </FONT>
+      <LI><FONT face="Times New Roman">* On Win32, Rag's Application Window is 
+      not used because the original render window cannot be shut down and 
+      transfered to Rag. </FONT>
+      <LI><FONT face="Times New Roman">* In some situations, how the game was 
+      launched (with or without Rag) determines what kinds of widgets are 
+      created. For example, bkColor widgets are created when a game is connected 
+      to Rag, but bkSliders are used instead if it is not. Starting Rag in this 
+      way after the game has begun will not change any widgets to their more 
+      advanced, Rag-only counterparts. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Removed the bkBank parameter from 
+      bkIo::AddWidgets(). This gets called now so we create the "rage - Bank" 
+      bank when not connecting to Rag. </FONT>
+      <LI><FONT face="Times New Roman">Added bkIo::RemoveWidgets() </FONT>
+      <LI><FONT face="Times New Roman">Added grcBankIo::AddWidgets(...). This 
+      adds the "Start Rag" button to the "rage - Bank" bank. </FONT>
+      <LI><FONT face="Times New Roman">Added grcBankIo::RemoveWidgets() </FONT>
+      <LI><FONT face="Times New Roman">Added grcBankIo::ConnectToRag(). This is 
+      the callback for the "Start Rag" button. </FONT>
+      <LI><FONT face="Times New Roman">Added grcSetup::ConnectToRag(...) 
+      function, and moved some existed code into there. </FONT>
+      <LI><FONT face="Times New Roman">Added bkWidget::RemoteCreate() defintion 
+      for the pure virtual function.<I> ALL WIDGETS MUST NOW CALL THIS INSTEAD 
+      OF bkRemotePacket::SetNewWidgetId(...)</I> </FONT>
+      <LI><FONT face="Times New Roman">Added bkWidget::Rebuild() virtual 
+      function to recursively call FinishCreate() on itself and every child 
+      widget. </FONT>
+      <LI><FONT face="Times New Roman">Added bkManager::Rebuild() override to 
+      control when bkRemotePacket::SetNewWidgetId(...) is called by 
+      bkWidget::RemoteCreate(). </FONT>
+      <LI><FONT face="Times New Roman">Added ioInput::HasBegun() so I can 
+      re-initialize the Input system for Rag, if needed. </FONT>
+      <LI><FONT face="Times New Roman">Added ioInput::IsInWindow() so I can 
+      re-initialize the Input system with the same startup parameters as before, 
+      if needed. </FONT>
+      <LI><FONT face="Times New Roman">Added RenderWindow.SelfPaintWin32 
+      property so when we detect that a Win32 application is using its own 
+      window, we need to update Rag's Application Window manually. 
+    </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">MISC</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Had to fix some Rag code to account for a 
+      null command line from the game.</FONT> 
+      <LI><FONT face="Times New Roman">Added call to cellKbEnd() in 
+      ioKeyboard::End() for __PSN.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([117622]&nbsp; rag Properties)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">USER INTERFACE CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added FeedbackForm. Use it to submit 
+      comments, questions, bugs, etc. I'll get an email and you will receive a 
+      copy. </FONT>
+      <LI><FONT face="Times New Roman">Added "Your Email Address" text box to 
+      Unhandled Exception Form. When you submit the report, you'll get a copy of 
+      the email as well. </FONT>
+      <LI><FONT face="Times New Roman">Added Help -&gt; Submit Feedback menu 
+      item to access the Submit Feedback form. </FONT>
+      <LI><FONT face="Times New Roman">Added Help -&gt; About menu item. Shows 
+      you the Rag version number at any time.</FONT> 
+      <LI><FONT face="Times New Roman">Added a system sound to the Unhandled 
+      Exception Form to grab your attention when one happens.</FONT> 
+    </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([117869]&nbsp; bank input scriptgui event 
+  rmptfx)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">USER INTERFACE CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added edit functionality to the text 
+      version of the Color, Vector, and Matrix widgets. </FONT>
+      <LI><FONT face="Times New Roman">Added the title to the text version of 
+      the List, TreeList, Pad, Script Debugger, KeyframeEditor and 
+      ParticleEditor widgets. It's better than a blank line. Use Rag for full 
+      functionality.</FONT> 
+      <LI><FONT face="Times New Roman">Added the title to the __WIN32PC version 
+      of the List, TreeList, Pad, Script Debugger, KeyframeEditor and 
+      ParticleEditor widgets. It's better than an empty white line. Use Rag for 
+      full functionality.</FONT> <BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Scripting</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([117626]&nbsp; ragScriptCompiler 
+  ragScriptEditor Properties ragScriptEditorShared)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">USER INTERFACE CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added FeedbackForm as recently added to 
+      Rag. Use it to submit comments, questions, bugs, etc. I'll get an email 
+      and you will receive a copy. </FONT>
+      <LI><FONT face="Times New Roman">Added "Your Email Address" text box to 
+      Unhandled Exception Form. When you submit the report, you'll get a copy of 
+      the email as well. </FONT>
+      <LI><FONT face="Times New Roman">Added Help -&gt; Submit Feedback menu 
+      item to access the Submit Feedback form.</FONT> 
+      <LI><FONT face="Times New Roman">Added a system sound to the Unhandled 
+      Exception Form to grab your attention when one happens.</FONT> 
+    <BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>AI</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([117565]&nbsp; aicover)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated changes #116433 (RAGE part) and 
+    #117558, from Andy Gardner on the RDR2 branch. It allows the user of the 
+    cover/hotspot finder to supply its own function for performing the initial 
+    cull, instead of doing a spherical cull from bhHotspotManager. This is done 
+    by implementing the PerformCull() function in a subclass of 
+    bhHotspotContext. </FONT>
+    <LI><B><FONT face="Times New Roman">API changes</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Added 
+      bhHotspotContext::PerformCull().</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([117847]&nbsp; ainav ainavigation)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated change #117824 from RDR2 branch: 
+    </FONT>
+    <LI><FONT face="Times New Roman">Fixed a few cases where a mesh chunk data 
+    index was passed in to navSpaceMesh::IsChunkAvailable(), instead of the mesh 
+    chunk index. Typically, these have the same value, which is probably why 
+    this hasn't been a problem in practice. </FONT>
+    <LI><FONT face="Times New Roman">Fixed a bug in 
+    navSpaceMeshNeighborIterator, where it would skip external connections to 
+    polygons in another chunk that's not resident. These need to be considered 
+    neighbors in order for the hierarchical pathfinding to go up a level in the 
+    hierarchy and recognize the world cell as a neighbor. </FONT>
+    <LI><FONT face="Times New Roman">Made navSpaceWorld::IsNodeExpanded() return 
+    false if the node is a cell with a mesh chunk that doesn't have all its 
+    external connection data streamed in. Basically, if the search enters the 
+    polygon level within that cell, it wouldn't be able to go back up to the 
+    cell level to get to the neighbors. </FONT>
+    <LI><FONT face="Times New Roman">Renamed some local variables in 
+    navSpaceMeshExternalLinkIterator::FindAllExternalLinks(), as there were 
+    still some that had an "m_" prefix from some past refactoring. </FONT>
+    <LI><B><FONT face="Times New Roman">API changes</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Added 
+      navSpaceMesh::AreSpansAdjacentToChunkAvailable().</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([117984]&nbsp; ainav)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated change #117964 from RDR2 branch: 
+    </FONT>
+    <LI><FONT face="Times New Roman">Made navAStarSearch keep track of the 
+    number of nodes explored during the search, and added a function to 
+    navPathfinder that the user can call call to check if the search failed 
+    because the starting position was invalid. That way, the user knows that 
+    there is no point in trying to adjust the destination position to find a 
+    valid path, the starting point will have to change. </FONT>
+    <LI><FONT face="Times New Roman">Reordered some member variables in 
+    navAStarSearch. This doesn't currently save any memory, but I still prefer 
+    to have the booleans last etc. </FONT>
+    <LI><B><FONT face="Times New Roman">API changes</FONT></B> 
+    <UL>
+      <LI><FONT face="Times New Roman">Added 
+      navPathfinder::IsFailedNoStartFound().</FONT> 
+      <LI><FONT face="Times New Roman">Added 
+      navAStarSearch::GetNumNodesExplored().</FONT> <BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Networking</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([117723]&nbsp; rline snet)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added version of rlSessionFinder::Find() 
+    that searches by rlSessionInfo. </FONT>
+    <LI><FONT face="Times New Roman">rlGamespySession now advertises the fieldID 
+    of schema fields, in addition to their value. This is needed to construct 
+    the schema when searching for sessions whose schema you don't know (like 
+    when searching by session info). </FONT>
+    <LI><FONT face="Times New Roman">Removed snSession::QueryConfig(). Titles 
+    should use the Find() method that takes session info. </FONT>
+    <LI><FONT face="Times New Roman">Removed IsValid() check in rlInit that 
+    would result in g_rlSkt not getting set for PS3 apps. </FONT>
+    <LI><FONT face="Times New Roman">Shortened length of Gamespy query key 
+    names, as if the total length of all key names is greater than 255 then some 
+    will be cutoff. This would have affected MC4 (though they probably didn't 
+    run into it yet). </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">([117708]&nbsp; avchat)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added support for multiple gamers per peer. 
+    </FONT>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">VoiceChat<BR>=========<BR>HasHeadset() - 
+      now takes an integer local gamer index and returns info only about local 
+      gamers.</FONT> 
+      <LI><FONT face="Times New Roman">It was a slippery slope trying to update 
+      remote peers about local gamer state, so it's no longer possible to query 
+      the headset status of remote gamers. This is best handled by the 
+      application.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([117823]&nbsp; xlsprluploadproxy) More 
+  detailed and useful statistics for LSP server. FrameMs, response time for 
+  requests, incoming/outgoing KBps, and number of concurrent connections are 
+  tracked for each hour of the day (with min, max, and avg of each stat). Each 
+  request type tracks its min/max/avg response time from Sake as well.</FONT> 
+  <LI><FONT face="Times New Roman">([117983]&nbsp; xlsprluploadproxystress) 
+  Framework for xlsprluploadproxy stress tester app. It can simulate any number 
+  of clients that connect to a server, send a request, read a reply, and repeat 
+  infinitely. This is the just the framework of the app; clients currently only 
+  query the table size, which isn't very stressful on the server. The full 
+  spectrum of requests will be implemented next.</FONT><B></B> 
+  <LI><FONT face="Times New Roman">([118185]&nbsp; xlsprluploadproxy 
+  xlsprluploadproxystress)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Implemented all rlUpload requests and reply 
+    handling in xlsprluploadproxy stress tester. </FONT>
+    <LI><FONT face="Times New Roman">Implemented request chains for stress test 
+    clients. Currently, each client does this chain of requests: GetTableSize, 
+    GetNumOwned, UploadFile, ReadRecordsByRank, ReadRandomRecord, 
+    ReadRecordsByGamer, RateRecord, DownloadFile, OverwriteUserData, 
+    OverwriteFile, DeleteRecord. Requests are executed as quickly as possible by 
+    each client. </FONT>
+    <LI><FONT face="Times New Roman">Stress tester can be configured via cmdline 
+    params.</FONT> 
+    <LI><FONT face="Times New Roman">Increased TCP listen() backlog size from 20 
+    to 50 in rlUploadProxy. Testing showed that 20 resulted in connection 
+    failures under heavy load.</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([117618]&nbsp; phbullet) Added option 
+  (currently on) to ignore rotations in CCD. The object is then swept along the 
+  linear path from last frame to current frame, at the current frame's 
+  rotation.</FONT> 
+  <LI><FONT face="Times New Roman">([117417]&nbsp; physics)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrate Change 117416 by efoss@efoss_gta2 
+    on 2007/09/27 13:01:06 </FONT>
+    <LI><FONT face="Times New Roman">Added another chance for sleeping for 
+    islands with articulated colliders and no contacts or joint limits.</FONT> 
+    </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([117437]&nbsp; phbullet 
+  physics)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrate Change 117436 by efoss@efoss_gta2 
+    on 2007/09/27 14:36:48</FONT> 
+    <LI><FONT face="Times New Roman">Made extra call to GJK at t=1 optional, 
+    runtime switchable via widget, and default to off. It costs about 20% more 
+    GJK calls in a typical GTA scene and doesn't have any known benefits for 
+    GTA. In MC we found a the car wheels would miss the ground one frame out of 
+    every few hundred without this.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([117393]&nbsp; physics)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added rotational constraints to the 
+    accumulation solver and the contact manager </FONT>
+    <LI><FONT face="Times New Roman">Renamed accumulation constraint's m_r to 
+    m_OffsetFromCenterOfMass</FONT> 
+    <LI><FONT face="Times New Roman">Removed unused ACCDof list from the 
+    accumulation solver, and added documentation</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([117798]&nbsp; physics) Added TRACE_COLLIDE 
+  compile option, which saves an Xbox trace of CollideActive. When using you may 
+  wish to turn off PH_COLLISION_USE_TASKS as well, or else it won't trace the 
+  real work to perform the collisions.</FONT> 
+  <LI><FONT face="Times New Roman">([117973]&nbsp; phbullet)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Cleaned up the way that the angular epsilon 
+    is used and also changed it. Previously the epsilon was being added directly 
+    to a value that signified the sine of an angle times the length of a side. 
+    In order to get the same effective angular limits as polygon size increases, 
+    larger epsilons are needed. Now the epsilon gets scaled by the edge 
+    length.</FONT> 
+    <LI><FONT face="Times New Roman">Also the epsilon to allow contact normals 
+    to be outside of the neighbor polygon's normal by about 5.7 degrees. This is 
+    to address the fact that sometimes contact normals seem to be backward and 
+    so the neighboring polygon that contact filtering is relying on to handle a 
+    collision isn't always going to be there to help out. I've only observed 
+    that happening in cases where the contact normal was reasonably close to the 
+    edge normal, however, and this backward normal problem might only be 
+    occurring with thin/long objects.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([117892]&nbsp; vehdyna)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Profile Draw</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Added WheelExtents</FONT> 
+</LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([118137]&nbsp; phbound)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added a member to phBoundPolyhedron for 
+    actually keeping track of the number of vertices on the convex hull. </FONT>
+    <LI><FONT face="Times New Roman">Changed a few pieces of code (most notably 
+    the support function) to use this new member and only look at the vertices 
+    that are on the convex hull. The idea is that this will reduce the support 
+    function cost for bounds with vertices that aren't on the convex hull (like 
+    a lot of the bounds in GTA).</FONT> 
+    <LI><FONT face="Times New Roman">**</FONT><B> <FONT 
+    face="Times New Roman">THIS WILL BREAK BOUND RESOURCES</FONT></B><FONT 
+    face="Times New Roman">. **</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Particles</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([117585]&nbsp; rmptfx) Added new function, 
+  ptxEffectInst::SetDrawDistance2(). Use this to override (for 1 draw call) the 
+  distance-squared from this effect to the camera. </FONT>
+  <LI><FONT face="Times New Roman">([117954]&nbsp; rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added a new callback to ptxEffectInst... 
+    OnSpawnChild. The signature for this fuctor is:</FONT> 
+    <LI><FONT face="Courier New" size=2>bool myOnSpawnChild(ptxEffectInst* 
+    parent, ptxEffectInst* child);</FONT> 
+    <LI><FONT face="Times New Roman">Use this to be alerted whenever a child 
+    effect is spawning, either through a timeline event or through a ptx rule. 
+    In either case, returning false from the functor will return the new child 
+    effect to the inactive list, returning true starts the child effect as 
+    normal.</FONT> 
+    <LI><FONT face="Times New Roman">All initial properties of the child effect, 
+    _except_ any that get set in Start() and the ptxCollisionSet are available 
+    in the functor and may be modified.</FONT> 
+<BR></LI></UL></LI></UL></BODY></HTML>

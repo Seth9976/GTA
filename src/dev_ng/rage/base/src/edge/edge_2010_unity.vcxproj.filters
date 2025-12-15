@@ -1,0 +1,251 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="geom">
+      <UniqueIdentifier>{EBCF450A-BF8B-F21F-8507-022E374AFFD7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="libedgegeomtool">
+      <UniqueIdentifier>{0936E3E6-2A41-C576-21D2-7DC87F1129D5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="post">
+      <UniqueIdentifier>{2570606A-54A2-C0ED-007F-FAB2CC7EA02C}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="edge_assert.h" />
+    <ClInclude Include="edge_atomic.h" />
+    <ClInclude Include="edge_dma.h" />
+    <ClInclude Include="edge_printf.h" />
+    <ClInclude Include="edge_stdbool.h" />
+    <ClInclude Include="edge_stdint.h" />
+    <ClInclude Include="edge_version.h" />
+    <ClInclude Include="geom\edgegeom.h">
+      <Filter>geom</Filter>
+    </ClInclude>
+    <ClInclude Include="geom\edgegeom_attributes.h">
+      <Filter>geom</Filter>
+    </ClInclude>
+    <ClInclude Include="geom\edgegeom_compress.h">
+      <Filter>geom</Filter>
+    </ClInclude>
+    <ClInclude Include="geom\edgegeom_config.h">
+      <Filter>geom</Filter>
+    </ClInclude>
+    <ClInclude Include="geom\edgegeom_decompress.h">
+      <Filter>geom</Filter>
+    </ClInclude>
+    <ClInclude Include="geom\edgegeom_internal.h">
+      <Filter>geom</Filter>
+    </ClInclude>
+    <ClInclude Include="geom\edgegeom_masks.h">
+      <Filter>geom</Filter>
+    </ClInclude>
+    <ClInclude Include="geom\edgegeom_structs.h">
+      <Filter>geom</Filter>
+    </ClInclude>
+    <ClInclude Include="libedgegeomtool\libedgegeomtool.h">
+      <Filter>libedgegeomtool</Filter>
+    </ClInclude>
+    <ClInclude Include="libedgegeomtool\libedgegeomtool_internal.h">
+      <Filter>libedgegeomtool</Filter>
+    </ClInclude>
+    <ClInclude Include="libedgegeomtool\libedgegeomtool_wrap.h">
+      <Filter>libedgegeomtool</Filter>
+    </ClInclude>
+    <ClInclude Include="post\edgepost.h">
+      <Filter>post</Filter>
+    </ClInclude>
+    <ClInclude Include="post\edgepost_framework_spu.h">
+      <Filter>post</Filter>
+    </ClInclude>
+    <ClInclude Include="post\edgepost_internals.h">
+      <Filter>post</Filter>
+    </ClInclude>
+    <ClInclude Include="post\edgepost_ppu.h">
+      <Filter>post</Filter>
+    </ClInclude>
+    <ClInclude Include="post\edgepost_spu.h">
+      <Filter>post</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="geom\edgegeom.cpp">
+      <Filter>geom</Filter>
+    </ClCompile>
+    <ClCompile Include="geom\edgegeom_c.cpp">
+      <Filter>geom</Filter>
+    </ClCompile>
+    <ClCompile Include="geom\edgegeom_compress.cpp">
+      <Filter>geom</Filter>
+    </ClCompile>
+    <ClCompile Include="geom\edgegeom_compress_c.cpp">
+      <Filter>geom</Filter>
+    </ClCompile>
+    <ClCompile Include="geom\edgegeom_cull.cpp">
+      <Filter>geom</Filter>
+    </ClCompile>
+    <ClCompile Include="geom\edgegeom_cull_c.cpp">
+      <Filter>geom</Filter>
+    </ClCompile>
+    <ClCompile Include="geom\edgegeom_decompress.cpp">
+      <Filter>geom</Filter>
+    </ClCompile>
+    <ClCompile Include="geom\edgegeom_decompress_c.cpp">
+      <Filter>geom</Filter>
+    </ClCompile>
+    <ClCompile Include="geom\edgegeom_masks.cpp">
+      <Filter>geom</Filter>
+    </ClCompile>
+    <ClCompile Include="geom\edgegeom_occlusion.cpp">
+      <Filter>geom</Filter>
+    </ClCompile>
+    <ClCompile Include="geom\edgegeom_occlusion_c.cpp">
+      <Filter>geom</Filter>
+    </ClCompile>
+    <ClCompile Include="geom\edgegeom_occlusion_main.cpp">
+      <Filter>geom</Filter>
+    </ClCompile>
+    <ClCompile Include="geom\edgegeom_skin.cpp">
+      <Filter>geom</Filter>
+    </ClCompile>
+    <ClCompile Include="geom\edgegeom_skin_c.cpp">
+      <Filter>geom</Filter>
+    </ClCompile>
+    <ClCompile Include="geom\edgegeom_transform.cpp">
+      <Filter>geom</Filter>
+    </ClCompile>
+    <ClCompile Include="geom\edgegeom_transform_c.cpp">
+      <Filter>geom</Filter>
+    </ClCompile>
+    <ClCompile Include="libedgegeomtool\libedgegeomtool_compressindexes.cpp">
+      <Filter>libedgegeomtool</Filter>
+    </ClCompile>
+    <ClCompile Include="libedgegeomtool\libedgegeomtool_internal.cpp">
+      <Filter>libedgegeomtool</Filter>
+    </ClCompile>
+    <ClCompile Include="libedgegeomtool\libedgegeomtool_kcacheoptimizer.cpp">
+      <Filter>libedgegeomtool</Filter>
+    </ClCompile>
+    <ClCompile Include="libedgegeomtool\libedgegeomtool_makeblendshapebuffers.cpp">
+      <Filter>libedgegeomtool</Filter>
+    </ClCompile>
+    <ClCompile Include="libedgegeomtool\libedgegeomtool_makebuffers.cpp">
+      <Filter>libedgegeomtool</Filter>
+    </ClCompile>
+    <ClCompile Include="libedgegeomtool\libedgegeomtool_partitioner.cpp">
+      <Filter>libedgegeomtool</Filter>
+    </ClCompile>
+    <ClCompile Include="libedgegeomtool\libedgegeomtool_triangulator.cpp">
+      <Filter>libedgegeomtool</Filter>
+    </ClCompile>
+    <ClCompile Include="libedgegeomtool\libedgegeomtool_vertexformats.cpp">
+      <Filter>libedgegeomtool</Filter>
+    </ClCompile>
+    <ClCompile Include="libedgegeomtool\libedgegeomtool_vertexmerger.cpp">
+      <Filter>libedgegeomtool</Filter>
+    </ClCompile>
+    <ClCompile Include="libedgegeomtool\libedgegeomtool_wrap.cpp">
+      <Filter>libedgegeomtool</Filter>
+    </ClCompile>
+    <ClCompile Include="post\edgepost_borders.cpp">
+      <Filter>post</Filter>
+    </ClCompile>
+    <ClCompile Include="post\edgepost_context.cpp">
+      <Filter>post</Filter>
+    </ClCompile>
+    <ClCompile Include="post\edgepost_dma.cpp">
+      <Filter>post</Filter>
+    </ClCompile>
+    <ClCompile Include="post\edgepost_dmalist.cpp">
+      <Filter>post</Filter>
+    </ClCompile>
+    <ClCompile Include="post\edgepost_dof_c.cpp">
+      <Filter>post</Filter>
+    </ClCompile>
+    <ClCompile Include="post\edgepost_execute.cpp">
+      <Filter>post</Filter>
+    </ClCompile>
+    <ClCompile Include="post\edgepost_motionblur_c.cpp">
+      <Filter>post</Filter>
+    </ClCompile>
+    <ClCompile Include="post\edgepost_setup.cpp">
+      <Filter>post</Filter>
+    </ClCompile>
+    <ClCompile Include="post\edgepost_workload.cpp">
+      <Filter>post</Filter>
+    </ClCompile>
+    <ClCompile Include="post\edgepost_workload_ppu.cpp">
+      <Filter>post</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="post\edgepost_argb8tofloats.spa">
+      <Filter>post</Filter>
+    </None>
+    <None Include="post\edgepost_bloomcapture.spa">
+      <Filter>post</Filter>
+    </None>
+    <None Include="post\edgepost_copymemory.spa">
+      <Filter>post</Filter>
+    </None>
+    <None Include="post\edgepost_dof.spa">
+      <Filter>post</Filter>
+    </None>
+    <None Include="post\edgepost_dof_fuzziness.spa">
+      <Filter>post</Filter>
+    </None>
+    <None Include="post\edgepost_dof_premultiply.spa">
+      <Filter>post</Filter>
+    </None>
+    <None Include="post\edgepost_downsample.spa">
+      <Filter>post</Filter>
+    </None>
+    <None Include="post\edgepost_downsample_minmax.spa">
+      <Filter>post</Filter>
+    </None>
+    <None Include="post\edgepost_extractdepth.spa">
+      <Filter>post</Filter>
+    </None>
+    <None Include="post\edgepost_floattograyscale.spa">
+      <Filter>post</Filter>
+    </None>
+    <None Include="post\edgepost_fp16tofloats.spa">
+      <Filter>post</Filter>
+    </None>
+    <None Include="post\edgepost_gauss1x7f.spa">
+      <Filter>post</Filter>
+    </None>
+    <None Include="post\edgepost_gauss7x1f.spa">
+      <Filter>post</Filter>
+    </None>
+    <None Include="post\edgepost_horizontalgauss.spa">
+      <Filter>post</Filter>
+    </None>
+    <None Include="post\edgepost_motionblur.spa">
+      <Filter>post</Filter>
+    </None>
+    <None Include="post\edgepost_ropaddsat.spa">
+      <Filter>post</Filter>
+    </None>
+    <None Include="post\edgepost_ropblend.spa">
+      <Filter>post</Filter>
+    </None>
+    <None Include="post\edgepost_ropcombine.spa">
+      <Filter>post</Filter>
+    </None>
+    <None Include="post\edgepost_ropmodulate.spa">
+      <Filter>post</Filter>
+    </None>
+    <None Include="post\edgepost_upsample.spa">
+      <Filter>post</Filter>
+    </None>
+    <None Include="post\edgepost_verticalgauss.spa">
+      <Filter>post</Filter>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="post\edgepost_helpers.inc">
+      <Filter>post</Filter>
+    </None>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,336 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="tools_ng\etc\projgen">
+      <UniqueIdentifier>{C3FD447F-C90D-6CF0-75B0-C1EC4BCE7A67}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Tree">
+      <UniqueIdentifier>{CB715A8A-21DA-5B0E-F35E-0AB30796E2F8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="SerializedObjects\Legacy">
+      <UniqueIdentifier>{73F68733-344E-BCB1-1102-243F9C5D0E6F}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="SerializedObjects">
+      <UniqueIdentifier>{81762AF2-D75F-103A-E519-227564302272}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="REST">
+      <UniqueIdentifier>{506052C9-E97D-7AC0-A224-0CAA11514938}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Structure">
+      <UniqueIdentifier>{847E43C5-9839-11F1-A944-E26E6FDF8D5B}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ExternalStructures">
+      <UniqueIdentifier>{FF787E90-18A7-3770-E324-484D5298435D}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Visitor">
+      <UniqueIdentifier>{9D7E539A-F4A6-D9AB-8C36-E84CE2EDD1C6}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="manager.h" />
+    <ClInclude Include="formatinfo.h" />
+    <ClInclude Include="macros.h" />
+    <ClInclude Include="optimisations.h" />
+    <ClInclude Include="tree.h">
+      <Filter>Tree</Filter>
+    </ClInclude>
+    <ClInclude Include="treenode.h">
+      <Filter>Tree</Filter>
+    </ClInclude>
+    <ClInclude Include="psobyteswap.h">
+      <Filter>SerializedObjects</Filter>
+    </ClInclude>
+    <ClInclude Include="psoconsts.h">
+      <Filter>SerializedObjects</Filter>
+    </ClInclude>
+    <ClInclude Include="psodata.h">
+      <Filter>SerializedObjects</Filter>
+    </ClInclude>
+    <ClInclude Include="psodebug.h">
+      <Filter>SerializedObjects</Filter>
+    </ClInclude>
+    <ClInclude Include="psofaketypes.h">
+      <Filter>SerializedObjects</Filter>
+    </ClInclude>
+    <ClInclude Include="psofile.h">
+      <Filter>SerializedObjects</Filter>
+    </ClInclude>
+    <ClInclude Include="psoschema.h">
+      <Filter>SerializedObjects</Filter>
+    </ClInclude>
+    <ClInclude Include="psoptr.h">
+      <Filter>SerializedObjects</Filter>
+    </ClInclude>
+    <ClInclude Include="psorscbuilder.h">
+      <Filter>SerializedObjects</Filter>
+    </ClInclude>
+    <ClInclude Include="psorscparserbuilder.h">
+      <Filter>SerializedObjects</Filter>
+    </ClInclude>
+    <ClInclude Include="psoresource.h">
+      <Filter>SerializedObjects</Filter>
+    </ClInclude>
+    <ClInclude Include="psotypes.h">
+      <Filter>SerializedObjects</Filter>
+    </ClInclude>
+    <ClInclude Include="psoschemadata.h">
+      <Filter>SerializedObjects</Filter>
+    </ClInclude>
+    <ClInclude Include="ifffile.h">
+      <Filter>SerializedObjects\Legacy</Filter>
+    </ClInclude>
+    <ClInclude Include="psobuilder.h">
+      <Filter>SerializedObjects\Legacy</Filter>
+    </ClInclude>
+    <ClInclude Include="psoparserbuilder.h">
+      <Filter>SerializedObjects\Legacy</Filter>
+    </ClInclude>
+    <ClInclude Include="psobuilderstructs.h">
+      <Filter>SerializedObjects\Legacy</Filter>
+    </ClInclude>
+    <ClInclude Include="restparserservices.h">
+      <Filter>REST</Filter>
+    </ClInclude>
+    <ClInclude Include="structure.h">
+      <Filter>Structure</Filter>
+    </ClInclude>
+    <ClInclude Include="rtstructure.h">
+      <Filter>Structure</Filter>
+    </ClInclude>
+    <ClInclude Include="member.h">
+      <Filter>Structure</Filter>
+    </ClInclude>
+    <ClInclude Include="memberdata.h">
+      <Filter>Structure</Filter>
+    </ClInclude>
+    <ClInclude Include="membersimple.h">
+      <Filter>Structure</Filter>
+    </ClInclude>
+    <ClInclude Include="membersimpledata.h">
+      <Filter>Structure</Filter>
+    </ClInclude>
+    <ClInclude Include="memberstruct.h">
+      <Filter>Structure</Filter>
+    </ClInclude>
+    <ClInclude Include="memberstructdata.h">
+      <Filter>Structure</Filter>
+    </ClInclude>
+    <ClInclude Include="memberstring.h">
+      <Filter>Structure</Filter>
+    </ClInclude>
+    <ClInclude Include="memberstringdata.h">
+      <Filter>Structure</Filter>
+    </ClInclude>
+    <ClInclude Include="memberarray.h">
+      <Filter>Structure</Filter>
+    </ClInclude>
+    <ClInclude Include="memberarraydata.h">
+      <Filter>Structure</Filter>
+    </ClInclude>
+    <ClInclude Include="membervector.h">
+      <Filter>Structure</Filter>
+    </ClInclude>
+    <ClInclude Include="membervectordata.h">
+      <Filter>Structure</Filter>
+    </ClInclude>
+    <ClInclude Include="memberenum.h">
+      <Filter>Structure</Filter>
+    </ClInclude>
+    <ClInclude Include="memberenumdata.h">
+      <Filter>Structure</Filter>
+    </ClInclude>
+    <ClInclude Include="membermatrix.h">
+      <Filter>Structure</Filter>
+    </ClInclude>
+    <ClInclude Include="membermatrixdata.h">
+      <Filter>Structure</Filter>
+    </ClInclude>
+    <ClInclude Include="membermap.h">
+      <Filter>Structure</Filter>
+    </ClInclude>
+    <ClInclude Include="membermapiterator.h">
+      <Filter>Structure</Filter>
+    </ClInclude>
+    <ClInclude Include="membermapinterface.h">
+      <Filter>Structure</Filter>
+    </ClInclude>
+    <ClInclude Include="membermapdata.h">
+      <Filter>Structure</Filter>
+    </ClInclude>
+    <ClInclude Include="delegateholder.h">
+      <Filter>Structure</Filter>
+    </ClInclude>
+    <ClInclude Include="distructure.h">
+      <Filter>Structure</Filter>
+    </ClInclude>
+    <ClInclude Include="codegenutils.h">
+      <Filter>Structure</Filter>
+    </ClInclude>
+    <ClInclude Include="extstructure.h">
+      <Filter>ExternalStructures</Filter>
+    </ClInclude>
+    <ClInclude Include="structdefs.h">
+      <Filter>ExternalStructures</Filter>
+    </ClInclude>
+    <ClInclude Include="visitor.h">
+      <Filter>Visitor</Filter>
+    </ClInclude>
+    <ClInclude Include="visitorinit.h">
+      <Filter>Visitor</Filter>
+    </ClInclude>
+    <ClInclude Include="visitorxml.h">
+      <Filter>Visitor</Filter>
+    </ClInclude>
+    <ClInclude Include="visitortree.h">
+      <Filter>Visitor</Filter>
+    </ClInclude>
+    <ClInclude Include="visitorutils.h">
+      <Filter>Visitor</Filter>
+    </ClInclude>
+    <ClInclude Include="visitorvalidate.h">
+      <Filter>Visitor</Filter>
+    </ClInclude>
+    <ClInclude Include="visitorwidgets.h">
+      <Filter>Visitor</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="manager.cpp" />
+    <ClCompile Include="formatinfo.cpp" />
+    <ClCompile Include="tree.cpp">
+      <Filter>Tree</Filter>
+    </ClCompile>
+    <ClCompile Include="treenode.cpp">
+      <Filter>Tree</Filter>
+    </ClCompile>
+    <ClCompile Include="psobyteswap.cpp">
+      <Filter>SerializedObjects</Filter>
+    </ClCompile>
+    <ClCompile Include="psoconsts.cpp">
+      <Filter>SerializedObjects</Filter>
+    </ClCompile>
+    <ClCompile Include="psodata.cpp">
+      <Filter>SerializedObjects</Filter>
+    </ClCompile>
+    <ClCompile Include="psodebug.cpp">
+      <Filter>SerializedObjects</Filter>
+    </ClCompile>
+    <ClCompile Include="psofaketypes.cpp">
+      <Filter>SerializedObjects</Filter>
+    </ClCompile>
+    <ClCompile Include="psofile_parser.cpp">
+      <Filter>SerializedObjects</Filter>
+    </ClCompile>
+    <ClCompile Include="psofile_fixup.cpp">
+      <Filter>SerializedObjects</Filter>
+    </ClCompile>
+    <ClCompile Include="psofile.cpp">
+      <Filter>SerializedObjects</Filter>
+    </ClCompile>
+    <ClCompile Include="psoschema.cpp">
+      <Filter>SerializedObjects</Filter>
+    </ClCompile>
+    <ClCompile Include="psorscbuilder.cpp">
+      <Filter>SerializedObjects</Filter>
+    </ClCompile>
+    <ClCompile Include="psorscparserbuilder.cpp">
+      <Filter>SerializedObjects</Filter>
+    </ClCompile>
+    <ClCompile Include="psoresource.cpp">
+      <Filter>SerializedObjects</Filter>
+    </ClCompile>
+    <ClCompile Include="psotypes.cpp">
+      <Filter>SerializedObjects</Filter>
+    </ClCompile>
+    <ClCompile Include="psoschemadata.cpp">
+      <Filter>SerializedObjects</Filter>
+    </ClCompile>
+    <ClCompile Include="ifffile.cpp">
+      <Filter>SerializedObjects\Legacy</Filter>
+    </ClCompile>
+    <ClCompile Include="psobuilder.cpp">
+      <Filter>SerializedObjects\Legacy</Filter>
+    </ClCompile>
+    <ClCompile Include="psoparserbuilder.cpp">
+      <Filter>SerializedObjects\Legacy</Filter>
+    </ClCompile>
+    <ClCompile Include="restparserservices.cpp">
+      <Filter>REST</Filter>
+    </ClCompile>
+    <ClCompile Include="structure.cpp">
+      <Filter>Structure</Filter>
+    </ClCompile>
+    <ClCompile Include="rtstructure.cpp">
+      <Filter>Structure</Filter>
+    </ClCompile>
+    <ClCompile Include="member.cpp">
+      <Filter>Structure</Filter>
+    </ClCompile>
+    <ClCompile Include="membersimple.cpp">
+      <Filter>Structure</Filter>
+    </ClCompile>
+    <ClCompile Include="memberstruct.cpp">
+      <Filter>Structure</Filter>
+    </ClCompile>
+    <ClCompile Include="memberstring.cpp">
+      <Filter>Structure</Filter>
+    </ClCompile>
+    <ClCompile Include="memberarray.cpp">
+      <Filter>Structure</Filter>
+    </ClCompile>
+    <ClCompile Include="membervector.cpp">
+      <Filter>Structure</Filter>
+    </ClCompile>
+    <ClCompile Include="memberenum.cpp">
+      <Filter>Structure</Filter>
+    </ClCompile>
+    <ClCompile Include="membermatrix.cpp">
+      <Filter>Structure</Filter>
+    </ClCompile>
+    <ClCompile Include="membermap.cpp">
+      <Filter>Structure</Filter>
+    </ClCompile>
+    <ClCompile Include="distructure.cpp">
+      <Filter>Structure</Filter>
+    </ClCompile>
+    <ClCompile Include="codegenutils.cpp">
+      <Filter>Structure</Filter>
+    </ClCompile>
+    <ClCompile Include="extstructure.cpp">
+      <Filter>ExternalStructures</Filter>
+    </ClCompile>
+    <ClCompile Include="structdefs.cpp">
+      <Filter>ExternalStructures</Filter>
+    </ClCompile>
+    <ClCompile Include="visitor.cpp">
+      <Filter>Visitor</Filter>
+    </ClCompile>
+    <ClCompile Include="visitorinit.cpp">
+      <Filter>Visitor</Filter>
+    </ClCompile>
+    <ClCompile Include="visitorxml.cpp">
+      <Filter>Visitor</Filter>
+    </ClCompile>
+    <ClCompile Include="visitortree.cpp">
+      <Filter>Visitor</Filter>
+    </ClCompile>
+    <ClCompile Include="visitorutils.cpp">
+      <Filter>Visitor</Filter>
+    </ClCompile>
+    <ClCompile Include="visitorvalidate.cpp">
+      <Filter>Visitor</Filter>
+    </ClCompile>
+    <ClCompile Include="visitorwidgets.cpp">
+      <Filter>Visitor</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="extstructure.psc" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="parser.dtx" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="parsermetadata.xsd" />
+  </ItemGroup>
+</Project>

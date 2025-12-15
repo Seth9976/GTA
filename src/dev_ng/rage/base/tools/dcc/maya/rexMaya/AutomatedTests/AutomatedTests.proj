@@ -1,0 +1,28 @@
+<Project DefaultTargets = "CreateSampleExes"	 xmlns="http://schemas.microsoft.com/developer/msbuild/2003" >
+
+  <PropertyGroup>
+    <!--- Set srorc as property could have a which group to select debug / release versions -->
+    <baseToolPath>$(RAGE_ROOT_FOLDER)</baseToolPath>
+    <baseSrcPath>..\..\..\..\..\rage</baseSrcPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <DataFolderCompareTestInfo Include="UnitSphere">
+      <CommandLineToRun>"c:\Program Files\Alias\Maya8.0\bin\mayabatch.exe" -file $(MSBuildProjectDirectory)/source/unitsphere.ma -command \"putenv \"RAGE_REX_EXPORT_AS_ASCII\" \"TRUE\";rageBatchExport(\\\"\\\", \\\"c:/temp/unitsphere\\\")\"</CommandLineToRun>
+      <ExpectedResultFolder>$(MSBuildProjectDirectory)/control/UnitSphere</ExpectedResultFolder>
+      <ActualResultFolder>c:/temp/UnitSphere</ActualResultFolder>
+    </DataFolderCompareTestInfo>
+    <DataFolderCompareTestInfo Include="UnitSphereBound">
+      <CommandLineToRun>"c:\Program Files\Alias\Maya8.0\bin\mayabatch.exe" -file $(MSBuildProjectDirectory)/source/UnitSphereBound.ma -command \"putenv \"RAGE_REX_EXPORT_AS_ASCII\" \"TRUE\";rageBatchExport(\\\"\\\", \\\"c:/temp/UnitSphereBound\\\")\"</CommandLineToRun>
+      <ExpectedResultFolder>$(MSBuildProjectDirectory)/control/UnitSphereBound</ExpectedResultFolder>
+      <ActualResultFolder>c:/temp/UnitSphereBound</ActualResultFolder>
+    </DataFolderCompareTestInfo>
+  </ItemGroup>
+    
+  <Target Name="TestEveryThing" DependsOnTargets="DataFolderCompareTest">
+  </Target>
+
+  <Import Project="$(baseSrcPath)/qa/AutomatedTests/AutomatedTests.targets" />
+
+</Project>
+

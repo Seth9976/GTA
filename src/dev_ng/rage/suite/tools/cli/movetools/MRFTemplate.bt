@@ -1,0 +1,1207 @@
+//--------------------------------------
+//--- 010 Editor v2.1.4 Binary Template
+//
+// File:
+// Author:
+// Revision:
+// Purpose:
+//--------------------------------------
+
+struct Reference
+{
+	int length;
+	char filename[length];
+};
+
+struct MRFFileHeader
+{
+	char id[4];
+	int versionMajor;
+	int versionMinor;
+	int versionPatch;
+	int versionIsDev;
+	int size;
+	int stringSize;
+	int numReferences;
+	Reference references[numReferences] <optimize=false>;
+};
+
+struct Request
+{
+	uint key;
+	uint index;
+};
+
+struct Flag
+{
+	uint key;
+	uint index;
+};
+
+struct TransitionCondition
+{
+	ushort type;
+	ushort flagWhenPassed;
+	if( type == 0 )// in range
+	{
+		uint signalHash;
+		float upperValue;
+		float lowerValue;
+	}
+	else if( type == 1 )// not in range
+	{
+		uint signalHash;
+		float upperValue;
+		float lowerValue;
+	}
+	else if( type == 2 )// on request
+	{
+		uint requestIdx;
+		uint notSet;
+	}
+	else if( type == 3 )// on flag
+	{
+		uint flagIdx;
+		uint notSet;
+	}
+	else if( type == 4 )// at event
+	{
+		uint eventHash;
+	}
+	else if( type == 5 )// greater than
+	{
+		uint signalHash;
+		float triggerValue;
+	}
+	else if( type == 6 )// greater than equal
+	{
+		uint signalHash;
+		float triggerValue;
+	}
+	else if( type == 7 )// less than
+	{
+		uint signalHash;
+		float triggerValue;
+	}
+	else if( type == 8 )// less than equal
+	{
+		uint signalHash;
+		float triggerValue;
+	}
+	else if( type == 9 )// lifetime greater than
+	{
+		float triggerValue;
+	}
+	else if( type == 10 )// lifetime less than
+	{
+		float triggerValue;
+	}
+};
+
+struct Transition
+{
+	uint type : 1;
+	uint enableTransitionWeightSignal : 1;
+	uint blockUpdateAfterTransition : 1;
+	uint durationFromSignal : 1;
+	uint size : 16;
+	uint numConditions : 4;
+	uint modifierValue : 3;
+	uint reevaluate : 1;
+	uint syncType : 2;
+	uint hasFilter : 1;
+	uint isDynamic : 1;
+	uint syncEvent;
+	float duration;
+	uint durationParameterHash;
+	uint transitionWeightHash;
+	uint destinationOffset;
+    
+	local uint conditionsStartPos = FTell();
+	TransitionCondition conditions[numConditions] <optimize = false>;
+	local uint conditionsEndPos = FTell();
+	local uint transitionsSize = conditionsEndPos - conditionsStartPos ;
+	if( hasFilter )
+	{
+        	char filterFilename[size - 24 - transitionsSize];
+	}
+};
+
+struct Parameter
+{
+	uint nameHash;
+	ushort targetIndex;
+	ushort type;
+	uint index;
+};
+
+struct Event
+{
+	ushort targetIndex;
+	ushort type;
+	uint hash;
+};
+
+struct Output
+{
+	uint nameHash;
+	ushort targetIndex;
+	ushort type;
+	uint index;
+};
+
+struct CurveKeyframe
+{
+	uint zero;
+	float key;
+	float m;
+	float b;
+};
+
+struct Operation
+{
+	uint type;
+	switch(type)
+	{
+		case 0:
+		case 3:
+		case 4:
+			uint zero;
+			break;
+		case 1:
+			float value;
+			break;
+		case 2:
+			uint hash;
+			break;
+		case 5:
+			uint zero;
+			float minClamp;
+			float maxClamp;
+			int numKeyframes;
+			uint keyframesOffset;
+			CurveKeyframe keyframes[numKeyframes];
+			break;
+	}
+};
+
+struct Operator
+{
+	ushort targetNodeIndex;
+	ushort targetAttributeType;
+	ushort size;
+	ushort targetAttributeIndex;
+	Operation operations[size / 8] <optimize = false>;
+};
+
+struct Node;
+
+struct NodeOffset
+{
+	uint nameHash;
+	uint offset;
+};
+
+struct StateMachineNode// 1
+{
+	uint outputOffset;
+	byte enterEvent;
+	byte exitEvent;
+	byte numChildNodes;
+	byte numTransitions;
+	uint enterEventHash;
+	uint exitEventHash;
+	uint transitionsOffset;
+	NodeOffset nodeOffsets[numChildNodes];
+	Transition transitions[numTransitions] <optimize = false>;
+	Node childNodes[numChildNodes] <optimize=false>;
+};
+
+struct TailNode// 2
+{
+};
+
+struct InlineStateMachineNode// 3
+{
+	uint outputOffset;
+	byte enterEvent;
+	byte exitEvent;
+	byte numChildNodes;
+	byte numTransitions;
+	uint enterEventHash;
+	uint exitEventHash;
+	uint transitionsOffset;
+	uint inputOffset;
+	NodeOffset nodeOffsets[numChildNodes];
+	Transition transitions[numTransitions] <optimize = false>;
+	Node childNodes[numChildNodes] <optimize=false>;
+};
+
+struct AnimationNode// 4
+{
+	uint animType : 2;
+	uint phaseType : 2;
+	uint rateType : 2;
+	uint deltaType : 2;
+	uint loopedType : 2;
+	uint absoluteType : 2;
+
+	if(animType == 1)
+	{
+		uint filenameLength;
+		char filename[filenameLength];
+	}
+	else if(animType == 2)
+		uint hash;
+	if(phaseType == 1)
+		float phaseValue;
+	else if(phaseType == 2)
+		uint phaseHash;
+	if(rateType == 1)
+		float rateValue;
+	else if(rateType == 2)
+		uint rateHash;
+	if(deltaType == 1)
+		float deltaValue;
+	else if(deltaType == 2)
+		uint deltaHash;
+	if(loopedType == 1)
+		uint loopedValue;
+	else if(loopedType == 2)
+		uint loopedHash;
+	if(absoluteType == 1)
+		uint absoluteValue;
+	else if(absoluteType == 2)
+		uint absoluteHash;
+};
+
+struct Blend2Node// 5
+{
+	uint weight : 2;
+	uint filter : 2;
+    uint unused1 : 3;
+    uint source0immutable : 1;
+    uint source1immutable : 1;
+    uint unused2 : 3;
+    uint source0influence : 2;
+    uint source1influence : 2;
+	uint unused2 : 3;
+	uint sync : 2;
+	uint unused3 : 10;
+    uint mergeblend : 1;
+	uint source0Offset;
+	uint source1Offset;
+	if( sync == 1 )
+		uint syncTag;
+	if( weight == 1 )
+		uint weightHash;
+	else if ( weight == 2 )
+		float weightValue;
+	if ( filter == 1 )
+	{
+		uint filterLength;
+		char filterTemplate[filterLength];
+	}
+	else if ( filter == 2 )
+		uint filterHash;
+};
+
+struct Add2Node// 6
+{
+	uint weight : 2;
+	uint filter : 2;
+	uint unused1 : 2;
+    uint transitional : 1;
+    uint source0immutable: 1;
+    uint source1immutable: 1;
+    uint unused2 : 3;
+    uint source0influence : 2;
+    uint source1influence : 2;
+	uint unused3 : 3;
+	uint sync : 2;
+	uint unused : 11;
+	uint source0Offset;
+	uint source1Offset;
+	if( sync == 1 )
+		uint syncTag;
+	if( weight == 1 )
+		uint weightHash;
+	else if ( weight == 2 )
+		float weightValue;
+	if ( filter == 1 )
+	{
+		uint filterLength;
+		char filterTemplate[filterLength];
+	}
+	else if ( filter == 2 )
+		uint filterHash;
+};
+
+struct FilterNode// 7
+{
+	uint filterType : 2;
+	uint sourceNodeOffset;
+	if(filterType == 1)
+	{
+		uint filenameLength;
+		char filename[filenameLength];
+	}
+	else if (filterType == 2)
+		uint hash;
+};
+
+struct FrameNode// 9
+{
+	uint frameType : 2;
+	uint pad0 : 2;
+	uint ownerType : 2;
+	if( frameType == 2 )
+		uint frameHash;
+	if(ownerType == 1)
+		uint ownerValue;
+	else if(ownerType == 2)
+		uint ownerHash;
+};
+
+struct BlendNNode// 13
+{
+	uint pad0 : 2;
+	uint filterType : 2;
+	uint zeroDestination : 1;
+	uint pad1 : 14;
+	uint synchronizerType : 2;
+	uint pad2 : 5;
+	uint numChildren : 6;
+	if( synchronizerType == 1)
+		uint synchroniserTag;
+	if( filterType == 1 )
+	{
+		uint filenameLength;
+		char filename[filenameLength];
+	}
+	else if( filterType == 2 )
+		uint filterParameterHash;
+	int offsets[numChildren];
+	// Some crazy bit packing shit right here (flippin' game programmers ;-)
+	if( numChildren > 0 )
+	{
+		uint child0WeightType : 4;
+		uint child0FilterType : 4;
+	}
+	if( numChildren > 1 )
+	{
+		uint child1WeightType : 4;
+		uint child1FilterType : 4;
+	}
+	if( numChildren > 2 )
+	{
+		uint child2WeightType : 4;
+		uint child2FilterType : 4;
+	}
+	if( numChildren > 3 )
+	{
+		uint child3WeightType : 4;
+		uint child3FilterType : 4;
+	}
+	if( numChildren > 4 )
+	{
+		uint child4WeightType : 4;
+		uint child4FilterType : 4;
+	}
+	if( numChildren > 5 )
+	{
+		uint child5WeightType : 4;
+		uint child5FilterType : 4;
+	}
+	if( numChildren > 6 )
+	{
+		uint child6WeightType : 4;
+		uint child6FilterType : 4;
+	}
+	if( numChildren > 7 )
+	{
+		uint child7WeightType : 4;
+		uint child7FilterType : 4;
+	}
+	if( numChildren > 0 )
+	{
+		if(child0WeightType == 1)
+			float child0Weight;
+		else if(child0WeightType == 2)
+			uint child0WeightHash;
+		if ( child0FilterType == 1 )
+		{
+			uint child0FilterLength;
+			char child0FilterTemplate[child0FilterLength];
+		}
+		else if ( child0FilterType == 2 )
+			uint child0FilterHash;
+	}
+	if( numChildren > 1 )
+	{
+		if(child1WeightType == 1)
+			float child1Weight;
+		else if(child1WeightType == 2)
+			uint child1WeightHash;
+		if ( child1FilterType == 1 )
+		{
+			uint child1FilterLength;
+			char child1FilterTemplate[child1FilterLength];
+		}
+		else if ( child1FilterType == 2 )
+			uint child1FilterHash;
+	}
+	if( numChildren > 2 )
+	{
+		if(child2WeightType == 1)
+			float child2Weight;
+		else if(child2WeightType == 2)
+			uint child2WeightHash;
+		if ( child2FilterType == 1 )
+		{
+			uint child2FilterLength;
+			char child2FilterTemplate[child2FilterLength];
+		}
+		else if ( child2FilterType == 2 )
+			uint child2FilterHash;
+	}
+	if( numChildren > 3 )
+	{
+		if(child3WeightType == 1)
+			float child3Weight;
+		else if(child3WeightType == 2)
+			uint child3WeightHash;
+		if ( child3FilterType == 1 )
+		{
+			uint child3FilterLength;
+			char child3FilterTemplate[child3FilterLength];
+		}
+		else if ( child3FilterType == 2 )
+			uint child3FilterHash;
+	}
+	if( numChildren > 4 )
+	{
+		if(child4WeightType == 1)
+			float child4Weight;
+		else if(child4WeightType == 2)
+			uint child4WeightHash;
+		if ( child4FilterType == 1 )
+		{
+			uint child4FilterLength;
+			char child4FilterTemplate[child4FilterLength];
+		}
+		else if ( child4FilterType == 2 )
+			uint child4FilterHash;
+	}
+	if( numChildren > 5 )
+	{
+		if(child5WeightType == 1)
+			float child5Weight;
+		else if(child5WeightType == 2)
+			uint child5WeightHash;
+		if ( child5FilterType == 1 )
+		{
+			uint child5FilterLength;
+			char child5FilterTemplate[child5FilterLength];
+		}
+		else if ( child5FilterType == 2 )
+			uint child5FilterHash;
+	}
+	if( numChildren > 6 )
+	{
+		if(child6WeightType == 1)
+			float child6Weight;
+		else if(child6WeightType == 2)
+			uint child6WeightHash;
+		if ( child6FilterType == 1 )
+		{
+			uint child6FilterLength;
+			char child6FilterTemplate[child6FilterLength];
+		}
+		else if ( child6FilterType == 2 )
+			uint child6FilterHash;
+	}
+	if( numChildren > 7 )
+	{
+		if(child7WeightType == 1)
+			float child7Weight;
+		else if(child7WeightType == 2)
+			uint child7WeightHash;
+		if ( child7FilterType == 1 )
+		{
+			uint child7FilterLength;
+			char child7FilterTemplate[child7FilterLength];
+		}
+		else if ( child7FilterType == 2 )
+			uint child7FilterHash;
+	}
+};
+
+struct ClipNode// 15
+{
+	uint clipType : 2;
+	uint phaseType : 2;
+	uint rateType : 2;
+	uint deltaType : 2;
+	uint loopedType : 2;
+	uint zeroWeightSync : 1;
+	if(clipType == 1)
+	{
+		uint context;
+		if( context == 0 )// variable clip set
+		{
+			uint variableClipSetBankHash;
+			uint variableClipSetClipHash;
+		}
+		else if( context == 1 )// clip dictionary clip
+		{
+			uint clipDictionaryBankHash;
+			uint clipDictionaryClipHash;
+		}
+		else if( context == 2 )// absolute clip set
+		{
+			uint absoluteClipSetBankHash;
+			uint absoluteClipSetClipHash;
+		}
+		else if( context == 3 )// local file
+		{
+			uint localFileHash;
+		}
+	}
+	else if(clipType == 2)
+		uint clipHash;
+	if(phaseType == 1)
+		float phaseValue;
+	else if(phaseType == 2)
+		uint phaseHash;
+	if(rateType == 1)
+		float rateValue;
+	else if(rateType == 2)
+		uint rateHash;
+	if(deltaType == 1)
+		float deltaValue;
+	else if(deltaType == 2)
+		uint deltaHash;
+	if(loopedType == 1)
+		uint loopedValue;
+	else if(loopedType == 2)
+		uint loopedHash;
+};
+
+struct ExtrapolateNode// 18
+{
+	uint dampingType : 4;
+	uint lastFrameType : 4;
+	uint ownLastFrameType : 4;
+	uint deltaFrameType : 4;
+	uint ownDeltaFrameType : 4;
+	uint deltaTimeType : 4;
+
+    uint sourceNodeOffset;
+
+	if( dampingType == 1 )
+		float dampingValue;
+	else if( dampingType == 2 )
+		uint dampingHash;
+	if(lastFrameType == 2)
+		uint lastFrameHash;
+	if(ownLastFrameType == 1)
+		uint ownLastFrame;
+	if(deltaFrameType == 2)
+		uint deltaFrameHash;
+	if(ownDeltaFrameType == 1)
+		uint ownDeltaFrame;
+	if(deltaTimeType == 1)
+		float deltaTimeValue;
+	else if(deltaTimeType == 2)
+		uint deltaTimeHash;
+};
+
+struct ExpressionNode// 19
+{
+	uint expressionsType: 2;
+	uint weight: 2;
+	uint sourceNodeOffset;
+	if(expressionsType == 1)
+	{
+		uint filenameLength;
+		char filename[filenameLength];
+	}
+	else if(expressionsType == 2)
+		uint hash;
+
+	if( weight == 1 )
+		float weightValue;
+	else if ( weight == 2 )
+		uint weightHash;
+};
+
+struct CaptureNode// 20
+{
+	uint frameType : 4;
+	uint ownerType : 2;
+	uint sourceNodeOffset;
+	if(frameType == 2)
+		uint frameHash;
+	if(ownerType == 1)
+		uint ownerValue;
+};
+
+struct AddNNode// 22
+{
+	uint pad0 : 2;
+	uint filterType : 2;
+	uint zeroDestination : 1;
+	uint pad1 : 14;
+	uint synchronizerType : 2;
+	uint pad2 : 5;
+	uint numChildren : 6;
+	if( synchronizerType == 1)
+		uint synchroniserTag;
+	if( filterType == 1 )
+	{
+		uint filenameLength;
+		char filename[filenameLength];
+	}
+	else if( filterType == 2 )
+		uint filterParameterHash;
+	uint offsets[numChildren];
+	// Some crazy bit packing shit right here (flippin' game programmers ;-)
+	if( numChildren > 0 )
+	{
+		uint child0WeightType : 4;
+		uint child0FilterType : 4;
+	}
+	if( numChildren > 1 )
+	{
+		uint child1WeightType : 4;
+		uint child1FilterType : 4;
+	}
+	if( numChildren > 2 )
+	{
+		uint child2WeightType : 4;
+		uint child2FilterType : 4;
+	}
+	if( numChildren > 3 )
+	{
+		uint child3WeightType : 4;
+		uint child3FilterType : 4;
+	}
+	if( numChildren > 4 )
+	{
+		uint child4WeightType : 4;
+		uint child4FilterType : 4;
+	}
+	if( numChildren > 5 )
+	{
+		uint child5WeightType : 4;
+		uint child5FilterType : 4;
+	}
+	if( numChildren > 6 )
+	{
+		uint child6WeightType : 4;
+		uint child6FilterType : 4;
+	}
+	if( numChildren > 7 )
+	{
+		uint child7WeightType : 4;
+		uint child7FilterType : 4;
+	}
+	if( numChildren > 0 )
+	{
+		if(child0WeightType == 1)
+			float child0Weight;
+		else if(child0WeightType == 2)
+			uint child0WeightHash;
+		if ( child0FilterType == 1 )
+		{
+			uint child0FilterLength;
+			char child0FilterTemplate[child0FilterLength];
+		}
+		else if ( child0FilterType == 2 )
+			uint child0FilterHash;
+	}
+	if( numChildren > 1 )
+	{
+		if(child1WeightType == 1)
+			float child1Weight;
+		else if(child1WeightType == 2)
+			uint child1WeightHash;
+		if ( child1FilterType == 1 )
+		{
+			uint child1FilterLength;
+			char child1FilterTemplate[child1FilterLength];
+		}
+		else if ( child1FilterType == 2 )
+			uint child1FilterHash;
+	}
+	if( numChildren > 2 )
+	{
+		if(child2WeightType == 1)
+			float child2Weight;
+		else if(child2WeightType == 2)
+			uint child2WeightHash;
+		if ( child2FilterType == 1 )
+		{
+			uint child2FilterLength;
+			char child2FilterTemplate[child2FilterLength];
+		}
+		else if ( child2FilterType == 2 )
+			uint child2FilterHash;
+	}
+	if( numChildren > 3 )
+	{
+		if(child3WeightType == 1)
+			float child3Weight;
+		else if(child3WeightType == 2)
+			uint child3WeightHash;
+		if ( child3FilterType == 1 )
+		{
+			uint child3FilterLength;
+			char child3FilterTemplate[child3FilterLength];
+		}
+		else if ( child3FilterType == 2 )
+			uint child3FilterHash;
+	}
+	if( numChildren > 4 )
+	{
+		if(child4WeightType == 1)
+			float child4Weight;
+		else if(child4WeightType == 2)
+			uint child4WeightHash;
+		if ( child4FilterType == 1 )
+		{
+			uint child4FilterLength;
+			char child4FilterTemplate[child4FilterLength];
+		}
+		else if ( child4FilterType == 2 )
+			uint child4FilterHash;
+	}
+	if( numChildren > 5 )
+	{
+		if(child5WeightType == 1)
+			float child5Weight;
+		else if(child5WeightType == 2)
+			uint child5WeightHash;
+		if ( child5FilterType == 1 )
+		{
+			uint child5FilterLength;
+			char child5FilterTemplate[child5FilterLength];
+		}
+		else if ( child5FilterType == 2 )
+			uint child5FilterHash;
+	}
+	if( numChildren > 6 )
+	{
+		if(child6WeightType == 1)
+			float child6Weight;
+		else if(child6WeightType == 2)
+			uint child6WeightHash;
+		if ( child6FilterType == 1 )
+		{
+			uint child6FilterLength;
+			char child6FilterTemplate[child6FilterLength];
+		}
+		else if ( child6FilterType == 2 )
+			uint child6FilterHash;
+	}
+	if( numChildren > 7 )
+	{
+		if(child7WeightType == 1)
+			float child7Weight;
+		else if(child7WeightType == 2)
+			uint child7WeightHash;
+		if ( child7FilterType == 1 )
+		{
+			uint child7FilterLength;
+			char child7FilterTemplate[child7FilterLength];
+		}
+		else if ( child7FilterType == 2 )
+			uint child7FilterHash;
+	}
+};
+
+struct IdentityNode// 23
+{
+};
+
+struct Merge2Node// 24
+{
+	uint filter : 2;
+	uint source0InfluenceFlag : 2;
+	uint source1InfluenceFlag : 2;
+	uint unused1 : 13;
+	uint sync : 2;
+	uint unused : 11;
+	uint source0Offset;
+	uint source1Offset;
+	if( sync == 1 )
+		uint syncTag;
+	if ( filter == 1 )
+	{
+		uint filterLength;
+		char filterTemplate[filterLength];
+	}
+	else if ( filter == 2 )
+		uint filterHash;
+};
+
+struct PoseNode// 25
+{
+	uint flags : 32;
+    if( flags != 0)
+        uint anotherInt;
+};
+
+struct MergeNNode// 26
+{
+	uint pad0 : 2;
+	uint filterType : 2;
+	uint zeroDestination : 1;
+	uint pad1 : 14;
+	uint synchronizerType : 2;
+	uint pad2 : 5;
+	uint numChildren : 6;
+	if( synchronizerType == 1)
+		uint synchroniserTag;
+	if( filterType == 1 )
+	{
+		uint filenameLength;
+		char filename[filenameLength];
+	}
+	else if( filterType == 2 )
+		uint filterParameterHash;
+	uint offsets[numChildren];
+	// Some crazy bit packing shit right here (flippin' game programmers ;-)
+	if( numChildren > 0 )
+	{
+		uint child0WeightType : 4;
+		uint child0FilterType : 4;
+	}
+	if( numChildren > 1 )
+	{
+		uint child1WeightType : 4;
+		uint child1FilterType : 4;
+	}
+	if( numChildren > 2 )
+	{
+		uint child2WeightType : 4;
+		uint child2FilterType : 4;
+	}
+	if( numChildren > 3 )
+	{
+		uint child3WeightType : 4;
+		uint child3FilterType : 4;
+	}
+	if( numChildren > 4 )
+	{
+		uint child4WeightType : 4;
+		uint child4FilterType : 4;
+	}
+	if( numChildren > 5 )
+	{
+		uint child5WeightType : 4;
+		uint child5FilterType : 4;
+	}
+	if( numChildren > 6 )
+	{
+		uint child6WeightType : 4;
+		uint child6FilterType : 4;
+	}
+	if( numChildren > 7 )
+	{
+		uint child7WeightType : 4;
+		uint child7FilterType : 4;
+	}
+	if( numChildren > 0 )
+	{
+		if(child0WeightType == 1)
+			float child0Weight;
+		else if(child0WeightType == 2)
+			uint child0WeightHash;
+		if ( child0FilterType == 1 )
+		{
+			uint child0FilterLength;
+			char child0FilterTemplate[child0FilterLength];
+		}
+		else if ( child0FilterType == 2 )
+			uint child0FilterHash;
+	}
+	if( numChildren > 1 )
+	{
+		if(child1WeightType == 1)
+			float child1Weight;
+		else if(child1WeightType == 2)
+			uint child1WeightHash;
+		if ( child1FilterType == 1 )
+		{
+			uint child1FilterLength;
+			char child1FilterTemplate[child1FilterLength];
+		}
+		else if ( child1FilterType == 2 )
+			uint child1FilterHash;
+	}
+	if( numChildren > 2 )
+	{
+		if(child2WeightType == 1)
+			float child2Weight;
+		else if(child2WeightType == 2)
+			uint child2WeightHash;
+		if ( child2FilterType == 1 )
+		{
+			uint child2FilterLength;
+			char child2FilterTemplate[child2FilterLength];
+		}
+		else if ( child2FilterType == 2 )
+			uint child2FilterHash;
+	}
+	if( numChildren > 3 )
+	{
+		if(child3WeightType == 1)
+			float child3Weight;
+		else if(child3WeightType == 2)
+			uint child3WeightHash;
+		if ( child3FilterType == 1 )
+		{
+			uint child3FilterLength;
+			char child3FilterTemplate[child3FilterLength];
+		}
+		else if ( child3FilterType == 2 )
+			uint child3FilterHash;
+	}
+	if( numChildren > 4 )
+	{
+		if(child4WeightType == 1)
+			float child4Weight;
+		else if(child4WeightType == 2)
+			uint child4WeightHash;
+		if ( child4FilterType == 1 )
+		{
+			uint child4FilterLength;
+			char child4FilterTemplate[child4FilterLength];
+		}
+		else if ( child4FilterType == 2 )
+			uint child4FilterHash;
+	}
+	if( numChildren > 5 )
+	{
+		if(child5WeightType == 1)
+			float child5Weight;
+		else if(child5WeightType == 2)
+			uint child5WeightHash;
+		if ( child5FilterType == 1 )
+		{
+			uint child5FilterLength;
+			char child5FilterTemplate[child5FilterLength];
+		}
+		else if ( child5FilterType == 2 )
+			uint child5FilterHash;
+	}
+	if( numChildren > 6 )
+	{
+		if(child6WeightType == 1)
+			float child6Weight;
+		else if(child6WeightType == 2)
+			uint child6WeightHash;
+		if ( child6FilterType == 1 )
+		{
+			uint child6FilterLength;
+			char child6FilterTemplate[child6FilterLength];
+		}
+		else if ( child6FilterType == 2 )
+			uint child6FilterHash;
+	}
+	if( numChildren > 7 )
+	{
+		if(child7WeightType == 1)
+			float child7Weight;
+		else if(child7WeightType == 2)
+			uint child7WeightHash;
+		if ( child7FilterType == 1 )
+		{
+			uint child7FilterLength;
+			char child7FilterTemplate[child7FilterLength];
+		}
+		else if ( child7FilterType == 2 )
+			uint child7FilterHash;
+	}
+};
+
+struct MotionTreeNode// 27
+{
+	uint outputOffset;
+	byte enterEvent;
+	byte exitEvent;
+	byte numChildNodes;
+	byte numTransitions;
+	uint enterEventHash;
+	uint exitEventHash;
+	uint transitionsOffset;
+	uint signalsOffset;
+	uint numSignals;
+	uint eventsOffset;
+	uint numEvents;
+	uint outputParametersOffset;
+	uint numOutputParameters;
+	uint operatorSourceOffset;
+	uint operatorSourceCount;
+	Transition transitions[numTransitions] <optimize=false>;
+	Parameter parameters[numSignals];
+	Event events[numEvents];
+	Output outputs[numOutputParameters];
+	Operator operators[operatorSourceCount] <optimize=false>;
+	Node childNodes[numChildNodes] <optimize=false>;
+	if( !FEof() )
+	{
+		local ushort peekNodeType = ReadUShort(FTell());
+		if(peekNodeType == 2)
+		{
+			char tailNode[8];
+		}
+	}
+};
+
+struct InvalidNode// 28
+{
+};
+
+struct JointLimitNode// 29
+{
+    //uint sourceOffset; this is written in the xml, but not the old mrf export
+};
+
+struct SubnetworkNode// 30
+{
+	uint hashOfName : 32;
+};
+
+struct ReferenceRemapping
+{
+	uint fromNameHash;
+	uint toNameHash;
+};
+
+struct ConstParameter
+{
+	uint type;
+	switch( type )
+	{
+		case 0:// animation
+		case 1:// clip
+		case 2:// expression
+		case 6:// PM
+			uint nameHash;
+			uint filenameOffset;
+			break;
+		case 7:// real
+			uint nameHash;
+			float value;
+			break;
+	}
+};
+
+struct ReferenceNode
+{
+	uint networkHash;
+	uint constParamDataOffset;
+	uint numConstParams;
+	uint numRefParams;
+	uint numRefFlags;
+	uint numRefRequests;
+	ReferenceRemapping refParams[numRefParams];
+	ReferenceRemapping refFlags[numRefFlags];
+	ReferenceRemapping refRequests[numRefRequests];
+	ConstParameter constRefData[numConstParams];
+};
+
+struct Node
+{
+	short type;
+	short childIndex;
+	uint nameHash;
+	switch(type)
+	{
+		case 1:
+			StateMachineNode content;
+			break;
+        	case 2:
+			TailNode content;
+        		break;
+		case 3:
+		       	InlineStateMachineNode content;
+			break;
+		case 4:
+			AnimationNode content;
+			break;
+		case 5:
+			Blend2Node content;
+			break;
+		case 6:
+			Add2Node content;
+			break;
+		case 7:
+			FilterNode content;
+			break;
+		case 9:
+			FrameNode content;
+			break;
+		case 13:
+			BlendNNode content;
+			break;
+		case 15:
+			ClipNode content;
+			break;
+		case 18:
+			ExtrapolateNode content;
+			break;
+		case 19:
+			ExpressionNode content;
+			break;
+		case 20:
+			CaptureNode content;
+			break;
+		case 22:
+			AddNNode content;
+			break;
+		case 23:
+			IdentityNode content;
+			break;
+		case 24:
+			Merge2Node content;
+			break;
+		case 25:
+			PoseNode content;
+			break;
+		case 26:
+			MergeNNode content;
+			break;
+		case 27:
+			MotionTreeNode content;
+			break;
+		case 28:
+            		InvalidNode content;
+			break;
+		case 29:
+            		JointLimitNode content;
+			break;
+		case 30:
+			SubnetworkNode content;
+			break;
+		case 31:
+			ReferenceNode content;
+			break;
+	}
+};
+
+struct MRFFile
+{
+	MRFFileHeader header;
+	int numRequests;
+	Request requests[numRequests];
+	int numFlags;
+	Flag flags[numFlags];
+	Node rootNode;
+	char referenceStringData[header.stringSize];
+};
+
+MRFFile mrfFile;

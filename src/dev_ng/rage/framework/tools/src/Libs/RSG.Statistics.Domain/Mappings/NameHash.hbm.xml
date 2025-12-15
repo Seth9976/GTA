@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<hibernate-mapping assembly="RSG.Statistics.Domain" namespace="RSG.Statistics.Domain.Entities" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="NameHashBase" table="NameHash" abstract="true" discriminator-value="-1">
+    <!-- DomainEntityBase Properties -->
+    <id name="Id" generator="native" />
+    <discriminator column="SubType" type="Int32" />
+    <property name="CreatedOn" not-null="true" />
+
+    <!-- NameHash Properties -->
+    <property name="Name" not-null="true" />
+    <property name="Hash" not-null="true" index="HashIdx" />
+
+    <subclass name="RSG.Statistics.Domain.Entities.Captures.CaptureZone" discriminator-value="0" />
+    
+    <subclass name="RSG.Statistics.Domain.Entities.Captures.CaptureCpuMetric" discriminator-value="1" />
+    <subclass name="RSG.Statistics.Domain.Entities.Captures.CaptureCpuSet" discriminator-value="2" />
+    <subclass name="RSG.Statistics.Domain.Entities.Captures.CaptureMemoryBucketName" discriminator-value="3" />
+    <subclass name="RSG.Statistics.Domain.Entities.Captures.CaptureStreamingMemoryCategoryName" discriminator-value="4" />
+    <subclass name="RSG.Statistics.Domain.Entities.Captures.CaptureStreamingMemoryModuleName" discriminator-value="5" />
+    <subclass name="RSG.Statistics.Domain.Entities.Captures.CaptureThreadName" discriminator-value="6" />
+  </class>
+</hibernate-mapping>

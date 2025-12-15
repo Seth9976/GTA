@@ -1,0 +1,707 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE></TITLE>
+<META http-equiv=Content-Type content="text/html; charset=us-ascii">
+<META content="MSHTML 6.00.2900.2769" name=GENERATOR></HEAD>
+<BODY><B>Subject:</B> RAGE - WR153 API and other changes release notes<BR>
+<DIV><FONT face=Arial size=2>RAGE users,</FONT></DIV>
+<DIV>&nbsp;</DIV>
+<DIV><FONT face=Arial size=2>&nbsp;Below are notes regarding API and other 
+structural changes that are part of the WR153 release of RAGE.&nbsp; This list 
+is intended to capture changes that end-users should be aware of - e.g. changes 
+to API, functionality, module structure, resource versions, command-lines, code 
+semantics, supported external tools, etc.&nbsp; </FONT></DIV>
+<DIV>&nbsp;</DIV>
+<DIV><FONT face=Arial 
+size=2>&nbsp;_____________________________________________</FONT></DIV>
+<DIV>&nbsp;</DIV>
+<DIV><FONT face=Arial size=2>&nbsp;Miscellaneous</FONT></DIV>
+<DIV>&nbsp;</DIV>
+<DIV><FONT face=Arial size=2>&nbsp;*&nbsp;base\tools\xbWatson\xbWatson.sln - 
+Imported a copy of xbWatson from the XeDK into rage. This version has been 
+slightly modified to ignore exceptions thrown by SetThreadName functionality. 
+The title bar has been modified to read "xbWatson [RAGE version]" so we know 
+we're running the correct one.<BR>&nbsp;*&nbsp;(input) Map returns index of the 
+slot just used.<BR>&nbsp;*&nbsp;(bin, systrayrfs) Only fire up the http server 
+(which only ever let you see recent tty output and which files were currently 
+open anyway) if -trusted is on the command line.<BR>&nbsp;*&nbsp;(file, 
+SysTrayRfs) Added basic access control to SysTrayRfs. If you do NOT run with the 
+-trusted command line switch, then the EXEC command is disabled, along with any 
+file operation attempting to access the c: drive, or any file operation that 
+doesn't include a drive letter (to avoid attempts to use relative paths or 
+unintended network shares).<BR>&nbsp;*&nbsp;(SysTrayRfs) By default, SysTrayRfs 
+now has basic access control enabled. It will ban any file access not using a 
+drive letter (to avoid unintended access to network shares or relative paths on 
+the drive SysTrayRfs is invoked from) and will ban any access to the C: drive. 
+It will also ban use of the sysExec function on the remote PC. All of these new 
+protections can be disabled by adding the "-trusted" command line option (after 
+the port number, if necessary). This is flagged as [TRUSTED] in the tooltip so 
+that you know you're running with it.&nbsp; If you used to run builds from the 
+C: drive, you'll need to SUBST a new drive letter 
+instead.<BR>&nbsp;*&nbsp;(system) Added 
+sysMemAllocator::GetLargestAvailableBlock and implemented for miniheapAllocator 
+and sysMemSimpleAllocator. Function returns the largest available contiguous 
+memory block.<BR>&nbsp;*&nbsp;(system) If sysMemSimpleAllocator::DoAllocate() 
+quits due to fragmentation, it now spews the largest available block at the 
+time.<BR>&nbsp;*&nbsp;(data)</FONT></DIV>
+<DIV>&nbsp;</DIV>
+<DIV><FONT face=Arial size=2>&nbsp;&nbsp;*&nbsp;Added 
+STRUCT_CONTAINED_2D_ARRAY_COUNT macro for contained static 2 dimensional 
+arrays<BR>&nbsp;&nbsp;*&nbsp;Added datSwapperGeneric function which can be used 
+in the future to support new datatypes<BR>&nbsp;&nbsp;*&nbsp;Added support for 
+resourincg doubles using the new datSwapperGeneric funciton</FONT></DIV>
+<DIV>&nbsp;</DIV>
+<DIV><FONT face=Arial size=2>&nbsp;*&nbsp;(bin) </FONT></DIV>
+<DIV>&nbsp;</DIV>
+<DIV><FONT face=Arial size=2>&nbsp;&nbsp;*&nbsp;Added a new command line 
+parameter "/ib" which tells the minimonkey to use IncrediBuild instead of do a 
+normal devenv build<BR>&nbsp;&nbsp;*&nbsp;To use IncrediBuild, you must not be 
+requesting a PS2 build (couldn't test this build, if anyone can verify whether 
+or not it works, feel free to change this restriction), and IncrediBuild's 
+BuildConsole.exe must be in the path (default IncrediBuild setup puts its 
+Install directory onto the system path)<BR>&nbsp;&nbsp;*&nbsp;Fixed the usage of 
+the /all command line parameter<BR>&nbsp;&nbsp;*&nbsp;Added timing information 
+to output (just prints start and finish date/time)</FONT></DIV>
+<DIV>&nbsp;</DIV>
+<DIV><FONT face=Arial size=2>&nbsp;*&nbsp;(bin) Turned win32_20 compilation back 
+on by default again; projects that don't want to bother supporting shadermodel 
+2.0 should just force env var COMPILE_WIN32_20=0.<BR>&nbsp;*&nbsp;(bin) If 
+COMPILE_PSN is enabled (the default), intentionally no longer gracefully fail if 
+the SDK isn't properly installed. Everybody on rage doing shader work needs to 
+be checking the PS3 side as well. (Projects can still force COMPILE_PSN=0 to 
+disable PS3 compilation, although I don't recommend that for anybody other than 
+Pong)<BR>&nbsp;*&nbsp;(ControlLibrary) Hooked up the alpha slider in the color 
+picker dialog box. Added an alpha text box as well.<BR>&nbsp;&nbsp;If the 
+UseAlpha property is false, these controls won't be displayed</FONT></DIV>
+<DIV>&nbsp;</DIV><FONT face=Arial size=2>
+<DIV><BR>Resource versions</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>Tester / samples / vewiers</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;*&nbsp;base\tools\xbWatson\xbWatson.sln - See 
+Miscellaneous<BR>&nbsp;*&nbsp;base\tools\ziptools\testcomp.sln - See 
+Tools<BR>&nbsp;*&nbsp;suite\src\aicore\qaitems.sln - See 
+AI<BR>&nbsp;*&nbsp;speedtree\samples\sample_speedtree\sample_speedtree.sln - See 
+Graphics<BR>&nbsp;*&nbsp;suite\samples\sample_rmlighting\sample_rdr2_2Pass.sln - 
+See Graphics<BR>&nbsp;*&nbsp;suite\src\snet\qaitems.sln - See 
+Networking<BR>&nbsp;*&nbsp;speedtree\samples\sample_speedtree\sample_speedtree_grid.sln 
+- See 
+Graphics<BR>&nbsp;*&nbsp;speedtree\samples\sample_speedtree\sample_speedtree_zup.sln 
+- See Graphics<BR>&nbsp;*&nbsp;base\tools\rageBatchMEL/rageBatchMEL.sln - See 
+Tools</DIV>
+<DIV>&nbsp;</DIV>
+<DIV><BR>Tools</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;*&nbsp;(sample_simpleworld) </DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;&nbsp;*&nbsp;Proper calculation of drawable LODs to 
+render<BR>&nbsp;&nbsp;*&nbsp;"Force LOD" override to allow the user to manually 
+set the lod distance used to determine which LOD to 
+render<BR>&nbsp;&nbsp;*&nbsp;Fix for rendering entites which have skeletons but 
+are not skinned.</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;*&nbsp;(rexRAGE) Applied the unit conversion factor also to the bound 
+"situations" in the .type file.<BR>&nbsp;*&nbsp;base\tools\ziptools\testcomp.sln 
+- Rough cut of a new compression algorithm. Typical sliding window (like zip) 
+but uses variable-length encoding on the lengths and offsets, and also supports 
+infinite lookup (I think zlib is limited to 32k or so). The encodings are fixed 
+in code, so the decompression state is very minimal (an offset and a bit 
+accumulator). Not validated yet, work in 
+progress.<BR>&nbsp;*&nbsp;(ragParticleeditor) </DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;&nbsp;*&nbsp;Disabled "Start" button until an emit rule is 
+selected<BR>&nbsp;&nbsp;*&nbsp;Call RemoveBindings at the beginning of 
+FindWidgetHandles, to remove bindings to old widgets. This should fix a crash 
+when loading a new system after pausing the current ones.</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;*&nbsp;(rexRAGE, rexMayaRAGE) Added boolean property 
+"QuadrifyGeometryBounds". This property is used to determine if 
+phBoundGeometry::ConvertTrianglesToQuads is called as part of the geometry bound 
+export process. The property defaults true, maintaining legacy 
+behavior.<BR>&nbsp;*&nbsp;(rexRage) Added unit conversion to export of composite 
+bound transformation matrices.<BR>&nbsp;*&nbsp;(camclient) - The difftuningset 
+widget titles can contain 64 chars instead of 
+32.<BR>&nbsp;*&nbsp;base\tools\rageBatchMEL/rageBatchMEL.sln - Added a really 
+generic tool that allows you to run any arbitrary piece of MEL code on multiple 
+files.<BR>&nbsp;*&nbsp;(rexMayaToGeneric) added rexPropertyPrefixBoundName and 
+implemented<BR>&nbsp;&nbsp;rexPropertyPrefixBoundName::SetupModuleInstance()<BR>&nbsp;*&nbsp;(rexMayaRAGE) 
+register rexPropertyPrefixBoundName in rexWrapper::RegisterModules</DIV>
+<DIV>&nbsp;</DIV>
+<DIV><BR>ATL</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;*&nbsp;(atl) Added a template parameter (called "_Base") to atDNode 
+and atDList. The default value is "atDNodeEmptyClass", which is a class that has 
+no members or functions. This means that, by default, atDNode no longer contains 
+a vtableptr by default. If you need a virtual destructor, set _Base to be a 
+class that has a virtual destructor (like datBase.)<BR>&nbsp;*&nbsp;(atl) Class 
+now self-initialized on first use so that it doesn't depend on global object 
+construction order.</DIV>
+<DIV>&nbsp;</DIV>
+<DIV><BR>Vector</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>Graphics</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;*&nbsp;(speedtree)</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;&nbsp;*&nbsp;Added speedwind library 
+(speedtree\src\speedwind)<BR>&nbsp;&nbsp;*&nbsp;Added new speedtree wrapper 
+(speedtree\src\speedtree)</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;*&nbsp;speedtree\samples\sample_speedtree\sample_speedtree.sln - New 
+speedtree sample to utilize the new speedtree wrapper 
+library<BR>&nbsp;*&nbsp;(sample_rmlighting) 
+<BR>&nbsp;*&nbsp;suite\samples\sample_rmlighting\sample_rdr2_2Pass.sln - First 
+pass rdr2 2-pass shadow map approach. Does not run on 360 now and the code needs 
+to be cleaned up. I submit it now, because Mike wants to start working on the 
+PS3 version now.<BR>&nbsp;*&nbsp;(grcore) Added 128-bit texture format for the 
+PC and Xenon: grctfA32B32G32R32F <BR>&nbsp;*&nbsp;(grcore) New function 
+grcSetRenderState; wraps grcState::Set... functions (returns previous value of 
+state for easy restore) and will work properly in the batcher.</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;&nbsp;*&nbsp;Note that in order to reduce dependencies, debug render 
+code should include only grcore/im.h, not grcore/state.h. Use grcSetRenderState 
+instead of the various grcState::Set... functions. Use grcBindTexture(NULL) 
+instead of grcState::SetTexture(0, grcTexture::None);</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;*&nbsp;(grcore) Did some search-and-replace to convert everything 
+over to either grcSetRenderState or grcBindTexture. Hint: select the 
+"grcState::SetWhateverState(" text, hit Ctrl-H, then change it to 
+"grcSetRenderState(grcsWhatever,".<BR>&nbsp;*&nbsp;(grspeedtree_rmDraw) </DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;&nbsp;*&nbsp;Set RenderTargetBillboards to false by default since 
+it's still having problems<BR>&nbsp;&nbsp;*&nbsp;Set RotationDifference limit to 
+360 degrees<BR>&nbsp;&nbsp;*&nbsp;Added 
+gstSpeedTreeData::SetRenderTargetBillboards()<BR>&nbsp;&nbsp;*&nbsp;Added 
+gstSpeedTreeInst::SetRotationDifference()<BR>&nbsp;&nbsp;*&nbsp;Added 
+gstSpeedTreeInst::ComputeLods() (takes full speedtree array in at once to 
+minimize function call overhead)</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;*&nbsp;(grcore, system)</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;&nbsp;*&nbsp;Switched several instances of aligned_new over to new 
+function physical_new; the intent here is to make a distinction between normal 
+virtual memory and physical memory required by graphics objects so that on 
+platforms with split architectures (PC and PS3) we can avoid keeping extra 
+copies of the data in main memory.</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;*&nbsp;(grcore - GetTileRects()) Added GetTileRects() to grcDevice on 
+Xenon builds. It provides a pointer to the grcTileRect array and the number of 
+tiles used in the current Begin/End tile rendering.<BR>&nbsp;*&nbsp;(makeshader 
+changes) Recent changes to shader compilation:</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;&nbsp;*&nbsp;1. win32_20 shader compilation is back on again by 
+default so that rage shaders don't keep breaking. If your project doesn't want 
+shadermodel 2.0 support, force COMPILE_WIN32_20=0 before invoking 
+makeshader.bat.<BR>&nbsp;&nbsp;*&nbsp;2. PSN compilation is still on by default, 
+and will no longer turn itself off if it doesn't detect the Sony SDK -- instead 
+it will error out. Either install the Sony SDK, or if your project doesn't care 
+about PSN, force COMPILE_PSN=0 before invoking makeshader.bat.</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;*&nbsp;(shaders) Rewrote rageComputeLightData to avoid using flow 
+control; now it computes both directional and positional values every time and 
+just does a lerp to pick the correct one. Appears to fix lighting problem on PC 
+where the first light source would always be treated as positional even when 
+configured as directional.<BR>&nbsp;*&nbsp;(speedtree)</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;&nbsp;*&nbsp;Added EKG timers to both the speedTreeForest class and 
+the speedTreeRenderer class.<BR>&nbsp;&nbsp;*&nbsp;Added Tree and Instance 
+creation functions to speedTreeForest</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;*&nbsp;(sample_verletwater) Fully working version of the verlet water 
+sample. The simulation shader is finished (thanks Mike E.) along with the vertex 
+texture fetching.<BR>&nbsp;*&nbsp;(grcore) Disabled an assert with a caveat -- 
+there are code paths that explicitly support disabling VECTORIZED_PADDING but 
+they haven't been tested in a while so 
+YMMV<BR>&nbsp;*&nbsp;speedtree\samples\sample_speedtree\sample_speedtree_grid.sln 
+- Added sample_speedtree_grid sample making use of the speedTreeForestGrid 
+class<BR>&nbsp;*&nbsp;speedtree\samples\sample_speedtree\sample_speedtree_zup.sln 
+- Added sample_speedtree_zup sample. This sample will be a zup environment in 
+the future (its not currently).<BR>&nbsp;*&nbsp;(speedtree) Added 
+speedTreeForestGrid class. This class is derrived from the speedTreeForest 
+class. This class splits up the instances into a grid and does visibility 
+testing on entire grid cells at once. Using this class instead of 
+speedTreeForest can be an optimization for large 
+forests.<BR>&nbsp;*&nbsp;(shaders) Added NO_SKINNING config define which omits 
+skinning global matrix array to save constant space (necessary for speedtree). 
+On Xenon, skinning global matrix array is now at fixed address 20 (but is not 
+transposed in order to save constant register space). On all platforms, the 
+global matrix array is reduced to 48 entries, which has been the actual upper 
+exporter limit for a very long time anyway.<BR>&nbsp;*&nbsp;(grmodel) On Xenon 
+SDK &gt; 1838, treat the skinning matrix array like we do the viewport arrays, 
+and tell FXLite to never update it. We update it ourselves instead, doing the 
+transpose on the CPU. There are two code paths here, one of which uses some 
+Xenon-specific API's and is very slightly faster on the CPU (no real change on 
+the GPU with any of this code, unfortunately).&nbsp; One big advantage here is 
+that we only send down as many matrices as necessary, rather than the implicit 
+full array copy FXLite does behind the scenes. Test case (sample_drawable, 25 
+entityfx.types, Xenon Beta) went from CPU=0.83ms to 0.56ms, GPU went from 3.22ms 
+to 3.20ms (with -aatiling enabled). This will hopefully help pong out with some 
+weird hair strip rendering.</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;&nbsp;*&nbsp;* * * I M P O R T A N T * * *<BR>&nbsp;&nbsp;&nbsp;If 
+you are running a recent (&gt;1838) Xenon SDK, you MUST make changes similar to 
+the following in your copy of 
+rage_skin.fxh:<BR>&nbsp;&nbsp;&nbsp;<BR>&nbsp;&nbsp;&nbsp;#if 
+__XENON<BR>&nbsp;&nbsp;&nbsp;shared const float4x3 gBoneMtx[48] : 
+WorldMatrixArray : 
+register(vs,c20);<BR>&nbsp;&nbsp;&nbsp;#else<BR>&nbsp;&nbsp;&nbsp;shared const 
+float4x3 gBoneMtx[48] : 
+WorldMatrixArray;<BR>&nbsp;&nbsp;&nbsp;#endif<BR>&nbsp;&nbsp;&nbsp;<BR>&nbsp;&nbsp;&nbsp;You 
+may also need to adopt the NO_SKINNING convention I added to the shaders if you 
+run into problems with running out of constant registers.</DIV>
+<DIV>&nbsp;</DIV>
+<DIV><BR>&nbsp;Parser</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;RAG and Bank</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;*&nbsp;(ragParticleEditor) The keyframes that each emitter has for 
+each ptx rule are no longer buttons. They are now a list, like what is in the 
+ptx rule panel.<BR>&nbsp;*&nbsp;(ragParticleEditor)&nbsp; Text control now has 
+initial focus<BR>&nbsp;*&nbsp;(ragParticleEditor) The random start, random end 
+tile slider values are now limited.</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;&nbsp;*&nbsp;start must be between 0 and end<BR>&nbsp;&nbsp;&nbsp;end 
+must be between start and (num X * num Y) - 1</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;*&nbsp;(ragParticleEditor) </DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;&nbsp;*&nbsp;Emitter properties has a context menu for the list of 
+ptx rules. The context menu lets you add or remove 
+rules.<BR>&nbsp;&nbsp;*&nbsp;Keyframe editor now maintains a static list of all 
+open editor windows (eventually to be used to rebuild the list when the widgets 
+rebuild). It also has a new "Worldspace" checkbox.</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;*&nbsp;(ragParticleEditor)</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;&nbsp;*&nbsp;KeyframeEditor has GetStateData, SetStateData methods 
+like the other panels.<BR>&nbsp;&nbsp;*&nbsp;ViewPlugIn will preserve and 
+restore keyframe editor state between widget reloads.</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;*&nbsp;(ragParticleEditor)</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;&nbsp;*&nbsp;Added new sliders to ptx rule 
+panel:<BR>&nbsp;&nbsp;*&nbsp;Position bias, velocity, and velocity 
+bias\<BR>&nbsp;&nbsp;*&nbsp;For models, also added rotation, rotation bias, and 
+rotation speed<BR>&nbsp;&nbsp;*&nbsp;Rearranged the ptx rule UI a bit to fix a 
+larger type-specific info panel.</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;*&nbsp;(ragParticleEditor) </DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;&nbsp;*&nbsp;Added PreUpdate to emitter rule 
+window<BR>&nbsp;&nbsp;*&nbsp;Added non-keyframed Life and life bias to ptxrule 
+window<BR>&nbsp;&nbsp;*&nbsp;Adjusted some 
+aesthetics:<BR>&nbsp;&nbsp;&nbsp;Lined up some labels, made some fonts not bold, 
+lined up some panels<BR>&nbsp;&nbsp;&nbsp;made sure texture/model panels are not 
+visually "clipped"</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;*&nbsp;(ragParticleEditor)</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;&nbsp;*&nbsp;Play Control:</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;&nbsp;&nbsp;*&nbsp;Hooked up 
+FrameTimeScaler<BR>&nbsp;&nbsp;&nbsp;&nbsp;Hooked up Pause button 
+toggle<BR>&nbsp;&nbsp;&nbsp;*&nbsp;Hooked up/added "Start at origin" 
+checkbox<BR>&nbsp;&nbsp;&nbsp;&nbsp;Hooked up/added "Start distance" 
+slider<BR>&nbsp;&nbsp;&nbsp;*&nbsp;Checking "Start at origin" will disable the 
+distance slider</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;*&nbsp;(ragWidgets) Added ValueChanged, CheckedChanged, and 
+StringChanged events to support 2-way data binding with the WidgetBinding class. 
+Now when a widget is changed through rag or from the game, any bound controls 
+(like the ones in the particle editor) will be updated with a new 
+value.<BR>&nbsp;*&nbsp;(ragKeyframeEditor)</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;&nbsp;*&nbsp;Opened up ability to set colors and ranges from game 
+level<BR>&nbsp;&nbsp;*&nbsp;Added user4 message which dynamically updates 
+keyframe widget control's colors, labels and ranges</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;*&nbsp;(bin, ragWidgets, bank, rag, ragUi)</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;&nbsp;*&nbsp;RAG should be a lot faster shutting down if the game 
+displayed a significant amount of text in the console (search for asserts or 
+exceptions in console output was a lot slower than I 
+realized)<BR>&nbsp;&nbsp;*&nbsp;Setting a combo item works remotely from the 
+application, also fixed the old widgets so they'd properly delete the old item 
+before setting the new one</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;*&nbsp;(bin, rag) - at North's request, made the main app game view 
+always have focus on startup<BR>&nbsp;*&nbsp;(input) Added 
+IOMS_DIGITALBUTTON_AXIS mode, similar to newly added IOMS_KEYBOARD_AXIS mode. It 
+accepts two button indices shifted and OR'd together. The button indices are a 
+new enumerant in ioPad -- basically BUTTON_INDEX = log2(BUTTON).</DIV>
+<DIV>&nbsp;</DIV>
+<DIV><BR>Scripting</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;*&nbsp;(scriptcompiler) Placing the statement "GOTO FALSE" at 
+toplevel scope (ie in one of your force-included sch files) will disable GOTO 
+functionality. There is intentionally no way to re-enable it again once it's 
+disabled. So now a project can decide whether they want to allow the use of GOTO 
+or not easily.<BR>&nbsp;*&nbsp;(script) </DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;&nbsp;*&nbsp;scrThread::Reset now accepts NULL handle to reset using 
+currently attached program.<BR>&nbsp;&nbsp;*&nbsp;scrThread::GetProgram returns 
+the handle of the currently attached program.</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;*&nbsp;(bin, SanScriptParser)</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;&nbsp;*&nbsp;Added keyword GOTO to syntax highlighting and 
+intellisense</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;&nbsp;<BR>&nbsp;*&nbsp;(scriptcompiler) Added support for GOTO. This 
+is terribly easy to abuse, but is often simpler than the "cleaner" logic of 
+using BREAK. Also, I was hesitant to extend BREAK functionality to include all 
+loops because it would change the semantics of any existing loop that happens to 
+be in a SWITCH statement. Note that you are not allowed to declare any local 
+arrays or initialized local variables after the first GOTO in block (ie SCRIPT, 
+FUNC, or PROC) because the compiler can't tell if you might accidentally skip 
+the initialization (which is critical for arrays to get the bounds 
+correct).</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;AI</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;*&nbsp;(aicore ainav tools/ainavigationbuild)</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;&nbsp;*&nbsp;Added a typedef for the integer type used inside 
+aiChecksum, and some accessors. I'm not too happy about exposing this, but it 
+was the best way I could find to save these objects using PARSER without adding 
+a virtual pointer to the class.<BR>&nbsp;&nbsp;*&nbsp;Changed 
+navPathObjectStaticInstanceKey to contain an aiChecksum instead of the 
+position/name it had before.<BR>&nbsp;&nbsp;*&nbsp;Added an aiChecksum inside 
+navPathObject, which is what's used for the key, and added a virtual function 
+for computing it. The default implementation is based on the bounding sphere 
+(incl. position), which is what the mesh builder already used to compute a 
+checksum for identification.<BR>&nbsp;&nbsp;*&nbsp;Changed the checksum that the 
+incremental mesh builder uses to be the same as the path objects themselves 
+compute.</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;*&nbsp;(aicore)</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;&nbsp;*&nbsp;Made aiStoredFloat store its resolution as a vector with 
+equal XYZ values, rather than a float, and added an accessor for it. Also added 
+an accessor to get the current value of an aiStoredFloat without applying the 
+scaling, as there can be cases in which a user can write faster code that 
+way.<BR>&nbsp;&nbsp;*&nbsp;Changed from const Vector3&amp; to 
+Vector3::Vector3Param in some places<BR>&nbsp;&nbsp;*&nbsp;Added Get() and 
+GetUnscaled() functions to aiStoredVector3, which return the vector as a 
+Vector3. I left the old accessor, which populates a Vector3&amp;, in there for 
+now, but it's using Get() internally.<BR>&nbsp;&nbsp;*&nbsp;Implemented the 
+Xenon version of aiStoredVector3::GetUnscaled() using vector intrinsics. It now 
+loads the three s16's (inside 3 aiStoredFloats) as an unaligned vector into a 
+vector register, unpacks and sign-extends them, and converts to a floating point 
+vector without using memory except for the initial load.</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;*&nbsp;(ainavigation)</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;&nbsp;*&nbsp;Added classes for navQueueMap, a data structure based on 
+navMap and intended for the same purpose: to associate search space nodes with 
+arbitrary data. As new data is added to the map, the least recently inserted or 
+refreshed map nodes are recycled to hold the new data<BR>&nbsp;&nbsp;*&nbsp;The 
+"queue map" name comes from the fact that this LRU scheme is implemented with a 
+simple doubly-linked-list as a queue, to achieve quick recycling of map nodes. 
+(Contrast this with navMap, which uses a binary heap priority queue; this allows 
+more flexibility in specifying the node-reuse scheme, but has a tradeoff in 
+performance).<BR>&nbsp;&nbsp;*&nbsp;This class is meant to replace the use of 
+navMap in various places; initially it will be used in RDR2's ambient node map, 
+to allow for fast refreshing of nodes in the set of nodes used to generate and 
+track ambient character spawn positions.</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;*&nbsp;suite\src\aicore\qaitems.sln - Added QA code for the 
+aiStoredVector3 class. There are two closely related QA families, one for 
+testing correctness and one for performance. They both first generate an array 
+of random vectors and convert them to an array of aiStoredVector3, in the 
+initialization phase. In the test phase, the vectors get unpacked and compared 
+against the original vectors (in the correctness test only) to make sure that 
+they can be unpacked again. The performance test doesn't include the packing 
+phase, just unpacking, as at least at this point we probably don't pack anything 
+during game execution.<BR>&nbsp;*&nbsp;(ainav) Added various classes related to 
+linking fixed navPathObjects (doors etc) to the rest of the navigation data. 
+Most of the classes are parsable, consist mostly of data, and they are all quite 
+simple at this point. Work in progress, won't have an effect until other code 
+gets committed.<BR>&nbsp;*&nbsp;(ainav, ainavigation) Reduced dependencies 
+slightly by making 'mesh.h' include 'space.h' instead of 'meshiter.h'.</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;&nbsp;*&nbsp;Code that included 'ainav/mesh.h' might need to 
+explicitly include 'ainav/meshiter.h' now.</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;*&nbsp;(tools/ainavigationbuild) Major work on getting fixed path 
+objects to connect to nav polygons:</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;&nbsp;*&nbsp;Added the concept of path object nodes in 
+navBuildChunkGraph. In some respects these behave like the normal mesh chunk 
+nodes (to clarify, these are nodes in a different graph than the actual nav 
+mesh), but there is no actual mesh associated with them. I also removed the 
+virtual GetNodeCenter() function, since it had ended up not being 
+used.<BR>&nbsp;&nbsp;*&nbsp;Made navBuildChunkGraphGrid contain extra nodes 
+representing the path objects that have static connections to the mesh. These 
+are simply identified by numbers following the normal mesh chunk node 
+numbers.<BR>&nbsp;&nbsp;*&nbsp;Made navBuildChunkGraphGrid::UpdateGlobal() find 
+path objects that want static connections, and find all mesh chunks and other 
+path objects that each one may connect to. These neighbor nodes are explicitly 
+stored in an array for each 
+object.<BR>&nbsp;&nbsp;*&nbsp;navBuildChunkGraphGrid::CullSphere() now incl. the 
+path object nodes. There is currently not a spati al data structure for those, 
+so this may need scalability work 
+later.<BR>&nbsp;&nbsp;*&nbsp;navBuildChunkGraphGrid::GetNeighbors() now uses the 
+new array to find neighbors of path object nodes, and also knows how to treat 
+the connections in the opposite direction (i.e. making path objects neighbors of 
+mesh nodes when appropriate). The current implementation for this latter part 
+involves looping over all path objects (with static connections) and may not 
+scale well.<BR>&nbsp;&nbsp;*&nbsp;navBuildChunkGraphGridTiled::ExportAsset() now 
+saves out the connections between polygons in the mesh chunks in that file, and 
+fixed path objects. At this time, this data is saved to separate files, rather 
+than being a part of the .nav files. This is partly because I'm not sure if it 
+would be a good idea to mix the XML files used for path object connections with 
+the fiAsciiTokenizer-based loading of the mesh data, and also to avoid file 
+format changes until more code is in place on the runtime 
+side.<BR>&nbsp;&nbsp;*&nbsp;Added a functio n to navBuildFromGraph to actually 
+find the connections to path objects. This is currently done by forming a mesh 
+representing the extruded "reserved space" of path objects (for example, a box 
+around a door that's used to cut the adjacent polygons), and testing for 
+intersections between that and the mesh polygons. Currently, this particular 
+part of the process basically assumes that the reserved space is convex (meaning 
+that there is at most one connection between any object/poly pair), in order to 
+simply and reliably merge connections.</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;*&nbsp;(aicore) Made some improvements to the aiChecksum class:</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;&nbsp;*&nbsp;Added functions to compute checksums of integers of 
+different sizes. These do byteswapping on big-endian 
+machines.<BR>&nbsp;&nbsp;*&nbsp;Changed UpdateFromFloat() to use the 32 bit 
+integer conversion, so it byteswaps as well.<BR>&nbsp;&nbsp;*&nbsp;Added new 
+functions for updating the checksum from floats and vectors, that first convert 
+to integers using a resolution specified by the user. These should be somewhat 
+more portable across platforms than the normal float functions, as they don't 
+rely on a particular floating point representation (such as IEEE754) and are 
+less sensitive to round-off errors.<BR>&nbsp;&nbsp;*&nbsp;Added full 
+documentation.</DIV>
+<DIV>&nbsp;</DIV>
+<DIV><BR>Resouring / Paging / Streaming </DIV>
+<DIV>&nbsp;</DIV>
+<DIV>*&nbsp;(paging) -Added static variable and accessor for setting an external 
+build buffer</DIV>
+<DIV>&nbsp;</DIV>
+<DIV><BR>&nbsp;Events</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;Networking</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;*&nbsp;(snet) </DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;&nbsp;*&nbsp;All requests for session config are now requests to 
+connect to the host (this is simply a name change with semantic changes to 
+come).<BR>&nbsp;&nbsp;*&nbsp;Changed NetMsg prefix of all net messages to sn (to 
+jibe with the prefix on the session manager 
+classes).<BR>&nbsp;&nbsp;*&nbsp;Enclosed decl of net messages in rage 
+namespace.</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;*&nbsp;suite\src\snet\qaitems.sln -</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;&nbsp;*&nbsp;Added qa tests for the hsm<BR>&nbsp;&nbsp;*&nbsp;Added 
+qa sln and associated files.</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;*&nbsp;(snet)</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;&nbsp;*&nbsp;Simplified hsm_GOTO macro.<BR>&nbsp;&nbsp;*&nbsp;Added 
+more test cases to unit test.<BR>&nbsp;&nbsp;*&nbsp;Streamlined handling of unit 
+test cases.</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;&nbsp;&nbsp;*&nbsp;Removed 
+ExitToLca()<BR>&nbsp;&nbsp;&nbsp;*&nbsp;Removed 
+Enter()<BR>&nbsp;&nbsp;&nbsp;*&nbsp;NOTE: These 2 functions are now implemented 
+inside BeginTransition() and EndTransition()</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;*&nbsp;(snet)</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;&nbsp;*&nbsp;hsmEventQueue::QueueEvent() is now 
+QueueFifo()<BR>&nbsp;&nbsp;*&nbsp;Added 
+hsmEventQueue::QueueLifo()<BR>&nbsp;&nbsp;*&nbsp;Removed 
+hsmState::GetEventName()<BR>&nbsp;&nbsp;*&nbsp;Added 
+hsmContext::GetEventName()</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;*&nbsp;(net) </DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;&nbsp;*&nbsp;Added version of netConnectionManager::OpenConnection() 
+that takes a single param (the address of the peer). Using this version 
+immediately puts the connection in the CONNECTED state and doesn't send an 
+opening connect message.<BR>&nbsp;&nbsp;*&nbsp;Added version of 
+netConnectionManager::SetPolicies() that sets the policies for a single 
+connection.<BR>&nbsp;&nbsp;*&nbsp;Added netOpenMessage. This message is 
+dispatched to all message handlers when a new connection is opened. This message 
+is only dispatched locally - it is never transmitted across the network.</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;*&nbsp;(snet) Added hsmState::PostEvent() - queues an event in FIFO 
+order to the internal event queue. This is provided so states can queue events 
+to themselves.<BR>&nbsp;*&nbsp;(snet) </DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;&nbsp;*&nbsp;hsmEventQueue::QueueFifo() now returns true on 
+success.<BR>&nbsp;&nbsp;&nbsp;hsmEventQueue::QueueLifo() now returns true on 
+success.<BR>&nbsp;&nbsp;*&nbsp;hsm_GOTO macro now takes a single param - the 
+state to goto.<BR>&nbsp;&nbsp;*&nbsp;Added hsm_AGOTO to replace the old 
+hsm_GOTO<BR>&nbsp;&nbsp;*&nbsp;Added hsmContext::End() to be symmetric with 
+hsmContext::Start()</DIV>
+<DIV>&nbsp;</DIV>
+<DIV><BR>Audio</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;*&nbsp;(audiodriver) Added a gain parameter to the biquad filter 
+effect so that it's possible to compensate for high amounts of 
+resonance.<BR>&nbsp;*&nbsp;(audiocommand, audiodriver, audiocontrol)</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;&nbsp;*&nbsp;Added support for application defined audio memory slots 
+to prevent fragmentation.<BR>&nbsp;&nbsp;*&nbsp;sRageAudStatus structure now 
+maintains the largest available block of audio memory. Only valid in __DEV 
+builds since sysMemAllocator::GetLargestAvailableBlock() must 
+loop.<BR>&nbsp;&nbsp;*&nbsp;Added reporting of the largest available block to 
+the audManager::FormatDebugDisplay() method.</DIV>
+<DIV>&nbsp;</DIV>
+<DIV><BR>Physics</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;*&nbsp;(articulated) Added methods for the new LCP solver to use 
+articulated bodies - incremental delta velocity, angular velocity, impulse, 
+angular impulse and joint limit velocity accessors for articulated bodies, 
+GetJointLimitUnitImpulse for joints, and IncrementalDeltaVelocity and 
+IncrementalVelocityToPropUp for articulated body parts<BR>&nbsp;*&nbsp;(physics 
+constraints) Added non-managed sleep to constraints, so they can be made 
+inactive without being recycled</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;&nbsp;*&nbsp;phConstraint::SendToSleep() and Awaken() can now be 
+called to deactivate and reactivate constraints that are in the contact 
+manager's list of active constraints (sleeping constraints stay in the active 
+list but do not update)</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;*&nbsp;(sample_fragment, viewfrag, sample_physics, 
+sample_charactercloth, sample_vehicle) Refactored the fragment samples, moving a 
+bunch of duplicated code into a common place. That place is the class fragWorld, 
+which existed before but was only just the rmworld-replacement for the fragment 
+samples. Now, it is also a phDemoWorld, and handles the initialization update, 
+and shutdown of the fragment system.<BR>&nbsp;*&nbsp;(sample_physics) Added a 
+Newton's cradle page to sample_constraint (colliding spheres in a row hanging 
+from constraints)<BR>&nbsp;&nbsp;(pharticulated) Removed clamp on joint limit as 
+requested by Tom at NaturalMotion. Violating this limit could have bad 
+consequences for stability, so use this with 
+caution.<BR>&nbsp;*&nbsp;(fragmentnm, fragment, viewfragnm) </DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;&nbsp;*&nbsp;Fixed all the resource leaks/crashes/etc. that I could 
+find in the NaturalMotion sample. I was able to get ten characters running NM 
+behaviors side-by-side, and with Justin's help worked through several problems 
+in Reset. There is now no longer a limit of 3 
+agents.<BR>&nbsp;&nbsp;*&nbsp;Added a PostARTMessage to the fragInstNM, this 
+will be the pathway for behaviors to be triggred on NM 
+characters.<BR>&nbsp;&nbsp;*&nbsp;Also added a profiling page to the NM behavior 
+updating, it seems to be about 30 microseconds per active agent.</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;*&nbsp;(sample_fragment) Added these two files which are now required 
+by fragment samples, this actually goes with my refactoring commit 
+yesterday.<BR>&nbsp;*&nbsp;(physics)</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;&nbsp;*&nbsp;Vectorized and optimized 3d friction for contact 
+constraints in accumulation solver ( O(n) LCP solver 
+)<BR>&nbsp;&nbsp;*&nbsp;Accumulation solver now uses 3d frictional pushes 
+instead of reducing to 1d pushes for more stable stacking.</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;*&nbsp;(colliders) Added matrix rejuvenation to articulated 
+colliders, which reorthonormalizes all the body part matrices every 32 frames 
+(lowered from 512 because it makes a difference on Xenon for articulated bodies, 
+which do a lot more matrix math than non-articulated)<BR>&nbsp;*&nbsp;(Matrix34 
+rotations)</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;&nbsp;*&nbsp;Made Matrix34 rotations able to handle relative angles 
+of PI, removing 3 cases of "Choke Hack fix this"<BR>&nbsp;&nbsp;*&nbsp;Added 
+Matrix34::MakeRotateTo and both versions of RotateTo to the Matrix34 tester 
+(testm34)</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;*&nbsp;(physics simulator) CreateContactMgr() no longer exists and 
+needs no replacement.</DIV>
+<DIV>&nbsp;</DIV>
+<DIV><BR>&nbsp;Terrain</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;*&nbsp;(demeshtools) Add snap parameter to all of the demesh 
+tools.<BR>&nbsp;*&nbsp;(demesh) Add RemoveUnusedMaterials function.</DIV>
+<DIV>&nbsp;</DIV>
+<DIV><BR>Animation</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;*&nbsp;(cranimation) Added crAnimFrame::DestroyAllDofs(). Destroys 
+all the DOFs and their values contained within the frame, but unlike Shutdown, 
+doesn't de-allocate the internal dof ptr array. <BR>&nbsp;*&nbsp;(mffactory, 
+mfruntime, mfcore)</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;&nbsp;*&nbsp;HierarchyHelper: added 
+calculateBoneFwd()<BR>&nbsp;&nbsp;*&nbsp;TagManager: Added wrap/unwrap/offset 
+functions.<BR>&nbsp;&nbsp;*&nbsp;ClipLooper: Rewrote to use feature time 
+alignment instead of master clock.<BR>&nbsp;&nbsp;*&nbsp;BlendDB builder:</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;&nbsp;&nbsp;*&nbsp;Changed to generate samples from blendgroups 
+directly, instead of filtering afterwards.<BR>&nbsp;&nbsp;&nbsp;*&nbsp;Changed 
+to use a different random weight generator, but might switch back to old 
+generator again.</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;&nbsp;*&nbsp;ExportBlendDB, ParameterizedMotion: Added 
+ShootDodge<BR>&nbsp;&nbsp;*&nbsp;BlendDB: Added imperfect bestguess BlendGroup 
+filter to FindKNearest(). Will add full BlendGroup support to 
+BlendDB.<BR>&nbsp;&nbsp;*&nbsp;DistanceGrid: Added support to align with mover 
+but still use the distance from distancetransform 
+calculations.<BR>&nbsp;&nbsp;*&nbsp;Parameterizedmotions, RegPlayback: Added 
+support for scanning for tags withing an interval.<BR>&nbsp;&nbsp;&nbsp;Added 
+but commented out support for negative frame indices in regcurve (not 100% 
+completed).<BR>&nbsp;&nbsp;&nbsp;Added but disabled support for wrapping tags in 
+feature correspondence generator (not 1 00% compatible with old MFs).</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;*&nbsp;(mfruntime, mffactory, mfcore) </DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;&nbsp;*&nbsp;BlendDB: Added 
+ParameterSpaceScaling.<BR>&nbsp;&nbsp;*&nbsp;Looper: Fixed 
+DivByZero.<BR>&nbsp;&nbsp;*&nbsp;Tag: Added space in ToString functions.</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;*&nbsp;(crskeleton) Added new visualization for skeletons, 
+AuthoredStructure. This shows what is returned by the function 
+GetAuthoredGlobalMtx, which should probably be identical to the drawing done by 
+the Structure item. Once what we think may be a bug is resolved, they should 
+match up.</DIV>
+<DIV>&nbsp;</DIV>
+<DIV><BR>&nbsp;Particles</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;*&nbsp;(rmptfx)</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;&nbsp;*&nbsp;Able to add/del ptxrules to reserved 
+instances<BR>&nbsp;&nbsp;*&nbsp;Manager loads a reserved instance when you call 
+CreateEmitter from the tuner to handle case where no generic pool is 
+allocated</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;*&nbsp;(rmptfx) </DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;&nbsp;*&nbsp;Added keframable life and bias to stdemitter 
+rule<BR>&nbsp;&nbsp;*&nbsp;Hooked up ptxrule with ability to set lifekf pointer 
+override<BR>&nbsp;&nbsp;*&nbsp;Hooked up ptxsprite to respect life kf 
+override<BR>&nbsp;&nbsp;*&nbsp;Life override flag detects if first keyframe is 
+non-zero else we use the ptxrule's life</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;*&nbsp;(rmptfx) </DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;&nbsp;*&nbsp;Added direction and speed keyframes to emit 
+rules<BR>&nbsp;&nbsp;*&nbsp;Added angle min/max keyframes to 
+emitrules<BR>&nbsp;&nbsp;*&nbsp;Added positionvar keyframe to emit 
+rules<BR>&nbsp;&nbsp;*&nbsp;Added position keyframe to emitter 
+rules<BR>&nbsp;&nbsp;*&nbsp;Added size scalar keframe control to emitter 
+rules</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;*&nbsp;(rmptfx)</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;&nbsp;*&nbsp;Added frameTimeScaler to 
+ptxmanager<BR>&nbsp;&nbsp;*&nbsp;Added pause button to ptxmanager which toggles 
+paused/unpaused</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;*&nbsp;(rmptfx) Set Up PlayControl "Start at 
+origin"<BR>&nbsp;*&nbsp;(rmptfx)</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;&nbsp;*&nbsp;Added descripter data for keyframe 
+widgets<BR>&nbsp;&nbsp;*&nbsp;Adjusted curve colors<BR>&nbsp;&nbsp;*&nbsp;Added 
+update ui message to send dynamic ui changes to widget</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;*&nbsp;(rmptfx) Added function which updates the uidata by sending a 
+message of the new labels, colors and ranges<BR>&nbsp;*&nbsp;(rmptfx) Size 
+scaler uses ptx life as default<BR>&nbsp;*&nbsp;(rmptfx)</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;&nbsp;*&nbsp;Renamed Angle min/max to Elevation and Azimuth to try 
+and avoid confusion.<BR>&nbsp;&nbsp;*&nbsp;set ranges from 0 to 180 may need 
+-180 to 180</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;</DIV>
+<DIV><BR></FONT><BR>&nbsp;</DIV></BODY></HTML>

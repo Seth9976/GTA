@@ -1,0 +1,815 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR152 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.2800.1522" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Ted Carson<BR><B>Sent:</B> Thursday, November 03, 2005 5:51 
+PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> RAGE 
+- WR152 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P align=left><SPAN lang=en-us>RAGE users,</SPAN></P>
+<P align=left><SPAN lang=en-us>Below are notes regarding API and other 
+structural changes that are part <FONT color=#000000>of the WR152 release of 
+RAGE.&nbsp; This list is intended</FONT></SPAN><SPAN lang=en-us> <FONT 
+color=#000080>t</FONT></SPAN><SPAN lang=en-us><FONT color=#000000>o capture 
+changes</FONT></SPAN><SPAN lang=en-us><FONT color=#000080></FONT></SPAN><SPAN 
+lang=en-us> <FONT color=#000000>that end-users of Rage should be aware of – e.g. 
+changes to API, functionality, module structure</FONT></SPAN><SPAN lang=en-us>, 
+resource versions, command-lines, code<FONT color=#000080></FONT></SPAN><SPAN 
+lang=en-us> semantics, supported external tools, etc.<FONT color=#0000ff>&nbsp; 
+</FONT></SPAN></P>
+<P align=left><SPAN lang=en-us><FONT face=Tahoma 
+size=2>_____________________________________________<BR></FONT></SPAN><SPAN 
+lang=en-us></SPAN></P>
+<P align=left><SPAN lang=en-us><B><FONT face=Arial 
+color=#0000ff>Miscellaneous</FONT></B></SPAN><SPAN lang=en-us></SPAN><SPAN 
+lang=en-us></SPAN></P>
+<UL>
+  <UL>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(system) Turns out that sony TLS only works when you 
+    start a thread via pthread_create, not via sys_ppu_thread_create, which is 
+    what I had been using. So I switched the ipc functions over to the new api; 
+    unfortunately, no pthread_ equivalents of sys_ppu_thread_stop, 
+    thread_restart, or thread_yield exist at present so they are dummied up! 
+    Even worse, some of the sony library routines don't seem to use 
+    pthread_create yet either, which means that storing the current memory 
+    allocator in TLS fails for them (yes, some of them are written in C++, 
+    sigh...). So another hack is to check pthread_self -- if it's zero, the 
+    thread wasn't created in a way we expect, so we thunk memory allocation 
+    directly to malloc/free in those cases.</SPAN></LI></DIV>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(system, file, grcore, paging) Removed 
+    sysIpcSetThreadName; now it's a required parameter of sysIpcCreateThread so 
+    that it can work on PS3 as well. Added -nothreadnames parameter on Xenon to 
+    avoid problems with the exception mechanism used by SetThreadName when using 
+    xbWatson.</SPAN></LI></DIV>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(system) Made sure SetThreadName never gets called in 
+    __FINAL builds. You'll need to pass -usethreadnames if you're debugging a 
+    Beta build and want pretty names, at least until we figure out how to 
+    differentiate a real debugger from xbWatson in our code.</SPAN></LI></DIV>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(file) API changes for <FONT color=#000080>PS3 tools 
+    version</FONT></SPAN><SPAN lang=en-us> 0_5_0.</SPAN></LI></DIV>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(diag) Added ::rage:: qualifiers to references within 
+    macros.</SPAN></LI></DIV>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(input) Added new mapper source IOMS_KEYBOARD_AXIS 
+    which accepts two keyboard values or'd together, and will make them behave 
+    like a single axis (zero if one key is pressed, one if the other key is 
+    pressed, and half if neither key is pressed).</SPAN></LI></DIV>
+    <UL>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>New mapper source:<BR>IOMS_KEYBOARD_AXIS,<BR>// 
+      Parameter should be two KEY_... constants shifted and OR'd; "zero" input 
+      is at bits 0..7, "one" input is at bits 8..15<BR>// If neither key is 
+      pressed, the value will be "half".</SPAN></LI></DIV></UL>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(diag) If -debugassertsoff is specified on command line 
+    for the .exe, the assert code assumes that it is not running in the 
+    debugger. This allows the assert to print out a stack traceback if you're 
+    running with RAG or xbwatson.</SPAN></LI></DIV>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(system) </SPAN></LI></DIV>
+    <UL>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>DoFree checks that the pointer is really within the 
+      current heap (better diagnostic than either getting lucky and tripping the 
+      "already freed" abort or getting unlucky and trashing 
+      memory).</SPAN></LI></DIV>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Uninlined sysSpinlock member functions now that 
+      they're nontrivial; also made the destructor restore the token using the 
+      same interlocked exchange function for clarity (and maybe 
+      correctness)</SPAN></LI></DIV></UL>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(system) - Instead of allocating the per-thread startup 
+    data structure on the heap (and deleting it in the startup code for the 
+    wrapper), place it in a global semaphore-protected structure and return the 
+    semaphore in the startup code after the data has been 
+    copied.</SPAN></LI></DIV>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>&nbsp;(file) InitClass now takes whether or not to 
+    format the cache partition as an input parameter. That leaves it up to the 
+    application what to do with it.<BR>Its optional and defaulted to false so it 
+    won't break existing code.</SPAN></LI></DIV>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(build, system, grcore) </SPAN></LI></DIV>
+    <UL>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Require 0_5_0 toolchain. Add pthread.lib to the list 
+      of standard libs.</SPAN></LI></DIV>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Don't need to load brio.elf or fs.elf under 
+      0_5_0.</SPAN></LI></DIV>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Symbol renames for 050; use new sem_... functions 
+      (which basically do the same things as our custom ones, but it's better to 
+      stick with what sony provides). Thread wrapper calls sysIpcExitThread on 
+      PSN (which is now also implemented) to avoid weird debugger crash when 
+      falling off the end of a thread function.</SPAN></LI></DIV>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Re-enable secret death thread now that it shuts down 
+      cleanly. 050 changes for surface setup and render targets; render targets 
+      should work from effects now, that had been busted for a 
+      while.</SPAN></LI></DIV>
+      <UL>
+        <DIV align=left>
+        <LI><SPAN lang=en-us>REQUIRES Sony 0_5_0 library 
+      now!</SPAN></LI></DIV></UL></UL>
+    <DIV align=left>
+    <LI><SPAN lang=en-us><FONT face=Arial size=2>(system, data, 
+    grcore)</FONT></SPAN><SPAN lang=en-us> Switched over from non-portable 
+    __declspec(thread) thread-specific variables to new sysTlsPtr template 
+    class, itself layered on top of sysTls platform-specific code. Currently has 
+    a dummy implementation for anything but __WIN32, but there is a Sony 
+    050-compatible implementation commented out which I will enable once we 
+    switch to 050.</SPAN></LI></DIV>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(STLport) </SPAN></LI></DIV>
+    <UL>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>This is a first version of STLport for rage. It is 
+      still work in progress and has not been tested on any console hardware yet 
+      (although it compiles and should work). It is likely an actual game 
+      compiled against it will reveal problems that have not been caught by 
+      compiling various testers. Any feedback from adventurous people willing to 
+      take a test drive is highly appreciated. Hopefully it will work for all of 
+      our code that doesn't use iostreams (be warned, the motion family code in 
+      rage is using iostreams). To enable the use of STLport add it to your 
+      include bath before anything else. Please note that the path has to point 
+      to the stlport directory within the STLport directory structure (for 
+      example: c:\soft\rage\STLport-5.0RC5\stlport). It is also possible that 
+      you will have to remove local copies of vector.h in various modules and 
+      change the related include statements back to #include &lt;vector&gt; to 
+      avoid type def conflicts. Status quo: </SPAN></LI></DIV>
+      <UL>
+        <DIV align=left>
+        <LI><SPAN lang=en-us>STLport should work on PC, Xbox 360, PSP and PS3 
+        PSUs. No SPU side support yet. </SPAN></LI></DIV>
+        <DIV align=left>
+        <LI><SPAN lang=en-us>iostreams are disabled for now and the library 
+        necessary for complex numbers and locale support is neither being 
+        compiled nor linked. If you need any of these features don't use STLport 
+        for the time being. </SPAN></LI></DIV>
+        <DIV align=left>
+        <LI><SPAN lang=en-us>Enabled STLport debug mode for __Win32PC __DEV 
+        builds. This is a really neat feature I want to eventually support on 
+        other platforms also. If you suspect STLport causes performance problems 
+        of PC debug or beta builds you may want to try disabling this feature in 
+        stl_user_config.h. </SPAN></LI></DIV>
+        <DIV align=left>
+        <LI><SPAN lang=en-us>I have disabled the STL internal memory allocation 
+        optimizations. I believe for console development the advantages of 
+        knowing exactly when memory is being freed outweigh the gains of caching 
+        previously used memory blocks. If small memory allocations within STL 
+        turn out to be a performance problem you may want to try disabling 
+        _STLP_USE_NEWALLOC in stl_user_config.h. </SPAN></LI></DIV>
+        <DIV align=left>
+        <LI><SPAN lang=en-us>I had to disable STL's multi threading support on 
+        PS3 and PSP. Because of the memory caching and iostreams being disabled, 
+        I believe this doesn't make any difference what so ever (other than 
+        getting things to compile). </SPAN></LI></DIV>
+        <DIV align=left>
+        <LI><SPAN lang=en-us>STL's internal exception handling is disabled on 
+        PS3 and PSP (even if exceptions are enabled by the build). 
+        </SPAN></LI></DIV>
+        <DIV align=left>
+        <LI><SPAN lang=en-us>On PSP there is an include path dependency on the 
+        currently installed SDK version. If any SDK other then 1.6.1 should be 
+        used the path in stl_gcc.h must be updated.</SPAN></LI></DIV></UL></UL>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(system) Added ResetInternalTimer, which calls 
+    m_Time.Reset()</SPAN></LI></DIV>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(system) Added SetPrevElapsedTime</SPAN></LI></DIV>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(s<FONT color=#000000>ample_flash)</FONT></SPAN><SPAN 
+    lang=en-us></SPAN></LI></DIV>
+    <UL>
+      <DIV align=left>
+      <LI><SPAN lang=en-us><FONT color=#000000>Delete object between savebuild 
+      &amp; endbuild to work with new resourcing changes</FONT></SPAN><SPAN 
+      lang=en-us></SPAN></LI></DIV>
+      <DIV align=left>
+      <LI><SPAN lang=en-us><FONT color=#000000>Check the "-path" commandline 
+      param, otherwise default to rage asset directory</FONT></SPAN><SPAN 
+      lang=en-us></SPAN></LI></DIV><BR></UL></UL>
+  <P align=left><SPAN lang=en-us><B><FONT face=Arial color=#0000ff>Resource 
+  versions</FONT></B></SPAN><SPAN lang=en-us></SPAN><SPAN lang=en-us></SPAN></P>
+  <UL>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(rmcore)</SPAN></LI></DIV>
+    <UL>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Upped all RORC_VERSION constants since a new field 
+      was added to grcTexture base class.</SPAN></LI></DIV>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Upped RORC_VERSION since I know stuff has changed 
+      this week.</SPAN><SPAN lang=en-us></SPAN></LI></DIV><BR></UL></UL>
+  <P align=left><SPAN lang=en-us><B><FONT face=Arial color=#0000ff>Tester / 
+  samples / vewiers</FONT></B></SPAN><SPAN lang=en-us></SPAN><SPAN 
+  lang=en-us></SPAN></P>
+  <UL>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>base\tools\ragQuickScreenshot\ragQuickScreenshot.sln - 
+    See RAG</SPAN></LI></DIV><BR></UL>
+  <P align=left><SPAN lang=en-us><B><FONT face=Arial 
+  color=#0000ff>Tools</FONT></B></SPAN><SPAN lang=en-us></SPAN><SPAN 
+  lang=en-us></SPAN></P>
+  <UL>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(rexMaxToGeneric)</SPAN></LI></DIV>
+    <UL>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Make sure that partial animations are exported 
+      correctly</SPAN></LI></DIV>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Make sure that collision material is valid by 
+      returning "default" for unknown materials</SPAN></LI></DIV>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Make sure fragments arent added unless there is child 
+      bounds</SPAN></LI></DIV></UL>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(rexMaxUtility) </SPAN></LI></DIV>
+    <UL>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Look for alpha in diffuse texture for setting alpha 
+      shader</SPAN></LI></DIV>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Added utility function for looking for translation 
+      animation in a passed in node</SPAN></LI></DIV></UL>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(rstMaxMtl)</SPAN></LI></DIV>
+    <UL>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Dont look for shaders if the rage plugin failed to 
+      initialise to stop crashes</SPAN></LI></DIV>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Set bool on whether the rage plugin has initialised 
+      ok. protects from access that will cause crashes when the rage shader 
+      system hasnt initialised correctly</SPAN></LI></DIV>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Directly copy dds files rather than export for 
+      viewport rendering. this gets round a bug where cubemaps would not be 
+      exported correctly</SPAN></LI></DIV>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Turned backface culling on in viewport rendering and 
+      return a boolean on success of rage initialisation</SPAN></LI></DIV></UL>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(rexRAGE, rexMayaRAGE)</SPAN></LI></DIV>
+    <UL>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Adding the ability to output a list of textures 
+      (named entityTextureList.txt) used by each entity exported. This list is 
+      different from the texture list that is currently being generated which 
+      contains all of the textures used by all of the tagged entities in the 
+      scene. </SPAN></LI></DIV>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Usage:<BR>To enable this feature add the 
+      "ExportEntityTextureList" property to the Mesh section of the rule file, 
+      i.e.</SPAN></LI></DIV>
+      <P align=left><SPAN lang=en-us>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+      </SPAN></P>
+      <P align=left><SPAN lang=en-us>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+      Entity|%USER_DEFINED_NAME%|Mesh<BR>Nodes,BL_Mesh_Root_1,string,""<BR>ExportEntityTextureList,HI_ExportEntityTextureList,bool,1</SPAN></P></UL>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(tools/ainavtools) </SPAN></LI></DIV>
+    <UL>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>navBuildPolygon::VerticesStripDuplications() no 
+      longer sets stripSkipOnes to true regardless of what the user passed in. 
+      I'm not sure if that was committed by mistake two years ago or if it was 
+      intentional but very confusing. Before, this parameter was optional and 
+      defaulting to false, but behaving like true. In order to correct this 
+      without risking breaking existing code, I made it non-optional and adapted 
+      all other code to pass in true so that it works just like 
+      before.<BR><BR>In navBuildMesh::VerticesWeldTogether(), when considering 
+      welding two vertices together, there is now an extra check on the 
+      affecting polygons to see if after removing immediate duplicated vertices 
+      a polygon still has duplicated vertices (not immediately adjacent) AND a 
+      positive area, and if so the welding (of that particular vertex pair) is 
+      disallowed. This should guarantee that after polygons that have zero area 
+      or are otherwise degenerate have been stripped out, no polygon will fail 
+      to pass a !V erticesHasDuplicate() check (at least assuming that they 
+      passed the test before the welding). This was very rare as in most cases 
+      polygons with this type of duplicated vertices would end up with a zero or 
+      maybe even "negative" area and be detected as degenerate, but I found one 
+      that had a tiny positive area and remained in the mesh long enough to 
+      cause an assert to fail.<BR><BR>I believe that this check is strict enough 
+      that it would only have an effect on meshes that would have crashed during 
+      building before this commit, but if building nav meshes incrementally it's 
+      probably still a good idea to do a full rebuild after picking up this 
+      change, just in case, to avoid the possibility of 
+      corruption.</SPAN></LI></DIV></UL>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(tools/ainavtools) Changed an assert inside 
+    navBuildMesh::VerticesWeldToPolygonEdges() to instead just reject the 
+    welding of that particular vertex if it would have failed. The assert was 
+    failing for me in case and it's possible that the math for moving the vertex 
+    to an edge could fail to move it sufficiently close to the edge, in the 
+    presence of roundoff errors, and probably more importantly, slightly 
+    non-convex or non-planar polygons. Increasing the tolerance of the assert 
+    could have been another option but I think the current solution is safer. I 
+    didn't really analyze or draw the coordinates of the case, but copied them 
+    into a code comment in case the issue comes up 
+    again.<B></B></SPAN></LI></DIV><BR></UL>
+  <P align=left><SPAN lang=en-us><B><FONT face=Arial 
+  color=#0000ff>ATL</FONT></B></SPAN><SPAN lang=en-us></SPAN></P>
+  <UL>
+    <DIV align=left>
+    <LI><SPAN lang=en-us><FONT color=#000000>(atl) On item removal assert the 
+    item count is non-negative.</FONT></SPAN><SPAN lang=en-us></SPAN><SPAN 
+    lang=en-us></SPAN></LI></DIV><BR></UL>
+  <P align=left><SPAN lang=en-us><B><FONT face=Arial 
+  color=#0000ff>Vector</FONT></B></SPAN><SPAN lang=en-us></SPAN><SPAN 
+  lang=en-us></SPAN></P>
+  <P align=left><SPAN lang=en-us><B><FONT face=Arial 
+  color=#0000ff>Graphics</FONT></B></SPAN><SPAN lang=en-us></SPAN><SPAN 
+  lang=en-us></SPAN></P>
+  <UL>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(grcore) Added void NumberScreenShots(bool number) 
+    function so that screen shot numbering can be enabled outside of 
+    grcSetup.</SPAN></LI></DIV>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(grspeedtree_rmDraw)</SPAN></LI></DIV>
+    <UL>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Added 
+      grcDevice::RemoveDeviceLostCallbacksThatHaveCallee() - allows you to 
+      remove device lost callbacks based on the callee</SPAN></LI></DIV>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Call 
+      GRCDEVICE.RemoveDeviceLostCallbacksThatHaveCallee() in 
+      ~gstSpeedTreeForest( ) - this fixes a crash that could happen if you 
+      resized the graphics window</SPAN></LI></DIV></UL>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(grcore, grmodel) Shader and texture classes now 
+    maintain an m_LastBind member variable which copies the current value of new 
+    counter GRCDEVICE.GetFrameCounter (which increments on every 
+    GRCDEVICE.EndFrame call) whenever it gets used; specifically, in 
+    grmShader::BeginDraw, grcTexture::Bind, or grcTexture::GetTexturePtr. 
+    </SPAN></LI></DIV>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(sample_grcore) Added newly required thread name 
+    param</SPAN></LI></DIV>
+    <DIV align=left>
+    <LI><SPAN lang=en-us><FONT face=Arial size=2>(grcore, 
+    grmodel)</FONT></SPAN><SPAN lang=en-us> Implemented "reload all shaders" 
+    functionality. This should work for any shader that doesn't have 
+    procedurally attached variable references; it should work in any case on PS3 
+    and Xenon because I believe shader variable assignments are stable on those 
+    platforms. All grmShader objects are now kept in a global linked list (which 
+    could obviate the need for manual UpdatePresets calls on every shader 
+    group). Effect files now remember their fully-qualified source path so that 
+    they can reload properly regardless of the current asset 
+    path.</SPAN></LI></DIV>
+    <UL>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Added grmShaderFxTemplate::ReloadAll(). Call this to 
+      reload all shaders</SPAN></LI></DIV>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Added grmShader::Reload virtual which is used by 
+      grmShader::ReloadAll which in turn is called by 
+      grmShaderFxTemplate::ReloadAll().</SPAN></LI></DIV></UL>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(grcore, grmodel) Each effect file loaded from disc now 
+    remembers its timestamp; only effects that are out-of-date get reloaded when 
+    you call grmShaderFxTemplate::ReloadAll, and only shaders based on those 
+    reloaded templates get recreated. The main reason for this is that since 
+    effect variable handles are unstable on Win32PC builds, we want to 
+    invalidate as little as possible during a reload. Note that only effect 
+    variable handles directly accessed by code are subject to this limitation; 
+    the implicit variables in the shader itself get re-looked-up by name 
+    automatically.</SPAN></LI></DIV>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(rmcore) </SPAN></LI></DIV>
+    <UL>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Added rmcInstanceDataBase abstract instance data base 
+      class</SPAN></LI></DIV>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Added static rendering functions to rmcInstance to be 
+      able to render a drawable from outside</SPAN></LI></DIV>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Added a version of rmcInstance::SetInstanceData that 
+      takes an array of instance data.</SPAN></LI></DIV></UL>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(grspeedtree_rmDraw, sample_grspeedtree_rmDraw) Added 
+    profiler stats for speedtree</SPAN></LI></DIV>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(grspeedtree_rmDraw) LeavesDraw stops profiling 
+    correctly</SPAN></LI></DIV>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(grcore) Added accessor to enable the safezone draw and 
+    changed guard from __BANK to !__FINAL</SPAN></LI></DIV>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(grmodel) In __STATS builds in grmShaderFx::BeginDraw, 
+    traverse the list of shader variables and update the timestamps on all 
+    textures we find. This is marked __STATS-only (unlike the other code) 
+    because it carries measurable overhead with it.</SPAN></LI></DIV>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(grcore) Added UpdateLastBind accessor which allows the 
+    shader code to update the timestamps on the textures it 
+    uses.</SPAN></LI></DIV>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(grcore) Added:</SPAN></LI></DIV>
+    <UL>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>void SetTangent(int vertIndex, int uvSet, const 
+      Vector4&amp; tangent)</SPAN></LI></DIV>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>void SetTangent(int uvSet, const Vector4&amp; 
+      tangent)</SPAN></LI></DIV></UL>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(grmodel) Protect against null ptr 
+    deref</SPAN></LI></DIV>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(grspeedtree_rmDraw) 
+    gstSpeedTreeData::SetWorldIstanceMatrices() is now 
+    gstSpeedTreeData::SetWorldI<B>n</B>stanceMatrices()</SPAN></LI></DIV><BR></UL>
+  <P align=left><SPAN lang=en-us><B><FONT face=Arial 
+  color=#0000ff>Parser</FONT></B></SPAN><SPAN lang=en-us><B></B></SPAN></P>
+  <P align=left><SPAN lang=en-us><B><FONT face=Arial color=#0000ff>RAG and 
+  Bank</FONT></B></SPAN><SPAN lang=en-us></SPAN><SPAN lang=en-us></SPAN></P>
+  <UL>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(ragKeyframeEditor, test, ragCurveEditor, 
+    ragParticleEditor, rmptfxtuner) Particle Keyframe editor functionally 
+    complete and ready to go.</SPAN></LI></DIV>
+    <UL>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Handles dynamic labels, x/y scrolling and 
+      zooming.</SPAN></LI></DIV>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Game communication working for all necessiary events 
+      (multiselect and undo bugs fixed)</SPAN></LI></DIV>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Default size increased to contain channel 
+      labels.</SPAN></LI></DIV></UL>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(ragCore) Added function Widget.FindPath() that returns 
+    the path for a widget.</SPAN></LI></DIV>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(ragWidgets, ragWidgetPage, ragCore) </SPAN></LI></DIV>
+    <UL>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Added a DestroyEvent event to widget, so that objects 
+      can drop their references to the widget when it's 
+      removed.</SPAN></LI></DIV>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>WidgetGroup referencing in WidgetPage adds a 
+      DestroyEvent handler to remove the widget from the list of referenced 
+      groups.</SPAN></LI></DIV></UL>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(ragParticleEditor) </SPAN></LI></DIV>
+    <UL>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Added seperate sub-panels for editing ptxSprite and 
+      ptxModel rules.</SPAN></LI></DIV>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Sprite rules have texture controls, and model rules 
+      have a list of models. There are buttons to add and remove models from the 
+      list.</SPAN></LI></DIV>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>The model list is a bit flaky right now (adding or 
+      removing a model deactivates the ptx rule view) but is 
+      functional.</SPAN></LI></DIV></UL>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(rag) </SPAN></LI></DIV>
+    <UL>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Rag plug in list now has check boxes by each plug in. 
+      If you uncheck one of the boxes and restart rag, that plugin will not be 
+      loaded.</SPAN></LI></DIV>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>The plug in settings (whether or not to load) are 
+      saved in the users home directory.</SPAN></LI></DIV>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Also, running rag with -safe prevents any plug ins 
+      from loading.</SPAN></LI></DIV></UL>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>base\tools\ragQuickScreenshot\ragQuickScreenshot.sln - 
+    Added new rag plug in "rag.QuickScreenshot.dll" as a bare bones plug-in 
+    sample. It adds a menu item with keyboard shortcut (Ctrl Shift S) for 
+    activating the rage - Gfx/Save Screenshot button.</SPAN><SPAN 
+    lang=en-us></SPAN></LI></DIV>
+    <DIV align=left>
+    <LI><SPAN lang=en-us><FONT face=Arial size=2>(ragParticleEditor, 
+    ragKeyframeEditor, ragWidgetPage)</FONT></SPAN><SPAN 
+    lang=en-us></SPAN></LI></DIV>
+    <UL>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Particle editor now puts output dll in 
+      ..\..\bin\rag.ParticleEditor.dll</SPAN></LI></DIV>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Keyframe editor puts output dll in 
+      ..\..\bin\rag.KeyframeEditor.dll</SPAN></LI></DIV>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Keyframe editor has a class that implements 
+      IWidgetPlugIn.</SPAN></LI></DIV>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Particle editor windows have tab text now identifying 
+      the windows. Also, choosing "Particle Editor" from the plugins menu will 
+      recreate any particle editor windows that were formerly 
+      closed.</SPAN></LI></DIV></UL>
+    <DIV align=left>
+    <LI><SPAN lang=en-us><FONT face=Arial size=2>(ragCore)</FONT></SPAN><SPAN 
+    lang=en-us> Made default c'tor public, removed Debug.Fail call from it so 
+    that XPander could be used in the form designer.</SPAN></LI></DIV>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(ragParticleEditor) Texture name field, "browse..." 
+    button are now hooked up.</SPAN></LI></DIV>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(rag) Added menu item shortcut for windows menu 
+    (Alt+i)</SPAN></LI></DIV>
+    <DIV align=left>
+    <LI><SPAN lang=en-us><FONT face=Arial size=2>(bank)</FONT></SPAN><SPAN 
+    lang=en-us></SPAN></LI></DIV>
+    <UL>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>bkBank::IsShown() returns false if the widgets are 
+      not shown, even if the hidden bank is still open.</SPAN></LI></DIV>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>bkGroup::IsShown() - New function wapper around 
+      IsOpen() that checks for active banks and RAG. See 
+      bkGroup::AreAnyWidgetsShown().</SPAN></LI></DIV></UL>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(ragWidgetPage) </SPAN></LI></DIV>
+    <UL>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>m_AppName is now protected</SPAN></LI></DIV>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Added a Bind() method that takes a widget (instead of 
+      taking a path to a widget)</SPAN></LI></DIV></UL>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(ragParticleEditor)</SPAN></LI></DIV>
+    <UL>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Keyframe editors now appear in dockable views that 
+      initially start off floating.</SPAN></LI></DIV>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Changed how dockable views are created within the 
+      particle editor plug in. Some of these changes may migrate back to 
+      WidgetPage at some point.</SPAN></LI></DIV>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>ViewPlugIn now has a static CreateView function that 
+      takes a factory functor, creates the WidgetPage from the factory, and 
+      hooks it into a new dock control.</SPAN></LI></DIV></UL>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(ragKeyframeEditor)</SPAN></LI></DIV>
+    <UL>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Horizontal (Time) slider has smaller step size 
+      now.</SPAN></LI></DIV>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Vertical (Value) slider's step size will adjust in 
+      proportion to the vertical zoom level.</SPAN></LI></DIV></UL>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(ragParticleEditor)</SPAN></LI></DIV>
+    <UL>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Added a variant of ViewPlugIn.RebuildAllBanks that 
+      takes a delegate to call when the rebuild has finished. Used for chaining 
+      rebuilds and activations.</SPAN></LI></DIV>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Also, store the name of the ptx rule we just created 
+      locally since the FileIO/NewRuleName field gets cleared after the widget 
+      rebuild.</SPAN></LI></DIV><BR></UL></UL>
+  <P align=left><SPAN lang=en-us><B><FONT face=Arial 
+  color=#0000ff>Scripting</FONT></B></SPAN><SPAN lang=en-us></SPAN></P>
+  <UL>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(scriptcompiler) When assigning a TEXT_LABEL to another 
+    TEXT_LABEL, use the old code path instead; this allows functions returning a 
+    TEXT_LABEL to still assign correctly while the new functionality (assigning 
+    strings and ints to text labels) is unchanged.</SPAN></LI></DIV>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(scriptgui) Added basic support for reference 
+    parameters; only basic types work (no arrays or structs) largely because we 
+    don't have a good user interface for arrays and structs.</SPAN></LI></DIV>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(script) Re-enabled returning a Vector3 from a native 
+    function; internally it stores it as a scrVector (an unaligned vector 
+    compatible with the script VECTOR type).</SPAN></LI></DIV><BR></UL>
+  <P align=left><SPAN lang=en-us><B><FONT face=Arial 
+  color=#0000ff>AI</FONT></B></SPAN><SPAN lang=en-us></SPAN><SPAN 
+  lang=en-us></SPAN></P>
+  <UL>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(ainavigationbuild) - navBuildExportGrid::ExportAsset() 
+    now checks if m_MaterialManager is NULL before calling Save(), as I believe 
+    the intention was for m_MaterialManager to be 
+  optional.</SPAN></LI></DIV><BR></UL>
+  <P align=left><SPAN lang=en-us><B><FONT face=Arial color=#0000ff>Resouring / 
+  Paging / Streaming</FONT></B></SPAN><SPAN lang=en-us></SPAN><SPAN lang=en-us> 
+  </SPAN></P>
+  <P align=left><SPAN lang=en-us><B><FONT face=Arial 
+  color=#0000ff>Events</FONT></B></SPAN><SPAN lang=en-us><B></B></SPAN></P>
+  <P align=left><SPAN lang=en-us><B><FONT face=Arial 
+  color=#0000ff>Networking</FONT></B></SPAN></P>
+  <UL>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(rline) Added typedef u64 rlGuid;</SPAN></LI></DIV>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(netsynch, sample_netsynch)</SPAN></LI></DIV>
+    <UL>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Added missing sample_netsynch 
+      project</SPAN></LI></DIV>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Moved the net event serialzaiton functions into their 
+      own namespace within rage to prevent any possible 
+      collision.</SPAN></LI></DIV>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Added additional serialzation marcos for 1 bit 
+      booleans and 2d vectors. Proably should move this out of the seralzie.h 
+      into more apporirate subheaders TODO</SPAN></LI></DIV></UL>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(snet) </SPAN></LI></DIV>
+    <UL>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Initial revision of session 
+manager.</SPAN></LI></DIV>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>A session manager manages collections of peers, 
+      gamers, sessions, and network connections and handles low level 
+      transactional details such as creating and destroying sessions, joining 
+      and leaving sessions, and starting and ending 
+    sessoins.</SPAN></LI></DIV></UL>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(net2, net_engine) Death to old code! Death I say! 
+    (rad\src\net2, net_engine)</SPAN></LI></DIV>
+    <DIV align=left>
+    <LI><SPAN lang=en-us><FONT face=Arial size=2>(net)</FONT></SPAN><SPAN 
+    lang=en-us> Added Read/Write/Peek functions for 64-bit 
+    values</SPAN></LI></DIV>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(net) HSM_HISTORY macro now takes a history type: 
+    HSM_HISTORY_SHALLOW, HSM_HISTORY_DEEP</SPAN></LI></DIV>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(snet) </SPAN></LI></DIV>
+    <UL>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Added ItPeer for iterating peers.</SPAN></LI></DIV>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Added GetPeers() - returns ItPeer.</SPAN></LI></DIV>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Changed FindPeer() to GetPeerByDesc() - finds peer 
+      given peer descriptor.</SPAN></LI></DIV>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Added GetPeerByConnection() - finds peer given 
+      connection id.</SPAN></LI></DIV><BR></UL></UL>
+  <P align=left><SPAN lang=en-us><B><FONT face=Arial 
+  color=#0000ff>Audio</FONT></B></SPAN><SPAN lang=en-us></SPAN></P>
+  <UL>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(audiodriver, audiocommand)</SPAN></LI></DIV>
+    <UL>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Added optional 4-pole modes to the biquad filter (2 
+      cascaded sections) for up to 24 dB/octave of rolloff in the transition 
+      bands.</SPAN></LI></DIV>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Replaced low and high pass coefficient calculations 
+      to produce more stable coefficients and to allow for resonance. 
+      Cutoff/center frequencies can now go all the way up to 20kHz (probably 
+      even 24kHz) without making the filter unstable. This also allowed me to 
+      remove the 2x oversampling code.</SPAN></LI></DIV>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Added resonance parameter for high/low pass 
+      modes.</SPAN></LI></DIV>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Removed ununsed "Direct Form I" 
+      code.<B></B></SPAN><SPAN lang=en-us><B></B></SPAN></LI></DIV>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Added:<BR>PARAM_RESONANCE to 
+      rage::EffectParameters<BR><BR>FILTER_MODE_LOW_PASS_4POLE,<BR>FILTER_MODE_HIGH_PASS_4POLE,<BR>FILTER_MODE_BAND_PASS_4POLE, 
+      and<BR>FILTER_MODE_BAND_STOP_4POLE to 
+      rage::BiquadFilterModes</SPAN></LI></DIV>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Changed:<BR>FILTER_MODE_LOW_PASS to 
+      FILTER_MODE_LOW_PASS_2POLE<BR>FILTER_MODE_HIGH_PASS to 
+      FILTER_MODE_HIGH_PASS_2POLE<BR>FILTER_MODE_BAND_PASS to 
+      FILTER_MODE_BAND_PASS_2POLE<BR>FILTER_MODE_BAND_STOP to 
+      FILTER_MODE_BAND_STOP_2POLE</SPAN></LI></DIV><BR></UL></UL>
+  <P align=left><SPAN lang=en-us><B><FONT face=Arial 
+  color=#0000ff>Physics</FONT></B></SPAN><SPAN lang=en-us></SPAN></P>
+  <UL>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(constraints) </SPAN></LI></DIV>
+    <UL>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Changed constraints to use the constraint position on 
+      each object in local coordinates, always in the component bound part 
+      matrix for composite bounds, instead of only when the object is 
+      articulated</SPAN></LI></DIV>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Removed "isArticulated" arguments from constraint 
+      initialization</SPAN></LI></DIV>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Changed constraint initialization to take all 
+      positions in world coordinates</SPAN></LI></DIV>
+      <UL>
+        <DIV align=left>
+        <LI><SPAN lang=en-us>AttachObjects and AttachObjectToWorld in phContact 
+        manager no longer take the bool "isArticulated" 
+        arguments</SPAN></LI></DIV>
+        <DIV align=left>
+        <LI><SPAN lang=en-us>Physics constraints are now initialized with world 
+        positions instead of local positions, but the contact manager's 
+        AttachObjects and AttachObjectToWorld provide a higher level interface 
+        for this, so this shouldn't require any changes outside of 
+        Rage</SPAN></LI></DIV></UL></UL>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(phcore, phbound, rageBoundBuilder) Break the 
+    dependency of phMaterial on phMaterialMgr and 
+    phMaterialMgrFlag.</SPAN></LI></DIV>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(phcore, rageBoundBuilder) Add -strict flag to cause 
+    material warnings to cause fatal errors.</SPAN></LI></DIV>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(physics) </SPAN></LI></DIV>
+    <UL>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>New O(n) sparse LCP solver. O(n) in memory and 
+      performance.</SPAN></LI></DIV>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Currently #defined out, enable with 
+      PHCONSTRAINT_USE_ACCUMULATION_SOLVER 1</SPAN></LI></DIV>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Only works with contacts right now. And doesn't seem 
+      to go to sleep, so leave it disabled for now.</SPAN></LI></DIV></UL>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(veh_base) IsBankShown() - Call AreAnyBanksShown() w/o 
+    IsUsingPad() for Consols</SPAN></LI></DIV>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(physics, mathext) </SPAN></LI></DIV>
+    <UL>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>O(n) LCP solver fixed up. </SPAN></LI></DIV>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Still only solves a group of contacts, will switch to 
+      the old solver for articulated bodies or non-contact 
+      constraints.</SPAN></LI></DIV>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Should be safe to enable by setting 
+      PHCONSTRAINT_USE_ACCUMULATION_SOLVER to = 1 ( from constraint.h 
+      )</SPAN></LI></DIV>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Needs to be more cleanly integrated into the system, 
+      right now it dumps any data needed for applying solver results into the 
+      LcpData structures. Still many optimizations to implement as 
+      well.</SPAN></LI></DIV></UL>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(constraints) Made the contact manager fill in zero 
+    inverse inertia matrix for rotational constraints on inactive objects, 
+    instead of assuming the constrained object is active, to attach the Pong 
+    ponytail to an inactive creature</SPAN></LI></DIV>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(fragment) Moved frag far clip tuning value into the 
+    fragment tune structure global tuning values, enabling saving and loading of 
+    the value.</SPAN></LI></DIV><BR><BR></UL>
+  <P align=left><SPAN lang=en-us><B><FONT face=Arial 
+  color=#0000ff>Terrain</FONT></B></SPAN><SPAN lang=en-us></SPAN><SPAN 
+  lang=en-us></SPAN></P>
+  <P align=left><SPAN lang=en-us><B><FONT face=Arial 
+  color=#0000ff>Animation</FONT></B></SPAN><SPAN lang=en-us></SPAN><SPAN 
+  lang=en-us></SPAN></P>
+  <UL>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(crskeleton, cranimation) </SPAN></LI></DIV>
+    <UL>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Added quicker index lookups for skeletons that don't 
+      use bone ids.</SPAN></LI></DIV>
+      <DIV align=left>
+      <LI><SPAN lang=en-us>Deprecated the GetEuler() function on crBone. This 
+      wasn't properly supported anyway (if you modify the bone matrix, it 
+      doesn't get updated and vice versa). Its removal also reduces the wasted 
+      cost of constantly calculating it in 
+      crAnimFrame::Pose.</SPAN></LI></DIV><BR></UL></UL>
+  <P align=left><SPAN lang=en-us><B><FONT face=Arial 
+  color=#0000ff>Particles</FONT></B></SPAN><SPAN lang=en-us></SPAN><SPAN 
+  lang=en-us></SPAN></P>
+  <UL>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(rmptx) Added animated texture support, removed shaders 
+    since they weren't working anyway</SPAN></LI></DIV>
+    <DIV align=left>
+    <LI><SPAN lang=en-us>(<FONT color=#000000>rmptfx)</FONT></SPAN></LI></DIV>
+    <UL>
+      <DIV align=left>
+      <LI><SPAN lang=en-us><FONT color=#000000>Changed reserved instance list to 
+      arFixedArray of pointers -capped at 100</FONT></SPAN></LI></DIV>
+      <DIV align=left>
+      <LI><SPAN lang=en-us><FONT color=#000000>Make sure to clear out generic 
+      instance data when handing out instances -probably fixes that rdr2 offset 
+      bug (since the fragments were probably setting offsets which would then 
+      get recycled as a muzzle flash or whatever)</FONT></SPAN><SPAN 
+      lang=en-us></SPAN><SPAN lang=en-us></SPAN></LI></DIV>
+      <DIV align=left>
+      <LI><SPAN lang=en-us><FONT color=#000000>Smarter</FONT></SPAN><SPAN 
+      lang=en-us> handling of reserve instances -should fix a problem Mark 
+      found</SPAN><SPAN lang=en-us></SPAN></LI></DIV></UL></UL></UL></BODY></HTML>

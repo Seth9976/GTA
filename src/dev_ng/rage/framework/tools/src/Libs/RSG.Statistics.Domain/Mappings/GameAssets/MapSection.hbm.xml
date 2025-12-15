@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<hibernate-mapping assembly="RSG.Statistics.Domain" namespace="RSG.Statistics.Domain.Entities.GameAssets" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="MapSection">
+    <!-- DomainEntityBase Properties -->
+    <id name="Id" generator="native" />
+    <property name="CreatedOn" not-null="true" />
+
+    <!-- GameAssetBase Properties -->
+    <property name="ModifiedOn" not-null="true" />
+    <property name="Name" not-null="true" />
+    <property name="Identifier" not-null="true" unique="true" />
+
+    <!-- MapSection Properties -->
+    <property name="Type" not-null="true" />
+
+    <set name="MapExportImageBuildStats" table="MapExportImageBuildStat_MapSection" inverse="true" lazy="true">
+      <key column="MapSectionId" not-null="true"/>
+      <many-to-many class="RSG.Statistics.Domain.Entities.ExportStats.MapExportImageBuildStat" column="MapExportImageBuildStatId"/>
+    </set>
+
+    <set name="MapExportStats" table="MapExportStat_MapSection" inverse="true" lazy="true">
+      <key column="MapSectionId" not-null="true"/>
+      <many-to-many class="RSG.Statistics.Domain.Entities.ExportStats.MapExportStat" column="MapExportStatId"/>
+    </set>
+  </class>
+</hibernate-mapping>

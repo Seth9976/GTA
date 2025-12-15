@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping assembly="RSG.Statistics.Domain" namespace="RSG.Statistics.Domain.Entities.Reports" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ReportPreset">
+    <!-- DomainEntityBase Properties -->
+    <id name="Id" generator="native" />
+    <property name="CreatedOn" not-null="true" />
+
+    <!-- ReportPreset Properties -->
+    <property name="Name" not-null="true" />
+
+    <bag name="Parameters" inverse="true" cascade="all">
+      <key column="PresetId" />
+      <one-to-many class="ReportPresetParameter" />
+    </bag>
+  </class>
+</hibernate-mapping>

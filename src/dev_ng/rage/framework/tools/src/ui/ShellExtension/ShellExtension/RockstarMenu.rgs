@@ -1,0 +1,43 @@
+HKCR
+{
+	NoRemove CLSID
+	{
+		ForceRemove '%CLSID%' = s '%DESCRIPTION%'
+		{
+			InprocServer32 = s '%MODULE%'
+			{
+				val ThreadingModel = s 'Apartment'
+			}
+		}
+	}
+	NoRemove *
+	{
+		NoRemove ShellEx
+		{
+			NoRemove ContextMenuHandlers
+			{
+				ForceRemove '%NAME%' = s '%CLSID%'
+			}
+		}
+	}
+	NoRemove Directory
+	{
+		NoRemove ShellEx
+		{
+			NoRemove ContextMenuHandlers
+			{
+				ForceRemove '%NAME%' = s '%CLSID%'
+			}
+		}
+	}
+	NoRemove Drive
+	{
+		NoRemove ShellEx
+		{
+			NoRemove ContextMenuHandlers
+			{
+				ForceRemove '%NAME%' = s '%CLSID%'
+			}
+		}
+	}	
+}

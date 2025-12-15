@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package xmlns="http://schemas.microsoft.com/appx/2010/manifest" xmlns:mx="http://schemas.microsoft.com/appx/2013/xbox/manifest" IgnorableNamespaces="mx">
+  
+  <Identity Name="RageSample"
+            Publisher="CN=Publisher"
+            Version="1.0.0.0" />
+  
+  <Properties>
+    <DisplayName>Rage Sample</DisplayName>
+    <PublisherDisplayName>PublisherDisplayName</PublisherDisplayName>
+    <Logo>StoreLogo.png</Logo>
+    <Description>Rage Sample</Description>
+  </Properties>
+  
+  <Prerequisites>
+    <OSMinVersion>6.2</OSMinVersion>
+    <OSMaxVersionTested>6.2</OSMaxVersionTested>
+  </Prerequisites>
+  
+  <Resources>
+    <Resource Language="en-us"/>
+  </Resources>
+  
+  <Applications>
+    <Application Id="RageSample" 
+        Executable="$targetnametoken$.exe" 
+        EntryPoint="game_2012_durango.App">
+        <VisualElements 
+            DisplayName="RageSample"
+            Logo="Logo.png"
+            SmallLogo="SmallLogo.png"
+            Description="game_2012_durango"
+            ForegroundText="light"
+            BackgroundColor="#6495ED">
+            <SplashScreen Image="SplashScreen.png" />
+        </VisualElements>
+		<Extensions>
+			<mx:Extension Category="xbox.live">
+				<mx:XboxLive TitleId="39F35803" PrimaryServiceConfigId="b7b6df83-54f9-46ee-b1ec-95bbae5171db" />
+			</mx:Extension>
+		</Extensions>
+    </Application>
+  </Applications>
+  <Capabilities>
+    <Capability Name="internetClient" />
+  </Capabilities>
+</Package>

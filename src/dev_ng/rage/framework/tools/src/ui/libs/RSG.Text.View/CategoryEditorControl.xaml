@@ -1,0 +1,132 @@
+﻿<UserControl x:Class="RSG.Text.View.CategoryEditorControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:RSG.Text.View"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:rsg="http://schemas.rockstargames.com/2013/xaml/editor"
+             xmlns:vm="clr-namespace:RSG.Text.ViewModel;assembly=RSG.Text.ViewModel"
+             d:DesignHeight="300"
+             d:DesignWidth="300"
+             mc:Ignorable="d">
+
+    <UserControl.Resources>
+        <rsg:NullableIntToNullableLongConverter x:Key="NullableIntToNullableLongConverter" />
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition />
+        </Grid.ColumnDefinitions>
+
+        <ListBox Name="NameSelector"
+                 Grid.Column="0"
+                 BorderThickness="1,1,1,0"
+                 ItemsSource="{Binding Items}"
+                 ScrollViewer.VerticalScrollBarVisibility="Visible"
+                 SelectedIndex="0"
+                 SelectionChanged="NameSelector_SelectionChanged_1"
+                 SelectionMode="Extended">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock MinWidth="200"
+                               Margin="10,0,0,0"
+                               HorizontalAlignment="Stretch"
+                               Text="{Binding Name}">
+                        <TextBlock.ContextMenu>
+                            <ContextMenu>
+                                <MenuItem Click="Rename_Click"
+                                          Header="Rename" />
+                            </ContextMenu>
+                        </TextBlock.ContextMenu>
+                    </TextBlock>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+            <ListBox.ItemContainerStyle>
+                <Style BasedOn="{StaticResource {x:Type ListBoxItem}}"
+                       TargetType="ListBoxItem">
+                    <Setter Property="HorizontalContentAlignment"
+                            Value="Stretch" />
+                </Style>
+            </ListBox.ItemContainerStyle>
+        </ListBox>
+
+        <StackPanel Grid.Column="1">
+            <StackPanel Orientation="Horizontal">
+                <Button Width="80"
+                        Margin="30,0,0,0"
+                        Click="Add_Click"
+                        DockPanel.Dock="Top">
+                    Add
+                </Button>
+                <Button Width="80"
+                        Margin="30,0,0,0"
+                        Click="Delete_Click"
+                        DockPanel.Dock="Top">
+                    Delete
+                </Button>
+            </StackPanel>
+            <ContentControl Name="CompositeContent">
+                <ContentControl.Resources>
+                    <DataTemplate DataType="{x:Type vm:CharacterCompositeViewModel}">
+                        <StackPanel>
+                            <ComboBox Width="190"
+                                      Margin="30,30,0,0"
+                                      HorizontalAlignment="Left"
+                                      ItemsSource="{Binding Model.Voices}"
+                                      SelectedItem="{Binding Voice}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Name}" />
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                            <CheckBox Margin="30,30,0,0"
+                                      IsChecked="{Binding Export}">
+                                Export
+                            </CheckBox>
+                            <CheckBox Margin="30,30,0,0"
+                                      IsChecked="{Binding UsesManualFilenames}">
+                                Use Manual Filenames
+                            </CheckBox>
+                        </StackPanel>
+                    </DataTemplate>
+                    <DataTemplate DataType="{x:Type vm:VoiceCompositeViewModel}" />
+                    <DataTemplate DataType="{x:Type vm:SpecialCompositeViewModel}">
+                        <StackPanel>
+                            <CheckBox Margin="30,30,0,0"
+                                      IsChecked="{Binding Headset}">
+                                Headset
+                            </CheckBox>
+                            <CheckBox Margin="30,30,0,0"
+                                      IsChecked="{Binding PadSpeaker}">
+                                Pad Speaker
+                            </CheckBox>
+                        </StackPanel>
+                    </DataTemplate>
+                    <DataTemplate DataType="{x:Type vm:AudioTypeCompositeViewModel}">
+                        <StackPanel>
+                            <rsg:RsNullableIntegerSpinner Width="190"
+                                                          Margin="30,30,0,0"
+                                                          HorizontalAlignment="Left"
+                                                          Minimum="0"
+                                                          Value="{Binding ExportIndex,
+                                                                          Converter={StaticResource NullableIntToNullableLongConverter}}" />
+                        </StackPanel>
+                    </DataTemplate>
+                    <DataTemplate DataType="{x:Type vm:AudibilityCompositeViewModel}">
+                        <StackPanel>
+                            <rsg:RsNullableIntegerSpinner Width="190"
+                                                          Margin="30,30,0,0"
+                                                          HorizontalAlignment="Left"
+                                                          Minimum="0"
+                                                          Value="{Binding ExportIndex,
+                                                                          Converter={StaticResource NullableIntToNullableLongConverter}}" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ContentControl.Resources>
+            </ContentControl>
+        </StackPanel>
+    </Grid>
+</UserControl>

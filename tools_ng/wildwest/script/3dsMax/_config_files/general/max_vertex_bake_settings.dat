@@ -1,0 +1,96 @@
+
+-- Used in the Ped Vertex painter to override the default values
+
+-- Lighting variables with some default values
+TheColourChannel = 0	-- For AO baking
+TheAlphaChannel = -2	-- For Alpha
+TheRimChannel =-1		-- For Rim Baking
+TheWindChannel = 11		-- For Wind effect baking
+TheWindChannelR = 20
+TheWindChannelG = 22
+TheWindChannelB = 21
+TheTintChannel = 13 -- For tints
+TheEnvEffChannel = 14 -- For Environmental dirt
+TheFatChannel = 15 -- For Fat
+
+-- Wind Information
+windHorizontalColour = (color 255 0 0) -- Red
+windVerticalColour = (color 0 0 255) -- Blue
+inverseWindVerticalColour = (color 0 0 0) -- Blue
+windRateColour = (color 0 255 0) -- Green
+Phasecolour1 = 20 -- for random wind phase
+Phasecolour2 = 180 -- for random wind phase
+
+
+
+
+
+
+
+-- Default Vertex colour values
+-- Peds
+Ped_BakeColour = (color 255 255 255)
+Ped_EnvEffColour = (color 0 0 0)
+Ped_FatColour = (color 0 0 0)
+Ped_AlphaColour = (color 255 255 255)
+Ped_RimColour = (color 128 128 128)
+Ped_WindColour = (color 0 0 0) -- Support for Ped wind colours
+Ped_WindColourR = (color 0 0 0) -- Support for Ped wind colours
+Ped_WindColourG = (color 0 0 0) -- Support for Ped wind colours
+Ped_WindColourB = (color 0 0 0) -- Support for Ped wind colours
+
+Ped_CollapseEPoly = false
+
+
+Veh_BakeColour = (color 255 255 255)
+Veh_EnvEffColour = (color 0 0 0)
+Veh_FatColour = (color 0 0 0)
+Veh_AlphaColour = (color 255 255 255)
+Veh_RimColour = (color 240 240 240)
+Veh_WindColour = (color 0 0 0) 
+Veh_WindColourR = (color 0 0 0) 
+Veh_WindColourG = (color 0 0 0) 
+Veh_WindColourB = (color 0 0 0) 
+
+Veh_CollapseEPoly = false
+
+
+Map_BakeColour = (color 255 255 255)
+Map_EnvEffColour = (color 255 255 255)
+Map_FatColour = (color 0 0 0)
+Map_AlphaColour = (color 255 255 255)
+Map_RimColour = (color 240 240 240)
+Map_WindColour = (color 0 0 255) -- Support for Vegetation/map micromovement wind colours
+Map_WindColourR = (color 0 0 0) -- Support for Vegetation/map micromovement wind colours
+Map_WindColourG = (color 0 0 0) -- Support for Vegetation/map micromovement wind colours
+Map_WindColourB = (color 0 0 255) -- Support for Vegetation/map micromovement wind colours
+
+
+Map_CollapseEPoly = true
+
+
+
+
+
+-- Interiors
+Int_BakeColour = (color 255 255 255)
+Int_EnvEffColour = (color 255 255 255)
+Int_FatColour = (color 0 0 0)
+Int_AlphaColour = (color 255 255 255)
+Int_RimColour = (color 100 100 100)
+Int_WindColour = (color 0 0 0) -- Support for Ped wind colours
+Int_WindColourR = (color 0 0 0) -- Support for Ped wind colours
+Int_WindColourG = (color 0 0 0) -- Support for Ped wind colours
+Int_WindColourB = (color 0 0 0) -- Support for Ped wind colours
+
+Int_CollapseEPoly = false
+
+
+
+
+
+-- Default brush sizes for painting
+Ped_PaintbrushSize = 0.05
+Veh_PaintbrushSize = 0.2
+Map_PaintbrushSize = 0.2
+Int_PaintbrushSize = 0.5

@@ -1,0 +1,7 @@
+USING "MP_globals_reward_transactions_definitions.sch"
+
+REWARD_TRANSACTION_DETAILS g_rewardTransactionsQueue[REWARD_TRANSACTIONS_QUEUE_SIZE]
+
+#IF IS_DEBUG_BUILD
+BOOL g_DebugRewardHelmetViaTransaction
+#ENDIF

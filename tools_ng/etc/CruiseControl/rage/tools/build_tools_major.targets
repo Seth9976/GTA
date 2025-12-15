@@ -1,0 +1,71 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!-- PropertyGroup -->
+  <PropertyGroup>
+    <!-- These properties are used by Maya solutions that need to be built twice, with only the second build needing the copy step.
+    These do NOT use the RAGE_MAYA_VERSION_NUMBER environment variable, but rather the configuration name itself to build with
+    differnet versions of Maya. -->
+	<frameworkDccPath>$(RS_TOOLSROOT)\dcc</frameworkDccPath>
+	<frameworkBinPath>$(RS_TOOLSROOT)\bin</frameworkBinPath>
+	<frameworkBinRagePath>$(RS_TOOLSROOT)\bin\rage</frameworkBinRagePath>
+  </PropertyGroup>
+
+  <!-- ItemGroup -->
+  <ItemGroup>
+
+    <!-- Solution node specification
+      Attributes
+        - Include: The partial or full path to the solution file.  The file extension     Required.
+            and Visual Studio suffixes (e.g. _2005, _2008) are optional.
+      Nodes
+        - config              The configuration to compile.                               Required.
+        - compileOnly         Set to true to skip the copy step.                          Optional.  Default is false.
+        - compileWithDevenv   Set to true to NOT use a distributed build system to        Optional.  Default is false.
+                                compile the solution.  
+        - compileWithoutVSI   Set to true so that a PS3 build will use devenv.  Risky     Optional.  Default is false.
+                                because most PS3 configurations will not compile.                                
+        - continueOnError     Set to true to allow us to continue the build after         Optional.  Default is false.
+                                errors are found.
+        - copyDestDir         The partial or full path to copy the solution's binaries    Required if compileOnly is true, or if copyOnly is false.
+                                to.
+        - project             Compile/copy the specified project in the solution.         Optional.  Default uses the Startup Project as defined by the solution.
+    -->
+
+    <!-- ShaderSolution node specification 
+      Same as Solution
+    -->
+
+    <!-- CopyItem node specification
+      Attributes
+        - Include             The partial or full path to copy                            Required.
+      Nodes
+        - copyDestFile        The destination file.                                       Required.
+    -->
+
+    <!-- DeleteItem node specification
+      Attributes
+        - Include             The partial or full path of the file to delete.             Required.
+    -->
+
+    <!-- HelpItem node specification
+      Attributes
+        - Include             The partial or full path to the help generator xml          Required.
+                                settings file.
+    -->
+	
+    <Solution Include="framework\tools\src\cli\ragebuilder\ragebuilder">
+		<config>Debug|Win32</config>
+		<checkoutfile>$(RS_TOOLSBIN)\ragebuilder_*.exe</checkoutfile>
+    </Solution>
+	
+    <Solution Include="framework\tools\src\cli\ragebuilder\ragebuilder">
+		<config>Release|Win32</config>
+		<checkoutfile>$(RS_TOOLSBIN)\ragebuilder_*.exe</checkoutfile>
+    </Solution>
+	
+    <Solution Include="base\tools\dcc\max\rexMax\rexMax">
+      <config>ToolReleaseMax2011|Win32</config>
+	  <checkoutfile>$(RS_TOOLSDCC)\current\max2011\plugins\*.*</checkoutfile>
+    </Solution>
+	
+  </ItemGroup>
+</Project>

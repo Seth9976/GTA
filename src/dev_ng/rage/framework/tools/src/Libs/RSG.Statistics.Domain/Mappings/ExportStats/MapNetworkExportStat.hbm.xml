@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping assembly="RSG.Statistics.Domain" namespace="RSG.Statistics.Domain.Entities.ExportStats" xmlns="urn:nhibernate-mapping-2.2">
+    <class name="MapNetworkExportStat">
+        <!-- DomainEntityBase Properties -->
+        <id name="Id" generator="native" />
+
+        <property name="CreatedOn" not-null="true" />
+
+        <!-- MapNetworkExportStat Properties -->
+        <property name="JobId" type="guid">
+            <column name="JobId" />
+        </property>
+        <property name="Username" not-null="true" index="UsernameIdx" />
+        <property name="MachineName" not-null="true" />
+        <property name="ExportType" not-null="true" />
+        <property name="JobCreationNumber" not-null="true" />
+
+        <!-- many-to-many link for sections -->
+        <set name="MapSections" table="MapNetworkExportStat_MapSection" lazy="true">
+            <key column="MapNetworkExportStatId" not-null="true"/>
+            <many-to-many class="RSG.Statistics.Domain.Entities.GameAssets.MapSection" column="MapSectionId"/>
+        </set>
+    </class>
+</hibernate-mapping>

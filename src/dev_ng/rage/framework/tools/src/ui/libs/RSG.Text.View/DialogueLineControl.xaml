@@ -1,0 +1,549 @@
+﻿<rsg:RsUserControl x:Class="RSG.Text.View.DialogueLineControl"
+                   xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                   xmlns:cmds="clr-namespace:RSG.Text.Commands;assembly=RSG.Text.Commands"
+                   xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                   xmlns:local="clr-namespace:RSG.Text.View"
+                   xmlns:m="clr-namespace:RSG.Text.Model;assembly=RSG.Text.Model"
+                   xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                   xmlns:rsg="http://schemas.rockstargames.com/2013/xaml/editor"
+                   xmlns:vm="clr-namespace:RSG.Text.ViewModel;assembly=RSG.Text.ViewModel"
+                   x:Name="MyDialogueLineControl"
+                   BorderThickness="1"
+                   d:DesignHeight="300"
+                   d:DesignWidth="300"
+                   mc:Ignorable="d">
+
+    <rsg:RsUserControl.Resources>
+        <x:Array xmlns:sys="clr-namespace:System;assembly=mscorlib"
+                 x:Key="SpeakerListenerValues"
+                 Type="sys:Int32">
+            <sys:Int32>0</sys:Int32>
+            <sys:Int32>1</sys:Int32>
+            <sys:Int32>2</sys:Int32>
+            <sys:Int32>3</sys:Int32>
+            <sys:Int32>4</sys:Int32>
+            <sys:Int32>5</sys:Int32>
+            <sys:Int32>6</sys:Int32>
+            <sys:Int32>7</sys:Int32>
+            <sys:Int32>8</sys:Int32>
+            <sys:Int32>9</sys:Int32>
+            <sys:Int32>10</sys:Int32>
+            <sys:Int32>11</sys:Int32>
+            <sys:Int32>12</sys:Int32>
+            <sys:Int32>13</sys:Int32>
+            <sys:Int32>14</sys:Int32>
+            <sys:Int32>15</sys:Int32>
+            <sys:Int32>16</sys:Int32>
+            <sys:Int32>17</sys:Int32>
+            <sys:Int32>18</sys:Int32>
+            <sys:Int32>19</sys:Int32>
+            <sys:Int32>20</sys:Int32>
+            <sys:Int32>21</sys:Int32>
+            <sys:Int32>22</sys:Int32>
+            <sys:Int32>23</sys:Int32>
+            <sys:Int32>24</sys:Int32>
+            <sys:Int32>25</sys:Int32>
+            <sys:Int32>26</sys:Int32>
+            <sys:Int32>27</sys:Int32>
+            <sys:Int32>28</sys:Int32>
+            <sys:Int32>29</sys:Int32>
+            <sys:Int32>30</sys:Int32>
+            <sys:Int32>31</sys:Int32>
+            <sys:Int32>32</sys:Int32>
+            <sys:Int32>33</sys:Int32>
+            <sys:Int32>34</sys:Int32>
+            <sys:Int32>35</sys:Int32>
+        </x:Array>
+        
+        <local:CharacterGroupNameConverter x:Key="CharacterGroupNameConverter" />
+        
+        <CollectionViewSource x:Key="ContextMenuItems"
+                              Source="{Binding RelativeSource={RelativeSource AncestorType=rsg:RsUserControl},
+                                               Path=ContextMenuItems}" />
+
+        <rsg:RsDataGridCheckBoxColumn x:Key="AlwaysSubtitledColumnResource"
+                                      Width="105"
+                                      Binding="{Binding AlwaysSubtitled,
+                                                        Mode=TwoWay,
+                                                        UpdateSourceTrigger=PropertyChanged}"
+                                      Header="Always Subtitled"
+                                      Visibility="{Binding Source={x:Static local:DialogueLineControl.ColumnVisibilities},
+                                                           Path=AlwaysSubtitledColumn,
+                                                           Mode=TwoWay,
+                                                           UpdateSourceTrigger=PropertyChanged}"
+                                      rsg:DataGridProperties.AllowVisibilityToggle="True"
+                                      rsg:DataGridProperties.ResetSize="105"
+                                      rsg:DataGridProperties.ResetVisibility="Collapsed"
+                                      rsg:SerialisationProperties.SerialiseUid="DataGridCheckBoxColumn_1" />
+
+        <rsg:RsDataGridCheckBoxColumn x:Key="InterruptibleColumnResource"
+                                      Width="85"
+                                      Binding="{Binding Interruptible,
+                                                        Mode=TwoWay,
+                                                        UpdateSourceTrigger=PropertyChanged}"
+                                      Header="Interruptible"
+                                      Visibility="{Binding Source={x:Static local:DialogueLineControl.ColumnVisibilities},
+                                                           Path=InterruptibleColumn,
+                                                           Mode=TwoWay,
+                                                           UpdateSourceTrigger=PropertyChanged}"
+                                      rsg:DataGridProperties.AllowVisibilityToggle="True"
+                                      rsg:DataGridProperties.ResetSize="85"
+                                      rsg:DataGridProperties.ResetVisibility="Collapsed"
+                                      rsg:SerialisationProperties.SerialiseUid="DataGridCheckBoxColumn_2" />
+
+        <rsg:RsDataGridCheckBoxColumn x:Key="DontInterruptForSpecialAbilityColumnResource"
+                                      Width="105"
+                                      Binding="{Binding DontInterruptForSpecialAbility,
+                                                        Mode=TwoWay,
+                                                        UpdateSourceTrigger=PropertyChanged}"
+                                      Header="Dont Interrupt For Special Ability"
+                                      Visibility="{Binding Source={x:Static local:DialogueLineControl.ColumnVisibilities},
+                                                           Path=DontInterruptForSpecialAbilityColumn,
+                                                           Mode=TwoWay,
+                                                           UpdateSourceTrigger=PropertyChanged}"
+                                      rsg:DataGridProperties.AllowVisibilityToggle="True"
+                                      rsg:DataGridProperties.ResetSize="105"
+                                      rsg:DataGridProperties.ResetVisibility="Collapsed"
+                                      rsg:SerialisationProperties.SerialiseUid="DataGridCheckBoxColumn_3" />
+
+        <rsg:RsDataGridCheckBoxColumn x:Key="DucksScoreColumnResource"
+                                      Width="80"
+                                      Binding="{Binding DucksScore,
+                                                        UpdateSourceTrigger=PropertyChanged,
+                                                        Mode=TwoWay}"
+                                      Header="Ducks Score"
+                                      Visibility="{Binding Source={x:Static local:DialogueLineControl.ColumnVisibilities},
+                                                           Path=DucksScoreColumn,
+                                                           Mode=TwoWay,
+                                                           UpdateSourceTrigger=PropertyChanged}"
+                                      rsg:DataGridProperties.AllowVisibilityToggle="True"
+                                      rsg:DataGridProperties.ResetSize="80"
+                                      rsg:DataGridProperties.ResetVisibility="Collapsed"
+                                      rsg:SerialisationProperties.SerialiseUid="DataGridCheckBoxColumn_4" />
+
+        <rsg:RsDataGridCheckBoxColumn x:Key="DucksRadioColumnResource"
+                                      Width="80"
+                                      Binding="{Binding DucksRadio,
+                                                        UpdateSourceTrigger=PropertyChanged,
+                                                        Mode=TwoWay}"
+                                      Header="Ducks Radio"
+                                      Visibility="{Binding Source={x:Static local:DialogueLineControl.ColumnVisibilities},
+                                                           Path=DucksRadioColumn,
+                                                           Mode=TwoWay,
+                                                           UpdateSourceTrigger=PropertyChanged}"
+                                      rsg:DataGridProperties.AllowVisibilityToggle="True"
+                                      rsg:DataGridProperties.ResetSize="80"
+                                      rsg:DataGridProperties.ResetVisibility="Visible"
+                                      rsg:SerialisationProperties.SerialiseUid="DataGridCheckBoxColumn_5" />
+
+        <rsg:RsDataGridCheckBoxColumn x:Key="HeadsetSubmixColumnResource"
+                                      Width="105"
+                                      Binding="{Binding HeadsetSubmix,
+                                                        UpdateSourceTrigger=PropertyChanged,
+                                                        Mode=TwoWay}"
+                                      Header="Headset Submix"
+                                      Visibility="{Binding Source={x:Static local:DialogueLineControl.ColumnVisibilities},
+                                                           Path=HeadsetSubmixColumn,
+                                                           Mode=TwoWay,
+                                                           UpdateSourceTrigger=PropertyChanged}"
+                                      rsg:DataGridProperties.AllowVisibilityToggle="True"
+                                      rsg:DataGridProperties.ResetSize="105"
+                                      rsg:DataGridProperties.ResetVisibility="Collapsed"
+                                      rsg:SerialisationProperties.SerialiseUid="DataGridCheckBoxColumn_6" />
+
+        <rsg:RsDataGridCheckBoxColumn x:Key="ControllerPadSpeakerColumnResource"
+                                      Width="140"
+                                      Binding="{Binding PadSpeaker,
+                                                        UpdateSourceTrigger=PropertyChanged,
+                                                        Mode=TwoWay}"
+                                      Header="Controller Pad Speaker"
+                                      Visibility="{Binding Source={x:Static local:DialogueLineControl.ColumnVisibilities},
+                                                           Path=ControllerPadSpeakerColumn,
+                                                           Mode=TwoWay,
+                                                           UpdateSourceTrigger=PropertyChanged}"
+                                      rsg:DataGridProperties.AllowVisibilityToggle="True"
+                                      rsg:DataGridProperties.ResetSize="140"
+                                      rsg:DataGridProperties.ResetVisibility="Collapsed"
+                                      rsg:SerialisationProperties.SerialiseUid="DataGridCheckBoxColumn_7" />
+
+        <rsg:RsDataGridCheckBoxColumn x:Key="SentForRecordingColumnResource"
+                                      Width="120"
+                                      Binding="{Binding SentForRecording,
+                                                        UpdateSourceTrigger=PropertyChanged,
+                                                        Mode=TwoWay}"
+                                      Header="Sent For Recording"
+                                      Visibility="{Binding Source={x:Static local:DialogueLineControl.ColumnVisibilities},
+                                                           Path=SentForRecordingColumn,
+                                                           Mode=TwoWay,
+                                                           UpdateSourceTrigger=PropertyChanged}"
+                                      rsg:DataGridProperties.AllowVisibilityToggle="True"
+                                      rsg:DataGridProperties.ResetSize="120"
+                                      rsg:DataGridProperties.ResetVisibility="Collapsed"
+                                      rsg:SerialisationProperties.SerialiseUid="DataGridCheckBoxColumn_8" />
+
+        <rsg:RsDataGridCheckBoxColumn x:Key="RecordedColumnResource"
+                                      Width="70"
+                                      Binding="{Binding Recorded,
+                                                        UpdateSourceTrigger=PropertyChanged,
+                                                        Mode=TwoWay}"
+                                      Header="Recorded"
+                                      Visibility="{Binding Source={x:Static local:DialogueLineControl.ColumnVisibilities},
+                                                           Path=RecordedColumn,
+                                                           Mode=TwoWay,
+                                                           UpdateSourceTrigger=PropertyChanged}"
+                                      rsg:DataGridProperties.AllowVisibilityToggle="True"
+                                      rsg:DataGridProperties.ResetSize="70"
+                                      rsg:DataGridProperties.ResetVisibility="Visible"
+                                      rsg:SerialisationProperties.SerialiseUid="DataGridCheckBoxColumn_9" />
+
+        <rsg:RsDataGridComboBoxColumn x:Key="AudibilityColumnResource"
+                                      Width="70"
+                                      Header="Audibility"
+                                      ItemsSourceBinding="{Binding Audibilities}"
+                                      SelectedValueBinding="{Binding Audibility,
+                                                                     Mode=TwoWay,
+                                                                     UpdateSourceTrigger=PropertyChanged}"
+                                      Visibility="{Binding Source={x:Static local:DialogueLineControl.ColumnVisibilities},
+                                                           Path=AudibilityColumn,
+                                                           Mode=TwoWay,
+                                                           UpdateSourceTrigger=PropertyChanged}"
+                                      rsg:DataGridProperties.AllowVisibilityToggle="True"
+                                      rsg:DataGridProperties.ResetSize="70"
+                                      rsg:DataGridProperties.ResetVisibility="Collapsed"
+                                      rsg:SerialisationProperties.SerialiseUid="DataGridComboBoxColumn_1" />
+
+        <rsg:RsDataGridComboBoxColumn x:Key="AudioTypeColumnResource"
+                                      Width="75"
+                                      Header="Audio Type"
+                                      ItemsSourceBinding="{Binding AudioTypes}"
+                                      SelectedValueBinding="{Binding AudioType,
+                                                                     Mode=TwoWay,
+                                                                     UpdateSourceTrigger=PropertyChanged}"
+                                      Visibility="{Binding Source={x:Static local:DialogueLineControl.ColumnVisibilities},
+                                                           Path=AudioTypeColumn,
+                                                           Mode=TwoWay,
+                                                           UpdateSourceTrigger=PropertyChanged}"
+                                      rsg:DataGridProperties.AllowVisibilityToggle="True"
+                                      rsg:DataGridProperties.ResetSize="75"
+                                      rsg:DataGridProperties.ResetVisibility="Collapsed"
+                                      rsg:SerialisationProperties.SerialiseUid="DataGridComboBoxColumn_2" />
+
+        <rsg:RsDataGridComboBoxColumn x:Key="SpecialColumnResource"
+                                      Width="110"
+                                      Header="Special"
+                                      ItemsSourceBinding="{Binding Specials}"
+                                      SelectedValueBinding="{Binding Special,
+                                                                     Mode=TwoWay,
+                                                                     UpdateSourceTrigger=PropertyChanged}"
+                                      Visibility="{Binding Source={x:Static local:DialogueLineControl.ColumnVisibilities},
+                                                           Path=SpecialColumn,
+                                                           Mode=TwoWay,
+                                                           UpdateSourceTrigger=PropertyChanged}"
+                                      rsg:DataGridProperties.AllowVisibilityToggle="True"
+                                      rsg:DataGridProperties.ResetSize="110"
+                                      rsg:DataGridProperties.ResetVisibility="Collapsed"
+                                      rsg:SerialisationProperties.SerialiseUid="DataGridComboBoxColumn_3" />
+
+        <DataGridTemplateColumn x:Key="AudioPlaybackColumnResource"
+                                Width="34"
+                                CanUserResize="False"
+                                Visibility="{Binding Source={x:Static local:DialogueLineControl.ColumnVisibilities},
+                                                     Path=AudioPlaybackColumn,
+                                                     Mode=TwoWay,
+                                                     UpdateSourceTrigger=PropertyChanged}"
+                                ToolTipService.ToolTip="Audio Playback"
+                                rsg:DataGridProperties.AllowVisibilityToggle="True"
+                                rsg:DataGridProperties.ResetSize="34"
+                                rsg:DataGridProperties.ResetVisibility="Visible"
+                                rsg:SerialisationProperties.SerialiseUid="DataGridTemplateColumn_1">
+            <DataGridTemplateColumn.CellStyle>
+                <Style TargetType="{x:Type DataGridCell}"
+                       BasedOn="{StaticResource {x:Type DataGridCell}}">
+                    <Setter Property="IsTabStop"
+                            Value="False"/>
+                </Style>
+            </DataGridTemplateColumn.CellStyle>
+            <DataGridTemplateColumn.CellTemplate>
+                <DataTemplate>
+                    <Button Width="{Binding RelativeSource={RelativeSource Self},
+                                            Path=ActualHeight}"
+                            VerticalAlignment="Stretch"
+                            Background="Transparent"
+                            BorderThickness="0,0,0,0"
+                            Command="{x:Static cmds:TextCommands.PlayLine}"
+                            CommandParameter="{Binding}"
+                            Padding="0,0,0,0">
+                        <Button.Content>
+                            <rsg:RsThemeImage IconBitmap="{x:Static vm:Icons.AudioPlayback}" />
+                        </Button.Content>
+                    </Button>
+                </DataTemplate>
+            </DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+
+        <rsg:RsDataGridTextColumn x:Key="SpeakerColumnResource"
+                                  Width="70"
+                                  Header="Speaker"
+                                  IsReadOnly="True"
+                                  Visibility="{Binding Source={x:Static local:DialogueLineControl.ColumnVisibilities},
+                                                       Path=SpeakerColumn,
+                                                       Mode=TwoWay,
+                                                       UpdateSourceTrigger=PropertyChanged}"
+                                  Binding="{Binding Speaker,
+                                                    Mode=OneWay,
+                                                    UpdateSourceTrigger=PropertyChanged}"
+                                  rsg:DataGridProperties.AllowVisibilityToggle="True"
+                                  rsg:DataGridProperties.ResetSize="70"
+                                  rsg:DataGridProperties.ResetVisibility="Visible"
+                                  rsg:SerialisationProperties.SerialiseUid="DataGridComboBoxColumn_4" />
+
+        <rsg:RsDataGridComboBoxColumn x:Key="ListenerColumnResource"
+                                      Width="70"
+                                      Header="Listener"
+                                      Visibility="{Binding Source={x:Static local:DialogueLineControl.ColumnVisibilities},
+                                                           Path=ListenerColumn,
+                                                           Mode=TwoWay,
+                                                           UpdateSourceTrigger=PropertyChanged}"
+                                      ItemsSourceBinding="{Binding Source={StaticResource SpeakerListenerValues},
+                                                                   BindsDirectlyToSource=True}"
+                                      SelectedValueBinding="{Binding Listener,
+                                                                     Mode=TwoWay,
+                                                                     UpdateSourceTrigger=PropertyChanged}"
+                                      rsg:DataGridProperties.AllowVisibilityToggle="True"
+                                      rsg:DataGridProperties.ResetSize="70"
+                                      rsg:DataGridProperties.ResetVisibility="Visible"
+                                      rsg:SerialisationProperties.SerialiseUid="DataGridComboBoxColumn_5" />
+
+        <rsg:RsDataGridTextColumn x:Key="VoiceNameColumnResource"
+                                  Width="70"
+                                  Binding="{Binding VoiceName,
+                                                    Mode=OneWay,
+                                                    UpdateSourceTrigger=PropertyChanged}"
+                                  Header="Voice"
+                                  IsReadOnly="True"
+                                  Visibility="{Binding Source={x:Static local:DialogueLineControl.ColumnVisibilities},
+                                                       Path=VoiceNameColumn,
+                                                       Mode=OneWay,
+                                                       UpdateSourceTrigger=PropertyChanged}"
+                                  rsg:DataGridProperties.AllowVisibilityToggle="True"
+                                  rsg:DataGridProperties.ResetSize="70"
+                                  rsg:DataGridProperties.ResetVisibility="Visible"
+                                  SelectAllOnGotFocus="False"
+                                  rsg:SerialisationProperties.SerialiseUid="DataGridComboBoxColumn_7" />
+        
+        <rsg:RsMenuItem x:Key="FieldChangerMenuItem"
+                        Header="Change Field On All Selected Lines">
+            <rsg:RsMenuItem.ItemContainerStyle>
+                <Style TargetType="rsg:RsMenuItem">
+                    <Setter Property="Command"
+                            Value="{x:Static local:DialogueLineControl.MultiLineEditCommand}" />
+                    <Setter Property="CommandParameter"
+                            Value="{Binding}" />
+                    <Setter Property="Header"
+                            Value="{Binding Header}" />
+                </Style>
+            </rsg:RsMenuItem.ItemContainerStyle>
+        </rsg:RsMenuItem>
+
+        <rsg:RsContextMenu x:Key="DataGridRowContextMenu">
+            <rsg:RsContextMenu.ItemsSource>
+                <CompositeCollection>
+                    <rsg:RsMenuItem Header="Change Field">
+                        <local:CollapsedColumnMenuItem Column="{Binding Source={StaticResource ListenerColumnResource},
+                                                                        BindsDirectlyToSource=True}"
+                                                       VisibleOnlyOnCollapsed="False" />
+
+                        <local:CollapsedColumnMenuItem Column="{Binding Source={StaticResource AlwaysSubtitledColumnResource},
+                                                                        BindsDirectlyToSource=True}"
+                                                       VisibleOnlyOnCollapsed="False" />
+
+                        <local:CollapsedColumnMenuItem Column="{Binding Source={StaticResource InterruptibleColumnResource},
+                                                                        BindsDirectlyToSource=True}"
+                                                       VisibleOnlyOnCollapsed="False" />
+
+                        <local:CollapsedColumnMenuItem Column="{Binding Source={StaticResource HeadsetSubmixColumnResource},
+                                                                        BindsDirectlyToSource=True}"
+                                                       VisibleOnlyOnCollapsed="False" />
+
+                        <local:CollapsedColumnMenuItem Column="{Binding Source={StaticResource AudioTypeColumnResource},
+                                                                        BindsDirectlyToSource=True}"
+                                                       VisibleOnlyOnCollapsed="False" />
+
+                        <local:CollapsedColumnMenuItem Column="{Binding Source={StaticResource AudibilityColumnResource},
+                                                                        BindsDirectlyToSource=True}"
+                                                       VisibleOnlyOnCollapsed="False" />
+
+                        <local:CollapsedColumnMenuItem Column="{Binding Source={StaticResource SpecialColumnResource},
+                                                                        BindsDirectlyToSource=True}"
+                                                       VisibleOnlyOnCollapsed="False" />
+
+                        <local:CollapsedColumnMenuItem Column="{Binding Source={StaticResource ControllerPadSpeakerColumnResource},
+                                                                        BindsDirectlyToSource=True}"
+                                                       VisibleOnlyOnCollapsed="False" />
+
+                        <local:CollapsedColumnMenuItem Column="{Binding Source={StaticResource DontInterruptForSpecialAbilityColumnResource},
+                                                                        BindsDirectlyToSource=True}"
+                                                       VisibleOnlyOnCollapsed="False" />
+
+                        <local:CollapsedColumnMenuItem Column="{Binding Source={StaticResource DucksScoreColumnResource},
+                                                                        BindsDirectlyToSource=True}"
+                                                       VisibleOnlyOnCollapsed="False" />
+
+                        <local:CollapsedColumnMenuItem Column="{Binding Source={StaticResource DucksRadioColumnResource},
+                                                                        BindsDirectlyToSource=True}"
+                                                       VisibleOnlyOnCollapsed="False" />
+
+                        <local:CollapsedColumnMenuItem Column="{Binding Source={StaticResource SentForRecordingColumnResource},
+                                                                        BindsDirectlyToSource=True}"
+                                                       VisibleOnlyOnCollapsed="False" />
+
+                        <local:CollapsedColumnMenuItem Column="{Binding Source={StaticResource RecordedColumnResource},
+                                                                        BindsDirectlyToSource=True}"
+                                                       VisibleOnlyOnCollapsed="False" />
+                    </rsg:RsMenuItem>
+                    <Separator />
+
+                    <StaticResource ResourceKey="FieldChangerMenuItem" />
+
+                    <Separator />
+
+                    <CollectionContainer Collection="{Binding Source={StaticResource ResourceKey=ContextMenuItems}}" />
+                </CompositeCollection>
+            </rsg:RsContextMenu.ItemsSource>
+        </rsg:RsContextMenu>
+
+        <Style BasedOn="{StaticResource {x:Type DataGridRow}}"
+               TargetType="{x:Type DataGridRow}">
+            <Setter Property="ContextMenu"
+                    Value="{StaticResource DataGridRowContextMenu}" />
+            <EventSetter Event="MouseRightButtonUp"
+                         Handler="OnRowMouseRightButtonUp" />
+        </Style>
+
+        <DataTemplate DataType="{x:Type vm:DialogueCharacterViewModel}">
+            <TextBlock Text="{Binding Name}" />
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type m:DialogueAudioType}">
+            <TextBlock Text="{Binding Name}" />
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type m:DialogueSpecial}">
+            <TextBlock Text="{Binding Name}" />
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type m:DialogueAudibility}">
+            <TextBlock Text="{Binding Name}" />
+        </DataTemplate>
+    </rsg:RsUserControl.Resources>
+       
+    <DataGrid Name="LineDataGrid"
+              VerticalAlignment="Stretch"
+              AutoGenerateColumns="False"
+              BorderThickness="{Binding ElementName=MyDialogueLineControl,
+                                        Path=BorderThickness}"
+              CanUserResizeRows="False"
+              CanUserSortColumns="False"
+              IsSynchronizedWithCurrentItem="True"
+              ItemsSource="{Binding ElementName=MyDialogueLineControl,
+                                    Path=ItemsSource,
+                                    ValidatesOnNotifyDataErrors=True}"
+              KeyboardNavigation.DirectionalNavigation="Cycle"
+              ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+              ScrollViewer.VerticalScrollBarVisibility="Visible"
+              SelectionMode="Extended"
+              SelectionUnit="FullRow"
+              rsg:DataGridProperties.HandleResetCommand="True"
+              rsg:DataGridProperties.ShowHeaderVisibilityMenu="True"
+              rsg:RsDataGridRowHeader.DragCompleted="OnDragReorderingCompleted"
+              rsg:RsDataGridRowHeader.SupportsRowReordering="True">
+        <DataGrid.Columns>
+            <rsg:RsDataGridComboBoxColumn Width="110"
+                                          Header="Character"
+                                          ItemsSourceBinding="{Binding Characters}"
+                                          RefreshOnOpen="True"
+                                          ScrollViewer.CanContentScroll="True"
+                                          SelectedValueBinding="{Binding SelectedCharacter,
+                                                                         Mode=TwoWay,
+                                                                         UpdateSourceTrigger=PropertyChanged}"
+                                          TextSearch.TextPath="Name"
+                                          ToolTipService.ToolTip="ID of the story character speaking the dialogue."
+                                          VirtualizingPanel.IsVirtualizingWhenGrouping="True"
+                                          VirtualizingPanel.ScrollUnit="Item"
+                                          rsg:DataGridProperties.AllowVisibilityToggle="False"
+                                          rsg:DataGridProperties.ResetSize="110"
+                                          rsg:DataGridProperties.ResetVisibility="Visible"
+                                          rsg:SerialisationProperties.SerialiseUid="DataGridComboBoxColumn_6">
+                <rsg:RsDataGridComboBoxColumn.GroupStyle>
+                    <GroupStyle>
+                        <GroupStyle.HeaderTemplate>
+                            <DataTemplate>
+                                <TextBlock Margin="0,0,30,0"
+                                           FontSize="15"
+                                           FontWeight="Bold"
+                                           Text="{Binding Name,
+                                                          Converter={StaticResource CharacterGroupNameConverter}}" />
+                            </DataTemplate>
+                        </GroupStyle.HeaderTemplate>
+                    </GroupStyle>
+                </rsg:RsDataGridComboBoxColumn.GroupStyle>
+            </rsg:RsDataGridComboBoxColumn>
+
+            <rsg:RsDataGridTextColumn Width="*"
+                                      Binding="{Binding Dialogue,
+                                                        UpdateSourceTrigger=PropertyChanged,
+                                                        Mode=TwoWay}"
+                                      Header="Line"
+                                      rsg:DataGridProperties.AllowVisibilityToggle="False"
+                                      rsg:DataGridProperties.ResetSize="*"
+                                      rsg:DataGridProperties.ResetVisibility="Visible"
+                                      SelectAllOnGotFocus="True"
+                                      rsg:SerialisationProperties.SerialiseUid="DataGridTextColumn_1" />
+
+            <StaticResource ResourceKey="VoiceNameColumnResource" />
+            
+            <StaticResource ResourceKey="SpeakerColumnResource" />
+
+            <StaticResource ResourceKey="ListenerColumnResource" />
+
+            <rsg:RsDataGridTextColumn Width="105"
+                                      Binding="{Binding AudioFilepath,
+                                                        Mode=TwoWay,
+                                                        UpdateSourceTrigger=PropertyChanged}"
+                                      Header="Filename"
+                                      IsReadOnlyBinding="{Binding ReadOnlyFilename}"
+                                      rsg:DataGridProperties.AllowVisibilityToggle="False"
+                                      rsg:DataGridProperties.ResetSize="105"
+                                      rsg:DataGridProperties.ResetVisibility="Visible"
+                                      SelectAllOnGotFocus="True"
+                                      rsg:SerialisationProperties.SerialiseUid="DataGridTextColumn_2" />
+
+            <StaticResource ResourceKey="AlwaysSubtitledColumnResource" />
+
+            <StaticResource ResourceKey="InterruptibleColumnResource" />
+
+            <StaticResource ResourceKey="HeadsetSubmixColumnResource" />
+
+            <StaticResource ResourceKey="AudioTypeColumnResource" />
+
+            <StaticResource ResourceKey="AudibilityColumnResource" />
+
+            <StaticResource ResourceKey="SpecialColumnResource" />
+
+            <StaticResource ResourceKey="ControllerPadSpeakerColumnResource" />
+
+            <StaticResource ResourceKey="DontInterruptForSpecialAbilityColumnResource" />
+
+            <StaticResource ResourceKey="DucksScoreColumnResource" />
+
+            <StaticResource ResourceKey="DucksRadioColumnResource" />
+
+            <StaticResource ResourceKey="SentForRecordingColumnResource" />
+
+            <StaticResource ResourceKey="RecordedColumnResource" />
+
+            <StaticResource ResourceKey="AudioPlaybackColumnResource" />
+        </DataGrid.Columns>
+    </DataGrid>
+</rsg:RsUserControl>

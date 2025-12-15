@@ -1,0 +1,421 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.50727</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{705C0BDE-B9D6-4069-945B-035C4F3F8DF6}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>ParticleEditor</RootNamespace>
+    <AssemblyName>ParticleEditor</AssemblyName>
+    <RunPostBuildEvent>OnOutputUpdated</RunPostBuildEvent>
+    <ApplicationIcon>App.ico</ApplicationIcon>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <OldToolsVersion>2.0</OldToolsVersion>
+    <UpgradeBackupLocation />
+    <TargetFrameworkProfile />
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x86'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisIgnoreBuiltInRuleSets>false</CodeAnalysisIgnoreBuiltInRuleSets>
+    <CodeAnalysisIgnoreBuiltInRules>false</CodeAnalysisIgnoreBuiltInRules>
+    <CodeAnalysisFailOnMissingRules>false</CodeAnalysisFailOnMissingRules>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x86'">
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>
+    </DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisIgnoreBuiltInRuleSets>false</CodeAnalysisIgnoreBuiltInRuleSets>
+    <CodeAnalysisIgnoreBuiltInRules>false</CodeAnalysisIgnoreBuiltInRules>
+    <CodeAnalysisFailOnMissingRules>false</CodeAnalysisFailOnMissingRules>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Xml" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="WindowsFormsIntegration" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="BehaviorWindow.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="BehaviorWindow.Designer.cs">
+      <DependentUpon>BehaviorWindow.cs</DependentUpon>
+    </Compile>
+    <Compile Include="BehaviorWindowBase.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="BehaviorWindowBase.Designer.cs">
+      <DependentUpon>BehaviorWindowBase.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ColorKeyframeEditorForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ColorKeyframeEditorForm.Designer.cs">
+      <DependentUpon>ColorKeyframeEditorForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Connection.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Connection.Designer.cs">
+      <DependentUpon>Connection.cs</DependentUpon>
+    </Compile>
+    <Compile Include="CustomBehaviorWindow.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CustomBehaviorWindow.Designer.cs">
+      <DependentUpon>CustomBehaviorWindow.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DataCon.cs" />
+    <Compile Include="DataMod.cs" />
+    <Compile Include="EffectOverrides.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="EffectOverrides.Designer.cs">
+      <DependentUpon>EffectOverrides.cs</DependentUpon>
+    </Compile>
+    <Compile Include="EmitterWindow.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="EmitterWindow.Designer.cs">
+      <DependentUpon>EmitterWindow.cs</DependentUpon>
+    </Compile>
+    <Compile Include="EventEffect.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="EventEffect.Designer.cs">
+      <DependentUpon>EventEffect.cs</DependentUpon>
+    </Compile>
+    <Compile Include="EvolutionSlider.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="EvolutionSlider.Designer.cs">
+      <DependentUpon>EvolutionSlider.cs</DependentUpon>
+    </Compile>
+    <Compile Include="EvolutionWindow.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="EvolutionWindow.Designer.cs">
+      <DependentUpon>EvolutionWindow.cs</DependentUpon>
+    </Compile>
+    <Compile Include="KeyframeEditorFormBase.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="KeyframeEditorFormBase.Designer.cs">
+      <DependentUpon>KeyframeEditorFormBase.cs</DependentUpon>
+    </Compile>
+    <Compile Include="KeyframeEditorForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="KeyframeEditorForm.Designer.cs">
+      <DependentUpon>KeyframeEditorForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ProfileWindow.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ProfileWindow.Designer.cs">
+      <DependentUpon>ProfileWindow.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PtxWindow.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PtxWindow.Designer.cs">
+      <DependentUpon>PtxWindow.cs</DependentUpon>
+    </Compile>
+    <Compile Include="SavingPopup.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SavingPopup.Designer.cs">
+      <DependentUpon>SavingPopup.cs</DependentUpon>
+    </Compile>
+    <Compile Include="tcpComObj.cs" />
+    <Compile Include="tcpComServer.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="tcpComServer.Designer.cs">
+      <DependentUpon>tcpComServer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="EffectWindow.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="EffectWindow.Designer.cs">
+      <DependentUpon>EffectWindow.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Ini.cs" />
+    <Compile Include="main.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="main.Designer.cs">
+      <DependentUpon>main.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Playcontrol.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Playcontrol.Designer.cs">
+      <DependentUpon>Playcontrol.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="TrackViewerForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="TrackViewerForm.Designer.cs">
+      <DependentUpon>TrackViewerForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="TrackViewerFormBase.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="TrackViewerFormBase.Designer.cs">
+      <DependentUpon>TrackViewerFormBase.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="BehaviorWindow.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>BehaviorWindow.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="BehaviorWindowBase.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>BehaviorWindowBase.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ColorKeyframeEditorForm.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>ColorKeyframeEditorForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Connection.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>Connection.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CustomBehaviorWindow.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>CustomBehaviorWindow.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="EffectOverrides.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>EffectOverrides.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="EmitterWindow.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>EmitterWindow.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="EventEffect.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>EventEffect.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="EvolutionSlider.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>EvolutionSlider.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="EvolutionWindow.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>EvolutionWindow.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="KeyframeEditorForm.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>KeyframeEditorForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ProfileWindow.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>ProfileWindow.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PtxWindow.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>PtxWindow.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SavingPopup.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>SavingPopup.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="tcpComServer.resx">
+      <DependentUpon>tcpComServer.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="EffectWindow.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>EffectWindow.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="main.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>main.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Playcontrol.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>Playcontrol.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="tcpComClient.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>tcpComClient.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ptxForm.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>ptxForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ptxSubSection.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>ptxSubSection.cs</DependentUpon>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <EmbeddedResource Include="TrackViewerForm.resx">
+      <DependentUpon>TrackViewerForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <None Include="app.config" />
+    <None Include="ClassDiagram1.cd" />
+    <None Include="Properties\DataSources\PtxWindow.datasource" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Compile Include="tcpComClient.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="tcpComClient.Designer.cs">
+      <DependentUpon>tcpComClient.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ptxForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ptxForm.Designer.cs">
+      <DependentUpon>ptxForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ptxMessageIDs.cs" />
+    <Compile Include="ptxSubSection.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ptxSubSection.Designer.cs">
+      <DependentUpon>ptxSubSection.cs</DependentUpon>
+    </Compile>
+    <Compile Include="tcpByteBuffer.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\libs\rageDotNet\math\rage.math_2010.csproj">
+      <Project>{B433C173-BC23-422C-AFC9-7F372BB91AEB}</Project>
+      <Name>rage.math_2010</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\libs\RSG.Base\RSG.Base.csproj">
+      <Project>{B7441053-E1C0-47DE-B9B1-3B1E8F1F46EE}</Project>
+      <Name>RSG.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\libs\ColorPickerNet\ControlLibrary\Sano.PersonalProjects.ColorPicker.Controls.csproj">
+      <Project>{D6EC5694-662D-408B-918D-BE50AD3D0439}</Project>
+      <Name>Sano.PersonalProjects.ColorPicker.Controls</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\libs\RageUserControls\RageUserControls.csproj">
+      <Project>{F4E0535D-F285-4D88-B018-A2FDC61B34D5}</Project>
+      <Name>RageUserControls</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\libs\RSG.Base.Windows\RSG.Base.Windows.csproj">
+      <Project>{4B2601C3-4665-43DC-ACDA-4877A2317B02}</Project>
+      <Name>RSG.Base.Windows</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\libs\RSG.TrackViewer\RSG.TrackViewer.csproj">
+      <Project>{E71DEA1C-7A94-4D9A-9623-E999F81F3F90}</Project>
+      <Name>RSG.TrackViewer</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\rag\ragKeyframeEditorControl\ragKeyframeEditorControl.csproj">
+      <Project>{B1178291-2FB2-468E-A341-895609298B45}</Project>
+      <Name>ragKeyframeEditorControl</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\rag\ragPtxTimeLine\ragPtxTimeLine.csproj">
+      <Project>{ad4007bc-6969-4498-b45e-0e68adbb2dd7}</Project>
+      <Name>ragPtxTimeLine</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="App.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1 Client Profile</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Windows.Installer.3.1">
+      <Visible>False</Visible>
+      <ProductName>Windows Installer 3.1</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+  <PropertyGroup>
+    <PostBuildEvent>XCOPY /I /Y /D /F /S /E "$(TargetDir)*.dll" "$(RS_TOOLSROOT)\bin\ParticleEditor"
+XCOPY /I /Y /D /F /S /E "$(TargetDir)ParticleEditor.exe" "$(RS_TOOLSROOT)\bin\ParticleEditor"
+XCOPY /I /Y /D /F /S /E "$(TargetDir)ParticleEditor.exe.config" "$(RS_TOOLSROOT)\bin\ParticleEditor"</PostBuildEvent>
+  </PropertyGroup>
+</Project>

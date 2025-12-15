@@ -1,0 +1,1588 @@
+@@Overview
+Rag is a software application used to monitor and manipulate
+a secondary, Rage-based Application, typically a game or
+\sample. It provides an interface to view TTY message spew
+and allows the user to view and alter game data via <link Widgets>.
+
+@@Menus
+\ \ 
+
+@@FileMenu
+<group Menus>
+<title File Menu>
+
+\ \ 
+<table>
+Menu Item         \Description
+----------------  ------------------------------------------------
+Load Layout       Loads a layout file which contains, among other
+                   things, the position and size of the Main
+                   Window, as well as each Dockable Window inside
+                   it.
+Load Shared		  Contains a list of layout files found in the
+ Layout			   shared layouts directory specified in the
+				   <link SettingsFile, RAG Settings File>. If no
+				   shared layouts directory is specified, this
+				   feature will be disabled. Clicking on any of
+				   these items will load the shared layouts file.
+				   When loaded, a local copy of the shared file
+				   is created in the user preferences directory
+				   to prevent unauthorized editting.
+Save Layout       Saves the current layout.
+Save Layout       Save the current layout with a new file name.
+ As...             
+Recent Layouts    Contains a list of recently loaded layouts.
+Preferences       See below.
+Exit              Exits the Main Application.
+ \<Application\>   
+Exit Rag          Exits the Main Application and the Rag tray
+                   application.
+</table>
+
+The Preferences menu item contains the following items on its
+drop-down menu:
+
+<table>
+Menu Item           \Description
+------------------  -------------------------------------------------------------------------------------------
+User                Allows the user to view and change the default
+ Preferences         location where user preference and layout files are
+ Directory           stored.
+Dump Output         When checked, a log file containing the text from
+ in Real             the Output Window is created and continuously
+ Time                updated as the Application runs. This file is loaded
+                     in your User Preferences directory and named after
+                     the Application plus the IP Address (if -addr was
+                     specified on the command line. See <link RagCommandLineOptions, Rag Command Line Options>)
+                     and given the .txt extension. If performance is a
+                     factor, and real-time updates are not needed, check
+                     Dump Output on Exit.
+Dump Output         When checked, the log file is created and saved only
+ \on Exit            when Rag exits.
+Append              When checked, the name of the Output file will be
+ Timestamp           changed to include a timestamp when Rag exits.
+ to Output           
+ \File Name          
+Zip Output on Exit  Zips up the output file when Rag is closed.  Requires "zip.exe" in the same folder as 
+                     rag.exe or in the folder above (which is the case if you are running Rag from the 
+                     Perforce or Rage Tools Installation locations).
+Suppress            Oftentimes when something goes wrong with the game,
+ Assert/Crash/Quit   such as hitting a breakpoint, and the game is
+ Dialog on           terminated, Rag does not receive an appropriate quit
+ Exit                message. Check this option to suppress the dialog
+                     that informs the user of this fact. Useful for
+                     automation.
+</table>
+
+* A Note On Preferences Files *
+Layout files are named .raglayout.\<Application Name\>.\<User
+Name\>.xml.
+
+Widget settings files are named .ragWidgets.\<Application
+Name\>.\<User Name\>.xml.
+
+@@ViewsMenu
+<group Menus>
+<title Views Menu>
+
+The Views Menu contains menu items for creating Widget Views.
+
+<table>
+Menu Item       \Description
+--------------  -----------------------------------------------------------
+Disabled        See <link DisabledWidgetsDialog, Disabled Widgets Dialog>.
+ Widgets         
+Add Widget      Adds a <link BankViewWindow, Widget View>.
+ View
+Add Find        Adds a <link FindViewWindow, Find View>.
+ View
+Add Favorites	Adds a <link FavoritesViewWindow, Favorites View>.
+ View
+Add Shared		Contains a list of all shared favorites files found in the
+ Favorites		 shared favorites directory specified in the
+ View			 <link SettingsFile, RAG Settings File>. Clicking on any
+				 of these items will load the shared favorites file. When
+				 loaded, a shared favorites view is locked to prevent
+				 unauthorized editing, Run Rag with the -admin command 
+				 line argument to enable editing.  See 
+				 <link RagCommandLineOptions, Rag Command Line Options>.
+</table>
+
+@@DisabledWidgetsDialog
+<group ViewsMenu>
+<title Disabled Widgets Dialog>
+
+Sometimes an Exception may occur when the game updates a <link Widgets, Widget>.
+When this happens, a dialog will appear giving the user the
+\option to disable the <link Widgets, Widget>.
+
+
+
+<image rag_widget_error>
+
+
+
+After selecting 'Yes', the disabled <link Widgets, Widget>
+will appear on the Disabled Widgets Dialog.
+
+
+
+<image rag_disabled_widgets>
+
+
+
+Highlight a <link Widgets, Widget>'s name to display its
+path. Check or uncheck its Check Box as desired. Even after
+re-enabling the <link Widgets, Widget>, it will remain
+accessible via this dialog.
+
+@@WindowsMenu
+<group Menus>
+<title Windows Menu>
+Contains the following list of <link OutputWindows, Output Windows>, 
+<link ApplicationWindow, Application Windows>, 
+<link BankViewWindow, Bank Views>, 
+<link FindViewWindow, Find Views>, and
+<link FavoritesViewWindow, Favorites Views> currently used by the
+application:
+<table>
+\Window      	\Description       
+-------------  	----------------------------------------------------
+\Output      	Displays messages from all Output channels.
+Display      	Displays messages printed with Displayf().
+Errors       	Displays messages printed with Errorf() or prefixed
+				 with "Error:"
+Warnings    	Displays messages printed with Warningf() or
+				 prefixed with "Warning:".
+Scripts     	Displays messages printed with a prefix of
+				 "Script:".
+\<Custom\>  	In addition, all Custom Output Windows that have
+				 been created will appear at the end of this list.
+\<Application	The display area of the application.
+ Window\>
+\<All Views\>	All <link BankViewWindow, Bank Views>, 
+				 <link FindViewWindow, Find Views>, and
+				 <link FavoritesViewWindow, Favorites Views>.
+</table>
+Each window's drop-down menu item contains the following:
+<table>
+Menu Item     \Description
+------------  ------------------------------------------------------
+Show          Shows the window and gives it focus.
+Center        Centers the window over the Main Window.
+Dock          If the window is floating, it returns to its last
+               known docked position, if any.
+Float         If the window is docked, it will float in its last
+               known floating position or in its default floating
+               position.
+</table>
+Custom Output Windows and all View Windows will also have the following
+drop-down menu items:
+<table>
+Menu Item          \Description
+-----------------  ------------------------------------------
+Dispose when       When the window is closed, it is lost
+ closed             forever.
+Hide when closed   When the window is closed, it is actually
+                    hidden.
+</table>
+In addition to these drop-down menu items, the following can 
+be found in the <link ApplicationWindow, Application Window>'s 
+drop-down menu and its right-click context menu:
+<table>
+Menu Item      \Description
+-------------  -------------------------------------------------
+Fill Window    When docked, the Display Area fills its
+                Application Window. When floating, the window
+                will expand to its maximum possible size.
+Widscreen      Locks the Display Area's aspect ratio at 16:9.
+ (16:9)     
+Standard       Locks the Display Area's aspect ratio at 4:3.
+ (4:3)    
+PSP            Locks the Display Area's aspect ratio at 480:272.
+ (480x272)      
+Game           Locks the Display Area's aspect ratio to match 
+ Resolution     that of the game.
+</table>
+
+@@PluginsMenu
+<group Menus>
+<title Plugins Menu>
+
+The Plugins Menu will contain all of the Plugins that were
+found and successfully loaded.
+
+<table>
+Menu Item    \Description
+-----------  -------------------------------------------------
+Plugins...   See <link PluginsDialog, Plugins Dialog>.
+\<Plugin\>   Zero or more plugins will be listed. Some may be
+              disabled. Click on an enabled Plugin to activate
+              that plugin.
+</table>
+
+See <link AuthoringPlugins, Authoring Plugins>.
+
+@@PluginsDialog
+<group PluginsMenu>
+<title Plugins Dialog>
+
+The Loaded Plugins Dialog shows the user which Plugins were
+found. All items that are checked are currently loaded. Unchecking
+items and restarting Rag will cause that Plugin to be skipped
+and not loaded.
+
+
+
+<image rag_plugins> 
+
+@@HelpMenu
+<group Menus>
+<title Help Menu>
+
+\ \ 
+<table>
+Menu Item     \Description
+------------  --------------------------------------------------------------------------------------------------
+Help          Launches this help file.
+Command       See <link CommandLineDialog, Command Line Dialog>.
+ Line...       
+Throw         \Throws a test exception for Rag to catch. See <link RagCrashDialog, Rag Crash Dialog>.
+ Exception     (Only enabled in Administrator Mode. See <link RagCommandLineOptions, Rag Command Line Options>.)
+Submit        Opens a form that allows the user to submit feedback,
+ Feedback...   report bugs, request features, etc.
+About         Displays a dialog with the Rag version number and the
+               names of its developers.
+</table>
+
+@@CommandLineDialog
+<group HelpMenu>
+<title Command Line Dialog>
+
+This Dialog displays the command line that the Application
+was launched with.
+
+
+
+<image rag_command_line> 
+
+
+
+Check or uncheck "Arguments On Own Line" to adjust how it is
+displayed.
+
+@@RagCrashDialog
+<group HelpMenu>
+<title Rag Crash Dialog>
+
+Sometimes, Rag may crash or throw an unhandled exception
+unexpectedly and be forced to quit. When that happens, the
+user will see this dialog:
+
+
+
+<image rag_exception>
+
+
+
+It is important for the ongoing maintenance and improvement
+\of the Rag application that the user make an attempt to
+describe what they were doing in order for the developers to
+track down and fix the bugs. Reporting the bug will ensure
+that this happens.
+
+@@SubmitFeedbackDialog
+<group HelpMenu>
+<title Submit Feedback Dialog>
+The Submit Feedback form allows the user to easily report
+\bugs and request features. When the user sends feedback, it
+is emailed to Adam Dickinson, the primary developer of Rag,
+and the user receives a copy.
+
+
+
+<image rag_submit_feedback> 
+
+@@Windows
+\ \ 
+
+@@MainWindow
+<group Windows>
+<title Main Window>
+
+The Main Window hosts the many Views, Output and Application
+Windows of Rag. In addition, there is a status bar at the
+bottom of the Window.
+
+* Framerate *
+Displays the Fames Per Second, Update time, Draw time, and
+GPU time of the Main Application.
+
+* Error *
+Currently unused. At one time it displayed the last error
+received from the Standard Error Output.
+
+@@ApplicationWindow
+<group Windows>
+<title Application Window>
+
+The Application Window is home to the Display Area of an
+Application. On a Win32 build, the Display Area is used to
+display the application itself. On other builds, it is gray
+as those applications display on the user's television or
+\other monitor. In all cases, mouse input over the Display
+Area is transmitted to the game.
+
+
+
+These items can be found on the Application's <link ApplicationsMenu, Applications Menu>
+menu item and on its right-click context menu located on the
+Application Window's title (its tab when docked or its title bar when floating):
+
+<table>
+Menu Item      \Description
+-------------  -----------------------------------------------
+Fill Window    When docked, the Display Area fills its
+                Application Window. When floating, the window
+                will expand to its maximum possible size.
+HDTV           Sets the Display Area to 1280x720.
+ (1280x720)     
+HDTV           Sets the Display Area to 1920x1080.
+ (1920x1080)    
+EDTV           Sets the Display Area to 852x480.
+ (852x480)      
+640 x 480      Sets the Display Area to 640x480.
+PSP            Sets the Display Area to 480x272.
+ (480x272)      
+Game           Sets the Display Area to the game's 
+ Resolution     resolution.
+Maintain       When checked, the current aspect ratio of the
+ Aspect Ratio   Display Area is maintained as the window is
+                resized.
+Lock           When checked, the current size of the Display
+ Resolution     Area will not change as the window is resized.
+Fit to Window  Expands the Display Area to fill the window at
+                the current aspect ratio.
+</table>
+
+@@BankViewWindow
+<group Windows>
+<title Bank View Window>
+
+The Bank View is responsible for displaying the <link Widgets>.
+By default, one is opened for you at startup, but new Windows
+can be created from the <link WidgetsMenu, Widgets Menu>.
+
+
+
+When docked, the user will see a small triangle to the right
+\of the pin icon.  Clicking this reveals the drop-down menu shown
+below.  When the window is floating, right-click on its title bar
+to reveal the following:
+
+<table>
+Menu Item          \Description
+-----------------  ------------------------------------------
+Dispose when       When the window is closed, it is lost
+ closed             forever.
+Hide when closed   When the window is closed, it is actually
+                    hidden.
+</table>
+
+Floating view:
+
+
+
+<image rag_bank_view>
+* Bank Pane *
+The pane on the left contains a tree representation of the
+banks and the groups they contain. Selecting an item in the
+Tree displays the bank or group's Widgets in the Widget Pane.
+
+The Bank Pane contains a menu with the following items
+<table>
+Menu Item          \Description
+-----------------  ------------------------------------------
+Display			   Menu for changing how the banks are
+				    displayed in the Bank Pane. This includes
+					menu items for showing/hiding banks.
+</table>
+
+
+Right-clicking anywhere in the Bank Pane reveals the
+following menu items:
+  * Show Hidden Bank: Contains a list of hidden banks that,
+    can be individually shown.
+  * Show All Banks: Shows all hidden banks.
+  * Sort Banks: This option sorts the tree alphabetically.
+  * Unsort Banks: This options returns the tree to its
+    \original order.
+  * Hide/Show Left Pane: Controls the visibility of the Bank
+    Pane.
+  * Hide/Show Help Pane: Controls the visibility of the Help
+    Pane.
+Additionally, right-clicking on an item in the Bank Pane reveals 
+the following menu items:
+  * Add To <link FavoritesViewWindow, Favorites View>: Adds the
+    selected item to a Favorites View.
+  * Hide Bank: Hides the selected bank. (Only applicable when 
+    right-clicking on a bank)
+
+* Widget Pane *
+The pane on the top right is where the <link Widgets> are
+displayed. The top always contains an XPander to be able to
+expand and collapse the list.
+
+
+
+Right-clicking anywhere in the Widget Pane reveals the
+following menu items:
+  * Sort All Widgets: This option sorts all of the <link Widgets>
+    alphabetically.
+  * Unsort All Widgets: This option returns the <link Widgets, Widget>
+    \order to their original states.
+  * Hide/Show Left Pane: Controls the visibility of the Bank
+    Pane.
+  * Hide/Show Help Pane: Controls the visibility of the Help
+    Pane.
+
+Additionally, the right-click context menu over each XPander
+can be used to Sort and Unsort each group individually.
+
+* Help Pane *
+This pane, located below the Widget Pane, displays the name
+and associated help message when the mouse is scrolled over a
+<link Widgets, Widget>.
+
+
+
+Right-clicking anywhere in the Help Pane reveals the
+following menu items:
+  * Hide/Show Left Pane: Controls the visibility of the Bank
+    Pane.
+  * Hide/Show Help Pane: Controls the visibility of the Help
+    Pane.
+
+@@FindViewWindow
+<group Windows>
+<title Find View Window>
+
+Find Views are created from the <link WidgetsMenu, Widgets Menu>
+under each Application's menu item. It is used to search for <link Widgets>
+that include a specific string anywhere in their full path
+name.
+
+
+
+When docked, the user will see a small triangle to the right
+\of the pin icon. Clicking this reveals the drop-down menu shown
+below.  When the window is floating, right-click on its title bar
+to reveal the following:
+
+<table>
+Menu Item          \Description
+-----------------  ------------------------------------------
+Dispose when       When the window is closed, it is lost
+ closed             forever.
+Hide when closed   When the window is closed, it is actually
+                    hidden.
+</table>
+
+Floating view:
+
+
+
+<image rag_find_view>
+* Find Pane *
+This pane contains the search parameters. Enter text in the
+Find What Combo Box, or select text from previous searches.
+
+
+
+<i>Match case</i>
+
+Match the case of the text.
+
+
+
+<i>Match whole word</i>
+
+Match the whole word of the text to a whole word in a <link Widgets, Widget>'s
+full path.
+
+
+
+<i>Use regular expressions</i>
+
+Enable this to support regular expression searches
+
+
+
+<i>Search in help description</i>
+
+Search for the specified text in the help descriptions as
+well.
+
+
+
+<i>Include groups</i>
+
+Include the full path name of Groups in the search.
+
+
+
+<i>Find</i>
+
+Click this button to execute the search. Alternately, you may
+press Enter in Find What's Combo Box.
+
+
+
+<i>Display Path</i>
+
+Check this to display the full path name above each <link Widgets, Widget>
+in the Results Pane.
+
+* Results Pane *
+This pane contains the results of the search. When Display
+Path is selected, the full path name is displayed above each
+Widget.
+
+* Help Pane *
+Displays help for each <link Widgets, Widget> just like on
+the <link BankViewWindow, Bank View Window>.
+
+
+
+Right-clicking anywhere in the Find View reveals the
+following menu items:
+  * Hide/Show Left Pane: Controls the visibility of the Find
+    Pane.
+  * Hide/Show Help Pane: Controls the visibility of the Help
+    Pane.
+
+Right-clicking on a widget in the Find View reveals the 
+following menu items:
+  * Show In <link BankViewWindow, Bank View>: Navigates to the
+    selected widget in the Bank View.
+    
+@@FavoritesViewWindow
+<group Windows>
+<title Favorites View Window>
+
+Favorites Views are created from the <link WidgetsMenu, Widgets Menu>
+under each Application's menu item. <link Widgets> are added
+to a Favorites View via their right-click context menu on a <link BankViewWindow, Bank View Window>
+\or <link FindViewWindow, Find View Window> . Removing <link Widgets>
+is done from the same right-click context menu, but only from
+the Favorites View itself.
+
+
+
+When docked, the user will see a small triangle to the right
+\of the pin icon. Clicking this reveals the drop-down menu shown
+below.  When the window is floating, right-click on its title bar
+to reveal the following:
+
+<table>
+Menu Item          \Description
+-----------------  ------------------------------------------
+Dispose when       When the window is closed, it is lost
+ closed             forever.
+Hide when closed   When the window is closed, it is actually
+                    hidden.
+</table>
+
+Floating view:
+
+
+
+<image rag_favorites_view>
+* Settings Pane *
+
+<i>View Name</i>
+
+Provides a name for the Favorites View which appears in the
+Window's title bar (when floating) and tab (when docked).
+
+
+
+<i>File</i>
+
+Below the View Name is an area to display the name of the
+Favorites File that is currently loaded, or "\<no file\>"
+when there isn't one loaded.
+
+
+
+<i>Load Favorites</i>
+
+Click this button to load a Favorites File.
+
+
+
+<i>Save Favorites</i>
+
+Click this button to save the current set of favorites. You
+will be prompted to save unsaved favorites when the
+Application Exits.
+
+
+
+<i>Save Favorites As</i>
+
+Click this button to be prompted for a location to save the
+current set of favorites to.
+
+
+
+<i>Allow Drag & Drop</i>
+
+Allows the user to alter the order of the Widgets. Currently
+unused.
+
+
+
+<i>Lock this view</i>
+
+Disables any <link Widgets> from being added, removed, or
+moved.
+
+
+
+<i>Display Path</i>
+
+Check this to display the full path name above each widget in
+the Favorites Pane.
+
+* Favorites Pane *
+This pane contains the list of <link Widgets> that have been
+added.
+
+* Help Pane *
+Displays help for each Widget just like on the <link BankViewWindow, Bank View Window>.
+
+
+
+Right-clicking anywhere in the Favorites View reveals the
+following menu items:
+  * Hide/Show Left Pane: Controls the visibility of the
+    Settings Pane.
+  * Hide/Show Help Pane: Controls the visibility of the Help
+    Pane.
+
+Right-clicking on a widget in the Favorites View reveals the 
+following menu items:
+  * Show In <link BankViewWindow, Bank View>: Navigates to the
+    selected widget in the Bank View.
+
+@@OutputWindows
+<group Windows>
+<title Output Windows>
+
+\Output Windows house Text Boxes that display TTY messages
+received from the Application. Messages are parsed for colors
+\or special prefixes and piped to certain windows. The
+messages can be colorized according to their type or
+displayed with the default Window Text color. Rag has a few
+default windows:
+
+<table>
+Name       \Description
+---------  ------------------------------------------------------------
+\Output    Displays messages from all Output channels.
+Display    Displays messages printed with Displayf().
+Errors     Displays messages printed with Errorf() or prefixed
+            with "Error:". These will appear red.
+Warnings   Displays messages printed with Warningf() or prefixed
+            with "Warning:". These will appear yellow.
+Scripts    Displays messages printed with a prefix of "Script:". These
+            will appear brown.
+</table>
+
+In addition, Custom Output Windows can be created by game
+code. For these windows that are docked, the user will see a
+small triangle to the right of the pin icon.  Clicking this reveals a 
+drop-down menu shown below.  When the window is floating, right-click 
+\on its title bar to reveal the following:
+
+<table>
+Menu Item          \Description
+-----------------  ------------------------------------------
+Dispose when       When the window is closed, it is lost
+ closed             forever.
+Hide when closed   When the window is closed, it is actually
+                    hidden.
+</table>
+
+Floating view:
+
+
+
+<image rag_output_window>
+* Right-click context menu *
+Each Output Window has a right-click context menu.
+
+<table>
+Menu Item        \Description
+---------------  ----------------------------------------------------------------
+Pause/Continue   Used to temporarily halt new messages from being
+                  printed to that Output Window.
+Copy             Copies the selected text to the Clipboard.
+Clear All        Clears the Output Window.
+Multi-Color      Toggles the colorization of message types on or off. Sometimes,
+                  a large number of messages that require colorization
+                  can impact performance. At these times, the user
+                  should disable this option.
+Email Output...  Opens a dialog which allows you to send the output text file as
+                  as an email attachment.
+Find             Opens a dialog on which you can search the window's text.  Best
+                  results can be gained by first Pausing the window's messages.
+</table>
+
+* Additional Shortcuts *
+	* Select All (Ctrl + A)
+	* Search Again Down (F3)
+	* Search Again Up (Shift + F3)
+	* Search Highlighted Down (Ctrl + F3)
+	* Search Highlighted Up (Ctrl + Shift + F3)
+
+@@Widgets
+<keywords Widget, Widgets>
+
+Widgets are the basic, yet most powerful component of Rag.
+They represent a connection with the Application, allowing
+the user to view and manipulate certain pieces of data.
+Widgets can be found on a <link BankViewWindow, Bank View Window>,
+<link FindViewWindow, Find View Window>, and <link FavoritesViewWindow, Favorites View Window>.
+
+
+
+Each Widget has a right-click context menu that is
+dynamically created. Certain Widget types have different
+items available to them.
+
+<table>
+Menu Item      \Description                                                          Widget         Window Types
+                                                                                      Types          
+-------------  --------------------------------------------------------------------  -------------  --------------------------------------------------
+Sort All       Sorts all of the Widgets in the                                       All            <link BankViewWindow, Bank View Window>
+ Widgets        Bank View alphabetically.                                                            
+Unsort All     Restores all of the Widgets to                                        All            <link BankViewWindow, Bank View Window>
+ Widgets        their original order.                                                                
+Sort Group     Sorts the Widgets (and all                                            Groups         <link BankViewWindow, Bank View Window>
+                sub-groups) in the Group                                              (represented   
+                alphabetically.                                                       by             
+                                                                                      XPanders)      
+Unsort         \Returns the Widgets in the Group                                     Groups         <link BankViewWindow, Bank View Window>
+ Group          to their original order                                                              
+Show/Hide      Toggles the window's Left Pane on                                     All            All
+ Left Pane      \or off.                                                                             
+Show/Hide      Toggles the window's Help Pane on                                     All            All
+ Help Pane      \or off.                                                                             
+Save Widget    Marks a Widget and its value to be                                    Select         All
+                saved in the Widget settings file                                     Widgets        
+                when the Main Application exits.                                                     
+                See <link FileMenu, File Menu>.                                                      
+Show           Displays the Widget in its own                                        All            All
+ Widget/Group   Window.                                                                              
+ In Its Own                                                                                          
+ View                                                                                                
+Copy           Copies the full path of the Widget                                    All            All
+ Widget/Group   to the Clipboard.                                                                    
+ Name to                                                                                             
+ Clipboard                                                                                           
+Add To         When one or more <link FavoritesViewWindow, Favorites View Window>s   All            <link BankViewWindow, Bank View Window>,
+ Favorites      have been created, adds the Widget                                                   <link FindViewWindow, Find View Window>
+ View           to the specified Favorites View.                                                     
+Remove         Removes the Widget from the                                           All            <link FavoritesViewWindow, Favorites View Window>
+                Favorites View.                                                                      
+Undo           On certain Widgets, this item                                         Select         All
+                performs an Undo operation.                                           Widgets        
+</table>
+
+Many Widgets also support Ctrl+Z to execute the Undo
+\operation.
+
+@@AngleWidget
+<group Widgets>
+<title Angle Widget>
+
+The Angle Widget incorporates the functionality of the <link SliderWidget, Slider Widget> or <link VectorWidget, Vector Widget> to provide
+a method of editing an angle.  This type of widget can be created in degrees, radians, fractions (where 0.0 is 0 degrees and 1.0 is 360 degrees),
+or using a Vector2 to represent the angle.
+
+
+
+<image rag_angle_widget>
+
+In both flavors of the widget, the angle can be edited via the Slider or Vector Widget, or by clicking and dragging the mouse
+over the dial.  The black line represents 0 degrees while the red line is the angle.
+
+
+@@ButtonWidget
+<group Widgets>
+<title Button Widget>
+
+Clicking the button on a Button Widget activates the
+Application-side button.
+
+
+
+<image rag_button_widget>
+
+@@ColorWidget
+<group Widgets>
+<title Color Widget>
+
+A Color Widget is used to select a color. It can be an RGB or
+an ARGB color.
+
+
+
+<image rag_color_widget>
+
+
+
+Double-clicking the name of the color expands the Color
+Widget, providing RGB sliders and a gradient image that you
+can click to select a color.
+
+
+
+<image rag_color_widget_expanded>
+
+
+
+Single-clicking on the color swatch box opens a Color Picker
+Dialog as another method of selecting a color.
+
+
+
+<image rag_color_picker> 
+
+@@ComboWidget
+<group Widgets>
+<title Combo Widget>
+
+Changing the selected item in a Combo Widget informs the
+Application of the new item. Additionally, the Application
+can change what items on on the list at any time.
+
+
+
+<image rag_combo_widget>
+
+@@DataWidget
+<group Widgets>
+<title Data Widget>
+
+A Data Widget represents a connection with the Application
+that is purely data. Special plug-ins can access the data
+associated with Data Widgets and send data back to the
+Application.
+
+
+
+Normally a Data Widget is not viewed, but a visual
+representation has been implemented for debugging purposes.
+
+
+
+<image rag_data_widget>
+
+
+
+Here, the user can view a textual representation of the
+current data. Subsequently, the Text Box may be editing and
+the data transmitted back to the Application when the "Send
+Data to Game" button is clicked.
+
+@@ListWidget
+<group Widgets>
+<title List Widget>
+
+A List Widget represents a list of items with editable
+fields.
+
+
+
+<image rag_list_widget>
+
+
+
+When created by the Application, each row is assigned a
+unique identifier. In this example, this key is the memory
+address of the variable from the Name column.
+
+
+
+While all of the cells are editable, the displayed value does
+not change after an edit is made. Instead, the new value of
+the cell is sent to the Application, where it decides whether
+to accept or reject it. If the change is accepted, the
+Application tells Rag to change the value of that cell and
+then the display is updated. In the above example, only the
+Value column is editable.
+
+@@MatrixWidget
+<group Widgets>
+<title Matrix Widget>
+
+A Matrix Widget is a complex visual representation of a
+matrix that allows editing of individual component values and
+has the ability to perform matrix operations.
+
+
+
+<image rag_matrix_widget>
+
+
+
+Click and drag the named component button (x, y, z, w) to
+change its value, or use the NumericUpDown control. When
+typing a value into the NumericUpDown, press Enter to commit
+the new value.
+
+
+
+Left-click the name of the matrix (in this case, Matrix44) to
+access a drop-down menu with a large array of matrix
+\operations. Selecting an operation may bring up one or more
+dialogs prompting for values before messaging the Application
+which performs the actual calculation and informs Rag of the
+new value. The operations are broken down into 3 categories:
+  * Basic Operations
+  * Trigonometry
+  * Advanced Operations
+
+* Basic Operations *
+This category includes Add, Subtract, Translate, and Scale.
+
+* Trigonometry *
+Included here are operations such as the Dot Product, Cross
+Product, Inverse and Rotations.
+
+* Advanced Operations *
+This category include more complex operations which typically
+involve a series of Basic and/or Trigonometry operations, but
+have been implemented for speed and efficiency in the
+Application.
+
+@@PlaceholderWidget
+<group Widgets>
+<title Placeholder Widget>
+
+The Placeholder Widget is a special Widget that is inserted
+into <link FavoritesViewWindow, Favorites Views> (and <link FindViewWindow, Find Views>
+after performing a search) to represent a Widget that was
+\once added to a Favorites View but does not currently exist.
+A Placeholder Widget displays the full path name of the
+Widget, followed by "(not found)".
+
+
+
+<image rag_placeholder_widget>
+
+
+
+At some point in the future, if the Application creates that
+Widget, all of it's Placeholder Widgets will be replaced with
+the actual one, and vice versa if a Widget is destroyed.
+
+@@SeparatorWidget
+<group Widgets>
+<title Separator Widget>
+
+The Separator Widget is merely used to provide a grouping
+without creating an expandable group.
+
+
+
+<image rag_separator_widget>
+
+@@SliderWidget
+<group Widgets>
+<title Slider Widget>
+
+A Slider Widget provides a way to change a number value and
+keep it clamped between a specified minimum and maximum
+value. This Widget comes in two varieties: integer and
+floating point.
+
+
+
+<image rag_slider_widget>
+
+
+
+Click and drag the name button to adjust the value, use the
+slider control, or use the NumericUpDown control. When typing
+a new value in the NumericUpDown, press Enter to commit it.
+
+@@TextWidget
+<group Widgets>
+<title Text Widget>
+
+A Text Widget allows the user to view and change text. This
+Widget comes in 4 varieties: string, integer, floating point,
+and boolean.
+
+
+
+<image rag_text_widget>
+
+
+
+Change the text, then press Enter to commit the new value.
+
+@@TitleWidget
+<group Widgets>
+<title Title Widget>
+
+The Title Widget is a way to give a group of Widgets a name,
+but without creating an expandable group.
+
+
+
+<image rag_title_widget>
+
+@@ToggleWidget
+<group Widgets>
+<title Toggle Widget>
+
+The Toggle Widget provides a check box.
+
+
+
+<image rag_toggle_widget>
+
+@@TreeListWidget
+<group Widgets>
+<title Tree List Widget>
+
+The Tree List Widget is a more complex version of the List
+Widget. With a Tree List, the developer (and the user) have
+much more control over the structure, look, and behavior of
+each cell in the list. All rows are created hierarchically. The
+developer can specify certain types of Edit Controls for each
+column, or on a cell-by-cell basis, all from the Application
+code.
+
+
+
+<image rag_treelist_widget>
+
+
+
+In this example, m_treeListMyStruct is a structure, so its
+\members are grouped under that node.
+
+
+
+The developer can decide how to represent vectors. The first
+vector is edited entirely in place, while the second vector
+can only be edited by its component sub-node rows.
+
+
+
+For all fields, the user can specify which are editable and
+which are not. Unlike the List Widget, this is determined
+when the developer creates the Tree List Widget (or later
+adds rows to it).
+
+@@VectorWidget
+<group Widgets>
+<title Vector Widget>
+
+A Vector Widget is a complex visual representation of a
+vector that allows editing of individual component values and
+has the ability to perform vector operations.
+
+
+
+<image rag_vector_widget>
+
+
+
+Click and drag the named component button (x, y, z, w) to
+change its value, or use the NumericUpDown control. When
+typing a value into the NumericUpDown, press Enter to commit
+the new value.
+
+
+
+Left-click the name of the vector (in this case, Vector4) to
+access a drop-down menu with a large array of vector
+\operations. Selecting an operation may bring up one or more
+dialogs prompting for values before messaging the Application
+which performs the actual calculation and informs Rag of the
+new value. The operations are broken down into 3 categories:
+  * Basic Operations
+  * Trigonometry
+  * Advanced Operations
+
+* Basic Operations *
+This category includes Add, Subtract, Translate, and Scale.
+
+* Trigonometry *
+Included here are operations such as the Dot Product, Cross
+Product, Normalize and Rotations.
+
+* Advanced Operations *
+This category include more complex operations which typically
+involve a series of Basic and/or Trigonometry operations, but
+have been implemented for speed and efficiency in the
+Application.
+
+@@CommandLineOptions
+<title Command Line Options>
+
+\ \ 
+
+@@RagCommandLineOptions
+<group CommandLineOptions>
+<title Rag Command Line Options>
+
+A few command line parameters are support by Rag. When
+providing an argument, you must use '='.
+
+<table>
+Command            \Arguments      \Description
+ Line                               
+ Parameter                          
+-----------------  --------------  --------------------------------------------------------------------------
+\-addr             ipAddress       Specifies the IP Address through which Rag will
+                                    communicate with the Application. Multiple network
+                                    cards are required to run multiple instances of Rag.
+\-exit                             Exits Rag. When an IP Address is specified, that
+                                    particular instance of Rag is terminated.
+\-version          [version        Displays the Rag version number to the user. When a
+                    \file]          \file is specified, that number is written to the
+                                    \file.
+\-admin            [true|false]    Enables certain Administrator privileges such as the
+                                    Throw Exception menu item on the <link HelpMenu, Help Menu> and editing 
+                                    Shared Favorites files.
+\-pluginPath       path            The path where Rag should look for Plugins. By
+                                    default, the Plugin Path is located in a
+                                    sub-directory of Rag's location, named "Plugins".
+\-noquitmsg        [true|false]    Enables or disables the Assert/Crash/Quit Dialog
+                                    that may appear when exiting Rag. Overrides the same
+                                    setting on the File -\> Preferences menu. See <link FileMenu, File Menu>.
+\-multiColor*      [true\\false]   For each <link OutputWindows, Output Window> or any
+                                    Custom Output Window, you can override it's
+                                    Multi-Color setting via the command line. To disable
+                                    Multi-Color for the Errors Output Window, you would
+                                    use "-multiColorErrors=false".
+\-processToKill    processId       The process ID of the secondary Rage-based
+                                    Application to kill when Rag exits. Used in
+                                    conjunction with -processToWatch.
+\-processToWatch   processId       The process ID of Rag. Used in conjunction with
+                                    \-processToKill.
+\-pipeTimeout	   seconds		   Specifies the amount (in seconds) of time to wait to connect RAG's pipes to
+									the RAGE application before timing out. The default is 5 seconds. To
+									disable the timeout (ie. wait forever), use "-pipeTimeout=0".
+</table>
+
+@@ApplicationCommandLineOptions
+<group CommandLineOptions>
+<title Application Command Line Options>
+
+In order for your Rage-based Application to startup and
+communicate with Rag, you must specify one or more command
+line parameters when starting that Application.
+
+<table>
+Command               Argument    \Description
+ Line                              
+ Parameter                         
+--------------------  ----------  --------------------------------------------------------
+\-rag                             Required. Tells the Application to use Rag. Rag must
+                                   already be running, however it is ok if you launch
+                                   Rag after starting the Application. Heretofore, this
+                                   is known as the Main Application.
+\-ragAddr             ipAddress   Connect with Rag on a specific IP address.
+\-ragPS3TargetAddr    ipAddress   Instruct Rag which PS3 Target to communicate with. Uses
+                                   the name of the Target as it appears in the Target
+                                   Manager. This is not required to run Rag with a PS3
+                                   Application, but it is needed to run multiple
+                                   instances of Rag and PS3 Applications.
+\-oPrintCommandLine               Suppresses the command line TTY message that prints
+                                   at the top of the <link OutputWindows, Output Window>.
+</table>
+
+<table>
+Command Line       Argument   \Description
+ Parameter                     
+-----------------  ---------  -----------------------------------------------------------------
+\-waitforpipe                 
+\-bankpipename     name       The name of the communication channel to
+                               use for Bank Views.
+\-socketbaseport   port       The port to use.
+\-remotebank                  Attempt to connect to remote bank
+                               server.
+\-setHwndMain      handle     The handle of the <link ApplicationWindow, Application Window>'s
+                               Display Area so the Viewer may draw into
+                               it.
+\-ragviewer                   
+\-appname          name       Visible name of the Viewer.
+</table>
+
+@@MultipleInstances
+<group CommandLineOptions>
+<title Working With Multiple Instances of Rag>
+
+Currently, only one instance of Rag can run per IP address.
+To run multiple instances, multiple IP addresses are
+required. This can be accomplished by installing a second
+network adapter, or by setting up a second, virtual IP
+Address (talk to your local IT department about this). After
+the necessary setup, you run both Rag and the Main
+Applications with certain command line parameters.
+
+
+
+<i>Main Application 1</i>
+<code>
+c:\\\>rag.exe -addr=\<ip address #1\>
+c:\\\>app.exe -rag -ragAddr=\<ip address #1\>
+</code>
+
+<i>Main Application 2</i>
+<code>
+c:\\\>rag.exe -addr=\<ip address #2\>
+c:\\\>app.exe -rag -ragAddr=\<ip address #2\>
+</code>
+
+* PS3 *
+The Playstation3 is a special case. Because of limitations in
+the PS3 Target Manager SDK, it is not possible to retrieve
+the IP Address of the Development Kit. Instead it must be
+specified on the Main Application's command line. The PS3
+Target's IP Address is often a name, rather than a number.
+Specify the name as it appears in your Target Manager for
+best results. It is case-sensitive.
+
+
+
+<i>Main Application 1</i>
+<code>
+c:\\\>rag.exe -addr=\<ip address #1\>
+c:\\\>app.exe -rag -ragAddr=\<ip address #1\> -ragPS3TargetAddr=\<ps3 target 1\>
+</code>
+
+<i>Main Application 2</i>
+<code>
+c:\\\>rag.exe -addr=\<ip address #2\>
+c:\\\>app.exe -rag -ragAddr=\<ip address #2\> -ragPS3TargetAddr=\<ps3 target 2\>
+</code>
+
+See <link RagCommandLineOptions, Rag Command Line Options>
+and <link ApplicationCommandLineOptions, Application Command Line Options>
+for a list of all Rag-related command line parameters.
+
+@@AuthoringPlugins
+<title Authoring Plugins>
+
+The DLL RagCore contains all of the interfaces necessary to
+write a Rag Plugin. Additionally, you may incorporate the
+controls and classes from ragUI.dll, ragWidgets.dll and
+ragWidgetPage.dll.
+
+@@AuthoringBasicPlugins
+<group AuthoringPlugins>
+<title Basic Plugins>
+
+A basic plugin, with no associated windows, can be created by
+implementing the IViewPlugIn interface.
+
+<code>
+namespace ragCore
+{
+    public interface IViewPlugIn
+    {
+        string Name {get;}
+
+        /// \<summary\>
+        /// Initialize the custom plugin
+        /// 1) Add your menu item(s) to PlugInHostData.m_PlugInToolStripMenu.DropDownItems (the Plugins menu) and/or to
+        ///    PlugInHostData.m_MenuToolStrip.Items.
+        /// 2) If your Plugin menu item(s) should be disabled for any reason, add an event handler to
+        ///    PlugInHostData.m_PlugInToolStripMenu.DropDownOpenning.
+        /// 3) Do not perform any widget bindings here because none will exist when the function is called.  Use
+        ///    the PlugInHostData.m_MainBankManager.InitFinished event instead.
+        /// 4) Load relevant data from DllInfo.PluginDataHash
+        /// \</summary\>
+        /// \<param name="data"\>\</param\>
+        void InitPlugIn(PlugInHostData data);
+
+        /// \<summary\>
+        /// Shutdown the custom plugin
+        /// 1) Remove any menu item that were created in InitPlugIn
+        /// 2) Remove any event handlers that were added.
+        /// 3) Save relevant data to DllInfo.PluginDataHash
+        /// \</summary\>
+        void RemovePlugIn();
+    }
+}
+</code>
+
+The PlugInHostData class provides the items necessary to
+integrate your plug-in into the Rag UI.
+
+<code>
+namespace ragCore
+{
+    public class PlugInHostData
+    {
+        /// \<summary\>
+        /// Main Rage Application.
+        /// \</summary\>
+        public IRageApplication MainRageApplication { get; }
+
+        /// \<summary\>
+        /// The list of all running applications, including the Main App.
+        /// \</summary\>
+        public IRageApplication[] RageApplications{ get; }
+
+        /// \<summary\>
+        /// The main View Manager
+        /// \</summary\>
+        public IDockableViewManager ViewManager{ get; }
+
+        /// \<summary\>
+        /// The "Plugins" menu item.
+        /// \</summary\>
+        public ToolStripMenuItem PlugInToolStripMenu{ get; }
+
+        /// \<summary\>
+        /// The main tool strip.
+        /// \</summary\>
+        public ToolStrip MenuToolStrip{ get; }
+
+        /// \<summary\>
+        /// Information about this plugin, including any saved data
+        /// \</summary\>
+        public DllInfo DllInfo{ get; }
+
+        /// \<summary\>
+        /// A string representing the current platform: "Win32", "Xbox360", "PlayStation3", "PlayStationPortable" or "Unknown"
+        /// \</summary\>
+        public string Platform{ get; }
+    }
+}
+</code>
+
+The IRageApplication interface allows the user to retrieve
+specific information about an Application.
+
+<code>
+namespace ragCore
+{
+    public interface IRageApplication
+    {
+        /// \<summary\>
+        /// The display name of the Application.  Typically displayed as the Application Window's title.
+        /// \</summary\>
+        string VisibleName { get; }
+
+        /// \<summary\>
+        /// A unique identifier for this Application.
+        /// \</summary\>
+        string Guid { get; }
+
+        /// \<summary\>
+        /// The path of the Application.
+        /// \</summary\>
+        string ExePath { get; }
+
+        /// \<summary\>
+        /// The name of the Application
+        /// \</summary\>
+        string ExeName { get; }
+
+        /// \<summary\>
+        /// The arguments pass to the Application.
+        /// \</summary\>
+        string Args { get; }
+
+        /// \<summary\>
+        /// Whether the Application (one that is not the Main Application) should start when the Main Application starts.
+        /// \</summary\>
+        bool ShouldStart { set; }
+
+        /// \<summary\>
+        /// Whether the Application is running or not.
+        /// \</summary\>
+        bool IsStarted { get; }
+
+        /// \<summary\>
+        /// The IBankManager associated with the Application.
+        /// \</summary\>
+        IBankManager BankMgr { get; }
+
+        /// \<summary\>
+        /// Indicates whether any of the Pipes were connected at one time.
+        /// \</summary\>
+        bool WasConnected { get; }
+
+        /// \<summary\>
+        /// Indicates if any pipes has lost connection with its Application.
+        /// \</summary\>
+        bool PipesDisconnected { get; }
+
+        /// \<summary\>
+        /// The BankPipe through which the Application communicates.
+        /// \</summary\>
+        BankPipe BankPipe { get; }
+
+        /// \<summary\>
+        /// The TTY Output Pipe
+        /// \</summary\>
+        INamedPipe TheOutputPipe { get; }
+
+        /// \<summary\>
+        /// The Bank (Widget) Pipe.
+        /// \</summary\>
+        INamedPipe TheBankPipe { get; }
+
+        /// \<summary\>
+        /// Get or set the image in the Application Window's RenderWindow for this application.  Typically used for non-Win32 Applications.
+        /// \</summary\>
+        string RenderWindowImageFilename { get; set; }
+
+        /// \<summary\>
+        /// Retrieves a PipeID with an IP address and an appropriate port number based on the offset provided.
+        /// Typically used by IViewPlugIns to connect to an Application through auxiliary ports.
+        /// \</summary\>
+        /// \<param name="offset"\>The port offset desired.\</param\>
+        /// \<returns\>A PipeID.\</returns\>
+        PipeID GetRagPipeSocket( int offset );
+    }
+}
+</code>
+
+<b>Example</b>
+
+One example of a plug-in that uses this interface is Quick
+Screenshot, located in
+//rage/dev/rage/base/tools/ragQuickScreenshot.
+
+
+
+This plug-in adds a set of menu items to the <link PluginsMenu, Plugins Menu>
+and associates itself with a few Widgets. When a menu item is
+clicked, the associated Widget is triggered, which in turns
+tells the game to take a screen shot or perform some other
+related operation.
+
+@@AuthoringWindowPlugins
+<group AuthoringPlugins>
+<title Window Plugins>
+
+A plug-in with its own window is created by using the classes
+in ragWidgetPage.dll.
+
+
+
+To initialize the custom plug-in and create the window,
+derive from the WidgetPagePlugIn class. It implements the <link AuthoringBasicPlugins, IViewPlugIn interface>
+as well as the IDockableViewManager interface from
+ragCore.dll.
+
+
+
+Next, derive from WidgetPage to create the window for your
+plug-in. This class implements the IDockableView interface
+from ragCore.dll, and also derives itself from UserControl.
+
+
+
+It's up to the designer of the custom plug-in to decide how
+many instances of the WidgetPage can be created.
+
+* Example *
+//rage/dev/rage/base/tools/ragMultilineTextPlugin is an
+\example of a this type of plug-in. It adds itself to the <link PluginsMenu, Plugins Menu>.
+When that menu item is clicked, the Multi-line Text Window is
+displayed.
+
+@@AuthoringWidgetPlugins
+<group AuthoringPlugins>
+<title Widget Plugins>
+
+A plug-in that defines a brand new <link Widgets, Widget>
+type is created by implementing the IWidgetPlugIn interface.
+
+<code>
+    public interface IWidgetPlugIn
+    {
+        void AddStaticHandlers();
+        void RemoveStaticHandlers();
+    }
+</code>
+
+Open the //rage/dev/rage/base/tools/ragWidgets project to see
+how Widgets and WidgetVisibles are written.
+
+
+
+In the Application code, the equivalent <link Widgets, Widget>
+must be implemented and registered with the Bank system via
+bkRemotePacket::AddType(...). This code will be responsible
+for receiving messages from Rag that alter the actual values
+associated with the <link Widgets, Widget>.
+
+* Example *
+//rage/dev/rage/base/tools/ragEventEditor
+
+@@SensorPlugins
+<group AuthoringPlugins>
+<title Sensor Plugins>
+
+Sensor plug-ins monitor the console development hardware.
+Currently, Rage has implemented the Xenon and PS3 Sensors.
+Win32 does not use a Sensor.
+
+
+
+A Sensor's role is to detect hardware faults, exceptions,
+reboots, disconnects, and the like so that Rag may act
+appropriately. Additionally, they can print messages to any
+\of the <link OutputWindows, Output Windows> to inform the
+user of certain events such as hardware thread creation,
+status, and termination.
+
+
+
+Derive from the Sensor class in ragCore.dll and be sure to
+\override the virtual functions there.
+
+* Example *
+//rage/dev/rage/base/tools/ragSensors
+
+@@SettingsFile
+<title Settings File>
+
+The RAG settings file contains various project settings for RAG.
+The file is named "ragSettings.xml" and should be located in the
+same directory as the RAG executable. It is an XML based file
+that has the following format:
+<code>
+\<?xml version="1.0" encoding="utf-8"?>
+\<RagSettings xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  \<SettingName1>Value1\</SettingName1>
+  \<SettingName2>Value2\</SettingName2>
+  \<SettingName3>Value3\</SettingName3>
+  ...
+\</RagSettings>
+</code>
+
+The following table contains a list of currently supported RAG
+settings:
+<table>
+Setting Name                \Description                    
+--------------------------  -----------------------------------------------------------------
+SharedLayoutsDir			The directory that contains shared layout files.
+SharedFavoritesDir			The directory that contains shared favorites files.
+</table>

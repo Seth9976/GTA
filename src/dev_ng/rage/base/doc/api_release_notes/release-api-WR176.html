@@ -1,0 +1,124 @@
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>api changes from current release</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Removed navSpaceMesh::GetExternalLinkData() and navMeshChunk::GetExternalLinkData(). If you used them, you will have to use existing accessors to get to the navMeshExternalPolygonLink object, and then use accessors in that to get the result you need.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Some accessors in navMeshChunkSubgrid changed. If needed, make the following substitutions:<br>	GetGridChunkIndex(i) -&gt; GetPolygonInstance(i).GetIndexGridChunk()<br>	HasChild(i) -&gt; GetPolygonInstance(i).HasChild()<br>	HasPolygonBeenConsideredForExpansion(i) -&gt; GetPolygonInstance(i).GetConsideredForExpansion()<br>	IsPolygonExpanded(i) -&gt; GetPolygonInstance(i).GetNodeExpanded()<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>The recently introduced navMeshChunkSubgrid::GetPolygonInstance() accessor isn't safe to call unless first calling AllocatePolygonInstancesIfNotExist(), or HasPolygonInstances() returns true. I also made navMeshChunkSubgrid::GetPolygonInstance()<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>crAnimDof::Dirty [ADDED]<br>crAnimFrame::Dirty [ADDED]<br>crAnimDof::Validate [ADDED]<br>crAnimFrame::Validate [ADDED]</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added:<br><br>void navBuildMesh::ComputeExtents(Vector3& minOut, Vector3& maxOut) const;<br>void navBuildMesh::CenterAtOrigin(Vector3& oldCenterOut);<br>void navBuildMesh::SelectPolygonsWithCenterInRangeXZ(const Vector2& minXZ, const Vector2& maxXZ) const;<br>void navBuildMesh::SelectPolygonsInSet(const navBuildBitSet& set, bool select = true) const;<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added snGamer::IsMember()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added netPacket::IsCompressed().<br><br>Changed bitflag names to be more consistent.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>The following functions now have the additional parameter "GeoTypeLoaderContext *context = NULL":<br><br>GeoTypeLoaderBase::LoadType<br>GeoInstanceLoaderBase::LoadInstance<br>GeoCoreManager::LoadFile<br>GeoCoreManager::LoadTree<br>GeoCoreManager::GetType<br>GeoParsableType::Init<br>GeoParsableTypeLoader::LoadType<br>GeoParsableInstance::Init<br>GeoParsableInstanceLoader::LoadInstance<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added sysParam::GetArgArray which is basically argv in a normal C main entry point.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>Adjusted the sample to work with the two most recent API changes.</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Several accessors were added to navPropInst, with the ability to enable or disable the obstacle on a per-instance level and a few other things.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>Significant API changes to the streaming code. Many internal functions that used to require a reference to a pointer and a size now need a datResourceMap, which is a new class which can represent both virtual and physical memory portions.<br><br>There are now three types of memory, see the new MEMTYPE_ enum in memory.h. On PC and Xenon, both resource heaps are the same underlying allocator. On PS3, they're different; whatever is left between SIMPLE_HEAP_SIZE and the 192k of user CPU memory is given to the resource virtual heap. Currently on PS3 the physical heap is shared between game and resource.<br><br>Under Win32PC, we evict the physical part of a resource after the resource constructor finishes, so make sure you NULL out the pointers in your code [mostly a rage internal issue]. This should result in a lower overall memory footprint on PC builds.<br><br>New command line option -warnresourcefree restores old behavior of warning about attempting to free memory during resource heap construction for people who want maximum heap utilization.<br><br>Internally several code paths were consolidated and the pgStreamer is always used to load resource heaps now.  ReloadBuild is gone; you can achieve the same effect by passing an initialized datResourceMap into LoadBuild instead.<br></p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Significant API changes to the streaming code.  Many internal functions that used to require a reference to a pointer and a size now need a datResourceMap, which is a new class which can represent both virtual and physical memory portions.<br><br>There are now three types of memory, see the new MEMTYPE_ enum in memory.h.  On PC and Xenon, both resource heaps are the same underlying allocator.  On PS3, they're different; whatever is left between SIMPLE_HEAP_SIZE and the 192k of user CPU memory is given to the resource virtual heap.  Currently on PS3 the physical heap is shared between game and resource.<br><br>Under Win32PC, we evict the physical part of a resource after the resource constructor finishes, so make sure you NULL out the pointers in your code [mostly a rage internal issue].  This should result in a lower overall memory footprint on PC builds.<br><br>New command line option -warnresourcefree restores old behavior of warning about attempting to free memory during resource heap construction for people who want maximum heap utilization.<br><br>Internally several code paths were consolidated and the pgStreamer is always used to load resource heaps now.  ReloadBuild is gone; you can achieve the same effect by passing an initialized datResourceMap into LoadBuild instead.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>Sample compiles again with recent API changes.<br></p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Removed version of pgStreamer::Read that takes a semaphore.  pgRscBuilder::ContinueStream now accepts a custom callback, and if it's not specified it uses a semaphore as before.<br><br>Not strictly an API change, but resource heaps are no longer aligned to any particular size on the disc, because we expect them to be compressed anyway.  This, combined with the fact that the virtual part of the heap only requires 128-byte alignment now, can result in much less wasted space due to alignment overhead on CPU-only resources like animation data.  (Should eliminate about 2k overhead on average per RDR2 animation).</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>pgStreamable::Read overload is restored, move along, nothing to see here...<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>Compile fixes for recent API changes<br></p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>If you used the navSpaceMeshUser template in 'ainav/meshuser.[h/cpp]', you will have to copy the previous version of the files at a higher level, or we could restore the files if you prefer.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>Compile fixes for API changes.</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p><br>pgRscBuilder::BeginStream now requires a datResourceMap object; this is initialized by the function if necessary, although you can control what memory is used ahead of time by initializing the map yourself.  Also, the resource version is required at BeginStream time instead of EndStream time, which is more useful because you no longer catch problems after the fact.<br><br>Likewise, EndStream no longer wants or needs the resource version, but it does require the map object, and is responsible for cleaning up the map object now as well (which restores it to an empty state, and also reclaims physical memory under __WIN32PC builds to save memory usage).</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>Compile fix for API changes<br></p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>navSpaceSubgridChunk::FindCell() now takes a paremeter for the inverse of the grid cell size, instead of the non-inverted cell size. I don't expect this function to be used outside of navSpaceSubgrid, but I did reorder the parameters to get a compile error instead of silently giving the wrong value to the function.<br><br>Renamed navSpaceSubgridChunk::ResetStatsCB() to BankResetStatsCB(), though it's most likely only used internally as a widget callback.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>phInstBehavior::PreApplyForce's argument is now a reference to phExplosionCollisionInfo, which contains the force direction and magnitude, colliding instance pointer and component number, instead of the force</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>API changes<br></p>
+<!--END_BLOCK:GENERAL COMMENTS-->

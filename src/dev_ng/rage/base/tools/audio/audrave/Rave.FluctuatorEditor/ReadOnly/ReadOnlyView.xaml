@@ -1,0 +1,237 @@
+﻿<UserControl x:Class="Rave.FluctuatorEditor.ReadOnly.ReadOnlyView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ParameterTransformEditor="clr-namespace:Rave.ParameterTransformEditor;assembly=Rave.ParameterTransformEditor"
+             xmlns:FluctuatorEditor="clr-namespace:Rave.FluctuatorEditor"
+             xmlns:curveEditor2="clr-namespace:Rave.CurveEditor2;assembly=Rave.CurveEditor2">
+	<UserControl.Resources>
+		<ResourceDictionary>
+			<Style x:Key="StackPanelStyle"
+			       TargetType="{x:Type StackPanel}">
+				<Setter Property="Orientation"
+				        Value="Horizontal"/>
+				<Setter Property="VerticalAlignment"
+				        Value="Center"/>
+			</Style>
+
+			<Style x:Key="TextBlockStyle"
+			       TargetType="{x:Type TextBlock}">
+				<Setter Property="TextAlignment"
+				        Value="Center"/>
+				<Setter Property="VerticalAlignment"
+				        Value="Center"/>
+			</Style>
+
+			<Style x:Key="OutputStackPanelStyle"
+			       BasedOn="{StaticResource StackPanelStyle}"
+			       TargetType="{x:Type StackPanel}">
+				<Setter Property="MinHeight"
+				        Value="18"/>
+				<Setter Property="Margin"
+				        Value="3"/>
+				<Setter Property="VerticalAlignment"
+				        Value="Center"/>
+			</Style>
+
+			<Style x:Key="BorderStyle"
+			       TargetType="{x:Type Border}">
+				<Setter Property="BorderBrush"
+				        Value="Black"/>
+				<Setter Property="BorderThickness"
+				        Value="1"/>
+				<Setter Property="VerticalAlignment"
+				        Value="Center"/>
+			</Style>
+
+			<Style x:Key="OutputVariableBorderStyle"
+			       BasedOn="{StaticResource BorderStyle}"
+			       TargetType="{x:Type Border}">
+				<Setter Property="Margin"
+				        Value="3,0,0,0"/>
+				<Setter Property="Padding"
+				        Value="2"/>
+				<Setter Property="CornerRadius"
+				        Value="2"/>
+				<Setter Property="Visibility"
+				        Value="Collapsed"/>
+				<Style.Triggers>
+					<DataTrigger Binding="{Binding Path=Destination}"
+					             Value="{x:Static curveEditor2:ParameterDestinations.Variable}">
+						<Setter Property="Visibility"
+						        Value="Visible"/>
+					</DataTrigger>
+					<DataTrigger Binding="{Binding Path=IsOutputVariableValid}"
+					             Value="False">
+						<Setter Property="Background"
+						        Value="Tomato"/>
+						<Setter Property="ToolTip"
+						        Value="Invalid output variable"/>
+					</DataTrigger>
+				</Style.Triggers>
+			</Style>
+
+			<Style x:Key="DestinationTextBlockStyle"
+			       BasedOn="{StaticResource TextBlockStyle}"
+			       TargetType="{x:Type TextBlock}">
+				<Setter Property="FontSize"
+				        Value="10 pt"/>
+				<Setter Property="FontWeight"
+				        Value="DemiBold"/>
+			</Style>
+
+			<Style x:Key="ItemBorderStyle"
+			       BasedOn="{StaticResource BorderStyle}"
+			       TargetType="{x:Type Border}">
+				<Setter Property="BorderThickness"
+				        Value="2"/>
+				<Setter Property="CornerRadius"
+				        Value="7"/>
+				<Setter Property="Margin"
+				        Value="5"/>
+				<Setter Property="Padding"
+				        Value="5"/>
+			</Style>
+
+			<DataTemplate x:Key="FluctuatorItemTemplate">
+				<Border Style="{StaticResource ItemBorderStyle}">
+					<Grid VerticalAlignment="Center">
+						<Grid.RowDefinitions>
+							<RowDefinition Height="10"/>
+							<RowDefinition Height="Auto"/>
+							<RowDefinition Height="30"/>
+							<RowDefinition Height="Auto"/>
+							<RowDefinition Height="10"/>
+						</Grid.RowDefinitions>
+
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition Width="25"/>
+							<ColumnDefinition Width="Auto"/>
+							<ColumnDefinition Width="*"/>
+						</Grid.ColumnDefinitions>
+
+						<ContentControl Grid.Row="1"
+						                Grid.Column="1"
+						                Content="{Binding Path=SimulationViewer}"/>
+
+
+						<StackPanel Grid.Row="3"
+						            Grid.Column="1"
+						            Style="{StaticResource OutputStackPanelStyle}">
+							<TextBlock Text="{Binding Path=Destination}"
+							           Margin="3,0,0,0"
+							           Style="{StaticResource DestinationTextBlockStyle}"/>
+
+							<Border Style="{StaticResource OutputVariableBorderStyle}">
+								<TextBlock Text="{Binding Path=OutputVariable}"
+								           MinWidth="25">
+									<TextBlock.Style>
+										<Style BasedOn="{StaticResource DestinationTextBlockStyle}"
+										       TargetType="{x:Type TextBlock}">
+											<Setter Property="Foreground"
+											        Value="Purple"/>
+											<Style.Triggers>
+												<DataTrigger Binding="{Binding Path=IsOutputVariableValid}"
+												             Value="False">
+													<Setter Property="Background"
+													        Value="Tomato"/>
+													<Setter Property="Foreground"
+													        Value="Wheat"/>
+												</DataTrigger>
+											</Style.Triggers>
+										</Style>
+									</TextBlock.Style>
+								</TextBlock>
+							</Border>
+						</StackPanel>
+
+
+					</Grid>
+				</Border>
+			</DataTemplate>
+		</ResourceDictionary>
+	</UserControl.Resources>
+
+	<Grid HorizontalAlignment="Stretch"
+	      VerticalAlignment="Stretch">
+		<Grid.RowDefinitions>
+			<RowDefinition Height="Auto"/>
+			<RowDefinition Height="20"/>
+			<RowDefinition Height="Auto"/>
+		</Grid.RowDefinitions>
+
+		<Grid.ColumnDefinitions>
+			<ColumnDefinition Width="Auto"/>
+			<ColumnDefinition Width="20"/>
+			<ColumnDefinition Width="Auto"/>
+		</Grid.ColumnDefinitions>
+
+		<Grid Grid.Row="0"
+		      Grid.Column="0"
+		      HorizontalAlignment="Center">
+			<Grid.RowDefinitions>
+				<RowDefinition Height="Auto"/>
+				<RowDefinition Height="3"/>
+				<RowDefinition Height="Auto"/>
+			</Grid.RowDefinitions>
+
+			<Grid.ColumnDefinitions>
+				<ColumnDefinition Width="Auto"/>
+				<ColumnDefinition Width="3"/>
+				<ColumnDefinition Width="Auto"/>
+			</Grid.ColumnDefinitions>
+
+			<TextBlock Grid.Row="0"
+			           Grid.Column="0"
+			           Style="{StaticResource TextBlockStyle}"
+			           Text="Simulation Duration:"/>
+			<Slider Grid.Row="0"
+			        Grid.Column="2"
+			        Minimum="{Binding Source={x:Static FluctuatorEditor:SimulationDuration.MIN_SIM_TIME}, Mode=OneWay}"
+			        Maximum="{Binding Source={x:Static FluctuatorEditor:SimulationDuration.MAX_SIM_TIME}, Mode=OneWay}"
+			        Value="{Binding Path=SimulationDuration.Duration, Mode=TwoWay}"
+			        IsSnapToTickEnabled="True"
+			        IsSelectionRangeEnabled="False"
+			        TickFrequency="0.25"
+			        SmallChange="0.25"
+			        LargeChange="1"
+			        Margin="2"
+			        Width="100"
+			        Delay="100"/>
+
+			<Grid Grid.Row="2"
+			      Grid.Column="2">
+				<Grid.ColumnDefinitions>
+					<ColumnDefinition Width="Auto"/>
+					<ColumnDefinition Width="3"/>
+					<ColumnDefinition Width="Auto"/>
+				</Grid.ColumnDefinitions>
+
+				<TextBlock Grid.Column="0"
+				           Style="{StaticResource TextBlockStyle}"
+				           Text="{Binding Path=SimulationDuration.Duration, Mode=OneWay}"/>
+				<TextBlock Grid.Column="2"
+				           Style="{StaticResource TextBlockStyle}"
+				           Text="second(s)"/>
+			</Grid>
+		</Grid>
+
+		<Border Grid.Row="0"
+		        Grid.Column="2"
+		        HorizontalAlignment="Center"
+		        VerticalAlignment="Center"
+		        BorderThickness="2"
+		        BorderBrush="OrangeRed"
+		        CornerRadius="3">
+			<Button Content="Simulate"
+			        Click="Simulate_Click"/>
+		</Border>
+
+		<ItemsControl Grid.Row="2"
+		              Grid.Column="0"
+		              Grid.ColumnSpan="3"
+		              Margin="2"
+		              BorderThickness="0"
+		              ItemsSource="{Binding Path=Fluctuators}"
+		              ItemTemplate="{StaticResource FluctuatorItemTemplate}"/>
+	</Grid>
+</UserControl>

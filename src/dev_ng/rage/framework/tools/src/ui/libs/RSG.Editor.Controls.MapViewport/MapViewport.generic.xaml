@@ -1,0 +1,280 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:rsg="http://schemas.rockstargames.com/2013/xaml/editor"
+                    xmlns:map="clr-namespace:RSG.Editor.Controls.MapViewport"
+                    xmlns:mapadp="clr-namespace:RSG.Editor.Controls.MapViewport.AttachedProperties"
+                    xmlns:mapanno="clr-namespace:RSG.Editor.Controls.MapViewport.Annotations"
+                    xmlns:mapc="clr-namespace:RSG.Editor.Controls.MapViewport.Converters"
+                    xmlns:mapgeom="clr-namespace:RSG.Editor.Controls.MapViewport.OverlayComponents">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/RSG.Editor.Controls;component/Converters.xaml" />
+        
+        <ResourceDictionary>
+            <mapc:DoubleMultiplicationConverter x:Key="MultiplicationConverter" />
+            <mapc:OverlayGeometryConverter x:Key="OverlayGeometryConverter" />
+            
+            <DataTemplate DataType="{x:Type mapgeom:Layer}">
+                <map:MapLayer DisplayName="{Binding Name}"
+                              ItemsSource="{Binding Components}"
+                              StartsGroup="{Binding StartsGroup}"
+                              Visibility="{Binding Path=Visible,
+                                                   Converter={StaticResource BooleanToVisibilityConverter}}"/>
+            </DataTemplate>
+            
+            <!-- Image -->
+            <DataTemplate DataType="{x:Type mapgeom:Image}">
+                <Image mapadp:MouseEventProperties.MouseLeftButtonDownCommand="{Binding LeftMouseDownCommand}"
+                       Source="{Binding ImageSource}"
+                       Stretch="Fill"
+                       ToolTip="{Binding ToolTip}">
+
+                    <Image.Width>
+                        <MultiBinding Converter="{StaticResource OverlayGeometryConverter}">
+                            <Binding Path="WorldExtents.Width" />
+                            <Binding Path="Zoom"
+                                     RelativeSource="{RelativeSource AncestorType={x:Type map:MapViewport}}"/>
+                            <Binding Path="ScaleFactor" />
+                        </MultiBinding>
+                    </Image.Width>
+
+                    <Image.Height>
+                        <MultiBinding Converter="{StaticResource OverlayGeometryConverter}">
+                            <Binding Path="WorldExtents.Height" />
+                            <Binding Path="Zoom"
+                                     RelativeSource="{RelativeSource AncestorType={x:Type map:MapViewport}}"/>
+                            <Binding Path="ScaleFactor" />
+                        </MultiBinding>
+                    </Image.Height>
+                </Image>
+            </DataTemplate>
+
+            <!-- Text -->
+            <DataTemplate DataType="{x:Type mapgeom:Text}">
+                <TextBlock mapadp:MouseEventProperties.MouseLeftButtonDownCommand="{Binding LeftMouseDownCommand}"
+                           Foreground="{Binding Foreground}"
+                           Text="{Binding DisplayText}"
+                           ToolTip="{Binding ToolTip}">
+                    <TextBlock.FontSize>
+                        <MultiBinding Converter="{StaticResource OverlayGeometryConverter}">
+                            <Binding Path="FontSize" />
+                            <Binding Path="Zoom"
+                                     RelativeSource="{RelativeSource AncestorType={x:Type map:MapViewport}}"/>
+                            <Binding Path="ScaleFactor" />
+                        </MultiBinding>
+                    </TextBlock.FontSize>
+                </TextBlock>
+            </DataTemplate>
+            
+            <!-- Polyline -->
+            <DataTemplate DataType="{x:Type mapgeom:Polyline}">
+                <Polyline mapadp:MouseEventProperties.MouseLeftButtonDownCommand="{Binding LeftMouseDownCommand}"
+                          Fill="{Binding FillBrush}"
+                          Points="{Binding Points}"
+                          Stretch="Fill"
+                          Stroke="{Binding StrokeBrush}"
+                          StrokeThickness="{Binding StrokeThickness}"
+                          ToolTip="{Binding ToolTip}">
+
+                    <Polyline.Width>
+                        <MultiBinding Converter="{StaticResource OverlayGeometryConverter}">
+                            <Binding Path="WorldExtents.Width" />
+                            <Binding Path="Zoom"
+                                     RelativeSource="{RelativeSource AncestorType={x:Type map:MapViewport}}"/>
+                            <Binding Path="ScaleFactor" />
+                        </MultiBinding>
+                    </Polyline.Width>
+
+                    <Polyline.Height>
+                        <MultiBinding Converter="{StaticResource OverlayGeometryConverter}">
+                            <Binding Path="WorldExtents.Height" />
+                            <Binding Path="Zoom"
+                                     RelativeSource="{RelativeSource AncestorType={x:Type map:MapViewport}}"/>
+                            <Binding Path="ScaleFactor" />
+                        </MultiBinding>
+                    </Polyline.Height>
+                </Polyline>
+            </DataTemplate>
+
+            <!-- Polygon -->
+            <DataTemplate DataType="{x:Type mapgeom:Polygon}">
+                <Polygon mapadp:MouseEventProperties.MouseLeftButtonDownCommand="{Binding LeftMouseDownCommand}"
+                         Fill="{Binding FillBrush}"
+                         Points="{Binding Points}"
+                         Stretch="Fill"
+                         Stroke="{Binding StrokeBrush}"
+                         StrokeThickness="{Binding StrokeThickness}"
+                         ToolTip="{Binding ToolTip}">
+
+                    <Polygon.Width>
+                        <MultiBinding Converter="{StaticResource OverlayGeometryConverter}">
+                            <Binding Path="WorldExtents.Width" />
+                            <Binding Path="Zoom"
+                                     RelativeSource="{RelativeSource AncestorType={x:Type map:MapViewport}}"/>
+                            <Binding Path="ScaleFactor" />
+                        </MultiBinding>
+                    </Polygon.Width>
+
+                    <Polygon.Height>
+                        <MultiBinding Converter="{StaticResource OverlayGeometryConverter}">
+                            <Binding Path="WorldExtents.Height" />
+                            <Binding Path="Zoom"
+                                     RelativeSource="{RelativeSource AncestorType={x:Type map:MapViewport}}"/>
+                            <Binding Path="ScaleFactor" />
+                        </MultiBinding>
+                    </Polygon.Height>
+                </Polygon>
+            </DataTemplate>
+
+            <!-- Ellipse -->
+            <DataTemplate DataType="{x:Type mapgeom:Ellipse}">
+                <Ellipse mapadp:MouseEventProperties.MouseLeftButtonDownCommand="{Binding LeftMouseDownCommand}"
+                         Fill="{Binding FillBrush}"
+                         Stretch="Fill"
+                         Stroke="{Binding StrokeBrush}"
+                         StrokeThickness="{Binding StrokeThickness}"
+                         ToolTip="{Binding ToolTip}">
+
+                    <Ellipse.Width>
+                        <MultiBinding Converter="{StaticResource OverlayGeometryConverter}">
+                            <Binding Path="Width" />
+                            <Binding Path="Zoom"
+                                     RelativeSource="{RelativeSource AncestorType={x:Type map:MapViewport}}"/>
+                            <Binding Path="ScaleFactor" />
+                        </MultiBinding>
+                    </Ellipse.Width>
+
+                    <Ellipse.Height>
+                        <MultiBinding Converter="{StaticResource OverlayGeometryConverter}">
+                            <Binding Path="Height" />
+                            <Binding Path="Zoom"
+                                     RelativeSource="{RelativeSource AncestorType={x:Type map:MapViewport}}"/>
+                            <Binding Path="ScaleFactor" />
+                        </MultiBinding>
+                    </Ellipse.Height>
+                </Ellipse>
+            </DataTemplate>
+
+            <!-- Annotation Styles -->
+            <Style x:Key="EmptyButtonStyle"
+                   TargetType="{x:Type Button}">
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type Button}">
+                            <ContentPresenter />
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            
+            <Style x:Key="FakeImageWithPopupStyle"
+                   TargetType="{x:Type ToggleButton}">
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type ToggleButton}">
+                            <Grid>
+                                <Image Source="{x:Static map:MapViewportIcons.MapAnnotation}"
+                                       Width="{Binding WorldExtents.Width}"
+                                       Height="{Binding WorldExtents.Height}"/>
+                                
+                                <Popup AllowsTransparency="True"
+                                       IsOpen="{Binding Path=IsChecked,
+                                                        Mode=TwoWay,
+                                                        RelativeSource={RelativeSource TemplatedParent}}"
+                                       Placement="Top"
+                                       HorizontalOffset="-150"
+                                       StaysOpen="False"
+                                       VerticalOffset="32">
+                                    
+                                    <!-- Adding a button here is a hack to get around an issue where the toggle
+                                         button was being invoked when clicking on non-interactive portions of the popup. -->
+                                    <Button Style="{StaticResource EmptyButtonStyle}">
+                                        <mapanno:AnnotationControl Background="AliceBlue"/>
+                                    </Button>
+                                </Popup>
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- Annotation -->
+            <DataTemplate DataType="{x:Type mapanno:Annotation}">
+                <ToggleButton Style="{StaticResource FakeImageWithPopupStyle}">
+                    <ToggleButton.ContextMenu>
+                        <rsg:RsContextMenu>
+                            <rsg:RsMenuItem Command="{x:Static map:MapViewportCommands.DeleteAnnotation}"
+                                            CommandParameter="{Binding}"
+                                            CommandTarget="{Binding Path=PlacementTarget,
+                                                                    RelativeSource={RelativeSource AncestorType=ContextMenu},
+                                                                    FallbackValue={x:Null},
+                                                                    TargetNullValue={x:Null}}"
+                                            Header="Delete Annotation"
+                                            IconBitmap="{x:Static rsg:CommonIcons.Delete}"/>
+                        </rsg:RsContextMenu>
+                    </ToggleButton.ContextMenu>
+                </ToggleButton>
+            </DataTemplate>
+        </ResourceDictionary>
+        
+    </ResourceDictionary.MergedDictionaries>
+
+    <Style TargetType="{x:Type map:MapViewport}">
+        <Setter Property="ItemsPanel">
+            <Setter.Value>
+                <ItemsPanelTemplate>
+                    <Grid />
+                </ItemsPanelTemplate>
+            </Setter.Value>
+        </Setter>
+
+        <Setter Property="Control.Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type map:MapViewport}">
+                    <Border Name="Bd"
+                            Background="{TemplateBinding Panel.Background}"
+                            BorderBrush="{TemplateBinding Border.BorderBrush}"
+                            BorderThickness="{TemplateBinding Border.BorderThickness}"
+                            Padding="0,0,0,0"
+                            SnapsToDevicePixels="True"
+                            rsg:ThemeProperties.ImageBackgroundColour="{rsg:ThemeResource ItemsBackgroundKey}">
+                        <Grid>
+                            <!-- Render all the map layers inside of a zoomable canvas. -->
+                            <rsg:ZoomableCanvas Name="PART_ZoomableCanvas"
+                                                ApplyTransform="False"
+                                                Background="Transparent"
+                                                ScaleMode="Uniform"
+                                                rsg:ZoomableCanvasProperties.MinZoom="{Binding Path=MinZoom,
+                                                                                               RelativeSource={RelativeSource AncestorType={x:Type map:MapViewport}}}"
+                                                rsg:ZoomableCanvasProperties.MaxZoom="{Binding Path=MaxZoom,
+                                                                                            RelativeSource={RelativeSource AncestorType={x:Type map:MapViewport}}}"
+                                                rsg:ZoomableCanvasProperties.Zoom="{Binding Path=Zoom,
+                                                                                            Mode=TwoWay,
+                                                                                            RelativeSource={RelativeSource AncestorType={x:Type map:MapViewport}}}">
+                                
+                                <!-- Use the internal items source as it contains the additional background image, grid and annotations. -->
+                                <ItemsControl SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" 
+                                              ItemsSource="{Binding Path=InternalItemsSource,
+                                                                    RelativeSource={RelativeSource AncestorType={x:Type map:MapViewport}}}">
+                                    <ItemsControl.Template>
+                                        <ControlTemplate>
+                                            <ItemsPresenter />
+                                        </ControlTemplate>
+                                    </ItemsControl.Template>
+                                </ItemsControl>
+                                
+                            </rsg:ZoomableCanvas>
+
+                            <!-- Always render the map foreground over the top of the viewport itself. -->
+                            <map:MapForeground Visibility="{Binding RelativeSource={RelativeSource TemplatedParent},
+                                                                    Path=ShowMapForeground,
+                                                                    Converter={StaticResource BooleanToVisibilityConverter}}"
+                                               Style="{Binding RelativeSource={RelativeSource TemplatedParent},
+                                                               Path=MapForegroundStyle}"/>
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

@@ -1,0 +1,73 @@
+////////////////////////////////////////////////////////////////////////
+//args.txt
+////////////////////////////////////////////////////////////////////////
+
+
+//----------------------------------------------------------------------
+//Machine/snapshot-specific settings
+//----------------------------------------------------------------------
+//Directory in which to create logfiles
+-logpath=c:\lsproot\title\mc4\logs\
+
+//Port that we listen on (i.e that SG forwards to)
+-titleserverport=8001
+
+//Email address that email we send appears to be from (can be anything)
+-serviceemail=mc4server0@rockstarsandiego.com
+
+//Gamespy login
+-gsLoginEmail=mc4server0@rockstarsandiego.com
+-gsLoginPassword=MC4SeR0VeR0
+
+//Telnet settings (ignored if not all supplied)
+-telnet_ip=198.133.210.180
+-telnet_port=1234
+
+//Norad settings (ignored if not all supplied)
+-norad_ip=198.133.210.180
+-norad_port=3555
+-norad_appname=MCLA
+
+
+
+//----------------------------------------------------------------------
+//Environment (part, cert, prod).  This MUST be in sync with what the
+//cluster is running on, or it will write to the wrong Sake tables.
+//----------------------------------------------------------------------
+-gsEnvironment=part
+
+
+
+//----------------------------------------------------------------------
+//Gamespy IDs
+//----------------------------------------------------------------------
+-gsGameId=1724 
+-gsGameName=mclub4xbox 
+-gsProductId=11095 
+-gsSecretKey=GQ8VXR 
+
+
+
+//----------------------------------------------------------------------
+//Email settings
+//----------------------------------------------------------------------
+-emailerpath=c:\lsproot\tools
+-adminemail=rtrickey@rockstarsandiego.com 
+-smtpserver=10.0.16.73
+
+
+
+//----------------------------------------------------------------------
+//Logging and debugging
+//----------------------------------------------------------------------
+-logmaxpinched=10
+-logmaxkb=1024
+-logtoconsole=0
+-logdebuglevel=2
+-rldebug=0
+
+//Allow continuing after an assert
+-noquits
+
+//No dialog on asserts
+-fuckoff

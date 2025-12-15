@@ -1,0 +1,24 @@
+<cb:scope xmlns:cb="urn:ccnet.config.builder">
+	<cb:include href="$(RS_TOOLSCONFIG)\CruiseControl\ragebuilder_unittest_smoketester\ragebuilder_unittest_smoketester_base_defs.xml"/>
+
+	<cb:scope 	platform  		="ps3"
+			platform_short       	="ps3"
+			ip                   	="10.11.20.209"
+			ip_log_file          	="$(function)_smoke_10_11_20_209"
+			publishers_file       	="$(game_include_dir)\$(function)\$(function)_publishers$(dev_blanking_underbar).xml"
+			errorsarenotfail	= "">
+
+		<cb:scope 	level="tools_test"
+				smoke="ragebuilder_unittest" 		
+				smoke_command_line="-smoketest=$(smoke)  -smokeDuration=1 -rootdir=$(drive)/$(game)/build/dev/" 
+				standard_command_line ="-noIdleCam -noautoload -disablecacheloader -nopopups -randomseed=1"
+
+				duration="600" 
+				triggers_file ="$(game_include_dir)\$(function)\$(function)_triggers.xml"
+				users_file ="$(game_include_dir)\$(function)\$(function)_users.xml"
+				queue_priority="1">	
+			<cb:include href="$(base_file)"/>
+		</cb:scope>
+
+	</cb:scope>
+</cb:scope>

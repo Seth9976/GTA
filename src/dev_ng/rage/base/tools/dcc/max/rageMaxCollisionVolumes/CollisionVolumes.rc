@@ -1,0 +1,452 @@
+// Microsoft Visual C++ generated resource script.
+//
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#include "afxres.h"
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// English (U.S.) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
+#ifdef _WIN32
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+#pragma code_page(1252)
+#endif //_WIN32
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE 
+BEGIN
+    "#include ""afxres.h""\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE 
+BEGIN
+    "\r\n"
+    "\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+#endif    // English (U.S.) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+/////////////////////////////////////////////////////////////////////////////
+// English (U.K.) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENG)
+#ifdef _WIN32
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_UK
+#pragma code_page(1252)
+#endif //_WIN32
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog
+//
+
+IDD_COL_SPHERE_PANEL DIALOG  0, 0, 108, 216
+STYLE DS_SETFONT | WS_CHILD | WS_VISIBLE
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL         "",IDC_RADIUS_EDIT,"CustEdit",WS_TABSTOP,46,8,36,11
+    CONTROL         "",IDC_RADIUS_SPIN,"SpinnerControl",0x0,83,8,7,11
+    CONTROL         "Normal",IDC_NORMAL,"Button",BS_AUTORADIOBUTTON | WS_GROUP,15,31,43,10
+    CONTROL         "Simple",IDC_SIMPLE,"Button",BS_AUTORADIOBUTTON,15,43,37,10
+    CONTROL         "Hierachical",IDC_HIERARCHICAL,"Button",BS_AUTORADIOBUTTON,15,55,51,10
+    CONTROL         "Display volumes",IDC_DISPLAY_CHECK,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,20,85,68,8
+    LTEXT           "Radius:",IDC_DMA_COL_SPHERE_LABEL,17,9,25,8,SS_CENTERIMAGE
+    GROUPBOX        "Type",IDC_SPHERE_STATIC_TYPE,7,20,93,49
+    CTEXT           "Written by Adam Fowler\nand Barnaby Dellar",IDC_AUTHOR_TEXT2,7,140,94,16
+    CTEXT           "Rockstar Studios 2002",IDC_LOD_TEXT2,5,158,95,10
+    CTEXT           "Version ",IDC_VERSION,19,198,66,8
+    CONTROL         111,IDC_STATIC,"Static",SS_BITMAP,37,167,32,30
+    CONTROL         "Wireframe",IDC_RDO_WIREFRAME,"Button",BS_AUTORADIOBUTTON,20,100,48,10
+    CONTROL         "Vertex Colour",IDC_RDO_VERTEXCOL,"Button",BS_AUTORADIOBUTTON,20,110,58,10
+    CONTROL         "Illum Colour",IDC_RDO_ILLUMCOL,"Button",BS_AUTORADIOBUTTON,20,120,52,10
+END
+
+IDD_COL_PLANE_PANEL DIALOG  0, 0, 108, 181
+STYLE DS_SETFONT | WS_CHILD | WS_VISIBLE
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL         "",IDC_WIDTH_EDIT,"CustEdit",WS_TABSTOP,46,8,36,11
+    CONTROL         "",IDC_WIDTH_SPIN,"SpinnerControl",0x0,83,8,7,11
+    CONTROL         "",IDC_LENGTH_EDIT,"CustEdit",WS_TABSTOP,45,23,36,11
+    CONTROL         "",IDC_LENGTH_SPIN,"SpinnerControl",0x0,83,23,7,11
+    CONTROL         "XY",IDC_XY_RADIO,"Button",BS_AUTORADIOBUTTON,15,45,21,10
+    CONTROL         "XZ",IDC_XZ_RADIO,"Button",BS_AUTORADIOBUTTON,42,45,24,10
+    CONTROL         "YZ",IDC_YZ_RADIO,"Button",BS_AUTORADIOBUTTON,71,45,21,10
+    PUSHBUTTON      "Flip",IDC_FLIP_BUTTON,7,63,94,15
+    CONTROL         "Display volumes",IDC_DISPLAY_CHECK,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,19,89,68,8
+    GROUPBOX        "Plane",IDC_STATIC,7,35,93,24
+    CTEXT           "Written by Adam Fowler\nand Barnaby Dellar",IDC_AUTHOR_TEXT,7,107,94,16
+    CTEXT           "Rockstar Studios 2002",IDC_LOD_TEXT3,7,124,94,10
+    CTEXT           "Version ",IDC_VERSION2,20,165,66,8
+    CONTROL         111,IDC_STATIC,"Static",SS_BITMAP,37,134,32,30
+    LTEXT           "Width",IDC_STATIC,17,9,20,8,SS_CENTERIMAGE
+    LTEXT           "Length",IDC_STATIC,17,24,23,8,SS_CENTERIMAGE
+END
+
+IDD_COL_BOX_PANEL DIALOG  0, 0, 108, 191
+STYLE DS_SETFONT | WS_CHILD | WS_VISIBLE
+FONT 8, "MS Sans Serif"
+BEGIN
+    CTEXT           "Written by Adam Fowler\nand Barnaby Dellar",IDC_AUTHOR_TEXT,7,115,94,16
+    CTEXT           "DMA Design, 1999",IDC_LOD_TEXT2,5,132,95,10
+    CTEXT           "Version ",IDC_VERSION,19,174,66,8
+    CONTROL         111,IDC_STATIC,"Static",SS_BITMAP,37,142,32,30
+    CONTROL         "Display volumes",IDC_DISPLAY_CHECK,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,20,60,68,8
+    CONTROL         "",IDC_BOX_WIDTH_EDIT,"CustEdit",WS_TABSTOP,46,8,36,11
+    CONTROL         "",IDC_BOX_WIDTH_SPIN,"SpinnerControl",0x0,83,8,7,11
+    CONTROL         "",IDC_BOX_LENGTH_EDIT,"CustEdit",WS_TABSTOP,45,23,36,11
+    CONTROL         "",IDC_BOX_LENGTH_SPIN,"SpinnerControl",0x0,83,23,7,11
+    LTEXT           "Width",IDC_STATIC,17,9,20,8,SS_CENTERIMAGE
+    LTEXT           "Length",IDC_STATIC,17,24,23,8,SS_CENTERIMAGE
+    CONTROL         "",IDC_BOX_HEIGHT_EDIT,"CustEdit",WS_TABSTOP,45,37,36,11
+    CONTROL         "",IDC_BOX_HEIGHT_SPIN,"SpinnerControl",0x0,83,37,7,11
+    LTEXT           "Height",IDC_STATIC,17,39,22,8,SS_CENTERIMAGE
+    CONTROL         "Wireframe",IDC_RDO_WIREFRAME,"Button",BS_AUTORADIOBUTTON,20,75,48,10
+    CONTROL         "Vertex Colour",IDC_RDO_VERTEXCOL,"Button",BS_AUTORADIOBUTTON,20,85,58,10
+    CONTROL         "Illum Colour",IDC_RDO_ILLUMCOL,"Button",BS_AUTORADIOBUTTON,20,95,52,10
+END
+
+IDD_COL_MODIFIER_FACE_PANEL DIALOG  0, 0, 108, 261
+STYLE DS_SETFONT | WS_CHILD | WS_VISIBLE
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL         "Box",IDC_BOX_BUTTON,"CustButton",WS_TABSTOP,15,81,75,12
+    CONTROL         "Sphere",IDC_SPHERE_BUTTON,"CustButton",WS_TABSTOP,15,51,75,13
+    CONTROL         "Sphere Array",IDC_SPHEREARRAY_BUTTON,"CustButton",WS_TABSTOP,15,66,75,12
+    GROUPBOX        "Create",IDC_COLLISION_STATIC_PRIMITIVES,7,38,94,77
+    CTEXT           "Written by Adam Fowler\nDMA Design",IDC_LOD_TEXT,6,195,95,15
+    CTEXT           "Version ",IDC_VERSION,6,244,95,8
+    CONTROL         111,IDC_STATIC,"Static",SS_BITMAP,37,212,32,30
+    GROUPBOX        "Sphere array attributes",IDC_STATIC,7,119,94,66
+    CONTROL         "",IDC_XSIZE_EDIT,"CustEdit",WS_TABSTOP,45,131,36,10
+    CONTROL         "",IDC_XSIZE_SPIN,"SpinnerControl",0x0,83,131,7,10
+    RTEXT           "X Size",IDC_STATIC,21,132,21,8
+    CONTROL         "",IDC_YSIZE_EDIT,"CustEdit",WS_TABSTOP,45,144,36,10
+    CONTROL         "",IDC_YSIZE_SPIN,"SpinnerControl",0x0,83,144,7,10
+    RTEXT           "Y Size",IDC_STATIC,21,145,21,8
+    CONTROL         "",IDC_ZSIZE_EDIT,"CustEdit",WS_TABSTOP,45,157,36,10
+    CONTROL         "",IDC_ZSIZE_SPIN,"SpinnerControl",0x0,83,157,7,10
+    RTEXT           "Z Size",IDC_STATIC,21,158,21,8
+    CONTROL         "",IDC_RADIUS_EDIT,"CustEdit",WS_TABSTOP,45,170,36,10
+    CONTROL         "",IDC_RADIUS_SPIN,"SpinnerControl",0x0,83,170,7,10
+    RTEXT           "Radius",IDC_STATIC,21,171,23,8
+    CONTROL         "Mesh",IDC_MESH_BUTTON,"CustButton",WS_TABSTOP,15,96,75,12
+    CONTROL         "Face selection",IDC_FACE_TOOLBAR,"CustToolbar",WS_TABSTOP,13,17,48,14
+    GROUPBOX        "Selection",IDC_STATIC,7,7,94,29
+END
+
+IDD_COL_MODIFIER_VTX_PANEL DIALOG  0, 0, 108, 211
+STYLE DS_SETFONT | WS_CHILD | WS_VISIBLE
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL         "Box",IDC_BOX_BUTTON,"CustButton",WS_TABSTOP,15,48,75,12
+    CONTROL         "Sphere",IDC_SPHERE_BUTTON,"CustButton",WS_TABSTOP,15,18,75,13
+    CONTROL         "Sphere Array",IDC_SPHEREARRAY_BUTTON,"CustButton",WS_TABSTOP,15,33,75,12
+    GROUPBOX        "Create",IDC_COLLISION_STATIC_PRIMITIVES,7,5,94,62
+    CTEXT           "Written by Adam Fowler Rockstar Studios 2002",IDC_LOD_TEXT,6,145,95,15
+    CTEXT           "Version ",IDC_VERSION,6,193,95,8
+    CONTROL         111,IDC_STATIC,"Static",SS_BITMAP,37,163,32,30
+    GROUPBOX        "Sphere array attributes",IDC_STATIC,7,69,94,66
+    CONTROL         "",IDC_XSIZE_EDIT,"CustEdit",WS_TABSTOP,45,81,36,10
+    CONTROL         "",IDC_XSIZE_SPIN,"SpinnerControl",0x0,83,81,7,10
+    RTEXT           "X Size",IDC_STATIC,21,82,21,8
+    CONTROL         "",IDC_YSIZE_EDIT,"CustEdit",WS_TABSTOP,45,94,36,10
+    CONTROL         "",IDC_YSIZE_SPIN,"SpinnerControl",0x0,83,94,7,10
+    RTEXT           "Y Size",IDC_STATIC,21,95,21,8
+    CONTROL         "",IDC_ZSIZE_EDIT,"CustEdit",WS_TABSTOP,45,107,36,10
+    CONTROL         "",IDC_ZSIZE_SPIN,"SpinnerControl",0x0,83,107,7,10
+    RTEXT           "Z Size",IDC_STATIC,21,108,21,8
+    CONTROL         "",IDC_RADIUS_EDIT,"CustEdit",WS_TABSTOP,45,120,36,10
+    CONTROL         "",IDC_RADIUS_SPIN,"SpinnerControl",0x0,83,120,7,10
+    RTEXT           "Radius",IDC_STATIC,21,121,23,8
+END
+
+IDD_COL_MESH_PANEL DIALOGEX 0, 0, 108, 164
+STYLE DS_SETFONT | WS_CHILD | WS_VISIBLE
+FONT 8, "MS Sans Serif", 0, 0, 0x0
+BEGIN
+    CTEXT           "Written by Adam Fowler\nand Barnaby Dellar",IDC_AUTHOR_TEXT,9,73,86,16
+    CTEXT           "DMA Design, 1999",IDC_LOD_TEXT2,7,92,87,10
+    CTEXT           "Version ",IDC_VERSION,19,140,66,8
+    CONTROL         111,-1,"Static",SS_BITMAP,37,108,32,30
+    CONTROL         "Display volumes",IDC_DISPLAY_CHECK,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,20,10,68,8
+    CONTROL         "Wireframe",IDC_RDO_WIREFRAME,"Button",BS_AUTORADIOBUTTON,20,25,48,10
+    CONTROL         "Solid",IDC_RDO_VERTEXCOL,"Button",BS_AUTORADIOBUTTON,20,35,31,10
+    CONTROL         "Path",IDC_RDO_PATH,"Button",BS_AUTORADIOBUTTON,20,45,31,10
+    CONTROL         "Procedural",IDC_RDO_PROCEDURAL,"Button",BS_AUTORADIOBUTTON,20,55,50,10
+END
+
+IDD_COL_CAPSULE_PANEL DIALOGEX 0, 0, 108, 194
+STYLE DS_SETFONT | WS_CHILD | WS_VISIBLE
+FONT 8, "MS Sans Serif", 0, 0, 0x0
+BEGIN
+    CONTROL         "",IDC_RADIUS_EDIT,"CustEdit",WS_TABSTOP,48,12,36,12
+    CONTROL         "",IDC_RADIUS_SPIN,"SpinnerControl",0x0,84,12,7,12
+    CONTROL         "Display volumes",IDC_DISPLAY_CHECK,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,21,60,68,8
+    LTEXT           "Radius:",IDC_DMA_COL_SPHERE_LABEL,18,12,25,8,SS_CENTERIMAGE
+    CTEXT           "Written by Adam Fowler\nand Barnaby Dellar",IDC_AUTHOR_TEXT2,8,116,94,16
+    CTEXT           "Rockstar Studios 2002",IDC_LOD_TEXT2,6,134,95,10
+    CTEXT           "Version ",IDC_VERSION,20,174,66,8
+    CONTROL         111,IDC_STATIC,"Static",SS_BITMAP,38,142,32,30
+    CONTROL         "Wireframe",IDC_RDO_WIREFRAME,"Button",BS_AUTORADIOBUTTON,21,76,48,10
+    CONTROL         "Vertex Colour",IDC_RDO_VERTEXCOL,"Button",BS_AUTORADIOBUTTON,21,86,58,10
+    CONTROL         "Illum Colour",IDC_RDO_ILLUMCOL,"Button",BS_AUTORADIOBUTTON,21,95,52,10
+    CONTROL         "",IDC_LENGTH_EDIT,"CustEdit",WS_TABSTOP,48,30,36,12
+    CONTROL         "",IDC_LENGTH_SPIN,"SpinnerControl",0x0,84,30,7,12
+    RTEXT           "Length:",IDC_STATIC,18,30,24,8
+END
+
+IDD_COL_MESH_PANEL_FACE DIALOGEX 0, 0, 108, 58
+STYLE DS_SETFONT | WS_CHILD | WS_VISIBLE
+FONT 8, "MS Sans Serif", 0, 0, 0x0
+BEGIN
+    GROUPBOX        "Material:",IDC_STATIC,3,4,102,43
+    RTEXT           "Set ID:",IDC_STATIC,10,22,24,8
+    CONTROL         "Custom1",IDC_MAT_ID,"CustEdit",WS_TABSTOP,37,20,50,11
+    CONTROL         "Custom2",IDC_MAT_IDSPIN,"SpinnerControl",0x0,89,20,7,11
+END
+
+IDD_COL_CYLINDER_PANEL DIALOGEX 0, 0, 108, 226
+STYLE DS_SETFONT | WS_CHILD | WS_VISIBLE
+FONT 8, "MS Sans Serif", 0, 0, 0x0
+BEGIN
+    CONTROL         "",IDC_RADIUS_EDIT,"CustEdit",WS_TABSTOP,52,12,36,12
+    CONTROL         "",IDC_RADIUS_SPIN,"SpinnerControl",0x0,88,12,7,12
+    CONTROL         "Display volumes",IDC_DISPLAY_CHECK,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,21,89,68,8
+    LTEXT           "Radius:",IDC_DMA_COL_SPHERE_LABEL,22,12,25,8,SS_CENTERIMAGE
+    CTEXT           "Written by David Muir",IDC_AUTHOR_TEXT2,8,145,94,16
+    CTEXT           "Rockstar Studios 2007",IDC_LOD_TEXT2,6,163,95,10
+    CTEXT           "Version ",IDC_VERSION,20,203,66,8
+    CONTROL         111,IDC_STATIC,"Static",SS_BITMAP,38,171,32,30
+    CONTROL         "Wireframe",IDC_RDO_WIREFRAME,"Button",BS_AUTORADIOBUTTON,21,105,48,10
+    CONTROL         "Vertex Colour",IDC_RDO_VERTEXCOL,"Button",BS_AUTORADIOBUTTON,21,115,58,10
+    CONTROL         "Illum Colour",IDC_RDO_ILLUMCOL,"Button",BS_AUTORADIOBUTTON,21,124,52,10
+    CONTROL         "",IDC_LENGTH_EDIT,"CustEdit",WS_TABSTOP,52,30,36,12
+    CONTROL         "",IDC_LENGTH_SPIN,"SpinnerControl",0x0,88,30,7,12
+    RTEXT           "Length:",IDC_STATIC,22,30,24,8
+    CONTROL         "",IDC_CAPCURVE_EDIT,"CustEdit",WS_TABSTOP,52,49,36,12
+    RTEXT           "Cap Cuve:",IDC_STATIC,11,49,36,8
+    CONTROL         "",IDC_CAPCURVE_SPIN,"SpinnerControl",0x0,88,49,7,12
+    CONTROL         "",IDC_SIDECURVE_EDIT,"CustEdit",WS_TABSTOP,52,67,36,12
+    RTEXT           "Side Curve:",IDC_STATIC,7,67,41,8
+    CONTROL         "",IDC_SIDECURVE_SPIN,"SpinnerControl",0x0,88,67,7,12
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// DESIGNINFO
+//
+
+#ifdef APSTUDIO_INVOKED
+GUIDELINES DESIGNINFO 
+BEGIN
+    IDD_COL_SPHERE_PANEL, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 101
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 209
+    END
+
+    IDD_COL_PLANE_PANEL, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 101
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 174
+    END
+
+    IDD_COL_BOX_PANEL, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 101
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 184
+    END
+
+    IDD_COL_MODIFIER_FACE_PANEL, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 101
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 253
+    END
+
+    IDD_COL_MODIFIER_VTX_PANEL, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 101
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 203
+    END
+
+    IDD_COL_MESH_PANEL, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 101
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 157
+    END
+
+    IDD_COL_CAPSULE_PANEL, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 101
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 187
+    END
+
+    IDD_COL_CYLINDER_PANEL, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 101
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 219
+    END
+END
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Bitmap
+//
+
+IDB_DMAMAN              BITMAP                  "rockstar.bmp"
+IDB_FACESEL_MASK        BITMAP                  "facesel_.bmp"
+IDB_FACESEL             BITMAP                  "facesel.bmp"
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Version
+//
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 3,0,8,0
+ PRODUCTVERSION 3,0,0,0
+ FILEFLAGSMASK 0x3fL
+#ifdef _DEBUG
+ FILEFLAGS 0x1L
+#else
+ FILEFLAGS 0x0L
+#endif
+ FILEOS 0x40004L
+ FILETYPE 0x2L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "080904b0"
+        BEGIN
+            VALUE "CompanyName", "DMA Design Ltd"
+            VALUE "FileDescription", "CollisionVolumes.dlo"
+            VALUE "FileVersion", "3.0.8"
+            VALUE "InternalName", "CollisionVolumes"
+            VALUE "LegalCopyright", "Copyright © Rockstar North 1999 - 2004"
+            VALUE "OriginalFilename", "CollisionVolumes.dle"
+            VALUE "ProductName", "3d Studio Max"
+            VALUE "ProductVersion", "3.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x809, 1200
+    END
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// String Table
+//
+
+STRINGTABLE 
+BEGIN
+    IDS_LIBDESCRIPTION      "Collision Volume Objects"
+    IDS_CATEGORY            "Collision Volumes"
+    IDS_COLCAPSULE          "Col Capsule"
+    IDS_PARAMS              "Parameters"
+    IDS_VERSION             "3.0.8"
+    IDS_COLSPHERE           "Col Sphere"
+    IDS_COLBOX              "Col Box"
+    IDS_COLPLANE            "Col Plane"
+    IDS_CULLSPHERE          "Cull Sphere"
+    IDS_COLSPHERE_NODE      "Collision_Sphere"
+    IDS_COLBOX_NODE         "Collision_Box"
+    IDS_COLPLANE_NODE       "Collision_Plane"
+    IDS_CULLSPHERE_NODE     "Cull_Sphere"
+    IDS_CREATE_MODIFIER     "Volume Create"
+    IDS_DMA_CATEGORY        "Rockstar North"
+END
+
+STRINGTABLE 
+BEGIN
+    IDS_STATIC_POSN         "Static Position"
+    IDS_STATIC_ROTATION     "Static Rotation"
+    IDS_COLMESH             "Col Mesh"
+    IDS_COLMESH_NODE        "Collision_Mesh"
+    IDS_RADIUS              "Radius"
+    IDS_TYPE                "Sphere Type"
+    IDS_LENGTH              "Length"
+    IDS_WIDTH               "Width"
+    IDS_HEIGHT              "Height"
+    IDS_ORIEN               "Orientation"
+    IDS_TOEDITMESH_ATTR     "Convert to Editable Mesh"
+    IDS_TOCOLMESH_ATTR      "Convert to Collision Mesh"
+    IDS_SHADMESH            "Shad Mesh"
+    IDS_SHADMESHNODE        "Shadow Mesh"
+    IDS_TOSHADMESH_ATTR     "Convert to Shadow Mesh"
+    IDS_COLCAPSULE_NODE     "Collision_Capsule"
+END
+
+STRINGTABLE 
+BEGIN
+    IDS_COLCYLINDER         "Col Cylinder"
+    IDS_COLCYLINDER_NODE    "Collision_Cylinder"
+    IDS_CAPCURVE            "Cap Curve"
+    IDS_COLLISIONVOLUMES_NAME "CollisionVolumes"
+    IDS_SIDECURVE           "Side Curve"
+    IDS_COLLDISC            "Collision Disc"
+    IDS_COLLDISC_NODE       "Collision_Disc"
+END
+
+#endif    // English (U.K.) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+
+
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+

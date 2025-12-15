@@ -1,0 +1,24 @@
+<filters>
+	<filter id="prediction">
+		<pattern>[\d\.]+_Prediction</pattern>
+		<description>Exclude prediction logs</description>
+		<type>exclude</type>
+		<default>on</default>
+	</filter>
+	
+	
+	<filter id="console_log">
+		<pattern>console</pattern>
+		<description>Console log only</description>
+		<type>include</type>
+		<default>off</default>
+	</filter>
+	
+	<filter id="script_metrics">
+		<pattern>script_metrics</pattern>
+		<description>script_metrics.log only</description>
+		<type>include</type>
+		<default>off</default>
+	</filter>
+	
+</filters>

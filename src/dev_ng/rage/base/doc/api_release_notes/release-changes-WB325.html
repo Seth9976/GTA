@@ -1,0 +1,1042 @@
+<html>
+
+<head>
+<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+<meta name=Generator content="Microsoft Word 11 (filtered)">
+<title>RAGE users,</title>
+
+<style>
+<!--
+ /* Style Definitions */
+ p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin:0in;
+	margin-bottom:.0001pt;
+	font-size:12.0pt;
+	font-family:"Times New Roman";}
+@page Section1
+	{size:8.5in 11.0in;
+	margin:1.0in 1.25in 1.0in 1.25in;}
+div.Section1
+	{page:Section1;}
+ /* List Definitions */
+ ol
+	{margin-bottom:0in;}
+ul
+	{margin-bottom:0in;}
+-->
+</style>
+
+</head>
+
+<body lang=EN-US>
+
+<div class=Section1>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'>RAGE users,</p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='color:black'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='color:black'>Below are notes regarding API and other
+structural changes that are part of the WB325 release of RAGE.  This list is
+intended to capture changes that end-users of Rage should be aware of – e.g.
+changes to API, functionality, module structure, resource versions,
+command-lines, code semantics, supported external tools, etc.</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-size:10.0pt;font-family:Arial;color:blue'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'>Tested with<span style='color:black'>: <b>SDK 270 </b>(from </span>p4
+ps3sdk/dev) and <b><span style='color:black'>XDK 7978.3 </span></b></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><b><span style='color:black'>&nbsp;</span></b></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'>_____________________________________________</p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='color:blue'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><b><span style='font-family:Arial;color:blue'>Miscellaneous</span></b></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>([202828]  art fragmentnm rockstar naturalmotion) 5-15-09 NM drop
+integration </p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>([202837]  rageAssetLog rageTextureConverter)</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><b>API Change</b> </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added a rageAssetLogger::Stop function to stop logging. This gets
+called on rageAssetLogger::Shutdown automatically but could be called before
+then. </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>This fixes a bug where you could make a rageAssetLogger and Init
+it but never call Start. When that happened it would set the diagLogCallback to
+NULL when it was deleted, and any subsequent output would call a NULL function.
+</p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>rageTextureConvert calls Stop explicitly, just as an example. </p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>([203442]  file)</span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Integrate from:
+//rage/RDR2/rage/base/src/file/... To: //rage/dev/rage/base/src/file/... </span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><b><span style='color:black'>==== INTEGRATED 203383 ====</span></b></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Change 203383 by
+ecosky@sanw-ecosky01-workspace2 on 2009/05/18 19:52:47 </span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Added a 'const char* linePrefix'
+parameter to fiStream::DumpOpenFiles, which defaults to an empty string so that
+existing behavior is unchanged. </span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>When specified, the line prefix will be
+prepended to the output of the DumpOpenFiles. <br>
+RDR uses this to improve formatting of the debug output during an assert or
+crash. </span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Approved by Dave Etherton </span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>([203443]  diag)</span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Integrate from:
+//rage/rdr2/rage/base/src/diag/... To: //rage/dev/rage/base/src/diag/... </span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><b><span style='color:black'>==== INTEGRATED 203384 ====</span></b></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Change 203384 by
+ecosky@sanw-ecosky01-workspace2 on 2009/05/18 19:54:02 </span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Added a callback diagPrintStackTrace,
+which can be overridden by games to specialize how stacks are displayed when an
+assert is raised. </span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>RDR uses this to disable the call stack
+being generated here at all since it displays it a short time later (after
+other app data is displayed, but still before the dialog appears). </span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>The default callback value points to
+sysStack::PrintStackTrace, so the default behavior is unchanged from the
+previous behavior. </span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Approved by Dave Etherton </span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>([203721]  diag)</span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Two fun new assrtion/debugging macros. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>When checking for a null pointer, or something else that's
+similar, you often want to assert, but then in a final build, skip any steps
+that involve dereferencing the pointer. And skip anything that depended on
+those, etc. So we have a lot of code like this: </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>RAGE_ASSERT(chan, pBubba) <br>
+if (pBubba == NULL) <br>
+return; </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>There's now a handy assert macro which does just that: </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>RAGE_ASSERT_RETURN(channel, conditon) </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>If your function returns a value, you can specify the value using
+the &quot;V&quot; variant: </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>RAGE_ASSERT_RETURNV(channel, conditon, value) </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Sometimes your in a loop, and don't want to return, but rather
+execute &quot;continue.&quot; So there's a continue version as well: </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>RAGE_ASSERT_CONTINUE(chan, condition) </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Second, if you have some debugging code (e.g. looping through a
+list &amp; printing something out) and you only want to run it at a certain
+spew level, you can test the current spew level of a channel using these handy
+macros: </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>RAGE_IS_ERROR(tag) <br>
+RAGE_IS_DISPLAY(tag) <br>
+RAGE_IS_WARNING(tag) <br>
+RAGE_IS_DEBUG1(tag) <br>
+RAGE_IS_DEBUG2(tag) <br>
+RAGE_IS_DEBUG3(tag) </p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-size:10.0pt;font-family:Arial;color:blue'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-size:10.0pt;font-family:Arial;color:blue'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><b><span style='font-family:Arial;color:blue'>Tools</span></b></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>([202904]  overview_rexMBRage
+rexMBAnimExportCommon)</span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><b><span style='color:black'>CHANGES</span></b><span
+style='color:black'> </span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Added the
+MotionBuilderPreSaveCutfileScript and MotionBuilderPostSaveCutfileScript
+settings to moduleSettings.xml. These are called before and after the cutfile
+export. </span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Added the MotionBuilderScriptLogFile
+setting to moduleSettings.xml. If your python script writes to this file, the
+plugin will load and parse it. It's contents will be added to the cutscene
+export log. One or more lines that start with &quot;error: &quot; will stop the
+export. </span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>See the documentation for a full
+description of how to use these features. </span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>([203419]  rageBuildTasks
+rageToolBuilderScripts sampleBuilder cutftools CutScene rageland)</span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><b><span style='color:black'>NEW FEATURES</span></b><span
+style='color:black'> </span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Added the cutscene_batch_export.proj
+MSBuild project file for batch exporting a list of FBX files from a .targets
+file. </span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Added the cutscene_batch_anims.proj
+MSBuild project file for batch resourcing the list of cutscenes from a .targets
+file. </span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><b><span style='color:black'>USER INTERFACE CHANGES</span></b><span
+style='color:black'> </span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Added
+ExecuteCommand.AdditionalLogFilename property. When present, will load that
+file, parse it for warnings and errors, and add it to the regular output. </span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Added the JustCompressInputAnims target
+to cutscene_anims.proj. This will simply compress the raw animations into the
+specified directory. Good for long animations that are causing your game to run
+out of memory when loaded in &quot;raw mode&quot;. </span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Added -justInputAnims to the
+cutfanimcompress utility. When present, will export
+anim_compress_just_anims.targets which will contain the data for using the
+JustCompressInputAnims target. </span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-size:10.0pt;font-family:Arial;color:blue'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-size:10.0pt;font-family:Arial;color:blue'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><b><span style='font-family:Arial;color:blue'>Graphics</span></b></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>([203055]  grmodel grrope) Added UV
+scaling to the curved model rendering. </span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>([203524]  grcore)</span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><b><span style='color:black'>==== INTEGRATED 203421 ====</span></b></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Change 203421 by
+tjohnstone@sanw-tjohnston1 on 2009/05/19 00:30:28 </span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>A somewhat hacky fix to re-enable Edge
+culling (face and frustum). </span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Basically the Edge local to world
+matrix is getting out of sync with what the GPU sees. </span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>So in grcState__SetWorldFast we
+recalculate these explicitly. </span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Note- grcViewport::RegenerateDevice
+*should* do this work. </span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-size:10.0pt;font-family:Arial;color:blue'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-size:10.0pt;font-family:Arial;color:blue'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><b><span style='font-family:Arial;color:blue'>Parser</span></b></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>([203348]  parser parsercore)</span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Added support for CDATA (non-parsed
+character data) sections in XML files. You can use these sections for character
+data that contains a lot of characters you'd otherwise have to escape because
+they are significant in XML - in particular &lt; and &amp;. So these sections
+are good for source code. They begin with a &lt;![CDATA[ and end with ]]&gt; </span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>For example: </span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>&lt;Source&gt;</span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-autospace:none'><span
+style='color:black'>     &lt;![CDATA[ </span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-autospace:none'><span
+style='color:black'>   if(x &lt; 0.0f &amp;&amp; y &lt; 0.0f) {
+printf(&quot;Lower left quadrant&quot;;} </span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-autospace:none'><span
+style='color:black'>     ]]&gt;</span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-autospace:none'><span
+style='color:black'>   &lt;/Source&gt;</span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>They are only valid where other ASCII
+or UTF-8 data is allowed. In particular they are not allowed in any of the
+content=&quot;*_array&quot;, content=&quot;binary&quot;, or
+content=&quot;utf16&quot; types. For all but the UTF16 types, no markup
+characters are allowed here anyway. And since the intent is to avoid escaping
+source code or markup heavy code, which is typically ascii, I didn't add
+support for when we're reading into a UTF16 buffer.</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-size:10.0pt;font-family:Arial;color:blue'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-size:10.0pt;font-family:Arial;color:blue'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><b><span style='font-family:Arial;color:blue'>Networking</span></b></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>([202783]  Diag EnvDb StressTester TestSuite)</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added Channel.GlobalMaxSeverity, to allow disabling logs for all
+channels below a certain level. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Indexed Account, AccountNpLink, and AccountXblLink tables, and
+added Account.AccountId foreign key to NP and XBL link tables. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Change EnvDb bootstrapping so existence of tables produces
+warning instead of error; makes testing easier. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added Stat and MostRecentStat classes to stress tester
+VirtualClient to clean up stat tracking a bit. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added support for Prepare() method per test in stress tester. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added stress tests for Account, AccountNpLink, and AccountXblLink
+DBs. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added support for tracking stats for last n iterations of a stres
+test run separately, as sometimes performance improves after a run or so. </p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>([202911]  Net Rline StressTester
+TestSuite)</span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Added MailboxTests.TestAll to stress
+tester, which runs through the important operations. </span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Indexed Mailbox tables (primary:
+RecordId, other: ReceiverId, SenderId). </span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Fixed bug in reading mailbox records
+for system ID. </span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Remove global config settings from
+HttpWebRequestHelper; they should be set at a higher level. </span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>([203028]  RlineServices)</span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Added methods to AdminMailboxService to
+manage Mailbox roles. </span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Added creation of several common roles
+during mailbox bootstrap (Admin, Banned, ReadOnly, Personal).</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>([202993]  RlineServices
+SocialClubServices Sql TestSuite)</span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Differentiated between System and
+Broadcast account IDs (Mailbox.SYSTEM_ID, Mailbox.BROADCAST_ID), and added
+constant for specifying &quot;Any&quot; when querying (Mailbox.ANY_ID). Updated
+services to match. This change means it is now possible to send to the System
+account, and to specifically read messages sent to/from it (this may be useful
+later). </span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Fixed bug in Mailbox.CreateRecord
+&quot;max received&quot; check. </span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Added optimization to
+Mailbox.QueryAccountPermissions: if role override mode is Remove and default
+role has none of the permissions interested in, then no need to actually hit
+the override table.</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>([203576]  RlineServices TestSuite)</span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Can specify a record range to Mailbox.QueryNumRecords and
+QueryRecords. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Fixed bug when reverse sorting mailbox records. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Centralized some shared mailbox query code. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Updated services/tests to match API change. </p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>([203625]  RlineServices
+SocialClubServices)</span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Simplified mailbox permissions system,
+and fixed a few corner cases that weren't being handled correctly. </span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Improved permissions checking on
+Mailbox.QueryMsgData. </span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Removed send limit in Mailbox.CreateRecord
+for SYSTEM_ID account. Receive limit still in effect, to prevent griefer from
+spamming system somehow. </span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Updated services to match. </span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>([203855]  RlineServices)</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Broke up Mailbox.cs into multiple files, by the table each
+manages: Mailbox (main class), MailboxMetadata, MailboxRoles, and
+MailboxRoleOverrides. Expectation is that we'll be adding more management
+functionality to the latter two, and Mailbox.cs was getting pretty big. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Removed obsolete Mailbox2/MailboxInfo2. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Updated services to match. </p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>([203904]  RlineServices Diag EnvDb GlobalDb Net Sg)</p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Cleaned up Mailbox. Fixed bug in DeleteMailbox, where override
+table wasn't getting dropped. Removed unused UpdateUserData(). </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Cleaned up MailboxRoles. Added primary key so dupes can't be
+added. Added DropTable(). </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Cleaned up MailboxMetadata. Added primary key so dupes can't be
+added. Added admin methods for functionality previously in Mailbox. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Cleaned up MailboxRoleOverrides, and added admin methods for
+missing functionality. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Context ctors now allow null descriptions. Removed
+Context.Init(). Updated derived Contexts to have non-formatted ctors, to avoid
+unnecessary String.Format hit. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added mailbox role and role override admin web methods to
+AdminMailboxService. </p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-size:10.0pt;font-family:Arial;color:blue'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-size:10.0pt;font-family:Arial;color:blue'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><b><span style='font-family:Arial;color:blue'>Audio</span></b></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>([203335]  libmetadata metadatacompiler
+audprojectsettings Rave.Plugins rave ProjectLoader2)</span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><b><span style='color:black'>==== INTEGRATED 202899 ====</span></b></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Change 202899 by cshay@SANW-CSHAY-soft
+on 2009/05/15 18:02:59 </span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Rave will now pass in an optional
+softPath parameter into the metadata compiler for generating code when users
+have different soft tree paths. Projectsettings.xml code paths are now all relative
+to this. </span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-size:10.0pt;font-family:Arial;color:blue'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-size:10.0pt;font-family:Arial;color:blue'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><b><span style='font-family:Arial;color:blue'>Physics</span></b></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>([202691]  pheffects) Added UnpinRopeVertex0 and 1 to cloth edge
+data, and made cloth's DynamicPinVertex and DynamicUnpinVertex change the
+vertex weights in the connecting edges </p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>([203326]  phbound) Turned off
+CUBE_MAP_SUPPORT_ACCEL by default. </span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>([203693]  physics)</span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><b><span style='color:black'>==== INTEGRATED 203241 ====</span></b></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Change 203241 by jlink@JLINK-sandiego
+on 2009/05/18 11:43:02 </span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Added new function
+phSimulator::MoveObject(). This function is similar to
+phSimulator::TeleportObject() except that it does not clear out related
+manifolds, and it therefore suited to teleports that represent continuous
+motion. </span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Add debug output for when we run out of
+managed colliders. </span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><b><span style='color:black'>==== INTEGRATED 203244 ====</span></b></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Change 203244 by jlink@JLINK-sandiego
+on 2009/05/18 11:44:27 </span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Add debug output for when we run out of
+managed colliders. </span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>I erroneously included the above
+comment in my last commit but this is where it really is. </span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>([203732]  physics profile) </span>Added
+PF_UNFUNC and pfTimerUnFunc, which stops a timer on construction and starts in
+on destruction </p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-size:10.0pt;font-family:Arial;color:blue'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-size:10.0pt;font-family:Arial;color:blue'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><b><span style='font-family:Arial;color:blue'>Animation</span></b></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>([202994]  crmotiontree)</span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Enabled intermediate frame support on
+SPU. </span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Seems to work correctly in RDR2. Moves
+packing of (non-startup/shutdown) frames onto SPU, if compatible (which with
+FORCE_FRAMEDOFPTR_ALIGN16 enabled in frame.cpp most now will be). Slower on
+SPU, but removes another burden from the PPU - so beneficial to almost all
+projects. </span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Disable via
+SPU_INTERMEDIATE_FRAME_SUPPORT define at top of composeroptimizedtask.cpp if
+any problems arise. </span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>([203342]  crextra)</span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added expression filename to crExpressions. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Invaluable at runtime for figuring out what expression you are
+debugging. Overhead is low given small number of expressions actually loaded at
+runtime (in comparison to the number of objects like animations/clips). </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Bumped crExpressions:::RORC_VERSION. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><b>API CHANGES</b> </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>crExpressions::GetName() [ADDED]</p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>([203099]  crmotiontree)</span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Optimized FrameData::FindDofIdx on the
+SPU. </span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Was showing up in tuner in RDR2 as
+using a staggering 44% of processing time! Was a little used and unoptimized
+function, until large expressions with substantial numbers of input and output
+DOFs started being processed on SPUs - rapidly became dominant cost then. </span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Replacing simple unhinted list search
+with a hinted binary search, cost went from 44% to 2%. </span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Next largest cost now is datDecompress
+at 34% (which is expected). Will try replacing that with Sony optimized version
+soon... </span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>([203087]  cranimation)</span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Added new parameter to
+crAnimLoaderBasic to control packing of loaded animations. </span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Default to existing behaviour, true to
+pack the animation on load (as this is usually used in the resourcer). </span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Requested by Adam Dickinson R* San Diego. </span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><b><span style='color:black'>API CHANGES</span></b><span
+style='color:black'> </span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>crAnimLoaderBasic::crAnimLoaderBasic
+[CHANGED, added optional pack parameter, default true] </span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>crAnimLoaderBasic::Init [CHANGED, added
+optional pack parameter, default true] </span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>([203438]  cliptools) Add ability to
+search and replace properties represented by enums. </span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>([203818]  crclip)</span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added RemoveClip by index call to crClips. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><b>API CHANGES</b> </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>crClips::RemoveClip [ADDED] </p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-size:10.0pt;font-family:Arial;color:blue'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-size:10.0pt;font-family:Arial;color:blue'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><b><span style='font-family:Arial;color:blue'>Particles</span></b></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>([202675]  rmptfx) Calculate autofade value if fadedist_culldist
+&gt;0.0f -to allow fades from 0.0 -&gt; culldist </p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>([203216]  rmptfx)</span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Added </span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>bool canbeculled accessor and the
+following accessors [from RDR2 branch] </span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>const ptxElementData&amp;
+GetElementData(int index) const { return m_ElementData[index]; }; </span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>ptxElementData&amp; GetElementData(int
+index) { return m_ElementData[index]; }; </span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>([203291]  rmptfx)</span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Fixed up some logic errors with
+particle culling: </span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>specifically: </span></p>
+
+<p class=MsoNormal style='margin-left:76.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>StopEmitting should work for distance
+or viewport culling </span></p>
+
+<p class=MsoNormal style='margin-left:76.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Draw Culling should engage if NoDraw is
+tuned AND viewport culled </span></p>
+
+<p class=MsoNormal style='margin-left:76.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>update culling should engage if
+viewport culled AND infinitely looping AND NoUpdate is tuned </span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Added UpdateCulled to ptxrulebehavior
+(we still need to count the number of points to buffer for drawing even if we
+are update culled! -or particles will stop drawing as well. </span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>([203391]  rmptfx)</span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><b><span style='color:black'>==== INTEGRATED 203379 ====</span></b></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Change 203379 by cshay@SANW-CSHAY-soft
+on 2009/05/18 19:25:08 </span></p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>Re-enabled aquiring particle audio type
+info when the particle effect type loads, rather than searching for it and
+creating new memory every time one spawns. That sucks. All resourcing problems
+should be solved to accomodate this. There is now an extra audio variable
+embedded in the std particle effect rule, but no resources need to be rebuilt
+because it's only a 4 byte pointer added to where there was originally just
+padding.</span></p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>([203563]  crtools)</span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Additional features in animedit tool: </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>added support for a copy track command </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>implemented set, add, move and copy commands </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>fixed bug with integer support </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Changes requested by Jonathon Ashcroft R*North. </p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>([203569]  pmtools)</span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Changed -sampledensity to -samplethreshold on makepm tool. </p>
+
+<p class=MsoNormal style='margin-left:57.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Old option was confusing, since it only indirectly controls the
+&quot;density&quot;. -sampledensity continues to be supported, if
+-samplethreshold is missing from the command line. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Change requested by Jonathon Ashcroft R*North. </p>
+
+<p class=MsoNormal style='margin-left:19.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='color:black'>([203908]  crparameterizedmotion
+pmtools)</span></p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added automated source entry simplification. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Allows -framemode to oversample source entries. Those that are
+too close in parameter space can then be automatically removed. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Blend database skips making entries for sources that are too
+close, controlled by a seperate parameter from regular entries (to allow source
+entries to be more widely spaced). Additionally, blend database can strip
+automatically strip these entries from the clips and registration curves,
+completely eliminating their overhead and runtime cost. </p>
+
+<p class=MsoNormal style='margin-left:38.0pt;text-indent:-19.0pt;text-autospace:
+none'><span style='font-family:Symbol;color:black'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>Added new parameter to makepm -sourcethreshold (allows user to
+specify minimum threshold, in parameter space) between source entries. Defaults
+to 0.0 (ie no threshold at all). </p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+</div>
+
+</body>
+
+</html>

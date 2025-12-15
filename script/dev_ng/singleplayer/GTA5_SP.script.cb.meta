@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CodeBuilder__MultipleJobSpecifications>
+  <JobSpecifications>
+    <Item>
+      <Name>GTA5_SP Debug</Name>
+      <CodeBuilderSolution>
+        <FilePath>GTA5_SP.scproj</FilePath>
+        <Configurations>
+          <Item>Debug</Item>
+        </Configurations>
+        <BuildTool>script_xge</BuildTool>
+        <PrebuildCommands>
+          <Item>'$(root)\tools_ng\bin\RageScriptEditor\IncrediBuildScriptProject.exe' -config Debug -scproj $(FilePath)</Item>
+        </PrebuildCommands>
+        <PostbuildCommands>
+          <Item>'$(root)\tools_ng\script\util\script\global_sig_checker_automated.bat' $(script)/singleplayer/sco/Debug *.global_block.txt true</Item>
+        </PostbuildCommands>
+      </CodeBuilderSolution>
+    </Item>
+    <Item>
+      <Name>GTA5_SP Release</Name>
+      <CodeBuilderSolution>
+        <FilePath>GTA5_SP.scproj</FilePath>
+        <Configurations>
+          <Item>Release</Item>
+        </Configurations>
+        <BuildTool>script_xge</BuildTool>
+        <PrebuildCommands>
+          <Item>'$(root)\tools_ng\bin\RageScriptEditor\IncrediBuildScriptProject.exe' -config Release -scproj $(FilePath)</Item>
+        </PrebuildCommands>
+        <PostbuildCommands>
+          <Item>'$(root)\tools_ng\script\util\script\global_sig_checker_automated.bat' $(script)/singleplayer/sco/Release *.global_block.txt true</Item>
+        </PostbuildCommands>
+      </CodeBuilderSolution>
+    </Item>
+  </JobSpecifications>
+</CodeBuilder__MultipleJobSpecifications>

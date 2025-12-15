@@ -1,0 +1,2174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<BigStructure>
+	<SimpleData>
+		<Float value="10.000000"/>
+		<Float16 value="15.000000" />
+		<Char value="1"/>
+		<AnotherChar value="33"/>
+		<UChar value="44"/>
+		<Short value="12345"/>
+		<AnotherShort value="14321"/>
+		<UShort value="54321"/>
+		<Int value="10203040"/>
+		<AnotherInt value="987654321"/>
+		<UInt value="1"/>
+		<Bool value="false"/>
+		<Vector2 x="0.000000" y="1.000000"/>
+		<Vector3 x="-1.000000" y="-2.000000" z="-3.000000"/>
+		<Vector4 x="0.000000" y="0.100000" z="0.200000" w="0.300000"/>
+		<Matrix34 content="vector3_array">
+			1.000000	0.000000	0.000000
+			0.000000	1.000000	0.000000
+			0.000000	0.000000	1.000000
+			10.000000	20.000000	30.000000
+		</Matrix34>
+		<Matrix44 content="vector4_array">
+			0.000000	1.000000	2.000000	3.000000
+			1.000000	2.000000	3.000000	6.000000
+			2.000000	3.000000	4.000000	9.000000
+			9.000000	10.000000	11.000000	-100.000000
+		</Matrix44>
+		<Vec2V  x="6.000000" y="7.000000"/>
+		<Vec3V  x="6.000000" y="7.000000" z="-3.000000"/>
+		<Vec4V x="9.000000" y="8.000000" z="0.700000" w="0.006000"/>
+		<Mat33 content="matrix33">
+			1.000000	0.000000	0.000000	
+			0.000000	1.000000	0.000000	
+			0.000000	0.000000	1.000000	
+		</Mat33>
+		<Mat34 content="matrix34">
+			1.000000	0.000000	0.000000	3.000000	
+			0.000000	1.000000	0.000000	4.000000	
+			0.000000	0.000000	1.000000	5.000000	
+		</Mat34>
+		<Mat44 content="matrix44">
+			4.000000	0.000000	0.000000	10.000000	
+			0.000000	14.000000	0.000000	110.000000	
+			0.000000	0.000000	41.000000	1230.000000	
+			0.000000	0.000000	0.000000	1.000000	
+		</Mat44>
+		<BoolV value="true"/>
+		<ScalarV value="768.000000"/>
+		<VecBoolV x="true" y="false" z="false" w="true"/>
+		<Angle value="30.000000"/>
+		<ColorA value="0xAABBCCDD"/>
+		<ColorB value="0x998822FF"/>
+		<ColorC x="1.000000" y="1.000000" z="0.400000"/>
+		<ColorE x="0.880000" y="0.770000" z="0.660000"/>
+		<EnumAsU8>TWELVE</EnumAsU8>
+		<EnumAsU16>ELEVEN</EnumAsU16>
+		<EnumAsU32>SIXTEEN</EnumAsU32>
+		<FixedBitset>TWO THREE FIVE SEVEN ELEVEN THIRTEEN SEVENTEEN NINETEEN</FixedBitset>
+		<FixedBitset64>Bit01 Bit02 Bit03 Bit05 Bit08 Bit13 Bit21 Bit34 Bit55</FixedBitset64>
+		<VariableBitset bits="100">ONE TWO THREE FIVE EIGHT THIRTEEN</VariableBitset>
+		<UnnamedVariableBitset bits="100" content="int_array">
+			0x1234ABCD 0xF0E1D2C3 0x00100111 0x0000000F
+		</UnnamedVariableBitset>
+		<PointerString>A PointerString</PointerString>
+		<MemberString>A MemberString</MemberString>
+		<StdString>Std::string here</StdString>
+		<ConstString>A ConstString</ConstString>
+		<AtString>An AtString</AtString>
+		<AtWideString content="utf16">An atWideString</AtWideString>
+		<WidePointerString content="utf16">A wide string pointer</WidePointerString>
+		<WideMemberString content="utf16">A wide member string</WideMemberString>
+		<HashString>Hash me up</HashString>
+		<FinalHashString>Finally! Hash me up</FinalHashString>
+		<HashWithStringDev>A string... dev only though!</HashWithStringDev>
+		<HashWithStringBank>A string... this one is __BANK only</HashWithStringBank>
+		<HashWithStringNotFinal>NOTFINAL_ONLY(me)</HashWithStringNotFinal>
+	</SimpleData>
+	<SimpleContainer>
+		<Struct1>
+			<TestEnum>BONEMASK_UPPERONLY</TestEnum>
+			<Position x="0.000000" y="0.000000" z="0.000000"/>
+			<MinSpeed value="10.000000"/>
+			<MaxSpeed value="100.000000"/>
+			<NumConnections value="0"/>
+			<Name>Struct One</Name>
+			<Location content="vector3_array">
+				1.000000	0.000000	5.000000
+				0.000000	1.000000	0.000000
+				0.000000	0.000000	1.000000
+				0.000000	0.000000	0.000000
+			</Location>
+			<WideName />
+			<ForeColor value="0xAABBCCDD"/>
+		</Struct1>
+		<Struct2>
+			<TestEnum>BONEMASK_UPPERONLY</TestEnum>
+			<MinSpeed value="0.000000"/>
+			<MaxSpeed value="100.000000"/>
+			<NumConnections value="0"/>
+			<Name>Struct Two</Name>
+			<Location content="vector3_array">
+				1.000000	0.000000	5.000000
+				0.000000	1.000000	0.000000
+				0.000000	0.000000	1.000000
+				0.000000	0.000000	0.000000
+			</Location>
+			<WideName content="utf16"/>
+			<ForeColor value="0xAABBCCDD"/>
+		</Struct2>
+	</SimpleContainer>
+	<SimpleContainerPtr type="SimpleContainer">
+   		<Struct1>
+			<TestEnum>BONEMASK_UPPERONLY</TestEnum>
+			<Position x="0.000000" y="0.000000" z="0.000000"/>
+			<MinSpeed value="10.000000"/>
+			<MaxSpeed value="100.000000"/>
+			<NumConnections value="0"/>
+			<Name>PtrToStruct One</Name>
+			<Location content="vector3_array">
+				1.000000	0.000000	5.000000
+				0.000000	1.000000	0.000000
+				0.000000	0.000000	1.000000
+				0.000000	0.000000	0.000000
+			</Location>
+			<WideName content="utf16"/>
+			<ForeColor value="0xAABBCCDD"/>
+		</Struct1>
+		<Struct2>
+			<TestEnum>BONEMASK_ALL</TestEnum>
+			<Position x="130.000000" y="140.000000" z="0.000000"/>
+			<MinSpeed value="0.000000"/>
+			<MaxSpeed value="100.000000"/>
+			<NumConnections value="0"/>
+			<Name>PtrToStruct Two</Name>
+			<Location content="vector3_array">
+				1.000000	0.000000	5.000000
+				0.000000	1.000000	0.000000
+				0.000000	0.000000	1.000000
+				0.000000	0.000000	0.000000
+			</Location>
+			<WideName content="utf16"/>
+			<ForeColor value="0xAABBCCDD"/>
+		</Struct2>
+    </SimpleContainerPtr>
+	<SimplePointerContainer>
+		<ItemOne type="ConcreteSubclass">
+            <BaseFloat value="97.000000"/>
+            <AbstractFloat value="7.000000"/>
+      <ConcreteFloat value="-1.234000" />
+        </ItemOne>
+		<ItemTwo type="DerivedClassB">
+            <BaseFloat value="9367.000000"/>
+      <DerivedVector x="-80.000000" y="-81.000000" z="-82.000000" />
+        </ItemTwo>
+	</SimplePointerContainer>
+	<SimplePointerContainerPtr type="SimplePointerContainer">
+		<ItemOne type="DerivedClassA">
+            <BaseFloat value="-435.000000"/>
+            <DerivedInt value="-875"/>
+        </ItemOne>
+		<ItemTwo type="DerivedClassB">
+            <BaseFloat value="-345.000000"/>
+      <DerivedVector x="-30.000000" y="-31.000000" z="-32.000000" />
+        </ItemTwo>
+    </SimplePointerContainerPtr>
+	<NumericArrays>
+		<UnsignedBytes content="char_array">
+            100
+            200
+            -32
+            -16
+            0
+            1
+            -1
+            255
+            256
+            -128
+            -127
+        </UnsignedBytes>
+		<SignedBytes content="char_array">
+            101
+            201
+            -33
+            -15
+            0
+            1
+            -1
+            255
+            256
+            -128
+            -127
+        </SignedBytes>
+		<UnsignedShorts content="short_array">
+            12345
+            43210
+            -12345
+            0
+            1
+            -1
+            65535
+            65536
+            -32767
+            -32768
+        </UnsignedShorts>
+		<SignedShorts content="short_array">
+            21436
+            6542
+            -13621
+            0
+            1
+            -1
+            65535
+            65536
+            -32767
+            -32768
+        </SignedShorts>
+		<UnsignedInts content="int_array">
+            1
+            20
+            300
+            4000
+            50000
+            600000
+            7000000
+            80000000
+            900000000
+            0
+            1
+            -1
+            4294967296
+            4294967295
+            -2147483647
+            -2147483648
+            0xff00ff00
+            0x00ff00ff
+            0x33557799
+        </UnsignedInts>
+		<SignedInts content="int_array">
+            9
+            80
+            700
+            6000
+            50000
+            400000
+            3000000
+            20000000
+            100000000
+            0
+            1
+            -1
+            4294967296
+            4294967295
+            -2147483647
+            -2147483648
+            0xff00ff00
+            0x00ff00ff
+            0x33557799
+        </SignedInts>
+		<Floats content="float_array">
+            -2345.0
+            265221.0
+            1234.123
+            432.432
+            0.0
+            1.0
+            -1.0
+            10000001.0
+            1000000001.0
+        </Floats>
+		<Vector2s content="vector2_array">
+            0.5     0.8
+            0.6     0.9
+            0.7     1.0
+            0.0     0.0
+            -1.0    1.0
+        </Vector2s>
+		<Vector3s content="vector3_array">
+            10.0    20.0    30.0
+            10.1    20.1    30.1
+            10.2    20.2    30.2
+            10.3    20.3    30.3
+            10.4    20.4    30.4
+        </Vector3s>
+		<Vector4s content="vector4_array">
+            11.0    21.0    31.0    41.0
+            11.1    21.1    31.1    41.1
+            11.2    21.2    31.2    41.2    
+            11.3    21.3    31.3    41.3
+            11.4    21.4    31.4    41.4
+        </Vector4s>
+		<Vec2Vs content="vec2v_array">
+            7.5     0.5
+            7.6     0.6
+            7.7     1.7
+            7.0     0.7
+            -7.0    1.7
+		</Vec2Vs>
+		<Vec3Vs content="vector3_array">
+            12.0    20.0    30.0
+            12.1    20.1    30.1
+            12.2    20.2    30.2
+            12.3    20.3    30.3
+            12.4    20.4    30.4
+		</Vec3Vs>
+		<Vec4Vs content="vector4_array">
+            61.0    21.0    31.0    41.0
+            61.1    21.1    31.1    41.1
+            61.2    21.2    31.2    41.2    
+            61.3    21.3    31.3    41.3
+            61.4    21.4    31.4    41.4
+        </Vec4Vs>
+		<BoolVs>
+			<Item value="true"/>
+			<Item value="false"/>
+			<Item value="true"/>
+			<Item value="true"/>
+		</BoolVs>
+		<ScalarVs>
+      <Item value="456.000000" />
+      <Item value="567.000000" />
+      <Item value="678.000000" />
+		</ScalarVs>
+		<Matrix34s>
+			<Item content="vector3_array">
+				1.104000	0.000000	5.000000
+				0.104000	1.000000	0.000000
+				0.104000	0.000000	1.000000
+				0.104000	0.000000	0.000000
+			</Item>
+			<Item content="vector3_array">
+				1.105000	0.000000	5.000000
+				0.105000	1.000000	0.000000
+				0.105000	0.000000	1.000000
+				0.105000	0.000000	0.000000
+			</Item>
+			<Item content="vector3_array">
+				1.106000	0.000000	5.000000
+				0.106000	1.000000	0.000000
+				0.106000	0.000000	1.000000
+				0.106000	0.000000	0.000000
+			</Item>
+			<Item content="vector3_array">
+				1.106000	0.000000	5.000000
+				0.106000	1.000000	0.000000
+				0.106000	0.000000	1.000000
+				0.106000	0.000000	0.000000
+			</Item>		
+		</Matrix34s>
+		<Matrix44s>
+			<Item content="vector4_array">
+				0.700000	1.000000	2.000000	3.000000
+				1.700000	2.000000	3.000000	6.000000
+				2.700000	3.000000	4.000000	9.000000
+				9.700000	10.000000	11.000000	-100.000000
+			</Item>
+			<Item content="vector4_array">
+				0.800000	1.000000	2.000000	3.000000
+				1.800000	2.000000	3.000000	6.000000
+				2.800000	3.000000	4.000000	9.000000
+				9.800000	10.000000	11.000000	-100.000000
+			</Item>
+			<Item content="vector4_array">
+				0.900000	1.000000	2.000000	3.000000
+				1.900000	2.000000	3.000000	6.000000
+				2.900000	3.000000	4.000000	9.000000
+				9.900000	10.000000	11.000000	-100.000000
+			</Item>
+			<Item content="vector4_array">
+				0.600000	1.000000	2.000000	3.000000
+				1.600000	2.000000	3.000000	6.000000
+				2.600000	3.000000	4.000000	9.000000
+				9.600000	10.000000	11.000000	-100.000000
+			</Item>
+		</Matrix44s>
+		<Mat33Vs>
+			<Item content="matrix33">
+				24.000000	0.000000	0.000000	
+				24.000000	1.000000	0.000000	
+				24.000000	0.000000	1.000000	
+			</Item>
+			<Item content="matrix33">
+				25.000000	0.000000	0.000000	
+				25.000000	1.000000	0.000000	
+				25.000000	0.000000	1.000000	
+			</Item>
+			<Item content="matrix33">
+				26.000000	0.000000	0.000000	
+				26.000000	1.000000	0.000000	
+				26.000000	0.000000	1.000000	
+			</Item>
+		</Mat33Vs>
+		<Mat34Vs>
+			<Item content="matrix34">
+				11.000000	0.000000	0.000000	3.000000	
+				11.000000	1.000000	0.000000	4.000000	
+				11.000000	0.000000	1.000000	5.000000	
+			</Item>
+			<Item content="matrix34">
+				12.000000	0.000000	0.000000	3.000000	
+				12.000000	1.000000	0.000000	4.000000	
+				12.000000	0.000000	1.000000	5.000000	
+			</Item>
+			<Item content="matrix34">
+				13.000000	0.000000	0.000000	3.000000	
+				13.000000	1.000000	0.000000	4.000000	
+				13.000000	0.000000	1.000000	5.000000	
+			</Item>
+		</Mat34Vs>
+		<Mat44Vs>
+			<Item content="matrix44">
+				4.100000	0.000000	0.000000	10.000000	
+				0.100000	14.000000	0.000000	110.000000	
+				0.100000	0.000000	41.000000	1230.000000	
+				0.100000	0.000000	0.000000	1.000000	
+			</Item>
+			<Item content="matrix44">
+				4.200000	0.000000	0.000000	10.000000	
+				0.200000	14.000000	0.000000	110.000000	
+				0.200000	0.000000	41.000000	1230.000000	
+				0.200000	0.000000	0.000000	1.000000	
+			</Item>
+			<Item content="matrix44">
+				4.300000	0.000000	0.000000	10.000000	
+				0.300000	14.000000	0.000000	110.000000	
+				0.300000	0.000000	41.000000	1230.000000	
+				0.300000	0.000000	0.000000	1.000000	
+			</Item>
+		</Mat44Vs>
+		<VecBoolVs>
+			<Item x="true" y="true" z="false" w="true"/>
+			<Item x="false" y="false" z="false" w="true"/>
+			<Item x="true" y="true" z="false" w="false"/>
+			<Item x="true" y="false" z="false" w="false"/>
+			<Item x="false" y="true" z="false" w="true"/>
+		</VecBoolVs>
+	</NumericArrays>
+	
+	
+	<FixedNumericArrays>
+		<UnsignedBytes content="char_array">
+            100
+            200
+        </UnsignedBytes>
+		<SignedBytes content="char_array">
+            101
+            201
+        </SignedBytes>
+		<UnsignedShorts content="short_array">
+            12345
+            43210
+        </UnsignedShorts>
+		<SignedShorts content="short_array">
+            21436
+            6542
+        </SignedShorts>
+		<UnsignedInts content="int_array">
+            1
+            20
+        </UnsignedInts>
+		<SignedInts content="int_array">
+            9
+            80
+        </SignedInts>
+		<Floats content="float_array">
+            -2345.0
+            265221.0
+        </Floats>
+		<Vector2s content="vector2_array">
+            0.5     0.8
+            0.6     0.9
+        </Vector2s>
+		<Vector3s content="vector3_array">
+            10.0    20.0    30.0
+            10.1    20.1    30.1
+        </Vector3s>
+		<Vector4s content="vector4_array">
+            11.0    21.0    31.0    41.0
+            11.1    21.1    31.1    41.1
+        </Vector4s>
+		<Vec2Vs content="vec2v_array">
+            7.5     0.5
+            7.6     0.6
+		</Vec2Vs>
+		<Vec3Vs content="vector3_array">
+            12.0    20.0    30.0
+            12.1    20.1    30.1
+		</Vec3Vs>
+		<Vec4Vs content="vector4_array">
+            61.0    21.0    31.0    41.0
+            61.1    21.1    31.1    41.1
+        </Vec4Vs>
+		<BoolVs>
+			<Item value="true"/>
+			<Item value="false"/>
+		</BoolVs>
+		<ScalarVs>
+			<Item value="456.0"/>
+			<Item value="567.0"/>
+		</ScalarVs>
+		<Matrix34s>
+			<Item content="vector3_array">
+				1.104000	0.000000	5.000000
+				0.104000	1.000000	0.000000
+				0.104000	0.000000	1.000000
+				0.104000	0.000000	0.000000
+			</Item>
+			<Item content="vector3_array">
+				1.105000	0.000000	5.000000
+				0.105000	1.000000	0.000000
+				0.105000	0.000000	1.000000
+				0.105000	0.000000	0.000000
+			</Item>
+		</Matrix34s>
+		<Matrix44s>
+			<Item content="vector4_array">
+				0.700000	1.000000	2.000000	3.000000
+				1.700000	2.000000	3.000000	6.000000
+				2.700000	3.000000	4.000000	9.000000
+				9.700000	10.000000	11.000000	-100.000000
+			</Item>
+			<Item content="vector4_array">
+				0.800000	1.000000	2.000000	3.000000
+				1.800000	2.000000	3.000000	6.000000
+				2.800000	3.000000	4.000000	9.000000
+				9.800000	10.000000	11.000000	-100.000000
+			</Item>
+		</Matrix44s>
+		
+		<Mat33Vs>
+			<Item content="matrix33">
+				24.000000	0.000000	0.000000	
+				24.000000	1.000000	0.000000	
+				24.000000	0.000000	1.000000	
+			</Item>
+			<Item content="matrix33">
+				25.000000	0.000000	0.000000	
+				25.000000	1.000000	0.000000	
+				25.000000	0.000000	1.000000	
+			</Item>
+		</Mat33Vs>
+		<Mat34Vs>
+			<Item content="matrix34">
+				11.000000	0.000000	0.000000	3.000000	
+				11.000000	1.000000	0.000000	4.000000	
+				11.000000	0.000000	1.000000	5.000000	
+			</Item>
+			<Item content="matrix34">
+				12.000000	0.000000	0.000000	3.000000	
+				12.000000	1.000000	0.000000	4.000000	
+				12.000000	0.000000	1.000000	5.000000	
+			</Item>
+		</Mat34Vs>
+		<Mat44Vs>
+			<Item content="matrix44">
+				4.100000	0.000000	0.000000	10.000000	
+				0.100000	14.000000	0.000000	110.000000	
+				0.100000	0.000000	41.000000	1230.000000	
+				0.100000	0.000000	0.000000	1.000000	
+			</Item>
+			<Item content="matrix44">
+				4.200000	0.000000	0.000000	10.000000	
+				0.200000	14.000000	0.000000	110.000000	
+				0.200000	0.000000	41.000000	1230.000000	
+				0.200000	0.000000	0.000000	1.000000	
+			</Item>
+		</Mat44Vs>
+		<VecBoolVs>
+			<Item x="true" y="true" z="false" w="true"/>
+			<Item x="false" y="false" z="false" w="true"/>
+		</VecBoolVs>
+	</FixedNumericArrays>
+	<NonNumericArrays>
+		<Structs>
+			<Item>
+				<Position x="0.000000" y="0.000000" z="0.000000"/>
+				<MinSpeed value="10.000000"/>
+				<MaxSpeed value="100.000000"/>
+				<NumConnections value="0"/>
+				<Name>Struct One</Name>
+				<Location content="vector3_array">
+					1.000000	0.000000	5.000000
+					0.000000	1.000000	0.000000
+					0.000000	0.000000	1.000000
+					0.000000	0.000000	0.000000
+				</Location>
+				<WideName content="utf16"/>
+			</Item>
+			<Item>
+				<Position x="130.000000" y="140.000000" z="0.000000"/>
+				<MinSpeed value="0.000000"/>
+				<MaxSpeed value="100.000000"/>
+				<NumConnections value="0"/>
+				<Name>Struct Two</Name>
+				<Location content="vector3_array">
+					1.000000	0.000000	5.000000
+					0.000000	1.000000	0.000000
+					0.000000	0.000000	1.000000
+					0.000000	0.000000	0.000000
+				</Location>
+				<WideName content="utf16"/>
+			</Item>
+		</Structs>
+		<Pointers>
+			<Item type="NULL"/>
+			<Item type="ConcreteSubclass">
+				<BaseFloat value="97.000000"/>
+				<AbstractFloat value="7.000000"/>
+				<ConcreteFloat value="-1.234"/>
+			</Item>
+			<Item type="NULL"/>
+			<Item type="DerivedClassB">
+				<BaseFloat value="9367.000000"/>
+				<DerivedVector x="-80" y="-81" z="-82"/>
+			</Item>
+			<Item type="NULL"/>
+			<Item type="NULL"/>
+		</Pointers>
+
+		<EnumsAsU8s>
+			<Item>ONE</Item>
+			<Item>FOUR</Item>
+			<Item>SEVEN</Item>
+		</EnumsAsU8s>
+		<EnumsAsU16s>
+			<Item>NINE</Item>
+			<Item>ELEVEN</Item>
+			<Item>TWO</Item>
+		</EnumsAsU16s>
+		<EnumsAsU32s>
+			<Item>EIGHT</Item>
+			<Item>ONE</Item>
+			<Item>THREE</Item>
+		</EnumsAsU32s>
+		<FixedBitsets>
+			<Item>ONE TWO THREE</Item>
+			<Item>FOUR FIVE SIX</Item>
+			<Item>SEVEN EIGHT</Item>
+		</FixedBitsets>
+		<FixedBitset64s>
+			<Item>Bit11 Bit34 Bit60</Item>
+			<Item>Bit12 Bit35 Bit61</Item>
+		</FixedBitset64s>
+		<VariableBitsets>
+			<Item bits="10">TWO FOUR SIX EIGHT</Item>
+			<Item bits="50">ONE THREE FIVE SEVEN</Item>
+		</VariableBitsets>
+		<UnnamedVariableBitsets>
+			<Item bits="100" content="int_array">0x12349876 0xABCDABCD 0xAABB3344 0x00000003</Item>
+			<Item bits="110" content="int_array">0x12349876 0xABCDABCD 0xAABB3344 0x000000F3</Item>
+			<Item bits="120" content="int_array">0x12349876 0xABCDABCD 0xAABB3344 0x00000FF3</Item>
+		</UnnamedVariableBitsets>
+		
+		<PointerStrings>
+			<Item>ps1</Item>
+			<Item>ps2</Item>
+			<Item>more PSes</Item>
+		</PointerStrings>
+		
+		<StdStrings>
+			<Item>string0</Item>
+			<Item>string1</Item>
+			<Item>string2</Item>
+		</StdStrings>
+		
+		<ConstStrings>
+			<Item>string0</Item>
+			<Item>string1</Item>
+			<Item>string2</Item>
+		</ConstStrings>
+		
+		<AtStrings>
+			<Item>string0</Item>
+			<Item>string1</Item>
+			<Item>string2</Item>
+		</AtStrings>
+		
+		<AtWideStrings>
+			<Item content="utf16">localized</Item>
+			<Item content="utf16">internationalized</Item>
+			<Item content="utf16">translated</Item>
+		</AtWideStrings>
+		
+		<WidePointerStrings>
+			<Item content="utf16">localized</Item>
+			<Item content="utf16">internationalized</Item>
+			<Item content="utf16">translated</Item>
+		</WidePointerStrings>
+
+	</NonNumericArrays>
+	
+
+
+	<FixedNonNumericArrays>
+		<Structs>
+			<Item>
+				<Position x="0.000000" y="0.000000" z="0.000000"/>
+				<MinSpeed value="10.000000"/>
+				<MaxSpeed value="100.000000"/>
+				<NumConnections value="0"/>
+				<Name>Struct One</Name>
+				<Location content="vector3_array">
+					1.000000	0.000000	5.000000
+					0.000000	1.000000	0.000000
+					0.000000	0.000000	1.000000
+					0.000000	0.000000	0.000000
+				</Location>
+				<WideName content="utf16"/>
+			</Item>
+			<Item>
+				<Position x="130.000000" y="140.000000" z="0.000000"/>
+				<MinSpeed value="0.000000"/>
+				<MaxSpeed value="100.000000"/>
+				<NumConnections value="0"/>
+				<Name>Struct Two</Name>
+				<Location content="vector3_array">
+					1.000000	0.000000	5.000000
+					0.000000	1.000000	0.000000
+					0.000000	0.000000	1.000000
+					0.000000	0.000000	0.000000
+				</Location>
+				<WideName content="utf16"/>
+			</Item>
+		</Structs>
+		<Pointers>
+			<Item type="NULL"/>
+			<Item type="ConcreteSubclass">
+				<BaseFloat value="97.000000"/>
+				<AbstractFloat value="7.000000"/>
+				<ConcreteFloat value="-1.234"/>
+			</Item>
+		</Pointers>
+		<EnumsAsU8s>
+			<Item>FOUR</Item>
+			<Item>SEVEN</Item>
+		</EnumsAsU8s>
+		<EnumsAsU16s>
+			<Item>NINE</Item>
+			<Item>ELEVEN</Item>
+		</EnumsAsU16s>
+		<EnumsAsU32s>
+			<Item>EIGHT</Item>
+			<Item>THREE</Item>
+		</EnumsAsU32s>
+		<FixedBitsets>
+			<Item>ONE TWO THREE</Item>
+			<Item>SEVEN EIGHT</Item>
+		</FixedBitsets>
+		<FixedBitset64s>
+			<Item>Bit11 Bit34 Bit60</Item>
+			<Item>Bit12 Bit35 Bit61</Item>
+		</FixedBitset64s>
+		<VariableBitsets>
+			<Item bits="10">TWO FOUR SIX EIGHT</Item>
+			<Item bits="50">ONE THREE FIVE SEVEN</Item>
+		</VariableBitsets>
+		<UnnamedVariableBitsets>
+			<Item bits="100" content="int_array">0x12349876 0xABCDABCD 0xAABB3344 0x00000003</Item>
+			<Item bits="120" content="int_array">0x12349876 0xABCDABCD 0xAABB3344 0x00000FF3</Item>
+		</UnnamedVariableBitsets>
+		
+		<PointerStrings>
+			<Item>ps1</Item>
+			<Item>more PSes</Item>
+		</PointerStrings>
+		
+		<StdStrings>
+			<Item>string1</Item>
+			<Item>string2</Item>
+		</StdStrings>
+		
+		<ConstStrings>
+			<Item>string0</Item>
+			<Item>string2</Item>
+		</ConstStrings>
+		
+		<AtStrings>
+			<Item>string0</Item>
+			<Item>string1</Item>
+		</AtStrings>
+		
+		<AtWideStrings>
+			<Item content="utf16">localized</Item>
+			<Item content="utf16">internationalized</Item>
+		</AtWideStrings>
+		
+		<WidePointerStrings>
+			<Item content="utf16">localized</Item>
+			<Item content="utf16">translated</Item>
+		</WidePointerStrings>
+		
+	</FixedNonNumericArrays>
+	
+	<AllArrays>
+		<AtArrayFloat content="float_array">
+            600.0
+            601.0
+            602.0
+            603.0
+            604.0
+            605.0
+            606.0
+        </AtArrayFloat>
+		<AtFixedArrayFloat content="float_array">
+            700.0
+            701.0
+            702.0
+            703.0
+            704.0
+        </AtFixedArrayFloat>
+		<AtRangeArrayFloat content="float_array">
+			801.000000
+			802.000000
+			803.000000
+			804.000000
+			805.000000
+		</AtRangeArrayFloat>
+		<MemberArrayFloat content="float_array">
+			901.000000
+			902.000000
+			903.000000
+			904.000000
+			905.000000
+		</MemberArrayFloat>
+		<FixedPointerArrayFloat content="float_array">
+            1401.0
+            1401.1
+            1401.2
+            1401.3
+            1401.4
+        </FixedPointerArrayFloat>
+		<VarPointerArrayFloat content="float_array">
+            401.0
+            401.1
+            401.2
+            401.3
+            401.4
+            401.5
+            401.6
+            401.7
+            401.8
+        </VarPointerArrayFloat>
+		<VectorFloat content="float_array">
+            501.0
+            501.1
+            501.2
+            501.3
+            501.4
+            501.5
+            501.6
+            501.7
+            501.8
+        </VectorFloat>
+		<AtArrayStruct>
+			<Item>
+				<Position x="0.000000" y="3.000000" z="0.000000"/>
+				<MinSpeed value="0.000000"/>
+				<MaxSpeed value="0.000000"/>
+				<NumConnections value="0"/>
+				<Name>AAS One</Name>
+				<Location content="vector3_array">
+					13.000000	03.000000	53.000000
+					03.000000	13.000000	03.000000
+					03.000000	03.000000	13.000000
+					03.000000	03.000000	03.000000
+				</Location>
+				<WideName content="utf16">A Wide String</WideName>
+			</Item>
+			<Item>
+				<Position x="0.000000" y="4.000000" z="0.000000"/>
+				<MinSpeed value="0.000000"/>
+				<MaxSpeed value="0.000000"/>
+				<NumConnections value="0"/>
+				<Name>AAS Two</Name>
+				<Location content="vector3_array">
+					14.000000	04.000000	54.000000
+					04.000000	14.000000	04.000000
+					04.000000	04.000000	14.000000
+					04.000000	04.000000	04.000000
+				</Location>
+				<WideName content="utf16">Another Wide String</WideName>
+			</Item>
+        </AtArrayStruct>
+		<AtFixedArrayStruct>
+        	<Item>
+				<Position x="0.000000" y="3.000000" z="0.000000"/>
+				<MinSpeed value="0.000000"/>
+				<MaxSpeed value="0.000000"/>
+				<NumConnections value="0"/>
+				<Name>AFAS One</Name>
+				<Location content="vector3_array">
+					23.000000	23.000000	53.000000
+					23.000000	23.000000	23.000000
+					23.000000	23.000000	13.000000
+					23.000000	23.000000	23.000000
+				</Location>
+				<WideName content="utf16">A Wide String</WideName>
+			</Item>
+			<Item>
+				<Position x="0.000000" y="4.000000" z="0.000000"/>
+				<MinSpeed value="0.000000"/>
+				<MaxSpeed value="0.000000"/>
+				<NumConnections value="0"/>
+				<Name>AFAS Two</Name>
+				<Location content="vector3_array">
+					14.000000	24.000000	54.000000
+					24.000000	14.000000	24.000000
+					24.000000	24.000000	14.000000
+					24.000000	24.000000	24.000000
+				</Location>
+				<WideName content="utf16">Another Wide String</WideName>
+			</Item>
+        </AtFixedArrayStruct>
+		<AtRangeArrayStruct>
+			<Item>
+				<Position x="101.000000" y="0.000000" z="0.000000"/>
+				<MinSpeed value="0.000000"/>
+				<MaxSpeed value="0.000000"/>
+				<NumConnections value="0"/>
+				<Name>ARAS One</Name>
+				<Location content="vector3_array">
+					1011.000000	1010.000000	1015.000000
+					1010.000000	1011.000000	1010.000000
+					1010.000000	1010.000000	1011.000000
+					1010.000000	1010.000000	1010.000000
+				</Location>
+				<WideName content="utf16"/>
+			</Item>
+			<Item>
+				<Position x="0.000000" y="0.000000" z="0.000000"/>
+				<MinSpeed value="0.000000"/>
+				<MaxSpeed value="0.000000"/>
+				<NumConnections value="0"/>
+				<Name>ARAS Two</Name>
+				<Location content="vector3_array">
+					2011.000000	2010.000000	2015.000000
+					2010.000000	2011.000000	2010.000000
+					2010.000000	2010.000000	2011.000000
+					2010.000000	2010.000000	2010.000000
+				</Location>
+				<WideName content="utf16"/>
+			</Item>
+			<Item>
+				<Position x="0.000000" y="0.000000" z="0.000000"/>
+				<MinSpeed value="0.000000"/>
+				<MaxSpeed value="0.000000"/>
+				<NumConnections value="0"/>
+				<Name>ARAS Three</Name>
+				<Location content="vector3_array">
+					3011.000000	3010.000000	3015.000000
+					3010.000000	3011.000000	3010.000000
+					3010.000000	3010.000000	3011.000000
+					3010.000000	3010.000000	3010.000000
+				</Location>
+				<WideName content="utf16"/>
+			</Item>
+			<Item>
+				<Position x="0.000000" y="0.000000" z="0.000000"/>
+				<MinSpeed value="0.000000"/>
+				<MaxSpeed value="0.000000"/>
+				<NumConnections value="0"/>
+				<Name>ARAS Four</Name>
+				<Location content="vector3_array">
+					4011.000000	4010.000000	4015.000000
+					4010.000000	4011.000000	4010.000000
+					4010.000000	4010.000000	4011.000000
+					4010.000000	4010.000000	4010.000000
+				</Location>
+				<WideName content="utf16"/>
+			</Item>
+			<Item>
+				<Position x="0.000000" y="0.000000" z="0.000000"/>
+				<MinSpeed value="0.000000"/>
+				<MaxSpeed value="0.000000"/>
+				<NumConnections value="0"/>
+				<Name>ARAS Five</Name>
+				<Location content="vector3_array">
+					5011.000000	5010.000000	5015.000000
+					5010.000000	5011.000000	5010.000000
+					5010.000000	5010.000000	5011.000000
+					5010.000000	5010.000000	5010.000000
+				</Location>
+				<WideName content="utf16"/>
+			</Item>
+		</AtRangeArrayStruct>
+		<MemberArrayStruct>
+			<Item>
+				<Position x="101.010000" y="0.010000" z="0.010000"/>
+				<MinSpeed value="0.010000"/>
+				<MaxSpeed value="0.010000"/>
+				<NumConnections value="0"/>
+				<Name>MAS One</Name>
+				<Location content="vector3_array">
+					1011.010000	1010.010000	1015.010000
+					1010.010000	1011.010000	1010.010000
+					1010.010000	1010.010000	1011.010000
+					1010.010000	1010.010000	1010.010000
+				</Location>
+				<WideName content="utf16"/>
+			</Item>
+			<Item>
+				<Position x="0.000000" y="0.020000" z="0.020000"/>
+				<MinSpeed value="0.020000"/>
+				<MaxSpeed value="0.020000"/>
+				<NumConnections value="0"/>
+				<Name>MAS Two</Name>
+				<Location content="vector3_array">
+					2011.020000	2010.020000	2015.020000
+					2010.020000	2011.020000	2010.020000
+					2010.020000	2010.020000	2011.020000
+					2010.020000	2010.020000	2010.020000
+				</Location>
+				<WideName content="utf16"/>
+			</Item>
+			<Item>
+				<Position x="0.030000" y="0.030000" z="0.030000"/>
+				<MinSpeed value="0.030000"/>
+				<MaxSpeed value="0.030000"/>
+				<NumConnections value="0"/>
+				<Name>MAS Three</Name>
+				<Location content="vector3_array">
+					3011.030000	3010.030000	3015.030000
+					3010.030000	3011.030000	3010.030000
+					3010.030000	3010.030000	3011.030000
+					3010.030000	3010.030000	3010.030000
+				</Location>
+				<WideName content="utf16"/>
+			</Item>
+			<Item>
+				<Position x="0.040000" y="0.040000" z="0.040000"/>
+				<MinSpeed value="0.040000"/>
+				<MaxSpeed value="0.040000"/>
+				<NumConnections value="0"/>
+				<Name>MAS Four</Name>
+				<Location content="vector3_array">
+					4011.040000	4010.040000	4015.040000
+					4010.040000	4011.040000	4010.040000
+					4010.040000	4010.040000	4011.040000
+					4010.040000	4010.040000	4010.040000
+				</Location>
+				<WideName content="utf16"/>
+			</Item>
+			<Item>
+				<Position x="0.050000" y="0.050000" z="0.050000"/>
+				<MinSpeed value="0.050000"/>
+				<MaxSpeed value="0.050000"/>
+				<NumConnections value="0"/>
+				<Name>MAS Five</Name>
+				<Location content="vector3_array">
+					5011.050000	5010.050000	5015.050000
+					5010.050000	5011.050000	5010.050000
+					5010.050000	5010.050000	5011.050000
+					5010.050000	5010.050000	5010.050000
+				</Location>
+				<WideName content="utf16"/>
+			</Item>
+		</MemberArrayStruct>
+        <FixedPointerArrayStruct>
+			<Item>
+				<Position x="7101.010000" y="0.010000" z="0.010000"/>
+				<MinSpeed value="0.010000"/>
+				<MaxSpeed value="0.010000"/>
+				<NumConnections value="0"/>
+				<Name>FPAS One</Name>
+				<Location content="vector3_array">
+					71011.010000	1010.010000	1015.010000
+					71010.010000	1011.010000	1010.010000
+					71010.010000	1010.010000	1011.010000
+					71010.010000	1010.010000	1010.010000
+				</Location>
+				<WideName content="utf16"/>
+			</Item>
+			<Item>
+				<Position x="70.000000" y="0.020000" z="0.020000"/>
+				<MinSpeed value="0.020000"/>
+				<MaxSpeed value="0.020000"/>
+				<NumConnections value="0"/>
+				<Name>FPAS Two</Name>
+				<Location content="vector3_array">
+					72011.020000	2010.020000	2015.020000
+					72010.020000	2011.020000	2010.020000
+					72010.020000	2010.020000	2011.020000
+					72010.020000	2010.020000	2010.020000
+				</Location>
+				<WideName content="utf16"/>
+			</Item>
+			<Item>
+				<Position x="70.030000" y="0.030000" z="0.030000"/>
+				<MinSpeed value="0.030000"/>
+				<MaxSpeed value="0.030000"/>
+				<NumConnections value="0"/>
+				<Name>FPAS Three</Name>
+				<Location content="vector3_array">
+					73011.030000	3010.030000	3015.030000
+					73010.030000	3011.030000	3010.030000
+					73010.030000	3010.030000	3011.030000
+					73010.030000	3010.030000	3010.030000
+				</Location>
+				<WideName content="utf16"/>
+			</Item>
+			<Item>
+				<Position x="70.040000" y="0.040000" z="0.040000"/>
+				<MinSpeed value="0.040000"/>
+				<MaxSpeed value="0.040000"/>
+				<NumConnections value="0"/>
+				<Name>FPAS Four</Name>
+				<Location content="vector3_array">
+					74011.040000	4010.040000	4015.040000
+					74010.040000	4011.040000	4010.040000
+					74010.040000	4010.040000	4011.040000
+					74010.040000	4010.040000	4010.040000
+				</Location>
+				<WideName content="utf16"/>
+			</Item>
+			<Item>
+				<Position x="70.050000" y="0.050000" z="0.050000"/>
+				<MinSpeed value="0.050000"/>
+				<MaxSpeed value="0.050000"/>
+				<NumConnections value="0"/>
+				<Name>FPAS Five</Name>
+				<Location content="vector3_array">
+					75011.050000	5010.050000	5015.050000
+					75010.050000	5011.050000	5010.050000
+					75010.050000	5010.050000	5011.050000
+					75010.050000	5010.050000	5010.050000
+				</Location>
+				<WideName content="utf16"/>
+			</Item>
+        </FixedPointerArrayStruct>
+		<VarPointerArrayStruct>
+			<Item>
+				<Position x="2101.010000" y="20.010000" z="20.010000"/>
+				<MinSpeed value="20.010000"/>
+				<MaxSpeed value="20.010000"/>
+				<NumConnections value="0"/>
+				<Name>VPAS Only One</Name>
+				<Location content="vector3_array">
+					21011.010000	21010.010000	21015.010000
+					21010.010000	21011.010000	21010.010000
+					21010.010000	21010.010000	21011.010000
+					21010.010000	21010.010000	21010.010000
+				</Location>
+				<WideName content="utf16"/>
+			</Item>
+        </VarPointerArrayStruct>
+		<AtArrayPointer>
+            <Item type="ConcreteSubclass">
+                <BaseFloat value="543.9"/>
+                <AbstractFloat value="875.2"/>
+                <ConcreteFloat value="4671.2"/>
+            </Item>
+            <Item type="DerivedClassB">
+                <BaseFloat value="123.0"/>
+                <DerivedVector x="6323" y="1425" z="2134"/>
+            </Item>
+            <Item type="DerivedClassA">
+                <BaseFloat value="123.0"/>
+                <DerivedInt value="5432"/>
+            </Item>
+        </AtArrayPointer>
+		<AtFixedArrayPointer>
+            <Item type="DerivedClassA">
+                <BaseFloat value="123.0"/>
+                <DerivedInt value="5432"/>
+            </Item>
+			<Item type="NULL"/>
+            <Item type="DerivedClassA">
+                <BaseFloat value="123.0"/>
+                <DerivedInt value="5432"/>
+            </Item>
+			<Item type="NULL"/>
+        </AtFixedArrayPointer>
+		<AtRangeArrayPointer>
+			<Item type="NULL"/>
+            <Item type="DerivedClassA">
+                <BaseFloat value="123.0"/>
+                <DerivedInt value="5432"/>
+            </Item>
+			<Item type="NULL"/>
+            <Item type="ConcreteSubclass">
+                <BaseFloat value="543.9"/>
+                <AbstractFloat value="875.2"/>
+                <ConcreteFloat value="4671.2"/>
+            </Item>
+			<Item type="NULL"/>
+		</AtRangeArrayPointer>
+		<MemberArrayPointer>
+            <Item type="ConcreteSubclass">
+                <BaseFloat value="543.9"/>
+            </Item>
+            <Item type="ConcreteSubclass">
+                <BaseFloat value="543.9"/>
+                <ConcreteFloat value="4671.2"/>
+            </Item>
+            <Item type="ConcreteSubclass">
+                <ConcreteFloat value="4671.2"/>
+            </Item>
+            <Item type="ConcreteSubclass">
+                <ConcreteFloat value="4671.2"/>
+                <AbstractFloat value="875.2"/>
+                <BaseFloat value="543.9"/>
+            </Item>
+            <Item type="ConcreteSubclass">
+                <ConcreteFloat value="4671.2"/>
+                <AbstractFloat value="875.2"/>
+                <BaseFloat value="543.9"/>
+                <BonusString>This is a bonus string</BonusString>
+                <BonusInt value="10"/>
+            </Item>
+		</MemberArrayPointer>
+		<FixedPointerArrayPointer>
+            <Item type="ConcreteSubclass">
+                <BaseFloat value="5543.9"/>
+                <AbstractFloat value="5875.2"/>
+                <ConcreteFloat value="54671.2"/>
+            </Item>
+			<Item type="NULL"/>
+			<Item type="NULL"/>
+            <Item type="DerivedClassB">
+                <BaseFloat value="5123.0"/>
+                <DerivedVector x="552.0" y="553.0" z="54.0"/>
+            </Item>
+            <Item type="DerivedClassB">
+                <BaseFloat value="5123.0"/>
+                <DerivedVector x="552.0" y="553.0" z="54.0"/>
+            </Item>
+        </FixedPointerArrayPointer>
+        <VarPointerArrayPointer>
+   			<Item type="NULL"/>
+            <Item type="DerivedClassB">
+                <BaseFloat value="123.0"/>
+                <DerivedVector x="52.0" y="53.0" z="54.0"/>
+            </Item>
+			<Item type="NULL"/>
+			<Item type="NULL"/>
+			<Item type="NULL"/>
+            <Item type="DerivedClassB">
+                <BaseFloat value="123.0"/>
+                <DerivedVector x="52.0" y="53.0" z="54.0"/>
+            </Item>
+			<Item type="NULL"/>
+            <Item type="ConcreteSubclass">
+                <BaseFloat value="543.9"/>
+                <AbstractFloat value="875.2"/>
+                <ConcreteFloat value="4671.2"/>
+            </Item>
+			<Item type="NULL"/>
+			<Item type="NULL"/>
+            <Item type="DerivedClassB">
+                <BaseFloat value="123.0"/>
+                <DerivedVector x="52.0" y="53.0" z="54.0"/>
+            </Item>
+        </VarPointerArrayPointer>
+		<VectorPointer/>
+		<AtArray2d>
+			<Item content="float_array">
+                30.0
+                40.0
+                50.0
+                40.0
+                30.0
+            </Item>
+			<Item content="float_array">
+                11.0
+                11.2
+                11.5
+                11.8
+            </Item>
+			<Item content="float_array"/>
+			<Item content="float_array"/>
+			<Item content="float_array">
+                1.0
+            </Item>
+        </AtArray2d>
+		<AtFixedArray2d>
+            <Item>
+                <Item>
+                    <BaseFloat value="8765"/>
+                </Item>
+                <Item>
+                    <BaseFloat value="314"/>
+                </Item>
+            </Item>
+            <Item/>
+            <Item>
+                <Item>
+                    <BaseFloat value="314"/>
+                </Item>
+                <Item>
+                    <BaseFloat value="346"/>
+                </Item>
+                <Item>
+                    <BaseFloat value="78364"/>
+                </Item>
+            </Item>
+        </AtFixedArray2d>
+		<AtRangeArray2d>
+			<Item>
+				<Item>
+					<Position x="0.000000" y="0.000000" z="0.000000"/>
+					<MinSpeed value="0.000000"/>
+					<MaxSpeed value="0.000000"/>
+					<NumConnections value="0"/>
+					<Name/>
+					<Location content="vector3_array">
+						1.000000	0.000000	5.000000
+						0.000000	1.000000	0.000000
+						0.000000	0.000000	1.000000
+						0.000000	0.000000	0.000000
+					</Location>
+					<WideName content="utf16"/>
+				</Item>
+				<Item>
+					<Position x="0.000000" y="0.000000" z="0.000000"/>
+					<MinSpeed value="0.000000"/>
+					<MaxSpeed value="0.000000"/>
+					<NumConnections value="0"/>
+					<Name/>
+					<Location content="vector3_array">
+						1.000000	0.000000	5.000000
+						0.000000	1.000000	0.000000
+						0.000000	0.000000	1.000000
+						0.000000	0.000000	0.000000
+					</Location>
+					<WideName content="utf16"/>
+				</Item>
+				<Item>
+					<Position x="0.000000" y="0.000000" z="0.000000"/>
+					<MinSpeed value="0.000000"/>
+					<MaxSpeed value="0.000000"/>
+					<NumConnections value="0"/>
+					<Name/>
+					<Location content="vector3_array">
+						1.000000	0.000000	5.000000
+						0.000000	1.000000	0.000000
+						0.000000	0.000000	1.000000
+						0.000000	0.000000	0.000000
+					</Location>
+					<WideName content="utf16"/>
+				</Item>
+			</Item>
+			<Item>
+				<Item>
+					<Position x="0.000000" y="0.000000" z="0.000000"/>
+					<MinSpeed value="0.000000"/>
+					<MaxSpeed value="0.000000"/>
+					<NumConnections value="0"/>
+					<Name/>
+					<Location content="vector3_array">
+						1.000000	0.000000	5.000000
+						0.000000	1.000000	0.000000
+						0.000000	0.000000	1.000000
+						0.000000	0.000000	0.000000
+					</Location>
+					<WideName content="utf16"/>
+				</Item>
+				<Item>
+					<Position x="0.000000" y="0.000000" z="0.000000"/>
+					<MinSpeed value="0.000000"/>
+					<MaxSpeed value="0.000000"/>
+					<NumConnections value="0"/>
+					<Name/>
+					<Location content="vector3_array">
+						1.000000	0.000000	5.000000
+						0.000000	1.000000	0.000000
+						0.000000	0.000000	1.000000
+						0.000000	0.000000	0.000000
+					</Location>
+					<WideName content="utf16"/>
+				</Item>
+				<Item>
+					<Position x="0.000000" y="0.000000" z="0.000000"/>
+					<MinSpeed value="0.000000"/>
+					<MaxSpeed value="0.000000"/>
+					<NumConnections value="0"/>
+					<Name/>
+					<Location content="vector3_array">
+						1.000000	0.000000	5.000000
+						0.000000	1.000000	0.000000
+						0.000000	0.000000	1.000000
+						0.000000	0.000000	0.000000
+					</Location>
+					<WideName content="utf16"/>
+				</Item>
+			</Item>
+			<Item>
+				<Item>
+					<Position x="0.000000" y="0.000000" z="0.000000"/>
+					<MinSpeed value="0.000000"/>
+					<MaxSpeed value="0.000000"/>
+					<NumConnections value="0"/>
+					<Name/>
+					<Location content="vector3_array">
+						1.000000	0.000000	5.000000
+						0.000000	1.000000	0.000000
+						0.000000	0.000000	1.000000
+						0.000000	0.000000	0.000000
+					</Location>
+					<WideName content="utf16"/>
+				</Item>
+				<Item>
+					<Position x="0.000000" y="0.000000" z="0.000000"/>
+					<MinSpeed value="0.000000"/>
+					<MaxSpeed value="0.000000"/>
+					<NumConnections value="0"/>
+					<Name/>
+					<Location content="vector3_array">
+						1.000000	0.000000	5.000000
+						0.000000	1.000000	0.000000
+						0.000000	0.000000	1.000000
+						0.000000	0.000000	0.000000
+					</Location>
+					<WideName content="utf16"/>
+				</Item>
+				<Item>
+					<Position x="0.000000" y="0.000000" z="0.000000"/>
+					<MinSpeed value="0.000000"/>
+					<MaxSpeed value="0.000000"/>
+					<NumConnections value="0"/>
+					<Name/>
+					<Location content="vector3_array">
+						1.000000	0.000000	5.000000
+						0.000000	1.000000	0.000000
+						0.000000	0.000000	1.000000
+						0.000000	0.000000	0.000000
+					</Location>
+					<WideName content="utf16"/>
+				</Item>
+			</Item>
+		</AtRangeArray2d>
+		<MemberArray2d>
+			<Item>
+				<Item>
+					<Struct1>
+						<Position x="0.000000" y="0.000000" z="0.000000"/>
+						<MinSpeed value="0.000000"/>
+						<MaxSpeed value="0.000000"/>
+						<NumConnections value="0"/>
+						<Name/>
+						<Location content="vector3_array">
+							1.000000	0.000000	5.000000
+							0.000000	1.000000	0.000000
+							0.000000	0.000000	1.000000
+							0.000000	0.000000	0.000000
+						</Location>
+						<WideName content="utf16"/>
+					</Struct1>
+					<Struct2>
+						<Position x="0.000000" y="0.000000" z="0.000000"/>
+						<MinSpeed value="0.000000"/>
+						<MaxSpeed value="0.000000"/>
+						<NumConnections value="0"/>
+						<Name/>
+						<Location content="vector3_array">
+							1.000000	0.000000	5.000000
+							0.000000	1.000000	0.000000
+							0.000000	0.000000	1.000000
+							0.000000	0.000000	0.000000
+						</Location>
+						<WideName content="utf16"/>
+					</Struct2>
+				</Item>
+				<Item>
+					<Struct1>
+						<Position x="0.000000" y="0.000000" z="0.000000"/>
+						<MinSpeed value="0.000000"/>
+						<MaxSpeed value="0.000000"/>
+						<NumConnections value="0"/>
+						<Name/>
+						<Location content="vector3_array">
+							1.000000	0.000000	5.000000
+							0.000000	1.000000	0.000000
+							0.000000	0.000000	1.000000
+							0.000000	0.000000	0.000000
+						</Location>
+						<WideName content="utf16"/>
+					</Struct1>
+					<Struct2>
+						<Position x="0.000000" y="0.000000" z="0.000000"/>
+						<MinSpeed value="0.000000"/>
+						<MaxSpeed value="0.000000"/>
+						<NumConnections value="0"/>
+						<Name/>
+						<Location content="vector3_array">
+							1.000000	0.000000	5.000000
+							0.000000	1.000000	0.000000
+							0.000000	0.000000	1.000000
+							0.000000	0.000000	0.000000
+						</Location>
+						<WideName content="utf16"/>
+					</Struct2>
+				</Item>
+				<Item>
+					<Struct1>
+						<Position x="0.000000" y="0.000000" z="0.000000"/>
+						<MinSpeed value="0.000000"/>
+						<MaxSpeed value="0.000000"/>
+						<NumConnections value="0"/>
+						<Name/>
+						<Location content="vector3_array">
+							1.000000	0.000000	5.000000
+							0.000000	1.000000	0.000000
+							0.000000	0.000000	1.000000
+							0.000000	0.000000	0.000000
+						</Location>
+						<WideName content="utf16"/>
+					</Struct1>
+					<Struct2>
+						<Position x="0.000000" y="0.000000" z="0.000000"/>
+						<MinSpeed value="0.000000"/>
+						<MaxSpeed value="0.000000"/>
+						<NumConnections value="0"/>
+						<Name/>
+						<Location content="vector3_array">
+							1.000000	0.000000	5.000000
+							0.000000	1.000000	0.000000
+							0.000000	0.000000	1.000000
+							0.000000	0.000000	0.000000
+						</Location>
+						<WideName content="utf16"/>
+					</Struct2>
+				</Item>
+			</Item>
+			<Item>
+				<Item>
+					<Struct1>
+						<Position x="0.000000" y="0.000000" z="0.000000"/>
+						<MinSpeed value="0.000000"/>
+						<MaxSpeed value="0.000000"/>
+						<NumConnections value="0"/>
+						<Name/>
+						<Location content="vector3_array">
+							1.000000	0.000000	5.000000
+							0.000000	1.000000	0.000000
+							0.000000	0.000000	1.000000
+							0.000000	0.000000	0.000000
+						</Location>
+						<WideName content="utf16"/>
+					</Struct1>
+					<Struct2>
+						<Position x="0.000000" y="0.000000" z="0.000000"/>
+						<MinSpeed value="0.000000"/>
+						<MaxSpeed value="0.000000"/>
+						<NumConnections value="0"/>
+						<Name/>
+						<Location content="vector3_array">
+							1.000000	0.000000	5.000000
+							0.000000	1.000000	0.000000
+							0.000000	0.000000	1.000000
+							0.000000	0.000000	0.000000
+						</Location>
+						<WideName content="utf16"/>
+					</Struct2>
+				</Item>
+				<Item>
+					<Struct1>
+						<Position x="0.000000" y="0.000000" z="0.000000"/>
+						<MinSpeed value="0.000000"/>
+						<MaxSpeed value="0.000000"/>
+						<NumConnections value="0"/>
+						<Name/>
+						<Location content="vector3_array">
+							1.000000	0.000000	5.000000
+							0.000000	1.000000	0.000000
+							0.000000	0.000000	1.000000
+							0.000000	0.000000	0.000000
+						</Location>
+						<WideName content="utf16"/>
+					</Struct1>
+					<Struct2>
+						<Position x="0.000000" y="0.000000" z="0.000000"/>
+						<MinSpeed value="0.000000"/>
+						<MaxSpeed value="0.000000"/>
+						<NumConnections value="0"/>
+						<Name/>
+						<Location content="vector3_array">
+							1.000000	0.000000	5.000000
+							0.000000	1.000000	0.000000
+							0.000000	0.000000	1.000000
+							0.000000	0.000000	0.000000
+						</Location>
+						<WideName content="utf16"/>
+					</Struct2>
+				</Item>
+				<Item>
+					<Struct1>
+						<Position x="0.000000" y="0.000000" z="0.000000"/>
+						<MinSpeed value="0.000000"/>
+						<MaxSpeed value="0.000000"/>
+						<NumConnections value="0"/>
+						<Name/>
+						<Location content="vector3_array">
+							1.000000	0.000000	5.000000
+							0.000000	1.000000	0.000000
+							0.000000	0.000000	1.000000
+							0.000000	0.000000	0.000000
+						</Location>
+						<WideName content="utf16"/>
+					</Struct1>
+					<Struct2>
+						<Position x="0.000000" y="0.000000" z="0.000000"/>
+						<MinSpeed value="0.000000"/>
+						<MaxSpeed value="0.000000"/>
+						<NumConnections value="0"/>
+						<Name/>
+						<Location content="vector3_array">
+							1.000000	0.000000	5.000000
+							0.000000	1.000000	0.000000
+							0.000000	0.000000	1.000000
+							0.000000	0.000000	0.000000
+						</Location>
+						<WideName content="utf16"/>
+					</Struct2>
+				</Item>
+			</Item>
+			<Item>
+				<Item>
+					<Struct1>
+						<Position x="0.000000" y="0.000000" z="0.000000"/>
+						<MinSpeed value="0.000000"/>
+						<MaxSpeed value="0.000000"/>
+						<NumConnections value="0"/>
+						<Name/>
+						<Location content="vector3_array">
+							1.000000	0.000000	5.000000
+							0.000000	1.000000	0.000000
+							0.000000	0.000000	1.000000
+							0.000000	0.000000	0.000000
+						</Location>
+						<WideName content="utf16"/>
+					</Struct1>
+					<Struct2>
+						<Position x="0.000000" y="0.000000" z="0.000000"/>
+						<MinSpeed value="0.000000"/>
+						<MaxSpeed value="0.000000"/>
+						<NumConnections value="0"/>
+						<Name/>
+						<Location content="vector3_array">
+							1.000000	0.000000	5.000000
+							0.000000	1.000000	0.000000
+							0.000000	0.000000	1.000000
+							0.000000	0.000000	0.000000
+						</Location>
+						<WideName content="utf16"/>
+					</Struct2>
+				</Item>
+				<Item>
+					<Struct1>
+						<Position x="0.000000" y="0.000000" z="0.000000"/>
+						<MinSpeed value="0.000000"/>
+						<MaxSpeed value="0.000000"/>
+						<NumConnections value="0"/>
+						<Name/>
+						<Location content="vector3_array">
+							1.000000	0.000000	5.000000
+							0.000000	1.000000	0.000000
+							0.000000	0.000000	1.000000
+							0.000000	0.000000	0.000000
+						</Location>
+						<WideName content="utf16"/>
+					</Struct1>
+					<Struct2>
+						<Position x="0.000000" y="0.000000" z="0.000000"/>
+						<MinSpeed value="0.000000"/>
+						<MaxSpeed value="0.000000"/>
+						<NumConnections value="0"/>
+						<Name/>
+						<Location content="vector3_array">
+							1.000000	0.000000	5.000000
+							0.000000	1.000000	0.000000
+							0.000000	0.000000	1.000000
+							0.000000	0.000000	0.000000
+						</Location>
+						<WideName content="utf16"/>
+					</Struct2>
+				</Item>
+				<Item>
+					<Struct1>
+						<Position x="0.000000" y="0.000000" z="0.000000"/>
+						<MinSpeed value="0.000000"/>
+						<MaxSpeed value="0.000000"/>
+						<NumConnections value="0"/>
+						<Name/>
+						<Location content="vector3_array">
+							1.000000	0.000000	5.000000
+							0.000000	1.000000	0.000000
+							0.000000	0.000000	1.000000
+							0.000000	0.000000	0.000000
+						</Location>
+						<WideName content="utf16"/>
+					</Struct1>
+					<Struct2>
+						<Position x="0.000000" y="0.000000" z="0.000000"/>
+						<MinSpeed value="0.000000"/>
+						<MaxSpeed value="0.000000"/>
+						<NumConnections value="0"/>
+						<Name/>
+						<Location content="vector3_array">
+							1.000000	0.000000	5.000000
+							0.000000	1.000000	0.000000
+							0.000000	0.000000	1.000000
+							0.000000	0.000000	0.000000
+						</Location>
+						<WideName content="utf16"/>
+					</Struct2>
+				</Item>
+			</Item>
+		</MemberArray2d>
+		<AtArrayAtFixedArray2d> <!-- 3x3 -->
+            <Item>
+       			<Item type="NULL"/>
+                <Item type="DerivedClassA">
+                    <BaseFloat value="123.0"/>
+                    <DerivedInt value="5432"/>
+                </Item>
+                <Item type="NULL"/>
+            </Item>
+            <Item>
+       			<Item type="NULL"/>
+                <Item type="DerivedClassA">
+                    <BaseFloat value="123.0"/>
+                    <DerivedInt value="5432"/>
+                </Item>
+                <Item type="NULL"/>
+            </Item>
+            <Item>
+       			<Item type="NULL"/>
+                <Item type="DerivedClassA">
+                    <BaseFloat value="123.0"/>
+                    <DerivedInt value="5432"/>
+                </Item>
+                <Item type="NULL"/>
+            </Item>
+        </AtArrayAtFixedArray2d>
+		<AtFixedArrayAtArray2d> <!-- 3x3 -->
+            <Item>
+       			<Item type="NULL"/>
+                <Item type="DerivedClassA">
+                    <BaseFloat value="123.0"/>
+                    <DerivedInt value="5432"/>
+                </Item>
+                <Item type="NULL"/>
+            </Item>
+            <Item>
+       			<Item type="NULL"/>
+                <Item type="DerivedClassA">
+                    <BaseFloat value="123.0"/>
+                    <DerivedInt value="5432"/>
+                </Item>
+                <Item type="NULL"/>
+            </Item>
+            <Item>
+       			<Item type="NULL"/>
+                <Item type="DerivedClassA">
+                    <BaseFloat value="123.0"/>
+                    <DerivedInt value="5432"/>
+                </Item>
+                <Item type="NULL"/>
+            </Item>
+        </AtFixedArrayAtArray2d>
+		<PointerArray2dFixedFixed> <!-- 3x3 -->
+            <Item>
+       			<Item type="NULL"/>
+                <Item type="DerivedClassA">
+                    <BaseFloat value="123.0"/>
+                    <DerivedInt value="5432"/>
+                </Item>
+                <Item type="NULL"/>
+            </Item>
+            <Item>
+       			<Item type="NULL"/>
+                <Item type="DerivedClassA">
+                    <BaseFloat value="123.0"/>
+                    <DerivedInt value="5432"/>
+                </Item>
+                <Item type="NULL"/>
+            </Item>
+            <Item>
+       			<Item type="NULL"/>
+                <Item type="DerivedClassA">
+                    <BaseFloat value="123.0"/>
+                    <DerivedInt value="5432"/>
+                </Item>
+                <Item type="NULL"/>
+            </Item>
+        </PointerArray2dFixedFixed>
+        <PointerArray2dVarFixed> <!-- Nx3 -->
+            <Item>
+       			<Item type="NULL"/>
+                <Item type="DerivedClassA">
+                    <BaseFloat value="123.0"/>
+                    <DerivedInt value="5432"/>
+                </Item>
+                <Item type="ConcreteSubclass">
+                    <BaseFloat value="543.9"/>
+                    <AbstractFloat value="875.2"/>
+                    <ConcreteFloat value="4671.2"/>
+                </Item>
+            </Item>
+            <Item>
+                <Item type="DerivedClassA">
+                    <BaseFloat value="123.0"/>
+                    <DerivedInt value="5432"/>
+                </Item>
+                <Item type="NULL"/>
+                <Item type="ConcreteSubclass">
+                    <BaseFloat value="543.9"/>
+                    <AbstractFloat value="875.2"/>
+                    <ConcreteFloat value="4671.2"/>
+                </Item>
+            </Item>
+            <Item>
+       			<Item type="NULL"/>
+                <Item type="DerivedClassA">
+                    <BaseFloat value="123.0"/>
+                    <DerivedInt value="5432"/>
+                </Item>
+                <Item type="NULL"/>
+            </Item>
+            <Item>
+       			<Item type="NULL"/>
+                <Item type="NULL"/>
+                <Item type="NULL"/>
+            </Item>
+            <Item>
+                <Item type="DerivedClassA">
+                    <BaseFloat value="123.0"/>
+                    <DerivedInt value="5432"/>
+                </Item>
+                <Item type="DerivedClassA">
+                    <BaseFloat value="123.0"/>
+                    <DerivedInt value="5432"/>
+                </Item>
+                <Item type="DerivedClassA">
+                    <BaseFloat value="123.0"/>
+                    <DerivedInt value="5432"/>
+                </Item>
+            </Item>
+        </PointerArray2dVarFixed>
+        <PointerArray2dFixedVar> <!-- 3xN -->
+            <Item>
+       			<Item type="NULL"/>
+                <Item type="DerivedClassA">
+                    <BaseFloat value="123.0"/>
+                    <DerivedInt value="5432"/>
+                </Item>
+                <Item type="NULL"/>
+                <Item type="ConcreteSubclass">
+                    <BaseFloat value="543.9"/>
+                    <AbstractFloat value="875.2"/>
+                    <ConcreteFloat value="4671.2"/>
+                </Item>
+                <Item type="DerivedClassA">
+                    <BaseFloat value="123.0"/>
+                    <DerivedInt value="5432"/>
+                </Item>
+                <Item type="NULL"/>
+            </Item>
+            <Item>
+                <Item type="DerivedClassA">
+                    <BaseFloat value="123.0"/>
+                    <DerivedInt value="5432"/>
+                </Item>
+                <Item type="ConcreteSubclass">
+                    <BaseFloat value="543.9"/>
+                    <AbstractFloat value="875.2"/>
+                    <ConcreteFloat value="4671.2"/>
+                </Item>
+                <Item type="ConcreteSubclass">
+                    <BaseFloat value="543.9"/>
+                    <AbstractFloat value="875.2"/>
+                    <ConcreteFloat value="4671.2"/>
+                </Item>
+       			<Item type="NULL"/>
+                <Item type="NULL"/>
+                <Item type="NULL"/>
+            </Item>
+            <Item>
+                <Item type="ConcreteSubclass">
+                    <BaseFloat value="543.9"/>
+                    <AbstractFloat value="875.2"/>
+                    <ConcreteFloat value="4671.2"/>
+                </Item>
+                <Item type="NULL"/>
+                <Item type="NULL"/>
+                <Item type="ConcreteSubclass">
+                    <BaseFloat value="543.9"/>
+                    <AbstractFloat value="875.2"/>
+                    <ConcreteFloat value="4671.2"/>
+                </Item>
+                <Item type="DerivedClassA">
+                    <BaseFloat value="123.0"/>
+                    <DerivedInt value="5432"/>
+                </Item>
+                <Item type="NULL"/>
+            </Item>
+        </PointerArray2dFixedVar>
+		<Vector2d>
+			<Item content="float_array">
+                30.0
+                40.0
+                50.0
+                40.0
+                30.0
+            </Item>
+			<Item content="float_array">
+                11.0
+                11.2
+                11.5
+                11.8
+            </Item>
+			<Item content="float_array"/>
+			<Item content="float_array"/>
+			<Item content="float_array">
+                1.0
+            </Item>
+        </Vector2d>
+	</AllArrays>
+	<AllMaps>
+		<U8toU8Map>
+			<Item key="10" value="0"/>
+			<Item key="11" value="1"/>
+			<Item key="12" value="2"/>
+			<Item key="13" value="4"/>
+			<Item key="14" value="8"/>
+			<Item key="15" value="16"/>
+			<Item key="16" value="32"/>
+			<Item key="17" value="64"/>
+		</U8toU8Map>
+		<U8toU8BinaryMap>
+			<Item key="20" value="0"/>
+			<Item key="21" value="1"/>
+			<Item key="22" value="2"/>
+			<Item key="23" value="4"/>
+			<Item key="24" value="8"/>
+			<Item key="25" value="16"/>
+			<Item key="26" value="32"/>
+			<Item key="27" value="64"/>
+		</U8toU8BinaryMap>
+		<U32toU32Map>
+			<Item key="30" value="0"/>
+			<Item key="31" value="1"/>
+			<Item key="32" value="2"/>
+			<Item key="33" value="4"/>
+			<Item key="34" value="8"/>
+			<Item key="35" value="16"/>
+			<Item key="36" value="32"/>
+			<Item key="37" value="64"/>
+		</U32toU32Map>
+		<U32toU32BinaryMap>
+			<Item key="40" value="0"/>
+			<Item key="41" value="1"/>
+			<Item key="42" value="2"/>
+			<Item key="43" value="4"/>
+			<Item key="44" value="8"/>
+			<Item key="45" value="16"/>
+			<Item key="46" value="32"/>
+			<Item key="47" value="64"/>
+		</U32toU32BinaryMap>
+		<U32toVectorMap>
+			<Item key="10" x="0.0" y="1.0" z="2.0"/>
+			<Item key="20" x="10.0" y="11.0" z="12.0"/>
+			<Item key="30" x="20.0" y="21.0" z="22.0"/>
+			<Item key="40" x="30.0" y="31.0" z="32.0"/>
+			<Item key="50" x="40.0" y="41.0" z="42.0"/>
+			<Item key="60" x="50.0" y="51.0" z="52.0"/>
+		</U32toVectorMap>
+		<U32toVectorBinaryMap>
+			<Item key="101" x="10.0" y="1.0" z="2.0"/>
+			<Item key="201" x="110.0" y="11.0" z="12.0"/>
+			<Item key="301" x="120.0" y="21.0" z="22.0"/>
+			<Item key="401" x="130.0" y="31.0" z="32.0"/>
+			<Item key="501" x="140.0" y="41.0" z="42.0"/>
+			<Item key="601" x="150.0" y="51.0" z="52.0"/>
+		</U32toVectorBinaryMap>
+		<HashToHashMap>
+			<Item key="one">I</Item>
+			<Item key="two">II</Item>
+			<Item key="three">III</Item>
+			<Item key="four">IV</Item>
+			<Item key="five">V</Item>
+		</HashToHashMap>
+		<HashToStringMap>
+			<Item key="one">alpha</Item>
+			<Item key="two">beta</Item>
+			<Item key="three">gamma</Item>
+			<Item key="four">delta</Item>
+			<Item key="five">epsilon</Item>
+		</HashToStringMap>
+		<HashToPointerMap>
+			<Item key="something" type="ConcreteSubclass">
+				<BaseFloat value="97.000000"/>
+				<AbstractFloat value="7.000000"/>
+				<ConcreteFloat value="-1.234"/>
+			</Item>
+			<Item key="anotherthing" type="DerivedClassB">
+				<BaseFloat value="9367.000000"/>
+				<DerivedVector x="-80" y="-81" z="-82"/>
+			</Item>
+			<Item key="third thing" type="DerivedClassA">
+				<BaseFloat value="-435.000000"/>
+				<DerivedInt value="-875"/>
+			</Item>
+			<Item key="and a fourth" type="DerivedClassB">
+				<BaseFloat value="-345.000000"/>
+				<DerivedVector x="-30" y="-31" z="-32"/>
+			</Item>
+		</HashToPointerMap>
+		<Enum8ToIntBinaryMap>
+			<Item key="Alfa" value="0"/>
+			<Item key="Charlie" value="2"/>
+			<Item key="Echo" value="100"/>
+		</Enum8ToIntBinaryMap>
+		<Enum16ToStringBinaryMap>
+			<Item key="Bravo">bee</Item>
+			<Item key="Foxtrot">eff</Item>
+			<Item key="Juliet">jay</Item>
+		</Enum16ToStringBinaryMap>
+		<Enum32ToEnumBinaryMap>
+			<Item key="Beta">Bravo</Item>
+			<Item key="Delta">Delta</Item>
+			<Item key="Epsilon">Echo</Item>
+		</Enum32ToEnumBinaryMap>
+		<MapOfArrays>
+			<Item key="ints" content="char_array">
+				0
+				1
+				2
+				3
+				4
+				5
+				6
+				7
+				8
+			</Item>
+			<Item key="powers of 2" content="char_array">
+				1
+				2
+				4
+				8
+				16
+				32
+				64
+				128
+			</Item>
+			<Item key="squares" content="char_array">
+				0
+				1
+				4
+				9
+				16
+				25
+				36
+			</Item>
+		</MapOfArrays>
+		<MapOfStructs>
+			<Item key="30">
+				<Position x="0.000000" y="0.000000" z="0.000000"/>
+				<MinSpeed value="10.000000"/>
+				<MaxSpeed value="100.000000"/>
+				<NumConnections value="0"/>
+				<Name>Struct One</Name>
+				<Location content="vector3_array">
+					1.000000	0.000000	5.000000
+					0.000000	1.000000	0.000000
+					0.000000	0.000000	1.000000
+					0.000000	0.000000	0.000000
+				</Location>
+				<WideName content="utf16"/>
+			</Item>
+			<Item key="100">
+				<Position x="130.000000" y="140.000000" z="0.000000"/>
+				<MinSpeed value="0.000000"/>
+				<MaxSpeed value="100.000000"/>
+				<NumConnections value="0"/>
+				<Name>Struct Two</Name>
+				<Location content="vector3_array">
+					1.000000	0.000000	5.000000
+					0.000000	1.000000	0.000000
+					0.000000	0.000000	1.000000
+					0.000000	0.000000	0.000000
+				</Location>
+				<WideName content="utf16"/>
+			</Item>
+		</MapOfStructs>
+	</AllMaps>
+	<LinkedList>
+		<Data value="0.000000"/>
+		<Next type="LinkedList">
+            <Data value="1.0000"/>
+            <Next type="LinkedList">
+                <Data value="3.0"/>
+                <Next type="LinkedList">
+                    <Data value="300.0"/>
+                    <Next type="NULL"/>
+                </Next>
+            </Next>
+        </Next>
+	</LinkedList>
+	<BinaryTree>
+		<Data value="0.000000"/>
+		<Left type="BinaryTree">
+            <Data value="-10.0"/>
+            <Left type="BinaryTree">
+                <Data value="-15"/>
+                <Left type="NULL"/>
+                <Right type="NULL"/>
+            </Left>
+            <Right type="BinaryTree">
+                <Data value="-5"/>
+                <Left type="BinaryTree">
+                    <Data value="-7"/>
+                    <Left type="NULL"/>
+                    <Right type="NULL"/>
+                </Left>
+                <Right type="NULL"/>
+            </Right>
+        </Left>
+		<Right type="BinaryTree">
+            <Data value="3"/>
+            <Right type="BinaryTree">
+                <Data value="5"/>
+                <Right type="BinaryTree">
+                    <Data value="10"/>
+                    <Left type="BinaryTree">
+                        <Data value="7"/>
+                    </Left>
+                </Right>
+            </Right>
+        </Right>
+	</BinaryTree>
+	<PointerArray>
+		<Children>
+			<Item type="NULL"/>
+            <Item type="DerivedClassA">
+                <BaseFloat value="123.0"/>
+                <DerivedInt value="5432"/>
+            </Item>
+			<Item type="NULL"/>
+            <Item type="ConcreteSubclass">
+                <BaseFloat value="543.9"/>
+                <AbstractFloat value="875.2"/>
+                <ConcreteFloat value="4671.2"/>
+            </Item>
+			<Item type="NULL"/>
+        </Children>
+	</PointerArray>
+	<FixedPointerArray>
+		<Children>
+            <Item type="ConcreteSubclass">
+                <BaseFloat value="543.9"/>
+                <AbstractFloat value="875.2"/>
+                <ConcreteFloat value="4671.2"/>
+            </Item>
+            <Item type="ConcreteSubclass">
+                <BaseFloat value="543.9"/>
+                <AbstractFloat value="875.2"/>
+                <ConcreteFloat value="4671.2"/>
+            </Item>
+			<Item type="NULL"/>
+            <Item type="DerivedClassA">
+                <BaseFloat value="123.0"/>
+                <DerivedInt value="5432"/>
+            </Item>
+            <Item type="DerivedClassA">
+                <BaseFloat value="123.0"/>
+                <DerivedInt value="5432"/>
+            </Item>
+		</Children>
+	</FixedPointerArray>
+</BigStructure>

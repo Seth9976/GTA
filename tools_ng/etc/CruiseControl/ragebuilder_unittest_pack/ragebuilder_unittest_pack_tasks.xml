@@ -1,0 +1,35 @@
+<tasks xmlns:cb="urn:ccnet.config.builder">	
+	<cb:scope
+		ragebuilder_binary	="ragebuilder_release_unittest.exe"
+	        ragebuilder_binaries	="$(toolp4root)/bin/$(ragebuilder_binary)"
+		build_p4		="$(RS_TOOLSLIB)\util\buildp4.rb"
+		dst_file		="$(RS_EXPORT)/levels/tools_test/tools_test.zip"
+		dst_file_local		="$(RS_EXPORT)/levels/tools_test/tools_test.zip"
+		src_folder_local	="$(drive)/$(game)/assets/unittests/tools_test/"
+		checkout		="$(dst_file)"
+		command			="ruby.exe $(RS_TOOLSROOT)\lib\util\ragebuilder\unit_tests\zip_pack_test.rb --source_folder=&quot;$(src_folder_local)&quot; --dest_zip=&quot;$(dst_file_local)&quot;"
+		desc			="Cruise Control p4_build of $(checkout) - built by script $(command)"
+		build_timeout		 ="3600">
+
+	      	<exec>
+	        	<executable>p4</executable>
+       	 		<buildArgs>-p $(toolp4port) -c $(toolp4client) sync $(ragebuilder_binaries)#head</buildArgs>
+        		<abortOnFail>false</abortOnFail>
+        		<description>"Cruise Control SYNC ragebuilder*.exe")</description>
+      	      	</exec>
+
+		<exec executable="p4" buildArgs="-p $(gamep4port) -c $(gamep4client) sync $(gamep4root)/build/$(buildbranch)/common/...#head" abortOnFail="true"/>
+
+		<exec>
+			<executable>ruby.exe</executable>
+			<buildArgs>$(build_p4) 	--checkout="$(checkout)"
+						--command="$(command)"
+						--desc="$(desc)"
+			</buildArgs>
+			<buildTimeoutSeconds>$(build_timeout)</buildTimeoutSeconds>
+			<abortOnFail>false</abortOnFail>
+			<description>$(desc)</description>
+		</exec>
+
+	</cb:scope>
+</tasks>

@@ -1,0 +1,41 @@
+Project grpostfx
+Files {
+	postfx.cpp
+	postfx.h
+	Folder edgepost {
+		bloomcapture.cpp
+		dof.cpp
+		downsample.cpp
+		edgepost_task.cpp
+		edgepostjobheader.h
+		edgepostspu.cpp
+		fuzziness.cpp
+		horizontalgauss.cpp
+		ilr.cpp
+		motionblur.cpp
+		postparams.h
+		rop.cpp
+		upsample.cpp
+		verticalgauss.cpp
+	}
+	Folder EmbeddedShaders {
+		embedded_rage_postfx_fxl_final.h
+		embedded_rage_postfx_psn.h
+		embedded_rage_postfx_win32_30.h
+	}
+}
+Custom {
+	edgepostspu.task
+	bloomcapturespu.frag
+	dofspu.frag
+	downsamplespu.frag
+	fuzzinessspu.frag
+	horizontalgaussspu.frag
+	ilrspu.frag
+	motionblurspu.frag
+	rage_postfx.fx
+	ropspu.frag
+	upsamplespu.frag
+	verticalgaussspu.frag
+}
+

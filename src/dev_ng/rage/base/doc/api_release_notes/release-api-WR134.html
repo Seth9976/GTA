@@ -1,0 +1,62 @@
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>	void InitChain (phBoundComposite& compositeBound, bool threeDofJoints=true, const Matrix34& bodyMatrix=M34_IDENTITY, bool interlinked=false);<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>netMessage::Read() no longer takes nor returns a read offset.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>Changes corresponding to net module api changes<br>
+</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>atFixedArray::Push(_T t) -&gt; Push(const _T& t)<br>atFixedArray::Find(const _T t, int start = 0) -&gt; Find(const _T & t, int start = 0)<br>atFixedArray::ReverseFind(const _T t, int start = -1) -&gt; ReverseFind(const _T & t, int start = -1)<br>atFixedArray::BinarySearch(const _T t) -&gt; BinarySearch(const _T & t)<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>added phVerletCloth::IsVertPinned()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>deEdge::m_Neighbor is now protected. Use deEdge::SetNeighbors() or deEdge::UnsafeSetNeighbor() (if necessary).<br><br>Added deEdge::GetPrimaryEdge() that returns either this or this's neighbor, depending on which is the primary edge.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added deMesh::CreateFromFile. Given a file name, if it contains .mesh it will open it as a mshMesh and convert to a deMesh. Otherwise it opens the file as a deMesh<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Made the section parameter to sysParam::Help() optional (defaults to NULL). If the parameter is NULL, behave the same as if it was "". Also added a second optional parameter that, when true, will just print section names and not the options within each section.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Important required change for all applications using the phArticulated project: a call to phArticulatedCollider::ClassInit() is now required for memory allocation at startup<br><br>A comment in code above the resulting assert failure also contains this message</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added deSimplify::GetNextCollapseError(), which returns the error value for the next collapse in the heap.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>*::ClassInit was renamed to *::InitClass</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>navMeshChunk::Draw(), navMeshChunk::DrawPolygon(), and navMeshPolygon::DrawLinks() all take an additional boolean parameter. This is optional and the default behavior is the same as before.<br><br>
+</p>
+<!--END_BLOCK:API CHANGES-->

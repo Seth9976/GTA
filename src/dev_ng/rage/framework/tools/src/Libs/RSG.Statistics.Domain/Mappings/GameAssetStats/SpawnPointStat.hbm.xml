@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping assembly="RSG.Statistics.Domain" namespace="RSG.Statistics.Domain.Entities.GameAssetStats" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="SpawnPointStat">
+    <!-- DomainEntityBase Properties -->
+    <id name="Id" generator="native" />
+    <property name="CreatedOn" not-null="true" />
+
+    <!-- SpawnPointStat Properties -->
+    <many-to-one name="LevelStat" column="LevelStatId" />
+    <many-to-one name="ArchetypeStat" column="ArchetypeStatId" />
+
+    <property name="Name" not-null="true" />
+    <property name="Position" not-null="false">
+      <type name="NHibernate.Spatial.Type.GeometryType, NHibernate.Spatial"/>
+    </property>
+    <property name="SourceFile" />
+    <property name="SpawnType" />
+    <property name="SpawnGroup" />
+    <property name="ModelSet" />
+    <many-to-one name="AvailabilityMode" />
+    <property name="StartTime" />
+    <property name="EndTime" />
+  </class>
+</hibernate-mapping>

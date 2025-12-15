@@ -1,0 +1,31 @@
+--- !ruby/object:RI::ClassDescription 
+attributes: []
+
+class_methods: []
+
+comment: 
+- !ruby/struct:SM::Flow::H 
+  level: 1
+  text: WxSugar - Accessors
+- !ruby/struct:SM::Flow::P 
+  body: The default WxRuby interface has lots and lots of methods like
+- !ruby/struct:SM::Flow::VERB 
+  body: " * get_position()\n * set_size(a_size)\n * is_checked()\n * can_undo()\n * has_style(a_style)\n"
+- !ruby/struct:SM::Flow::P 
+  body: "and so on. Methods that retrieve set, or query attributes of an object are more normally in Ruby called simply by the attribute name, or, in other cases, with a predicate method:"
+- !ruby/struct:SM::Flow::VERB 
+  body: " * pos = my_widget.position\n * my_widget.size = a_size\n * my_widget.checked?\n * my_widget.can_undo?\n * my_widget.has_style?\n"
+- !ruby/struct:SM::Flow::P 
+  body: "This extension creates an alias for every WxRuby instance method that begins with <tt>get_</tt>, <tt>set_</tt>, <tt>is_</tt>, <tt>can_</tt> and <tt>has_</tt>. Note that if you are calling a 'setter' method on self, you must explicitly send the message to self:"
+- !ruby/struct:SM::Flow::VERB 
+  body: " # set's self size to be 100px by 100px\n self.size = Wx::Size.new(100, 100)\n # only sets the value of a local variable 'size'\n size = Wx::Size.new\n"
+constants: []
+
+full_name: WxRubyStyleAccessors
+includes: []
+
+instance_methods: 
+- !ruby/object:RI::MethodSummary 
+  name: method_missing
+name: WxRubyStyleAccessors
+superclass: 

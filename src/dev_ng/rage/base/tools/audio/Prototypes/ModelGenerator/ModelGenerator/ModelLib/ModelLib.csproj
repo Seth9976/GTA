@@ -1,0 +1,99 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{C3AF3A2D-7BE8-4A9F-B1DE-FA462745C33C}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>ModelLib</RootNamespace>
+    <AssemblyName>ModelLib</AssemblyName>
+    <TargetFrameworkVersion>v4.6.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.Practices.ServiceLocation, Version=1.3.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\audrave\packages\CommonServiceLocator.1.3\lib\portable-net4+sl5+netcore45+wpa81+wp8\Microsoft.Practices.ServiceLocation.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="CustomAttributes\AdditionalCompressionAttribute.cs" />
+    <Compile Include="CustomAttributes\AlignAttribute.cs" />
+    <Compile Include="CustomAttributes\AllocatedSpaceFieldAttribute.cs" />
+    <Compile Include="CustomAttributes\AllowedTypeAttribute.cs" />
+    <Compile Include="CustomAttributes\AllowOverrideControlAttribute.cs" />
+    <Compile Include="CustomAttributes\BitSetAttribute.cs" />
+    <Compile Include="CustomAttributes\CompressedAttribute.cs" />
+    <Compile Include="CustomAttributes\DefaultAttribute.cs" />
+    <Compile Include="CustomAttributes\DefaultDropFieldAttribute.cs" />
+    <Compile Include="CustomAttributes\DescriptionAttribute.cs" />
+    <Compile Include="CustomAttributes\DisplayAttribute.cs" />
+    <Compile Include="CustomAttributes\DisplayGroupAttribute.cs" />
+    <Compile Include="CustomAttributes\FactoryCodeGeneratedAttribute.cs" />
+    <Compile Include="CustomAttributes\FixedSizeAttribute.cs" />
+    <Compile Include="CustomAttributes\GroupAttribute.cs" />
+    <Compile Include="CustomAttributes\HiddenAttribute.cs" />
+    <Compile Include="CustomAttributes\IgnoreAttribute.cs" />
+    <Compile Include="CustomAttributes\InitialValueAttribute.cs" />
+    <Compile Include="CustomAttributes\MaxSizeAttribute.cs" />
+    <Compile Include="CustomAttributes\OrderByAttribute.cs" />
+    <Compile Include="CustomAttributes\OutputVariableAttribute.cs" />
+    <Compile Include="CustomAttributes\LengthAttribute.cs" />
+    <Compile Include="CustomAttributes\MaxAttribute.cs" />
+    <Compile Include="CustomAttributes\MinAttribute.cs" />
+    <Compile Include="CustomAttributes\PackedAttribute.cs" />
+    <Compile Include="CustomAttributes\RequiresHeaderAttribute.cs" />
+    <Compile Include="CustomAttributes\RequiresValueAttribute.cs" />
+    <Compile Include="CustomAttributes\SkipDeleteContainerOnRefDeleteAttribute.cs" />
+    <Compile Include="CustomAttributes\TaggedAttribute.cs" />
+    <Compile Include="CustomAttributes\TransformerAttribute.cs" />
+    <Compile Include="CustomAttributes\UnitAttribute.cs" />
+    <Compile Include="CustomAttributes\ValidatorAttribute.cs" />
+    <Compile Include="Extentions\Serialization.cs" />
+    <Compile Include="ItemsObservableCollection.cs" />
+    <Compile Include="ModelBase.cs" />
+    <Compile Include="ObjectRef.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="CustomAttributes\SerializeAsAttribute.cs" />
+    <Compile Include="Types\Bit.cs" />
+    <Compile Include="Types\TriState.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

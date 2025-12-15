@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<skeletons>
+	<!--
+	Description:
+
+	Each bone has two attributes, described below:
+
+		- errorAngle
+		If the current angle is within the range 0 and the supplied angle, then the bone and its child will be colored Red.  
+		The angle is calculated based on the current bone and one of its child bones.
+
+		- warningThreshold
+		This number is added to the errorAngle, so it is relative.  If the angle between two
+		bones is within this threshold, then the bones will be gradually colored from Yellow to Red,
+		modulated by the current angle.
+	-->
+
+	<skeleton nameSpace="SKEL_">
+		<bone errorAngle="75.0" warningThreshold="20.0">Pelvis</bone>
+
+		<!-- Left Leg -->
+		<bone errorAngle="75.0" warningThreshold="20.0">L_Thigh</bone>
+		<bone errorAngle="75.0" warningThreshold="20.0">L_Calf</bone>
+		<bone errorAngle="75.0" warningThreshold="20.0">L_Foot</bone>
+		<bone errorAngle="75.0" warningThreshold="20.0">L_Toe0</bone>
+
+		<!-- Right Leg -->
+		<bone errorAngle="75.0" warningThreshold="20.0">R_Thigh</bone>
+		<bone errorAngle="75.0" warningThreshold="20.0">R_Calf</bone>
+		<bone errorAngle="75.0" warningThreshold="20.0">R_Foot</bone>
+		<bone errorAngle="75.0" warningThreshold="20.0">R_Toe0</bone>
+
+		<!-- Spine -->
+		<bone errorAngle="75.0" warningThreshold="20.0">Spine0</bone>
+		<bone errorAngle="75.0" warningThreshold="20.0">Spine1</bone>
+		<bone errorAngle="75.0" warningThreshold="20.0">Spine2</bone>
+		<bone errorAngle="75.0" warningThreshold="20.0">Spine3</bone>
+
+		<!-- Neck and Head -->
+		<bone errorAngle="75.0" warningThreshold="20.0">Neck_1</bone>
+		<bone errorAngle="75.0" warningThreshold="20.0">Head</bone>
+
+		<!-- Left Arm -->
+		<bone errorAngle="75.0" warningThreshold="20.0">L_Clavicle</bone>
+		<bone errorAngle="75.0" warningThreshold="20.0">L_UpperArm</bone>
+		<bone errorAngle="75.0" warningThreshold="20.0">L_Forearm</bone>
+		<bone errorAngle="75.0" warningThreshold="20.0">L_Hand</bone>
+
+		<!-- Right Arm -->
+		<bone errorAngle="75.0" warningThreshold="20.0">R_Clavicle</bone>
+		<bone errorAngle="75.0" warningThreshold="20.0">R_UpperArm</bone>
+		<bone errorAngle="75.0" warningThreshold="20.0">R_Forearm</bone>
+		<bone errorAngle="75.0" warningThreshold="20.0">R_Hand</bone>
+	</skeleton>
+</skeletons>

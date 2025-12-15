@@ -1,0 +1,213 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:WidgetEditor.View"
+                    xmlns:vm="clr-namespace:WidgetEditor.ViewModel"
+                    xmlns:ctrls="clr-namespace:RSG.Base.Windows.Controls;assembly=RSG.Base.Windows"
+                    xmlns:convert="clr-namespace:RSG.Base.Windows.Converters;assembly=RSG.Base.Windows"
+                    >
+
+    <convert:ColourToIntegerConverter x:Key="ColourToIntegerConverter"/>
+    <convert:ColourToVectorConverter x:Key="ColourToVectorConverter"/>
+    <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+
+    
+    <local:ItemTemplateSelector x:Key="dataTemplateSelector"/>
+
+    <HierarchicalDataTemplate x:Key="WidgetGroupBase"  DataType="{x:Type vm:WidgetGroupViewModel}" ItemsSource="{Binding Children}">
+        <StackPanel Orientation="Horizontal">
+            <Label Background="PaleGreen" Content="WidgetGroupBase" />
+            <Label Background="PaleGoldenrod" Content="{Binding Path=Title}" />
+            <local:WidgetList Margin="20,20,20,20" />
+          
+
+        </StackPanel>
+    </HierarchicalDataTemplate>
+
+
+    <DataTemplate x:Key="WidgetGroupBase2">
+        <StackPanel Orientation="Vertical">
+            <!--<Label Width="200" Background="PaleGreen" Content="{Binding Path=Title}" />-->
+            <local:WidgetList />
+        </StackPanel>
+    </DataTemplate>
+
+    <Style x:Key="MyFocusVisual">
+        <Setter Property="Control.Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Control}">
+                    <Grid>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+
+    <Style x:Key="WidgetListTitleStyle" TargetType="Button">
+        <Setter Property="OverridesDefaultStyle" Value="True"/>
+        <Setter Property="Margin" Value="2"/>
+        <Setter Property="Foreground" Value="Black"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Background" >
+            <Setter.Value>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                    <GradientStop Offset="1" Color="#FFB100" />
+                    <GradientStop Offset=".50" Color="#FFB100" />
+                    <GradientStop Offset=".49" Color="#FFC030" />
+                    <GradientStop Offset="0" Color="#FFE098" />
+                </LinearGradientBrush>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="FocusVisualStyle" Value="{StaticResource MyFocusVisual}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border 
+                        Name="border" 
+				        BorderThickness="1"
+				        Padding="4,2" 
+				        BorderBrush="Yellow" 
+				        CornerRadius="3" 
+				        Background="{TemplateBinding Background}"
+                     >
+                        <Grid >
+                            <ContentPresenter HorizontalAlignment="Center" 
+                            VerticalAlignment="Center" Name="content"/>
+                        </Grid>
+
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            
+                            <Setter Property="Background" >
+                                <Setter.Value>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                        <GradientStop Offset="1" Color="#FFC410" />
+                                        <GradientStop Offset=".50" Color="#FFC410" />
+                                        <GradientStop Offset=".49" Color="#FFD040" />
+                                        <GradientStop Offset="0" Color="#FFE8A0" />
+                                    </LinearGradientBrush>
+                                </Setter.Value>
+                            </Setter>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="border" Property="BorderBrush" Value="Orange" />
+                        </Trigger>
+
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+
+            <DataTrigger Binding="{Binding IsExpanded}" Value="False">
+                <Setter Property="Background" >
+                    <Setter.Value>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Offset="1" Color="#ECDFC2" />
+                            <GradientStop Offset=".50" Color="#D5B979" />
+                            <GradientStop Offset=".49" Color="#D1B26D" />
+                            <GradientStop Offset="0" Color="#D1B26D" />
+                        </LinearGradientBrush>
+                    </Setter.Value>
+                </Setter>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="WidgetListStyle" TargetType="ItemsControl">
+
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding IsExpanded}" Value="False">
+                <Setter Property="Visibility" Value="Collapsed"/>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+    
+
+    <Style x:Key="BaseStyleForInheritanceValue" TargetType="Control">
+        <Setter Property="IsEnabled" Value="True"/>
+        <Setter Property="Foreground" Value="Black"/>
+        <Setter Property="Opacity" Value="1.0"/>
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding IsModified}" Value="True">
+                <Setter Property="Background" Value="Orange"/>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+
+    <Style x:Key="WidgetTitleLabelStyle" TargetType="Label">
+        <Setter Property="Width" Value="250"/>
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding IsModified}" Value="True">
+                <Setter Property="Background" Value="Orange"/>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <DataTemplate x:Key="GenericWidget">
+        <StackPanel Orientation="Horizontal">
+            <Label 
+                Style="{StaticResource WidgetTitleLabelStyle}"
+                Content="{Binding Path=Title}" />
+            <Label 
+                Content="[Unsupported widget type]" 
+                Background="Red"
+                Margin="0,0,0,5"
+                Style="{StaticResource BaseStyleForInheritanceValue}"/>
+        </StackPanel>
+    </DataTemplate>
+
+    <DataTemplate x:Key="WidgetText">
+        <StackPanel Orientation="Horizontal">
+            <Label 
+                Style="{StaticResource WidgetTitleLabelStyle}"
+                Content="{Binding Path=Title}" />
+            <TextBox Text="{Binding Path=Value}" 
+                 Margin="0,0,0,5"
+                 Style="{StaticResource BaseStyleForInheritanceValue}"/>
+        </StackPanel>
+    </DataTemplate>
+
+    <DataTemplate x:Key="WidgetToggle">
+        <StackPanel Orientation="Horizontal">
+            <Label 
+                Style="{StaticResource WidgetTitleLabelStyle}"
+                Content="{Binding Path=Title}" />        
+            <CheckBox IsChecked="{Binding Value}" VerticalAlignment="Center" />
+        </StackPanel>
+    </DataTemplate>
+
+    <DataTemplate x:Key="WidgetButton">
+        <StackPanel Orientation="Horizontal">
+            <Label 
+                Style="{StaticResource WidgetTitleLabelStyle}"
+                Content="{Binding Path=Title}" />
+            <Button Content="{Binding Title}" />
+        </StackPanel>
+    </DataTemplate>
+
+
+    <DataTemplate x:Key="WidgetAngle">
+        <StackPanel Orientation="Horizontal">
+            <Label 
+                Style="{StaticResource WidgetTitleLabelStyle}"
+                Content="{Binding Path=Title}" />
+            
+            <ItemsControl
+                ItemsSource="{Binding Path=Value}"
+                ItemTemplate="angleTemplate"
+                
+                >
+                
+            </ItemsControl>
+            
+        </StackPanel>
+    </DataTemplate>
+
+    <DataTemplate x:Key="angleTemplate">
+        <Slider Minimum="0" Maximum="360" Value="{Binding}" />
+    </DataTemplate>
+    
+</ResourceDictionary>

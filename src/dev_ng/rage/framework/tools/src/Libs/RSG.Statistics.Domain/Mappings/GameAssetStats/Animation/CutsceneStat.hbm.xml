@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping assembly="RSG.Statistics.Domain" namespace="RSG.Statistics.Domain.Entities.GameAssetStats.Animation" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="CutsceneStat">
+    <!-- DomainEntityBase Properties -->
+    <id name="Id" generator="native" />
+    <property name="CreatedOn" not-null="true" />
+
+    <!-- CutsceneStat Properties -->
+    <many-to-one name="Build" column="BuildId" not-null="true" />
+    <many-to-one name="Asset" column="CutsceneId" not-null="true" />
+    <property name="ExportZipFilepath" />
+    <property name="IsConcat" not-null="true" />
+    <property name="HasBranch" />
+
+    <!-- CutscenePartStat set -->
+    <set name="PartStats" inverse="true" cascade="all">
+      <key column="CutsceneStatId" />
+      <one-to-many class="CutscenePartStat" />
+    </set>
+
+    <!-- CutscenePlatformSectionStat set -->
+    <set name="PlatformSectionStats" inverse="true" cascade="all">
+      <key column="CutsceneStatId" />
+      <one-to-many class="CutscenePlatformSectionStat" />
+    </set>
+  </class>
+</hibernate-mapping>

@@ -1,0 +1,331 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{52F46B44-14D9-455F-B8BC-4B2ED11CA6E7}</ProjectGuid>
+    <OutputType>library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>MetadataEditor.AddIn.KinoEditor</RootNamespace>
+    <AssemblyName>MetadataEditor.AddIn.KinoEditor</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <TargetFrameworkProfile>
+    </TargetFrameworkProfile>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+    <SccProjectName>
+    </SccProjectName>
+    <SccLocalPath>
+    </SccLocalPath>
+    <SccAuxPath>
+    </SccAuxPath>
+    <SccProvider>
+    </SccProvider>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="CompositionPoints.cs" />
+    <Compile Include="Cutscene Batch Exporter\BatchEntry.cs" />
+    <Compile Include="Cutscene Batch Exporter\BatchEntryUC.xaml.cs">
+      <DependentUpon>BatchEntryUC.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Cutscene Batch Exporter\CutsceneBatchExportToolWindowView.xaml.cs">
+      <DependentUpon>CutsceneBatchExportToolWindowView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Cutscene Batch Exporter\CutsceneBatchExportToolWindowViewModel.cs" />
+    <Compile Include="Cutscene Batch Exporter\MotionbuilderSelector.xaml.cs">
+      <DependentUpon>MotionbuilderSelector.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Cutscene Batch Exporter\Services\File\NewService.cs" />
+    <Compile Include="Cutscene Batch Exporter\Services\File\OpenService.cs" />
+    <Compile Include="Cutscene Batch Exporter\Services\File\SaveService.cs" />
+    <Compile Include="Cutscene Event Def Editor\CutsceneEventDefEditorToolWindowView.xaml.cs">
+      <DependentUpon>CutsceneEventDefEditorToolWindowView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Cutscene Event Def Editor\CutsceneEventDefEditorToolWindowViewModel.cs" />
+    <Compile Include="Cutscene Event Def Editor\Event.cs" />
+    <Compile Include="Cutscene Event Def Editor\EventArg.cs" />
+    <Compile Include="Cutscene Event Def Editor\Services\File\NewService.cs" />
+    <Compile Include="Cutscene Event Def Editor\Services\File\OpenService.cs" />
+    <Compile Include="Cutscene Event Def Editor\Services\File\SaveService.cs" />
+    <Compile Include="DragCanvas.cs" />
+    <Compile Include="DragCanvasViewer.xaml.cs">
+      <DependentUpon>DragCanvasViewer.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="KinoEditor.cs" />
+    <Compile Include="KinoEditorDetails.cs" />
+    <Compile Include="KinoEditorView.xaml.cs">
+      <DependentUpon>KinoEditorView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="KinoEditorViewModel.cs" />
+    <Compile Include="KinoUserControl.xaml.cs">
+      <DependentUpon>KinoUserControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="NodeFactory.cs" />
+    <Compile Include="NodeManager.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Compile Include="SubtitleEditor\EventTimeLine.xaml.cs">
+      <DependentUpon>EventTimeLine.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="SubtitleEditor\EventTrackViewModel.cs" />
+    <Compile Include="SubtitleEditor\EventViewModel.cs" />
+    <Compile Include="SubtitleEditor\Helper.cs" />
+    <Compile Include="SubtitleEditor\MediaControl.xaml.cs">
+      <DependentUpon>MediaControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="SubtitleEditor\ScriptView.xaml.cs">
+      <DependentUpon>ScriptView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="SubtitleEditor\ScrollViewerUtilities.cs" />
+    <Compile Include="SubtitleEditor\Services\File\NewService.cs" />
+    <Compile Include="SubtitleEditor\Services\File\OpenService.cs" />
+    <Compile Include="SubtitleEditor\Services\File\SaveService.cs" />
+    <Compile Include="SubtitleEditor\SubtitleEditorViewModel.cs" />
+    <Compile Include="SubtitleEditor\SubtitleEditorView.xaml.cs">
+      <DependentUpon>SubtitleEditorView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="SubtitleEditor\LocalizedText.xaml.cs">
+      <DependentUpon>LocalizedText.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="SubtitleEditor\ViewModelBase.cs" />
+    <Compile Include="UserControl1.xaml.cs">
+      <DependentUpon>UserControl1.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControl2.xaml.cs">
+      <DependentUpon>UserControl2.xaml</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <None Include="app.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <AppDesigner Include="Properties\" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\..\..\..\..\..\..\..\3rdParty\dev\cli\P4.Net\src\P4API\P4API.csproj">
+      <Project>{4706b526-42f0-420e-9cf2-b0ab775c8e47}</Project>
+      <Name>P4API</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\..\..\..\..\..\3rdParty\dev\ui\AvalonDock\AvalonDock-62949\AvalonDock\AvalonDock.csproj">
+      <Project>{87E61430-4243-45F2-B74E-0A4C096CEBF3}</Project>
+      <Name>AvalonDock</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\..\base\tools\libs\RSG.Base.ConfigParser\RSG.Base.ConfigParser_2010.vcxproj">
+      <Project>{29AC4660-B27E-4AE1-9970-A6A3D4F7CC37}</Project>
+      <Name>RSG.Base.ConfigParser</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\..\base\tools\libs\RSG.Base.Configuration\RSG.Base.Configuration.csproj">
+      <Project>{7FF0F5E8-A94B-49A4-B659-9E3E5FC34CF7}</Project>
+      <Name>RSG.Base.Configuration</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\..\base\tools\libs\RSG.Base\RSG.Base.csproj">
+      <Project>{B7441053-E1C0-47DE-B9B1-3B1E8F1F46EE}</Project>
+      <Name>RSG.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\..\base\tools\libs\RSG.GraphML\RSG.GraphML.csproj">
+      <Project>{7E085414-08FD-4301-878A-2B410E6742C0}</Project>
+      <Name>RSG.GraphML</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\..\base\tools\libs\RSG.Metadata\RSG.Metadata.csproj">
+      <Project>{385C20AD-6D6C-47DD-9584-468D1EAC2858}</Project>
+      <Name>RSG.Metadata</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\..\base\tools\libs\RSG.SourceControl.Perforce\RSG.SourceControl.Perforce.csproj">
+      <Project>{85d9f36d-4706-4d3e-9c4b-d7fb4a7a830d}</Project>
+      <Name>RSG.SourceControl.Perforce</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\..\base\tools\ui\libs\RSG.Base.Editor\RSG.Base.Editor.csproj">
+      <Project>{BC3CD024-C941-417B-895B-A4AC8679F4E4}</Project>
+      <Name>RSG.Base.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\..\base\tools\ui\libs\RSG.Base.Windows\RSG.Base.Windows.csproj">
+      <Project>{4B2601C3-4665-43DC-ACDA-4877A2317B02}</Project>
+      <Name>RSG.Base.Windows</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\Libs\Models\RSG.Model.Dialogue\RSG.Model.Dialogue.csproj">
+      <Project>{27AA0B0A-FA80-45B3-8331-1B7B9735CAC8}</Project>
+      <Name>RSG.Model.Dialogue</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\Libs\RSG.Pipeline.Automation.Common\RSG.Pipeline.Automation.Common.csproj">
+      <Project>{29E6A1C6-857C-4D03-AE65-FBC3232ABD5F}</Project>
+      <Name>RSG.Pipeline.Automation.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\Libs\RSG.Pipeline.Automation.Consumers\RSG.Pipeline.Automation.Consumers.csproj">
+      <Project>{62520E32-2B73-43D3-AEC6-63FA8362E882}</Project>
+      <Name>RSG.Pipeline.Automation.Consumers</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\Libs\RSG.Pipeline.Content\RSG.Pipeline.Content.csproj">
+      <Project>{28AF7948-04DC-46BD-A276-0CD96EB67BE9}</Project>
+      <Name>RSG.Pipeline.Content</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\Libs\RSG.Pipeline.Core\RSG.Pipeline.Core.csproj">
+      <Project>{33E5B420-02EA-4A0D-A642-A098A055413D}</Project>
+      <Name>RSG.Pipeline.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Workbench.AddIn.Automation\Workbench.AddIn.Automation.csproj">
+      <Project>{AB45F451-DC2E-441C-A98E-4D860DC18FEB}</Project>
+      <Name>Workbench.AddIn.Automation</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Workbench.AddIn\Workbench.AddIn.csproj">
+      <Project>{D9B38D8E-AC6A-4F28-9318-8722B47B131A}</Project>
+      <Name>Workbench.AddIn</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\MetadataEditor.AddIn\MetadataEditor.AddIn.csproj">
+      <Project>{C5840B26-B6E6-48BA-9F8E-24C205A0F468}</Project>
+      <Name>MetadataEditor.AddIn</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Include="Cutscene Batch Exporter\BatchEntryUC.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Cutscene Batch Exporter\CutsceneBatchExportToolWindowView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Cutscene Batch Exporter\MotionbuilderSelector.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Cutscene Event Def Editor\CutsceneEventDefEditorToolWindowView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="DragCanvasViewer.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="KinoEditorView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="KinoUserControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="SubtitleEditor\EventTimeLine.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="SubtitleEditor\MediaControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="SubtitleEditor\ScriptView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="SubtitleEditor\SubtitleEditorView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="SubtitleEditor\LocalizedText.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControl1.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControl2.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Cutscene Batch Exporter\Images\add.png" />
+    <Resource Include="Cutscene Batch Exporter\Images\delete.png" />
+    <Resource Include="Cutscene Batch Exporter\Images\disk.png" />
+    <Resource Include="Cutscene Batch Exporter\Images\folder.png" />
+    <Resource Include="Cutscene Batch Exporter\Images\help.png" />
+    <Resource Include="Cutscene Batch Exporter\Images\MotionBuilder.png" />
+    <Resource Include="Cutscene Batch Exporter\Images\page_save.png" />
+    <Resource Include="Cutscene Batch Exporter\Images\page_white.png" />
+    <Resource Include="Cutscene Batch Exporter\Images\rockstar16.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Cutscene Batch Exporter\Images\python.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Cutscene Batch Exporter\Images\merge.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Cutscene Batch Exporter\Images\addjob.png" />
+    <Resource Include="Cutscene Batch Exporter\Images\addjobs.png" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PostBuildEvent>@ECHO OFF
+SET PLUGIN_DLL=$(TargetPath)
+SET PLUGIN_PDB=$(TargetDir)$(TargetName).pdb
+SET TARGET_DIR=$(SolutionDir)ui\Workbench\Workbench\$(OutDir)\Extensions
+
+ECHO Copying $(ProjectName) plugin to destination directory...
+IF NOT EXIST %25TARGET_DIR%25 MD %25TARGET_DIR%25
+XCOPY /C /I /Y /D %25PLUGIN_DLL%25 %25TARGET_DIR%25
+XCOPY /C /I /Y /D %25PLUGIN_PDB%25 %25TARGET_DIR%25
+ECHO Done.
+</PostBuildEvent>
+  </PropertyGroup>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

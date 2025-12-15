@@ -1,0 +1,557 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR240 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.2900.3132" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Michael Erickson<BR><B>Sent:</B> Thursday, August 02, 2007 
+3:37 PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> 
+RAGE - WR240 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P><FONT face="Times New Roman">RAGE users,</FONT> </P>
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the WR238 release of RAGE.&nbsp; 
+</FONT><BR><FONT face="Times New Roman" color=#000000>This list is intended to 
+capture changes that end-users of Rage should be aware of – e.g. changes to 
+</FONT><BR><FONT face="Times New Roman" color=#000000>API, functionality, module 
+structure, resource versions, command-lines, code semantics, supported external 
+tools,</FONT><FONT face="Times New Roman" color=#0000ff></FONT> <FONT 
+face="Times New Roman" color=#000000>etc.&nbsp; </FONT></P>
+<P><FONT 
+face="Times New Roman">_____________________________________________</FONT> </P>
+<P><B><FONT face=Arial color=#0000ff>Miscellaneous</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([109018]&nbsp; input) Enable Force Feedback 
+  wheel support on 360 (changed HAVE_FFWHEEL define to be XENON or PSN - was PSN 
+  only). Need to link with ffwheel to actually use this in-game (and add a whole 
+  bunch of game side hooks).</FONT> 
+  <LI><FONT face="Times New Roman">([109017]&nbsp; ffwheel)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated ffwheel (Force Feedback wheel) 
+    library from MC4 branch. </FONT>
+    <LI><FONT face="Times New Roman">Includes full PS3 wheel support (logitech) 
+    and the logitech ez-wheel wrapper code to simplify game usage.<BR>Also Xbox 
+    360 wrapper over the logitech wheel library calls. Wrapper translates all 
+    the lgDev calls (that we use) into 360 equivalents. The physical 360 library 
+    calls are performed on a separate thread (due to the calls being rather 
+    slow), potentially bombing the ff device with effects may cause the 
+    communication pipe to start blocking the game. </FONT>
+    <LI><FONT face="Times New Roman">Also some cleanup in the logitech code (bad 
+    casts and the like).</FONT> 
+    <LI><FONT face="Times New Roman">Added accessors to the device number so we 
+    can determine which port the wheel is connected to. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">([108991]&nbsp; bin) New version of cgc from 
+  sony which hopefully doesn't have the codegen bugs of 1.8.0 OR the crash 
+  problems of 1.8.7 or the bogus cgb output of 1.6.0. Rebuilt all gta4 shaders 
+  with it, appears to be good.</FONT> 
+  <LI><FONT face="Times New Roman">([108919]&nbsp; sample_input)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Convert mac address to upper case and 
+    convert - to : in the mac address.</FONT> 
+    <LI><FONT face="Times New Roman">Ensures the mac address matches the one 
+    expected by the game (case insensitive comparison) and that you can copy the 
+    exact mac address shown in the Xbox 360 launcher.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([109329]&nbsp; build)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added -ffunction-sections, -fdata-sections, 
+    and -Wl,--gc-sections to PS3 builds to enable dead-code stripping.</FONT> 
+    <LI><FONT face="Times New Roman">Saves about 2.4M off of a GTA4 beta build 
+    and produces a working executable now (didn't under 1.6.0).</FONT> 
+  <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tools</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([109219]&nbsp; rageSubst Properties qa) 
+  Added a new tool. Works the same as the standard Windows "subst"command, only 
+  with better error handling and if the folder is already subst'ed to the drive, 
+  it does nothing. It therefore is a thread safe version of subst.</FONT> 
+  <LI><FONT face="Times New Roman">([110010]&nbsp; rageShaderMaya 
+  rageShaderViewer)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">DEV: maya viewer </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">1. Hook drawing of wireframe lights to 
+      widget display </FONT>
+      <LI><FONT face="Times New Roman">2. Allow drawing of wireframe only 
+</FONT>
+      <LI><FONT face="Times New Roman">3. Hook time of day to a widget. </FONT>
+      <LI><FONT face="Times New Roman">4. Correct clear color and grid color to 
+      better match Maya </FONT>
+      <LI><FONT face="Times New Roman">5. Correctly support 3 lights beside the 
+      default directional light. </FONT>
+      <LI><FONT face="Times New Roman">6. Attempting better falloff (use cubic 
+      decay in maya) </FONT>
+      <LI><FONT face="Times New Roman">7. change color of wireframe draw </FONT>
+      <LI><FONT face="Times New Roman">8. fix viewer to reopen after you close 
+      it</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman">(approved by TL &amp; KR)</FONT> 
+  <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Vector</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([109750]&nbsp; vector 
+  aiveh)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Replaced all sqrts and floating point 
+    divisions with estimates in raceline code. </FONT>
+    <LI><FONT face="Times New Roman">Switched Vector3::Angle/X/Y/Z to use 
+    reciprocal sqrt estimate instead of dividing by the non-estimated sqrt. 
+    </FONT>
+    <LI><FONT face="Times New Roman">Split max engine accel calculation into two 
+    parts so the float-&gt;int conversion can be scheduled earlier than the int 
+    is needed to reduce the effect of the LHS (10% as bad as it was 
+    before).</FONT> 
+    <LI><FONT face="Times New Roman">This should eliminate most of the HW thread 
+    blocking nastiness. The remaining nastiness is inside the std library acosf 
+    function, so I'll have to investigate any alternatives. The XboxMath.h 
+    library scalar version is even slower, but the vector version *might* be 
+    faster if I can vectorize the rest of the code to avoid LHS. That's for 
+    another day.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([108971]&nbsp; vector aiveh)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Implemented Vector3 FlatMagV and FlatMag2V 
+    methods. Optimized FlatDistV and FlatDist2V methods. </FONT>
+    <LI><FONT face="Times New Roman">Added some missing SPU vector constant 
+    #defines.</FONT> 
+    <LI><FONT face="Times New Roman">Put back in the actual racer velocity for 
+    obstacle prediction. Now we just don't predict more than a certain distance 
+    away. Should provide better race vs. racer avoidance.</FONT> 
+  <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Graphics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([109969]&nbsp; grcore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Rewrote all of the gcm fifo management code 
+    to be a real fifo again in an attempt to track down the cause of a really 
+    nasty race condition (beta and release would behave differently, and rfs 
+    versus direct file access somehow mattered too!).</FONT> 
+    <LI><FONT face="Times New Roman">Turned out the bug was elsewhere -- I would 
+    make sure a previous segment's job was finished before starting a new job, 
+    but what I didn't realize was that I can't start filling the NEXT segment's 
+    buffer until THAT job is finished. The spu patcher has had this bug in it 
+    forever, which is why it becomes unstable with a small number of active 
+    segments. The fix for now is to make sure a job is finished before starting 
+    to fill its segment buffer; really, though, I just need to make sure the job 
+    has been started successfuly and the input DMA is complete.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([109168]&nbsp; 
+  genRageShaderMaterialTemplate)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated over from RDR2.</FONT> 
+    <LI><FONT face="Times New Roman">This will make genRageShaderTemplate use 
+    the offlinersc system instead of grmSetup. This way, there won't be annoying 
+    bank windows popping up for every template; in addition to that, certain 
+    offlinersc-specific parameters like -shaderlibpath will be available. 
+    appr/de</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>AI</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([109214]&nbsp; data aiveh vehbase 
+  vehdyna)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added DeclareStruct() to all the vehicle 
+    tuning classes. Switched some bare pointers to datOwner/datRef where 
+    possible and added Place() methods when necessary. </FONT>
+    <LI><FONT face="Times New Roman">Added STRUCT_FIELD_OWNED_PTR() macro to 
+    struct.h for the case where you can't use datOwner because the pointer may 
+    point to a derived type. I thought about alternatives such as allowing a 
+    place function pointer to be passed into the datOwner resource constructor, 
+    but this seemed safer given the existing templated multi-argument datOwner 
+    resource constructors. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">([109216]&nbsp; ainavigationbuild)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated change #108996 from RDR2 branch: 
+    </FONT>
+    <LI><FONT face="Times New Roman">Made some parameters tunable, for the nav 
+    mesh builder's detection of low memory conditions. These values are now in a 
+    separate class, navBuildLowMemoryTuning There is no loading or widgets at 
+    the moment, but the user's tool application can set them. </FONT>
+    <LI><FONT face="Times New Roman">I also added an option to dump memory usage 
+    information to the output (and log file) when running the nav mesh builder, 
+    which should be helpful if there is a problem with running out of memory 
+    during long rebuilds. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">([109217]&nbsp; ainavigation)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated change #109204 from RDR2 branch: 
+    </FONT>
+    <LI><FONT face="Times New Roman">Switched 
+    navSpaceSubgridChunk::SetupConnections() to use a fixed size local array to 
+    place temporary atSNodes in, instead of using alloca(). Primarily, this is a 
+    workaround for a compiler bug introduced in the June XDK, which made this 
+    function not work in Xenon Beta builds. I believe it's also better like this 
+    anyway. While debugging the problem I noticed a disappointing amount of 
+    memory overhead for the repeated small alloca() calls - I think it used 96 
+    bytes or something for each of these 8 byte objects, and I've also seen the 
+    alloca() call itself being pretty slow. While there is a limited number of 
+    connections now, it's a known requirement on the stack size and overrunning 
+    it can be (is) safely handled instead of throwing an exception from 
+    overrunning the stack. There's still one alloca() in there though, for a 
+    different array, but for that one it would be more limiting to impose a 
+    fixed size and it doesn't suffer from the same performance, memory overhead, 
+    and compiler bug problems.</FONT> 
+    <LI><FONT face="Times New Roman">The compiler bug has been reported to 
+    MS.</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Networking</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([109579]&nbsp; rline)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">rlSchema<BR>========<BR>Added 
+      CopyExistingFieldsFrom() - Copies fields from a source schema without 
+      adding new fields to the destination schema. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">FUNCTIONAL CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">rlSchema<BR>========<BR>In 
+      CopyFieldsFrom() nil fields in the source schema will no longer cause 
+      existing fields in the destination schema to become nil.</FONT> 
+    </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([109593]&nbsp; sample_snet snet)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Added snEventSessionAttrsChanged event. 
+      This event is dispatched when session attributes change. Retrieve the 
+      session schema to access the current set of attributes.</FONT> 
+    </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([109645]&nbsp; rline sample_snet) Reeanbled 
+  QoS. You can only QoS with the session host now.</FONT> 
+  <LI><FONT face="Times New Roman">([109651]&nbsp; rline lsprluploadproxy 
+  sample_snet)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added rlUpload::OverwriteUserData(), per 
+    MC4 request. This allows overwriting the user data for an rlUploadRecord w/o 
+    having to upload/overwrite a file. </FONT>
+    <LI><FONT face="Times New Roman">The sample_session UI has been updated to 
+    match. Normal records have A-Z for user data; after overwriting they will be 
+    Z-A.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([109470]&nbsp; rline 
+  sample_snet snet)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>API 
+    CHANGES</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" 
+      color=#000000>snSession<BR>=========<BR>WriteStats() - removed netStatus 
+      parameter. This was unnecessary as it's not an async function. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>WriteScore() - removed 
+      netStatus parameter. This was unnecessary as it's not an async function. 
+      </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([109505]&nbsp; snet)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>API 
+    CHANGES</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" 
+      color=#000000>snSession<BR>=========<BR>Added IsMigrating() - returns true 
+      if the session is currently migrating to a new host. 
+  </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([109508]&nbsp; avchat)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Voice chat now properly 
+    handles users with the friends-only communication privilege, and properly 
+    handles mute lists. </FONT>
+    <LI><B><FONT face="Times New Roman" color=#000000>API 
+    CHANGES</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" 
+      color=#000000>VoiceChat<BR>=========<BR>Added HasChatPrivileges() - 
+      returns true if a local gamer has chat privileges with a specific remote 
+      gamer. </FONT>
+      <LI><FONT face="Times New Roman" 
+      color=#000000>IsMuted()<BR>=========<BR>Changed the rlGamerId parameter to 
+      a rlGamerHandle parameter. This expands the function to handle gamers that 
+      aren't registered with voice chat.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([109344]&nbsp; net)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/109343?ac=10"><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>109343</FONT></U></B></A><B><U></U></B><U></U><U></U> 
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 109343 by 
+    kbaca@KEVINBACA-001 on 2007/07/27 05:48:33</FONT></U> 
+    <LI><B><FONT face="Times New Roman" color=#000000>API CHANGES</FONT></B> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Addd ForceSucceeded() and 
+      ForceFailed().</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>These are convenience 
+      functions that can be used to set a status object to SUCCEEDED or FAILED 
+      as long as it is not already in the PENDING state.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>Helps avoid code 
+      like:</FONT> 
+      <UL>
+        <LI><FONT face="Times New Roman" 
+        color=#000000>status.SetPending();<BR>status.SetFailed();</FONT> 
+</LI></UL>
+      <LI><FONT face="Times New Roman" color=#000000>Instead it's just:</FONT> 
+      <UL>
+        <LI><FONT face="Times New Roman" 
+        color=#000000>status.ForceFailed().</FONT> </LI></UL></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([109260]&nbsp; genatlasxml) Perl script 
+  template that generates an XML that can be used by Gamespy for automated 
+  importing of large numbers of Atlas stats, keys, and rules. Each title will 
+  need to edit this script to output their specific stats, but this is fairly 
+  simple with the provided framework.</FONT> 
+  <LI><FONT face="Times New Roman">([109152]&nbsp; rline xlast2c sample_snet 
+  snet)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Fixed an issue I think was causing 
+    disconnects after host migration. I was creating sessions in a 
+    "non-standard" fashion. Now I'm using the official Xbox recommended method. 
+    </FONT>
+    <LI><FONT face="Times New Roman">This requires a change in the session 
+    creation API, and a related change in the schema.h file. </FONT>
+    <LI><FONT face="Times New Roman">X_CONEXT_GAME_TYPE (ranked/standard) is no 
+    longer a field in the MacthCreate and MatchFilter schemas. The game type is 
+    now passed as a parameter to the session creation functions. </FONT>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">snSession<BR>=========<BR>HostCreate() - 
+      Now takes a rlSession::GameType parameter to specify ranked/standard. 
+      </FONT>
+      <LI><FONT face="Times New Roman">GuestCreate() - Now takes a 
+      rlSession::GameType parameter to specify ranked/standard. </FONT>
+      <LI><FONT 
+      face="Times New Roman">rlSessionFinder<BR>===============<BR>Find() - Now 
+      takes a rlSession::GameType parameter to specify ranked/standard. </FONT>
+      <LI><FONT face="Times New Roman">Note that GAMETYPE_RANKED can only be 
+      used on xenon. Other platforms will assert on this game type.</FONT> 
+      <LI><FONT face="Times New Roman">Be sure to re-generate schema.h files as 
+      the session creation functions will assert if schemas contain a 
+      X_CONTEXT_GAME_TYPE field.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([108969]&nbsp; data net rline RageNet 
+  sample_snet snet)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Fairly significant refactoring of sessions. 
+    What was previously called a session is now factored into a session and a 
+    match. </FONT>
+    <LI><FONT face="Times New Roman">A session is a group of gamers that can 
+    communicate over a network. </FONT>
+    <LI><FONT face="Times New Roman">A match is a game among members of a 
+    session. A single session can host multiple matches. </FONT>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">snSession<BR>=========<BR>Init() - 
+      removed maxMembers parameter.</FONT> 
+      <LI><FONT face="Times New Roman">WriteStats() - Added teamId parameter. 
+      This should be a unique id per player in non-team matches, and a valid 
+      team id in team matches.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([110100]&nbsp; net rline)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added result code to netStatus. This is an 
+    optional parameter to netStatus::SetSucceeded() and netStatus::SetFailed() 
+    that can be retrieved with netStatus::GetResultCode(). The default is 0 for 
+    success and -1 for failure, but really it is intended that applications set 
+    it to an app-intepreted value in cases where the specific reason for success 
+    or failure needs to be known. </FONT>
+    <LI><FONT face="Times New Roman">Added result codes for all the 
+    rlGamespySake requests. This is mostly in preparation for hooking rlUpload 
+    into this, so that we can better debug the LSP server when requests fail. 
+    </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">([108853]&nbsp; rline sample_snet)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added flag to rlGamespyTitleId that 
+    indicates whether the title will use an existence field or a nonzero rating 
+    to determine whether the player has stats for a particular leaderboard. 
+    </FONT>
+    <LI><FONT face="Times New Roman">If the existence field is used, the game 
+    needs to define an Atlas key and stat named {leaderboardname}_EXISTS (both 
+    of which must be an int), and a Replacement rule for the stat. Each time the 
+    player submits keys, they will also submit the exists key. (The existence 
+    stat and key needs to be an int because submission of boolean values is not 
+    currently in the Atlas API.)</FONT> 
+    <LI><FONT face="Times New Roman">The other method simply counts a nonzero 
+    value for a leaderboard's rating stat to indicate existence. This won't work 
+    for every game, but is an option for games that cannot otherwise come in 
+    under the 1000 field Sake limit.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([109907]&nbsp; avchat)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">VoiceChat<BR>=========<BR>Added 
+      HasHeadset() - Returns true if the given gamer has a headset 
+      connected.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([110135]&nbsp; diag)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>FUNCTIONALITY 
+    CHANGES</FONT></B><FONT face="Times New Roman" color=#000000></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Assert (and its variants) 
+      now print all debug text before presenting the</FONT> <FONT 
+      face="Times New Roman">assert dialog. This helps ensure debug logs are 
+      complete.</FONT> <BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([109783]&nbsp; physics) SPU shape tests now 
+  support polyhedral non-BVH bounds with compressed vertices. This was pretty 
+  painless too, thanks mostly to some of the work I had already done.</FONT> 
+  <LI><FONT face="Times New Roman">([109764]&nbsp; phbound phcore) Added 
+  optional node index drawing to bvh bounds </FONT>
+  <LI><FONT face="Times New Roman">([109589]&nbsp; phbound phcore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Increased the precision of compressed 
+    vertices by making use of the negative range of a signed 16 bit value. This 
+    cuts the maximum error in the position of a quantized vertex in half. To do 
+    this efficiently involved adding another member to phBoundPolyhedron for the 
+    center of the bounding box - this is now the location relative to which 
+    positions are quantized. </FONT>
+    <LI><FONT face="Times New Roman">A side effect/benefit of this is that now 
+    the positions of quantized do not depend directly on the bounding box min 
+    and max. You can also still easily resize/scale (even non-uniformly!) a 
+    polyhedral bound by adjusting the bounding box and then calling 
+    CalculateQuantizationValues(). </FONT>
+    <LI><FONT face="Times New Roman">This commit also addresses some resourcing 
+    issues involving compressed vertices that were already addressed in GTA 
+    (although differently - when they pick this up they should probably just go 
+    ahead and accept this version).</FONT> 
+    <LI><FONT face="Times New Roman">This commit BREAKS RESOURCES for polyhedral 
+    bounds. I have incremented the bound resource version number to reflect this 
+    change.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([109950]&nbsp; phbound) Added accessors to 
+  the bound culler to get the level index of a culled object, which also sets 
+  the current culled object, and to get the bound for the current object </FONT>
+  <LI><FONT face="Times New Roman">([108803]&nbsp; vehdyna)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/108715?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>108715</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 108715 by 
+    roorda@JROOR-mc4soft on 2007/07/23 16:28:41</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>BottomedOut -</FONT> 
+      <UL>
+        <LI><FONT face="Times New Roman" color=#000000>Add assignment 
+        accessor</FONT> 
+        <LI><FONT face="Times New Roman" color=#000000>Removed calls that set 
+        bottomed out (moved to vehChassis::)</FONT> 
+  <BR></LI></UL></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Animation</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([109179]&nbsp; cranimation)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Enabling skeleton frame index acceleration. 
+    This will make pose, inverse pose and identity from skel operations faster - 
+    if a frame accelerator is used (it always is, when using the motion tree 
+    scheduler).</FONT> 
+    <LI><FONT face="Times New Roman">Tested in GTA, and seemed stable.</FONT> 
+    </LI></UL>
+  <LI><FONT face="Times New Roman">([109862]&nbsp; creature)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added mechanism for correcting drift that 
+    accumulates in the optimized delta blend shape buffers.</FONT> 
+    <LI><FONT face="Times New Roman">Peroidically (by default every 100 finalize 
+    calls) all the buffers will be reset and calculated from scratch. This 
+    process can be forced at any time, and the limit is exposed so projects can 
+    vary it per blend shape component (possibly this needs to be randomized to 
+    prevent multiple characters all playing a synchronized cutscene from 
+    reintializing thier buffers at the same time).</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Particles</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([109530]&nbsp; rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added a preupdate functor callback to 
+    ptxEffectInst which is initalized to 0 when GetEffectInst is called. </FONT>
+    <LI><FONT face="Times New Roman">Game can set this and receive callbacks 
+    right before the inst updates</FONT> 
+    <LI><FONT face="Times New Roman">Added accessor to an effectinst's collision 
+    set (returns the set or 0 if there is no set)</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([109718]&nbsp; rmptfx)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/109717?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>109717</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 109717 by 
+    tjohnstone@thomjohnston-001 on 2007/07/31 09:32:14</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added alpha tint to SPU 
+      draw</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>Fixed DMA bug where 
+      operator precedence was causing us to improperly get datOwner 
+      pointers</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>DMA in inst data for proper 
+      effect time</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>Don't bother DMAing in 
+      effect rule address since we can get it from the effect inst</FONT> 
+    </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([108955]&nbsp; rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated WIP branch of RMPTFX onto main. 
+    </FONT>
+    <LI><FONT face="Times New Roman">Major changes are: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Update functions have been spilt into 
+      UpdateSetup(), UpdateParallel(), and UpdateFinalize(). </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">On PS3, ptxSprite::UpdateParallel and 
+    ptxModel::UpdateParallel can be run on SPUs (disabled by default at the 
+    moment)</FONT> 
+    <LI><FONT face="Times New Roman">Also WIP on moving all of UpdateFinalize to 
+    SPUs.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([109903]&nbsp; ptcore)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/109902?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>109902</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 109902 by 
+    tjohnstone@thomjohnston-001 on 2007/08/01 03:35:37</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Made SPU draw immediately 
+      wait on the PPU if it runs out of job handles. If there are no job handles 
+      available in the task manager and there are no handles to wait on then it 
+      just doesn't render the effect.</FONT> </LI></UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/109175?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>109175</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 109175 by 
+    neil.walker@msuser-001 on 2007/07/26 11:20:32</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added assert to check if we 
+      are using too many verts when rendering particle</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([110115]&nbsp; ptcore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Turn off ptx spu rendering if SPU_GCM_FIFO 
+    is enabled for now (but it's off by default). </FONT>
+    <LI><FONT face="Times New Roman">The code inserts jump-to-self's that will 
+    no longer work properly under the new system -- but they should no longer be 
+    necessary because the particle rendering can just be done synchronously with 
+    the rest of the command list. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">([110124]&nbsp; rmptfx)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/110122?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>110122</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 110122 by 
+    rschaaf@rschaaf_north2 on 2007/08/02 03:28:24</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Bunch of changes 
+      here…</FONT> 
+      <UL>
+        <LI><FONT face="Times New Roman" color=#000000>GTAs effects were 
+        overrunning the scratch pad for SPU update. So</FONT> 
+        <UL>
+          <LI><FONT face="Times New Roman" color=#000000>Scratchpad has been 
+          increased from 20k to 50k</FONT> 
+          <LI><FONT face="Times New Roman" color=#000000>We always print error 
+          messages from the SPU job on buffer overflow (instead of just when 
+          USE_DEBUG_TRACE is on)</FONT> 
+          <LI><FONT face="Times New Roman" color=#000000>Added a new behavior to 
+          the scratchpad, NullOnOverflow. If we try to read too much, we return 
+          NULL pointers from then on. Also added some accessors to get the total 
+          and used memory.</FONT> 
+          <LI><FONT face="Times New Roman" color=#000000>Sprite update SPU jobs 
+          can now return a status code. In particular if we transfer more than 
+          25k we return a ReallyLarge status, and print out which effect caused 
+          that large of a transfer. If we can't update for some reason (e.g. 
+          we've overfilled the scratch pad) we return an Abort status. In that 
+          case the particle system is updated on the PPU.</FONT> 
+          <LI><FONT face="Times New Roman" color=#000000>RMPTFXMGR.m_UpdateOnPpu 
+          is now #if __PPU not #if __BANK</FONT> 
+    <BR></LI></UL></LI></UL></LI></UL></LI></UL></LI></UL></BODY></HTML>

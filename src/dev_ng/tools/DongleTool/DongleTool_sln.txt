@@ -1,0 +1,32 @@
+set XPROJ=%RAGE_DIR%\base\src %RAGE_DIR%\suite\src %RAGE_DIR%\script\src
+set XPROJ=%XPROJ% %RAGE_DIR%\stlport\STLport-5.0RC5\src
+set TESTERS=DongleTool
+set FILES=DongleTool.cpp DongleTool_psn.h DongleTool_psn.cpp DongleTool_xenon.h DongleTool_xenon.cpp
+set XBOX_TITLE_ID=54540840
+set FORCE_INCLUDE=;basetypes.h;DongleTool_config.h
+set OUTPUT_NAME_PATTERN=DongleTool_PLATFORM_CONFIG.EXT
+
+rem ===========================================================================
+rem Rage libraries
+rem ===========================================================================
+set LIBS_CORE=%RAGE_DIR%/base/src/vcproj/RageCore/RageCore.vcproj 
+set LIBS_STLPORT=%RAGE_DIR%/stlport/STLport-5.0RC5/src/stlport.vcproj
+set LIBS_GFX=%RAGE_DIR%/base/src/vcproj/RageGraphics/RageGraphics.vcproj 
+set LIBS_NETWORK=%RAGE_DIR%/base/src/vcproj/RageNet/RageNet.vcproj 
+set LIBS_RAGE=%LIBS_CORE% %LIBS_STLPORT% %LIBS_GFX% %LIBS_NETWORK% 
+
+rem ===========================================================================
+rem Game libraries
+rem ===========================================================================
+
+rem ===========================================================================
+rem Game specifics
+rem ===========================================================================
+set LIBS=%LIBS_RAGE% 
+
+set XPROJ_IS_EXTERNAL=true
+
+set IGNORE_GUIDS=757D18DA-B1EA-414D-A19D-BC584734BB48
+
+set XPROJ=%RAGE_DIR%\base\src %RAGE_DIR%\suite\src %RAGE_DIR%\script\src
+set XPROJ=%XPROJ% %RAGE_DIR%\stlport\STLport-5.0RC5\src

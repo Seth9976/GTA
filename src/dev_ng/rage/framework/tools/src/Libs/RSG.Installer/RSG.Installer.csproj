@@ -1,0 +1,117 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{22BCC800-9E7A-4F7E-A39D-88B8E044D9EB}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RSG.Installer</RootNamespace>
+    <AssemblyName>RSG.Installer</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <Prefer32Bit>false</Prefer32Bit>
+    <WarningLevel>4</WarningLevel>
+    <WarningsNotAsErrors>0612;0618</WarningsNotAsErrors>
+    <TreatWarningsAsErrors>True</TreatWarningsAsErrors>
+    <ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>None</ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <Prefer32Bit>false</Prefer32Bit>
+    <WarningLevel>4</WarningLevel>
+    <WarningsNotAsErrors>0612;0618</WarningsNotAsErrors>
+    <TreatWarningsAsErrors>True</TreatWarningsAsErrors>
+    <ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>None</ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Xml" />
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="DCCToolSet.cs" />
+    <Compile Include="ToolsInstaller.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\..\..\..\..\..\3rdparty\dev\cli\P4.Net\src\P4API\P4API.csproj">
+      <Project>{4706b526-42f0-420e-9cf2-b0ab775c8e47}</Project>
+      <Name>P4API</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Base.Configuration\RSG.Base.Configuration.csproj">
+      <Project>{7ff0f5e8-a94b-49a4-b659-9e3e5fc34cf7}</Project>
+      <Name>RSG.Base.Configuration</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Base\RSG.Base.csproj">
+      <Project>{b7441053-e1c0-47de-b9b1-3b1e8f1f46ee}</Project>
+      <Name>RSG.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Interop.Autodesk3dsmax\RSG.Interop.Autodesk3dsmax.csproj">
+      <Project>{1cc34020-638f-474e-8c31-3749637d6749}</Project>
+      <Name>RSG.Interop.Autodesk3dsmax</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Interop.AutodeskMotionBuilder\RSG.Interop.AutodeskMotionBuilder.csproj">
+      <Project>{b553e312-8c2a-4b1b-b380-5a984c387354}</Project>
+      <Name>RSG.Interop.AutodeskMotionBuilder</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Interop.AutodeskMudbox\RSG.Interop.AutodeskMudbox.csproj">
+      <Project>{0e8416f9-dea7-440e-9fb7-c5c83af1f922}</Project>
+      <Name>RSG.Interop.AutodeskMudbox</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.SourceControl.Perforce\RSG.SourceControl.Perforce.csproj">
+      <Project>{85d9f36d-4706-4d3e-9c4b-d7fb4a7a830d}</Project>
+      <Name>RSG.SourceControl.Perforce</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Interop.Microsoft\RSG.Interop.Microsoft.csproj">
+      <Project>{d60a927e-ab34-4307-b06f-c075f349ad0d}</Project>
+      <Name>RSG.Interop.Microsoft</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\ui\libs\RSG.Editor.Controls\RSG.Editor.Controls.csproj">
+      <Project>{46a3d480-2e10-4fe7-9437-dd296cabae1a}</Project>
+      <Name>RSG.Editor.Controls</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\ui\libs\RSG.Editor\RSG.Editor.csproj">
+      <Project>{98738eba-2919-433a-a584-94f074cd463a}</Project>
+      <Name>RSG.Editor</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <COMReference Include="IWshRuntimeLibrary">
+      <Guid>{F935DC20-1CF0-11D0-ADB9-00C04FD58A0B}</Guid>
+      <VersionMajor>1</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

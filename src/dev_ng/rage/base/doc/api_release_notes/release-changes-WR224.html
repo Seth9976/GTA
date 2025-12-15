@@ -1,0 +1,592 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR224 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.2900.3059" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Michael Erickson<BR><B>Sent:</B> Thursday, April 19, 2007 
+4:33 PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> 
+RAGE - WR224 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P><FONT face="Times New Roman">RAGE users,</FONT> </P>
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the WR224 release of RAGE.&nbsp; 
+</FONT><BR><FONT face="Times New Roman" color=#000000>This list is intended to 
+capture changes that end-users of Rage should be aware of – e.g. changes to 
+</FONT><BR><FONT face="Times New Roman" color=#000000>API, functionality, module 
+structure, resource versions, command-lines, code semantics, supported external 
+tools,</FONT><FONT face="Times New Roman" color=#0000ff></FONT> <FONT 
+face="Times New Roman" color=#000000>etc.&nbsp; </FONT></P>
+<P><FONT 
+face="Times New Roman">_____________________________________________<BR></FONT><BR><B><FONT 
+face=Arial color=#0000ff>Miscellaneous</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([96364]&nbsp; system)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">STABILITY IMPROVEMENTS</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">changed MaxTasks back to 64, which is the 
+      max value of which can be Read from The Fucking Manual; which is rarely 
+      read. ( if I took the care to RTFM 3 days ago I wouldn't feel like I just 
+      lost 3 days of my working life ). *sigh*</FONT> 
+      <LI><FONT face="Times New Roman">also added a few asserts to catch 
+      possible bad cases and moved a semaphore up a bit to avoid possible crack 
+      in mt racing.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([96366]&nbsp; system)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API ADDITION</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">added method to pop memory off the top of 
+      the mini heap, for stack-like allocator usage.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([96651]&nbsp; ps3boot) Enabled DRM version 
+  now that it's standard in 160. Added 160-compatible package. Had to rename it 
+  because the utility got a lot stricter about the naming.</FONT> 
+  <LI><FONT face="Times New Roman">([96652]&nbsp; exes)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Updated to accept the actual .self file 
+    name for consistency with ps3boot.exe. Also handles -t switch correctly, and 
+    will pass more than eight user parameters down.</FONT> 
+    <LI><FONT face="Times New Roman">The idea here is that it's probably faster 
+    to waste a bit of time stripping the elf locally instead of squiring the 
+    whole thing over TCPIP. For GTA, a 386M elf gets stripped down to 27M prior 
+    to transfer.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([96315]&nbsp; text)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">integrate up to rage </FONT>
+    <LI><FONT face="Times New Roman">added func to retrieve a string by it's 
+    stringID hash value </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">([96545]&nbsp; rag ActiproSoftware 
+  TestApplication-CSharp.Net20 Dynamic Lexers SimpleAddon C%23 )</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Updated ActiproSoftware Syntax Editor to 
+    version 4.0.246</FONT> 
+    <LI><B><FONT face="Times New Roman">BUGS FIXED</FONT></B> 
+    <UL>
+      <LI><FONT face="Times New Roman">ENUM_TO_INT can be a datatype when used 
+      in a subroutine parameter list</FONT> 
+      <LI><FONT face="Times New Roman">Wasn't properly dealing with STRUCT&amp; 
+      in all situations.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([97134]&nbsp; overview_helpgenerator 
+  HelpGenerator HelpGeneratorCore HelpGeneratorUI)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">BUG FIXES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">The check to enable/disable the Generate, 
+      Install, and Uninstall buttons was incorrect and could result in the 
+      buttons never becoming enabled. </FONT>
+      <LI><FONT face="Times New Roman">Overview dox files should end with 
+      "_help2.dox". Renamed<I> overview_helpgenerator.dox</I> accordingly. 
+      </FONT>
+      <LI><FONT face="Times New Roman">After generating once, generating again 
+      would always regenerate. Should have been "help files are up to date". 
+      </FONT>
+      <LI><FONT face="Times New Roman">Reverted some files that should have been 
+      reverted only if unchanged. </FONT>
+      <LI><FONT face="Times New Roman">Left some files that should have been 
+      deleted. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">MISC</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added</FONT><I> <FONT 
+      face="Times New Roman">install.bat</FONT></I><FONT face="Times New Roman"> 
+      to conveniently check out and copy binaries to 
+      //rage/dev/base/doc/shared/bin/ when desired</FONT> 
+      <LI><FONT face="Times New Roman">Better error results and display</FONT> 
+      <BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tools</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([96357]&nbsp; rexBase rexRAGE) Adding 
+  support for specifying per bone/track animation compression values.</FONT> 
+  <LI><FONT face="Times New Roman">([96962]&nbsp; 
+  rageUsefulCSharpToolClasses)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">BUG FIXES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Fixed spelling error with</FONT><I> <FONT 
+      face="Times New Roman">occurred</FONT></I><FONT face="Times New Roman"> 
+      </FONT>
+      <LI><FONT face="Times New Roman">Fixed error text on 
+      rageNXN.UndoCheckOutFile() </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Added</FONT><I> <FONT 
+      face="Times New Roman">onlyIfUnchanged</FONT></I><FONT 
+      face="Times New Roman"> parameter to ragePerforce.RevertFile, allowing you 
+      to revert only if the file is unchanged.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([97151]&nbsp; rageToolBuilder)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">BUGS</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">bACTUALLY_DO_IT allows developers such as 
+      Kevin, Todd and myself to skip certain operations for testing purposes 
+      when we run the ToolBuilder from our own machines. Reverting all of our 
+      checked out files in Perforce should be one of those items that is 
+      controlled by this variable. I just lost a bunch of work :(. 
+    </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">USER INTERFACE CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added -logFolderPostfix command line 
+      parameter to optionally add a postfix to the end of the log folder to make 
+      it easier to browse the logs for certain code lines. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">MISC</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Breaking out the non-Incredibuilds into a 
+      list that can be more easily edited.</FONT> 
+      <LI><FONT face="Times New Roman">Updated bat files with -logFolderPostfix 
+      </FONT><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Vector</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([97140]&nbsp; vector)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API ADDITION</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">added a vectorized vesion: NormalizeSafeV 
+      </FONT>
+      <LI><FONT face="Times New Roman">RecipSqrtV was accidentally disabled ( 
+      defaulted to slow scalar version ). Enabled now. </FONT>
+      <LI><FONT face="Times New Roman">Had to move VEC3_* forward defines to top 
+      of vector3.h </FONT><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Graphics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([96313]&nbsp; grmodel rmcore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">We no longer internally render skinned 
+    objects with the identity matrix. Instead, we render with a world matrix set 
+    to the .d component of the root global matrix to avoid imprecision in the 
+    vertex shaders (transforming a small vertex by a large translation and then 
+    an opposing large translation is not the same as transforming a small vertex 
+    by a combined transform). </FONT>
+    <LI><FONT face="Times New Roman">Originally I wanted AttachModelRelative, 
+    etc, to return this matrix directly but that would have had maddening API 
+    implications. So instead we set up the new world matrix, and then subtract 
+    out the new translation "just in time" right before shoving the matrices 
+    down to the vertex shader. Ugly as hell, but the lesser of two evils.</FONT> 
+    </LI></UL>
+  <LI><FONT face="Times New Roman">([96632]&nbsp; sample_grcore gizmo grcore 
+  rmcore shaderlib shaders sample_simpleworld grrope)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Reverting change 96520 </FONT>
+    <LI><FONT face="Times New Roman">Actually only reverting part of it. The 
+    part that affects a bunch of existing API's and massively reorders the 
+    global shader variable registers, affecting every single project whether 
+    they wanted the feature or not. </FONT>
+    <LI><FONT face="Times New Roman">Original change description: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Change 96520 by 
+      tjohnstone@sanw-tjohnstone on 2007/04/13 14:23:20 </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">Add framework for keeping previous world 
+    and view matrices about, so that we can do velocity buffer styley motion 
+    blur. </FONT>
+    <LI><FONT face="Times New Roman">Also reworked texture and render target 
+    classes to play more nicely with MRTs and got them working properly on 
+    PS3.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([96289]&nbsp; shadercontrollers) Added hooks 
+  for fogging the skyhat. These are optional, if you don't have fogging code 
+  included in your sky shader they won't do anything.</FONT> 
+  <LI><FONT face="Times New Roman">([96520]&nbsp; sample_grcore gizmo grcore 
+  grpostfx grshadowmap rmcore shaderlib </FONT><FONT face="Times New Roman" 
+  color=#000000>shaders sample_simpleworld)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Add framework for keeping 
+    previous world and view matrices about, so that we can do velocity buffer 
+    styley motion blur. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Also reworked texture and 
+    render target classes to play more nicely with MRTs and got them working 
+    properly on PS3.</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>RAG and Bank</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([96491]&nbsp; bank rag ragCore)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">BUGS FIXED</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">The Color widget would constantly send 
+      the CHANGED event because we were never setting m_PrevValue correctly. 
+      </FONT>
+      <LI><FONT face="Times New Roman">Rag would take up up to 50% of the cpu on 
+      a multi-core machine and up to 100% on a single-core machine due to 
+      Socket.Poll() == teh evil. Now using Socket.Select() to determine when 
+      pipes have data or lost a connection (at which point the Poll function 
+      confirms the lost connection). </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added INampedPipe.Socket property </FONT>
+      <LI><FONT face="Times New Roman">Added RageApplication.TheOutputPipe 
+      property</FONT> 
+      <LI><FONT face="Times New Roman">Added RageApplication.TheBankPipe 
+      property</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([96565]&nbsp; bank rag ragCore)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>INTEGRATED CHANGESET 
+    </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/96491?ac=10"><B><U><FONT 
+    face="Times New Roman" 
+    color=#000000>96491</FONT></U></B></A><B><U></U></B><U></U><U></U> 
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 96491 by 
+    adickinson@sanw-adickinson on 2007/04/13 13:08:11</FONT></U> 
+    <UL>
+      <LI><B><FONT face="Times New Roman" color=#000000>BUGS FIXED</FONT></B> 
+      <UL>
+        <LI><FONT face="Times New Roman" color=#000000>The Color widget would 
+        constantly send the CHANGED event because we were never setting 
+        m_PrevValue correctly.</FONT> 
+        <LI><FONT face="Times New Roman" color=#000000>Rag would take up up to 
+        50% of the cpu on a multi-core machine and up to 100% on a single-core 
+        machine due to Socket.Poll() == teh evil. Now using Socket.Select() to 
+        determine when pipes have data or lost a connection (at which point the 
+        Poll function confirms the lost connection).</FONT> </LI></UL>
+      <LI><B><FONT face="Times New Roman" color=#000000>API CHANGES</FONT></B> 
+      <UL>
+        <LI><FONT face="Times New Roman" color=#000000>Added INampedPipe.Socket 
+        property</FONT> 
+        <LI><FONT face="Times New Roman" color=#000000>Added 
+        RageApplication.TheOutputPipe property</FONT> 
+        <LI><FONT face="Times New Roman" color=#000000>Added 
+        RageApplication.TheBankPipe property</FONT> 
+  <BR></LI></UL></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Scripting</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([96557]&nbsp; 
+  overview_scripteditor ragScriptEditor ragScriptEditorShared)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>INTEGRATED CHANGESET 
+    </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/95828?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#000000>95828</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 95828 by 
+    adickinson@sanw-adickinson on 2007/04/06 18:21:08</FONT></U> 
+    <UL>
+      <LI><B><FONT face="Times New Roman" color=#000000>BUGS FIXED</FONT></B> 
+      <UL>
+        <LI><FONT face="Times New Roman" color=#000000>Ctrl+P was in conflict 
+        between the</FONT><I> <FONT face="Times New Roman" 
+        color=#000000>Print</FONT></I><FONT face="Times New Roman" 
+        color=#000000> and</FONT><I> <FONT face="Times New Roman" 
+        color=#000000>Go To Previous Bookmark</FONT></I><FONT 
+        face="Times New Roman" color=#000000> commands. Removed the shortcut 
+        from the</FONT><I> <FONT face="Times New Roman" 
+        color=#000000>Print</FONT></I><FONT face="Times New Roman" 
+        color=#000000> command.</FONT> 
+        <LI><FONT face="Times New Roman" color=#000000>Ctrl+L was in conflict 
+        between the</FONT><I> <FONT face="Times New Roman" color=#000000>Cut 
+        Line to Clipboard</FONT></I><FONT face="Times New Roman" color=#000000> 
+        and</FONT><I> <FONT face="Times New Roman" color=#000000>Clear 
+        Bookmarks</FONT></I><FONT face="Times New Roman" color=#000000> 
+        commands. Changed</FONT><I> <FONT face="Times New Roman" 
+        color=#000000>Clear Bookmarks</FONT></I><FONT face="Times New Roman" 
+        color=#000000> to Ctrl+Alt+L for added safety.</FONT> 
+        <LI><FONT face="Times New Roman" color=#000000>Shift+Insert was in 
+        conflict between the</FONT><I> <FONT face="Times New Roman" 
+        color=#000000>Insert Code Snippet</FONT></I><FONT face="Times New Roman" 
+        color=#000000> and</FONT><I> <FONT face="Times New Roman" 
+        color=#000000>Paste From Clipboard</FONT></I><FONT 
+        face="Times New Roman" color=#000000> commands. Removed the</FONT><I> 
+        <FONT face="Times New Roman" color=#000000>Shift+Insert Paste From 
+        Clipboard</FONT></I><FONT face="Times New Roman" color=#000000> command 
+        because that operation can be done with Ctrl+V.</FONT> </LI></UL>
+      <LI><B><FONT face="Times New Roman" color=#000000>USER INTERFACE 
+      CHANGES</FONT></B><FONT face="Times New Roman" color=#000000>\</FONT> 
+      <UL>
+        <LI><FONT face="Times New Roman" color=#000000>After removing 
+        the</FONT><I> <FONT face="Times New Roman" color=#000000>Shift+Insert 
+        Paste From Clipboard</FONT></I><FONT face="Times New Roman" 
+        color=#000000> command, it seemed appropriate to remove two other 
+        duplicates: Ctrl+Insert for</FONT><I> <FONT face="Times New Roman" 
+        color=#000000>Copy to Clipboard</FONT></I><FONT face="Times New Roman" 
+        color=#000000> and Shift+Delete for</FONT><I> <FONT 
+        face="Times New Roman" color=#000000>Cut to Clipboard</FONT></I><FONT 
+        face="Times New Roman" color=#000000>. Ctrl+C still copies and Ctrl+X 
+        still cuts.</FONT> 
+        <LI><FONT face="Times New Roman" color=#000000>Added</FONT><I> <FONT 
+        face="Times New Roman" color=#000000>Document Editor Keyboard 
+        Commands</FONT></I><FONT face="Times New Roman" color=#000000> topic to 
+        help file.</FONT> 
+        <LI><FONT face="Times New Roman" color=#000000>Added</FONT><I> <FONT 
+        face="Times New Roman" color=#000000>Window Navigation Keyboard 
+        Commands</FONT></I><FONT face="Times New Roman" color=#000000> topic to 
+        help file.</FONT> </LI></UL>
+      <LI><B><FONT face="Times New Roman" color=#000000>TESTABLES</FONT></B> 
+      <UL>
+        <LI><FONT face="Times New Roman" color=#000000>Ctrl+PageDown and 
+        Ctrl+PageUp are in conflict between Dockable Window navigation and 
+        moving the caret in the Editor window (navigation takes precedence). I'm 
+        speaking with the SandDock people to see if I can resolve this so it can 
+        behave like Visual Studio.</FONT> <BR></LI></UL></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>AI</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([96299]&nbsp; ainavigationbuild) Made some 
+  switches from phLevelBase to phLevelNew, since phLevelBase no longer declares 
+  an interface that's adequate for this code. Should fix compile errors in 
+  'rage/suite/tools/ainavigationbuild/buildincrementalapp' that we apparently 
+  have had for a while.</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Networking</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([97008]&nbsp; rline)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added rlUpload to rline. This allows 
+    uploading, downloading, querying, rating, and deleting files stored on a 
+    file server (Gamespy's Sake). This can be used for uploading things like 
+    screenshots, movies, custom data, etc, and anything uploaded can be rated by 
+    players, if the game desires. </FONT>
+    <LI><FONT face="Times New Roman">Currently rlUpload only works on PS3 and 
+    PC, though it is planned to also be used in the LSP title server for both 
+    MC4's Rate My Ride and screenshots. </FONT>
+    <LI><FONT face="Times New Roman">Added rlGamerHandle::ToString() and 
+    FromString() methods, which hides platform-specific data, and is useful for 
+    getting handles into a Sake-friendly form. </FONT>
+    <LI><FONT face="Times New Roman">Changed platform-specific blocks that wrote 
+    gamerhandles to use ToString()/FromString() instead. </FONT>
+    <LI><FONT face="Times New Roman">Removed a lot of dead code in 
+    rlGamespySake.</FONT> 
+    <LI><FONT face="Times New Roman">Removed commented out Sake tests in 
+    rlGamespy.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([97179]&nbsp; rline xlast2c sample_snet 
+  exes)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added support for type double fields in 
+    rlSchema, as the MU and SIGMA properties are in that format.</FONT> 
+    <LI><FONT face="Times New Roman">Updated XLAST2C to match.</FONT> 
+  <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Audio</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([96690]&nbsp; audioengine audiosoundtypes) - 
+  added ability to set EffectRoute via sound initParams</FONT> 
+  <LI><FONT face="Times New Roman">([96673]&nbsp; Rave.Plugins Nodes 
+  Rave.SpeechImport rave search WaveBrowser WaveSlotEditor) Gesture tool added 
+  as a plugin. Funtionality to search wave names and run plugins on results 
+  added. </FONT>
+  <LI><FONT face="Times New Roman">([96681]&nbsp; libmetadata metadatacompiler 
+  audprojectsettings rave)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Metadata compiler changes. </FONT>
+    <LI><FONT face="Times New Roman">Enums now contain an extra element AUD_NUM_ 
+    to define the upper bound for iteration purposes. </FONT>
+    <LI><FONT face="Times New Roman">Added the ability to wrap any code 
+    generated metadata into a unique namespace via projectSettings.</FONT> 
+  </LI></UL>
+  <LI><FONT face="Times New Roman">([96276]&nbsp; rave SoundHeirarchyViewer) 
+  categories sorted without sorting the sound heirarchy </FONT><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([96278]&nbsp; physics)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Made manifold's and collider's calls to 
+    profile drawing check GetEnabled() instead of calling Begin() and End() to 
+    fix hangs from duplicate draw manager initializations now that profile 
+    drawing calls sysSpinLockLock</FONT> 
+    <LI><FONT face="Times New Roman">Removed redundant calls to set viewport 
+    identity matrix, which crash now that Begin() is not called</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([96377]&nbsp; physics)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">PERFORMANCE CHANGE</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added contact group merging ( called 
+      "soft islands" ) functionality. If will merge small contact groups 
+      together to create one larger LCP problem, it is more effiient to solve 
+      due to lower task/cache-load overhead. </FONT>
+      <LI><FONT face="Times New Roman">Only merges ordinally adjacent islands, 
+      since that was much easier to implement. </FONT>
+      <LI><FONT face="Times New Roman">I can create contrived examples where 
+      this results in a huge performance increase, or a huge ( relative ) 
+      performance penalty. So, I'll just apply my standard 3%/per day rate and 
+      say 9% over-all real-game performance increase for physics sub-system. 
+      </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman">tune with the 
+        function:<BR>SetMaxSoftIslandSize<BR>or<BR>the widget:<BR>rage - Physics 
+        -&gt; Simulator -&gt;Max contacts limit for soft island</FONT> 
+      </LI></UL></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([96441]&nbsp; pharticulated) Renamed 
+  articulated body inertia's I, H and m_MassMatrix to m_InvInertia, 
+  m_CrossInertia and m_Mass, to be searchable and descriptive </FONT>
+  <LI><FONT face="Times New Roman">([96468]&nbsp; physics system) Integrating 
+  Klaas's change from 96256 to turn off the mini heap where we are calling a 
+  user callback function. We don't know what the user will need to do during a 
+  callback, so having the mini heap active is a bad idea. He also included a 
+  cleaner way to turn the mini heap off and back on again that we are using for 
+  that purpose throughout the rest of the contact manager.</FONT> 
+  <LI><FONT face="Times New Roman">([96595]&nbsp; phbound) Changed 
+  phBoundGrid::CalculateExtends/Load_v110 to use a bounding box no larger than 
+  the contained geometry nor the grid. Previously the bounding box size was 
+  always the grid bounding box, which may have been larger than the contained 
+  geometry.</FONT> 
+  <LI><FONT face="Times New Roman">([96356]&nbsp; phcore) Added 
+  ComputeUnitNormal and ComputeNonUnitNormal to phPolygon, which compute and 
+  </FONT><FONT face="Times New Roman" color=#000000>return the polygon normal 
+  vector from the vertices and the area instead of returning the member normal - 
+  this will be used later with an option to change POLY_MAX_VERTICES from 4 to 
+  3</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([96347]&nbsp; phbound 
+  phcore)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>INTEGRATED CHANGESET 
+    </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/96346?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#000000>96346</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 96346 by 
+    rmack@RMACK2-mc4 on 2007/04/12 15:54:18</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added the ability to 
+      enable/disable the quad flattening in debug draw. Artists wanted to still 
+      be able to visualize the original polygons.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>Added an additional debug 
+      draw mode to the debug draw mode cycle on start-A. After solid bounds is 
+      now solid bounds unflattened.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([96853]&nbsp; physics)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added an optional exclude instance list to 
+    shape tests</FONT> 
+    <LI><FONT face="Times New Roman">Added GetNextOctreeCell for batched shape 
+    tests, just so that it calls the batched KeepTesting</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([96736]&nbsp; phbullet)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added contact filtering and disabled 
+    contact normal clamping. Contact filtering is another way to handle the 
+    problem that was being addressed by contact normal clamping, that is, 
+    handling edge collisions with polygons where the edge would have actually 
+    been protected by a neighboring polygon. Contact filtering does not create 
+    contacts in those cases whereas contact normal clamping adjusts the normals 
+    such that they're not in that situation any more. </FONT>
+    <LI><FONT face="Times New Roman">Added #defines to control both contact 
+    filtering and contact normal clamping in case the contact filtering causes 
+    problems or is suspected of such. I've taken care to not touch/affect the 
+    CCD path in doing this (by specifically excluding it), although the same 
+    filtering should probably be applied there as well (and the CCD code is set 
+    up well to fit into the way this filtering gets its input).</FONT> 
+    <LI><FONT face="Times New Roman">Also commented some things, renamed a few 
+    variables to be more specific and re-arranged a few pieces of code to be 
+    more logically grouped and ordered.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([96922]&nbsp; physics)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Switched all of the GetEnabled() and most 
+    of the Begin() calls over to WillDraw(). Since GetEnabled() doesn't check 
+    whether its parents are turned on, I don't see much actual reason to use 
+    that.</FONT> 
+    <LI><FONT face="Times New Roman">This seems to restore the majority of the 
+    profile drawing to both a running and correctly functioning state. If you 
+    find other options that hang when selected, look for PFD_XXX.Begin() calls 
+    that should be changed to PFD_XXX.WillDraw(). If you find other options that 
+    aren't respecting the selections of their parents, look for 
+    PFD_XXX.GetEnabled() calls that should be changed to 
+    PFD_XXX.WillDraw().</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([97067]&nbsp; physics) Added friction and 
+  elasticity to constraints, and made contacts use the constraint's friction and 
+  elasticity instead of setting them to zero - friction and elasticity in 
+  constraints default to zero and can be set when the constraint is 
+  created</FONT> 
+  <LI><FONT face="Times New Roman">([97143]&nbsp; phbound)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">PERFORMANCE CHANGE</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Optimized 
+      LocalGetSupportingVertexWithoutMargin, which is called often during 
+      collision detection. This function got 33% faster, which translates to 
+      about 25% faster overall for the shape.</FONT> 
+      <LI><FONT face="Times New Roman">MC4 Cars should go faster now. ( or any 
+      use of curvedgeom )</FONT> <BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Animation</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([96885]&nbsp; cranimation crmotiontree 
+  RageSuiteCreature)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added AddN node, plus add N functionality 
+    to composer and anim frame.</FONT> 
+    <LI><FONT face="Times New Roman">Needed to port mover calculations for 
+    R*North into the motion tree. Not yet tested! </FONT>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">crmtNode/RequestN [ADDED] </FONT>
+      <LI><FONT face="Times New Roman">crmtNode/RequestBlendN [some 
+      functionality moved into new base cmrtNode/RequestN] </FONT>
+      <LI><FONT face="Times New Roman">crmtNode/RequestAddN [ADDED] </FONT>
+      <LI><FONT face="Times New Roman">crmtComposer::Push/StackAddN [ADDED] 
+      </FONT>
+      <LI><FONT face="Times New Roman">crAnimFrame::AddN [ADDED] </FONT>
+      <LI><FONT face="Times New Roman">Various Get/SetBlendWeight[Rate] 
+      functions have had the blend term removed - they have moved into the base 
+      class that supports both blending and adding.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([97042]&nbsp; crmotiontree) Added support 
+  for forced absolute composites on animation node (needed to cope with R*North 
+  mover calculations moving into motion tree). </FONT><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Particles</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([96617]&nbsp; ParticleEditor rmptfx 
+  exes)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">all PtxRule keyframe properties are now 
+    consolidated within the ptxRulePropList classes </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">props can now easily be added to all 
+      types of rules or to specific types of rules </FONT>
+      <LI><FONT face="Times New Roman">constructs default keyframes for those 
+      that have not been loaded </FONT>
+      <LI><FONT face="Times New Roman">uses static list of UI data to conserve 
+      memory </FONT>
+      <LI><FONT face="Times New Roman">handles manipulation of basic particle 
+      elements like acceleration/dampening/color/noise etc... </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">Added resourcing constructors and struct 
+    defs to ptxproplists </FONT>
+    <LI><FONT face="Times New Roman">Moved generic per/particle data into 
+    ptdpoint, consolidated and removed extra data </FONT>
+    <LI><FONT face="Times New Roman">changed the way rules are "inited" so they 
+    all pass thru the safeguarded postload function wether resourcing or loading 
+    from xml</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">this ensures that new properties will 
+      never assert due to lack of keyframes. </FONT>
+      <LI><FONT face="Times New Roman">removed ptxmodel/ptxsprite shutdown and 
+      initclass methods </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">Upped Version numbers on all file types to 
+    4.0 (due to property movement) </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Backwards compatibility in place 
+      </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">Updated ptxInterface with new modelrule 
+    properties </FONT>
+    <LI><FONT face="Times New Roman">new ptxinterface binary </FONT>
+    <LI><FONT face="Times New Roman">Updated ptxmodelrules with all the 
+    meaningfull ones from ptxsprites</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([96916]&nbsp; rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added support for making pgDictionaries of 
+    rmptfx rules. </FONT>
+    <LI><FONT face="Times New Roman">Also created 
+    rmPtfxManager::ResourcedFxList, a class containing 3 pgDictionaries, one for 
+    each rule type.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([96835]&nbsp; rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Inactive instances will draw using yellow 
+    labels </FONT>
+    <LI><FONT face="Times New Roman">Active instances will draw using white 
+    labels</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([97035]&nbsp; rmptfx srorc)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Bunch of resourcing changes to support 
+    resourcing shader vars. </FONT>
+    <LI><FONT face="Times New Roman">Srorc can build resources for an fxlist. 
+    Given a foo.fxlist it also looks in the same dir for foo.emitlist and 
+    foo.ptxlist, for the list of .emitrule and .ptxrule files to put into the 
+    resource. </FONT>
+    <LI><FONT face="Times New Roman">When building resources: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Pointers to UI data (like the shader 
+      var's m_Info) will be NULL and fixed up when loaded. </FONT>
+      <LI><FONT face="Times New Roman">ptxManager::LoadTexture returns NULL 
+      </FONT>
+      <LI><FONT face="Times New Roman">instead of storing a pointer to the 
+      effect for spawn on birth / death effects, we store the hash code of the 
+      effect name.</FONT> </LI></UL></LI></UL></LI></UL></BODY></HTML>

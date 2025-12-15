@@ -1,0 +1,220 @@
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>	void InitChain (phBoundComposite& compositeBound, bool threeDofJoints=true, const Matrix34& bodyMatrix=M34_IDENTITY, bool interlinked=false);<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>netMessage::Read() no longer takes nor returns a read offset.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>Changes corresponding to net module api changes<br>
+</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>atFixedArray::Push(_T t) -&gt; Push(const _T& t)<br>atFixedArray::Find(const _T t, int start = 0) -&gt; Find(const _T & t, int start = 0)<br>atFixedArray::ReverseFind(const _T t, int start = -1) -&gt; ReverseFind(const _T & t, int start = -1)<br>atFixedArray::BinarySearch(const _T t) -&gt; BinarySearch(const _T & t)<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>scrProgram::GetGlobalsOriginal and GetStaticsOriginal</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>added phVerletCloth::IsVertPinned()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>deEdge::m_Neighbor is now protected. Use deEdge::SetNeighbors() or deEdge::UnsafeSetNeighbor() (if necessary).<br><br>Added deEdge::GetPrimaryEdge() that returns either this or this's neighbor, depending on which is the primary edge.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added deMesh::CreateFromFile. Given a file name, if it contains .mesh it will open it as a mshMesh and convert to a deMesh. Otherwise it opens the file as a deMesh<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>phBound's ref count now initializes to 1, which is more similar to the rest of RAGE.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>ADDED: <b><br>void audManager::SetEffectOutputMix(int effectIndex, float dyrVolume, float wetVolume);<br>void audManager::SetEffectParameter(int effectIndex, EffectParameters paramType, float paramValue);</b><br><br>For the SetEffectParameter() API, the available EffectParameters are enumerated in rageaudio.h (with string versions in rageaudio.cpp).  The value of paramValue is totally dependant on the paramType, so validation is not done until the command reaches the driver level.  Also, the paramter types that are valid for a given effect are not evaluated until the driver level so, for example, specifying PARAM_CUTOFF_FREQUENCY to the index at which the delay effect resides, will currently assert.  However, this means you can write reasonable looking code like: <br>audManager::SetEffectParameter(0, PARAM_DELAY_TIME, 200.0f); without requiring a lot of high-level management.<br><b><br>void audSfx::SetEffect(int fxIndex);<br>void audSfx::SetEffectVolume(float volume);<br><br>void audStream::SetEffect(int fxIndex);<br>void audStream::SetEffectVolume(float volume);<br><br>void audVoiceSfx::SetEffect(int effectIndex);<br>void audVoiceStream::SetEffect(int effectIndex);<br><br>void audControl::SetEffect(int effectIndex);<br></b><br>Full documentation is in the header files, but basically for the above APIs that take an effect index, the index can be 0 to [numEffects - 1] (as listed in effects.list) or EFFECT_INDEX_NONE (as defined in rageaudio.h) to cancel effect routing.<br><br>Note that until August (hopefully) I will not be implementing an audControl::SetEffectLevel() function since audControl::SetReverb() currently does the same job.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>-nullhardware flag causes D3D__NullHardware global to be set at startup (which disables all gpu traffic, letting you concentrate on CPU-side performance).  If -frametime is also enabled, it will print the frame results to the TTY once every 100 frames.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Changed the semantics on sysMessageQeue Push and Pop; Push now returns the address in the queue of the object just pushed, and Pop now returns a reference to the queue entry instead of copying it.<br><br>
+pgRscBuilder::CancelStream and pgStreamer::Cancel added.<br>pgStreamer::Read now returns a non-null handle on success which you can use to cancel the request before it is finished.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New global command line options -dumpleaks, -logmemory, and -logallocstack.<br>-dumpleaks writes all memory leaks (by alloc id) to the specified file.<br>-logmemory writes all memory alloc and free operations on the main heap to the specified file.<br>-logallocstack requires -logmemory and also logs the stack traceback for every alloc and free.  This is really slow at present.<br>
+<br>sysMemAllocator::EndLayer now accepts a second parameter (may be null) of a file to write all leak alloc id's to.<br><br>
+sysStack::DisplayLine is a new function pointer higher-level code can tweak to control how traceback info is shown.<br><br>
+</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>fragInst::GetBroken really returns whether the instance was ever activated. New function fragInst::GetPartBroken, a convenience function to return whether any parts have broken off the instance.<br><br>viewfrag.exe now loads from ASCII by default. The filename must now include the actual path of the .type file (e.g. $/fragments/hotdogred_rex/entity.type instead of $/fragments/hotdogred_rex). You can specify -fragrsc if you want to resource/page fragment type data in viewfrag.<br><br>Changed fragTuneStruct::AddArchetypeWidgets to accept a fragType instead of a fragTypeStub, so you can use in-game tuning even if you're not using the fragment manager to page type data.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>First bkBank parameter of fragTuneStruct::AddArchetypeWidgets removed, now the bank passed to AddWidgets is always used.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added fragInst::Reset, which safely moves the instance to its original position.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>In the <b>EffectParameters</b> enum, changed <b>PARAM_CUTOFF_FREQUENCY</b> to just<b> PARAM_FREQUENCY</b> as this parameter represents the cutoff frequency for filters configured as low or high pass, but <i>center</i> frequency for filters configured as band pass/stop (or parametric EQs, etc.).  Also added <b>PARAM_BANDWIDTH</b> and <b>PARAM_MODE</b>.<br><br>Added a new <b>FilterModes</b> enumeration (and associated strings list in rageaudio.cpp) for calling out the different modes in which general purpose filter sections like our bi-quad can operate.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added:<br><b>static void audManager::EnableEffect(int fxIndex, bool shouldBeEnabled);</b></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>fragManager::SetInterestCenter(const Vector3&) is now fragManager::SetInterestFrustum(const grcViewport&, const Matrix34&).<br><br>fragInst::PreImpactCheck must now be called from any derived classes' PreImpactCheck's.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>gzGizmo::SetManager(gzManager& manager) -&gt; SetManager(gzManager* manager);<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added parameter to rage/base/src/grcore<br>void grcDrawCircle(float r, const Vector3 & center, const Vector3 & axisX, const Vector3 & axisY, int steps=11, bool dashed=false, bool solid=false);<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New function datSwapArrayCount.</p>
+<!--END_BLOCK:API CHANGES-->
+
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p><b>Xenon Release, Profile, and Final configurations WILL NO LONGER WORK ON XENON ALPHA HARDWARE</b></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Fragment version number incremented</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added cvCurve::PostInit - to be called after vertex locations have changed.<br>Added cvCurve::AllocateVertices - allocates the vertex pool of specified maximum size<br>Removed cvCurve::MakeTest<br>Removed cvCurve::AddVertex<br>Added cvCurve::SetNumVertices<br>Added virtual cvCurve::AllocateVerticesDerived - for derived class allocations related to the number of vertices (e.g. Catmull-Rom splines need space for pre-computed cubic functions)</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>void cvCurve::AllocateVerticesDerived() is now virtual.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>pfChart::{X,Y}ValToScreen -&gt; ValToScreen{X,Y} for better sorting.<br>Added pfChart::ScreenToVal{X,Y} (although unused since I'm using gizmos as the mouse interface in my current testers)<br>Changed pfChart::SetBorder(int) to SetBorderWidth(int,int) to explicitly set the inner and outer border.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added rage/base/samples/sample_curve</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Removed cvCurve::SolveCurve1D (unused)</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>-everybodytothelimit flash enforces 42-character-per-element limit for filenames.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added -testharddrive option on Xenon which will cause the sample to save the resource build out to the hard drive instead of the rfs drive.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New flag -fpz will enable floating-point depth buffers on Xenon.  <b>NOTE</b> that it is not currently possible to magically flip the zfunc within FXLite shaders, so any shader that explicitly sets ZFunc will be hosed.  As long as your shader can use the default ZFunc all will be well.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added -continue flag to compiler.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Removed -continue option I just added<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added ReadBool, WriteBool()<br>Added ReadBoolAt(), WriteBoolAt()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added ReadBool(), WriteBool()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added IsClosed()<br>Added HasQueuedMessages()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Removed netMessage parameter from CloseConnection() and CloseAllConnections().<br><br>Added MulticastType parameter to QueueMulticast().</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added COMPARE template parameter (defaults to atLess).</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>rlUser* renamed to rlGamer*</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>Migrated to latest net api changes.</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>- Replaced cvCurve::ToggleLooping with cvCurve::SetLooping(bool)</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Increased fragment resource version because I added a new member to fragType.</p>
+<!--END_BLOCK:API CHANGES-->

@@ -1,0 +1,11 @@
+USING "commands_interiors.sch"
+//USING "commands_network.sch"
+
+INTERIOR_INSTANCE_INDEX g_Interior_Instance_Cop_Precinct
+INTERIOR_INSTANCE_INDEX g_Interior_Instance_Vagos_Ganghouse
+INTERIOR_INSTANCE_INDEX g_Interior_Instance_Lost_Ganghouse
+INTERIOR_INSTANCE_INDEX g_Interior_Instance_Lost_Ganghouse1
+INTERIOR_INSTANCE_INDEX g_Interior_Instance_Strip_Club_Low
+
+
+// EOF

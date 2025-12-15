@@ -1,0 +1,611 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR210 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.2900.3020" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Michael Erickson<BR><B>Sent:</B> Thursday, January 11, 2007 
+5:16 PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> 
+RAGE - WR210 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P><FONT face="Times New Roman">RAGE users,</FONT> </P>
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the WR209 release of RAGE.&nbsp; 
+</FONT><BR><FONT face="Times New Roman" color=#000000>This list is intended to 
+capture changes that end-users of Rage should be aware of – e.g. changes to 
+</FONT><BR><FONT face="Times New Roman" color=#000000>API, functionality, module 
+structure, resource versions, command-lines, code semantics, supported external 
+tools,</FONT><FONT face="Times New Roman" color=#0000ff></FONT> <FONT 
+face="Times New Roman" color=#000000>etc.&nbsp; </FONT></P>
+<P><FONT face=Tahoma 
+size=2>_____________________________________________<BR></FONT><BR><B><FONT 
+face=Arial color=#0000ff>Miscellaneous</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(bin shaders build)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Some major changes to how shaders are 
+    built: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">genprojx now understands how to generate 
+      platform-dependent custom build rules for more than one set of platform. 
+      This allows us to set up different output file dependencies for each of 
+      the three target platforms. The custom.fx file has been adjusted for the 
+      new syntax. It also passes in the new -platform switch into 
+      makeshader.bat. </FONT>
+      <LI><FONT face="Times New Roman">makeshader.bat now checks for a -platform 
+      switch, and, if present, uses existing functionality to only build the 
+      requested platform (and the .dcl file, which is always built). The 
+      genTemplates step is only run if win32_30 is enabled since it depends on 
+      that version of the shader. </FONT>
+      <LI><FONT face="Times New Roman">The dcl compile pass has optimization and 
+      validation disabled to save time since we only care about the actual 
+      inputs used, not the overal code quality. </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">These changes reduced the cost of a 
+    "rebuild rage shaders" for PS3 from 30 seconds (all platforms) down to 10 
+    seconds on my machine. 7 seconds for Xenon. </FONT>
+    <LI><FONT face="Times New Roman">Dependencies should still be correct across 
+    platforms, and dcl files should not change. The only difference should be 
+    improved build times. </FONT>
+    <LI><I><FONT face="Times New Roman">Obviously it becomes even more critical 
+    now to test all configurations regularly since PS3, which has the pickiest 
+    shader compiler, will not be checked unless you do a PS3 compile.</FONT></I> 
+    </LI></UL>
+  <LI><FONT face="Times New Roman">(bin grcore grpostfx RageAudio RageGraphics 
+  RageGraphics2 build) Embedded shaders are now only built for the current 
+  platform as well. This required marking the location of their #includes with 
+  #if __XENON, etc since the files might not exist yet on a clean tree. This 
+  should hopefully stop Eugene from (rightfully!) whining about shader compile 
+  times any longer. (More fixes in followup)</FONT> 
+  <LI><FONT face="Times New Roman">(sample_rmcore audioasiolib audiocommand 
+  audiocontrol audiodriver )</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Embedded shaders are now only built for the 
+    current platform. This required teaching both genproj and ProjBuilder about 
+    the new behavior. I also had to #if check the includes in the .cpp files 
+    since certain files won't exist if you've never built that platform yet. 
+    </FONT>
+    <LI><FONT face="Times New Roman">An annoying side trip was tracking down a 
+    bug where genprojallallall didn't properly refresh directories that 
+    contained only a makefile.txt, meaning that "loose" rage projects could have 
+    been at least several weeks out of date if they hadn't been refreshed 
+    manually because somebody added a new file, etc. </FONT>
+    <LI><FONT face="Times New Roman">If your module has an embedded shader and 
+    still uses makefile.bat, you may see the error message</FONT><B> <FONT 
+    face="Times New Roman">Rebuild your vcproj with a newer version of 
+    ProjBuilder.</FONT></B><FONT face="Times New Roman"> scroll by. The correct 
+    fix here is to p4 edit the .fx.custom files you have, delete your local 
+    copy, and run genproj again to refresh them. </FONT><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Resource versions</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>Bumped RORC to 47 in 
+  base\src\rmcore\drawable.cpp during weekly build solution tests.</FONT> 
+  <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tools</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(GeoEdit) Added "Add", "Duplicate" and 
+  "Remove" to the list of things you can do to arrays in the UI.</FONT> 
+  <LI><FONT face="Times New Roman">(rageGEODataSet GeoEdit) Added the 
+  ValueAsString property to all members.</FONT> 
+  <LI><FONT face="Times New Roman">(GeoEdit) Refactored all the right click 
+  context menus so they now go through the same path and can be used across 
+  multiple windows.</FONT> 
+  <LI><FONT face="Times New Roman">(GeoEdit) Added the OpenContainingFolder 
+  menu</FONT> 
+  <LI><FONT face="Times New Roman">(rageMtlsToTextures rageTextureConverter 
+  rageTextureLib) Updating to allow for specifying the mip-map sharpening filter 
+  strength. This can be set by using the command line argument -mipsharpfilter, 
+  and specifying either soft, medium, or hard. </FONT>
+  <LI><FONT face="Times New Roman">(rageTextureConverter) Adding the command 
+  line parameter "-autoresize", when set this instructs the texture converter to 
+  automatically proportionally resize any texture that is larger than the 
+  specified maximum texture dimensions (if they have been set) to be within the 
+  allowed size range. </FONT>
+  <LI><FONT face="Times New Roman">(rageTextureLib) Enabling the code path to 
+  utilize mip-map "fading". This allows for setting a color that should be faded 
+  into the mip-maps at a user specfied percentage per mip level. 
+</FONT><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Graphics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(grconvert) Xenon mipmap interleaving is 
+  enabled by default now, use</FONT><B> <FONT 
+  face="Times New Roman">-nointerleavemips</FONT></B><FONT 
+  face="Times New Roman"> to disable it.</FONT> 
+  <LI><FONT face="Times New Roman">(grmodel) Added 
+  grmShaderGroup::GetMtlTemplateName().</FONT> 
+  <LI><FONT face="Times New Roman">(shaderlib)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added WRITE_RGB (equiv of RED|GREEN|BLUE) 
+    and WRITE_RGBA (RED|GREEN|BLUE|ALPHA) to save typing and provide an easier 
+    way to work around the stupid |/+ bug in Dec XeDK.</FONT> 
+    <LI><FONT face="Times New Roman">These were done as #defines so that a 
+    "normal" shader compiler (which we still use for .dcl files and other tools) 
+    will still work too.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(sample_creature grblendshapes rmcore)</FONT> 
+
+  <UL>
+    <LI><FONT face="Times New Roman">Much, much cleaner way to load blend 
+    targets. They're now cleanly separated, and there's a grbTargetManager::Load 
+    class which accepts a .type file name.</FONT> 
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">New function grbTargetManager::Load will 
+      read the target manager data (only) out of a .type file.</FONT> 
+    <BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Parser</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(parser)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added parTreeNode::FindFromXPath. It 
+    searches a tree for an element given an XPath style path. </FONT>
+    <LI><FONT face="Times New Roman">It accepts only a small subset of the XPath 
+    language. See doc string for details. </FONT>
+    <LI><FONT face="Times New Roman">Added missing attributes to parser metadata 
+    schema</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Scripting</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(SanScriptParser2 Ast Plugins 
+  ScriptEditor)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">BUGS FIXED</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">The QuickInfo popup text for arrays had a 
+      trailing left bracket instead of a trailing right bracket </FONT>
+      <LI><FONT face="Times New Roman">The "Go To Definition" text highlight was 
+      incorrect for some variable declarations </FONT>
+      <LI><FONT face="Times New Roman">SanScript SemanticParser now recognizes 
+      multi-dimensional arrays </FONT>
+      <LI><FONT face="Times New Roman">Fixed SanScript SemanticParser to account 
+      for arrays of structures. Was incorrectly reporting syntax errors. </FONT>
+      <LI><FONT face="Times New Roman">Now checking for and reporting 
+      "incomplete statement"s so that the IntelliPrompt will work correctly for 
+      structures before the user completes typing the full statement. </FONT>
+      <LI><FONT face="Times New Roman">When loading a file from the disk cache, 
+      be sure to load/parse it's USINGs in case they aren't located in the 
+      IncludePath or the Project (if loaded). </FONT>
+      <LI><FONT face="Times New Roman">Fixed a case where if you had an open or 
+      close parenthesis when typing a Subroutine Access Expression, but not it's 
+      pair, would get stuck in a while loop in IntelliPrompt Parameter Info. 
+      </FONT>
+      <LI><FONT face="Times New Roman">Typing period or Ctrl+Space to open the 
+      IntelliPrompt MemberList for a structure would open regardlness of whether 
+      the struct instance is an array. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">USER INTERFACE CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">"Go To Definition" now works on struct 
+      members. </FONT>
+      <LI><FONT face="Times New Roman">IntelliPrompt MemberList now works for 
+      structures and struct members that are structures, including arrays of 
+      structures. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Added Type field to SanScriptStructMember 
+      to aid above User Interface Changes.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(ragScriptEditor ragScriptEditorShared 
+  Plugins ScriptEditor)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">USER INTERFACE CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added HSM Enabled check box to Tools: 
+      Settings: Compiling tab. Check this to enable the experimental HSM 
+      features of the SanScript compiler. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added HsmEnabled property to 
+      ProjectTabSettings </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">MISC</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Updated to latest 
+      sc_win32_toolbeta.exe</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(scripts) added mirroring skeletons and 
+  animations about the x axis. y and z axis can be added easily if 
+  needed.</FONT> 
+  <LI><FONT face="Times New Roman">(ActiproSoftware TestApplication-CSharp.Net20 
+  ragScriptCompiler ragScriptEditor SanScriptParser2 Plugins) Updated to 
+  ActiproSoftware SyntaxEditor 4.0.238.0 </FONT>
+  <UL>
+    <LI><B><FONT face="Times New Roman">BUGS FIXED</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">With new features in latest SyntaxEditor 
+      point release, was able to implement proper bracket highlighting for IF, 
+      ELIF, ELSE, ENDIF, CASE, DEFAULT, BREAK, and FALLTHRU. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">USER INTERFACE CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">When "Autocomplete with Brackets" is 
+      enabled, and the user selects a starting bracket keyword (SCRIPT, WHILE, 
+      PROC, ACTIVATE, etc) from the IntelliPrompt Autocomplete list, it's ending 
+      pair will be inserted automatically, with exception of the above keywords 
+      due to the fact that they have more than one possible ending pair. </FONT>
+      <LI><FONT face="Times New Roman">When "Autocomplete with Brackets" is 
+      enabled, and the user types one of the following, it's ending pair is 
+      automatically inserted: ( [ " and &lt;&lt; </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">USER INTERFACE CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Removed obsolete variables, properties, 
+      and functions from SanScriptToken as part of the Bug Fixes. </FONT>
+      <LI><FONT face="Times New Roman">Added 3 static functions to aid in the 
+      User Interface Changes. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">MISC</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Updated the WIP version of Rag with the 
+      latest license key file.</FONT> 
+      <LI><FONT face="Times New Roman">Integrated the latest SyntaxEditor sample 
+      files from the point release.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(ragScriptEditorShared Plugins 
+  ScriptEditor)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">BUGS FIXED</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">When starting up the Script Editor for 
+      the first time or without a previously saved layout file, the ToolStrips 
+      would appear above the Menu Bar. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">USER INTERFACE CHANGES</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Disabled the File Watchers and Project 
+      Watcher when not in Edit mode. There is no reason we should ever reload a 
+      file when it has been externally modified, unless we're editing it.</FONT> 
+      </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(scripts) added support for duplicating 
+  joints across the x axis with animations</FONT> 
+  <LI><FONT face="Times New Roman">(scripts) added the skeleton tools to the 
+  rage manu.</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>AI</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(ainavtools)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated change #82644 from RDR2 branch: 
+    </FONT>
+    <LI><FONT face="Times New Roman">In navBuildMesh::PlaneCutStart(), added a 
+    call to a function that fixes vertex duplications in polygons after 
+    performing the vertex hashing. Before, in rare cases asserts checking for 
+    these duplications could fail a little later, which started happening 
+    recently for our world data. It probably would have been mostly harmless to 
+    ignore them, but I'm trying to make sure that everything runs cleanly here. 
+    </FONT>
+    <LI><FONT face="Times New Roman">Also changed some (void)'s to ()'s.</FONT> 
+    </LI></UL>
+  <LI><FONT face="Times New Roman">(ainavigation)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated the 'ainavigation' part of 
+    #79107, from RDR2 branch. The 'ainav' part of this was already integrated in 
+    #80237. Not sure what happened to 'ainavigation' the first time, but I still 
+    had trouble integrating them using the changelist and had to integrate the 
+    individual files now: </FONT>
+    <LI><FONT face="Times New Roman">Implemented a mechanism for navPathObjects 
+    to indicate that they don't really need to be fully managed by 
+    navPathObjectManager, i.e. inserted in its spatial data structures etc. 
+    Instead, they basically just get ManagerInserted() (and later 
+    ManagerRemoved()) called on them, which is enough if they only interact with 
+    the navigation system by adding dynamic obstacles. The benefit of this is 
+    that there will be fewer objects to directly consider during pathfinding, 
+    and that these objects can be created and destroyed much more efficiently 
+    when running the navigation system in multi-threaded mode, as there is no 
+    need to synchronize the threads. </FONT><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Resouring / Paging / Streaming</FONT><FONT 
+face="Times New Roman" color=#0000ff></FONT> </B>
+<UL>
+  <LI><FONT face="Times New Roman">(paging)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">Compression Default 
+    Changed</FONT></B><FONT face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">The zlib compression default has now 
+      changed to Z_BEST_COMPRESSION. This seems to more than double the speed of 
+      compression, while losing only a few percent of size. I quickly analysed 
+      the compression settings on the wilderness demo resources. Also added a 
+      new setting -mediumcompression so that it will run the previous default 
+      compression. Here are the results. </FONT>
+      <LI><FONT face="Times New Roman">Setting Ragewood TD Skydome TD Overall 
+      Rebuild Time Command line<BR>Uncompressed 0.99 secs 42.2 meg 0.13 secs 3.0 
+      meg 19.67 secs -uncompressed<BR>Fast 2.62 secs 26.9 meg 0.24 secs 1.5 meg 
+      21.89 secs (new default)<BR>Default 4.10 secs 26.2 meg 0.38 secs 1.4 meg 
+      25.01 sec -mediumcompression<BR>Best 9.53 secs 26.0 meg 0.95 secs 1.4 meg 
+      44.26 secs -bestcompression </FONT>
+      <LI><FONT face="Times New Roman">Ragewood TD and Skydome TD are the 
+      texture dictionaries for the skydome, and the ragewood demo. This is where 
+      the compression had the largest effect. So basically if your resource 
+      building is dominated by texture dictionary building, this could heavily 
+      speed up the resource build. I'm guessing that it's removing the hoffman 
+      encoding stage, so this could potentially speed up decompression time as 
+      well.</FONT><B></B> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(paging)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">Compression Default 
+    Changed</FONT></B><FONT face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">The zlib compression default has now 
+      changed to Z_FAST_COMPRESSION. This seems to more than double the speed of 
+      compression, while losing only a few percent of size. I quickly analysed 
+      the compression settings on the wilderness demo resources. Also added a 
+      new setting -mediumcompression so that it will run the previous default 
+      compression. Here are the results. </FONT>
+      <LI><I><FONT face="Times New Roman">resource compression settings 
+      results</FONT></I> <BR></LI></UL></LI></UL></LI></UL>
+<P align=center><B><FONT face="Times New Roman">summary="This table gives some 
+statistics zlib compression times with settings."&gt;<BR><BR>Setting 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Rageland TD 
+&nbsp;&nbsp;&nbsp;</FONT></B> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<B> 
+<FONT face="Times New Roman">Skydome TD &nbsp;&nbsp;&nbsp;&nbsp;</FONT></B> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<B> <FONT 
+face="Times New Roman">Overall Rebuild Time &nbsp;&nbsp; Command 
+line<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<BR>Uncompressed 
+&nbsp;&nbsp;</FONT></B> <FONT face="Times New Roman">0.99 secs 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 42.2 meg &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+0.13 secs &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 3.0 meg 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 19.67 secs &nbsp;&nbsp;&nbsp;&nbsp; 
+-uncompressed<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<BR></FONT><B><FONT 
+face="Times New Roman">Fast &nbsp;&nbsp;</FONT></B> <FONT 
+face="Times New Roman">0.26 secs &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 26.9 meg 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0.24 secs &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+1.58 meg &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 21.87secs 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (new 
+default)<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<BR></FONT><B><FONT 
+face="Times New Roman">Default 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</FONT></B> <FONT 
+face="Times New Roman">4.10secs &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 26.2 meg 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0.38 secs &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+1.42 meg &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 25.01 secs 
+&nbsp;&nbsp;&nbsp;&nbsp; 
+-mediumcompression<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<BR></FONT><B><FONT 
+face="Times New Roman">Best &nbsp;&nbsp;</FONT></B> <FONT 
+face="Times New Roman">9.53 secs &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 26.0 meg 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0.95 secs &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+1.47 meg &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 44.26 secs 
+&nbsp;&nbsp;&nbsp;&nbsp; 
+-bestcompression<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<BR></FONT><FONT 
+face="Times New Roman">Ragewood TD and Skydome TD are the texture dictionaries 
+for the skydome, and the ragewood demo. This is where the compression had the 
+largest effect. So basically if your resource building is dominated by texture 
+dictionary building, this could heavily speed up the resource build. I'm 
+guessing that it's removing the hoffman encoding stage, so this could 
+potentially speed up decompression time as well.</FONT></P>
+<P><B><FONT face=Arial color=#0000ff>Networking</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(rline_dev)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Removed rlStatsView::GetGamerId() 
+      </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(snet_dev) Peers who join a session that's 
+  already in progress will receive a start command from the host.</FONT> 
+  <LI><FONT face="Times New Roman">(sample_snet) Sample now opens connections to 
+  peers as they're added.</FONT> 
+  <LI><FONT face="Times New Roman">(rline_dev sample_snet snet_dev)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Refactored rlGamerId into rlGamerHandle and 
+    rlGamerId. </FONT>
+    <LI><FONT face="Times New Roman">rlGamerHandle contains platform-specific 
+    gamer identification (e.g. XUID). </FONT>
+    <LI><FONT face="Times New Roman">rlGamerId contains platform-independent 
+    gamer identification (e.g. some combination of MAC address and local gamer 
+    index/controller index/etc.).</FONT> 
+    <LI><FONT face="Times New Roman">rlGamerHandle is used to talk to 
+    platform-specific APIs, while rlGamerId is used to uniquely identify gamers 
+    across platforms.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(rline_dev)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Made NAT type discovery a bkg step in 
+    rlGamespy startup sequence; we do not have to wait (potentially upwards of 
+    5-10 seconds) for it to finish before reaching STATE_ONLINE.</FONT> 
+    <LI><FONT face="Times New Roman">Originally we had to wait, because of a 
+    misreading of Gamespy's docs that implied that hosts behind certain NATs 
+    could not list on Gamespy's master server; this was later clarified: when 
+    using NAT negotiation (which we are) you can always list, however some peers 
+    may have trouble negotiating to you.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(net)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">netTimeSync::Start() now takes a channel 
+      id parameter. This is the id of the channel on which time sync messages 
+      will be sent/received and should be different from the channel id used by 
+      any other subsystem.</FONT><B></B> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(common ghttp gp gamespy sake webservices 
+  rline_dev sample_snet snet_dev)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added Gamespy Sake and related API files 
+    </FONT>
+    <LI><FONT face="Times New Roman">rlGamespy performs Sake authentication 
+    during startup sequence on PSN builds </FONT>
+    <LI><FONT face="Times New Roman">rlGamespySake contains request classes that 
+    perform all Sake operations (create, update, delete, search for records, get 
+    profile records, get specific records, rate record, get record limit) and 
+    file uploading and downloading. These have been tested using tables created 
+    through Sake admin tool. NOTE: Rating records has a limitation that you 
+    cannot tell if you have rated a record before actually trying to rate it; 
+    Gamespy is aware of this and working on a solution. </FONT>
+    <LI><FONT face="Times New Roman">Added rlGamespy::GetTitleId() for 
+    convenience (avoids need to cast and assert in many places) </FONT>
+    <LI><FONT face="Times New Roman">Added additional Gamespy and NP title info 
+    to rlGamespyTitleId. There are now four GS keys (gameName, secretKey, 
+    productID, gameID) and two NP keys (SPID, titleID). The values in 
+    sample_session.cpp are ones assigned to general R* development; each title 
+    will need to get their own. </FONT>
+    <LI><FONT face="Times New Roman">Added improved memory tracking and 
+    consistency checking to Gamespy alloc/free callbacks in rlGamespy. By 
+    defining RL_GAMESPY_DEBUG_MEM to 1, the number of current allocations and 
+    bytes will be tracked (as well as highwater marks for each), and each alloc 
+    and free will be logged. Also, allocs/frees now use the allocator passed to 
+    rlInit() by default; this can be disabled by changing 
+    RL_GAMESPY_USE_RL_ALLOCATOR to 0, in which case the global allocator is 
+    used.</FONT> 
+    <LI><FONT face="Times New Roman">Increased size of rline heap in 
+    sample_session.cpp to 128K, as Gamespy allocations were totalling about 72K 
+    for sessions with two players.</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Audio</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(setup) added validator folder to RAVE 
+  installer.<BR></FONT><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(physics) Renamed internal function 
+  PerformInstanceCallbacks to PerformPreComputeImpactsCallbacks.</FONT> 
+  <LI><FONT face="Times New Roman">(fragment)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Now set soft limits for 2- and 3- 
+    rotational dof constrained colliders as well as 1-dof ones. </FONT>
+    <LI><FONT face="Times New Roman">Also now actually pass the restoring 
+    strength (potentially poorly named since it's a torque factor and we will 
+    probably have a separate restoring force factor for prismatic joints in the 
+    future) in to the constrained collider so that you can tune the restoring 
+    strength according to the angular inertia of the object and the behavior 
+    that you want. </FONT>
+    <LI><FONT face="Times New Roman">Note that, since the 'restoring strength' 
+    value defaults to 0.0 and it's now in use, the soft limits of fragment 
+    objects that previously had soft limits and used a constrained collider will 
+    probably not have any effect now since they probably were never tuned to 
+    have a non-zero restoring strength. To make them work again, simply set this 
+    value to something (80 will give you the old behavior).</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(pharticulated) Added a controller to set the 
+  initial velocity of all of an articulated body's parts </FONT>
+  <LI><FONT face="Times New Roman">(fragment)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added accessor to fragInst for setting and 
+    getting m_DamageHealth. </FONT>
+    <LI><FONT face="Times New Roman">In fragTuneStruct::AddGroupWidgets, make 
+    sure that the widget for "DamageHealth" uses the correct variable in the 
+    callback.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(phbound) Added scaling for curved geometry 
+  bounds, so cars can control wheel bound sizes</FONT> 
+  <LI><FONT face="Times New Roman">(sample_physics) Added a page to 
+  sample_constraint with a ragdoll constrained by the hand with a large initial 
+  velocity, to test Natural Motion's constraint stability</FONT> 
+  <LI><FONT face="Times New Roman">(eventtypes fragment) Added 
+  phImpact::Iterator parameter to the collision event player, and to the sound 
+  event type. This is a good submission to study to learn how to add parameters 
+  on both sides of the event equation.</FONT> 
+  <LI><FONT face="Times New Roman">(physics) Added IsConstraint accessor to 
+  phImpact::ConstIterator at the request of Tom of NM.</FONT> 
+  <LI><FONT face="Times New Roman">(phbound physics vehdyna)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added a bound type GEOMETRY_CURVED, at the 
+    end of the list to not break resources </FONT>
+    <LI><FONT face="Times New Roman">Added integer defines to the bound type 
+    list to keep them from changing and breaking resources when new types are 
+    added (possible with Bullet only) </FONT>
+    <LI><FONT face="Times New Roman">Removed outdated references to non-Bullet 
+    cylinder bounds </FONT>
+    <LI><FONT face="Times New Roman">Removed IsCurved() from geometry bounds 
+    </FONT>
+    <LI><FONT face="Times New Roman">Removed the UNUSED bound type, since nobody 
+    was using it </FONT><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Particles</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(ParticleEditor rmptfx) Allow strings of up 
+  to 2^32 characters in bytebuffers (so we can send XML-ified structures) 
+</FONT>
+  <LI><FONT face="Times New Roman">(ParticleEditor)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added a new class, KeyframeSet. It's a list 
+    of KeyframeSpec objects (which itself is a name,netId pair). </FONT>
+    <LI><FONT face="Times New Roman">All objects in the data model that have 
+    keyframable properties now have a KeyframeSet. This way the list of which 
+    properties are keyframable can come from the game w/o having to match the 
+    data model 1-1 </FONT>
+    <LI><FONT face="Times New Roman">Fixed some broken XML loading functions. 
+    </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">(ParticleEditor)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">The Keyframe list that exists in Effect and 
+    Emitter is now derived directly from the data model. </FONT>
+    <LI><FONT face="Times New Roman">The data model for those items has a 
+    KeyframeSet object, and because KeyframeSet has a List&lt;&gt; of 
+    KeyframeSpec's and those KeyframeSpec's have a ToString method, we can just 
+    set the ListBox's DataSource to be the List&lt;&gt; and it gets filled out 
+    automatically. </FONT>
+    <LI><FONT face="Times New Roman">Also added a static function for displaying 
+    a keyframe editor form, so that eventually we can manage the Windows menu, 
+    re-raise an existing editor window, etc. from one location. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">(rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added classes rmPtfxNetKeyframeSet and 
+    rmPtfxNetKeyframeSet::KeyframeSpec. These classes correspond to ones in the 
+    ParticleEditor. They are used when sending network messages, you can 
+    populate a KeyframeSet with (name, keyframe) pairs, then serialize it to XML 
+    and add the XML string to the net message. </FONT>
+    <LI><FONT face="Times New Roman">This is being done now in effectrulestd, 
+    emitrulestd and sprite. </FONT>
+    <LI><FONT face="Times New Roman">Also switch the check to see if we had an 
+    old version of the keyframe XML data to use the new FindFromXPath 
+    function.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Changed how keyframes get serialized. 
+    </FONT>
+    <LI><FONT face="Times New Roman">Instead of serializing the 
+    rmPtfxKeyframeData objects directly through the parser, in the preload and 
+    postsave callbacks of rmPtfxKeyframe, create an auxillary class that 
+    contains a number of channels, number of keys, and float array. The float 
+    array is a sequence of (time, chan1, chan2, ...) sets. </FONT>
+    <LI><FONT face="Times New Roman">The auxillary class is 
+    rmPtfxKeyframe::SaveData. It saves as if it's a member of the keyframe 
+    object named KFData. </FONT>
+    <LI><FONT face="Times New Roman">Updated the UpdateRulesTo181.xslt script so 
+    that it converts to this new format from either the pre 181 format or the 
+    WIP VectorN format. </FONT>
+    <LI><FONT face="Times New Roman">This should reduce file sizes and make 
+    parsing faster</FONT><B></B><B></B> </LI></UL>
+  <LI><FONT face="Times New Roman">(rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Changes to the WIP rmptfx branch </FONT>
+    <LI><FONT face="Times New Roman">Reorganized how the UI data for keyframe 
+    objects is stored, so that rmPtfxKeyframe and rmPtfxKeyframeWidget now have 
+    pointers to static, shared rmPtfxKeyframeWdigetData UI data objects. So for 
+    example all instances of ptxSprite::m_ColorKF will now point to 
+    ptxSprite::sm_UiData[kColorKF]. The UI data itself now has const char*s 
+    instead of fixed size char arrays for holding keyframe and channel names. 
+    This should give us a significant memory savings for __BANK_RMPTFX builds. 
+    </FONT>
+    <LI><FONT face="Times New Roman">The rmptfx classes that had keyframes now 
+    all have a static sm_UiData array of WidgetData objects, that get 
+    initialized in their corresponding InitClass functions. SetKeyframeUIData() 
+    functions now set the m_Info pointers to point to one of the matching member 
+    of sm_UiData. </FONT>
+    <LI><FONT face="Times New Roman">One exception to this is keyframable shader 
+    variables. Because the UI is data driven, each of the rmPtfxShaderVar 
+    objects owns a rmPtfxKeyframeWidgetData member that the keyframe and it's 
+    widget point to. </FONT>
+    <LI><FONT face="Times New Roman">Also fixed a bug in the keyframe's PreLoad 
+    callback. </FONT>
+    <LI><B><FONT face="Times New Roman">API Changes</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">The following public functions have been 
+      removed: </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman">rmPtfxKeyframe::SetUiData(const char* 
+        name, ...) </FONT>
+        <LI><FONT face="Times New Roman">rmPtfxKeyframe::AddWidgets (all 
+        overloads except the one that takes a bkBank&amp; only) </FONT>
+        <LI><FONT face="Times New Roman">rmPtfxKeyframe::SetYRange and SetXRange 
+        </FONT>
+        <LI><FONT face="Times New Roman">rmPtfxKeyframeWidget::Set* 
+      </FONT></LI></UL>
+      <LI><FONT face="Times New Roman">Instead of these, build a 
+      rmPtfxKeyframeWidgetData object and set the properties you want there. 
+      Then call SetUiData to make that the keyframe's current UI Data. The 
+      keyframe and it's widget should share the same UI Data. </FONT>
+      <LI><FONT face="Times New Roman">These public functions have new 
+      signatures: </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman">rmPtfxKeyframeWidgetData(...), the 
+        constructor that fills out a number of fields, now also takes the 
+        keyframe name as it's first argument.</FONT> 
+        <LI><FONT face="Times New Roman">rmPtfxNetKeyframeSet::Add() no longer 
+        needs the name (it gets it from the UI data)</FONT> </LI></UL>
+      <LI><FONT face="Times New Roman">Also a number of classes now have 
+      SetKeyframeUIData functions, and InitClass and ShutdownClass static 
+      functions. Generally these are only used internally (Init and Shutdown are 
+      handled by the ptxManager)</FONT> </LI></UL></LI></UL></LI></UL></BODY></HTML>

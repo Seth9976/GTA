@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="tools\etc\projgen">
+      <UniqueIdentifier>{0AE06369-23A8-83EF-265D-D98989E1C0C3}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="config.h" />
+    <ClInclude Include="exportcollision.h" />
+    <ClInclude Include="exportcollisionvehicles.h" />
+    <ClInclude Include="materialinterface.h" />
+    <ClInclude Include="navmeshgenapp.h" />
+    <ClInclude Include="heightmapgenerator.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="config.cpp" />
+    <ClCompile Include="exportcollision.cpp" />
+    <ClCompile Include="exportcollisionvehicles.cpp" />
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="materialinterface.cpp" />
+    <ClCompile Include="navmeshgenapp.cpp" />
+    <ClCompile Include="heightmapgenerator.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="config.psc" />
+  </ItemGroup>
+</Project>

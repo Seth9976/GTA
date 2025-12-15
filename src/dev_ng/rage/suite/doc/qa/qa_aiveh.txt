@@ -1,0 +1,707 @@
+3$@@Overview$DTX_SECTION_NOT_FILLED_IN
+3$@@Components$DTX_SECTION_NOT_FILLED_IN
+3$@@Working Examples$DTX_SECTION_NOT_FILLED_IN
+3$Command$POSSIBLE_STRAY_TOPIC
+3$Working$POSSIBLE_STRAY_TOPIC
+3$aivDrivePathWithTurns::kTurnSectionMinLength$SYMBOL_NO_DESC
+3$aivRaceLine::sm_DefaultVehicleTuning$SYMBOL_NO_DESC
+1$aivSteerSTRL$SYMBOL_NO_DESC
+    2$aivSteerSTRL::sm_MaxDriftCurvature$SYMBOL_NO_DESC
+    2$aivSteerSTRL::sm_SignificantTurnMaxCos$SYMBOL_NO_DESC
+1$aivTestTelemetry$SYMBOL_NO_DESC
+    2$aivTestTelemetry::s_Format$SYMBOL_NO_DESC
+    2$aivTestTelemetry::s_Header$SYMBOL_NO_DESC
+1$rage$FUNC_PARAM_NO_DESC
+    2$rage::aivDrivePath::FindClosestSegmentToPoint@const Vector2 &@const$FUNC_PARAM_NO_DESC
+    2$rage::aivDrivePath::FindSegmentContainingPoint@const Vector2 &@const$FUNC_PARAM_NO_DESC
+    2$rage::aivDrivePathSTRLInterface::CalcClosestPointOnCenterline@Vector3 &@const Vector3 &@const$FUNC_PARAM_NO_DESC
+    2$rage::aivDrivePathSTRLInterface::CalcCombinedTurnWallAndApexCurves@bool &@Vector3 &@float &@Vector3 &@bool &@Vector3 &@float &@Vector3 &@bool &@Vector3 &@float &@Vector3 &@const Vector3 &@const Vector3 &@const$FUNC_PARAM_NO_DESC
+    2$rage::aivDrivePathSTRLInterface::CalcDrifts@bool &@float &@bool &@float &@const Vector3 &@const Vector3 &@float@const$FUNC_PARAM_NO_DESC
+    2$rage::aivDrivePathSTRLInterface::CalcFacingBackwardsTurn@bool &@float &@Vector3 &@float@const Vector3 &@const Vector3 &@const$FUNC_PARAM_NO_DESC
+    2$rage::aivDrivePathSTRLInterface::CalcOutOfCorridor@float &@bool &@bool &@const Vector3 &@const Vector3 &@float@const$FUNC_PARAM_NO_DESC
+    2$rage::aivDrivePathSTRLInterface::CalcPastWall@const Vector3 &@const Vector3 &@const Vector3 &@const$FUNC_PARAM_NO_DESC
+    2$rage::aivDrivePathSTRLInterface::CalcRecoverCorridorRadius@float@float@float@const$FUNC_PARAM_NO_DESC
+    2$rage::aivDrivePathSTRLInterface::DirToBoundary@Vector3 &@const Vector3 &@const$FUNC_PARAM_NO_DESC
+    2$rage::aivDrivePathSTRLInterface::DistanceInside@const Vector3 &@const$FUNC_PARAM_NO_DESC
+    2$rage::aivDrivePathSTRLInterface::PushTurn@Vector2 &@float &@float &@const Vector2 &@const Vector2 &@const Vector2 &@float@float@const Vector2 &@float@float@const$FUNC_PARAM_NO_DESC
+    2$rage::aivDrivePathSTRLInterface::PushTurnAroundObstacles@Vector2 &@float &@float &@const Vector2 &@const Vector2 &@const Vector2 &@float@float@float@int@const aivDrivePathObstacle * const *@const$FUNC_PARAM_NO_DESC
+    2$rage::aivDrivePathSTRLOneSeg::CalcClosestPointOnCenterline@Vector3 &@const Vector3 &@const$FUNC_PARAM_NO_DESC
+    2$rage::aivDrivePathSTRLOneSeg::CalcDrifts@bool &@float &@bool &@float &@const Vector3 &@const Vector3 &@float@const$FUNC_PARAM_NO_DESC
+    2$rage::aivDrivePathSTRLOneSeg::CalcFacingBackwardsTurn@bool &@float &@Vector3 &@float@const Vector3 &@const Vector3 &@const$FUNC_PARAM_NO_DESC
+    2$rage::aivDrivePathSTRLOneSeg::CalcIdealTurn@Vector2 &@float &@Vector2 &@int &@const Vector2 &@bool@const$FUNC_PARAM_NO_DESC
+    2$rage::aivDrivePathSTRLOneSeg::CalcOutOfCorridor@float &@bool &@bool &@const Vector3 &@const Vector3 &@float@const$FUNC_PARAM_NO_DESC
+    2$rage::aivDrivePathSTRLOneSeg::CalcPastWall@const Vector3 &@const Vector3 &@const Vector3 &@const$FUNC_PARAM_NO_DESC
+    2$rage::aivDrivePathSTRLOneSeg::CalcRecoverCorridorRadius@float@float@float@const$FUNC_PARAM_NO_DESC
+    2$rage::aivDrivePathSTRLOneSeg::CalcSegmentDirectionInFuture@Vector2 &@float &@const Vector2 &@const Vector2 &@float@float@const$FUNC_PARAM_NO_DESC
+    2$rage::aivDrivePathSTRLOneSeg::DirToBoundary@Vector3 &@const Vector3 &@const$FUNC_PARAM_NO_DESC
+    2$rage::aivDrivePathSTRLOneSeg::DistanceInside@const Vector3 &@const$FUNC_PARAM_NO_DESC
+    2$rage::aivMath::CalcCircleCenter@Vector2 &@const Vector2 &@const Vector2 &@float$FUNC_PARAM_NO_DESC
+    2$rage::aivMath::CalcCirclesToTwoPointsAndLine@Vector2 &@float &@float &@Vector2 &@float &@float &@const Vector2 &@const Vector2 &@const Vector2 &@const Vector2$FUNC_PARAM_NO_DESC
+    2$rage::aivMath::CalcCircleToPointAndTwoLines@Vector2 &@float &@float &@float &@const Vector2 &@const Vector2 &@const Vector2 &@const Vector2 &@const Vector2 &$FUNC_PARAM_NO_DESC
+    2$rage::aivMath::CalcCircleToPointAndTwoRays@Vector2 &@float &@float &@float &@const Vector2 &@const Vector2 &@const Vector2 &@const Vector2 &$FUNC_PARAM_NO_DESC
+    2$rage::aivMath::CalcCircleToThreePoints@Vector2 &@float &@const Vector2 &@const Vector2 &@const Vector2 &$FUNC_PARAM_NO_DESC
+    2$rage::aivMath::CalcCircleToTwoLinesAndRadius@Vector2 &@float@const Vector2 &@const Vector2 &@const Vector2 &$FUNC_PARAM_NO_DESC
+    2$rage::aivMath::CalcCircleToTwoPointsAndTangent@Vector2 &@float &@const Vector2 &@const Vector2 &@const Vector2 &@bool$FUNC_PARAM_NO_DESC
+    2$rage::aivMath::CalcTurnCircleToNextITurnCircle@Vector2 &@float &@Vector2 &@const Vector2 &@const Vector2 &@const Vector2 &@const Vector2 &$FUNC_PARAM_NO_DESC
+    2$rage::aivMath::DistanceFromSegment@const Vector2 &@const Vector2 &@const Vector2 &@const Vector2 &@const Vector2 &@float &$FUNC_PARAM_NO_DESC
+    2$rage::aivMath::ProjectPositionDown2DVarCapsule@Vector2 &@const Vector2 &@const Vector2 &@float@float$FUNC_PARAM_NO_DESC
+    2$rage::aivMath::TestCircleToSegment@Vector2 &@Vector2 &@const Vector2 &@float@const Vector2 &@const Vector2 &$FUNC_PARAM_NO_DESC
+    2$rage::aivRaceLine::AddGoal@Vector3::Param@Vector3::Param@float@float$FUNC_PARAM_NO_DESC
+    2$rage::aivRaceLine::AddSpan@Vector3::Param@Vector3::Param@float@float@Vector3::Param@bool$FUNC_PARAM_NO_DESC
+    2$rage::aivRaceLine::CalcInputs@int@float@float@float&@float&@float&@float&$FUNC_PARAM_NO_DESC
+    2$rage::aivRaceLine::NeedNewPath@Vector3*@const$FUNC_PARAM_NO_DESC
+    2$rage::aivRaceLineBase::AvoidObstacles@const InputData*@InOutData*@Workspace*$FUNC_PARAM_NO_DESC
+    2$rage::aivRaceLineBase::CalcExpectedSpeeds@const InputData*@const aivVehicleTuning*@InOutData*@float$FUNC_PARAM_NO_DESC
+    2$rage::aivRaceLineBase::CalcMaxSpeeds@const InputData*@const aivVehicleTuning*@InOutData*$FUNC_PARAM_NO_DESC
+    2$rage::aivRaceLineBase::ConstrainPoint@const InputData*@InOutData*@Workspace*@int$FUNC_PARAM_NO_DESC
+    2$rage::aivRaceLineBase::ConstrainPoint@const InputData*@int&@Vector3&$FUNC_PARAM_NO_DESC
+    2$rage::aivRaceLineBase::ConstrainPoint@Vector3::Param@Vector3::Param@Vector3&$FUNC_PARAM_NO_DESC
+    2$rage::aivRaceLineBase::ConstrainSegment@const InputData*@InOutData*@Workspace*@int@int$FUNC_PARAM_NO_DESC
+    2$rage::aivRaceLineBase::FindPolygon@const InputData*@int&@Vector3::Param$FUNC_PARAM_NO_DESC
+    2$rage::aivRaceLineBase::FindPolygon@const InputData*@int&@Vector3::Param@int@int$FUNC_PARAM_NO_DESC
+    2$rage::aivRaceLineBase::OptimizationPass@const InputData*@const aivVehicleTuning*@InOutData*@Workspace*@int@bool$FUNC_PARAM_NO_DESC
+    2$rage::aivRaceLineBase::Recurse@const InputData*@const aivVehicleTuning*@InOutData*@Workspace*@int$FUNC_PARAM_NO_DESC
+    2$rage::aivRaceLineBase::RotateAtPoint@const InputData*@InOutData*@Workspace*@int@float$FUNC_PARAM_NO_DESC
+    2$rage::aivRaceLineBase::SampleCurve@const InputData*@const aivVehicleTuning*@InOutData*@Workspace*$FUNC_PARAM_NO_DESC
+    2$rage::aivRaceLineBase::ScoreCurve@const InputData*@const aivVehicleTuning*@InOutData*@Workspace*$FUNC_PARAM_NO_DESC
+    2$rage::aivRaceLineBase::SolveSegment@Workspace*@Vector3 &@Vector3&@int@float$FUNC_PARAM_NO_DESC
+    2$rage::aivRaceLineBase::Test2DLineVsLine@float&@float&@const Vector3&@const Vector3&@const Vector3&@const Vector3&@bool$FUNC_PARAM_NO_DESC
+    2$rage::aivRaceLineBase::TestPoint@Vector3::Param@Vector3::Param@Vector3::Param$FUNC_PARAM_NO_DESC
+    2$rage::aivRaceLineBase::TestPointAndSegments@const InputData*@const InOutData*@int@int&$FUNC_PARAM_NO_DESC
+    2$rage::aivRaceLineBase::TestSegment@const InputData*@InOutData*@int@int$FUNC_PARAM_NO_DESC
+    2$rage::aivRaceLineBase::UpdateCatmullRom@const InputData*@InOutData*@Workspace*$FUNC_PARAM_NO_DESC
+    2$rage::aivRaceLineBase::UpdateYValue@const InputData*@InOutData*@int$FUNC_PARAM_NO_DESC
+    2$rage::aivSteer::GetResult@Vector3 &@float &@float &@const$FUNC_PARAM_NO_DESC
+    2$rage::aivSteer::GetResultNextTurn@float &@float &@const$FUNC_PARAM_NO_DESC
+    2$rage::aivSteer::PushTurn@const Vector2@float@float$FUNC_PARAM_NO_DESC
+    2$rage::aivSteer::PushTurnAroundObstacles@int@const aivDrivePathObstacle * const *@float@float$FUNC_PARAM_NO_DESC
+    2$rage::aivSteerSTRL::Init@const Vector3 &@const Vector3 &@float@const Vector3 &@const Vector3 &@const aivDrivePath &@int@bool$FUNC_PARAM_NO_DESC
+1$rage$FUNC_PARAM_NO_NAME
+    2$rage::aivDrivePath::FindClosestSegmentToPoint@const Vector2 &@const$FUNC_PARAM_NO_NAME
+    2$rage::aivDrivePath::FindSegmentContainingPoint@const Vector2 &@const$FUNC_PARAM_NO_NAME
+    2$rage::aivDrivePathSTRLInterface::CalcClosestPointOnCenterline@Vector3 &@const Vector3 &@const$FUNC_PARAM_NO_NAME
+    2$rage::aivDrivePathSTRLInterface::CalcCombinedTurnWallAndApexCurves@bool &@Vector3 &@float &@Vector3 &@bool &@Vector3 &@float &@Vector3 &@bool &@Vector3 &@float &@Vector3 &@const Vector3 &@const Vector3 &@const$FUNC_PARAM_NO_NAME
+    2$rage::aivDrivePathSTRLInterface::CalcDrifts@bool &@float &@bool &@float &@const Vector3 &@const Vector3 &@float@const$FUNC_PARAM_NO_NAME
+    2$rage::aivDrivePathSTRLInterface::CalcFacingBackwardsTurn@bool &@float &@Vector3 &@float@const Vector3 &@const Vector3 &@const$FUNC_PARAM_NO_NAME
+    2$rage::aivDrivePathSTRLInterface::CalcOutOfCorridor@float &@bool &@bool &@const Vector3 &@const Vector3 &@float@const$FUNC_PARAM_NO_NAME
+    2$rage::aivDrivePathSTRLInterface::CalcPastWall@const Vector3 &@const Vector3 &@const Vector3 &@const$FUNC_PARAM_NO_NAME
+    2$rage::aivDrivePathSTRLInterface::CalcRecoverCorridorRadius@float@float@float@const$FUNC_PARAM_NO_NAME
+    2$rage::aivDrivePathSTRLInterface::DirToBoundary@Vector3 &@const Vector3 &@const$FUNC_PARAM_NO_NAME
+    2$rage::aivDrivePathSTRLInterface::DistanceInside@const Vector3 &@const$FUNC_PARAM_NO_NAME
+    2$rage::aivDrivePathSTRLInterface::PushTurn@Vector2 &@float &@float &@const Vector2 &@const Vector2 &@const Vector2 &@float@float@const Vector2 &@float@float@const$FUNC_PARAM_NO_NAME
+    2$rage::aivDrivePathSTRLInterface::PushTurnAroundObstacles@Vector2 &@float &@float &@const Vector2 &@const Vector2 &@const Vector2 &@float@float@float@int@const aivDrivePathObstacle * const *@const$FUNC_PARAM_NO_NAME
+    2$rage::aivDrivePathSTRLOneSeg::CalcClosestPointOnCenterline@Vector3 &@const Vector3 &@const$FUNC_PARAM_NO_NAME
+    2$rage::aivDrivePathSTRLOneSeg::CalcDrifts@bool &@float &@bool &@float &@const Vector3 &@const Vector3 &@float@const$FUNC_PARAM_NO_NAME
+    2$rage::aivDrivePathSTRLOneSeg::CalcFacingBackwardsTurn@bool &@float &@Vector3 &@float@const Vector3 &@const Vector3 &@const$FUNC_PARAM_NO_NAME
+    2$rage::aivDrivePathSTRLOneSeg::CalcIdealTurn@Vector2 &@float &@Vector2 &@int &@const Vector2 &@bool@const$FUNC_PARAM_NO_NAME
+    2$rage::aivDrivePathSTRLOneSeg::CalcOutOfCorridor@float &@bool &@bool &@const Vector3 &@const Vector3 &@float@const$FUNC_PARAM_NO_NAME
+    2$rage::aivDrivePathSTRLOneSeg::CalcPastWall@const Vector3 &@const Vector3 &@const Vector3 &@const$FUNC_PARAM_NO_NAME
+    2$rage::aivDrivePathSTRLOneSeg::CalcRecoverCorridorRadius@float@float@float@const$FUNC_PARAM_NO_NAME
+    2$rage::aivDrivePathSTRLOneSeg::CalcSegmentDirectionInFuture@Vector2 &@float &@const Vector2 &@const Vector2 &@float@float@const$FUNC_PARAM_NO_NAME
+    2$rage::aivDrivePathSTRLOneSeg::DirToBoundary@Vector3 &@const Vector3 &@const$FUNC_PARAM_NO_NAME
+    2$rage::aivDrivePathSTRLOneSeg::DistanceInside@const Vector3 &@const$FUNC_PARAM_NO_NAME
+    2$rage::aivMath::CalcCircleCenter@Vector2 &@const Vector2 &@const Vector2 &@float$FUNC_PARAM_NO_NAME
+    2$rage::aivMath::CalcCirclesToTwoPointsAndLine@Vector2 &@float &@float &@Vector2 &@float &@float &@const Vector2 &@const Vector2 &@const Vector2 &@const Vector2$FUNC_PARAM_NO_NAME
+    2$rage::aivMath::CalcCircleToPointAndTwoLines@Vector2 &@float &@float &@float &@const Vector2 &@const Vector2 &@const Vector2 &@const Vector2 &@const Vector2 &$FUNC_PARAM_NO_NAME
+    2$rage::aivMath::CalcCircleToPointAndTwoRays@Vector2 &@float &@float &@float &@const Vector2 &@const Vector2 &@const Vector2 &@const Vector2 &$FUNC_PARAM_NO_NAME
+    2$rage::aivMath::CalcCircleToThreePoints@Vector2 &@float &@const Vector2 &@const Vector2 &@const Vector2 &$FUNC_PARAM_NO_NAME
+    2$rage::aivMath::CalcCircleToTwoLinesAndRadius@Vector2 &@float@const Vector2 &@const Vector2 &@const Vector2 &$FUNC_PARAM_NO_NAME
+    2$rage::aivMath::CalcCircleToTwoPointsAndTangent@Vector2 &@float &@const Vector2 &@const Vector2 &@const Vector2 &@bool$FUNC_PARAM_NO_NAME
+    2$rage::aivMath::CalcTurnCircleToNextITurnCircle@Vector2 &@float &@Vector2 &@const Vector2 &@const Vector2 &@const Vector2 &@const Vector2 &$FUNC_PARAM_NO_NAME
+    2$rage::aivMath::DistanceFromSegment@const Vector2 &@const Vector2 &@const Vector2 &@const Vector2 &@const Vector2 &@float &$FUNC_PARAM_NO_NAME
+    2$rage::aivMath::ProjectPositionDown2DVarCapsule@Vector2 &@const Vector2 &@const Vector2 &@float@float$FUNC_PARAM_NO_NAME
+    2$rage::aivMath::TestCircleToSegment@Vector2 &@Vector2 &@const Vector2 &@float@const Vector2 &@const Vector2 &$FUNC_PARAM_NO_NAME
+    2$rage::aivRaceLine::AddGoal@Vector3::Param@Vector3::Param@float@float$FUNC_PARAM_NO_NAME
+    2$rage::aivRaceLine::AddSpan@Vector3::Param@Vector3::Param@float@float@Vector3::Param@bool$FUNC_PARAM_NO_NAME
+    2$rage::aivRaceLine::CalcInputs@int@float@float@float&@float&@float&@float&$FUNC_PARAM_NO_NAME
+    2$rage::aivRaceLine::NeedNewPath@Vector3*@const$FUNC_PARAM_NO_NAME
+    2$rage::aivRaceLineBase::AvoidObstacles@const InputData*@InOutData*@Workspace*$FUNC_PARAM_NO_NAME
+    2$rage::aivRaceLineBase::CalcExpectedSpeeds@const InputData*@const aivVehicleTuning*@InOutData*@float$FUNC_PARAM_NO_NAME
+    2$rage::aivRaceLineBase::CalcMaxSpeeds@const InputData*@const aivVehicleTuning*@InOutData*$FUNC_PARAM_NO_NAME
+    2$rage::aivRaceLineBase::ConstrainPoint@const InputData*@InOutData*@Workspace*@int$FUNC_PARAM_NO_NAME
+    2$rage::aivRaceLineBase::ConstrainPoint@const InputData*@int&@Vector3&$FUNC_PARAM_NO_NAME
+    2$rage::aivRaceLineBase::ConstrainPoint@Vector3::Param@Vector3::Param@Vector3&$FUNC_PARAM_NO_NAME
+    2$rage::aivRaceLineBase::ConstrainSegment@const InputData*@InOutData*@Workspace*@int@int$FUNC_PARAM_NO_NAME
+    2$rage::aivRaceLineBase::FindPolygon@const InputData*@int&@Vector3::Param$FUNC_PARAM_NO_NAME
+    2$rage::aivRaceLineBase::FindPolygon@const InputData*@int&@Vector3::Param@int@int$FUNC_PARAM_NO_NAME
+    2$rage::aivRaceLineBase::OptimizationPass@const InputData*@const aivVehicleTuning*@InOutData*@Workspace*@int@bool$FUNC_PARAM_NO_NAME
+    2$rage::aivRaceLineBase::Recurse@const InputData*@const aivVehicleTuning*@InOutData*@Workspace*@int$FUNC_PARAM_NO_NAME
+    2$rage::aivRaceLineBase::RotateAtPoint@const InputData*@InOutData*@Workspace*@int@float$FUNC_PARAM_NO_NAME
+    2$rage::aivRaceLineBase::SampleCurve@const InputData*@const aivVehicleTuning*@InOutData*@Workspace*$FUNC_PARAM_NO_NAME
+    2$rage::aivRaceLineBase::ScoreCurve@const InputData*@const aivVehicleTuning*@InOutData*@Workspace*$FUNC_PARAM_NO_NAME
+    2$rage::aivRaceLineBase::SolveSegment@Workspace*@Vector3 &@Vector3&@int@float$FUNC_PARAM_NO_NAME
+    2$rage::aivRaceLineBase::Test2DLineVsLine@float&@float&@const Vector3&@const Vector3&@const Vector3&@const Vector3&@bool$FUNC_PARAM_NO_NAME
+    2$rage::aivRaceLineBase::TestPoint@Vector3::Param@Vector3::Param@Vector3::Param$FUNC_PARAM_NO_NAME
+    2$rage::aivRaceLineBase::TestPointAndSegments@const InputData*@const InOutData*@int@int&$FUNC_PARAM_NO_NAME
+    2$rage::aivRaceLineBase::TestSegment@const InputData*@InOutData*@int@int$FUNC_PARAM_NO_NAME
+    2$rage::aivRaceLineBase::UpdateCatmullRom@const InputData*@InOutData*@Workspace*$FUNC_PARAM_NO_NAME
+    2$rage::aivRaceLineBase::UpdateYValue@const InputData*@InOutData*@int$FUNC_PARAM_NO_NAME
+    2$rage::aivSteer::GetResult@Vector3 &@float &@float &@const$FUNC_PARAM_NO_NAME
+    2$rage::aivSteer::GetResultNextTurn@float &@float &@const$FUNC_PARAM_NO_NAME
+    2$rage::aivSteer::PushTurn@const Vector2@float@float$FUNC_PARAM_NO_NAME
+    2$rage::aivSteer::PushTurnAroundObstacles@int@const aivDrivePathObstacle * const *@float@float$FUNC_PARAM_NO_NAME
+    2$rage::aivSteerSTRL::Init@const Vector3 &@const Vector3 &@float@const Vector3 &@const Vector3 &@const aivDrivePath &@int@bool$FUNC_PARAM_NO_NAME
+1$rage$FUNC_RETURN_VAL_NO_DESC
+    2$rage::aivDrivePath::FindClosestSegmentToPoint@const Vector2 &@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::aivDrivePath::FindSegmentContainingPoint@const Vector2 &@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::aivDrivePathSTRLInterface::~aivDrivePathSTRLInterface$FUNC_RETURN_VAL_NO_DESC
+    2$rage::aivDrivePathSTRLInterface::CalcClosestPointOnCenterline@Vector3 &@const Vector3 &@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::aivDrivePathSTRLInterface::CalcCombinedTurnWallAndApexCurves@bool &@Vector3 &@float &@Vector3 &@bool &@Vector3 &@float &@Vector3 &@bool &@Vector3 &@float &@Vector3 &@const Vector3 &@const Vector3 &@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::aivDrivePathSTRLInterface::CalcDrifts@bool &@float &@bool &@float &@const Vector3 &@const Vector3 &@float@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::aivDrivePathSTRLInterface::CalcFacingBackwardsTurn@bool &@float &@Vector3 &@float@const Vector3 &@const Vector3 &@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::aivDrivePathSTRLInterface::CalcOutOfCorridor@float &@bool &@bool &@const Vector3 &@const Vector3 &@float@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::aivDrivePathSTRLInterface::CalcPastWall@const Vector3 &@const Vector3 &@const Vector3 &@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::aivDrivePathSTRLInterface::CalcRecoverCorridorRadius@float@float@float@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::aivDrivePathSTRLInterface::DirToBoundary@Vector3 &@const Vector3 &@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::aivDrivePathSTRLInterface::DistanceInside@const Vector3 &@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::aivDrivePathSTRLInterface::PushTurn@Vector2 &@float &@float &@const Vector2 &@const Vector2 &@const Vector2 &@float@float@const Vector2 &@float@float@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::aivDrivePathSTRLInterface::PushTurnAroundObstacles@Vector2 &@float &@float &@const Vector2 &@const Vector2 &@const Vector2 &@float@float@float@int@const aivDrivePathObstacle * const *@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::aivDrivePathSTRLOneSeg::CalcClosestPointOnCenterline@Vector3 &@const Vector3 &@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::aivDrivePathSTRLOneSeg::CalcDrifts@bool &@float &@bool &@float &@const Vector3 &@const Vector3 &@float@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::aivDrivePathSTRLOneSeg::CalcFacingBackwardsTurn@bool &@float &@Vector3 &@float@const Vector3 &@const Vector3 &@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::aivDrivePathSTRLOneSeg::CalcIdealTurn@Vector2 &@float &@Vector2 &@int &@const Vector2 &@bool@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::aivDrivePathSTRLOneSeg::CalcOutOfCorridor@float &@bool &@bool &@const Vector3 &@const Vector3 &@float@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::aivDrivePathSTRLOneSeg::CalcPastWall@const Vector3 &@const Vector3 &@const Vector3 &@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::aivDrivePathSTRLOneSeg::CalcRecoverCorridorRadius@float@float@float@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::aivDrivePathSTRLOneSeg::CalcSegmentDirectionInFuture@Vector2 &@float &@const Vector2 &@const Vector2 &@float@float@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::aivDrivePathSTRLOneSeg::DirToBoundary@Vector3 &@const Vector3 &@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::aivDrivePathSTRLOneSeg::DistanceInside@const Vector3 &@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::aivMath::CalcCircleToPointAndTwoLines@Vector2 &@float &@float &@float &@const Vector2 &@const Vector2 &@const Vector2 &@const Vector2 &@const Vector2 &$FUNC_RETURN_VAL_NO_DESC
+    2$rage::aivMath::CalcCircleToPointAndTwoRays@Vector2 &@float &@float &@float &@const Vector2 &@const Vector2 &@const Vector2 &@const Vector2 &$FUNC_RETURN_VAL_NO_DESC
+    2$rage::aivMath::CalcCircleToThreePoints@Vector2 &@float &@const Vector2 &@const Vector2 &@const Vector2 &$FUNC_RETURN_VAL_NO_DESC
+    2$rage::aivMath::CalcCircleToTwoLinesAndRadius@Vector2 &@float@const Vector2 &@const Vector2 &@const Vector2 &$FUNC_RETURN_VAL_NO_DESC
+    2$rage::aivMath::CalcCircleToTwoPointsAndTangent@Vector2 &@float &@const Vector2 &@const Vector2 &@const Vector2 &@bool$FUNC_RETURN_VAL_NO_DESC
+    2$rage::aivMath::CalcTurnCircleToNextITurnCircle@Vector2 &@float &@Vector2 &@const Vector2 &@const Vector2 &@const Vector2 &@const Vector2 &$FUNC_RETURN_VAL_NO_DESC
+    2$rage::aivMath::DistanceFromSegment@const Vector2 &@const Vector2 &@const Vector2 &@const Vector2 &@const Vector2 &@float &$FUNC_RETURN_VAL_NO_DESC
+    2$rage::aivMath::TestCircleToSegment@Vector2 &@Vector2 &@const Vector2 &@float@const Vector2 &@const Vector2 &$FUNC_RETURN_VAL_NO_DESC
+    2$rage::aivRaceLine::CalcInputs@int@float@float@float&@float&@float&@float&$FUNC_RETURN_VAL_NO_DESC
+    2$rage::aivRaceLine::HasReachedGoal@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::aivRaceLine::NeedNewPath@Vector3*@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::aivRaceLineBase::CalcMaxSpeeds@const InputData*@const aivVehicleTuning*@InOutData*$FUNC_RETURN_VAL_NO_DESC
+    2$rage::aivRaceLineBase::ConstrainSegment@const InputData*@InOutData*@Workspace*@int@int$FUNC_RETURN_VAL_NO_DESC
+    2$rage::aivRaceLineBase::FindPolygon@const InputData*@int&@Vector3::Param$FUNC_RETURN_VAL_NO_DESC
+    2$rage::aivRaceLineBase::FindPolygon@const InputData*@int&@Vector3::Param@int@int$FUNC_RETURN_VAL_NO_DESC
+    2$rage::aivRaceLineBase::RotateAtPoint@const InputData*@InOutData*@Workspace*@int@float$FUNC_RETURN_VAL_NO_DESC
+    2$rage::aivRaceLineBase::Test2DLineVsLine@float&@float&@const Vector3&@const Vector3&@const Vector3&@const Vector3&@bool$FUNC_RETURN_VAL_NO_DESC
+    2$rage::aivRaceLineBase::TestPoint@Vector3::Param@Vector3::Param@Vector3::Param$FUNC_RETURN_VAL_NO_DESC
+    2$rage::aivRaceLineBase::TestPointAndSegments@const InputData*@const InOutData*@int@int&$FUNC_RETURN_VAL_NO_DESC
+    2$rage::aivRaceLineBase::TestSegment@const InputData*@InOutData*@int@int$FUNC_RETURN_VAL_NO_DESC
+    2$rage::aivSteer::PushTurn@const Vector2@float@float$FUNC_RETURN_VAL_NO_DESC
+    2$rage::aivSteer::PushTurnAroundObstacles@int@const aivDrivePathObstacle * const *@float@float$FUNC_RETURN_VAL_NO_DESC
+1$rage$SYMBOL_NO_DESC
+    2$rage::aivDraw::DrawArrow@const Vector3 &@const Vector3 &@float$SYMBOL_NO_DESC
+    2$rage::aivDraw::DrawArrowDisp@const Vector2 &@const Vector3 &@float$SYMBOL_NO_DESC
+    2$rage::aivDraw::DrawArrowDisp@const Vector3 &@const Vector3 &@float$SYMBOL_NO_DESC
+    2$rage::aivDrivePath$SYMBOL_NO_DESC
+    2$rage::aivDrivePath::AddSpans@int@const Vector3 *@const Vector3 *$SYMBOL_NO_DESC
+    2$rage::aivDrivePath::AddTestWidgets@bkBank &$SYMBOL_NO_DESC
+    2$rage::aivDrivePath::AddWidgets@bkBank &$SYMBOL_NO_DESC
+    2$rage::aivDrivePath::AdvanceToPoint@const Vector3 &$SYMBOL_NO_DESC
+    2$rage::aivDrivePath::aivDrivePath$SYMBOL_NO_DESC
+    2$rage::aivDrivePath::CalcTangentForSegment@int@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePath::CalcVisibility@Vector2 &@int &@const Vector2 &@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePath::CalcVisibility@Vector2 &@int &@int &@int &@const Vector2 &@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePath::CalcVisibility@Vector3 &@int &@const Vector3 &@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePath::CalcVisibility@Vector3 &@int &@int &@int &@const Vector3 &@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePath::Copy@const aivDrivePath &$SYMBOL_NO_DESC
+    2$rage::aivDrivePath::DrawDebug@float@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePath::enum@1::kMaxSpans$SYMBOL_NO_DESC
+    2$rage::aivDrivePath::enum@2::kMaxSegments$SYMBOL_NO_DESC
+    2$rage::aivDrivePath::enum@3::kOccludedLeft$SYMBOL_NO_DESC
+    2$rage::aivDrivePath::enum@3::kOccludedLeftAtEnd$SYMBOL_NO_DESC
+    2$rage::aivDrivePath::enum@3::kOccludedRight$SYMBOL_NO_DESC
+    2$rage::aivDrivePath::enum@3::kOccludedRightAtEnd$SYMBOL_NO_DESC
+    2$rage::aivDrivePath::enum@3::kOcclusionError$SYMBOL_NO_DESC
+    2$rage::aivDrivePath::enum@3::kOcclusionUninitialized$SYMBOL_NO_DESC
+    2$rage::aivDrivePath::enum@4::kMaxFilenameLen$SYMBOL_NO_DESC
+    2$rage::aivDrivePath::FindClosestPointOnPath@Vector2 &@const Vector2 &@float@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePath::FindClosestPointOnSegment@Vector2 &@int@const Vector2 &@float@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePath::FindClosestSegmentToPoint@const Vector3 &@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePath::FindSegmentContainingPoint@const Vector3 &@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePath::FindTValueOnSegmentForPoint@int@const Vector2 &@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePath::FindTValueOnSegmentForPoint@int@const Vector3 &@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePath::FindTValueOnSegmentSideForPoint@int@int@const Vector2 &@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePath::FindTValueOnSegmentSideForPoint@int@int@const Vector3 &@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePath::GetCenterpoint@Vector2 &@int@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePath::GetCenterpoint3d@Vector3 &@int@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePath::GetCenterpointStartRelative@Vector2 &@int@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePath::GetMaxSpans@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePath::GetNumSpans@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePath::GetNumSpansOffset@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePath::GetPoint@int@int@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePath::GetPoint3d@Vector3 &@int@int@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePath::GetPointStartRelative@int@int@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePath::GetSegmentDirection@int@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePath::GetSegmentLength@int@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePath::GetStartSpan@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePath::IsSide0Left@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePath::Load@fiAsciiTokenizer &$SYMBOL_NO_DESC
+    2$rage::aivDrivePath::LoadFromBankFile$SYMBOL_NO_DESC
+    2$rage::aivDrivePath::m_BankFilename$SYMBOL_NO_DESC
+    2$rage::aivDrivePath::MakeSide0Left$SYMBOL_NO_DESC
+    2$rage::aivDrivePath::Reset$SYMBOL_NO_DESC
+    2$rage::aivDrivePath::Save@fiBaseTokenizer &@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePath::SaveToBankFile$SYMBOL_NO_DESC
+    2$rage::aivDrivePath::SetDrawHeight@float@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePath::SetNumSpans@u32$SYMBOL_NO_DESC
+    2$rage::aivDrivePath::SetPoint@int@int@const Vector2 &$SYMBOL_NO_DESC
+    2$rage::aivDrivePath::SetPoint@int@int@const Vector3 &$SYMBOL_NO_DESC
+    2$rage::aivDrivePath::SetStartSpan@int$SYMBOL_NO_DESC
+    2$rage::aivDrivePath::UpdateMouseInput@const aivTestMouseInput &$SYMBOL_NO_DESC
+    2$rage::aivDrivePath::ValidateSegments@int@int@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePath::ValidateStart@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePathObstacle$SYMBOL_NO_DESC
+    2$rage::aivDrivePathObstacle::m_Position$SYMBOL_NO_DESC
+    2$rage::aivDrivePathObstacle::m_Radius$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSpan$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSpan::Reset$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSpan::V0$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSpan::V1$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLInterface$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLInterface::CalcApexCurve@float &@Vector3 &@const Vector3 &@const Vector3 &@bool@const Vector3 &@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLInterface::CalcCurveFromWalls@bool &@float &@Vector2 &@bool &@float &@Vector2 &@const Vector2 &@const Vector2 &@float@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLInterface::CalcIdealTurn@Vector2 &@float &@Vector2 &@int &@const Vector2 &@bool@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLInterface::CalcIdealTurn@Vector3 &@float &@Vector3 &@int &@const Vector3 &@bool@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLInterface::CalcPredictedTurnLookaheadSrc@Vector2 &@Vector2 &@const Vector2 &@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLInterface::CalcRestrictedTurnArc@Vector2 &@float &@const Vector2 &@const Vector2 &@const Vector2 &@const float@const Vector2 &@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLInterface::CalcSegmentDirectionInFuture@Vector2 &@float &@const Vector2 &@const Vector2 &@float@float@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLInterface::CalcTurnWallTurn@float &@Vector3 &@Vector3 &@const Vector3 &@const Vector3 &@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLInterface::CheckForPassingSegmentedStraight@const Vector3 &@const Vector3 &@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLInterface::DebugDraw@float@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLInterface::DistanceToApexPoint@const Vector3 &@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLInterface::DistanceToInsideWall@const Vector3 &@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLInterface::DistanceToOutsideWall@const Vector3 &@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLInterface::FacingDotWithInsideWall@const Vector3 &@const Vector3 &@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLInterface::FacingDotWithOutsideWall@const Vector3 &@const Vector3 &@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLInterface::GetTurnCos@const Vector3 &@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLInterface::GetTurnDirection@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLInterface::GetTurnIsReversed@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLInterface::InitForSTRL@const aivDrivePath &@int$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLInterface::InitPreCalc@const Vector3 & UNUSED_PARAMsrcPos$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLInterface::IsFacingBackwards@const Vector3 &@const Vector3 &@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLInterface::PathRadius@const Vector3 &@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLInterface::RaceStraight100@Vector2 &@Vector2 &@const Vector2 &@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLInterface::Reset$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLInterface::SufficientPathToCalcSTRL@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLMultiSeg$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLMultiSeg::CalcApexCurve@float &@Vector3 &@const Vector3 &@const Vector3 &@bool@const Vector3 &@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLMultiSeg::CalcCombinedTurnWallAndApexCurves@bool &@Vector3 &@float &@Vector3 &@bool &@Vector3 &@float &@Vector3 &@bool &@Vector3 &@float &@Vector3 &@const Vector3 &@const Vector3 &@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLMultiSeg::CalcIdealTurn@Vector2 &@float &@Vector2 &@int &@const Vector2 &@bool@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLMultiSeg::CalcSegmentDirectionInFuture@Vector2 &@float &@const Vector2 &@const Vector2 &@float@float@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLMultiSeg::GetTurnDirection@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLMultiSeg::GetTurnIsReversed@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLMultiSeg::InitForSTRL@const aivDrivePath &@int$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLMultiSeg::InitPreCalc@const Vector3 &$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLMultiSeg::PushTurn@Vector2 &@float &@float &@const Vector2 &@const Vector2 &@const Vector2 &@float@float@const Vector2 &@float@float@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLMultiSeg::PushTurnAroundObstacles@Vector2 &@float &@float &@const Vector2 &@const Vector2 &@const Vector2 &@float@float@float@int@const aivDrivePathObstacle * const *@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLMultiSeg::RaceStraight100@Vector2 &@Vector2 &@const Vector2 &@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLOneSeg$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLOneSeg::aivDrivePathSTRLOneSeg$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLOneSeg::CalcApexCurve@float &@Vector3 &@const Vector3 &@const Vector3 &@bool@const Vector3 &@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLOneSeg::CalcCurveFromWalls@bool &@float &@Vector2 &@bool &@float &@Vector2 &@const Vector2 &@const Vector2 &@float@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLOneSeg::CalcPredictedTurnLookaheadSrc@Vector2 &@Vector2 &@const Vector2 &@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLOneSeg::CalcRestrictedTurnArc@Vector2 &@float &@const Vector2 &@const Vector2 &@const Vector2 &@const float@const Vector2 &@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLOneSeg::CalcTurnWallTurn@float &@Vector3 &@Vector3 &@const Vector3 &@const Vector3 &@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLOneSeg::CheckForPassingSegmentedStraight@const Vector3 &@const Vector3 &@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLOneSeg::DebugDraw@float@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLOneSeg::DistanceToApexPoint@const Vector3 &@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLOneSeg::DistanceToInsideWall@const Vector3 &@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLOneSeg::DistanceToOutsideWall@const Vector3 &@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLOneSeg::FacingDotWithInsideWall@const Vector3 &@const Vector3 &@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLOneSeg::FacingDotWithOutsideWall@const Vector3 &@const Vector3 &@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLOneSeg::GetTurnCos@const Vector3 &@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLOneSeg::GetTurnDirection@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLOneSeg::GetTurnIsReversed@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLOneSeg::InitForSTRL@const aivDrivePath &@int$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLOneSeg::IsFacingBackwards@const Vector3 &@const Vector3 &@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLOneSeg::PathRadius@const Vector3 &@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLOneSeg::RaceStraight100@Vector2 &@Vector2 &@const Vector2 &@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLOneSeg::Reset$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLOneSeg::SetStartSpan@int$SYMBOL_NO_DESC
+    2$rage::aivDrivePathSTRLOneSeg::SufficientPathToCalcSTRL@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePathWithTurns$SYMBOL_NO_DESC
+    2$rage::aivDrivePathWithTurns::AddTestWidgets@bkBank &$SYMBOL_NO_DESC
+    2$rage::aivDrivePathWithTurns::aivDrivePathWithTurns$SYMBOL_NO_DESC
+    2$rage::aivDrivePathWithTurns::CalcTurnSections@int@int$SYMBOL_NO_DESC
+    2$rage::aivDrivePathWithTurns::DrawDebug@float@const$SYMBOL_NO_DESC
+    2$rage::aivDrivePathWithTurns::DrawVisibility@const Vector3 &@const Vector3 &@int$SYMBOL_NO_DESC
+    2$rage::aivDrivePathWithTurns::enum@1::kMaxTurnSections$SYMBOL_NO_DESC
+    2$rage::aivDrivePathWithTurns::LookupOcclusionColor@Color32 &@int$SYMBOL_NO_DESC
+    2$rage::aivDrivePathWithTurns::Reset$SYMBOL_NO_DESC
+    2$rage::aivMath$SYMBOL_NO_DESC
+    2$rage::aivMath::CalcArcAngle@const Vector2 &@const Vector2 &@const Vector2 &@const Vector2 &$SYMBOL_NO_DESC
+    2$rage::aivMath::CalcYIntercept@Vector3 &@const Vector3 &@const Vector3 &$SYMBOL_NO_DESC
+    2$rage::aivMath::CosineToRay@const Vector3 &@const Vector3 &@const Vector3 &$SYMBOL_NO_DESC
+    2$rage::aivMath::CurveToLine@Vector2 &@float &@Vector2 &@const Vector2 &@const Vector2 &@const Vector2 &@const Vector2 &$SYMBOL_NO_DESC
+    2$rage::aivMath::CurveToSeg@Vector2 &@float &@Vector2 &@const Vector2 &@const Vector2 &@const Vector2 &@const Vector2 &@bool@bool$SYMBOL_NO_DESC
+    2$rage::aivMath::CurveToSeg_New@Vector2 &@float &@Vector2 &@const Vector2 &@const Vector2 &@const Vector2 &@const Vector2 &@bool$SYMBOL_NO_DESC
+    2$rage::aivMath::FlatDistanceLineToPoint@const Vector2 &@const Vector2 &@const Vector2 &$SYMBOL_NO_DESC
+    2$rage::aivMath::InvertedAverage@float@float@float@float$SYMBOL_NO_DESC
+    2$rage::aivMath::OnRightSideOfLine@const Vector3 &@const Vector3 &@const Vector3 &$SYMBOL_NO_DESC
+    2$rage::aivMath::PointDownCircle@Vector2 &@Vector2 &@const Vector2@float@const Vector2@const Vector2@float$SYMBOL_NO_DESC
+    2$rage::aivMath::ProjectPositionOntoCirclePerpAxis@Vector2 &@const Vector2 &@const Vector2 &@float$SYMBOL_NO_DESC
+    2$rage::aivMath::SameSideOfLine@const Vector2 &@const Vector2 &@const Vector2 &@const Vector2 &$SYMBOL_NO_DESC
+    2$rage::aivMath::SpeedAtDistanceUnderAcceleration@float@float@float$SYMBOL_NO_DESC
+    2$rage::aivMath::TangentDistancesOnCircleToLine@const Vector2 &@float@const Vector2 &@const Vector2 &@float &@float &$SYMBOL_NO_DESC
+    2$rage::aivMath::TestArcRayToSegment@Vector2 &@float &@float &@const Vector2 &@float@const Vector2 &@const Vector2 &@const Vector2 &@const Vector2 &@const Vector2 &$SYMBOL_NO_DESC
+    2$rage::aivMath::TestCircleToSegment@const Vector3 &@float@const Vector3 &@const Vector3 &@float$SYMBOL_NO_DESC
+    2$rage::aivRaceLine$SYMBOL_NO_DESC
+    2$rage::aivRaceLine::AddGoal@const aivRaceLineBase::Goal&@const aivRaceLineBase::GoalFlags&@Vector3::Param@float$SYMBOL_NO_DESC
+    2$rage::aivRaceLine::AddObstacle@Vector3::Param@Vector3::Param@Vector3::Param@Vector3::Param@bool$SYMBOL_NO_DESC
+    2$rage::aivRaceLine::AddWidgets@bkBank&$SYMBOL_NO_DESC
+    2$rage::aivRaceLine::aivRaceLine$SYMBOL_NO_DESC
+    2$rage::aivRaceLine::CalcNitroValue@const$SYMBOL_NO_DESC
+    2$rage::aivRaceLine::CanAddGoal@const$SYMBOL_NO_DESC
+    2$rage::aivRaceLine::CanAddObstacle@const$SYMBOL_NO_DESC
+    2$rage::aivRaceLine::DebugDraw@float@const$SYMBOL_NO_DESC
+    2$rage::aivRaceLine::DebugDrawCorridor@float@const$SYMBOL_NO_DESC
+    2$rage::aivRaceLine::DebugDrawObstacles@float@const aivRaceLineBase::InOutData&@const$SYMBOL_NO_DESC
+    2$rage::aivRaceLine::DebugDrawPoints@float@const aivRaceLineBase::InOutData&@const$SYMBOL_NO_DESC
+    2$rage::aivRaceLine::DebugDrawRaceLine@float@const aivRaceLineBase::InOutData&@const$SYMBOL_NO_DESC
+    2$rage::aivRaceLine::GetAlgorithmTuning$SYMBOL_NO_DESC
+    2$rage::aivRaceLine::GetCurrentGoalIndex@const$SYMBOL_NO_DESC
+    2$rage::aivRaceLine::GetDefaultVehicleTuning$SYMBOL_NO_DESC
+    2$rage::aivRaceLine::GetDirectionToNextPoly@const$SYMBOL_NO_DESC
+    2$rage::aivRaceLine::GetInOutData$SYMBOL_NO_DESC
+    2$rage::aivRaceLine::GetInputData$SYMBOL_NO_DESC
+    2$rage::aivRaceLine::GetLimitingPointIndex@const$SYMBOL_NO_DESC
+    2$rage::aivRaceLine::GetMaxSpans@const$SYMBOL_NO_DESC
+    2$rage::aivRaceLine::GetNextPoint@const$SYMBOL_NO_DESC
+    2$rage::aivRaceLine::GetNumSpans@const$SYMBOL_NO_DESC
+    2$rage::aivRaceLine::GetNumSpansAvailable@const$SYMBOL_NO_DESC
+    2$rage::aivRaceLine::GetSpan@int@const$SYMBOL_NO_DESC
+    2$rage::aivRaceLine::GetVehicleDimensions@const$SYMBOL_NO_DESC
+    2$rage::aivRaceLine::GetVehicleTuning@const$SYMBOL_NO_DESC
+    2$rage::aivRaceLine::LoadAlgorithmTuning@const char*$SYMBOL_NO_DESC
+    2$rage::aivRaceLine::ResetObstacles$SYMBOL_NO_DESC
+    2$rage::aivRaceLine::SetDrawRaceLine@bool$SYMBOL_NO_DESC
+    2$rage::aivRaceLine::SetDrawSpans@bool$SYMBOL_NO_DESC
+    2$rage::aivRaceLine::SetGravity@float$SYMBOL_NO_DESC
+    2$rage::aivRaceLine::SetMaxSpeed@float$SYMBOL_NO_DESC
+    2$rage::aivRaceLine::SetNitroTuningValues@float@float@float$SYMBOL_NO_DESC
+    2$rage::aivRaceLine::SetVehicleDimensions@Vector3::Param$SYMBOL_NO_DESC
+    2$rage::aivRaceLine::SetVehicleTuning@const aivVehicleTuning*$SYMBOL_NO_DESC
+    2$rage::aivRaceLine::Update@const Matrix34&@Vector3::Param@Vector3::Param@float$SYMBOL_NO_DESC
+    2$rage::aivRaceLine::UpdateSync$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::ConstrainPoint@Vector3::Param@Vector3::Param@float@Vector3&$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::Curve$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::Curve::=@const Curve&$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::Curve::m_FirstSampleOffset$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::Curve::m_Samples$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::Goal$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::Goal::m_V0andRadius$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::Goal::m_V1andMaxSpeed$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::GoalFlags$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::GoalFlags::m_IsCheckpoint$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::GoalFlags::m_IsSpan$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::GoalFlags::m_PolygonIndex$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::InOutData$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::InOutData::m_Curve$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::InOutData::m_DebugItersRemain$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::InOutData::m_GoalIndices$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::InOutData::m_MSPerOptimizationPass$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::InOutData::m_NextPoint$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::InOutData::m_PrevPoint$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::InputData$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::InputData::m_AlgorithmTuning$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::InputData::m_CurrentAngVelocity$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::InputData::m_CurrentDirection$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::InputData::m_CurrentHeading$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::InputData::m_CurrentPosition$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::InputData::m_CurrentSpeed$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::InputData::m_CurrentVelocity$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::InputData::m_DebugBigSteps$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::InputData::m_FinalHeading$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::InputData::m_FrameTime$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::InputData::m_GoalFlags$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::InputData::m_Goals$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::InputData::m_Gravity$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::InputData::m_InvGravity$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::InputData::m_MaxSpeed$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::InputData::m_NitroAmount$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::InputData::m_NitroExp$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::InputData::m_NitroLevel$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::InputData::m_NitroTime$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::InputData::m_ObstacleFlags$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::InputData::m_Obstacles$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::InputData::m_SpanFlags$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::InputData::m_Spans$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::InputData::m_VehicleDimensions$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::MAX_GOALS$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::MAX_LOOKAHEAD$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::MAX_OBSTACLES$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::MAX_POINTS$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::MAX_SAMPLES_PER_SEGMENT$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::Obstacle$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::Obstacle::m_Dimensions$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::Obstacle::m_Heading$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::Obstacle::m_Position$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::Obstacle::m_Velocity$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::ObstacleFlags$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::ObstacleFlags::m_IsRacer$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::Optimize@const InputData*@const aivVehicleTuning*@InOutData*@Workspace*$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::Sample$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::Sample::m_DistToPrev$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::Sample::m_Elevation$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::Sample::m_ExpectedSpeed$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::Sample::m_FlatCurvature$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::Sample::m_FwdGravAccel$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::Sample::m_FwdYComponent$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::Sample::m_LatGravAccel$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::Sample::m_MaterialWeight$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::Sample::m_MaxSafeSpeed$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::Sample::m_MaxSpeedAtCurvature$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::Sample::m_MaxTotalAccel$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::Sample::m_OldMaxSpeedAtCurvature$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::Sample::m_VertCurvature$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::Span$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::Span::enum@1::E_EDGE_BACK$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::Span::enum@1::E_EDGE_FWD$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::Span::enum@1::E_EDGE_V0$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::Span::enum@1::E_EDGE_V0_EXP$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::Span::enum@1::E_EDGE_V1$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::Span::enum@1::E_EDGE_V1_EXP$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::Span::enum@1::E_NUM_EDGES$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::Span::m_EdgeNormals$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::Span::m_ExpandedV0$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::Span::m_ExpandedV1$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::Span::m_PolygonNormal$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::Span::m_V0$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::Span::m_V1$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::SpanFlags$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::SpanFlags::m_IsRoad$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::UpdateYValue@const InputData*@int@Vector3&$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::Workspace$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::Workspace::m_BestCurve$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::Workspace::m_Cubics$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::Workspace::m_NeedsRecalc$SYMBOL_NO_DESC
+    2$rage::aivRaceLineBase::Workspace::m_OrigCurve$SYMBOL_NO_DESC
+    2$rage::aivRaceLineTuning$SYMBOL_NO_DESC
+    2$rage::aivRaceLineTuning::aivRaceLineTuning$SYMBOL_NO_DESC
+    2$rage::aivRaceLineTuning::aivRaceLineTuning@rage::datResource &$SYMBOL_NO_DESC
+    2$rage::aivRaceLineTuning::DeclareStruct@rage::datTypeStruct &$SYMBOL_NO_DESC
+    2$rage::aivRaceLineTuning::m_AverageSpeedWeight$SYMBOL_NO_DESC
+    2$rage::aivRaceLineTuning::m_CountersteerScale$SYMBOL_NO_DESC
+    2$rage::aivRaceLineTuning::m_MaxBrakeDecelScalar$SYMBOL_NO_DESC
+    2$rage::aivRaceLineTuning::m_MaxCurvaturePenalty$SYMBOL_NO_DESC
+    2$rage::aivRaceLineTuning::m_MaxSpeedScalar$SYMBOL_NO_DESC
+    2$rage::aivRaceLineTuning::m_MaxTotalAccelScalar$SYMBOL_NO_DESC
+    2$rage::aivRaceLineTuning::m_MaxTotalDecelScalar$SYMBOL_NO_DESC
+    2$rage::aivRaceLineTuning::m_ObstacleLookaheadTime$SYMBOL_NO_DESC
+    2$rage::aivStartTargetDebug$SYMBOL_NO_DESC
+    2$rage::aivStartTargetDebug::DrawDebug@float@const$SYMBOL_NO_DESC
+    2$rage::aivStartTargetDebug::GetStart@Vector3 &@Vector3 &@const$SYMBOL_NO_DESC
+    2$rage::aivStartTargetDebug::GetStartScaled@Vector3 &@Vector3 &@const$SYMBOL_NO_DESC
+    2$rage::aivStartTargetDebug::GetTarget@Vector3 &@Vector3 &@const$SYMBOL_NO_DESC
+    2$rage::aivStartTargetDebug::GetTargetScaled@Vector3 &@Vector3 &@const$SYMBOL_NO_DESC
+    2$rage::aivStartTargetDebug::UpdateMouseInput@const aivTestMouseInput &$SYMBOL_NO_DESC
+    2$rage::aivSteer$SYMBOL_NO_DESC
+    2$rage::aivSteer::~aivSteer$SYMBOL_NO_DESC
+    2$rage::aivSteer::aivSteer@aivDrivePathSTRLInterface &$SYMBOL_NO_DESC
+    2$rage::aivSteer::Calculate$SYMBOL_NO_DESC
+    2$rage::aivSteer::ClampTurnUseDist@float$SYMBOL_NO_DESC
+    2$rage::aivSteer::DebugDraw@float@bool@bool@bool@const$SYMBOL_NO_DESC
+    2$rage::aivSteer::enum@1::kResultFailed$SYMBOL_NO_DESC
+    2$rage::aivSteer::enum@1::kResultSuccessful$SYMBOL_NO_DESC
+    2$rage::aivSteer::enum@1::kResultUncalculated$SYMBOL_NO_DESC
+    2$rage::aivSteer::GetResultState@const$SYMBOL_NO_DESC
+    2$rage::aivSteer::GetStartPosition@const$SYMBOL_NO_DESC
+    2$rage::aivSteer::Init@const Vector3 &@const Vector3 &@float@const Vector2 &@const Vector2 &@const aivDrivePath &@int$SYMBOL_NO_DESC
+    2$rage::aivSteer::IsInitialized@const$SYMBOL_NO_DESC
+    2$rage::aivSteer::Reset$SYMBOL_NO_DESC
+    2$rage::aivSteer::ResetResult$SYMBOL_NO_DESC
+    2$rage::aivSteerCloseDest$SYMBOL_NO_DESC
+    2$rage::aivSteerCloseDest::~aivSteerCloseDest$SYMBOL_NO_DESC
+    2$rage::aivSteerCloseDest::aivSteerCloseDest@aivDrivePathSTRLInterface &$SYMBOL_NO_DESC
+    2$rage::aivSteerCloseDest::Calculate$SYMBOL_NO_DESC
+    2$rage::aivSteerCloseDest::CalculateUnconstrained$SYMBOL_NO_DESC
+    2$rage::aivSteerCloseDest::InitSteerParameters@float@float$SYMBOL_NO_DESC
+    2$rage::aivSteerCloseDest::Reset$SYMBOL_NO_DESC
+    2$rage::aivSteerCloseDestMultiTest$SYMBOL_NO_DESC
+    2$rage::aivSteerCloseDestMultiTest::=@const aivSteerCloseDestMultiTest &$SYMBOL_NO_DESC
+    2$rage::aivSteerCloseDestMultiTest::AddWidgets@bkBank &$SYMBOL_NO_DESC
+    2$rage::aivSteerCloseDestMultiTest::aivSteerCloseDestMultiTest@aivSteerCloseDest &$SYMBOL_NO_DESC
+    2$rage::aivSteerCloseDestMultiTest::Calculate$SYMBOL_NO_DESC
+    2$rage::aivSteerMulti$SYMBOL_NO_DESC
+    2$rage::aivSteerMulti::AddWidgets@bkBank &$SYMBOL_NO_DESC
+    2$rage::aivSteerMulti::aivSteerMulti@aivSteer &$SYMBOL_NO_DESC
+    2$rage::aivSteerMulti::Calculate$SYMBOL_NO_DESC
+    2$rage::aivSteerMulti::CalculatePostResultProcess$SYMBOL_NO_DESC
+    2$rage::aivSteerMulti::DrawDebug@float@const$SYMBOL_NO_DESC
+    2$rage::aivSteerMulti::enum@1::kMaxSegments$SYMBOL_NO_DESC
+    2$rage::aivSteerMulti::GetNextTurnDistance@int@const$SYMBOL_NO_DESC
+    2$rage::aivSteerMulti::GetNextTurnRadius@int@const$SYMBOL_NO_DESC
+    2$rage::aivSteerMulti::GetNumSegments@const$SYMBOL_NO_DESC
+    2$rage::aivSteerMulti::GetSegmentStartPosition@int@const$SYMBOL_NO_DESC
+    2$rage::aivSteerMulti::GetSegmentStartTangent@int@const$SYMBOL_NO_DESC
+    2$rage::aivSteerMulti::Invalidate$SYMBOL_NO_DESC
+    2$rage::aivSteerMulti::SetPathColor@const Color32 &$SYMBOL_NO_DESC
+    2$rage::aivSteerMultiTest$SYMBOL_NO_DESC
+    2$rage::aivSteerMultiTest::AddWidgets@bkBank &$SYMBOL_NO_DESC
+    2$rage::aivSteerMultiTest::aivSteerMultiTest@aivSteer &$SYMBOL_NO_DESC
+    2$rage::aivSteerMultiTest::CopyStartTarget@const aivSteerMultiTest &$SYMBOL_NO_DESC
+    2$rage::aivSteerMultiTest::DrawDebug@float@const$SYMBOL_NO_DESC
+    2$rage::aivSteerMultiTest::GetStartTarget$SYMBOL_NO_DESC
+    2$rage::aivSteerMultiTest::UpdateMouseInput@const aivTestMouseInput &$SYMBOL_NO_DESC
+    2$rage::aivSteerPushPointsMultiTest$SYMBOL_NO_DESC
+    2$rage::aivSteerPushPointsMultiTest::AddWidgets@bkBank &$SYMBOL_NO_DESC
+    2$rage::aivSteerPushPointsMultiTest::aivSteerPushPointsMultiTest@aivSteer &$SYMBOL_NO_DESC
+    2$rage::aivSteerPushPointsMultiTest::Calculate$SYMBOL_NO_DESC
+    2$rage::aivSteerPushPointsMultiTest::CalculatePostResultProcess$SYMBOL_NO_DESC
+    2$rage::aivSteerPushPointsMultiTest::DrawDebug@float@const$SYMBOL_NO_DESC
+    2$rage::aivSteerPushPointsMultiTest::UpdateMouseInput@const aivTestMouseInput &$SYMBOL_NO_DESC
+    2$rage::aivSteerSTRL$SYMBOL_NO_DESC
+    2$rage::aivSteerSTRL::~aivSteerSTRL$SYMBOL_NO_DESC
+    2$rage::aivSteerSTRL::aivSteerSTRL@aivDrivePathSTRLInterface &$SYMBOL_NO_DESC
+    2$rage::aivSteerSTRL::Calculate$SYMBOL_NO_DESC
+    2$rage::aivSteerSTRL::CollectShouldPassCurrentSS$SYMBOL_NO_DESC
+    2$rage::aivSteerSTRL::DebugDraw@float@bool@bool@bool@const$SYMBOL_NO_DESC
+    2$rage::aivSteerSTRL::enum@1::kMaxSpans$SYMBOL_NO_DESC
+    2$rage::aivSteerSTRL::GetDrivePath$SYMBOL_NO_DESC
+    2$rage::aivSteerSTRL::Reset$SYMBOL_NO_DESC
+    2$rage::aivSteerSTRL::ResetResult$SYMBOL_NO_DESC
+    2$rage::aivSteerWrap$SYMBOL_NO_DESC
+    2$rage::aivSteerWrap::~aivSteerWrap$SYMBOL_NO_DESC
+    2$rage::aivSteerWrap::=@const aivSteerWrap &$SYMBOL_NO_DESC
+    2$rage::aivSteerWrap::AddWidgets@bkBank &$SYMBOL_NO_DESC
+    2$rage::aivSteerWrap::aivSteerWrap@aivSteer &$SYMBOL_NO_DESC
+    2$rage::aivSteerWrap::Calculate$SYMBOL_NO_DESC
+    2$rage::aivSteerWrap::DrawDebug@float@const$SYMBOL_NO_DESC
+    2$rage::aivSteerWrap::Invalidate$SYMBOL_NO_DESC
+    2$rage::aivSteerWrap::SetDrivePath@const aivDrivePath &$SYMBOL_NO_DESC
+    2$rage::aivSteerWrap::SetStart@const Vector2 &@const Vector2 &$SYMBOL_NO_DESC
+    2$rage::aivSteerWrap::SetStart@const Vector3 &@const Vector3 &$SYMBOL_NO_DESC
+    2$rage::aivSteerWrap::SetTarget@const Vector2 &@const Vector2 &$SYMBOL_NO_DESC
+    2$rage::aivSteerWrap::SetTarget@const Vector3 &@const Vector3 &$SYMBOL_NO_DESC
+    2$rage::aivTestFlatRay$SYMBOL_NO_DESC
+    2$rage::aivTestFlatRay::aivTestFlatRay$SYMBOL_NO_DESC
+    2$rage::aivTestFlatRay::DrawDebug@float@bool@const$SYMBOL_NO_DESC
+    2$rage::aivTestFlatRay::enum@1::kItemNone$SYMBOL_NO_DESC
+    2$rage::aivTestFlatRay::enum@1::kItemPosition$SYMBOL_NO_DESC
+    2$rage::aivTestFlatRay::enum@1::kItemTangentHandle$SYMBOL_NO_DESC
+    2$rage::aivTestFlatRay::Get@Vector3 &@Vector3 &@const$SYMBOL_NO_DESC
+    2$rage::aivTestFlatRay::GetScaled@Vector3 &@Vector3 &@const$SYMBOL_NO_DESC
+    2$rage::aivTestFlatRay::UpdateMouseInput@const aivTestMouseInput &$SYMBOL_NO_DESC
+    2$rage::aivTestMouseInput$SYMBOL_NO_DESC
+    2$rage::aivTestMouseInput::Init@bool@bool@bool@const Vector3 &@const Vector3 &@float$SYMBOL_NO_DESC
+    2$rage::aivTestMouseInput::m_DefaultCosTolerance$SYMBOL_NO_DESC
+    2$rage::aivTestMouseInput::m_Direction$SYMBOL_NO_DESC
+    2$rage::aivTestMouseInput::m_Down$SYMBOL_NO_DESC
+    2$rage::aivTestMouseInput::m_Pressed$SYMBOL_NO_DESC
+    2$rage::aivTestMouseInput::m_Released$SYMBOL_NO_DESC
+    2$rage::aivTestMouseInput::m_Start$SYMBOL_NO_DESC
+    2$rage::aivTestPoint$SYMBOL_NO_DESC
+    2$rage::aivTestPoint::aivTestPoint$SYMBOL_NO_DESC
+    2$rage::aivTestPoint::DrawDebug@float@const$SYMBOL_NO_DESC
+    2$rage::aivTestPoint::GetPosition@const$SYMBOL_NO_DESC
+    2$rage::aivTestPoint::UpdateMouseInput@const aivTestMouseInput &$SYMBOL_NO_DESC
+    2$rage::aivTestPseudo2D$SYMBOL_NO_DESC
+    2$rage::aivTestPseudo2D::~aivTestPseudo2D$SYMBOL_NO_DESC
+    2$rage::aivTestPseudo2D::AddWidgets@bkBank &$SYMBOL_NO_DESC
+    2$rage::aivTestPseudo2D::aivTestPseudo2D$SYMBOL_NO_DESC
+    2$rage::aivTestPseudo2D::Draw$SYMBOL_NO_DESC
+    2$rage::aivTestPseudo2D::Update$SYMBOL_NO_DESC
+    2$rage::aivTestTelemetry::AddWidgets@rage::bkBank &$SYMBOL_NO_DESC
+    2$rage::aivTestTelemetry::m_AltCurvature$SYMBOL_NO_DESC
+    2$rage::aivTestTelemetry::m_Brake$SYMBOL_NO_DESC
+    2$rage::aivTestTelemetry::m_Curvature$SYMBOL_NO_DESC
+    2$rage::aivTestTelemetry::m_Direction$SYMBOL_NO_DESC
+    2$rage::aivTestTelemetry::m_FwdAccel$SYMBOL_NO_DESC
+    2$rage::aivTestTelemetry::m_FwdVel$SYMBOL_NO_DESC
+    2$rage::aivTestTelemetry::m_Gear$SYMBOL_NO_DESC
+    2$rage::aivTestTelemetry::m_Heading$SYMBOL_NO_DESC
+    2$rage::aivTestTelemetry::m_LatAccel$SYMBOL_NO_DESC
+    2$rage::aivTestTelemetry::m_LatVel$SYMBOL_NO_DESC
+    2$rage::aivTestTelemetry::m_Skid$SYMBOL_NO_DESC
+    2$rage::aivTestTelemetry::m_Speed$SYMBOL_NO_DESC
+    2$rage::aivTestTelemetry::m_Steer$SYMBOL_NO_DESC
+    2$rage::aivTestTelemetry::m_Throttle$SYMBOL_NO_DESC
+    2$rage::aivTestTelemetry::m_Time$SYMBOL_NO_DESC
+    2$rage::aivTestTelemetry::m_TotalAccel$SYMBOL_NO_DESC
+    2$rage::aivTestTelemetry::PrintHeaderRow@fiStream&$SYMBOL_NO_DESC
+    2$rage::aivTestTelemetry::PrintHeaderRowBin@fiStream&$SYMBOL_NO_DESC
+    2$rage::aivTestTelemetry::PrintRow@fiStream&$SYMBOL_NO_DESC
+    2$rage::aivTestTelemetry::PrintRowBin@fiStream&$SYMBOL_NO_DESC
+    2$rage::aivTestTelemetry::ReadRow@fiStream&$SYMBOL_NO_DESC
+    2$rage::aivTestTelemetry::ReadRowBin@fiStream&$SYMBOL_NO_DESC
+    2$rage::aivTestTelemetry::s_Format$SYMBOL_NO_DESC
+    2$rage::aivTestTelemetry::s_Header$SYMBOL_NO_DESC
+    2$rage::aivTestTelemetry::VerifyHeaderRow@fiStream&$SYMBOL_NO_DESC
+    2$rage::aivTestTelemetry::VerifyHeaderRowBin@fiStream&$SYMBOL_NO_DESC
+    2$rage::aivVehicleTuning$SYMBOL_NO_DESC
+    2$rage::aivVehicleTuning::aivVehicleTuning$SYMBOL_NO_DESC
+    2$rage::aivVehicleTuning::aivVehicleTuning@rage::datResource &$SYMBOL_NO_DESC
+    2$rage::aivVehicleTuning::CacheScaleFactors$SYMBOL_NO_DESC
+    2$rage::aivVehicleTuning::DeclareStruct@rage::datTypeStruct &$SYMBOL_NO_DESC
+    2$rage::aivVehicleTuning::GetDrag@float@float@const$SYMBOL_NO_DESC
+    2$rage::aivVehicleTuning::GetInputs@float@float@int@float@float@float@float@const Vector3&@const Vector3&@const Vector3&@float&@float&@float&@float &@const$SYMBOL_NO_DESC
+    2$rage::aivVehicleTuning::GetMaxEngineAccel@float@const$SYMBOL_NO_DESC
+    2$rage::aivVehicleTuning::GetMaxEngineAccel@int@float@const$SYMBOL_NO_DESC
+    2$rage::aivVehicleTuning::GetMaxEngineDecel@int@float@const$SYMBOL_NO_DESC
+    2$rage::aivVehicleTuning::GetMaxSpeedForCuvature@float@const$SYMBOL_NO_DESC
+    2$rage::aivVehicleTuning::GetMaxSpeedForHighCuvature@float@const$SYMBOL_NO_DESC
+    2$rage::aivVehicleTuning::GetMaxSpeedForLowCuvature@float@const$SYMBOL_NO_DESC
+    2$rage::aivVehicleTuning::GetSteerScalar@float@const$SYMBOL_NO_DESC
+    2$rage::aivVehicleTuning::Lerp@float@const aivVehicleTuning&@const aivVehicleTuning&$SYMBOL_NO_DESC
+    2$rage::aivVehicleTuning::m_DragConstant1$SYMBOL_NO_DESC
+    2$rage::aivVehicleTuning::m_DragConstant2$SYMBOL_NO_DESC
+    2$rage::aivVehicleTuning::m_DragConstant3$SYMBOL_NO_DESC
+    2$rage::aivVehicleTuning::m_HighCurveOffset$SYMBOL_NO_DESC
+    2$rage::aivVehicleTuning::m_HighCurveScale$SYMBOL_NO_DESC
+    2$rage::aivVehicleTuning::m_IdleSpeed$SYMBOL_NO_DESC
+    2$rage::aivVehicleTuning::m_LowCurveScale$SYMBOL_NO_DESC
+    2$rage::aivVehicleTuning::m_MaxBrakeDecel$SYMBOL_NO_DESC
+    2$rage::aivVehicleTuning::m_MaxCurvature$SYMBOL_NO_DESC
+    2$rage::aivVehicleTuning::m_MaxEngineAccel$SYMBOL_NO_DESC
+    2$rage::aivVehicleTuning::m_MaxEngineAccelByGear$SYMBOL_NO_DESC
+    2$rage::aivVehicleTuning::m_MaxEngineDecelByGear$SYMBOL_NO_DESC
+    2$rage::aivVehicleTuning::m_MaxSpeed$SYMBOL_NO_DESC
+    2$rage::aivVehicleTuning::m_MaxSpeedForHighCurvature$SYMBOL_NO_DESC
+    2$rage::aivVehicleTuning::m_MaxSpeedForLowCurvature$SYMBOL_NO_DESC
+    2$rage::aivVehicleTuning::m_MaxTotalAccel$SYMBOL_NO_DESC
+    2$rage::aivVehicleTuning::m_MinCurvature$SYMBOL_NO_DESC
+    2$rage::aivVehicleTuning::m_SpeedScale$SYMBOL_NO_DESC
+    2$rage::aivVehicleTuning::m_SteerScalar$SYMBOL_NO_DESC
+    2$rage::aivVehicleTuning::NUM_CURVE_SAMPLES$SYMBOL_NO_DESC
+    2$rage::aivVehicleTuning::NUM_GEARS$SYMBOL_NO_DESC
+    2$rage::aivVehicleTuning::NUM_SPEED_SAMPLES$SYMBOL_NO_DESC
+    2$rage::aivVehicleTuning::PostLoadCallback$SYMBOL_NO_DESC
+    2$rage::aivVehicleTuning::PreSaveCallback$SYMBOL_NO_DESC
+    2$rage::ALIGNED@16$SYMBOL_NO_DESC
+    2$rage::CreateRaceLineTask@aivRaceLine&$SYMBOL_NO_DESC
+    2$rage::PF_GROUP@aivRLMainThread$SYMBOL_NO_DESC
+    2$rage::PF_GROUP@aivRLWorkThread$SYMBOL_NO_DESC
+    2$rage::PF_LINK@aivRLMainThread@aivRLMainThread$SYMBOL_NO_DESC
+    2$rage::PF_LINK@aivRLWorkThread@aivRLWorkThread$SYMBOL_NO_DESC
+    2$rage::PF_TIMER@aivRLAdjustCurve@aivRLWorkThread$SYMBOL_NO_DESC
+    2$rage::PF_TIMER@aivRLAvoidObstacles@aivRLWorkThread$SYMBOL_NO_DESC
+    2$rage::PF_TIMER@aivRLCalcExpectedSpeeds@aivRLWorkThread$SYMBOL_NO_DESC
+    2$rage::PF_TIMER@aivRLCalcGoals@aivRLMainThread$SYMBOL_NO_DESC
+    2$rage::PF_TIMER@aivRLCalcMaxSpeeds@aivRLWorkThread$SYMBOL_NO_DESC
+    2$rage::PF_TIMER@aivRLCalcNitroValue@aivRLMainThread$SYMBOL_NO_DESC
+    2$rage::PF_TIMER@aivRLExtendRaceLine@aivRLMainThread$SYMBOL_NO_DESC
+    2$rage::PF_TIMER@aivRLFindCorners@aivRLMainThread$SYMBOL_NO_DESC
+    2$rage::PF_TIMER@aivRLInitNormals@aivRLMainThread$SYMBOL_NO_DESC
+    2$rage::PF_TIMER@aivRLOptimize@aivRLWorkThread$SYMBOL_NO_DESC
+    2$rage::PF_TIMER@aivRLSampleCurve@aivRLWorkThread$SYMBOL_NO_DESC
+    2$rage::PF_TIMER@aivRLUpdate@aivRLMainThread$SYMBOL_NO_DESC
+    2$rage::PF_TIMER@aivRLUpdateCatmullRom@aivRLWorkThread$SYMBOL_NO_DESC
+    2$rage::PF_TIMER@aivRLWait@aivRLMainThread$SYMBOL_NO_DESC
+    2$rage::SetRaceLineTaskScheduler@int$SYMBOL_NO_DESC
+3$UpdateRaceLine@rage::sysTaskParameters &$SYMBOL_NO_DESC
+3$AIV_RACELINEBASE_OBS_TEST$SYMBOL_NO_DESC
+3$AIVEH_STEER_CLOSE_H$SYMBOL_NO_DESC
+3$AIVEH_STEER_H$SYMBOL_NO_DESC
+3$AIVEH_STEER_STRL_H$SYMBOL_NO_DESC
+3$AIVEH_TEST_H$SYMBOL_NO_DESC
+3$AIVRLB_PARANOID$SYMBOL_NO_DESC
+3$DECLARE_TASK_INTERFACE@UpdateRaceLine$SYMBOL_NO_DESC
+3$EXT_PFD_DECLARE_ITEM@UpcomingIdealTurn$SYMBOL_NO_DESC
+3$kDefaultDrawing$SYMBOL_NO_DESC
+3$kUnspecifiedUseDist$SYMBOL_NO_DESC
+3$PFD_DECLARE_GROUP@aivDrivePath$SYMBOL_NO_DESC
+3$PFD_DECLARE_ITEM@PredictedApexPass@Color_lavender@aivDrivePath$SYMBOL_NO_DESC
+3$PFD_DECLARE_ITEM@UpcomingIdealTurn@Color_pink@aivDrivePath$SYMBOL_NO_DESC
+3$s_RaceLineTaskScheduler$SYMBOL_NO_DESC
+3$XPARAM@aivperf$SYMBOL_NO_DESC

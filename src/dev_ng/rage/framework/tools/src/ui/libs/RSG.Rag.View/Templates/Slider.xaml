@@ -1,0 +1,100 @@
+﻿<!--
+    <copyright file="Slider.xaml" company="Rockstar">
+    Copyright © Rockstar Games 2014. All rights reserved
+    </copyright>
+-->
+
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:RSG.Rag.View"
+                    xmlns:rsg="http://schemas.rockstargames.com/2013/xaml/editor"
+                    xmlns:vm="clr-namespace:RSG.Rag.ViewModel.Widgets;assembly=RSG.Rag.ViewModel">
+
+    <!-- Data template for floating point sliders. -->
+    <DataTemplate x:Key="SliderFloatBaseTemplate">
+        <local:WidgetControl>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="4*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                
+                <Slider Orientation="Horizontal"
+                        Grid.Column="0"
+                        Value="{Binding Value}"
+                        Minimum="{Binding MinValue}"
+                        Maximum="{Binding MaxValue}" />
+                
+                <rsg:RsFloatSpinner Grid.Column="1"
+                                    Margin="5,0,0,0"
+                                    Value="{Binding Value}"
+                                    Minimum="{Binding MinValue}"
+                                    Maximum="{Binding MaxValue}"
+                                    Step="{Binding Step}" />
+            </Grid>
+        </local:WidgetControl>
+    </DataTemplate>
+
+    <!-- Data template for integer based sliders. -->
+    <DataTemplate x:Key="SliderIntegerBaseTemplate">
+        <local:WidgetControl>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="4*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Slider Orientation="Horizontal"
+                        Grid.Column="0"
+                        Value="{Binding Value}"
+                        Minimum="{Binding MinValue}"
+                        Maximum="{Binding MaxValue}"
+                        IsSnapToTickEnabled="True"
+                        TickFrequency="1" />
+
+                <rsg:RsIntegerSpinner Grid.Column="1"
+                                      Margin="5,0,0,0"
+                                      Value="{Binding Value}"
+                                      Minimum="{Binding MinValue}"
+                                      Maximum="{Binding MaxValue}"
+                                      Step="{Binding Step}" />
+            </Grid>
+        </local:WidgetControl>
+    </DataTemplate>
+
+    <!-- Data templates for the various slider view models. -->
+    <DataTemplate DataType="{x:Type vm:SliderFloatViewModel}">
+        <ContentPresenter Content="{Binding}"
+                          ContentTemplate="{StaticResource SliderFloatBaseTemplate}" />
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:SliderInt8ViewModel}">
+        <ContentPresenter Content="{Binding}"
+                          ContentTemplate="{StaticResource SliderIntegerBaseTemplate}" />
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:SliderInt16ViewModel}">
+        <ContentPresenter Content="{Binding}"
+                          ContentTemplate="{StaticResource SliderIntegerBaseTemplate}" />
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:SliderInt32ViewModel}">
+        <ContentPresenter Content="{Binding}"
+                          ContentTemplate="{StaticResource SliderIntegerBaseTemplate}" />
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:SliderUInt8ViewModel}">
+        <ContentPresenter Content="{Binding}"
+                          ContentTemplate="{StaticResource SliderIntegerBaseTemplate}" />
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:SliderUInt16ViewModel}">
+        <ContentPresenter Content="{Binding}"
+                          ContentTemplate="{StaticResource SliderIntegerBaseTemplate}" />
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:SliderUInt32ViewModel}">
+        <ContentPresenter Content="{Binding}"
+                          ContentTemplate="{StaticResource SliderIntegerBaseTemplate}" />
+    </DataTemplate>
+</ResourceDictionary>

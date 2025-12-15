@@ -1,0 +1,435 @@
+// Microsoft Visual C++ generated resource script.
+//
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#include "afxres.h"
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// English (U.S.) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
+#ifdef _WIN32
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+#pragma code_page(1252)
+#endif //_WIN32
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE 
+BEGIN
+    "#include ""afxres.h""\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE 
+BEGIN
+    "#define _AFX_NO_SPLITTER_RESOURCES\r\n"
+    "#define _AFX_NO_OLE_RESOURCES\r\n"
+    "#define _AFX_NO_TRACKER_RESOURCES\r\n"
+    "#define _AFX_NO_PROPERTY_RESOURCES\r\n"
+    "\r\n"
+    "#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)\r\n"
+    "#ifdef _WIN32\r\n"
+    "LANGUAGE 9, 1\r\n"
+    "#pragma code_page(1252)\r\n"
+    "#endif //_WIN32\r\n"
+    "#include ""res\\FontTool.rc2""  // non-Microsoft Visual C++ edited resources\r\n"
+    "#include ""afxres.rc""         // Standard components\r\n"
+    "#endif\r\n"
+    "\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Icon
+//
+
+// Icon with lowest ID value placed first to ensure application icon
+// remains consistent on all systems.
+IDI_MAINFRAME           ICON                    "res\\rssd.ico"
+IDI_RSSD                ICON                    "rssd.ico"
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog
+//
+
+IDD_ABOUTBOX DIALOGEX 0, 0, 235, 55
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "About FontTool"
+FONT 8, "MS Sans Serif", 0, 0, 0x0
+BEGIN
+    ICON            IDI_MAINFRAME,IDC_STATIC,11,17,20,20
+    LTEXT           "FontTool Version 1.0",IDC_STATIC,40,10,119,8,
+                    SS_NOPREFIX
+    LTEXT           "Copyright (C) 2000",IDC_STATIC,40,25,119,8
+    DEFPUSHBUTTON   "OK",IDOK,178,7,50,14,WS_GROUP
+END
+
+IDD_TEST_DIALOG DIALOGEX 0, 0, 802, 482
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_VISIBLE | WS_CAPTION | 
+    WS_SYSMENU
+EXSTYLE WS_EX_APPWINDOW
+CAPTION "Rockstar Font Tool"
+FONT 8, "MS Sans Serif", 0, 0, 0x1
+BEGIN
+    PUSHBUTTON      "Load...",IDC_LOADSTRINGTABLE,565,22,50,14
+    PUSHBUTTON      "Save As...",IDC_SAVESTRINGTABLE,620,22,50,14
+    COMBOBOX        IDC_LANGUAGE,717,22,73,95,CBS_DROPDOWN | WS_DISABLED | 
+                    WS_VSCROLL | WS_TABSTOP
+    SCROLLBAR       IDC_STRINGSCROLLBAR,780,42,10,95,SBS_VERT
+    EDITTEXT        IDC_STRINGIDENTIFIER,605,42,170,14,ES_AUTOHSCROLL | 
+                    WS_DISABLED
+    EDITTEXT        IDC_STRINGFONT,605,62,170,14,ES_AUTOHSCROLL | 
+                    WS_DISABLED
+    EDITTEXT        IDC_STRINGENGLISH,605,82,170,14,ES_AUTOHSCROLL | 
+                    WS_DISABLED
+    EDITTEXT        IDC_STRINGTEXT,605,102,170,35,ES_AUTOHSCROLL | 
+                    WS_DISABLED
+    PUSHBUTTON      "New...",IDC_NEWFONT,565,152,50,14
+    PUSHBUTTON      "Load...",IDC_LOADFONT,620,152,51,14
+    PUSHBUTTON      "Save...",IDC_SAVEFONT,675,152,50,14
+    PUSHBUTTON      "Generate",IDC_GENERATEFONT,675,212,50,14
+    EDITTEXT        IDC_CHARHEIGHT,620,173,40,12,ES_NUMBER | WS_DISABLED
+    EDITTEXT        IDC_CHARSPACING,620,187,40,12,ES_NUMBER | WS_DISABLED
+    EDITTEXT        IDC_SPACEWIDTH,620,203,40,12,ES_NUMBER | WS_DISABLED
+    PUSHBUTTON      "Make Grid...",IDC_MAKEGRID,675,172,50,14
+    PUSHBUTTON      "Resize All",IDC_RESIZEALL,731,172,50,14
+    EDITTEXT        IDC_UNICODEVALUE,620,262,50,12,ES_NUMBER | WS_DISABLED
+    CONTROL         "Spin2",IDC_UNICODESPIN,"msctls_updown32",UDS_WRAP | 
+                    UDS_SETBUDDYINT | UDS_ALIGNRIGHT | UDS_ARROWKEYS | 
+                    UDS_NOTHOUSANDS | WS_DISABLED,660,262,11,15
+    EDITTEXT        IDC_UNICODETEXT,620,281,35,35,ES_CENTER | WS_DISABLED
+    PUSHBUTTON      "Draw",IDC_DRAWGLYPH,620,342,46,14
+    PUSHBUTTON      "Delete",IDC_DELETEGLYPH,730,367,46,14
+    PUSHBUTTON      "Shrink",IDC_SHRINKGLYPH,675,367,46,14
+    CONTROL         "",IDC_VIEWPORT,"Static",SS_GRAYRECT | WS_BORDER | 
+                    WS_GROUP | WS_TABSTOP,0,0,536,471,WS_EX_CLIENTEDGE
+    GROUPBOX        "String Table",IDC_STATIC,555,7,239,135,BS_LEFT
+    LTEXT           "Language",IDC_STATIC,675,22,33,8
+    GROUPBOX        "Glyph",IDC_STATIC,555,247,239,140
+    GROUPBOX        "Font",IDC_STATIC,555,142,239,105
+    LTEXT           "Unicode:",IDC_STATIC,570,263,30,8
+    LTEXT           "CharHeight",IDC_STATIC,570,173,36,8
+    LTEXT           "CharSpacing",IDC_STATIC,570,187,42,8
+    LTEXT           "SpaceWidth",IDC_STATIC,570,203,40,8
+    LTEXT           "Identifier",IDC_STATIC,570,43,28,8
+    LTEXT           "Font",IDC_STATIC,570,63,15,8
+    LTEXT           "English",IDC_STATIC,570,83,24,8
+    LTEXT           "Text",IDC_STATIC,570,103,15,8
+    PUSHBUTTON      "Draw All",IDC_DRAWALL,675,192,50,14
+    PUSHBUTTON      "Pick Font...",IDC_PICKFONT,565,342,46,14
+    CONTROL         "Spin1",IDC_CHARHEIGHTSPIN,"msctls_updown32",
+                    UDS_SETBUDDYINT | UDS_ALIGNRIGHT | UDS_ARROWKEYS | 
+                    UDS_NOTHOUSANDS | WS_DISABLED,650,172,11,14
+    CONTROL         "Spin2",IDC_CHARSPACINGSPIN,"msctls_updown32",
+                    UDS_SETBUDDYINT | UDS_ALIGNRIGHT | UDS_ARROWKEYS | 
+                    UDS_NOTHOUSANDS | WS_DISABLED,650,187,11,14
+    CONTROL         "Spin3",IDC_SPACEWIDTHSPIN,"msctls_updown32",
+                    UDS_SETBUDDYINT | UDS_ALIGNRIGHT | UDS_ARROWKEYS | 
+                    UDS_NOTHOUSANDS | WS_DISABLED,650,202,11,14
+    EDITTEXT        IDC_GLYPHLEFT,730,263,40,12,ES_NUMBER | WS_DISABLED
+    LTEXT           "Left",IDC_STATIC,680,263,13,8
+    CONTROL         "Spin3",IDC_GLYPHLEFTSPIN,"msctls_updown32",
+                    UDS_SETBUDDYINT | UDS_ALIGNRIGHT | UDS_ARROWKEYS | 
+                    UDS_NOTHOUSANDS | WS_DISABLED,770,262,11,14
+    EDITTEXT        IDC_GLYPHRIGHT,730,278,40,12,ES_NUMBER | WS_DISABLED
+    LTEXT           "Right",IDC_STATIC,680,276,18,8
+    CONTROL         "Spin3",IDC_GLYPHRIGHTSPIN,"msctls_updown32",
+                    UDS_SETBUDDYINT | UDS_ALIGNRIGHT | UDS_ARROWKEYS | 
+                    UDS_NOTHOUSANDS | WS_DISABLED,770,276,11,14
+    EDITTEXT        IDC_GLYPHTOP,730,292,40,12,ES_NUMBER | WS_DISABLED
+    LTEXT           "Top",IDC_STATIC,680,292,14,8
+    CONTROL         "Spin3",IDC_GLYPHTOPSPIN,"msctls_updown32",
+                    UDS_SETBUDDYINT | UDS_ALIGNRIGHT | UDS_ARROWKEYS | 
+                    UDS_NOTHOUSANDS | WS_DISABLED,770,292,11,14
+    EDITTEXT        IDC_GLYPHBOTTOM,730,308,40,12,ES_NUMBER | WS_DISABLED
+    LTEXT           "Bottom",IDC_STATIC,680,308,23,8
+    CONTROL         "Spin3",IDC_GLYPHBOTTOMSPIN,"msctls_updown32",
+                    UDS_SETBUDDYINT | UDS_ALIGNRIGHT | UDS_ARROWKEYS | 
+                    UDS_NOTHOUSANDS | WS_DISABLED,770,307,11,14
+    EDITTEXT        IDC_GLYPHBASELINE,730,321,40,12,ES_NUMBER | WS_DISABLED
+    LTEXT           "Baseline",IDC_STATIC,680,321,28,8
+    CONTROL         "Spin3",IDC_GLYPHBASELINESPIN,"msctls_updown32",
+                    UDS_SETBUDDYINT | UDS_ALIGNRIGHT | UDS_ARROWKEYS | 
+                    UDS_NOTHOUSANDS | WS_DISABLED,770,321,11,14
+    EDITTEXT        IDC_GLYPHWIDTH,730,337,40,12,ES_NUMBER | WS_DISABLED
+    LTEXT           "Width",IDC_STATIC,680,337,20,8
+    CONTROL         "Spin3",IDC_GLYPHWIDTHSPIN,"msctls_updown32",
+                    UDS_SETBUDDYINT | UDS_ALIGNRIGHT | UDS_ARROWKEYS | 
+                    UDS_NOTHOUSANDS | WS_DISABLED,770,337,11,14
+    PUSHBUTTON      "Slice All",IDC_SLICEALL,731,192,50,14
+    PUSHBUTTON      "Exit",IDC_EXIT,740,457,50,14
+    DEFPUSHBUTTON   "OK",IDC_OK,651,457,50,14,NOT WS_VISIBLE
+    CONTROL         "Running",IDC_RUNNING,"Button",BS_AUTOCHECKBOX | NOT 
+                    WS_VISIBLE | WS_TABSTOP,591,430,43,10
+    PUSHBUTTON      "Expand",IDC_EXPANDGLYPH,620,367,46,14
+    PUSHBUTTON      "Resize",IDC_RESIZEGLYPH,565,367,46,14
+    PUSHBUTTON      "Shadows...",IDC_SHADOWS,731,212,50,14
+    PUSHBUTTON      "Export...",IDC_EXPORTFONT,731,152,50,14
+    CONTROL         "Generate 4-Bit Textures",IDC_4BITTEXTURES,"Button",
+                    BS_AUTOCHECKBOX | WS_TABSTOP,565,221,95,13,WS_EX_RIGHT
+    SCROLLBAR       IDC_SB_VERT,537,0,10,469,SBS_VERT
+    SCROLLBAR       IDC_SB_HORZ,0,471,534,11
+END
+
+IDD_NEWFONT_DIALOG DIALOG  0, 0, 167, 95
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "New Font Image"
+FONT 8, "MS Sans Serif"
+BEGIN
+    EDITTEXT        IDC_WIDTH,65,5,40,12,ES_AUTOHSCROLL
+    EDITTEXT        IDC_HEIGHT,65,20,40,12,ES_AUTOHSCROLL
+    EDITTEXT        IDC_FONTNAME,65,35,95,12,ES_AUTOHSCROLL | WS_DISABLED
+    DEFPUSHBUTTON   "OK",IDOK,110,55,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,110,75,50,14
+    LTEXT           "Image Width",IDC_STATIC,10,5,41,8
+    LTEXT           "Image Height",IDC_STATIC,10,22,43,8
+    LTEXT           "Font Name",IDC_STATIC,10,36,36,8,WS_DISABLED
+END
+
+IDD_MAKEGRID_DIALOG DIALOG  0, 0, 187, 286
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Make Grid"
+FONT 8, "MS Sans Serif"
+BEGIN
+    EDITTEXT        IDC_GRIDWIDTH,50,5,55,12,ES_NUMBER
+    EDITTEXT        IDC_GRIDHEIGHT,50,20,55,12,ES_NUMBER
+    EDITTEXT        IDC_GRIDBASELINE,50,35,55,12,ES_NUMBER
+    CONTROL         "Add Empty Glyphs",IDC_ADDEMPTYGLYPHS,"Button",
+                    BS_AUTORADIOBUTTON | WS_GROUP | WS_TABSTOP,15,60,73,10
+    CONTROL         "Regenerate Alphabet",IDC_REGENERATEALPHABET,"Button",
+                    BS_AUTORADIOBUTTON,15,90,83,10
+    CONTROL         "All Uppercase characters",IDC_ALLUPPERS,"Button",
+                    BS_AUTOCHECKBOX | WS_GROUP | WS_TABSTOP,25,105,95,10
+    CONTROL         "All Lowercase characters",IDC_ALLLOWERS,"Button",
+                    BS_AUTOCHECKBOX,25,115,95,10
+    CONTROL         "All Numbers",IDC_ALLNUMBERS,"Button",BS_AUTOCHECKBOX,25,
+                    125,53,10
+    CONTROL         "Common ASCII Symbols",IDC_ALLCOMMONSYMBOLS,"Button",
+                    BS_AUTOCHECKBOX,25,135,91,10
+    CONTROL         "All ASCII Symbols",IDC_ALLSYMBOLS,"Button",
+                    BS_AUTOCHECKBOX,25,145,71,10
+    CONTROL         "European Uppercase characters",IDC_EUROUPPERS,"Button",
+                    BS_AUTOCHECKBOX,25,155,119,10
+    CONTROL         "European Lowercase characters",IDC_EUROLOWERS,"Button",
+                    BS_AUTOCHECKBOX,25,165,119,10
+    CONTROL         "European Symbols",IDC_EUROSYMBOLS,"Button",
+                    BS_AUTOCHECKBOX,25,175,75,10
+    CONTROL         "More Symbols",IDC_MORESYMBOLS,"Button",BS_AUTOCHECKBOX,
+                    25,185,60,10
+    CONTROL         "Everything in String Table",IDC_USEALLSTRINGTABLE,
+                    "Button",BS_AUTOCHECKBOX,25,205,97,10
+    CONTROL         "Certain strings in String Table",IDC_USESOMESTRINGTABLE,
+                    "Button",BS_AUTOCHECKBOX,25,225,107,10
+    COMBOBOX        IDC_STRINGTABLECOMBO,40,240,130,125,CBS_DROPDOWN | 
+                    CBS_SORT | WS_VSCROLL | WS_TABSTOP
+    DEFPUSHBUTTON   "OK",IDOK,75,265,50,14,WS_GROUP
+    PUSHBUTTON      "Cancel",IDCANCEL,130,265,50,14
+    LTEXT           "Width",IDC_STATIC,5,7,20,8
+    LTEXT           "Height",IDC_STATIC,5,21,22,8
+    CONTROL         "Spin1",IDC_GRIDWIDTHSPIN,"msctls_updown32",
+                    UDS_SETBUDDYINT | UDS_ALIGNRIGHT | UDS_ARROWKEYS | 
+                    UDS_NOTHOUSANDS,110,5,11,14
+    CONTROL         "Spin2",IDC_GRIDHEIGHTSPIN,"msctls_updown32",
+                    UDS_SETBUDDYINT | UDS_ALIGNRIGHT | UDS_ARROWKEYS | 
+                    UDS_NOTHOUSANDS,110,20,11,14
+    LTEXT           "Baseline",IDC_STATIC,5,36,28,8
+    CONTROL         "Spin2",IDC_GRIDBASELINESPIN,"msctls_updown32",
+                    UDS_SETBUDDYINT | UDS_ALIGNRIGHT | UDS_ARROWKEYS | 
+                    UDS_NOTHOUSANDS,110,35,11,14
+    GROUPBOX        "Alphabet",IDC_STATIC,5,75,175,185
+END
+
+IDD_SHADOWS DIALOG  0, 0, 187, 156
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Shadows"
+FONT 8, "MS Sans Serif"
+BEGIN
+    DEFPUSHBUTTON   "OK",IDOK,20,135,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,75,135,50,14
+    PUSHBUTTON      "Apply",IDC_APPLY,130,135,50,14
+    CONTROL         "Slider2",IDC_SHADOWY1,"msctls_trackbar32",TBS_AUTOTICKS | 
+                    TBS_VERT | WS_TABSTOP,55,35,20,60
+    CONTROL         "Slider2",IDC_SHADOWY2,"msctls_trackbar32",TBS_AUTOTICKS | 
+                    TBS_VERT | TBS_TOP | WS_TABSTOP,145,35,20,60
+    CONTROL         "Slider2",IDC_SHADOWX2,"msctls_trackbar32",TBS_AUTOTICKS | 
+                    TBS_TOP | WS_TABSTOP,80,100,60,20
+    CONTROL         "Slider2",IDC_SHADOWX1,"msctls_trackbar32",TBS_AUTOTICKS | 
+                    WS_TABSTOP,80,10,60,20
+    CONTROL         "",IDC_STATIC,"Static",SS_BLACKFRAME,80,35,60,60
+    CONTROL         "Slider5",IDC_SHADOWALPHA,"msctls_trackbar32",
+                    TBS_AUTOTICKS | TBS_VERT | TBS_BOTH | WS_TABSTOP,20,20,
+                    25,100
+    LTEXT           "Alpha",IDC_STATIC,23,10,20,8
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Version
+//
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 1,0,0,1
+ PRODUCTVERSION 1,0,0,1
+ FILEFLAGSMASK 0x3fL
+#ifdef _DEBUG
+ FILEFLAGS 0x1L
+#else
+ FILEFLAGS 0x0L
+#endif
+ FILEOS 0x4L
+ FILETYPE 0x1L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "FileDescription", "FontTool MFC Application"
+            VALUE "FileVersion", "1, 0, 0, 1"
+            VALUE "InternalName", "FontTool"
+            VALUE "LegalCopyright", "Copyright (C) 2000"
+            VALUE "OriginalFilename", "FontTool.EXE"
+            VALUE "ProductName", "FontTool Application"
+            VALUE "ProductVersion", "1, 0, 0, 1"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// DESIGNINFO
+//
+
+#ifdef APSTUDIO_INVOKED
+GUIDELINES DESIGNINFO 
+BEGIN
+    IDD_ABOUTBOX, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 228
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 48
+    END
+
+    IDD_TEST_DIALOG, DIALOG
+    BEGIN
+        RIGHTMARGIN, 801
+        VERTGUIDE, 544
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 480
+    END
+
+    IDD_NEWFONT_DIALOG, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 160
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 88
+    END
+
+    IDD_MAKEGRID_DIALOG, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 180
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 279
+    END
+
+    IDD_SHADOWS, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 180
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 149
+    END
+END
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Menu
+//
+
+IDR_GLYPH_POPUP_MENU MENU 
+BEGIN
+    POPUP "Glyph Popup"
+    BEGIN
+        MENUITEM "Resize",                      ID_GLYPH_POPUP_RESIZE
+        MENUITEM "Shrink",                      ID_GLYPH_POPUP_SHRINK
+        MENUITEM "Expand",                      ID_GLYPH_POPUP_EXPAND
+        MENUITEM "Delete",                      ID_GLYPH_POPUP_DELETE
+    END
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// String Table
+//
+
+STRINGTABLE 
+BEGIN
+    IDS_ABOUTBOX            "&About FontTool..."
+END
+
+STRINGTABLE 
+BEGIN
+    ID_GLYPH_POPUP          "You gotta problem with that?"
+END
+
+#endif    // English (U.S.) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+#define _AFX_NO_SPLITTER_RESOURCES
+#define _AFX_NO_OLE_RESOURCES
+#define _AFX_NO_TRACKER_RESOURCES
+#define _AFX_NO_PROPERTY_RESOURCES
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
+#ifdef _WIN32
+LANGUAGE 9, 1
+#pragma code_page(1252)
+#endif //_WIN32
+#include "res\FontTool.rc2"  // non-Microsoft Visual C++ edited resources
+#include "afxres.rc"         // Standard components
+#endif
+
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+

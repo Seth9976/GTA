@@ -1,0 +1,20 @@
+Preloading shaders from 't:/rage/assets//tune/shaders/lib'...
+Warning: Edgemodel packet count > 1, can cause shadow volume artifacts!  May need to increase packet size
+Warning: Edgemodel packet count > 1, can cause shadow volume artifacts!  May need to increase packet size
+Warning: Edgemodel packet count > 1, can cause shadow volume artifacts!  May need to increase packet size
+Warning: Edgemodel packet count > 1, can cause shadow volume artifacts!  May need to increase packet size
+Warning: Edgemodel packet count > 1, can cause shadow volume artifacts!  May need to increase packet size
+Warning: Edgemodel packet count > 1, can cause shadow volume artifacts!  May need to increase packet size
+>>>>>>>>>>>>>>>>>>>>>>>>>> FRAME: 0 <<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+[traceback] Parsing symbols from [C:\soft\rage\base\samples\sample_physics\win32_beta\sample_water_win32_beta.map]
+[traceback] Allocating space for 13034 symbols, heap 674379, total 778651
+47d2ef - int __cdecl rage::AssertFailed(char const *,char const *,int,char *)+df
+415650 - public: virtual __thiscall rage::phBound::~phBound(void)+40
+40314d - public: virtual __thiscall ragesamples::waterSampleManager::~waterSampleManager(void)+8d
+4031d7 - int __cdecl Main(void)+47
+47df52 - int __cdecl rage::ExceptMain(void)+62
+47e2df - int __cdecl rage::CommonMain(int,char * *)+14f
+4ad802 - _mainCRTStartup+16c
+7c816d4f - notfound+0
+Fatal Error: Assert((m_RefCount==0 && "phBound:~phBound - deleting a bound with outstanding references") || !phConfig::IsRefCountingEnabled()) failed in [C:\soft\rage\base\src\phbound\bound.cpp, line 147] [pedantic=0].

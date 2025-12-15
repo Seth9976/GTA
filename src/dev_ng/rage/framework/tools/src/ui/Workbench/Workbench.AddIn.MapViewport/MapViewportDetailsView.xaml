@@ -1,0 +1,26 @@
+﻿<layout:ToolWindowBase x:TypeArguments="local:MapViewportDetailsViewModel"
+                       x:Class="Workbench.AddIn.MapViewport.MapViewportDetailsView"
+                       Name="Map_Viewport_Details"
+                       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                       xmlns:layout="clr-namespace:Workbench.AddIn.UI.Layout;assembly=Workbench.AddIn"
+                       xmlns:local="clr-namespace:Workbench.AddIn.MapViewport"
+                       xmlns:viewport="clr-namespace:RSG.Base.Windows.Controls.WpfViewport2D;assembly=RSG.Base.Windows"
+                       xmlns:viewportModel="clr-namespace:Viewport.AddIn;assembly=MapViewport.AddIn"
+                       xmlns:viewportControls="clr-namespace:RSG.Base.Windows.Controls.WpfViewport2D.Controls;assembly=RSG.Base.Windows"
+                       xmlns:res="clr-namespace:Workbench.AddIn.MapViewport.Resources"
+                       Title="{x:Static res:Strings.MapViewportDetails_Title}"
+                       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+                       mc:Ignorable="d" 
+                       d:DesignHeight="300" d:DesignWidth="600">
+    
+    <Grid Background="White">
+        <DockPanel>
+            <TextBlock Text="Overlay Description:" FontWeight="Bold" DockPanel.Dock="Top"/>
+            <TextBlock Text="{Binding Description}" TextWrapping="Wrap" DockPanel.Dock="Top"/>
+            <ContentControl Content="{Binding ElementName={x:Static res:Strings.MapViewportDetails_Name}, Path=ViewModel.OverlayControl, UpdateSourceTrigger=PropertyChanged}" Margin="0,10,0,0"/>
+        </DockPanel>
+    </Grid>
+    
+</layout:ToolWindowBase>

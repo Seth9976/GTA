@@ -1,0 +1,1 @@
+filein (RsConfigGetWildwestDir() + "script/3dsMax/maps/materials/tcsedit.ms")

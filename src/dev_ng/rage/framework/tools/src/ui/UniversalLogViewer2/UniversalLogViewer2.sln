@@ -1,0 +1,138 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2012
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UniversalLogViewer2", "UniversalLogViewer2\UniversalLogViewer2.csproj", "{F8F3B644-5645-4733-85FB-4B9BF6F664F6}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Core Assemblies", "Core Assemblies", "{D858B565-4FB9-4DDD-AF82-20A943365B86}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RSG.Base", "..\..\..\..\..\base\tools\libs\RSG.Base\RSG.Base.csproj", "{B7441053-E1C0-47DE-B9B1-3B1E8F1F46EE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RSG.Base.Editor", "..\..\..\..\..\base\tools\ui\libs\RSG.Base.Editor\RSG.Base.Editor.csproj", "{BC3CD024-C941-417B-895B-A4AC8679F4E4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RSG.Base.Windows", "..\..\..\..\..\base\tools\ui\libs\RSG.Base.Windows\RSG.Base.Windows.csproj", "{4B2601C3-4665-43DC-ACDA-4877A2317B02}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "RSG.Base.ConfigParser", "..\..\..\..\..\base\tools\libs\RSG.Base.ConfigParser\RSG.Base.ConfigParser_2010.vcxproj", "{29AC4660-B27E-4AE1-9970-A6A3D4F7CC37}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "3rd Party", "3rd Party", "{06047289-C9CC-415E-A0CB-28F3BC91280C}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "libxml2", "..\..\..\..\..\..\..\..\..\3rdParty\dev\cli\libxml2-2.7.6\vcproj\libxml2_2010.vcxproj", "{8E3FD5BE-FB96-46A7-AD64-D6738E904B65}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RSG.UniversalLog", "..\..\Libs\RSG.UniversalLog\RSG.UniversalLog.csproj", "{95202C68-039C-4B6C-B70B-4CD9AB4712EB}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "configUtil", "..\..\..\..\..\base\tools\libs\configUtil\configUtil_2010.vcxproj", "{3E9ACD38-DE7A-4729-831C-2F25F14EA7C0}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "configParser", "..\..\..\..\..\base\tools\libs\configParser\configParser_2010.vcxproj", "{119ACAA4-3912-4333-9EE8-DF84A546AE79}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WPFToolkit", "..\..\..\..\..\..\..\..\..\3rdparty\dev\ui\WPFToolkit\Feb2010\WPFToolkit.csproj", "{9606A078-7135-4CE7-879E-39FCF527F1A3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Controls.DataVisualization.Toolkit", "..\..\..\..\..\..\..\..\..\3rdparty\dev\ui\WPFToolkit\Feb2010\DataVisualization\Controls.DataVisualization.Toolkit.csproj", "{066FB4E3-8F9C-42D0-9982-8B1F238FAF63}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "libxslt", "..\..\..\..\..\..\..\..\..\3rdParty\dev\cli\libxslt-1.1.26\vcproj\libxslt_2010.vcxproj", "{30D7181E-AF80-4B78-9FF3-CC9E42206D80}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RSG.Base.Configuration", "..\..\..\..\..\base\tools\libs\RSG.Base.Configuration\RSG.Base.Configuration.csproj", "{7FF0F5E8-A94B-49A4-B659-9E3E5FC34CF7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RSG.Platform", "..\..\..\..\..\base\tools\libs\RSG.Platform\RSG.Platform.csproj", "{275ACB60-6C3D-4BF1-A0E0-EA2475E3F2B4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RSG.SourceControl.Perforce", "..\..\..\..\..\base\tools\libs\RSG.SourceControl.Perforce\RSG.SourceControl.Perforce.csproj", "{85D9F36D-4706-4D3E-9C4B-D7FB4A7A830D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "P4API", "..\..\..\..\..\..\..\..\..\3rdParty\dev\cli\P4.Net\src\P4API\P4API.csproj", "{4706B526-42F0-420E-9CF2-B0AB775C8E47}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "p4dn", "..\..\..\..\..\..\..\..\..\3rdParty\dev\cli\P4.Net\src\p4dn\p4dn.vcxproj", "{79872B7D-711D-410F-B60F-A60E0DE0301F}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x86 = Debug|x86
+		Release|x86 = Release|x86
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{F8F3B644-5645-4733-85FB-4B9BF6F664F6}.Debug|x86.ActiveCfg = Debug|x86
+		{F8F3B644-5645-4733-85FB-4B9BF6F664F6}.Debug|x86.Build.0 = Debug|x86
+		{F8F3B644-5645-4733-85FB-4B9BF6F664F6}.Release|x86.ActiveCfg = Release|x86
+		{F8F3B644-5645-4733-85FB-4B9BF6F664F6}.Release|x86.Build.0 = Release|x86
+		{B7441053-E1C0-47DE-B9B1-3B1E8F1F46EE}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{B7441053-E1C0-47DE-B9B1-3B1E8F1F46EE}.Debug|x86.Build.0 = Debug|Any CPU
+		{B7441053-E1C0-47DE-B9B1-3B1E8F1F46EE}.Release|x86.ActiveCfg = Release|Any CPU
+		{B7441053-E1C0-47DE-B9B1-3B1E8F1F46EE}.Release|x86.Build.0 = Release|Any CPU
+		{BC3CD024-C941-417B-895B-A4AC8679F4E4}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{BC3CD024-C941-417B-895B-A4AC8679F4E4}.Debug|x86.Build.0 = Debug|Any CPU
+		{BC3CD024-C941-417B-895B-A4AC8679F4E4}.Release|x86.ActiveCfg = Release|Any CPU
+		{BC3CD024-C941-417B-895B-A4AC8679F4E4}.Release|x86.Build.0 = Release|Any CPU
+		{4B2601C3-4665-43DC-ACDA-4877A2317B02}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{4B2601C3-4665-43DC-ACDA-4877A2317B02}.Debug|x86.Build.0 = Debug|Any CPU
+		{4B2601C3-4665-43DC-ACDA-4877A2317B02}.Release|x86.ActiveCfg = Release|Any CPU
+		{4B2601C3-4665-43DC-ACDA-4877A2317B02}.Release|x86.Build.0 = Release|Any CPU
+		{29AC4660-B27E-4AE1-9970-A6A3D4F7CC37}.Debug|x86.ActiveCfg = Release|Win32
+		{29AC4660-B27E-4AE1-9970-A6A3D4F7CC37}.Debug|x86.Build.0 = Release|Win32
+		{29AC4660-B27E-4AE1-9970-A6A3D4F7CC37}.Release|x86.ActiveCfg = Release|Win32
+		{29AC4660-B27E-4AE1-9970-A6A3D4F7CC37}.Release|x86.Build.0 = Release|Win32
+		{8E3FD5BE-FB96-46A7-AD64-D6738E904B65}.Debug|x86.ActiveCfg = Release-DLL|Win32
+		{8E3FD5BE-FB96-46A7-AD64-D6738E904B65}.Debug|x86.Build.0 = Release-DLL|Win32
+		{8E3FD5BE-FB96-46A7-AD64-D6738E904B65}.Release|x86.ActiveCfg = Release-DLL|Win32
+		{8E3FD5BE-FB96-46A7-AD64-D6738E904B65}.Release|x86.Build.0 = Release-DLL|Win32
+		{95202C68-039C-4B6C-B70B-4CD9AB4712EB}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{95202C68-039C-4B6C-B70B-4CD9AB4712EB}.Debug|x86.Build.0 = Debug|Any CPU
+		{95202C68-039C-4B6C-B70B-4CD9AB4712EB}.Release|x86.ActiveCfg = Release|Any CPU
+		{95202C68-039C-4B6C-B70B-4CD9AB4712EB}.Release|x86.Build.0 = Release|Any CPU
+		{3E9ACD38-DE7A-4729-831C-2F25F14EA7C0}.Debug|x86.ActiveCfg = ToolReleaseUnicode-DLL|Win32
+		{3E9ACD38-DE7A-4729-831C-2F25F14EA7C0}.Debug|x86.Build.0 = ToolReleaseUnicode-DLL|Win32
+		{3E9ACD38-DE7A-4729-831C-2F25F14EA7C0}.Release|x86.ActiveCfg = ToolReleaseUnicode-DLL|Win32
+		{3E9ACD38-DE7A-4729-831C-2F25F14EA7C0}.Release|x86.Build.0 = ToolReleaseUnicode-DLL|Win32
+		{119ACAA4-3912-4333-9EE8-DF84A546AE79}.Debug|x86.ActiveCfg = ToolReleaseUnicode-DLL|Win32
+		{119ACAA4-3912-4333-9EE8-DF84A546AE79}.Debug|x86.Build.0 = ToolReleaseUnicode-DLL|Win32
+		{119ACAA4-3912-4333-9EE8-DF84A546AE79}.Release|x86.ActiveCfg = ToolReleaseUnicode-DLL|Win32
+		{119ACAA4-3912-4333-9EE8-DF84A546AE79}.Release|x86.Build.0 = ToolReleaseUnicode-DLL|Win32
+		{9606A078-7135-4CE7-879E-39FCF527F1A3}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{9606A078-7135-4CE7-879E-39FCF527F1A3}.Debug|x86.Build.0 = Debug|Any CPU
+		{9606A078-7135-4CE7-879E-39FCF527F1A3}.Release|x86.ActiveCfg = Release|Any CPU
+		{9606A078-7135-4CE7-879E-39FCF527F1A3}.Release|x86.Build.0 = Release|Any CPU
+		{066FB4E3-8F9C-42D0-9982-8B1F238FAF63}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{066FB4E3-8F9C-42D0-9982-8B1F238FAF63}.Debug|x86.Build.0 = Debug|Any CPU
+		{066FB4E3-8F9C-42D0-9982-8B1F238FAF63}.Release|x86.ActiveCfg = Release|Any CPU
+		{066FB4E3-8F9C-42D0-9982-8B1F238FAF63}.Release|x86.Build.0 = Release|Any CPU
+		{30D7181E-AF80-4B78-9FF3-CC9E42206D80}.Debug|x86.ActiveCfg = Release-DLL|Win32
+		{30D7181E-AF80-4B78-9FF3-CC9E42206D80}.Debug|x86.Build.0 = Release-DLL|Win32
+		{30D7181E-AF80-4B78-9FF3-CC9E42206D80}.Release|x86.ActiveCfg = Release-DLL|Win32
+		{30D7181E-AF80-4B78-9FF3-CC9E42206D80}.Release|x86.Build.0 = Release-DLL|Win32
+		{7FF0F5E8-A94B-49A4-B659-9E3E5FC34CF7}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{7FF0F5E8-A94B-49A4-B659-9E3E5FC34CF7}.Debug|x86.Build.0 = Debug|Any CPU
+		{7FF0F5E8-A94B-49A4-B659-9E3E5FC34CF7}.Release|x86.ActiveCfg = Release|Any CPU
+		{7FF0F5E8-A94B-49A4-B659-9E3E5FC34CF7}.Release|x86.Build.0 = Release|Any CPU
+		{275ACB60-6C3D-4BF1-A0E0-EA2475E3F2B4}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{275ACB60-6C3D-4BF1-A0E0-EA2475E3F2B4}.Debug|x86.Build.0 = Debug|Any CPU
+		{275ACB60-6C3D-4BF1-A0E0-EA2475E3F2B4}.Release|x86.ActiveCfg = Release|Any CPU
+		{275ACB60-6C3D-4BF1-A0E0-EA2475E3F2B4}.Release|x86.Build.0 = Release|Any CPU
+		{85D9F36D-4706-4D3E-9C4B-D7FB4A7A830D}.Debug|x86.ActiveCfg = Debug|x86
+		{85D9F36D-4706-4D3E-9C4B-D7FB4A7A830D}.Debug|x86.Build.0 = Debug|x86
+		{85D9F36D-4706-4D3E-9C4B-D7FB4A7A830D}.Release|x86.ActiveCfg = Release|x86
+		{85D9F36D-4706-4D3E-9C4B-D7FB4A7A830D}.Release|x86.Build.0 = Release|x86
+		{4706B526-42F0-420E-9CF2-B0AB775C8E47}.Debug|x86.ActiveCfg = Debug|x86
+		{4706B526-42F0-420E-9CF2-B0AB775C8E47}.Debug|x86.Build.0 = Debug|x86
+		{4706B526-42F0-420E-9CF2-B0AB775C8E47}.Release|x86.ActiveCfg = Release|x86
+		{4706B526-42F0-420E-9CF2-B0AB775C8E47}.Release|x86.Build.0 = Release|x86
+		{79872B7D-711D-410F-B60F-A60E0DE0301F}.Debug|x86.ActiveCfg = Debug|Win32
+		{79872B7D-711D-410F-B60F-A60E0DE0301F}.Debug|x86.Build.0 = Debug|Win32
+		{79872B7D-711D-410F-B60F-A60E0DE0301F}.Release|x86.ActiveCfg = Release|Win32
+		{79872B7D-711D-410F-B60F-A60E0DE0301F}.Release|x86.Build.0 = Release|Win32
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{B7441053-E1C0-47DE-B9B1-3B1E8F1F46EE} = {D858B565-4FB9-4DDD-AF82-20A943365B86}
+		{BC3CD024-C941-417B-895B-A4AC8679F4E4} = {D858B565-4FB9-4DDD-AF82-20A943365B86}
+		{4B2601C3-4665-43DC-ACDA-4877A2317B02} = {D858B565-4FB9-4DDD-AF82-20A943365B86}
+		{29AC4660-B27E-4AE1-9970-A6A3D4F7CC37} = {D858B565-4FB9-4DDD-AF82-20A943365B86}
+		{95202C68-039C-4B6C-B70B-4CD9AB4712EB} = {D858B565-4FB9-4DDD-AF82-20A943365B86}
+		{3E9ACD38-DE7A-4729-831C-2F25F14EA7C0} = {D858B565-4FB9-4DDD-AF82-20A943365B86}
+		{119ACAA4-3912-4333-9EE8-DF84A546AE79} = {D858B565-4FB9-4DDD-AF82-20A943365B86}
+		{7FF0F5E8-A94B-49A4-B659-9E3E5FC34CF7} = {D858B565-4FB9-4DDD-AF82-20A943365B86}
+		{275ACB60-6C3D-4BF1-A0E0-EA2475E3F2B4} = {D858B565-4FB9-4DDD-AF82-20A943365B86}
+		{85D9F36D-4706-4D3E-9C4B-D7FB4A7A830D} = {D858B565-4FB9-4DDD-AF82-20A943365B86}
+		{8E3FD5BE-FB96-46A7-AD64-D6738E904B65} = {06047289-C9CC-415E-A0CB-28F3BC91280C}
+		{9606A078-7135-4CE7-879E-39FCF527F1A3} = {06047289-C9CC-415E-A0CB-28F3BC91280C}
+		{066FB4E3-8F9C-42D0-9982-8B1F238FAF63} = {06047289-C9CC-415E-A0CB-28F3BC91280C}
+		{30D7181E-AF80-4B78-9FF3-CC9E42206D80} = {06047289-C9CC-415E-A0CB-28F3BC91280C}
+		{4706B526-42F0-420E-9CF2-B0AB775C8E47} = {06047289-C9CC-415E-A0CB-28F3BC91280C}
+		{79872B7D-711D-410F-B60F-A60E0DE0301F} = {06047289-C9CC-415E-A0CB-28F3BC91280C}
+	EndGlobalSection
+EndGlobal

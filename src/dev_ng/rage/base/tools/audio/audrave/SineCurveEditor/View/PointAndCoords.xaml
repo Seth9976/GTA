@@ -1,0 +1,38 @@
+﻿<Grid x:Class="Rave.SineCurveEditor.View.PointAndCoords"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      Width="200"
+      Height="60"
+      HorizontalAlignment="Center"
+      VerticalAlignment="Center"
+      mc:Ignorable="d">
+	<Label x:Name="TextBlock"
+	       Width="Auto"
+	       Height="Auto"
+	       HorizontalAlignment="Center"
+	       VerticalAlignment="Center"
+	       Content="-00,00 , -00,00  "
+	       FontSize="11"
+	       FontWeight="Bold"
+	       Foreground="Red">
+		<Label.Style>
+			<Style TargetType="Label">
+				<Setter Property="Margin" Value="106,-20,0,0" />
+				<Style.Triggers>
+					<DataTrigger Binding="{Binding AltCoordPosition}" Value="True">
+						<Setter Property="Margin" Value="-106,20,0,0" />
+					</DataTrigger>
+				</Style.Triggers>
+			</Style>
+		</Label.Style>
+	</Label>
+	<Path Width="24"
+	      Height="24"
+	      HorizontalAlignment="Center"
+	      VerticalAlignment="Center"
+	      Data="M22,0C9.85,0,0,9.85,0,22s9.85,22,22,22s22-9.85,22-22S34.15,0,22,0z M22,42C10.954,42,2,33.046,2,22S10.954,2,22,2   s20,8.954,20,20S33.046,42,22,42z M22,12c-5.523,0-10,4.478-10,10c0,5.523,4.477,10,10,10s10-4.477,10-10   C32,16.478,27.523,12,22,12z"
+	      Fill="Red"
+	      Stretch="Fill" />
+</Grid>

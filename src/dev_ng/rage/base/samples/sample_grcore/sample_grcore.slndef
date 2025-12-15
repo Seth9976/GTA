@@ -1,0 +1,76 @@
+Solution sample_grcore { 
+Include %RS_TOOLSROOT%\etc\projgen9\sample.slnTargets 
+Include %RS_TOOLSROOT%\etc\projgen9\sample.slnRules 
+Projects { 
+sample_immediatemode sample_immediatemode { 
+Dependencies { 
+ RageBaseSample %RAGE_DIR%\base\samples\vcproj\RageBaseSample\RageBaseSample 
+ sample_rmcore %RAGE_DIR%\base\samples\\sample_rmcore\sample_rmcore 
+ sample_grcore sample_grcore 
+ Include %RAGE_DIR%\base\src\vcproj\RageCore\RageCore.slndeps
+ Include %RAGE_DIR%\base\src\vcproj\RageGraphics\RageGraphics.slndeps
+ RageNet  %RAGE_DIR%\base\src\vcproj\RageNet\RageNet 
+} 
+} 
+sample_brickout sample_brickout { 
+Dependencies { 
+ RageBaseSample %RAGE_DIR%\base\samples\vcproj\RageBaseSample\RageBaseSample 
+ sample_rmcore %RAGE_DIR%\base\samples\sample_rmcore\sample_rmcore 
+ sample_grcore sample_grcore 
+ Include %RAGE_DIR%\base\src\vcproj\RageCore\RageCore.slndeps
+ Include %RAGE_DIR%\base\src\vcproj\RageGraphics\RageGraphics.slndeps
+ RageNet  %RAGE_DIR%\base\src\vcproj\RageNet\RageNet 
+} 
+} 
+sample_texdict sample_texdict { 
+Dependencies { 
+ RageBaseSample %RAGE_DIR%\base\samples\vcproj\RageBaseSample\RageBaseSample 
+ sample_rmcore %RAGE_DIR%\base\samples\sample_rmcore\sample_rmcore 
+ sample_grcore sample_grcore 
+ Include %RAGE_DIR%\base\src\vcproj\RageCore\RageCore.slndeps
+ Include %RAGE_DIR%\base\src\vcproj\RageGraphics\RageGraphics.slndeps
+ RageNet  %RAGE_DIR%\base\src\vcproj\RageNet\RageNet 
+} 
+} 
+sample_texture  sample_texture { 
+Dependencies { 
+ RageBaseSample %RAGE_DIR%\base\samples\vcproj\RageBaseSample\RageBaseSample 
+ sample_rmcore %RAGE_DIR%\base\samples\sample_rmcore\sample_rmcore 
+ sample_grcore sample_grcore 
+ RageCore %RAGE_DIR%\base\src\vcproj\RageCore\RageCore 
+ RageGraphics %RAGE_DIR%\base\src\vcproj\RageGraphics\RageGraphics 
+ RageNet  %RAGE_DIR%\base\src\vcproj\RageNet\RageNet 
+} 
+} 
+sample_savegame sample_savegame { 
+Dependencies { 
+ RageBaseSample %RAGE_DIR%\base\samples\vcproj\RageBaseSample\RageBaseSample 
+ sample_rmcore %RAGE_DIR%\base\samples\sample_rmcore\sample_rmcore 
+ sample_grcore sample_grcore 
+ RageCore %RAGE_DIR%\base\src\vcproj\RageCore\RageCore 
+ Include %RAGE_DIR%\base\src\vcproj\RageGraphics\RageGraphics.slndeps
+ RageNet  %RAGE_DIR%\base\src\vcproj\RageNet\RageNet
+} 
+} 
+sample_culling sample_culling { 
+Dependencies { 
+ RageBaseSample %RAGE_DIR%\base\samples\vcproj\RageBaseSample\RageBaseSample 
+ sample_rmcore %RAGE_DIR%\base\samples\sample_rmcore\sample_rmcore 
+ sample_grcore sample_grcore 
+ Include %RAGE_DIR%\base\src\vcproj\RageCore\RageCore.slndeps
+ Include %RAGE_DIR%\base\src\vcproj\RageGraphics\RageGraphics.slndeps
+ RageNet  %RAGE_DIR%\base\src\vcproj\RageNet\RageNet 
+} 
+} 
+sample_console sample_console { 
+Dependencies { 
+ RageBaseSample %RAGE_DIR%\base\samples\vcproj\RageBaseSample\RageBaseSample 
+ sample_rmcore %RAGE_DIR%\base\samples\sample_rmcore\sample_rmcore 
+ sample_grcore sample_grcore 
+ Include %RAGE_DIR%\base\src\vcproj\RageCore\RageCore.slndeps
+ Include %RAGE_DIR%\base\src\vcproj\RageGraphics\RageGraphics.slndeps
+ RageNet  %RAGE_DIR%\base\src\vcproj\RageNet\RageNet 
+} 
+}
+}
+} 

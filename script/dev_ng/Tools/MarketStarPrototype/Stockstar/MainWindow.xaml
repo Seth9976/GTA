@@ -1,0 +1,147 @@
+﻿<Window x:Class="Stockstar.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Marketstar 0.0.1" Height="786" Width="723" ResizeMode="CanResize" MinWidth="395" MinHeight="573">
+    <Grid>
+        <Menu Height="23" HorizontalAlignment="Stretch" Name="Menu" VerticalAlignment="Top">
+            <MenuItem Header="File" Name="fitem">
+                <MenuItem Header="Load" Name="fload" Click="fload_Click"/>
+                <MenuItem Header="Save" Name="fsave" Click="fsave_Click"/>
+                <MenuItem Header="Output Header" Name="fsavetype" Click="fsavetype_Click"/>
+                <MenuItem Header="Output String" Name="fsavestring" Click="fsavestring_Click"/>
+                <MenuItem Header="Output XML Stats" Name="fsavexml" Click="fsavexml_Click"/>
+                <MenuItem Header="Output Overview document" Name="fsaveoverview" Click="fsaveoverview_Click"/>
+                <MenuItem Header="Output implementation notes document" Name="fimpoverview" Click="fimpoverview_Click"/>
+                <MenuItem Header="Output warning document" Name="fimsave" Click="fimpovernotes_click"/>
+                <MenuItem Header="Output Brief csv" Name="csvsave" Click="creatcsv_click"/>
+                <MenuItem Header="Output CSV for Analytics" Name="analytics" Click="createCsvForAnalytics_click" />
+            </MenuItem>
+            <MenuItem Header="Simulation" Name="sitem">
+                <MenuItem Header="Open new sim window" Name="fsim" Click="fsim_Click" />
+            </MenuItem>
+        </Menu>
+        <TabControl HorizontalAlignment="Stretch" Margin="0,21,0,0" Name="tabpanel" VerticalAlignment="Stretch" SelectionChanged="tabpanel_SelectionChanged">
+            <TabItem Header="Companies" Name="cotab">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="88" />
+                        <ColumnDefinition Width="10" />
+                        <ColumnDefinition Width="363"/>
+                        <ColumnDefinition Width="6*" />
+                    </Grid.ColumnDefinitions>
+                    <ListBox HorizontalAlignment="Left" Name="colist" VerticalAlignment="Stretch" Width="168" Margin="0,43,0,28" SelectionChanged="colist_SelectionChanged" SelectionMode="Single" Grid.ColumnSpan="3" VerticalContentAlignment="Center" />
+                    <TextBox Height="23" HorizontalAlignment="Left" Margin="188,9,0,0" Name="coname" VerticalAlignment="Top" Width="120" TextChanged="coname_TextChanged" LostFocus="coname_LostFocus" Grid.Column="2" />
+                    <TextBox Height="23" HorizontalAlignment="Left" Margin="188,43,0,0" Name="cosname" VerticalAlignment="Top" Width="120" TextChanged="cosname_TextChanged" LostFocus="cosname_LostFocus" Grid.Column="2" />
+                    <TextBox Height="23" HorizontalAlignment="Left" Margin="188,77,0,0" Name="coenum" VerticalAlignment="Top" Width="120" TextChanged="coenum_TextChanged" LostFocus="coenum_LostFocus" Grid.Column="2" />
+                    <Label Content="Company Name" Height="28" HorizontalAlignment="Left" Margin="86,4,0,0" Name="label1" VerticalAlignment="Top" Grid.Column="2" />
+                    <Label Content="Company TAG" Height="28" HorizontalAlignment="Left" Margin="86,38,0,0" Name="label2" VerticalAlignment="Top" Grid.Column="2" />
+                    <Label Content="Company Enum" Height="28" HorizontalAlignment="Left" Margin="86,72,0,0" Name="label3" VerticalAlignment="Top" Grid.Column="2" />
+                    <Button Content="Add" Height="23" HorizontalAlignment="Left" Name="coaddbutton" VerticalAlignment="Bottom" Width="55" Click="coaddbutton_Click" />
+                    <Button Content="Remove" Height="23" HorizontalAlignment="Left" Margin="61,0,0,0" Name="corembutton" VerticalAlignment="Bottom" Width="59" Click="corembutton_Click" Grid.ColumnSpan="3" />
+                    <CheckBox Content="Online Stock" Height="16" HorizontalAlignment="Left" Margin="318,11,0,0" Name="coonline" VerticalAlignment="Top" Click="coonline_Checked" Grid.Column="2" Grid.ColumnSpan="2" />
+                    <GroupBox Header="Modifiers for this company" Height="330" HorizontalAlignment="Left" Margin="79,114,0,0" Name="groupBox1" VerticalAlignment="Top" Width="323" Grid.Column="2" Grid.ColumnSpan="2">
+                        <Grid>
+                            <ComboBox Height="23" HorizontalAlignment="Left" Margin="1,6,0,0" Name="pickmod" VerticalAlignment="Top" Width="153" />
+                            <ListBox Height="174" HorizontalAlignment="Left" Margin="1,38,0,0" Name="pickedmods" VerticalAlignment="Top" Width="304" SelectionChanged="pickedmods_SelectionChanged" />
+                            <Button Content="Add" Height="23" HorizontalAlignment="Left" Margin="157,6,0,0" Name="addmod" VerticalAlignment="Top" Width="45" Click="addmod_Click" />
+                            <Button Content="Jump to modifier listing" Height="29" HorizontalAlignment="Left" Margin="78,272,0,0" Name="jumpmod" VerticalAlignment="Top" Width="155" Click="jumpmod_Click" />
+                            <Button Content="Delete" Height="23" HorizontalAlignment="Left" Margin="230,216,0,0" Name="delmod" VerticalAlignment="Top" Width="75" Click="delmod_Click" />
+                            <GroupBox Header="Interpretation" Height="60" HorizontalAlignment="Left" Margin="6,212,0,0" Name="groupBox4" VerticalAlignment="Top" Width="212">
+                                <Grid>
+                                    <RadioButton Content="Positive" Height="16" HorizontalAlignment="Left" Margin="66,6,0,0" Name="posbut" VerticalAlignment="Top"  Click="posbut_Checked" IsEnabled="False" />
+                                    <RadioButton Content="Negative" Height="16" HorizontalAlignment="Left" Margin="129,6,0,0" Name="negbut" VerticalAlignment="Top" Click="negbut_Checked" IsEnabled="False" />
+                                    <RadioButton Content="Default" Height="16" HorizontalAlignment="Left" Margin="6,6,0,0" Name="defbut" IsChecked="True" VerticalAlignment="Top" Click="defbut_Checked" IsEnabled="False" Checked="defbut_Checked_1" />
+                                </Grid>
+                            </GroupBox>
+                            <Label Height="28" HorizontalAlignment="Left" Margin="208,5,0,0" Name="posnegnote" VerticalAlignment="Top" Width="89" />
+                        </Grid>
+                    </GroupBox>
+                    <Button Content="Offline" Height="23" HorizontalAlignment="Left" Margin="0,4,0,0" Name="coofflinebutton" VerticalAlignment="Top" Width="43" Click="coofflinebutton_Click" />
+                    <Button Content="Online" Height="23" HorizontalAlignment="Right" Margin="0,4,0,0" Name="coonlinebutton" VerticalAlignment="Top" Width="43" Click="coonlinebutton_Click" />
+                    <Button Content="Both" Height="23" HorizontalAlignment="Left" Margin="2,4,0,0" Name="cobothbutton" VerticalAlignment="Top" Width="43" Grid.Column="1" Click="cobothbutton_Click" Grid.ColumnSpan="2" />
+                    <GroupBox Grid.Column="2" Header="Competitors" Height="243" HorizontalAlignment="Left" Margin="76,450,0,0" Name="competbox" VerticalAlignment="Top" Width="332" Grid.ColumnSpan="2">
+                        <Grid>
+                            <ComboBox Height="23" HorizontalAlignment="Left" Margin="6,6,0,0" Name="compick" VerticalAlignment="Top" Width="221" />
+                            <ListBox Height="173" HorizontalAlignment="Left" Margin="6,38,0,0" Name="compicked" VerticalAlignment="Top" Width="221" />
+                            <Button Content="Add" Height="23" HorizontalAlignment="Left" Margin="233,6,0,0" Name="comadd" VerticalAlignment="Top" Width="78" Click="comadd_Click" />
+                            <Button Content="Remove" Height="23" HorizontalAlignment="Left" Margin="233,188,0,0" Name="comremove" VerticalAlignment="Top" Width="78" Click="comremove_Click" />
+                        </Grid>
+                    </GroupBox>
+                    <GroupBox Grid.Column="3" Header="Company Comments" Height="188" HorizontalAlignment="Left" Margin="50,505,0,0" Name="groupBox3" VerticalAlignment="Top" Width="184">
+                        <Grid>
+                            <TextBox Height="155" AcceptsReturn="True" HorizontalAlignment="Left" Margin="5,6,0,0" Name="combox" VerticalAlignment="Top" Width="160" TextChanged="combox_TextChanged" TextWrapping="Wrap" RenderTransformOrigin="0.5,0.5" >
+                            </TextBox>
+                        </Grid>
+                    </GroupBox>
+                    <GroupBox Grid.Column="3" Header="Attributes" Height="241" HorizontalAlignment="Left" Margin="50,0,0,0" Name="groupBox6" VerticalAlignment="Top" Width="190">
+                        <Grid Margin="0,0,0,0">
+                            <TextBox Height="23" HorizontalAlignment="Left" Margin="81,10,0,0" Name="bullval" TextChanged="bullval_TextChanged" VerticalAlignment="Top" Width="87" />
+                            <TextBox Height="23" HorizontalAlignment="Left" Margin="81,46,0,0" Name="bearval" TextChanged="bearval_TextChanged" VerticalAlignment="Top" Width="87" />
+                            <TextBox Height="23" HorizontalAlignment="Left" Margin="81,82,0,0" Name="ceilval" TextChanged="ceilval_TextChanged" VerticalAlignment="Top" Width="87" />
+                            <TextBox Height="23" HorizontalAlignment="Left" Margin="81,115,0,0" Name="floval" TextChanged="floval_TextChanged"  VerticalAlignment="Top" Width="87" />
+                            <TextBox Height="23" HorizontalAlignment="Left" Margin="81,152,0,0" Name="stepval" TextChanged="stepval_TextChanged" VerticalAlignment="Top" Width="87" />
+                            <TextBox Height="23" HorizontalAlignment="Left" Margin="81,190,0,0" Name="noival" TextChanged="noival_TextChanged" VerticalAlignment="Top" Width="87" />
+                            <Label Content="Bullishness" Height="28" HorizontalAlignment="Left" Margin="4,8,0,0" Name="label6" VerticalAlignment="Top" ToolTip="How easily its stock price rises" />
+                            <Label Content="Bearishness" Height="28" HorizontalAlignment="Left" Margin="4,44,0,0" Name="label8" VerticalAlignment="Top" ToolTip="How easily its stock price falls" />
+                            <Label Content="Ceiling" Height="28" HorizontalAlignment="Left" Margin="4,80,0,0" Name="label9" VerticalAlignment="Top" ToolTip="Soft cap above which extra rules apply" />
+                            <Label Content="Floor" Height="28" HorizontalAlignment="Left" Margin="4,113,0,0" Name="label10" VerticalAlignment="Top" ToolTip="Soft cap below which extra rules apply" />
+                            <Label Content="Stepcap" Height="28" HorizontalAlignment="Left" Margin="4,150,0,0" Name="label11" VerticalAlignment="Top" ToolTip="The maximum amount +/- a price can change in a tick" />
+                            <Label Content="Noisiness" Height="28" HorizontalAlignment="Left" Margin="4,188,0,0" Name="label12" VerticalAlignment="Top" ToolTip="Noise applied to the price value" />
+                        </Grid>
+                    </GroupBox>
+                    <GroupBox Grid.Column="3" Header="Constants" Height="254" HorizontalAlignment="Left" Margin="50,246,0,0" x:Name="groupBox6_Copy" VerticalAlignment="Top" Width="190">
+                        <Grid Margin="0,0,0,0">
+                            <TextBox Height="23" HorizontalAlignment="Left" Margin="81,10,0,0" Name="idvval" TextChanged="idvval_TextChanged" VerticalAlignment="Top" Width="87" />
+                            <TextBox Height="23" HorizontalAlignment="Left" Margin="81,46,0,0" Name="iphvval" TextChanged="iphvval_TextChanged" VerticalAlignment="Top" Width="87" />
+                            <TextBox Height="23" HorizontalAlignment="Left" Margin="81,82,0,0" Name="isavval" TextChanged="isavval_TextChanged" VerticalAlignment="Top" Width="87" />
+                            <TextBox Height="23" HorizontalAlignment="Left" Margin="81,115,0,0" Name="iabsval" TextChanged="iabsval_TextChanged"  VerticalAlignment="Top" Width="87" />
+                            <TextBox Height="23" HorizontalAlignment="Left" Margin="81,152,0,0" Name="ifbbval" TextChanged="ifbbval_TextChanged" VerticalAlignment="Top" Width="87" />
+                            <TextBox Height="23" HorizontalAlignment="Left" Margin="81,190,0,0" Name="icbbval" TextChanged="icbbval_TextChanged" VerticalAlignment="Top" Width="87" />
+                            <Label Content="IDV" Height="28" HorizontalAlignment="Left" Margin="4,8,0,0" Name="label13" VerticalAlignment="Top" ToolTip="Inclination Decay Value" />
+                            <Label Content="IPHV" Height="28" HorizontalAlignment="Left" Margin="4,44,0,0" Name="label14" VerticalAlignment="Top" ToolTip="Inclination Price Adherence Value" />
+                            <Label Content="ISAV" Height="28" HorizontalAlignment="Left" Margin="4,80,0,0" Name="label15" VerticalAlignment="Top" ToolTip="Inclination Self Adherence Value" />
+                            <Label Content="IABS" Height="28" HorizontalAlignment="Left" Margin="4,113,0,0" Name="label16" VerticalAlignment="Top" ToolTip="Inclination Application Base Scale" />
+                            <Label Content="IFBB" Height="28" HorizontalAlignment="Left" Margin="4,150,0,0" Name="label17" VerticalAlignment="Top" ToolTip="Inclination Floor Bounce Base" />
+                            <Label Content="ICBB" Height="28" HorizontalAlignment="Left" Margin="4,188,0,0" Name="label18" VerticalAlignment="Top" ToolTip="Inclination Ceiling Bounce Base" />
+                        </Grid>
+                    </GroupBox>
+                </Grid>
+            </TabItem>
+            <TabItem Header="Modifiers" Name="motab">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="100" />
+                        <ColumnDefinition Width="263" />
+                        <ColumnDefinition Width="104*" />
+                    </Grid.ColumnDefinitions>
+                    <ListBox HorizontalAlignment="Left" Margin="0,47,0,28" Name="molist" VerticalAlignment="Stretch" Width="282" SelectionMode="Single" SelectionChanged="molist_SelectionChanged" Grid.ColumnSpan="2" />
+                    <Button Content="Add" Height="23" HorizontalAlignment="Left" Name="moadd" VerticalAlignment="Bottom" Width="55" Click="moadd_Click" />
+                    <Button Content="Remove" Height="23" HorizontalAlignment="Left" Margin="61,0,0,0" Name="moremove" VerticalAlignment="Bottom" Width="59" Click="moremove_Click" Grid.ColumnSpan="2" />
+                    <TextBox Height="23" HorizontalAlignment="Left" Margin="40,15,0,0" Name="moname" VerticalAlignment="Top" Width="227" Grid.Column="2" TextChanged="moname_TextChanged" LostFocus="moname_LostFocus" />
+                    <TextBox Height="23" HorizontalAlignment="Left" Margin="40,52,0,0" Name="moenum" VerticalAlignment="Top" Width="120" Grid.Column="2" TextChanged="moenum_TextChanged" LostFocus="moenum_LostFocus"/>
+                    <Label Content="Modifier Name" Height="28" HorizontalAlignment="Left" Margin="201,10,0,0" Name="label4" VerticalAlignment="Top" Grid.Column="1" Grid.ColumnSpan="2" />
+                    <Label Content="Modifier Enum" Height="28" HorizontalAlignment="Left" Margin="201,47,0,0" Name="label5" VerticalAlignment="Top" Grid.Column="1" Grid.ColumnSpan="2" />
+                    <CheckBox Content="Auto Generate Enum" Height="16" HorizontalAlignment="Left" Margin="201,81,0,0" Name="moautogen" VerticalAlignment="Top" Grid.Column="1" Click="moautogen_Checked" Grid.ColumnSpan="2" />
+                    <GroupBox Grid.Column="1" Header="Modifier Settings" Height="188" HorizontalAlignment="Left" Margin="201,103,0,0" Name="groupBox2" VerticalAlignment="Top" Width="335" Grid.ColumnSpan="2">
+                        <Grid>
+                            <Label Content="Scaling setting" Height="28" HorizontalAlignment="Left" Margin="6,6,0,0" Name="label7" VerticalAlignment="Top" />
+                            <TextBox Height="23" HorizontalAlignment="Left" Margin="96,11,0,0" Name="moscaling" VerticalAlignment="Top" Width="112" />
+                            <CheckBox Content="Shared between companies" Height="16" HorizontalAlignment="Left" Margin="6,40,0,0" Name="moshared" VerticalAlignment="Top" Click="moshared_Checked" />
+                            <GroupBox Header="Interpretation" Height="69" HorizontalAlignment="Left" Margin="219,6,0,0" Name="groupBox5" VerticalAlignment="Top" Width="93">
+                                <Grid>
+                                    <RadioButton Content="Positive" Height="16" HorizontalAlignment="Left" Margin="6,6,0,0" Name="modpos" VerticalAlignment="Top" IsChecked="True" Click="modpos_Checked" Checked="modpos_Checked_1" />
+                                    <RadioButton Content="Negative" Height="16" HorizontalAlignment="Left" Margin="6,0,0,6" Name="modneg" VerticalAlignment="Bottom" Click="modneg_Checked" />
+                                </Grid>
+                            </GroupBox>
+                            <CheckBox Content="Uses spStatsSetup.xml enum" Height="16" HorizontalAlignment="Left" Margin="6,84,0,0" Name="usesstatenum" VerticalAlignment="Top" Click="usesstatenum_Checked"  />
+                            <TextBox Height="23" HorizontalAlignment="Left" Margin="6,106,0,0" Name="spstatsenumname" VerticalAlignment="Top" Width="256" TextChanged="spstatsenumname_TextChanged" />
+                            <CheckBox Content="Is float type (Otherwise is integer)" Height="16" HorizontalAlignment="Left" Margin="6,135,0,0" Name="statisfloatprof" VerticalAlignment="Top" Click="statisfloatprof_Checked" />
+                        </Grid>
+                    </GroupBox>
+                    <Button Content="Sort this shit yo" Height="23" HorizontalAlignment="Left" Name="sortyo" VerticalAlignment="Top" Width="120" Grid.ColumnSpan="2" Click="sortyo_Click" />
+                </Grid>
+            </TabItem>
+
+        </TabControl>
+    </Grid>
+</Window>

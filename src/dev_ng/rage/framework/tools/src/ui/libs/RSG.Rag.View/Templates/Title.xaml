@@ -1,0 +1,19 @@
+﻿<!--
+    <copyright file="Title.xaml" company="Rockstar">
+    Copyright © Rockstar Games 2014. All rights reserved
+    </copyright>
+-->
+
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:RSG.Rag.View"
+                    xmlns:vm="clr-namespace:RSG.Rag.ViewModel.Widgets;assembly=RSG.Rag.ViewModel">
+
+    <DataTemplate DataType="{x:Type vm:TitleViewModel}">
+        <local:WidgetControl DisplayName="False">
+            <TextBlock Text="{Binding Path=Name}"
+                       FontWeight="Bold"
+                       HorizontalAlignment="Center" />
+        </local:WidgetControl>
+    </DataTemplate>
+</ResourceDictionary>

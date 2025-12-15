@@ -1,0 +1,28 @@
+Project ffwheel
+
+IncludePath $(RAGE_DIR)\base\src
+
+Files {
+	ffwheel.cpp
+	ffwheel.h
+	LogiCommon.h
+	LogiController.cpp
+	LogiController.h
+	LogiControllerManager.cpp
+	LogiControllerManager.h
+	LogiForce.cpp
+	LogiForce.h
+	LogiForceManager.cpp
+	LogiForceManager.h
+	LogiGlobals.h
+	LogiUtils.cpp
+	LogiUtils.h
+	LogiWheel.cpp
+	LogiWheel.h
+	liblgFF.h
+	liblgFF_xenon.cpp
+}
+
+EmbeddedLibPsn liblgFF.a
+
+EmbeddedLibPsn $(SCE_PS3_ROOT)\target\ppu\lib\libusbd_stub.a

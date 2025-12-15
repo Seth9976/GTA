@@ -1,0 +1,123 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="EmbeddedShaders">
+      <UniqueIdentifier>{D0C032C9-3326-0897-290A-B728631891D9}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="cubeshadowmap.h" />
+    <ClInclude Include="cascadedshadowmap.h" />
+    <ClInclude Include="cascadedshadowmapculling.h" />
+    <ClInclude Include="charactershadowmap.h" />
+    <ClInclude Include="shadowcollector.h" />
+    <ClInclude Include="spotlightshadowmap.h" />
+    <ClInclude Include="cloudshadowmap.h" />
+    <ClInclude Include="embedded_rage_blendcubeshadows_fxl_final.h">
+      <Filter>EmbeddedShaders</Filter>
+    </ClInclude>
+    <ClInclude Include="embedded_rage_blendcubeshadows_psn.h">
+      <Filter>EmbeddedShaders</Filter>
+    </ClInclude>
+    <ClInclude Include="embedded_rage_blendcubeshadows_win32_30.h">
+      <Filter>EmbeddedShaders</Filter>
+    </ClInclude>
+    <ClInclude Include="embedded_rage_blendshadows_fxl_final.h">
+      <Filter>EmbeddedShaders</Filter>
+    </ClInclude>
+    <ClInclude Include="embedded_rage_blendshadows_psn.h">
+      <Filter>EmbeddedShaders</Filter>
+    </ClInclude>
+    <ClInclude Include="embedded_rage_blendshadows_win32_30.h">
+      <Filter>EmbeddedShaders</Filter>
+    </ClInclude>
+    <ClInclude Include="embedded_rage_blendcharactershadows_fxl_final.h">
+      <Filter>EmbeddedShaders</Filter>
+    </ClInclude>
+    <ClInclude Include="embedded_rage_blendcharactershadows_psn.h">
+      <Filter>EmbeddedShaders</Filter>
+    </ClInclude>
+    <ClInclude Include="embedded_rage_blendcharactershadows_win32_30.h">
+      <Filter>EmbeddedShaders</Filter>
+    </ClInclude>
+    <ClInclude Include="embedded_rage_cubeshadowpreview_fxl_final.h">
+      <Filter>EmbeddedShaders</Filter>
+    </ClInclude>
+    <ClInclude Include="embedded_rage_cubeshadowpreview_psn.h">
+      <Filter>EmbeddedShaders</Filter>
+    </ClInclude>
+    <ClInclude Include="embedded_rage_cubeshadowpreview_win32_30.h">
+      <Filter>EmbeddedShaders</Filter>
+    </ClInclude>
+    <ClInclude Include="embedded_rage_cubeshadow_fxl_final.h">
+      <Filter>EmbeddedShaders</Filter>
+    </ClInclude>
+    <ClInclude Include="embedded_rage_cubeshadow_psn.h">
+      <Filter>EmbeddedShaders</Filter>
+    </ClInclude>
+    <ClInclude Include="embedded_rage_cubeshadow_win32_30.h">
+      <Filter>EmbeddedShaders</Filter>
+    </ClInclude>
+    <ClInclude Include="embedded_rage_shadowcollector_fxl_final.h">
+      <Filter>EmbeddedShaders</Filter>
+    </ClInclude>
+    <ClInclude Include="embedded_rage_shadowcollector_psn.h">
+      <Filter>EmbeddedShaders</Filter>
+    </ClInclude>
+    <ClInclude Include="embedded_rage_shadowcollector_win32_30.h">
+      <Filter>EmbeddedShaders</Filter>
+    </ClInclude>
+    <ClInclude Include="embedded_rage_shadowdepth_fxl_final.h">
+      <Filter>EmbeddedShaders</Filter>
+    </ClInclude>
+    <ClInclude Include="embedded_rage_shadowdepth_psn.h">
+      <Filter>EmbeddedShaders</Filter>
+    </ClInclude>
+    <ClInclude Include="embedded_rage_shadowdepth_win32_30.h">
+      <Filter>EmbeddedShaders</Filter>
+    </ClInclude>
+    <ClInclude Include="embedded_rage_spotshadowmap_fxl_final.h">
+      <Filter>EmbeddedShaders</Filter>
+    </ClInclude>
+    <ClInclude Include="embedded_rage_spotshadowmap_psn.h">
+      <Filter>EmbeddedShaders</Filter>
+    </ClInclude>
+    <ClInclude Include="embedded_rage_spotshadowmap_win32_30.h">
+      <Filter>EmbeddedShaders</Filter>
+    </ClInclude>
+    <ClInclude Include="embedded_rage_cloudshadows_fxl_final.h">
+      <Filter>EmbeddedShaders</Filter>
+    </ClInclude>
+    <ClInclude Include="embedded_rage_cloudshadows_psn.h">
+      <Filter>EmbeddedShaders</Filter>
+    </ClInclude>
+    <ClInclude Include="embedded_rage_cloudshadows_win32_30.h">
+      <Filter>EmbeddedShaders</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="cubeshadowmap.cpp" />
+    <ClCompile Include="cascadedshadowmap.cpp" />
+    <ClCompile Include="cascadedshadowmapculling.cpp" />
+    <ClCompile Include="charactershadowmap.cpp" />
+    <ClCompile Include="shadowcollector.cpp" />
+    <ClCompile Include="spotlightshadowmap.cpp" />
+    <ClCompile Include="cloudshadowmap.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="cubeshadowmap.psc" />
+    <CustomBuild Include="cascadedshadowmap.psc" />
+    <CustomBuild Include="charactershadowmap.psc" />
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="rage_blendcubeshadows.fx" />
+    <CustomBuild Include="rage_blendcharactershadows.fx" />
+    <CustomBuild Include="rage_cubeshadow.fx" />
+    <CustomBuild Include="rage_cubeshadowpreview.fx" />
+    <CustomBuild Include="rage_spotshadowmap.fx" />
+    <CustomBuild Include="rage_blendshadows.fx" />
+    <CustomBuild Include="rage_shadowcollector.fx" />
+    <CustomBuild Include="rage_shadowdepth.fx" />
+    <CustomBuild Include="rage_cloudshadows.fx" />
+  </ItemGroup>
+</Project>

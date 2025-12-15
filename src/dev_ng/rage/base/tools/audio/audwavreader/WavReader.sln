@@ -1,0 +1,28 @@
+Microsoft Visual Studio Solution File, Format Version 9.00
+# Visual Studio 2005
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "WavReader", "WavReader.vcproj", "{455A8B0A-4AE3-4958-BD38-B05E4FBCF7B5}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "TestHarness", "TestHarness\TestHarness.vcproj", "{9DF9C2C0-C088-4475-BEFE-B4B787225930}"
+	ProjectSection(ProjectDependencies) = postProject
+		{455A8B0A-4AE3-4958-BD38-B05E4FBCF7B5} = {455A8B0A-4AE3-4958-BD38-B05E4FBCF7B5}
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Win32 = Debug|Win32
+		Release|Win32 = Release|Win32
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{455A8B0A-4AE3-4958-BD38-B05E4FBCF7B5}.Debug|Win32.ActiveCfg = Debug|Win32
+		{455A8B0A-4AE3-4958-BD38-B05E4FBCF7B5}.Debug|Win32.Build.0 = Debug|Win32
+		{455A8B0A-4AE3-4958-BD38-B05E4FBCF7B5}.Release|Win32.ActiveCfg = Release|Win32
+		{455A8B0A-4AE3-4958-BD38-B05E4FBCF7B5}.Release|Win32.Build.0 = Release|Win32
+		{9DF9C2C0-C088-4475-BEFE-B4B787225930}.Debug|Win32.ActiveCfg = Debug|Win32
+		{9DF9C2C0-C088-4475-BEFE-B4B787225930}.Debug|Win32.Build.0 = Debug|Win32
+		{9DF9C2C0-C088-4475-BEFE-B4B787225930}.Release|Win32.ActiveCfg = Release|Win32
+		{9DF9C2C0-C088-4475-BEFE-B4B787225930}.Release|Win32.Build.0 = Release|Win32
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

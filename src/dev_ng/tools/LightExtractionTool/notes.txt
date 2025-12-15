@@ -1,0 +1,19 @@
+------------------------------------------------------------------------------------
+Running the exporter - Updated May 30th 2019
+------------------------------------------------------------------------------------
+
+------------------------------------------------------------------------------------
+ExportLODLights.bat
+------------------------------------------------------------------------------------
+Location: For //depot/gta5/tools_ng/bin/LightExtractionTool/ExportLODLights.bat
+
+COMMON_ARGS=-nopopups -rootdir %RS_BUILDBRANCH%\ -update=x:\gta5\titleupdate\dev_ng\ -exportall -nopopups -nomtplacement -noHangDetectThread -noaudio -aggressivecleanup -nulldriver -nocloth -all_tty=fatal -all_log=fatal -lodST_log=debug3 -lodST_tty=debug3 -dlc_log=debug2 -dlc_tty=debug2 -logfile=X:\light_extraction_tool_bin.log
+
+Additional parameter for DLC: (example mpVinewood)
+
+-extracontent=x:\gta5_dlc\mppacks\mpVinewood\ -loadMapDLCOnStart -dlcMP -dlcPrefix=vw_ 
+
+------------------------------------------------------------------------------------
+Visual Studio debugging
+------------------------------------------------------------------------------------
+-rootdir=x:\gta5\build\dev_ng\ -update=x:\gta5\titleupdate\dev_ng\ -extracontent=x:\gta5_dlc\mppacks\mpVinewood\ -loadMapDLCOnStart -dlcMP -dlcPrefix=vw_ -exportall -nopopups -nomtplacement -noHangDetectThread -noaudio -aggressivecleanup -nulldriver -nocloth -level=gta5 -all_log=fatal -all_tty=fatal -lodST_log=debug3 -lodST_tty=debug3 -dlc_log=debug3 -dlc_tty=debug3 -beginImapIndex=3500 -blackList=X:\blacklist.txt -logfile=X:\light_extraction_tool.log

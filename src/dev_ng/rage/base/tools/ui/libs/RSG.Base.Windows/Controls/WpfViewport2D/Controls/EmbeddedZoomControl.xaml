@@ -1,0 +1,56 @@
+﻿<local:ViewportUserControl x:Class="RSG.Base.Windows.Controls.WpfViewport2D.Controls.EmbeddedZoomControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="291" d:DesignWidth="35"
+             xmlns:local="clr-namespace:RSG.Base.Windows.Controls.WpfViewport2D.Controls">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="25"></RowDefinition>
+            <!--<RowDefinition Height="25"></RowDefinition>
+            <RowDefinition Height="200"></RowDefinition>
+            <RowDefinition Height="25"></RowDefinition>
+            <RowDefinition Height="16"></RowDefinition>-->
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="35"></ColumnDefinition>
+        </Grid.ColumnDefinitions>
+
+        <!--<Button Grid.Column="0" Grid.Row="1" Width="25" Height="25" FontFamily="Segoe UI Symbol" HorizontalAlignment="Center"
+                Name="IncreaseZoomFactor">
+            <Button.Content>
+                <TextBlock VerticalAlignment="Center" HorizontalAlignment="Center" Text="+"/>
+            </Button.Content>
+        </Button>
+
+        <Button Grid.Column="0" Grid.Row="3" Width="25" Height="25" FontFamily="Segoe UI Symbol" HorizontalAlignment="Center"
+                Name="DecreaseZoomFactor">
+            <Button.Content>
+                <TextBlock VerticalAlignment="Center" HorizontalAlignment="Center" Text="-"/>
+            </Button.Content>
+        </Button>
+
+        <Slider Grid.Column="0" Grid.Row="2" Orientation="Vertical" Height="200" HorizontalAlignment="Center" Name="ZoomSlider"
+                Value="{Binding RelativeSource={RelativeSource AncestorType={x:Type local:ViewportUserControl}, Mode=FindAncestor, AncestorLevel=1}, Path=ZoomValue, Mode=TwoWay}" 
+                Maximum="{Binding RelativeSource={RelativeSource AncestorType={x:Type local:ViewportUserControl}, Mode=FindAncestor, AncestorLevel=1}, Path=SliderStepCount}">
+
+        </Slider>
+        
+        <Border Grid.Column="0" Grid.Row="4" BorderBrush="Gray" BorderThickness="1">
+            <TextBlock  Text="{Binding RelativeSource={RelativeSource AncestorType={x:Type local:ViewportUserControl}, Mode=FindAncestor, AncestorLevel=1}, Path=ZoomString}" TextAlignment="Center" HorizontalAlignment="Stretch" Height="16" FontSize="10"
+                    FontFamily="Segoe UI Symbol" VerticalAlignment="Bottom">
+            </TextBlock>
+        </Border>-->
+        
+        <Button Grid.Column="0" Grid.Row="0" Width="25" Height="25" HorizontalAlignment="Center"
+                Name="FitZoom">
+            <Button.Content>
+                <TextBlock VerticalAlignment="Center" HorizontalAlignment="Center" Text="Fit"/>
+            </Button.Content>
+        </Button>
+        
+    </Grid>
+</local:ViewportUserControl>

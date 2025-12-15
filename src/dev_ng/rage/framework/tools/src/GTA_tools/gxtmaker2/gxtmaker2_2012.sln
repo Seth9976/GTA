@@ -1,0 +1,89 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2012
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{D74EED03-C1C8-78DA-931C-14DD09493188}"
+	ProjectSection(SolutionItems) = preProject
+		..\..\..\..\..\..\projgen\cpp.props = ..\..\..\..\..\..\projgen\cpp.props
+		..\..\..\..\..\..\Directory.Build.props = ..\..\..\..\..\..\Directory.Build.props
+		..\..\..\..\..\..\..\..\tools_ng\etc\projgen\gameTools.rules = ..\..\..\..\..\..\..\..\tools_ng\etc\projgen\gameTools.rules
+		gxtmaker2.slndef = gxtmaker2.slndef
+		..\..\..\..\..\..\projgen\projgen.props = ..\..\..\..\..\..\projgen\projgen.props
+		..\..\..\..\..\..\..\..\tools_ng\script\coding\autoexp\rage.natvis = ..\..\..\..\..\..\..\..\tools_ng\script\coding\autoexp\rage.natvis
+		..\..\..\..\..\base\src\vcproj\ragecore\ragecore.slndeps = ..\..\..\..\..\base\src\vcproj\ragecore\ragecore.slndeps
+		..\..\..\..\..\..\..\..\tools_ng\etc\projgen\rageTools.build = ..\..\..\..\..\..\..\..\tools_ng\etc\projgen\rageTools.build
+		..\..\..\..\..\..\..\..\tools_ng\etc\projgen\rageTools.exporters = ..\..\..\..\..\..\..\..\tools_ng\etc\projgen\rageTools.exporters
+		..\..\..\..\..\..\..\..\tools_ng\etc\projgen\rageTools.rules = ..\..\..\..\..\..\..\..\tools_ng\etc\projgen\rageTools.rules
+		..\..\..\..\..\..\..\..\tools_ng\etc\projgen\rageTools.slnrules = ..\..\..\..\..\..\..\..\tools_ng\etc\projgen\rageTools.slnrules
+		..\..\..\..\..\..\..\..\tools_ng\etc\projgen\rageTools.slntargets = ..\..\..\..\..\..\..\..\tools_ng\etc\projgen\rageTools.slntargets
+		..\..\..\..\..\..\..\..\tools_ng\etc\projgen\rageTools.targets = ..\..\..\..\..\..\..\..\tools_ng\etc\projgen\rageTools.targets
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "gxtmaker2", "gxtmaker2_2012.vcxproj", "{9890A826-B3C8-4368-B581-6A45F3804B3E}"
+	ProjectSection(ProjectDependencies) = postProject
+		{A332A45A-30D2-4007-96DD-E20799ED8CC6} = {A332A45A-30D2-4007-96DD-E20799ED8CC6}
+		{7D56BD54-AC3C-4110-BA47-95731399A802} = {7D56BD54-AC3C-4110-BA47-95731399A802}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "RageCore", "..\..\..\..\..\base\src\vcproj\RageCore\RageCore_2012.vcxproj", "{A332A45A-30D2-4007-96DD-E20799ED8CC6}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "rage_lib_psc", "..\..\..\..\..\base\src\rage_lib_psc\rage_lib_psc_2012.vcxproj", "{7D56BD54-AC3C-4110-BA47-95731399A802}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "RsULog", "..\..\dcc\libs\RsULog\RsULog_2012.vcxproj", "{BA8F57E0-783C-46C9-BC14-5192A13126EC}"
+	ProjectSection(ProjectDependencies) = postProject
+		{8E3FD5BE-FB96-46A7-AD64-D6738E904B65} = {8E3FD5BE-FB96-46A7-AD64-D6738E904B65}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "libxml2", "..\..\..\..\..\..\..\..\..\3rdparty\dev\cli\libxml2-2.7.6\vcproj\libxml2_2012.vcxproj", "{8E3FD5BE-FB96-46A7-AD64-D6738E904B65}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Rage", "Rage", "{4A8367F4-9F61-C9DB-94D3-7E84F5FEF567}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "PSC", "PSC", "{D2D5EB79-7FC7-A2B9-A47C-D341D84F96A4}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		ToolBeta|x64 = ToolBeta|x64
+		ToolDebug|x64 = ToolDebug|x64
+		ToolRelease|x64 = ToolRelease|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{9890A826-B3C8-4368-B581-6A45F3804B3E}.ToolBeta|x64.ActiveCfg = ToolBeta|x64
+		{9890A826-B3C8-4368-B581-6A45F3804B3E}.ToolBeta|x64.Build.0 = ToolBeta|x64
+		{9890A826-B3C8-4368-B581-6A45F3804B3E}.ToolDebug|x64.ActiveCfg = ToolDebug|x64
+		{9890A826-B3C8-4368-B581-6A45F3804B3E}.ToolDebug|x64.Build.0 = ToolDebug|x64
+		{9890A826-B3C8-4368-B581-6A45F3804B3E}.ToolRelease|x64.ActiveCfg = ToolRelease|x64
+		{9890A826-B3C8-4368-B581-6A45F3804B3E}.ToolRelease|x64.Build.0 = ToolRelease|x64
+		{A332A45A-30D2-4007-96DD-E20799ED8CC6}.ToolBeta|x64.ActiveCfg = ToolBeta|x64
+		{A332A45A-30D2-4007-96DD-E20799ED8CC6}.ToolBeta|x64.Build.0 = ToolBeta|x64
+		{A332A45A-30D2-4007-96DD-E20799ED8CC6}.ToolDebug|x64.ActiveCfg = ToolDebug|x64
+		{A332A45A-30D2-4007-96DD-E20799ED8CC6}.ToolDebug|x64.Build.0 = ToolDebug|x64
+		{A332A45A-30D2-4007-96DD-E20799ED8CC6}.ToolRelease|x64.ActiveCfg = ToolRelease|x64
+		{A332A45A-30D2-4007-96DD-E20799ED8CC6}.ToolRelease|x64.Build.0 = ToolRelease|x64
+		{7D56BD54-AC3C-4110-BA47-95731399A802}.ToolBeta|x64.ActiveCfg = Release|x64
+		{7D56BD54-AC3C-4110-BA47-95731399A802}.ToolBeta|x64.Build.0 = Release|x64
+		{7D56BD54-AC3C-4110-BA47-95731399A802}.ToolDebug|x64.ActiveCfg = Release|x64
+		{7D56BD54-AC3C-4110-BA47-95731399A802}.ToolDebug|x64.Build.0 = Release|x64
+		{7D56BD54-AC3C-4110-BA47-95731399A802}.ToolRelease|x64.ActiveCfg = Release|x64
+		{7D56BD54-AC3C-4110-BA47-95731399A802}.ToolRelease|x64.Build.0 = Release|x64
+		{BA8F57E0-783C-46C9-BC14-5192A13126EC}.ToolBeta|x64.ActiveCfg = ToolBeta|x64
+		{BA8F57E0-783C-46C9-BC14-5192A13126EC}.ToolBeta|x64.Build.0 = ToolBeta|x64
+		{BA8F57E0-783C-46C9-BC14-5192A13126EC}.ToolDebug|x64.ActiveCfg = ToolDebug|x64
+		{BA8F57E0-783C-46C9-BC14-5192A13126EC}.ToolDebug|x64.Build.0 = ToolDebug|x64
+		{BA8F57E0-783C-46C9-BC14-5192A13126EC}.ToolRelease|x64.ActiveCfg = ToolRelease|x64
+		{BA8F57E0-783C-46C9-BC14-5192A13126EC}.ToolRelease|x64.Build.0 = ToolRelease|x64
+		{8E3FD5BE-FB96-46A7-AD64-D6738E904B65}.ToolBeta|x64.ActiveCfg = ToolBeta|x64
+		{8E3FD5BE-FB96-46A7-AD64-D6738E904B65}.ToolBeta|x64.Build.0 = ToolBeta|x64
+		{8E3FD5BE-FB96-46A7-AD64-D6738E904B65}.ToolDebug|x64.ActiveCfg = ToolDebug|x64
+		{8E3FD5BE-FB96-46A7-AD64-D6738E904B65}.ToolDebug|x64.Build.0 = ToolDebug|x64
+		{8E3FD5BE-FB96-46A7-AD64-D6738E904B65}.ToolRelease|x64.ActiveCfg = ToolRelease|x64
+		{8E3FD5BE-FB96-46A7-AD64-D6738E904B65}.ToolRelease|x64.Build.0 = ToolRelease|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{A332A45A-30D2-4007-96DD-E20799ED8CC6} = {4A8367F4-9F61-C9DB-94D3-7E84F5FEF567}
+		{7D56BD54-AC3C-4110-BA47-95731399A802} = {D2D5EB79-7FC7-A2B9-A47C-D341D84F96A4}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {CC59A862-A442-53C3-C297-E5CA5196DB6B}
+	EndGlobalSection
+EndGlobal

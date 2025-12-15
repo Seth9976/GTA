@@ -1,0 +1,39 @@
+﻿<rsg:RsMainWindow x:Class="DialogueStar.MainWindow"
+                  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                  xmlns:m="clr-namespace:RSG.Text.Model;assembly=RSG.Text.Model"
+                  xmlns:rsg="http://schemas.rockstargames.com/2013/xaml/editor"
+                  xmlns:local="clr-namespace:DialogueStar"
+                  xmlns:vm="clr-namespace:RSG.Text.ViewModel;assembly=RSG.Text.ViewModel"
+                  xmlns:pvm="clr-namespace:RSG.Text.ViewModel.Project;assembly=RSG.Text.ViewModel"
+                  Title=""
+                  Width="1450"
+                  Height="1000"
+                  ShowStatusText="True"
+                  SnapsToDevicePixels="True"
+                  StatusText="Ready"
+                  WindowStartupLocation="CenterScreen"> 
+
+    <rsg:RsMainWindow.StatusContent>
+        <rsg:DialogueViewStatusControl DataContext="{Binding ViewSite}" />
+    </rsg:RsMainWindow.StatusContent>
+
+    <rsg:RsMainWindow.Resources>
+        <rsg:ProjectCollectionExplorer x:Key="Explorer"
+                                       BorderThickness="0"
+                                       ProjectCollection="{Binding CollectionNode}" />
+
+        <Grid x:Key="SearchResults"
+              Background="Pink"/>
+        
+        <DataTemplate DataType="{x:Type pvm:DialogueProjectProperties}">
+            <rsg:DialogueProjectPropertiesControl />
+        </DataTemplate>
+    </rsg:RsMainWindow.Resources>
+    
+    <rsg:RsDockingManager Margin="6"
+                          RootDockingGroup="{Binding ViewSite}"
+                          rsg:RsSplitterPanel.ShowResizePreview="True" />
+    
+    
+</rsg:RsMainWindow>

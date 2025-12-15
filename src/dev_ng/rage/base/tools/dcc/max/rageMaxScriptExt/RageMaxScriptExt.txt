@@ -1,0 +1,24 @@
+Project rageMaxScriptExt
+
+Template max_configurations.xml
+
+OutputFileName rageMaxScriptExt.dlu
+ConfigurationType dll
+
+ForceInclude ForceInclude.h
+
+IncludePath STLPORT
+IncludePath $(RAGE_DIR)\base\src
+IncludePath $(RAGE_DIR)\suite\src
+
+EmbeddedLibAll acap.lib atscore.lib biped.lib bmm.lib composite.lib core.lib crowd.lib custdlg.lib edmodel.lib expr.lib flt.lib geom.lib gfx.lib gup.lib igame.lib imageviewers.lib manipsys.lib maxnet.lib maxscrpt.lib maxutil.lib menuman.lib menus.lib mesh.lib mnmath.lib paramblk2.lib particle.lib ParticleFlow.lib physique.lib poly.lib renderutil.lib springsys.lib tessint.lib viewfile.lib zlibdll.lib
+
+Files { 
+	AmbientOcc.cpp
+	ClassCfg.h
+	MaxDosCmd.cpp
+	MaxDosCmd.h
+	PluginMain.cpp
+	RageHashing.cpp
+	RageMaxScriptExt.cpp
+}

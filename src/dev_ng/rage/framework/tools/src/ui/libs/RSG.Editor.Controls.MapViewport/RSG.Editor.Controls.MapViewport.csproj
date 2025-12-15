@@ -1,0 +1,209 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{A4F24614-2D9A-42AB-95B5-96CA0BF6B761}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RSG.Editor.Controls.MapViewport</RootNamespace>
+    <AssemblyName>RSG.Editor.Controls.MapViewport</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Annotations\AnnotationCommentControl.xaml.cs">
+      <DependentUpon>AnnotationCommentControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Annotations\AnnotationControl.xaml.cs">
+      <DependentUpon>AnnotationControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Annotations\AnnotationCoordinatesViewModel.cs" />
+    <Compile Include="Annotations\AnnotationCoordinatesWindow.xaml.cs">
+      <DependentUpon>AnnotationCoordinatesWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="AttachedProperties\MouseEventProperties.cs" />
+    <Compile Include="Commands\AddAnnotationAction.cs" />
+    <Compile Include="Commands\AddAnnotationCommandArgs.cs" />
+    <Compile Include="Commands\AddAnnotationCommentAction.cs" />
+    <Compile Include="Commands\DeleteAnnotationAction.cs" />
+    <Compile Include="Commands\DeleteAnnotationCommentAction.cs" />
+    <Compile Include="Commands\SaveToImageAction.cs" />
+    <Compile Include="Commands\ZoomExtentsAction.cs" />
+    <Compile Include="Converters\DoubleMultiplicationConverter.cs" />
+    <Compile Include="Annotations\AnnotationCollection.cs" />
+    <Compile Include="Annotations\AnnotationComment.cs" />
+    <Compile Include="Converters\OverlayGeometryConverter.cs" />
+    <Compile Include="MapForegroundLayerTemplateSelector.cs" />
+    <Compile Include="OverlayComponents\Component.cs" />
+    <Compile Include="OverlayComponents\Ellipse.cs" />
+    <Compile Include="OverlayComponents\Image.cs" />
+    <Compile Include="OverlayComponents\Layer.cs" />
+    <Compile Include="OverlayComponents\Text.cs" />
+    <Compile Include="MapGrid.cs" />
+    <Compile Include="MapBackgroundImageCollection.cs" />
+    <Compile Include="MapLayerItem.cs" />
+    <Compile Include="MapLayerItemsControl.cs" />
+    <Compile Include="MapLayerPanel.cs" />
+    <Compile Include="MapScaleInfo.cs" />
+    <Compile Include="MapViewportCommands.cs" />
+    <Compile Include="MapViewportIcons.cs" />
+    <Compile Include="Annotations\Annotation.cs" />
+    <Compile Include="MapForeground.cs" />
+    <Compile Include="MapBackgroundImage.cs" />
+    <Compile Include="MapLayer.cs" />
+    <Compile Include="MapPanControl.xaml.cs">
+      <DependentUpon>MapPanControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="OverlayComponents\Polygon.cs" />
+    <Compile Include="OverlayComponents\Polyline.cs" />
+    <Compile Include="OverlayComponents\Shape.cs" />
+    <Compile Include="MapViewport.cs" />
+    <Compile Include="MapZoomControl.xaml.cs">
+      <DependentUpon>MapZoomControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="PositionOrigin.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Resources\CommandStringTable.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>CommandStringTable.resx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\libs\RSG.Base\RSG.Base.csproj">
+      <Project>{b7441053-e1c0-47de-b9b1-3b1e8f1f46ee}</Project>
+      <Name>RSG.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\libs\RSG.Interop.Microsoft\RSG.Interop.Microsoft.csproj">
+      <Project>{d60a927e-ab34-4307-b06f-c075f349ad0d}</Project>
+      <Name>RSG.Interop.Microsoft</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RSG.Editor.Controls.ZoomCanvas\RSG.Editor.Controls.ZoomCanvas.csproj">
+      <Project>{0c58b1c3-b626-45e6-8327-c9a2572fbfcb}</Project>
+      <Name>RSG.Editor.Controls.ZoomCanvas</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RSG.Editor.Controls\RSG.Editor.Controls.csproj">
+      <Project>{46a3d480-2e10-4fe7-9437-dd296cabae1a}</Project>
+      <Name>RSG.Editor.Controls</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RSG.Editor\RSG.Editor.csproj">
+      <Project>{98738eba-2919-433a-a584-94f074cd463a}</Project>
+      <Name>RSG.Editor</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Include="Annotations\AnnotationCommentControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Annotations\AnnotationControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Annotations\AnnotationCoordinatesWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="MapForeground.generic.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="MapLayer.generic.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="MapLayerItem.generic.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="MapPanControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="MapScaleInfo.generic.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="MapViewport.generic.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="MapZoomControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\generic.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\layers16.png" />
+    <Resource Include="Resources\maps16.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\selectedMap16.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\mapAnnotation.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\deleteAnnotation16.png" />
+    <Resource Include="Resources\editAnnotation16.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\addAnnotation16.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\CommandStringTable.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>CommandStringTable.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\comment32.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\saveToImage16.png" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

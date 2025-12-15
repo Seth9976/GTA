@@ -1,0 +1,281 @@
+﻿<UserControl x:Class="VisualizerApp.Visualizers.Voices.VoicesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+	<UserControl.Resources>
+		<ResourceDictionary>
+			<ResourceDictionary.MergedDictionaries>
+				<ResourceDictionary Source="..\..\Resources\AnimatedTextboxBackgroundRez.xaml"/>
+				<ResourceDictionary Source="..\..\Resources\TextBoxRez.xaml"/>
+				<ResourceDictionary Source="..\..\Resources\GridViewRez.xaml"/>
+				<ResourceDictionary Source="..\..\Resources\ListViewRez.xaml"/>
+			</ResourceDictionary.MergedDictionaries>
+
+			<Style x:Key="HideableTextBlockStyle"
+			       TargetType="{x:Type TextBlock}">
+				<Style.Triggers>
+					<DataTrigger Binding="{Binding Path=VoiceStart}"
+					             Value="{x:Null}">
+						<Setter Property="Visibility"
+						        Value="Hidden"/>
+					</DataTrigger>
+				</Style.Triggers>
+				<Setter Property="Margin"
+				        Value="5,5,5,5"/>
+				<Setter Property="Padding"
+				        Value="2,2,2,2"/>
+			</Style>
+
+			<Style x:Key="CheckBoxStyle"
+			       TargetType="{x:Type CheckBox}">
+				<Setter Property="Margin"
+				        Value="5,5,5,5"/>
+				<Setter Property="IsHitTestVisible"
+				        Value="false"/>
+			</Style>
+
+			<Style x:Key="HideableTextBoxStyle"
+			       TargetType="{x:Type TextBox}"
+			       BasedOn="{StaticResource TextBoxStyle}">
+				<Style.Triggers>
+					<DataTrigger Binding="{Binding Path=VoiceStart}"
+					             Value="{x:Null}">
+						<Setter Property="Visibility"
+						        Value="Hidden"/>
+					</DataTrigger>
+				</Style.Triggers>
+			</Style>
+
+			<Style x:Key="HideableTabControlStyle"
+			       TargetType="{x:Type TabControl}">
+				<Style.Triggers>
+					<MultiDataTrigger>
+						<MultiDataTrigger.Conditions>
+							<Condition Binding="{Binding Path=VirtualVoices.Count}"
+							           Value="0"/>
+							<Condition Binding="{Binding Path=PhysicalVoices.Count}"
+							           Value="0"/>
+						</MultiDataTrigger.Conditions>
+						<Setter Property="Visibility"
+						        Value="Hidden"/>
+					</MultiDataTrigger>
+				</Style.Triggers>
+			</Style>
+
+			<Style x:Key="VirtualVoiceListViewStyle"
+			       TargetType="{x:Type ListView}"
+			       BasedOn="{StaticResource ListViewStyle}">
+				<Style.Triggers>
+					<DataTrigger Binding="{Binding Path=VirtualVoices.Count}"
+					             Value="0">
+						<Setter Property="Visibility"
+						        Value="Hidden"/>
+					</DataTrigger>
+				</Style.Triggers>
+			</Style>
+
+			<Style x:Key="PhysicalVoiceListViewStyle"
+			       TargetType="{x:Type ListView}"
+			       BasedOn="{StaticResource ListViewStyle}">
+				<Style.Triggers>
+					<DataTrigger Binding="{Binding Path=PhysicalVoices.Count}"
+					             Value="0">
+						<Setter Property="Visibility"
+						        Value="Hidden"/>
+					</DataTrigger>
+				</Style.Triggers>
+			</Style>
+		</ResourceDictionary>
+	</UserControl.Resources>
+
+	<Grid HorizontalAlignment="Stretch"
+	      VerticalAlignment="Stretch">
+		<Grid.RowDefinitions>
+			<RowDefinition Height="Auto"/>
+			<RowDefinition Height="*"/>
+		</Grid.RowDefinitions>
+
+		<Grid Grid.Row="0">
+			<Grid.ColumnDefinitions>
+				<ColumnDefinition Width="*"/>
+				<ColumnDefinition Width="*"/>
+				<ColumnDefinition Width="*"/>
+			</Grid.ColumnDefinitions>
+
+			<StackPanel Grid.Column="0"
+			            Orientation="Horizontal">
+				<TextBlock Style="{StaticResource HideableTextBlockStyle}"
+				           Text="Number of Wave Slots:"/>
+				<TextBox Style="{StaticResource HideableTextBoxStyle}"
+				         Text="{Binding Path=VoiceStart.NumWaveSlots, Mode=OneWay}"/>
+			</StackPanel>
+
+			<StackPanel Grid.Column="1"
+			            Orientation="Horizontal">
+				<TextBlock Style="{StaticResource HideableTextBlockStyle}"
+				           Text="Wave Slot Table Size:"/>
+				<TextBox Style="{StaticResource HideableTextBoxStyle}"
+				         Text="{Binding Path=VoiceStart.WaveSlotTableSize, Mode=OneWay}"/>
+			</StackPanel>
+
+			<StackPanel Grid.Column="2"
+			            Orientation="Horizontal">
+				<TextBlock Style="{StaticResource HideableTextBlockStyle}"
+				           Text="Number of Virtual Voices:"/>
+				<TextBox Style="{StaticResource HideableTextBoxStyle}"
+				         Text="{Binding Path=VoiceStart.NumVirtualVoices, Mode=OneWay}"/>
+			</StackPanel>
+		</Grid>
+
+		<TabControl Grid.Row="1"
+		            Style="{StaticResource HideableTabControlStyle}">
+			<TabItem Header="Physical Voices">
+				<ListView Grid.Row="1"
+				          Style="{StaticResource PhysicalVoiceListViewStyle}"
+				          ItemsSource="{Binding Mode=OneWay, Path=PhysicalVoices.Data}"
+				          ItemContainerStyle="{StaticResource ListViewItemContainerStyle}">
+					<ListView.Resources>
+						<DataTemplate x:Key="WaveNameHashTemplate">
+							<TextBox Text="{Binding Path=WaveNameHash, Mode=OneWay}"
+							         Style="{StaticResource TextBoxStyle}"/>
+						</DataTemplate>
+						<DataTemplate x:Key="WaveSlotIndexTemplate">
+							<TextBox Text="{Binding Path=WaveSlotIndex, Mode=OneWay}"
+							         Style="{StaticResource TextBoxStyle}"/>
+						</DataTemplate>
+						<DataTemplate x:Key="BucketIdTemplate">
+							<TextBox Text="{Binding Path=BucketId, Mode=OneWay}"
+							         Style="{StaticResource TextBoxStyle}"/>
+						</DataTemplate>
+						<DataTemplate x:Key="VoiceIdTemplate">
+							<TextBox Text="{Binding Path=VoiceId, Mode=OneWay}"
+							         Style="{StaticResource TextBoxStyle}"/>
+						</DataTemplate>
+						<DataTemplate x:Key="PhysicalVoiceIdTemplate">
+							<TextBox Text="{Binding Path=PhysicalVoiceId, Mode=OneWay}"
+							         Style="{StaticResource TextBoxStyle}"/>
+						</DataTemplate>
+					</ListView.Resources>
+					<ListView.View>
+						<GridView AllowsColumnReorder="True"
+						          ColumnHeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle}">
+							<GridViewColumn Header="Wave Name Hash"
+							                CellTemplate="{StaticResource WaveNameHashTemplate}"/>
+							<GridViewColumn Header="Wave Slot Index"
+							                CellTemplate="{StaticResource WaveSlotIndexTemplate}"/>
+							<GridViewColumn Header="Bucket Id"
+							                CellTemplate="{StaticResource BucketIdTemplate}"/>
+							<GridViewColumn Header="Voice Id"
+							                CellTemplate="{StaticResource VoiceIdTemplate}"/>
+							<GridViewColumn Header="Physical Voice Id"
+							                CellTemplate="{StaticResource PhysicalVoiceIdTemplate}"/>
+						</GridView>
+					</ListView.View>
+				</ListView>
+			</TabItem>
+			<TabItem Header="Virtual Voices">
+				<ListView Grid.Row="1"
+				          Style="{StaticResource VirtualVoiceListViewStyle}"
+				          ItemsSource="{Binding Mode=OneWay, Path=VirtualVoices.Data}"
+				          ItemContainerStyle="{StaticResource ListViewItemContainerStyle}">
+					<ListView.Resources>
+						<DataTemplate x:Key="WaveNameHashTemplate">
+							<TextBox Text="{Binding Path=WaveNameHash, Mode=OneWay}"
+							         Style="{StaticResource TextBoxStyle}"/>
+						</DataTemplate>
+						<DataTemplate x:Key="WaveSlotIndexTemplate">
+							<TextBox Text="{Binding Path=WaveSlotIndex, Mode=OneWay}"
+							         Style="{StaticResource TextBoxStyle}"/>
+						</DataTemplate>
+						<DataTemplate x:Key="VirtualizationScoreTemplate">
+							<TextBox Text="{Binding Path=VirtualizationScore, Mode=OneWay}"
+							         Style="{StaticResource TextBoxStyle}"/>
+						</DataTemplate>
+						<DataTemplate x:Key="PlayTimeTemplate">
+							<TextBox Text="{Binding Path=Playtime, Mode=OneWay}"
+							         Style="{StaticResource TextBoxStyle}"/>
+						</DataTemplate>
+						<DataTemplate x:Key="StateTemplate">
+							<TextBox Text="{Binding Path=State, Mode=OneWay}"
+							         Style="{StaticResource TextBoxStyle}"/>
+						</DataTemplate>
+						<DataTemplate x:Key="SourceEffectWetMixTemplate">
+							<TextBox Text="{Binding Path=SourceEffectWetMix, Mode=OneWay}"
+							         Style="{StaticResource TextBoxStyle}"/>
+						</DataTemplate>
+						<DataTemplate x:Key="SourceEffectDryMixTemplate">
+							<TextBox Text="{Binding Path=SourceEffectDryMix, Mode=OneWay}"
+							         Style="{StaticResource TextBoxStyle}"/>
+						</DataTemplate>
+						<DataTemplate x:Key="RequestedVolumeTemplate">
+							<TextBox Text="{Binding Path=RequestedVolume, Mode=OneWay}"
+							         Style="{StaticResource TextBoxStyle}"/>
+						</DataTemplate>
+						<DataTemplate x:Key="PostSubmixVolumeTemplate">
+							<TextBox Text="{Binding Path=PostSubmixVolume, Mode=OneWay}"
+							         Style="{StaticResource TextBoxStyle}"/>
+						</DataTemplate>
+						<DataTemplate x:Key="GroupIdTemplate">
+							<TextBox Text="{Binding Path=GroupId, Mode=OneWay}"
+							         Style="{StaticResource TextBoxStyle}"/>
+						</DataTemplate>
+						<DataTemplate x:Key="BucketIdTemplate">
+							<TextBox Text="{Binding Path=BucketId, Mode=OneWay}"
+							         Style="{StaticResource TextBoxStyle}"/>
+						</DataTemplate>
+						<DataTemplate x:Key="VoiceIdTemplate">
+							<TextBox Text="{Binding Path=VoiceId, Mode=OneWay}"
+							         Style="{StaticResource TextBoxStyle}"/>
+						</DataTemplate>
+						<DataTemplate x:Key="NeedsSampleDataTemplate">
+							<CheckBox IsChecked="{Binding Path=NeedsSampleData, Mode=OneWay}"
+							          Style="{StaticResource CheckBoxStyle}"/>
+						</DataTemplate>
+						<DataTemplate x:Key="ShouldControlSubmixTemplate">
+							<CheckBox IsChecked="{Binding Path=ShouldControlSubmix, Mode=OneWay}"
+							          Style="{StaticResource CheckBoxStyle}"/>
+						</DataTemplate>
+						<DataTemplate x:Key="HasEffectChainTemplate">
+							<CheckBox IsChecked="{Binding Path=HasEffectChain, Mode=OneWay}"
+							          Style="{StaticResource CheckBoxStyle}"/>
+						</DataTemplate>
+					</ListView.Resources>
+					<ListView.View>
+						<GridView AllowsColumnReorder="True"
+						          ColumnHeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle}">
+							<GridViewColumn Header="Wave Name Hash"
+							                CellTemplate="{StaticResource WaveNameHashTemplate}"/>
+							<GridViewColumn Header="Wave Slot Index"
+							                CellTemplate="{StaticResource WaveSlotIndexTemplate}"/>
+							<GridViewColumn Header="Virtualization Score"
+							                CellTemplate="{StaticResource VirtualizationScoreTemplate}"/>
+							<GridViewColumn Header="Play Time"
+							                CellTemplate="{StaticResource PlayTimeTemplate}"/>
+							<GridViewColumn Header="State"
+							                CellTemplate="{StaticResource StateTemplate}"/>
+							<GridViewColumn Header="Source Effect Wet Mix"
+							                CellTemplate="{StaticResource SourceEffectWetMixTemplate}"/>
+							<GridViewColumn Header="Source Effect Dry Mix"
+							                CellTemplate="{StaticResource SourceEffectDryMixTemplate}"/>
+							<GridViewColumn Header="Requested Volume"
+							                CellTemplate="{StaticResource RequestedVolumeTemplate}"/>
+							<GridViewColumn Header="Post Submix Volume"
+							                CellTemplate="{StaticResource PostSubmixVolumeTemplate}"/>
+							<GridViewColumn Header="Group Id"
+							                CellTemplate="{StaticResource GroupIdTemplate}"/>
+							<GridViewColumn Header="Bucket Id"
+							                CellTemplate="{StaticResource BucketIdTemplate}"/>
+							<GridViewColumn Header="Voice Id"
+							                CellTemplate="{StaticResource VoiceIdTemplate}"/>
+							<GridViewColumn Header="Needs Sample Data"
+							                CellTemplate="{StaticResource NeedsSampleDataTemplate}"/>
+							<GridViewColumn Header="Should Control Submix"
+							                CellTemplate="{StaticResource ShouldControlSubmixTemplate}"/>
+							<GridViewColumn Header="Has Effect Chain"
+							                CellTemplate="{StaticResource HasEffectChainTemplate}"/>
+						</GridView>
+					</ListView.View>
+				</ListView>
+			</TabItem>
+		</TabControl>
+	</Grid>
+</UserControl>

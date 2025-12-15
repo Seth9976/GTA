@@ -1,0 +1,167 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{265F894F-9234-4BF9-92B1-036F4D9560F7}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RSG.Statistics.VerticaServices</RootNamespace>
+    <AssemblyName>RSG.Statistics.VerticaServices</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.ServiceModel.Web" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Vertica.Data, Version=7.1.1.0, Culture=neutral, PublicKeyToken=725728a8837b3bd5, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\..\..\..\3rdParty\dev\libs\vertica-7.1.1\ADO.NET\Vertica.Data.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="DataAccess\IQuery.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataAccess\ISession.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataAccess\PropertyNotFoundException.cs" />
+    <Compile Include="DataAccess\StringQuery.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataAccess\VerticaSession.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Report\PerUserReportBase.cs" />
+    <Compile Include="Report\Profile\CombinedDiffProfileStatReport.cs" />
+    <Compile Include="Report\Profile\CombinedProfileStatReport.cs" />
+    <Compile Include="Report\Profile\DividedDiffProfileStatReport.cs" />
+    <Compile Include="Report\Profile\DividedProfileStatReport.cs" />
+    <Compile Include="Report\Profile\PerUserProfileStatReport.cs" />
+    <Compile Include="Report\Profile\ProfileStatReportBase.cs" />
+    <Compile Include="Report\Telemetry\Media\CutscenesWatchedReport.cs" />
+    <Compile Include="Report\Telemetry\Media\RadioStationListenerReport.cs" />
+    <Compile Include="Report\Telemetry\Media\VideoViewerReport.cs" />
+    <Compile Include="Report\Telemetry\Media\WebsiteVisitsReport.cs" />
+    <Compile Include="Report\Telemetry\PlayerStats\CashPurchaseReport.cs" />
+    <Compile Include="Report\Telemetry\PlayerStats\CharacterCashReport.cs" />
+    <Compile Include="Report\Telemetry\PlayerStats\CharacterSkillsReport.cs" />
+    <Compile Include="Report\Telemetry\PlayerStats\ConcurrentUsersReport.cs" />
+    <Compile Include="Report\Telemetry\PlayerStats\KillDeathReport.cs" />
+    <Compile Include="Report\Telemetry\PlayerStats\MissionAttemptsReport.cs" />
+    <Compile Include="Report\Telemetry\PlayerStats\MissionDeathsReport.cs" />
+    <Compile Include="Report\Telemetry\PlayerStats\OnlineGamerCountReport.cs" />
+    <Compile Include="Report\Telemetry\PlayerStats\PerUserCashReport.cs" />
+    <Compile Include="Report\Telemetry\PlayerStats\PerUserClothChangesReport.cs" />
+    <Compile Include="Report\Telemetry\PlayerStats\PerUserFriendActivitiesReport.cs" />
+    <Compile Include="Report\Telemetry\PlayerStats\PerUserMissionAttemptReport.cs" />
+    <Compile Include="Report\Telemetry\PlayerStats\PerUserMissionCashReport.cs" />
+    <Compile Include="Report\Telemetry\PlayerStats\PerUserPropChangesReport.cs" />
+    <Compile Include="Report\Telemetry\PlayerStats\PerUserSPCheatsReport.cs" />
+    <Compile Include="Report\Telemetry\PlayerStats\PerUserTelemetryReportBase.cs" />
+    <Compile Include="Report\Telemetry\PlayerStats\PerUserWantedLevelsReport.cs" />
+    <Compile Include="Report\Telemetry\PlayerStats\PerUserWebsiteVisitsReport.cs" />
+    <Compile Include="Report\Telemetry\PlayerStats\PlayerStatsReportBase.cs" />
+    <Compile Include="Report\Telemetry\PlayerStats\ShopPurchasesReport.cs" />
+    <Compile Include="Report\Telemetry\PlayerStats\SPCheaterReport.cs" />
+    <Compile Include="Report\Telemetry\PlayerStats\VehicleDistanceDrivenReport.cs" />
+    <Compile Include="Report\Telemetry\PlayerStats\WantedLevelReport.cs" />
+    <Compile Include="Report\Telemetry\PlayerStats\WeaponModPurchaseReport.cs" />
+    <Compile Include="Report\UGC\MissionContentDetailsReport.cs" />
+    <Compile Include="Report\UGC\MissionContentSummaryReport.cs" />
+    <Compile Include="Report\VerticaReportBase.cs" />
+    <Compile Include="Report\VerticaReportContext.cs" />
+    <Compile Include="Service\DataService.cs" />
+    <Compile Include="Service\ServiceBase.cs" />
+    <Compile Include="Service\ReportService.cs" />
+    <Compile Include="Service\VerticaInstanceProvider.cs" />
+    <Compile Include="Service\VerticaServiceHost.cs" />
+    <Compile Include="TransManager\ITransManager.cs" />
+    <Compile Include="TransManager\ITransManagerFactory.cs" />
+    <Compile Include="TransManager\TransManager.cs" />
+    <Compile Include="TransManager\TransManagerFactory.cs" />
+    <Compile Include="Util\Conversion.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Base.Configuration\RSG.Base.Configuration.csproj">
+      <Project>{7ff0f5e8-a94b-49a4-b659-9e3e5fc34cf7}</Project>
+      <Name>RSG.Base.Configuration</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Base\RSG.Base.csproj">
+      <Project>{B7441053-E1C0-47DE-B9B1-3B1E8F1F46EE}</Project>
+      <Name>RSG.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Platform\RSG.Platform.csproj">
+      <Project>{275ACB60-6C3D-4BF1-A0E0-EA2475E3F2B4}</Project>
+      <Name>RSG.Platform</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.ROS\RSG.ROS.csproj">
+      <Project>{e1821c90-d309-46bf-9d71-5f574a5b5d16}</Project>
+      <Name>RSG.ROS</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Models\RSG.Model.Common\RSG.Model.Common.csproj">
+      <Project>{655a3c0a-4114-4490-84f0-63db23932a25}</Project>
+      <Name>RSG.Model.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Models\RSG.Model.Statistics\RSG.Model.Statistics.csproj">
+      <Project>{491a6e0c-19be-4d29-8357-2e6293020972}</Project>
+      <Name>RSG.Model.Statistics</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RSG.Statistics.Common.Vertica\RSG.Statistics.Common.Vertica.csproj">
+      <Project>{134641cf-7a65-46fd-91f3-8b423aa4e757}</Project>
+      <Name>RSG.Statistics.Common.Vertica</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RSG.Statistics.Common\RSG.Statistics.Common.csproj">
+      <Project>{35AE14CC-A3D8-4596-A3E6-CC647ABD885A}</Project>
+      <Name>RSG.Statistics.Common</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Config\Services_Http.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Config\Services_Https.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

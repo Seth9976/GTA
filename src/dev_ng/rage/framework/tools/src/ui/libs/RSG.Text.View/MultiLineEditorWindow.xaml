@@ -1,0 +1,103 @@
+﻿<rsg:RsWindow x:Class="RSG.Text.View.MultiLineEditorWindow"
+              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:local="clr-namespace:RSG.Text.View"
+              xmlns:rsg="http://schemas.rockstargames.com/2013/xaml/editor"
+              Title="Change"
+              Width="1000"
+              Height="275"
+              CanMaximiseWindow="False"
+              CanMinimiseWindow="False"
+              WindowStartupLocation="CenterOwner">
+
+    <rsg:RsWindow.Resources>
+        <Style BasedOn="{StaticResource {x:Type DataGridRow}}"
+               TargetType="{x:Type DataGridRow}">
+            <Setter Property="IsHitTestVisible"
+                    Value="False" />
+        </Style>
+
+        <DataTemplate DataType="{x:Type local:ComboPropertyChange}">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock VerticalAlignment="Center">New Value:</TextBlock>
+                <ComboBox Width="300"
+                          Margin="7,0,0,0"
+                          ItemsSource="{Binding Items}"
+                          SelectedItem="{Binding Value,
+                                                 ValidatesOnNotifyDataErrors=True}" />
+            </StackPanel>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type local:BooleanPropertyChange}">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock VerticalAlignment="Center">New Value:</TextBlock>
+                <CheckBox Margin="7,0,0,0"
+                          IsChecked="{Binding Value,
+                                              ValidatesOnNotifyDataErrors=True}"
+                          IsThreeState="True" />
+            </StackPanel>
+        </DataTemplate>
+    </rsg:RsWindow.Resources>
+
+    <DockPanel Margin="7,7,0,7">
+        <UniformGrid HorizontalAlignment="Right"
+                     Columns="2"
+                     DockPanel.Dock="Bottom"
+                     Rows="1">
+            <Button Margin="0,0,7,0"
+                    Command="{x:Static rsg:RockstarViewCommands.ConfirmDialog}"
+                    Content="OK" />
+            <Button Margin="0,0,7,0"
+                    Command="{x:Static rsg:RockstarViewCommands.CancelDialog}"
+                    Content="Cancel" />
+        </UniformGrid>
+
+        <ContentControl Name="ValueEditor"
+                        Margin="0,0,0,5"
+                        HorizontalAlignment="Left"
+                        HorizontalContentAlignment="Stretch"
+                        DockPanel.Dock="Bottom" />
+
+        <TextBlock Margin="0,0,0,7"
+                   DockPanel.Dock="Top"
+                   Text="Affected Lines:" />
+
+        <DataGrid Name="AffectedLinesGrid"
+                  Margin="0,0,7,7"
+                  AutoGenerateColumns="False"
+                  BorderThickness="1"
+                  CanUserAddRows="False"
+                  CanUserDeleteRows="False"
+                  CanUserReorderColumns="False"
+                  CanUserResizeColumns="True"
+                  CanUserResizeRows="False"
+                  CanUserSortColumns="False"
+                  DockPanel.Dock="Top"
+                  HeadersVisibility="Column">
+            <DataGrid.Columns>
+                <rsg:RsDataGridComboBoxColumn Width="110"
+                                              DisplayMemberPath="Name"
+                                              Header="Character"
+                                              IsReadOnly="True"
+                                              ItemsSourceBinding="{Binding Characters}"
+                                              SelectedValueBinding="{Binding SelectedCharacter,
+                                                                             Mode=TwoWay,
+                                                                             UpdateSourceTrigger=PropertyChanged}" />
+
+                <rsg:RsDataGridTextColumn Width="*"
+                                          Binding="{Binding Dialogue,
+                                                            UpdateSourceTrigger=PropertyChanged,
+                                                            Mode=TwoWay}"
+                                          Header="Line"
+                                          IsReadOnly="True" />
+
+                <rsg:RsDataGridCheckBoxColumn Width="70"
+                                              Binding="{Binding Recorded,
+                                                                UpdateSourceTrigger=PropertyChanged,
+                                                                Mode=TwoWay}"
+                                              Header="Recorded"
+                                              IsReadOnly="True" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</rsg:RsWindow>

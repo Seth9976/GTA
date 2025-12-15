@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<graphml>
+  <graph id="level:gta5:outsource" edgedefault="directed">
+    <!--Nodes-->
+    <!--Source Nodes-->
+    <node id="level:gta5:outsource:building_xrefs:source">
+      <data key="content_type">file</data>
+      <data key="path">$(art)/models/outsource/building_xrefs.max</data>
+      <data key="max_type">props</data>
+      <data key="archetypes">true</data>
+      <data key="entities">false</data>
+      <data key="prefix"></data>
+    </node>
+    <!--Export Nodes-->
+    <node id="level:gta5:outsource:building_xrefs:export">
+      <data key="content_type">file</data>
+      <data key="path">$(export)/levels/gta5/outsource/building_xrefs.zip</data>
+    </node>
+    <node id="level:gta5:outsource:building_xrefs:scenexml">
+      <data key="content_type">file</data>
+      <data key="path">$(export)/levels/gta5/outsource/building_xrefs.xml</data>
+    </node>
+    <!--Processed Nodes-->
+    <node id="level:gta5:outsource:building_xrefs:processed">
+      <data key="content_type">file</data>
+      <data key="path">$(processed)/levels/gta5/outsource/building_xrefs.zip</data>
+    </node>
+    <!--Combine Nodes-->
+    <!--Target Nodes-->
+    <node id="level:gta5:outsource:building_xrefs:target">
+      <data key="content_type">file</data>
+      <data key="path">$(target)/levels/gta5/outsource/building_xrefs.rpf</data>
+    </node>
+    <!--Edges-->
+    <!--Source->Export Edges-->
+    <edge source="level:gta5:outsource:building_xrefs:source" target="level:gta5:outsource:building_xrefs:export">
+      <data key="processor">RSG.Pipeline.Processor.Common.Dcc3dsmaxExportProcessor</data>
+      <data key="dcc_export_process">true</data>
+    </edge>
+    <!--Export->Processed Edges-->
+    <edge source="level:gta5:outsource:building_xrefs:export" target="level:gta5:outsource:building_xrefs:processed">
+      <data key="processor">RSG.Pipeline.Processor.Map.PreProcess</data>
+    </edge>
+    <!--Export->Combine Edges-->
+    <!--Processed->Target Edges-->
+    <edge source="level:gta5:outsource:building_xrefs:processed" target="level:gta5:outsource:building_xrefs:target">
+      <data key="processor">RSG.Pipeline.Processor.Platform.Rage</data>
+    </edge>
+    <!--Combine->Target Edges-->
+  </graph>
+</graphml>

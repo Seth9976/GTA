@@ -1,0 +1,176 @@
+<div id="big-header">
+	<div id="first-row">	
+		<fieldset id="platforms-field" class="socialclub">
+			<legend title="Filter by selected Platforms">Platforms: </legend>
+			<select id="platforms" multiple="multiple"></select>
+		</fieldset>
+			
+		<fieldset id="locations-field" class="socialclub">
+			<legend title="Filter by selected Locations">Locations: </legend>
+			<select id="locations" multiple="multiple"></select>
+		</fieldset>
+		
+		<fieldset id="age-field" class="socialclub">
+			<legend title="Filter by specified Age range">Age: </legend>
+			
+			<div class="clear">
+				<label for="age-min">Min: </label>
+				<input type="text" name="age-min" id="age-min"></select>
+			</div>
+		
+			<br />
+		
+			<div class="clear">
+				<label for="age-max">Max: </label>
+				<input type="text" name="age-max" id="age-max"></select>
+			</div>
+			
+		</fieldset>
+		
+		<fieldset id="gamers-field" class="socialclub-tab">
+			<legend>
+			<ul class="tab-legend">
+				<li>
+					<a href="#sc-users-tab" title="Filter by selected Social Club Usernames" class="active">
+						SC Users:
+					</a>
+				</li>
+				<li>
+					<a href="#sc-user-groups-tab" title="Filter by selected Social Club User Groups">
+						SC User Groups:
+					</a>
+				</li>
+			<br />
+				<li>
+					<a href="#gamertags-tab" title="Filter by selected Gamer Tag">
+						Gamer Tags:
+					</a>
+				</li>
+				<li>
+					<a href="#gamertag-groups-tab" title="Filter by selected GamerTag Groups">
+						Gamer Tag Groups:
+					</a>
+				</li>
+			<br />
+				<li>
+					<a href="#crews-tab" title="Filter by selected Crews">
+						Crews:
+					</a>
+				</li>	
+			</ul>
+			</legend>
+			
+			<div id="sc-users-tab">
+				<input name="sc-users" id="sc-users" class="token-input"/>
+			</div>
+			<div id="sc-user-groups-tab">
+				<input name="sc-user-groups" id="sc-user-groups" class="token-input"/>
+			</div>
+			<div id="gamertags-tab">
+				<input name="gamertags" id="gamertags" class="token-input" />
+			</div>
+			<div id="gamertag-groups-tab">
+				<input name="gamertag-groups" id="gamertag-groups" class="token-input"/>
+			</div>
+			<div id="crews-tab">
+				<input name="crews" id="crews" class="token-input"/>
+			</div>
+		</fieldset>
+		
+		<fieldset id="game-types-field" class="socialclub">
+			<legend title="Filter by selected Game Type">Game Type: </legend>
+			<select id="game-types" multiple="multiple"></select>
+		</fieldset>	
+		
+		<fieldset id="character-field" class="socialclub">
+			<legend title="Filter by selected Character">Character: </legend>
+			<select id="character" class="single"></select>
+		</fieldset>
+
+		<fieldset id="dates-builds-field" class="socialclub-tab">
+			<legend title="Filter by specified Date range">
+				<select id="dates-builds"></select>
+			</legend>
+			
+				<fieldset id="dates-field" class="subfield-left">
+				<legend title="Filter by specified Date range">
+					<span>Dates: </span>
+				</legend>
+			
+				<div class="clear">
+					<label for="date-from">From: </label>
+					<input type="text" name="date-from" id="date-from" />
+				</div>
+			
+				<div class="clear">
+					<label for="date-to">To: </label>
+					<input type="text" name="date-to" id="date-to" />
+				</div>
+				
+				<br />
+
+				<div>
+					<input id="utc-force" type="checkbox" value="">
+					<label for="utc-force" title="Check to treat input as UTC">UTC Input</label>
+				<div>
+			
+			</fieldset>
+		
+			<fieldset id="builds-field" class="subfield-right">
+				<legend title="Filter by selected Builds">
+					<span>Builds: </span>
+				</legend>
+				<select id="builds" multiple="multiple"></select>
+			</fieldset>
+			
+			<fieldset id="cwp-field" class="subfield hidden">
+				<div class="clear">
+						
+					<label for="cwp">CWP: </label>
+					<input type="text" name="cwp" id="cwp" />
+				</div>
+			</fieldset>
+		
+		</fieldset>
+			
+		<div id="filter-field">
+		
+			<br />
+			
+			<input id="filter-force" type="checkbox" value="">
+			<label for="filter-force" title="Check to force recaching of the report">Force</label>
+
+			<br />
+				
+			<input type="button" name="filter" id="filter" value="Filter" title="Click to filter by the current selection" />
+		</div>
+	</div>
+	
+	<div id="second-row">
+		<fieldset id="level-field" class="socialclub-single">
+			<legend title="Filter by selected Level">level: </legend>
+			<select id="level" class="single"></select>
+		</fieldset>
+		
+		<fieldset id="match-type-field" class="socialclub-single">
+			<legend title="Filter by selected Match Type">Match Type: </legend>
+			<select id="match-type" class="single"></select>
+		</fieldset>
+		
+		<fieldset id="resolution-field" class="socialclub-single">
+			<legend title="Filter by specified Resolution">Resolution: </legend>
+			<select id="resolution" class="single"></select>
+		</fieldset>
+
+		<fieldset id="freeroam-field" class="socialclub-single">
+			<legend title="Enable/Disable Free Roam">Flags: </legend>
+			
+			<div>
+				<input type="checkbox" name="freeroam" id="freeroam" val="" />
+				<label for="freeroam" class="checkbox">Free Roam<label>
+			</div>
+			
+		</fieldset>
+	</div>
+		
+</div>

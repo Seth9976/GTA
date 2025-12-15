@@ -1,0 +1,5 @@
+Tool
+Name="custombuild"
+CommandLine="$(RS_TOOLSROOT)\script\coding\custom_steps\invoke_bison $(InputName)"
+AdditionalDependencies="$(ADDITIONAL_DEPENDENCIES)"
+Outputs="$(InputName).tab.cpp;$(InputName).tab.h"

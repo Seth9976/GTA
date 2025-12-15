@@ -1,0 +1,1 @@
+@%RS_TOOLSROOT%\bin\python\App\python %RS_TOOLSROOT%\script\coding\mod\binStar\binStar.py %*

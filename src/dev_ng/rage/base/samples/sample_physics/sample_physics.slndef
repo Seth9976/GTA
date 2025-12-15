@@ -1,0 +1,61 @@
+Solution sample_physics { 
+	Include %RS_TOOLSROOT%\etc\projgen\sample.slnTargets 
+	Include %RS_TOOLSROOT%\etc\projgen\sample.slnRules 
+	Projects { 
+		sample_asyncshapetestmgr sample_asyncshapetestmgr { 
+			Include sample_physics.slndeps
+		} 
+		sample_basic sample_basic { 
+			Include sample_physics.slndeps
+		} 
+		sample_bench sample_bench { 
+			Include sample_physics.slndeps
+		} 
+		sample_callbacks sample_callbacks { 
+			Include sample_physics.slndeps
+		} 
+		sample_contacts sample_contacts { 
+			Include sample_physics.slndeps
+		} 
+		sample_conveyor sample_conveyor { 
+			Include sample_physics.slndeps
+		} 
+		sample_explosion sample_explosion { 
+			Include sample_physics.slndeps
+		} 
+		sample_articulated sample_articulated { 
+			Include sample_physics.slndeps
+		} 
+		sample_water sample_water { 
+			Include sample_physics.slndeps
+		} 
+		sample_rsc sample_rsc { 
+			Include sample_physics.slndeps
+		}
+		
+		sample_constraint sample_constraint { 
+			Include sample_physics.slndeps
+		} 
+		sample_articonstraint sample_articonstraint { 
+			Include sample_physics.slndeps
+		} 
+		sample_maze sample_maze { 
+			Include sample_physics.slndeps
+		} 
+		sample_shape_tests sample_shape_tests { 
+			Include sample_physics.slndeps
+		} 
+		sample_character sample_character { 
+			Include sample_physics.slndeps
+		} 
+		sample_multithreading sample_multithreading { 
+			Include sample_physics.slndeps
+		} 
+		sample_spuobjecttest sample_spuobjecttest { 
+			Include sample_physics.slndeps
+		} 
+		sample_perftest sample_perftest { 
+			Include sample_physics.slndeps
+		} 
+	} 
+}

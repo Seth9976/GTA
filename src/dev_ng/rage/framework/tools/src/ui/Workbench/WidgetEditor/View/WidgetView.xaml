@@ -1,0 +1,26 @@
+﻿<widgetEditor:WidgetDocumentBase x:Class="WidgetEditor.View.WidgetView"
+                               xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                               xmlns:converters="clr-namespace:RSG.Base.Windows.Converters;assembly=RSG.Base.Windows"
+                               xmlns:wblayout="clr-namespace:Workbench.AddIn.UI.Layout;assembly=Workbench.AddIn"
+                               xmlns:lvlayout="clr-namespace:RSG.Base.Windows.Controls.ListViewLayout;assembly=RSG.Base.Windows"
+                               xmlns:extensions="clr-namespace:RSG.Base.Windows.Extensions;assembly=RSG.Base.Windows"
+                               xmlns:local="clr-namespace:WidgetEditor.View"
+                               xmlns:widgetEditor="clr-namespace:WidgetEditor.Document"
+                               Title="Widget Editor"
+                               Background="White">
+
+    <Grid>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        
+        <local:WidgetList
+            Grid.Row="1"
+            DataContext="{Binding Path=RootWidget}" 
+            />
+
+    </Grid>
+</widgetEditor:WidgetDocumentBase>

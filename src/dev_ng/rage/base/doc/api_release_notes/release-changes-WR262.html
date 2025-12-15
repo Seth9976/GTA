@@ -1,0 +1,803 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR262 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.2900.3243" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Michael Erickson<BR><B>Sent:</B> Tuesday, February 05, 2008 
+4:37 PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> 
+RAGE - WR262 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P><FONT face="Times New Roman">RAGE users,</FONT> </P>
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the WR262 release of RAGE.&nbsp; This 
+list is intended to capture changes that end-users of Rage should be aware of – 
+e.g. changes to API, functionality, module structure, resource versions, 
+command-lines, code semantics, supported external tools, etc.</FONT></P>
+<P><FONT 
+face="Times New Roman">_____________________________________________</FONT> </P>
+<P><B><FONT face=Arial color=#0000ff>Miscellaneous</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([129541]&nbsp; bin Cg GL lib) 
+  Adding CG v1.5 to the 3rdParty libraries since it's required to be present to 
+  build the ColladaMaya and ColladaMax exporters.</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([130347]&nbsp; input)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>API 
+    CHANGES</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added static bool 
+      ioPad::IsIntercepted, which returns true when the system UI is up on 
+      either 360 or PS3, which generally means you should pause gameplay. 
+</FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Strictly speaking, on PS3 
+      it's testing whether pad input is being intercepted by the system, but 
+      that means an interactive UI is being shown by the system (and not just a 
+      friend arrival popup or something else that shouldn't pause the 
+      game).</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>On 360, we add a notifier 
+      and look for XN_SYS_UI. The docs claim that it's perfectly fine for 
+      multiple subsystems to listen for the same message, so this shouldn't 
+      interfere with higher-level code, and arguably can replace some 
+      higher-level code. </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([131687]&nbsp; system)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 131686 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 131686 by 
+    etherton@sanw-detherton on 2008/02/02 12:41:27 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>We used to give up on spu 
+      jobs that took longer than a second to complete, EXCEPT when the debugger 
+      was detected. Unforuntately this could cause problems during GCM Replay 
+      captures (which for historical reasons we'd do with the debugger NOT 
+      running). </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>I don't understand why this 
+      didn't cause problems sooner than it did, but it should fix the issues 
+      North reported where GCM Replay captures only worked when the debugger is 
+      running (which is funny, because older versions of Replay are unable to 
+      work at all when the debugger is running, it's nice to know we have the 
+      option now).</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>So GCM Replay captures 
+      should not crash out whether the debugger is running or not (and, 
+      incidentally, they seem to work fine now when the debugger is running). 
+      </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([131514]&nbsp; rockstar 
+  NaturalMotion) 01-Feb-2008 NM drop. </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>([130954]&nbsp; rockstar) 
+  Integrated the 29-Jan-2008 NM drop. </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>([131143]&nbsp; gcmreplay lib) 
+  New build of replay 0.5.9, fixes a few reported issues.</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([131842]&nbsp; input)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 131837 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 131837 by 
+    adam@ADAMFOWLER-001 on 2008/02/04 13:44:36</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added left and right 
+      bracket to virtual key to event key lookup table </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([131891]&nbsp; Properties 
+  ActiproSoftware TestApplication-CSharp.Net20 Lexers QuickStart CSharpParser 
+  sanScriptHelpParser XmlParser ...)</FONT> <FONT 
+  face="Times New Roman">Upgraded to Actipro Software Syntax Editor 4.0.271. 
+  Fixed several bugs related to the disposing of a Document.</FONT> 
+<BR><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tools</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([130058]&nbsp; rexMayaRAGE rexRAGE) Adding 
+  support for serializing v2 nurbs curves (curves defined by curve/mayacurve.h) 
+  from REX Maya. Export of the updated form of curve data can be enabled by 
+  setting the boolean property "SerializeVersionTwoNurbsCurves" in the "Entity" 
+  secition of the .rule file.</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([129723]&nbsp; 
+  rexMBRage)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>USER INTERFACE 
+    CHANGES</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added "Translate Bone Ids 
+      using spec file" option. So far, only GTA needs to do that translation 
+      </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Disable Patch Scene, Build 
+      Image, and Rebuild All if the Config is not GTA (all of those call 
+      ragebuilder).</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>Reformatted the Export 
+      Window so the Models Spreadsheet can grow and shrink when you resize the 
+      window.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([129560]&nbsp; 
+  python25)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Added a script that installs 
+    this copy of python to your C:\Python25 directory (good if you want the 
+    windows file assocs. or need to install for a non-programmer).</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>It also xcopys anything the 
+    standard installer misses (3rd party modules from lib\site-packages for 
+    example)</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([129706]&nbsp; rageBuildTasks 
+  rageToolBuilderScripts)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Changed the "primary output 
+    filename" discovery algorithm a little bit. When searching as solution for 
+    the project that gets build: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>1) if a project name was 
+      provided, look for that </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>2) if not, try to find a 
+      project with the same name as the solution </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>3) otherwise take the first 
+      project in the solution (this works in a lot of cases, actually)</FONT> 
+      </LI></UL>
+    <LI><FONT face="Times New Roman" color=#000000>This actually works for 
+    ColladaMaya (so my previous commit could be rolled back if we were so 
+    inclined), but it still falls over on rageAssetBuild because the project 
+    that gets built there does not have the same name as the solution nor is it 
+    the first project in the solution file.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([130214]&nbsp; cutfile 
+  rexMBRage)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>USER INTERFACE 
+    CHANGES</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added the "Disable In-game 
+      Ambient Lights" check box to the Export window </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>MISC 
+    CHANGES</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added the NO_AMBIENT_LIGHTS 
+      cut scene flag to the Export </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Added the 
+      TRANSLATE_BONE_IDS cut scene flag to both Export and cut file format 
+      </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([130450]&nbsp; cutfile 
+  rexMBRage)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Integrate cutfile into 
+    rexMBRage </FONT>
+    <LI><B><FONT face="Times New Roman" color=#000000>API 
+    CHANGES</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Cutfile: Added Auto Section 
+      and Interp Camera flags and so their states can be saved and restored in 
+      rexMBRage</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>Cutfile: Added Start, End, 
+      and Section Split Frame accessors to cutfCutsceneFile</FONT> 
+  </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([130749]&nbsp; cutfile 
+  rexMBRage)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Added xml parser to cutfile 
+    format (cutxml and cutbin). </FONT>
+    <LI><B><FONT face="Times New Roman" color=#000000>API 
+    CHANGES</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" 
+      color=#000000>cutfCutsceneFile::SaveFile(...) and 
+      cutfCutsceneFile::LoadFile(...) both save/load the format based on the 
+      file extension provided. If none is provided, the default is ".cutxml". 
+      </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>USER INTERFACE 
+    CHANGES</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added "Refresh List" button 
+      so the Scene Names combo box can be refreshed on demand. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Changed the items in the 
+      Scene Names combo box to include their file extension.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>If you load a .cut, it will 
+      be saved as a .cutxml, and the original .cut will be deleted. If you load 
+      a .cutbin, it will be saved as a .cutxml. </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([130987]&nbsp; rexMBRage 
+  fxlists)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Integrated and Rage-ified 
+    North's "EffectsGTA" Motion Builder Tool. </FONT>
+    <LI><B><FONT face="Times New Roman" color=#000000>USER INTERFACE 
+    CHANGES</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Add 
+      "MotionBuilderFxListFilePath" to your moduleSettings.xml file to provide a 
+      default .fxlist file to load. This file must contain "## CUTSCENE ##" 
+      followed by the list of particle effects names.</FONT> 
+      <UL>
+        <LI><FONT face="Times New Roman" color=#000000>The list is terminated by 
+        the next "#" found or the end of the file. I've provided a sample: 
+        //rageassets/dev/rage/assets/tune/rmptfx/fxlists/cutscene.fxlist 
+        </FONT></LI></UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added "Rex Rage Effects" 
+      Tool to the Motion Builder -&gt; Open Reality -&gt; Tools Menu. </FONT>
+      <UL>
+        <LI><I><FONT face="Times New Roman" color=#000000>Fx List 
+        ...</FONT></I><FONT face="Times New Roman" color=#000000>: Loads a new 
+        .fxlist file that provides the particle effects available to cut scenes. 
+        </FONT>
+        <LI><I><FONT face="Times New Roman" color=#000000>Effect Name Combo 
+        Box</FONT></I><FONT face="Times New Roman" color=#000000> and</FONT><I> 
+        <FONT face="Times New Roman" color=#000000>Create Effect 
+        Button</FONT></I><FONT face="Times New Roman" color=#000000>: Creates a 
+        placeholder particle effects object near the center of the world. It 
+        will be named "FX_&lt;effect name&gt;:effect&lt;number&gt;", and contain 
+        2 unique properties: Active and Trigger. You have to place one or more 
+        keys on one of those properties order to export those effects when you 
+        export the cut scene. </FONT>
+        <LI><I><FONT face="Times New Roman" color=#000000>Create DOF Objects 
+        Button</FONT></I><FONT face="Times New Roman" color=#000000>: Creates 
+        the Depth Of Field objects "Near Plane" and "Far Plane" under the "DOF" 
+        group, and constrains them to the camera. WARNING: it's possible to 
+        create these multiple times.</FONT> 
+        <LI><I><FONT face="Times New Roman" color=#000000>Global Light 
+        Intensity</FONT></I><FONT face="Times New Roman" color=#000000>: Use the 
+        slider or edit the value, then click the + or - buttons to increase or 
+        decrease the Intensity property of every light (other than the global 
+        ambient light) in the scene by that amount. A light must have one or 
+        more keys on its Intensity property in order to be affected.</FONT> 
+        <BR><BR></LI></UL></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>ATL</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([130261]&nbsp; atl 
+  fragment)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>API 
+    Changes</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added an additional 
+      (optional) template parameter to atFixedBitSet, _BlockType. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>_BlockType is the type used 
+      to store the bits in the bitset. The default is a u32 (what the old 
+      atFixedBitSet always used) but it can be changed to a u8 or u16 to use 
+      less storage space. In theory we could probably do vector ints too. 
+</FONT>
+      <LI><FONT face="Times New Roman" color=#000000>The implementation has 
+      changed a bit too. Since there are a few functions that are faster for 
+      32bit storage or implemented assuming 32 bit storage, but most of the 
+      functions are the same regardless of storage type.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>So now there is a 
+      atFixedBitSetBase&lt;&gt; which implements the basic functions (Set, 
+      Clear, Union, Intersect, etc). Then there is the atFixedBitSet&lt;&gt; 
+      template that derives from atFixedBitSetBase. The standard template 
+      doesn't add anything new, but the atFixedBitSet&lt;_Bits, u32&gt; 
+      specialization adds or overloads all the member functions that make sense 
+      for 32 bit bitsets.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([130412]&nbsp; atl)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Added handy bitset typedefs: 
+    </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>atFixedBitSet8, 
+      atFixedBitSet16, atFixedBitSet32.</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman" color=#000000>Added 
+    atFixedBitSet::SetBits(). Use it to set all the bits at once. Probably most 
+    useful when you use one of the typedefs above.</FONT> 
+<BR><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Graphics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([130173]&nbsp; data 
+  grcore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Added complete functionality 
+    for grcTextureGCM::LockRect, so that we can lock non zero mip levels and 
+    faces.</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>Added gcm::DecodeOffset, 
+    which does the converse of gcm::EncodeOffset. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([130603]&nbsp; grcore 
+  grmodel)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Shader bind optimize code is 
+    no longer marked !HACK_MC4 (which is why blendshapes in resources were 
+    broken on the head of rage but not MC4). This in turn brings up another 
+    issue, that we only bind shaders on drawables coming through resource 
+    constructors, which is gratuitously inconsistent. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Instead, down in the effect 
+    code we disable the bind operation if the shader path contains the word 
+    "blendshape". This is ugly as hell, but the most reliable solution I could 
+    come up with. Granted, I'll probably regret this like I did the HACK_MC4 
+    thing (which I'd forgotten about completely).</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>Kudos for the 360 Debug 
+    runtime trying to pummel me with the clue hammer and ultimately pointing me 
+    in the right direction.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([131691]&nbsp; grcore)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 131690 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 131690 by 
+    etherton@sanw-detherton on 2008/02/02 12:51:05 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Revised fix for better FIFO 
+      utilization. GPU wall time in MC4 test scene drops from 62.8ms to 54.3ms. 
+      (Replay Subunit utilization claims gpu execution time is still about 1ms 
+      less than that, so there are still some stalls). </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>The main bug in the 
+      previous implementation was that it didn't handle the wraparound case 
+      quite correctly -- if on the previous time through the fifo, we were 
+      closer to the end before wrapping around than we were this time, some 
+      logic could fail and cause us to "lap" the gpu and destroy unread data at 
+      the start of the ring buffer. The fix is to make sure the current gpu get 
+      pointer isn't anywhere between here and the end of the fifo on the 
+      wraparound case, instead of anywhere between here and the end of our next 
+      packet. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Unfortunately, the code is 
+      still unstable with GCM Replay captures even though I can't get it to fail 
+      otherwise, so after wasting another day screwing around and the Replay 
+      folks being evasive about how their capture code actually works, I punted 
+      and simply resort to the old logic when a Replay capture is in progress. 
+      There was an ultimately unrelated issue with task timeouts that was 
+      further obscuring this issue, but this hack is still necessary with that 
+      other fix. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Also noticed that we were 
+      leaking a GCM label on shutdown for the fragment ucode cache, fixed 
+      that.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>So, there should be a lot 
+      less gpu stall time, but the game is still stable during both normal play 
+      and during replay captures (whether the debugger is running or not). 
+      </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([131149]&nbsp; grcore 
+  system)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 131137 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 131137 by 
+    sony1.prog@sony1.prog on 2008/01/30 09:50:04 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Rage and edge jobchains are 
+      now created with new (210)</FONT> 
+      <LI><FONT face="Times New Roman" 
+      color=#000000>cellSpursJobChainAttributeSetHaltOnError(). </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman" color=#000000>SPU will stop instead of 
+        silently shutting down when we run out of LS (ie - a job using more than 
+        ~234 kb)</FONT> 
+        <LI><FONT face="Times New Roman" color=#000000>I've enabled it even in 
+        final builds, as the SPURS workload shutdown was non reconverable. 
+        </FONT></LI></UL></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([131284]&nbsp; grcore 
+  squish)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 131276 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 131276 by 
+    tjohnstone@sanw-tjohnstone on 2008/01/31 09:22:35 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Squish SPU optimisations - 
+      Batched up slice DMAs </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Added destination pitch 
+      parameter to squish::CompressImage() </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Squish SPU now supports mip 
+      maps </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>grcTextureGCM::LockRect now 
+      returns correct width/height/pitch depending on mip 
+      level/linear/swizzled</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>grcTextureGCM now correctly 
+      handles linear DXT textures- if the texture is power of 2 then don't use 
+      linear even if the user specified it</FONT> 
+<BR><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Parser</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([130075]&nbsp; parser parsercore)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API Changes</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Removed parVersionInfo from parElement. 
+      It used to be every element in a parser tree could have a version number. 
+      Since version checking would only happen at the parStructure level (and 
+      even then is little used), only the elements representing parStructures 
+      needed it.</FONT> 
+      <LI><FONT face="Times New Roman">So now the v="1.0" attribute is treated 
+      like any other attribute when loading and saving parTrees. The 
+      parStructure now looks for this attribute instead of checking the element 
+      for a parVersionInfo object when loading a parTree into a C++ 
+      object.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([129655]&nbsp; parser)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Cleaned up a bunch of 
+    argument names to better describe what's going on (most of these were of the 
+    form "void* base" -&gt; "void* structAddr") </FONT>
+    <LI><B><FONT face="Times New Roman" color=#000000>API 
+    Changes</FONT></B><FONT face="Times New Roman" color=#000000></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Changed 
+      parMember::ObjectAtOffset&lt;T&gt;(void* base) to the better named 
+      parMember::GetMemberFromStruct&lt;T&gt;(void* structAddr) 
+    </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(</FONT><FONT face="Times New Roman" 
+  color=#000000>[129751]&nbsp; parsercore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Added a "high precision" flag 
+    for attributes. If set, when getting the string value of a float attribute 
+    it uses "%#.9g" instead of "%f". The numbers may be longer and harder to 
+    read (exponential notation or more padding) but should be able to represent 
+    small values better.</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>I tested some values like 
+    0.1, 1.0/3.0, FLT_MIN, FLT_MIN+FLT_MIN, M_E, PI, etc. and this was enough 
+    precision to read in exactly the same float that was written out.</FONT> 
+    </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([130363]&nbsp; parser 
+  parsercore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Changed how attributes are 
+    contained in a parElement. Before a parElement had an atArray of 
+    parAttributes. Now a parElement has a parAttributeList. The attribute list 
+    has the atArray of attributes.</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>Also rearranged the flags a 
+    bit. parAttributeList needed a bool for whether or not the list was sorted 
+    (for fast searching). With padding that'd be 32 bits. So it has a 
+    atFixedBitSet&lt;32&gt; that it uses 1 bit of, and has a GetFlags() method 
+    so the containing object can use the other bits. parElement uses that set of 
+    flags instead of its own, and likewise exposes the bitset to its container. 
+    parTreeNode now uses it instead of the m_HasData bool. Net result is 4 byte 
+    savings per parTreeNode. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([130789]&nbsp; parser 
+  parCodeGen)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>API 
+    Changes</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>parMember::GetFlags(), 
+      GetTypeFlags() and GetVisitFlags() now all return atFixedBitSet16s.</FONT> 
+
+      <LI><FONT face="Times New Roman" color=#000000>As a consequence of this, 
+      the enums in member.h changed from shifted to unshifted values. I've 
+      renamed them so that using the old shifted value will result in a compile 
+      error. </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([131383]&nbsp; parsercore 
+  RageCore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Added parsability to 
+    parAttributeList. If you have an instance of a parAttributeList as a class 
+    member you can load and save it. It uses custom OnPreLoad and OnPostSave 
+    callbacks to do more compact serialization. If your input attribute list was 
+    from something like this: </FONT>
+    <LI><FONT face="Courier New" color=#000000 size=2>&lt;myElement x="3.0" 
+    y="7.0" name="Player" hitpoints="100"/&gt;</FONT><FONT 
+    face="Times New Roman" color=#000000><BR>the save attribute list will be 
+    something like this:<BR></FONT><BR><FONT face="Courier New" color=#000000 
+    size=2>&lt;attributes&gt;<BR>&lt;x type="2" value="3.0"/&gt;<BR>&lt;y 
+    type="2" value="7.0"/&gt;<BR>&lt;name 
+    type="0"&gt;Player&lt;/name&gt;<BR></FONT><FONT face=Arial color=#000000 
+    size=2>&lt;hitpoints type="1" value="100"/&gt;<BR>&lt;/attributes&gt; 
+</FONT>
+    <LI><FONT face=Arial color=#000000 size=2>Note that because of this the 
+    parsercore module now depends on parser. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([130606]&nbsp; parCodeGen) 
+  Added "par:BoolArray" so you can have arrays of bools.</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>RAG and Bank</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>(</FONT><FONT 
+  face="Times New Roman" color=#000000>[131022]&nbsp; rag)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>USER INTERFACE 
+    CHANGES</FONT></B><FONT face="Times New Roman" color=#000000></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Default "Dump Output on 
+      Exit" to on.</FONT><BR><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Scripting</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([131881]&nbsp; 
+  rageUsefulCSharpToolClasses ragScriptEditor Properties Resources 
+  ragScriptEditorShared)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">USER INTERFACE CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">A padlock icon will appear on the 
+      document tabs for read-only files. </FONT>
+      <LI><FONT face="Times New Roman">At the top of the right-click context 
+      menu when you right-click over a document tab, you will see the full path 
+      of the file. I wish I could do a mouse hover, but this doesn't seem to be 
+      possible in the SandDock API. </FONT>
+      <LI><FONT face="Times New Roman">When checking out a file on edit, the 
+      latest version of the file will be grabbed automatically. If it is newer, 
+      you will be prompted to reload the file like normal. </FONT>
+      <LI><FONT face="Times New Roman">When checking out a file on save and the 
+      file is newer on the source control server, you will be prompted to take 
+      action: Discard, Don't Sync, Save As..., and Cancel. </FONT>
+      <LI><FONT face="Times New Roman">When checking out a file on compile, the 
+      latest version of the file will be grabbed automatically and silently. 
+      </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added 
+      rageNxn.IsLocalFileLatestVersion(...). Uses the file size and check sum 
+      properties to determine the result, as recommended by the Alienbrain 
+      documents. </FONT>
+      <LI><FONT face="Times New Roman">Added 
+      ragePerforce.IsLocalFileLatestVersion(...). </FONT>
+      <LI><FONT face="Times New Roman">Added ragePerforce.SyncFile(...) as a 
+      quick and simple way to get the last version of a file. </FONT>
+      <LI><FONT face="Times New Roman">Added SyncFileDialog form. </FONT>
+      <LI><FONT face="Times New Roman">Added SourceControl.PreSync and PostSync 
+      properties.</FONT> 
+      <LI><FONT face="Times New Roman">Added ScriptEditor.SaveFileAs( string 
+      filename, bool closeAndReopen ) so that I can opt to NOT close &amp; 
+      reopen the file. This is the Save As behavior for the 
+      SyncFileDialog.</FONT> <BR><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Networking</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([129698]&nbsp; rline)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 129687 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 129687 by 
+    kbaca@KEVINBACA-001 on 2008/01/18 08:49:59 </FONT>
+    <UL>
+      <LI><B><FONT face="Times New Roman" color=#000000>API 
+      CHANGES</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman" 
+        color=#000000>rlGamerInfo<BR>===========<BR>Added GetOfflineName(). 
+        Returns the name of the offline profile. Currently offline names are 
+        different from online names only on PS3.</FONT> </LI></UL></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([129699]&nbsp; rline)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 129689 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 129689 by 
+    kbaca@KEVINBACA-001 on 2008/01/18 08:51:38 </FONT>
+    <UL>
+      <LI><B><FONT face="Times New Roman" color=#000000>API 
+      CHANGES</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman" 
+        color=#000000>rlPeerAddress<BR>=============<BR>Added GetPublicIp() and 
+        GetPrivateIp().</FONT> 
+        <LI><FONT face="Times New Roman" color=#000000>GetPublicIp() will return 
+        0 if the machine is not connected to a network, or, if on an xbox, not 
+        signed in to XBL.</FONT> </LI></UL></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([130148]&nbsp; rline snet) 
+  </FONT>
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 130143 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 130143 by 
+    kbaca@KEVINBACA-001 on 2008/01/23 06:39:02 </FONT>
+    <UL>
+      <LI><B><FONT face="Times New Roman" color=#000000>API 
+      CHANGES</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman" color=#000000>rlSession, 
+        snSession</FONT> 
+        <LI><FONT face="Times New Roman" color=#000000>Added SetMaxSlots() - 
+        sets max pub and priv slots for a session. 
+  </FONT></LI></UL></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([131504]&nbsp; snet)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 131502 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 131502 by 
+    kbaca@KEVINBACA-001 on 2008/02/01 11:23:36 </FONT>
+    <UL>
+      <LI><B><FONT face="Times New Roman" color=#000000>API 
+      CHANGES</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman" 
+        color=#000000>snSession<BR>=========<BR>Added Kick() - Called by the 
+        host to kick a remote player. Note that to the remote player it simply 
+        appears as if everyone left the session, so to let the remote player 
+        know he was kicked send him a message before kicking him. And when he 
+        receives the message he should just leave anyway. 
+    </FONT></LI></UL></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([131128]&nbsp; snet)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 131126 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 131126 by 
+    kbaca@KEVINBACA-001 on 2008/01/30 08:14:35 </FONT>
+    <UL>
+      <LI><B><FONT face="Times New Roman" color=#000000>API 
+      CHANGES</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman" 
+        color=#000000>snSession<BR>=========<BR>Added sendFlags parameter to 
+        SendMessage() and BroadcastMessage(). </FONT></LI></UL></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([131803]&nbsp; rline)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 131797 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 131797 by 
+    kbaca@KEVINBACA-001 on 2008/02/04 11:35:39 </FONT>
+    <UL>
+      <LI><B><FONT face="Times New Roman" color=#000000>API 
+      CHANGES</FONT></B><FONT face="Times New Roman" color=#000000></FONT> 
+      <UL>
+        <LI><FONT face="Times New Roman" color=#000000>Added rlNp::IsLoggedIn() 
+        - returns true if the player is logged in to NP. This does not imply 
+        IsOnline() will return true because IsOnline() requires that we be 
+        connected to several backend services, not simply logged in to NP</FONT> 
+        </LI></UL></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([131406]&nbsp; rline 
+  xlsprluploadproxy sample_snet)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Added environment parameter 
+    to rlGamespyTitleId. This determines which PS3 account space is used when 
+    logging in, and which Sake tables are written to. This only affects PS3 and 
+    PC builds, Xenon is unaffected. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>During normal development, 
+    you should always use DEVELOPMENT. You should only use CERTIFICATION when 
+    making a build for certification, and PRODUCTION when making building a 
+    production candidate.</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>Fixed a few bugs in __FINAL 
+    build of xlsprluploadproxy.</FONT> <BR><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([130076]&nbsp; fragment)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">==== </FONT><FONT face="Times New Roman" 
+    color=#000000>INTEGRATED 130072 ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 130072 by 
+    mkrehan@SANW-MKREHAN01 on 2008/01/22 15:45:34 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>A recent change in fragType 
+      crashes RDR2 when used on meshes that don't have bounds. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Added a hybrid version that 
+      uses the new fragType way (which fixes replay bugs in MC4) and still works 
+      when bounds are not available.</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman" color=#000000>appr/ef (Although Justin 
+    should peek at it too when he gets back)</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([129707]&nbsp; 
+  rockstar)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>catchFall: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Made knees bend less, to 
+      avoid "sunbathing chick" pose (RDR2 only) </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Made impact with ground 
+      propogate through character's body more </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Made back arch less extreme 
+      when landing face-up (RDR2 only) </FONT></LI></UL>
+    <LI><FONT face="Times New Roman" color=#000000>Relax character quicker 
+    </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>upperBodyFlinch: </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Added option to force the 
+      character into duck-and-cover pose, regardless of flinch target's 
+      position</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman" color=#000000>Added parameter to make 
+    character look away from the flinch target, and occasionally glance at it, 
+    in order to make him look more fearful. (WIP)</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([129509]&nbsp; 
+  rockstar)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>learnedCrawl improvements 
+    </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>save/restore friction values 
+    on behavior start/end </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Set enabled/disabled friction 
+    to 2.5/0.1, for better forward progress </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Added feedback messages for 
+    current phase and distance travelled </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Force the head to lean back 
+    more, to give the impression the character is looking in the direction of 
+    travel</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>Set maxRotateSpeed to 0.15, 
+    for better results when turning</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([129972]&nbsp; art fragmentnm 
+  rockstar)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added bool ART::Rockstar::getCOMVel(int 
+    agentID, rage::Vector3 &amp;outVel); </FONT>
+    <LI><FONT face="Times New Roman">Added const qualifier to 
+    fragInstNM::HasCollidedWithWorld() </FONT>
+    <LI><FONT face="Times New Roman">Added void 
+    fragInstNM::ApplyInjuryMask(const char *twoCCMask, float 
+    injuryAmount);</FONT> 
+    <LI><FONT face="Times New Roman">Added bool fragInstNM::GetCOMVel(Vector3 
+    &amp;outCOMVel) const;</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([130360]&nbsp; physics)</FONT> 
+
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 130358 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 130358 by 
+    efoss@efoss_gta2 on 2008/01/24 10:32:05</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Moved NotifyImpulse out of 
+      phCollider::ApplyImpulse, so that users who call that directly will not 
+      notify the inst. This allows us to call ApplyImpulse from within the LCP 
+      solver threads when applying contact impulses. Then I put NotifyImpulse 
+      back in two places, one called through the simulator's ApplyImpulse, and 
+      another in the contact manager while performing</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>PreApplyImpacts. That's a 
+      safe place to call NotifyImpulse since it's happen on the main thread 
+      only.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([131196]&nbsp; phspurs)</FONT> 
+
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 131191 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 131191 by 
+    jlink@JLINK-sandiego on 2008/01/30 13:33:30 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>We should be using neighbor 
+      normals instead of edge normals for normal clamping - I messed that up 
+      when I moved that functionality into the new ProcessTriangle function. 
+      This was causing a problem where any convex edge between two polygons in a 
+      concave bound would tend to 'catch' more than it should because contact 
+      normals were getting clamped to be at the edge normal. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>It should also work just as 
+      well (actually potentially better) to have *both* contact filtering and 
+      normal clamping use edge normals instead of neighbor normals as the real 
+      problem here is that the filtering was letting a contact through that 
+      isn't really needed (because it will be redundant with another one on the 
+      neighboring polygon) which is perfectly fine except that we can't have it 
+      being messed with incorrectly after we've let it pass through.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>The added advantage of 
+      having *both* contact filtering and normal clamping use edge normal 
+      instead of neighbor normals would be a reduction in the number of contact 
+      points - right now we frequently have redundant contact points when convex 
+      bounds touch a convex edge of a concave bound.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([130120]&nbsp; atl physics 
+  RagePhysics)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>New SPU port of LCP solver, 
+    work in progress (disabled). The main differences: Setup and force 
+    application will be possible from SPU. LCP solver code will be shared 
+    between SPU and PPU/360. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Status: simple tests scenes 
+    are working. Scenes too big to fit on SPU don't work. Scenes containing 
+    derived phColliders don't work. Scenes with breaking objects don't 
+    work.</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>Use USE_NEW_SPU_FORCE_SOLVER 
+    to determine which version of the solver to compile and run with. The code 
+    for each is compiled out when the other is activated.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([130644]&nbsp; physics) Added 
+  an option to shape test's TestInLevel to not acquire a physics lock in the 
+  level iterator constructor, and removed (commented) the debug replay option 
+  </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>([130826]&nbsp; actiontree 
+  lib)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Added the ability to specify 
+    min/max values for int and float datamembers. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>As an example, set up the 
+    Percentage datamember (in ConditionRandom) to have a min/max of 0/100. 
+    </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>For now, there is nothing in 
+    the Dr. V GUI to inidicate whether a datamember has a min/max range; the 
+    value is simply clamped when edited. Eventually, I'll add a tool tip to show 
+    the actual min/max (if any).</FONT> <BR><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Animation</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([131050]&nbsp; 
+  sample_expressions)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Adds dof editing widgets. 
+    </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Contains hack to deal with 
+    lack of creature support and auto discovery of additional expression driver 
+    properties.</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>Animation sample hierarchy 
+    will need converting to optionally support creatures, and creature 
+    components will need to be extended/implemented to support new types of dofs 
+    (drivers animated and otherwise, game state, physical properties etc). This 
+    will be dealt with over next few weeks. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([130655]&nbsp; crextra 
+  exprtools)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Added provisional runtime 
+    dump support for expressions. Added verbose switch to 
+    makeexpressions.</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>Not all expressions covered. 
+    Buffered output doesn't work properly yet - std out only. All data driven 
+    code still disabled by DATA_DRIVEN _EXPRESSIONS define. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([131918]&nbsp; crextra 
+  crmotiontree)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">More changes to data driven expressions. 
+    Still disabled by default, but getting closer to being able to enable 
+    them... </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Provided data driven version of 
+      crExpressionProcessor::PortMoverTransYClear (used by MC4). </FONT>
+      <LI><FONT face="Times New Roman">Deprecated GTA Port calls (no need to 
+      port these as they'll never integrate from the head of Rage again). 
+</FONT>
+      <LI><FONT face="Times New Roman">Added crExpressionOp::ConstIterator (and 
+      GetNumChildren/GetChild calls) </FONT>
+      <LI><FONT face="Times New Roman">Restructured Dump to use ConstIterator 
+      </FONT>
+      <LI><FONT face="Times New Roman">Added support for positive expression 
+      input dof filter, via InputIterator </FONT>
+      <LI><FONT face="Times New Roman">Added support for expression signature, 
+      also via InputIterator </FONT>
+      <LI><FONT face="Times New Roman">Removed skeleton data parameter from 
+      Process calls (no longer required)</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman">Data driven expressions are still disabled 
+    by default by the DATA_DRIVEN_EXPRESSIONS #define at the top of 
+    expresssion.h.</FONT> </LI></UL></LI></UL></BODY></HTML>

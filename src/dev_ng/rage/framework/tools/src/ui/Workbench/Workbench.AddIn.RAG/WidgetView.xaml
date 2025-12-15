@@ -1,0 +1,63 @@
+﻿<ResourceDictionary 
+    x:Class="Editor.Workbench.AddIn.RAG.WidgetView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:Editor.Workbench.AddIn.RAG">
+    
+    <DataTemplate DataType="{x:Type local:WidgetViewModel}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="30" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <!--
+                RAG 'Toolbar'
+            -->
+            <StackPanel Grid.Row="0" Orientation="Horizontal">
+                <ToolBar>
+                    <StackPanel Orientation="Horizontal" Margin="2,2">
+                        <TextBlock Text="Console Host:" Margin="2,2" />
+                        <TextBox Text="{Binding Hostname}" Width="80" />
+                    </StackPanel>
+                    <Separator />
+                    <Button x:Name="btnConnect" Click="btnConnect_Click">Connect</Button>
+                </ToolBar>
+            </StackPanel>
+
+            <!--
+                Main View
+            -->
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="300" />
+                    <ColumnDefinition Width="3" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!--
+                Widget TreeView
+            -->
+                <TreeView Grid.Column="0">
+
+                </TreeView>
+
+                <!--
+                GridSplitter
+            -->
+                <GridSplitter Grid.Column="1" 
+                          Height="Auto" 
+                          Width="Auto" 
+                          HorizontalAlignment="Stretch" 
+                          VerticalAlignment="Stretch" />
+
+                <!--
+                Temporary Textbox
+            -->
+                <TextBox Grid.Column="2" />
+
+            </Grid>
+        </Grid>
+    </DataTemplate>
+    
+</ResourceDictionary>

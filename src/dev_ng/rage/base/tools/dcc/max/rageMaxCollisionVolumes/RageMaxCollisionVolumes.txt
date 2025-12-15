@@ -1,0 +1,42 @@
+Project rageMaxCollisionVolumes
+
+Template max_configurations.xml
+
+OutputFileName rageMaxCollisionVolumes.dlo
+ConfigurationType dll
+
+Define RAGEMAXCOLLISIONVOLUMES_EXPORTS
+
+EmbeddedLibAll odbc32.lib odbccp32.lib comctl32.lib bmm.lib core.lib geom.lib gfx.lib mesh.lib maxutil.lib maxscrpt.lib paramblk2.lib menus.lib
+
+Files { 
+	CollisionBox.cpp
+	CollisionBox.h
+	CollisionCapsule.cpp
+	CollisionCapsule.h
+	CollisionControllers.cpp
+	CollisionControllers.h
+	CollisionCylinder.cpp
+	CollisionCylinder.h
+	CollisionMesh.cpp
+	CollisionMesh.h
+	CollisionPlane.cpp
+	CollisionPlane.h
+	CollisionSphere.cpp
+	CollisionSphere.h
+	CollisionVolumes.rc
+	CollisionDisc.h
+	CollisionDisc.cpp
+	DllEntry.cpp
+	FpCollisionVolumes.cpp
+	ICollision.h
+	IFpCollisionVolumes.h
+	MeshSelect.cpp
+	MeshSelect.h
+	Resource.h
+	Script.cpp
+	SelectCMode.cpp
+	SelectCMode.h
+	VolumeCreateMod.cpp
+	VolumeCreateMod.h
+}

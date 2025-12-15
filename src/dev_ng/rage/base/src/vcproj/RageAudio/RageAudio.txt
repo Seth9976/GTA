@@ -1,0 +1,64 @@
+Project RageAudio
+
+RootDirectory ..\..\..\..\..\
+
+ParserIgnore
+
+IncludePath ..\..
+IncludePath $(RAGE_DIR)\3rdparty\qtsdk7.3\CIncludes
+IncludePath $(RAGE_DIR)\3rdParty\freetype-2.3.7\include
+IncludePath $(RAGE_DIR)\3rdParty\ps3mp3dec
+
+EmbeddedLibWin32 $(RAGE_DIR)\3rdParty\freetype-2.3.7\objs\freetype237MT.lib {
+	BankRelease
+	BankRelease DX11
+	Beta
+	Beta DX11
+	Final
+	Final DX11
+	Release
+	Release DX11
+	RscBeta
+	RscRelease
+	ToolBeta
+	ToolRelease
+}
+
+EmbeddedLibWin32 $(RAGE_DIR)\3rdParty\freetype-2.3.7\objs\freetype237MT_D.lib {
+	Debug
+	Debug DX11
+	RscDebug
+	ToolDebug
+}
+
+EmbeddedLibWin64 $(RAGE_DIR)\3rdParty\freetype-2.3.7\objs\freetype237MT_x64.lib {
+	BankRelease
+	BankRelease DX11
+	Beta
+	Beta DX11
+	Final
+	Final DX11
+	Release
+	Release DX11
+	RscBeta
+	RscRelease
+	ToolBeta
+	ToolRelease
+	Debug
+	Debug DX11
+	RscDebug
+	ToolDebug
+}
+
+Define AUD_IMPL
+
+Directory {
+	..\..\audioasiolib
+	..\..\audiodata
+	..\..\audioeffecttypes
+	..\..\audioengine
+	..\..\audiohardware
+	..\..\audioscriptsoundtypes
+	..\..\audiosoundtypes
+	..\..\audiosynth
+}

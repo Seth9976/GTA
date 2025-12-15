@@ -1,0 +1,12 @@
+﻿<triggers xmlns:cb="urn:ccnet.config.builder">
+	<multiTrigger>
+		<triggers>
+			<scheduleTrigger time="02:00" buildCondition="ForceBuild" />
+			<scheduleTrigger time="06:00" buildCondition="ForceBuild" />
+			<scheduleTrigger time="10:00" buildCondition="ForceBuild" />
+			<scheduleTrigger time="14:00" buildCondition="ForceBuild" />
+			<scheduleTrigger time="18:00" buildCondition="ForceBuild" />
+			<scheduleTrigger time="22:00" buildCondition="ForceBuild" />
+		</triggers>
+	</multiTrigger>
+</triggers>

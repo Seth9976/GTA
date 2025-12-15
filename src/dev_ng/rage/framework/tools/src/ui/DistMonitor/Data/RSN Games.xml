@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 
+  RSN Games.xml 
+  Game Information for the Dist Monitor
+    
+  28 August 2007
+  
+  David Muir <david.muir@rockstarnorth.com>
+
+  This file defines a set of games that the Dist Monitor can run.
+-->
+<games>
+  <game name="GTA5" root="X:\gta5\build\dev" sectorsize="100.0">
+    <configurations>
+      <!-- 
+        List all configurations this game supports and that we want to run the areatools
+        using.
+      -->
+      <configuration machine="PS3"
+                     root=""
+                     name="Beta"
+                     executable="game_psn_beta_snc.self"
+                     args="-nocars -nopeds -noambient -disablecacheloader -nopopups -randomseed=1 -noautoload" />
+      <configuration machine="PS3"
+                     root=""
+                     name="BankRelease"
+                     executable="game_psn_bankrelease_snc.self"
+                     args="-nocars -nopeds -noambient -disablecacheloader -nopopups -randomseed=1 -noautoload" />
+    </configurations>
+  </game>
+  <!-- End of GTA5 Definition -->  
+</games>
+<!-- End of RSN Games.xml -->

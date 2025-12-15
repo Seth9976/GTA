@@ -1,0 +1,89 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html><head>
+<meta http-equiv="content-type" content="text/html; charset=ISO-8859-1">
+<style>
+body
+{
+    background-color: white
+}
+td
+{
+	font-family: Lucida Console;
+	font-size: 11px;
+}
+td.header
+{
+	color: white;
+	font-size: 20px;
+	background-color: red;
+	vertical-align: middle;
+	text-align: center;
+	font-weight: bold;
+}
+td.title
+{
+	vertical-align: top; 
+	width: 120px;
+	max-width: 110px;
+	text-align: right;
+	color: rgb(253, 253, 253);
+	background-color: #333333;
+	padding:3.0pt
+	font-weight: bold;
+}
+td.content
+{
+	vertical-align: middle; 
+	text-align: left;
+	background-color: #EAEAEA;
+	padding:3.0pt
+}
+</style>
+</head>
+<body>
+	<div align="center">
+		<table width="100%" style="border: 1pt solid black; border-collapse: collapse;" border="1" cellpadding="3" cellspacing="0">
+			<tbody>
+				<tr >
+					<td class="header" colspan="2" rowspan="1">TASK FAILED</td>
+				</tr>
+				<tr>
+					<td class="title">ID:</td>
+					<td class="content">$(id)</td>
+				</tr>
+				<tr>
+					<td class="title">Time:</td>
+					<td class="content">$(time_taken)</td>
+				</tr>
+				<tr>
+					<td class="title">Processed By:</td>
+					<td class="content">$(machine)</td>
+				</tr>
+				<tr>
+					<td class="title">Task Type:</td>
+					<td class="content">$(task_type)</td>
+				</tr>
+				<tr>
+					<td class="title">Task Description:</td>
+					<td class="content">$(task_description)</td>
+				</tr>
+				<tr>
+					<td class="title">Submitted Changelist:</td>
+					<td class="content">$(submitted_cl_number)</td>
+				</tr>
+				<tr>
+					<td class="title">Triggered By:</td>
+					<td class="content">$(trigger_username)</td>
+				</tr>
+				<tr>
+					<td class="title">Trigger Reason:</td>
+					<td class="content">$(trigger_reason)</td>
+				</tr>
+				<tr>
+					<td class="title">Log:</td>
+					<td class="content">$(log)</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+</body></html>

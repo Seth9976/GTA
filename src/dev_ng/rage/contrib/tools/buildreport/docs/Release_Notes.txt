@@ -1,0 +1,42 @@
+R* Test Plan
+
+28/04/2009 - V1.4
+-----------------
+[+] All colourtags now work in Internet Explorer, too
+[+] Optional repetition of table header
+[+] Every column can now be locked and unlocked for testers in the project management
+[+] Backups now get stored by value and not by reference
+[+] Selection of Missiontypes and Testers on the Assign page are now persistent
+[+] Ability to edit Missions, Testers, Missiontypes and Buildtypes on the admin pages
+[+] Added Missiontype to mission list on the Missions page.
+[+] Fixed buggy Notes field
+[+] All pages are now valid XHTML 1.0 Transitional
+
+
+23/03/2009 - V1.3
+-----------------
+[+] Added system to create, administrate and access multiple testplans (projects)
+[+] Added password protection for the administration areas and the webserver (mysql, phpmyadmin). Standard login is user:admin, password:houseplant
+[+] Sorting by Testers/Scripters/Owners will now always be in correct alphabetical order
+[+] Added a few fields (Owner, BugNo, Fix Status), all Fields can be switched on and off
+[+] Fixed IE mousewheel problems [problem was: When selecting a drop down list and using the mouse wheel, the nearest entry will be selected and the drop down list looses the focus.]
+[+] Fixed FF blur problem [problem was: When editing text-fields (e.g. Notes), changes must be verified by hitting Enter. If you click with your mouse onto another window after hitting Enter and you have not clicked on your browser yet, then the text you’ve just entered will switch back to what it was before. Note that this is not really happening, it’s just displaying the old text, the new text will be stored and becomes visible again when you hit refresh.]
+
+
+23/03/2009 - V1.2
+-----------------
+Red Dead Revolver 2 specific
+[+]Multiplayer Game Modes Added.
+[+]Split 'Homestead 2' mission in to different strands.
+[+]Increased column sizes so mission names canbe read better. 
+[+]Add new missiontypes.
+
+General:
+[+]Fixed assigning testers
+
+
+
+Known issues:
+------------------------------
+Internet Explorer (7.x and below)
+[-]The site builds up very slowly.

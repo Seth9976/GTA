@@ -1,0 +1,34 @@
+Project RsGWPrims
+Template max_configurations.xml
+
+OutputFileName RsGWPrims.dlu
+ConfigurationType dll
+
+WarningsAsErrors false
+WarningLevel 3
+
+Define GTA_PC;NORW;NO_OS_STUB;GTAEXPORT_EXPORTS;MAX8
+
+ForceInclude forceinclude.h
+
+IncludePath $(RAGE_DIR)\base\src
+IncludePath $(RAGE_3RDPARTY)\dcc\Autodesk\3dsMax2012SDK\include
+
+EmbeddedLibAll odbc32.lib odbccp32.lib comctl32.lib bmm.lib core.lib geom.lib gfx.lib mesh.lib maxutil.lib maxscrpt.lib gup.lib paramblk2.lib 
+
+Files {
+	Folder "Header Files" { 
+		forceinclude.h
+		RsGWPrims.h
+		RsGWPrimsInterface.h
+		resource.h
+	}
+	Folder "Resource Files" {	
+		Resources.rc
+	}
+	Folder "Source Files" {
+		DLLEntry.cpp
+		RsGWPrims.cpp
+		RsGWPrims.def
+	}	
+}

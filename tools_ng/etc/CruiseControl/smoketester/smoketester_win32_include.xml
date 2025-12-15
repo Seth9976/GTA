@@ -1,0 +1,36 @@
+<cb:scope xmlns:cb="urn:ccnet.config.builder">
+	<cb:include href="$(RS_TOOLSCONFIG)\CruiseControl\smoketester\smoketester_base_defs.xml"/>
+	
+	<cb:scope 	platform  		="win32"
+			platform_short       	="win32"
+			ip                   	="$(smoketester_ip_win32)"
+			ip_log_file          	="$(smoketester_ip_log_file_win32)"
+			publishers_file       	="$(game_include_dir)\$(function)\$(function)_publishers$(dev_blanking_underbar).xml"
+			errorsarenotfail	= ""
+			>
+		
+		<cb:scope build_state_config = "_$(build_config)" build_config_ffs="beta">
+			<cb:scope level="$(main_level)"
+				smoke="buildstate" 
+				smoke_command_line="-smoketest=buildstate  -smokeDuration=1600 -startupscript=test_startup -rootdir=$(drive)/$(game)/build/dev/" 
+				standard_command_line ="-noprofilesignin -noIdleCam -disablecacheloader -nopopups -randomseed=1"
+				tasks_file = "$(RS_TOOLSROOT)\etc\CruiseControl\smoketester\smoketester_win32_build_state_tasks.xml"
+
+				duration="2000" 
+				post_script_args="$(scripts_dir)\smoketest\update_build_state.rb 
+							--memvis=$(drive)\$(game)\docs\code\Buildstate\$(build_config)\pc\memvisualize\*.*
+							--xlsfilename=$(drive)\$(game)\docs\code\buildstate\$(build_config)\pc\memory.xls 
+							--datafilename=$(logfile) 
+							--versionfilename=$(drive)\$(game)\build\dev\common\data\version.txt 
+							--bin=$(drive)\$(game)\build\$(buildbranch)\game_win32_$(build_config)_dx11.exe
+							--xbox360bin=$(RS_TOOLSROOT)\script\util\dumpbin.bat
+							--deltas"
+				triggers_file ="$(game_include_dir)\$(function)\$(function)_$(smoke)_triggers.xml"
+				users_file ="$(game_include_dir)\$(function)\$(function)_$(smoke)_users.xml"
+				queue_priority="2">					
+				<cb:include href="$(base_file)"/>
+			</cb:scope>
+		</cb:scope>
+		
+	</cb:scope>
+</cb:scope>

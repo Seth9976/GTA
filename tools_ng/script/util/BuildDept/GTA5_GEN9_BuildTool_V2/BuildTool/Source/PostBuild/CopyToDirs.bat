@@ -1,0 +1,1 @@
+xcopy /s /y X:\gta5\tools_ng\script\util\BuildDept\GTA5_BuildTool_V2\BuildToolSource\BuildToolV2\BuildToolV2\BuildToolV2\bin\x64\Release X:\rdr3\tools\release\Release

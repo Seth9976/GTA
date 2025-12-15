@@ -1,0 +1,353 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.30729</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{DB7F0737-3C6D-4DE7-8477-0EF7B89FD286}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Rockstar.MoVE.Components</RootNamespace>
+    <AssemblyName>Rockstar.MoVE.Components</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <OldToolsVersion>3.5</OldToolsVersion>
+    <UpgradeBackupLocation />
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x86'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x86\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisIgnoreBuiltInRuleSets>false</CodeAnalysisIgnoreBuiltInRuleSets>
+    <CodeAnalysisIgnoreBuiltInRules>false</CodeAnalysisIgnoreBuiltInRules>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x86'">
+    <OutputPath>bin\x86\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisIgnoreBuiltInRuleSets>false</CodeAnalysisIgnoreBuiltInRuleSets>
+    <CodeAnalysisIgnoreBuiltInRules>false</CodeAnalysisIgnoreBuiltInRules>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="PresentationCore">
+      <RequiredTargetFramework>3.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="PresentationFramework">
+      <RequiredTargetFramework>3.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.Composition, Version=2009.4.6.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\bin\System.ComponentModel.Composition.dll</HintPath>
+    </Reference>
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Core">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Xml.Linq">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data.DataSetExtensions">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="UIAutomationProvider">
+      <RequiredTargetFramework>3.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="UIAutomationTypes">
+      <RequiredTargetFramework>3.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="WindowsBase">
+      <RequiredTargetFramework>3.0</RequiredTargetFramework>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AnimSets\AnimSetsPrompt.xaml.cs">
+      <DependentUpon>AnimSetsPrompt.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="ClipPrototypeEditor.xaml.cs">
+      <DependentUpon>ClipPrototypeEditor.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="ColorPicker.cs" />
+    <Compile Include="CurveEditor\ColorGradientConverter.cs" />
+    <Compile Include="CurveEditor\Curve.cs" />
+    <Compile Include="CurveEditor\CurveCanvas.cs" />
+    <Compile Include="CurveEditor\CurveEditor.xaml.cs">
+      <DependentUpon>CurveEditor.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="CurveEditor\CurveSegment.cs" />
+    <Compile Include="CurveEditor\DragBehaviour.cs" />
+    <Compile Include="CurvePrototypeEditor.xaml.cs">
+      <DependentUpon>CurvePrototypeEditor.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="EventEditor\EventEditor.xaml.cs">
+      <DependentUpon>EventEditor.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="FlagEditor\FlagEditor.xaml.cs">
+      <DependentUpon>FlagEditor.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="ItemPalette\PalettePanel.xaml.cs">
+      <DependentUpon>PalettePanel.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Log\Log.xaml.cs">
+      <DependentUpon>Log.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="MainWindow\AboutDialog.xaml.cs">
+      <DependentUpon>AboutDialog.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="MainWindow\CheckDatabaseDialog.xaml.cs">
+      <DependentUpon>CheckDatabaseDialog.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="MainWindow\CheckDatabaseViewModel.cs" />
+    <Compile Include="MainWindow\DockableContentStateConverter.cs" />
+    <Compile Include="MainWindow\IWindowDockMetadata.cs" />
+    <Compile Include="MainWindow\IWindowViewMetadata.cs" />
+    <Compile Include="MainWindow\MainWindow.xaml.cs">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="MainWindow\MainWindowConfiguration.cs" />
+    <Compile Include="MainWindow\SaveAllDialog.xaml.cs">
+      <DependentUpon>SaveAllDialog.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="MainWindow\WindowDockMetadataAttribute.cs" />
+    <Compile Include="MainWindow\WindowDockRegion.cs" />
+    <Compile Include="MainWindow\WindowDockState.cs" />
+    <Compile Include="MainWindow\WindowViewMetadataAttribute.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+    <Compile Include="PropertyEditor\ExpandedBehaviour.cs" />
+    <Compile Include="PropertyEditor\PropertyEditor.xaml.cs">
+      <DependentUpon>PropertyEditor.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="PropertyEditor\PropertyFlagConverter.cs" />
+    <Compile Include="RequestEditor\RequestEditor.xaml.cs">
+      <DependentUpon>RequestEditor.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Resources.Designer.cs">
+      <DependentUpon>Resources.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="ScratchPad\ScratchPad.xaml.cs">
+      <DependentUpon>ScratchPad.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="SignalEditor\SignalEditor.xaml.cs">
+      <DependentUpon>SignalEditor.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="TrackProtoypeConverters.cs" />
+    <Compile Include="UniqueRename\UniqueNameDialog.xaml.cs">
+      <DependentUpon>UniqueNameDialog.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="VariableClipSetEditor\VariableClipSetEditor.xaml.cs">
+      <DependentUpon>VariableClipSetEditor.xaml</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Include="AnimSets\AnimSetsPrompt.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="ClipPrototypeEditor.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="CurveEditor\CurveEditor.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="CurvePrototypeEditor.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="EventEditor\EventEditor.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="FlagEditor\FlagEditor.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="ItemPalette\PalettePanel.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Log\Log.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="MainWindow\AboutDialog.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="MainWindow\CheckDatabaseDialog.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="MainWindow\MainWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="MainWindow\SaveAllDialog.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="PropertyEditor\PropertyEditor.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="RequestEditor\RequestEditor.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="ScratchPad\ScratchPad.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="SignalEditor\SignalEditor.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UniqueRename\UniqueNameDialog.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="VariableClipSetEditor\VariableClipSetEditor.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.AnimationMetadata\RSG.AnimationMetadata.csproj">
+      <Project>{E6DE3438-D68D-498A-8D70-DEEF57C5A388}</Project>
+      <Name>RSG.AnimationMetadata</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Base\RSG.Base.csproj">
+      <Project>{B7441053-E1C0-47DE-B9B1-3B1E8F1F46EE}</Project>
+      <Name>RSG.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.ManagedRage\RSG.ManagedRage_2010.vcxproj">
+      <Project>{404D5117-34D5-4042-AA44-D085BDB91CBF}</Project>
+      <Name>RSG.ManagedRage</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.PlaybackControl\RSG.PlaybackControl.csproj">
+      <Project>{26306376-E6C7-4F5C-B826-5BBEC85A25B0}</Project>
+      <Name>RSG.PlaybackControl</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\ui\libs\RSG.AnimClipEditor\RSG.AnimClipEditor.csproj">
+      <Project>{DF43D1D8-8D8F-4E81-A758-B0C6E0972819}</Project>
+      <Name>RSG.AnimClipEditor</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\ui\libs\RSG.Base.Windows\RSG.Base.Windows.csproj">
+      <Project>{4B2601C3-4665-43DC-ACDA-4877A2317B02}</Project>
+      <Name>RSG.Base.Windows</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\ui\libs\RSG.TrackViewer\RSG.TrackViewer.csproj">
+      <Project>{E71DEA1C-7A94-4D9A-9623-E999F81F3F90}</Project>
+      <Name>RSG.TrackViewer</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\AvalonDock\AvalonDock\AvalonDock_2010.csproj">
+      <Project>{2FF700C2-A38A-48BD-A637-8CAFD4FE6237}</Project>
+      <Name>AvalonDock_2010</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Move\Core\Move.Core_2010.csproj">
+      <Project>{88FB0049-6E2E-4173-96E2-83B52AD63453}</Project>
+      <Name>Move.Core_2010</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Move\Utils\Move.Utils_2010.csproj">
+      <Project>{5B4BA0D3-661C-4942-B95F-62BC8EC302E7}</Project>
+      <Name>Move.Utils_2010</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Rockstar.MoVE.Framework\Rockstar.MoVE.Framework_2010.csproj">
+      <Project>{277B4CF8-960D-4725-A21B-14065FB47F80}</Project>
+      <Name>Rockstar.MoVE.Framework_2010</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Rockstar.MoVE.Network_2010\Rockstar.MoVE.Network_2010.csproj">
+      <Project>{C7E9554F-7444-46DC-A2F6-807AA7DD1F59}</Project>
+      <Name>Rockstar.MoVE.Network_2010</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Rockstar.Move.Services\Rockstar.MoVE.Services_2010.csproj">
+      <Project>{07145923-7C6F-484C-862A-21653661DDA2}</Project>
+      <Name>Rockstar.MoVE.Services_2010</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>PublicSettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

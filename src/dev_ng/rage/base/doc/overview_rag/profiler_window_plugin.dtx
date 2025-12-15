@@ -1,0 +1,50 @@
+@@ProfilerWindowPlugin
+<group AuthoringWindowPlugins>
+<title Profiler Window Plugin>
+
+The Rag Profiler Plugin displays and manipulates the same data as the in-game
+profiler system.  The Plugin provides more control than its in-game counterpart
+and you are able to view multiple pages at the same time (and the cost of 
+system performance, unfortunately).
+
+<image rag_profiler_window_plugin>
+
+* Top Toolbar *
+
+Use the Combo Box to select which Page to view.  Use the Options Menu
+to change how the stats are viewed.
+
+<table>
+Menu Item    \Description
+-----------  -------------------------------------------------
+Next Page    View the next Page in the list.
+Previous     View the previous Page in the list.
+ Page
+Show Time    Frame Time, Average Time, Peak Time, Frame Calls
+ Type         Average Calls, Peak Calls
+Time         Elapsed Time, Counter0, Counter1
+ Display
+ Mode
+Show         Current, Average, Peak, Value Default
+ Value
+ Type
+Auto Scale   When enabled, the minimum and maximum values will 
+              always be in view.
+Scale Up     Zooms out, disabling Auto Scale.
+Scale Down   Zooms in, disabling Auto Scale.
+Scroll Up    Scrolls the view up, disabling Auto Scale.
+Scroll Down  Scrolls the view down, disabling Auto Scale.
+</table>
+
+* EKG Pane *
+
+The EKG Pane displays a visual representation of the current and recent 
+values of the stats being profiled in the Page.  Use the buttons and 
+check box on the right side to control the view just like on the Options 
+Menu.
+
+* Color Key Pane *
+
+The Color Key Pane displays the current value for each profiled stat
+according to the display settings from the Options menu.  Use the
+check box next to each item to toggle it on and off.

@@ -1,0 +1,1 @@
+filein(RsConfigGetWildWestDir() + "script/3dsMax/General_tools/QuickTCSEdit.ms")

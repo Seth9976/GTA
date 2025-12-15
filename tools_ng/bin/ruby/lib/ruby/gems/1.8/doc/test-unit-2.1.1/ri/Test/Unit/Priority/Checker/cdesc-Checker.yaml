@@ -1,0 +1,42 @@
+--- !ruby/object:RI::ClassDescription 
+attributes: 
+- !ruby/object:RI::Attribute 
+  comment: 
+  name: test
+  rw: R
+class_methods: 
+- !ruby/object:RI::MethodSummary 
+  name: available_priorities
+- !ruby/object:RI::MethodSummary 
+  name: have_priority?
+- !ruby/object:RI::MethodSummary 
+  name: need_to_run?
+- !ruby/object:RI::MethodSummary 
+  name: new
+- !ruby/object:RI::MethodSummary 
+  name: run_priority_high?
+- !ruby/object:RI::MethodSummary 
+  name: run_priority_important?
+- !ruby/object:RI::MethodSummary 
+  name: run_priority_low?
+- !ruby/object:RI::MethodSummary 
+  name: run_priority_must?
+- !ruby/object:RI::MethodSummary 
+  name: run_priority_never?
+- !ruby/object:RI::MethodSummary 
+  name: run_priority_normal?
+comment: 
+constants: []
+
+full_name: Test::Unit::Priority::Checker
+includes: []
+
+instance_methods: 
+- !ruby/object:RI::MethodSummary 
+  name: need_to_run?
+- !ruby/object:RI::MethodSummary 
+  name: setup
+- !ruby/object:RI::MethodSummary 
+  name: teardown
+name: Checker
+superclass: Object

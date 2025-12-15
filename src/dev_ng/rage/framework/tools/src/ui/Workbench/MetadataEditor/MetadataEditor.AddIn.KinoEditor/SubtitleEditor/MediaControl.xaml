@@ -1,0 +1,35 @@
+﻿<UserControl x:Class="MetadataEditor.AddIn.KinoEditor.Subtitle_Editor.MediaControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:MetadataEditor.AddIn.KinoEditor.Subtitle_Editor"
+             mc:Ignorable="d" d:DesignHeight="170" d:DesignWidth="253" DataContextChanged="UserControl_DataContextChanged" Loaded="UserControl_Loaded_1">
+
+    <Grid>
+
+        <Rectangle Height="Auto" HorizontalAlignment="Stretch" Margin="2,2,2,72" Name="rectangle1" Stroke="Black" VerticalAlignment="Stretch" Width="Auto" Fill="Black" Grid.ColumnSpan="2" />
+        <MediaElement x:Name="mediaPlayerMain" LoadedBehavior="Manual" Source="{Binding VideoSource, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="2,2,2,72" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Width="Auto" Stretch="Uniform" StretchDirection="Both" ScrubbingEnabled="True" MediaOpened="mediaElement_MediaOpened" MediaEnded="mediaElement_MediaEnded" Grid.ColumnSpan="2" SourceUpdated="mediaPlayerMain_SourceUpdated" />
+
+
+        <StackPanel Orientation="Horizontal" Grid.Column="1" HorizontalAlignment="Right">
+
+            <Button Content="&lt;&lt;" Height="23" ToolTip="Back one frame"
+                    Name="btnStepBackward" VerticalAlignment="Bottom" Width="25" Click="btnBackOneFrame_Click" Margin="0,0,5,5" />            
+            
+            <Button Content="||" Height="23" ToolTip="Pause"
+                    Name="btnPause" VerticalAlignment="Bottom" Width="25" Click="btnPause_Click" Margin="0,0,5,5" />
+
+            <Button Content="&gt;&gt;" Height="23" ToolTip="Advance one frame"
+                    Name="btnStepForward" VerticalAlignment="Bottom" Width="25" Click="btnStepForward_Click" Margin="0,0,5,5" />
+
+            <Button Content="&gt;" Height="23" Name="btnPlay" Width="25" Click="btnPlay_Click" Margin="0,0,5,5" VerticalAlignment="Bottom" ToolTip="Play" />
+
+        </StackPanel>
+
+        <Slider Name="slider1" Width="Auto" Maximum="{Binding SceneLength, Mode=OneWayToSource, UpdateSourceTrigger=PropertyChanged}" SmallChange="1" IsSnapToTickEnabled="True" Value="{Binding Seconds, Mode=OneWayToSource, UpdateSourceTrigger=PropertyChanged}" ValueChanged="sliderPosition_ValueChanged" Thumb.DragStarted="sliderPosition_DragStarted" Thumb.DragCompleted="sliderPosition_DragCompleted" VerticalAlignment="Bottom" Margin="0,0,0,35" Grid.ColumnSpan="2" TickFrequency="0.03">
+        </Slider>
+        <TextBlock Height="Auto" HorizontalAlignment="Left" Margin="5,5,0,0" Name="tbPosition" Text="" VerticalAlignment="Top" Foreground="White" Width="Auto" />
+        <TextBlock Height="Auto" TextAlignment="Center" HorizontalAlignment="Center" Margin="5,30,0,80" Name="textBlock1" Text="{Binding Path=CurrentSubtitle}" Foreground="White" VerticalAlignment="Bottom" />
+    </Grid>
+</UserControl>

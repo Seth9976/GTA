@@ -1,0 +1,76 @@
+﻿
+<!--
+    <copyright file="RsToolBarTray.generic.xaml" company="Rockstar">
+    Copyright © Rockstar Games 2013. All rights reserved
+    </copyright>
+-->
+
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:adp="clr-namespace:RSG.Editor.Controls.AttachedDependencyProperties"
+                    xmlns:ext="clr-namespace:RSG.Editor.Controls.Extensions"
+                    xmlns:local="clr-namespace:RSG.Editor.Controls.Commands">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="../CommonCommandTemplates.generic.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <!--
+        Default style for the type :-
+        x:Type={RSG.Editor.Controls.RsToolBarTray}
+    -->
+    <Style BasedOn="{StaticResource {x:Type ToolBarTray}}"
+           TargetType="{x:Type local:RsToolBarTray}">
+        <Setter Property="Background"
+                Value="{ext:ThemeResource WindowBackgroundKey}" />
+    </Style>
+
+
+    <!--
+        Style for the embedded style resource key -
+        resource key={RSG.Editor.Controls.Commands.ToolBarTray+ToolBarStyleKey}
+    -->
+    <Style x:Key="{x:Static local:RsToolBarTray.ToolBarStyleKey}"
+           TargetType="{x:Type local:RsToolBar}">
+        <Setter Property="Control.Background"
+                Value="{ext:ThemeResource WindowBackgroundKey}" />
+        <Setter Property="adp:ThemeProperties.ImageBackgroundColour"
+                Value="{ext:ThemeResource WindowBackgroundKey}" />
+        <Setter Property="Padding"
+                Value="0,2,0,2" />
+        <Setter Property="Visibility"
+                Value="{Binding IsVisible,
+                                Mode=TwoWay,
+                                UpdateSourceTrigger=PropertyChanged,
+                                Converter={StaticResource BooleanToVisibilityConverter}}" />
+        <Setter Property="Band"
+                Value="{Binding Band,
+                                Mode=TwoWay}" />
+        <Setter Property="BandIndex"
+                Value="{Binding BandIndex,
+                                Mode=TwoWay}" />
+        <Setter Property="Control.BorderThickness"
+                Value="1" />
+        <Setter Property="FocusManager.IsFocusScope"
+                Value="True" />
+        <Setter Property="SnapsToDevicePixels"
+                Value="True" />
+        <Setter Property="Focusable"
+                Value="False" />
+        <Setter Property="local:RsToolBar.ShowHeader"
+                Value="False" />
+        <Setter Property="FrameworkElement.Margin"
+                Value="0" />
+        <Setter Property="CornerRadius"
+                Value="0" />
+        <Setter Property="Control.BorderBrush"
+                Value="{ext:ThemeResource WindowBackgroundKey}" />
+        <Setter Property="Control.Template"
+                Value="{StaticResource CoreToolBarTemplate}" />
+        <Setter Property="HeaderedItemsControl.Header"
+                Value="{Binding Text}" />
+        <Setter Property="ItemsControl.ItemsSource"
+                Value="{Binding Children}" />
+    </Style>
+
+</ResourceDictionary>

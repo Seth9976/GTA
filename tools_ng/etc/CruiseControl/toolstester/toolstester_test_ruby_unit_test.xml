@@ -1,0 +1,10 @@
+<cb:scope xmlns:cb="urn:ccnet.config.builder"	
+	  test_description  ="Ruby unit test"
+	  subproject	    	="$(test_name)_rb"
+	  executable 	    	="ruby.exe"		  
+	  tools_script_name ="$(test_name).rb"
+	  tools_script_args =""
+>
+	<cb:include href="$(game_include_dir)\$(function)\$(function)_project_dual.xml"/>	
+</cb:scope>
+

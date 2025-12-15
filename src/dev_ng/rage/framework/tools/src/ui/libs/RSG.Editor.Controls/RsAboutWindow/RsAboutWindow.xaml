@@ -1,0 +1,48 @@
+﻿<local:RsWindow x:Class="RSG.Editor.Controls.RsAboutWindow"
+                xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:local="clr-namespace:RSG.Editor.Controls"
+                xmlns:res="clr-namespace:RSG.Editor.Controls.Resources"
+                xmlns:rsg="http://schemas.rockstargames.com/2013/xaml/editor"
+                Title="About"
+                Width="456"
+                Height="396"
+                CanMaximiseWindow="False"
+                ShowInTaskbar="False"
+                CanMinimiseWindow="False"
+                WindowStyle="None">
+
+    <local:RsWindow.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/RSG.Editor.Controls;component/Geometry.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </local:RsWindow.Resources>
+    
+    <Grid>
+        <local:RsAboutBox x:Name="AboutBoxControl" Margin="24,13,61,30"/>
+        <local:RsWindowTitleBarButton Width="21"
+                                      Height="17"
+                                      Margin="0,3,3,0"
+                                      HorizontalAlignment="Right"
+                                      VerticalAlignment="Top"
+                                      Command="{x:Static rsg:RockstarViewCommands.CloseWindow}"
+                                      Glyph="{StaticResource CloseGlyph}"
+                                      IsEnabled="{Binding RelativeSource={RelativeSource TemplatedParent},
+                                                          Path=EnableCloseButton}"
+                                      Padding="5,5,5,3"
+                                      ToolTip="{x:Static res:WindowResources.WindowCloseToolTip}" />
+
+        <local:RsWindowTitleBarButton Width="21"
+                                      Height="17"
+                                      Margin="0,3,24,0"
+                                      HorizontalAlignment="Right"
+                                      VerticalAlignment="Top"
+                                      Command="{x:Static rsg:RockstarCommands.ShellExecute}"
+                                      CommandParameter="{Binding ElementName=AboutBoxControl, Path=HelpLink}"
+                                      Glyph="{StaticResource QuestionGlyph}"
+                                      Padding="5,5,5,3"
+                                      ToolTip="{x:Static res:WindowResources.WindowHelpToolTip}" />
+    </Grid>
+</local:RsWindow>

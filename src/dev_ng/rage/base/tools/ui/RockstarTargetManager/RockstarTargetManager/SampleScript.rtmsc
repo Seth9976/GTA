@@ -1,0 +1,130 @@
+/*
+    The following is the ad hoc reference for the script interface:
+
+    Host.WriteLine(string s)
+        Writes the given string to the output window.
+
+    Host.LoadWorkspace(string filename)
+        Loads a workspace from the given file.
+        
+    bool Host.AddTarget(string name, TargetPlatformId platformId)
+        Adds the target with the given name on the given platform.
+        The name is typically an IP address.
+        
+    Host.RemoveTarget(string name)
+        Removes the target with the given name.
+        The name is typically an IP address.
+        
+    Host.GetTarget(string name)
+        Returns the target with the given name.
+        The target must have previously been added.
+        The name is typically an IP address.
+
+    Host.Targets (read-only)
+        IEnumerable<Target>.
+
+    Host.DeployAll(TargetPlatformId platformId)
+        Deploys to all active targets of the given platform.
+
+    Host.LaunchAll(TargetPlatformId platformId)
+        Launches all active targets of the given platform.
+
+    Host.RebootAll(TargetPlatformId platformId)
+        Reboots all active targets of the given platform.
+
+    Host.StopAll(TargetPlatformId platformId)
+        Stops all active targets of the given platform.
+
+    Host.StartAll(TargetPlatformId platformId)
+        Starts (calls Go()) all active targets of the given platform.
+
+    Host.Xbox360CommandLine (read/write)
+        Sets/gets the global command line for all Xbox 360 targets.
+
+    Host.Ps3CommandLine (read/write)
+        Sets/gets the global command line for all PS3 targets.
+
+    Target.Deploy()
+        Deploys deployable files to the target.
+
+    Target.Launch()
+        Launches the executable on the target.
+
+    Target.Reboot()
+        Reboots the target.
+
+    Target.Available (read-only)
+        True if the target is available.
+
+    Target.IsActive (read/write)
+        True if the target is active.  An inactive target doesn not
+        participate in any of the All*() functions
+        (DeployAll(), LaunchAll(), RebootAll(), StopAll(), etc.)
+
+    Target.Name (read-only)
+        Target name.
+        
+    Target.PlatformId (read-only)
+        TargetPlatformId enum.
+        Values are TargetPlatformId.Xbox360 and TargetPlatformId.PS3.
+
+    Target.CommandLine (read/write)
+        Sets/gets the command line for a target.  By default this value is
+        appended to the global command line.
+
+    Watson.ClearAll()
+        Clears all watson windows.
+
+    Watson.EnableAll()
+        Enables all watson windows.
+
+    Watson.DisableAll()
+        Disables all watson windows.
+
+    Watson.SetPopupsEnabled()
+        Enables all Watson popups from exceptions, asserts, etc.
+
+    Watson.SetPopupsDisabled()
+        Disables all Watson popups from exceptions, asserts, etc.
+
+    bool Watson.AddLog(string name)
+        Adds a watson window for the target with the given name.
+        The name is typically an IP address.
+
+    Watson.RemoveLog(string name)
+        Removes the watson window for the target with the given name.
+        The name is typically an IP address.
+*/
+
+Host.AddTarget("10.0.23.74", TargetPlatformId.Xbox360);
+Host.Xbox360CommandLine = "Foo bar";
+//Host.LoadWorkspace(@"X:\jimmy\src\dev\game\VS_Project\jimmy.rtmws");
+
+int i = 2;
+foreach(Target t in Host.Targets)
+{
+    if(t.PlatformId == TargetPlatformId.Xbox360)
+    {
+        t.IsActive = false;
+        string cmdline = @"@X:\Jimmy_Args.txt -rfsport=9002 -Xrag -Xragaddr=192.168.1." + i;
+        Host.WriteLine(t.Name + ": Setting command line to: " + cmdline);
+        t.CommandLine = cmdline;
+        if(t.Available)
+        {
+            //t.Deploy();
+            //t.Launch();     //Launch implicitly deploys
+        }
+        ++i;
+    }
+}
+
+foreach(Target t in Host.Targets)
+{
+    Watson.RemoveLog(t.Name);
+}
+
+Watson.RemoveLog("10.0.20.62");
+Watson.DisableAll();
+Watson.ClearAll();
+Watson.EnableAll();
+//Host.RemoveTarget("10.0.23.118");

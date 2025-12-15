@@ -1,0 +1,231 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ArrayElementMissing" xml:space="preserve">
+    <value>Array Member: The array item element is missing.\r\nLocation: {0}({1})</value>
+  </data>
+  <data name="ArrayTypeInvalid" xml:space="preserve">
+    <value>Array Member: The 'type' attribute '({0})' isn't recognised as a valid array type.\r\nFile: {1}({2})</value>
+  </data>
+  <data name="ArrayTypeMissing" xml:space="preserve">
+    <value>Array Member: The required 'type' attribute is missing.\r\nFile: {0}({1})</value>
+  </data>
+  <data name="BitsetInvalidInitialValue" xml:space="preserve">
+    <value>Bitset Member: The initial value of '{0}' cannot be set.\r\nFile: {1}({2})</value>
+  </data>
+  <data name="BitsetTypeInvalid" xml:space="preserve">
+    <value>Bitset Member: The 'type' attribute '({0})' isn't recognised as a valid array type.\r\nFile: {1}({2})</value>
+  </data>
+  <data name="BitsetTypeMissing" xml:space="preserve">
+    <value>Bitset Member: The required 'type' attribute is missing.\r\nFile: {0}({1})</value>
+  </data>
+  <data name="BitsetUnresolvedRef" xml:space="preserve">
+    <value>Bitset Member: The enumdef reference to type '{0}' cannot be resolved.\r\nFile: {1}({2})</value>
+  </data>
+  <data name="ConstNameInvalid" xml:space="preserve">
+    <value>Const: The 'name' attribute is invalid for a metadata constant.\r\nFile: {0}({1})</value>
+  </data>
+  <data name="ConstNameMissing" xml:space="preserve">
+    <value>Const: The required 'name' attribute is missing.\r\nFile: {0}({1})</value>
+  </data>
+  <data name="ConstValueInvalid" xml:space="preserve">
+    <value>Const: Unable to parse the string '({0})' as it appears to be in an invalid format for a double value.\r\nFile: {1}({2})</value>
+  </data>
+  <data name="ConstValueMissing" xml:space="preserve">
+    <value>Const: The required 'value' attribute is missing.\r\nLocation: {0}({1})</value>
+  </data>
+  <data name="EnumDuplicateValue" xml:space="preserve">
+    <value>EnumDef: The value with name '{0}' has already been defined in this scope.\r\nLocation: {1}({2})</value>
+  </data>
+  <data name="EnumNameInvalid" xml:space="preserve">
+    <value>EnumDef: The 'name' attribute '({0})' isn't recognised as a valid enum value name.\r\nLocation: {1}({2})</value>
+  </data>
+  <data name="EnumNameMissing" xml:space="preserve">
+    <value>EnumDef: The required  'name' attribute is missing.\r\nLocation: {0}({1})</value>
+  </data>
+  <data name="EnumUnresolvedRef" xml:space="preserve">
+    <value>Bitset Member: The enumdef reference to type '{0}' cannot be resolved.\r\nLocation: {1}({2})</value>
+  </data>
+  <data name="EnumValueError" xml:space="preserve">
+    <value>EnumDef: The 'value' attribute '{0}' for the Enumval appears to be in an invalid format.\r\nLocation: {1}({2})</value>
+  </data>
+  <data name="MapElementMissing" xml:space="preserve">
+    <value>Map Member: The map item element is missing.\r\nFile: {0}({1})</value>
+  </data>
+  <data name="MapTypeInvalid" xml:space="preserve">
+    <value>Map Member: The 'type' attribute '({0})' isn't recognised as a valid array type.\r\nLocation: {1}({2})</value>
+  </data>
+  <data name="MapTypeMissing" xml:space="preserve">
+    <value>Map Member: The required 'type' attribute is missing.\r\nFile: {0}({1})</value>
+  </data>
+  <data name="ParseBoolWarning" xml:space="preserve">
+    <value>{0} Member:  Unable to parse the string '({1})' as it appears to be in an invalid format for a bool value.\r\nLocation: {2}({3})</value>
+  </data>
+  <data name="ParseByteWarning" xml:space="preserve">
+    <value>{0} Member:  Unable to parse the string '({1})' as it appears to be in an invalid format for a byte value.\r\nLocation: {2}({3})</value>
+  </data>
+  <data name="ParseColourWarning" xml:space="preserve">
+    <value>{0} Member:  Unable to parse the string '({1})' as it appears to be in an invalid format for a colour value.\r\nLocation: {2}({3})</value>
+  </data>
+  <data name="ParseFloatWarning" xml:space="preserve">
+    <value>{0} Member:  Unable to parse the string '({1})' as it appears to be in an invalid format for a float value.\r\nLocation: {2}({3})</value>
+  </data>
+  <data name="ParseInt16Warning" xml:space="preserve">
+    <value>{0} Member:  Unable to parse the string '({1})' as it appears to be in an invalid format for a int16 value.\r\nLocation: {2}({3})</value>
+  </data>
+  <data name="ParseInt32Warning" xml:space="preserve">
+    <value>{0} Member:  Unable to parse the string '({1})' as it appears to be in an invalid format for a int32 value.\r\nLocation: {2}({3})</value>
+  </data>
+  <data name="ParseIntegerWarning" xml:space="preserve">
+    <value>{0} Member:  Unable to parse the string '({1})' as it appears to be in an invalid format for a integer value.\r\nLocation: {2}({3})</value>
+  </data>
+  <data name="ParseSByteWarning" xml:space="preserve">
+    <value>{0} Member:  Unable to parse the string '({1})' as it appears to be in an invalid format for a sbyte value.\r\nLocation: {2}({3})</value>
+  </data>
+  <data name="ParseUInt16Warning" xml:space="preserve">
+    <value>{0} Member:  Unable to parse the string '({1})' as it appears to be in an invalid format for a uint16 value.\r\nLocation: {2}({3})</value>
+  </data>
+  <data name="ParseUInt32Warning" xml:space="preserve">
+    <value>{0} Member:  Unable to parse the string '({1})' as it appears to be in an invalid format for a uint32 value.\r\nLocation: {2}({3})</value>
+  </data>
+  <data name="PointerPolicyInvalid" xml:space="preserve">
+    <value>Pointer Member: The 'policy' attribute '({0})' isn't recognised as a valid pointer type.\r\nLocation: {1}({2})</value>
+  </data>
+  <data name="PointerPolicyMissing" xml:space="preserve">
+    <value>Pointer Member: The required 'policy' attribute is missing.\r\nLocation: {0}({1})</value>
+  </data>
+  <data name="PointerUnresolvedRef" xml:space="preserve">
+    <value>Pointer Member: The reference to type '{0}' isn't cannot be resolved.\r\nLocation: {1}({2})</value>
+  </data>
+  <data name="StructDefBoolParseWarning" xml:space="preserve">
+    <value>StructDef:  Unable to parse the string '({0})' as it appears to be in an invalid format for a bool value.\r\nLocation: {1}({2})</value>
+  </data>
+  <data name="StructDefDuplicate" xml:space="preserve">
+    <value>StructDef: The member with the name '{0}' has already been defined for this scope.\r\nLocation: {1}({2})</value>
+  </data>
+  <data name="StructDefInParseWarning" xml:space="preserve">
+    <value>StructDef:  Unable to parse the string '({0})' as it appears to be in an invalid format for a integer value.\r\nLocation: {1}({2})</value>
+  </data>
+  <data name="StructDefTypeMissing" xml:space="preserve">
+    <value>StructDef: The required 'type' attribute is missing.\r\nLocation: {0}({1})</value>
+  </data>
+  <data name="StructUnresolvedRef" xml:space="preserve">
+    <value>Struct Member: The struct reference to type '{0}' cannot be resolved.\r\nLocation: {1}({2})</value>
+  </data>
+</root>

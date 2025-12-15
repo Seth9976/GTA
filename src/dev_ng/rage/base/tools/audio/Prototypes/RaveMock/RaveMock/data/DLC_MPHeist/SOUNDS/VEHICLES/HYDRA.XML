@@ -1,0 +1,3566 @@
+<Objects>
+  <ModularSynthSound name="HYDRA_JET_DISTANT_SYNTH" folder="COMPONENTS">
+    <Volume>1000</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category />
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <HPFCutoffVariable />
+    <VolumeCurveScaleVariable />
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <PlayBackTimeLimit>-1.0</PlayBackTimeLimit>
+    <VirtualisationMode>kVirtualisationNormal</VirtualisationMode>
+    <pad1>0</pad1>
+    <pad0>0</pad0>
+    <ReleaseThroughSynth>no</ReleaseThroughSynth>
+    <SynthDef>SYNTH_JETS_DISTANT</SynthDef>
+  </ModularSynthSound>
+  <ParameterTransformSound name="HYDRA_SPEED_WIND_PTS" folder="COMPONENTS">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category />
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <HPFCutoffVariable />
+    <VolumeCurveScaleVariable />
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <SoundRef>HYDRA_PROP_WIND_RUMBLE_MT</SoundRef>
+    <ParameterTransform>
+      <InputVariable>speed</InputVariable>
+      <InputRange>
+        <Min>0</Min>
+        <Max>100</Max>
+      </InputRange>
+      <Output>
+        <InputSmoothRate>-1</InputSmoothRate>
+        <Destination>PARAM_DESTINATION_VOLUME</Destination>
+        <padding0>0</padding0>
+        <padding1>0</padding1>
+        <padding2>0</padding2>
+        <OutputVariable />
+        <OutputRange>
+          <Min>0.00001</Min>
+          <Max>1</Max>
+        </OutputRange>
+        <TransformPoints>
+          <x>0</x>
+          <y>0</y>
+        </TransformPoints>
+        <TransformPoints>
+          <x>0.6763291249</x>
+          <y>0.6161333333</y>
+        </TransformPoints>
+        <TransformPoints>
+          <x>0.8907011906</x>
+          <y>1</y>
+        </TransformPoints>
+        <TransformPoints>
+          <x>1</x>
+          <y>1</y>
+        </TransformPoints>
+      </Output>
+    </ParameterTransform>
+  </ParameterTransformSound>
+  <ModularSynthSound name="HYDRA_PROP_SLOT_WIND" folder="COMPONENTS">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>1000</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>
+    </Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <HPFCutoffVariable />
+    <VolumeCurveScaleVariable />
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <PlayBackTimeLimit>-1.0</PlayBackTimeLimit>
+    <VirtualisationMode>kVirtualisationNormal</VirtualisationMode>
+    <pad1>0</pad1>
+    <pad0>0</pad0>
+    <ReleaseThroughSynth>no</ReleaseThroughSynth>
+    <SynthDef>SYNTH_JETS_ENGINE_00</SynthDef>
+  </ModularSynthSound>
+  <MultitrackSound name="HYDRA_IDLE_MASTER">
+    <Volume>-600</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>200</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>VEHICLES_PLANES</Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <HPFCutoffVariable />
+    <VolumeCurveScaleVariable />
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <StopWhenChildStops>no</StopWhenChildStops>
+    <SyncChildren>no</SyncChildren>
+    <SoundRef>
+      <SoundId>HYDRA_SUB_BASS_SYNTH</SoundId>
+    </SoundRef>
+    <SoundRef>
+      <SoundId>STREAMED_VEHICLES_HYDRA_NOISE_AIR</SoundId>
+    </SoundRef>
+    <Mute>yes</Mute>
+  </MultitrackSound>
+  <ModularSynthSound name="HYDRA_SUB_BASS_SYNTH" folder="COMPONENTS">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category />
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <HPFCutoffVariable />
+    <VolumeCurveScaleVariable />
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <PlayBackTimeLimit>-1.0</PlayBackTimeLimit>
+    <VirtualisationMode>kVirtualisationNormal</VirtualisationMode>
+    <pad1>0</pad1>
+    <pad0>0</pad0>
+    <ReleaseThroughSynth>no</ReleaseThroughSynth>
+    <SynthDef>SYNTH_PROP_PLANES_SUB_BASS</SynthDef>
+  </ModularSynthSound>
+  <VariableBlockSound name="HYDRA_ENGINE_MASTER">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>200</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>VEHICLES_PLANES</Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve>
+    </VolumeCurve>
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable>
+    </VolumeVariable>
+    <PitchVariable>
+    </PitchVariable>
+    <PanVariable>
+    </PanVariable>
+    <PreDelayVariable>
+    </PreDelayVariable>
+    <StartOffsetVariable>
+    </StartOffsetVariable>
+    <FilterCutoffVariable>
+    </FilterCutoffVariable>
+    <HPFCutoffVariable>
+    </HPFCutoffVariable>
+    <VolumeCurveScaleVariable>
+    </VolumeCurveScaleVariable>
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <Variable>
+      <InitialVariance>0</InitialVariance>
+      <Usage>VARIABLE_USAGE_CODE</Usage>
+      <VariableRef>flightmode</VariableRef>
+      <VariableValue>0</VariableValue>
+    </Variable>
+    <Variable>
+      <InitialVariance>0.0</InitialVariance>
+      <Usage>VARIABLE_USAGE_CODE</Usage>
+      <VariableRef>throttle</VariableRef>
+    </Variable>
+    <SoundRef>HYDRA_ENGINE_PTS_MT</SoundRef>
+    <Variable>
+      <InitialVariance>0.0</InitialVariance>
+      <Usage>VARIABLE_USAGE_CODE</Usage>
+      <VariableRef>distancetoground</VariableRef>
+    </Variable>
+    <Variable>
+      <InitialVariance>0.0</InitialVariance>
+      <Usage>VARIABLE_USAGE_SOUND</Usage>
+      <VariableRef>soundAngVelocity</VariableRef>
+    </Variable>
+    <Description>
+    </Description>
+  </VariableBlockSound>
+  <VariableBlockSound name="HYDRA_EXHAUST_MASTER">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>200</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>VEHICLES_PLANES</Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve>
+    </VolumeCurve>
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable>
+    </VolumeVariable>
+    <PitchVariable>
+    </PitchVariable>
+    <PanVariable>
+    </PanVariable>
+    <PreDelayVariable>
+    </PreDelayVariable>
+    <StartOffsetVariable>
+    </StartOffsetVariable>
+    <FilterCutoffVariable>
+    </FilterCutoffVariable>
+    <HPFCutoffVariable>
+    </HPFCutoffVariable>
+    <VolumeCurveScaleVariable>
+    </VolumeCurveScaleVariable>
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <SoundRef>HYDRA_EXHAUST_PTS_LISTENER</SoundRef>
+    <Variable>
+      <InitialVariance>0.0</InitialVariance>
+      <Usage>VARIABLE_USAGE_CODE</Usage>
+      <VariableRef>flightmode</VariableRef>
+      <VariableValue>0</VariableValue>
+    </Variable>
+    <Variable>
+      <InitialVariance>0</InitialVariance>
+      <Usage>VARIABLE_USAGE_CODE</Usage>
+      <VariableRef>throttle</VariableRef>
+      <VariableValue>0.5</VariableValue>
+    </Variable>
+    <Variable>
+      <InitialVariance>0.0</InitialVariance>
+      <Usage>VARIABLE_USAGE_CODE</Usage>
+      <VariableRef>distancetoground</VariableRef>
+    </Variable>
+    <Variable>
+      <InitialVariance>0.0</InitialVariance>
+      <Usage>VARIABLE_USAGE_CODE</Usage>
+      <VariableRef>speed</VariableRef>
+    </Variable>
+    <Description>
+    </Description>
+    <Variable>
+      <InitialVariance>0.0</InitialVariance>
+      <Usage>VARIABLE_USAGE_SOUND</Usage>
+      <VariableRef>soundAngVelocity</VariableRef>
+    </Variable>
+  </VariableBlockSound>
+  <SoundSet name="HYDRA_THRUSTERS_SOUNDSET" folder="SOUNDSETS">
+    <Sounds>
+      <Sound>HYDRA_THRUSTERS_DOWN_MASTER</Sound>
+      <Name>thrusters_down</Name>
+    </Sounds>
+    <Sounds>
+      <Sound>HYDRA_THRUSTERS_UP_MASTER</Sound>
+      <Name>thrusters_up</Name>
+    </Sounds>
+  </SoundSet>
+  <MultitrackSound name="HYDRA_THRUSTERS_UP_MT" folder="SOUNDSETS">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>VEHICLES_PLANES_EXTRAS</Category>
+    <LPFCutoff>8000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve>
+    </VolumeCurve>
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable>
+    </VolumeVariable>
+    <PitchVariable>
+    </PitchVariable>
+    <PanVariable>
+    </PanVariable>
+    <PreDelayVariable>
+    </PreDelayVariable>
+    <StartOffsetVariable>
+    </StartOffsetVariable>
+    <FilterCutoffVariable>
+    </FilterCutoffVariable>
+    <HPFCutoffVariable>
+    </HPFCutoffVariable>
+    <VolumeCurveScaleVariable>
+    </VolumeCurveScaleVariable>
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <StopWhenChildStops>no</StopWhenChildStops>
+    <SyncChildren>no</SyncChildren>
+    <Description>
+    </Description>
+    <SoundRef>
+      <SoundId>HYDRA_THRUSTERS_CLUNK_WRP</SoundId>
+    </SoundRef>
+    <SoundRef>
+      <SoundId>HYDRA_THRUSTERS_UP_BUMP</SoundId>
+    </SoundRef>
+    <SoundRef>
+      <SoundId>HYDRA_THRUSTERS_SERVO_ENV</SoundId>
+    </SoundRef>
+  </MultitrackSound>
+  <MultitrackSound name="HYDRA_THRUSTERS_DOWN_MT" folder="SOUNDSETS">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>VEHICLES_PLANES_EXTRAS</Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve>
+    </VolumeCurve>
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable>
+    </VolumeVariable>
+    <PitchVariable>
+    </PitchVariable>
+    <PanVariable>
+    </PanVariable>
+    <PreDelayVariable>
+    </PreDelayVariable>
+    <StartOffsetVariable>
+    </StartOffsetVariable>
+    <FilterCutoffVariable>
+    </FilterCutoffVariable>
+    <HPFCutoffVariable>
+    </HPFCutoffVariable>
+    <VolumeCurveScaleVariable>
+    </VolumeCurveScaleVariable>
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <StopWhenChildStops>no</StopWhenChildStops>
+    <SyncChildren>no</SyncChildren>
+    <SoundRef>
+      <SoundId>HYDRA_THRUSTERS_SUSPENSION_DOWN_WRP</SoundId>
+    </SoundRef>
+    <SoundRef>
+      <SoundId>HYDRA_THRUSTERS_CLUNK_WRP</SoundId>
+    </SoundRef>
+    <SoundRef>
+      <SoundId>HYDRA_THRUSTERS_DOWN_BUMP</SoundId>
+    </SoundRef>
+    <SoundRef>
+      <SoundId>HYDRA_THRUSTERS_SERVO_ENV</SoundId>
+    </SoundRef>
+  </MultitrackSound>
+  <WrapperSound name="STREAMED_VEHICLES_HYDRA_THRUST_ENGINE_WRP" folder="SIMPLE_COMPONENTS">
+    <Volume>600</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>
+    </Category>
+    <LPFCutoff>632</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <HPFCutoffVariable />
+    <VolumeCurveScaleVariable />
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <LastPlayTime>0</LastPlayTime>
+    <MinRepeatTime>0</MinRepeatTime>
+    <SoundRef>STREAMED_VEHICLES_HYDRA_THRUST</SoundRef>
+  </WrapperSound>
+  <SimpleSound name="STREAMED_VEHICLES_HYDRA_THRUST" folder="SIMPLE_COMPONENTS">
+    <Volume>-400</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>200</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>
+    </Category>
+    <VolumeCurve />
+    <VolumeCurveScale>300</VolumeCurveScale>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <WaveSlotPtr>0</WaveSlotPtr>
+    <WaveRef>
+      <WaveName>THRUST</WaveName>
+      <BankName>STREAMED_VEHICLES\LAZER</BankName>
+    </WaveRef>
+    <Description />
+  </SimpleSound>
+  <SimpleSound name="STREAMED_VEHICLES_HYDRA_NOISE_AIR" folder="SIMPLE_COMPONENTS">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>50</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>
+    </Category>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <WaveSlotPtr>0</WaveSlotPtr>
+    <WaveRef>
+      <WaveName>NOISE_AIR</WaveName>
+      <BankName>STREAMED_VEHICLES\LAZER</BankName>
+    </WaveRef>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <StartOffsetPercentage>yes</StartOffsetPercentage>
+  </SimpleSound>
+  <SimpleSound name="STREAMED_VEHICLES_HYDRA_DISTANT_LOOP" folder="SIMPLE_COMPONENTS">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>-400</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>
+    </Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>400</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <HPFCutoffVariable />
+    <VolumeCurveScaleVariable />
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <WaveRef>
+      <WaveName>LAZER_DISTANT_LOOP</WaveName>
+      <BankName>STREAMED_VEHICLES\LAZER</BankName>
+    </WaveRef>
+    <WaveSlotIndex>0</WaveSlotIndex>
+  </SimpleSound>
+  <WrapperSound name="HYDRA_JET_DOOR_OPEN_STRT" folder="DOORS">
+    <Volume>-300</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>300</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>VEHICLES_DOORS</Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <HPFCutoffVariable />
+    <VolumeCurveScaleVariable />
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <LastPlayTime>0</LastPlayTime>
+    <MinRepeatTime>0</MinRepeatTime>
+    <SoundRef>LAZER_JET_DOOR_OPEN_MT</SoundRef>
+  </WrapperSound>
+  <MultitrackSound name="HYDRA_JET_DOOR_OPEN_LATCH_MT" folder="DOORS">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>VEHICLES_DOORS</Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <HPFCutoffVariable />
+    <VolumeCurveScaleVariable />
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <StopWhenChildStops>no</StopWhenChildStops>
+    <SyncChildren>no</SyncChildren>
+    <SoundRef>
+      <SoundId>VEHICLES_EXTRAS_SPORTS_LUX_OPEN</SoundId>
+    </SoundRef>
+  </MultitrackSound>
+  <WrapperSound name="HYDRA_JET_DOOR_OPEN" folder="DOORS">
+    <Volume>-300</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>VEHICLES_DOORS</Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <HPFCutoffVariable />
+    <VolumeCurveScaleVariable />
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <LastPlayTime>0</LastPlayTime>
+    <MinRepeatTime>0</MinRepeatTime>
+    <SoundRef>HYDRA_JET_DOOR_OPEN_LATCH_MT</SoundRef>
+  </WrapperSound>
+  <WrapperSound name="HYDRA_JET_DOOR_CLOSE_STRT" folder="DOORS">
+    <Volume>-300</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>300</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>VEHICLES_DOORS</Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <HPFCutoffVariable />
+    <VolumeCurveScaleVariable />
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <LastPlayTime>0</LastPlayTime>
+    <MinRepeatTime>0</MinRepeatTime>
+    <SoundRef>LAZER_JET_DOOR_CLOSE_MT</SoundRef>
+  </WrapperSound>
+  <MultitrackSound name="HYDRA_JET_DOOR_CLOSE_LATCH_MT" folder="DOORS">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>VEHICLES_DOORS</Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <HPFCutoffVariable />
+    <VolumeCurveScaleVariable />
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <StopWhenChildStops>no</StopWhenChildStops>
+    <SyncChildren>no</SyncChildren>
+    <SoundRef>
+      <SoundId>VEHICLES_EXTRAS_SPORTS_LUX_OPEN</SoundId>
+    </SoundRef>
+  </MultitrackSound>
+  <WrapperSound name="HYDRA_JET_DOOR_CLOSE" folder="DOORS">
+    <Volume>-500</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>-400</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>VEHICLES_DOORS</Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <HPFCutoffVariable />
+    <VolumeCurveScaleVariable />
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <LastPlayTime>0</LastPlayTime>
+    <MinRepeatTime>0</MinRepeatTime>
+    <SoundRef>HYDRA_JET_DOOR_CLOSE_LATCH_MT</SoundRef>
+  </WrapperSound>
+  <MultitrackSound name="HYDRA_ENGINE_MT" folder="COMPONENTS">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>
+    </Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <HPFCutoffVariable />
+    <VolumeCurveScaleVariable />
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <StopWhenChildStops>no</StopWhenChildStops>
+    <SyncChildren>no</SyncChildren>
+    <SoundRef>
+      <SoundId>STREAMED_VEHICLES_HYDRA_NOISE_AIR</SoundId>
+    </SoundRef>
+    <SoundRef>
+      <SoundId>STREAMED_VEHICLES_HYDRA_THRUST_ENGINE_WRP</SoundId>
+    </SoundRef>
+  </MultitrackSound>
+  <ParameterTransformSound name="HYDRA_ENGINE_PTS" folder="COMPONENTS">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>
+    </Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve>
+    </VolumeCurve>
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable>
+    </VolumeVariable>
+    <PitchVariable>
+    </PitchVariable>
+    <PanVariable>
+    </PanVariable>
+    <PreDelayVariable>
+    </PreDelayVariable>
+    <StartOffsetVariable>
+    </StartOffsetVariable>
+    <FilterCutoffVariable>
+    </FilterCutoffVariable>
+    <HPFCutoffVariable>
+    </HPFCutoffVariable>
+    <VolumeCurveScaleVariable>
+    </VolumeCurveScaleVariable>
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <SoundRef>HYDRA_ENGINE_MT</SoundRef>
+    <ParameterTransform>
+      <InputVariable>flightmode</InputVariable>
+      <InputRange>
+        <Min>0</Min>
+        <Max>1</Max>
+      </InputRange>
+      <Output>
+        <InputSmoothRate>-1</InputSmoothRate>
+        <Destination>PARAM_DESTINATION_VOLUME</Destination>
+        <padding0>0</padding0>
+        <padding1>0</padding1>
+        <padding2>0</padding2>
+        <OutputVariable>
+        </OutputVariable>
+        <OutputRange>
+          <Min>0.00001</Min>
+          <Max>1</Max>
+        </OutputRange>
+        <TransformPoints>
+          <x>0</x>
+          <y>1</y>
+        </TransformPoints>
+        <TransformPoints>
+          <x>1</x>
+          <y>0.3933333333</y>
+        </TransformPoints>
+      </Output>
+      <Output>
+        <InputSmoothRate>-1</InputSmoothRate>
+        <Destination>PARAM_DESTINATION_PITCH</Destination>
+        <padding0>0</padding0>
+        <padding1>0</padding1>
+        <padding2>0</padding2>
+        <OutputVariable>
+        </OutputVariable>
+        <OutputRange>
+          <Min>0.7491536</Min>
+          <Max>1</Max>
+        </OutputRange>
+        <TransformPoints>
+          <x>0</x>
+          <y>1</y>
+        </TransformPoints>
+        <TransformPoints>
+          <x>1</x>
+          <y>0.3657330573</y>
+        </TransformPoints>
+      </Output>
+      <Output>
+        <InputSmoothRate>-1</InputSmoothRate>
+        <Destination>PARAM_DESTINATION_HPF</Destination>
+        <padding0>0</padding0>
+        <padding1>0</padding1>
+        <padding2>0</padding2>
+        <OutputVariable>
+        </OutputVariable>
+        <OutputRange>
+          <Min>0</Min>
+          <Max>1</Max>
+        </OutputRange>
+        <TransformPoints>
+          <x>0</x>
+          <y>0</y>
+        </TransformPoints>
+        <TransformPoints>
+          <x>1</x>
+          <y>0.0291666668</y>
+        </TransformPoints>
+      </Output>
+    </ParameterTransform>
+  </ParameterTransformSound>
+  <MultitrackSound name="HYDRA_EXHAUST_MT" folder="COMPONENTS">
+    <Volume>-900</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>
+    </Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <HPFCutoffVariable />
+    <VolumeCurveScaleVariable />
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <StopWhenChildStops>no</StopWhenChildStops>
+    <SyncChildren>no</SyncChildren>
+    <Description>-3</Description>
+    <SoundRef>
+      <SoundId>HYDRA_JET_DISTANT_SYNTH</SoundId>
+    </SoundRef>
+    <SoundRef>
+      <SoundId>HYDRA_SPEED_WIND_PTS</SoundId>
+    </SoundRef>
+    <SoundRef>
+      <SoundId>STREAMED_VEHICLES_HYDRA_JET_ENGINE_EXHAUST</SoundId>
+    </SoundRef>
+    <SoundRef>
+      <SoundId>HYDRA_ROTATE_THRUST_KINETIC</SoundId>
+    </SoundRef>
+  </MultitrackSound>
+  <ParameterTransformSound name="HYDRA_EXHAUST_PTS_LISTENER" folder="COMPONENTS">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category />
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <HPFCutoffVariable />
+    <VolumeCurveScaleVariable />
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <SoundRef>HYDRA_EXHAUST_MT</SoundRef>
+    <ParameterTransform>
+      <InputVariable>Sound.DistanceFromListener</InputVariable>
+      <InputRange>
+        <Min>0</Min>
+        <Max>1000</Max>
+      </InputRange>
+      <Output>
+        <InputSmoothRate>-1</InputSmoothRate>
+        <Destination>PARAM_DESTINATION_PITCH</Destination>
+        <padding0>0</padding0>
+        <padding1>0</padding1>
+        <padding2>0</padding2>
+        <OutputVariable>
+        </OutputVariable>
+        <OutputRange>
+          <Min>0.25</Min>
+          <Max>4</Max>
+        </OutputRange>
+        <TransformPoints>
+          <x>0</x>
+          <y>0.2066666782</y>
+        </TransformPoints>
+        <TransformPoints>
+          <x>0.033368744</x>
+          <y>0.2066666782</y>
+        </TransformPoints>
+        <TransformPoints>
+          <x>1</x>
+          <y>0.1099999994</y>
+        </TransformPoints>
+      </Output>
+    </ParameterTransform>
+    <ParameterTransform>
+      <InputVariable>flightmode</InputVariable>
+      <InputRange>
+        <Min>0</Min>
+        <Max>1</Max>
+      </InputRange>
+      <Output>
+        <InputSmoothRate>-1</InputSmoothRate>
+        <Destination>PARAM_DESTINATION_VOLUME</Destination>
+        <padding0>0</padding0>
+        <padding1>0</padding1>
+        <padding2>0</padding2>
+        <OutputVariable>
+        </OutputVariable>
+        <OutputRange>
+          <Min>0.00001</Min>
+          <Max>1</Max>
+        </OutputRange>
+        <TransformPoints>
+          <x>0</x>
+          <y>0.7079428434</y>
+        </TransformPoints>
+        <TransformPoints>
+          <x>1</x>
+          <y>1</y>
+        </TransformPoints>
+      </Output>
+      <Output>
+        <InputSmoothRate>-1</InputSmoothRate>
+        <Destination>PARAM_DESTINATION_PITCH</Destination>
+        <padding0>0</padding0>
+        <padding1>0</padding1>
+        <padding2>0</padding2>
+        <OutputVariable>
+        </OutputVariable>
+        <OutputRange>
+          <Min>0.7491536</Min>
+          <Max>1.33484</Max>
+        </OutputRange>
+        <TransformPoints>
+          <x>0</x>
+          <y>0.6373861432</y>
+        </TransformPoints>
+        <TransformPoints>
+          <x>1</x>
+          <y>0.4282946885</y>
+        </TransformPoints>
+      </Output>
+    </ParameterTransform>
+  </ParameterTransformSound>
+  <MultitrackSound name="HYDRA_PROP_WIND_RUMBLE_MT" folder="COMPONENTS">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category />
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>50</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <HPFCutoffVariable />
+    <VolumeCurveScaleVariable />
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <StopWhenChildStops>no</StopWhenChildStops>
+    <SyncChildren>no</SyncChildren>
+    <SoundRef>
+      <SoundId>STREAMED_VEHICLES_HYDRA_DISTANT_LOOP</SoundId>
+    </SoundRef>
+    <SoundRef>
+      <SoundId>HYDRA_PROP_SLOT_WIND</SoundId>
+    </SoundRef>
+    <SoundRef>
+      <SoundId>STREAMED_VEHICLES_HYDRA_THRUST_EXHAUST_WIND</SoundId>
+    </SoundRef>
+  </MultitrackSound>
+  <SimpleSound name="STREAMED_VEHICLES_HYDRA_JET_START" folder="SIMPLE_COMPONENTS">
+    <Volume>-500</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>-200</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>VEHICLES_PLANES</Category>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <WaveSlotPtr>0</WaveSlotPtr>
+    <WaveRef>
+      <WaveName>JET_START</WaveName>
+      <BankName>STREAMED_VEHICLES\LAZER</BankName>
+    </WaveRef>
+  </SimpleSound>
+  <WrapperSound name="HYDRA_THRUSTERS_SUSPENSION_DOWN_WRP" folder="THRUSTER_COMPONENTS">
+    <Volume>-500</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>-200</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category />
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <HPFCutoffVariable />
+    <VolumeCurveScaleVariable />
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <LastPlayTime>0</LastPlayTime>
+    <MinRepeatTime>0</MinRepeatTime>
+    <SoundRef>VEHICLES_EXTRAS_SUSPENSION_UP_1</SoundRef>
+  </WrapperSound>
+  <WrapperSound name="HYDRA_THRUSTERS_CLUNK_WRP" folder="THRUSTER_COMPONENTS">
+    <Volume>-800</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>-500</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>950</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category />
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <HPFCutoffVariable />
+    <VolumeCurveScaleVariable />
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <LastPlayTime>0</LastPlayTime>
+    <MinRepeatTime>0</MinRepeatTime>
+    <SoundRef>MAMMATUS_PLANE_DOOR_OPEN_MT</SoundRef>
+  </WrapperSound>
+  <MultitrackSound name="HYDRA_BANK_MT" folder="COMPONENTS">
+    <Volume>-800</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>VEHICLES_PLANES_CLOSE</Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <HPFCutoffVariable />
+    <VolumeCurveScaleVariable />
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <StopWhenChildStops>no</StopWhenChildStops>
+    <SyncChildren>no</SyncChildren>
+    <SoundRef>
+      <SoundId>LAZER_BANK_SYNTH</SoundId>
+    </SoundRef>
+    <SoundRef>
+      <SoundId>STREAMED_VEHICLES_LAZER_NOISE_AIR_1</SoundId>
+    </SoundRef>
+    <Description>-9</Description>
+  </MultitrackSound>
+  <VariableBlockSound name="HYDRA_BANK_MASTER">
+    <Volume>-200</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>
+    </Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve>
+    </VolumeCurve>
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable>
+    </VolumeVariable>
+    <PitchVariable>
+    </PitchVariable>
+    <PanVariable>
+    </PanVariable>
+    <PreDelayVariable>
+    </PreDelayVariable>
+    <StartOffsetVariable>
+    </StartOffsetVariable>
+    <FilterCutoffVariable>
+    </FilterCutoffVariable>
+    <HPFCutoffVariable>
+    </HPFCutoffVariable>
+    <VolumeCurveScaleVariable>
+    </VolumeCurveScaleVariable>
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <SoundRef>HYDRA_BANK_PTS</SoundRef>
+    <Variable>
+      <InitialVariance>0.0</InitialVariance>
+      <Usage>VARIABLE_USAGE_CODE</Usage>
+      <VariableRef>flightmode</VariableRef>
+    </Variable>
+  </VariableBlockSound>
+  <ParameterTransformSound name="HYDRA_BANK_PTS" folder="COMPONENTS">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>
+    </Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve>
+    </VolumeCurve>
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable>
+    </VolumeVariable>
+    <PitchVariable>
+    </PitchVariable>
+    <PanVariable>
+    </PanVariable>
+    <PreDelayVariable>
+    </PreDelayVariable>
+    <StartOffsetVariable>
+    </StartOffsetVariable>
+    <FilterCutoffVariable>
+    </FilterCutoffVariable>
+    <HPFCutoffVariable>
+    </HPFCutoffVariable>
+    <VolumeCurveScaleVariable>
+    </VolumeCurveScaleVariable>
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <SoundRef>HYDRA_BANK_MT</SoundRef>
+    <ParameterTransform>
+      <InputVariable>flightmode</InputVariable>
+      <InputRange>
+        <Min>0</Min>
+        <Max>1</Max>
+      </InputRange>
+      <Output>
+        <InputSmoothRate>-1</InputSmoothRate>
+        <Destination>PARAM_DESTINATION_VOLUME</Destination>
+        <padding0>0</padding0>
+        <padding1>0</padding1>
+        <padding2>0</padding2>
+        <OutputVariable>
+        </OutputVariable>
+        <OutputRange>
+          <Min>0.00001</Min>
+          <Max>1</Max>
+        </OutputRange>
+        <TransformPoints>
+          <x>0</x>
+          <y>1</y>
+        </TransformPoints>
+        <TransformPoints>
+          <x>1</x>
+          <y>0</y>
+        </TransformPoints>
+      </Output>
+    </ParameterTransform>
+  </ParameterTransformSound>
+  <MultitrackSound name="HYDRA_ENGINE_PTS_MT" folder="COMPONENTS">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>
+    </Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve>
+    </VolumeCurve>
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable>
+    </VolumeVariable>
+    <PitchVariable>
+    </PitchVariable>
+    <PanVariable>
+    </PanVariable>
+    <PreDelayVariable>
+    </PreDelayVariable>
+    <StartOffsetVariable>
+    </StartOffsetVariable>
+    <FilterCutoffVariable>
+    </FilterCutoffVariable>
+    <HPFCutoffVariable>
+    </HPFCutoffVariable>
+    <VolumeCurveScaleVariable>
+    </VolumeCurveScaleVariable>
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <StopWhenChildStops>no</StopWhenChildStops>
+    <SyncChildren>no</SyncChildren>
+    <SoundRef>
+      <SoundId>HYDRA_ENGINE_PTS</SoundId>
+    </SoundRef>
+    <SoundRef>
+      <SoundId>HYDRA_VERTICAL_THRUST_TURBULENCE_PTS</SoundId>
+    </SoundRef>
+    <SoundRef>
+      <SoundId>HYDRA_VERTICAL_THRUST_ROAR_PTS</SoundId>
+    </SoundRef>
+    <SoundRef>
+      <SoundId>HYDRA_PITCH_THRUST_KINETIC</SoundId>
+    </SoundRef>
+  </MultitrackSound>
+  <SimpleSound name="RESIDENT_HYDRA_VERTICAL_THRUST_TURBULENCE_WIND_HI" folder="SIMPLE_COMPONENTS">
+    <Volume>1300</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>
+    </Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve>
+    </VolumeCurve>
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable>
+    </VolumeVariable>
+    <PitchVariable>
+    </PitchVariable>
+    <PanVariable>
+    </PanVariable>
+    <PreDelayVariable>
+    </PreDelayVariable>
+    <StartOffsetVariable>
+    </StartOffsetVariable>
+    <FilterCutoffVariable>
+    </FilterCutoffVariable>
+    <HPFCutoffVariable>
+    </HPFCutoffVariable>
+    <VolumeCurveScaleVariable>
+    </VolumeCurveScaleVariable>
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <WaveRef>
+      <WaveName>WIND_CLOUDY_01</WaveName>
+      <BankName>RESIDENT\WEATHER</BankName>
+    </WaveRef>
+    <WaveSlotIndex>0</WaveSlotIndex>
+  </SimpleSound>
+  <ParameterTransformSound name="HYDRA_VERTICAL_THRUST_TURBULENCE_PTS" folder="COMPONENTS">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category />
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <HPFCutoffVariable />
+    <VolumeCurveScaleVariable />
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <SoundRef>HYDRA_VERTICAL_THRUST_TURBULENCE_MT</SoundRef>
+    <ParameterTransform>
+      <InputVariable>distancetoground</InputVariable>
+      <InputRange>
+        <Min>0</Min>
+        <Max>1</Max>
+      </InputRange>
+      <Output>
+        <InputSmoothRate>0.55</InputSmoothRate>
+        <Destination>PARAM_DESTINATION_VOLUME</Destination>
+        <padding0>0</padding0>
+        <padding1>0</padding1>
+        <padding2>0</padding2>
+        <OutputVariable>
+        </OutputVariable>
+        <OutputRange>
+          <Min>0.00001</Min>
+          <Max>1</Max>
+        </OutputRange>
+        <TransformPoints>
+          <x>0.0033333334</x>
+          <y>1</y>
+        </TransformPoints>
+        <TransformPoints>
+          <x>0.4900000095</x>
+          <y>0</y>
+        </TransformPoints>
+      </Output>
+      <Output>
+        <InputSmoothRate>-1</InputSmoothRate>
+        <Destination>PARAM_DESTINATION_LPF</Destination>
+        <padding0>0</padding0>
+        <padding1>0</padding1>
+        <padding2>0</padding2>
+        <OutputVariable>
+        </OutputVariable>
+        <OutputRange>
+          <Min>0</Min>
+          <Max>1</Max>
+        </OutputRange>
+        <TransformPoints>
+          <x>0</x>
+          <y>1</y>
+        </TransformPoints>
+        <TransformPoints>
+          <x>0.6933333278</x>
+          <y>0</y>
+        </TransformPoints>
+      </Output>
+    </ParameterTransform>
+    <ParameterTransform>
+      <InputVariable>flightmode</InputVariable>
+      <InputRange>
+        <Min>0</Min>
+        <Max>1</Max>
+      </InputRange>
+      <Output>
+        <InputSmoothRate>-1</InputSmoothRate>
+        <Destination>PARAM_DESTINATION_VOLUME</Destination>
+        <padding0>0</padding0>
+        <padding1>0</padding1>
+        <padding2>0</padding2>
+        <OutputVariable>
+        </OutputVariable>
+        <OutputRange>
+          <Min>0.00001</Min>
+          <Max>1</Max>
+        </OutputRange>
+        <TransformPoints>
+          <x>0</x>
+          <y>0</y>
+        </TransformPoints>
+        <TransformPoints>
+          <x>1</x>
+          <y>1</y>
+        </TransformPoints>
+      </Output>
+    </ParameterTransform>
+    <ParameterTransform>
+      <InputVariable>throttle</InputVariable>
+      <InputRange>
+        <Min>0</Min>
+        <Max>1</Max>
+      </InputRange>
+      <Output>
+        <InputSmoothRate>-1</InputSmoothRate>
+        <Destination>PARAM_DESTINATION_VOLUME</Destination>
+        <padding0>0</padding0>
+        <padding1>0</padding1>
+        <padding2>0</padding2>
+        <OutputVariable>
+        </OutputVariable>
+        <OutputRange>
+          <Min>0.00001</Min>
+          <Max>1</Max>
+        </OutputRange>
+        <TransformPoints>
+          <x>0</x>
+          <y>0.6000000238</y>
+        </TransformPoints>
+        <TransformPoints>
+          <x>1</x>
+          <y>1</y>
+        </TransformPoints>
+      </Output>
+    </ParameterTransform>
+  </ParameterTransformSound>
+  <MultitrackSound name="HYDRA_VERTICAL_THRUST_TURBULENCE_MT" folder="COMPONENTS">
+    <Volume>1000</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>
+    </Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <HPFCutoffVariable />
+    <VolumeCurveScaleVariable />
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <StopWhenChildStops>no</StopWhenChildStops>
+    <SyncChildren>no</SyncChildren>
+    <SoundRef>
+      <SoundId>RESIDENT_HYDRA_VERTICAL_THRUST_TURBULENCE_WIND_HI</SoundId>
+    </SoundRef>
+    <SoundRef>
+      <SoundId>HYDRA_DOWNWASH_BUSH_MOV_RETRIGGER</SoundId>
+    </SoundRef>
+    <SoundRef>
+      <SoundId>HYDRA_DOWNWASH_TREE_WIND_MOV_RETRIGGER</SoundId>
+    </SoundRef>
+  </MultitrackSound>
+  <ParameterTransformSound name="HYDRA_ROTATE_THRUST_PTS" folder="COMPONENTS">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category />
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <HPFCutoffVariable />
+    <VolumeCurveScaleVariable />
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <SoundRef>HYDRA_ROTATE_THRUST_MT</SoundRef>
+    <ParameterTransform>
+      <InputVariable>soundAngVelocity</InputVariable>
+      <InputRange>
+        <Min>0.3</Min>
+        <Max>0.7</Max>
+      </InputRange>
+      <Output>
+        <InputSmoothRate>0.4</InputSmoothRate>
+        <Destination>PARAM_DESTINATION_VOLUME</Destination>
+        <padding0>0</padding0>
+        <padding1>0</padding1>
+        <padding2>0</padding2>
+        <OutputVariable>
+        </OutputVariable>
+        <OutputRange>
+          <Min>0.00001</Min>
+          <Max>1</Max>
+        </OutputRange>
+        <TransformPoints>
+          <x>0</x>
+          <y>0</y>
+        </TransformPoints>
+        <TransformPoints>
+          <x>0.2130702138</x>
+          <y>0.5759999752</y>
+        </TransformPoints>
+        <TransformPoints>
+          <x>0.5497368574</x>
+          <y>0.925999999</y>
+        </TransformPoints>
+        <TransformPoints>
+          <x>1</x>
+          <y>1</y>
+        </TransformPoints>
+      </Output>
+      <Output>
+        <InputSmoothRate>-1</InputSmoothRate>
+        <Destination>PARAM_DESTINATION_PITCH</Destination>
+        <padding0>0</padding0>
+        <padding1>0</padding1>
+        <padding2>0</padding2>
+        <OutputVariable>
+        </OutputVariable>
+        <OutputRange>
+          <Min>0.7491536</Min>
+          <Max>1.33484</Max>
+        </OutputRange>
+        <TransformPoints>
+          <x>0</x>
+          <y>0</y>
+        </TransformPoints>
+        <TransformPoints>
+          <x>1</x>
+          <y>0.4233333468</y>
+        </TransformPoints>
+      </Output>
+    </ParameterTransform>
+  </ParameterTransformSound>
+  <KineticSound name="HYDRA_PITCH_THRUST_KINETIC" folder="COMPONENTS">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category />
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <HPFCutoffVariable />
+    <VolumeCurveScaleVariable />
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <Mass>100.0</Mass>
+    <YawAngle>0.0</YawAngle>
+    <PitchAngle>90</PitchAngle>
+    <VelocityOrientation>no</VelocityOrientation>
+    <Description>
+    </Description>
+    <SoundRef>HYDRA_PITCH_THRUST_PTS</SoundRef>
+  </KineticSound>
+  <ParameterTransformSound name="HYDRA_PITCH_THRUST_PTS" folder="COMPONENTS">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category />
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <HPFCutoffVariable />
+    <VolumeCurveScaleVariable />
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <SoundRef>HYDRA_VERTICAL_THRUST_ROAR_SYNTH</SoundRef>
+    <ParameterTransform>
+      <InputVariable>soundAngVelocity</InputVariable>
+      <InputRange>
+        <Min>0</Min>
+        <Max>0.2</Max>
+      </InputRange>
+      <Output>
+        <InputSmoothRate>0.5</InputSmoothRate>
+        <Destination>PARAM_DESTINATION_VOLUME</Destination>
+        <padding0>0</padding0>
+        <padding1>0</padding1>
+        <padding2>0</padding2>
+        <OutputVariable>
+        </OutputVariable>
+        <OutputRange>
+          <Min>0.00001</Min>
+          <Max>1</Max>
+        </OutputRange>
+        <TransformPoints>
+          <x>0</x>
+          <y>0.0133333337</y>
+        </TransformPoints>
+        <TransformPoints>
+          <x>1</x>
+          <y>0.8500000238</y>
+        </TransformPoints>
+      </Output>
+    </ParameterTransform>
+    <ParameterTransform>
+      <InputVariable>distancetoground</InputVariable>
+      <InputRange>
+        <Min>0</Min>
+        <Max>1</Max>
+      </InputRange>
+      <Output>
+        <InputSmoothRate>-1</InputSmoothRate>
+        <Destination>PARAM_DESTINATION_VOLUME</Destination>
+        <padding0>0</padding0>
+        <padding1>0</padding1>
+        <padding2>0</padding2>
+        <OutputVariable>
+        </OutputVariable>
+        <OutputRange>
+          <Min>0.00001</Min>
+          <Max>1</Max>
+        </OutputRange>
+        <TransformPoints>
+          <x>0.0033333334</x>
+          <y>1</y>
+        </TransformPoints>
+        <TransformPoints>
+          <x>0.99974</x>
+          <y>0.7079428434</y>
+        </TransformPoints>
+      </Output>
+    </ParameterTransform>
+  </ParameterTransformSound>
+  <KineticSound name="HYDRA_ROTATE_THRUST_KINETIC" folder="COMPONENTS">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category />
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <HPFCutoffVariable />
+    <VolumeCurveScaleVariable />
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <Mass>100.0</Mass>
+    <YawAngle>0.0</YawAngle>
+    <PitchAngle>0.0</PitchAngle>
+    <VelocityOrientation>no</VelocityOrientation>
+    <Description>
+    </Description>
+    <SoundRef>HYDRA_ROTATE_THRUST_PTS</SoundRef>
+  </KineticSound>
+  <ParameterTransformSound name="HYDRA_VERTICAL_THRUST_ROAR_PTS" folder="COMPONENTS">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>
+    </Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve>
+    </VolumeCurve>
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable>
+    </VolumeVariable>
+    <PitchVariable>
+    </PitchVariable>
+    <PanVariable>
+    </PanVariable>
+    <PreDelayVariable>
+    </PreDelayVariable>
+    <StartOffsetVariable>
+    </StartOffsetVariable>
+    <FilterCutoffVariable>
+    </FilterCutoffVariable>
+    <HPFCutoffVariable>
+    </HPFCutoffVariable>
+    <VolumeCurveScaleVariable>
+    </VolumeCurveScaleVariable>
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <SoundRef>HYDRA_VERTICAL_THRUST_ROAR_SYNTH</SoundRef>
+    <ParameterTransform>
+      <InputVariable>throttle</InputVariable>
+      <InputRange>
+        <Min>0</Min>
+        <Max>1</Max>
+      </InputRange>
+      <Output>
+        <InputSmoothRate>0.45</InputSmoothRate>
+        <Destination>PARAM_DESTINATION_VOLUME</Destination>
+        <padding0>0</padding0>
+        <padding1>0</padding1>
+        <padding2>0</padding2>
+        <OutputVariable>
+        </OutputVariable>
+        <OutputRange>
+          <Min>0.00001</Min>
+          <Max>1</Max>
+        </OutputRange>
+        <TransformPoints>
+          <x>0</x>
+          <y>0.5033333302</y>
+        </TransformPoints>
+        <TransformPoints>
+          <x>1</x>
+          <y>1</y>
+        </TransformPoints>
+      </Output>
+    </ParameterTransform>
+    <ParameterTransform>
+      <InputVariable>flightmode</InputVariable>
+      <InputRange>
+        <Min>0</Min>
+        <Max>1</Max>
+      </InputRange>
+      <Output>
+        <InputSmoothRate>-1</InputSmoothRate>
+        <Destination>PARAM_DESTINATION_VOLUME</Destination>
+        <padding0>0</padding0>
+        <padding1>0</padding1>
+        <padding2>0</padding2>
+        <OutputVariable>
+        </OutputVariable>
+        <OutputRange>
+          <Min>0.00001</Min>
+          <Max>1</Max>
+        </OutputRange>
+        <TransformPoints>
+          <x>0</x>
+          <y>0</y>
+        </TransformPoints>
+        <TransformPoints>
+          <x>1</x>
+          <y>1</y>
+        </TransformPoints>
+      </Output>
+    </ParameterTransform>
+    <ParameterTransform>
+      <InputVariable>distancetoground</InputVariable>
+      <InputRange>
+        <Min>0</Min>
+        <Max>1</Max>
+      </InputRange>
+      <Output>
+        <InputSmoothRate>-1</InputSmoothRate>
+        <Destination>PARAM_DESTINATION_VOLUME</Destination>
+        <padding0>0</padding0>
+        <padding1>0</padding1>
+        <padding2>0</padding2>
+        <OutputVariable>
+        </OutputVariable>
+        <OutputRange>
+          <Min>0.00001</Min>
+          <Max>1</Max>
+        </OutputRange>
+        <TransformPoints>
+          <x>0.1133333333</x>
+          <y>1</y>
+        </TransformPoints>
+        <TransformPoints>
+          <x>1</x>
+          <y>0.4716739058</y>
+        </TransformPoints>
+      </Output>
+    </ParameterTransform>
+  </ParameterTransformSound>
+  <ModularSynthSound name="HYDRA_VERTICAL_THRUST_ROAR_SYNTH" folder="COMPONENTS">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch overrideParent="no">0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>
+    </Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve>
+    </VolumeCurve>
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable>
+    </VolumeVariable>
+    <PitchVariable>
+    </PitchVariable>
+    <PanVariable>
+    </PanVariable>
+    <PreDelayVariable>
+    </PreDelayVariable>
+    <StartOffsetVariable>
+    </StartOffsetVariable>
+    <FilterCutoffVariable>
+    </FilterCutoffVariable>
+    <HPFCutoffVariable>
+    </HPFCutoffVariable>
+    <VolumeCurveScaleVariable>
+    </VolumeCurveScaleVariable>
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <PlayBackTimeLimit>-1.0</PlayBackTimeLimit>
+    <VirtualisationMode>kVirtualisationNormal</VirtualisationMode>
+    <pad1>0</pad1>
+    <pad0>0</pad0>
+    <SynthDef>SYNTH_HYDRA_VERTICAL_THRUST_ROAR_PITCHED_NEW</SynthDef>
+    <Description>
+    </Description>
+    <ReleaseThroughSynth>no</ReleaseThroughSynth>
+  </ModularSynthSound>
+  <SimpleSound name="HYDRA_THRUSTERS_UP_BUMP" folder="THRUSTER_COMPONENTS">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>
+    </Category>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <WaveSlotPtr>0</WaveSlotPtr>
+    <WaveRef>
+      <WaveName>MAIN_BODY_2</WaveName>
+      <BankName>RESIDENT\COLLISION</BankName>
+    </WaveRef>
+    <LPFCutoff>1500</LPFCutoff>
+  </SimpleSound>
+  <SimpleSound name="HYDRA_THRUSTERS_DOWN_BUMP" folder="THRUSTER_COMPONENTS">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>
+    </Category>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <WaveSlotPtr>0</WaveSlotPtr>
+    <WaveRef>
+      <WaveName>MAIN_BODY_3</WaveName>
+      <BankName>RESIDENT\COLLISION</BankName>
+    </WaveRef>
+    <LPFCutoff>1500</LPFCutoff>
+  </SimpleSound>
+  <WrapperSound name="HYDRA_AFTERBURNER_MASTER">
+    <Volume>-300</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>-500</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>VEHICLES_PLANES</Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve>
+    </VolumeCurve>
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable>
+    </VolumeVariable>
+    <PitchVariable>
+    </PitchVariable>
+    <PanVariable>
+    </PanVariable>
+    <PreDelayVariable>
+    </PreDelayVariable>
+    <StartOffsetVariable>
+    </StartOffsetVariable>
+    <FilterCutoffVariable>
+    </FilterCutoffVariable>
+    <HPFCutoffVariable>
+    </HPFCutoffVariable>
+    <VolumeCurveScaleVariable>
+    </VolumeCurveScaleVariable>
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <LastPlayTime>0</LastPlayTime>
+    <MinRepeatTime>0</MinRepeatTime>
+    <SoundRef>STREAMED_VEHICLES_HYDRA_THRUST</SoundRef>
+  </WrapperSound>
+  <SimpleSound name="RESIDENT_HYDRA_SERVO_LOOP" folder="THRUSTER_COMPONENTS">
+    <Volume>-500</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category />
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <WaveSlotPtr>0</WaveSlotPtr>
+    <WaveRef>
+      <WaveName>GENERIC_HYDRAULIC_SERVO_LOOP</WaveName>
+      <BankName>RESIDENT\AMBIENCE</BankName>
+    </WaveRef>
+  </SimpleSound>
+  <EnvelopeSound name="HYDRA_THRUSTERS_SERVO_ENV" folder="THRUSTER_COMPONENTS">
+    <Volume>-500</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>800</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>
+    </Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve>
+    </VolumeCurve>
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable>
+    </VolumeVariable>
+    <PitchVariable>
+    </PitchVariable>
+    <PanVariable>
+    </PanVariable>
+    <PreDelayVariable>
+    </PreDelayVariable>
+    <StartOffsetVariable>
+    </StartOffsetVariable>
+    <FilterCutoffVariable>
+    </FilterCutoffVariable>
+    <HPFCutoffVariable>
+    </HPFCutoffVariable>
+    <VolumeCurveScaleVariable>
+    </VolumeCurveScaleVariable>
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <Envelope>
+      <Attack>100</Attack>
+      <AttackVariance>0</AttackVariance>
+      <Decay>0</Decay>
+      <DecayVariance>0</DecayVariance>
+      <Sustain>100</Sustain>
+      <SustainVariance>0</SustainVariance>
+      <Hold>800</Hold>
+      <HoldVariance>0</HoldVariance>
+      <Release>150</Release>
+      <ReleaseVariance>0</ReleaseVariance>
+      <AttackCurve>LINEAR_RISE</AttackCurve>
+      <DecayCurve>LINEAR_FALL</DecayCurve>
+      <ReleaseCurve>DEFAULT_RELEASE_CURVE</ReleaseCurve>
+    </Envelope>
+    <AttackVariable>
+    </AttackVariable>
+    <DecayVariable>
+    </DecayVariable>
+    <SustainVariable>
+    </SustainVariable>
+    <HoldVariable>
+    </HoldVariable>
+    <ReleaseVariable>
+    </ReleaseVariable>
+    <Mode>kEnvelopeSoundVolume</Mode>
+    <padding0>0</padding0>
+    <padding1>0</padding1>
+    <OutputVariable>
+    </OutputVariable>
+    <OutputRange>
+      <min>-100.0</min>
+      <max>0.0</max>
+    </OutputRange>
+    <ShouldStopChildren>yes</ShouldStopChildren>
+    <ShouldCascadeRelease>no</ShouldCascadeRelease>
+    <SoundRef>RESIDENT_HYDRA_SERVO_LOOP</SoundRef>
+  </EnvelopeSound>
+  <MultitrackSound name="HYDRA_TAIL_FLAP_MASTER">
+    <Volume>500</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>VEHICLES_PLANES_EXTRAS</Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <HPFCutoffVariable />
+    <VolumeCurveScaleVariable />
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <StopWhenChildStops>no</StopWhenChildStops>
+    <SyncChildren>no</SyncChildren>
+    <SoundRef>
+      <SoundId>HYDRA_TAIL_FLAP_CLICK</SoundId>
+    </SoundRef>
+  </MultitrackSound>
+  <MultitrackSound name="HYDRA_WING_FLAP_MASTER">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>VEHICLES_PLANES_EXTRAS</Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <HPFCutoffVariable />
+    <VolumeCurveScaleVariable />
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <StopWhenChildStops>no</StopWhenChildStops>
+    <SyncChildren>no</SyncChildren>
+    <SoundRef>
+      <SoundId>HYDRA_WING_FLAP</SoundId>
+    </SoundRef>
+  </MultitrackSound>
+  <SimpleSound name="HYDRA_TAIL_FLAP_CLICK" folder="SIMPLE_COMPONENTS">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>
+    </Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <HPFCutoffVariable />
+    <VolumeCurveScaleVariable />
+    <WaveRef>
+      <WaveName>PROP_PLANE_TAIL_FLAP_02</WaveName>
+      <BankName>RESIDENT\VEHICLES</BankName>
+    </WaveRef>
+    <WaveSlotIndex>0</WaveSlotIndex>
+  </SimpleSound>
+  <SimpleSound name="HYDRA_WING_FLAP" folder="SIMPLE_COMPONENTS">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>200</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>
+    </Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <HPFCutoffVariable />
+    <VolumeCurveScaleVariable />
+    <WaveRef>
+      <WaveName>PROP_PLANE_TAIL_FLAP_02</WaveName>
+      <BankName>RESIDENT\VEHICLES</BankName>
+    </WaveRef>
+    <WaveSlotIndex>0</WaveSlotIndex>
+  </SimpleSound>
+  <WrapperSound name="HYDRA_BANK_MT_WRAPPER" folder="COMPONENTS">
+    <Volume>-1000</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>200</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>
+    </Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve>
+    </VolumeCurve>
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable>
+    </VolumeVariable>
+    <PitchVariable>
+    </PitchVariable>
+    <PanVariable>
+    </PanVariable>
+    <PreDelayVariable>
+    </PreDelayVariable>
+    <StartOffsetVariable>
+    </StartOffsetVariable>
+    <FilterCutoffVariable>
+    </FilterCutoffVariable>
+    <HPFCutoffVariable>
+    </HPFCutoffVariable>
+    <VolumeCurveScaleVariable>
+    </VolumeCurveScaleVariable>
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <LastPlayTime>0</LastPlayTime>
+    <MinRepeatTime>0</MinRepeatTime>
+  </WrapperSound>
+  <SimpleSound name="STREAMED_VEHICLES_HYDRA_THRUST_EXHAUST_WIND" folder="SIMPLE_COMPONENTS">
+    <Volume>-400</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>-1200</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>200</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>
+    </Category>
+    <VolumeCurve />
+    <VolumeCurveScale>300</VolumeCurveScale>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <WaveSlotPtr>0</WaveSlotPtr>
+    <WaveRef>
+      <WaveName>THRUST</WaveName>
+      <BankName>STREAMED_VEHICLES\LAZER</BankName>
+    </WaveRef>
+    <Description />
+  </SimpleSound>
+  <SimpleSound name="STREAMED_VEHICLES_HYDRA_JET_ENGINE_EXHAUST" folder="SIMPLE_COMPONENTS">
+    <Volume>-400</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>
+    </Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>30</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <HPFCutoffVariable />
+    <VolumeCurveScaleVariable />
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <WaveRef>
+      <WaveName>JET_ENGINE_04A</WaveName>
+      <BankName>STREAMED_VEHICLES\LAZER</BankName>
+    </WaveRef>
+    <WaveSlotIndex>0</WaveSlotIndex>
+  </SimpleSound>
+  <MultitrackSound name="HYDRA_ROTATE_THRUST_MT" folder="COMPONENTS">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>300</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>0</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>
+    </Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <HPFCutoffVariable />
+    <VolumeCurveScaleVariable />
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <StopWhenChildStops>no</StopWhenChildStops>
+    <SyncChildren>no</SyncChildren>
+    <SoundRef>
+      <SoundId>LAZER_BANK_SYNTH</SoundId>
+    </SoundRef>
+    <SoundRef>
+      <SoundId>STREAMED_VEHICLES_LAZER_NOISE_AIR_1</SoundId>
+    </SoundRef>
+    <Description>
+    </Description>
+    <SoundRef>
+      <SoundId>HYDRA_VERTICAL_THRUST_ROAR_SYNTH</SoundId>
+    </SoundRef>
+  </MultitrackSound>
+  <RetriggeredOverlappedSound name="HYDRA_DOWNWASH_BUSH_MOV_RETRIGGER" folder="COMPONENTS">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>-200</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>400</AttackTime>
+    <ReleaseTime>1000</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category />
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <LoopCount>-1</LoopCount>
+    <DelayTime>500</DelayTime>
+    <LoopCountVariable />
+    <DelayTimeVariable />
+    <SoundRef>GRASS_MOVEMENT_RAND</SoundRef>
+    <LPFCutoff>5000</LPFCutoff>
+  </RetriggeredOverlappedSound>
+  <RetriggeredOverlappedSound name="HYDRA_DOWNWASH_TREE_WIND_MOV_RETRIGGER" folder="COMPONENTS">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>-200</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>400</AttackTime>
+    <ReleaseTime>1000</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category />
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <LoopCount>-1</LoopCount>
+    <DelayTime>3000</DelayTime>
+    <LoopCountVariable />
+    <DelayTimeVariable />
+    <SoundRef>TREE_WIND_ENV</SoundRef>
+    <LPFCutoff>5000</LPFCutoff>
+  </RetriggeredOverlappedSound>
+  <WrapperSound name="HYDRA_THRUSTERS_DOWN_MASTER" folder="SOUNDSETS">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>
+    </Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve>
+    </VolumeCurve>
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable>
+    </VolumeVariable>
+    <PitchVariable>
+    </PitchVariable>
+    <PanVariable>
+    </PanVariable>
+    <PreDelayVariable>
+    </PreDelayVariable>
+    <StartOffsetVariable>
+    </StartOffsetVariable>
+    <FilterCutoffVariable>
+    </FilterCutoffVariable>
+    <HPFCutoffVariable>
+    </HPFCutoffVariable>
+    <VolumeCurveScaleVariable>
+    </VolumeCurveScaleVariable>
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <LastPlayTime>0</LastPlayTime>
+    <MinRepeatTime>250</MinRepeatTime>
+    <SoundRef>HYDRA_THRUSTERS_DOWN_MT</SoundRef>
+    <FallbackSoundRef>NULL_SOUND</FallbackSoundRef>
+  </WrapperSound>
+  <WrapperSound name="HYDRA_THRUSTERS_UP_MASTER" folder="SOUNDSETS">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>
+    </Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve>
+    </VolumeCurve>
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable>
+    </VolumeVariable>
+    <PitchVariable>
+    </PitchVariable>
+    <PanVariable>
+    </PanVariable>
+    <PreDelayVariable>
+    </PreDelayVariable>
+    <StartOffsetVariable>
+    </StartOffsetVariable>
+    <FilterCutoffVariable>
+    </FilterCutoffVariable>
+    <HPFCutoffVariable>
+    </HPFCutoffVariable>
+    <VolumeCurveScaleVariable>
+    </VolumeCurveScaleVariable>
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <LastPlayTime>0</LastPlayTime>
+    <MinRepeatTime>250</MinRepeatTime>
+    <SoundRef>HYDRA_THRUSTERS_UP_MT</SoundRef>
+    <FallbackSoundRef>NULL_SOUND</FallbackSoundRef>
+  </WrapperSound>
+</Objects>

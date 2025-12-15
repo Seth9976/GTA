@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--perforce-xml-version=1.0-->
+<CustomToolDefList varName="customtooldeflist" >
+ <CustomToolDef>
+  <Definition>
+   <Name>Grab Label - Jimmy</Name>
+   <Command>p4</Command>
+   <Arguments>sync //depot/jimmy/build/dev...@$D</Arguments>
+  </Definition>
+  <Prompt>
+   <PromptText>Please specify Label name</PromptText>
+  </Prompt>
+  <Console>
+   <CloseOnExit>false</CloseOnExit>
+  </Console>
+  <Refresh>true</Refresh>
+ </CustomToolDef>
+</CustomToolDefList>

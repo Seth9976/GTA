@@ -1,0 +1,1 @@
+filein (RsConfigGetWildwestDir() + "script/3dsMax/Evaluation/LodEditor_EVAL.ms")

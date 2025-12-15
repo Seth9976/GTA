@@ -1,0 +1,60 @@
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New functions grcDevice::SetClipPlaneEnable, GetClipPlaneEnable, SetClipPlane, and GetClipPlane.<br>
+</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New class fiDeviceTcpIp.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Anything including 'ainavigation/dynamic.h' will need to include 'ainavigation/obstaclemanager.h' instead.<br><br>navSpaceSubgridChunk::RasterizeConvexPolygon() has two new optional arguments.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Many AI navigation classes and other relevant symbols are now inside the ai namespace, so users may need to add 'using namespace ai' or prefix with ai::.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Removed "Peek" from the API, since it isn't used anywhere and would otherwise encourage polling in a secondary thread.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Any code that before included 'ainav/pathexec.h' and uses navActorDimensions will have to include 'ainav/actordim.h'.<br><br>navActorDimensions changed from struct to class, and all member variable access should go through the new accessors.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added Vector2 type specific methods and accessors.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>STRUCT / ENDSTRUCT are now supported.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New function grcDevice::GetPresentParameters() returns pointer to current D3DPRESENT_PARAMETERS structure.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Removed STATUS_ERROR from status code enumeration.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>* grcVertexBuffer::grcVertexBuffer() and grcVertexBuffer::Create() take a reference to a grcFvf instead of a pointer</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New function: <br>sysParam::GetParameter</p>
+<!--END_BLOCK:API CHANGES-->

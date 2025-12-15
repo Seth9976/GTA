@@ -1,0 +1,40 @@
+<cb:scope xmlns:cb="urn:ccnet.config.builder"
+ 	  test_name		        ="diff_dev_vs_rel_cc"
+	  test_description    ="Test p4 diff script and get diffs between dev and rel for Cruise Control"
+	  subproject	    	  ="$(test_name)"
+	  executable 	    	  ="ruby.exe"		  
+	  tools_folder	    	="lib\util\perforce"
+	  tools_script_name   ="p4_diff.rb"
+
+	  src="//rage/$(game)/$(toolsbranch)/rage/framework/tools"
+	  dst="//depot/$(game)/tools"
+
+	  ignore_list="$(src)/etc/CruiseControl/general/tools_install.xml"
+
+	  tools_script_args   ="--brief
+				--source_port=$(ragep4port)
+                                --source_client=$(ragep4client)
+                                --source_user=$(ragep4user) 
+                                --source_path=$(src)/...
+				--ignore=$(ignore_list)
+				--target_port=$(gamep4port) 
+			        --target_client=$(gamep4client) 
+                                --target_user=$(gamep4user) 
+                                --target_path=$(dst)/...  
+				$(src)/bin/CruiseControl/...
+				$(src)/etc/CruiseControl/...
+				$(src)/lib/util/CruiseControl/...
+				$(src)/lib/util/Smoketest/...
+				$(src)/lib/util/Assettest/...
+				$(src)/script/util/CruiseControl/..."
+
+	  tools_script_path   ="$(drive)\$(game)\tools\$(tools_folder)\$(tools_script_name)"
+	  projectname	    	  ="$(projectname_base)_$(subproject)"
+	  projectname_dev	    ="$(projectname)$(dev_blanking_underbar)"				
+	  webURL     	    	  ="http://$(dashboard)/ccnet/server/$(COMPUTERNAME)/project/$(projectname_dev)/ViewProjectReport.aspx"				
+	  artifacts_dir	  	  ="$(artifacts_root_dir)\$(projectname_dev)"
+
+>
+	<cb:include href="$(game_include_dir)\$(function)\$(function)_project.xml"/>	
+</cb:scope>
+

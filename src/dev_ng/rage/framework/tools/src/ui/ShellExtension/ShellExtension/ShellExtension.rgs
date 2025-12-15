@@ -1,0 +1,11 @@
+HKCR
+{
+	NoRemove AppID
+	{
+		'%APPID%' = s 'ShellExtension'
+		'ShellExtension.DLL'
+		{
+			val AppID = s '%APPID%'
+		}
+	}
+}

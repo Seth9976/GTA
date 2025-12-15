@@ -1,0 +1,1782 @@
+<?xml version='1.0'?>
+<!-- 
+	File:: %RS_TOOLSROOT%/etc/content/output.xml 
+	Description:: Independent export data output content tree nodes.
+	
+	Author:: Greg Smith <greg@rockstarnorth.com>
+	Author:: David Muir <david.muir@rockstarnorth.com>
+	Date:: 9 April 2008
+-->
+<content type="group">
+
+ 	<!--
+		Platform-independent output data root.
+	-->
+	<content type="group" path="$(export)">		
+		<content type="group" name="output_inner">			
+			<content type="group" path="anim">
+				<!--
+					Keep old clip content in parallel with new split content while i test
+				-->
+				<content type="directory" name="clip" />
+				<content type="group" path="ingame">
+					<content type="directory" name="AK_TEST" />
+					<content type="directory" name="AMB@" />
+					<content type="directory" name="AMB_SIT_" />
+					<content type="directory" name="ARREST" />
+					<content type="directory" name="AUTO_CLIMB" />
+					<content type="directory" name="AUTO_DROP" />
+					<content type="directory" name="AVOIDS" />
+					<content type="directory" name="BUSTED" />
+					<content type="directory" name="CAR_BOMB" />
+					<content type="directory" name="CELLPHONE" />
+					<content type="directory" name="CELLPHONE@" />
+					<content type="directory" name="CLIMBING" />
+					<content type="directory" name="CLOTHING" />
+					<content type="directory" name="COMBAT@" />
+					<content type="directory" name="CONFIG_SCREEN_" />
+					<content type="directory" name="COP" />
+					<content type="directory" name="COP_" />
+					<content type="directory" name="COVER@" />
+					<content type="directory" name="CREATURES@" />
+					<content type="directory" name="DAM_" />
+					<content type="directory" name="DAM_AD" />
+					<content type="directory" name="DAM_AD_CUFFED" />
+					<content type="directory" name="DEAD" />
+					<content type="directory" name="DEFEND@" />
+					<content type="directory" name="DOORS@" />				
+					<content type="directory" name="EV_DIVES" />
+					<content type="directory" name="EXHAUSTED" />
+					<content type="directory" name="EXPLOSIONS" />
+					<content type="directory" name="FACIALS@" />
+					<content type="directory" name="FOOD" />
+					<content type="directory" name="FRIENDS@" />
+					<content type="directory" name="GESTURES@" />
+					<content type="directory" name="GET_UP" />
+					<content type="directory" name="GET_UP@" />
+					<content type="directory" name="GET_UP_BACK" />
+					<content type="directory" name="GET_UP_DIR@" />
+					<content type="directory" name="GUARD" />
+					<content type="directory" name="GUARD_REACTIONS" />
+					<content type="directory" name="GUNLOCKER" />
+					<content type="directory" name="INJURED" />
+					<content type="directory" name="LADDERS" />
+					<content type="directory" name="Map_Objects" />
+					<content type="directory" name="MEDIC" />
+					<content type="directory" name="MELEE@" />
+					<content type="directory" name="MELEE_" />
+					<content type="directory" name="MINI@" />
+					<content type="directory" name="MISS" />
+					<content type="directory" name="MOVE_" />
+					<content type="directory" name="MP_" />
+					<content type="directory" name="MULTI_" />
+					<content type="directory" name="NM" />
+					<content type="directory" name="NM@" />
+					<content type="directory" name="ODDJOBS@" />
+					<content type="directory" name="P_Parachute_S" />
+					<content type="directory" name="p_stinger_s" />
+					<content type="directory" name="PARACHUTE" />
+					<content type="directory" name="ped" />
+					<content type="directory" name="PICKUP_OBJECT" />
+					<content type="directory" name="PLATFORM" />
+					<content type="directory" name="PLATFORM_GUN" />
+					<content type="directory" name="PLATFORM_IDLES" />
+					<content type="directory" name="PLATFORM_JUMP" />
+					<content type="directory" name="PLATFORM_MELEE" />
+					<content type="directory" name="PLATFORM_SHIM_HANG" />
+					<content type="directory" name="PLATFORM_SHIM_WALL" />
+					<content type="directory" name="PLAYIDLES_" />
+					<content type="directory" name="PLEAD" />
+					<content type="directory" name="PM_" />
+					<content type="directory" name="R_CIVI" />
+					<content type="directory" name="R_GUARD" />
+					<content type="directory" name="RAGDOLL@" />
+					<content type="directory" name="RAGDOLL_TRANS" />
+					<content type="directory" name="RAGDOLL_TRANS_BACK" />
+					<content type="directory" name="RANDOM@" />
+					<content type="directory" name="RC_HANDSET" />
+					<content type="directory" name="RCM" />
+					<content type="directory" name="RE@" />
+					<content type="directory" name="REACTION@" />
+					<content type="directory" name="REACTION_" />
+					<content type="directory" name="SAFE@" />
+					<content type="directory" name="SAVE" />
+					<content type="directory" name="SIT" />
+					<content type="directory" name="SKINNING" />
+					<content type="directory" name="SKYDIVE" />
+					<content type="directory" name="SKYDIVE@" />
+					<content type="directory" name="SPECIAL_PED@" />
+					<content type="directory" name="STEALTH" />
+					<content type="directory" name="STICKY_CAM" />
+					<content type="directory" name="STUNGUN@" />
+					<content type="directory" name="SWAT" />
+					<content type="directory" name="SWIMMING@" />
+					<content type="directory" name="SWITCH@" />
+					<content type="directory" name="TAXI_HAIL" />
+					<content type="directory" name="THROW_GRENADE" />
+					<content type="directory" name="TIMETABLE@" />
+					<content type="directory" name="TRAILER@" />
+					<content type="directory" name="TRAILER2@" />
+					<content type="directory" name="TRUCK_HOLD" />
+					<content type="directory" name="VEH@" />
+					<content type="directory" name="WEAPON@" />
+					<content type="directory" name="WEAPONS@" />
+					<content type="directory" name="XTOOLS_TEST@" />
+				</content>
+				<!--<content type="zip" name="clip" compress="false" stackpath="false"></content>-->
+				
+				<content type="zip" name="cuts" compress="true"></content>
+				<content type="zip" name="clipmax" compress="true"></content>
+				<content type="zip" name="expressions" compress="false" />
+				<content type="zip" name="pm" compress="false" />
+				<content type="directory" name="expressions" compress="false" /> 
+				
+        <content type="networkszip" name="networkdefs" compress="true" />
+			</content>
+			<content type="group" path="audio">
+        <content type="directory" name="occlusion" />
+			</content>
+			<content type="group" path="data">
+				<content type="group" path="cdimages">
+					<content type="zip" name="carrec" compress="false" />
+					<content type="zip" name="scaleform_generic" compress="false" />
+					<content type="zip" name="scaleform_minigame" compress="false" />
+					<content type="zip" name="scaleform_web" compress="false" />
+				</content>
+				<content type="group" path="effects">
+					<content type="zip" name="ptfx" compress="true" />
+				</content>
+			</content>
+			<content type="group" path="Levels">
+								
+				<!--
+					GTA5 Data
+				-->
+				<content name="gta5" type="level" path="gta5">
+					<content type="level_image" path="$(toolsconfig)/content/levels/gta5/gta5.png" min_x="-3500" min_y="-4000" max_x="4500" max_y="7500" />
+					
+					<!--
+            GTA5: Minimap Assets
+					-->
+					<content type="group" path="minimap">
+            <content type="mapzip" name="minimap_6_4" viaboundsprocessor="true"><in group="maps" type="map" name="minimap_6_4" /></content>
+					</content>
+					
+					<!--
+						GTA5: CityE Assets	
+					-->
+					<content type="group" path="_CityE">
+					
+						<content type="mapzip" name="citye_xr" viaboundsprocessor="true"><in group="maps" type="map" name="citye_xr" /></content>
+						<content type="mapzip" name="port_xr" viaboundsprocessor="true"><in group="maps" type="map" name="port_xr" /></content>
+					
+						<content type="group" path="downtown_01">							
+							<content type="mapzip" name="fwy_01" viaboundsprocessor="true"><in group="maps" type="map" name="fwy_01" /></content>
+							<content type="mapzip" name="fwy_01_props" viaboundsprocessor="true"><in group="maps" type="map" name="fwy_01_props" /></content>
+							<content type="mapzip" name="fwy_02" viaboundsprocessor="true"><in group="maps" type="map" name="fwy_02" /></content>
+							<content type="mapzip" name="fwy_02_props" viaboundsprocessor="true"><in group="maps" type="map" name="fwy_02_props" /></content>
+							<content type="mapzip" name="fwy_03" viaboundsprocessor="true"><in group="maps" type="map" name="fwy_03" /></content>
+							<content type="mapzip" name="fwy_03_props" viaboundsprocessor="true"><in group="maps" type="map" name="fwy_03_props" /></content>
+							<content type="mapzip" name="fwy_04" viaboundsprocessor="true"><in group="maps" type="map" name="fwy_04" /></content>
+							<content type="mapzip" name="fwy_04_props" viaboundsprocessor="true"><in group="maps" type="map" name="fwy_04_props" /></content>
+							<content type="mapzip" name="woccl_city" viaboundsprocessor="true"><in group="maps" type="map" name="woccl_city" /></content>
+							<content type="mapzip" name="dt1_lod" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_lod" /></content>
+							<content type="mapzip" name="dt1_emissive" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_emissive" /></content>
+							<content type="mapzip" name="dt1_occl" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_occl" /></content>
+							<content type="mapzip" name="dt1_tc" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_tc" /></content>
+							<content type="mapzip" name="dt1_props" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_props" /></content>
+							<content type="mapzip" name="dt1_00" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_00" /></content>
+							<content type="mapzip" name="dt1_00_props" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_00_props" /></content>							
+							<content type="mapzip" name="dt1_01" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_01" /></content>
+							<content type="mapzip" name="dt1_01_props" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_01_props" /></content>							
+							<content type="mapzip" name="dt1_02" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_02" /></content>
+							<content type="mapzip" name="dt1_02_props" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_02_props" /></content>		
+							<content type="mapzip" name="dt1_03" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_03" /></content>
+							<content type="mapzip" name="dt1_03_props" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_03_props" /></content>		
+							<content type="mapzip" name="dt1_04" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_04" /></content>
+							<content type="mapzip" name="dt1_04_props" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_04_props" /></content>		
+							<content type="mapzip" name="dt1_05" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_05" /></content>
+							<content type="mapzip" name="dt1_05_props" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_05_props" /></content>		
+							<content type="mapzip" name="dt1_06" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_06" /></content>
+							<content type="mapzip" name="dt1_06_props" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_06_props" /></content>		
+							<content type="mapzip" name="dt1_07" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_07" /></content>
+							<content type="mapzip" name="dt1_07_props" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_07_props" /></content>		
+							<content type="mapzip" name="dt1_08" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_08" /></content>
+							<content type="mapzip" name="dt1_08_props" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_08_props" /></content>		
+							<content type="mapzip" name="dt1_09" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_09" /></content>
+							<content type="mapzip" name="dt1_09_props" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_09_props" /></content>		
+							<content type="mapzip" name="dt1_10" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_10" /></content>
+							<content type="mapzip" name="dt1_10_props" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_10_props" /></content>		
+							<content type="mapzip" name="dt1_11" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_11" /></content>
+							<content type="mapzip" name="dt1_11_props" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_11_props" /></content>		
+							<content type="mapzip" name="dt1_12" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_12" /></content>
+							<content type="mapzip" name="dt1_12_props" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_12_props" /></content>		
+							<content type="mapzip" name="dt1_13" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_13" /></content>
+							<content type="mapzip" name="dt1_13_props" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_13_props" /></content>		
+							<content type="mapzip" name="dt1_14" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_14" /></content>
+							<content type="mapzip" name="dt1_14_props" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_14_props" /></content>		
+							<content type="mapzip" name="dt1_15" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_15" /></content>
+							<content type="mapzip" name="dt1_15_props" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_15_props" /></content>		
+							<content type="mapzip" name="dt1_16" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_16" /></content>
+							<content type="mapzip" name="dt1_16_props" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_16_props" /></content>		
+							<content type="mapzip" name="dt1_17" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_17" /></content>
+							<content type="mapzip" name="dt1_17_props" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_17_props" /></content>		
+							<content type="mapzip" name="dt1_18" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_18" /></content>
+							<content type="mapzip" name="dt1_18_props" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_18_props" /></content>		
+							<content type="mapzip" name="dt1_19" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_19" /></content>
+							<content type="mapzip" name="dt1_19_props" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_19_props" /></content>		
+							<content type="mapzip" name="dt1_20" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_20" /></content>
+							<content type="mapzip" name="dt1_20_props" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_20_props" /></content>		
+							<content type="mapzip" name="dt1_21" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_21" /></content>
+							<content type="mapzip" name="dt1_21_props" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_21_props" /></content>		
+							<content type="mapzip" name="dt1_22" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_22" /></content>
+							<content type="mapzip" name="dt1_22_props" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_22_props" /></content>		
+							<content type="mapzip" name="dt1_23" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_23" /></content>
+							<content type="mapzip" name="dt1_23_props" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_23_props" /></content>		
+							<content type="mapzip" name="dt1_24" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_24" /></content>
+							<content type="mapzip" name="dt1_24_props" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_24_props" /></content>		
+							<content type="mapzip" name="dt1_25" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_25" /></content>
+							<content type="mapzip" name="dt1_25_props" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_25_props" /></content>		
+							<content type="mapzip" name="dt1_26" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_26" /></content>
+							<content type="mapzip" name="dt1_26_props" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_26_props" /></content>		
+							<content type="mapzip" name="dt1_rd1" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_rd1" /></content>
+							<content type="mapzip" name="dt1_rd1_props" viaboundsprocessor="true"><in group="maps" type="map" name="dt1_rd1_props" /></content>
+						</content>
+						<content type="group" path="scentral_01">			
+							
+							<content type="mapzip" name="sc1_lod" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_lod" /></content>
+							<content type="mapzip" name="sc1_emissive" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_emissive" /></content>
+							<content type="mapzip" name="sc1_occl" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_occl" /></content>
+							<content type="mapzip" name="sc1_props" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_props" /></content>
+							<content type="mapzip" name="sc1_00b" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_00b" /></content>
+							<content type="mapzip" name="sc1_00b_props" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_00b_props" /></content>
+							<content type="mapzip" name="sc1_00c" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_00c" /></content>
+							<content type="mapzip" name="sc1_00c_props" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_00c_props" /></content>
+							<content type="mapzip" name="sc1_00d" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_00d" /></content>
+							<content type="mapzip" name="sc1_00d_props" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_00d_props" /></content>
+							<content type="mapzip" name="sc1_00e" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_00e" /></content>
+							<content type="mapzip" name="sc1_00e_props" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_00e_props" /></content>
+							<content type="mapzip" name="sc1_00f" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_00f" /></content>
+							<content type="mapzip" name="sc1_00f_props" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_00f_props" /></content>
+							<content type="mapzip" name="sc1_00g" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_00g" /></content>
+							<content type="mapzip" name="sc1_00g_props" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_00g_props" /></content>
+							<content type="mapzip" name="sc1_01" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_01" /></content>
+							<content type="mapzip" name="sc1_01_props" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_01_props" /></content>	
+							<content type="mapzip" name="sc1_02" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_02" /></content>
+							<content type="mapzip" name="sc1_02_props" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_02_props" /></content>	
+							<content type="mapzip" name="sc1_03" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_03" /></content>
+							<content type="mapzip" name="sc1_03_props" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_03_props" /></content>	
+							<content type="mapzip" name="sc1_04" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_04" /></content>
+							<content type="mapzip" name="sc1_04_props" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_04_props" /></content>	
+							<content type="mapzip" name="sc1_05" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_05" /></content>
+							<content type="mapzip" name="sc1_05_props" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_05_props" /></content>	
+							<content type="mapzip" name="sc1_06" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_06" /></content>
+							<content type="mapzip" name="sc1_06_props" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_06_props" /></content>	
+							<content type="mapzip" name="sc1_07" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_07" /></content>
+							<content type="mapzip" name="sc1_07_props" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_07_props" /></content>	
+							<content type="mapzip" name="sc1_08" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_08" /></content>
+							<content type="mapzip" name="sc1_08_props" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_08_props" /></content>	
+							<content type="mapzip" name="sc1_09" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_09" /></content>
+							<content type="mapzip" name="sc1_09_props" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_09_props" /></content>	
+							<content type="mapzip" name="sc1_10" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_10" /></content>
+							<content type="mapzip" name="sc1_10_props" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_10_props" /></content>	
+							<content type="mapzip" name="sc1_11" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_11" /></content>
+							<content type="mapzip" name="sc1_11_props" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_11_props" /></content>	
+							<content type="mapzip" name="sc1_12" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_12" /></content>
+							<content type="mapzip" name="sc1_12_props" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_12_props" /></content>	
+							<content type="mapzip" name="sc1_13" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_13" /></content>
+							<content type="mapzip" name="sc1_13_props" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_13_props" /></content>	
+							<content type="mapzip" name="sc1_14" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_14" /></content>
+							<content type="mapzip" name="sc1_14_props" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_14_props" /></content>	
+							<content type="mapzip" name="sc1_15" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_15" /></content>
+							<content type="mapzip" name="sc1_15_props" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_15_props" /></content>	
+							<content type="mapzip" name="sc1_17" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_17" /></content>
+							<content type="mapzip" name="sc1_17_props" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_17_props" /></content>	
+							<content type="mapzip" name="sc1_18" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_18" /></content>
+							<content type="mapzip" name="sc1_18_props" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_18_props" /></content>	
+							<content type="mapzip" name="sc1_19" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_19" /></content>
+							<content type="mapzip" name="sc1_19_props" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_19_props" /></content>	
+							<content type="mapzip" name="sc1_20" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_20" /></content>
+							<content type="mapzip" name="sc1_20_props" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_20_props" /></content>	
+							<content type="mapzip" name="sc1_21" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_21" /></content>
+							<content type="mapzip" name="sc1_21_props" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_21_props" /></content>	
+							<content type="mapzip" name="sc1_22" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_22" /></content>
+							<content type="mapzip" name="sc1_22_props" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_22_props" /></content>	
+							<content type="mapzip" name="sc1_23" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_23" /></content>
+							<content type="mapzip" name="sc1_23_props" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_23_props" /></content>	
+							<content type="mapzip" name="sc1_24" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_24" /></content>
+							<content type="mapzip" name="sc1_24_props" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_24_props" /></content>	
+							<content type="mapzip" name="sc1_25" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_25" /></content>
+							<content type="mapzip" name="sc1_25_props" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_25_props" /></content>	
+							<content type="mapzip" name="sc1_27" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_27" /></content>
+							<content type="mapzip" name="sc1_27_props" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_27_props" /></content>	
+							<content type="mapzip" name="sc1_28" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_28" /></content>
+							<content type="mapzip" name="sc1_28_props" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_28_props" /></content>	
+							<content type="mapzip" name="sc1_29" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_29" /></content>
+							<content type="mapzip" name="sc1_29_props" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_29_props" /></content>	
+							<content type="mapzip" name="sc1_30" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_30" /></content>
+							<content type="mapzip" name="sc1_30_props" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_30_props" /></content>	
+							<content type="mapzip" name="sc1_31" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_31" /></content>
+							<content type="mapzip" name="sc1_31_props" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_31_props" /></content>	
+							<content type="mapzip" name="sc1_32" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_32" /></content>
+							<content type="mapzip" name="sc1_32_props" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_32_props" /></content>	
+							<content type="mapzip" name="sc1_33" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_33" /></content>
+							<content type="mapzip" name="sc1_33_props" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_33_props" /></content>	
+							<content type="mapzip" name="sc1_34" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_34" /></content>
+							<content type="mapzip" name="sc1_34_props" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_34_props" /></content>	
+							<content type="mapzip" name="sc1_rd" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_rd" /></content>
+							<content type="mapzip" name="sc1_rd_props" viaboundsprocessor="true"><in group="maps" type="map" name="sc1_rd_props" /></content>	
+						</content>
+						<content type="group" path="hollywood_01">			
+							
+							<content type="mapzip" name="hw1_lod" viaboundsprocessor="true"><in group="maps" type="map" name="hw1_lod" /></content>
+							<content type="mapzip" name="hw1_emissive" viaboundsprocessor="true"><in group="maps" type="map" name="hw1_emissive" /></content>
+							<content type="mapzip" name="hw1_occl" viaboundsprocessor="true"><in group="maps" type="map" name="hw1_occl" /></content>
+							<content type="mapzip" name="hw1_blimp" viaboundsprocessor="true"><in group="maps" type="map" name="hw1_blimp" /></content>
+							<content type="mapzip" name="hw1_props" viaboundsprocessor="true"><in group="maps" type="map" name="hw1_props" /></content>
+							<content type="mapzip" name="hw1_01" viaboundsprocessor="true"><in group="maps" type="map" name="hw1_01" /></content>
+							<content type="mapzip" name="hw1_01_props" viaboundsprocessor="true"><in group="maps" type="map" name="hw1_01_props" /></content>	
+							<content type="mapzip" name="hw1_02" viaboundsprocessor="true"><in group="maps" type="map" name="hw1_02" /></content>
+							<content type="mapzip" name="hw1_02_props" viaboundsprocessor="true"><in group="maps" type="map" name="hw1_02_props" /></content>
+							<content type="mapzip" name="hw1_03" viaboundsprocessor="true"><in group="maps" type="map" name="hw1_03" /></content>
+							<content type="mapzip" name="hw1_03_props" viaboundsprocessor="true"><in group="maps" type="map" name="hw1_03_props" /></content>
+							<content type="mapzip" name="hw1_04" viaboundsprocessor="true"><in group="maps" type="map" name="hw1_04" /></content>
+							<content type="mapzip" name="hw1_04_props" viaboundsprocessor="true"><in group="maps" type="map" name="hw1_04_props" /></content>
+							<content type="mapzip" name="hw1_06" viaboundsprocessor="true"><in group="maps" type="map" name="hw1_06" /></content>
+							<content type="mapzip" name="hw1_06_props" viaboundsprocessor="true"><in group="maps" type="map" name="hw1_06_props" /></content>
+							<content type="mapzip" name="hw1_07" viaboundsprocessor="true"><in group="maps" type="map" name="hw1_07" /></content>
+							<content type="mapzip" name="hw1_07_props" viaboundsprocessor="true"><in group="maps" type="map" name="hw1_07_props" /></content>
+							<content type="mapzip" name="hw1_08" viaboundsprocessor="true"><in group="maps" type="map" name="hw1_08" /></content>
+							<content type="mapzip" name="hw1_08_props" viaboundsprocessor="true"><in group="maps" type="map" name="hw1_08_props" /></content>
+							<content type="mapzip" name="hw1_09" viaboundsprocessor="true"><in group="maps" type="map" name="hw1_09" /></content>
+							<content type="mapzip" name="hw1_09_props" viaboundsprocessor="true"><in group="maps" type="map" name="hw1_09_props" /></content>
+							<content type="mapzip" name="hw1_10" viaboundsprocessor="true"><in group="maps" type="map" name="hw1_10" /></content>
+							<content type="mapzip" name="hw1_10_props" viaboundsprocessor="true"><in group="maps" type="map" name="hw1_10_props" /></content>
+							<content type="mapzip" name="hw1_11" viaboundsprocessor="true"><in group="maps" type="map" name="hw1_11" /></content>
+							<content type="mapzip" name="hw1_11_props" viaboundsprocessor="true"><in group="maps" type="map" name="hw1_11_props" /></content>
+							<content type="mapzip" name="hw1_12" viaboundsprocessor="true"><in group="maps" type="map" name="hw1_12" /></content>
+							<content type="mapzip" name="hw1_12_props" viaboundsprocessor="true"><in group="maps" type="map" name="hw1_12_props" /></content>
+							<content type="mapzip" name="hw1_13" viaboundsprocessor="true"><in group="maps" type="map" name="hw1_13" /></content>
+							<content type="mapzip" name="hw1_13_props" viaboundsprocessor="true"><in group="maps" type="map" name="hw1_13_props" /></content>
+							<content type="mapzip" name="hw1_14" viaboundsprocessor="true"><in group="maps" type="map" name="hw1_14" /></content>
+							<content type="mapzip" name="hw1_14_props" viaboundsprocessor="true"><in group="maps" type="map" name="hw1_14_props" /></content>
+							<content type="mapzip" name="hw1_15" viaboundsprocessor="true"><in group="maps" type="map" name="hw1_15" /></content>
+							<content type="mapzip" name="hw1_15_props" viaboundsprocessor="true"><in group="maps" type="map" name="hw1_15_props" /></content>
+							<content type="mapzip" name="hw1_16" viaboundsprocessor="true"><in group="maps" type="map" name="hw1_16" /></content>
+							<content type="mapzip" name="hw1_16_props" viaboundsprocessor="true"><in group="maps" type="map" name="hw1_16_props" /></content>
+							<content type="mapzip" name="hw1_17" viaboundsprocessor="true"><in group="maps" type="map" name="hw1_17" /></content>
+							<content type="mapzip" name="hw1_17_props" viaboundsprocessor="true"><in group="maps" type="map" name="hw1_17_props" /></content>
+							<content type="mapzip" name="hw1_18" viaboundsprocessor="true"><in group="maps" type="map" name="hw1_18" /></content>
+							<content type="mapzip" name="hw1_18_props" viaboundsprocessor="true"><in group="maps" type="map" name="hw1_18_props" /></content>
+							<content type="mapzip" name="hw1_19" viaboundsprocessor="true"><in group="maps" type="map" name="hw1_19" /></content>
+							<content type="mapzip" name="hw1_19_props" viaboundsprocessor="true"><in group="maps" type="map" name="hw1_19_props" /></content>
+							<content type="mapzip" name="hw1_22" viaboundsprocessor="true"><in group="maps" type="map" name="hw1_22" /></content>
+							<content type="mapzip" name="hw1_22_props" viaboundsprocessor="true"><in group="maps" type="map" name="hw1_22_props" /></content>
+							<content type="mapzip" name="hw1_23" viaboundsprocessor="true"><in group="maps" type="map" name="hw1_23" /></content>
+							<content type="mapzip" name="hw1_23_props" viaboundsprocessor="true"><in group="maps" type="map" name="hw1_23_props" /></content>
+							<content type="mapzip" name="hw1_24" viaboundsprocessor="true"><in group="maps" type="map" name="hw1_24" /></content>
+							<content type="mapzip" name="hw1_24_props" viaboundsprocessor="true"><in group="maps" type="map" name="hw1_24_props" /></content>
+							<content type="mapzip" name="hw1_25" viaboundsprocessor="true"><in group="maps" type="map" name="hw1_25" /></content>
+							<content type="mapzip" name="hw1_25_props" viaboundsprocessor="true"><in group="maps" type="map" name="hw1_25_props" /></content>
+							<content type="mapzip" name="hw1_26" viaboundsprocessor="true"><in group="maps" type="map" name="hw1_26" /></content>
+							<content type="mapzip" name="hw1_26_props" viaboundsprocessor="true"><in group="maps" type="map" name="hw1_26_props" /></content>
+							<content type="mapzip" name="hw1_27" viaboundsprocessor="true"><in group="maps" type="map" name="hw1_27" /></content>
+							<content type="mapzip" name="hw1_27_props" viaboundsprocessor="true"><in group="maps" type="map" name="hw1_27_props" /></content>
+							<content type="mapzip" name="hw1_28" viaboundsprocessor="true"><in group="maps" type="map" name="hw1_28" /></content>
+							<content type="mapzip" name="hw1_28_props" viaboundsprocessor="true"><in group="maps" type="map" name="hw1_28_props" /></content>
+							<content type="mapzip" name="hw1_29" viaboundsprocessor="true"><in group="maps" type="map" name="hw1_29" /></content>
+							<content type="mapzip" name="hw1_29_props" viaboundsprocessor="true"><in group="maps" type="map" name="hw1_29_props" /></content>
+							<content type="mapzip" name="hw1_rd" viaboundsprocessor="true"><in group="maps" type="map" name="hw1_rd" /></content>
+							<content type="mapzip" name="hw1_rd_props" viaboundsprocessor="true"><in group="maps" type="map" name="hw1_rd_props" /></content>
+							</content>
+							<content type="group" path="indust_01">			
+							
+							<content type="mapzip" name="id1_lod" viaboundsprocessor="true"><in group="maps" type="map" name="id1_lod" /></content>
+							<content type="mapzip" name="id1_emissive" viaboundsprocessor="true"><in group="maps" type="map" name="id1_emissive" /></content>
+							<content type="mapzip" name="id1_occl" viaboundsprocessor="true"><in group="maps" type="map" name="id1_occl" /></content>
+							<content type="mapzip" name="id1_props" viaboundsprocessor="true"><in group="maps" type="map" name="id1_props" /></content>
+							<content type="mapzip" name="id1_00" viaboundsprocessor="true"><in group="maps" type="map" name="id1_00" /></content>
+							<content type="mapzip" name="id1_00_props" viaboundsprocessor="true"><in group="maps" type="map" name="id1_00_props" /></content>
+							<content type="mapzip" name="id1_04" viaboundsprocessor="true"><in group="maps" type="map" name="id1_04" /></content>
+							<content type="mapzip" name="id1_04_props" viaboundsprocessor="true"><in group="maps" type="map" name="id1_04_props" /></content>
+							<content type="mapzip" name="id1_05" viaboundsprocessor="true"><in group="maps" type="map" name="id1_05" /></content>
+							<content type="mapzip" name="id1_05_props" viaboundsprocessor="true"><in group="maps" type="map" name="id1_05_props" /></content>
+							<content type="mapzip" name="id1_06" viaboundsprocessor="true"><in group="maps" type="map" name="id1_06" /></content>
+							<content type="mapzip" name="id1_06_props" viaboundsprocessor="true"><in group="maps" type="map" name="id1_06_props" /></content>
+							<content type="mapzip" name="id1_07" viaboundsprocessor="true"><in group="maps" type="map" name="id1_07" /></content>
+							<content type="mapzip" name="id1_07_props" viaboundsprocessor="true"><in group="maps" type="map" name="id1_07_props" /></content>
+							<content type="mapzip" name="id1_08" viaboundsprocessor="true"><in group="maps" type="map" name="id1_08" /></content>
+							<content type="mapzip" name="id1_08_props" viaboundsprocessor="true"><in group="maps" type="map" name="id1_08_props" /></content>
+							<content type="mapzip" name="id1_09" viaboundsprocessor="true"><in group="maps" type="map" name="id1_09" /></content>
+							<content type="mapzip" name="id1_09_props" viaboundsprocessor="true"><in group="maps" type="map" name="id1_09_props" /></content>
+							<content type="mapzip" name="id1_10" viaboundsprocessor="true"><in group="maps" type="map" name="id1_10" /></content>
+							<content type="mapzip" name="id1_10_props" viaboundsprocessor="true"><in group="maps" type="map" name="id1_10_props" /></content>
+							<content type="mapzip" name="id1_11" viaboundsprocessor="true"><in group="maps" type="map" name="id1_11" /></content>
+							<content type="mapzip" name="id1_11_props" viaboundsprocessor="true"><in group="maps" type="map" name="id1_11_props" /></content>
+							<content type="mapzip" name="id1_13" viaboundsprocessor="true"><in group="maps" type="map" name="id1_13" /></content>
+							<content type="mapzip" name="id1_13_props" viaboundsprocessor="true"><in group="maps" type="map" name="id1_13_props" /></content>
+							<content type="mapzip" name="id1_14" viaboundsprocessor="true"><in group="maps" type="map" name="id1_14" /></content>
+							<content type="mapzip" name="id1_14_props" viaboundsprocessor="true"><in group="maps" type="map" name="id1_14_props" /></content>
+							<content type="mapzip" name="id1_15" viaboundsprocessor="true"><in group="maps" type="map" name="id1_15" /></content>
+							<content type="mapzip" name="id1_15_props" viaboundsprocessor="true"><in group="maps" type="map" name="id1_15_props" /></content>
+							<content type="mapzip" name="id1_16" viaboundsprocessor="true"><in group="maps" type="map" name="id1_16" /></content>
+							<content type="mapzip" name="id1_16_props" viaboundsprocessor="true"><in group="maps" type="map" name="id1_16_props" /></content>
+							<content type="mapzip" name="id1_17" viaboundsprocessor="true"><in group="maps" type="map" name="id1_17" /></content>
+							<content type="mapzip" name="id1_17_props" viaboundsprocessor="true"><in group="maps" type="map" name="id1_17_props" /></content>
+							<content type="mapzip" name="id1_18" viaboundsprocessor="true"><in group="maps" type="map" name="id1_18" /></content>
+							<content type="mapzip" name="id1_18_props" viaboundsprocessor="true"><in group="maps" type="map" name="id1_18_props" /></content>
+							<content type="mapzip" name="id1_19" viaboundsprocessor="true"><in group="maps" type="map" name="id1_19" /></content>
+							<content type="mapzip" name="id1_19_props" viaboundsprocessor="true"><in group="maps" type="map" name="id1_19_props" /></content>
+							<content type="mapzip" name="id1_20" viaboundsprocessor="true"><in group="maps" type="map" name="id1_20" /></content>
+							<content type="mapzip" name="id1_20_props" viaboundsprocessor="true"><in group="maps" type="map" name="id1_20_props" /></content>
+							<content type="mapzip" name="id1_21" viaboundsprocessor="true"><in group="maps" type="map" name="id1_21" /></content>
+							<content type="mapzip" name="id1_21_props" viaboundsprocessor="true"><in group="maps" type="map" name="id1_21_props" /></content>
+							<content type="mapzip" name="id1_23" viaboundsprocessor="true"><in group="maps" type="map" name="id1_23" /></content>
+							<content type="mapzip" name="id1_23_props" viaboundsprocessor="true"><in group="maps" type="map" name="id1_23_props" /></content>
+							<content type="mapzip" name="id1_24" viaboundsprocessor="true"><in group="maps" type="map" name="id1_24" /></content>
+							<content type="mapzip" name="id1_24_props" viaboundsprocessor="true"><in group="maps" type="map" name="id1_24_props" /></content>
+							<content type="mapzip" name="id1_25" viaboundsprocessor="true"><in group="maps" type="map" name="id1_25" /></content>
+							<content type="mapzip" name="id1_25_props" viaboundsprocessor="true"><in group="maps" type="map" name="id1_25_props" /></content>
+							<content type="mapzip" name="id1_26" viaboundsprocessor="true"><in group="maps" type="map" name="id1_26" /></content>
+							<content type="mapzip" name="id1_26_props" viaboundsprocessor="true"><in group="maps" type="map" name="id1_26_props" /></content>
+							<content type="mapzip" name="id1_27" viaboundsprocessor="true"><in group="maps" type="map" name="id1_27" /></content>
+							<content type="mapzip" name="id1_27_props" viaboundsprocessor="true"><in group="maps" type="map" name="id1_27_props" /></content>
+							<content type="mapzip" name="id1_28" viaboundsprocessor="true"><in group="maps" type="map" name="id1_28" /></content>
+							<content type="mapzip" name="id1_28_props" viaboundsprocessor="true"><in group="maps" type="map" name="id1_28_props" /></content>
+							<content type="mapzip" name="id1_29" viaboundsprocessor="true"><in group="maps" type="map" name="id1_29" /></content>
+							<content type="mapzip" name="id1_29_props" viaboundsprocessor="true"><in group="maps" type="map" name="id1_29_props" /></content>
+							<content type="mapzip" name="id1_30" viaboundsprocessor="true"><in group="maps" type="map" name="id1_30" /></content>
+							<content type="mapzip" name="id1_30_props" viaboundsprocessor="true"><in group="maps" type="map" name="id1_30_props" /></content>
+							<content type="mapzip" name="id1_31" viaboundsprocessor="true"><in group="maps" type="map" name="id1_31" /></content>
+							<content type="mapzip" name="id1_31_props" viaboundsprocessor="true"><in group="maps" type="map" name="id1_31_props" /></content>
+							<content type="mapzip" name="id1_32" viaboundsprocessor="true"><in group="maps" type="map" name="id1_32" /></content>
+							<content type="mapzip" name="id1_32_props" viaboundsprocessor="true"><in group="maps" type="map" name="id1_32_props" /></content>
+							<content type="mapzip" name="id1_33" viaboundsprocessor="true"><in group="maps" type="map" name="id1_33" /></content>
+							<content type="mapzip" name="id1_33_props" viaboundsprocessor="true"><in group="maps" type="map" name="id1_33_props" /></content>
+							<content type="mapzip" name="id1_34" viaboundsprocessor="true"><in group="maps" type="map" name="id1_34" /></content>
+							<content type="mapzip" name="id1_34_props" viaboundsprocessor="true"><in group="maps" type="map" name="id1_34_props" /></content>
+							<content type="mapzip" name="id1_35" viaboundsprocessor="true"><in group="maps" type="map" name="id1_35" /></content>
+							<content type="mapzip" name="id1_35_props" viaboundsprocessor="true"><in group="maps" type="map" name="id1_35_props" /></content>
+							<content type="mapzip" name="id1_rd" viaboundsprocessor="true"><in group="maps" type="map" name="id1_rd" /></content>
+							<content type="mapzip" name="id1_rd_props" viaboundsprocessor="true"><in group="maps" type="map" name="id1_rd_props" /></content>								
+						</content>						
+						<content type="group" path="indust_02">			
+							
+							<content type="mapzip" name="id2_lod" viaboundsprocessor="true"><in group="maps" type="map" name="id2_lod" /></content>
+							<content type="mapzip" name="id2_emissive" viaboundsprocessor="true"><in group="maps" type="map" name="id2_emissive" /></content>
+							<content type="mapzip" name="id2_occl" viaboundsprocessor="true"><in group="maps" type="map" name="id2_occl" /></content>
+							<content type="mapzip" name="id2_props" viaboundsprocessor="true"><in group="maps" type="map" name="id2_props" /></content>
+							<content type="mapzip" name="id2_propsb" viaboundsprocessor="true"><in group="maps" type="map" name="id2_propsb" /></content>
+							<content type="mapzip" name="id2_00" viaboundsprocessor="true"><in group="maps" type="map" name="id2_00" /></content>
+							<content type="mapzip" name="id2_00_props" viaboundsprocessor="true"><in group="maps" type="map" name="id2_00_props" /></content>
+							<content type="mapzip" name="id2_00_a" viaboundsprocessor="true"><in group="maps" type="map" name="id2_00_a" /></content>
+							<content type="mapzip" name="id2_01" viaboundsprocessor="true"><in group="maps" type="map" name="id2_01" /></content>
+							<content type="mapzip" name="id2_01_props" viaboundsprocessor="true"><in group="maps" type="map" name="id2_01_props" /></content>
+							<content type="mapzip" name="id2_03" viaboundsprocessor="true"><in group="maps" type="map" name="id2_03" /></content>
+							<content type="mapzip" name="id2_03_props" viaboundsprocessor="true"><in group="maps" type="map" name="id2_03_props" /></content>
+							<content type="mapzip" name="id2_04" viaboundsprocessor="true"><in group="maps" type="map" name="id2_04" /></content>
+							<content type="mapzip" name="id2_04_props" viaboundsprocessor="true"><in group="maps" type="map" name="id2_04_props" /></content>
+							<content type="mapzip" name="id2_06" viaboundsprocessor="true"><in group="maps" type="map" name="id2_06" /></content>
+							<content type="mapzip" name="id2_06_props" viaboundsprocessor="true"><in group="maps" type="map" name="id2_06_props" /></content>
+							<content type="mapzip" name="id2_07" viaboundsprocessor="true"><in group="maps" type="map" name="id2_07" /></content>
+							<content type="mapzip" name="id2_07_props" viaboundsprocessor="true"><in group="maps" type="map" name="id2_07_props" /></content>
+							<content type="mapzip" name="id2_08" viaboundsprocessor="true"><in group="maps" type="map" name="id2_08" /></content>
+							<content type="mapzip" name="id2_08_props" viaboundsprocessor="true"><in group="maps" type="map" name="id2_08_props" /></content>
+							<content type="mapzip" name="id2_09" viaboundsprocessor="true"><in group="maps" type="map" name="id2_09" /></content>
+							<content type="mapzip" name="id2_09_props" viaboundsprocessor="true"><in group="maps" type="map" name="id2_09_props" /></content>
+							<content type="mapzip" name="id2_10" viaboundsprocessor="true"><in group="maps" type="map" name="id2_10" /></content>
+							<content type="mapzip" name="id2_10_props" viaboundsprocessor="true"><in group="maps" type="map" name="id2_10_props" /></content>
+							<content type="mapzip" name="id2_11" viaboundsprocessor="true"><in group="maps" type="map" name="id2_11" /></content>
+							<content type="mapzip" name="id2_11_props" viaboundsprocessor="true"><in group="maps" type="map" name="id2_11_props" /></content>
+							<content type="mapzip" name="id2_12" viaboundsprocessor="true"><in group="maps" type="map" name="id2_12" /></content>
+							<content type="mapzip" name="id2_12_props" viaboundsprocessor="true"><in group="maps" type="map" name="id2_12_props" /></content>
+							<content type="mapzip" name="id2_13" viaboundsprocessor="true"><in group="maps" type="map" name="id2_13" /></content>
+							<content type="mapzip" name="id2_13_props" viaboundsprocessor="true"><in group="maps" type="map" name="id2_13_props" /></content>
+							<content type="mapzip" name="id2_14" viaboundsprocessor="true"><in group="maps" type="map" name="id2_14" /></content>
+							<content type="mapzip" name="id2_14_props" viaboundsprocessor="true"><in group="maps" type="map" name="id2_14_props" /></content>
+							<content type="mapzip" name="id2_15" viaboundsprocessor="true"><in group="maps" type="map" name="id2_15" /></content>
+							<content type="mapzip" name="id2_15_props" viaboundsprocessor="true"><in group="maps" type="map" name="id2_15_props" /></content>
+							<content type="mapzip" name="id2_16" viaboundsprocessor="true"><in group="maps" type="map" name="id2_16" /></content>
+							<content type="mapzip" name="id2_16_props" viaboundsprocessor="true"><in group="maps" type="map" name="id2_16_props" /></content>
+							<content type="mapzip" name="id2_18" viaboundsprocessor="true"><in group="maps" type="map" name="id2_18" /></content>
+							<content type="mapzip" name="id2_18_props" viaboundsprocessor="true"><in group="maps" type="map" name="id2_18_props" /></content>
+							<content type="mapzip" name="id2_19" viaboundsprocessor="true"><in group="maps" type="map" name="id2_19" /></content>
+							<content type="mapzip" name="id2_19_props" viaboundsprocessor="true"><in group="maps" type="map" name="id2_19_props" /></content>
+							<content type="mapzip" name="id2_20" viaboundsprocessor="true"><in group="maps" type="map" name="id2_20" /></content>
+							<content type="mapzip" name="id2_20_props" viaboundsprocessor="true"><in group="maps" type="map" name="id2_20_props" /></content>
+							<content type="mapzip" name="id2_21" viaboundsprocessor="true"><in group="maps" type="map" name="id2_21" /></content>
+							<content type="mapzip" name="id2_21_props" viaboundsprocessor="true"><in group="maps" type="map" name="id2_21_props" /></content>
+							<content type="mapzip" name="id2_21_a" viaboundsprocessor="true"><in group="maps" type="map" name="id2_21_a" /></content>
+							<content type="mapzip" name="id2_21_a_props" viaboundsprocessor="true"><in group="maps" type="map" name="id2_21_a_props" /></content>
+							<content type="mapzip" name="id2_21_b" viaboundsprocessor="true"><in group="maps" type="map" name="id2_21_b" /></content>
+							<content type="mapzip" name="id2_21_b_props" viaboundsprocessor="true"><in group="maps" type="map" name="id2_21_b_props" /></content>
+							<content type="mapzip" name="id2_21_c" viaboundsprocessor="true"><in group="maps" type="map" name="id2_21_c" /></content>
+							<content type="mapzip" name="id2_21_c_props" viaboundsprocessor="true"><in group="maps" type="map" name="id2_21_c_props" /></content>
+							<content type="mapzip" name="id2_21_d" viaboundsprocessor="true"><in group="maps" type="map" name="id2_21_d" /></content>
+							<content type="mapzip" name="id2_21_d_props" viaboundsprocessor="true"><in group="maps" type="map" name="id2_21_d_props" /></content>
+							<content type="mapzip" name="id2_21_e" viaboundsprocessor="true"><in group="maps" type="map" name="id2_21_e" /></content>
+							<content type="mapzip" name="id2_21_e_props" viaboundsprocessor="true"><in group="maps" type="map" name="id2_21_e_props" /></content>
+							<content type="mapzip" name="id2_21_f" viaboundsprocessor="true"><in group="maps" type="map" name="id2_21_f" /></content>
+							<content type="mapzip" name="id2_21_f_props" viaboundsprocessor="true"><in group="maps" type="map" name="id2_21_f_props" /></content>
+							<content type="mapzip" name="id2_21_g" viaboundsprocessor="true"><in group="maps" type="map" name="id2_21_g" /></content>
+							<content type="mapzip" name="id2_21_g_props" viaboundsprocessor="true"><in group="maps" type="map" name="id2_21_g_props" /></content>					
+							<content type="mapzip" name="id2_rd" viaboundsprocessor="true"><in group="maps" type="map" name="id2_rd" /></content>
+							<content type="mapzip" name="id2_rd_props" viaboundsprocessor="true"><in group="maps" type="map" name="id2_rd_props" /></content>
+							<content type="mapzip" name="id2_rdb" viaboundsprocessor="true"><in group="maps" type="map" name="id2_rdb" /></content>
+							<content type="mapzip" name="id2_rdb_props" viaboundsprocessor="true"><in group="maps" type="map" name="id2_rdb_props" /></content>
+							<content type="mapzip" name="id2_rail" viaboundsprocessor="true"><in group="maps" type="map" name="id2_rail" /></content>
+						</content>
+						<content type="group" path="port_01">		
+							
+							<content type="mapzip" name="po1_lod" viaboundsprocessor="true"><in group="maps" type="map" name="po1_lod" /></content>
+							<content type="mapzip" name="po1_emissive" viaboundsprocessor="true"><in group="maps" type="map" name="po1_emissive" /></content>
+							<content type="mapzip" name="po1_occl" viaboundsprocessor="true"><in group="maps" type="map" name="po1_occl" /></content>
+							<content type="mapzip" name="po1_01" viaboundsprocessor="true"><in group="maps" type="map" name="po1_01" /></content>
+							<content type="mapzip" name="po1_01_props" viaboundsprocessor="true"><in group="maps" type="map" name="po1_01_props" /></content>
+							<content type="mapzip" name="po1_02" viaboundsprocessor="true"><in group="maps" type="map" name="po1_02" /></content>
+							<content type="mapzip" name="po1_02_props" viaboundsprocessor="true"><in group="maps" type="map" name="po1_02_props" /></content>
+							<content type="mapzip" name="po1_03" viaboundsprocessor="true"><in group="maps" type="map" name="po1_03" /></content>
+							<content type="mapzip" name="po1_03_props" viaboundsprocessor="true"><in group="maps" type="map" name="po1_03_props" /></content>
+							<content type="mapzip" name="po1_04" viaboundsprocessor="true"><in group="maps" type="map" name="po1_04" /></content>
+							<content type="mapzip" name="po1_04_props" viaboundsprocessor="true"><in group="maps" type="map" name="po1_04_props" /></content>
+							<content type="mapzip" name="po1_05" viaboundsprocessor="true"><in group="maps" type="map" name="po1_05" /></content>
+							<content type="mapzip" name="po1_05_props" viaboundsprocessor="true"><in group="maps" type="map" name="po1_05_props" /></content>
+							<content type="mapzip" name="po1_06" viaboundsprocessor="true"><in group="maps" type="map" name="po1_06" /></content>
+							<content type="mapzip" name="po1_06_props" viaboundsprocessor="true"><in group="maps" type="map" name="po1_06_props" /></content>
+							<content type="mapzip" name="po1_07" viaboundsprocessor="true"><in group="maps" type="map" name="po1_07" /></content>
+							<content type="mapzip" name="po1_07_props" viaboundsprocessor="true"><in group="maps" type="map" name="po1_07_props" /></content>
+							<content type="mapzip" name="po1_08" viaboundsprocessor="true"><in group="maps" type="map" name="po1_08" /></content>
+							<content type="mapzip" name="po1_08_props" viaboundsprocessor="true"><in group="maps" type="map" name="po1_08_props" /></content>
+							<content type="mapzip" name="po1_09" viaboundsprocessor="true"><in group="maps" type="map" name="po1_09" /></content>
+							<content type="mapzip" name="po1_09_props" viaboundsprocessor="true"><in group="maps" type="map" name="po1_09_props" /></content>
+							<content type="mapzip" name="po1_10" viaboundsprocessor="true"><in group="maps" type="map" name="po1_10" /></content>
+							<content type="mapzip" name="po1_10_props" viaboundsprocessor="true"><in group="maps" type="map" name="po1_10_props" /></content>
+							<content type="mapzip" name="po1_rd" viaboundsprocessor="true"><in group="maps" type="map" name="po1_rd" /></content>
+							<content type="mapzip" name="po1_rd_props" viaboundsprocessor="true"><in group="maps" type="map" name="po1_rd_props" /></content>
+							<content type="mapzip" name="po1_sh1" viaboundsprocessor="true"><in group="maps" type="map" name="po1_sh1" /></content>
+							<content type="mapzip" name="po1_sh1_props" viaboundsprocessor="true"><in group="maps" type="map" name="po1_sh1_props" /></content>
+							<content type="mapzip" name="po1_sh2" viaboundsprocessor="true"><in group="maps" type="map" name="po1_sh2" /></content>
+							<content type="mapzip" name="po1_sh2_props" viaboundsprocessor="true"><in group="maps" type="map" name="po1_sh2_props" /></content>
+						</content>
+						<content type="group" path="sunset">			
+							
+							<content type="mapzip" name="bt1_01" viaboundsprocessor="true"><in group="maps" type="map" name="bt1_01" /></content>
+							<content type="mapzip" name="bt1_01_props" viaboundsprocessor="true"><in group="maps" type="map" name="bt1_01_props" /></content>
+							<content type="mapzip" name="bt1_02" viaboundsprocessor="true"><in group="maps" type="map" name="bt1_02" /></content>
+							<content type="mapzip" name="bt1_02_props" viaboundsprocessor="true"><in group="maps" type="map" name="bt1_02_props" /></content>
+							<content type="mapzip" name="bt1_03" viaboundsprocessor="true"><in group="maps" type="map" name="bt1_03" /></content>
+							<content type="mapzip" name="bt1_03_props" viaboundsprocessor="true"><in group="maps" type="map" name="bt1_03_props" /></content>
+							<content type="mapzip" name="bt1_04" viaboundsprocessor="true"><in group="maps" type="map" name="bt1_04" /></content>
+							<content type="mapzip" name="bt1_04_props" viaboundsprocessor="true"><in group="maps" type="map" name="bt1_04_props" /></content>
+							<content type="mapzip" name="bt1_05" viaboundsprocessor="true"><in group="maps" type="map" name="bt1_05" /></content>
+							<content type="mapzip" name="bt1_05_props" viaboundsprocessor="true"><in group="maps" type="map" name="bt1_05_props" /></content>
+							<content type="mapzip" name="ss1_lod" viaboundsprocessor="true"><in group="maps" type="map" name="ss1_lod" /></content>
+							<content type="mapzip" name="ss1_occl" viaboundsprocessor="true"><in group="maps" type="map" name="ss1_occl" /></content>
+							<content type="mapzip" name="ss1_emissive" viaboundsprocessor="true"><in group="maps" type="map" name="ss1_emissive" /></content>
+							<content type="mapzip" name="ss1_props" viaboundsprocessor="true"><in group="maps" type="map" name="ss1_props" /></content>
+							<content type="mapzip" name="ss1_01" viaboundsprocessor="true"><in group="maps" type="map" name="ss1_01" /></content>
+							<content type="mapzip" name="ss1_01_props" viaboundsprocessor="true"><in group="maps" type="map" name="ss1_01_props" /></content>
+							<content type="mapzip" name="ss1_02" viaboundsprocessor="true"><in group="maps" type="map" name="ss1_02" /></content>
+							<content type="mapzip" name="ss1_02_props" viaboundsprocessor="true"><in group="maps" type="map" name="ss1_02_props" /></content>
+							<content type="mapzip" name="ss1_03" viaboundsprocessor="true"><in group="maps" type="map" name="ss1_03" /></content>
+							<content type="mapzip" name="ss1_03_props" viaboundsprocessor="true"><in group="maps" type="map" name="ss1_03_props" /></content>
+							<content type="mapzip" name="ss1_04" viaboundsprocessor="true"><in group="maps" type="map" name="ss1_04" /></content>
+							<content type="mapzip" name="ss1_04_props" viaboundsprocessor="true"><in group="maps" type="map" name="ss1_04_props" /></content>
+							<content type="mapzip" name="ss1_05" viaboundsprocessor="true"><in group="maps" type="map" name="ss1_05" /></content>
+							<content type="mapzip" name="ss1_05_props" viaboundsprocessor="true"><in group="maps" type="map" name="ss1_05_props" /></content>
+							<content type="mapzip" name="ss1_06" viaboundsprocessor="true"><in group="maps" type="map" name="ss1_06" /></content>
+							<content type="mapzip" name="ss1_06_props" viaboundsprocessor="true"><in group="maps" type="map" name="ss1_06_props" /></content>
+							<content type="mapzip" name="ss1_06b" viaboundsprocessor="true"><in group="maps" type="map" name="ss1_06b" /></content>
+							<content type="mapzip" name="ss1_06b_props" viaboundsprocessor="true"><in group="maps" type="map" name="ss1_06b_props" /></content>
+							<content type="mapzip" name="ss1_07" viaboundsprocessor="true"><in group="maps" type="map" name="ss1_07" /></content>
+							<content type="mapzip" name="ss1_07_props" viaboundsprocessor="true"><in group="maps" type="map" name="ss1_07_props" /></content>
+							<content type="mapzip" name="ss1_08" viaboundsprocessor="true"><in group="maps" type="map" name="ss1_08" /></content>
+							<content type="mapzip" name="ss1_08_props" viaboundsprocessor="true"><in group="maps" type="map" name="ss1_08_props" /></content>
+							<content type="mapzip" name="ss1_09" viaboundsprocessor="true"><in group="maps" type="map" name="ss1_09" /></content>
+							<content type="mapzip" name="ss1_09_props" viaboundsprocessor="true"><in group="maps" type="map" name="ss1_09_props" /></content>
+							<content type="mapzip" name="ss1_10" viaboundsprocessor="true"><in group="maps" type="map" name="ss1_10" /></content>
+							<content type="mapzip" name="ss1_10_props" viaboundsprocessor="true"><in group="maps" type="map" name="ss1_10_props" /></content>
+							<content type="mapzip" name="ss1_11" viaboundsprocessor="true"><in group="maps" type="map" name="ss1_11" /></content>
+							<content type="mapzip" name="ss1_11_props" viaboundsprocessor="true"><in group="maps" type="map" name="ss1_11_props" /></content>
+							<content type="mapzip" name="ss1_12" viaboundsprocessor="true"><in group="maps" type="map" name="ss1_12" /></content>
+							<content type="mapzip" name="ss1_12_props" viaboundsprocessor="true"><in group="maps" type="map" name="ss1_12_props" /></content>
+							<content type="mapzip" name="ss1_13" viaboundsprocessor="true"><in group="maps" type="map" name="ss1_13" /></content>
+							<content type="mapzip" name="ss1_13_props" viaboundsprocessor="true"><in group="maps" type="map" name="ss1_13_props" /></content>
+							<content type="mapzip" name="ss1_14" viaboundsprocessor="true"><in group="maps" type="map" name="ss1_14" /></content>
+							<content type="mapzip" name="ss1_14_props" viaboundsprocessor="true"><in group="maps" type="map" name="ss1_14_props" /></content>
+							<content type="mapzip" name="ss1_rd1" viaboundsprocessor="true"><in group="maps" type="map" name="ss1_rd1" /></content>
+							<content type="mapzip" name="ss1_rd1_props" viaboundsprocessor="true"><in group="maps" type="map" name="ss1_rd1_props" /></content>			
+						</content>
+					</content>
+					
+					<!--
+						GTA5: CityW Assets	
+					-->
+					<content type="group" path="_cityw">
+						<content type="mapzip" name="marina_xr" viaboundsprocessor="true"><in group="maps" type="map" name="marina_xr" /></content>
+					
+						<content type="group" path="beverly_01">
+							
+							<content type="mapzip" name="bh1_lod" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_lod" /></content>
+							<content type="mapzip" name="bh1_emissive" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_emissive" /></content>
+							<content type="mapzip" name="bh1_occl" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_occl" /></content>
+							<content type="mapzip" name="bh1_props" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_props" /></content>
+							<content type="mapzip" name="bh1_01" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_01" /></content>
+							<content type="mapzip" name="bh1_01_props" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_01_props" /></content>
+							<content type="mapzip" name="bh1_02" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_02" /></content>
+							<content type="mapzip" name="bh1_02_props" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_02_props" /></content>
+							<content type="mapzip" name="bh1_03" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_03" /></content>
+							<content type="mapzip" name="bh1_03_props" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_03_props" /></content>
+							<content type="mapzip" name="bh1_04" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_04" /></content>
+							<content type="mapzip" name="bh1_04_props" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_04_props" /></content>
+							<content type="mapzip" name="bh1_05" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_05" /></content>
+							<content type="mapzip" name="bh1_05_props" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_05_props" /></content>
+							<content type="mapzip" name="bh1_06" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_06" /></content>
+							<content type="mapzip" name="bh1_06_props" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_06_props" /></content>
+							<content type="mapzip" name="bh1_07" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_07" /></content>
+							<content type="mapzip" name="bh1_07_props" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_07_props" /></content>
+							<content type="mapzip" name="bh1_08" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_08" /></content>
+							<content type="mapzip" name="bh1_08_props" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_08_props" /></content>
+							<content type="mapzip" name="bh1_09" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_09" /></content>
+							<content type="mapzip" name="bh1_09_props" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_09_props" /></content>
+							<content type="mapzip" name="bh1_11" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_11" /></content>
+							<content type="mapzip" name="bh1_11_props" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_11_props" /></content>
+							<content type="mapzip" name="bh1_13" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_13" /></content>
+							<content type="mapzip" name="bh1_13_props" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_13_props" /></content>
+							<content type="mapzip" name="bh1_14" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_14" /></content>
+							<content type="mapzip" name="bh1_14_props" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_14_props" /></content>
+							<content type="mapzip" name="bh1_15" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_15" /></content>
+							<content type="mapzip" name="bh1_15_props" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_15_props" /></content>
+							<content type="mapzip" name="bh1_16" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_16" /></content>
+							<content type="mapzip" name="bh1_16_props" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_16_props" /></content>
+							<content type="mapzip" name="bh1_17" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_17" /></content>
+							<content type="mapzip" name="bh1_17_props" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_17_props" /></content>
+							<content type="mapzip" name="bh1_18" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_18" /></content>
+							<content type="mapzip" name="bh1_18_props" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_18_props" /></content>
+							<content type="mapzip" name="bh1_20" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_20" /></content>
+							<content type="mapzip" name="bh1_20_props" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_20_props" /></content>
+							<content type="mapzip" name="bh1_21" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_21" /></content>
+							<content type="mapzip" name="bh1_21_props" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_21_props" /></content>
+							<content type="mapzip" name="bh1_22" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_22" /></content>
+							<content type="mapzip" name="bh1_22_props" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_22_props" /></content>
+							<content type="mapzip" name="bh1_29" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_29" /></content>
+							<content type="mapzip" name="bh1_29_props" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_29_props" /></content>
+							<content type="mapzip" name="bh1_30" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_30" /></content>
+							<content type="mapzip" name="bh1_30_props" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_30_props" /></content>
+							<content type="mapzip" name="bh1_31" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_31" /></content>
+							<content type="mapzip" name="bh1_31_props" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_31_props" /></content>
+							<content type="mapzip" name="bh1_32" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_32" /></content>
+							<content type="mapzip" name="bh1_32_props" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_32_props" /></content>
+							<content type="mapzip" name="bh1_33" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_33" /></content>
+							<content type="mapzip" name="bh1_33_props" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_33_props" /></content>
+							<content type="mapzip" name="bh1_34" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_34" /></content>
+							<content type="mapzip" name="bh1_34_props" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_34_props" /></content>
+							<content type="mapzip" name="bh1_35" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_35" /></content>
+							<content type="mapzip" name="bh1_35_props" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_35_props" /></content>
+							<content type="mapzip" name="bh1_36" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_36" /></content>
+							<content type="mapzip" name="bh1_36_props" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_36_props" /></content>
+							<content type="mapzip" name="bh1_37" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_37" /></content>
+							<content type="mapzip" name="bh1_37_props" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_37_props" /></content>
+							<content type="mapzip" name="bh1_38" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_38" /></content>
+							<content type="mapzip" name="bh1_38_props" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_38_props" /></content>
+							<content type="mapzip" name="bh1_39" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_39" /></content>
+							<content type="mapzip" name="bh1_39_props" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_39_props" /></content>
+							<content type="mapzip" name="bh1_40" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_40" /></content>
+							<content type="mapzip" name="bh1_40_props" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_40_props" /></content>
+							<content type="mapzip" name="bh1_42" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_42" /></content>
+							<content type="mapzip" name="bh1_42_props" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_42_props" /></content>
+							<content type="mapzip" name="bh1_42b" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_42b" /></content>
+							<content type="mapzip" name="bh1_42b_props" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_42b_props" /></content>
+							<content type="mapzip" name="bh1_43" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_43" /></content>
+							<content type="mapzip" name="bh1_43_props" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_43_props" /></content>
+							<content type="mapzip" name="bh1_44" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_44" /></content>
+							<content type="mapzip" name="bh1_44_props" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_44_props" /></content>
+							<content type="mapzip" name="bh1_45" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_45" /></content>
+							<content type="mapzip" name="bh1_45_props" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_45_props" /></content>
+							<content type="mapzip" name="bh1_46" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_46" /></content>
+							<content type="mapzip" name="bh1_46_props" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_46_props" /></content>
+							<content type="mapzip" name="bh1_46b" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_46b" /></content>
+							<content type="mapzip" name="bh1_46b_props" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_46b_props" /></content>
+							<content type="mapzip" name="bh1_47" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_47" /></content>
+							<content type="mapzip" name="bh1_47_props" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_47_props" /></content>
+							<content type="mapzip" name="bh1_48" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_48" /></content>
+							<content type="mapzip" name="bh1_48_props" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_48_props" /></content>
+							<content type="mapzip" name="bh1_49" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_49" /></content>
+							<content type="mapzip" name="bh1_49_props" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_49_props" /></content>
+							<content type="mapzip" name="bh1_49b" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_49b" /></content>
+							<content type="mapzip" name="bh1_49b_props" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_49b_props" /></content>
+							<content type="mapzip" name="bh1_rd" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_rd" /></content>
+							<content type="mapzip" name="bh1_rd2" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_rd2" /></content>
+							<content type="mapzip" name="bh1_rd_props" viaboundsprocessor="true"><in group="maps" type="map" name="bh1_rd_props" /></content>
+						</content>
+						<content type="group" path="SantaMon_01">		
+							
+							<content type="mapzip" name="sm_lod" viaboundsprocessor="true"><in group="maps" type="map" name="sm_lod" /></content>
+							<content type="mapzip" name="sm_emissive" viaboundsprocessor="true"><in group="maps" type="map" name="sm_emissive" /></content>
+							<content type="mapzip" name="sm_occl" viaboundsprocessor="true"><in group="maps" type="map" name="sm_occl" /></content>
+							<content type="mapzip" name="sm_props" viaboundsprocessor="true"><in group="maps" type="map" name="sm_props" /></content>
+							<content type="mapzip" name="sm_01" viaboundsprocessor="true"><in group="maps" type="map" name="sm_01" /></content>
+							<content type="mapzip" name="sm_01_props" viaboundsprocessor="true"><in group="maps" type="map" name="sm_01_props" /></content>
+							<content type="mapzip" name="sm_06" viaboundsprocessor="true"><in group="maps" type="map" name="sm_06" /></content>
+							<content type="mapzip" name="sm_06_props" viaboundsprocessor="true"><in group="maps" type="map" name="sm_06_props" /></content>
+							<content type="mapzip" name="sm_07" viaboundsprocessor="true"><in group="maps" type="map" name="sm_07" /></content>
+							<content type="mapzip" name="sm_07_props" viaboundsprocessor="true"><in group="maps" type="map" name="sm_07_props" /></content>
+							<content type="mapzip" name="sm_09" viaboundsprocessor="true"><in group="maps" type="map" name="sm_09" /></content>
+							<content type="mapzip" name="sm_09_props" viaboundsprocessor="true"><in group="maps" type="map" name="sm_09_props" /></content>
+							<content type="mapzip" name="sm_10" viaboundsprocessor="true"><in group="maps" type="map" name="sm_10" /></content>
+							<content type="mapzip" name="sm_10_props" viaboundsprocessor="true"><in group="maps" type="map" name="sm_10_props" /></content>
+							<content type="mapzip" name="sm_11" viaboundsprocessor="true"><in group="maps" type="map" name="sm_11" /></content>
+							<content type="mapzip" name="sm_11_props" viaboundsprocessor="true"><in group="maps" type="map" name="sm_11_props" /></content>
+							<content type="mapzip" name="sm_12" viaboundsprocessor="true"><in group="maps" type="map" name="sm_12" /></content>
+							<content type="mapzip" name="sm_12_props" viaboundsprocessor="true"><in group="maps" type="map" name="sm_12_props" /></content>
+							<content type="mapzip" name="sm_13" viaboundsprocessor="true"><in group="maps" type="map" name="sm_13" /></content>
+							<content type="mapzip" name="sm_13_props" viaboundsprocessor="true"><in group="maps" type="map" name="sm_13_props" /></content>
+							<content type="mapzip" name="sm_14" viaboundsprocessor="true"><in group="maps" type="map" name="sm_14" /></content>
+							<content type="mapzip" name="sm_14_props" viaboundsprocessor="true"><in group="maps" type="map" name="sm_14_props" /></content>
+							<content type="mapzip" name="sm_15" viaboundsprocessor="true"><in group="maps" type="map" name="sm_15" /></content>
+							<content type="mapzip" name="sm_15_props" viaboundsprocessor="true"><in group="maps" type="map" name="sm_15_props" /></content>
+							<content type="mapzip" name="sm_16" viaboundsprocessor="true"><in group="maps" type="map" name="sm_16" /></content>
+							<content type="mapzip" name="sm_16_props" viaboundsprocessor="true"><in group="maps" type="map" name="sm_16_props" /></content>
+							<content type="mapzip" name="sm_17" viaboundsprocessor="true"><in group="maps" type="map" name="sm_17" /></content>
+							<content type="mapzip" name="sm_17_props" viaboundsprocessor="true"><in group="maps" type="map" name="sm_17_props" /></content>
+							<content type="mapzip" name="sm_18" viaboundsprocessor="true"><in group="maps" type="map" name="sm_18" /></content>
+							<content type="mapzip" name="sm_18_props" viaboundsprocessor="true"><in group="maps" type="map" name="sm_18_props" /></content>
+							<content type="mapzip" name="sm_19" viaboundsprocessor="true"><in group="maps" type="map" name="sm_19" /></content>
+							<content type="mapzip" name="sm_19_props" viaboundsprocessor="true"><in group="maps" type="map" name="sm_19_props" /></content>
+							<content type="mapzip" name="sm_20" viaboundsprocessor="true"><in group="maps" type="map" name="sm_20" /></content>
+							<content type="mapzip" name="sm_20_props" viaboundsprocessor="true"><in group="maps" type="map" name="sm_20_props" /></content>
+							<content type="mapzip" name="sm_21" viaboundsprocessor="true"><in group="maps" type="map" name="sm_21" /></content>
+							<content type="mapzip" name="sm_21_props" viaboundsprocessor="true"><in group="maps" type="map" name="sm_21_props" /></content>
+							<content type="mapzip" name="sm_22" viaboundsprocessor="true"><in group="maps" type="map" name="sm_22" /></content>
+							<content type="mapzip" name="sm_22_props" viaboundsprocessor="true"><in group="maps" type="map" name="sm_22_props" /></content>
+							<content type="mapzip" name="sm_23" viaboundsprocessor="true"><in group="maps" type="map" name="sm_23" /></content>
+							<content type="mapzip" name="sm_23_props" viaboundsprocessor="true"><in group="maps" type="map" name="sm_23_props" /></content>
+							<content type="mapzip" name="sm_24" viaboundsprocessor="true"><in group="maps" type="map" name="sm_24" /></content>
+							<content type="mapzip" name="sm_24_props" viaboundsprocessor="true"><in group="maps" type="map" name="sm_24_props" /></content>
+							<content type="mapzip" name="sm_25" viaboundsprocessor="true"><in group="maps" type="map" name="sm_25" /></content>
+							<content type="mapzip" name="sm_25_props" viaboundsprocessor="true"><in group="maps" type="map" name="sm_25_props" /></content>
+							<content type="mapzip" name="sm_26" viaboundsprocessor="true"><in group="maps" type="map" name="sm_26" /></content>
+							<content type="mapzip" name="sm_26_props" viaboundsprocessor="true"><in group="maps" type="map" name="sm_26_props" /></content>
+							<content type="mapzip" name="sm_27" viaboundsprocessor="true"><in group="maps" type="map" name="sm_27" /></content>
+							<content type="mapzip" name="sm_27_props" viaboundsprocessor="true"><in group="maps" type="map" name="sm_27_props" /></content>
+							<content type="mapzip" name="sm_rd" viaboundsprocessor="true"><in group="maps" type="map" name="sm_rd" /></content>
+							<content type="mapzip" name="sm_rd_props" viaboundsprocessor="true"><in group="maps" type="map" name="sm_rd_props" /></content>
+							<content type="mapzip" name="sm_boat" viaboundsprocessor="true"><in group="maps" type="map" name="sm_boat" /></content>
+						</content>						
+						<content type="group" path="venice_01">		
+							
+							<content type="mapzip" name="vb_lod" viaboundsprocessor="true"><in group="maps" type="map" name="vb_lod" /></content>
+							<content type="mapzip" name="vb_occl" viaboundsprocessor="true"><in group="maps" type="map" name="vb_occl" /></content>
+							<content type="mapzip" name="vb_emissive" viaboundsprocessor="true"><in group="maps" type="map" name="vb_emissive" /></content>
+							<content type="mapzip" name="vb_props" viaboundsprocessor="true"><in group="maps" type="map" name="vb_props" /></content>
+							<content type="mapzip" name="vb_01" viaboundsprocessor="true"><in group="maps" type="map" name="vb_01" /></content>
+							<content type="mapzip" name="vb_01_props" viaboundsprocessor="true"><in group="maps" type="map" name="vb_01_props" /></content>
+							<content type="mapzip" name="vb_02" viaboundsprocessor="true"><in group="maps" type="map" name="vb_02" /></content>
+							<content type="mapzip" name="vb_02_props" viaboundsprocessor="true"><in group="maps" type="map" name="vb_02_props" /></content>
+							<content type="mapzip" name="vb_03" viaboundsprocessor="true"><in group="maps" type="map" name="vb_03" /></content>
+							<content type="mapzip" name="vb_03_props" viaboundsprocessor="true"><in group="maps" type="map" name="vb_03_props" /></content>
+							<content type="mapzip" name="vb_04" viaboundsprocessor="true"><in group="maps" type="map" name="vb_04" /></content>
+							<content type="mapzip" name="vb_04_props" viaboundsprocessor="true"><in group="maps" type="map" name="vb_04_props" /></content>
+							<content type="mapzip" name="vb_05" viaboundsprocessor="true"><in group="maps" type="map" name="vb_05" /></content>
+							<content type="mapzip" name="vb_05_props" viaboundsprocessor="true"><in group="maps" type="map" name="vb_05_props" /></content>
+							<content type="mapzip" name="vb_07" viaboundsprocessor="true"><in group="maps" type="map" name="vb_07" /></content>
+							<content type="mapzip" name="vb_07_props" viaboundsprocessor="true"><in group="maps" type="map" name="vb_07_props" /></content>
+							<content type="mapzip" name="vb_08" viaboundsprocessor="true"><in group="maps" type="map" name="vb_08" /></content>
+							<content type="mapzip" name="vb_08_props" viaboundsprocessor="true"><in group="maps" type="map" name="vb_08_props" /></content>
+							<content type="mapzip" name="vb_09" viaboundsprocessor="true"><in group="maps" type="map" name="vb_09" /></content>
+							<content type="mapzip" name="vb_09_props" viaboundsprocessor="true"><in group="maps" type="map" name="vb_09_props" /></content>
+							<content type="mapzip" name="vb_10" viaboundsprocessor="true"><in group="maps" type="map" name="vb_10" /></content>
+							<content type="mapzip" name="vb_10_props" viaboundsprocessor="true"><in group="maps" type="map" name="vb_10_props" /></content>
+							<content type="mapzip" name="vb_17" viaboundsprocessor="true"><in group="maps" type="map" name="vb_17" /></content>
+							<content type="mapzip" name="vb_17_props" viaboundsprocessor="true"><in group="maps" type="map" name="vb_17_props" /></content>
+							<content type="mapzip" name="vb_18" viaboundsprocessor="true"><in group="maps" type="map" name="vb_18" /></content>
+							<content type="mapzip" name="vb_18_props" viaboundsprocessor="true"><in group="maps" type="map" name="vb_18_props" /></content>
+							<content type="mapzip" name="vb_19" viaboundsprocessor="true"><in group="maps" type="map" name="vb_19" /></content>
+							<content type="mapzip" name="vb_19_props" viaboundsprocessor="true"><in group="maps" type="map" name="vb_19_props" /></content>
+							<content type="mapzip" name="vb_20" viaboundsprocessor="true"><in group="maps" type="map" name="vb_20" /></content>
+							<content type="mapzip" name="vb_20_props" viaboundsprocessor="true"><in group="maps" type="map" name="vb_20_props" /></content>
+							<content type="mapzip" name="vb_21" viaboundsprocessor="true"><in group="maps" type="map" name="vb_21" /></content>
+							<content type="mapzip" name="vb_21_props" viaboundsprocessor="true"><in group="maps" type="map" name="vb_21_props" /></content>
+							<content type="mapzip" name="vb_22" viaboundsprocessor="true"><in group="maps" type="map" name="vb_22" /></content>
+							<content type="mapzip" name="vb_22_props" viaboundsprocessor="true"><in group="maps" type="map" name="vb_22_props" /></content>
+							<content type="mapzip" name="vb_23" viaboundsprocessor="true"><in group="maps" type="map" name="vb_23" /></content>
+							<content type="mapzip" name="vb_23_props" viaboundsprocessor="true"><in group="maps" type="map" name="vb_23_props" /></content>
+							<content type="mapzip" name="vb_24" viaboundsprocessor="true"><in group="maps" type="map" name="vb_24" /></content>
+							<content type="mapzip" name="vb_24_props" viaboundsprocessor="true"><in group="maps" type="map" name="vb_24_props" /></content>
+							<content type="mapzip" name="vb_25" viaboundsprocessor="true"><in group="maps" type="map" name="vb_25" /></content>
+							<content type="mapzip" name="vb_25_props" viaboundsprocessor="true"><in group="maps" type="map" name="vb_25_props" /></content>
+							<content type="mapzip" name="vb_26" viaboundsprocessor="true"><in group="maps" type="map" name="vb_26" /></content>
+							<content type="mapzip" name="vb_26_props" viaboundsprocessor="true"><in group="maps" type="map" name="vb_26_props" /></content>
+							<content type="mapzip" name="vb_27" viaboundsprocessor="true"><in group="maps" type="map" name="vb_27" /></content>
+							<content type="mapzip" name="vb_27_props" viaboundsprocessor="true"><in group="maps" type="map" name="vb_27_props" /></content>
+							<content type="mapzip" name="vb_28" viaboundsprocessor="true"><in group="maps" type="map" name="vb_28" /></content>
+							<content type="mapzip" name="vb_28_props" viaboundsprocessor="true"><in group="maps" type="map" name="vb_28_props" /></content>
+							<content type="mapzip" name="vb_29" viaboundsprocessor="true"><in group="maps" type="map" name="vb_29" /></content>
+							<content type="mapzip" name="vb_29_props" viaboundsprocessor="true"><in group="maps" type="map" name="vb_29_props" /></content>
+							<content type="mapzip" name="vb_30" viaboundsprocessor="true"><in group="maps" type="map" name="vb_30" /></content>
+							<content type="mapzip" name="vb_30_props" viaboundsprocessor="true"><in group="maps" type="map" name="vb_30_props" /></content>
+							<content type="mapzip" name="vb_31" viaboundsprocessor="true"><in group="maps" type="map" name="vb_31" /></content>
+							<content type="mapzip" name="vb_31_props" viaboundsprocessor="true"><in group="maps" type="map" name="vb_31_props" /></content>
+							<content type="mapzip" name="vb_32" viaboundsprocessor="true"><in group="maps" type="map" name="vb_32" /></content>
+							<content type="mapzip" name="vb_32_props" viaboundsprocessor="true"><in group="maps" type="map" name="vb_32_props" /></content>
+							<content type="mapzip" name="vb_33" viaboundsprocessor="true"><in group="maps" type="map" name="vb_33" /></content>
+							<content type="mapzip" name="vb_33_props" viaboundsprocessor="true"><in group="maps" type="map" name="vb_33_props" /></content>
+							<content type="mapzip" name="vb_34" viaboundsprocessor="true"><in group="maps" type="map" name="vb_34" /></content>
+							<content type="mapzip" name="vb_34_props" viaboundsprocessor="true"><in group="maps" type="map" name="vb_34_props" /></content>
+							<content type="mapzip" name="vb_35" viaboundsprocessor="true"><in group="maps" type="map" name="vb_35" /></content>
+							<content type="mapzip" name="vb_35_props" viaboundsprocessor="true"><in group="maps" type="map" name="vb_35_props" /></content>
+							<content type="mapzip" name="vb_35b" viaboundsprocessor="true"><in group="maps" type="map" name="vb_35b" /></content>
+							<content type="mapzip" name="vb_36" viaboundsprocessor="true"><in group="maps" type="map" name="vb_36" /></content>
+							<content type="mapzip" name="vb_36_props" viaboundsprocessor="true"><in group="maps" type="map" name="vb_36_props" /></content>
+							<content type="mapzip" name="vb_38" viaboundsprocessor="true"><in group="maps" type="map" name="vb_38" /></content>
+							<content type="mapzip" name="vb_38_props" viaboundsprocessor="true"><in group="maps" type="map" name="vb_38_props" /></content>
+							<content type="mapzip" name="vb_39" viaboundsprocessor="true"><in group="maps" type="map" name="vb_39" /></content>
+							<content type="mapzip" name="vb_39_props" viaboundsprocessor="true"><in group="maps" type="map" name="vb_39_props" /></content>
+							<content type="mapzip" name="vb_43" viaboundsprocessor="true"><in group="maps" type="map" name="vb_43" /></content>
+							<content type="mapzip" name="vb_43_props" viaboundsprocessor="true"><in group="maps" type="map" name="vb_43_props" /></content>
+							<content type="mapzip" name="vb_44" viaboundsprocessor="true"><in group="maps" type="map" name="vb_44" /></content>
+							<content type="mapzip" name="vb_44_props" viaboundsprocessor="true"><in group="maps" type="map" name="vb_44_props" /></content>
+							<content type="mapzip" name="vb_rd" viaboundsprocessor="true"><in group="maps" type="map" name="vb_rd" /></content>
+							<content type="mapzip" name="vb_rd_props" viaboundsprocessor="true"><in group="maps" type="map" name="vb_rd_props" /></content>
+							<content type="mapzip" name="vb_ca" viaboundsprocessor="true"><in group="maps" type="map" name="vb_ca" /></content>
+							<content type="mapzip" name="vb_ca_props" viaboundsprocessor="true"><in group="maps" type="map" name="vb_ca_props" /></content>
+							<content type="mapzip" name="vb_rv" viaboundsprocessor="true"><in group="maps" type="map" name="vb_rv" /></content>
+							<content type="mapzip" name="vb_rv_props" viaboundsprocessor="true"><in group="maps" type="map" name="vb_rv_props" /></content>
+						</content>						
+						<content type="group" path="airport_01">		
+							
+							<content type="mapzip" name="ap1_lod" viaboundsprocessor="true"><in group="maps" type="map" name="ap1_lod" /></content>
+							<content type="mapzip" name="ap1_emissive" viaboundsprocessor="true"><in group="maps" type="map" name="ap1_emissive" /></content>
+							<content type="mapzip" name="ap1_occl" viaboundsprocessor="true"><in group="maps" type="map" name="ap1_occl" /></content>
+							<content type="mapzip" name="ap1_01_a" viaboundsprocessor="true"><in group="maps" type="map" name="ap1_01_a" /></content>
+							<content type="mapzip" name="ap1_01_b" viaboundsprocessor="true"><in group="maps" type="map" name="ap1_01_b" /></content>
+							<content type="mapzip" name="ap1_01_c" viaboundsprocessor="true"><in group="maps" type="map" name="ap1_01_c" /></content>
+							<content type="mapzip" name="ap1_01_d" viaboundsprocessor="true"><in group="maps" type="map" name="ap1_01_d" /></content>
+							<content type="mapzip" name="ap1_01_props" viaboundsprocessor="true"><in group="maps" type="map" name="ap1_01_props" /></content>
+							<content type="mapzip" name="ap1_02" viaboundsprocessor="true"><in group="maps" type="map" name="ap1_02" /></content>
+							<content type="mapzip" name="ap1_02_props" viaboundsprocessor="true"><in group="maps" type="map" name="ap1_02_props" /></content>
+							<content type="mapzip" name="ap1_03" viaboundsprocessor="true"><in group="maps" type="map" name="ap1_03" /></content>
+							<content type="mapzip" name="ap1_03_props" viaboundsprocessor="true"><in group="maps" type="map" name="ap1_03_props" /></content>
+							<content type="mapzip" name="ap1_04" viaboundsprocessor="true"><in group="maps" type="map" name="ap1_04" /></content>
+							<content type="mapzip" name="ap1_04_props" viaboundsprocessor="true"><in group="maps" type="map" name="ap1_04_props" /></content>	
+						</content>
+						<content type="group" path="koreatown_01">		
+							
+							<content type="mapzip" name="kt1_rd" viaboundsprocessor="true"><in group="maps" type="map" name="kt1_rd" /></content>
+							<content type="mapzip" name="kt1_rd_props" viaboundsprocessor="true"><in group="maps" type="map" name="kt1_rd_props" /></content>
+							<content type="mapzip" name="kt1_lod" viaboundsprocessor="true"><in group="maps" type="map" name="kt1_lod" /></content>
+							<content type="mapzip" name="kt1_emissive" viaboundsprocessor="true"><in group="maps" type="map" name="kt1_emissive" /></content>
+							<content type="mapzip" name="kt1_occl" viaboundsprocessor="true"><in group="maps" type="map" name="kt1_occl" /></content>
+							<content type="mapzip" name="kt1_props" viaboundsprocessor="true"><in group="maps" type="map" name="kt1_props" /></content>
+							<content type="mapzip" name="kt1_00" viaboundsprocessor="true"><in group="maps" type="map" name="kt1_00" /></content>
+							<content type="mapzip" name="kt1_00_props" viaboundsprocessor="true"><in group="maps" type="map" name="kt1_00_props" /></content>							
+							<content type="mapzip" name="kt1_01" viaboundsprocessor="true"><in group="maps" type="map" name="kt1_01" /></content>
+							<content type="mapzip" name="kt1_01_props" viaboundsprocessor="true"><in group="maps" type="map" name="kt1_01_props" /></content>
+							<content type="mapzip" name="kt1_02" viaboundsprocessor="true"><in group="maps" type="map" name="kt1_02" /></content>
+							<content type="mapzip" name="kt1_02_props" viaboundsprocessor="true"><in group="maps" type="map" name="kt1_02_props" /></content>
+							<content type="mapzip" name="kt1_03" viaboundsprocessor="true"><in group="maps" type="map" name="kt1_03" /></content>
+							<content type="mapzip" name="kt1_03_props" viaboundsprocessor="true"><in group="maps" type="map" name="kt1_03_props" /></content>
+							<content type="mapzip" name="kt1_04" viaboundsprocessor="true"><in group="maps" type="map" name="kt1_04" /></content>
+							<content type="mapzip" name="kt1_04_props" viaboundsprocessor="true"><in group="maps" type="map" name="kt1_04_props" /></content>
+							<content type="mapzip" name="kt1_05" viaboundsprocessor="true"><in group="maps" type="map" name="kt1_05" /></content>
+							<content type="mapzip" name="kt1_05_props" viaboundsprocessor="true"><in group="maps" type="map" name="kt1_05_props" /></content>
+							<content type="mapzip" name="kt1_06" viaboundsprocessor="true"><in group="maps" type="map" name="kt1_06" /></content>
+							<content type="mapzip" name="kt1_06_props" viaboundsprocessor="true"><in group="maps" type="map" name="kt1_06_props" /></content>
+							<content type="mapzip" name="kt1_07" viaboundsprocessor="true"><in group="maps" type="map" name="kt1_07" /></content>
+							<content type="mapzip" name="kt1_07_props" viaboundsprocessor="true"><in group="maps" type="map" name="kt1_07_props" /></content>
+							<content type="mapzip" name="kt1_08" viaboundsprocessor="true"><in group="maps" type="map" name="kt1_08" /></content>
+							<content type="mapzip" name="kt1_08_props" viaboundsprocessor="true"><in group="maps" type="map" name="kt1_08_props" /></content>
+							<content type="mapzip" name="kt1_09" viaboundsprocessor="true"><in group="maps" type="map" name="kt1_09" /></content>
+							<content type="mapzip" name="kt1_09_props" viaboundsprocessor="true"><in group="maps" type="map" name="kt1_09_props" /></content>
+							<content type="mapzip" name="kt1_10" viaboundsprocessor="true"><in group="maps" type="map" name="kt1_10" /></content>
+							<content type="mapzip" name="kt1_10_props" viaboundsprocessor="true"><in group="maps" type="map" name="kt1_10_props" /></content>
+							<content type="mapzip" name="kt1_11" viaboundsprocessor="true"><in group="maps" type="map" name="kt1_11" /></content>
+							<content type="mapzip" name="kt1_11_props" viaboundsprocessor="true"><in group="maps" type="map" name="kt1_11_props" /></content>
+							<content type="mapzip" name="kt1_12" viaboundsprocessor="true"><in group="maps" type="map" name="kt1_12" /></content>
+							<content type="mapzip" name="kt1_12_props" viaboundsprocessor="true"><in group="maps" type="map" name="kt1_12_props" /></content>
+							<content type="mapzip" name="kt1_13" viaboundsprocessor="true"><in group="maps" type="map" name="kt1_13" /></content>
+							<content type="mapzip" name="kt1_13_props" viaboundsprocessor="true"><in group="maps" type="map" name="kt1_13_props" /></content>
+							<content type="mapzip" name="kt1_14" viaboundsprocessor="true"><in group="maps" type="map" name="kt1_14" /></content>
+							<content type="mapzip" name="kt1_14_props" viaboundsprocessor="true"><in group="maps" type="map" name="kt1_14_props" /></content>
+							<content type="mapzip" name="kt1_15" viaboundsprocessor="true"><in group="maps" type="map" name="kt1_15" /></content>
+							<content type="mapzip" name="kt1_15_props" viaboundsprocessor="true"><in group="maps" type="map" name="kt1_15_props" /></content>
+							<content type="mapzip" name="kt1_16" viaboundsprocessor="true"><in group="maps" type="map" name="kt1_16" /></content>
+							<content type="mapzip" name="kt1_16_props" viaboundsprocessor="true"><in group="maps" type="map" name="kt1_16_props" /></content>
+							<content type="mapzip" name="kt1_17" viaboundsprocessor="true"><in group="maps" type="map" name="kt1_17" /></content>
+							<content type="mapzip" name="kt1_17_props" viaboundsprocessor="true"><in group="maps" type="map" name="kt1_17_props" /></content>
+						</content>
+						<content type="group" path="sanpedro_01">		
+							
+							<content type="mapzip" name="sp1_lod" viaboundsprocessor="true"><in group="maps" type="map" name="sp1_lod" /></content>
+							<content type="mapzip" name="sp1_emissive" viaboundsprocessor="true"><in group="maps" type="map" name="sp1_emissive" /></content>
+							<content type="mapzip" name="sp1_occl" viaboundsprocessor="true"><in group="maps" type="map" name="sp1_occl" /></content>
+							<content type="mapzip" name="sp1_props" viaboundsprocessor="true"><in group="maps" type="map" name="sp1_props" /></content>
+							<content type="mapzip" name="sp1_01" viaboundsprocessor="true"><in group="maps" type="map" name="sp1_01" /></content>
+							<content type="mapzip" name="sp1_01_props" viaboundsprocessor="true"><in group="maps" type="map" name="sp1_01_props" /></content>
+							<content type="mapzip" name="sp1_03" viaboundsprocessor="true"><in group="maps" type="map" name="sp1_03" /></content>
+							<content type="mapzip" name="sp1_03_props" viaboundsprocessor="true"><in group="maps" type="map" name="sp1_03_props" /></content>
+							<content type="mapzip" name="sp1_04" viaboundsprocessor="true"><in group="maps" type="map" name="sp1_04" /></content>
+							<content type="mapzip" name="sp1_04_props" viaboundsprocessor="true"><in group="maps" type="map" name="sp1_04_props" /></content>
+							<content type="mapzip" name="sp1_05" viaboundsprocessor="true"><in group="maps" type="map" name="sp1_05" /></content>
+							<content type="mapzip" name="sp1_05_props" viaboundsprocessor="true"><in group="maps" type="map" name="sp1_05_props" /></content>
+							<content type="mapzip" name="sp1_06" viaboundsprocessor="true"><in group="maps" type="map" name="sp1_06" /></content>
+							<content type="mapzip" name="sp1_06_props" viaboundsprocessor="true"><in group="maps" type="map" name="sp1_06_props" /></content>
+							<content type="mapzip" name="sp1_07" viaboundsprocessor="true"><in group="maps" type="map" name="sp1_07" /></content>
+							<content type="mapzip" name="sp1_07_props" viaboundsprocessor="true"><in group="maps" type="map" name="sp1_07_props" /></content>
+							<content type="mapzip" name="sp1_10" viaboundsprocessor="true"><in group="maps" type="map" name="sp1_10" /></content>
+							<content type="mapzip" name="sp1_10_props" viaboundsprocessor="true"><in group="maps" type="map" name="sp1_10_props" /></content>
+							<content type="mapzip" name="sp1_11" viaboundsprocessor="true"><in group="maps" type="map" name="sp1_11" /></content>
+							<content type="mapzip" name="sp1_11_props" viaboundsprocessor="true"><in group="maps" type="map" name="sp1_11_props" /></content>
+							<content type="mapzip" name="sp1_12" viaboundsprocessor="true"><in group="maps" type="map" name="sp1_12" /></content>
+							<content type="mapzip" name="sp1_12_props" viaboundsprocessor="true"><in group="maps" type="map" name="sp1_12_props" /></content>
+							<content type="mapzip" name="sp1_rd" viaboundsprocessor="true"><in group="maps" type="map" name="sp1_rd" /></content>
+							<content type="mapzip" name="sp1_rd_props" viaboundsprocessor="true"><in group="maps" type="map" name="sp1_rd_props" /></content>
+						</content>
+					</content>
+						
+					<!--
+						GTA5: Hills Assets	
+					-->							
+					<content type="group" path="_Hills">
+						<content type="mapzip" name="cs_xref" viaboundsprocessor="true"><in group="maps" type="map" name="cs_xref" /></content>
+										
+						<content type="group" path="Country_01">
+							
+							<content type="mapzip" name="cs1_lod" viaboundsprocessor="true"><in group="maps" type="map" name="cs1_lod" /></content>
+							<content type="mapzip" name="cs1_lod2" viaboundsprocessor="true"><in group="maps" type="map" name="cs1_lod2" /></content>
+							<content type="mapzip" name="cs1_lod3" viaboundsprocessor="true"><in group="maps" type="map" name="cs1_lod3" /></content>
+							<content type="mapzip" name="cs1_occl" viaboundsprocessor="true"><in group="maps" type="map" name="cs1_occl" /></content>
+							<content type="mapzip" name="cs1_far_occl" viaboundsprocessor="true"><in group="maps" type="map" name="cs1_far_occl" /></content>
+							
+							<content type="mapzip" name="cs1_07_sea" viaboundsprocessor="true"><in group="maps" type="map" name="cs1_07_sea" /></content>
+							<content type="mapzip" name="cs1_07_sea_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs1_07_sea_props" /></content>
+							<content type="mapzip" name="cs1_08_sea" viaboundsprocessor="true"><in group="maps" type="map" name="cs1_08_sea" /></content>
+							<content type="mapzip" name="cs1_08_sea_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs1_08_sea_props" /></content>
+							<content type="mapzip" name="cs1_09_sea" viaboundsprocessor="true"><in group="maps" type="map" name="cs1_09_sea" /></content>
+							<content type="mapzip" name="cs1_09_sea_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs1_09_sea_props" /></content>
+											
+							<content type="mapzip" name="cs1_01" viaboundsprocessor="true"><in group="maps" type="map" name="cs1_01" /></content>
+							<content type="mapzip" name="cs1_01_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs1_01_props" /></content>	
+							<content type="mapzip" name="cs1_02" viaboundsprocessor="true"><in group="maps" type="map" name="cs1_02" /></content>
+							<content type="mapzip" name="cs1_02_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs1_02_props" /></content>	
+							<content type="mapzip" name="cs1_03" viaboundsprocessor="true"><in group="maps" type="map" name="cs1_03" /></content>
+							<content type="mapzip" name="cs1_03_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs1_03_props" /></content>	
+							<content type="mapzip" name="cs1_04" viaboundsprocessor="true"><in group="maps" type="map" name="cs1_04" /></content>
+							<content type="mapzip" name="cs1_04_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs1_04_props" /></content>	
+							<content type="mapzip" name="cs1_05" viaboundsprocessor="true"><in group="maps" type="map" name="cs1_05" /></content>
+							<content type="mapzip" name="cs1_05_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs1_05_props" /></content>	
+							<content type="mapzip" name="cs1_06" viaboundsprocessor="true"><in group="maps" type="map" name="cs1_06" /></content>
+							<content type="mapzip" name="cs1_06_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs1_06_props" /></content>
+							<content type="mapzip" name="cs1_07" viaboundsprocessor="true"><in group="maps" type="map" name="cs1_07" /></content>
+							<content type="mapzip" name="cs1_07_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs1_07_props" /></content>	
+							<content type="mapzip" name="cs1_08" viaboundsprocessor="true"><in group="maps" type="map" name="cs1_08" /></content>
+							<content type="mapzip" name="cs1_08_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs1_08_props" /></content>	
+							<content type="mapzip" name="cs1_09" viaboundsprocessor="true"><in group="maps" type="map" name="cs1_09" /></content>
+							<content type="mapzip" name="cs1_09_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs1_09_props" /></content>	
+							<content type="mapzip" name="cs1_10" viaboundsprocessor="true"><in group="maps" type="map" name="cs1_10" /></content>
+							<content type="mapzip" name="cs1_10_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs1_10_props" /></content>	
+							<content type="mapzip" name="cs1_11" viaboundsprocessor="true"><in group="maps" type="map" name="cs1_11" /></content>
+							<content type="mapzip" name="cs1_11_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs1_11_props" /></content>
+							<content type="mapzip" name="cs1_11b" viaboundsprocessor="true"><in group="maps" type="map" name="cs1_11b" /></content>
+							<content type="mapzip" name="cs1_11b_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs1_11b_props" /></content>							
+							<content type="mapzip" name="cs1_12" viaboundsprocessor="true"><in group="maps" type="map" name="cs1_12" /></content>
+							<content type="mapzip" name="cs1_12_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs1_12_props" /></content>	
+							<content type="mapzip" name="cs1_13" viaboundsprocessor="true"><in group="maps" type="map" name="cs1_13" /></content>
+							<content type="mapzip" name="cs1_13_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs1_13_props" /></content>
+							<content type="mapzip" name="cs1_14" viaboundsprocessor="true"><in group="maps" type="map" name="cs1_14" /></content>
+							<content type="mapzip" name="cs1_14_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs1_14_props" /></content>
+							<content type="mapzip" name="cs1_14b" viaboundsprocessor="true"><in group="maps" type="map" name="cs1_14b" /></content>
+							<content type="mapzip" name="cs1_14b_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs1_14b_props" /></content>							
+							<content type="mapzip" name="cs1_15" viaboundsprocessor="true"><in group="maps" type="map" name="cs1_15" /></content>
+							<content type="mapzip" name="cs1_15_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs1_15_props" /></content>
+							<content type="mapzip" name="cs1_15b" viaboundsprocessor="true"><in group="maps" type="map" name="cs1_15b" /></content>
+							<content type="mapzip" name="cs1_15b_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs1_15b_props" /></content>
+							<content type="mapzip" name="cs1_15c" viaboundsprocessor="true"><in group="maps" type="map" name="cs1_15c" /></content>
+							<content type="mapzip" name="cs1_15c_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs1_15c_props" /></content>							
+							<content type="mapzip" name="cs1_16" viaboundsprocessor="true"><in group="maps" type="map" name="cs1_16" /></content>
+							<content type="mapzip" name="cs1_16_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs1_16_props" /></content>
+							<content type="mapzip" name="cs1_roads" viaboundsprocessor="true"><in group="maps" type="map" name="cs1_roads" /></content>
+							<content type="mapzip" name="cs1_rdprops" viaboundsprocessor="true"><in group="maps" type="map" name="cs1_rdprops" /></content>
+							<content type="mapzip" name="cs1_roadsa" viaboundsprocessor="true"><in group="maps" type="map" name="cs1_roadsa" /></content>
+							<content type="mapzip" name="cs1_railway" viaboundsprocessor="true"><in group="maps" type="map" name="cs1_railway" /></content>
+							<content type="mapzip" name="cs1_railwyb" viaboundsprocessor="true"><in group="maps" type="map" name="cs1_railwyb" /></content>
+							<content type="mapzip" name="cs1_roads_pb" viaboundsprocessor="true"><in group="maps" type="map" name="cs1_roads_pb" /></content>
+							<content type="mapzip" name="cs1_rdprops_pb" viaboundsprocessor="true"><in group="maps" type="map" name="cs1_rdprops_pb" /></content>
+						</content>
+						<content type="group" path="Country_02">
+							
+							<content type="mapzip" name="cs2_lod" viaboundsprocessor="true"><in group="maps" type="map" name="cs2_lod" /></content>
+							<content type="mapzip" name="cs2_lod2" viaboundsprocessor="true"><in group="maps" type="map" name="cs2_lod2" /></content>
+							<content type="mapzip" name="cs2_occl" viaboundsprocessor="true"><in group="maps" type="map" name="cs2_occl" /></content>
+							<content type="mapzip" name="cs2_08_sea" viaboundsprocessor="true"><in group="maps" type="map" name="cs2_08_sea" /></content>
+							<content type="mapzip" name="cs2_08_sea_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs2_08_sea_props" /></content>
+							<content type="mapzip" name="cs2_09_sea" viaboundsprocessor="true"><in group="maps" type="map" name="cs2_09_sea" /></content>
+							<content type="mapzip" name="cs2_09_sea_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs2_09_sea_props" /></content>
+							<content type="mapzip" name="cs2_10_sea" viaboundsprocessor="true"><in group="maps" type="map" name="cs2_10_sea" /></content>
+							<content type="mapzip" name="cs2_10_sea_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs2_10_sea_props" /></content>
+							<content type="mapzip" name="cs2_11_sea" viaboundsprocessor="true"><in group="maps" type="map" name="cs2_11_sea" /></content>
+							<content type="mapzip" name="cs2_11_sea_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs2_11_sea_props" /></content>
+							<content type="mapzip" name="cs2_30_sea" viaboundsprocessor="true"><in group="maps" type="map" name="cs2_30_sea" /></content>
+							<content type="mapzip" name="cs2_30_sea_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs2_30_sea_props" /></content>
+							<content type="mapzip" name="cs2_01" viaboundsprocessor="true"><in group="maps" type="map" name="cs2_01" /></content>
+							<content type="mapzip" name="cs2_01_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs2_01_props" /></content>	
+							<content type="mapzip" name="cs2_02" viaboundsprocessor="true"><in group="maps" type="map" name="cs2_02" /></content>
+							<content type="mapzip" name="cs2_02_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs2_02_props" /></content>	
+							<content type="mapzip" name="cs2_03" viaboundsprocessor="true"><in group="maps" type="map" name="cs2_03" /></content>
+							<content type="mapzip" name="cs2_03_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs2_03_props" /></content>	
+							<content type="mapzip" name="cs2_04" viaboundsprocessor="true"><in group="maps" type="map" name="cs2_04" /></content>
+							<content type="mapzip" name="cs2_04_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs2_04_props" /></content>	
+							<content type="mapzip" name="cs2_05" viaboundsprocessor="true"><in group="maps" type="map" name="cs2_05" /></content>
+							<content type="mapzip" name="cs2_05_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs2_05_props" /></content>	
+							<content type="mapzip" name="cs2_06" viaboundsprocessor="true"><in group="maps" type="map" name="cs2_06" /></content>
+							<content type="mapzip" name="cs2_06_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs2_06_props" /></content>
+							<content type="mapzip" name="cs2_06b" viaboundsprocessor="true"><in group="maps" type="map" name="cs2_06b" /></content>
+							<content type="mapzip" name="cs2_06b_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs2_06b_props" /></content>
+							<content type="mapzip" name="cs2_06c" viaboundsprocessor="true"><in group="maps" type="map" name="cs2_06c" /></content>
+							<content type="mapzip" name="cs2_06c_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs2_06c_props" /></content>	
+							<content type="mapzip" name="cs2_08" viaboundsprocessor="true"><in group="maps" type="map" name="cs2_08" /></content>
+							<content type="mapzip" name="cs2_08_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs2_08_props" /></content>	
+							<content type="mapzip" name="cs2_09" viaboundsprocessor="true"><in group="maps" type="map" name="cs2_09" /></content>
+							<content type="mapzip" name="cs2_09_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs2_09_props" /></content>
+							<content type="mapzip" name="cs2_09b" viaboundsprocessor="true"><in group="maps" type="map" name="cs2_09b" /></content>	
+							<content type="mapzip" name="cs2_10" viaboundsprocessor="true"><in group="maps" type="map" name="cs2_10" /></content>
+							<content type="mapzip" name="cs2_10_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs2_10_props" /></content>	
+							<content type="mapzip" name="cs2_11" viaboundsprocessor="true"><in group="maps" type="map" name="cs2_11" /></content>
+							<content type="mapzip" name="cs2_11_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs2_11_props" /></content>
+							<content type="mapzip" name="cs2_29" viaboundsprocessor="true"><in group="maps" type="map" name="cs2_29" /></content>
+							<content type="mapzip" name="cs2_29_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs2_29_props" /></content>
+							<content type="mapzip" name="cs2_30" viaboundsprocessor="true"><in group="maps" type="map" name="cs2_30" /></content>
+							<content type="mapzip" name="cs2_30_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs2_30_props" /></content>
+							<content type="mapzip" name="cs2_roads" viaboundsprocessor="true"><in group="maps" type="map" name="cs2_roads" /></content>
+							<content type="mapzip" name="cs2_rdprops" viaboundsprocessor="true"><in group="maps" type="map" name="cs2_rdprops" /></content>
+							<content type="mapzip" name="cs2_roadsa" viaboundsprocessor="true"><in group="maps" type="map" name="cs2_roadsa" /></content>
+							<content type="mapzip" name="cs2_roadsb" viaboundsprocessor="true"><in group="maps" type="map" name="cs2_roadsb" /></content>
+							<content type="mapzip" name="cs2_railway" viaboundsprocessor="true"><in group="maps" type="map" name="cs2_railway" /></content>
+							<content type="mapzip" name="cs2_railwyb" viaboundsprocessor="true"><in group="maps" type="map" name="cs2_railwyb" /></content>
+							<content type="mapzip" name="cs2_railwyc" viaboundsprocessor="true"><in group="maps" type="map" name="cs2_railwyc" /></content>
+						</content>
+						<content type="group" path="Country_03">
+							
+							<content type="mapzip" name="cs3_lod" viaboundsprocessor="true"><in group="maps" type="map" name="cs3_lod" /></content>
+							<content type="mapzip" name="cs3_occl" viaboundsprocessor="true"><in group="maps" type="map" name="cs3_occl" /></content>
+							<content type="mapzip" name="cs3_01_sea" viaboundsprocessor="true"><in group="maps" type="map" name="cs3_01_sea" /></content>
+							<content type="mapzip" name="cs3_01_sea_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs3_01_sea_props" /></content>
+							<content type="mapzip" name="cs3_06_sea" viaboundsprocessor="true"><in group="maps" type="map" name="cs3_06_sea" /></content>
+							<content type="mapzip" name="cs3_06_sea_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs3_06_sea_props" /></content>
+							
+							
+							<content type="mapzip" name="cs3_01" viaboundsprocessor="true"><in group="maps" type="map" name="cs3_01" /></content>
+							<content type="mapzip" name="cs3_01_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs3_01_props" /></content>	
+							<content type="mapzip" name="cs3_02" viaboundsprocessor="true"><in group="maps" type="map" name="cs3_02" /></content>
+							<content type="mapzip" name="cs3_02_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs3_02_props" /></content>	
+							<content type="mapzip" name="cs3_03" viaboundsprocessor="true"><in group="maps" type="map" name="cs3_03" /></content>
+							<content type="mapzip" name="cs3_03_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs3_03_props" /></content>	
+							<content type="mapzip" name="cs3_04" viaboundsprocessor="true"><in group="maps" type="map" name="cs3_04" /></content>
+							<content type="mapzip" name="cs3_04_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs3_04_props" /></content>	
+							<content type="mapzip" name="cs3_05" viaboundsprocessor="true"><in group="maps" type="map" name="cs3_05" /></content>
+							<content type="mapzip" name="cs3_05_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs3_05_props" /></content>	
+							<content type="mapzip" name="cs3_06" viaboundsprocessor="true"><in group="maps" type="map" name="cs3_06" /></content>
+							<content type="mapzip" name="cs3_06_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs3_06_props" /></content>
+							<content type="mapzip" name="cs3_07" viaboundsprocessor="true"><in group="maps" type="map" name="cs3_07" /></content>
+							<content type="mapzip" name="cs3_07_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs3_07_props" /></content>
+							<content type="mapzip" name="cs3_08" viaboundsprocessor="true"><in group="maps" type="map" name="cs3_08" /></content>
+							<content type="mapzip" name="cs3_08_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs3_08_props" /></content>
+							<content type="mapzip" name="cs3_08b" viaboundsprocessor="true"><in group="maps" type="map" name="cs3_08b" /></content>
+							<content type="mapzip" name="cs3_08b_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs3_08b_props" /></content>
+							<content type="mapzip" name="cs3_08c" viaboundsprocessor="true"><in group="maps" type="map" name="cs3_08c" /></content>
+							<content type="mapzip" name="cs3_08c_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs3_08c_props" /></content>
+							<content type="mapzip" name="cs3_08d" viaboundsprocessor="true"><in group="maps" type="map" name="cs3_08d" /></content>
+							<content type="mapzip" name="cs3_08d_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs3_08d_props" /></content>
+							<content type="mapzip" name="cs3_08e" viaboundsprocessor="true"><in group="maps" type="map" name="cs3_08e" /></content>
+							<content type="mapzip" name="cs3_08e_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs3_08e_props" /></content>
+							<content type="mapzip" name="cs3_08f" viaboundsprocessor="true"><in group="maps" type="map" name="cs3_08f" /></content>
+							<content type="mapzip" name="cs3_08f_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs3_08f_props" /></content>
+							<content type="mapzip" name="cs3_08g" viaboundsprocessor="true"><in group="maps" type="map" name="cs3_08g" /></content>
+							<content type="mapzip" name="cs3_08g_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs3_08g_props" /></content>
+							<content type="mapzip" name="cs3_railway" viaboundsprocessor="true"><in group="maps" type="map" name="cs3_railway" /></content>
+						</content>
+						<content type="group" path="Country_04">
+							
+							<content type="mapzip" name="cs4_lod" viaboundsprocessor="true"><in group="maps" type="map" name="cs4_lod" /></content>
+							<content type="mapzip" name="cs4_occl" viaboundsprocessor="true"><in group="maps" type="map" name="cs4_occl" /></content>
+							<content type="mapzip" name="cs4_01" viaboundsprocessor="true"><in group="maps" type="map" name="cs4_01" /></content>
+							<content type="mapzip" name="cs4_01_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs4_01_props" /></content>	
+							<content type="mapzip" name="cs4_02" viaboundsprocessor="true"><in group="maps" type="map" name="cs4_02" /></content>
+							<content type="mapzip" name="cs4_02_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs4_02_props" /></content>	
+							<content type="mapzip" name="cs4_03" viaboundsprocessor="true"><in group="maps" type="map" name="cs4_03" /></content>
+							<content type="mapzip" name="cs4_03_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs4_03_props" /></content>	
+							<content type="mapzip" name="cs4_04" viaboundsprocessor="true"><in group="maps" type="map" name="cs4_04" /></content>
+							<content type="mapzip" name="cs4_04_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs4_04_props" /></content>	
+							<content type="mapzip" name="cs4_05" viaboundsprocessor="true"><in group="maps" type="map" name="cs4_05" /></content>
+							<content type="mapzip" name="cs4_05_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs4_05_props" /></content>	
+							<content type="mapzip" name="cs4_06" viaboundsprocessor="true"><in group="maps" type="map" name="cs4_06" /></content>
+							<content type="mapzip" name="cs4_06_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs4_06_props" /></content>
+							<content type="mapzip" name="cs4_07" viaboundsprocessor="true"><in group="maps" type="map" name="cs4_07" /></content>
+							<content type="mapzip" name="cs4_07_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs4_07_props" /></content>
+							<content type="mapzip" name="cs4_08" viaboundsprocessor="true"><in group="maps" type="map" name="cs4_08" /></content>
+							<content type="mapzip" name="cs4_08_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs4_08_props" /></content>
+							<content type="mapzip" name="cs4_09" viaboundsprocessor="true"><in group="maps" type="map" name="cs4_09" /></content>
+							<content type="mapzip" name="cs4_09_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs4_09_props" /></content>
+							<content type="mapzip" name="cs4_10" viaboundsprocessor="true"><in group="maps" type="map" name="cs4_10" /></content>
+							<content type="mapzip" name="cs4_10_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs4_10_props" /></content>							
+							<content type="mapzip" name="cs4_11" viaboundsprocessor="true"><in group="maps" type="map" name="cs4_11" /></content>
+							<content type="mapzip" name="cs4_11_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs4_11_props" /></content>	
+							<content type="mapzip" name="cs4_12" viaboundsprocessor="true"><in group="maps" type="map" name="cs4_12" /></content>
+							<content type="mapzip" name="cs4_12_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs4_12_props" /></content>		
+							<content type="mapzip" name="cs4_13" viaboundsprocessor="true"><in group="maps" type="map" name="cs4_13" /></content>
+							<content type="mapzip" name="cs4_13_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs4_13_props" /></content>	
+							<content type="mapzip" name="cs4_14" viaboundsprocessor="true"><in group="maps" type="map" name="cs4_14" /></content>
+							<content type="mapzip" name="cs4_14_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs4_14_props" /></content>
+							<content type="mapzip" name="cs4_railway" viaboundsprocessor="true"><in group="maps" type="map" name="cs4_railway" /></content>
+							<content type="mapzip" name="cs4_railwayb" viaboundsprocessor="true"><in group="maps" type="map" name="cs4_railwayb" /></content>
+							<content type="mapzip" name="cs4_roads" viaboundsprocessor="true"><in group="maps" type="map" name="cs4_roads" /></content>
+							<content type="mapzip" name="cs4_roadsb" viaboundsprocessor="true"><in group="maps" type="map" name="cs4_roadsb" /></content>
+							<content type="mapzip" name="cs4_rd_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs4_rd_props" /></content>
+						</content>
+						<content type="group" path="Country_05">
+							
+							<content type="mapzip" name="cs5_lod" viaboundsprocessor="true"><in group="maps" type="map" name="cs5_lod" /></content>
+							<content type="mapzip" name="cs5_occl" viaboundsprocessor="true"><in group="maps" type="map" name="cs5_occl" /></content>
+							<content type="mapzip" name="cs5_1_sea" viaboundsprocessor="true"><in group="maps" type="map" name="cs5_1_sea" /></content>
+							<content type="mapzip" name="cs5_1_sea_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs5_1_sea_props" /></content>
+							<content type="mapzip" name="cs5_2_sea" viaboundsprocessor="true"><in group="maps" type="map" name="cs5_2_sea" /></content>
+							<content type="mapzip" name="cs5_2_sea_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs5_2_sea_props" /></content>
+							<content type="mapzip" name="cs5_3_sea" viaboundsprocessor="true"><in group="maps" type="map" name="cs5_3_sea" /></content>
+							<content type="mapzip" name="cs5_3_sea_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs5_3_sea_props" /></content>		
+							<content type="mapzip" name="cs5_1" viaboundsprocessor="true"><in group="maps" type="map" name="cs5_1" /></content>
+							<content type="mapzip" name="cs5_1_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs5_1_props" /></content>	
+							<content type="mapzip" name="cs5_2" viaboundsprocessor="true"><in group="maps" type="map" name="cs5_2" /></content>
+							<content type="mapzip" name="cs5_2_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs5_2_props" /></content>
+							<content type="mapzip" name="cs5_3" viaboundsprocessor="true"><in group="maps" type="map" name="cs5_3" /></content>
+							<content type="mapzip" name="cs5_3_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs5_3_props" /></content>
+							<content type="mapzip" name="cs5_4" viaboundsprocessor="true"><in group="maps" type="map" name="cs5_4" /></content>
+							<content type="mapzip" name="cs5_4_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs5_4_props" /></content>
+							<content type="mapzip" name="cs5_roads" viaboundsprocessor="true"><in group="maps" type="map" name="cs5_roads" /></content>
+							<content type="mapzip" name="cs5_rd_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs5_rd_props" /></content>
+						</content>
+						<content type="group" path="Country_06">
+							<content type="mapzip" name="cs6_lod" viaboundsprocessor="true"><in group="maps" type="map" name="cs6_lod" /></content>
+							<content type="mapzip" name="cs6_occl" viaboundsprocessor="true"><in group="maps" type="map" name="cs6_occl" /></content>
+							<content type="mapzip" name="cs6_01" viaboundsprocessor="true"><in group="maps" type="map" name="cs6_01" /></content>
+							<content type="mapzip" name="cs6_01_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs6_01_props" /></content>	
+							<content type="mapzip" name="cs6_02" viaboundsprocessor="true"><in group="maps" type="map" name="cs6_02" /></content>
+							<content type="mapzip" name="cs6_02_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs6_02_props" /></content>
+							<content type="mapzip" name="cs6_03" viaboundsprocessor="true"><in group="maps" type="map" name="cs6_03" /></content>
+							<content type="mapzip" name="cs6_03_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs6_03_props" /></content>
+							<content type="mapzip" name="cs6_04" viaboundsprocessor="true"><in group="maps" type="map" name="cs6_04" /></content>
+							<content type="mapzip" name="cs6_04_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs6_04_props" /></content>
+							<content type="mapzip" name="cs6_05" viaboundsprocessor="true"><in group="maps" type="map" name="cs6_05" /></content>
+							<content type="mapzip" name="cs6_05_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs6_05_props" /></content>
+							<content type="mapzip" name="cs6_06" viaboundsprocessor="true"><in group="maps" type="map" name="cs6_06" /></content>
+							<content type="mapzip" name="cs6_06_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs6_06_props" /></content>
+							<content type="mapzip" name="cs6_08" viaboundsprocessor="true"><in group="maps" type="map" name="cs6_08" /></content>
+							<content type="mapzip" name="cs6_08_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs6_08_props" /></content>
+							<content type="mapzip" name="cs6_08a" viaboundsprocessor="true"><in group="maps" type="map" name="cs6_08a" /></content>
+							<content type="mapzip" name="cs6_09" viaboundsprocessor="true"><in group="maps" type="map" name="cs6_09" /></content>
+							<content type="mapzip" name="cs6_09_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs6_09_props" /></content>
+							<content type="mapzip" name="cs6_10" viaboundsprocessor="true"><in group="maps" type="map" name="cs6_10" /></content>
+							<content type="mapzip" name="cs6_10_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs6_10_props" /></content>
+							<content type="mapzip" name="cs6_roads" viaboundsprocessor="true"><in group="maps" type="map" name="cs6_roads" /></content>
+							<content type="mapzip" name="cs6_roadsb" viaboundsprocessor="true"><in group="maps" type="map" name="cs6_roadsb" /></content>
+							<content type="mapzip" name="cs6_roadsc" viaboundsprocessor="true"><in group="maps" type="map" name="cs6_roadsc" /></content>
+							<content type="mapzip" name="cs6_rd_props" viaboundsprocessor="true"><in group="maps" type="map" name="cs6_rd_props" /></content>
+						</content>
+						<content type="group" path="cityhills_01">
+							
+							<content type="mapzip" name="ch1_lod" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_lod" /></content>
+							<content type="mapzip" name="ch1_emissive" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_emissive" /></content>
+							<content type="mapzip" name="ch1_occl" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_occl" /></content>
+							<content type="mapzip" name="ch1_far_occl" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_far_occl" /></content>
+							
+							<content type="mapzip" name="ch1_01_sea" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_01_sea" /></content>
+							<content type="mapzip" name="ch1_01_sea_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_01_sea_props" /></content>
+							<content type="mapzip" name="ch1_02_sea" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_02_sea" /></content>
+							<content type="mapzip" name="ch1_02_sea_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_02_sea_props" /></content>
+							<content type="mapzip" name="ch1_03_sea" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_03_sea" /></content>
+							<content type="mapzip" name="ch1_03_sea_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_03_sea_props" /></content>
+							<content type="mapzip" name="ch1_04_sea" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_04_sea" /></content>
+							<content type="mapzip" name="ch1_04_sea_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_04_sea_props" /></content>
+							<content type="mapzip" name="ch1_11_sea" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_11_sea" /></content>
+							<content type="mapzip" name="ch1_11_sea_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_11_sea_props" /></content>
+							<content type="mapzip" name="ch1_12_sea" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_12_sea" /></content>
+							<content type="mapzip" name="ch1_12_sea_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_12_sea_props" /></content>
+							
+							<content type="mapzip" name="ch1_01" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_01" /></content>
+							<content type="mapzip" name="ch1_01_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_01_props" /></content>	
+							<content type="mapzip" name="ch1_02" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_02" /></content>
+							<content type="mapzip" name="ch1_02_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_02_props" /></content>	
+							<content type="mapzip" name="ch1_03" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_03" /></content>
+							<content type="mapzip" name="ch1_03_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_03_props" /></content>	
+							<content type="mapzip" name="ch1_04" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_04" /></content>
+							<content type="mapzip" name="ch1_04_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_04_props" /></content>	
+							<content type="mapzip" name="ch1_04b" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_04b" /></content>
+							<content type="mapzip" name="ch1_04b_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_04b_props" /></content>
+							<content type="mapzip" name="ch1_05" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_05" /></content>
+							<content type="mapzip" name="ch1_05_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_05_props" /></content>
+							<content type="mapzip" name="ch1_05b" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_05b" /></content>
+							<content type="mapzip" name="ch1_05b_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_05b_props" /></content>							
+							<content type="mapzip" name="ch1_06" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_06" /></content>
+							<content type="mapzip" name="ch1_06_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_06_props" /></content>
+							<content type="mapzip" name="ch1_06b" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_06b" /></content>
+							<content type="mapzip" name="ch1_06b_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_06b_props" /></content>
+							<content type="mapzip" name="ch1_06c" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_06c" /></content>
+							<content type="mapzip" name="ch1_06c_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_06c_props" /></content>
+							<content type="mapzip" name="ch1_06d" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_06d" /></content>
+							<content type="mapzip" name="ch1_06d_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_06d_props" /></content>
+							<content type="mapzip" name="ch1_06e" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_06e" /></content>
+							<content type="mapzip" name="ch1_06e_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_06e_props" /></content>
+							<content type="mapzip" name="ch1_06f" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_06f" /></content>
+							<content type="mapzip" name="ch1_06f_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_06f_props" /></content>
+							<content type="mapzip" name="ch1_07" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_07" /></content>
+							<content type="mapzip" name="ch1_07_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_07_props" /></content>
+							<content type="mapzip" name="ch1_08" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_08" /></content>
+							<content type="mapzip" name="ch1_08_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_08_props" /></content>	
+							<content type="mapzip" name="ch1_09" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_09" /></content>
+							<content type="mapzip" name="ch1_09_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_09_props" /></content>	
+							<content type="mapzip" name="ch1_09b" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_09b" /></content>
+							<content type="mapzip" name="ch1_09b_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_09b_props" /></content>
+							<content type="mapzip" name="ch1_10" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_10" /></content>
+							<content type="mapzip" name="ch1_10_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_10_props" /></content>
+							<content type="mapzip" name="ch1_11" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_11" /></content>
+							<content type="mapzip" name="ch1_11_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_11_props" /></content>
+							<content type="mapzip" name="ch1_12" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_12" /></content>	
+							<content type="mapzip" name="ch1_12_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_12_props" /></content>
+							<content type="mapzip" name="ch1_roads" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_roads" /></content>
+							<content type="mapzip" name="ch1_rdprops" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_rdprops" /></content>
+							<content type="mapzip" name="ch1_roadsb" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_roadsb" /></content>
+							<content type="mapzip" name="ch1_roadsc" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_roadsc" /></content>
+							<content type="mapzip" name="ch1_roadsd" viaboundsprocessor="true"><in group="maps" type="map" name="ch1_roadsd" /></content>
+						</content>
+						<content type="group" path="cityhills_02">
+							
+							<content type="mapzip" name="ch2_lod" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_lod" /></content>
+							<content type="mapzip" name="ch2_lod2" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_lod2" /></content>
+							<content type="mapzip" name="ch2_lod3" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_lod3" /></content>
+							<content type="mapzip" name="ch2_lod4" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_lod4" /></content>
+							<content type="mapzip" name="ch2_occl" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_occl" /></content>
+							<content type="mapzip" name="ch2_emissive" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_emissive" /></content>
+							<content type="mapzip" name="ch2_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_props" /></content>
+							<content type="mapzip" name="ch2_props2" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_props2" /></content>
+							<content type="mapzip" name="ch2_01" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_01" /></content>
+							<content type="mapzip" name="ch2_01_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_01_props" /></content>	
+							<content type="mapzip" name="ch2_01b" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_01b" /></content>
+							<content type="mapzip" name="ch2_01b_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_01b_props" /></content>
+
+							<content type="mapzip" name="ch2_01c" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_01c" /></content>
+							<content type="mapzip" name="ch2_01c_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_01c_props" /></content>
+
+							<content type="mapzip" name="ch2_02" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_02" /></content>
+							<content type="mapzip" name="ch2_02_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_02_props" /></content>
+							<content type="mapzip" name="ch2_02b" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_02b" /></content>
+							<content type="mapzip" name="ch2_02b_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_02b_props" /></content>							
+							<content type="mapzip" name="ch2_03" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_03" /></content>
+							<content type="mapzip" name="ch2_03_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_03_props" /></content>
+							<content type="mapzip" name="ch2_03b" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_03b" /></content>
+							<content type="mapzip" name="ch2_03b_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_03b_props" /></content>
+							<content type="mapzip" name="ch2_03c" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_03c" /></content>
+							<content type="mapzip" name="ch2_03c_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_03c_props" /></content>
+							<content type="mapzip" name="ch2_03d" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_03d" /></content>
+							<content type="mapzip" name="ch2_03d_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_03d_props" /></content>
+							<content type="mapzip" name="ch2_04" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_04" /></content>
+							<content type="mapzip" name="ch2_04_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_04_props" /></content>	
+							<content type="mapzip" name="ch2_05" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_05" /></content>
+							<content type="mapzip" name="ch2_05_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_05_props" /></content>	
+							<content type="mapzip" name="ch2_05b" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_05b" /></content>
+							<content type="mapzip" name="ch2_05b_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_05b_props" /></content>	
+							<content type="mapzip" name="ch2_05c" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_05c" /></content>
+							<content type="mapzip" name="ch2_05c_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_05c_props" /></content>	
+							<content type="mapzip" name="ch2_05d" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_05d" /></content>
+							<content type="mapzip" name="ch2_05d_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_05d_props" /></content>	
+							<content type="mapzip" name="ch2_05e" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_05e" /></content>
+							<content type="mapzip" name="ch2_05e_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_05e_props" /></content>	
+							<content type="mapzip" name="ch2_05f" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_05f" /></content>
+							<content type="mapzip" name="ch2_05f_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_05f_props" /></content>								
+							<content type="mapzip" name="ch2_06" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_06" /></content>
+							<content type="mapzip" name="ch2_06_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_06_props" /></content>
+							<content type="mapzip" name="ch2_07" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_07" /></content>
+							<content type="mapzip" name="ch2_07_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_07_props" /></content>
+							<content type="mapzip" name="ch2_07b" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_07b" /></content>
+							<content type="mapzip" name="ch2_07b_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_07b_props" /></content>							
+							<content type="mapzip" name="ch2_07c" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_07c" /></content>
+							<content type="mapzip" name="ch2_07c_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_07c_props" /></content>
+							<content type="mapzip" name="ch2_07d" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_07d" /></content>
+							<content type="mapzip" name="ch2_07d_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_07d_props" /></content>												
+							<content type="mapzip" name="ch2_08" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_08" /></content>
+							<content type="mapzip" name="ch2_08b" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_08b" /></content>
+							<content type="mapzip" name="ch2_08_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_08_props" /></content>	
+							<content type="mapzip" name="ch2_09" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_09" /></content>
+							<content type="mapzip" name="ch2_09_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_09_props" /></content>
+							<content type="mapzip" name="ch2_09b" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_09b" /></content>
+							<content type="mapzip" name="ch2_09b_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_09b_props" /></content>
+							<content type="mapzip" name="ch2_09c" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_09c" /></content>								
+							<content type="mapzip" name="ch2_09c_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_09c_props" /></content>
+							<content type="mapzip" name="ch2_10" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_10" /></content>
+							<content type="mapzip" name="ch2_10_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_10_props" /></content>	
+							<content type="mapzip" name="ch2_11" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_11" /></content>
+							<content type="mapzip" name="ch2_11_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_11_props" /></content>
+							<content type="mapzip" name="ch2_11b" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_11b" /></content>
+							<content type="mapzip" name="ch2_11b_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_11b_props" /></content>	
+							<content type="mapzip" name="ch2_12" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_12" /></content>
+							<content type="mapzip" name="ch2_12_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_12_props" /></content>
+							<content type="mapzip" name="ch2_12b" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_12b" /></content>
+							<content type="mapzip" name="ch2_12b_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_12b_props" /></content>							
+							<content type="mapzip" name="ch2_roads" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_roads" /></content>
+							<content type="mapzip" name="ch2_roadsa" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_roadsa" /></content>
+							<content type="mapzip" name="ch2_roadsb" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_roadsb" /></content>
+							<content type="mapzip" name="ch2_rdprops" viaboundsprocessor="true"><in group="maps" type="map" name="ch2_rdprops" /></content>
+						</content>
+						<content type="group" path="cityhills_03"> 
+							
+							<content type="mapzip" name="ch3_lod" viaboundsprocessor="true"><in group="maps" type="map" name="ch3_lod" /></content>
+							<content type="mapzip" name="ch3_occl" viaboundsprocessor="true"><in group="maps" type="map" name="ch3_occl" /></content>
+							
+							<content type="mapzip" name="ch3_03_sea" viaboundsprocessor="true"><in group="maps" type="map" name="ch3_03_sea" /></content>
+							<content type="mapzip" name="ch3_03_sea_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch3_03_sea_props" /></content>
+							<content type="mapzip" name="ch3_04_sea" viaboundsprocessor="true"><in group="maps" type="map" name="ch3_04_sea" /></content>
+							<content type="mapzip" name="ch3_04_sea_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch3_04_sea_props" /></content>
+							<content type="mapzip" name="ch3_13_sea" viaboundsprocessor="true"><in group="maps" type="map" name="ch3_13_sea" /></content>
+							<content type="mapzip" name="ch3_13_sea_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch3_13_sea_props" /></content>
+							<content type="mapzip" name="ch3_14_sea" viaboundsprocessor="true"><in group="maps" type="map" name="ch3_14_sea" /></content>
+							<content type="mapzip" name="ch3_14_sea_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch3_14_sea_props" /></content>
+							<content type="mapzip" name="ch3_14b_sea" viaboundsprocessor="true"><in group="maps" type="map" name="ch3_14b_sea" /></content>
+							<content type="mapzip" name="ch3_14b_sea_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch3_14b_sea_props" /></content>
+							
+							<content type="mapzip" name="ch3_01" viaboundsprocessor="true"><in group="maps" type="map" name="ch3_01" /></content>
+							<content type="mapzip" name="ch3_01_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch3_01_props" /></content>	
+							<content type="mapzip" name="ch3_02" viaboundsprocessor="true"><in group="maps" type="map" name="ch3_02" /></content>
+							<content type="mapzip" name="ch3_02_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch3_02_props" /></content>	
+							<content type="mapzip" name="ch3_03" viaboundsprocessor="true"><in group="maps" type="map" name="ch3_03" /></content>
+							<content type="mapzip" name="ch3_03_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch3_03_props" /></content>	
+							<content type="mapzip" name="ch3_04" viaboundsprocessor="true"><in group="maps" type="map" name="ch3_04" /></content>
+							<content type="mapzip" name="ch3_04_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch3_04_props" /></content>	
+							<content type="mapzip" name="ch3_06" viaboundsprocessor="true"><in group="maps" type="map" name="ch3_06" /></content>
+							<content type="mapzip" name="ch3_06_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch3_06_props" /></content>
+							<content type="mapzip" name="ch3_07" viaboundsprocessor="true"><in group="maps" type="map" name="ch3_07" /></content>
+							<content type="mapzip" name="ch3_07_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch3_07_props" /></content>
+							<content type="mapzip" name="ch3_08" viaboundsprocessor="true"><in group="maps" type="map" name="ch3_08" /></content>
+							<content type="mapzip" name="ch3_08_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch3_08_props" /></content>	
+							<content type="mapzip" name="ch3_09" viaboundsprocessor="true"><in group="maps" type="map" name="ch3_09" /></content>
+							<content type="mapzip" name="ch3_09_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch3_09_props" /></content>	
+							<content type="mapzip" name="ch3_10" viaboundsprocessor="true"><in group="maps" type="map" name="ch3_10" /></content>
+							<content type="mapzip" name="ch3_10_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch3_10_props" /></content>	
+							<content type="mapzip" name="ch3_11" viaboundsprocessor="true"><in group="maps" type="map" name="ch3_11" /></content>
+							<content type="mapzip" name="ch3_11_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch3_11_props" /></content>	
+							<content type="mapzip" name="ch3_12" viaboundsprocessor="true"><in group="maps" type="map" name="ch3_12" /></content>
+							<content type="mapzip" name="ch3_12_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch3_12_props" /></content>	
+							<content type="mapzip" name="ch3_13" viaboundsprocessor="true"><in group="maps" type="map" name="ch3_13" /></content>
+							<content type="mapzip" name="ch3_13_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch3_13_props" /></content>
+							<content type="mapzip" name="ch3_14" viaboundsprocessor="true"><in group="maps" type="map" name="ch3_14" /></content>
+							<content type="mapzip" name="ch3_14_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch3_14_props" /></content>
+							<content type="mapzip" name="ch3_14b" viaboundsprocessor="true"><in group="maps" type="map" name="ch3_14b" /></content>
+							<content type="mapzip" name="ch3_14b_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch3_14b_props" /></content>
+							<content type="mapzip" name="ch3_rd1" viaboundsprocessor="true"><in group="maps" type="map" name="ch3_rd1" /></content>
+							<content type="mapzip" name="ch3_rd1_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch3_rd1_props" /></content>
+							<content type="mapzip" name="ch3_rd1a" viaboundsprocessor="true"><in group="maps" type="map" name="ch3_rd1a" /></content>
+							<content type="mapzip" name="ch3_rd1a_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch3_rd1a_props" /></content>
+							<content type="mapzip" name="ch3_rd1b" viaboundsprocessor="true"><in group="maps" type="map" name="ch3_rd1b" /></content>
+							<content type="mapzip" name="ch3_rd2" viaboundsprocessor="true"><in group="maps" type="map" name="ch3_rd2" /></content>
+							<content type="mapzip" name="ch3_rd2_props" viaboundsprocessor="true"><in group="maps" type="map" name="ch3_rd2_props" /></content>
+							<content type="mapzip" name="ch3_rd2b" viaboundsprocessor="true"><in group="maps" type="map" name="ch3_rd2b" /></content>
+							<content type="mapzip" name="ch3_railway" viaboundsprocessor="true"><in group="maps" type="map" name="ch3_railway" /></content>
+							<content type="mapzip" name="ch3_railwyb" viaboundsprocessor="true"><in group="maps" type="map" name="ch3_railwyb" /></content>
+							<content type="mapzip" name="ch3_railwyc" viaboundsprocessor="true"><in group="maps" type="map" name="ch3_railwyc" /></content>
+						</content>					
+					</content>
+					
+					<!-- 
+						GTA5: Prologue Assets
+					-->					
+					<content type='group' path='_prologue'>
+						
+						<content type="mapzip" name="plg_01" viaboundsprocessor="true"><in group="maps" type="map" name="plg_01" /></content>
+						<content type="mapzip" name="plg_01_props" viaboundsprocessor="true"><in group="maps" type="map" name="plg_01_props" /></content>
+						<content type="mapzip" name="plg_02" viaboundsprocessor="true"><in group="maps" type="map" name="plg_02" /></content>
+						<content type="mapzip" name="plg_02_props" viaboundsprocessor="true"><in group="maps" type="map" name="plg_02_props" /></content>
+						<content type="mapzip" name="plg_03" viaboundsprocessor="true"><in group="maps" type="map" name="plg_03" /></content>
+						<content type="mapzip" name="plg_03_props" viaboundsprocessor="true"><in group="maps" type="map" name="plg_03_props" /></content>
+						<content type="mapzip" name="plg_04" viaboundsprocessor="true"><in group="maps" type="map" name="plg_04" /></content>
+						<content type="mapzip" name="plg_04_props" viaboundsprocessor="true"><in group="maps" type="map" name="plg_04_props" /></content>
+						<content type="mapzip" name="plg_05" viaboundsprocessor="true"><in group="maps" type="map" name="plg_05" /></content>
+						<content type="mapzip" name="plg_05_props" viaboundsprocessor="true"><in group="maps" type="map" name="plg_05_props" /></content>
+						<content type="mapzip" name="plg_06" viaboundsprocessor="true"><in group="maps" type="map" name="plg_06" /></content>
+						<content type="mapzip" name="plg_06_props" viaboundsprocessor="true"><in group="maps" type="map" name="plg_06_props" /></content>
+						<content type="mapzip" name="plg_rd" viaboundsprocessor="true"><in group="maps" type="map" name="plg_rd" /></content>
+						<content type="mapzip" name="plg_rd_props" viaboundsprocessor="true"><in group="maps" type="map" name="plg_rd_props" /></content>
+						<content type="mapzip" name="prologueint" viaboundsprocessor="true"><in group="maps" type="map" name="prologueint" /></content>	
+						<content type="mapzip" name="plg_occl" viaboundsprocessor="true"><in group="maps" type="map" name="plg_occl" /></content>
+					</content>					
+					
+					<!--
+						GTA5: Prop Assets	
+					-->
+					<content type="group" path="props">
+					
+						<content name="procedural" type="group" path="procedural">
+							<content type="mapzip" name="v_proc1" viaboundsprocessor="true"><in group="maps" type="map" name="v_proc1" /></content>
+              <content type="mapzip" name="v_proc2" viaboundsprocessor="true"><in group="maps" type="map" name="v_proc2" /></content>
+              <content type="mapzip" name="v_proc3" viaboundsprocessor="true"><in group="maps" type="map" name="v_proc3" /></content>
+              <content type="mapzip" name="v_proc4" viaboundsprocessor="true"><in group="maps" type="map" name="v_proc4" /></content>
+						</content>
+						
+						<content name="vegetation" type="group" path="vegetation">
+							<content type="mapzip" name="v_ext_veg" viaboundsprocessor="true"><in group="maps" type="map" name="v_ext_veg" /></content>
+							<content type="mapzip" name="v_palm" viaboundsprocessor="true"><in group="maps" type="map" name="v_palm" /></content>
+							<content type="mapzip" name="v_fanpalm" viaboundsprocessor="true"><in group="maps" type="map" name="v_fanpalm" /></content>
+							<content type="mapzip" name="v_trees" viaboundsprocessor="true"><in group="maps" type="map" name="v_trees" /></content>
+							<content type="mapzip" name="v_bush" viaboundsprocessor="true"><in group="maps" type="map" name="v_bush" /></content>
+							<content type="mapzip" name="v_potted" viaboundsprocessor="true"><in group="maps" type="map" name="v_potted" /></content>
+							<content type="mapzip" name="v_cacti" viaboundsprocessor="true"><in group="maps" type="map" name="v_cacti" /></content>
+							<content type="mapzip" name="v_crops" viaboundsprocessor="true"><in group="maps" type="map" name="v_crops" /></content>
+							<content type="mapzip" name="v_rocks" viaboundsprocessor="true"><in group="maps" type="map" name="v_rocks" /></content>
+							<content type="mapzip" name="v_snow" viaboundsprocessor="true"><in group="maps" type="map" name="v_snow" /></content>
+						</content>
+						
+						<content name="building" type="group" path="building">
+							<content type="mapzip" name="v_rooftop" viaboundsprocessor="true"><in group="maps" type="map" name="v_rooftop" /></content>
+						</content>
+						
+						<content name="recreational" type="group" path="recreational">
+							<content type="mapzip" name="v_coin_op" viaboundsprocessor="true"><in group="maps" type="map" name="v_coin_op" /></content>
+							<content type="mapzip" name="v_sports" viaboundsprocessor="true"><in group="maps" type="map" name="v_sports" /></content>
+						</content>
+						
+						<content name="residential" type="group" path="residential">
+							<content type="mapzip" name="v_bathroom" viaboundsprocessor="true"><in group="maps" type="map" name="v_bathroom" /></content>
+							<content type="mapzip" name="v_electrical" viaboundsprocessor="true"><in group="maps" type="map" name="v_electrical" /></content>
+							<content type="mapzip" name="v_garden" viaboundsprocessor="true"><in group="maps" type="map" name="v_garden" /></content>
+							<content type="mapzip" name="v_kitchen" viaboundsprocessor="true"><in group="maps" type="map" name="v_kitchen" /></content>
+							<content type="mapzip" name="v_seating" viaboundsprocessor="true"><in group="maps" type="map" name="v_seating" /></content>
+						</content>
+						
+						<content name="rt_bink" type="group" path="rt_bink">
+							<content type="mapzip" name="vfx_reference" viaboundsprocessor="true"><in group="maps" type="map" name="vfx_reference" /></content>
+						</content>
+						
+						<content name="lev_des" type="group" path="lev_des">
+							<content type="mapzip" name="lev_des" viaboundsprocessor="true"><in group="maps" type="map" name="lev_des" /></content>
+							<content type="mapzip" name="p_v_lev_des_skin" viaboundsprocessor="true"><in group="maps" type="map" name="p_v_lev_des_skin" /></content>
+							<content type="mapzip" name="v_set_pieces" viaboundsprocessor="true"><in group="maps" type="map" name="v_set_pieces" /></content>
+							<content type="mapzip" name="v_minigame" viaboundsprocessor="true"><in group="maps" type="map" name="v_minigame" /></content>
+							<content type="mapzip" name="v_lev_doors" viaboundsprocessor="true"><in group="maps" type="map" name="v_lev_doors" /></content>
+						</content>
+						
+						<content name="commercial" type="group" path="commercial">
+							<content type="mapzip" name="v_bar" viaboundsprocessor="true"><in group="maps" type="map" name="v_bar" /></content>
+							<content type="mapzip" name="v_fastfood" viaboundsprocessor="true"><in group="maps" type="map" name="v_fastfood" /></content>
+							<content type="mapzip" name="v_garage" viaboundsprocessor="true"><in group="maps" type="map" name="v_garage" /></content>
+							<content type="mapzip" name="v_office" viaboundsprocessor="true"><in group="maps" type="map" name="v_office" /></content>
+						</content>
+						
+						<content name="industrial" type="group" path="industrial">
+							<content type="mapzip" name="v_airport" viaboundsprocessor="true"><in group="maps" type="map" name="v_airport" /></content>
+							<content type="mapzip" name="v_industrial" viaboundsprocessor="true"><in group="maps" type="map" name="v_industrial" /></content>
+                                                        <content type="mapzip" name="v_industrial_2" viaboundsprocessor="true"><in group="maps" type="map" name="v_industrial_2" /></content>
+						</content>
+						
+						<content name="rural" type="group" path="rural">
+							<content type="mapzip" name="v_farm" viaboundsprocessor="true"><in group="maps" type="map" name="v_farm" /></content>
+						</content>
+						
+						<content name="roadside" type="group" path="roadside">
+							<content type="mapzip" name="v_bins" viaboundsprocessor="true"><in group="maps" type="map" name="v_bins" /></content>
+							<content type="mapzip" name="v_construction" viaboundsprocessor="true"><in group="maps" type="map" name="v_construction" /></content>
+							<content type="mapzip" name="v_fences" viaboundsprocessor="true"><in group="maps" type="map" name="v_fences" /></content>
+							<content type="mapzip" name="v_fences_2" viaboundsprocessor="true"><in group="maps" type="map" name="v_fences_2" /></content>
+							<content type="mapzip" name="v_rubbish" viaboundsprocessor="true"><in group="maps" type="map" name="v_rubbish" /></content>
+							<content type="mapzip" name="v_seating_tables" viaboundsprocessor="true"><in group="maps" type="map" name="v_seating_tables" /></content>
+							<content type="mapzip" name="v_signs" viaboundsprocessor="true"><in group="maps" type="map" name="v_signs" /></content>
+							<content type="mapzip" name="v_storage" viaboundsprocessor="true"><in group="maps" type="map" name="v_storage" /></content>
+							<content type="mapzip" name="v_traffic_lights" viaboundsprocessor="true"><in group="maps" type="map" name="v_traffic_lights" /></content>
+							<content type="mapzip" name="v_utility" viaboundsprocessor="true"><in group="maps" type="map" name="v_utility" /></content>
+						</content>
+
+							<content type="mapzip" name="prop_testbed" viaboundsprocessor="true"><in group="maps" type="map" name="prop_testbed" /></content>
+						</content>
+
+					<!-- 
+						GTA5: Generic Assets
+					-->
+					<content type="group" path="generic">
+						<content type="mapzip" name="procobj"><in group="maps" type="map" name="procobj" /></content>
+						<content type="mapzip" name="icons"><in group="maps" type="map" name="icons" /></content>
+						<content type="mapzip" name="ped_props"><in group="maps" type="map" name="ped_props" /></content>
+						<content type="mapzip" name="cutsobjects"><in group="maps" type="map" name="cutsobjects" /></content>
+						<content type="directory" name="cutspeds"/>
+						<content type="zip" name="gtxd" compress="false" />
+					</content>
+					
+					<!--
+						GTA5: Cloudhats
+					-->
+					<content name="cloudhats" type="group" path="cloudhats">
+					  <content type="mapzip" name="v_clouds"><in group="maps" type="map" name="v_clouds" /></content>
+					</content>
+					
+					<!--
+						GTA5: Outsource Map Assets
+					-->
+					<content type="group" path="outsource">
+						<content type="mapzip" name="building_xrefs"  viaboundsprocessor="true"><in group="maps" type="map" name="building_xrefs" /></content>
+					</content>
+					
+					<!--
+						GTA5: Interior Assets
+					-->
+					<content type="group" path="Interiors">
+						<content type="mapzip" name="v_int_1" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_1" /></content>
+						<content type="mapzip" name="v_int_2" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_2" /></content>
+						<content type="mapzip" name="v_int_3" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_3" /></content>
+						<content type="mapzip" name="v_int_4" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_4" /></content>
+						<content type="mapzip" name="v_int_5" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_5" /></content>
+						<content type="mapzip" name="v_int_6" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_6" /></content>
+						<content type="mapzip" name="v_int_7" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_7" /></content>
+						<content type="mapzip" name="v_int_8" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_8" /></content>
+						<content type="mapzip" name="v_int_9" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_9" /></content>
+						<content type="mapzip" name="v_int_10" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_10" /></content>
+						<content type="mapzip" name="v_int_11" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_11" /></content>
+						<content type="mapzip" name="v_int_13" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_13" /></content>
+						<content type="mapzip" name="v_int_15" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_15" /></content>
+						<content type="mapzip" name="v_int_16" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_16" /></content>
+						<content type="mapzip" name="v_int_19" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_19" /></content>
+						<content type="mapzip" name="v_int_20" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_20" /></content>
+						<content type="mapzip" name="v_int_21" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_21" /></content>
+						<content type="mapzip" name="v_int_22" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_22" /></content>
+						<content type="mapzip" name="v_int_23" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_23" /></content>
+						<content type="mapzip" name="v_int_24" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_24" /></content>
+						<content type="mapzip" name="v_int_25" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_25" /></content>
+						<content type="mapzip" name="v_int_26" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_26" /></content>
+						<content type="mapzip" name="v_int_27" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_27" /></content>
+						<content type="mapzip" name="v_int_28" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_28" /></content>
+						<content type="mapzip" name="v_int_29" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_29" /></content>
+						<content type="mapzip" name="v_int_30" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_30" /></content>
+						<content type="mapzip" name="v_int_31" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_31" /></content>
+						<content type="mapzip" name="v_int_31a" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_31a" /></content>
+						<content type="mapzip" name="v_int_31b" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_31b" /></content>
+						<content type="mapzip" name="v_int_32" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_32" /></content>
+						<content type="mapzip" name="v_int_33" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_33" /></content>
+						<content type="mapzip" name="v_int_34" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_34" /></content>
+						<content type="mapzip" name="v_int_35" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_35" /></content>
+						<content type="mapzip" name="v_int_36" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_36" /></content>
+						<content type="mapzip" name="v_int_37" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_37" /></content>
+						<content type="mapzip" name="v_int_38" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_38" /></content>
+						<content type="mapzip" name="v_int_39" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_39" /></content>
+						<content type="mapzip" name="v_int_40" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_40" /></content>
+						<content type="mapzip" name="v_int_41" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_41" /></content>
+						<content type="mapzip" name="v_int_42" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_42" /></content>
+						<content type="mapzip" name="v_int_43" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_43" /></content>
+						<content type="mapzip" name="v_int_44" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_44" /></content>
+						<content type="mapzip" name="v_int_45" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_45" /></content>
+						<content type="mapzip" name="v_int_46" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_46" /></content>
+						<content type="mapzip" name="v_int_47" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_47" /></content>
+						<content type="mapzip" name="v_int_48" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_48" /></content>
+						<content type="mapzip" name="v_int_49" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_49" /></content>
+						<content type="mapzip" name="v_int_50" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_50" /></content>
+						<content type="mapzip" name="v_int_51" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_51" /></content>
+						<content type="mapzip" name="v_int_52" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_52" /></content>
+						<content type="mapzip" name="v_int_53" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_53" /></content>
+						<content type="mapzip" name="v_int_54" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_54" /></content>
+						<content type="mapzip" name="v_int_55" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_55" /></content>
+						<content type="mapzip" name="v_int_56" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_56" /></content>
+						<content type="mapzip" name="v_int_57" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_57" /></content>
+						<content type="mapzip" name="v_int_58" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_58" /></content>
+						<content type="mapzip" name="v_int_59" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_59" /></content>
+						<content type="mapzip" name="v_int_60" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_60" /></content>
+						<content type="mapzip" name="v_int_61" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_61" /></content>
+						<content type="mapzip" name="v_int_62" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_62" /></content>
+						<content type="mapzip" name="v_int_63" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_63" /></content>
+						<content type="mapzip" name="v_int_64" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_64" /></content>
+						<content type="mapzip" name="v_int_65" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_65" /></content>
+						<content type="mapzip" name="v_int_66" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_66" /></content>
+						<content type="mapzip" name="v_int_68" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_68" /></content>
+						<content type="mapzip" name="v_int_69" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_69" /></content>
+						<content type="mapzip" name="v_int_70" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_70" /></content>
+						<content type="mapzip" name="v_int_71" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_71" /></content>
+						<content type="mapzip" name="v_int_72" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_72" /></content>
+						<content type="mapzip" name="v_int_73" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_73" /></content>
+						<content type="mapzip" name="v_int_74" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_74" /></content>
+						<content type="mapzip" name="v_int_75" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_75" 
+/></content>
+						<content type="mapzip" name="v_int_76" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_76"
+/></content>
+						<content type="mapzip" name="v_metro_sections" viaboundsprocessor="true"><in group="maps" type="map" name="v_metro_sections" /></content>
+						<content type="mapzip" name="v_int_metro_join1" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_metro_join1" /></content>
+						<content type="mapzip" name="v_int_metro_join2" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_metro_join2" /></content>
+						<content type="mapzip" name="v_int_metro_join3" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_metro_join3" /></content>
+						<content type="mapzip" name="v_int_metro_subway1" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_metro_subway1" /></content>
+						<content type="mapzip" name="v_int_metro_subway2" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_metro_subway2" /></content>
+						<content type="mapzip" name="v_int_metro_subway3" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_metro_subway3" /></content>
+						<content type="mapzip" name="v_int_metro_subway4" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_metro_subway4" /></content>
+						<content type="mapzip" name="v_int_metro_subway5" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_metro_subway5" /></content>
+						<content type="mapzip" name="v_int_metro_subway6" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_metro_subway6" /></content>
+						<content type="mapzip" name="v_int_propt" viaboundsprocessor="true"><in group="maps" type="map" name="v_int_propt" /></content>
+						<content type="mapzip" name="v_tunnels" viaboundsprocessor="true"><in group="maps" type="map" name="v_tunnels" /></content>
+						<content type="mapzip" name="v_metro" viaboundsprocessor="true"><in group="maps" type="map" name="v_metro" /></content>
+						<content type="mapzip" name="v_inttest" viaboundsprocessor="true"><in group="maps" type="map" name="v_inttest" /></content>
+						
+						<content type='group' path='int_props'>
+							<content type="mapzip" name="int_club" viaboundsprocessor="true"><in group="maps" type="map" name="int_club" /></content> 
+							<content type="mapzip" name="int_corporate" viaboundsprocessor="true"><in group="maps" type="map" name="int_corporate" /></content>  
+							<content type="mapzip" name="int_industrial" viaboundsprocessor="true"><in group="maps" type="map" name="int_industrial" /></content>  
+							<content type="mapzip" name="int_lev_des" viaboundsprocessor="true"><in group="maps" type="map" name="int_lev_des" /></content>  
+							<content type="mapzip" name="int_light_rig" viaboundsprocessor="true"><in group="maps" type="map" name="int_light_rig" /></content>  
+							<content type="mapzip" name="int_medical" viaboundsprocessor="true"><in group="maps" type="map" name="int_medical" /></content>  
+							<content type="mapzip" name="int_residential" viaboundsprocessor="true"><in group="maps" type="map" name="int_residential" /></content>  
+							<content type="mapzip" name="int_retail" viaboundsprocessor="true"><in group="maps" type="map" name="int_retail" /></content>  
+							<content type="mapzip" name="int_services" viaboundsprocessor="true"><in group="maps" type="map" name="int_services" /></content> 							
+						</content>		
+						
+					</content>
+
+					<!--
+						GTA5: Stated Anim Assets
+					-->
+					<content type="group" path="destruction">
+
+						<content name="exterior" type="group" path="exterior">
+							<content type="mapzip" name="des_setpiece2" viaboundsprocessor="true"><in group="maps" type="map" name="des_setpiece2" /></content>
+							<content type="mapzip" name="des_stilthouse" viaboundsprocessor="true"><in group="maps" type="map" name="des_stilthouse" /></content>
+							<content type="mapzip" name="des_scaffolding" viaboundsprocessor="true"><in group="maps" type="map" name="des_scaffolding" /></content>
+
+							<content type="mapzip" name="des_gasstation" viaboundsprocessor="true"><in group="maps" type="map" name="des_gasstation" /></content>
+
+							<content type="mapzip" name="des_farmhouse" viaboundsprocessor="true"><in group="maps" type="map" name="des_farmhouse" /></content>
+
+							<content type="mapzip" name="des_methtrailer" viaboundsprocessor="true"><in group="maps" type="map" name="des_methtrailer" /></content>
+
+							<content type="mapzip" name="des_traincrash" viaboundsprocessor="true"><in group="maps" type="map" name="des_traincrash" /></content>
+
+							<content type="mapzip" name="des_trailerparka" viaboundsprocessor="true"><in group="maps" type="map" name="des_trailerparka" /></content>
+							<content type="mapzip" name="des_trailerparkb" viaboundsprocessor="true"><in group="maps" type="map" name="des_trailerparkb" /></content>
+							<content type="mapzip" name="des_trailerparkc" viaboundsprocessor="true"><in group="maps" type="map" name="des_trailerparkc" /></content>
+							<content type="mapzip" name="des_trailerparkd" viaboundsprocessor="true"><in group="maps" type="map" name="des_trailerparkd" /></content>
+							<content type="mapzip" name="des_trailerparke" viaboundsprocessor="true"><in group="maps" type="map" name="des_trailerparke" /></content>
+							<content type="mapzip" name="des_protree" viaboundsprocessor="true"><in group="maps" type="map" name="des_protree" /></content>
+							<content type="mapzip" name="des_cropduster" viaboundsprocessor="true"><in group="maps" type="map" name="des_cropduster" /></content>
+							<content type="mapzip" name="des_shipsink" viaboundsprocessor="true"><in group="maps" type="map" name="des_shipsink" /></content>
+							<content type="mapzip" name="des_apartmentblock" viaboundsprocessor="true"><in group="maps" type="map" name="des_apartmentblock" /></content>
+							<content type="mapzip" name="des_tankercrash" viaboundsprocessor="true"><in group="maps" type="map" name="des_tankercrash" /></content>
+							<content type="mapzip" name="des_tankerexplosion" viaboundsprocessor="true"><in group="maps" type="map" name="des_tankerexplosion" /></content>
+						</content>
+						<content name="interior" type="group" path="interior">
+							<content type="mapzip" name="des_fib_door" viaboundsprocessor="true"><in group="maps" type="map" name="des_fib_door" /></content>
+							<content type="mapzip" name="des_fib_ceiling" viaboundsprocessor="true"><in group="maps" type="map" name="des_fib_ceiling" /></content>
+							<content type="mapzip" name="des_fib_floor" viaboundsprocessor="true"><in group="maps" type="map" name="des_fib_floor" /></content>
+							<content type="mapzip" name="des_fib_glass" viaboundsprocessor="true"><in group="maps" type="map" name="des_fib_glass" /></content>
+							<content type="mapzip" name="des_jewel_cab" viaboundsprocessor="true"><in group="maps" type="map" name="des_jewel_cab" /></content>
+							<content type="mapzip" name="des_jewel_cab2" viaboundsprocessor="true"><in group="maps" type="map" name="des_jewel_cab2" /></content>
+							<content type="mapzip" name="des_jewel_cab3" viaboundsprocessor="true"><in group="maps" type="map" name="des_jewel_cab3" /></content>
+							<content type="mapzip" name="des_showroom" viaboundsprocessor="true"><in group="maps" type="map" name="des_showroom" /></content>
+							<content type="mapzip" name="des_vaultdoor" viaboundsprocessor="true"><in group="maps" type="map" name="des_vaultdoor" /></content>
+							<content type="mapzip" name="des_tvsmash" viaboundsprocessor="true"><in group="maps" type="map" name="des_tvsmash" /></content>
+							<content type="mapzip" name="des_fibstairs" viaboundsprocessor="true"><in group="maps" type="map" name="des_fibstairs" /></content>
+
+							<content type="mapzip" name="des_jewel_cab4" viaboundsprocessor="true"><in group="maps" type="map" name="des_jewel_cab4" /></content>
+							<content type="mapzip" name="des_hospitaldoors" viaboundsprocessor="true"><in group="maps" type="map" name="des_hospitaldoors" /></content>
+							<content type="mapzip" name="des_finale_tunnel" viaboundsprocessor="true"><in group="maps" type="map" name="des_finale_tunnel" /></content>
+							<content type="mapzip" name="des_finale_vault" viaboundsprocessor="true"><in group="maps" type="map" name="des_finale_vault" /></content>
+							<content type="mapzip" name="des_frenchdoors" viaboundsprocessor="true"><in group="maps" type="map" name="des_frenchdoors" /></content>
+							<content type="mapzip" name="des_server" viaboundsprocessor="true"><in group="maps" type="map" name="des_server" /></content>
+							<content type="mapzip" name="des_prologue_door" viaboundsprocessor="true"><in group="maps" type="map" name="des_prologue_door" /></content>
+							<content type="mapzip" name="des_fbowl" viaboundsprocessor="true"><in group="maps" type="map" name="des_fbowl" /></content>
+
+						</content>
+						
+					</content>
+
+					<content type="vehiclesdirectory" name="vehicles" friendlyname="GTA5 Vehicles" sharedtxd="vehshare" sharedtxdinput="$(content)/shared_textures/vehicles.xml" />
+				</content>
+								
+				<!--
+					Test Levels
+				-->
+				<content name="testbed" type="level" path="testbed">
+					<content type="mapzip" name="testbed" viaboundsprocessor="true"><in group="maps" type="map" name="testbed" /></content>
+					<content type="mapzip" name="testbed2" viaboundsprocessor="true"><in group="maps" type="map" name="testbed2" /></content>
+					<content type="mapzip" name="testbed3" viaboundsprocessor="true"><in group="maps" type="map" name="testbed3" /></content>
+					<content type="group" path="props">
+						<content type="mapzip" name="testbed_prop01" viaboundsprocessor="true"><in group="maps" type="map" name="testbed_prop01" /></content>
+						<content type="mapzip" name="testbed_prop02" viaboundsprocessor="true"><in group="maps" type="map" name="testbed_prop02" /></content>
+					</content>
+					<content type="rpf" name="navmeshes" />
+					<content type="rpf" name="navnodes" />
+				</content>
+				<content name="nettestbed" type="level" path="nettestbed">
+					<content type="mapzip" name="nettestbed" viaboundsprocessor="true"><in group="maps" type="map" name="nettestbed" /></content>
+					<content type="mapzip" name="nettestbed_props" viaboundsprocessor="true"><in group="maps" type="map" name="nettestbed_props" /></content>
+					<content type="rpf" name="navmeshes" />
+					<content type="rpf" name="navnodes" />
+				</content>
+				<content name="nm_test" type="level" path="nm_test">
+					<content type="mapzip" name="nm_test" viaboundsprocessor="true"><in group="maps" type="map" name="nm_test" /></content>	
+					<content type="zip" name="navmeshes" />
+					<content type="zip" name="navnodes" />
+					<content type="vehiclesdirectory" name="vehicles" friendlyname="NM Test Vehicles" sharedtxd="vehshare" sharedtxdinput="$(content)/shared_textures/vehicles_nm_test.tex" />
+				</content>				
+				<content name="vfx_test" type="level" path="vfx_test">
+					<content type="mapzip" name="vfx_test" viaboundsprocessor="true"><in group="maps" type="map" name="vfx_test" /></content>
+				</content>	
+				<content name="anim_test" type="level" path="anim_test">
+					<content type="mapzip" name="anim_test" viaboundsprocessor="true"><in group="maps" type="map" name="anim_test" /></content>
+				</content>				
+				<content name="cptestbed" type="level" path="cptestbed">
+					<content type="mapzip" name="cptestbed" viaboundsprocessor="true"><in group="maps" type="map" name="cptestbed" /></content>
+					<content type="mapzip" name="dummy1" viaboundsprocessor="true"><in group="maps" type="map" name="dummy1" /></content>
+					<content type="mapzip" name="dummy2" viaboundsprocessor="true"><in group="maps" type="map" name="dummy2" /></content>
+					<content type="mapzip" name="dummy3" viaboundsprocessor="true"><in group="maps" type="map" name="dummy3" /></content>
+					<content type="mapzip" name="dummy4" viaboundsprocessor="true"><in group="maps" type="map" name="dummy4" /></content>
+					<content name="interior" type="group" path="interior">
+					<content type="mapzip" name="cp_int_01" viaboundsprocessor="true"><in group="maps" type="map" name="cp_int_01" /></content>
+					</content> 
+				</content>
+				<content name="waterbed" type="level" path="waterbed">
+					<content type="mapzip" name="waterbed" viaboundsprocessor="true"><in group="maps" type="map" name="waterbed" /></content>
+				</content>
+				<content name="gfx_test" type="level" path="gfx_test">
+					<content type="mapzip" name="gfx_test" viaboundsprocessor="true"><in group="maps" type="map" name="gfx_test" /></content>
+				</content>
+				<content name="ip_testbed" type="level" path="ip_testbed">
+					<content type="mapzip" name="ip_testbed" viaboundsprocessor="true"><in group="maps" type="map" name="ip_testbed" /></content>
+				</content>
+				<!--
+					Tools Unit Test Level
+				-->
+				<content name="tools_test" type="level" path="tools_test">
+					<content type="mapzip" name="tools_test" viaboundsprocessor="true"><in group="maps" type="map" name="tools_test" /></content>
+					<content type="mapzip" name="tools_test_props" viaboundsprocessor="true"><in group="maps" type="map" name="tools_test_props" /></content>
+					<content type="mapzip" name="tools_test_interior" viaboundsprocessor="true"><in group="maps" type="map" name="tools_test_interior" /></content>
+				</content>
+
+				<!--
+					Env Test Level
+				-->
+				<content name="env_test" type="level" path="env_test">
+					<content type="mapzip" name="env_test" viaboundsprocessor="true"><in group="maps" type="map" name="env_test" /></content>
+				<!--
+					<content type="mapzip" name="env_test_props" viaboundsprocessor="true"><in group="maps" type="map" name="env_test_props" /></content>
+					<content type="mapzip" name="env_test_interior" viaboundsprocessor="true"><in group="maps" type="map" name="env_test_interior" /></content>
+				-->
+				</content>
+
+				<!--
+					Concept Test
+				-->
+				<content name="concept_test" type="level" path="concept_test">
+					<content type="mapzip" name="concept_test" viaboundsprocessor="true"><in group="maps" type="map" name="concept_test" /></content>
+				</content>
+				
+			</content>			
+			<content type="group" path="models">
+				<content type="rpf" extension="idd" name="plantsmgr" stackpath="false" />
+				<content type="group" path="cdimages">
+          				<content type="directory" name="streamedpeds" />
+          				<content type="directory" name="componentpeds" />
+          
+					<content type="zip" name="pedprops" compress="true" />
+					<content type="zip" name="streamedpedprops" compress="true" />
+					<content type="weaponszip" name="weapons" compress="true" />
+				</content>
+			</content>
+		</content>	
+	</content>
+</content>
+<!-- output.xml -->

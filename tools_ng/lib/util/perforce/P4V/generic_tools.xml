@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--perforce-xml-version=1.0-->
+<CustomToolDefList varName="customtooldeflist" >
+  <CustomToolDef>
+    <Definition>
+      <Name>Get Revision at Temporary Path</Name>
+      <Command>ruby.exe</Command>
+      <Arguments>x:\gta5\tools\lib\util\perforce\p4_get_revision.rb --port=$p --client=$c --user=$u %d</Arguments>
+    </Definition>
+    <Console>
+      <CloseOnExit>false</CloseOnExit>
+    </Console>
+    <AddToContext>true</AddToContext>
+  </CustomToolDef>
+</CustomToolDefList>

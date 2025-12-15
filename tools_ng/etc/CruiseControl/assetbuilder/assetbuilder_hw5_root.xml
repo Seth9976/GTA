@@ -1,0 +1,7 @@
+<cb:scope 	xmlns:cb="urn:ccnet.config.builder">
+
+		<cb:define skip	= ""/>
+		<cb:include href="$(RS_TOOLSCONFIG)\CruiseControl\General\base.xml"/>
+		<cb:define function       ="assetbuilder"/>
+		<cb:include href="$(game_include_dir)\$(function)\$(function).xml"/>
+</cb:scope>		

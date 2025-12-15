@@ -1,0 +1,461 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="3.5" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.30729</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{CD8D82F5-91E4-4F37-AA42-CD364180D5C9}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Move.Diagram</RootNamespace>
+    <AssemblyName>Move.Diagram</AssemblyName>
+    <TargetFrameworkVersion>v3.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\..\bin\Debug\Plugins\Diagram\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>..\..\bin\Release\Plugins\Diagram\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="PresentationCore">
+      <RequiredTargetFramework>3.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="PresentationFramework">
+      <RequiredTargetFramework>3.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="PresentationFramework.Aero">
+      <RequiredTargetFramework>3.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml.Linq">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data.DataSetExtensions">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="UIAutomationProvider">
+      <RequiredTargetFramework>3.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="UIAutomationTypes">
+      <RequiredTargetFramework>3.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="WindowsBase">
+      <RequiredTargetFramework>3.0</RequiredTargetFramework>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Actions\CreateNodeFromDescAction.cs" />
+    <Compile Include="Breadcrumb\Breadcrumb.cs" />
+    <Compile Include="Breadcrumb\BreadcrumbButton.cs" />
+    <Compile Include="Breadcrumb\BreadcrumbItem.cs" />
+    <Compile Include="Breadcrumb\BreadcrumbView.cs" />
+    <Compile Include="Breadcrumb\DebugConverter.cs" />
+    <Compile Include="Breadcrumb\Helper.cs" />
+    <Compile Include="Breadcrumb\ImageToImageConverter.cs" />
+    <Compile Include="DiagramAnchorEvent.xaml.cs">
+      <DependentUpon>DiagramAnchorEvent.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="DiagramAnchorRealInput.xaml.cs">
+      <DependentUpon>DiagramAnchorRealInput.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="DiagramAnchorRealOutput.xaml.cs">
+      <DependentUpon>DiagramAnchorRealOutput.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="DiagramNetwork.xaml.cs">
+      <DependentUpon>DiagramNetwork.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="DiagramSignal.xaml.cs">
+      <DependentUpon>DiagramSignal.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="DiagramSignalBase.cs" />
+    <Compile Include="DiagramSignal_Animation.xaml.cs">
+      <DependentUpon>DiagramSignal_Animation.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="DiagramSignal_Boolean.xaml.cs">
+      <DependentUpon>DiagramSignal_Boolean.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="DiagramSignal_Clip.xaml.cs">
+      <DependentUpon>DiagramSignal_Clip.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="DiagramSignal_Expression.xaml.cs">
+      <DependentUpon>DiagramSignal_Expression.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="DiagramSignal_Filter.xaml.cs">
+      <DependentUpon>DiagramSignal_Filter.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="DiagramSignal_Frame.xaml.cs">
+      <DependentUpon>DiagramSignal_Frame.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="DiagramSignal_ParameterizedMotion.xaml.cs">
+      <DependentUpon>DiagramSignal_ParameterizedMotion.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="DiagramTransition.cs" />
+    <Compile Include="DiagramTransitionAdorner.cs" />
+    <Compile Include="DiagramTunnelEvent.xaml.cs">
+      <DependentUpon>DiagramTunnelEvent.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="DiagramTunnelParameter.xaml.cs">
+      <DependentUpon>DiagramTunnelParameter.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="FlagDialog.xaml.cs">
+      <DependentUpon>FlagDialog.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="FlagEditDialog.xaml.cs">
+      <DependentUpon>FlagEditDialog.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="IAnimationAnchor.cs" />
+    <Compile Include="IBooleanAnchor.cs" />
+    <Compile Include="IClipAnchor.cs" />
+    <Compile Include="IDiagramAnchor.cs" />
+    <Compile Include="IEventAnchor.cs" />
+    <Compile Include="IExpressionAnchor.cs" />
+    <Compile Include="IFilterAnchor.cs" />
+    <Compile Include="IFrameAnchor.cs" />
+    <Compile Include="INodeAnchor.cs" />
+    <Compile Include="IParameterizedMotionAnchor.cs" />
+    <Compile Include="IRealAnchor.cs" />
+    <Compile Include="RealSignal.cs" />
+    <Compile Include="Reference\IReferenceAnchor.cs" />
+    <Compile Include="Reference\ReferenceAnimationAnchor.xaml.cs">
+      <DependentUpon>ReferenceAnimationAnchor.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Reference\ReferenceBooleanAnchor.xaml.cs">
+      <DependentUpon>ReferenceBooleanAnchor.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Reference\ReferenceClipAnchor.xaml.cs">
+      <DependentUpon>ReferenceClipAnchor.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Reference\ReferenceExpressionAnchor.xaml.cs">
+      <DependentUpon>ReferenceExpressionAnchor.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Reference\ReferenceFilterAnchor.xaml.cs">
+      <DependentUpon>ReferenceFilterAnchor.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Reference\ReferenceFrameAnchor.xaml.cs">
+      <DependentUpon>ReferenceFrameAnchor.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Reference\ReferenceNodeAnchor.xaml.cs">
+      <DependentUpon>ReferenceNodeAnchor.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Reference\ReferenceParameterizedMotionAnchor.xaml.cs">
+      <DependentUpon>ReferenceParameterizedMotionAnchor.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Reference\ReferenceRealAnchor.xaml.cs">
+      <DependentUpon>ReferenceRealAnchor.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="RequestDialog.xaml.cs">
+      <DependentUpon>RequestDialog.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="RequestEditDialog.xaml.cs">
+      <DependentUpon>RequestEditDialog.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Selection.cs" />
+    <Compile Include="SignalDialog.xaml.cs">
+      <DependentUpon>SignalDialog.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="SignalEditDialog.xaml.cs">
+      <DependentUpon>SignalEditDialog.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Diagram.cs" />
+    <Compile Include="DiagramAdorner.cs" />
+    <Compile Include="DiagramAnchor.cs" />
+    <Compile Include="DiagramAnchorAnimationSource.xaml.cs">
+      <DependentUpon>DiagramAnchorAnimationSource.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="DiagramAnchorBooleanSource.xaml.cs">
+      <DependentUpon>DiagramAnchorBooleanSource.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="DiagramAnchorClipSource.xaml.cs">
+      <DependentUpon>DiagramAnchorClipSource.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="DiagramAnchorExpressionSource.xaml.cs">
+      <DependentUpon>DiagramAnchorExpressionSource.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="DiagramAnchorFilterSource.xaml.cs">
+      <DependentUpon>DiagramAnchorFilterSource.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="DiagramAnchorFrameSource.xaml.cs">
+      <DependentUpon>DiagramAnchorFrameSource.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="DiagramAnchorParameterizedMotionSource.xaml.cs">
+      <DependentUpon>DiagramAnchorParameterizedMotionSource.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="DiagramAnchorPassthroughTransform.xaml.cs">
+      <DependentUpon>DiagramAnchorPassthroughTransform.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="DiagramAnchorRealSource.xaml.cs">
+      <DependentUpon>DiagramAnchorRealSource.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="DiagramAnchorResultTransform.xaml.cs">
+      <DependentUpon>DiagramAnchorResultTransform.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="DiagramAnchorSourceTransform.xaml.cs">
+      <DependentUpon>DiagramAnchorSourceTransform.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="DiagramConnection.cs" />
+    <Compile Include="DiagramLogical.xaml.cs">
+      <DependentUpon>DiagramLogical.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="DiagramLogicalParent.xaml.cs">
+      <DependentUpon>DiagramLogicalParent.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="DiagramReference.xaml.cs">
+      <DependentUpon>DiagramReference.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="DiagramState.xaml.cs">
+      <DependentUpon>DiagramState.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="DiagramViewer.xaml.cs">
+      <DependentUpon>DiagramViewer.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Drag.cs" />
+    <Compile Include="IDiagramElement.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="diagram.plug">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Include="Breadcrumb\Themes\Brushes.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Breadcrumb\Themes\Generic.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="DiagramAnchorEvent.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="DiagramAnchorRealInput.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="DiagramAnchorRealOutput.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="DiagramNetwork.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="DiagramSignal.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="DiagramSignal_Animation.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="DiagramSignal_Boolean.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="DiagramSignal_Clip.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="DiagramSignal_Expression.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="DiagramSignal_Filter.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="DiagramSignal_Frame.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="DiagramSignal_ParameterizedMotion.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="DiagramTunnelEvent.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="DiagramTunnelParameter.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="FlagDialog.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="FlagEditDialog.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Reference\ReferenceAnimationAnchor.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Reference\ReferenceBooleanAnchor.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Reference\ReferenceClipAnchor.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Reference\ReferenceExpressionAnchor.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Reference\ReferenceFilterAnchor.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Reference\ReferenceFrameAnchor.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Reference\ReferenceNodeAnchor.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Reference\ReferenceParameterizedMotionAnchor.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Reference\ReferenceRealAnchor.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="RequestDialog.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="RequestEditDialog.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="SignalDialog.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="SignalEditDialog.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="DiagramAnchorAnimationSource.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="DiagramAnchorBooleanSource.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="DiagramAnchorClipSource.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="DiagramAnchorExpressionSource.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="DiagramAnchorFilterSource.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="DiagramAnchorFrameSource.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="DiagramAnchorParameterizedMotionSource.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="DiagramAnchorPassthroughTransform.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="DiagramAnchorRealSource.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="DiagramAnchorResultTransform.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="DiagramAnchorSourceTransform.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="DiagramLogical.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="DiagramLogicalParent.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="DiagramReference.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="DiagramState.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="DiagramViewer.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\AvalonDock\AvalonDock\AvalonDock.csproj">
+      <Project>{2FF700C2-A38A-48BD-A637-8CAFD4FE6237}</Project>
+      <Name>AvalonDock</Name>
+      <Private>False</Private>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Move\Core\Move.Core.csproj">
+      <Project>{88FB0049-6E2E-4173-96E2-83B52AD63453}</Project>
+      <Name>Move.Core</Name>
+      <Private>False</Private>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Move\MoVE.csproj">
+      <Project>{17F1294B-205C-42CB-AD1E-3EC3B3F8732E}</Project>
+      <Name>MoVE %28MoVE\MoVE%29</Name>
+      <Private>False</Private>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Move\Utils\Move.Utils.csproj">
+      <Project>{5B4BA0D3-661C-4942-B95F-62BC8EC302E7}</Project>
+      <Name>Move.Utils</Name>
+      <Private>False</Private>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

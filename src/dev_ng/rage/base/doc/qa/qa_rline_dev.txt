@@ -1,0 +1,948 @@
+3$@@Overview$DTX_SECTION_NOT_FILLED_IN
+3$@@Components$DTX_SECTION_NOT_FILLED_IN
+3$@@Working Examples$DTX_SECTION_NOT_FILLED_IN
+3$Command$POSSIBLE_STRAY_TOPIC
+3$Working$POSSIBLE_STRAY_TOPIC
+1$rage$FUNC_PARAM_NO_DESC
+    2$rage::rlFriend::GetGamerHandle@rlGamerHandle*@const$FUNC_PARAM_NO_DESC
+    2$rage::rlFriend::GetPresenceData@void*@unsigned*@const unsigned@const$FUNC_PARAM_NO_DESC
+    2$rage::rlFriend::Reset@const rlGamerHandle&@const bool$FUNC_PARAM_NO_DESC
+    2$rage::rlFriendsReader::RL_NOTIFIER@rlFriendsReader@void$FUNC_PARAM_NO_DESC
+    2$rage::rlGamerHandle::Import@const void*@const unsigned@unsigned*$FUNC_PARAM_NO_DESC
+    2$rage::rlGamerId::<@const rlGamerId&@const$FUNC_PARAM_NO_DESC
+    2$rage::rlGamerId::Import@const void*@const unsigned@unsigned*$FUNC_PARAM_NO_DESC
+    2$rage::rlGamerId::Reset@const u64&@const int$FUNC_PARAM_NO_DESC
+    2$rage::rlGamerInfo::Import@const void*@const unsigned@unsigned*$FUNC_PARAM_NO_DESC
+    2$rage::rlGamerInfo::Reset@const rlPeerInfo&@const int@const rlGamerHandle&@const char*@const bool@const bool$FUNC_PARAM_NO_DESC
+    2$rage::rlGamerProfileReader::RL_NOTIFIER@rlGamerProfileReader@void$FUNC_PARAM_NO_DESC
+    2$rage::rlGamerProfileWriter::RL_NOTIFIER@rlGamerProfileWriter@void$FUNC_PARAM_NO_DESC
+    2$rage::rlGamespyKeys::GetKeyStr@int$FUNC_PARAM_NO_DESC
+    2$rage::rlGamespyKeys::RegisterQueryKeys@const rlSchema *@unsigned char *@unsigned *$FUNC_PARAM_NO_DESC
+    2$rage::rlGamespySakeDownloadRequest::Start@SAKE@int@void*@const unsigned@netStatus *$FUNC_PARAM_NO_DESC
+    2$rage::rlGamespySakeRateRecordRequest::Start@SAKE@char*@int@u8@netStatus *$FUNC_PARAM_NO_DESC
+    2$rage::rlGamespySakeUploadRequest::Start@SAKE@const char *@int@char *@netStatus *$FUNC_PARAM_NO_DESC
+    2$rage::rlGamespySession::IsAdvertising@rlSession *$FUNC_PARAM_NO_DESC
+    2$rage::rlGamespySession::StartAdvertising@rlSession *@const rlSession::ConfigParams&$FUNC_PARAM_NO_DESC
+    2$rage::rlGamespySession::StopAdvertising@rlSession *$FUNC_PARAM_NO_DESC
+    2$rage::rlLeaderboard::GetFieldId@const unsigned@const$FUNC_PARAM_NO_DESC
+    2$rage::rlLeaderboard::GetFieldIndex@const unsigned@const$FUNC_PARAM_NO_DESC
+    2$rage::rlLeaderboard::GetRow@const int$FUNC_PARAM_NO_DESC
+    2$rage::rlNatNegotiator::Finish@const bool@const netAddress&$FUNC_PARAM_NO_DESC
+    2$rage::rlNatNegotiator::NegotiateWithPeer@netb::netConnectionManager*@const rlSessionInfo&@const rlPeerInfo&@netStatus*$FUNC_PARAM_NO_DESC
+    2$rage::rlNatNegotiator::NegotiateWithSessionHost@netb::netConnectionManager*@const rlSessionInfo&@netStatus*$FUNC_PARAM_NO_DESC
+    2$rage::rlNotifier::AddNotifyHandler@NotifyHandler*$FUNC_PARAM_NO_DESC
+    2$rage::rlNotifier::RemoveNotifyHandler@NotifyHandler*$FUNC_PARAM_NO_DESC
+    2$rage::rlNp::DoNetStart@netStatus *$FUNC_PARAM_NO_DESC
+    2$rage::rlNp::GetAuthTicket@void*@unsigned*@const unsigned$FUNC_PARAM_NO_DESC
+    2$rage::rlNp::GetFriendPresenceData@const rlFriend&@void*@unsigned*@const unsigned@const$FUNC_PARAM_NO_DESC
+    2$rage::rlNp::IsFriend@const rlFriend &@const$FUNC_PARAM_NO_DESC
+    2$rage::rlNp::RequestAuthTicket@netStatus *$FUNC_PARAM_NO_DESC
+    2$rage::rlNp::SetPresence@const void*@const unsigned$FUNC_PARAM_NO_DESC
+    2$rage::rlPeerInfo::Import@const void*@const unsigned@unsigned*$FUNC_PARAM_NO_DESC
+    2$rage::rlPeerInfo::SetEthernetAddress@const u8*$FUNC_PARAM_NO_DESC
+    2$rage::rlPresence::AddDelegate@Delegate*$FUNC_PARAM_NO_DESC
+    2$rage::rlPresence::GetGamerInfo@const int@const$FUNC_PARAM_NO_DESC
+    2$rage::rlPresence::RemoveDelegate@Delegate*$FUNC_PARAM_NO_DESC
+    2$rage::rlPresence::SetPresence@const rlGamerInfo&@const int@const rlSchema&@netStatus*$FUNC_PARAM_NO_DESC
+    2$rage::rlQos::QueryPeer@const rlPeerInfo&@const rlSessionInfo&@netb::netConnectionManager*@const unsigned$FUNC_PARAM_NO_DESC
+    2$rage::rlQos::RL_NOTIFIER@rlQos@QosResult$FUNC_PARAM_NO_DESC
+    2$rage::rlQos::Update@const unsigned$FUNC_PARAM_NO_DESC
+    2$rage::rlSchema::AddField@const unsigned$FUNC_PARAM_NO_DESC
+    2$rage::rlSchema::Commit@const int@const unsigned@const$FUNC_PARAM_NO_DESC
+    2$rage::rlSchema::FieldSizeFromId@const unsigned$FUNC_PARAM_NO_DESC
+    2$rage::rlSchema::GetContext@const int@XUSER_CONTEXT*@const$FUNC_PARAM_NO_DESC
+    2$rage::rlSchema::GetFieldData@const int@const$FUNC_PARAM_NO_DESC
+    2$rage::rlSchema::GetFieldData@const int@void*@const int@const$FUNC_PARAM_NO_DESC
+    2$rage::rlSchema::GetFieldId@const int@const$FUNC_PARAM_NO_DESC
+    2$rage::rlSchema::GetFieldIndex@const unsigned@const$FUNC_PARAM_NO_DESC
+    2$rage::rlSchema::GetFieldType@const int@const$FUNC_PARAM_NO_DESC
+    2$rage::rlSchema::GetProperty@const int@XUSER_PROPERTY*@const$FUNC_PARAM_NO_DESC
+    2$rage::rlSchema::GetSizeofFieldData@const int@const$FUNC_PARAM_NO_DESC
+    2$rage::rlSchema::HasField@const unsigned@const$FUNC_PARAM_NO_DESC
+    2$rage::rlSchema::Import@const void*@const unsigned@unsigned*$FUNC_PARAM_NO_DESC
+    2$rage::rlSchema::IsContext@const int@const$FUNC_PARAM_NO_DESC
+    2$rage::rlSchema::IsNil@const int@const$FUNC_PARAM_NO_DESC
+    2$rage::rlSchema::IsProperty@const int@const$FUNC_PARAM_NO_DESC
+    2$rage::rlSchema::SetFieldData@const int@const void*@const int$FUNC_PARAM_NO_DESC
+    2$rage::rlSession::ConfigParams::Import@const void*@const unsigned@unsigned*$FUNC_PARAM_NO_DESC
+    2$rage::rlSession::Destroy@netStatus*$FUNC_PARAM_NO_DESC
+    2$rage::rlSession::End@netStatus*$FUNC_PARAM_NO_DESC
+    2$rage::rlSession::GetEmptySlots@const SlotType@const$FUNC_PARAM_NO_DESC
+    2$rage::rlSession::GetFilledSlots@const SlotType@const$FUNC_PARAM_NO_DESC
+    2$rage::rlSession::GetMaxSlots@const SlotType@const$FUNC_PARAM_NO_DESC
+    2$rage::rlSession::GetSlotType@const rlGamerId&@const$FUNC_PARAM_NO_DESC
+    2$rage::rlSession::IsInPrivateSlot@const rlGamerId&@const$FUNC_PARAM_NO_DESC
+    2$rage::rlSession::IsInPublicSlot@const rlGamerId&@const$FUNC_PARAM_NO_DESC
+    2$rage::rlSession::IsMember@const rlGamerId&@const$FUNC_PARAM_NO_DESC
+    2$rage::rlSession::Join@const rlGamerInfo**@const SlotType*@const int@netStatus*$FUNC_PARAM_NO_DESC
+    2$rage::rlSession::Leave@const rlGamerInfo**@const int@netStatus*$FUNC_PARAM_NO_DESC
+    2$rage::rlSession::MigrateHost@const rlPeerInfo&@const rlSessionInfo*@netStatus*$FUNC_PARAM_NO_DESC
+    2$rage::rlSession::OfflineCreate@const rlGamerInfo&@const unsigned@const rlSchema&@const unsigned@netStatus*$FUNC_PARAM_NO_DESC
+    2$rage::rlSession::RegisterForArbitration@rlGamerId*@int*$FUNC_PARAM_NO_DESC
+    2$rage::rlSession::Start@netStatus*$FUNC_PARAM_NO_DESC
+    2$rage::rlSessionInfo::Export@void*@const unsigned@unsigned*@const$FUNC_PARAM_NO_DESC
+    2$rage::rlSessionInfo::Import@const void*@const unsigned@unsigned*$FUNC_PARAM_NO_DESC
+    2$rage::rlSessionInfo::Init@const u64&@const rlPeerInfo&@const netAddress&$FUNC_PARAM_NO_DESC
+    2$rage::rlSessionSearchResult::Import@const void*@const unsigned@unsigned*$FUNC_PARAM_NO_DESC
+    2$rage::rlVoice::IsLocalTalker@const rlGamerInfo&@const$FUNC_PARAM_NO_DESC
+    2$rage::rlVoice::IsRemoteTalker@const rlGamerInfo&@const$FUNC_PARAM_NO_DESC
+    2$rage::rlVoice::IsTalker@const rlGamerInfo&@const$FUNC_PARAM_NO_DESC
+    2$rage::rlVoice::IsTalkerMuted@const rlGamerInfo&@const rlGamerInfo&@const$FUNC_PARAM_NO_DESC
+    2$rage::rlVoice::IsTalking@const rlGamerInfo&@const$FUNC_PARAM_NO_DESC
+    2$rage::rlVoice::Packet::Begin@const u64$FUNC_PARAM_NO_DESC
+    2$rage::rlVoice::Packet::CanWrite@const int$FUNC_PARAM_NO_DESC
+    2$rage::rlVoice::Packet::CanWrite@const int@const$FUNC_PARAM_NO_DESC
+    2$rage::rlVoice::Packet::Write@const void*@const int$FUNC_PARAM_NO_DESC
+    2$rage::rlVoice::RemoveTalker@const rlGamerInfo&$FUNC_PARAM_NO_DESC
+    2$rage::rlVoice::SetTalkerMuted@const rlGamerInfo&@const rlGamerInfo&@const bool$FUNC_PARAM_NO_DESC
+    2$rage::rlWorker::Start@const char*$FUNC_PARAM_NO_DESC
+1$rage$FUNC_PARAM_NO_NAME
+    2$rage::rlFriend::GetGamerHandle@rlGamerHandle*@const$FUNC_PARAM_NO_NAME
+    2$rage::rlFriend::GetPresenceData@void*@unsigned*@const unsigned@const$FUNC_PARAM_NO_NAME
+    2$rage::rlFriend::Reset@const rlGamerHandle&@const bool$FUNC_PARAM_NO_NAME
+    2$rage::rlFriendsReader::Read@const rlGamerInfo&@const int@rlFriend friends[]@const int$FUNC_PARAM_NO_NAME
+    2$rage::rlFriendsReader::RL_NOTIFIER@rlFriendsReader@void$FUNC_PARAM_NO_NAME
+    2$rage::rlGamerHandle::Import@const void*@const unsigned@unsigned*$FUNC_PARAM_NO_NAME
+    2$rage::rlGamerId::<@const rlGamerId&@const$FUNC_PARAM_NO_NAME
+    2$rage::rlGamerId::Import@const void*@const unsigned@unsigned*$FUNC_PARAM_NO_NAME
+    2$rage::rlGamerId::Reset@const u64&@const int$FUNC_PARAM_NO_NAME
+    2$rage::rlGamerInfo::Import@const void*@const unsigned@unsigned*$FUNC_PARAM_NO_NAME
+    2$rage::rlGamerProfileReader::RL_NOTIFIER@rlGamerProfileReader@void$FUNC_PARAM_NO_NAME
+    2$rage::rlGamerProfileWriter::RL_NOTIFIER@rlGamerProfileWriter@void$FUNC_PARAM_NO_NAME
+    2$rage::rlGamespyKeys::GetKeyStr@int$FUNC_PARAM_NO_NAME
+    2$rage::rlGamespyKeys::RegisterQueryKeys@const rlSchema *@unsigned char *@unsigned *$FUNC_PARAM_NO_NAME
+    2$rage::rlGamespySakeDownloadRequest::Start@SAKE@int@void*@const unsigned@netStatus *$FUNC_PARAM_NO_NAME
+    2$rage::rlGamespySakeRateRecordRequest::Start@SAKE@char*@int@u8@netStatus *$FUNC_PARAM_NO_NAME
+    2$rage::rlGamespySakeUploadRequest::Start@SAKE@const char *@int@char *@netStatus *$FUNC_PARAM_NO_NAME
+    2$rage::rlGamespySession::IsAdvertising@rlSession *$FUNC_PARAM_NO_NAME
+    2$rage::rlGamespySession::StartAdvertising@rlSession *@const rlSession::ConfigParams&$FUNC_PARAM_NO_NAME
+    2$rage::rlGamespySession::StopAdvertising@rlSession *$FUNC_PARAM_NO_NAME
+    2$rage::rlLeaderboard::GetFieldId@const unsigned@const$FUNC_PARAM_NO_NAME
+    2$rage::rlLeaderboard::GetFieldIndex@const unsigned@const$FUNC_PARAM_NO_NAME
+    2$rage::rlLeaderboard::GetRow@const int$FUNC_PARAM_NO_NAME
+    2$rage::rlNatNegotiator::Finish@const bool@const netAddress&$FUNC_PARAM_NO_NAME
+    2$rage::rlNatNegotiator::NegotiateWithPeer@netb::netConnectionManager*@const rlSessionInfo&@const rlPeerInfo&@netStatus*$FUNC_PARAM_NO_NAME
+    2$rage::rlNatNegotiator::NegotiateWithSessionHost@netb::netConnectionManager*@const rlSessionInfo&@netStatus*$FUNC_PARAM_NO_NAME
+    2$rage::rlNotifier::AddNotifyHandler@NotifyHandler*$FUNC_PARAM_NO_NAME
+    2$rage::rlNotifier::RemoveNotifyHandler@NotifyHandler*$FUNC_PARAM_NO_NAME
+    2$rage::rlNp::DoNetStart@netStatus *$FUNC_PARAM_NO_NAME
+    2$rage::rlNp::GetAuthTicket@void*@unsigned*@const unsigned$FUNC_PARAM_NO_NAME
+    2$rage::rlNp::GetFriendPresenceData@const rlFriend&@void*@unsigned*@const unsigned@const$FUNC_PARAM_NO_NAME
+    2$rage::rlNp::IsFriend@const rlFriend &@const$FUNC_PARAM_NO_NAME
+    2$rage::rlNp::RequestAuthTicket@netStatus *$FUNC_PARAM_NO_NAME
+    2$rage::rlNp::SetPresence@const void*@const unsigned$FUNC_PARAM_NO_NAME
+    2$rage::rlPeerInfo::Import@const void*@const unsigned@unsigned*$FUNC_PARAM_NO_NAME
+    2$rage::rlPeerInfo::SetEthernetAddress@const u8*$FUNC_PARAM_NO_NAME
+    2$rage::rlPresence::AddDelegate@Delegate*$FUNC_PARAM_NO_NAME
+    2$rage::rlPresence::GetGamerInfo@const int@const$FUNC_PARAM_NO_NAME
+    2$rage::rlPresence::RemoveDelegate@Delegate*$FUNC_PARAM_NO_NAME
+    2$rage::rlQos::RL_NOTIFIER@rlQos@QosResult$FUNC_PARAM_NO_NAME
+    2$rage::rlQos::Update@const unsigned$FUNC_PARAM_NO_NAME
+    2$rage::rlSchema::AddField@const unsigned$FUNC_PARAM_NO_NAME
+    2$rage::rlSchema::Commit@const int@const unsigned@const$FUNC_PARAM_NO_NAME
+    2$rage::rlSchema::FieldSizeFromId@const unsigned$FUNC_PARAM_NO_NAME
+    2$rage::rlSchema::GetContext@const int@XUSER_CONTEXT*@const$FUNC_PARAM_NO_NAME
+    2$rage::rlSchema::GetFieldData@const int@const$FUNC_PARAM_NO_NAME
+    2$rage::rlSchema::GetFieldData@const int@void*@const int@const$FUNC_PARAM_NO_NAME
+    2$rage::rlSchema::GetFieldId@const int@const$FUNC_PARAM_NO_NAME
+    2$rage::rlSchema::GetFieldIndex@const unsigned@const$FUNC_PARAM_NO_NAME
+    2$rage::rlSchema::GetFieldType@const int@const$FUNC_PARAM_NO_NAME
+    2$rage::rlSchema::GetProperty@const int@XUSER_PROPERTY*@const$FUNC_PARAM_NO_NAME
+    2$rage::rlSchema::GetSizeofFieldData@const int@const$FUNC_PARAM_NO_NAME
+    2$rage::rlSchema::HasField@const unsigned@const$FUNC_PARAM_NO_NAME
+    2$rage::rlSchema::Import@const void*@const unsigned@unsigned*$FUNC_PARAM_NO_NAME
+    2$rage::rlSchema::IsContext@const int@const$FUNC_PARAM_NO_NAME
+    2$rage::rlSchema::IsNil@const int@const$FUNC_PARAM_NO_NAME
+    2$rage::rlSchema::IsProperty@const int@const$FUNC_PARAM_NO_NAME
+    2$rage::rlSchema::SetFieldData@const int@const void*@const int$FUNC_PARAM_NO_NAME
+    2$rage::rlSession::ConfigParams::Import@const void*@const unsigned@unsigned*$FUNC_PARAM_NO_NAME
+    2$rage::rlSession::Destroy@netStatus*$FUNC_PARAM_NO_NAME
+    2$rage::rlSession::End@netStatus*$FUNC_PARAM_NO_NAME
+    2$rage::rlSession::GetEmptySlots@const SlotType@const$FUNC_PARAM_NO_NAME
+    2$rage::rlSession::GetFilledSlots@const SlotType@const$FUNC_PARAM_NO_NAME
+    2$rage::rlSession::GetMaxSlots@const SlotType@const$FUNC_PARAM_NO_NAME
+    2$rage::rlSession::GetSlotType@const rlGamerId&@const$FUNC_PARAM_NO_NAME
+    2$rage::rlSession::IsInPrivateSlot@const rlGamerId&@const$FUNC_PARAM_NO_NAME
+    2$rage::rlSession::IsInPublicSlot@const rlGamerId&@const$FUNC_PARAM_NO_NAME
+    2$rage::rlSession::IsMember@const rlGamerId&@const$FUNC_PARAM_NO_NAME
+    2$rage::rlSession::Start@netStatus*$FUNC_PARAM_NO_NAME
+    2$rage::rlSessionInfo::Export@void*@const unsigned@unsigned*@const$FUNC_PARAM_NO_NAME
+    2$rage::rlSessionInfo::Import@const void*@const unsigned@unsigned*$FUNC_PARAM_NO_NAME
+    2$rage::rlSessionInfo::Init@const u64&@const rlPeerInfo&@const netAddress&$FUNC_PARAM_NO_NAME
+    2$rage::rlSessionSearchResult::Import@const void*@const unsigned@unsigned*$FUNC_PARAM_NO_NAME
+    2$rage::rlVoice::IsLocalTalker@const rlGamerInfo&@const$FUNC_PARAM_NO_NAME
+    2$rage::rlVoice::IsRemoteTalker@const rlGamerInfo&@const$FUNC_PARAM_NO_NAME
+    2$rage::rlVoice::IsTalker@const rlGamerInfo&@const$FUNC_PARAM_NO_NAME
+    2$rage::rlVoice::IsTalkerMuted@const rlGamerInfo&@const rlGamerInfo&@const$FUNC_PARAM_NO_NAME
+    2$rage::rlVoice::IsTalking@const rlGamerInfo&@const$FUNC_PARAM_NO_NAME
+    2$rage::rlVoice::Packet::Begin@const u64$FUNC_PARAM_NO_NAME
+    2$rage::rlVoice::Packet::CanWrite@const int$FUNC_PARAM_NO_NAME
+    2$rage::rlVoice::Packet::CanWrite@const int@const$FUNC_PARAM_NO_NAME
+    2$rage::rlVoice::Packet::Write@const void*@const int$FUNC_PARAM_NO_NAME
+    2$rage::rlVoice::RemoveTalker@const rlGamerInfo&$FUNC_PARAM_NO_NAME
+    2$rage::rlVoice::SetTalkerMuted@const rlGamerInfo&@const rlGamerInfo&@const bool$FUNC_PARAM_NO_NAME
+    2$rage::rlWorker::Start@const char*$FUNC_PARAM_NO_NAME
+1$rage$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlAchievement::Pending@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlAchievementInfo::GetCred@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlAchievementInfo::GetDescription@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlAchievementInfo::GetId@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlAchievementInfo::GetLabel@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlAchievementInfo::IsAchieved@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlDebugLevel$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlFriend::GetName@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlFriend::GetPresenceData@void*@unsigned*@const unsigned@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlFriend::IsOnline@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlFriendsReader::GetCount@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlFriendsReader::GetStatus@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlFriendsReader::IsPending@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlFriendsReader::Read@const rlGamerInfo&@const int@rlFriend friends[]@const int$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlGamerHandle::IsValid@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlGamerId::<@const rlGamerId&@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlGamerId::IsValid@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlGamerInfo::GetGamerHandle@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlGamerInfo::GetGamerId@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlGamerInfo::GetLocalIndex@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlGamerInfo::GetName@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlGamerInfo::GetPeerInfo@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlGamerInfo::IsLocal@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlGamerInfo::IsOnline@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlGamerInfo::IsRemote@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlGamerInfo::IsSignedIn@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlGamerInfo::IsValid@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlGamerProfile::GetDifficulty@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlGamerProfile::GetVoiceVolume@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlGamerProfile::IsVoiceMuted@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlGamerProfile::IsVoiceThruSpeakers@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlGamerProfileReader::GetStatus@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlGamerProfileReader::IsPending@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlGamerProfileReader::Read@const rlGamerInfo&@const rlGamerInfo&@rlGamerProfile*$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlGamerProfileWriter::GetStatus@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlGamerProfileWriter::IsPending@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlGamerProfileWriter::Write@const rlGamerInfo&@const rlGamerProfile*$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlGamespy::GetGamerHandle@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlGamespy::GetOnlineName@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlGamespy::GetPublicIp$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlGamespy::GetTitleId$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlGamespy::IsOnline@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlGamespyKeys::GetKeyStr@int$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlGamespyKeys::RegisterQueryKeys@const rlSchema *@unsigned char *@unsigned *$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlGamespySakeCreateRecordRequest::GetRecordId@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlGamespySakeDownloadRequest::GetNumBytesDownloaded@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlGamespySakeDownloadRequest::Start@SAKE@int@void*@const unsigned@netStatus *$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlGamespySakeGetRecordLimitRequest::GetLimitPerOwner@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlGamespySakeGetRecordLimitRequest::GetNumOwned@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlGamespySakeRateRecordRequest::GetAvgRating@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlGamespySakeRateRecordRequest::GetNumRatings@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlGamespySakeRateRecordRequest::Start@SAKE@char*@int@u8@netStatus *$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlGamespySakeUploadRequest::GetUploadedFileId@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlGamespySakeUploadRequest::Start@SAKE@const char *@int@char *@netStatus *$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlGamespySession::AdvertisementChanged$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlGamespySession::IsAdvertising@rlSession *$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlGamespySession::StartAdvertising@rlSession *@const rlSession::ConfigParams&$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlGamespySession::StopAdvertising@rlSession *$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlLeaderboard::GetFieldId@const unsigned@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlLeaderboard::GetFieldIndex@const unsigned@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlLeaderboard::GetRow@const int$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlNatNegotiator::GetConnectAddress@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlNatNegotiator::NegotiateWithPeer@netb::netConnectionManager*@const rlSessionInfo&@const rlPeerInfo&@netStatus*$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlNatNegotiator::NegotiateWithSessionHost@netb::netConnectionManager*@const rlSessionInfo&@netStatus*$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlNatNegotiator::Pending@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlNp::DoNetStart@netStatus *$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlNp::GetAuthTicket@void*@unsigned*@const unsigned$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlNp::GetFriendPresenceData@const rlFriend&@void*@unsigned*@const unsigned@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlNp::GetTitleId$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlNp::IsFriend@const rlFriend &@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlNp::RequestAuthTicket@netStatus *$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlNp::SetPresence@const void*@const unsigned$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlNpTitleId::GetCommunicationId@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlNpTitleId::GetServiceId@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlNpTitleId::GetSpId@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlPeerInfo::GetEthernetAddress@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlPeerInfo::GetPrivateAddress@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlPeerInfo::GetPublicIp@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlPresence::GetGamerInfo@const int@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlPresence::IsPending@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlPresence::SetPresence@const rlGamerInfo&@const int@const rlSchema&@netStatus*$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlPresence::SetPresence@const void*@const unsigned$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlQos::IsPending@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlQos::QueryPeer@const rlPeerInfo&@const rlSessionInfo&@netb::netConnectionManager*@const unsigned$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSchema::Commit@const int@const unsigned@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSchema::FieldSizeFromId@const unsigned$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSchema::GetContext@const int@XUSER_CONTEXT*@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSchema::GetContextCount@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSchema::GetFieldCount@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSchema::GetFieldData@const int@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSchema::GetFieldId@const int@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSchema::GetFieldIndex@const unsigned@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSchema::GetFieldType@const int@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSchema::GetProperty@const int@XUSER_PROPERTY*@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSchema::GetPropertyCount@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSchema::GetSize@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSchema::GetSizeofFieldData@const int@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSchema::HasField@const unsigned@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSchema::HasNilFields@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSchema::IsContext@const int@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSchema::IsNil@const int@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSchema::IsProperty@const int@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSession::CanStart@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSession::Destroy@netStatus*$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSession::End@netStatus*$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSession::Exists@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSession::GetArbitrationCookie@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSession::GetEmptySlots@const SlotType@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSession::GetFilledSlots@const SlotType@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSession::GetId@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSession::GetLocalMemberCount@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSession::GetMaxSlots@const SlotType@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSession::GetMaxSlots@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSession::GetMemberCount@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSession::GetNetworkMode@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSession::GetRemoteMemberCount@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSession::GetSessionInfo@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSession::GetSlotType@const rlGamerId&@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSession::GetStartCount@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSession::GetXSessionHandleForStats@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSession::GuestCreate@const rlGamerInfo&@const rlSessionInfo&@const ConfigParams&@netSocket*@netStatus*$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSession::HostCreate@const rlGamerInfo&@const NetworkMode@const int@const int@const rlSchema&@const unsigned@netSocket*@netStatus*$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSession::IsArbitrated@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSession::IsHost@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSession::IsIdle@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSession::IsInPrivateSlot@const rlGamerId&@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSession::IsInProgress@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSession::IsInPublicSlot@const rlGamerId&@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSession::IsLan@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSession::IsMember@const rlGamerId&@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSession::IsOffline@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSession::IsOnline@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSession::IsPending@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSession::IsRanked@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSession::IsRegisteredForArbitration@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSession::Join@const rlGamerInfo**@const SlotType*@const int@netStatus*$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSession::Leave@const rlGamerInfo**@const int@netStatus*$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSession::MigrateHost@const rlPeerInfo&@const rlSessionInfo*@netStatus*$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSession::NetCreate@const rlGamerInfo&@const rlSessionInfo*@const ConfigParams&@netSocket*@netStatus*$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSession::OfflineCreate@const rlGamerInfo&@const unsigned@const rlSchema&@const unsigned@netStatus*$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSession::RegisterForArbitration@rlGamerId*@int*$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSession::Start@netStatus*$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSessionFinder::Find@const rlSession::NetworkMode@const rlGamerInfo&@const int@const rlSchema&@const int@rlSessionSearchResultArray*@const unsigned short@netSocket*@netStatus*$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSessionFinder::Init$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSessionFinder::Pending@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSessionInfo::Export@void*@const unsigned@unsigned*@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSessionInfo::GetHostGamespyAddress@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSessionInfo::GetHostInfo@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlSessionInfo::Import@const void*@const unsigned@unsigned*$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlStats::ReadByGamer@const unsigned@const unsigned*@const unsigned@rlLeaderboard*@const rlGamerInfo*@const int@netStatus*$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlStats::ReadByRank@const unsigned@const unsigned*@const int@rlLeaderboard*@const unsigned@netStatus*$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlStats::Write@const unsigned@const rlSession*@const rlGamerInfo&@const rlSchema&@netStatus*$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlVoice::AddLocalTalker@const rlGamerInfo&$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlVoice::AddRemoteTalker@const rlGamerInfo&@const u32$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlVoice::Init@const int@const unsigned@const bool$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlVoice::IsLocalTalker@const rlGamerInfo&@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlVoice::IsRemoteTalker@const rlGamerInfo&@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlVoice::IsTalker@const rlGamerInfo&@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlVoice::IsTalkerMuted@const rlGamerInfo&@const rlGamerInfo&@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlVoice::IsTalking@const rlGamerInfo&@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlVoice::Packet::CanWrite@const int$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlVoice::Packet::CanWrite@const int@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlVoice::Packet::GetAvailableSize$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlVoice::Packet::GetAvailableSize@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlVoice::Packet::GetGid@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlVoice::Packet::GetPayload@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlVoice::Packet::GetPayloadSize@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlVoice::Packet::GetSize@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlVoice::RemoveTalker@const rlGamerInfo&$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlVoice::SetTalkerMuted@const rlGamerInfo&@const rlGamerInfo&@const bool$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlWorker::IsRunning@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlWorker::Start@const char*$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rlWorker::Stop$FUNC_RETURN_VAL_NO_DESC
+1$rage$SYMBOL_NO_DESC
+    2$rage::AUTOID_IMPL@rlNpEvent$SYMBOL_NO_DESC
+    2$rage::AUTOID_IMPL@rlNpEventFriendPresenceUpdate$SYMBOL_NO_DESC
+    2$rage::AUTOID_IMPL@rlNpEventMsgReceived$SYMBOL_NO_DESC
+    2$rage::AUTOID_IMPL@rlNpEventSetPresenceData$SYMBOL_NO_DESC
+    2$rage::AUTOID_IMPL@rlPresenceEvent$SYMBOL_NO_DESC
+    2$rage::AUTOID_IMPL@rlPresenceEventFriendStatusChanged$SYMBOL_NO_DESC
+    2$rage::AUTOID_IMPL@rlPresenceEventInviteReceived$SYMBOL_NO_DESC
+    2$rage::AUTOID_IMPL@rlPresenceEventJoinSession$SYMBOL_NO_DESC
+    2$rage::AUTOID_IMPL@rlPresenceEventMsgReceived$SYMBOL_NO_DESC
+    2$rage::AUTOID_IMPL@rlPresenceEventProfileChanged$SYMBOL_NO_DESC
+    2$rage::AUTOID_IMPL@rlPresenceEventSigninStatusChanged$SYMBOL_NO_DESC
+    2$rage::BASIC_INIT_DELAY_MS$SYMBOL_NO_DESC
+    2$rage::CompileTimeAssert@RL_MAX_LOCAL_GAMERS ==$SYMBOL_NO_DESC
+    2$rage::CompileTimeAssert@RL_MAX_NAME_CHARS ==$SYMBOL_NO_DESC
+    2$rage::CompileTimeAssert@sizeofrlXFileTime == sizeofFILETIME$SYMBOL_NO_DESC
+    2$rage::CompileTimeAssert@sizeofrlXNADDR == sizeofXNADDR$SYMBOL_NO_DESC
+    2$rage::CompileTimeAssert@sizeofrlXNKEY == sizeofXNKEY$SYMBOL_NO_DESC
+    2$rage::CompileTimeAssert@sizeofrlXNKID == sizeofXNKID$SYMBOL_NO_DESC
+    2$rage::CompileTimeAssert@sizeofrlXOverlapped == sizeofXOVERLAPPED$SYMBOL_NO_DESC
+    2$rage::CompileTimeAssert@sizeofrlXSessionViewProperties == sizeofXSESSION_VIEW_PROPERTIES$SYMBOL_NO_DESC
+    2$rage::CompileTimeAssert@sizeofrlXUserContext == sizeofXUSER_CONTEXT$SYMBOL_NO_DESC
+    2$rage::CompileTimeAssert@sizeofrlXUserData == sizeofXUSER_DATA$SYMBOL_NO_DESC
+    2$rage::CompileTimeAssert@sizeofrlXUserProperty == sizeofXUSER_PROPERTY$SYMBOL_NO_DESC
+    2$rage::CompileTimeAssert@sizeofrlXUserStatsSpec == sizeofXUSER_STATS_SPEC$SYMBOL_NO_DESC
+    2$rage::DEFAULT_UPDATE_FREQ$SYMBOL_NO_DESC
+    2$rage::DEFAULT_UPDATE_INTERVAL$SYMBOL_NO_DESC
+    2$rage::eNpEventType$SYMBOL_NO_DESC
+    2$rage::eNpEventType::RLNP_EVENT_FRIEND_PRESENCE_UPDATE$SYMBOL_NO_DESC
+    2$rage::eNpEventType::RLNP_EVENT_MSG_RECEIVED$SYMBOL_NO_DESC
+    2$rage::eNpEventType::RLNP_EVENT_SET_PRESENCE_DATA$SYMBOL_NO_DESC
+    2$rage::eNpPresenceState$SYMBOL_NO_DESC
+    2$rage::enum@1::RL_MAX_GAMERS_PER_SESSION$SYMBOL_NO_DESC
+    2$rage::enum@1::RL_MAX_LEADERBOARD_COLUMNS$SYMBOL_NO_DESC
+    2$rage::enum@1::RL_MAX_LOCAL_GAMERS$SYMBOL_NO_DESC
+    2$rage::NET_MESSAGE_IMPL@rlMsgQosProbeRequest$SYMBOL_NO_DESC
+    2$rage::NET_MESSAGE_IMPL@rlMsgQosProbeResponse$SYMBOL_NO_DESC
+    2$rage::NET_MESSAGE_IMPL@rlMsgSearchRequest$SYMBOL_NO_DESC
+    2$rage::NET_MESSAGE_IMPL@rlMsgSearchResponse$SYMBOL_NO_DESC
+    2$rage::PRESENCE_EVENT_COMMON_DECL$SYMBOL_NO_DESC
+    2$rage::PRESENCE_EVENT_DECL$SYMBOL_NO_DESC
+    2$rage::RL_DEFAULT_DEBUG$SYMBOL_NO_DESC
+    2$rage::RL_NOTIFIER$SYMBOL_NO_DESC
+    2$rage::rlAchievement::~rlAchievement$SYMBOL_NO_DESC
+    2$rage::rlAchievement::Init$SYMBOL_NO_DESC
+    2$rage::rlAchievement::ReadCommand$SYMBOL_NO_DESC
+    2$rage::rlAchievement::ReadCommand::m_Achievements$SYMBOL_NO_DESC
+    2$rage::rlAchievement::ReadCommand::m_GamerInfo$SYMBOL_NO_DESC
+    2$rage::rlAchievement::ReadCommand::m_MaxAchievements$SYMBOL_NO_DESC
+    2$rage::rlAchievement::ReadCommand::m_NumAchievments$SYMBOL_NO_DESC
+    2$rage::rlAchievement::ReadCommand::m_RequesterInfo$SYMBOL_NO_DESC
+    2$rage::rlAchievement::ReadCommand::m_Status$SYMBOL_NO_DESC
+    2$rage::rlAchievement::rlAchievement$SYMBOL_NO_DESC
+    2$rage::rlAchievement::Shutdown$SYMBOL_NO_DESC
+    2$rage::rlAchievement::union@1::m_RC$SYMBOL_NO_DESC
+    2$rage::rlAchievement::union@1::m_WC$SYMBOL_NO_DESC
+    2$rage::rlAchievement::WriteCommand$SYMBOL_NO_DESC
+    2$rage::rlAchievement::WriteCommand::m_AchievementId$SYMBOL_NO_DESC
+    2$rage::rlAchievement::WriteCommand::m_GamerInfo$SYMBOL_NO_DESC
+    2$rage::rlAchievement::WriteCommand::m_Status$SYMBOL_NO_DESC
+    2$rage::rlAchievementInfo::~rlAchievementInfo$SYMBOL_NO_DESC
+    2$rage::rlAchievementInfo::enum@1::ACH_MAX_DESC_LEN$SYMBOL_NO_DESC
+    2$rage::rlAchievementInfo::friend class rlAchievement$SYMBOL_NO_DESC
+    2$rage::rlAchievementInfo::rlAchievementInfo$SYMBOL_NO_DESC
+    2$rage::rlConcreteLeaderboard::GetFieldId@const unsigned@const$SYMBOL_NO_DESC
+    2$rage::rlConcreteLeaderboard::GetFieldIndex@const unsigned@const$SYMBOL_NO_DESC
+    2$rage::rlConcreteLeaderboard::GetRow@const int$SYMBOL_NO_DESC
+    2$rage::rlConcreteLeaderboard::GetRow@const int@const$SYMBOL_NO_DESC
+    2$rage::rlConcreteLeaderboard::m_Rows$SYMBOL_NO_DESC
+    2$rage::rlConcreteLeaderboard::rlConcreteLeaderboard$SYMBOL_NO_DESC
+    2$rage::rlConcreteLeaderboard::Row::m_Columns_$SYMBOL_NO_DESC
+    2$rage::rlConcreteLeaderboard::Row::Row$SYMBOL_NO_DESC
+    2$rage::rlConcreteSchema$SYMBOL_NO_DESC
+    2$rage::rlConcreteSchema::=@const rlSchema&$SYMBOL_NO_DESC
+    2$rage::rlConcreteSchema::->$SYMBOL_NO_DESC
+    2$rage::rlConcreteSchema::->@const$SYMBOL_NO_DESC
+    2$rage::rlConcreteSchema::CopyFieldsFrom@const rlSchema&$SYMBOL_NO_DESC
+    2$rage::rlConcreteSchema::GetData$SYMBOL_NO_DESC
+    2$rage::rlConcreteSchema::GetData@const$SYMBOL_NO_DESC
+    2$rage::rlConcreteSchema::rlConcreteSchema$SYMBOL_NO_DESC
+    2$rage::rlConcreteSchema::rlConcreteSchema@const rlSchema&$SYMBOL_NO_DESC
+    2$rage::rlFriend::~rlFriend$SYMBOL_NO_DESC
+    2$rage::rlFriend::friend class rlFriendsReader$SYMBOL_NO_DESC
+    2$rage::rlFriend::rlFriend$SYMBOL_NO_DESC
+    2$rage::rlFriendsReader::~rlFriendsReader$SYMBOL_NO_DESC
+    2$rage::rlFriendsReader::rlFriendsReader$SYMBOL_NO_DESC
+    2$rage::rlFriendsReader::Status$SYMBOL_NO_DESC
+    2$rage::rlFriendsReader::Status::STATUS_NONE$SYMBOL_NO_DESC
+    2$rage::rlFriendsReader::Status::STATUS_READ_FAILED$SYMBOL_NO_DESC
+    2$rage::rlFriendsReader::Status::STATUS_READ_PENDING$SYMBOL_NO_DESC
+    2$rage::rlFriendsReader::Status::STATUS_READ_SUCCEEDED$SYMBOL_NO_DESC
+    2$rage::rlGamerHandle::!=@const rlGamerHandle&@const$SYMBOL_NO_DESC
+    2$rage::rlGamerHandle::==@const rlGamerHandle&@const$SYMBOL_NO_DESC
+    2$rage::rlGamerHandle::friend class rlFriend$SYMBOL_NO_DESC
+    2$rage::rlGamerHandle::friend class rlPresence$SYMBOL_NO_DESC
+    2$rage::rlGamerHandle::GetSceNpOnlineId@const$SYMBOL_NO_DESC
+    2$rage::rlGamerHandle::GetXuid@const$SYMBOL_NO_DESC
+    2$rage::rlGamerHandle::Reset@const SceNpOnlineId&$SYMBOL_NO_DESC
+    2$rage::rlGamerHandle::Reset@const u64$SYMBOL_NO_DESC
+    2$rage::rlGamerHandle::rlGamerHandle$SYMBOL_NO_DESC
+    2$rage::rlGamerId::!=@const rlGamerId&@const$SYMBOL_NO_DESC
+    2$rage::rlGamerId::==@const rlGamerId&@const$SYMBOL_NO_DESC
+    2$rage::rlGamerId::GetLocalIndex@const$SYMBOL_NO_DESC
+    2$rage::rlGamerId::GetPeerId@const$SYMBOL_NO_DESC
+    2$rage::rlGamerId::rlGamerId$SYMBOL_NO_DESC
+    2$rage::rlGamerInfo::!=@const rlGamerInfo&@const$SYMBOL_NO_DESC
+    2$rage::rlGamerInfo::==@const rlGamerInfo&@const$SYMBOL_NO_DESC
+    2$rage::rlGamerInfo::rlGamerInfo$SYMBOL_NO_DESC
+    2$rage::rlGamerProfile::~rlGamerProfile$SYMBOL_NO_DESC
+    2$rage::rlGamerProfile::Difficulty$SYMBOL_NO_DESC
+    2$rage::rlGamerProfile::Difficulty::DIFFICULTY_EASY$SYMBOL_NO_DESC
+    2$rage::rlGamerProfile::Difficulty::DIFFICULTY_HARD$SYMBOL_NO_DESC
+    2$rage::rlGamerProfile::Difficulty::DIFFICULTY_NORMAL$SYMBOL_NO_DESC
+    2$rage::rlGamerProfile::Difficulty::DIFFICULTY_UNKNOWN$SYMBOL_NO_DESC
+    2$rage::rlGamerProfile::enum@1::SIZEOF_PROFILE_BUF$SYMBOL_NO_DESC
+    2$rage::rlGamerProfile::friend class rlGamerProfileReader$SYMBOL_NO_DESC
+    2$rage::rlGamerProfile::friend class rlGamerProfileWriter$SYMBOL_NO_DESC
+    2$rage::rlGamerProfile::IsVibrationOn@const$SYMBOL_NO_DESC
+    2$rage::rlGamerProfile::rlGamerProfile$SYMBOL_NO_DESC
+    2$rage::rlGamerProfile::SetVibrationOn@const bool$SYMBOL_NO_DESC
+    2$rage::rlGamerProfileReader::~rlGamerProfileReader$SYMBOL_NO_DESC
+    2$rage::rlGamerProfileReader::rlGamerProfileReader$SYMBOL_NO_DESC
+    2$rage::rlGamerProfileReader::Status$SYMBOL_NO_DESC
+    2$rage::rlGamerProfileWriter::~rlGamerProfileWriter$SYMBOL_NO_DESC
+    2$rage::rlGamerProfileWriter::rlGamerProfileWriter$SYMBOL_NO_DESC
+    2$rage::rlGamerProfileWriter::Status$SYMBOL_NO_DESC
+    2$rage::rlGamespy$SYMBOL_NO_DESC
+    2$rage::rlGamespy::~rlGamespy$SYMBOL_NO_DESC
+    2$rage::rlGamespy::eState::STATE_FIRST$SYMBOL_NO_DESC
+    2$rage::rlGamespy::Init@sysMemAllocator*$SYMBOL_NO_DESC
+    2$rage::rlGamespy::Shutdown$SYMBOL_NO_DESC
+    2$rage::rlGamespy::Update$SYMBOL_NO_DESC
+    2$rage::rlGamespyKeys$SYMBOL_NO_DESC
+    2$rage::rlGamespyKeys::GsKeys::KEY_FILLED_PRIVATE_SLOTS$SYMBOL_NO_DESC
+    2$rage::rlGamespyKeys::GsKeys::KEY_FILLED_PUBLIC_SLOTS$SYMBOL_NO_DESC
+    2$rage::rlGamespyKeys::GsKeys::KEY_FIRST_SCHEMA$SYMBOL_NO_DESC
+    2$rage::rlGamespyKeys::GsKeys::KEY_LAST$SYMBOL_NO_DESC
+    2$rage::rlGamespyKeys::GsKeys::KEY_LAST_SCHEMA$SYMBOL_NO_DESC
+    2$rage::rlGamespyKeys::GsKeys::KEY_MAX_PRIVATE_SLOTS$SYMBOL_NO_DESC
+    2$rage::rlGamespyKeys::GsKeys::KEY_MAX_PUBLIC_SLOTS$SYMBOL_NO_DESC
+    2$rage::rlGamespyKeys::GsKeys::KEY_SESSION_ID$SYMBOL_NO_DESC
+    2$rage::rlGamespyKeys::GsKeys::MAX_SCHEMA_KEYS$SYMBOL_NO_DESC
+    2$rage::rlGamespyKeys::GsKeys::NUM_KEYS$SYMBOL_NO_DESC
+    2$rage::rlGamespySakeCreateRecordRequest::~rlGamespySakeCreateRecordRequest$SYMBOL_NO_DESC
+    2$rage::rlGamespySakeCreateRecordRequest::Start@SAKE@char*@SAKEField *@int@netStatus *$SYMBOL_NO_DESC
+    2$rage::rlGamespySakeDeleteRecordRequest::~rlGamespySakeDeleteRecordRequest$SYMBOL_NO_DESC
+    2$rage::rlGamespySakeDeleteRecordRequest::Start@SAKE@char*@int@netStatus *$SYMBOL_NO_DESC
+    2$rage::rlGamespySakeDownloadRequest::~rlGamespySakeDownloadRequest$SYMBOL_NO_DESC
+    2$rage::rlGamespySakeGetMyRecordsRequest::~rlGamespySakeGetMyRecordsRequest$SYMBOL_NO_DESC
+    2$rage::rlGamespySakeGetMyRecordsRequest::Start@SAKE@char*@char**@int@netStatus *$SYMBOL_NO_DESC
+    2$rage::rlGamespySakeGetRecordLimitRequest::~rlGamespySakeGetRecordLimitRequest$SYMBOL_NO_DESC
+    2$rage::rlGamespySakeGetRecordLimitRequest::Start@SAKE@char*@netStatus *$SYMBOL_NO_DESC
+    2$rage::rlGamespySakeGetSpecificRecordsRequest::~rlGamespySakeGetSpecificRecordsRequest$SYMBOL_NO_DESC
+    2$rage::rlGamespySakeGetSpecificRecordsRequest::Start@SAKE@char*@int*@int@char**@int@netStatus *$SYMBOL_NO_DESC
+    2$rage::rlGamespySakeRateRecordRequest::~rlGamespySakeRateRecordRequest$SYMBOL_NO_DESC
+    2$rage::rlGamespySakeRequest$SYMBOL_NO_DESC
+    2$rage::rlGamespySakeRequest::~rlGamespySakeRequest$SYMBOL_NO_DESC
+    2$rage::rlGamespySakeRequest::IsPending@const$SYMBOL_NO_DESC
+    2$rage::rlGamespySakeSearchForRecordsRequest::~rlGamespySakeSearchForRecordsRequest$SYMBOL_NO_DESC
+    2$rage::rlGamespySakeSearchForRecordsRequest::Start@SAKE@char*@char**@int@char*@char*@int@int@netStatus *$SYMBOL_NO_DESC
+    2$rage::rlGamespySakeUpdateRecordRequest::~rlGamespySakeUpdateRecordRequest$SYMBOL_NO_DESC
+    2$rage::rlGamespySakeUpdateRecordRequest::Start@SAKE@char*@int@SAKEField *@int@netStatus *$SYMBOL_NO_DESC
+    2$rage::rlGamespySakeUploadRequest::~rlGamespySakeUploadRequest$SYMBOL_NO_DESC
+    2$rage::rlGamespySession$SYMBOL_NO_DESC
+    2$rage::rlGamespySession::~rlGamespySession$SYMBOL_NO_DESC
+    2$rage::rlGamespySessionFinder$SYMBOL_NO_DESC
+    2$rage::rlGamespySessionFinder::~rlGamespySessionFinder$SYMBOL_NO_DESC
+    2$rage::rlGamespySessionFinder::Find@unsigned@const rlSchema&@void*@unsigned@int*@netStatus*$SYMBOL_NO_DESC
+    2$rage::rlGamespySessionFinder::IsPending@const$SYMBOL_NO_DESC
+    2$rage::rlGamespySessionFinder::Reset$SYMBOL_NO_DESC
+    2$rage::rlGamespySessionFinder::Update$SYMBOL_NO_DESC
+    2$rage::rlGamespyTitleId$SYMBOL_NO_DESC
+    2$rage::rlGamespyTitleId::GetGameId@const$SYMBOL_NO_DESC
+    2$rage::rlGamespyTitleId::GetGameName@const$SYMBOL_NO_DESC
+    2$rage::rlGamespyTitleId::GetProductId@const$SYMBOL_NO_DESC
+    2$rage::rlGamespyTitleId::GetSecretKey@const$SYMBOL_NO_DESC
+    2$rage::rlGamespyTitleId::rlGamespyTitleId@const char*@const char*@const int@const int$SYMBOL_NO_DESC
+    2$rage::rlIsInitialized$SYMBOL_NO_DESC
+    2$rage::rlLeaderboard::~rlLeaderboard$SYMBOL_NO_DESC
+    2$rage::rlLeaderboard::GetRow@const int@const$SYMBOL_NO_DESC
+    2$rage::rlLeaderboard::m_MaxRows$SYMBOL_NO_DESC
+    2$rage::rlLeaderboard::m_NumRows$SYMBOL_NO_DESC
+    2$rage::rlLeaderboard::rlLeaderboard$SYMBOL_NO_DESC
+    2$rage::rlLeaderboard::Row::m_Columns$SYMBOL_NO_DESC
+    2$rage::rlLeaderboard::Row::m_GamerHandle$SYMBOL_NO_DESC
+    2$rage::rlLeaderboard::Row::m_GamerName$SYMBOL_NO_DESC
+    2$rage::rlLeaderboard::Row::m_Rank$SYMBOL_NO_DESC
+    2$rage::rlMsgQosProbeRequest$SYMBOL_NO_DESC
+    2$rage::rlMsgQosProbeRequest::m_SessionInfo$SYMBOL_NO_DESC
+    2$rage::rlMsgQosProbeRequest::NET_MESSAGE_DECL@rlMsgQosProbeRequest$SYMBOL_NO_DESC
+    2$rage::rlMsgQosProbeRequest::NET_MESSAGE_SER@bb@msg$SYMBOL_NO_DESC
+    2$rage::rlMsgQosProbeRequest::Reset@const rlSessionInfo&$SYMBOL_NO_DESC
+    2$rage::rlMsgQosProbeResponse$SYMBOL_NO_DESC
+    2$rage::rlMsgQosProbeResponse::NET_MESSAGE_DECL@rlMsgQosProbeResponse$SYMBOL_NO_DESC
+    2$rage::rlMsgQosProbeResponse::NET_MESSAGE_SER@UNUSED_PARAMbb@UNUSED_PARAMmsg$SYMBOL_NO_DESC
+    2$rage::rlMsgSearch$SYMBOL_NO_DESC
+    2$rage::rlMsgSearch::m_Nonce$SYMBOL_NO_DESC
+    2$rage::rlMsgSearch::m_Sig$SYMBOL_NO_DESC
+    2$rage::rlMsgSearch::Reset@const u64$SYMBOL_NO_DESC
+    2$rage::rlMsgSearch::rlMsgSearch$SYMBOL_NO_DESC
+    2$rage::rlMsgSearch::Ser@T&@M&$SYMBOL_NO_DESC
+    2$rage::rlMsgSearchRequest$SYMBOL_NO_DESC
+    2$rage::rlMsgSearchRequest::m_Schema$SYMBOL_NO_DESC
+    2$rage::rlMsgSearchRequest::m_SearcherId$SYMBOL_NO_DESC
+    2$rage::rlMsgSearchRequest::NET_MESSAGE_DECL@rlMsgSearchRequest$SYMBOL_NO_DESC
+    2$rage::rlMsgSearchRequest::NET_MESSAGE_SER@bb@msg$SYMBOL_NO_DESC
+    2$rage::rlMsgSearchRequest::Reset@const u64@const rlSchema&$SYMBOL_NO_DESC
+    2$rage::rlMsgSearchResponse$SYMBOL_NO_DESC
+    2$rage::rlMsgSearchResponse::m_Result$SYMBOL_NO_DESC
+    2$rage::rlMsgSearchResponse::NET_MESSAGE_DECL@rlMsgSearchResponse$SYMBOL_NO_DESC
+    2$rage::rlMsgSearchResponse::NET_MESSAGE_SER@bb@msg$SYMBOL_NO_DESC
+    2$rage::rlMsgSearchResponse::Reset@const u64@const rlSessionSearchResult&$SYMBOL_NO_DESC
+    2$rage::rlNatNegotiator$SYMBOL_NO_DESC
+    2$rage::rlNatNegotiator::~rlNatNegotiator$SYMBOL_NO_DESC
+    2$rage::rlNatNegotiator::eNegotiationType$SYMBOL_NO_DESC
+    2$rage::rlNatNegotiator::rlNatNegotiator$SYMBOL_NO_DESC
+    2$rage::rlNotifier$SYMBOL_NO_DESC
+    2$rage::rlNotifier::HandlerList$SYMBOL_NO_DESC
+    2$rage::rlNotifier::Notify@T*@const typename T::NotifyCode$SYMBOL_NO_DESC
+    2$rage::rlNotifier::Notify@T*@const typename T::NotifyCode@NTYPE*$SYMBOL_NO_DESC
+    2$rage::rlNotifier::NotifyHandler::~NotifyHandler$SYMBOL_NO_DESC
+    2$rage::rlNotifier::NotifyHandler::friend class rlNotifier< T, NTYPE >$SYMBOL_NO_DESC
+    2$rage::rlNotifier::NotifyHandler::IsRegistered@const$SYMBOL_NO_DESC
+    2$rage::rlNotifier::NotifyHandler::NotifyHandler$SYMBOL_NO_DESC
+    2$rage::rlNotifier::rlNotifier$SYMBOL_NO_DESC
+    2$rage::rlNp$SYMBOL_NO_DESC
+    2$rage::rlNp::~rlNp$SYMBOL_NO_DESC
+    2$rage::rlNp::AddDelegate@Delegate*$SYMBOL_NO_DESC
+    2$rage::rlNp::BasicEvent::event$SYMBOL_NO_DESC
+    2$rage::rlNp::BasicEvent::reqId$SYMBOL_NO_DESC
+    2$rage::rlNp::BasicEvent::retCode$SYMBOL_NO_DESC
+    2$rage::rlNp::Delegator$SYMBOL_NO_DESC
+    2$rage::rlNp::enum@1::MAX_FRIENDS$SYMBOL_NO_DESC
+    2$rage::rlNp::enum@2::BASIC_EVENT_QUEUE_MAX_SIZE$SYMBOL_NO_DESC
+    2$rage::rlNp::eState$SYMBOL_NO_DESC
+    2$rage::rlNp::eState::STATE_FIRST$SYMBOL_NO_DESC
+    2$rage::rlNp::GetFriend@const unsigned@rlFriend *@const$SYMBOL_NO_DESC
+    2$rage::rlNp::GetNumFriends@const$SYMBOL_NO_DESC
+    2$rage::rlNp::Init@sysMemAllocator*$SYMBOL_NO_DESC
+    2$rage::rlNp::RemoveDelegate@Delegate*$SYMBOL_NO_DESC
+    2$rage::rlNp::SendMsg@const SceNpId&@const void*@const unsigned$SYMBOL_NO_DESC
+    2$rage::rlNp::SendMsgToFriend@const rlFriend&@const void*@const unsigned$SYMBOL_NO_DESC
+    2$rage::rlNp::Shutdown$SYMBOL_NO_DESC
+    2$rage::rlNp::Update$SYMBOL_NO_DESC
+    2$rage::RLNP_EVENT_COMMON_DECL$SYMBOL_NO_DESC
+    2$rage::RLNP_EVENT_DECL$SYMBOL_NO_DESC
+    2$rage::rlNpEvent$SYMBOL_NO_DESC
+    2$rage::rlNpEvent::~rlNpEvent$SYMBOL_NO_DESC
+    2$rage::rlNpEvent::AUTOID_DECL_ROOT@rlNpEvent$SYMBOL_NO_DESC
+    2$rage::rlNpEvent::RLNP_EVENT_COMMON_DECL@rlNpEvent$SYMBOL_NO_DESC
+    2$rage::rlNpEvent::rlNpEvent$SYMBOL_NO_DESC
+    2$rage::rlNpEventFriendPresenceUpdate$SYMBOL_NO_DESC
+    2$rage::rlNpEventFriendPresenceUpdate::m_FriendInfo$SYMBOL_NO_DESC
+    2$rage::rlNpEventFriendPresenceUpdate::m_PresenceData$SYMBOL_NO_DESC
+    2$rage::rlNpEventFriendPresenceUpdate::m_PresenceDataSize$SYMBOL_NO_DESC
+    2$rage::rlNpEventFriendPresenceUpdate::m_PresenceState$SYMBOL_NO_DESC
+    2$rage::rlNpEventFriendPresenceUpdate::RLNP_EVENT_DECL@rlNpEventFriendPresenceUpdate@RLNP_EVENT_FRIEND_PRESENCE_UPDATE$SYMBOL_NO_DESC
+    2$rage::rlNpEventFriendPresenceUpdate::rlNpEventFriendPresenceUpdate@const SceNpUserInfo&@const eNpPresenceState@const void*@const unsigned$SYMBOL_NO_DESC
+    2$rage::rlNpEventMsgReceived$SYMBOL_NO_DESC
+    2$rage::rlNpEventMsgReceived::data$SYMBOL_NO_DESC
+    2$rage::rlNpEventMsgReceived::from$SYMBOL_NO_DESC
+    2$rage::rlNpEventMsgReceived::RLNP_EVENT_DECL@rlNpEventMsgReceived@RLNP_EVENT_MSG_RECEIVED$SYMBOL_NO_DESC
+    2$rage::rlNpEventMsgReceived::rlNpEventMsgReceived$SYMBOL_NO_DESC
+    2$rage::rlNpEventMsgReceived::size$SYMBOL_NO_DESC
+    2$rage::rlNpEventSetPresenceData$SYMBOL_NO_DESC
+    2$rage::rlNpEventSetPresenceData::m_PresenceData$SYMBOL_NO_DESC
+    2$rage::rlNpEventSetPresenceData::m_PresenceDataSize$SYMBOL_NO_DESC
+    2$rage::rlNpEventSetPresenceData::m_Succeeded$SYMBOL_NO_DESC
+    2$rage::rlNpEventSetPresenceData::RLNP_EVENT_DECL@rlNpEventSetPresenceData@RLNP_EVENT_SET_PRESENCE_DATA$SYMBOL_NO_DESC
+    2$rage::rlNpEventSetPresenceData::rlNpEventSetPresenceData@const bool@const void*@const unsigned$SYMBOL_NO_DESC
+    2$rage::rlNpTitleId$SYMBOL_NO_DESC
+    2$rage::rlNpTitleId::rlNpTitleId@const char*@const SceNpTitleId&$SYMBOL_NO_DESC
+    2$rage::rlPeerInfo::!=@const rlPeerInfo&@const$SYMBOL_NO_DESC
+    2$rage::rlPeerInfo::==@const rlPeerInfo&@const$SYMBOL_NO_DESC
+    2$rage::rlPeerInfo::Clear$SYMBOL_NO_DESC
+    2$rage::rlPeerInfo::Data$SYMBOL_NO_DESC
+    2$rage::rlPeerInfo::Data::m_EthernetAddress$SYMBOL_NO_DESC
+    2$rage::rlPeerInfo::Data::m_PrivateAddress$SYMBOL_NO_DESC
+    2$rage::rlPeerInfo::Data::m_PublicIp$SYMBOL_NO_DESC
+    2$rage::rlPeerInfo::GetPeerId@const$SYMBOL_NO_DESC
+    2$rage::rlPeerInfo::INVALID_PEERID$SYMBOL_NO_DESC
+    2$rage::rlPeerInfo::IsValid@const$SYMBOL_NO_DESC
+    2$rage::rlPeerInfo::rlPeerInfo$SYMBOL_NO_DESC
+    2$rage::rlPeerInfo::SetPrivateAddress@const netAddress&$SYMBOL_NO_DESC
+    2$rage::rlPeerInfo::SetPublicIp@const u32$SYMBOL_NO_DESC
+    2$rage::rlPresence$SYMBOL_NO_DESC
+    2$rage::rlPresence::~rlPresence$SYMBOL_NO_DESC
+    2$rage::rlPresence::Delegator$SYMBOL_NO_DESC
+    2$rage::rlPresence::eSendResult$SYMBOL_NO_DESC
+    2$rage::rlPresence::Init$SYMBOL_NO_DESC
+    2$rage::rlPresence::rlPresence$SYMBOL_NO_DESC
+    2$rage::rlPresence::SendFriendInvite@const rlFriend&@const rlSessionInfo&$SYMBOL_NO_DESC
+    2$rage::rlPresence::SendFriendMsg@const rlFriend&@const void*@const unsigned$SYMBOL_NO_DESC
+    2$rage::rlPresence::Shutdown$SYMBOL_NO_DESC
+    2$rage::rlPresenceEvent::~rlPresenceEvent$SYMBOL_NO_DESC
+    2$rage::rlPresenceEvent::AUTOID_DECL_ROOT@rlPresenceEvent$SYMBOL_NO_DESC
+    2$rage::rlPresenceEvent::m_GamerInfo$SYMBOL_NO_DESC
+    2$rage::rlPresenceEvent::PRESENCE_EVENT_COMMON_DECL@rlPresenceEvent$SYMBOL_NO_DESC
+    2$rage::rlPresenceEvent::rlPresenceEvent@const rlGamerInfo&$SYMBOL_NO_DESC
+    2$rage::rlPresenceEvent::union@1::m_Event$SYMBOL_NO_DESC
+    2$rage::rlPresenceEvent::union@1::m_FriendStatusChanged$SYMBOL_NO_DESC
+    2$rage::rlPresenceEvent::union@1::m_InviteReceived$SYMBOL_NO_DESC
+    2$rage::rlPresenceEvent::union@1::m_JoinSession$SYMBOL_NO_DESC
+    2$rage::rlPresenceEvent::union@1::m_MsgReceived$SYMBOL_NO_DESC
+    2$rage::rlPresenceEvent::union@1::m_ProfileChanged$SYMBOL_NO_DESC
+    2$rage::rlPresenceEvent::union@1::m_SigninStatusChanged$SYMBOL_NO_DESC
+    2$rage::rlPresenceEventFriendStatusChanged::PRESENCE_EVENT_DECL@rlPresenceEventFriendStatusChanged@PRESENCE_EVENT_FRIEND_STATUS_CHANGED$SYMBOL_NO_DESC
+    2$rage::rlPresenceEventFriendStatusChanged::rlPresenceEventFriendStatusChanged@const rlGamerInfo&$SYMBOL_NO_DESC
+    2$rage::rlPresenceEventInviteReceived::m_InviterName$SYMBOL_NO_DESC
+    2$rage::rlPresenceEventInviteReceived::m_SessionInfo$SYMBOL_NO_DESC
+    2$rage::rlPresenceEventInviteReceived::PRESENCE_EVENT_DECL@rlPresenceEventInviteReceived@PRESENCE_EVENT_INVITE_RECEIVED$SYMBOL_NO_DESC
+    2$rage::rlPresenceEventInviteReceived::rlPresenceEventInviteReceived@const rlGamerInfo&@const char*@const rlSessionInfo&$SYMBOL_NO_DESC
+    2$rage::rlPresenceEventJoinSession::eReason$SYMBOL_NO_DESC
+    2$rage::rlPresenceEventJoinSession::m_Reason$SYMBOL_NO_DESC
+    2$rage::rlPresenceEventJoinSession::m_SessionInfo$SYMBOL_NO_DESC
+    2$rage::rlPresenceEventJoinSession::PRESENCE_EVENT_DECL@rlPresenceEventJoinSession@PRESENCE_EVENT_JOIN_SESSION$SYMBOL_NO_DESC
+    2$rage::rlPresenceEventJoinSession::rlPresenceEventJoinSession@const rlGamerInfo&@const rlSessionInfo&@const eReason$SYMBOL_NO_DESC
+    2$rage::rlPresenceEventMsgReceived::m_Data$SYMBOL_NO_DESC
+    2$rage::rlPresenceEventMsgReceived::m_SenderName$SYMBOL_NO_DESC
+    2$rage::rlPresenceEventMsgReceived::m_Size$SYMBOL_NO_DESC
+    2$rage::rlPresenceEventMsgReceived::PRESENCE_EVENT_DECL@rlPresenceEventMsgReceived@PRESENCE_EVENT_MSG_RECEIVED$SYMBOL_NO_DESC
+    2$rage::rlPresenceEventMsgReceived::rlPresenceEventMsgReceived@const rlGamerInfo&@const char*@const void*@const unsigned$SYMBOL_NO_DESC
+    2$rage::rlPresenceEventProfileChanged::PRESENCE_EVENT_DECL@rlPresenceEventProfileChanged@PRESENCE_EVENT_PROFILE_CHANGED$SYMBOL_NO_DESC
+    2$rage::rlPresenceEventProfileChanged::rlPresenceEventProfileChanged@const rlGamerInfo&$SYMBOL_NO_DESC
+    2$rage::rlPresenceEventSigninStatusChanged::PRESENCE_EVENT_DECL@rlPresenceEventSigninStatusChanged@PRESENCE_EVENT_SIGNIN_STATUS_CHANGED$SYMBOL_NO_DESC
+    2$rage::rlPresenceEventSigninStatusChanged::rlPresenceEventSigninStatusChanged@const rlGamerInfo&@const int$SYMBOL_NO_DESC
+    2$rage::rlPresenceEventSigninStatusChanged::SignedIn@const$SYMBOL_NO_DESC
+    2$rage::rlPresenceEventSigninStatusChanged::SignedOffline@const$SYMBOL_NO_DESC
+    2$rage::rlPresenceEventSigninStatusChanged::SignedOnline@const$SYMBOL_NO_DESC
+    2$rage::rlPresenceEventSigninStatusChanged::SignedOut@const$SYMBOL_NO_DESC
+    2$rage::rlQos::~rlQos$SYMBOL_NO_DESC
+    2$rage::rlQos::enum@1::NUM_PROBES$SYMBOL_NO_DESC
+    2$rage::rlQos::eProbeResult$SYMBOL_NO_DESC
+    2$rage::rlQos::eProbeResult::PROBE_RESULT_ANSWERED$SYMBOL_NO_DESC
+    2$rage::rlQos::eProbeResult::PROBE_RESULT_ERROR$SYMBOL_NO_DESC
+    2$rage::rlQos::eProbeResult::PROBE_RESULT_TIMED_OUT$SYMBOL_NO_DESC
+    2$rage::rlQos::eProbeResult::PROBE_RESULT_UNKNOWN$SYMBOL_NO_DESC
+    2$rage::rlQos::eState$SYMBOL_NO_DESC
+    2$rage::rlQos::eState::STATE_FIRST$SYMBOL_NO_DESC
+    2$rage::rlQos::eState::STATE_INVALID$SYMBOL_NO_DESC
+    2$rage::rlQos::eState::STATE_NAT_TRAVERSAL$SYMBOL_NO_DESC
+    2$rage::rlQos::eState::STATE_PROBING$SYMBOL_NO_DESC
+    2$rage::rlQos::NotifyCode$SYMBOL_NO_DESC
+    2$rage::rlQos::NotifyCode::NOTIFY_INVALID$SYMBOL_NO_DESC
+    2$rage::rlQos::QosResult::QosResult$SYMBOL_NO_DESC
+    2$rage::rlQos::rlQos$SYMBOL_NO_DESC
+    2$rage::rlQos::rlXnQos$SYMBOL_NO_DESC
+    2$rage::rlQos::rlXnQosInfo$SYMBOL_NO_DESC
+    2$rage::rlQos::rlXnQosInfo::bFlags$SYMBOL_NO_DESC
+    2$rage::rlQos::rlXnQosInfo::bReserved$SYMBOL_NO_DESC
+    2$rage::rlQos::rlXnQosInfo::cbData$SYMBOL_NO_DESC
+    2$rage::rlQos::rlXnQosInfo::cProbesRecv$SYMBOL_NO_DESC
+    2$rage::rlQos::rlXnQosInfo::cProbesXmit$SYMBOL_NO_DESC
+    2$rage::rlQos::rlXnQosInfo::dwDnBitsPerSec$SYMBOL_NO_DESC
+    2$rage::rlQos::rlXnQosInfo::dwUpBitsPerSec$SYMBOL_NO_DESC
+    2$rage::rlQos::rlXnQosInfo::pbData$SYMBOL_NO_DESC
+    2$rage::rlQos::rlXnQosInfo::wRttMedInMsecs$SYMBOL_NO_DESC
+    2$rage::rlQos::rlXnQosInfo::wRttMinInMsecs$SYMBOL_NO_DESC
+    2$rage::rlSchema::=@const rlSchema&$SYMBOL_NO_DESC
+    2$rage::rlSchema::enum@1::MAX_DATA_SIZE$SYMBOL_NO_DESC
+    2$rage::rlSchema::enum@1::MAX_FIELD_COUNT$SYMBOL_NO_DESC
+    2$rage::rlSchema::enum@1::MAX_FIELD_SIZE$SYMBOL_NO_DESC
+    2$rage::rlSchema::Field$SYMBOL_NO_DESC
+    2$rage::rlSchema::Field::GetData$SYMBOL_NO_DESC
+    2$rage::rlSchema::Field::GetData@const$SYMBOL_NO_DESC
+    2$rage::rlSchema::Field::GetId@const$SYMBOL_NO_DESC
+    2$rage::rlSchema::Field::GetSizeofData@const$SYMBOL_NO_DESC
+    2$rage::rlSchema::Field::SetId@const unsigned$SYMBOL_NO_DESC
+    2$rage::rlSchema::FieldHeader$SYMBOL_NO_DESC
+    2$rage::rlSchema::FieldHeader::OFFSETOF_DATA$SYMBOL_NO_DESC
+    2$rage::rlSchema::FieldHeader::OFFSETOF_ID$SYMBOL_NO_DESC
+    2$rage::rlSchema::FieldHeader::SIZEOF_FIELD_HEADER$SYMBOL_NO_DESC
+    2$rage::rlSchema::FieldType$SYMBOL_NO_DESC
+    2$rage::rlSchema::FieldType::FIELDTYPE_FLOAT$SYMBOL_NO_DESC
+    2$rage::rlSchema::FieldType::FIELDTYPE_INT32$SYMBOL_NO_DESC
+    2$rage::rlSchema::FieldType::FIELDTYPE_INT64$SYMBOL_NO_DESC
+    2$rage::rlSchema::FieldType::FIELDTYPE_INVALID$SYMBOL_NO_DESC
+    2$rage::rlSchema::rlSchema$SYMBOL_NO_DESC
+    2$rage::rlSchema::rlSchema@const rlSchema&$SYMBOL_NO_DESC
+    2$rage::rlSchema::SchemaHeader$SYMBOL_NO_DESC
+    2$rage::rlSchema::SchemaHeader::OFFSETOF_COUNT$SYMBOL_NO_DESC
+    2$rage::rlSchema::SchemaHeader::OFFSETOF_FIELDS$SYMBOL_NO_DESC
+    2$rage::rlSchema::SchemaHeader::OFFSETOF_MASK$SYMBOL_NO_DESC
+    2$rage::rlSchema::SchemaHeader::SIZEOF_SCHEMA_HEADER$SYMBOL_NO_DESC
+    2$rage::rlSession::~rlSession$SYMBOL_NO_DESC
+    2$rage::rlSession::ConfigParams::Clear$SYMBOL_NO_DESC
+    2$rage::rlSession::ConfigParams::ConfigParams$SYMBOL_NO_DESC
+    2$rage::rlSession::ConfigParams::m_ArbCookie$SYMBOL_NO_DESC
+    2$rage::rlSession::ConfigParams::m_MaxPrivateSlots$SYMBOL_NO_DESC
+    2$rage::rlSession::ConfigParams::m_MaxPublicSlots$SYMBOL_NO_DESC
+    2$rage::rlSession::ConfigParams::m_NetworkMode$SYMBOL_NO_DESC
+    2$rage::rlSession::ConfigParams::m_Schema$SYMBOL_NO_DESC
+    2$rage::rlSession::ConfigParams::Reset@const NetworkMode@const int@const int@const rlSchema&@const unsigned@const u64@const u64$SYMBOL_NO_DESC
+    2$rage::rlSession::CreateFlags$SYMBOL_NO_DESC
+    2$rage::rlSession::enum@2::CMD_CREATE$SYMBOL_NO_DESC
+    2$rage::rlSession::enum@2::CMD_DESTROY$SYMBOL_NO_DESC
+    2$rage::rlSession::enum@2::CMD_END$SYMBOL_NO_DESC
+    2$rage::rlSession::enum@2::CMD_JOIN$SYMBOL_NO_DESC
+    2$rage::rlSession::enum@2::CMD_LEAVE$SYMBOL_NO_DESC
+    2$rage::rlSession::enum@2::CMD_MIGRATE$SYMBOL_NO_DESC
+    2$rage::rlSession::enum@2::CMD_START$SYMBOL_NO_DESC
+    2$rage::rlSession::friend class rlStats$SYMBOL_NO_DESC
+    2$rage::rlSession::GetConfig@const$SYMBOL_NO_DESC
+    2$rage::rlSession::GetCreateFlags@const$SYMBOL_NO_DESC
+    2$rage::rlSession::GetOwner@const$SYMBOL_NO_DESC
+    2$rage::rlSession::GetSchema@const$SYMBOL_NO_DESC
+    2$rage::rlSession::Init$SYMBOL_NO_DESC
+    2$rage::rlSession::INVALID_SESSION_ID$SYMBOL_NO_DESC
+    2$rage::rlSession::JoinLeaveRecord$SYMBOL_NO_DESC
+    2$rage::rlSession::JoinLeaveRecord::m_Gamer$SYMBOL_NO_DESC
+    2$rage::rlSession::JoinLeaveRecord::m_PrivSlot$SYMBOL_NO_DESC
+    2$rage::rlSession::NetworkMode$SYMBOL_NO_DESC
+    2$rage::rlSession::NetworkMode::NETMODE_INVALID$SYMBOL_NO_DESC
+    2$rage::rlSession::NetworkMode::NETMODE_LAN$SYMBOL_NO_DESC
+    2$rage::rlSession::NetworkMode::NETMODE_OFFLINE$SYMBOL_NO_DESC
+    2$rage::rlSession::NetworkMode::NETMODE_ONLINE$SYMBOL_NO_DESC
+    2$rage::rlSession::rlSession$SYMBOL_NO_DESC
+    2$rage::rlSession::Shutdown$SYMBOL_NO_DESC
+    2$rage::rlSession::SlotType::SLOT_INVALID$SYMBOL_NO_DESC
+    2$rage::rlSession::SlotType::SLOT_PRIVATE$SYMBOL_NO_DESC
+    2$rage::rlSession::SlotType::SLOT_PUBLIC$SYMBOL_NO_DESC
+    2$rage::rlSession::State$SYMBOL_NO_DESC
+    2$rage::rlSession::State::STATE_DORMANT$SYMBOL_NO_DESC
+    2$rage::rlSession::State::STATE_IDLE$SYMBOL_NO_DESC
+    2$rage::rlSession::State::STATE_IN_PROGRESS$SYMBOL_NO_DESC
+    2$rage::rlSessionFinder::~rlSessionFinder$SYMBOL_NO_DESC
+    2$rage::rlSessionFinder::rlSessionFinder$SYMBOL_NO_DESC
+    2$rage::rlSessionFinder::Shutdown$SYMBOL_NO_DESC
+    2$rage::rlSessionInfo$SYMBOL_NO_DESC
+    2$rage::rlSessionInfo::!=@const rlSessionInfo&@const$SYMBOL_NO_DESC
+    2$rage::rlSessionInfo::==@const rlSessionInfo&@const$SYMBOL_NO_DESC
+    2$rage::rlSessionInfo::friend class rlSession$SYMBOL_NO_DESC
+    2$rage::rlSessionInfo::rlSessionInfo$SYMBOL_NO_DESC
+    2$rage::rlSessionSearchResult::Clear$SYMBOL_NO_DESC
+    2$rage::rlSessionSearchResult::GetOpenPrivateSlots@const$SYMBOL_NO_DESC
+    2$rage::rlSessionSearchResult::GetOpenPublicSlots@const$SYMBOL_NO_DESC
+    2$rage::rlSessionSearchResult::m_FilledPrivateSlots$SYMBOL_NO_DESC
+    2$rage::rlSessionSearchResult::m_FilledPublicSlots$SYMBOL_NO_DESC
+    2$rage::rlSessionSearchResult::m_Hostname$SYMBOL_NO_DESC
+    2$rage::rlSessionSearchResult::m_MaxPrivateSlots$SYMBOL_NO_DESC
+    2$rage::rlSessionSearchResult::m_MaxPublicSlots$SYMBOL_NO_DESC
+    2$rage::rlSessionSearchResult::m_Schema$SYMBOL_NO_DESC
+    2$rage::rlSessionSearchResult::m_SessionInfo$SYMBOL_NO_DESC
+    2$rage::rlSessionSearchResult::rlSessionSearchResult$SYMBOL_NO_DESC
+    2$rage::rlSessionSearchResultArray$SYMBOL_NO_DESC
+    2$rage::rlSessionSearchResultArray::m_MaxResults$SYMBOL_NO_DESC
+    2$rage::rlSessionSearchResultArray::m_NumResults$SYMBOL_NO_DESC
+    2$rage::rlSessionSearchResultArray::m_Results$SYMBOL_NO_DESC
+    2$rage::rlSessionSearchResultArray::rlSessionSearchResultArray$SYMBOL_NO_DESC
+    2$rage::rlSessionSearchResultArray::rlSessionSearchResultArray@rlSessionSearchResult*@const int$SYMBOL_NO_DESC
+    2$rage::rlShutdown$SYMBOL_NO_DESC
+    2$rage::rlStats::~rlStats$SYMBOL_NO_DESC
+    2$rage::rlStats::friend class rlSession$SYMBOL_NO_DESC
+    2$rage::rlStats::Init$SYMBOL_NO_DESC
+    2$rage::rlStats::rlStats$SYMBOL_NO_DESC
+    2$rage::rlStats::Shutdown$SYMBOL_NO_DESC
+    2$rage::rlTitleId$SYMBOL_NO_DESC
+    2$rage::rlTitleId::m_GamespyTitleId$SYMBOL_NO_DESC
+    2$rage::rlTitleId::m_NpTitleId$SYMBOL_NO_DESC
+    2$rage::rlTitleId::rlTitleId@const rlGamespyTitleId &$SYMBOL_NO_DESC
+    2$rage::rlTitleId::rlTitleId@const rlNpTitleId &@const rlGamespyTitleId &$SYMBOL_NO_DESC
+    2$rage::rlUpdate$SYMBOL_NO_DESC
+    2$rage::rlVoice::~rlVoice$SYMBOL_NO_DESC
+    2$rage::rlVoice::LocalTalkerTree$SYMBOL_NO_DESC
+    2$rage::rlVoice::Notification$SYMBOL_NO_DESC
+    2$rage::rlVoice::NotifyCode$SYMBOL_NO_DESC
+    2$rage::rlVoice::Packet::enum@1::BITOFFSETOF_ENCRYPTED_SIZE$SYMBOL_NO_DESC
+    2$rage::rlVoice::Packet::enum@1::BITOFFSETOF_GID$SYMBOL_NO_DESC
+    2$rage::rlVoice::Packet::enum@1::BITOFFSETOF_PACKET_SIZE$SYMBOL_NO_DESC
+    2$rage::rlVoice::Packet::enum@1::HEADER_SIZE$SYMBOL_NO_DESC
+    2$rage::rlVoice::Packet::enum@2::MAX_PAYLOAD_SIZE$SYMBOL_NO_DESC
+    2$rage::rlVoice::Packet::enum@2::MAX_SIZE$SYMBOL_NO_DESC
+    2$rage::rlVoice::Packet::enum@2::MIN_SIZE$SYMBOL_NO_DESC
+    2$rage::rlVoice::Packet::m_Data$SYMBOL_NO_DESC
+    2$rage::rlVoice::Packet::Packet$SYMBOL_NO_DESC
+    2$rage::rlVoice::RemoteTalkerTree$SYMBOL_NO_DESC
+    2$rage::rlVoice::RL_NOTIFIER@rlVoice@const$SYMBOL_NO_DESC
+    2$rage::rlVoice::rlVoice$SYMBOL_NO_DESC
+    2$rage::rlVoice::TalkerPool$SYMBOL_NO_DESC
+    2$rage::rlWorker::~rlWorker$SYMBOL_NO_DESC
+    2$rage::rlWorker::rlWorker$SYMBOL_NO_DESC
+    2$rage::rlXFileTime$SYMBOL_NO_DESC
+    2$rage::rlXFileTime::dwHighDateTime$SYMBOL_NO_DESC
+    2$rage::rlXFileTime::dwLowDateTime$SYMBOL_NO_DESC
+    2$rage::rlXHandle$SYMBOL_NO_DESC
+    2$rage::rlXNADDR$SYMBOL_NO_DESC
+    2$rage::rlXNADDR::abEnet$SYMBOL_NO_DESC
+    2$rage::rlXNADDR::abOnline$SYMBOL_NO_DESC
+    2$rage::rlXNADDR::ina$SYMBOL_NO_DESC
+    2$rage::rlXNADDR::inaOnline$SYMBOL_NO_DESC
+    2$rage::rlXNADDR::wPortOnline$SYMBOL_NO_DESC
+    2$rage::rlXNKEY$SYMBOL_NO_DESC
+    2$rage::rlXNKEY::ab$SYMBOL_NO_DESC
+    2$rage::rlXNKID$SYMBOL_NO_DESC
+    2$rage::rlXNKID::ab$SYMBOL_NO_DESC
+    2$rage::rlXOnlineGetErrorString@const u32$SYMBOL_NO_DESC
+    2$rage::rlXOverlapped$SYMBOL_NO_DESC
+    2$rage::rlXOverlapped::dwCompletionContext$SYMBOL_NO_DESC
+    2$rage::rlXOverlapped::dwExtendedError$SYMBOL_NO_DESC
+    2$rage::rlXOverlapped::hEvent$SYMBOL_NO_DESC
+    2$rage::rlXOverlapped::InternalContext$SYMBOL_NO_DESC
+    2$rage::rlXOverlapped::InternalHigh$SYMBOL_NO_DESC
+    2$rage::rlXOverlapped::InternalLow$SYMBOL_NO_DESC
+    2$rage::rlXOverlapped::pCompletionRoutine$SYMBOL_NO_DESC
+    2$rage::rlXOverlappedCompletionRoutine$SYMBOL_NO_DESC
+    2$rage::rlXSessionViewProperties$SYMBOL_NO_DESC
+    2$rage::rlXSessionViewProperties::dwNumProperties$SYMBOL_NO_DESC
+    2$rage::rlXSessionViewProperties::dwViewId$SYMBOL_NO_DESC
+    2$rage::rlXSessionViewProperties::pProperties$SYMBOL_NO_DESC
+    2$rage::rlXUID$SYMBOL_NO_DESC
+    2$rage::rlXUserAchievement::dwAchievementId$SYMBOL_NO_DESC
+    2$rage::rlXUserAchievement::dwUserIndex$SYMBOL_NO_DESC
+    2$rage::rlXUserContext$SYMBOL_NO_DESC
+    2$rage::rlXUserContext::dwContextId$SYMBOL_NO_DESC
+    2$rage::rlXUserContext::dwValue$SYMBOL_NO_DESC
+    2$rage::rlXUserData$SYMBOL_NO_DESC
+    2$rage::rlXUserData::type$SYMBOL_NO_DESC
+    2$rage::rlXUserData::union@1::binary$SYMBOL_NO_DESC
+    2$rage::rlXUserData::union@1::binary@1::cbData$SYMBOL_NO_DESC
+    2$rage::rlXUserData::union@1::binary@1::pbData$SYMBOL_NO_DESC
+    2$rage::rlXUserData::union@1::string$SYMBOL_NO_DESC
+    2$rage::rlXUserData::union@1::string@1::pwszData$SYMBOL_NO_DESC
+    2$rage::rlXUserProperty$SYMBOL_NO_DESC
+    2$rage::rlXUserProperty::dwPropertyId$SYMBOL_NO_DESC
+    2$rage::rlXUserProperty::value$SYMBOL_NO_DESC
+    2$rage::rlXUserStatsSpec$SYMBOL_NO_DESC
+    2$rage::rlXUserStatsSpec::dwNumColumnIds$SYMBOL_NO_DESC
+    2$rage::rlXUserStatsSpec::dwViewId$SYMBOL_NO_DESC
+    2$rage::rlXUserStatsSpec::rgwColumnIds$SYMBOL_NO_DESC
+    2$rage::s_BytesAllocated$SYMBOL_NO_DESC
+    2$rage::s_Initialized$SYMBOL_NO_DESC
+    2$rage::s_MaxAllocs$SYMBOL_NO_DESC
+    2$rage::s_MaxBytesAllocated$SYMBOL_NO_DESC
+    2$rage::s_memory_container$SYMBOL_NO_DESC
+    2$rage::s_NextMinorId$SYMBOL_NO_DESC
+    2$rage::s_NumAllocs$SYMBOL_NO_DESC
+    2$rage::XMakeCreateFlags@const rlSession::NetworkMode@const rlSchema&@const unsigned@const bool$SYMBOL_NO_DESC
+    2$rage::XProfileBuf$SYMBOL_NO_DESC
+3$__USE_HIGH_QUALITY_VOICE$SYMBOL_NO_DESC
+3$COUNTOF$SYMBOL_NO_DESC
+3$rlDebug1$SYMBOL_NO_DESC
+3$rlDebug2$SYMBOL_NO_DESC
+3$rlDebug3$SYMBOL_NO_DESC
+3$rlError$SYMBOL_NO_DESC
+3$RLINE_RL_H$SYMBOL_NO_DESC
+3$RLINE_RLACHIEVEMENT_H$SYMBOL_NO_DESC
+3$RLINE_RLFRIEND_H$SYMBOL_NO_DESC
+3$RLINE_RLFRIENDSREADER_H$SYMBOL_NO_DESC
+3$RLINE_RLGAMERHANDLE$SYMBOL_NO_DESC
+3$RLINE_RLGAMERID$SYMBOL_NO_DESC
+3$RLINE_RLGAMERINFO$SYMBOL_NO_DESC
+3$RLINE_RLGAMERPROFILE_H$SYMBOL_NO_DESC
+3$RLINE_RLGAMERPROFILEREADER_H$SYMBOL_NO_DESC
+3$RLINE_RLGAMERPROFILEWRITER_H$SYMBOL_NO_DESC
+3$RLINE_RLGAMESPY_H$SYMBOL_NO_DESC
+3$RLINE_RLGAMESPYKEYS_H$SYMBOL_NO_DESC
+3$RLINE_RLGAMESPYSAKE_H$SYMBOL_NO_DESC
+3$RLINE_RLGAMESPYSESSION_H$SYMBOL_NO_DESC
+3$RLINE_RLGAMESPYSESSIONFINDER_H$SYMBOL_NO_DESC
+3$RLINE_RLGAMESPYTITLEID_H$SYMBOL_NO_DESC
+3$RLINE_RLNOTIFIER_H$SYMBOL_NO_DESC
+3$RLINE_RLNP_H$SYMBOL_NO_DESC
+3$RLINE_RLNPTITLEID_H$SYMBOL_NO_DESC
+3$RLINE_RLPEERINFO$SYMBOL_NO_DESC
+3$RLINE_RLPRESENCE_H$SYMBOL_NO_DESC
+3$RLINE_RLQOS_H$SYMBOL_NO_DESC
+3$RLINE_RLSCHEMA_H$SYMBOL_NO_DESC
+3$RLINE_RLSESSION_H$SYMBOL_NO_DESC
+3$RLINE_RLSESSIONFINDER_H$SYMBOL_NO_DESC
+3$RLINE_RLSESSIONINFO$SYMBOL_NO_DESC
+3$RLINE_RLSTATS_H$SYMBOL_NO_DESC
+3$RLINE_RLTITLEID_H$SYMBOL_NO_DESC
+3$RLINE_RLVOICE$SYMBOL_NO_DESC
+3$RLINE_RLWORKER_H$SYMBOL_NO_DESC
+3$RLNATNEGOTIATOR_H$SYMBOL_NO_DESC
+3$rlWarning$SYMBOL_NO_DESC
+3$rlXovError$SYMBOL_NO_DESC
+3$TYPE_FROM_ID$SYMBOL_NO_DESC
+3$X_PACKET_SIZE$SYMBOL_NO_DESC
+3$X_VOICECHAT_MODE$SYMBOL_NO_DESC
+3$XUSER_CONTEXT$SYMBOL_NO_DESC
+3$XUSER_DATA_TYPE_BINARY$SYMBOL_NO_DESC
+3$XUSER_DATA_TYPE_DATETIME$SYMBOL_NO_DESC
+3$XUSER_DATA_TYPE_DOUBLE$SYMBOL_NO_DESC
+3$XUSER_DATA_TYPE_FLOAT$SYMBOL_NO_DESC
+3$XUSER_DATA_TYPE_INT32$SYMBOL_NO_DESC
+3$XUSER_DATA_TYPE_INT64$SYMBOL_NO_DESC
+3$XUSER_DATA_TYPE_NULL$SYMBOL_NO_DESC
+3$XUSER_DATA_TYPE_UNICODE$SYMBOL_NO_DESC
+3$XUSER_PROPERTY$SYMBOL_NO_DESC

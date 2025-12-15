@@ -1,0 +1,55 @@
+Project fwnavgen
+
+IncludePath $(RAGE_DIR)\base\src
+IncludePath $(RAGE_DIR)\suite\src
+IncludePath $(RAGE_DIR)\framework\src
+IncludePath $(RAGE_DIR)\framework\tools\src\cli
+
+Files {
+	baseexportcollision.cpp
+	baseexportcollision.h
+	baseexportcollisiongrid.cpp
+	baseexportcollisiongrid.h
+	basetool.cpp
+	basetool.h
+	config.cpp
+	config.h
+	datatypes.cpp
+	datatypes.h
+	helperfunc.cpp
+	helperfunc.h
+	main.h
+	materialinterface.h
+	NavGen.cpp
+	NavGen.h
+	NavGen_Analyse.cpp
+	NavGen_Audio.cpp
+	NavGen_Cover.cpp
+	NavGen_FloodFill.cpp
+	NavGen_Generate.cpp
+	NavGen_Hierarchical.cpp
+	NavGen_Merge.cpp
+	NavGen_Octree.cpp
+	NavGen_OCtree.h
+	NavGen_Optimise.cpp
+	NavGen_Stitch.cpp
+	NavGen_Store.cpp
+	NavGen_Types.cpp
+	NavGen_Types.h
+	NavGen_Store.h
+	NavGen_Utils.cpp
+	NavGen_Utils.h
+	NavGen_Voxel.cpp
+	NavGen_Voxel.h
+	NavGen_AntiAlias.cpp
+	NavGen_AntiAlias.h
+	NavMeshMaker.cpp
+	NavMeshMaker.h
+	toolnavmesh.cpp
+	toolnavmesh.h
+	workerthreads.cpp
+	workerthreads.h
+	Parse {
+		config
+	}
+}

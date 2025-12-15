@@ -1,0 +1,5 @@
+PROC updateCellphoneBroadcastDataCLIENT2(STRUCT &data)
+ENDPROC
+
+SCRIPT
+ENDSCRIPT

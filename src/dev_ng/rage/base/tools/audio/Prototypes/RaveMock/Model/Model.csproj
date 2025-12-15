@@ -1,0 +1,325 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{2272085C-993C-4F23-8548-96A012D9BBAD}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Model</RootNamespace>
+    <AssemblyName>Model</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="ModelLib, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>lib\ModelLib.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AircraftWarningSettings.cs" />
+    <Compile Include="AlarmSettings.cs" />
+    <Compile Include="AmbientBankMap.cs" />
+    <Compile Include="AmbientRadioLeakage.cs" />
+    <Compile Include="AmbientRule.cs" />
+    <Compile Include="AmbientRuleBankLoad.cs" />
+    <Compile Include="AmbientRuleConditionTypes.cs" />
+    <Compile Include="AmbientRuleExplicitPositionType.cs" />
+    <Compile Include="AmbientRuleHeight.cs" />
+    <Compile Include="AmbientSlotMap.cs" />
+    <Compile Include="AmbientZone.cs" />
+    <Compile Include="AmbientZoneList.cs" />
+    <Compile Include="AmbientZoneShape.cs" />
+    <Compile Include="AmbientZoneWaterType.cs" />
+    <Compile Include="AnimalFootstepReference.cs" />
+    <Compile Include="AnimalFootstepSettings.cs" />
+    <Compile Include="AnimalParams.cs" />
+    <Compile Include="AnimalType.cs" />
+    <Compile Include="AnimalVocalAnimTrigger.cs" />
+    <Compile Include="AudBaseObject.cs" />
+    <Compile Include="AudioRoadInfo.cs" />
+    <Compile Include="AudioWeight.cs" />
+    <Compile Include="AudSceneState.cs" />
+    <Compile Include="AutomationSound.cs" />
+    <Compile Include="BankingStyle.cs" />
+    <Compile Include="BankNameTable.cs" />
+    <Compile Include="BarConstraint.cs" />
+    <Compile Include="BaseCurve.cs" />
+    <Compile Include="BeatConstraint.cs" />
+    <Compile Include="BicycleAudioSettings.cs" />
+    <Compile Include="BoatAudioSettings.cs" />
+    <Compile Include="CarAudioSettings.cs" />
+    <Compile Include="CarEngineTypes.cs" />
+    <Compile Include="CarRecordingAudioSettings.cs" />
+    <Compile Include="CarRecordingList.cs" />
+    <Compile Include="Category.cs" />
+    <Compile Include="ClatterType.cs" />
+    <Compile Include="ClimbingAudioSettings.cs" />
+    <Compile Include="ClimbSounds.cs" />
+    <Compile Include="ClothAudioSettings.cs" />
+    <Compile Include="ClothList.cs" />
+    <Compile Include="CollapsingStereoSound.cs" />
+    <Compile Include="CollisionMaterialSettings.cs" />
+    <Compile Include="ConditionTypes.cs" />
+    <Compile Include="ConductorsDynamicMixingReference.cs" />
+    <Compile Include="Constant.cs" />
+    <Compile Include="CopDispatchInteractionSettings.cs" />
+    <Compile Include="CrossfadeMode.cs" />
+    <Compile Include="CrossfadeSound.cs" />
+    <Compile Include="DecayingExponential.cs" />
+    <Compile Include="DecayingSquaredExponential.cs" />
+    <Compile Include="DefaultDistanceAttenuation.cs" />
+    <Compile Include="DefaultDistanceAttenuationClamped.cs" />
+    <Compile Include="DirectionalAmbience.cs" />
+    <Compile Include="DirectionalSound.cs" />
+    <Compile Include="DistanceAttenuationValueTable.cs" />
+    <Compile Include="DoorAudioSettings.cs" />
+    <Compile Include="DoorAudioSettingsLink.cs" />
+    <Compile Include="DoorList.cs" />
+    <Compile Include="DoorTuningParams.cs" />
+    <Compile Include="DoorTypes.cs" />
+    <Compile Include="DynamicEntitySound.cs" />
+    <Compile Include="DynamicMixModuleSettings.cs" />
+    <Compile Include="EffectRoutes.cs" />
+    <Compile Include="ElectricEngineAudioSettings.cs" />
+    <Compile Include="EntityEmitter.cs" />
+    <Compile Include="EnvelopeSound.cs" />
+    <Compile Include="EnvelopeSoundMode.cs" />
+    <Compile Include="EnvironmentRule.cs" />
+    <Compile Include="EnvironmentSound.cs" />
+    <Compile Include="EqualPower.cs" />
+    <Compile Include="ERSettings.cs" />
+    <Compile Include="ExplosionAudioSettings.cs" />
+    <Compile Include="Exponential.cs" />
+    <Compile Include="ExternalStreamSound.cs" />
+    <Compile Include="FadeInRadioAction.cs" />
+    <Compile Include="FadeOutRadioAction.cs" />
+    <Compile Include="FakeGesture.cs" />
+    <Compile Include="FilterMode.cs" />
+    <Compile Include="Float.cs" />
+    <Compile Include="FluctuatorModes.cs" />
+    <Compile Include="FluctuatorSound.cs" />
+    <Compile Include="FootstepLoudness.cs" />
+    <Compile Include="FootstepSurfaceSounds.cs" />
+    <Compile Include="ForceRadioTrackAction.cs" />
+    <Compile Include="FriendGroup.cs" />
+    <Compile Include="GPSType.cs" />
+    <Compile Include="GPSVoice.cs" />
+    <Compile Include="GranularEngineAudioSettings.cs" />
+    <Compile Include="GranularEngineSet.cs" />
+    <Compile Include="GranularPitchCalcMode.cs" />
+    <Compile Include="GranularSound.cs" />
+    <Compile Include="GunfightConductorIntensitySettings.cs" />
+    <Compile Include="HeliAudioSettings.cs" />
+    <Compile Include="HumanPedTypes.cs" />
+    <Compile Include="IfSound.cs" />
+    <Compile Include="Int.cs" />
+    <Compile Include="InteractiveMusicMood.cs" />
+    <Compile Include="InteriorRainType.cs" />
+    <Compile Include="InteriorRoom.cs" />
+    <Compile Include="InteriorSettings.cs" />
+    <Compile Include="InteriorType.cs" />
+    <Compile Include="InteriorWeaponMetrics.cs" />
+    <Compile Include="ItemAudioSettings.cs" />
+    <Compile Include="KineticSound.cs" />
+    <Compile Include="LakeSize.cs" />
+    <Compile Include="Linear.cs" />
+    <Compile Include="LinearDb.cs" />
+    <Compile Include="LoopingSound.cs" />
+    <Compile Include="MaterialType.cs" />
+    <Compile Include="MathOperations.cs" />
+    <Compile Include="MathOperationSound.cs" />
+    <Compile Include="MeleeCombatSettings.cs" />
+    <Compile Include="MicAttenuationType.cs" />
+    <Compile Include="MicrophoneSettings.cs" />
+    <Compile Include="MicrophoneType.cs" />
+    <Compile Include="MicSettingsReference.cs" />
+    <Compile Include="MixerPatch.cs" />
+    <Compile Include="MixerScene.cs" />
+    <Compile Include="MixGroup.cs" />
+    <Compile Include="MixGroupCategoryMap.cs" />
+    <Compile Include="MixGroupList.cs" />
+    <Compile Include="MixModuleInput.cs" />
+    <Compile Include="ModelAudioCollisionSettings.cs" />
+    <Compile Include="ModelFootStepTuning.cs" />
+    <Compile Include="ModelPhysicsParams.cs" />
+    <Compile Include="ModularSynth.cs" />
+    <Compile Include="ModularSynthSound.cs" />
+    <Compile Include="MovementShoeSettings.cs" />
+    <Compile Include="MultitrackSound.cs" />
+    <Compile Include="MusicAction.cs" />
+    <Compile Include="MusicArea.cs" />
+    <Compile Include="MusicConstraintTypes.cs" />
+    <Compile Include="MusicEvent.cs" />
+    <Compile Include="MusicTimingConstraint.cs" />
+    <Compile Include="NoteMap.cs" />
+    <Compile Include="NoteRangeMode.cs" />
+    <Compile Include="OceanWaterDirection.cs" />
+    <Compile Include="OceanWaterType.cs" />
+    <Compile Include="OldShoeSettings.cs" />
+    <Compile Include="OneOverX.cs" />
+    <Compile Include="OneOverXSquared.cs" />
+    <Compile Include="OnStopSound.cs" />
+    <Compile Include="ParameterDestinations.cs" />
+    <Compile Include="ParameterTransformSound.cs" />
+    <Compile Include="PedRaceToPVG.cs" />
+    <Compile Include="PedScenarioAudioSettings.cs" />
+    <Compile Include="PedTypes.cs" />
+    <Compile Include="PedVoiceGroups.cs" />
+    <Compile Include="PedWallaSettingsList.cs" />
+    <Compile Include="PedWallaSpeechSettings.cs" />
+    <Compile Include="PiecewiseLinear.cs" />
+    <Compile Include="PlaneAudioSettings.cs" />
+    <Compile Include="PlayerBreathingSettings.cs" />
+    <Compile Include="PortalSettings.cs" />
+    <Compile Include="Preset.cs" />
+    <Compile Include="PresetList.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="PVGBackupType.cs" />
+    <Compile Include="RadioDjSpeechAction.cs" />
+    <Compile Include="RadioDjSpeechCategories.cs" />
+    <Compile Include="RadioGenre.cs" />
+    <Compile Include="RadioStationList.cs" />
+    <Compile Include="RadioStationSettings.cs" />
+    <Compile Include="RadioStationTrackList.cs" />
+    <Compile Include="RadioTrackCategoryData.cs" />
+    <Compile Include="RadioTrackSettings.cs" />
+    <Compile Include="RadioTrackTextIds.cs" />
+    <Compile Include="RadioType.cs" />
+    <Compile Include="RandomDamageClass.cs" />
+    <Compile Include="RandomisedRadioEmitterSettings.cs" />
+    <Compile Include="RandomizedSound.cs" />
+    <Compile Include="ReflectionsSettings.cs" />
+    <Compile Include="RetriggeredOverlappedSound.cs" />
+    <Compile Include="RiverType.cs" />
+    <Compile Include="ScannerArea.cs" />
+    <Compile Include="ScannerCrimeReport.cs" />
+    <Compile Include="ScannerSlotType.cs" />
+    <Compile Include="ScannerSpecificLocation.cs" />
+    <Compile Include="ScannerSpecificLocationList.cs" />
+    <Compile Include="ScannerVehicleParams.cs" />
+    <Compile Include="ScannerVoiceParams.cs" />
+    <Compile Include="SceneTransitionModuleSettings.cs" />
+    <Compile Include="SceneVariableModuleSettings.cs" />
+    <Compile Include="ScriptedScannerLine.cs" />
+    <Compile Include="SequentialOverlapSound.cs" />
+    <Compile Include="SequentialSound.cs" />
+    <Compile Include="SetMoodAction.cs" />
+    <Compile Include="ShellCasingType.cs" />
+    <Compile Include="ShoeAudioSettings.cs" />
+    <Compile Include="ShoeList.cs" />
+    <Compile Include="ShoeTypes.cs" />
+    <Compile Include="ShoreLineAudioSettings.cs" />
+    <Compile Include="ShoreLineLakeAudioSettings.cs" />
+    <Compile Include="ShoreLineList.cs" />
+    <Compile Include="ShoreLineOceanAudioSettings.cs" />
+    <Compile Include="ShoreLinePoolAudioSettings.cs" />
+    <Compile Include="ShoreLineRiverAudioSettings.cs" />
+    <Compile Include="SilenceConstraint.cs" />
+    <Compile Include="SimpleSound.cs" />
+    <Compile Include="SineCurve.cs" />
+    <Compile Include="SkiAudioSettings.cs" />
+    <Compile Include="Slot.cs" />
+    <Compile Include="SlotLoadType.cs" />
+    <Compile Include="SlowMoSettings.cs" />
+    <Compile Include="SlowMoType.cs" />
+    <Compile Include="Sound.cs" />
+    <Compile Include="SoundHashList.cs" />
+    <Compile Include="SoundSet.cs" />
+    <Compile Include="SoundSetList.cs" />
+    <Compile Include="SoundTimer.cs" />
+    <Compile Include="SpeechAudibilityType.cs" />
+    <Compile Include="SpeechContext.cs" />
+    <Compile Include="SpeechContextList.cs" />
+    <Compile Include="SpeechContextSettings.cs" />
+    <Compile Include="SpeechContextVirtual.cs" />
+    <Compile Include="SpeechParams.cs" />
+    <Compile Include="SpeechRequestedVolumeType.cs" />
+    <Compile Include="SpeechResolvingFunction.cs" />
+    <Compile Include="SpeechSound.cs" />
+    <Compile Include="SpeechVolumeType.cs" />
+    <Compile Include="SportsCarRevsSettings.cs" />
+    <Compile Include="StartOneShotAction.cs" />
+    <Compile Include="StartTrackAction.cs" />
+    <Compile Include="StaticEmitter.cs" />
+    <Compile Include="StaticEmitterList.cs" />
+    <Compile Include="StemMix.cs" />
+    <Compile Include="StopOneShotAction.cs" />
+    <Compile Include="StopTrackAction.cs" />
+    <Compile Include="StreamingSound.cs" />
+    <Compile Include="String.cs" />
+    <Compile Include="StringHash.cs" />
+    <Compile Include="SurfacePriority.cs" />
+    <Compile Include="SwitchSound.cs" />
+    <Compile Include="SyncMarkerType.cs" />
+    <Compile Include="TennisVocalizationSettings.cs" />
+    <Compile Include="TrackCats.cs" />
+    <Compile Include="TrailerAudioSettings.cs" />
+    <Compile Include="TrainAudioSettings.cs" />
+    <Compile Include="TrainStation.cs" />
+    <Compile Include="TriggeredSpeechContext.cs" />
+    <Compile Include="TwinLoopSound.cs" />
+    <Compile Include="UnsignedInt.cs" />
+    <Compile Include="ValueTable.cs" />
+    <Compile Include="VariableBlockSound.cs" />
+    <Compile Include="VariableCurveSound.cs" />
+    <Compile Include="VariableList.cs" />
+    <Compile Include="VariablePrintValueSound.cs" />
+    <Compile Include="VariableUsage.cs" />
+    <Compile Include="VariationGroupInfoData.cs" />
+    <Compile Include="Vector3.cs" />
+    <Compile Include="Vector4.cs" />
+    <Compile Include="VehicleCollisionModuleSettings.cs" />
+    <Compile Include="VehicleCollisionSettings.cs" />
+    <Compile Include="VehicleEngineAudioSettings.cs" />
+    <Compile Include="VehicleVolumeCategory.cs" />
+    <Compile Include="VirtualisationBehaviour.cs" />
+    <Compile Include="Voice.cs" />
+    <Compile Include="VoiceContextInfo.cs" />
+    <Compile Include="VoiceContextVariationMask.cs" />
+    <Compile Include="VolumeInvertInput.cs" />
+    <Compile Include="WaterType.cs" />
+    <Compile Include="WaveSlots.cs" />
+    <Compile Include="WeaponSettings.cs" />
+    <Compile Include="WeatherAudioSettings.cs" />
+    <Compile Include="WeatherTypeAudioReference.cs" />
+    <Compile Include="WrapperSound.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="lib\ModelLib.dll" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

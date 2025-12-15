@@ -1,0 +1,81 @@
+USING "globals.sch"
+USING "net_events.sch"
+USING "net_wait_zero.sch"
+USING "net_mission.sch"
+USING "street_crime_main.sch"
+
+#IF IS_DEBUG_BUILD
+	WIDGET_GROUP_ID widgetMinigame
+#ENDIF
+
+PROC CLEANUP_SCRIPT()
+	
+	SCGW_CLEANUP_AND_EXIT_CLIENT()
+	TERMINATE_THIS_MULTIPLAYER_THREAD_NO_ARGS()
+	
+ENDPROC
+
+/// PURPOSE:
+///    Do necessary pre game start initialization.
+PROC PROCESS_PRE_GAME(MP_MISSION_DATA missionScriptArgs)
+	
+	// This marks the script as a net script, and handles any instancing setup. 
+	SETUP_MP_MISSION_FOR_NETWORK(ciSCGW_MAX_PLAYERS, missionScriptArgs)
+	
+	// This makes sure the net script is active, waits until it is.
+	HANDLE_NET_SCRIPT_INITIALISATION()
+	
+	SCGW_PRE_DEFINE_PLAYER_DATA()
+	SCGW_PRE_DEFINE_SERVER_DATA()
+	
+	NETWORK_REGISTER_HOST_BROADCAST_VARIABLES(SCGW_ServerBD, SIZE_OF(SCGW_ServerBD))
+	NETWORK_REGISTER_HIGH_FREQUENCY_HOST_BROADCAST_VARIABLES(SCGW_UF_ServerBD, SIZE_OF(SCGW_UF_ServerBD)) 
+	NETWORK_REGISTER_PLAYER_BROADCAST_VARIABLES(SCGW_PlayerBD, SIZE_OF(SCGW_PlayerBD)) 
+	NETWORK_REGISTER_HIGH_FREQUENCY_PLAYER_BROADCAST_VARIABLES(SCGW_UF_PlayerBD, SIZE_OF(SCGW_UF_PlayerBD)) 
+	
+	IF NOT Wait_For_First_Network_Broadcast() 
+		CLEANUP_SCRIPT()
+	ENDIF
+	
+	SCGW_PlayerBD[PARTICIPANT_ID_TO_INT()].iGang = missionScriptArgs.mdGenericInt
+	CDEBUG1LN(DEBUG_MINIGAME, "[SCGW] [JS] - PROCESS_PRE_GAME - Local Part (", PARTICIPANT_ID_TO_INT(),") Starting as gang: ", missionScriptArgs.mdGenericInt) 
+
+ENDPROC
+
+SCRIPT(MP_MISSION_DATA missionScriptArgs)
+	
+	IF NETWORK_IS_GAME_IN_PROGRESS()
+		PROCESS_PRE_GAME(missionScriptArgs)
+	ENDIF
+	
+	WHILE TRUE
+		MP_LOOP_WAIT_ZERO()
+		
+		IF NETWORK_IS_GAME_IN_PROGRESS()
+		
+#IF IS_DEBUG_BUILD
+			IF NOT DOES_WIDGET_GROUP_EXIST(widgetMinigame)
+				widgetMinigame = START_WIDGET_GROUP("Grid Arcade Cabinet Minigame")
+				STOP_WIDGET_GROUP()
+				SCGW_DEBUG_SET_PARENT_WIDGET_GROUP(widgetMinigame)
+			ENDIF
+#ENDIF
+		
+			PROCESS_STREET_CRIME_GANG_WARS()
+			
+		ELSE
+			CLEANUP_SCRIPT()
+		ENDIF
+		
+		IF SHOULD_THIS_MULTIPLAYER_THREAD_TERMINATE()
+			CLEANUP_SCRIPT()
+		ENDIF
+		
+		#IF IS_DEBUG_BUILD
+			IF IS_KEYBOARD_KEY_PRESSED(KEY_F)
+				CLEANUP_SCRIPT()
+			ENDIF
+		#ENDIF
+	ENDWHILE
+
+ENDSCRIPT

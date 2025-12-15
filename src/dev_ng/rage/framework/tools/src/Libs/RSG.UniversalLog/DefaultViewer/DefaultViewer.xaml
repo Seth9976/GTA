@@ -1,0 +1,83 @@
+﻿<UserControl x:Class="RSG.UniversalLog.DefaultViewer.DefaultViewer"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:RSG.UniversalLog.Controls"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             DataContext="{Binding}"
+             d:DesignHeight="300"
+             d:DesignWidth="800"
+             mc:Ignorable="d">
+
+    <DockPanel>
+        <controls:UniversalLogPanel x:Name="PanelControl"
+                                    Margin="0,-5,0,0"
+                                    BorderBrush="#DBDBDB"
+                                    BorderThickness="0,0,0,1"
+                                    DockPanel.Dock="Top"
+                                    RefreshCommand="{Binding RefreshCommand}"
+                                    SendEmailCommand="{Binding EmailCommand}"
+                                    ShowDebugMessages="{Binding Path=ShowDebugMessages,
+                                                                Mode=TwoWay,
+                                                                UpdateSourceTrigger=PropertyChanged}"
+                                    ShowErrors="{Binding ShowErrors,
+                                                         Mode=TwoWay,
+                                                         UpdateSourceTrigger=PropertyChanged}"
+                                    ShowGrid="True"
+                                    ShowGridTextOption="False"
+                                    ShowMessages="{Binding ShowMessages,
+                                                           Mode=TwoWay,
+                                                           UpdateSourceTrigger=PropertyChanged}"
+                                    ShowProfileCommand="{Binding ShowProfileCommand}"
+                                    ShowRefreshOption="False"
+                                    ShowWarnings="{Binding ShowWarnings,
+                                                           Mode=TwoWay,
+                                                           UpdateSourceTrigger=PropertyChanged}"
+                                    ShowWordWrapOption="False"
+                                    WordWrap="{Binding WordWrap,
+                                                       Mode=TwoWay,
+                                                       UpdateSourceTrigger=PropertyChanged}">
+            <controls:UniversalLogPanel.Style>
+                <Style TargetType="controls:UniversalLogPanel">
+                    <Setter Property="ShowWordWrapOption"
+                            Value="True" />
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding ShowGrid}"
+                                     Value="True">
+                            <Setter Property="ShowWordWrapOption"
+                                    Value="False" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </controls:UniversalLogPanel.Style>
+            <controls:FilterTextBox Width="159"
+                                    Height="22"
+                                    Margin="2,0,0,0"
+                                    IsTextBoxFocused="{Binding FindBoxHasFocus,
+                                                               Mode=TwoWay}"
+                                    MatchCase="{Binding MatchCase}"
+                                    MatchWholeWords="{Binding MatchWholeWords}"
+                                    NoResults="{Binding NoSearchResults,
+                                                        UpdateSourceTrigger=PropertyChanged}"
+                                    Text="{Binding SearchText,
+                                                   UpdateSourceTrigger=PropertyChanged}"
+                                    UseRegularExpression="{Binding UseRegularExpression}"
+                                    Watermark="Filter..." />
+        </controls:UniversalLogPanel>
+
+        <controls:UniversalLogControl Background="White"
+                                      ItemsSource="{Binding Components}"
+                                      SelectedText="{Binding Path=SelectedText,
+                                                             Mode=OneWayToSource,
+                                                             UpdateSourceTrigger=PropertyChanged}"
+                                      SelectionChanged="UniversalLogControl_SelectionChanged"
+                                      ShowAppContext="{Binding ElementName=PanelControl,
+                                                               Path=ShowAppContext,
+                                                               UpdateSourceTrigger=PropertyChanged}"
+                                      ShowGrid="True"
+                                      ShowMessageContext="{Binding ElementName=PanelControl,
+                                                                   Path=ShowMessageContext,
+                                                                   UpdateSourceTrigger=PropertyChanged}"
+                                      WordWrap="True" />
+    </DockPanel>
+</UserControl>

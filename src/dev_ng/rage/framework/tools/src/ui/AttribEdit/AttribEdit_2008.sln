@@ -1,0 +1,143 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 10.00
+# Visual Studio 2008
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "AttribEdit", "AttribEdit.vcproj", "{5276565F-7E51-478D-8EEC-470852C1E024}"
+	ProjectSection(ProjectDependencies) = postProject
+		{F8BAF7F8-6B8B-489E-8201-12F7AA724174} = {F8BAF7F8-6B8B-489E-8201-12F7AA724174}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "RageCore", "..\..\..\..\..\..\base\src\vcproj\RageCore\RageCore_2008.vcproj", "{A332A45A-30D2-4007-96DD-E20799ED8CC6}"
+	ProjectSection(ProjectDependencies) = postProject
+		{6E977019-6D57-46B9-BD12-82998CB4975F} = {6E977019-6D57-46B9-BD12-82998CB4975F}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "rageDataStoreAttributes", "..\..\..\..\..\..\base\tools\libs\rageDataStoreAttributes\rageDataStoreAttributes_2008.vcproj", "{F8BAF7F8-6B8B-489E-8201-12F7AA724174}"
+	ProjectSection(ProjectDependencies) = postProject
+		{6E977019-6D57-46B9-BD12-82998CB4975F} = {6E977019-6D57-46B9-BD12-82998CB4975F}
+		{A332A45A-30D2-4007-96DD-E20799ED8CC6} = {A332A45A-30D2-4007-96DD-E20799ED8CC6}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "stlport", "..\..\..\..\..\..\stlport\STLport-5.0RC5\src\stlport_2008.vcproj", "{6E977019-6D57-46B9-BD12-82998CB4975F}"
+EndProject
+Global
+	GlobalSection(SourceCodeControl) = preSolution
+		SccNumberOfProjects = 3
+		SccProjectUniqueName0 = AttribEdit.vcproj
+		SccProjectName0 = \u0022$/users/adam/AttribEdit\u0022,\u0020DTGAAAAA
+		SccLocalPath0 = .
+		SccProvider0 = MSSCCI:Perforce\u0020SCM
+		SccProjectUniqueName1 = ..\\..\\..\\..\\..\\..\\base\\src\\vcproj\\RageCore\\RageCore_2008.vcproj
+		SccProjectName1 = Perforce\u0020Project
+		SccLocalPath1 = ..\\..\\..\\..\\..\\..
+		SccProvider1 = MSSCCI:Perforce\u0020SCM
+		SccProjectFilePathRelativizedFromConnection1 = base\\src\\vcproj\\RageCore\\
+		SccProjectUniqueName2 = ..\\..\\..\\..\\..\\..\\stlport\\STLport-5.0RC5\\src\\stlport_2008.vcproj
+		SccProjectName2 = Perforce\u0020Project
+		SccLocalPath2 = ..\\..\\..\\..\\..\\..
+		SccProvider2 = MSSCCI:Perforce\u0020SCM
+		SccProjectFilePathRelativizedFromConnection2 = stlport\\STLport-5.0RC5\\src\\
+	EndGlobalSection
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Win32 = Debug|Win32
+		Debug|x64 = Debug|x64
+		Debug|Xbox 360 = Debug|Xbox 360
+		Release|Win32 = Release|Win32
+		Release|x64 = Release|x64
+		Release|Xbox 360 = Release|Xbox 360
+		StaticExportDebug|Win32 = StaticExportDebug|Win32
+		StaticExportDebug|x64 = StaticExportDebug|x64
+		StaticExportDebug|Xbox 360 = StaticExportDebug|Xbox 360
+		StaticExportRelease|Win32 = StaticExportRelease|Win32
+		StaticExportRelease|x64 = StaticExportRelease|x64
+		StaticExportRelease|Xbox 360 = StaticExportRelease|Xbox 360
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{5276565F-7E51-478D-8EEC-470852C1E024}.Debug|Win32.ActiveCfg = Debug|Win32
+		{5276565F-7E51-478D-8EEC-470852C1E024}.Debug|Win32.Build.0 = Debug|Win32
+		{5276565F-7E51-478D-8EEC-470852C1E024}.Debug|x64.ActiveCfg = Debug|Win32
+		{5276565F-7E51-478D-8EEC-470852C1E024}.Debug|Xbox 360.ActiveCfg = Debug|Win32
+		{5276565F-7E51-478D-8EEC-470852C1E024}.Release|Win32.ActiveCfg = Release|Win32
+		{5276565F-7E51-478D-8EEC-470852C1E024}.Release|Win32.Build.0 = Release|Win32
+		{5276565F-7E51-478D-8EEC-470852C1E024}.Release|x64.ActiveCfg = Release|Win32
+		{5276565F-7E51-478D-8EEC-470852C1E024}.Release|Xbox 360.ActiveCfg = Release|Win32
+		{5276565F-7E51-478D-8EEC-470852C1E024}.StaticExportDebug|Win32.ActiveCfg = Debug|Win32
+		{5276565F-7E51-478D-8EEC-470852C1E024}.StaticExportDebug|Win32.Build.0 = Debug|Win32
+		{5276565F-7E51-478D-8EEC-470852C1E024}.StaticExportDebug|x64.ActiveCfg = Debug|Win32
+		{5276565F-7E51-478D-8EEC-470852C1E024}.StaticExportDebug|Xbox 360.ActiveCfg = Debug|Win32
+		{5276565F-7E51-478D-8EEC-470852C1E024}.StaticExportRelease|Win32.ActiveCfg = Release|Win32
+		{5276565F-7E51-478D-8EEC-470852C1E024}.StaticExportRelease|Win32.Build.0 = Release|Win32
+		{5276565F-7E51-478D-8EEC-470852C1E024}.StaticExportRelease|x64.ActiveCfg = Release|Win32
+		{5276565F-7E51-478D-8EEC-470852C1E024}.StaticExportRelease|Xbox 360.ActiveCfg = Release|Win32
+		{A332A45A-30D2-4007-96DD-E20799ED8CC6}.Debug|Win32.ActiveCfg = ToolDebug|Win32
+		{A332A45A-30D2-4007-96DD-E20799ED8CC6}.Debug|Win32.Build.0 = ToolDebug|Win32
+		{A332A45A-30D2-4007-96DD-E20799ED8CC6}.Debug|x64.ActiveCfg = Debug|x64
+		{A332A45A-30D2-4007-96DD-E20799ED8CC6}.Debug|x64.Build.0 = Debug|x64
+		{A332A45A-30D2-4007-96DD-E20799ED8CC6}.Debug|Xbox 360.ActiveCfg = Debug|Xbox 360
+		{A332A45A-30D2-4007-96DD-E20799ED8CC6}.Debug|Xbox 360.Build.0 = Debug|Xbox 360
+		{A332A45A-30D2-4007-96DD-E20799ED8CC6}.Release|Win32.ActiveCfg = ToolRelease|Win32
+		{A332A45A-30D2-4007-96DD-E20799ED8CC6}.Release|Win32.Build.0 = ToolRelease|Win32
+		{A332A45A-30D2-4007-96DD-E20799ED8CC6}.Release|x64.ActiveCfg = Release|x64
+		{A332A45A-30D2-4007-96DD-E20799ED8CC6}.Release|x64.Build.0 = Release|x64
+		{A332A45A-30D2-4007-96DD-E20799ED8CC6}.Release|Xbox 360.ActiveCfg = Release|Xbox 360
+		{A332A45A-30D2-4007-96DD-E20799ED8CC6}.Release|Xbox 360.Build.0 = Release|Xbox 360
+		{A332A45A-30D2-4007-96DD-E20799ED8CC6}.StaticExportDebug|Win32.ActiveCfg = Debug|Win32
+		{A332A45A-30D2-4007-96DD-E20799ED8CC6}.StaticExportDebug|Win32.Build.0 = Debug|Win32
+		{A332A45A-30D2-4007-96DD-E20799ED8CC6}.StaticExportDebug|x64.ActiveCfg = Debug|x64
+		{A332A45A-30D2-4007-96DD-E20799ED8CC6}.StaticExportDebug|x64.Build.0 = Debug|x64
+		{A332A45A-30D2-4007-96DD-E20799ED8CC6}.StaticExportDebug|Xbox 360.ActiveCfg = Debug|Xbox 360
+		{A332A45A-30D2-4007-96DD-E20799ED8CC6}.StaticExportDebug|Xbox 360.Build.0 = Debug|Xbox 360
+		{A332A45A-30D2-4007-96DD-E20799ED8CC6}.StaticExportRelease|Win32.ActiveCfg = Release|Win32
+		{A332A45A-30D2-4007-96DD-E20799ED8CC6}.StaticExportRelease|Win32.Build.0 = Release|Win32
+		{A332A45A-30D2-4007-96DD-E20799ED8CC6}.StaticExportRelease|x64.ActiveCfg = Release|x64
+		{A332A45A-30D2-4007-96DD-E20799ED8CC6}.StaticExportRelease|x64.Build.0 = Release|x64
+		{A332A45A-30D2-4007-96DD-E20799ED8CC6}.StaticExportRelease|Xbox 360.ActiveCfg = Release|Xbox 360
+		{A332A45A-30D2-4007-96DD-E20799ED8CC6}.StaticExportRelease|Xbox 360.Build.0 = Release|Xbox 360
+		{F8BAF7F8-6B8B-489E-8201-12F7AA724174}.Debug|Win32.ActiveCfg = ToolDebug|Win32
+		{F8BAF7F8-6B8B-489E-8201-12F7AA724174}.Debug|Win32.Build.0 = ToolDebug|Win32
+		{F8BAF7F8-6B8B-489E-8201-12F7AA724174}.Debug|x64.ActiveCfg = ToolDebug|x64
+		{F8BAF7F8-6B8B-489E-8201-12F7AA724174}.Debug|x64.Build.0 = ToolDebug|x64
+		{F8BAF7F8-6B8B-489E-8201-12F7AA724174}.Debug|Xbox 360.ActiveCfg = ToolBeta|x64
+		{F8BAF7F8-6B8B-489E-8201-12F7AA724174}.Release|Win32.ActiveCfg = ToolRelease|Win32
+		{F8BAF7F8-6B8B-489E-8201-12F7AA724174}.Release|Win32.Build.0 = ToolRelease|Win32
+		{F8BAF7F8-6B8B-489E-8201-12F7AA724174}.Release|x64.ActiveCfg = ToolRelease|x64
+		{F8BAF7F8-6B8B-489E-8201-12F7AA724174}.Release|x64.Build.0 = ToolRelease|x64
+		{F8BAF7F8-6B8B-489E-8201-12F7AA724174}.Release|Xbox 360.ActiveCfg = ToolBeta|x64
+		{F8BAF7F8-6B8B-489E-8201-12F7AA724174}.StaticExportDebug|Win32.ActiveCfg = StaticExportDebug|Win32
+		{F8BAF7F8-6B8B-489E-8201-12F7AA724174}.StaticExportDebug|Win32.Build.0 = StaticExportDebug|Win32
+		{F8BAF7F8-6B8B-489E-8201-12F7AA724174}.StaticExportDebug|x64.ActiveCfg = StaticExportDebug|x64
+		{F8BAF7F8-6B8B-489E-8201-12F7AA724174}.StaticExportDebug|x64.Build.0 = StaticExportDebug|x64
+		{F8BAF7F8-6B8B-489E-8201-12F7AA724174}.StaticExportDebug|Xbox 360.ActiveCfg = StaticExportDebug|x64
+		{F8BAF7F8-6B8B-489E-8201-12F7AA724174}.StaticExportRelease|Win32.ActiveCfg = StaticExportRelease|Win32
+		{F8BAF7F8-6B8B-489E-8201-12F7AA724174}.StaticExportRelease|Win32.Build.0 = StaticExportRelease|Win32
+		{F8BAF7F8-6B8B-489E-8201-12F7AA724174}.StaticExportRelease|x64.ActiveCfg = StaticExportRelease|x64
+		{F8BAF7F8-6B8B-489E-8201-12F7AA724174}.StaticExportRelease|x64.Build.0 = StaticExportRelease|x64
+		{F8BAF7F8-6B8B-489E-8201-12F7AA724174}.StaticExportRelease|Xbox 360.ActiveCfg = StaticExportRelease|x64
+		{6E977019-6D57-46B9-BD12-82998CB4975F}.Debug|Win32.ActiveCfg = ToolDebug|Win32
+		{6E977019-6D57-46B9-BD12-82998CB4975F}.Debug|Win32.Build.0 = ToolDebug|Win32
+		{6E977019-6D57-46B9-BD12-82998CB4975F}.Debug|x64.ActiveCfg = Debug|x64
+		{6E977019-6D57-46B9-BD12-82998CB4975F}.Debug|x64.Build.0 = Debug|x64
+		{6E977019-6D57-46B9-BD12-82998CB4975F}.Debug|Xbox 360.ActiveCfg = Debug|Xbox 360
+		{6E977019-6D57-46B9-BD12-82998CB4975F}.Debug|Xbox 360.Build.0 = Debug|Xbox 360
+		{6E977019-6D57-46B9-BD12-82998CB4975F}.Release|Win32.ActiveCfg = ToolRelease|Win32
+		{6E977019-6D57-46B9-BD12-82998CB4975F}.Release|Win32.Build.0 = ToolRelease|Win32
+		{6E977019-6D57-46B9-BD12-82998CB4975F}.Release|x64.ActiveCfg = Release|x64
+		{6E977019-6D57-46B9-BD12-82998CB4975F}.Release|x64.Build.0 = Release|x64
+		{6E977019-6D57-46B9-BD12-82998CB4975F}.Release|Xbox 360.ActiveCfg = Release|Xbox 360
+		{6E977019-6D57-46B9-BD12-82998CB4975F}.Release|Xbox 360.Build.0 = Release|Xbox 360
+		{6E977019-6D57-46B9-BD12-82998CB4975F}.StaticExportDebug|Win32.ActiveCfg = Debug|Win32
+		{6E977019-6D57-46B9-BD12-82998CB4975F}.StaticExportDebug|Win32.Build.0 = Debug|Win32
+		{6E977019-6D57-46B9-BD12-82998CB4975F}.StaticExportDebug|x64.ActiveCfg = Debug|x64
+		{6E977019-6D57-46B9-BD12-82998CB4975F}.StaticExportDebug|x64.Build.0 = Debug|x64
+		{6E977019-6D57-46B9-BD12-82998CB4975F}.StaticExportDebug|Xbox 360.ActiveCfg = Debug|Xbox 360
+		{6E977019-6D57-46B9-BD12-82998CB4975F}.StaticExportDebug|Xbox 360.Build.0 = Debug|Xbox 360
+		{6E977019-6D57-46B9-BD12-82998CB4975F}.StaticExportRelease|Win32.ActiveCfg = Release|Win32
+		{6E977019-6D57-46B9-BD12-82998CB4975F}.StaticExportRelease|Win32.Build.0 = Release|Win32
+		{6E977019-6D57-46B9-BD12-82998CB4975F}.StaticExportRelease|x64.ActiveCfg = Release|x64
+		{6E977019-6D57-46B9-BD12-82998CB4975F}.StaticExportRelease|x64.Build.0 = Release|x64
+		{6E977019-6D57-46B9-BD12-82998CB4975F}.StaticExportRelease|Xbox 360.ActiveCfg = Release|Xbox 360
+		{6E977019-6D57-46B9-BD12-82998CB4975F}.StaticExportRelease|Xbox 360.Build.0 = Release|Xbox 360
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

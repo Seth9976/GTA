@@ -1,0 +1,83 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="src">
+      <UniqueIdentifier>{677dd03d-bd33-4e2b-9942-97df3875fc4e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\fwgeovis">
+      <UniqueIdentifier>{9a879e08-0c49-40d4-bf8b-5f3847aa9cb8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="common">
+      <UniqueIdentifier>{983eba3a-9cc8-481b-a868-168d8219d6a0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="common\external">
+      <UniqueIdentifier>{4481b3c8-24f1-493f-a773-41580fe48d6f}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\glow.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\HeightMapImageProcessor.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\rage\framework\src\fwgeovis\geovis.cpp">
+      <Filter>src\fwgeovis</Filter>
+    </ClCompile>
+    <ClCompile Include="..\common\dds.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\common\fileutil.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\common\imageutil.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\common\mathutil.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\common\stringutil.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\glow.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\rage\framework\src\fwgeovis\geovis.h">
+      <Filter>src\fwgeovis</Filter>
+    </ClInclude>
+    <ClInclude Include="..\common\common.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\common\dds.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\common\fileutil.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\common\imageutil.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\common\mathutil.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\common\progressdisplay.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\common\stringutil.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\common\vector.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\common\external\FreeImage\FreeImage.h">
+      <Filter>common\external</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\common\external\FreeImage\FreeImage.pdf">
+      <Filter>common\external</Filter>
+    </None>
+  </ItemGroup>
+</Project>

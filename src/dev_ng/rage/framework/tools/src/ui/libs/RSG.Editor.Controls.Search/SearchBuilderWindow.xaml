@@ -1,0 +1,329 @@
+﻿<rsg:RsWindow x:Class="RSG.Editor.Controls.Search.SearchBuilderWindow"
+              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:local="clr-namespace:RSG.Editor.Controls.Search"
+              xmlns:rsg="http://schemas.rockstargames.com/2013/xaml/editor"
+              xmlns:sys="clr-namespace:System;assembly=mscorlib"
+              Title="Search Builder"
+              Width="1200"
+              Height="500"
+              CanMaximiseWindow="False"
+              CanMinimiseWindow="False">
+
+    <rsg:RsWindow.Resources>
+        <ControlTemplate x:Key="StringSearcherTemplate">
+            <DockPanel HorizontalAlignment="Stretch">
+                <ComboBox Width="200"
+                          Margin="0,0,7,0"
+                          SelectedValuePath="Tag"
+                          SelectedValue="{Binding Condition, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                    <ComboBoxItem Content="Equals">
+                        <ComboBoxItem.Tag>
+                            <local:SearchCondition>Equals</local:SearchCondition>
+                        </ComboBoxItem.Tag>
+                    </ComboBoxItem>
+                    <ComboBoxItem Content="Not Equals">
+                        <ComboBoxItem.Tag>
+                            <local:SearchCondition>NotEquals</local:SearchCondition>
+                        </ComboBoxItem.Tag>
+                    </ComboBoxItem>
+                    <ComboBoxItem Content="Matches">
+                        <ComboBoxItem.Tag>
+                            <local:SearchCondition>Matches</local:SearchCondition>
+                        </ComboBoxItem.Tag>
+                    </ComboBoxItem>
+                    <ComboBoxItem Content="Contains">
+                        <ComboBoxItem.Tag>
+                            <local:SearchCondition>Contains</local:SearchCondition>
+                        </ComboBoxItem.Tag>
+                    </ComboBoxItem>
+                    <ComboBoxItem Content="Starts With">
+                        <ComboBoxItem.Tag>
+                            <local:SearchCondition>StartsWith</local:SearchCondition>
+                        </ComboBoxItem.Tag>
+                    </ComboBoxItem>
+                    <ComboBoxItem Content="Ends With">
+                        <ComboBoxItem.Tag>
+                            <local:SearchCondition>EndsWith</local:SearchCondition>
+                        </ComboBoxItem.Tag>
+                    </ComboBoxItem>
+                </ComboBox>
+                <CheckBox Margin="7,0,0,0"
+                          DockPanel.Dock="Right"
+                          ToolTip="Case Sensitive"
+                          IsChecked="{Binding Model.CaseSensitive, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                <TextBox Text="{Binding Model.SearchValue, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+            </DockPanel>
+        </ControlTemplate>
+
+        <ControlTemplate x:Key="NumericSearcherTemplate">
+            <StackPanel HorizontalAlignment="Stretch"
+                        Orientation="Horizontal">
+                <ComboBox Width="200"
+                          Margin="0,0,7,0"
+                          SelectedValuePath="Tag"
+                          SelectedValue="{Binding Condition, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                    <ComboBoxItem Content="Equals">
+                        <ComboBoxItem.Tag>
+                            <local:SearchCondition>Equals</local:SearchCondition>
+                        </ComboBoxItem.Tag>
+                    </ComboBoxItem>
+                    <ComboBoxItem Content="Not Equals">
+                        <ComboBoxItem.Tag>
+                            <local:SearchCondition>NotEquals</local:SearchCondition>
+                        </ComboBoxItem.Tag>
+                    </ComboBoxItem>
+                    <ComboBoxItem Content="Greater Than">
+                        <ComboBoxItem.Tag>
+                            <local:SearchCondition>GreaterThan</local:SearchCondition>
+                        </ComboBoxItem.Tag>
+                    </ComboBoxItem>
+                    <ComboBoxItem Content="Less Than">
+                        <ComboBoxItem.Tag>
+                            <local:SearchCondition>LessThan</local:SearchCondition>
+                        </ComboBoxItem.Tag>
+                    </ComboBoxItem>
+                    <ComboBoxItem Content="Greater Than Or Equal To">
+                        <ComboBoxItem.Tag>
+                            <local:SearchCondition>GreaterThanOrEqualTo</local:SearchCondition>
+                        </ComboBoxItem.Tag>
+                    </ComboBoxItem>
+                    <ComboBoxItem Content="Less Than Or Equal To">
+                        <ComboBoxItem.Tag>
+                            <local:SearchCondition>LessThanOrEqualTo</local:SearchCondition>
+                        </ComboBoxItem.Tag>
+                    </ComboBoxItem>
+                </ComboBox>
+                <rsg:RsDoubleSpinner Width="200"
+                                     Value="{Binding Model.SearchValue, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+            </StackPanel>
+        </ControlTemplate>
+
+        <ControlTemplate x:Key="BooleanSearcherTemplate">
+            <StackPanel HorizontalAlignment="Stretch"
+                        Orientation="Horizontal">
+                <ComboBox Width="200"
+                          Margin="0,0,7,0"
+                          DockPanel.Dock="Left"
+                          SelectedValuePath="Tag"
+                          SelectedValue="{Binding Condition, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                    <ComboBoxItem Content="Equals">
+                        <ComboBoxItem.Tag>
+                            <local:SearchCondition>Equals</local:SearchCondition>
+                        </ComboBoxItem.Tag>
+                    </ComboBoxItem>
+                    <ComboBoxItem Content="Not Equals">
+                        <ComboBoxItem.Tag>
+                            <local:SearchCondition>NotEquals</local:SearchCondition>
+                        </ComboBoxItem.Tag>
+                    </ComboBoxItem>
+                </ComboBox>
+                <ComboBox Width="200"
+                          HorizontalAlignment="Left"
+                          DockPanel.Dock="Left"
+                          SelectedValue="{Binding Model.SearchValue, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                          SelectedValuePath="Content">
+                    <ComboBoxItem>
+                        <sys:Boolean>true</sys:Boolean>
+                    </ComboBoxItem>
+                    <ComboBoxItem>
+                        <sys:Boolean>false</sys:Boolean>
+                    </ComboBoxItem>
+                </ComboBox>
+            </StackPanel>
+        </ControlTemplate>
+
+        <DataTemplate DataType="{x:Type local:SearcherViewModel}">
+            <DockPanel Margin="0,5,0,5"
+                       HorizontalAlignment="Stretch">
+                <Button Margin="6,0,6,0"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Top"
+                        Padding="0,0,0,0"
+                        DockPanel.Dock="Right"
+                        ToolTip="Remove Search Parameter"
+                        Command="{x:Static local:SearchBuilderWindow.RemoveSearchParameter}"
+                        CommandParameter="{Binding}">
+                    <rsg:RsThemeImage IconBitmap="{x:Static rsg:CommonIcons.Delete}" />
+                </Button>
+                <ComboBox Name="Picker"
+                          Width="200"
+                          Margin="0,0,7,0"
+                          ItemsSource="{Binding RelativeSource={RelativeSource AncestorType=rsg:RsWindow},
+                                                Path=RegisteredSearchTerms}"
+                          SelectedItem="{Binding SelectedSearchTerm, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Name}" />
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+                <Control Margin="0,0,0,0" Name="TypeControl"/>
+            </DockPanel>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding ElementName=Picker, Path=SelectedItem.Type}">
+                    <DataTrigger.Value>
+                        <local:SearchFieldType>Boolean</local:SearchFieldType>
+                    </DataTrigger.Value>
+                    <Setter TargetName="TypeControl"
+                            Property="Template"
+                            Value="{StaticResource BooleanSearcherTemplate}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding ElementName=Picker, Path=SelectedItem.Type}">
+                    <DataTrigger.Value>
+                        <local:SearchFieldType>String</local:SearchFieldType>
+                    </DataTrigger.Value>
+                    <Setter TargetName="TypeControl"
+                            Property="Template"
+                            Value="{StaticResource StringSearcherTemplate}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding ElementName=Picker, Path=SelectedItem.Type}">
+                    <DataTrigger.Value>
+                        <local:SearchFieldType>Numeric</local:SearchFieldType>
+                    </DataTrigger.Value>
+                    <Setter TargetName="TypeControl"
+                            Property="Template"
+                            Value="{StaticResource NumericSearcherTemplate}"/>
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type local:SearchGroup}">
+            <DockPanel>
+                <Button Margin="6,1,6,0"
+                        VerticalAlignment="Top"
+                        DockPanel.Dock="Right"
+                        Padding="0,0,0,0"
+                        Command="{x:Static local:SearchBuilderWindow.RemoveSearchGroup}"
+                        CommandParameter="{Binding}"
+                        ToolTip="Remove Search Group">
+                    <rsg:RsThemeImage IconBitmap="{x:Static rsg:CommonIcons.Delete}" />
+                </Button>
+                <Expander DockPanel.Dock="Left"
+                          Header="Search Group"
+                          Padding="10,5,-5,5"
+                          IsExpanded="{Binding IsExpanded, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Margin="0,0,0,5"
+                                       VerticalAlignment="Center">
+                                Conditional Operator:
+                            </TextBlock>
+                            <ComboBox Width="80"
+                                      Margin="5,0,0,5"
+                                      DockPanel.Dock="Left"
+                                      SelectedIndex="0">
+                                <ComboBoxItem>AND</ComboBoxItem>
+                                <ComboBoxItem>OR</ComboBoxItem>
+                            </ComboBox>
+                        </StackPanel>
+                        <Button Margin="0,0,0,5"
+                                HorizontalAlignment="Left"
+                                Padding="0,2,35,2"
+                                ToolTip="Add Child Search Group to Group"
+                                Command="{x:Static local:SearchBuilderWindow.AddSearchGroup}"
+                                CommandParameter="{Binding}">
+                            <StackPanel Orientation="Horizontal">
+                                <rsg:RsThemeImage IconBitmap="{x:Static rsg:CommonIcons.ActionAdd}" />
+                                <TextBlock Margin="3,0,0,0">Child Group</TextBlock>
+                            </StackPanel>
+                        </Button>
+                        <ItemsControl Margin="-1,-1,0,4"
+                                      ItemsSource="{Binding Groups}" />
+                        <Button Margin="0,0,0,5"
+                                HorizontalAlignment="Left"
+                                Padding="0,2,35,2"
+                                ToolTip="Add Search Parameter to Group"
+                                Command="{x:Static local:SearchBuilderWindow.AddSearchParameter}"
+                                CommandParameter="{Binding}">
+                            <StackPanel Orientation="Horizontal">
+                                <rsg:RsThemeImage IconBitmap="{x:Static rsg:CommonIcons.ActionAdd}" />
+                                <TextBlock Margin="3,0,0,0">Parameter</TextBlock>
+                            </StackPanel>
+                        </Button>
+                        <ItemsControl ItemsSource="{Binding FieldSearches}" />
+                    </StackPanel>
+                </Expander>
+            </DockPanel>
+        </DataTemplate>
+    </rsg:RsWindow.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.Row="1"
+                    Margin="0,10,0,0"
+                    Orientation="Horizontal">
+            <Button Margin="7,0,0,0"
+                    HorizontalAlignment="Left"
+                    Padding="0,2,35,2"
+                    ToolTip="Add Search Group"
+                    Command="{x:Static local:SearchBuilderWindow.AddSearchGroup}">
+                <StackPanel Orientation="Horizontal">
+                    <rsg:RsThemeImage IconBitmap="{x:Static rsg:CommonIcons.ActionAdd}" />
+                    <TextBlock Margin="3,0,0,0">Search Group</TextBlock>
+                </StackPanel>
+            </Button>
+
+            <TextBlock Margin="15,0,0,0"
+                       VerticalAlignment="Center">
+                Conditional Operator:
+            </TextBlock>
+            <ComboBox Width="80"
+                      Margin="5,0,0,0"
+                      DockPanel.Dock="Left"
+                      SelectedIndex="0">
+                <ComboBoxItem>AND</ComboBoxItem>
+                <ComboBoxItem>OR</ComboBoxItem>
+            </ComboBox>
+        </StackPanel>
+
+
+
+        <ScrollViewer Grid.Row="2"
+                      Margin="6"
+                      HorizontalScrollBarVisibility="Disabled"
+                      VerticalScrollBarVisibility="Visible">
+            <ItemsControl Name="SearchGroups"
+                          Background="#FFF5F5F5" />
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="2"
+                    Grid.Column="1"
+                    Margin="6"
+                    VerticalAlignment="Top">
+            <TextBlock>Search Options</TextBlock>
+            <GroupBox MinWidth="200"
+                      Margin="0,5,5,5"
+                      Header="Search Scope">
+                <StackPanel>
+                    <RadioButton>Entire Collection</RadioButton>
+                    <RadioButton>Current Project</RadioButton>
+                    <RadioButton>All Open Documents</RadioButton>
+                    <RadioButton>Current Document</RadioButton>
+                    <RadioButton>Selection</RadioButton>
+                </StackPanel>
+            </GroupBox>
+        </StackPanel>
+
+        <UniformGrid Grid.Row="3"
+                     Grid.Column="0"
+                     Grid.ColumnSpan="2"
+                     Margin="0,0,0,7"
+                     HorizontalAlignment="Right"
+                     VerticalAlignment="Bottom"
+                     Columns="1"
+                     Rows="1">
+            <Button Margin="0,0,7,0">Find All</Button>
+        </UniformGrid>
+    </Grid>
+</rsg:RsWindow>

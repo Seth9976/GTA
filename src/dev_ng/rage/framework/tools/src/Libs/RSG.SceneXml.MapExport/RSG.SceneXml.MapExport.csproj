@@ -1,0 +1,219 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.30729</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{38242338-8F27-4165-A3F9-B382C66C26D7}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RSG.SceneXml.MapExport</RootNamespace>
+    <AssemblyName>RSG.SceneXml.MapExport</AssemblyName>
+    <SccProjectName>
+    </SccProjectName>
+    <SccLocalPath>
+    </SccLocalPath>
+    <SccAuxPath>
+    </SccAuxPath>
+    <SccProvider>
+    </SccProvider>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <OldToolsVersion>4.0</OldToolsVersion>
+    <UpgradeBackupLocation>
+    </UpgradeBackupLocation>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <DocumentationFile>
+    </DocumentationFile>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <DocumentationFile>
+    </DocumentationFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Algorithm\IIMAPSplitAlgorithm.cs" />
+    <Compile Include="Algorithm\StreamInstSplitIPL6.cs" />
+    <Compile Include="ArchetypeLite.cs" />
+    <Compile Include="Framework\SceneSerialiserBase.cs" />
+    <Compile Include="MapAsset.cs" />
+    <Compile Include="AssetCombine\AssetFile.cs" />
+    <Compile Include="AssetCombine\IAssetCollection.cs" />
+    <Compile Include="AssetCombine\MapAssetCollection.cs" />
+    <Compile Include="AssetCombine\AssetInput.cs" />
+    <Compile Include="AssetCombine\AssetOutput.cs" />
+    <Compile Include="AssetCombine\DrawableDictionary.cs" />
+    <Compile Include="AssetCombine\TextureDictionary.cs" />
+    <Compile Include="InstancedEntity.cs" />
+    <Compile Include="InstancedEntityData.cs" />
+    <Compile Include="ManifestDependency.cs" />
+    <Compile Include="MapDataInfo.cs" />
+    <Compile Include="ModelAudioCollisionCollection.cs" />
+    <Compile Include="Block.cs" />
+    <Compile Include="CarGen.cs" />
+    <Compile Include="Collections\AreaBinaryTree.cs" />
+    <Compile Include="CompositeEntityType.cs" />
+    <Compile Include="ExtensionContainer.cs" />
+    <Compile Include="Framework\Collections\IMAPContainers.cs" />
+    <Compile Include="Collections\IPL6Container.cs" />
+    <Compile Include="Archetype.cs" />
+    <Compile Include="Framework\Collections\ITYPContainers.cs" />
+    <Compile Include="ContainerLod.cs" />
+    <Compile Include="Definition.cs" />
+    <Compile Include="Exceptions.cs" />
+    <Compile Include="Extension.cs" />
+    <Compile Include="Flags.cs" />
+    <Compile Include="Framework\Flags.cs" />
+    <Compile Include="Framework\InterContainerLODManager.cs" />
+    <Compile Include="Framework\InteriorContainerNameMap.cs" />
+    <Compile Include="Framework\SceneSerialiserIMAP.cs" />
+    <Compile Include="Entity.cs" />
+    <Compile Include="Framework\SceneSerialiserITYP.cs" />
+    <Compile Include="Instance4.cs" />
+    <Compile Include="Instance5.cs" />
+    <Compile Include="Instance6.cs" />
+    <Compile Include="InstanceBase.cs" />
+    <Compile Include="InteriorEntity.cs" />
+    <Compile Include="MiloPortal.cs" />
+    <Compile Include="MiloRoom.cs" />
+    <Compile Include="Occlusion\Box.cs" />
+    <Compile Include="Occlusion\Mesh.cs" />
+    <Compile Include="Occlusion\Container.cs" />
+    <Compile Include="Occlusion\Model.cs" />
+    <Compile Include="Occlusion\Node.cs" />
+    <Compile Include="EffectCollection.cs" />
+    <Compile Include="Project\GTA5\Algorithm\IMAPSplitNaive.cs" />
+    <Compile Include="Project\GTA5\Algorithm\IMAPSplitQuadTree.cs" />
+    <Compile Include="Project\GTA5\Algorithm\SplitUtils.cs" />
+    <Compile Include="Project\GTA5\Collections\IMAPContainer.cs" />
+    <Compile Include="Project\GTA5\Collections\ITYPContainers.cs" />
+    <Compile Include="Project\GTA5\Flags.cs" />
+    <Compile Include="Project\GTA5\IMAPFile.cs" />
+    <Compile Include="Project\GTA5\InteriorContainerNameMap.cs" />
+    <Compile Include="Project\GTA5\SceneDeserialiserITYP.cs" />
+    <Compile Include="Project\GTA5\SceneSerialiserIMAP.cs" />
+    <Compile Include="Project\GTA5\SceneSerialiserITYP.cs" />
+    <Compile Include="Project\GTA5_NG\Algorithm\IMAPSplitNaive.cs" />
+    <Compile Include="Project\GTA5_NG\Algorithm\IMAPSplitQuadTree.cs" />
+    <Compile Include="Project\GTA5_NG\Algorithm\SplitUtils.cs" />
+    <Compile Include="Project\GTA5_NG\Collections\IMAPContainer.cs" />
+    <Compile Include="Project\GTA5_NG\Collections\ITYPContainers.cs" />
+    <Compile Include="Project\GTA5_NG\Flags.cs" />
+    <Compile Include="Project\GTA5_NG\IMAPFile.cs" />
+    <Compile Include="Project\GTA5_NG\InteriorContainerNameMap.cs" />
+    <Compile Include="Project\GTA5_NG\SceneDeserialiserITYP.cs" />
+    <Compile Include="Project\GTA5_NG\SceneSerialiserIMAP.cs" />
+    <Compile Include="Project\GTA5_NG\SceneSerialiserITYP.cs" />
+    <Compile Include="SceneSerialiserIDEObject.cs" />
+    <Compile Include="SceneSerialiserIPL6.cs" />
+    <Compile Include="SceneSerialiserIPLBase.cs" />
+    <Compile Include="SceneSerialiserMeta.cs" />
+    <Compile Include="Util\IDEReaderBasic.cs" />
+    <Compile Include="SceneSerialiserIDE.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="SceneSerialiserMap.cs" />
+    <Compile Include="Util\IMAPPreview.cs" />
+    <Compile Include="Util\SceneOverrideIntegrator.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\..\..\..\..\..\3rdparty\dev\cli\DotNetZip\Zip Partial DLL\Zip Partial DLL.csproj">
+      <Project>{D3B0AD67-44D8-4B3D-BED9-CE1FD6DE2C5A}</Project>
+      <Name>Zip Partial DLL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\..\..\..\3rdparty\dev\cli\DotNetZip\Zlib\ZlibDotNet.csproj">
+      <Project>{9816BA86-9250-4C00-A912-25F07F8677D1}</Project>
+      <Name>ZlibDotNet</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Base.ConfigParser\RSG.Base.ConfigParser_2010.vcxproj">
+      <Project>{29AC4660-B27E-4AE1-9970-A6A3D4F7CC37}</Project>
+      <Name>RSG.Base.ConfigParser %28Visual Studio 2010%29</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Base.Configuration\RSG.Base.Configuration.csproj">
+      <Project>{7ff0f5e8-a94b-49a4-b659-9e3e5fc34cf7}</Project>
+      <Name>RSG.Base.Configuration</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Base\RSG.Base.csproj">
+      <Project>{B7441053-E1C0-47DE-B9B1-3B1E8F1F46EE}</Project>
+      <Name>RSG.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.ManagedRage\RSG.ManagedRage_2010.vcxproj">
+      <Project>{404D5117-34D5-4042-AA44-D085BDB91CBF}</Project>
+      <Name>RSG.ManagedRage %28Visual Studio 2010%29</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Metadata\RSG.Metadata.csproj">
+      <Project>{385C20AD-6D6C-47DD-9584-468D1EAC2858}</Project>
+      <Name>RSG.Metadata</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.ObjectLinks\RSG.ObjectLinks.csproj">
+      <Project>{6d384a52-b3cd-431f-b1b0-bd7b0393bf1e}</Project>
+      <Name>RSG.ObjectLinks</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Platform\RSG.Platform.csproj">
+      <Project>{275ACB60-6C3D-4BF1-A0E0-EA2475E3F2B4}</Project>
+      <Name>RSG.Platform</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\ui\libs\RSG.Base.Editor\RSG.Base.Editor.csproj">
+      <Project>{BC3CD024-C941-417B-895B-A4AC8679F4E4}</Project>
+      <Name>RSG.Base.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Models\RSG.Model.Asset\RSG.Model.Asset.csproj">
+      <Project>{3A092799-A558-4FDF-95A6-15277E43FE4D}</Project>
+      <Name>RSG.Model.Asset</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Models\RSG.Model.Common\RSG.Model.Common.csproj">
+      <Project>{655A3C0A-4114-4490-84F0-63DB23932A25}</Project>
+      <Name>RSG.Model.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Models\RSG.Model.Map.SceneOverride\RSG.Model.Map.SceneOverride.csproj">
+      <Project>{3C599616-0707-4D80-B430-C1542FBE6C93}</Project>
+      <Name>RSG.Model.Map.SceneOverride</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RSG.Pipeline.Content\RSG.Pipeline.Content.csproj">
+      <Project>{28af7948-04dc-46bd-a276-0cd96eb67be9}</Project>
+      <Name>RSG.Pipeline.Content</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RSG.Pipeline.Core\RSG.Pipeline.Core.csproj">
+      <Project>{33e5b420-02ea-4a0d-a642-a098a055413d}</Project>
+      <Name>RSG.Pipeline.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RSG.SceneXml\RSG.SceneXml.csproj">
+      <Project>{E4058F19-0739-47BB-BAAE-FC094C7EC4A9}</Project>
+      <Name>RSG.SceneXml</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

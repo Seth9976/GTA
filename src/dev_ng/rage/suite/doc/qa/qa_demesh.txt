@@ -1,0 +1,369 @@
+3$@@Overview$DTX_SECTION_NOT_FILLED_IN
+3$@@Components$DTX_SECTION_NOT_FILLED_IN
+3$@@Working Examples$DTX_SECTION_NOT_FILLED_IN
+3$Command$POSSIBLE_STRAY_TOPIC
+3$Working$POSSIBLE_STRAY_TOPIC
+3$CompareEdges::()@const deEdge * const &@const deEdge * const &$SYMBOL_NO_DESC
+1$deMesh$SYMBOL_NO_DESC
+    2$deMesh::EdgeIterator::sm_EndEdges$SYMBOL_NO_DESC
+    2$deMesh::sm_DebugDrawArrowScale$SYMBOL_NO_DESC
+    2$deMesh::sm_DebugDrawNeighborSeperation$SYMBOL_NO_DESC
+    2$deMesh::sm_DebugDrawPointerScale$SYMBOL_NO_DESC
+1$deVertex$SYMBOL_NO_DESC
+    2$deVertex::EdgeIterator::sm_EndEdges$SYMBOL_NO_DESC
+    2$deVertex::VertexIterator::sm_EndVertices$SYMBOL_NO_DESC
+1$deWedge$SYMBOL_NO_DESC
+    2$deWedge::sm_ColorSnapDist$SYMBOL_NO_DESC
+    2$deWedge::sm_NormalSnapDist$SYMBOL_NO_DESC
+    2$deWedge::sm_TexSnapDist$SYMBOL_NO_DESC
+    2$deWedge::sm_VertSnapDist$SYMBOL_NO_DESC
+1$rage$FUNC_PARAM_NO_DESC
+    2$rage::deEdge::GetFaceEdges@deEdge*&@deEdge*&@deEdge*&$FUNC_PARAM_NO_DESC
+    2$rage::deEdge::GetFaceNormalChange@const Vector3&$FUNC_PARAM_NO_DESC
+    2$rage::deEdge::UnsafeSetNeighbor@deEdge*$FUNC_PARAM_NO_DESC
+    2$rage::deMesh::AddFace@FaceInfo&$FUNC_PARAM_NO_DESC
+    2$rage::deMesh::AddVertexToGrid@deVertex*$FUNC_PARAM_NO_DESC
+    2$rage::deMesh::CanCollapse@deEdge*$FUNC_PARAM_NO_DESC
+    2$rage::deMesh::ClassifyFaceForSplit@deEdge*$FUNC_PARAM_NO_DESC
+    2$rage::deMesh::ClassifyVerts@const Vector4&$FUNC_PARAM_NO_DESC
+    2$rage::deMesh::CombineVerts@deVertex*@deVertex*$FUNC_PARAM_NO_DESC
+    2$rage::deMesh::CreateFromEntity@const char*$FUNC_PARAM_NO_DESC
+    2$rage::deMesh::CreateFromFile@const char*$FUNC_PARAM_NO_DESC
+    2$rage::deMesh::CutWithPlane@const Vector4&@bool$FUNC_PARAM_NO_DESC
+    2$rage::deMesh::FindApproxBounds@float&@float&@float&@float&$FUNC_PARAM_NO_DESC
+    2$rage::deMesh::FindBounds@float&@float&@float&@float&$FUNC_PARAM_NO_DESC
+    2$rage::deMesh::FindBounds@Vector3&@Vector3&$FUNC_PARAM_NO_DESC
+    2$rage::deMesh::FindClosestBoundaryVertex@const Vector3&@int&@const$FUNC_PARAM_NO_DESC
+    2$rage::deMesh::GetMshMesh@mshMesh *@bool$FUNC_PARAM_NO_DESC
+    2$rage::deMesh::InitGrid@float@float@float@float@int@int$FUNC_PARAM_NO_DESC
+    2$rage::deMesh::Load@const char*$FUNC_PARAM_NO_DESC
+    2$rage::deMesh::MarkProcessedVerts@int@bool$FUNC_PARAM_NO_DESC
+    2$rage::deMesh::OffsetMesh@const Vector3&$FUNC_PARAM_NO_DESC
+    2$rage::deMesh::Save@const char*$FUNC_PARAM_NO_DESC
+    2$rage::deMesh::SaveEntity@const char*@const char *@const char *@const char *@bool$FUNC_PARAM_NO_DESC
+    2$rage::deMesh::Stitch@deMesh&$FUNC_PARAM_NO_DESC
+    2$rage::deSimplify::AddPlaneToQuadric@DMatrix44&@const DVector4&@double@const$FUNC_PARAM_NO_DESC
+    2$rage::deVertex::DisconnectEdge@deEdge*$FUNC_PARAM_NO_DESC
+    2$rage::deVertex::InterpolateAttributes@float@deVertex&@deVertex&$FUNC_PARAM_NO_DESC
+    2$rage::deVertex::SetPosition@const Vector3&$FUNC_PARAM_NO_DESC
+1$rage$FUNC_PARAM_NO_NAME
+    2$rage::deEdge::GetFaceEdges@deEdge*&@deEdge*&@deEdge*&$FUNC_PARAM_NO_NAME
+    2$rage::deEdge::GetFaceNormalChange@const Vector3&$FUNC_PARAM_NO_NAME
+    2$rage::deEdge::UnsafeSetNeighbor@deEdge*$FUNC_PARAM_NO_NAME
+    2$rage::deMesh::AddFace@FaceInfo&$FUNC_PARAM_NO_NAME
+    2$rage::deMesh::AddVertexToGrid@deVertex*$FUNC_PARAM_NO_NAME
+    2$rage::deMesh::CanCollapse@deEdge*$FUNC_PARAM_NO_NAME
+    2$rage::deMesh::ClassifyFaceForSplit@deEdge*$FUNC_PARAM_NO_NAME
+    2$rage::deMesh::ClassifyVerts@const Vector4&$FUNC_PARAM_NO_NAME
+    2$rage::deMesh::CombineVerts@deVertex*@deVertex*$FUNC_PARAM_NO_NAME
+    2$rage::deMesh::CreateFromEntity@const char*$FUNC_PARAM_NO_NAME
+    2$rage::deMesh::CreateFromFile@const char*$FUNC_PARAM_NO_NAME
+    2$rage::deMesh::CutWithPlane@const Vector4&@bool$FUNC_PARAM_NO_NAME
+    2$rage::deMesh::FindApproxBounds@float&@float&@float&@float&$FUNC_PARAM_NO_NAME
+    2$rage::deMesh::FindBounds@float&@float&@float&@float&$FUNC_PARAM_NO_NAME
+    2$rage::deMesh::FindBounds@Vector3&@Vector3&$FUNC_PARAM_NO_NAME
+    2$rage::deMesh::FindClosestBoundaryVertex@const Vector3&@int&@const$FUNC_PARAM_NO_NAME
+    2$rage::deMesh::GetMshMesh@mshMesh *@bool$FUNC_PARAM_NO_NAME
+    2$rage::deMesh::InitGrid@float@float@float@float@int@int$FUNC_PARAM_NO_NAME
+    2$rage::deMesh::Load@const char*$FUNC_PARAM_NO_NAME
+    2$rage::deMesh::MarkProcessedVerts@int@bool$FUNC_PARAM_NO_NAME
+    2$rage::deMesh::OffsetMesh@const Vector3&$FUNC_PARAM_NO_NAME
+    2$rage::deMesh::Save@const char*$FUNC_PARAM_NO_NAME
+    2$rage::deMesh::SaveEntity@const char*@const char *@const char *@const char *@bool$FUNC_PARAM_NO_NAME
+    2$rage::deMesh::Stitch@deMesh&$FUNC_PARAM_NO_NAME
+    2$rage::deSimplify::AddPlaneToQuadric@DMatrix44&@const DVector4&@double@const$FUNC_PARAM_NO_NAME
+    2$rage::deVertex::DisconnectEdge@deEdge*$FUNC_PARAM_NO_NAME
+    2$rage::deVertex::InterpolateAttributes@float@deVertex&@deVertex&$FUNC_PARAM_NO_NAME
+    2$rage::deVertex::SetPosition@const Vector3&$FUNC_PARAM_NO_NAME
+1$rage$FUNC_RETURN_VAL_NO_DESC
+    2$rage::deEdge::GetEnd@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::deEdge::GetNeighbor@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::deEdge::GetNext@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::deEdge::GetNextCCW@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::deEdge::GetNextCW@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::deEdge::GetPrev@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::deEdge::GetStart@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::deEdge::IsSharp$FUNC_RETURN_VAL_NO_DESC
+    2$rage::deEdge::IsStartSharp$FUNC_RETURN_VAL_NO_DESC
+    2$rage::deEdge::UnsafeGetNextAlongBoundary$FUNC_RETURN_VAL_NO_DESC
+    2$rage::deMesh::AddFace@FaceInfo&$FUNC_RETURN_VAL_NO_DESC
+    2$rage::deMesh::CanCollapse@deEdge*$FUNC_RETURN_VAL_NO_DESC
+    2$rage::deMesh::ClassifyFaceForSplit@deEdge*$FUNC_RETURN_VAL_NO_DESC
+    2$rage::deMesh::CreateFromEntity@const char*$FUNC_RETURN_VAL_NO_DESC
+    2$rage::deMesh::CreateFromFile@const char*$FUNC_RETURN_VAL_NO_DESC
+    2$rage::deMesh::FindClosestBoundaryVertex@const Vector3&@int&@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::deMesh::Partition$FUNC_RETURN_VAL_NO_DESC
+    2$rage::deVertex::ClassifyNeighborhood$FUNC_RETURN_VAL_NO_DESC
+    2$rage::deVertex::CountSharpEdges$FUNC_RETURN_VAL_NO_DESC
+    2$rage::deVertex::FindDegree$FUNC_RETURN_VAL_NO_DESC
+    2$rage::deVertex::GetEdge$FUNC_RETURN_VAL_NO_DESC
+    2$rage::deVertex::GetPosition@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::deVertex::IsOnBoundary$FUNC_RETURN_VAL_NO_DESC
+    2$rage::deVertex::WalkAlongBoundary$FUNC_RETURN_VAL_NO_DESC
+1$rage$SYMBOL_NO_DESC
+    2$rage::deEdge::deEdge$SYMBOL_NO_DESC
+    2$rage::deEdge::EdgeConnections$SYMBOL_NO_DESC
+    2$rage::deEdge::EdgeConnections::m_Flags$SYMBOL_NO_DESC
+    2$rage::deEdge::EdgeConnections::m_Neighbor$SYMBOL_NO_DESC
+    2$rage::deEdge::EdgeConnections::m_Prev$SYMBOL_NO_DESC
+    2$rage::deEdge::EdgeConnections::m_Vertex$SYMBOL_NO_DESC
+    2$rage::deEdge::EdgeConnections::m_Wedge$SYMBOL_NO_DESC
+    2$rage::deEdge::enum@1::FLAG_PROCESSED$SYMBOL_NO_DESC
+    2$rage::deEdge::FlipFaceWinding$SYMBOL_NO_DESC
+    2$rage::deEdge::GetDebugDrawVerts@Vector3&@Vector3&@Vector3&@float&$SYMBOL_NO_DESC
+    2$rage::deEdge::GetEndWedge$SYMBOL_NO_DESC
+    2$rage::deEdge::GetFaceArea$SYMBOL_NO_DESC
+    2$rage::deEdge::GetFaceNormal$SYMBOL_NO_DESC
+    2$rage::deEdge::GetFacePlane$SYMBOL_NO_DESC
+    2$rage::deEdge::GetFaceVertPositions@Vector3&@Vector3&@Vector3&$SYMBOL_NO_DESC
+    2$rage::deEdge::GetFaceVerts@deVertex*&@deVertex*&@deVertex*&$SYMBOL_NO_DESC
+    2$rage::deEdge::GetLength@const$SYMBOL_NO_DESC
+    2$rage::deEdge::GetLength2@const$SYMBOL_NO_DESC
+    2$rage::deEdge::GetNextAlongBoundary$SYMBOL_NO_DESC
+    2$rage::deEdge::GetPrevAlongBoundary$SYMBOL_NO_DESC
+    2$rage::deEdge::GetPrimaryEdge$SYMBOL_NO_DESC
+    2$rage::deEdge::GetStartWedge$SYMBOL_NO_DESC
+    2$rage::deEdge::IsOnBoundary@const$SYMBOL_NO_DESC
+    2$rage::deEdge::m_Error$SYMBOL_NO_DESC
+    2$rage::deEdge::m_Flags$SYMBOL_NO_DESC
+    2$rage::deEdge::m_HeapNode$SYMBOL_NO_DESC
+    2$rage::deEdge::m_Padding$SYMBOL_NO_DESC
+    2$rage::deEdge::m_Prev$SYMBOL_NO_DESC
+    2$rage::deEdge::m_Wedge$SYMBOL_NO_DESC
+    2$rage::deEdge::SetNeighbors@deEdge*@deEdge*$SYMBOL_NO_DESC
+    2$rage::deEdge::UnsafeGetPrevAlongBoundary$SYMBOL_NO_DESC
+    2$rage::deEdge::Write@parStreamOut*$SYMBOL_NO_DESC
+    2$rage::deEdgeHeap$SYMBOL_NO_DESC
+    2$rage::deFace$SYMBOL_NO_DESC
+    2$rage::deMesh::~deMesh$SYMBOL_NO_DESC
+    2$rage::deMesh::AddNewFace@deVertex*@deVertex*@deVertex*@EdgeResults&@int *@bool$SYMBOL_NO_DESC
+    2$rage::deMesh::AddVertex@const deWedge&$SYMBOL_NO_DESC
+    2$rage::deMesh::BeginConstVertices@const$SYMBOL_NO_DESC
+    2$rage::deMesh::BeginEdges$SYMBOL_NO_DESC
+    2$rage::deMesh::BeginFaceEdges$SYMBOL_NO_DESC
+    2$rage::deMesh::BeginVertices$SYMBOL_NO_DESC
+    2$rage::deMesh::Collapse@deEdge*@float$SYMBOL_NO_DESC
+    2$rage::deMesh::ConstVertexIterator$SYMBOL_NO_DESC
+    2$rage::deMesh::CreateFromMaterial@MaterialData&$SYMBOL_NO_DESC
+    2$rage::deMesh::CreateFromMesh@mshMesh*$SYMBOL_NO_DESC
+    2$rage::deMesh::DebugDraw@bool@bool$SYMBOL_NO_DESC
+    2$rage::deMesh::DeleteVertex@deVertex*$SYMBOL_NO_DESC
+    2$rage::deMesh::DeleteVertex@VertexIterator$SYMBOL_NO_DESC
+    2$rage::deMesh::deMesh$SYMBOL_NO_DESC
+    2$rage::deMesh::DestroyGrid$SYMBOL_NO_DESC
+    2$rage::deMesh::DrawError$SYMBOL_NO_DESC
+    2$rage::deMesh::DrawFast$SYMBOL_NO_DESC
+    2$rage::deMesh::DrawNormals$SYMBOL_NO_DESC
+    2$rage::deMesh::DrawSharps$SYMBOL_NO_DESC
+    2$rage::deMesh::DrawSmooth$SYMBOL_NO_DESC
+    2$rage::deMesh::DrawSolid$SYMBOL_NO_DESC
+    2$rage::deMesh::DrawStars$SYMBOL_NO_DESC
+    2$rage::deMesh::DrawTexCoords$SYMBOL_NO_DESC
+    2$rage::deMesh::EdgeIterator$SYMBOL_NO_DESC
+    2$rage::deMesh::EdgeIterator::!=@const EdgeIterator&$SYMBOL_NO_DESC
+    2$rage::deMesh::EdgeIterator::*$SYMBOL_NO_DESC
+    2$rage::deMesh::EdgeIterator::++$SYMBOL_NO_DESC
+    2$rage::deMesh::EdgeIterator::=@const EdgeIterator&$SYMBOL_NO_DESC
+    2$rage::deMesh::EdgeIterator::==@const EdgeIterator&$SYMBOL_NO_DESC
+    2$rage::deMesh::EdgeIterator::->$SYMBOL_NO_DESC
+    2$rage::deMesh::EdgeIterator::edges$SYMBOL_NO_DESC
+    2$rage::deMesh::EdgeIterator::mesh$SYMBOL_NO_DESC
+    2$rage::deMesh::EdgeIterator::sm_EndEdges$SYMBOL_NO_DESC
+    2$rage::deMesh::EdgeIterator::vertex$SYMBOL_NO_DESC
+    2$rage::deMesh::EdgeResults$SYMBOL_NO_DESC
+    2$rage::deMesh::EdgeResults::AddEdge@deEdge*@int$SYMBOL_NO_DESC
+    2$rage::deMesh::EdgeResults::enum@1::EDGE_A_B$SYMBOL_NO_DESC
+    2$rage::deMesh::EdgeResults::enum@1::EDGE_A_C$SYMBOL_NO_DESC
+    2$rage::deMesh::EdgeResults::enum@1::EDGE_B_A$SYMBOL_NO_DESC
+    2$rage::deMesh::EdgeResults::enum@1::EDGE_B_C$SYMBOL_NO_DESC
+    2$rage::deMesh::EdgeResults::enum@1::EDGE_C_A$SYMBOL_NO_DESC
+    2$rage::deMesh::EdgeResults::enum@1::EDGE_C_B$SYMBOL_NO_DESC
+    2$rage::deMesh::EdgeResults::enum@1::NUM_EDGES$SYMBOL_NO_DESC
+    2$rage::deMesh::EdgeResults::enum@2::WIND_ABC$SYMBOL_NO_DESC
+    2$rage::deMesh::EdgeResults::enum@2::WIND_ACB$SYMBOL_NO_DESC
+    2$rage::deMesh::EdgeResults::enum@2::WIND_BOTH$SYMBOL_NO_DESC
+    2$rage::deMesh::EdgeResults::enum@2::WIND_NONE$SYMBOL_NO_DESC
+    2$rage::deMesh::EdgeResults::IsPair@int@const$SYMBOL_NO_DESC
+    2$rage::deMesh::EdgeResults::m_Edges$SYMBOL_NO_DESC
+    2$rage::deMesh::EdgeResults::m_NumEdges$SYMBOL_NO_DESC
+    2$rage::deMesh::EndConstVertices@const$SYMBOL_NO_DESC
+    2$rage::deMesh::EndEdges$SYMBOL_NO_DESC
+    2$rage::deMesh::EndFaceEdges$SYMBOL_NO_DESC
+    2$rage::deMesh::EndVertices$SYMBOL_NO_DESC
+    2$rage::deMesh::FaceEdgeIterator$SYMBOL_NO_DESC
+    2$rage::deMesh::FaceEdgeIterator::++$SYMBOL_NO_DESC
+    2$rage::deMesh::FaceInfo$SYMBOL_NO_DESC
+    2$rage::deMesh::FaceInfo::FaceInfo$SYMBOL_NO_DESC
+    2$rage::deMesh::FaceInfo::GetPosition@int$SYMBOL_NO_DESC
+    2$rage::deMesh::FaceInfo::inData$SYMBOL_NO_DESC
+    2$rage::deMesh::FaceInfo::inoutWedgeIndices$SYMBOL_NO_DESC
+    2$rage::deMesh::FindEdges@deVertex*@deVertex*@deVertex*@EdgeResults&$SYMBOL_NO_DESC
+    2$rage::deMesh::FindNearbyCells@const Vector3&@int indices[4]@const$SYMBOL_NO_DESC
+    2$rage::deMesh::FindOrAddVertex@const deWedge&@bool&@int&$SYMBOL_NO_DESC
+    2$rage::deMesh::FindVertex@const Vector3&@const$SYMBOL_NO_DESC
+    2$rage::deMesh::FlipWinding$SYMBOL_NO_DESC
+    2$rage::deMesh::m_DrawLeft$SYMBOL_NO_DESC
+    2$rage::deMesh::m_DrawRight$SYMBOL_NO_DESC
+    2$rage::deMesh::m_SkippedTriangles$SYMBOL_NO_DESC
+    2$rage::deMesh::MarkVertsOnPlane@const Vector4&@int@bool$SYMBOL_NO_DESC
+    2$rage::deMesh::MarkVertsUnprocessed$SYMBOL_NO_DESC
+    2$rage::deMesh::MaterialData$SYMBOL_NO_DESC
+    2$rage::deMesh::MaterialData::=@const MaterialData&$SYMBOL_NO_DESC
+    2$rage::deMesh::MaterialData::==@const MaterialData&$SYMBOL_NO_DESC
+    2$rage::deMesh::MaterialData::m_Material$SYMBOL_NO_DESC
+    2$rage::deMesh::MaterialData::m_MtlFileName$SYMBOL_NO_DESC
+    2$rage::deMesh::MaterialData::m_MtlTemplate$SYMBOL_NO_DESC
+    2$rage::deMesh::MaterialData::m_MtlVariables$SYMBOL_NO_DESC
+    2$rage::deMesh::MaterialData::MaterialData$SYMBOL_NO_DESC
+    2$rage::deMesh::MoveVertex@deVertex&@const Vector3&$SYMBOL_NO_DESC
+    2$rage::deMesh::ReduceEdgeSets$SYMBOL_NO_DESC
+    2$rage::deMesh::RemoveUnusedMaterials$SYMBOL_NO_DESC
+    2$rage::deMesh::RemoveVertexFromGrid@deVertex*$SYMBOL_NO_DESC
+    2$rage::deMesh::SaveMshMesh@const char*@bool$SYMBOL_NO_DESC
+    2$rage::deMesh::ScaleMesh@const Vector3&$SYMBOL_NO_DESC
+    2$rage::deMesh::sm_DebugDrawArrowScale$SYMBOL_NO_DESC
+    2$rage::deMesh::sm_DebugDrawNeighborSeperation$SYMBOL_NO_DESC
+    2$rage::deMesh::sm_DebugDrawPointerScale$SYMBOL_NO_DESC
+    2$rage::deMesh::sm_VersionNumber$SYMBOL_NO_DESC
+    2$rage::deMesh::SnapToPlane@const Vector4&@float$SYMBOL_NO_DESC
+    2$rage::deMesh::VertexIterator$SYMBOL_NO_DESC
+    2$rage::deSimplify$SYMBOL_NO_DESC
+    2$rage::deSimplify::~deSimplify$SYMBOL_NO_DESC
+    2$rage::deSimplify::CalcEdgeCollapseCost@deEdge*@double&@float&$SYMBOL_NO_DESC
+    2$rage::deSimplify::CalcGeomQuadricErrorMatrix@DMatrix44*@double&@deVertex*$SYMBOL_NO_DESC
+    2$rage::deSimplify::CollapseMinEdge$SYMBOL_NO_DESC
+    2$rage::deSimplify::deSimplify$SYMBOL_NO_DESC
+    2$rage::deSimplify::DrawNextCollapse$SYMBOL_NO_DESC
+    2$rage::deSimplify::EvaluateQuadric@const DMatrix44&@const Vector3&@const$SYMBOL_NO_DESC
+    2$rage::deSimplify::GetNextCollapseError$SYMBOL_NO_DESC
+    2$rage::deSimplify::Init@deMesh*$SYMBOL_NO_DESC
+    2$rage::deSimplify::InsertInHeap@deEdge*$SYMBOL_NO_DESC
+    2$rage::deSimplify::m_BoundaryDihedralScale$SYMBOL_NO_DESC
+    2$rage::deSimplify::m_BoundaryScale$SYMBOL_NO_DESC
+    2$rage::deSimplify::m_DihedralScale$SYMBOL_NO_DESC
+    2$rage::deSimplify::m_DiscontinuityScale$SYMBOL_NO_DESC
+    2$rage::deSimplify::m_EcolHeap$SYMBOL_NO_DESC
+    2$rage::deSimplify::m_Mesh$SYMBOL_NO_DESC
+    2$rage::deSimplify::RemoveFromHeap@deEdge*$SYMBOL_NO_DESC
+    2$rage::deSimplify::UpdateEdgeError@deEdge*$SYMBOL_NO_DESC
+    2$rage::deVertex::BeginEdges$SYMBOL_NO_DESC
+    2$rage::deVertex::BeginVertices$SYMBOL_NO_DESC
+    2$rage::deVertex::ClassifyVertex$SYMBOL_NO_DESC
+    2$rage::deVertex::CoreVtxData$SYMBOL_NO_DESC
+    2$rage::deVertex::CoreVtxData::edge$SYMBOL_NO_DESC
+    2$rage::deVertex::CoreVtxData::flags$SYMBOL_NO_DESC
+    2$rage::deVertex::CoreVtxData::material$SYMBOL_NO_DESC
+    2$rage::deVertex::deVertex@const deWedge&$SYMBOL_NO_DESC
+    2$rage::deVertex::EdgeIterator$SYMBOL_NO_DESC
+    2$rage::deVertex::EdgeIterator::!=@const EdgeIterator&@const$SYMBOL_NO_DESC
+    2$rage::deVertex::EdgeIterator::*$SYMBOL_NO_DESC
+    2$rage::deVertex::EdgeIterator::++$SYMBOL_NO_DESC
+    2$rage::deVertex::EdgeIterator::=@const EdgeIterator&$SYMBOL_NO_DESC
+    2$rage::deVertex::EdgeIterator::==@const EdgeIterator&@const$SYMBOL_NO_DESC
+    2$rage::deVertex::EdgeIterator::->$SYMBOL_NO_DESC
+    2$rage::deVertex::EdgeIterator::basisEdge$SYMBOL_NO_DESC
+    2$rage::deVertex::EdgeIterator::edge$SYMBOL_NO_DESC
+    2$rage::deVertex::EdgeIterator::sm_EndEdges$SYMBOL_NO_DESC
+    2$rage::deVertex::EdgeIterator::vert$SYMBOL_NO_DESC
+    2$rage::deVertex::EndEdges$SYMBOL_NO_DESC
+    2$rage::deVertex::EndVertices$SYMBOL_NO_DESC
+    2$rage::deVertex::enum@1::FLAG_EDGES_REDUCED$SYMBOL_NO_DESC
+    2$rage::deVertex::enum@1::FLAG_PENDING_DELETION$SYMBOL_NO_DESC
+    2$rage::deVertex::enum@1::FLAG_PROCESSED$SYMBOL_NO_DESC
+    2$rage::deVertex::enum@2::CLASSIFY_COPLANAR$SYMBOL_NO_DESC
+    2$rage::deVertex::enum@2::CLASSIFY_LEFT$SYMBOL_NO_DESC
+    2$rage::deVertex::enum@2::CLASSIFY_RIGHT$SYMBOL_NO_DESC
+    2$rage::deVertex::FindEdge@deVertex*$SYMBOL_NO_DESC
+    2$rage::deVertex::FindOrAddWedge@deWedge&$SYMBOL_NO_DESC
+    2$rage::deVertex::GetNeighborhoodArea$SYMBOL_NO_DESC
+    2$rage::deVertex::GetNumWedges@const$SYMBOL_NO_DESC
+    2$rage::deVertex::GetPositionXZ$SYMBOL_NO_DESC
+    2$rage::deVertex::GetWedge@int$SYMBOL_NO_DESC
+    2$rage::deVertex::GetWedge@int@const$SYMBOL_NO_DESC
+    2$rage::deVertex::HasExtraData$SYMBOL_NO_DESC
+    2$rage::deVertex::IsClose@const Vector3&@float@const$SYMBOL_NO_DESC
+    2$rage::deVertex::IsCollapseAllowed@const$SYMBOL_NO_DESC
+    2$rage::deVertex::IsCoplanar@const$SYMBOL_NO_DESC
+    2$rage::deVertex::IsFixed@const$SYMBOL_NO_DESC
+    2$rage::deVertex::IsLeft@const$SYMBOL_NO_DESC
+    2$rage::deVertex::IsRight@const$SYMBOL_NO_DESC
+    2$rage::deVertex::m_Flags$SYMBOL_NO_DESC
+    2$rage::deVertex::m_Wedges$SYMBOL_NO_DESC
+    2$rage::deVertex::ReplaceEdge@deEdge*@deEdge*$SYMBOL_NO_DESC
+    2$rage::deVertex::SanityCheck$SYMBOL_NO_DESC
+    2$rage::deVertex::SetCollapseAllowed@bool$SYMBOL_NO_DESC
+    2$rage::deVertex::SetCoplanar$SYMBOL_NO_DESC
+    2$rage::deVertex::SetFixed@bool$SYMBOL_NO_DESC
+    2$rage::deVertex::SetLeft$SYMBOL_NO_DESC
+    2$rage::deVertex::SetRight$SYMBOL_NO_DESC
+    2$rage::deVertex::VertexIterator::!=@const VertexIterator&$SYMBOL_NO_DESC
+    2$rage::deVertex::VertexIterator::*$SYMBOL_NO_DESC
+    2$rage::deVertex::VertexIterator::++$SYMBOL_NO_DESC
+    2$rage::deVertex::VertexIterator::==@const VertexIterator&$SYMBOL_NO_DESC
+    2$rage::deVertex::VertexIterator::->$SYMBOL_NO_DESC
+    2$rage::deVertex::VertexIterator::ei$SYMBOL_NO_DESC
+    2$rage::deVertex::VertexIterator::lastEdge$SYMBOL_NO_DESC
+    2$rage::deVertex::VertexIterator::sm_EndVertices$SYMBOL_NO_DESC
+    2$rage::deVertex::WriteCoreData@parStreamOut*$SYMBOL_NO_DESC
+    2$rage::deVertex::WriteExtraData@parStreamOut*$SYMBOL_NO_DESC
+    2$rage::deWedge$SYMBOL_NO_DESC
+    2$rage::deWedge::~deWedge$SYMBOL_NO_DESC
+    2$rage::deWedge::==@const deWedge&@const$SYMBOL_NO_DESC
+    2$rage::deWedge::deWedge$SYMBOL_NO_DESC
+    2$rage::deWedge::GetChannelData$SYMBOL_NO_DESC
+    2$rage::deWedge::GetIndex@const$SYMBOL_NO_DESC
+    2$rage::deWedge::GetMaterial$SYMBOL_NO_DESC
+    2$rage::deWedge::GetPosition@const$SYMBOL_NO_DESC
+    2$rage::deWedge::GetVertexData$SYMBOL_NO_DESC
+    2$rage::deWedge::GetVertSnapDist$SYMBOL_NO_DESC
+    2$rage::deWedge::InterpolateAttributes@float@deWedge&@deWedge&$SYMBOL_NO_DESC
+    2$rage::deWedge::SetChannelData@mshChannelData*$SYMBOL_NO_DESC
+    2$rage::deWedge::SetIndex@int$SYMBOL_NO_DESC
+    2$rage::deWedge::SetMaterial@int$SYMBOL_NO_DESC
+    2$rage::deWedge::SetPosition@const Vector3&$SYMBOL_NO_DESC
+    2$rage::deWedge::SetVertexData@const mshVertex&$SYMBOL_NO_DESC
+    2$rage::deWedge::SetVertSnapDist@float$SYMBOL_NO_DESC
+    2$rage::DMatrix44$SYMBOL_NO_DESC
+    2$rage::DMatrix44::a$SYMBOL_NO_DESC
+    2$rage::DMatrix44::Add@const DMatrix44&$SYMBOL_NO_DESC
+    2$rage::DMatrix44::b$SYMBOL_NO_DESC
+    2$rage::DMatrix44::c$SYMBOL_NO_DESC
+    2$rage::DMatrix44::d$SYMBOL_NO_DESC
+    2$rage::DMatrix44::Transform@const DVector4&@DVector4&@const$SYMBOL_NO_DESC
+    2$rage::DMatrix44::Zero$SYMBOL_NO_DESC
+    2$rage::DVector3$SYMBOL_NO_DESC
+    2$rage::DVector3::-@const DVector3&@const$SYMBOL_NO_DESC
+    2$rage::DVector3::-@const$SYMBOL_NO_DESC
+    2$rage::DVector3::+@const DVector3&@const$SYMBOL_NO_DESC
+    2$rage::DVector3::Cross@const DVector3&@const DVector3&$SYMBOL_NO_DESC
+    2$rage::DVector3::Dot@const DVector3&@const$SYMBOL_NO_DESC
+    2$rage::DVector3::DVector3$SYMBOL_NO_DESC
+    2$rage::DVector3::DVector3@double@double@double$SYMBOL_NO_DESC
+    2$rage::DVector3::Normalize$SYMBOL_NO_DESC
+    2$rage::DVector3::SetVector3@Vector3::Param$SYMBOL_NO_DESC
+    2$rage::DVector3::Subtract@const DVector3&@const DVector3&$SYMBOL_NO_DESC
+    2$rage::DVector3::x$SYMBOL_NO_DESC
+    2$rage::DVector3::y$SYMBOL_NO_DESC
+    2$rage::DVector3::z$SYMBOL_NO_DESC
+    2$rage::DVector4$SYMBOL_NO_DESC
+    2$rage::DVector4::Add@const DVector4&$SYMBOL_NO_DESC
+    2$rage::DVector4::ComputePlane@const DVector3 &@const DVector3 &$SYMBOL_NO_DESC
+    2$rage::DVector4::Dot@const DVector4&@const$SYMBOL_NO_DESC
+    2$rage::DVector4::Scale@const DVector4&@double$SYMBOL_NO_DESC
+    2$rage::DVector4::w$SYMBOL_NO_DESC
+    2$rage::DVector4::x$SYMBOL_NO_DESC
+    2$rage::DVector4::y$SYMBOL_NO_DESC
+    2$rage::DVector4::z$SYMBOL_NO_DESC
+    2$rage::DVector4::Zero$SYMBOL_NO_DESC
+3$EXT_PF_TIMER@EcolCollapseTimer$SYMBOL_NO_DESC
+3$EXT_PF_TIMER@EcolErrorEvalTimer$SYMBOL_NO_DESC
+3$EXT_PF_TIMER@EcolFoldoverTimer$SYMBOL_NO_DESC
+3$EXT_PF_TIMER@EcolHeapOpsTimer$SYMBOL_NO_DESC
+3$EXT_PF_TIMER@EcolTopoCheckTimer$SYMBOL_NO_DESC
+3$GiganticError$SYMBOL_NO_DESC
+3$LERP_VECTOR_ATTR$SYMBOL_NO_DESC
+3$MULTIPLE_MATERIALS$SYMBOL_NO_DESC
+3$PF_GROUP@DeMesh$SYMBOL_NO_DESC
+3$PF_TIMER@CreateEdges@DeMesh$SYMBOL_NO_DESC
+3$PF_TIMER@LoadEdges@DeMesh$SYMBOL_NO_DESC
+3$PF_TIMER@LoadVerts@DeMesh$SYMBOL_NO_DESC

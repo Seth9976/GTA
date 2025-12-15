@@ -1,0 +1,690 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{A8B18A15-35C4-41B1-9873-773FAD988366}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Workbench</RootNamespace>
+    <AssemblyName>Workbench</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <TargetFrameworkProfile>
+    </TargetFrameworkProfile>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+    <SccProjectName>
+    </SccProjectName>
+    <SccLocalPath>
+    </SccLocalPath>
+    <SccAuxPath>
+    </SccAuxPath>
+    <SccProvider>
+    </SccProvider>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>rockstar.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject>Workbench.App</StartupObject>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x86'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>TRACE;DEBUG</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisIgnoreBuiltInRuleSets>true</CodeAnalysisIgnoreBuiltInRuleSets>
+    <CodeAnalysisIgnoreBuiltInRules>true</CodeAnalysisIgnoreBuiltInRules>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x86'">
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisIgnoreBuiltInRuleSets>false</CodeAnalysisIgnoreBuiltInRuleSets>
+    <CodeAnalysisIgnoreBuiltInRules>false</CodeAnalysisIgnoreBuiltInRules>
+    <CodeAnalysisFailOnMissingRules>false</CodeAnalysisFailOnMissingRules>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>TRACE;DEBUG</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisIgnoreBuiltInRuleSets>true</CodeAnalysisIgnoreBuiltInRuleSets>
+    <CodeAnalysisIgnoreBuiltInRules>true</CodeAnalysisIgnoreBuiltInRules>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|AnyCPU'">
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisIgnoreBuiltInRuleSets>false</CodeAnalysisIgnoreBuiltInRuleSets>
+    <CodeAnalysisIgnoreBuiltInRules>false</CodeAnalysisIgnoreBuiltInRules>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>TRACE;DEBUG</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisIgnoreBuiltInRuleSets>true</CodeAnalysisIgnoreBuiltInRuleSets>
+    <CodeAnalysisIgnoreBuiltInRules>true</CodeAnalysisIgnoreBuiltInRules>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisIgnoreBuiltInRuleSets>false</CodeAnalysisIgnoreBuiltInRuleSets>
+    <CodeAnalysisIgnoreBuiltInRules>false</CodeAnalysisIgnoreBuiltInRules>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Services\LoginService.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Services\MessageService.cs" />
+    <Compile Include="Services\Model\DataContextProvider.cs" />
+    <Compile Include="Services\Model\ModelDataProvider.cs" />
+    <Compile Include="Services\Perforce\PerforceSyncServiceView.xaml.cs">
+      <DependentUpon>PerforceSyncServiceView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Services\ProgressService.cs" />
+    <Compile Include="Services\ProgressViewModel.cs" />
+    <Compile Include="Services\ProgressWindow.xaml.cs">
+      <DependentUpon>ProgressWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Services\ReloadWindow.xaml.cs">
+      <DependentUpon>ReloadWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Services\ReloadWindowViewModel.cs" />
+    <Compile Include="Services\TaskProgressService.cs" />
+    <Compile Include="Services\UserInterfaceService.cs" />
+    <Compile Include="UI\LayoutOptionViewModel.cs" />
+    <Compile Include="UI\LayoutPickerWindow.xaml.cs">
+      <DependentUpon>LayoutPickerWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\MaxExportUniversalLog.cs" />
+    <Compile Include="UI\SearchResultWindowProxy.cs" />
+    <Compile Include="UI\SearchResultWindowView.xaml.cs">
+      <DependentUpon>SearchResultWindowView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\SearchResultWindowViewModel.cs" />
+    <Compile Include="UI\Menu\BasicFindItem.cs" />
+    <Compile Include="UI\Menu\AdvancedFindItem.cs" />
+    <Compile Include="UI\Menu\BasicFindProxy.cs" />
+    <Compile Include="UI\Menu\BasicFindView.xaml.cs">
+      <DependentUpon>BasicFindView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Menu\BasicFindViewModel.cs" />
+    <Compile Include="UI\SplashWindow.xaml.cs">
+      <DependentUpon>SplashWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Toolbar\BuildCombobox.cs" />
+    <Compile Include="UI\Toolbar\BuildComboboxItem.cs" />
+    <Compile Include="UI\Toolbar\BuildWarningImage.cs" />
+    <Compile Include="UI\Toolbar\DataModeToolbar.cs" />
+    <Compile Include="UI\Toolbar\DataSourceCombobox.cs" />
+    <Compile Include="UI\Toolbar\DataSourceComboboxItem.cs" />
+    <Compile Include="UI\Toolbar\LevelCombobox.cs" />
+    <Compile Include="UI\Toolbar\LevelComboboxItem.cs" />
+    <Compile Include="UI\Toolbar\PlatformCombobox.cs" />
+    <Compile Include="UI\Toolbar\PlatformComboboxItem.cs" />
+    <Compile Include="UI\ToolsRootUniversalLog.cs" />
+    <Compile Include="UI\UniversalLogWindowProxy.cs" />
+    <Compile Include="UI\UniversalLogWindowView.xaml.cs">
+      <DependentUpon>UniversalLogWindowView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\UniversalLogWindowViewModel.cs" />
+    <Compile Include="UI\WorkbenchUniversalLog.cs" />
+    <Compile Include="WorkbenchSettings.cs" />
+    <Compile Include="Model\ExternalTool.cs" />
+    <Compile Include="Services\FileManager.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Services\SaveContentWindow.xaml.cs">
+      <DependentUpon>SaveContentWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Services\SaveReadOnlyWindow.xaml.cs">
+      <DependentUpon>SaveReadOnlyWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Services\UndoRedoService.cs" />
+    <Compile Include="Services\Perforce\PerforceItem.cs" />
+    <Compile Include="Services\Perforce\PerforceItemCollection.cs" />
+    <Compile Include="Services\Perforce\PerforceItemCollectionViewModel.cs" />
+    <Compile Include="Services\Perforce\PerforceItemViewModel.cs" />
+    <Compile Include="Services\PerforceSyncService.cs" />
+    <Compile Include="Services\Perforce\PerforceSyncServiceViewModel.cs" />
+    <Compile Include="Services\RecentFileService.cs" />
+    <Compile Include="UI\AboutBox.xaml.cs">
+      <DependentUpon>AboutBox.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\ExternalToolsView.xaml.cs">
+      <DependentUpon>ExternalToolsView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\ExternalToolsViewModel.cs" />
+    <Compile Include="UI\Menu\FileRecentFilesMenuItem.cs" />
+    <Compile Include="UI\Menu\FileSaveAsMenuItem.cs" />
+    <Compile Include="UI\Menu\FileSaveMenuItem.cs" />
+    <Compile Include="UI\Menu\SavedLayoutName.xaml.cs">
+      <DependentUpon>SavedLayoutName.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\PropertyInspectorProxy.cs" />
+    <Compile Include="UI\PropertyInspectorView.xaml.cs">
+      <DependentUpon>PropertyInspectorView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\PropertyInspectorViewModel.cs" />
+    <Compile Include="UI\SettingsView.xaml.cs">
+      <DependentUpon>SettingsView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\SettingsViewModel.cs" />
+    <Compile Include="UI\Toolbar\StandardToolbar.cs" />
+    <Compile Include="WorkbenchViewModel.cs" />
+    <ApplicationDefinition Include="App.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </ApplicationDefinition>
+    <Page Include="Services\Perforce\PerforceSyncServiceView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Services\ProgressWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Services\ReloadWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Services\SaveContentWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Services\SaveReadOnlyWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\AboutBox.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\LayoutPickerWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\SearchResultWindowView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UI\ExternalToolsView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\Layout\LayoutManagerView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\Menu\BasicFindView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UI\Menu\SavedLayoutName.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\PropertyInspectorView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UI\SettingsView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UI\SplashWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\UniversalLogWindowView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="WorkbenchView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="App.xaml.cs">
+      <DependentUpon>App.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Services\ApplicationArgumentsService.cs" />
+    <Compile Include="Services\ConfigurationService.cs" />
+    <Compile Include="Services\ExtensionService.cs" />
+    <Compile Include="Resources\Images.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Images.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Resources\Strings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Strings.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Startup.cs" />
+    <Compile Include="UI\Layout\LayoutManager.cs" />
+    <Compile Include="UI\Layout\LayoutManagerView.xaml.cs">
+      <SubType>Code</SubType>
+      <DependentUpon>LayoutManagerView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Menu\EditMenu.cs" />
+    <Compile Include="UI\Menu\FileNewMenuItem.cs" />
+    <Compile Include="UI\Menu\FileOpenMenuItem.cs" />
+    <Compile Include="UI\Menu\HelpMenu.cs" />
+    <Compile Include="UI\Menu\FileMenu.cs" />
+    <Compile Include="UI\Menu\ToolsMenu.cs" />
+    <Compile Include="UI\Menu\WindowMenu.cs" />
+    <Compile Include="WorkbenchView.xaml.cs">
+      <DependentUpon>WorkbenchView.xaml</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <EmbeddedResource Include="Resources\Images.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Images.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\Strings.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Strings.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <None Include="app.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <AppDesigner Include="Properties\" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\..\..\..\..\..\..\3rdParty\dev\cli\LitJson\LitJson\LitJson.csproj">
+      <Project>{bb9085e7-8b14-4f54-9fc3-5bf0f7274f81}</Project>
+      <Name>LitJson</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\..\..\..\..\3rdParty\dev\cli\P4.Net\src\P4API\P4API.csproj">
+      <Project>{4706B526-42F0-420E-9CF2-B0AB775C8E47}</Project>
+      <Name>P4API</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\..\..\..\..\3rdParty\dev\cli\P4.Net\src\p4dn\p4dn.vcxproj">
+      <Project>{79872B7D-711D-410F-B60F-A60E0DE0301F}</Project>
+      <Name>p4dn</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\..\..\..\..\3rdParty\dev\ui\AvalonDock\AvalonDock-62949\AvalonDock\AvalonDock.csproj">
+      <Project>{87E61430-4243-45F2-B74E-0A4C096CEBF3}</Project>
+      <Name>AvalonDock</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\libs\RSG.Base.ConfigParser\RSG.Base.ConfigParser_2010.vcxproj">
+      <Project>{29AC4660-B27E-4AE1-9970-A6A3D4F7CC37}</Project>
+      <Name>RSG.Base.ConfigParser</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\libs\RSG.Base.Configuration\RSG.Base.Configuration.csproj">
+      <Project>{7FF0F5E8-A94B-49A4-B659-9E3E5FC34CF7}</Project>
+      <Name>RSG.Base.Configuration</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\libs\RSG.Base\RSG.Base.csproj">
+      <Project>{B7441053-E1C0-47DE-B9B1-3B1E8F1F46EE}</Project>
+      <Name>RSG.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\libs\RSG.Bounds\RSG.Bounds.csproj">
+      <Project>{4FFFB39C-4961-413A-BDEF-6FB635A8DE44}</Project>
+      <Name>RSG.Bounds</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\libs\RSG.GraphML\RSG.GraphML.csproj">
+      <Project>{7e085414-08fd-4301-878a-2b410e6742c0}</Project>
+      <Name>RSG.GraphML</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\libs\RSG.Interop.Bugstar\RSG.Interop.Bugstar.csproj">
+      <Project>{abef8fcc-bb7e-4498-9fb4-a0e5126e2545}</Project>
+      <Name>RSG.Interop.Bugstar</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\libs\RSG.Interop.Microsoft\RSG.Interop.Microsoft.csproj">
+      <Project>{d60a927e-ab34-4307-b06f-c075f349ad0d}</Project>
+      <Name>RSG.Interop.Microsoft</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\libs\RSG.ManagedRage\RSG.ManagedRage_2010.vcxproj">
+      <Project>{404D5117-34D5-4042-AA44-D085BDB91CBF}</Project>
+      <Name>RSG.ManagedRage</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\libs\RSG.Metadata.Characters\RSG.Metadata.Characters.csproj">
+      <Project>{036B3D26-F42B-43B8-B1A3-3187C538D53C}</Project>
+      <Name>RSG.Metadata.Characters</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\libs\RSG.Metadata\RSG.Metadata.csproj">
+      <Project>{385C20AD-6D6C-47DD-9584-468D1EAC2858}</Project>
+      <Name>RSG.Metadata</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\libs\RSG.Platform\RSG.Platform.csproj">
+      <Project>{275ACB60-6C3D-4BF1-A0E0-EA2475E3F2B4}</Project>
+      <Name>RSG.Platform</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\libs\RSG.SourceControl.Perforce\RSG.SourceControl.Perforce.csproj">
+      <Project>{85D9F36D-4706-4D3E-9C4B-D7FB4A7A830D}</Project>
+      <Name>RSG.SourceControl.Perforce</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\ui\libs\RSG.Base.Editor\RSG.Base.Editor.csproj">
+      <Project>{BC3CD024-C941-417B-895B-A4AC8679F4E4}</Project>
+      <Name>RSG.Base.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\ui\libs\RSG.Base.Windows\RSG.Base.Windows.csproj">
+      <Project>{4B2601C3-4665-43DC-ACDA-4877A2317B02}</Project>
+      <Name>RSG.Base.Windows</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\ui\libs\RSG.PropertyGrid\RSG.PropertyGrid.csproj">
+      <Project>{D17294A9-5AE6-47B2-A808-E64943AF0E57}</Project>
+      <Name>RSG.PropertyGrid</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\libs\RSG.Interop.Autodesk3dsmax\RSG.Interop.Autodesk3dsmax.csproj">
+      <Project>{1CC34020-638F-474E-8C31-3749637D6749}</Project>
+      <Name>RSG.Interop.Autodesk3dsmax</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Libs\Models\RSG.Model.Asset\RSG.Model.Asset.csproj">
+      <Project>{3A092799-A558-4FDF-95A6-15277E43FE4D}</Project>
+      <Name>RSG.Model.Asset</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Libs\Models\RSG.Model.Character\RSG.Model.Character.csproj">
+      <Project>{79C3119E-9260-42CF-8495-7063C15B21C0}</Project>
+      <Name>RSG.Model.Character</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Libs\Models\RSG.Model.Common\RSG.Model.Common.csproj">
+      <Project>{655A3C0A-4114-4490-84F0-63DB23932A25}</Project>
+      <Name>RSG.Model.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Libs\Models\RSG.Model.Dialogue\RSG.Model.Dialogue.csproj">
+      <Project>{27AA0B0A-FA80-45B3-8331-1B7B9735CAC8}</Project>
+      <Name>RSG.Model.Dialogue</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Libs\Models\RSG.Model.GlobalTXD\RSG.Model.GlobalTXD.csproj">
+      <Project>{B06DE722-2807-45D5-BF7D-350EA9693265}</Project>
+      <Name>RSG.Model.GlobalTXD</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Libs\Models\RSG.Model.LiveEditing\RSG.Model.LiveEditing.csproj">
+      <Project>{AC81F6BE-8B8B-448C-B152-CBB744990EEF}</Project>
+      <Name>RSG.Model.LiveEditing</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Libs\Models\RSG.Model.Map.SceneOverride\RSG.Model.Map.SceneOverride.csproj">
+      <Project>{3C599616-0707-4D80-B430-C1542FBE6C93}</Project>
+      <Name>RSG.Model.Map.SceneOverride</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Libs\Models\RSG.Model.Map3\RSG.Model.Map3.csproj">
+      <Project>{D69E9CD3-C18E-480F-BF47-CCBFA4C6A7CF}</Project>
+      <Name>RSG.Model.Map3</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Libs\Models\RSG.Model.Perforce\RSG.Model.Perforce.csproj">
+      <Project>{EFF0DDD9-1F4E-403A-9C5F-59D4CBA5AED8}</Project>
+      <Name>RSG.Model.Perforce</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Libs\Models\RSG.Model.Report2\RSG.Model.Report2.csproj">
+      <Project>{57ECBD3E-9750-46F9-9FA8-9E872C993A6F}</Project>
+      <Name>RSG.Model.Report2</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Libs\Models\RSG.Model.Statistics\RSG.Model.Statistics.csproj">
+      <Project>{491a6e0c-19be-4d29-8357-2e6293020972}</Project>
+      <Name>RSG.Model.Statistics</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Libs\Models\RSG.Model.Vehicle\RSG.Model.Vehicle.csproj">
+      <Project>{48773793-5826-4EA3-BC25-4946701E49C0}</Project>
+      <Name>RSG.Model.Vehicle</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Libs\Models\RSG.Model.Weapon\RSG.Model.Weapon.csproj">
+      <Project>{DC546BAD-B5CC-4C70-9379-1467BEEDCB3E}</Project>
+      <Name>RSG.Model.Weapon</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\libs\RSG.Interop.Incredibuild\RSG.Interop.Incredibuild.csproj">
+      <Project>{5df85f3f-a738-48ae-b429-62db6a7d66a8}</Project>
+      <Name>RSG.Interop.Incredibuild</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Libs\RSG.Pipeline.Automation.Common\RSG.Pipeline.Automation.Common.csproj">
+      <Project>{29E6A1C6-857C-4D03-AE65-FBC3232ABD5F}</Project>
+      <Name>RSG.Pipeline.Automation.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Libs\RSG.Pipeline.Automation.Consumers\RSG.Pipeline.Automation.Consumers.csproj">
+      <Project>{62520E32-2B73-43D3-AEC6-63FA8362E882}</Project>
+      <Name>RSG.Pipeline.Automation.Consumers</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Libs\RSG.Pipeline.Content\RSG.Pipeline.Content.csproj">
+      <Project>{28af7948-04dc-46bd-a276-0cd96eb67be9}</Project>
+      <Name>RSG.Pipeline.Content</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Libs\RSG.Pipeline.Core\RSG.Pipeline.Core.csproj">
+      <Project>{33E5B420-02EA-4A0D-A642-A098A055413D}</Project>
+      <Name>RSG.Pipeline.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Libs\RSG.Pipeline.Services\RSG.Pipeline.Services.csproj">
+      <Project>{4AF854CD-9D6A-475A-8FD8-11CFCFEE76BF}</Project>
+      <Name>RSG.Pipeline.Services</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Libs\RSG.RESTServices\RSG.RESTServices.csproj">
+      <Project>{AE51B7C3-71AA-4B74-AA2E-7B06E623FD6C}</Project>
+      <Name>RSG.RESTServices</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Libs\RSG.SceneXml.MapExport\RSG.SceneXml.MapExport.csproj">
+      <Project>{38242338-8F27-4165-A3F9-B382C66C26D7}</Project>
+      <Name>RSG.SceneXml.MapExport</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Libs\RSG.SceneXml\RSG.SceneXml.csproj">
+      <Project>{E4058F19-0739-47BB-BAAE-FC094C7EC4A9}</Project>
+      <Name>RSG.SceneXml</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Libs\RSG.Services.Common\RSG.Services.Common.csproj">
+      <Project>{1d1d79d6-82b8-4cba-96c0-d2a0185908b4}</Project>
+      <Name>RSG.Services.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Libs\RSG.Statistics.Client\RSG.Statistics.Client.csproj">
+      <Project>{4CA7F8F5-1DC6-4113-895E-506027248C8C}</Project>
+      <Name>RSG.Statistics.Client</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Libs\RSG.Statistics.Common\RSG.Statistics.Common.csproj">
+      <Project>{35AE14CC-A3D8-4596-A3E6-CC647ABD885A}</Project>
+      <Name>RSG.Statistics.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Libs\RSG.UniversalLog\RSG.UniversalLog.csproj">
+      <Project>{95202C68-039C-4B6C-B70B-4CD9AB4712EB}</Project>
+      <Name>RSG.UniversalLog</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\ContentBrowser\ContentBrowser.AddIn\ContentBrowser.AddIn.csproj">
+      <Project>{C60322B3-5D1A-47F0-B786-E471F6A5F4B6}</Project>
+      <Name>ContentBrowser.AddIn</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LevelBrowser\LevelBrowser.AddIn\LevelBrowser.AddIn.csproj">
+      <Project>{CBEF1A91-3274-4D13-8B82-F2399E142D5A}</Project>
+      <Name>LevelBrowser.AddIn</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\MapViewport.AddIn\MapViewport.AddIn.csproj">
+      <Project>{0855527B-3641-4FA4-92E1-37B9D3D8240C}</Project>
+      <Name>MapViewport.AddIn</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\MetadataEditor\MetadataEditor.AddIn\MetadataEditor.AddIn.csproj">
+      <Project>{C5840B26-B6E6-48BA-9F8E-24C205A0F468}</Project>
+      <Name>MetadataEditor.AddIn</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\PerforceBrowser.AddIn\PerforceBrowser.AddIn.csproj">
+      <Project>{5722A05F-4357-4567-890B-C442CF045EF6}</Project>
+      <Name>PerforceBrowser.AddIn</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\ReportBrowser.Addin\ReportBrowser.AddIn.csproj">
+      <Project>{AB36B115-5BBC-4B28-A6CC-58C1FA4018F0}</Project>
+      <Name>ReportBrowser.AddIn</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\WidgetEditor.AddIn\WidgetEditor.AddIn.csproj">
+      <Project>{37D3BB58-3526-4BAC-AFB0-5E10AB92976B}</Project>
+      <Name>WidgetEditor.AddIn</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Workbench.AddIn.TXDParentiser.AddIn\Workbench.AddIn.TXDParentiser.AddIn.csproj">
+      <Project>{148e274e-3f23-4b76-849d-7a82ece40e5e}</Project>
+      <Name>Workbench.AddIn.TXDParentiser.AddIn</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Workbench.AddIn\Workbench.AddIn.csproj">
+      <Project>{D9B38D8E-AC6A-4F28-9318-8722B47B131A}</Project>
+      <Name>Workbench.AddIn</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Workbench.Utilities\Workbench.Utilities.csproj">
+      <Project>{440397E3-393D-44C8-8F72-EC39C386A782}</Project>
+      <Name>Workbench.Utilities</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Data\Exit.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\rockstar.bmp" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\rockstar.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\rockstar.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\rockstar16.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\rockstar32.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Data\Warning.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\application_tile_horizontal.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\application_tile_vertical.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Data\About.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Data\Help.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Properties.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Data\Redo.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Data\Undo.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="rockstar.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Data\Refresh.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Data\Delete.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Data\Save.png" />
+    <Resource Include="Data\SaveAll.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Data\SaveAs.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Data\Properties.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include=".NETFramework,Version=v4.0">
+      <Visible>False</Visible>
+      <ProductName>Microsoft .NET Framework 4 %28x86 and x64%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1 Client Profile</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Windows.Installer.3.1">
+      <Visible>False</Visible>
+      <ProductName>Windows Installer 3.1</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Data\p4bugstar.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\splash.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\db_warning.png" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PostBuildEvent>
+    </PostBuildEvent>
+  </PropertyGroup>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

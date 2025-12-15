@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping assembly="RSG.Statistics.Domain" namespace="RSG.Statistics.Domain.Entities.Playthrough" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="PlaythroughComment">
+    <!-- DomainEntityBase Properties -->
+    <id name="Id" generator="native" />
+    <property name="CreatedOn" not-null="true" />
+
+    <!-- PlaythroughComment Properties -->
+    <many-to-one name="PlaythroughSession" column="PlaythroughSessionId" not-null="true" />
+    <property name="Comment" type="StringClob" not-null="true">
+      <column name="Comment" sql-type="text" />
+    </property>
+    
+    <many-to-one name="Mission" column="MissionId" />
+    <many-to-one name="Weapon" column="WeaponId" />
+    <many-to-one name="Vehicle" column="VehicleId" />
+  </class>
+</hibernate-mapping>

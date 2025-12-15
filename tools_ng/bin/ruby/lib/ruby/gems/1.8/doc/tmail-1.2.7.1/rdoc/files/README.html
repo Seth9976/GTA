@@ -1,0 +1,355 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!DOCTYPE html 
+     PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+     "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+  <title>File: README</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+  <meta http-equiv="Content-Script-Type" content="text/javascript" />
+  <link rel="stylesheet" href=".././rdoc-style.css" type="text/css" media="screen" />
+  <script type="text/javascript">
+  // <![CDATA[
+
+  function popupCode( url ) {
+    window.open(url, "Code", "resizable=yes,scrollbars=yes,toolbar=no,status=no,height=150,width=400")
+  }
+
+  function toggleCode( id ) {
+    if ( document.getElementById )
+      elem = document.getElementById( id );
+    else if ( document.all )
+      elem = eval( "document.all." + id );
+    else
+      return false;
+
+    elemStyle = elem.style;
+    
+    if ( elemStyle.display != "block" ) {
+      elemStyle.display = "block"
+    } else {
+      elemStyle.display = "none"
+    }
+
+    return true;
+  }
+  
+  // Make codeblocks hidden by default
+  document.writeln( "<style type=\"text/css\">div.method-source-code { display: none }</style>" )
+  
+  // ]]>
+  </script>
+
+</head>
+<body>
+
+
+
+  <div id="fileHeader">
+    <h1>README</h1>
+    <table class="header-table">
+    <tr class="top-aligned-row">
+      <td><strong>Path:</strong></td>
+      <td>README
+      </td>
+    </tr>
+    <tr class="top-aligned-row">
+      <td><strong>Last Update:</strong></td>
+      <td>Mon Nov 22 13:50:01 +0000 2010</td>
+    </tr>
+    </table>
+  </div>
+  <!-- banner header -->
+
+  <div id="bodyContent">
+
+
+
+  <div id="contextContent">
+
+    <div id="description">
+      <h1><a href="../classes/TMail.html">TMail</a></h1>
+<pre>
+    http://tmail.rubyforge.org/
+
+    Mikel Lindsaar   maintainer
+    Trans            assitant developer
+    Minero Aoki      original developer
+</pre>
+<h2>RUBY 1.9 COMPATIBILITY</h2>
+<p>
+Note&#8230; as of 1.2.5, <a href="../classes/TMail.html">TMail</a> is not
+compatible with Ruby 1.9.1. We are now using rchardet to compare encodings
+and there is work to do for Ruby 1.9.1 due to it&#8216;s encoding
+capability.
+</p>
+<p>
+For 1.9.1 + compatibility, I suggest you look at Mail (<a
+href="https://github.com/mikel/mail/tree">github.com/mikel/mail/tree</a>)
+while this is a work in progress, it is what I am working on to replace <a
+href="../classes/TMail.html">TMail</a> for Ruby 1.9 and beyond.
+</p>
+<h2>DESCRIPTION:</h2>
+<p>
+<a href="../classes/TMail.html">TMail</a> is a mail handling library for
+Ruby. It abstracts a mail message into a usable object allowing you to
+read, set, add and delete headers and the mail body.
+</p>
+<p>
+<a href="../classes/TMail.html">TMail</a> is used by the Ruby on Rails web
+framework as the Email abstraction layer for their ActionMailer module. It
+is also used by the Nitro framework and many other applications on and off
+the web.
+</p>
+<p>
+The goal of the <a href="../classes/TMail.html">TMail</a> handling library
+is to be able to parse and handle raw Email sources and produce RFC
+compliant Emails as a result. If you find something that <a
+href="../classes/TMail.html">TMail</a> does that violates an RFC, we want
+to know and we&#8216;ll get it fixed fast.
+</p>
+<h2>DOCUMENTATION:</h2>
+<p>
+The place you will want to look first is the <a
+href="../classes/TMail/Mail.html">TMail::Mail</a> class. This has the vast
+majority of methods you will be using to talk to your <a
+href="../classes/TMail.html">TMail</a> object.
+</p>
+<h2>FEATURES/PROBLEMS:</h2>
+<p>
+<a href="../classes/TMail.html">TMail</a> is fairly RFC compliant on the
+handling of emails.
+</p>
+<p>
+There are also some problems in the header handling, but for 99.9% of
+email, you will be fine. Usually, the problems revolve around parsing
+incomming emails and making sense of them.
+</p>
+<p>
+I really welcome any examples of Emails that &quot;didn&#8216;t work&quot;
+with <a href="../classes/TMail.html">TMail</a> so I can use them as test
+cases.
+</p>
+<h2>SYNOPSIS:</h2>
+<p>
+<a href="../classes/TMail.html">TMail</a> is very easy to use. You simply
+require the library and then pass a raw email text message into the
+TMail::Mail.parse method. This returns a <a
+href="../classes/TMail/Mail.html">TMail::Mail</a> object which you can now
+query and run methods against to modify, inspect or add to the Email.
+</p>
+<p>
+You can find almost all of the methods that you will use to talk to and
+update a <a href="../classes/TMail.html">TMail</a> instance in the <a
+href="../classes/TMail/Mail.html">TMail::Mail</a> class. I am constantly
+updating this code, with comments, added a fair bit and have a lot more to
+go!.
+</p>
+<h3>Short Version:</h3>
+<pre>
+  irb(main):001:0&gt; require 'tmail'
+  irb(main):002:0&gt; raw_email = File.open(&quot;my_raw_email&quot;, 'r') { |f| @mail = f.read }
+  irb(main):003:0&gt; email = TMail::Mail.parse(raw_email)
+  irb(main):004:0&gt; puts email['to']
+  mikel@example.com
+  =&gt; nil
+  irb(main):005:0&gt; email['to'] = 'mikel@somewhere.else.com'
+  =&gt; &quot;mikel@somewhere.else.com&quot;
+  irb(main):006:0&gt; puts email['to']
+  mikel@somewhere.else.com
+  =&gt; nil
+</pre>
+<h3>Longer Version:</h3>
+<p>
+Assuming you have a single raw email in the variable my_message, you can do
+the following:
+</p>
+<pre>
+  require 'tmail'
+  email = TMail::Mail.parse(my_message)
+</pre>
+<p>
+This will give you a <a href="../classes/TMail/Mail.html">TMail::Mail</a>
+class containing your parsed message. There are other methods of opening
+emails through Ports.
+</p>
+<p>
+You can view this email by a simple puts:
+</p>
+<pre>
+  puts email
+
+  Return-Path: &lt;mikel@nowhere.com&gt;
+  Date: Sun, 21 Oct 2007 19:38:13 +1000
+  From: Mikel Lindsaar &lt;mikel@nowhere.com&gt;
+  To: mikel@somewhere.com
+  Message-Id: &lt;009601c813c6$19df3510$0437d30a@mikel091a&gt;
+  Subject: Testing Email
+
+  Hello Mikel
+</pre>
+<p>
+Easy right?
+</p>
+<h3>Adding a header to the EMail:</h3>
+<p>
+Say now that you have opened your message, you want to put in a Reply-To
+field. You do this like so:
+</p>
+<pre>
+  email['reply-to'] = &quot;My Email Address &lt;my_address@anotherplace.com&gt;&quot;
+</pre>
+<p>
+Is it really there? Well, find out with a puts:
+</p>
+<pre>
+  puts email
+
+  Return-Path: &lt;mikel@nowhere.com&gt;
+  Date: Sun, 21 Oct 2007 19:38:13 +1000
+  From: Mikel Lindsaar &lt;mikel@nowhere.com&gt;
+  Reply-To: My Email Address &lt;my_address@anotherplace.com&gt;
+  To: mikel@somewhere.com
+  Message-Id: &lt;009601c813c6$19df3510$0437d30a@mikel091a&gt;
+  Subject: Testing Email
+
+  Hello Mikel
+</pre>
+<p>
+Yup looks good.
+</p>
+<h3>Inspecting a header:</h3>
+<p>
+You can then inspect your added header by doing:
+</p>
+<pre>
+  email['reply-to'] # =&gt; #&lt;TMail::AddressHeader &quot;My Email Address &lt;my_address@anotherplace.com&gt;&quot;&gt;
+</pre>
+<p>
+If you just want to the actual value, not the AddressHeader object, pass
+to_s to this.
+</p>
+<pre>
+  email['reply-to'].to_s # =&gt; &quot;My Email Address &lt;my_address@anotherplace.com&gt;&quot;
+</pre>
+<h3>Deleting a header:</h3>
+<p>
+One way of deleting a header from an Email is just assigning it nil like
+so:
+</p>
+<pre>
+  email['reply-to'] = nil # =&gt; nil
+</pre>
+<p>
+If you now puts the email again, it will not be included:
+</p>
+<pre>
+  puts email
+
+  Return-Path: &lt;mikel@nowhere.com&gt;
+  Date: Sun, 21 Oct 2007 19:38:13 +1000
+  From: Mikel Lindsaar &lt;mikel@nowhere.com&gt;
+  To: mikel@somewhere.com
+  Message-Id: &lt;009601c813c6$19df3510$0437d30a@mikel091a&gt;
+  Subject: Testing Email
+
+  Hello Mikel
+</pre>
+<h3>Writing out an Email:</h3>
+<p>
+You can just call to_s on any email to have it serialized out as a single
+string with the right number of line breaks and encodings.
+</p>
+<h2>CONTRIBUTING:</h2>
+<p>
+You can visit the <a
+href="../http:/tmail.rubyforge.org/contributing">Contributing to TMail</a>
+to find out how to contribute to <a href="../classes/TMail.html">TMail</a>,
+developers are welcome and wanted!
+</p>
+<h2>REQUIREMENTS:</h2>
+<ul>
+<li>C compiler if you want the Ruby extension for Scanner
+
+</li>
+<li>Ruby 1.8 or later
+
+</li>
+</ul>
+<h2>INSTALLATION:</h2>
+<ul>
+<li>sudo gem install tmail
+
+</li>
+</ul>
+<p>
+Or manually,
+</p>
+<ul>
+<li>sudo script/setup
+
+</li>
+</ul>
+<h2>LICENSE:</h2>
+<p>
+(The MIT License)
+</p>
+<p>
+Copyright (c) 2007 FIX
+</p>
+<p>
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of this software and associated documentation files (the
+&#8216;Software&#8217;), to deal in the Software without restriction,
+including without limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to the
+following conditions:
+</p>
+<p>
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+</p>
+<p>
+THE SOFTWARE IS PROVIDED &#8216;AS IS&#8217;, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN
+NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
+USE OR OTHER DEALINGS IN THE SOFTWARE.
+</p>
+
+    </div>
+
+
+   </div>
+
+
+  </div>
+
+
+    <!-- if includes -->
+
+    <div id="section">
+
+
+
+
+
+      
+
+
+    <!-- if method_list -->
+
+
+  </div>
+
+
+<div id="validator-badges">
+  <p><small><a href="http://validator.w3.org/check/referer">[Validate]</a></small></p>
+</div>
+
+</body>
+</html>

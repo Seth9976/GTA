@@ -1,0 +1,2 @@
+#include "../NavMeshGenerator/navmeshgenapp.h"
+

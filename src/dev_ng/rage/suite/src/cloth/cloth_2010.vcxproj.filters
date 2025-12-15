@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="tools\etc\projgen">
+      <UniqueIdentifier>{0AE06369-23A8-83EF-265D-D98989E1C0C3}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="clothcontroller.h" />
+    <ClInclude Include="clothcontrollershared.h" />
+    <ClInclude Include="environmentcloth.h" />
+    <ClInclude Include="characterclothcontroller.h" />
+    <ClInclude Include="characterclothcontrollershared.h" />
+    <ClInclude Include="charactercloth.h" />
+    <ClInclude Include="clothbridgesimgfx.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="clothcontroller.cpp" />
+    <ClCompile Include="environmentcloth.cpp" />
+    <ClCompile Include="characterclothcontroller.cpp" />
+    <ClCompile Include="charactercloth.cpp" />
+    <ClCompile Include="clothbridgesimgfx.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="clothbridgesimgfx.psc" />
+    <CustomBuild Include="environmentcloth.psc" />
+  </ItemGroup>
+</Project>

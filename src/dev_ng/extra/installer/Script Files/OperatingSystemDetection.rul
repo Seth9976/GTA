@@ -1,0 +1,70 @@
+//===================================================================//
+//Name: Christopher Rakowsky R*NE                                    //
+//File: Checking both if your OS is compatible and if you have Vista //
+//Date: 9/24/2008                                                    //
+//===================================================================// 
+
+prototype BOOL IsCompatible();
+prototype BOOL IsVista(); 
+prototype BOOL IsXP(); 
+  
+function BOOL IsCompatible() 
+string svResult;
+
+begin
+
+    //SprintfBox (INFORMATION, "Major", "%d", SYSINFO.nOSMajor);
+    //SprintfBox (INFORMATION, "Minor", "%d", SYSINFO.nOSMinor);
+    //SprintfBox (INFORMATION, "nISOSL", "%d", SYSINFO.nISOSL);
+    //SprintfBox (INFORMATION, "WINNT.nServicePack", "%d", SYSINFO.WINNT.nServicePack);
+            
+	//Windows 7 check.
+	if ( SYSINFO.nOSMajor >= 6 && SYSINFO.nOSMinor >= 1 ) then
+		//MessageBox("Windows 7", INFORMATION);
+		return TRUE;
+	endif;
+	
+	//Vista Service pack 2
+	if(SYSINFO.nISOSL = ISOSL_WINVISTA) then 
+		if(SYSINFO.WINNT.nServicePack > 1) then
+			//MessageBox("Windows Vista", INFORMATION);  
+			return TRUE;
+		endif;
+	endif;
+	
+	//XP Service Pack 3
+	if(SYSINFO.nISOSL = ISOSL_WINXP) then 
+		if (SYSINFO.bIsWow64 = 0) then
+			if(SYSINFO.WINNT.nServicePack > 2) then
+				//MessageBox("Windows XP", INFORMATION);
+				return TRUE;
+			endif;
+		else
+			//MessageBox("Windows XP 64", INFORMATION);
+		    return TRUE;
+		endif; 
+	endif;
+
+	return FALSE;
+end; 
+
+function BOOL IsVista()    
+begin            
+	if(SYSINFO.nISOSL = ISOSL_WINVISTA) then    
+		return TRUE;
+	else         
+		return FALSE;
+	endif;
+end;
+
+function BOOL IsXP()    
+begin            
+	if(SYSINFO.nISOSL = ISOSL_WINXP ) then    
+		return TRUE;
+	else         
+		return FALSE;
+	endif;
+end;
+
+            
+            

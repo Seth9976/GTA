@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup />
+  <ItemGroup>
+    <ClInclude Include="drawable.h" />
+    <ClInclude Include="lodgroup.h" />
+    <ClInclude Include="typefileparser.h" />
+    <ClInclude Include="instance.h" />
+    <ClInclude Include="commandbufferset.h" />
+    <ClInclude Include="drawablespu.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="drawable.cpp" />
+    <ClCompile Include="lodgroup.cpp" />
+    <ClCompile Include="typefileparser.cpp" />
+    <ClCompile Include="instance.cpp" />
+    <ClCompile Include="commandbufferset.cpp" />
+    <ClCompile Include="drawablespu.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="drawablespu.job" />
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="rmcore.dtx" />
+  </ItemGroup>
+</Project>

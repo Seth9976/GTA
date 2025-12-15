@@ -1,0 +1,1 @@
+GrabLogs_sub.bat \\tk2ewrsan3-nas\rsg_userstorage_dev\ np

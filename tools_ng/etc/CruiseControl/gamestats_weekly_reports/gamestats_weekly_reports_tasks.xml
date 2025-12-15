@@ -1,0 +1,28 @@
+<tasks xmlns:cb="urn:ccnet.config.builder">
+	<cb:scope msg_prefix = "[colourise=black]INFO_MSG:"
+			  msg_timeout = "60">
+			  
+		<exec executable="cmd.exe" buildArgs='/C echo "$(msg_prefix) *** SYNC TOOLS ***"' buildTimeoutSeconds="$(msg_timeout)"/>
+		<exec executable="ruby" 
+			  buildArgs="$(RS_TOOLSROOT)\lib\util\perforce\p4_sync.rb $(toolp4root)/...#head"
+			  description="Syncing Tools"
+			  abortOnFail="false"			
+			  buildTimeoutSeconds="3600" />
+			
+		<exec executable="cmd.exe" buildArgs='/C echo "$(msg_prefix) *** GENERATE PRESET ***"' buildTimeoutSeconds="$(msg_timeout)"/>
+		<exec executable="cmd.exe" 
+			  buildArgs="/C $(RS_TOOLSROOT)/script/stats/generate_weekly_preset.bat AUTOMATED"
+			  baseDirectory="$(RS_TOOLSROOT)/script/stats"
+			  description="Generating and caching preset for last week."
+			  abortOnFail="false"			
+			  buildTimeoutSeconds="7200" />
+			  
+		<exec executable="cmd.exe" buildArgs='/C echo "$(msg_prefix) *** GENERATE REPORTS ***"' buildTimeoutSeconds="$(msg_timeout)"/>
+		<exec executable="cmd.exe"
+			  buildArgs="/C $(RS_TOOLSROOT)/script/stats/gamestats_weekly_reports.bat"   
+			  description="Running gamestats_weekly_reports.bat"
+			  abortOnFail="true"			
+			  buildTimeoutSeconds="14400" />
+	</cb:scope>
+</tasks>
+

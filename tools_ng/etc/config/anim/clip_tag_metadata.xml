@@ -1,0 +1,864 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ClipTagMetadataManager>
+  <ActionGroups>
+    <Item>
+      <Name>Blend Out Tags</Name>
+      <Actions>
+        <Item>
+          <Name>Add Blend Out Tag</Name>
+          <Property>
+            <Name>BlendOutWithDuration</Name>
+            <Attributes>
+              <Item type="ClipTagFloatAttribute">
+                <Name>BlendOutDuration</Name>
+                <Type>kTypeFloat</Type>
+                <Editable value="false" />
+                <Value value="0.250000" />
+                <MinValue value="0.000000" />
+                <MaxValue value="5.000000" />
+                <DeltaValue value="0.00100" />
+              </Item>
+            </Attributes>
+          </Property>
+        </Item>
+      </Actions>
+    </Item>
+    <Item>
+      <Name>Apply Force Tags</Name>
+      <Actions>
+        <Item>
+          <Name>Add Apply Force Tag</Name>
+          <Property>
+            <Name>ApplyForce</Name>
+            <Attributes>
+              <Item type="ClipTagFloatAttribute">
+                <Name>Force</Name>
+                <Type>kTypeFloat</Type>
+                <Editable value="false" />
+                <Value value="0.000000" />
+                <MinValue value="-10.000000" />
+                <MaxValue value="10.000000" />
+                <DeltaValue value="0.00100" />
+              </Item>
+			  <Item type="ClipTagFloatAttribute">
+                <Name>XOffset</Name>
+                <Type>kTypeFloat</Type>
+                <Editable value="false" />
+                <Value value="0.000000" />
+                <MinValue value="-10.000000" />
+                <MaxValue value="10.000000" />
+                <DeltaValue value="0.00100" />
+              </Item>
+			  <Item type="ClipTagFloatAttribute">
+                <Name>YOffset</Name>
+                <Type>kTypeFloat</Type>
+                <Editable value="false" />
+                <Value value="-0.100000" />
+                <MinValue value="-10.000000" />
+                <MaxValue value="10.000000" />
+                <DeltaValue value="0.00100" />
+              </Item>
+            </Attributes>
+          </Property>
+        </Item>
+      </Actions>
+    </Item>
+    <Item>
+      <Name>Camera Shake Tags</Name>
+      <Actions>
+        <Item>
+          <Name>Add Camera Shake Tag</Name>
+          <Property>
+            <Name>CameraShake</Name>
+            <Attributes>
+              <Item type="ClipTagHashStringAttribute">
+                <Name>CameraShakeRef</Name>
+                <Type>kTypeHashString</Type>
+                <Editable value="true" />
+                <Value />
+              </Item>
+             </Attributes>
+          </Property>
+        </Item>
+      </Actions>
+    </Item>
+    <Item>
+      <Name>Pad Shake Tags</Name>
+      <Actions>
+        <Item>
+          <Name>Add Pad Shake Tag</Name>
+          <Property>
+            <Name>PadShake</Name>
+            <Attributes>
+			  <Item type="ClipTagIntAttribute">
+                <Name>PadShakeDurationMS</Name>
+                <Type>kTypeInt</Type>
+                <Editable value="true" />
+                <Value value="50" />
+                <MinValue value="-2147483648" />
+                <MaxValue value="2147483647" />
+                <DeltaValue value="1" />
+              </Item>
+              <Item type="ClipTagFloatAttribute">
+                <Name>PadShakeIntensity</Name>
+                <Type>kTypeFloat</Type>
+                <Editable value="true" />
+                <Value value="0.25" />
+                <MinValue value="0.0" />
+                <MaxValue value="1.0" />
+                <DeltaValue value="0.01" />
+              </Item>
+             </Attributes>
+          </Property>
+        </Item>
+      </Actions>
+    </Item>
+	<Item>
+      <Name>Block Ragdoll Tags</Name>
+      <Actions>
+        <Item>
+          <Name>Add Block Ragdoll Tag</Name>
+          <Property>
+            <Name>BlockRagdoll</Name>
+            <Attributes>
+              <Item type="ClipTagFloatAttribute">
+                <Name>BlockAll</Name>
+                <Type>kTypeBool</Type>
+                <Editable value="false" />
+                <Value value="false" />
+              </Item>
+			  <Item type="ClipTagFloatAttribute">
+                <Name>BlockFromThisVehicleMoving</Name>
+                <Type>kTypeBool</Type>
+                <Editable value="false" />
+                <Value value="false" />
+              </Item>
+            </Attributes>
+          </Property>
+        </Item>
+      </Actions>
+    </Item>
+	<Item>
+      <Name>Fixup To GetIn Point Tags</Name>
+      <Actions>
+        <Item>
+          <Name>Add Fixup To GetIn Point Tag</Name>
+          <Property>
+            <Name>FixupToGetInPoint</Name>
+            <Attributes>
+			  <Item type="ClipTagIntAttribute">
+                <Name>GetInPoint</Name>
+                <Type>kTypeInt</Type>
+                <Editable value="false" />
+                <Value value="1" />
+                <MinValue value="-2147483648" />
+                <MaxValue value="2147483647" />
+                <DeltaValue value="1" />
+              </Item>
+            </Attributes>
+          </Property>
+        </Item>
+      </Actions>
+    </Item>
+    <Item>
+      <Name>Foot Tags</Name>
+      <Actions>
+        <Item>
+          <Name>Add Right Heel</Name>
+          <Property>
+            <Name>Foot</Name>
+            <Attributes>
+              <Item type="ClipTagBoolAttribute">
+                <Name>Heel</Name>
+                <Type>kTypeBool</Type>
+                <Editable value="false" />
+                <Value value="true" />
+              </Item>
+              <Item type="ClipTagBoolAttribute">
+                <Name>Right</Name>
+                <Type>kTypeBool</Type>
+                <Editable value="false" />
+                <Value value="true" />
+              </Item>
+            </Attributes>
+          </Property>
+        </Item>
+        <Item>
+          <Name>Add Left Heel</Name>
+          <Property>
+            <Name>Foot</Name>
+            <Attributes>
+              <Item type="ClipTagBoolAttribute">
+                <Name>Heel</Name>
+                <Type>kTypeBool</Type>
+                <Editable value="false" />
+                <Value value="true" />
+              </Item>
+              <Item type="ClipTagBoolAttribute">
+                <Name>Right</Name>
+                <Type>kTypeBool</Type>
+                <Editable value="false" />
+                <Value value="false" />
+              </Item>
+            </Attributes>
+          </Property>
+        </Item>
+      </Actions>
+    </Item>
+	
+	<Item>
+      <Name>Leg Ik Options</Name>
+      <Actions>
+        <Item>
+          <Name>Add Right Foot</Name>
+          <Property>
+            <Name>LegsIkOptions</Name>
+            <Attributes>
+              <Item type="ClipTagBoolAttribute">
+                <Name>LockFootHeight</Name>
+                <Type>kTypeBool</Type>
+                <Editable value="false" />
+                <Value value="true" />
+              </Item>
+              <Item type="ClipTagBoolAttribute">
+                <Name>Right</Name>
+                <Type>kTypeBool</Type>
+                <Editable value="false" />
+                <Value value="true" />
+              </Item>
+            </Attributes>
+          </Property>
+        </Item>
+       <Item>
+          <Name>Add left Foot</Name>
+          <Property>
+            <Name>LegsIkOptions</Name>
+            <Attributes>
+              <Item type="ClipTagBoolAttribute">
+                <Name>LockFootHeight</Name>
+                <Type>kTypeBool</Type>
+                <Editable value="false" />
+                <Value value="true" />
+              </Item>
+              <Item type="ClipTagBoolAttribute">
+                <Name>Right</Name>
+                <Type>kTypeBool</Type>
+                <Editable value="false" />
+                <Value value="false" />
+              </Item>
+            </Attributes>
+          </Property>
+        </Item>
+      </Actions>
+    </Item>
+	
+    <Item>
+      <Name>Cutscene Tags</Name>
+      <Actions>
+        <Item>
+          <Name>Add tag sync blend out tag</Name>
+          <Property>
+            <Name>TagSyncBlendOut</Name>
+            <Attributes />
+          </Property>
+        </Item>
+        <Item>
+          <Name>Add enter exit vehicle tag</Name>
+          <Property>
+            <Name>CutsceneEnterExitVehicle</Name>
+            <Attributes>
+              <Item type="ClipTagHashStringAttribute">
+                <Name>VehicleSceneHandle</Name>
+                <Type>kTypeHashString</Type>
+                <Editable value="true" />
+              </Item>
+              <Item type="ClipTagIntAttribute">
+                <Name>SeatIndex</Name>
+                <Type>kTypeInt</Type>
+                <Editable value="true" />
+                <Value value="0" />
+                <MinValue value="0" />
+                <MaxValue value="99" />
+                <DeltaValue value="1" />
+              </Item>
+              <Item type="ClipTagFloatAttribute">
+                <Name>BlendIn</Name>
+                <Type>kTypeFloat</Type>
+                <Editable value="true" />
+                <Value value="0.25" />
+                <MinValue value="0.0" />
+                <MaxValue value="100.0" />
+                <DeltaValue value="0.01" />
+              </Item>
+              <Item type="ClipTagFloatAttribute">
+                <Name>BlendOut</Name>
+                <Type>kTypeFloat</Type>
+                <Editable value="true" />
+                <Value value="0.25" />
+                <MinValue value="0.0" />
+                <MaxValue value="100.0" />
+                <DeltaValue value="0.01" />
+              </Item>
+            </Attributes>
+          </Property>
+        </Item>
+      </Actions>
+    </Item>
+    <Item>
+      <Name>Object Tags</Name>
+      <Actions>
+        <Item>
+          <Name>Add Object</Name>
+          <Property>
+            <Name>Object</Name>
+            <Attributes>
+              <Item type="ClipTagBoolAttribute">
+                <Name>Release</Name>
+                <Type>kTypeBool</Type>
+                <Editable value="false" />
+                <Value value="false" />
+              </Item>
+              <Item type="ClipTagBoolAttribute">
+                <Name>Destroy</Name>
+                <Type>kTypeBool</Type>
+                <Editable value="false" />
+                <Value value="false" />
+              </Item>
+              <Item type="ClipTagBoolAttribute">
+                <Name>Create</Name>
+                <Type>kTypeBool</Type>
+                <Editable value="false" />
+                <Value value="false" />
+              </Item>
+            </Attributes>
+          </Property>
+        </Item>
+      </Actions>
+    </Item>
+    <Item>
+      <Name>Door Tags</Name>
+      <Actions>
+        <Item>
+          <Name>Add Start Door</Name>
+          <Property>
+            <Name>Door</Name>
+            <Attributes>
+              <Item type="ClipTagBoolAttribute">
+                <Name>Start</Name>
+                <Type>kTypeBool</Type>
+                <Editable value="false" />
+                <Value value="true" />
+              </Item>
+            </Attributes>
+          </Property>
+        </Item>
+        <Item>
+          <Name>Add End Door</Name>
+          <Property>
+            <Name>Door</Name>
+            <Attributes>
+              <Item type="ClipTagBoolAttribute">
+                <Name>Start</Name>
+                <Type>kTypeBool</Type>
+                <Editable value="false" />
+                <Value value="false" />
+              </Item>
+            </Attributes>
+          </Property>
+        </Item>
+      </Actions>
+    </Item>
+    <Item>
+      <Name>Fire Tags</Name>
+      <Actions>
+        <Item>
+          <Name>Add Fire 1</Name>
+          <Property>
+            <Name>Fire</Name>
+            <Attributes>
+              <Item type="ClipTagIntAttribute">
+                <Name>Index</Name>
+                <Type>kTypeInt</Type>
+                <Editable value="false" />
+                <Value value="1" />
+                <MinValue value="-2147483648" />
+                <MaxValue value="2147483647" />
+                <DeltaValue value="1" />
+              </Item>
+            </Attributes>
+          </Property>
+        </Item>
+        <Item>
+          <Name>Add Fire 2</Name>
+          <Property>
+            <Name>Fire</Name>
+            <Attributes>
+              <Item type="ClipTagIntAttribute">
+                <Name>Index</Name>
+                <Type>kTypeInt</Type>
+                <Editable value="false" />
+                <Value value="2" />
+                <MinValue value="-2147483648" />
+                <MaxValue value="2147483647" />
+                <DeltaValue value="1" />
+              </Item>
+            </Attributes>
+          </Property>
+        </Item>
+      </Actions>
+    </Item>
+    <Item>
+      <Name>Mover Fixup Tags</Name>
+      <Actions>
+        <Item>
+          <Name>Add Mover Fixup</Name>
+          <Property>
+            <Name>MoverFixup</Name>
+            <Attributes>
+              <Item type="ClipTagBoolAttribute">
+                <Name>Translation</Name>
+                <Type>kTypeBool</Type>
+                <Editable value="false" />
+                <Value value="true" />
+              </Item>
+              <Item type="ClipTagBoolAttribute">
+                <Name>TransX</Name>
+                <Type>kTypeBool</Type>
+                <Editable value="false" />
+                <Value value="true" />
+              </Item>
+              <Item type="ClipTagBoolAttribute">
+                <Name>TransY</Name>
+                <Type>kTypeBool</Type>
+                <Editable value="false" />
+                <Value value="true" />
+              </Item>
+              <Item type="ClipTagBoolAttribute">
+                <Name>TransZ</Name>
+                <Type>kTypeBool</Type>
+                <Editable value="false" />
+                <Value value="true" />
+              </Item>
+              <Item type="ClipTagBoolAttribute">
+                <Name>Rotation</Name>
+                <Type>kTypeBool</Type>
+                <Editable value="false" />
+                <Value value="true" />
+              </Item>
+            </Attributes>
+          </Property>
+        </Item>
+      </Actions>
+    </Item>
+    <Item>
+      <Name>Paired Clip Tags</Name>
+      <Actions>
+        <Item>
+          <Name>Add Paired Clip Tag</Name>
+          <Property>
+            <Name>PairedClip</Name>
+            <Attributes>
+              <Item type="ClipTagHashStringAttribute">
+                <Name>PairedClipName</Name>
+                <Type>kTypeHashString</Type>
+                <Editable value="true" />
+              </Item>
+              <Item type="ClipTagHashStringAttribute">
+                <Name>PairedClipSetName</Name>
+                <Type>kTypeHashString</Type>
+                <Editable value="true" />
+              </Item>
+            </Attributes>
+          </Property>
+        </Item>
+      </Actions>
+    </Item>
+    <Item>
+      <Name>Distance Marker Tags</Name>
+      <Actions>
+        <Item>
+          <Name>Add Distance Marker</Name>
+          <Property>
+            <Name>DistanceMarker</Name>
+            <Attributes>
+              <Item type="ClipTagFloatAttribute">
+                <Name>Distance</Name>
+                <Type>kTypeFloat</Type>
+                <Editable value="false" />
+                <Value value="0.000000" />
+                <MinValue value="-340282343469402360000000000000000000.000000" />
+                <MaxValue value="340282343469402360000000000000000000.000000" />
+                <DeltaValue value="1.000000" />
+              </Item>
+            </Attributes>
+          </Property>
+        </Item>
+      </Actions>
+    </Item>
+    <Item>
+      <Name>Sweep Marker Tags</Name>
+      <Actions>
+        <Item>
+          <Name>Add Sweep Marker</Name>
+          <Property>
+            <Name>SweepMarker</Name>
+            <Attributes>
+              <Item type="ClipTagFloatAttribute">
+                <Name>SweepMinYaw</Name>
+                <Type>kTypeFloat</Type>
+                <Editable value="false" />
+                <Value value="0.000000" />
+                <MinValue value="-340282343469402360000000000000000000.000000" />
+                <MaxValue value="340282343469402360000000000000000000.000000" />
+                <DeltaValue value="1.000000" />
+              </Item>
+              <Item type="ClipTagFloatAttribute">
+                <Name>SweepMaxYaw</Name>
+                <Type>kTypeFloat</Type>
+                <Editable value="false" />
+                <Value value="0.000000" />
+                <MinValue value="-340282343469402360000000000000000000.000000" />
+                <MaxValue value="340282343469402360000000000000000000.000000" />
+                <DeltaValue value="1.000000" />
+              </Item>
+              <Item type="ClipTagFloatAttribute">
+                <Name>SweepPitch</Name>
+                <Type>kTypeFloat</Type>
+                <Editable value="false" />
+                <Value value="0.000000" />
+                <MinValue value="-340282343469402360000000000000000000.000000" />
+                <MaxValue value="340282343469402360000000000000000000.000000" />
+                <DeltaValue value="1.000000" />
+              </Item>
+            </Attributes>
+          </Property>
+        </Item>
+      </Actions>
+    </Item>
+    <Item>
+      <Name>Interruptible Tags</Name>
+      <Actions>
+        <Item>
+          <Name>Add Interrupt</Name>
+          <Property>
+            <Name>Interruptible</Name>
+            <Attributes />
+          </Property>
+        </Item>
+        <Item>
+          <Name>Add Walk Interrupt</Name>
+          <Property>
+            <Name>WalkInterruptible</Name>
+            <Attributes />
+          </Property>
+        </Item>
+        <Item>
+          <Name>Add Run Interrupt</Name>
+          <Property>
+            <Name>RunInterruptible</Name>
+            <Attributes />
+          </Property>
+        </Item>
+      </Actions>
+    </Item>
+    <Item>
+      <Name>IK Tags</Name>
+      <Actions>
+        <Item>
+          <Name>Add IK</Name>
+          <Property>
+            <Name>Ik</Name>
+            <Attributes>
+              <Item type="ClipTagBoolAttribute">
+                <Name>On</Name>
+                <Type>kTypeBool</Type>
+                <Editable value="false" />
+                <Value value="true" />
+              </Item>
+              <Item type="ClipTagBoolAttribute">
+                <Name>Right</Name>
+                <Type>kTypeBool</Type>
+                <Editable value="false" />
+                <Value value="false" />
+              </Item>
+            </Attributes>
+          </Property>
+        </Item>
+      </Actions>
+    </Item>
+    <Item>
+      <Name>MoVE Event Tags</Name>
+      <Actions>
+        <Item>
+          <Name>Add MoVE Event</Name>
+          <Property>
+            <Name>MoveEvent</Name>
+            <Attributes>
+              <Item type="ClipTagHashStringAttribute">
+                <Name>MoveEvent</Name>
+                <Type>kTypeHashString</Type>
+                <Editable value="true" />
+                <Value />
+              </Item>
+            </Attributes>
+          </Property>
+        </Item>
+      </Actions>
+    </Item>
+    <Item>
+      <Name>Synchronizer Tags</Name>
+      <Actions>
+        <Item>
+          <Name>Add Zero Weight</Name>
+          <Property>
+            <Name>Synchronizer</Name>
+            <Attributes>
+              <Item type="ClipTagBoolAttribute">
+                <Name>ZeroWeight</Name>
+                <Type>kTypeBool</Type>
+                <Editable value="false" />
+                <Value value="true" />
+              </Item>
+            </Attributes>
+          </Property>
+        </Item>
+      </Actions>
+    </Item>
+    <Item>
+      <Name>ObjectVfx Tags</Name>
+      <Actions>
+        <Item>
+          <Name>Add ObjectVfx</Name>
+          <Property>
+            <Name>ObjectVfx</Name>
+            <Attributes>
+              <Item type="ClipTagBoolAttribute">
+                <Name>Register</Name>
+                <Type>kTypeBool</Type>
+                <Editable value="true" />
+                <Value value="false" />
+              </Item>
+              <Item type="ClipTagBoolAttribute">
+                <Name>Trigger</Name>
+                <Type>kTypeBool</Type>
+                <Editable value="true" />
+                <Value value="false" />
+              </Item>
+              <Item type="ClipTagHashStringAttribute">
+                <Name>VFXName</Name>
+                <Type>kTypeHashString</Type>
+                <Editable value="true" />
+                <Value />
+              </Item>
+            </Attributes>
+          </Property>
+        </Item>
+      </Actions>
+    </Item>
+    <Item>
+      <Name>AdjustAnimVel Tags</Name>
+      <Actions>
+        <Item>
+          <Name>Add AdjustAnimVel</Name>
+          <Property>
+            <Name>AdjustAnimVel</Name>
+            <Attributes>
+              <Item type="ClipTagBoolAttribute">
+                <Name>Start</Name>
+                <Type>kTypeBool</Type>
+                <Editable value="true" />
+                <Value value="false" />
+              </Item>
+            </Attributes>
+          </Property>
+        </Item>
+      </Actions>
+    </Item>
+    <Item>
+      <Name>VisibleToScript Tags</Name>
+      <Actions>
+        <Item>
+          <Name>Add VisibleToScript</Name>
+          <Property>
+            <Name>VisibleToScript</Name>
+            <Attributes>
+              <Item type="ClipTagHashStringAttribute">
+                <Name>Event</Name>
+                <Type>kTypeHashString</Type>
+                <Editable value="true" />
+                <Value />
+              </Item>
+            </Attributes>
+          </Property>
+        </Item>
+      </Actions>
+    </Item>
+    <Item>
+      <Name>End Tags</Name>
+      <Actions>
+        <Item>
+          <Name>Add End</Name>
+          <Property>
+            <Name>VisibleToScript</Name>
+            <Attributes>
+              <Item type="ClipTagHashStringAttribute">
+                <Name>Event</Name>
+                <Type>kTypeHashString</Type>
+                <Editable value="false" />
+                <Value value="End" />
+              </Item>
+            </Attributes>
+          </Property>
+        </Item>
+      </Actions>
+    </Item>
+    <Item>
+      <Name>ShellEjected Tags</Name>
+      <Actions>
+        <Item>
+          <Name>Add ShellEjected</Name>
+          <Property>
+            <Name>ShellEjected</Name>
+            <Attributes />
+          </Property>
+        </Item>
+      </Actions>
+    </Item>
+    <Item>
+      <Name>Smash Tags</Name>
+      <Actions>
+        <Item>
+          <Name>Add Smash</Name>
+          <Property>
+            <Name>Smash</Name>
+            <Attributes />
+          </Property>
+        </Item>
+      </Actions>
+    </Item>
+    <Item>
+      <Name>CanSwitchToNm Tags</Name>
+      <Actions>
+        <Item>
+          <Name>Add CanSwitchToNm</Name>
+          <Property>
+            <Name>CanSwitchToNm</Name>
+            <Attributes />
+          </Property>
+        </Item>
+      </Actions>
+    </Item>
+    <Item>
+      <Name>StartEngine Tags</Name>
+      <Actions>
+        <Item>
+          <Name>Add StartEngine</Name>
+          <Property>
+            <Name>StartEngine</Name>
+            <Attributes />
+          </Property>
+        </Item>
+      </Actions>
+    </Item>
+    <Item>
+      <Name>Audio Tags</Name>
+      <Actions>
+        <Item>
+          <Name>Add Audio</Name>
+          <Property>
+            <Name>Audio</Name>
+            <Attributes>
+              <Item type="ClipTagHashStringAttribute">
+                <Name>Id</Name>
+                <Type>kTypeHashString</Type>
+                <Editable value="true" />
+                <Value value="false" />
+              </Item>
+            </Attributes>
+          </Property>
+        </Item>
+      </Actions>
+    </Item>
+	  <Item>
+		  <Name>MeleeFacialAnim Tags</Name>
+		  <Actions>
+			  <Item>
+				  <Name>Add Tag</Name>
+				  <Property>
+					  <Name>MeleeFacialAnim</Name>
+					  <Attributes>
+						  <Item type="ClipTagHashStringAttribute">
+							  <Name>Id</Name>
+							  <Type>kTypeHashString</Type>
+							  <Editable value="true" />
+							  <Value value="false" />
+						  </Item>
+					  </Attributes>
+				  </Property>
+			  </Item>
+		  </Actions>
+	  </Item>
+    <Item>
+      <Name>Scenario Tags</Name>
+      <Actions>
+        <Item>
+          <Name>Add FallExit</Name>
+          <Property>
+            <Name>FallExit</Name>
+            <Attributes />
+          </Property>
+        </Item>
+      </Actions>
+    </Item>
+    <Item>
+      <Name>SwitchToRagdoll Tags</Name>
+      <Actions>
+        <Item>
+          <Name>Add SwitchToRagdoll</Name>
+          <Property>
+            <Name>SwitchToRagdoll</Name>
+            <Attributes />
+          </Property>
+        </Item>
+      </Actions>
+    </Item>
+    <Item>
+      <Name>Detonation Tags</Name>
+      <Actions>
+        <Item>
+          <Name>Add Detonation</Name>
+          <Property>
+            <Name>Detonation</Name>
+            <Attributes />
+          </Property>
+        </Item>
+      </Actions>
+    </Item>
+    <Item>
+      <Name>FlashLight Tags</Name>
+      <Actions>
+        <Item>
+          <Name>Add FlashLight</Name>
+          <Property>
+            <Name>FlashLight</Name>
+            <Attributes>
+              <Item type="ClipTagHashStringAttribute">
+                <Name>FlashLightName</Name>
+                <Type>kTypeHashString</Type>
+                <Editable value="true" />
+                <Value />
+              </Item>
+              <Item type="ClipTagBoolAttribute">
+                <Name>FlashLightOn</Name>
+                <Type>kTypeBool</Type>
+                <Editable value="true"/>
+                <Value />
+              </Item>
+            </Attributes>
+          </Property>
+        </Item>
+      </Actions>
+    </Item>
+  </ActionGroups>
+</ClipTagMetadataManager>

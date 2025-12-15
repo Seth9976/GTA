@@ -1,0 +1,7 @@
+SCRIPT
+	INT A = 2
+	INT B = 3
+	INT C = B + 3
+	INT D
+	D = 4
+ENDSCRIPT

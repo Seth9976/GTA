@@ -1,0 +1,420 @@
+﻿<rsg:RsUserControl x:Class="RSG.Automation.View.JobDataGridControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:rsg="http://schemas.rockstargames.com/2013/xaml/editor"
+             xmlns:local="clr-namespace:RSG.Automation.View"
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="300">
+
+    <UserControl.Resources>
+        <rsg:VisibilityToBooleanConverter x:Key="VisibilityToBooleanConverter" />
+        <rsg:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />        
+        <rsg:StringCollectionToStringConverter x:Key="StringCollectionToStringConverter" />
+        <rsg:StringCollectionToSingleLineStringConverter x:Key="StringCollectionToSingleLineStringConverter" />
+        <rsg:InvertedBooleanToVisibilityConverter x:Key="InvertedBooleanToVisibilityConverter" />
+
+        <BitmapImage x:Key="DefaultUserImage" UriSource="Resources/DefaultUser.png" />
+
+        <!-- Changelist Column Changelist Trigger Template -->
+        <DataTemplate x:Key="ChangelistTriggerChangelistColumn">
+            <TextBlock>
+                <Hyperlink Command="{x:Static rsg:RockstarCommands.ShellExecute}"
+                           CommandParameter="{Binding ChangelistUri}">
+                    <TextBlock Text="{Binding Trigger.Changelist}">
+                        <TextBlock.Style>
+                            <Style TargetType="{x:Type TextBlock}"
+                                   BasedOn="{StaticResource {x:Type TextBlock}}">
+                                <!-- Defaults -->
+                                <Setter Property="FontWeight" Value="Normal" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding OwnedByCurrentUser}"
+                                                 Value="True">
+                                        <Setter Property="FontWeight"
+                                                Value="Bold" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                        <TextBlock.ToolTip>
+                            <TextBlock Text="{Binding Trigger.Changelist, StringFormat='Perforce Changelist: {0}'}" />
+                        </TextBlock.ToolTip>
+                    </TextBlock>
+                </Hyperlink>
+            </TextBlock>
+        </DataTemplate>
+        
+        <!-- Changelist Column User Trigger Template -->
+        <DataTemplate x:Key="UserTriggerChangelistColumn">
+            <TextBlock Text="N/A">
+                <TextBlock.Style>
+                    <Style TargetType="{x:Type TextBlock}"
+                           BasedOn="{StaticResource {x:Type TextBlock}}">
+                        <Setter Property="FontWeight" Value="Normal" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding OwnedByCurrentUser}"
+                                         Value="True">
+                                <Setter Property="FontWeight"
+                                        Value="Bold" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+                <TextBlock.ToolTip>
+                    <TextBlock Text="Job not trigger by Perforce Changelist." />
+                </TextBlock.ToolTip>
+            </TextBlock>
+        </DataTemplate>
+
+        <!-- Changelist Column Template Selector -->
+        <local:TriggerTemplateSelector x:Key="ChangelistColumnSelector" 
+                                       ChangelistTriggerTemplate="{StaticResource ChangelistTriggerChangelistColumn}"
+                                       UserTriggerTemplate="{StaticResource UserTriggerChangelistColumn}"
+                                       DefaultTemplate="{StaticResource UserTriggerChangelistColumn}" />
+
+        <!--
+            Job DataGrid: Context Menu for showing/hiding columns.
+        -->
+        <rsg:RsContextMenu x:Key="JobHeaderContextMenu"
+                           ItemsSource="{Binding RelativeSource={RelativeSource AncestorType={x:Type DataGrid}},
+                                                 Path=Columns}">
+            <rsg:RsContextMenu.ItemContainerStyle>
+                <Style BasedOn="{StaticResource {x:Type rsg:RsMenuItem}}"
+                       TargetType="rsg:RsMenuItem">
+                    <Setter Property="IsCheckable"
+                            Value="True" />
+                    <Setter Property="Header"
+                            Value="{Binding Header}" />
+                    <Setter Property="IsChecked"
+                            Value="{Binding Visibility,
+                                            Converter={StaticResource VisibilityToBooleanConverter}}" />
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding Header}"
+                                     Value="{x:Null}">
+                            <Setter Property="Header"
+                                    Value="{Binding Path=(ToolTipService.ToolTip)}" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding Header}"
+                                     Value="Name">
+                            <Setter Property="IsEnabled"
+                                    Value="False" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </rsg:RsContextMenu.ItemContainerStyle>
+        </rsg:RsContextMenu>
+        
+        <Style BasedOn="{StaticResource {x:Type DataGridColumnHeader}}"
+               TargetType="{x:Type DataGridColumnHeader}">
+            <Setter Property="ContextMenu"
+                    Value="{StaticResource JobHeaderContextMenu}" />
+        </Style>
+
+        <!-- Job DataGrid: Context Menu for each Job row -->
+        <Style BasedOn="{StaticResource {x:Type DataGridRow}}"
+               TargetType="{x:Type DataGridRow}">
+            <Setter Property="rsg:ContextMenuProperties.ContextMenuIdentifier"
+                    Value="{Binding Source={x:Static local:AutomationMonitorCommandIds.JobContextMenu}}" />
+        </Style>
+    </UserControl.Resources>
+
+    <!-- Main Jobs Display -->
+    <DataGrid Grid.Row="0"
+                Name="JobDataGrid"
+                ItemsSource="{Binding Jobs}"
+                AutoGenerateColumns="False"
+                BorderThickness="0"
+                CanUserReorderColumns="True"
+                CanUserResizeRows="False"
+                GridLinesVisibility="None"
+                HeadersVisibility="Column"
+                IsTextSearchEnabled="True"
+                SelectionMode="Extended"
+                SelectionUnit="FullRow"
+                TextSearch.TextPath="Name"
+                VirtualizingStackPanel.IsVirtualizing="True"
+                VirtualizingStackPanel.ScrollUnit="Item"
+                VirtualizingStackPanel.VirtualizationMode="Recycling"
+                rsg:ContextMenuProperties.ContextCommandParameter="{Binding}"
+                Visibility="{Binding HasJobs, Converter={StaticResource BooleanToVisibilityConverter}}"
+                SelectionChanged="DataGrid_SelectionChanged">
+        <DataGrid.Columns>
+            <DataGridTemplateColumn x:Name="JobIDColumn"
+                                Width="240"
+                                Header="Job ID"
+                                IsReadOnly="True"
+                                SortMemberPath="Id"
+                                ToolTipService.ToolTip="Unique Job identifier.">
+                <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Id}">
+                            <TextBlock.Style>
+                                <Style TargetType="{x:Type TextBlock}"
+                                        BasedOn="{StaticResource {x:Type TextBlock}}">
+                                    <!-- Defaults -->
+                                    <Setter Property="FontWeight" Value="Normal" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding OwnedByCurrentUser}"
+                                                        Value="True">
+                                            <Setter Property="FontWeight"
+                                                    Value="Bold" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+            <DataGridTemplateColumn x:Name="JobTriggerChangelist"
+                                Width="70"
+                                Header="Changelist"
+                                IsReadOnly="True"
+                                SortMemberPath="Trigger.Changelist"
+                                ToolTipService.ToolTip="Job trigger changelist (if available)."
+                                CellTemplateSelector="{StaticResource ChangelistColumnSelector}" />
+            <DataGridTemplateColumn x:Name="JobTriggerUsernameColumn"
+                                Width="120"
+                                Header="Username"
+                                IsReadOnly="True"
+                                SortMemberPath="Trigger.Username"
+                                ToolTipService.ToolTip="Job trigger username.">
+                <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                        <TextBlock>
+                            <Hyperlink Command="{x:Static rsg:RockstarCommands.ShellExecute}"
+                                        CommandParameter="{Binding MailToUri}">
+                                <TextBlock Text="{Binding Trigger.Username}">
+                                    <!--  Username Tooltip: username image and email link.  -->
+                                    <TextBlock.ToolTip>
+                                        <ToolTip>
+                                            <StackPanel Orientation="Horizontal" Margin="5">
+                                                <Image Source="{Binding User.Image, FallbackValue={StaticResource DefaultUserImage}, TargetNullValue={StaticResource DefaultUserImage}}" Width="120" Height="160" />
+                                                <Separator Width="5" Height="0" />
+                                                <StackPanel Orientation="Vertical">
+                                                    <TextBlock Text="{Binding Trigger.Username, StringFormat='Username: {0}'}" />
+                                                    <TextBlock Text="{Binding User.Email, StringFormat='Email Address: {0}'}" />
+                                                    <TextBlock Text="{Binding User.JobTitle, StringFormat='Title: {0}'}" />
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </ToolTip>
+                                    </TextBlock.ToolTip>
+                                    <TextBlock.Style>
+                                        <Style TargetType="{x:Type TextBlock}"
+                                                BasedOn="{StaticResource {x:Type TextBlock}}">
+                                            <Setter Property="FontWeight"
+                                                    Value="Normal" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding OwnedByCurrentUser}"
+                                                                Value="True">
+                                                    <Setter Property="FontWeight"
+                                                            Value="Bold" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </Hyperlink>
+                        </TextBlock>
+                    </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+            <DataGridTemplateColumn x:Name="JobPriority"
+                                Width="65"
+                                Header="Priority"
+                                IsReadOnly="True"
+                                SortMemberPath="Priority"
+                                ToolTipService.ToolTip="Current Job priority.">
+                <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Priority}">
+                            <TextBlock.Style>
+                                <Style TargetType="{x:Type TextBlock}"
+                                        BasedOn="{StaticResource {x:Type TextBlock}}">
+                                    <!-- Defaults -->
+                                    <Setter Property="FontWeight" Value="Normal" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding OwnedByCurrentUser}"
+                                                        Value="True">
+                                            <Setter Property="FontWeight"
+                                                    Value="Bold" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+            <DataGridTemplateColumn x:Name="FilesColumn"
+                                Width="250"
+                                Header="Files"
+                                IsReadOnly="True"
+                                CanUserSort="False"
+                                ToolTipService.ToolTip="Files">
+                <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Trigger.Files, Converter={StaticResource StringCollectionToSingleLineStringConverter}}">
+                            <TextBlock.ToolTip>
+                                <ToolTip>
+                                    <TextBlock Text="{Binding Trigger.Files, Converter={StaticResource StringCollectionToStringConverter}}" />
+                                </ToolTip>
+                            </TextBlock.ToolTip>
+                            <TextBlock.Style>
+                                <Style TargetType="{x:Type TextBlock}"
+                                        BasedOn="{StaticResource {x:Type TextBlock}}">
+                                    <!-- Defaults -->
+                                    <Setter Property="FontWeight" Value="Normal" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding OwnedByCurrentUser}"
+                                                        Value="True">
+                                            <Setter Property="FontWeight"
+                                                    Value="Bold" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+            <DataGridTemplateColumn x:Name="JobSubmittedAtColumn"
+                                Width="120"
+                                Header="Submitted At"
+                                IsReadOnly="True"
+                                SortMemberPath="SubmittedAt"
+                                ToolTipService.ToolTip="Submission timestamp of output files.">
+                <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding SubmittedAt}">
+                            <TextBlock.Style>
+                                <Style TargetType="{x:Type TextBlock}"
+                                        BasedOn="{StaticResource {x:Type TextBlock}}">
+                                    <!-- Defaults -->
+                                    <Setter Property="FontWeight" Value="Normal" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding OwnedByCurrentUser}"
+                                                        Value="True">
+                                            <Setter Property="FontWeight"
+                                                    Value="Bold" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+            <DataGridTemplateColumn x:Name="ProcessedAtColumn"
+                                Width="120"
+                                Header="Processed At"
+                                IsReadOnly="True"
+                                SortMemberPath="ProcessedAt"
+                                ToolTipService.ToolTip="Processing timestamp when job started.">
+                <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding ProcessedAt}">
+                            <TextBlock.Style>
+                                <Style TargetType="{x:Type TextBlock}"
+                                        BasedOn="{StaticResource {x:Type TextBlock}}">
+                                    <!-- Defaults -->
+                                    <Setter Property="FontWeight" Value="Normal" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding OwnedByCurrentUser}"
+                                                        Value="True">
+                                            <Setter Property="FontWeight"
+                                                    Value="Bold" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+            <DataGridTemplateColumn x:Name="ProcessingTimeColumn"
+                                Width="110"
+                                Header="Processing Time"
+                                IsReadOnly="True"
+                                SortMemberPath="ProcessingTime"
+                                ToolTipService.ToolTip="Time taken processing job.">
+                <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding ProcessingTime}">
+                            <TextBlock.Style>
+                                <Style TargetType="{x:Type TextBlock}"
+                                        BasedOn="{StaticResource {x:Type TextBlock}}">
+                                    <!-- Defaults -->
+                                    <Setter Property="FontWeight" Value="Normal" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding OwnedByCurrentUser}"
+                                                        Value="True">
+                                            <Setter Property="FontWeight"
+                                                    Value="Bold" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+            <DataGridTemplateColumn x:Name="ProcessingHostColumn"
+                                Width="100"
+                                Header="Processing Host"
+                                IsReadOnly="True"
+                                SortMemberPath="ProcessingHost"
+                                ToolTipService.ToolTip="Processing host for this job.">
+                <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding ProcessingHost}">
+                            <TextBlock.Style>
+                                <Style TargetType="{x:Type TextBlock}"
+                                        BasedOn="{StaticResource {x:Type TextBlock}}">
+                                    <!-- Defaults -->
+                                    <Setter Property="FontWeight" Value="Normal" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding OwnedByCurrentUser}"
+                                                        Value="True">
+                                            <Setter Property="FontWeight"
+                                                    Value="Bold" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+            <DataGridTemplateColumn x:Name="JobStateColumn"
+                                Width="80"
+                                Header="State"
+                                IsReadOnly="True"
+                                SortMemberPath="State"
+                                ToolTipService.ToolTip="Current Job state.">
+                <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding State}">
+                            <TextBlock.Style>
+                                <Style TargetType="{x:Type TextBlock}"
+                                        BasedOn="{StaticResource {x:Type TextBlock}}">
+                                    <!-- Defaults -->
+                                    <Setter Property="FontWeight" Value="Normal" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding OwnedByCurrentUser}"
+                                                        Value="True">
+                                            <Setter Property="FontWeight"
+                                                    Value="Bold" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>                
+        </DataGrid.Columns>
+    </DataGrid>
+</rsg:RsUserControl>
+

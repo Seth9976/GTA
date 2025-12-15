@@ -1,0 +1,37 @@
+﻿<#@ template language="C#" #>
+<#@ assembly name="System.Core" #>
+<#@ import namespace="System.Linq" #>
+<#@ import namespace="System.Text" #>
+<#@ import namespace="System.Collections.Generic" #>
+<#@ import namespace="ModelGeneratorLib.SchemaModel" #>
+using ModelLib.CustomAttributes;
+
+namespace model {
+
+<# foreach(AttributeModel attribute in attributes) { #>
+	[<#= attribute.name #><# if(!string.IsNullOrEmpty(attribute.value)){ #>(<#= attribute.value #>)<# } #>]
+<# } #>
+	public enum <#= name #> {
+<#
+for(int i=0; i<values.Count(); i++){
+	ValueModel value = values[i];
+	foreach(AttributeModel attribute in value.attributes){
+#>
+		[<#= attribute.name #><# if(!string.IsNullOrEmpty(attribute.value)){ #>(<#= attribute.value #>)<# } #>]
+<#
+	}
+	if(i==values.Count()-1){
+#>
+		<#= value.value #>
+<#
+	}
+	else{
+#>
+		<#= value.value #>,
+<#
+	}
+}	
+#>
+	}
+
+}

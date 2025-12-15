@@ -1,0 +1,27 @@
+<?xml version='1.0'?>
+<!-- 
+ 	File: %RS_TOOLSCONFIG%/automation/AnimationJobProcessor.xml
+	Description: Animation Package.
+ 	
+	Author: David Muir <david.muir@rockstarnorth.com>
+ 	Date: 8 August 2012
+ 	
+ 	Edit: Luke Openshaw <luke.openshaw@rockstarnorth.com>
+ 	Date: 14 August 2012
+
+ 	Edit: Travis Primm <travis.primm@rockstarsandiego.com>
+ 	Date: 18 Oct 2013
+-->
+<Parameters>
+  <!--
+      Parameter to point to command for packaging ingame anim data.
+  -->
+  <Parameter name="Package Command" type="string" value="$(toolsroot)\script\util\anim\ingame\package_anims.bat"/>
+  <Parameter name="Input Zip Directory" type="string" value="$(export)\anim\ingame"/>  
+  <!--<Parameter name="Package Command Arguments" type="string" value="$(export)\anim\ingame"/>  -->
+  <Parameter name="Asset Dependency Directory" type="string" value="$(assets)\anim\ingame;$(art)\anim\export_mb"/>  
+  <Parameter name="Upload With Errors" type="bool" value="true"/>   
+  <Parameter name="Content Wildcard" type="string" value="*.*"/>  
+  <Parameter name="Sync to Label" type="bool" value="false"/>  
+  <Parameter name="Print Build Output" type="bool" value="false"/>  
+</Parameters>

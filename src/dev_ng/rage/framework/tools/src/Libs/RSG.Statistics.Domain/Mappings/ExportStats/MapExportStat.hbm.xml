@@ -1,0 +1,61 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping assembly="RSG.Statistics.Domain" namespace="RSG.Statistics.Domain.Entities.ExportStats" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="MapExportStat">
+    <!-- DomainEntityBase Properties -->
+    <id name="Id" generator="native" />
+    <property name="CreatedOn" not-null="true" />
+    
+    <!-- MapExportStat Properties -->
+    <property name="ModifiedOn" not-null="true" />
+    <property name="Start" not-null="true" index="StartIdx" />
+    <property name="End" index="EndIdx" />
+    <property name="Username" not-null="true" index="UsernameIdx" />
+    <property name="MachineName" not-null="true" />
+    <property name="ExportType" not-null="true" />
+    <property name="ToolsVersion" />
+    <property name="XGEEnabled" />
+    <property name="XGEStandalone" />
+    <property name="XGEForceCPUCount" />
+    <property name="Success" />
+    <property name="ExportNumber" not-null="true" />
+    
+    <property name="ProcessorName" />
+    <property name="ProcessorCores" />
+    <property name="InstalledMemory" />
+    <property name="PrivateBytesStart" />
+    <property name="PrivateBytesEnd" />
+
+    <!-- many-to-many link for sections -->
+    <set name="MapSections" table="MapExportStat_MapSection" lazy="true">
+      <key column="MapExportStatId" not-null="true"/>
+      <many-to-many class="RSG.Statistics.Domain.Entities.GameAssets.MapSection" column="MapSectionId"/>
+    </set>
+
+    <!-- many-to-many link for sections -->
+    <set name="Platforms" table="MapExportStat_Platform" lazy="true">
+      <key column="MapExportStatId" not-null="true"/>
+      <many-to-many class="RSG.Statistics.Domain.Entities.EnumReference`1[RSG.Platform.Platform, RSG.Platform, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]" column="PlatformId"/>
+    </set>
+
+    <!--
+      Unfortunately this doesn't work due to legacy reasons.  We would need to convert to using
+      union-subclasses for the export sub stats, but due to that required the hilo id generator
+      and there already being existing data we can't simply switch over to this method.
+      Joined subclasses would work, but obviously slower...
+      
+    <bag name="SubStats" inverse="true" cascade="delete">
+      <key column="MapExportStatId" />
+      <one-to-many class="MapExportSubStat" />
+    </bag>
+    -->
+
+    <one-to-one name="MapCheckStat" class="MapExportMapCheckStat" property-ref="MapExportStat"/>
+    
+    <bag name="SectionExportStats" inverse="true">
+      <key column="MapExportStatId" />
+      <one-to-many class="MapExportSectionExportStat" />
+    </bag>
+
+    <one-to-one name="ImageBuildStat" class="MapExportImageBuildStat" property-ref="MapExportStat"/>
+  </class>
+</hibernate-mapping>

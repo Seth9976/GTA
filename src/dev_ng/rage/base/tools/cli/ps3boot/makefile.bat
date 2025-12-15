@@ -1,0 +1,3 @@
+set TESTERS=ps3boot
+set XPROJ=%RAGE_DIR%/base/src
+set LIBS=%RAGE_GFX_LIBS% %RAGE_CORE_LIBS%

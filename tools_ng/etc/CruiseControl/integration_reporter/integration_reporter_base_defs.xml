@@ -1,0 +1,23 @@
+<cb:config-template 	xmlns:cb="urn:ccnet.config.builder">
+	<cb:include href="$(RS_TOOLSCONFIG)\CruiseControl\General\base.xml"/>
+
+	<cb:define function             ="integration_reporter"/>	
+			
+	<cb:define projectname_base     ="$(function)_$(game)_$(branch)"/>
+
+	<cb:define labeller_file        ="$(game_include_dir)\$(function)\$(function)_labeller.xml"/>
+	<cb:define publishers_file      ="$(game_include_dir)\$(function)\$(function)_publishers.xml"/>
+	<cb:define users_file	        ="$(game_include_dir)\$(function)\$(function)_users.xml"/>
+  	<cb:define tasks_file		="$(game_include_dir)\$(function)\$(function)_tasks.xml"/>
+  	<cb:define triggers_file	="$(game_include_dir)\$(function)\$(function)_triggers.xml"/>
+	<cb:define base_file            ="$(game_include_dir)\$(function)\$(function)_project.xml"/>
+	
+  	<cb:define mail_from            ="$(function).CC@$(studio).com"/>
+  	<cb:define states_dir           ="$(RS_TOOLSCONFIG)\$(cc)\$(function)\states"/>
+  	<cb:define developers_email_notification_rule = "always"/>	
+	<cb:define changelist_skip      ="1"/>
+		
+	<cb:define xmlfile 		="integration_data.xml"/>
+	<cb:define xslpath		="$(RS_TOOLSCONFIG)\IntegrationReporter"/>
+	<cb:define executable           ="$(RS_TOOLSBIN)\IntegrationReporter.exe "/>
+</cb:config-template>

@@ -1,0 +1,19 @@
+<?xml version='1.0'?>
+<!-- 
+ 	File: %RS_TOOLSCONFIG%/automation/CodeBuilder2Task.xml
+ 	
+	Author: Derek Ward <derek@rockstarnorth.com>
+ 	Date: 2 Dec 2013
+-->
+<Parameters>
+  <Parameter name="Notifications File" type="string" value="$(toolsconfig)/automation/tasks/notifications/CodeBuilder2Notifications.xml" />
+  <Parameter name="Dispatch Scheme File" type="string" value="$(toolsconfig)/automation/tasks/jobdispatch/CodeBuilder2JobDispatch.xml" />
+  <Parameter name="Path Monitoring File" type="string" value="$(toolsconfig)/automation/tasks/CodeBuilder2Monitoring.xml" />
+  <Parameter name="Label File" type="string" value="$(toolsconfig)/automation/tasks/labels/CodeBuilder2Labels.xml" />
+  <Parameter name="Hours to Keep Completed Jobs" type="int" value="168" />  
+  <Parameter name="Hours to Keep Pending Jobs" type="int" value="168" />    
+  <Parameter name="CL Look Back Minutes" type="int" value ="1400" />
+  <Parameter name="Sync Dispatch" type="bool" value ="true" />
+</Parameters>
+
+	

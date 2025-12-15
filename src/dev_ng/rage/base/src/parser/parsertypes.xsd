@@ -1,0 +1,249 @@
+<xsd:schema 
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://www.rockstargames.com/RageParserSchema"
+	xmlns:par="http://www.rockstargames.com/RageParserSchema"
+	elementFormDefault="qualified"
+>
+
+	<xsd:complexType name="Structure" abstract="true">
+		<xsd:attribute name="v">
+			<xsd:simpleType>
+				<xsd:restriction base="xsd:string">
+					<xsd:pattern value="\d+\.\d+" />
+				</xsd:restriction>
+			</xsd:simpleType>
+		</xsd:attribute>
+		<xsd:attribute name="type">
+			<xsd:simpleType>
+				<xsd:restriction base="xsd:string">
+					<!-- figure out what pattern goes here for type name -->
+				</xsd:restriction>
+			</xsd:simpleType>
+		</xsd:attribute>
+		<xsd:attribute name="parent">
+			<xsd:simpleType>
+				<xsd:restriction base="xsd:string">
+					<!-- figure out what pattern goes here for pathnames -->
+				</xsd:restriction>
+			</xsd:simpleType>
+		</xsd:attribute>
+	</xsd:complexType>
+	
+	<xsd:complexType name="StringArray">
+		<xsd:choice minOccurs="0" maxOccurs="unbounded">
+			<xsd:element name="Item" type="xsd:string">
+			</xsd:element>
+		</xsd:choice>
+	</xsd:complexType>
+
+	<xsd:complexType name="FloatArray">
+		<xsd:simpleContent>
+			<xsd:restriction>
+				<xsd:simpleType>
+					<xsd:list itemType="xsd:float"/>
+				</xsd:simpleType>
+			</xsd:restriction>
+		</xsd:simpleContent>
+		<xsd:attribute name="content" fixed="float_array" use="required"/>
+	</xsd:complexType>
+
+	<xsd:complexType name="IntArray">
+		<xsd:simpleContent>
+			<xsd:restriction>
+				<xsd:simpleType>
+					<xsd:list itemType="xsd:int"/>
+				</xsd:simpleType>
+			</xsd:restriction>
+		</xsd:simpleContent>
+		<xsd:attribute name="content" fixed="int_array" use="required"/>
+	</xsd:complexType>
+
+	<xsd:complexType name="CharArray">
+		<xsd:simpleContent>
+			<xsd:restriction>
+				<xsd:simpleType>
+					<xsd:list itemType="xsd:byte"/>
+				</xsd:simpleType>
+			</xsd:restriction>
+		</xsd:simpleContent>
+		<xsd:attribute name="content" fixed="char_array" use="required"/>
+	</xsd:complexType>
+
+	<xsd:complexType name="ShortArray">
+		<xsd:simpleContent>
+			<xsd:restriction>
+				<xsd:simpleType>
+					<xsd:list itemType="xsd:short"/>
+				</xsd:simpleType>
+			</xsd:restriction>
+		</xsd:simpleContent>
+		<xsd:attribute name="content" fixed="short_array" use="required"/>
+	</xsd:complexType>
+
+	<xsd:complexType name="Vector2Array">
+		<xsd:simpleContent>
+			<xsd:restriction>
+				<xsd:simpleType>
+					<xsd:list itemType="xsd:float"/>
+				</xsd:simpleType>
+			</xsd:restriction>
+		</xsd:simpleContent>
+		<xsd:attribute name="content" fixed="vector2_array" use="required"/>
+	</xsd:complexType>
+
+	<xsd:complexType name="Vector3Array">
+		<xsd:simpleContent>
+			<xsd:restriction>
+				<xsd:simpleType>
+					<xsd:list itemType="xsd:float"/>
+				</xsd:simpleType>
+			</xsd:restriction>
+		</xsd:simpleContent>
+		<xsd:attribute name="content" fixed="vector3_array" use="required"/>
+	</xsd:complexType>
+
+	<xsd:complexType name="Vector4Array">
+		<xsd:simpleContent>
+			<xsd:restriction>
+				<xsd:simpleType>
+					<xsd:list itemType="xsd:float"/>
+				</xsd:simpleType>
+			</xsd:restriction>
+		</xsd:simpleContent>
+		<xsd:attribute name="content" fixed="vector4_array" use="required"/>
+	</xsd:complexType>
+
+	<xsd:complexType name="Float">
+		<xsd:attribute name="value" type="xsd:float" use="required" />
+	</xsd:complexType>
+	
+	<xsd:complexType name="PositiveFloat">
+		<xsd:attribute name="value" use="required">
+			<xsd:simpleType>
+				<xsd:restriction base="xsd:float">
+					<xsd:minInclusive value="0.0" />
+				</xsd:restriction>
+			</xsd:simpleType>
+		</xsd:attribute>
+	</xsd:complexType>
+
+	<xsd:complexType name="NegativeFloat">
+		<xsd:attribute name="value" use="required">
+			<xsd:simpleType>
+				<xsd:restriction base="xsd:float">
+					<xsd:maxInclusive value="0.0" />
+				</xsd:restriction>
+			</xsd:simpleType>
+		</xsd:attribute>
+	</xsd:complexType>
+
+	<xsd:complexType name="AngleFloat">
+		<xsd:attribute name="value" use="required">
+			<xsd:simpleType>
+				<xsd:restriction base="xsd:float">
+					<xsd:minInclusive value="0.0" />
+					<xsd:maxInclusive value="6.283185307179586476925286766559" />
+				</xsd:restriction>
+			</xsd:simpleType>
+		</xsd:attribute>
+	</xsd:complexType>
+	
+	<xsd:complexType name="ZeroToOneFloat">
+		<xsd:attribute name="value" use="required">
+			<xsd:simpleType>
+				<xsd:restriction base="xsd:float">
+					<xsd:minInclusive value="0.0"/>
+					<xsd:maxInclusive value="1.0"/>
+				</xsd:restriction>
+			</xsd:simpleType>
+		</xsd:attribute>
+	</xsd:complexType>
+
+	<xsd:complexType name="Int">
+		<xsd:attribute name="value" type="xsd:integer" use="required" />
+	</xsd:complexType>
+
+	<xsd:complexType name="PositiveInt">
+		<xsd:attribute name="value" type="xsd:nonNegativeInteger" use="required"/>
+	</xsd:complexType>
+	
+	<xsd:complexType name="NegativeInt">
+		<xsd:attribute name="value" type="xsd:nonPositiveInteger" use="required"/>
+	</xsd:complexType>
+
+	<xsd:complexType name="Bitfield">
+		<xsd:attribute name="value" use="required">
+			<xsd:simpleType>
+				<xsd:union>
+					<xsd:simpleType>
+						<xsd:restriction base="xsd:unsignedInt"/>
+					</xsd:simpleType>
+					<xsd:simpleType>
+						<xsd:list itemType="xsd:Name"/>
+					</xsd:simpleType>
+				</xsd:union>
+			</xsd:simpleType>
+		</xsd:attribute>
+	</xsd:complexType>
+
+	<xsd:complexType name="Bool">
+		<xsd:attribute name="value" type="xsd:boolean" use="required" />
+	</xsd:complexType>
+
+	<xsd:complexType name="Vector2">
+		<xsd:attribute name="x" type="xsd:float" use="required" />
+		<xsd:attribute name="y" type="xsd:float" use="required" />
+	</xsd:complexType>
+
+	<xsd:complexType name="Vector3">
+		<xsd:attribute name="x" type="xsd:float" use="required" />
+		<xsd:attribute name="y" type="xsd:float" use="required" />
+		<xsd:attribute name="z" type="xsd:float" use="required" />
+	</xsd:complexType>
+
+	<xsd:complexType name="Vector4">
+		<xsd:attribute name="x" type="xsd:float" use="required" />
+		<xsd:attribute name="y" type="xsd:float" use="required" />
+		<xsd:attribute name="z" type="xsd:float" use="required" />
+		<xsd:attribute name="w" type="xsd:float" use="required" />
+	</xsd:complexType>
+
+	<xsd:complexType name="VecBoolV">
+		<xsd:attribute name="x" type="xsd:boolean" use="required" />
+		<xsd:attribute name="y" type="xsd:boolean" use="required" />
+		<xsd:attribute name="z" type="xsd:boolean" use="required" />
+		<xsd:attribute name="w" type="xsd:boolean" use="required" />
+	</xsd:complexType>
+	
+	<xsd:complexType name="String">
+		<xsd:simpleContent>
+			<xsd:extension base="xsd:string">
+				<xsd:attribute name="content" fixed="ascii" />
+			</xsd:extension>
+		</xsd:simpleContent>
+	</xsd:complexType>
+
+	<xsd:complexType name="UTF16">
+		<xsd:simpleContent>
+			<xsd:extension base="xsd:string">
+				<xsd:attribute name="content" use="required" fixed="utf16" />
+			</xsd:extension>
+		</xsd:simpleContent>
+	</xsd:complexType>
+
+	<xsd:complexType name="Binary">
+		<xsd:simpleContent>
+			<xsd:extension base="xsd:base64Binary">
+				<xsd:attribute name="content" use="required" fixed="binary" />
+			</xsd:extension>
+		</xsd:simpleContent>
+	</xsd:complexType>
+
+	<xsd:complexType name="RawXml">
+		<xsd:sequence>
+			<xsd:any processContents="skip" minOccurs="0" maxOccurs="unbounded" />
+		</xsd:sequence>
+		<xsd:attribute name="content" use="required" fixed="raw_xml" />
+	</xsd:complexType>
+
+</xsd:schema>

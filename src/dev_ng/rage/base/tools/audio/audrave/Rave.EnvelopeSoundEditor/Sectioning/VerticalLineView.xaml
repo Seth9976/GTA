@@ -1,0 +1,45 @@
+﻿<UserControl x:Class="Rave.EnvelopeSoundEditor.Sectioning.VerticalLineView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:command="http://www.galasoft.ch/mvvmlight"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:sectioning="clr-namespace:Rave.EnvelopeSoundEditor.Sectioning"
+             d:DataContext="{d:DesignInstance sectioning:VerticalLineViewModel}"
+             d:DesignHeight="300"
+             d:DesignWidth="300"
+             mc:Ignorable="d">
+	<Canvas Background="Transparent" Cursor="SizeWE">
+		<Line Opacity="0.7"
+		      Stroke="{Binding Brush}"
+		      StrokeDashArray="2 1"
+		      StrokeThickness="5"
+		      X1="{Binding X}"
+		      X2="{Binding X}"
+		      Y1="{Binding Y1}"
+		      Y2="0">
+			<i:Interaction.Triggers>
+				<i:EventTrigger EventName="PreviewMouseLeftButtonDown">
+					<command:EventToCommand Command="{Binding LeftButtonDown}" PassEventArgsToCommand="False" />
+				</i:EventTrigger>
+			</i:Interaction.Triggers>
+		</Line>
+
+		<Line Opacity="0.7"
+		      Stroke="{Binding Brush}"
+		      StrokeDashArray="2 1"
+		      StrokeThickness="5"
+		      X1="{Binding X}"
+		      X2="{Binding X}"
+		      Y1="{Binding Y2}"
+		      Y2="{Binding Height}">
+			<i:Interaction.Triggers>
+				<i:EventTrigger EventName="PreviewMouseLeftButtonDown">
+					<command:EventToCommand Command="{Binding LeftButtonDown}" PassEventArgsToCommand="False" />
+				</i:EventTrigger>
+			</i:Interaction.Triggers>
+		</Line>
+	</Canvas>
+
+</UserControl>

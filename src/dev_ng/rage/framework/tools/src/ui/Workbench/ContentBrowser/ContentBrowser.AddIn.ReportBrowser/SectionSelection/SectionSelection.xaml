@@ -1,0 +1,29 @@
+﻿<Window x:Class="ContentBrowser.AddIn.ReportBrowser.SectionSelection.SectionSelection"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:ContentBrowser.AddIn.ReportBrowser.SectionSelection"
+        Title="SectionSection" Height="450" Width="300">
+    
+    <DockPanel>
+        <StackPanel Orientation="Horizontal" DockPanel.Dock="Top">
+            <Button Content="Uncheck All" Margin="5" Width="80" Height="24" Command="{Binding UnCheckAllCommand}"/>
+            <Button Content="Check All" Margin="5" Width="80" Height="24" Command="{Binding CheckAllCommand}"/>
+        </StackPanel>
+        <TextBlock DockPanel.Dock="Top" Text="Please select two or more sections to compare." Margin="5"/>
+        <StackPanel Orientation="Horizontal" DockPanel.Dock="Bottom" HorizontalAlignment="Right">
+            <Button Content="Cancel" Margin="5" Width="80" Height="24" Click="CancelClick"/>
+            <Button Content="OK" Margin="5" Width="80" Height="24" Click="OkClick"/>
+        </StackPanel>
+        <TreeView DockPanel.Dock="Top" ItemsSource="{Binding Sections}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+            <TreeView.Resources>
+                <HierarchicalDataTemplate DataType="{x:Type local:SectionViewModel}" ItemsSource="{Binding Children}">
+                    <StackPanel Orientation="Horizontal" Height="24" Margin="0,2,0,2">
+                        <CheckBox IsChecked="{Binding IsChecked, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" VerticalAlignment="Center"/>
+                        <TextBlock Text="{Binding Name}" VerticalAlignment="Center" FontWeight="Bold" Margin="5,0,0,0"/>
+                    </StackPanel>
+                </HierarchicalDataTemplate>
+            </TreeView.Resources>
+        </TreeView>       
+    </DockPanel>
+    
+</Window>

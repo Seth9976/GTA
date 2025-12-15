@@ -1,0 +1,396 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">x86</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{4F06725E-AF9F-437A-A766-9DF0A1A4FF81}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Workbench.AddIn.MapStatistics</RootNamespace>
+    <AssemblyName>Workbench.AddIn.MapStatistics</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <TargetFrameworkProfile>
+    </TargetFrameworkProfile>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+    <SccProjectName>
+    </SccProjectName>
+    <SccLocalPath>
+    </SccLocalPath>
+    <SccAuxPath>
+    </SccAuxPath>
+    <SccProvider>
+    </SccProvider>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x86' ">
+    <PlatformTarget>x86</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x86' ">
+    <PlatformTarget>x86</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject />
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisIgnoreBuiltInRuleSets>true</CodeAnalysisIgnoreBuiltInRuleSets>
+    <CodeAnalysisIgnoreBuiltInRules>true</CodeAnalysisIgnoreBuiltInRules>
+    <CodeAnalysisFailOnMissingRules>true</CodeAnalysisFailOnMissingRules>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|AnyCPU'">
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisIgnoreBuiltInRuleSets>true</CodeAnalysisIgnoreBuiltInRuleSets>
+    <CodeAnalysisIgnoreBuiltInRules>true</CodeAnalysisIgnoreBuiltInRules>
+    <CodeAnalysisFailOnMissingRules>true</CodeAnalysisFailOnMissingRules>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="p4api">
+      <HintPath>..\..\..\..\..\..\..\..\..\..\3rdParty\dev\cli\P4.Net\src\P4API\bin\x86\Debug\P4API.dll</HintPath>
+    </Reference>
+    <Reference Include="PresentationFramework.Aero" />
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="CollisionGroupRegionView.xaml.cs">
+      <DependentUpon>CollisionGroupRegionView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="ExtensionPoints.cs" />
+    <Compile Include="LodDistanceOverlayDetailsView.xaml.cs">
+      <DependentUpon>LodDistanceOverlayDetailsView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="NeighbourUniquePropOverlay.xaml.cs">
+      <DependentUpon>NeighbourUniquePropOverlay.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="OverlayDetailsView.xaml.cs">
+      <DependentUpon>OverlayDetailsView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Overlays\Bounds\BoundDensitiesOverlay.cs" />
+    <Compile Include="Overlays\Bounds\BoundDensitiesOverlayView.xaml.cs">
+      <DependentUpon>BoundDensitiesOverlayView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Overlays\Bounds\BoundExtentsOverlay.cs" />
+    <Compile Include="Overlays\Bounds\BoundPrimitivesOverlay.cs" />
+    <Compile Include="Overlays\Bounds\BoundPrimitivesOverlayView.xaml.cs">
+      <DependentUpon>BoundPrimitivesOverlayView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Overlays\Bounds\BoundsOverlayBase.cs" />
+    <Compile Include="Overlays\Bounds\BoundsStatisticsGroup.cs" />
+    <Compile Include="Overlays\Bounds\BoundExtentsOverlayView.xaml.cs">
+      <DependentUpon>BoundExtentsOverlayView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Overlays\Bounds\CollisionTypeHelper.cs" />
+    <Compile Include="Overlays\Bounds\ProceduralTypesOverlay.cs" />
+    <Compile Include="Overlays\Bounds\ProceduralTypesOverlayView.xaml.cs">
+      <DependentUpon>ProceduralTypesOverlayView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Overlays\Bounds\ProceduralTypesSectionOverlay.cs" />
+    <Compile Include="Overlays\Bounds\ProceduralTypesSectionOverlayView.xaml.cs">
+      <DependentUpon>ProceduralTypesSectionOverlayView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Overlays\CollisionGroupOverlays.cs" />
+    <Compile Include="Overlays\CollisionGroupsGroup.cs" />
+    <Compile Include="Overlays\Memory\MemoryCostOverlay.cs" />
+    <Compile Include="Overlays\Memory\MemoryDensityOverlay.cs" />
+    <Compile Include="Overlays\Memory\MemoryOverlayBase.cs" />
+    <Compile Include="Overlays\Memory\MemoryOverlayView.xaml.cs">
+      <DependentUpon>MemoryOverlayView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Overlays\NeighbourStatisticsOverlays.cs" />
+    <Compile Include="Overlays\NeighbourStatisticsGroup.cs" />
+    <Compile Include="Overlays\DensityStatisticsOverlays.cs" />
+    <Compile Include="Overlays\DensityStatisticsGroup.cs" />
+    <Compile Include="Overlays\PolygonStatisticsGroup.cs" />
+    <Compile Include="Overlays\PolygonStatisticsOverlays.cs" />
+    <Compile Include="Overlays\CostStatisticsGroup.cs" />
+    <Compile Include="Overlays\CostStatisticsOverlays.cs" />
+    <Compile Include="Overlays\LodDistanceStatisticsGroup.cs" />
+    <Compile Include="Overlays\LodDistanceStatisticsOverlays.cs" />
+    <Compile Include="Overlays\ObjectStatisticsGroup.cs" />
+    <Compile Include="Overlays\ObjectStatisticsOverlays.cs" />
+    <Compile Include="Overlays\PropTypeGroup.cs" />
+    <Compile Include="Overlays\PropTypeOverlays.cs" />
+    <Compile Include="Overlays\RoadDensityOverlays.cs" />
+    <Compile Include="Overlays\RoadDensity\Chain.cs" />
+    <Compile Include="Overlays\RoadDensity\ChainPoint.cs" />
+    <Compile Include="Overlays\RoadDensity\DensityColourConverter.cs" />
+    <Compile Include="Overlays\RoadDensity\DensityViewModel.cs" />
+    <Compile Include="Overlays\RoadDensity\RoadDensityControl.xaml.cs">
+      <DependentUpon>RoadDensityControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Overlays\RoadDensity\RoadDensityModel.cs" />
+    <Compile Include="Overlays\RoadDensity\RoadDensityViewModel.cs" />
+    <Compile Include="Overlays\SectionStatsViewModel.cs" />
+    <Compile Include="Overlays\StatisticOverlayBase.cs" />
+    <Compile Include="ReportCategories\MapStatsReportCategory.cs" />
+    <Compile Include="Reports\ArchetypeReport.cs" />
+    <Compile Include="Reports\AssetTypeCountCSVExportReport.cs" />
+    <Compile Include="Reports\CarGenReport.cs" />
+    <Compile Include="Reports\DrawableLodTxdandDistance.cs" />
+    <Compile Include="Reports\DuplicatedItemReport.cs" />
+    <Compile Include="Reports\DuplicatedItemWithRadiusReport.cs" />
+    <Compile Include="Reports\IsolatedReferenceReport.cs" />
+    <Compile Include="Reports\LodChildReport.cs" />
+    <Compile Include="Reports\LodContainerReport.cs" />
+    <Compile Include="Reports\LodEntityReport.cs" />
+    <Compile Include="Reports\LodHierarchyReport.cs" />
+    <Compile Include="Reports\MapArchetypesReport.cs" />
+    <Compile Include="Reports\MapAssetReport.cs" />
+    <Compile Include="Reports\MissingTextureReport.cs" />
+    <Compile Include="Reports\ProcTypeMissingReport.cs" />
+    <Compile Include="Reports\PropEntityReport.cs" />
+    <Compile Include="Reports\PropReplacementReport.cs" />
+    <Compile Include="Reports\MapOptimiseReport.cs" />
+    <Compile Include="Reports\ReferenceComparisonReport.cs" />
+    <Compile Include="Reports\SectionReport.cs" />
+    <Compile Include="Reports\ShaderReport.cs" />
+    <Compile Include="Reports\SmallBoundsReport.cs" />
+    <Compile Include="Reports\TextureComparisonReport.cs" />
+    <Compile Include="Reports\TextureNameConflictReport.cs" />
+    <Compile Include="Resources\Strings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Strings.resx</DependentUpon>
+    </Compile>
+    <Compile Include="StatisticsUtil.cs" />
+    <Page Include="CollisionGroupRegionView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="LodDistanceOverlayDetailsView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Compile Include="CompositionPoints.cs" />
+    <Page Include="NeighbourUniquePropOverlay.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="OverlayDetailsView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Overlays\Bounds\BoundDensitiesOverlayView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Overlays\Bounds\BoundExtentsOverlayView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Overlays\Bounds\BoundPrimitivesOverlayView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Overlays\Bounds\ProceduralTypesOverlayView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Overlays\Bounds\ProceduralTypesSectionOverlayView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Overlays\Memory\MemoryOverlayView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Overlays\RoadDensity\RoadDensityControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\Strings.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Strings.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <AppDesigner Include="Properties\" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\..\..\..\..\..\..\3rdParty\dev\cli\DotNetZip\Zip Partial DLL\Zip Partial DLL.csproj">
+      <Project>{D3B0AD67-44D8-4B3D-BED9-CE1FD6DE2C5A}</Project>
+      <Name>Zip Partial DLL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\..\..\..\..\3RDPARTY\dev\cli\P4.Net\src\p4dn\p4dn.vcxproj">
+      <Project>{79872b7d-711d-410f-b60f-a60e0de0301f}</Project>
+      <Name>p4dn %28Visual Studio 2010%29</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\..\..\..\..\3rdParty\dev\ui\AvalonDock\AvalonDock-62949\AvalonDock\AvalonDock.csproj">
+      <Project>{87E61430-4243-45F2-B74E-0A4C096CEBF3}</Project>
+      <Name>AvalonDock</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\libs\RSG.Base.ConfigParser\RSG.Base.ConfigParser_2010.vcxproj">
+      <Project>{29ac4660-b27e-4ae1-9970-a6a3d4f7cc37}</Project>
+      <Name>RSG.Base.ConfigParser %28Visual Studio 2010%29</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\libs\RSG.Base\RSG.Base.csproj">
+      <Project>{B7441053-E1C0-47DE-B9B1-3B1E8F1F46EE}</Project>
+      <Name>RSG.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\libs\RSG.Bounds\RSG.Bounds.csproj">
+      <Project>{4FFFB39C-4961-413A-BDEF-6FB635A8DE44}</Project>
+      <Name>RSG.Bounds</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\libs\RSG.ObjectLinks\RSG.ObjectLinks.csproj">
+      <Project>{6d384a52-b3cd-431f-b1b0-bd7b0393bf1e}</Project>
+      <Name>RSG.ObjectLinks</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\libs\RSG.Platform\RSG.Platform.csproj">
+      <Project>{275ACB60-6C3D-4BF1-A0E0-EA2475E3F2B4}</Project>
+      <Name>RSG.Platform</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\ui\libs\RSG.Base.Editor\RSG.Base.Editor.csproj">
+      <Project>{BC3CD024-C941-417B-895B-A4AC8679F4E4}</Project>
+      <Name>RSG.Base.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\ui\libs\RSG.Base.Windows\RSG.Base.Windows.csproj">
+      <Project>{4B2601C3-4665-43DC-ACDA-4877A2317B02}</Project>
+      <Name>RSG.Base.Windows</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Libs\Models\RSG.Model.Common\RSG.Model.Common.csproj">
+      <Project>{655A3C0A-4114-4490-84F0-63DB23932A25}</Project>
+      <Name>RSG.Model.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Libs\Models\RSG.Model.Map3\RSG.Model.Map3.csproj">
+      <Project>{D69E9CD3-C18E-480F-BF47-CCBFA4C6A7CF}</Project>
+      <Name>RSG.Model.Map3</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Libs\Models\RSG.Model.Report2\RSG.Model.Report2.csproj">
+      <Project>{57ECBD3E-9750-46F9-9FA8-9E872C993A6F}</Project>
+      <Name>RSG.Model.Report2</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Libs\RSG.Pipeline.Content\RSG.Pipeline.Content.csproj">
+      <Project>{28af7948-04dc-46bd-a276-0cd96eb67be9}</Project>
+      <Name>RSG.Pipeline.Content</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Libs\RSG.Pipeline.Core\RSG.Pipeline.Core.csproj">
+      <Project>{33e5b420-02ea-4a0d-a642-a098a055413d}</Project>
+      <Name>RSG.Pipeline.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Libs\RSG.Pipeline.Services\RSG.Pipeline.Services.csproj">
+      <Project>{4af854cd-9d6a-475a-8fd8-11cfcfee76bf}</Project>
+      <Name>RSG.Pipeline.Services</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Libs\RSG.SceneXml\RSG.SceneXml.csproj">
+      <Project>{E4058F19-0739-47BB-BAAE-FC094C7EC4A9}</Project>
+      <Name>RSG.SceneXml</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\ContentBrowser\ContentBrowser.AddIn\ContentBrowser.AddIn.csproj">
+      <Project>{C60322B3-5D1A-47F0-B786-E471F6A5F4B6}</Project>
+      <Name>ContentBrowser.AddIn</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LevelBrowser\LevelBrowser.AddIn\LevelBrowser.AddIn.csproj">
+      <Project>{CBEF1A91-3274-4D13-8B82-F2399E142D5A}</Project>
+      <Name>LevelBrowser.AddIn</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\MapViewport.AddIn\MapViewport.AddIn.csproj">
+      <Project>{0855527B-3641-4FA4-92E1-37B9D3D8240C}</Project>
+      <Name>MapViewport.AddIn</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\ReportBrowser.Addin\ReportBrowser.AddIn.csproj">
+      <Project>{AB36B115-5BBC-4B28-A6CC-58C1FA4018F0}</Project>
+      <Name>ReportBrowser.AddIn</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\WidgetEditor.AddIn\WidgetEditor.AddIn.csproj">
+      <Project>{37D3BB58-3526-4BAC-AFB0-5E10AB92976B}</Project>
+      <Name>WidgetEditor.AddIn</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Workbench.AddIn.MapDebugging\Workbench.AddIn.MapDebugging.csproj">
+      <Project>{347C0E25-5312-42A7-899B-410896DC0609}</Project>
+      <Name>Workbench.AddIn.MapDebugging</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Workbench.AddIn\Workbench.AddIn.csproj">
+      <Project>{D9B38D8E-AC6A-4F28-9318-8722B47B131A}</Project>
+      <Name>Workbench.AddIn</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\MissingLevelImage.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\center_fit.png" />
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PostBuildEvent>@ECHO OFF
+SET PLUGIN_DLL=$(TargetPath)
+SET PLUGIN_PDB=$(TargetDir)$(TargetName).pdb
+SET TARGET_DIR=$(SolutionDir)ui\Workbench\Workbench\$(OutDir)\Extensions
+
+ECHO Copying $(ProjectName) plugin to destination directory...
+IF NOT EXIST %25TARGET_DIR%25 MD %25TARGET_DIR%25
+XCOPY /C /I /Y /D %25PLUGIN_DLL%25 %25TARGET_DIR%25
+XCOPY /C /I /Y /D %25PLUGIN_PDB%25 %25TARGET_DIR%25
+ECHO Done.
+</PostBuildEvent>
+  </PropertyGroup>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

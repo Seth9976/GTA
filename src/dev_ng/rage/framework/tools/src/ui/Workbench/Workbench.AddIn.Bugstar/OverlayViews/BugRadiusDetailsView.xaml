@@ -1,0 +1,27 @@
+﻿<UserControl x:Class="Workbench.AddIn.Bugstar.OverlayViews.BugRadiusDetailsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:m="clr-namespace:RSG.Interop.Bugstar;assembly=RSG.Interop.Bugstar"
+             xmlns:v="clr-namespace:Workbench.AddIn.Bugstar.OverlayViews"
+             xmlns:ctrls="clr-namespace:RSG.Base.Windows.Controls;assembly=RSG.Base.Windows"
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="300">
+
+    <UserControl.Resources>
+        <DataTemplate DataType="{x:Type m:Bug}">
+            <v:BugstarBugView />
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <DockPanel LastChildFill="True" Margin="5">
+        <DockPanel DockPanel.Dock="Top" Margin="5,0,0,0" LastChildFill="False">
+            <TextBlock DockPanel.Dock="Left" Text="Radius:" FontWeight="Bold" VerticalAlignment="Center" />
+            <ctrls:FloatUpDown DockPanel.Dock="Left" Margin="10,0,0,0" Width="100" Value="{Binding Radius}" Increment="0.25" Minimum="25" Maximum="200"  FormatString="F2" />
+        </DockPanel>
+
+        <TextBlock Text="Selected bug information:" FontWeight="Bold" DockPanel.Dock="Top" Margin="0,10,0,0" />
+        <ContentControl DockPanel.Dock="Top" Content="{Binding Path=SelectedBug}" />
+    </DockPanel>
+</UserControl>

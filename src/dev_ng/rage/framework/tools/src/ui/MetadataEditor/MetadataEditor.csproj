@@ -1,0 +1,240 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{9219CAFB-1AE9-4887-9F45-648764B92B0C}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>MetadataEditor</RootNamespace>
+    <AssemblyName>MetadataEditor</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x64\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>true</Prefer32Bit>
+    <DocumentationFile>bin\x64\Debug\MetadataEditor.xml</DocumentationFile>
+    <WarningLevel>4</WarningLevel>
+    <WarningsNotAsErrors>0612;0618</WarningsNotAsErrors>
+    <TreatWarningsAsErrors>True</TreatWarningsAsErrors>
+    <ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>None</ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <OutputPath>bin\x64\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>true</Prefer32Bit>
+    <WarningLevel>4</WarningLevel>
+    <WarningsNotAsErrors>0612;0618</WarningsNotAsErrors>
+    <TreatWarningsAsErrors>True</TreatWarningsAsErrors>
+    <ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>None</ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x86'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x86\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>true</Prefer32Bit>
+    <DocumentationFile>bin\x86\Debug\MetadataEditor.xml</DocumentationFile>
+    <WarningLevel>4</WarningLevel>
+    <WarningsNotAsErrors>0612;0618</WarningsNotAsErrors>
+    <TreatWarningsAsErrors>True</TreatWarningsAsErrors>
+    <ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>None</ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x86'">
+    <OutputPath>bin\x86\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>true</Prefer32Bit>
+    <WarningLevel>4</WarningLevel>
+    <WarningsNotAsErrors>0612;0618</WarningsNotAsErrors>
+    <TreatWarningsAsErrors>True</TreatWarningsAsErrors>
+    <ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>None</ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Commands\FallbackSaveAction.cs" />
+    <Compile Include="Commands\MetadataDocumentService.cs" />
+    <Compile Include="Commands\OpenRecentProjectAction.cs" />
+    <Compile Include="Icons.cs" />
+    <Compile Include="ItemDefinitions\StandardProjectDefinition.cs" />
+    <Compile Include="MetadataAddItemWindow.xaml.cs">
+      <DependentUpon>MetadataAddItemWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="MetadataAddViewService.cs" />
+    <Compile Include="MetadataCommonDialogService.cs" />
+    <Compile Include="Resources\AddItemWindowResources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>AddItemWindowResources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Resources\StandardProjectWizardResources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>StandardProjectWizardResources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Resources\StringTable.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>StringTable.resx</DependentUpon>
+    </Compile>
+    <Compile Include="StandardProjectWizard.xaml.cs">
+      <DependentUpon>StandardProjectWizard.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="ViewModel\ClassViewTool.cs" />
+    <Compile Include="ViewModel\ProjectExplorer.cs" />
+    <Page Include="MainWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="App.cs" />
+    <Compile Include="ItemDefinitions\CollectionDefinition.cs" />
+    <Compile Include="MainWindow.xaml.cs">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Page Include="MetadataAddItemWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="StandardProjectWizard.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="MainWindowDataContext.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <AppDesigner Include="Properties\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\..\..\..\..\..\3rdParty\dev\libs\p4api.net-2014.1\p4api.net\p4api.net.csproj">
+      <Project>{1305abf0-eea0-464f-99d5-7fd5be5e4956}</Project>
+      <Name>p4api.net</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Base\RSG.Base.csproj">
+      <Project>{b7441053-e1c0-47de-b9b1-3b1e8f1f46ee}</Project>
+      <Name>RSG.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Interop.Microsoft\RSG.Interop.Microsoft.csproj">
+      <Project>{d60a927e-ab34-4307-b06f-c075f349ad0d}</Project>
+      <Name>RSG.Interop.Microsoft</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Interop.Perforce\RSG.Interop.Perforce.csproj">
+      <Project>{3ec0c597-c3eb-48e1-b98a-5339da2a91c8}</Project>
+      <Name>RSG.Interop.Perforce</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Libs\Models\RSG.Metadata.Model\RSG.Metadata.Model.csproj">
+      <Project>{c8896290-3443-4730-aba3-1c6e481bac45}</Project>
+      <Name>RSG.Metadata.Model</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Libs\Models\RSG.Project.Model\RSG.Project.Model.csproj">
+      <Project>{bcb786a8-3e71-439f-9820-bc67d35c387b}</Project>
+      <Name>RSG.Project.Model</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\libs\RSG.Editor.Controls.Dock\RSG.Editor.Controls.Dock.csproj">
+      <Project>{0a91c0a2-b22c-46d3-975f-ac2a86eab88b}</Project>
+      <Name>RSG.Editor.Controls.Dock</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\libs\RSG.Editor.Controls.Perforce\RSG.Editor.Controls.Perforce.csproj">
+      <Project>{3f075bc5-b26b-41d1-8154-8f7ba8d1baea}</Project>
+      <Name>RSG.Editor.Controls.Perforce</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\libs\RSG.Editor.Controls\RSG.Editor.Controls.csproj">
+      <Project>{46a3d480-2e10-4fe7-9437-dd296cabae1a}</Project>
+      <Name>RSG.Editor.Controls</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\libs\RSG.Editor\RSG.Editor.csproj">
+      <Project>{98738eba-2919-433a-a584-94f074cd463a}</Project>
+      <Name>RSG.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\libs\RSG.Metadata.Commands\RSG.Metadata.Commands.csproj">
+      <Project>{976b18a6-3c07-463f-aa7d-44d4d8b64f31}</Project>
+      <Name>RSG.Metadata.Commands</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\libs\RSG.Metadata.ViewModel\RSG.Metadata.ViewModel.csproj">
+      <Project>{aeb4d772-fdf0-4924-bf40-62a255469ef8}</Project>
+      <Name>RSG.Metadata.ViewModel</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\libs\RSG.Metadata.View\RSG.Metadata.View.csproj">
+      <Project>{4c9d2572-c6b9-4b2d-8839-a55a2d2107fa}</Project>
+      <Name>RSG.Metadata.View</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\libs\RSG.Project.Commands\RSG.Project.Commands.csproj">
+      <Project>{9f8ae3be-f875-4a04-8490-d31ccf6c7447}</Project>
+      <Name>RSG.Project.Commands</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\libs\RSG.Project.ViewModel\RSG.Project.ViewModel.csproj">
+      <Project>{3f88ee60-4926-45d8-8f38-d48e58cb666c}</Project>
+      <Name>RSG.Project.ViewModel</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\libs\RSG.Project.View\RSG.Project.View.csproj">
+      <Project>{7a3cbc73-cccd-41e5-a53d-4decde3c63ac}</Project>
+      <Name>RSG.Project.View</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\AddItemWindowResources.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>AddItemWindowResources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\StandardProjectWizardResources.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>StandardProjectWizardResources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\StringTable.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>StringTable.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\StandardProjectIcon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="ItemDefinitions\StandardProjectTemplate.xml" />
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

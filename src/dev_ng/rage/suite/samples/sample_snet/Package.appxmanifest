@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package xmlns="http://schemas.microsoft.com/appx/2010/manifest" xmlns:mx="http://schemas.microsoft.com/appx/2013/xbox/manifest" IgnorableNamespaces="mx">
+  
+  <Identity Name="646f1b10-c912-4238-b18d-c7d6242893e2"
+            Publisher="CN=Publisher"
+            Version="1.0.0.0" />
+  
+  <Properties>
+    <DisplayName>sample_session_2012</DisplayName>
+    <PublisherDisplayName>PublisherDisplayName</PublisherDisplayName>
+    <Logo>StoreLogo.png</Logo>
+    <Description>sample_session_2012</Description>
+  </Properties>
+  
+  <Prerequisites>
+    <OSMinVersion>6.2</OSMinVersion>
+    <OSMaxVersionTested>6.2</OSMaxVersionTested>
+  </Prerequisites>
+  
+  <Resources>
+    <Resource Language="en-us"/>
+	<Resource Language="fr-FR"/>
+	<Resource Language="de-DE"/>
+	<Resource Language="it-IT"/>
+	<Resource Language="pl-PL"/>
+	<Resource Language="pt-PT"/>
+	<Resource Language="es-ES"/>
+	<Resource Language="ru-RU"/>
+  </Resources>
+  
+  <Applications>
+    <Application Id="App" 
+        Executable="$targetnametoken$.exe" 
+        EntryPoint="sample_session_2012.App">
+        <VisualElements 
+            DisplayName="sample_session_2012"
+            Logo="Logo.png"
+            SmallLogo="SmallLogo.png"
+            Description="sample_session_2012"
+            ForegroundText="light"
+            BackgroundColor="#6495ED">
+            <SplashScreen Image="SplashScreen.png" />
+        </VisualElements>
+		<Extensions>
+			<mx:Extension Category="xbox.live">
+				<mx:XboxLive TitleId="5EDE4D5C" PrimaryServiceConfigId="d7e84668-0af9-49a5-8f92-a7d2c8f204f3" />
+			</mx:Extension>
+		    <mx:Extension Category="windows.xbox.networking">
+				<mx:XboxNetworkingManifest>
+				  <mx:SocketDescriptions>
+					  <mx:SocketDescription Name="RAG" SecureIpProtocol="Tcp" BoundPort="2000">
+						  <mx:AllowedUsages>
+							  <mx:SecureDeviceSocketUsage Type="Initiate" />
+							  <mx:SecureDeviceSocketUsage Type="Accept" />
+							  <mx:SecureDeviceSocketUsage Type="SendDebug" />
+							  <mx:SecureDeviceSocketUsage Type="ReceiveDebug" />
+						  </mx:AllowedUsages>
+					  </mx:SocketDescription>
+					  <mx:SocketDescription Name="RFS" SecureIpProtocol="Tcp" BoundPort="9001">
+						  <mx:AllowedUsages>
+							  <mx:SecureDeviceSocketUsage Type="Initiate" />
+							  <mx:SecureDeviceSocketUsage Type="Accept" />
+							  <mx:SecureDeviceSocketUsage Type="SendDebug" />
+							  <mx:SecureDeviceSocketUsage Type="ReceiveDebug" />
+						  </mx:AllowedUsages>
+					  </mx:SocketDescription>
+					  <mx:SocketDescription Name="Bugstar" SecureIpProtocol="Tcp" BoundPort="8443">
+						  <mx:AllowedUsages>
+							  <mx:SecureDeviceSocketUsage Type="Initiate" />
+							  <mx:SecureDeviceSocketUsage Type="Accept" />
+							  <mx:SecureDeviceSocketUsage Type="SendDebug" />
+							  <mx:SecureDeviceSocketUsage Type="ReceiveDebug" />
+						  </mx:AllowedUsages>
+					  </mx:SocketDescription>
+					  <mx:SocketDescription Name="Fiddler" SecureIpProtocol="Tcp" BoundPort="8888">
+						  <mx:AllowedUsages>
+							  <mx:SecureDeviceSocketUsage Type="Initiate" />
+							  <mx:SecureDeviceSocketUsage Type="Accept" />
+							  <mx:SecureDeviceSocketUsage Type="SendDebug" />
+							  <mx:SecureDeviceSocketUsage Type="ReceiveDebug" />
+						  </mx:AllowedUsages>
+					  </mx:SocketDescription>
+					  <mx:SocketDescription Name="Relay" SecureIpProtocol="Udp" BoundPort="0">
+						<mx:AllowedUsages>
+						  <mx:SecureDeviceSocketUsage Type="Initiate" />
+						  <mx:SecureDeviceSocketUsage Type="Accept" />
+						  <mx:SecureDeviceSocketUsage Type="SendInsecure" />
+						  <mx:SecureDeviceSocketUsage Type="ReceiveInsecure" />
+						</mx:AllowedUsages>
+					  </mx:SocketDescription>
+					  <mx:SocketDescription Name="PeerSocket" SecureIpProtocol="Udp" BoundPort="11111">
+						<mx:AllowedUsages>
+						  <mx:SecureDeviceSocketUsage Type="Initiate" />
+						  <mx:SecureDeviceSocketUsage Type="Accept" />
+						  <mx:SecureDeviceSocketUsage Type="SendInsecure" />
+						  <mx:SecureDeviceSocketUsage Type="ReceiveInsecure" />
+						</mx:AllowedUsages>
+					  </mx:SocketDescription>
+					  <mx:SocketDescription Name="NATPMP" SecureIpProtocol="Udp" BoundPort="5350">
+						<mx:AllowedUsages>
+						  <mx:SecureDeviceSocketUsage Type="Initiate" />
+						  <mx:SecureDeviceSocketUsage Type="Accept" />
+						  <mx:SecureDeviceSocketUsage Type="SendInsecure" />
+						  <mx:SecureDeviceSocketUsage Type="ReceiveInsecure" />
+						</mx:AllowedUsages>
+					  </mx:SocketDescription>
+					<mx:SocketDescription Name="RemoteInput" SecureIpProtocol="Udp" BoundPort="27120-27130">
+						<mx:AllowedUsages>
+							<mx:SecureDeviceSocketUsage Type="Initiate" />
+							<mx:SecureDeviceSocketUsage Type="Accept" />
+							<mx:SecureDeviceSocketUsage Type="SendDebug" />
+							<mx:SecureDeviceSocketUsage Type="ReceiveDebug" />
+						</mx:AllowedUsages>
+					</mx:SocketDescription>
+				  </mx:SocketDescriptions>
+				  <mx:SecureDeviceAssociationTemplates>
+					  <mx:SecureDeviceAssociationTemplate Name="RAG" InitiatorSocketDescription="RAG" AcceptorSocketDescription="RAG" MultiplayerSessionRequirement="None">
+						  <mx:AllowedUsages>
+							  <mx:SecureDeviceAssociationUsage Type="Default" />
+						</mx:AllowedUsages>
+					  </mx:SecureDeviceAssociationTemplate>
+					  <mx:SecureDeviceAssociationTemplate Name="RFS" InitiatorSocketDescription="RFS" AcceptorSocketDescription="RFS" MultiplayerSessionRequirement="None">
+						  <mx:AllowedUsages>
+							  <mx:SecureDeviceAssociationUsage Type="Default" />
+						</mx:AllowedUsages>
+					  </mx:SecureDeviceAssociationTemplate>
+					  <mx:SecureDeviceAssociationTemplate Name="Bugstar" InitiatorSocketDescription="Bugstar" AcceptorSocketDescription="Bugstar" MultiplayerSessionRequirement="None">
+						  <mx:AllowedUsages>
+							  <mx:SecureDeviceAssociationUsage Type="Default" />
+						</mx:AllowedUsages>
+					  </mx:SecureDeviceAssociationTemplate>
+					  <mx:SecureDeviceAssociationTemplate Name="Fiddler" InitiatorSocketDescription="Fiddler" AcceptorSocketDescription="Fiddler" MultiplayerSessionRequirement="None">
+						  <mx:AllowedUsages>
+							  <mx:SecureDeviceAssociationUsage Type="Default" />
+						</mx:AllowedUsages>
+					  </mx:SecureDeviceAssociationTemplate>
+					  <mx:SecureDeviceAssociationTemplate Name="Relay" InitiatorSocketDescription="Relay" AcceptorSocketDescription="Relay" MultiplayerSessionRequirement="None">
+						  <mx:AllowedUsages>
+							  <mx:SecureDeviceAssociationUsage Type="Default" />
+						</mx:AllowedUsages>
+					  </mx:SecureDeviceAssociationTemplate>
+					  <mx:SecureDeviceAssociationTemplate Name="PeerTraffic" InitiatorSocketDescription="PeerSocket" AcceptorSocketDescription="PeerSocket" MultiplayerSessionRequirement="None">
+						  <mx:AllowedUsages>
+							  <mx:SecureDeviceAssociationUsage Type="Default" />
+						</mx:AllowedUsages>
+					  </mx:SecureDeviceAssociationTemplate>
+						<mx:SecureDeviceAssociationTemplate Name="RemoteInput" InitiatorSocketDescription="RemoteInput" AcceptorSocketDescription="RemoteInput" MultiplayerSessionRequirement="None">
+							<mx:AllowedUsages>
+								<mx:SecureDeviceAssociationUsage Type="Default" />
+							</mx:AllowedUsages>
+						</mx:SecureDeviceAssociationTemplate>
+				  </mx:SecureDeviceAssociationTemplates>
+				</mx:XboxNetworkingManifest>
+		    </mx:Extension>			
+		</Extensions>
+	</Application>
+  </Applications>
+  <Capabilities>
+    <Capability Name="internetClient" />
+    <mx:Capability Name="kinectAudio" />
+    <mx:Capability Name="kinectGamechat" />
+  </Capabilities>
+</Package>

@@ -1,0 +1,59 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="tools_ng\etc\projgen">
+      <UniqueIdentifier>{C3FD447F-C90D-6CF0-75B0-C1EC4BCE7A67}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="input.h" />
+    <ClInclude Include="input_calibration.h" />
+    <ClInclude Include="keyboard.h" />
+    <ClInclude Include="headtracking.h" />
+    <ClInclude Include="mouse.h" />
+    <ClInclude Include="joystick.h" />
+    <ClInclude Include="mapper.h" />
+    <ClInclude Include="mapper_defs.h" />
+    <ClInclude Include="winpriv.h" />
+    <ClInclude Include="dongle.h" />
+    <ClInclude Include="eventq.h" />
+    <ClInclude Include="pad_durango.h" />
+    <ClInclude Include="keys.h" />
+    <ClInclude Include="pad.h" />
+    <ClInclude Include="virtualkeyboard.h" />
+    <ClInclude Include="xinput_config.h" />
+    <ClInclude Include="widgetpad.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="input.cpp" />
+    <ClCompile Include="input_calibration.cpp" />
+    <ClCompile Include="keyboard.cpp" />
+    <ClCompile Include="keyboard_durango.winrt.cpp" />
+    <ClCompile Include="headtracking_win.cpp" />
+    <ClCompile Include="headtracking.cpp" />
+    <ClCompile Include="mouse.cpp" />
+    <ClCompile Include="joystick.cpp" />
+    <ClCompile Include="mapper.cpp" />
+    <ClCompile Include="mapper_defs.cpp" />
+    <ClCompile Include="winpriv.cpp" />
+    <ClCompile Include="dongle.cpp" />
+    <ClCompile Include="eventq.cpp" />
+    <ClCompile Include="pad_d3d.cpp" />
+    <ClCompile Include="pad_xenon.cpp" />
+    <ClCompile Include="pad_psn.cpp" />
+    <ClCompile Include="pad_orbis.cpp" />
+    <ClCompile Include="pad_psp2.cpp" />
+    <ClCompile Include="pad_durango.winrt.cpp" />
+    <ClCompile Include="pad_common.cpp" />
+    <ClCompile Include="virtualkeyboard.cpp" />
+    <ClCompile Include="virtualkeyboard_durango.winrt.cpp" />
+    <ClCompile Include="widgetpad.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="input_calibration.psc" />
+    <CustomBuild Include="mapper_defs.psc" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="input.dtx" />
+  </ItemGroup>
+</Project>

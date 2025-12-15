@@ -1,0 +1,574 @@
+3$@@Overview$DTX_SECTION_NOT_FILLED_IN
+3$@@Components$DTX_SECTION_NOT_FILLED_IN
+3$@@Relationships$DTX_SECTION_NOT_FILLED_IN
+3$@@Working Examples$DTX_SECTION_NOT_FILLED_IN
+3$Working$POSSIBLE_STRAY_TOPIC
+1$rage$FUNC_PARAM_NO_DESC
+    2$rage::rageShaderMaterial::=@const rageShaderMaterial &$FUNC_PARAM_NO_DESC
+    2$rage::rageShaderMaterial::GetTextureFileNamesAndFormats@atArray <ConstString> &@atArray <ConstString> &@const$FUNC_PARAM_NO_DESC
+    2$rage::rageShaderMaterial::LoadMtlThumbnailImageData@bool$FUNC_PARAM_NO_DESC
+    2$rage::rageShaderMaterial::SetLightmapData@const ConstString &@const int$FUNC_PARAM_NO_DESC
+    2$rage::rageShaderMaterial::SetSwatchData@const u8 *$FUNC_PARAM_NO_DESC
+    2$rage::rageShaderMaterialGroup::=@const rageShaderMaterialGroup &$FUNC_PARAM_NO_DESC
+    2$rage::rageShaderMaterialGroup::AddMaterial@const char *$FUNC_PARAM_NO_DESC
+    2$rage::rageShaderMaterialGroup::Copy@const rageShaderMaterialGroup &$FUNC_PARAM_NO_DESC
+    2$rage::rageShaderMaterialGroup::DeleteMaterial@const int$FUNC_PARAM_NO_DESC
+    2$rage::rageShaderMaterialGroup::GetMaterial@const char *@const$FUNC_PARAM_NO_DESC
+    2$rage::rageShaderMaterialGroup::GetMaterial@int@const$FUNC_PARAM_NO_DESC
+    2$rage::rageShaderMaterialGroup::GetMaterialIndex@const char *$FUNC_PARAM_NO_DESC
+    2$rage::rageShaderMaterialGroup::GetMaterialIndex@const rageShaderMaterial &@const$FUNC_PARAM_NO_DESC
+    2$rage::rageShaderMaterialGroup::GetMaterialIndexByName@const char *@const$FUNC_PARAM_NO_DESC
+    2$rage::rageShaderMaterialGroup::LoadFromXML@const char *$FUNC_PARAM_NO_DESC
+    2$rage::rageShaderMaterialGroup::WriteToShaderGroupFile@fiTokenizer &@const$FUNC_PARAM_NO_DESC
+    2$rage::rageShaderMaterialParam::ReadParamData@fiTokenizer &$FUNC_PARAM_NO_DESC
+    2$rage::rageShaderMaterialParam::SetUvSetIndex@int$FUNC_PARAM_NO_DESC
+    2$rage::rageShaderMaterialParam::Update@const rageShaderMaterialParam *$FUNC_PARAM_NO_DESC
+    2$rage::rageShaderMaterialParam::WriteAsGeoInstanceMember@parTreeNode*@const char*@const$FUNC_PARAM_NO_DESC
+    2$rage::rageShaderMaterialParam::WriteAsGeoTemplateMember@parTreeNode*@parTreeNode*@const$FUNC_PARAM_NO_DESC
+    2$rage::rageShaderMaterialParam::WriteParamData@fiTokenizer &@const$FUNC_PARAM_NO_DESC
+    2$rage::rageShaderMaterialParamTexture::GetTextureName@ConstString &@const char *$FUNC_PARAM_NO_DESC
+    2$rage::rageShaderMaterialUserData::=@const rageShaderMaterialUserData &$FUNC_PARAM_NO_DESC
+    2$rage::rageShaderMaterialUserDataGroup::=@const rageShaderMaterialUserDataGroup &$FUNC_PARAM_NO_DESC
+    2$rage::rageShaderMaterialUserDataGroup::AddUserData@const rageShaderMaterialUserData &$FUNC_PARAM_NO_DESC
+    2$rage::rageShaderMaterialUserDataGroup::Copy@const rageShaderMaterialUserDataGroup &$FUNC_PARAM_NO_DESC
+    2$rage::rageShaderMaterialUserDataGroup::GetUserData@int@const$FUNC_PARAM_NO_DESC
+    2$rage::rageShaderMaterialUserDataGroup::GetUserDataIndex@const rageShaderMaterialUserData &@const$FUNC_PARAM_NO_DESC
+    2$rage::rageShaderMaterialUserDataGroup::LoadFromXML@const char *$FUNC_PARAM_NO_DESC
+    2$rage::rsmRunTimeVertexColourDescription::WriteToGeoTemplate@parTreeNode*@parTreeNode*@const$FUNC_PARAM_NO_DESC
+    2$rage::rsmRunTimeVertexColourDescriptions::GetDescription@int@const$FUNC_PARAM_NO_DESC
+    2$rage::rsmRunTimeVertexColourDescriptions::WriteToGeoTemplate@parTreeNode*@parTreeNode*@const$FUNC_PARAM_NO_DESC
+    2$rage::rsmSourceVertexColourDescription::WriteToGeoTemplate@parTreeNode*@parTreeNode*@const$FUNC_PARAM_NO_DESC
+    2$rage::rsmSourceVertexColourDescriptions::GetDescription@ConstString@const$FUNC_PARAM_NO_DESC
+    2$rage::rsmSourceVertexColourDescriptions::WriteToGeoTemplate@parTreeNode*@parTreeNode*@const$FUNC_PARAM_NO_DESC
+1$rage$FUNC_PARAM_NO_NAME
+    2$rage::rageShaderMaterial::=@const rageShaderMaterial &$FUNC_PARAM_NO_NAME
+    2$rage::rageShaderMaterial::GetTextureFileNamesAndFormats@atArray <ConstString> &@atArray <ConstString> &@const$FUNC_PARAM_NO_NAME
+    2$rage::rageShaderMaterial::LoadMtlThumbnailImageData@bool$FUNC_PARAM_NO_NAME
+    2$rage::rageShaderMaterial::SetLightmapData@const ConstString &@const int$FUNC_PARAM_NO_NAME
+    2$rage::rageShaderMaterial::SetSwatchData@const u8 *$FUNC_PARAM_NO_NAME
+    2$rage::rageShaderMaterialGroup::=@const rageShaderMaterialGroup &$FUNC_PARAM_NO_NAME
+    2$rage::rageShaderMaterialGroup::AddMaterial@const char *$FUNC_PARAM_NO_NAME
+    2$rage::rageShaderMaterialGroup::Copy@const rageShaderMaterialGroup &$FUNC_PARAM_NO_NAME
+    2$rage::rageShaderMaterialGroup::DeleteMaterial@const int$FUNC_PARAM_NO_NAME
+    2$rage::rageShaderMaterialGroup::GetMaterial@const char *@const$FUNC_PARAM_NO_NAME
+    2$rage::rageShaderMaterialGroup::GetMaterial@int@const$FUNC_PARAM_NO_NAME
+    2$rage::rageShaderMaterialGroup::GetMaterialIndex@const char *$FUNC_PARAM_NO_NAME
+    2$rage::rageShaderMaterialGroup::GetMaterialIndex@const rageShaderMaterial &@const$FUNC_PARAM_NO_NAME
+    2$rage::rageShaderMaterialGroup::GetMaterialIndexByName@const char *@const$FUNC_PARAM_NO_NAME
+    2$rage::rageShaderMaterialGroup::LoadFromXML@const char *$FUNC_PARAM_NO_NAME
+    2$rage::rageShaderMaterialGroup::WriteToShaderGroupFile@fiTokenizer &@const$FUNC_PARAM_NO_NAME
+    2$rage::rageShaderMaterialParam::ReadParamData@fiTokenizer &$FUNC_PARAM_NO_NAME
+    2$rage::rageShaderMaterialParam::SetUvSetIndex@int$FUNC_PARAM_NO_NAME
+    2$rage::rageShaderMaterialParam::Update@const rageShaderMaterialParam *$FUNC_PARAM_NO_NAME
+    2$rage::rageShaderMaterialParam::WriteAsGeoInstanceMember@parTreeNode*@const char*@const$FUNC_PARAM_NO_NAME
+    2$rage::rageShaderMaterialParam::WriteAsGeoTemplateMember@parTreeNode*@parTreeNode*@const$FUNC_PARAM_NO_NAME
+    2$rage::rageShaderMaterialParam::WriteParamData@fiTokenizer &@const$FUNC_PARAM_NO_NAME
+    2$rage::rageShaderMaterialParamTexture::GetTextureName@ConstString &@const char *$FUNC_PARAM_NO_NAME
+    2$rage::rageShaderMaterialUserData::=@const rageShaderMaterialUserData &$FUNC_PARAM_NO_NAME
+    2$rage::rageShaderMaterialUserDataGroup::=@const rageShaderMaterialUserDataGroup &$FUNC_PARAM_NO_NAME
+    2$rage::rageShaderMaterialUserDataGroup::AddUserData@const rageShaderMaterialUserData &$FUNC_PARAM_NO_NAME
+    2$rage::rageShaderMaterialUserDataGroup::Copy@const rageShaderMaterialUserDataGroup &$FUNC_PARAM_NO_NAME
+    2$rage::rageShaderMaterialUserDataGroup::GetUserData@int@const$FUNC_PARAM_NO_NAME
+    2$rage::rageShaderMaterialUserDataGroup::GetUserDataIndex@const rageShaderMaterialUserData &@const$FUNC_PARAM_NO_NAME
+    2$rage::rageShaderMaterialUserDataGroup::LoadFromXML@const char *$FUNC_PARAM_NO_NAME
+    2$rage::rsmRunTimeVertexColourDescription::WriteToGeoTemplate@parTreeNode*@parTreeNode*@const$FUNC_PARAM_NO_NAME
+    2$rage::rsmRunTimeVertexColourDescriptions::GetDescription@int@const$FUNC_PARAM_NO_NAME
+    2$rage::rsmRunTimeVertexColourDescriptions::WriteToGeoTemplate@parTreeNode*@parTreeNode*@const$FUNC_PARAM_NO_NAME
+    2$rage::rsmSourceVertexColourDescription::WriteToGeoTemplate@parTreeNode*@parTreeNode*@const$FUNC_PARAM_NO_NAME
+    2$rage::rsmSourceVertexColourDescriptions::GetDescription@ConstString@const$FUNC_PARAM_NO_NAME
+    2$rage::rsmSourceVertexColourDescriptions::WriteToGeoTemplate@parTreeNode*@parTreeNode*@const$FUNC_PARAM_NO_NAME
+1$rage$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rageShaderMaterial::=@const rageShaderMaterial &$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rageShaderMaterial::GetShader@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rageShaderMaterial::LoadMtlThumbnailImageData@bool$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rageShaderMaterial::SetLightmapData@const ConstString &@const int$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rageShaderMaterialGroup::=@const rageShaderMaterialGroup &$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rageShaderMaterialGroup::AddMaterial@const char *$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rageShaderMaterialGroup::GetMaterial@const char *@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rageShaderMaterialGroup::GetMaterial@int@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rageShaderMaterialGroup::GetMaterialIndex@const char *$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rageShaderMaterialGroup::GetMaterialIndex@const rageShaderMaterial &@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rageShaderMaterialGroup::GetMaterialIndexByName@const char *@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rageShaderMaterialGroup::LoadFromXML@const char *$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rageShaderMaterialGroup::WriteToShaderGroupFile@fiTokenizer &@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rageShaderMaterialParam::CleanUp$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rageShaderMaterialParam::GetName@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rageShaderMaterialParam::GetType@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rageShaderMaterialParam::ReadParamData@fiTokenizer &$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rageShaderMaterialParam::Update@const rageShaderMaterialParam *$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rageShaderMaterialParam::WriteAsGeoInstanceMember@parTreeNode*@const char*@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rageShaderMaterialParam::WriteAsGeoTemplateMember@parTreeNode*@parTreeNode*@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rageShaderMaterialParam::WriteParamData@fiTokenizer &@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rageShaderMaterialParamString::GetData@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rageShaderMaterialParamString::GetType@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rageShaderMaterialParamTexture::GetTextureName@ConstString &@const char *$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rageShaderMaterialParamTexture::GetType@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rageShaderMaterialUserData::=@const rageShaderMaterialUserData &$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rageShaderMaterialUserDataGroup::=@const rageShaderMaterialUserDataGroup &$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rageShaderMaterialUserDataGroup::AddUserData@const rageShaderMaterialUserData &$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rageShaderMaterialUserDataGroup::GetUserData@int@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rageShaderMaterialUserDataGroup::GetUserDataIndex@const rageShaderMaterialUserData &@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rageShaderMaterialUserDataGroup::LoadFromXML@const char *$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rsmRunTimeVertexColourDescription::GetIndex@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rsmRunTimeVertexColourDescriptions::GetDescription@int@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rsmSourceVertexColourDescription::GetName@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rsmSourceVertexColourDescriptions::GetDescription@ConstString@const$FUNC_RETURN_VAL_NO_DESC
+1$rage$SYMBOL_NO_DESC
+    2$rage::DEFAULT_UV_SET_NAME$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::~rageShaderMaterial$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::AddCopyOfGivenShaderVariable@const grmVariableInfo &@grcEffect &$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::AddCopyOfGivenShaderVariable@const rageShaderMaterialParam *$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::AddCopyOfGivenUserDataVariable@const rageShaderMaterialParam *$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::AllocateParam@const char *$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::AllocateParam@grcEffect::VarType$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::CleanUpVariables$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::ContainsHiddenParam@bool@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::Copy@const rageShaderMaterial &$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::GetBucketNumber@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::GetDefaultVertexColor@const int@Vector4 &@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::GetDefaultVertexColors@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::GetImageHeight@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::GetImageWidth@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::GetLightMapFileName@const char *@const char *@const int$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::GetMaterial@const char *$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::GetParam@const char *@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::GetParam@int@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::GetParamCount@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::GetShaderFullPathName@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::GetShaderGroup@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::GetShaderName@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::GetShaderParam@const char *@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::GetShaderParam@int@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::GetShaderParamCount@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::GetSwatchData@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::GetTemplateFileName@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::GetTemplatePathAndFileName$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::GetTemplatePathAndFileName@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::GetThumbnailData@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::GetUserDataParam@const char *@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::GetUserDataParam@int@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::GetUserDataParamCount@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::GetUvSetCount@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::Init@const char *$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::Init@const rageShaderMaterialTemplate &$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::InitShader@const char *@const char *$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::InitShaderVariable@const rageShaderMaterialParam *$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::InitUserDataVariable@const rageShaderMaterialParam *$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::IsEqual@const rageShaderMaterial &@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::IsInit@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::LoadFrom@const char *$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::LoadFrom@const char *@const bool$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::LoadMtlSwatchImageData$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::LoadMtlSwatchImageData@bool$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::LoadMtlThumbnailImageData$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::PostXMLSave@parTreeNode*$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::PreXMLLoad@parTreeNode*$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::rageShaderMaterial@const rageShaderMaterial &$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::Reset$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::ResetMaterials$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::SaveMaterial@const char *@rageShaderMaterial &$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::SaveTo@const char *@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::SetBucketNumber@const int$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::SetDefaultVertexColors@const atArray<Vector4> &$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::SetImageHeight@const int$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::SetImageWidth@const int$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::SetShaderFullPathName@const char *$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::SetShaderVariable@grmShaderVar &@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::SetTemplatePathAndFileName@const char *$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::SetThumbnailData@const u8 *$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::ShutdownShader$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::UpdateShaderVariable@const grmShaderVar &$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::UpdateTemplate$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::UpdateUvSetNames@const atArray <ConstString> &@atArray <ConstString> &@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::Validate$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterial::WriteToShaderGroupFile@fiTokenizer &@const char *@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialGroup::~rageShaderMaterialGroup$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialGroup::AddMaterial@const char *@const rageShaderMaterial &@const bool$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialGroup::GetMaterialCount@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialGroup::GetMaterialFileName@int@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialGroup::LoadFromXML@fiStream *$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialGroup::rageShaderMaterialGroup$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialGroup::SaveToXML@const char *@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialGroup::SaveToXML@fiStream *@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialGroup::SetMaterialIndex@char *@int$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialGroup::WriteToShaderGroupFile@const char *@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParam$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParam::~rageShaderMaterialParam$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParam::Copy@const rageShaderMaterialParam *@const bool$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParam::GetMaterialDataUvSetIndex@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParam::GetNoOfMipLevels@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParam::GetTextureOutputFormats@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParam::GetTypeName@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParam::GetUiHelp@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParam::GetUiHidden@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParam::GetUiHint@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParam::GetUiMax@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParam::GetUiMin@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParam::GetUiName@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParam::GetUiStep@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParam::GetUiWidget@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParam::GetUvSetIndex@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParam::GetUvSetName@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParam::Init@const grmVariableInfo &@grcEffect &$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParam::IsEqual@const rageShaderMaterialParam *@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParam::IsLightmap@const int@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParam::LIGHTMAP_TYPE_NAMES$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParam::LIGHTMAP_TYPES$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParam::LIGHTMAP_TYPES::LIGHTMAP_TYPE_COUNT$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParam::LIGHTMAP_TYPES::LT_LIGHTMAP$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParam::LIGHTMAP_TYPES::LT_LIGHTMAP_HDR_COLOR$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParam::LIGHTMAP_TYPES::LT_LIGHTMAP_HDR_EXP$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParam::rageShaderMaterialParam$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParam::Reset$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParam::SetDefaultData@grcEffect &@grcEffectVar &$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParam::SetMaterialData@Vector2 &$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParam::SetMaterialDataUvSetIndex@int$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParam::SetName@const char *$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParam::SetTextureOutputFormats@const char*$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParam::SetUiHidden@bool$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParam::SetUiHint@const char *$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParam::SetUiName@const char *$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParam::SetUiWidget@const char *$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParam::SetUvSetName@const char*$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParam::Update@const bool$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParam::Update@const char *$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParam::Update@const char *@const float$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParam::Update@const char *@const float@const float@const float$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParam::Update@const float$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParam::Update@const int$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamBool$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamBool::~rageShaderMaterialParamBool$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamBool::Copy@const rageShaderMaterialParam *@const bool$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamBool::GetData@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamBool::GetType@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamBool::GetTypeName@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamBool::IsEqual@const rageShaderMaterialParam *@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamBool::rageShaderMaterialParamBool$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamBool::rageShaderMaterialParamBool@const parTreeNode*$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamBool::ReadParamData@fiTokenizer &$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamBool::Reset$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamBool::SetData@bool$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamBool::SetDefaultData@grcEffect &@grcEffectVar &$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamBool::SetMaterialData@Vector2 &$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamBool::Update@const bool$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamBool::Update@const char *$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamBool::Update@const char *@const float$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamBool::Update@const char *@const float@const float@const float$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamBool::Update@const float$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamBool::Update@const int$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamBool::Update@const rageShaderMaterialParam *$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamBool::WriteAsGeoInstanceMember@parTreeNode*@const char*@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamBool::WriteAsGeoTemplateMember@parTreeNode*@parTreeNode*@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamBool::WriteParamData@fiTokenizer &@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamFloat$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamFloat::~rageShaderMaterialParamFloat$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamFloat::CleanUp$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamFloat::Copy@const rageShaderMaterialParam *@const bool$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamFloat::GetData@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamFloat::GetType@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamFloat::GetTypeName@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamFloat::IsEqual@const rageShaderMaterialParam *@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamFloat::LoadFromXML@const char *$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamFloat::rageShaderMaterialParamFloat$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamFloat::rageShaderMaterialParamFloat@const parTreeNode*$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamFloat::ReadParamData@fiTokenizer &$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamFloat::Reset$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamFloat::SaveToXML@const char *@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamFloat::SetData@float$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamFloat::SetDefaultData@grcEffect &@grcEffectVar &$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamFloat::SetMaterialData@Vector2 &$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamFloat::SetUiMax@float$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamFloat::SetUiMin@float$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamFloat::SetUiStep@float$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamFloat::Update@const bool$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamFloat::Update@const char *$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamFloat::Update@const char *@const float$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamFloat::Update@const char *@const float@const float@const float$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamFloat::Update@const float$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamFloat::Update@const int$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamFloat::Update@const rageShaderMaterialParam *$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamFloat::WriteAsGeoInstanceMember@parTreeNode*@const char*@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamFloat::WriteAsGeoTemplateMember@parTreeNode*@parTreeNode*@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamFloat::WriteParamData@fiTokenizer &@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamInt$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamInt::~rageShaderMaterialParamInt$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamInt::CleanUp$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamInt::Copy@const rageShaderMaterialParam *@const bool$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamInt::GetData@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamInt::GetType@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamInt::GetTypeName@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamInt::IsEqual@const rageShaderMaterialParam *@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamInt::rageShaderMaterialParamInt$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamInt::rageShaderMaterialParamInt@const parTreeNode*$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamInt::ReadParamData@fiTokenizer &$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamInt::Reset$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamInt::SetData@int$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamInt::SetDefaultData@grcEffect &@grcEffectVar &$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamInt::SetMaterialData@Vector2 &$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamInt::SetUiMax@int$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamInt::SetUiMin@int$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamInt::SetUiStep@int$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamInt::Update@const bool$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamInt::Update@const char *$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamInt::Update@const char *@const float$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamInt::Update@const char *@const float@const float@const float$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamInt::Update@const float$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamInt::Update@const int$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamInt::Update@const rageShaderMaterialParam *$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamInt::WriteAsGeoInstanceMember@parTreeNode*@const char*@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamInt::WriteAsGeoTemplateMember@parTreeNode*@parTreeNode*@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamInt::WriteParamData@fiTokenizer &@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamMatrix34$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamMatrix34::~rageShaderMaterialParamMatrix34$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamMatrix34::Copy@const rageShaderMaterialParam *@const bool$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamMatrix34::GetData@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamMatrix34::GetType@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamMatrix34::GetTypeName@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamMatrix34::IsEqual@const rageShaderMaterialParam *@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamMatrix34::rageShaderMaterialParamMatrix34$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamMatrix34::ReadParamData@fiTokenizer &$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamMatrix34::Reset$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamMatrix34::SetData@const Matrix34&$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamMatrix34::SetDefaultData@grcEffect &@grcEffectVar &$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamMatrix34::Update@const bool$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamMatrix34::Update@const char *$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamMatrix34::Update@const char *@const float$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamMatrix34::Update@const char *@const float@const float@const float$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamMatrix34::Update@const float$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamMatrix34::Update@const int$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamMatrix34::Update@const rageShaderMaterialParam *$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamMatrix34::WriteAsGeoInstanceMember@parTreeNode*@const char*@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamMatrix34::WriteAsGeoTemplateMember@parTreeNode*@parTreeNode*@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamMatrix34::WriteParamData@fiTokenizer &@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamMatrix44$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamMatrix44::~rageShaderMaterialParamMatrix44$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamMatrix44::Copy@const rageShaderMaterialParam *@const bool$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamMatrix44::GetData@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamMatrix44::GetType@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamMatrix44::GetTypeName@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamMatrix44::IsEqual@const rageShaderMaterialParam *@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamMatrix44::rageShaderMaterialParamMatrix44$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamMatrix44::ReadParamData@fiTokenizer &$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamMatrix44::Reset$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamMatrix44::SetData@const Matrix44&$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamMatrix44::SetDefaultData@grcEffect &@grcEffectVar &$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamMatrix44::Update@const bool$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamMatrix44::Update@const char *$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamMatrix44::Update@const char *@const float$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamMatrix44::Update@const char *@const float@const float@const float$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamMatrix44::Update@const float$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamMatrix44::Update@const int$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamMatrix44::Update@const rageShaderMaterialParam *$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamMatrix44::WriteAsGeoInstanceMember@parTreeNode*@const char*@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamMatrix44::WriteAsGeoTemplateMember@parTreeNode*@parTreeNode*@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamMatrix44::WriteParamData@fiTokenizer &@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamString$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamString::~rageShaderMaterialParamString$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamString::CleanUp$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamString::Copy@const rageShaderMaterialParam *@const bool$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamString::GetTypeName@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamString::IsEqual@const rageShaderMaterialParam *@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamString::rageShaderMaterialParamString$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamString::rageShaderMaterialParamString@const parTreeNode*$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamString::ReadParamData@fiTokenizer &$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamString::Reset$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamString::SetData@const char *$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamString::SetDefaultData@grcEffect &@grcEffectVar &$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamString::Update@const bool$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamString::Update@const char *$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamString::Update@const char *@const float$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamString::Update@const char *@const float@const float@const float$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamString::Update@const float$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamString::Update@const int$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamString::Update@const rageShaderMaterialParam *$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamString::WriteAsGeoInstanceMember@parTreeNode*@const char*@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamString::WriteAsGeoTemplateMember@parTreeNode*@parTreeNode*@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamString::WriteParamData@fiTokenizer &@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamTexture$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamTexture::~rageShaderMaterialParamTexture$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamTexture::CleanUp$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamTexture::Copy@const rageShaderMaterialParam *@const bool$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamTexture::GetData@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamTexture::GetTextureName@ConstString &@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamTexture::GetTypeName@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamTexture::IsEqual@const rageShaderMaterialParam *@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamTexture::rageShaderMaterialParamTexture$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamTexture::rageShaderMaterialParamTexture@const parTreeNode*$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamTexture::ReadParamData@fiTokenizer &$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamTexture::Reset$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamTexture::SetData@const char *$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamTexture::SetDefaultData@grcEffect &@grcEffectVar &$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamTexture::Update@const bool$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamTexture::Update@const char *$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamTexture::Update@const char *@const float$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamTexture::Update@const char *@const float@const float@const float$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamTexture::Update@const float$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamTexture::Update@const int$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamTexture::Update@const rageShaderMaterialParam *$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamTexture::WriteAsGeoInstanceMember@parTreeNode*@const char*@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamTexture::WriteAsGeoTemplateMember@parTreeNode*@parTreeNode*@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamTexture::WriteParamData@fiTokenizer &@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector2$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector2::~rageShaderMaterialParamVector2$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector2::Copy@const rageShaderMaterialParam *@const bool$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector2::GetData@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector2::GetType@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector2::GetTypeName@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector2::IsEqual@const rageShaderMaterialParam *@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector2::rageShaderMaterialParamVector2$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector2::rageShaderMaterialParamVector2@const parTreeNode*$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector2::ReadParamData@fiTokenizer &$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector2::Reset$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector2::SetData@const Vector2&$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector2::SetDefaultData@grcEffect &@grcEffectVar &$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector2::SetMaterialData@Vector2 &$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector2::Update@const bool$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector2::Update@const char *$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector2::Update@const char *@const float$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector2::Update@const char *@const float@const float@const float$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector2::Update@const float$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector2::Update@const int$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector2::Update@const rageShaderMaterialParam *$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector2::WriteAsGeoInstanceMember@parTreeNode*@const char*@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector2::WriteAsGeoTemplateMember@parTreeNode*@parTreeNode*@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector2::WriteParamData@fiTokenizer &@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector3$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector3::~rageShaderMaterialParamVector3$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector3::Copy@const rageShaderMaterialParam *@const bool$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector3::GetData@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector3::GetType@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector3::GetTypeName@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector3::IsEqual@const rageShaderMaterialParam *@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector3::rageShaderMaterialParamVector3$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector3::rageShaderMaterialParamVector3@const parTreeNode*$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector3::ReadParamData@fiTokenizer &$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector3::Reset$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector3::SetData@const Vector3&$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector3::SetDefaultData@grcEffect &@grcEffectVar &$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector3::Update@const bool$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector3::Update@const char *$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector3::Update@const char *@const float$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector3::Update@const char *@const float@const float@const float$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector3::Update@const float$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector3::Update@const int$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector3::Update@const rageShaderMaterialParam *$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector3::WriteAsGeoInstanceMember@parTreeNode*@const char*@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector3::WriteAsGeoTemplateMember@parTreeNode*@parTreeNode*@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector3::WriteParamData@fiTokenizer &@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector4$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector4::~rageShaderMaterialParamVector4$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector4::Copy@const rageShaderMaterialParam *@const bool$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector4::GetData@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector4::GetType@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector4::GetTypeName@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector4::IsEqual@const rageShaderMaterialParam *@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector4::rageShaderMaterialParamVector4$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector4::rageShaderMaterialParamVector4@const parTreeNode*$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector4::ReadParamData@fiTokenizer &$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector4::Reset$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector4::SetData@const Vector4&$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector4::SetDefaultData@grcEffect &@grcEffectVar &$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector4::Update@const bool$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector4::Update@const char *$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector4::Update@const char *@const float$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector4::Update@const char *@const float@const float@const float$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector4::Update@const float$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector4::Update@const int$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector4::Update@const rageShaderMaterialParam *$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector4::WriteAsGeoInstanceMember@parTreeNode*@const char*@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector4::WriteAsGeoTemplateMember@parTreeNode*@parTreeNode*@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialParamVector4::WriteParamData@fiTokenizer &@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialTemplate$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialTemplate::~rageShaderMaterialTemplate$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialTemplate::CreateTemplates@const char *@const char *@const char *$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialTemplate::GetMaterial@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialTemplate::GetRunTimeVertexColourDescriptions@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialTemplate::GetShaderFileName@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialTemplate::GetSourceVertexColourDescriptions@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialTemplate::GetTemplate@const char *$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialTemplate::GetUserDataFileName@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialTemplate::Init@const char *@const char *@const char *@const rageShaderMaterialUserData &$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialTemplate::InitShaderMaterialLibrary$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialTemplate::IsShaderMaterialLibraryInitalized$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialTemplate::LoadFrom@const char *$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialTemplate::rageShaderMaterialTemplate$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialTemplate::SaveTo@const char *@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialTemplate::ShutdownShaderMaterialLibrary$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialTemplate::UpdateUserData@const rageShaderMaterial &$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialUserData$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialUserData::~rageShaderMaterialUserData$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialUserData::==@const rageShaderMaterialUserData &@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialUserData::Copy@const rageShaderMaterialUserData &$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialUserData::GetBucketNumber@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialUserData::GetDefaultVertexColors@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialUserData::GetParam@const char *@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialUserData::GetParam@int@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialUserData::GetParamCount@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialUserData::GetRunTimeVertexColourDescriptions@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialUserData::GetSourceVertexColourDescriptions@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialUserData::GetTemplateName@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialUserData::Init@const char *$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialUserData::LoadFromXML@const char *$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialUserData::LoadFromXML@fiStream *$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialUserData::rageShaderMaterialUserData$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialUserData::Reset$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialUserData::SaveToXML@const char *@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialUserData::SaveToXML@fiStream *@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialUserData::SetBucketNumber@const int$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialUserData::SetDefaultVertexColors@const atArray<Vector4> &$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialUserData::SetTemplateName@const char *$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialUserData::UpdateParam@const rageShaderMaterialParam *$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialUserData::Validate@const rageShaderMaterial &$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialUserDataGroup::~rageShaderMaterialUserDataGroup$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialUserDataGroup::GetUserData@const char *$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialUserDataGroup::GetUserDataCount@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialUserDataGroup::LoadFromXML@fiStream *$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialUserDataGroup::rageShaderMaterialUserDataGroup$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialUserDataGroup::SaveToXML@const char *@const$SYMBOL_NO_DESC
+    2$rage::rageShaderMaterialUserDataGroup::SaveToXML@fiStream *@const$SYMBOL_NO_DESC
+    2$rage::rsmRunTimeVertexColourDescription$SYMBOL_NO_DESC
+    2$rage::rsmRunTimeVertexColourDescription::~rsmRunTimeVertexColourDescription@void$SYMBOL_NO_DESC
+    2$rage::rsmRunTimeVertexColourDescription::=@const rsmRunTimeVertexColourDescription &$SYMBOL_NO_DESC
+    2$rage::rsmRunTimeVertexColourDescription::GetChannelSource@int@const$SYMBOL_NO_DESC
+    2$rage::rsmRunTimeVertexColourDescription::ReadFromGeoTemplate@parTreeNode*@parTreeNode*$SYMBOL_NO_DESC
+    2$rage::rsmRunTimeVertexColourDescription::rsmRunTimeVertexColourDescription@const rsmRunTimeVertexColourDescription &$SYMBOL_NO_DESC
+    2$rage::rsmRunTimeVertexColourDescription::rsmRunTimeVertexColourDescription@void$SYMBOL_NO_DESC
+    2$rage::rsmRunTimeVertexColourDescriptions$SYMBOL_NO_DESC
+    2$rage::rsmRunTimeVertexColourDescriptions::~rsmRunTimeVertexColourDescriptions@void$SYMBOL_NO_DESC
+    2$rage::rsmRunTimeVertexColourDescriptions::=@const rsmRunTimeVertexColourDescriptions &$SYMBOL_NO_DESC
+    2$rage::rsmRunTimeVertexColourDescriptions::Copy@const rsmRunTimeVertexColourDescriptions &$SYMBOL_NO_DESC
+    2$rage::rsmRunTimeVertexColourDescriptions::GetNumberOfDescriptions@const$SYMBOL_NO_DESC
+    2$rage::rsmRunTimeVertexColourDescriptions::ReadFromGeoTemplate@parTreeNode*@parTreeNode*$SYMBOL_NO_DESC
+    2$rage::rsmRunTimeVertexColourDescriptions::rsmRunTimeVertexColourDescriptions@const rsmRunTimeVertexColourDescriptions&$SYMBOL_NO_DESC
+    2$rage::rsmRunTimeVertexColourDescriptions::rsmRunTimeVertexColourDescriptions@void$SYMBOL_NO_DESC
+    2$rage::rsmSourceVertexColourDescription$SYMBOL_NO_DESC
+    2$rage::rsmSourceVertexColourDescription::~rsmSourceVertexColourDescription@void$SYMBOL_NO_DESC
+    2$rage::rsmSourceVertexColourDescription::=@const rsmSourceVertexColourDescription &$SYMBOL_NO_DESC
+    2$rage::rsmSourceVertexColourDescription::GetDefaultColour@const$SYMBOL_NO_DESC
+    2$rage::rsmSourceVertexColourDescription::ReadFromGeoTemplate@parTreeNode*@parTreeNode*$SYMBOL_NO_DESC
+    2$rage::rsmSourceVertexColourDescription::rsmSourceVertexColourDescription@const rsmSourceVertexColourDescription &$SYMBOL_NO_DESC
+    2$rage::rsmSourceVertexColourDescription::rsmSourceVertexColourDescription@void$SYMBOL_NO_DESC
+    2$rage::rsmSourceVertexColourDescriptions$SYMBOL_NO_DESC
+    2$rage::rsmSourceVertexColourDescriptions::~rsmSourceVertexColourDescriptions@void$SYMBOL_NO_DESC
+    2$rage::rsmSourceVertexColourDescriptions::=@const rsmSourceVertexColourDescriptions &$SYMBOL_NO_DESC
+    2$rage::rsmSourceVertexColourDescriptions::Copy@const rsmSourceVertexColourDescriptions &$SYMBOL_NO_DESC
+    2$rage::rsmSourceVertexColourDescriptions::GetDescription@int@const$SYMBOL_NO_DESC
+    2$rage::rsmSourceVertexColourDescriptions::GetNumberOfDescriptions@const$SYMBOL_NO_DESC
+    2$rage::rsmSourceVertexColourDescriptions::ReadFromGeoTemplate@parTreeNode*@parTreeNode*$SYMBOL_NO_DESC
+    2$rage::rsmSourceVertexColourDescriptions::rsmSourceVertexColourDescriptions@const rsmSourceVertexColourDescriptions&$SYMBOL_NO_DESC
+    2$rage::rsmSourceVertexColourDescriptions::rsmSourceVertexColourDescriptions@void$SYMBOL_NO_DESC
+    2$rage::XPARAM@nopopups$SYMBOL_NO_DESC
+1$rageShaderMaterial$SYMBOL_NO_DESC
+    2$rageShaderMaterial::m_bLoadMtlSwatchImageData$SYMBOL_NO_DESC
+    2$rageShaderMaterial::m_bLoadMtlThumbnailImageData$SYMBOL_NO_DESC
+    2$rageShaderMaterial::sm_aMaterials$SYMBOL_NO_DESC
+3$rageShaderMaterialParam::LIGHTMAP_TYPE_NAMES$SYMBOL_NO_DESC
+1$rageShaderMaterialTemplate$SYMBOL_NO_DESC
+    2$rageShaderMaterialTemplate::sm_aTemplates$SYMBOL_NO_DESC
+    2$rageShaderMaterialTemplate::sm_IsShaderMaterialLibraryInitalized$SYMBOL_NO_DESC
+3$LOAD_MTL_IMAGE_DATA$SYMBOL_NO_DESC
+3$RAGE_SHADER_MATERIAL_VERSION_NUMBER$SYMBOL_NO_DESC
+3$SHADER_GROUP_VERSION_NUMBER$SYMBOL_NO_DESC
+3$USE_GEO_BASED_MTLS$SYMBOL_NO_DESC
+3$USER_DATA_GROUP_VERSION_NUMBER$SYMBOL_NO_DESC

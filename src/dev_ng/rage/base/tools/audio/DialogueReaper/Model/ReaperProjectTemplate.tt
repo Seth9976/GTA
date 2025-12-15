@@ -1,0 +1,41 @@
+﻿<#@ template language="C#" #>
+<#@ assembly name="System.Core" #>
+<#@ import namespace="System.Linq" #>
+<#@ import namespace="System.Text" #>
+<#@ import namespace="System.Collections.Generic" #>
+<#@ output extension=".rpp" #>
+<#@ parameter name="ReaperProject" type="Reaper.ReaperProject" #>
+
+<REAPER_PROJECT 0.1 "<#= ReaperProject.ReaperVersion #>"
+	RENDER_FILE ""
+	RENDER_PATTERN ""
+	RENDER_RANGE 3 0.00000000000000 0.00000000000000
+
+<#foreach(ReaperMarker marker in ReaperProject.Markers)
+  {
+ #>	
+     MARKER <#= ReaperProject.Markers.IndexOf(marker) + 1 #> <#= marker.Position #> <#= marker.Name #>
+ <# } #>	
+
+<#foreach(ReaperTrack track in ReaperProject.Tracks)
+  {
+ #>	
+    <TRACK 
+        NAME "<#=track.Name#>"
+	    <#foreach(ReaperTrack.Clip clip in track.Clips)
+        {
+         #>	
+        <ITEM
+			NAME "<#=clip.ClipName#>"
+			POSITION <#=clip.Position#>
+			LENGTH <#=clip.Length#>
+			<SOURCE WAVE
+				FILE "<#=clip.SourceWave#>"
+			>
+		>
+         <# } #>	
+		
+		>
+   <# } #>	
+	
+>

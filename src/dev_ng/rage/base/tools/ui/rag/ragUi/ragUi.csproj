@@ -1,0 +1,405 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <PropertyGroup>
+    <ProjectType>Local</ProjectType>
+    <ProductVersion>8.0.50727</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{65FF7D13-7C27-4803-842F-E301E1D7C42F}</ProjectGuid>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ApplicationIcon>
+    </ApplicationIcon>
+    <AssemblyKeyContainerName>
+    </AssemblyKeyContainerName>
+    <AssemblyName>ragUi</AssemblyName>
+    <AssemblyOriginatorKeyFile>
+    </AssemblyOriginatorKeyFile>
+    <DefaultClientScript>JScript</DefaultClientScript>
+    <DefaultHTMLPageLayout>Grid</DefaultHTMLPageLayout>
+    <DefaultTargetSchema>IE50</DefaultTargetSchema>
+    <DelaySign>false</DelaySign>
+    <OutputType>Library</OutputType>
+    <RootNamespace>ragUi</RootNamespace>
+    <RunPostBuildEvent>OnOutputUpdated</RunPostBuildEvent>
+    <StartupObject>
+    </StartupObject>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <UpgradeBackupLocation>
+    </UpgradeBackupLocation>
+    <SccProjectName>
+    </SccProjectName>
+    <SccLocalPath>
+    </SccLocalPath>
+    <SccAuxPath>
+    </SccAuxPath>
+    <SccProvider>
+    </SccProvider>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <OldToolsVersion>2.0</OldToolsVersion>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <OutputPath>bin\Debug\</OutputPath>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <BaseAddress>285212672</BaseAddress>
+    <CheckForOverflowUnderflow>false</CheckForOverflowUnderflow>
+    <ConfigurationOverrideFile>
+    </ConfigurationOverrideFile>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DocumentationFile>
+    </DocumentationFile>
+    <DebugSymbols>true</DebugSymbols>
+    <FileAlignment>4096</FileAlignment>
+    <NoStdLib>false</NoStdLib>
+    <NoWarn>
+    </NoWarn>
+    <Optimize>false</Optimize>
+    <RegisterForComInterop>false</RegisterForComInterop>
+    <RemoveIntegerChecks>false</RemoveIntegerChecks>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <WarningLevel>4</WarningLevel>
+    <DebugType>full</DebugType>
+    <ErrorReport>prompt</ErrorReport>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <OutputPath>bin\Release\</OutputPath>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <BaseAddress>285212672</BaseAddress>
+    <CheckForOverflowUnderflow>false</CheckForOverflowUnderflow>
+    <ConfigurationOverrideFile>
+    </ConfigurationOverrideFile>
+    <DefineConstants>TRACE</DefineConstants>
+    <DocumentationFile>
+    </DocumentationFile>
+    <DebugSymbols>false</DebugSymbols>
+    <FileAlignment>4096</FileAlignment>
+    <NoStdLib>false</NoStdLib>
+    <NoWarn>
+    </NoWarn>
+    <Optimize>true</Optimize>
+    <RegisterForComInterop>false</RegisterForComInterop>
+    <RemoveIntegerChecks>false</RemoveIntegerChecks>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <WarningLevel>4</WarningLevel>
+    <DebugType>none</DebugType>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x86'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x86\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <BaseAddress>285212672</BaseAddress>
+    <FileAlignment>4096</FileAlignment>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisIgnoreBuiltInRuleSets>true</CodeAnalysisIgnoreBuiltInRuleSets>
+    <CodeAnalysisIgnoreBuiltInRules>true</CodeAnalysisIgnoreBuiltInRules>
+    <CodeAnalysisFailOnMissingRules>false</CodeAnalysisFailOnMissingRules>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x86'">
+    <OutputPath>bin\x86\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <BaseAddress>285212672</BaseAddress>
+    <Optimize>true</Optimize>
+    <FileAlignment>4096</FileAlignment>
+    <PlatformTarget>x86</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisIgnoreBuiltInRuleSets>true</CodeAnalysisIgnoreBuiltInRuleSets>
+    <CodeAnalysisIgnoreBuiltInRules>true</CodeAnalysisIgnoreBuiltInRules>
+    <CodeAnalysisFailOnMissingRules>false</CodeAnalysisFailOnMissingRules>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="GlacialTreeList, Version=2.5.0.18491, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\..\..\..\3rdParty\dev\ui\GlacialComponents\GlacialTreeList.dll</HintPath>
+    </Reference>
+    <Reference Include="System">
+      <Name>System</Name>
+    </Reference>
+    <Reference Include="System.Data">
+      <Name>System.Data</Name>
+    </Reference>
+    <Reference Include="System.Drawing">
+      <Name>System.Drawing</Name>
+    </Reference>
+    <Reference Include="System.Drawing.Design">
+      <Name>System.Drawing.Design</Name>
+    </Reference>
+    <Reference Include="System.Windows.Forms">
+      <Name>System.Windows.Forms</Name>
+    </Reference>
+    <Reference Include="System.Xml">
+      <Name>System.XML</Name>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ControlAngleBase.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ControlAngleBase.Designer.cs">
+      <DependentUpon>ControlAngleBase.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ControlAngleSlider.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ControlAngleSlider.Designer.cs">
+      <DependentUpon>ControlAngleSlider.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ControlAngleVector2.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ControlAngleVector2.Designer.cs">
+      <DependentUpon>ControlAngleVector2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ControlBase.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ControlColor.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ControlCombo.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ControlDataView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ControlDataView.Designer.cs">
+      <DependentUpon>ControlDataView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ControlImageViewer.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ControlList.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ControlMatrix.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ControlMatrix.Designer.cs">
+      <DependentUpon>ControlMatrix.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ControlPanel.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ControlSeparator.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ControlSeparator.Designer.cs">
+      <DependentUpon>ControlSeparator.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ControlSlider.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ControlText.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ControlToggle.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ControlTreeList.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ControlVCR.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ControlVCR.Designer.cs">
+      <DependentUpon>ControlVCR.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ControlVector.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ControlVector.Designer.cs">
+      <DependentUpon>ControlVector.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ComboBoxEx.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="EmbeddedNumericUpDown.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="EmbeddedTrackBar.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="PromptFloatForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PromptFloatForm.Designer.cs">
+      <DependentUpon>PromptFloatForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PromptAxisForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PromptAxisForm.Designer.cs">
+      <DependentUpon>PromptAxisForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PromptMatrixForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PromptMatrixForm.Designer.cs">
+      <DependentUpon>PromptMatrixForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PromptVectorForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PromptVectorForm.Designer.cs">
+      <DependentUpon>PromptVectorForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ListViewEx.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ListViewSortManager.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="RagVScrollBar.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ReadOnlyNumericUpDown.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="XPander.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="XPander.designer.cs">
+      <DependentUpon>XPander.cs</DependentUpon>
+    </Compile>
+    <Compile Include="XPanderList.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="XPanderList.designer.cs">
+      <DependentUpon>XPanderList.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="color_ramp.bmp" />
+    <EmbeddedResource Include="ControlAngleBase.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>ControlAngleBase.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ControlAngleSlider.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>ControlAngleSlider.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ControlAngleVector2.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>ControlAngleVector2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ControlBase.resx">
+      <DependentUpon>ControlBase.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ControlColor.resx">
+      <DependentUpon>ControlColor.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ControlCombo.resx">
+      <DependentUpon>ControlCombo.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ControlDataView.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>ControlDataView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ControlImageViewer.resx">
+      <DependentUpon>ControlImageViewer.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ControlList.resx">
+      <DependentUpon>ControlList.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ControlMatrix.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>ControlMatrix.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ControlPanel.resx">
+      <DependentUpon>ControlPanel.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ControlSeparator.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>ControlSeparator.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ControlSlider.resx">
+      <DependentUpon>ControlSlider.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ControlText.resx">
+      <DependentUpon>ControlText.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ControlToggle.resx">
+      <DependentUpon>ControlToggle.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ControlTreeList.resx">
+      <DependentUpon>ControlTreeList.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ControlVCR.resx">
+      <DependentUpon>ControlVCR.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ControlVector.resx">
+      <DependentUpon>ControlVector.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="EmbeddedNumericUpDown.resx">
+      <DependentUpon>EmbeddedNumericUpDown.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="EmbeddedTrackBar.resx">
+      <DependentUpon>EmbeddedTrackBar.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PromptFloatForm.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>PromptFloatForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PromptAxisForm.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>PromptAxisForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PromptMatrixForm.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>PromptMatrixForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PromptVectorForm.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>PromptVectorForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ListViewEx.resx">
+      <DependentUpon>ListViewEx.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\licenses.licx" />
+    <EmbeddedResource Include="RagVScrollBar.resx">
+      <DependentUpon>RagVScrollBar.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="XPander.resx">
+      <DependentUpon>XPander.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="XPanderList.resx">
+      <DependentUpon>XPanderList.cs</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\libs\PlaybackControls\PlaybackControls.csproj">
+      <Project>{6ea73f5b-eb39-42e8-bd3c-7fd7f0611b3c}</Project>
+      <Name>PlaybackControls</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\libs\RageUserControls\RageUserControls.csproj">
+      <Project>{f4e0535d-f285-4d88-b018-a2fdc61b34d5}</Project>
+      <Name>RageUserControls</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PreBuildEvent>
+    </PreBuildEvent>
+    <PostBuildEvent>xcopy /C /I /Y $(TargetDir)*.dll $(RS_TOOLSROOT)\bin\rag</PostBuildEvent>
+  </PropertyGroup>
+</Project>

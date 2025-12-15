@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 
+  File: %RS_TOOLSCONFIG%/automation/tasks/jobdefinitions/SmokeTest_jobdef.xml
+  Description: Jobs for smoketests
+  
+  Author: Philip Degarmo <philip.degarmo@rockstarsandiego.com>
+  Date: 13 Feb 2014
+-->
+<Jobs>
+  <!-- Quick Metrics -->
+
+  <!--<Job type="SmokeTestMetricsJob">
+    <CommandLine>-noautoload -norumble -noprofilesignin -runscript=smoketest -autocaptureCL=[Changelist] -autocapturepath=smoke -ForceIsAnythingRunning -unattended -nosocialclub -playercoords=814.5111,-3050.1453,4.7421 </CommandLine>
+	<FriendlyName>Metrics Job</FriendlyName>
+    <LogFile>x:\Smoketest\InProgress\[TargetIP]_[RunIndex]_smoketest.log</LogFile>
+    <Runtime>30</Runtime>
+    <Targets>
+		<Target>10.2.56.18</Target>
+	</Targets>
+	<RebootOnFailure>false</RebootOnFailure>
+	<AnalysisType>QuickMetrics</AnalysisType>
+	<HangTimeout>0:8:0</HangTimeout>
+	<FatalTimeout>0:2:0</FatalTimeout>
+	<LogNotFoundTimeout>0:2:0</LogNotFoundTimeout>
+	<CrashWaitForStartCoreDumpTimeout>0:3:0</CrashWaitForStartCoreDumpTimeout>
+	<CrashWaitForEndCoreDumpTimeout>0:5:0</CrashWaitForEndCoreDumpTimeout>
+	<OutputDir>X:\Smoketest\Results</OutputDir>
+	<RestrictToPlatforms>PS4</RestrictToPlatforms>
+  </Job>  -->
+  
+  <Job type="SmokeTestMetricsJob">
+    <CommandLine>-update X:/gta5/build/dev_ng/update/ -pc:height=1080 -pc:width=1920 -noHangDetectThread -rfsport=9001 -noautoload -norumble -noprofilesignin -runscript=smoketest -autocaptureCL=[Changelist] -autocapturepath=smoke -ForceIsAnythingRunning -unattended -nosocialclub -playercoords=814.5111,-3050.1453,4.7421 -output -nopopups </CommandLine>
+	<FriendlyName>Metrics Job</FriendlyName>
+    <LogFile>x:\Smoketest\InProgress\[TargetIP]_[RunIndex]_smoketest.log</LogFile>
+    <Runtime>15</Runtime>
+	<ClientName>nwew-sshoemake2</ClientName>
+    <Targets>
+		<Target>10.2.16.31</Target><!--AUMID must match for durango-->
+	</Targets>
+	<RebootOnFailure>false</RebootOnFailure>
+	<AnalysisType>QuickMetrics</AnalysisType>
+	<HangTimeout>0:8:0</HangTimeout>
+	<FatalTimeout>0:2:0</FatalTimeout>
+	<LogNotFoundTimeout>0:2:0</LogNotFoundTimeout>
+	<CrashWaitForStartCoreDumpTimeout>0:0:0</CrashWaitForStartCoreDumpTimeout>
+	<CrashWaitForEndCoreDumpTimeout>0:0:1</CrashWaitForEndCoreDumpTimeout>
+	<OutputDir>X:\Smoketest\Results</OutputDir>
+	<RestrictToPlatforms>Win64</RestrictToPlatforms>
+  </Job>  
+
+  <!-- MP Smoketest -->
+    <!--
+  <Job type="SmoketestJob">
+    <CommandLine>-noautoload -norumble -noidlecam -nopopups -noprofilesignin -autocaptureCL=[Changelist] -autocapturepath=smoke -pc:width=1920  -socketport=39652 -netSessionForceMatchingServer=0 -notimeouts -rdrdebugcamera -noidlecam -coop -netdebugdisplay -dumpsynctreesoninit -du:netlogsprefix=[TargetIP]_[RunIndex] -smoketest=warping -warpingInterval=15 -waitfornetgame -RandomFreePlayerIndex</CommandLine>
+    <LogFile>x:\Smoketest\InProgress\[Changelist]_[TargetIP]_[RunIndex]_smoketest.log</LogFile>
+    <Runtime>90</Runtime>
+    <Targets>
+		<Target>10.0.22.226</Target>
+		<Target>10.0.22.88</Target>
+	</Targets>
+	<HangTimeout>0:2:0</HangTimeout>
+	<FatalTimeout>0:2:0</FatalTimeout>
+	<LogNotFoundTimeout>0:2:0</LogNotFoundTimeout>
+	<CrashWaitForStartCoreDumpTimeout>0:3:0</CrashWaitForStartCoreDumpTimeout>
+	<CrashWaitForEndCoreDumpTimeout>0:5:0</CrashWaitForEndCoreDumpTimeout>
+	<RebootOnFailure>true</RebootOnFailure>
+	<AnalysisType>MPSmoketest</AnalysisType>
+	<OutputDir>X:\Smoketest\Results</OutputDir>
+	<RestrictToPlatforms>XboxOne</RestrictToPlatforms>
+  </Job>
+    -->
+</Jobs>

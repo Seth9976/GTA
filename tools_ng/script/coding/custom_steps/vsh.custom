@@ -1,0 +1,6 @@
+BEGIN
+				<Tool
+					Name="custombuild"
+					CommandLine="&quot;$(DXSDK_DIR)utilities\vsa&quot; /Fhd3d9_$(InputName).cvs /DD3D9=1 $(InputName).vsh
+&quot;$(XEDK)\bin\win32\vsa&quot; /Fhxenon_$(InputName).cvs /DD3D9=1 $(InputName).vsh"
+					Outputs="d3d9_$(InputName).cvs;xenon_$(InputName).cvs"/>

@@ -1,0 +1,621 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR217 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.2900.3059" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Michael Erickson<BR><B>Sent:</B> Thursday, March 01, 2007 
+4:59 PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> 
+RAGE - WR217 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P><FONT face="Times New Roman">RAGE users,</FONT> </P>
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the WR217 release of RAGE.&nbsp; 
+</FONT><BR><FONT face="Times New Roman" color=#000000>This list is intended to 
+capture changes that end-users of Rage should be aware of – e.g. changes to 
+</FONT><BR><FONT face="Times New Roman" color=#000000>API, functionality, module 
+structure, resource versions, command-lines, code semantics, supported external 
+tools,</FONT><FONT face="Times New Roman" color=#0000ff></FONT> <FONT 
+face="Times New Roman" color=#000000>etc.&nbsp; </FONT></P>
+<P><FONT 
+face="Times New Roman">_____________________________________________<BR></FONT><BR><B><FONT 
+face=Arial color=#0000ff>Miscellaneous</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(grcore paging system)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">SIGNIFICANT CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">SIMPLE_PHYSICAL_SIZE now defines the size 
+      of the resource physical heap on PS3. Anything it doesn't use is left for 
+      the game physical heap. physical_new and delete now draw from the game 
+      physical heap. </FONT>
+      <LI><FONT face="Times New Roman">Resource heaps are used for streaming. 
+      Game heaps are used for non-streamed, non-defragmentable "normal" C++ 
+      memory allocations. </FONT>
+      <LI><FONT face="Times New Roman">MEMTYPE_GAME_PHYSICAL and 
+      MEMTYPE_RESOURCE_PHYSICAL are now separate resource types (they were the 
+      same before). On PS3, there are now four different heaps. On Xenon, there 
+      are still only three (including the "leftover" xenon allocation 
+      heap).</FONT> 
+      <LI><FONT face="Times New Roman">Tested against the wilderness demo with 
+      both Xenon and PS3. There should be no visible changes to higher-level 
+      code other than possibly having to adjust the memory sizes on PS3.</FONT> 
+      </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">Symbol map files are now automatically 
+  pre-parsed at game startup in !__FINAL builds and a compiled version is 
+  written out to disk as &lt;appname&gt;.cmpmap. It makes some large-ish 
+  temporary allocations during the parsing, but generating callstacks on asserts 
+  or crashes no longer requires any memory allocations at all.</FONT> 
+  <LI><FONT face="Times New Roman">(audiohardware data file paging)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">SIGNIFICANT CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <LI><FONT face="Times New Roman">Another revision to the resource system; 
+    the master resource version number changed again, because we now 
+    "suballocate" the last incomplete page of a chunked object. So an object 
+    with a 16k chunk size that was 53k would allocate 3x16k + 4k + 1lk instead 
+    of 4x16k. </FONT>
+    <LI><FONT face="Times New Roman">datResource constructor parameters changed 
+    too; datResourceInfo is no longer necessary, the datResourceMap now contains 
+    all of the source and destination address mapping information, which caused 
+    some minor ripple effects elsewhere (streaming, audio). This is important 
+    because we now have the ability to invoke the resource constructor on an 
+    existing object after moving it, even if its blocks were not contiguous 
+    before. (The old system required the original data to be contiguous even if 
+    the destination was not). </FONT>
+    <LI><FONT face="Times New Roman">There should be no user-visible changes 
+    resulting from this code; the only difference is that the extra memory 
+    consumed by the buddy heap over the external heap is now eliminated. </FONT>
+    <LI><FONT face="Times New Roman">The next steps for defragmentation: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">We'll need to find a place to keep the 
+      datResourceMap around for the lifetime of the object, because we'll need 
+      it in order to move the object. </FONT>
+      <LI><FONT face="Times New Roman">We'll have to delve into the hornet's 
+      nest of relocatable pointers and notifying clients that data they 
+      referenced may have been moved.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(forceinclude build)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">BUILD CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <LI><FONT face="Times New Roman">Added a new "BankRelease" configuration for 
+    Win32, Xenon, and PS3 platforms. Left off x64 and tool configurations for 
+    now. Projects kept hacking their release build locally (just a single 
+    #define, admittedly) but it would be nice if rage could routinely test the 
+    configuration as well since it's obviously proven useful, so it needs to be 
+    a whole separate config.</FONT> 
+    <LI><FONT face="Times New Roman">Cleaned out some old PS2-era .custom files. 
+    Modified genproj so that it always replaces local .custom files used by 
+    embedded shaders so they're not such a pain to update in the future.</FONT> 
+    </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>(sample_system)</FONT> <FONT 
+  face="Times New Roman">Sample program to verify that the timer is always 
+  strictly increasing.</FONT> 
+  <LI><FONT face="Times New Roman">(system) sysStack::CompileMap(filename) will 
+  compile the map for the currently running program if filename is NULL, and 
+  will enable using the compiled map by default. That means in order to take 
+  advantage of the new compiled map all you need to do is add a call to 
+  sysStack::CompileMap() early in your startup process. It will use some 
+  temporary allocations during the compilation process, but then it will not 
+  require any memory to display a stacktrace if your program crashes.</FONT> 
+  <LI><FONT face="Times New Roman">(system compilemap) Added pre-compiled 
+  mapfile support and an offline tool to generate them. Compiled mapfiles don't 
+  have to be loaded into memory in order to print out a stack trace, instead the 
+  stack tracer can seek around the mapfile on disc when it's needed. Eliminates 
+  the need to find an extra 4MB of memory when your game crashes and you need a 
+  stacktrace.</FONT> 
+  <LI><FONT face="Times New Roman">(diag system) Added sysStack::PrintStackTrace 
+  which can be called safely in the debugger on Xenon. This restores the 
+  stacktrace on Assert on Xenon that seems to have gone missing because Watson 
+  is considered a debugger. Also let me remove some of the ugly 
+  EXCEPTION_BEGIN/EXCEPTION_END stuff that was littering assert.cpp and 
+  simpleallocator.cpp.</FONT> 
+  <LI><FONT face="Times New Roman">(file)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <LI><FONT face="Times New Roman">Added ASSET.FullWritePath.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(sampleBuilder)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added Visual Check Target for 
+    samplesHTAbuilder.proj .</FONT> 
+    <LI><FONT face="Times New Roman">Visual Check allows for certain samples to 
+    selected and then build and excuted. It is up to the user to close down the 
+    application. This allows for visual testing of the samples to be performed a 
+    lot faster.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(math)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated change #89401 from RDR2 
+    branch:</FONT> 
+    <LI><FONT face="Times New Roman">Added _vlequalfp() and _vlessfp() 
+    functions/macros for vector comparisons. Negating the return value of 
+    _vgequalfp() and _vgreaterfp() wouldn't be enough as a replacement except 
+    for in the case where all components each operand are equal, but the 
+    vcmpgtfp. and vcmpgefp. intstructions do set a bit that can be used for 
+    these checks. Implemented for Xenon and PS3 (not tested) but not vectorized 
+    PC (the previously existing comparisons functions don't seem to be supported 
+    either).</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>(math)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <LI><FONT face="Times New Roman">Xenon-specific _CountLeadingZeros and 
+    _CountLeadingZeros64 intrinsics exposed on all platforms. (Done with a loop 
+    on PC, intrinsic on PS3).</FONT> 
+    <LI><FONT face="Times New Roman">Added _IsPowerOfTwo function (which I'd 
+    been cutting and pasting in many unrelated places) and _CeilLog2 and 
+    _FloorLog2 functions which use them. They are useful for rounding things up 
+    or down to the nearest power of two</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(MemTrackerControls ragMemTracker)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Changes in support of Changelist #89546. 
+    </FONT>
+    <UL>
+      <LI><B><FONT face="Times New Roman">USER INTERFACE CHANGES</FONT></B><FONT 
+      face="Times New Roman"> </FONT>
+      <LI><FONT face="Times New Roman">On AllocationsTreeListControl's Options 
+      Menu, Memory Types sub-menu: removed Game/Resource Physical. </FONT>
+      <LI><FONT face="Times New Roman">On AllocationsTreeListControl's Options 
+      Menu, Memory Types sub-menu: added Game Physical. </FONT>
+      <LI><FONT face="Times New Roman">On AllocationsTreeListControl's Options 
+      Menu, Memory Types sub-menu: added Resource Physical. </FONT>
+      <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+      face="Times New Roman"> </FONT>
+      <LI><FONT face="Times New Roman">In AllocationsTreeListControl, removed 
+      ShowGameResourcePhysicalMemory property. </FONT>
+      <LI><FONT face="Times New Roman">In AllocationsTreeListControl, removed 
+      ShowGameResourcePhysicalMemoryChanged event. </FONT>
+      <LI><FONT face="Times New Roman">In AllocationsTreeListControl, added 
+      ShowGamePhysicalMemory property. </FONT>
+      <LI><FONT face="Times New Roman">In AllocationsTreeListControl, added 
+      ShowGamePhysicalMemoryChanged event. </FONT>
+      <LI><FONT face="Times New Roman">In AllocationsTreeListControl, added 
+      ShowResourcePhysicalMemory property.</FONT> 
+      <LI><FONT face="Times New Roman">In AllocationsTreeListControl, added 
+      ShowResourcePhysicalMemoryChanged event. </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(diag)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Changes in support of Changelist #89546. 
+    </FONT>
+    <UL>
+      <LI><B><FONT face="Times New Roman">MISC</FONT></B><FONT 
+      face="Times New Roman"> </FONT>
+      <LI><FONT face="Times New Roman">Added 1 to length of 
+      diagTrackerLocal::Node's SizeByType and NumAllocationsByType </FONT>
+      <LI><FONT face="Times New Roman">Adjusted for-loop ranges that access 
+      those arrays </FONT>
+      <LI><FONT face="Times New Roman">Added "GamePhys" type string to 
+      diagTrackerLocal::Node::DumpTree(...)</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(rageHdrLib) Added -noclient option, so that 
+  if you run -server you have the option to not kick off the client on the 
+  xenon. Useful if you want to debug the xenon client.</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Resource versions</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">Bumped RORC to 49 in 
+  base\src\rmcore\drawable.cpp during weekly build solution tests.</FONT> 
+  <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tester / samples / vewiers</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(sample_lighting) Added real-time raytraced 
+  reflection occlusion support, and support for light layers, and some other 
+  really cool stuff which I can't remember offhand.</FONT> 
+  <LI><FONT face="Times New Roman">(sample_grcore) Added -perftest option which 
+  renders the scene 1000 times for profiling purposes. Definitely have a few 
+  things to clean up.</FONT> 
+  <LI><FONT face="Times New Roman">(RageUserControls) Added Keyframe Shader var 
+  control</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tools</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(rageShaderMaya scripts) Added the "save" and 
+  "saveAs" commands </FONT>
+  <LI><FONT face="Times New Roman">(rageMaxScriptExt) Adding script 
+  functionality to execute shell commands and send the output to either a file 
+  or a string buffer. </FONT><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Vector</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(math vector)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Fixed _vequal to perform the same as on the 
+    360 with floating point inputs. On PS3 and SPU, QNaN's would always return 
+    false even if they were equal to each other. This broke IsTrueTrueTrue and 
+    some other code. </FONT>
+    <LI><FONT face="Times New Roman">Now that it works, I activated the less 
+    branch-y, more vector-y version of geomBoxes::TestBoxToBoxOBB and 
+    TestBoxToBoxOBBFaces on PSN and SPU. These should be faster (although I 
+    didn't perform any time testing), and they also avoid a very weird compiler 
+    warning that Justin traced down to the other implementation, 
+    "C:\DOCUME~1\efoss\LOCALS~1\Temp/ccOkbaaa.s(14170): Warning: lqd/stqd offset 
+    value is not multiple of 16." Justin thinks it has something to do with the 
+    return statement being inside an if statement in an inline function. 
+    </FONT><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Graphics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(grcore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">If you call grcEffect::Bind (like grcBegin 
+    does internally most of the time), remember the last bound pass and skip a 
+    bunch of work if it hadn't changed. Doing a BeginPass, a ClearCachedState, 
+    or a grcTexture-related SetVar will clear the last-bind variable, so no 
+    existing code should break. However, doing lots of immediate mode rendering 
+    without a shader bound (admittedly usually only debug rendering) should be 
+    much faster. </FONT>
+    <LI><FONT face="Times New Roman">On Xenon, test case improved from about 6ms 
+    cpu draw down to 3.7ms.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(grshadowmap) Added support for orthographic 
+  shadows ( shadows from directional lights ), and fixed slight bug with 
+  clearing when using standard shadow maps.</FONT> 
+  <LI><FONT face="Times New Roman">(manylights) Added light layers to manylights 
+  and abiltiyt to sort eight lights per cell.<BR></FONT></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Parser</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(parser)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API Changes</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <LI><FONT face="Times New Roman">Added parTreeNode::FindValueFromPath. There 
+    are a number of overloads here, corresponding to the CreateStdLeaf 
+    functions. These all find a node via FindFromXPath, then read the value of 
+    the node. They return false if the node is missing, and do not modify the 
+    out param.</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Scripting</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>(scripts) Added a tool to merge 
+  duplicate shaders in Maya</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>(SanScriptParser2)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>USER INTERFACE 
+    CHANGES</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added Bracket Highlighting 
+      Style</FONT> <FONT face="Times New Roman" color=#000000>to SanScript's 
+      list of customizable</FONT> <FONT face="Times New Roman">highlighting 
+      styles.</FONT> <BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>AI</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>(ainavigation)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated change #87222, from RDR2 branch: 
+    </FONT>
+    <LI><FONT face="Times New Roman">Replaced the virtual 
+    navObstacle::IsAlwaysRelevant() function with an inlined accessor of a new 
+    member variable, IsClosed(). This indicates that there is no outer limit to 
+    the constrained space. navConstraintBox sets this variable to true. I never 
+    liked the term "always relevant" here, and I expect that avoiding the 
+    virtual function calls should be a performance win (minor compared to 
+    everything else that's going on, for sure, but anyway). </FONT>
+    <LI><FONT face="Times New Roman">Added a value in navObstacleManager that 
+    specifies the maximum bounding radius of any object that should be allowed 
+    to enter the spatial data structure. The way it works is that 
+    navObstacleManager keeps track of the largest object that has been inserted, 
+    to make sure that it can be found even though it's only been inserted in the 
+    hash table slot where it's center position is at. As a result of how it 
+    worked before, inserting a very large object (relative to the hash table 
+    cell size) would effectively cause the whole data structure to break down. 
+    This wasn't an unknown issue or anything, just something I had not gotten 
+    around to taking care of before. </FONT>
+    <LI><FONT face="Times New Roman">This fixes an occasional severe performance 
+    problem in our game. Large obstacles are not uncommon these days, as we use 
+    this system to tell actors to stay out of parts of the level, and at least 
+    in one mission one obstacle had a bounding sphere diameter of about one 
+    mile. Besides from causing poor frame rate, it also had effects on the AI 
+    due to increased latency and possibly paths not being found because they 
+    would hit a real time limit. </FONT>
+    <LI><FONT face="Times New Roman">I also added accessors and widgets for the 
+    new parameter, added some comments, and cleaned up a few things.</FONT> 
+    <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Networking</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(sample_snet snet_dev)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Improved robustness. </FONT>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Removed SNET_EVENT_REMOVING_GAMER event. 
+      </FONT>
+      <LI><FONT face="Times New Roman">Added SNET_EVENT_REMOVED_GAMER event. 
+      </FONT>
+      <LI><FONT face="Times New Roman">Removed SNET_EVENT_HOST_MIGRATED event. 
+      </FONT>
+      <LI><FONT face="Times New Roman">Added NET_EVENT_SESSION_MIGRATE_START 
+      event.</FONT> 
+      <LI><FONT face="Times New Roman">Added SNET_EVENT_SESSION_MIGRATE_END 
+      event.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(sample_rline rline_dev)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Reenabled QoS checking in 
+    sample_match</FONT> 
+    <LI><FONT face="Times New Roman">Added XNetQosListen() call to Xenon 
+    rlSession::NativeCreate(), so it will respond to QoS queries.</FONT> 
+    <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Audio</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>(audiohardware 
+  audwaveencoder)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added define for mp3 encoding on PS3 
+</FONT>
+    <LI><FONT face="Times New Roman">When compression tag is 99 or 100, modified 
+    wave encoder to convert assets to mp3 format. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>(audiohardware)</FONT> <FONT 
+  face="Times New Roman">Added driver config parameter for effects root path. 
+  Unsurprisingly, it defaults to "Effects/".</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>(audiohardware)</FONT> <FONT 
+  face="Times New Roman">Added define to PS3 audio driver 
+  AUD_DRIVER_ENABLE_PSN_MP3 to allow playback of mp3 encoded assets. </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>(audrpfbuilder)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">The RPF builder now supports the removal of 
+    defunct RPF files from the asset management database. </FONT>
+    <LI><FONT face="Times New Roman">The RPF builder no longer attempts to undo 
+    the checkout of individual assets via Perforce when an error occurs, as a 
+    global changelist is reverted at a higher level.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(rave SoundHeirarchyViewer WaveBrowser Nodes 
+  UserActions)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Various RAVE improvements: </FONT>
+    <LI><FONT face="Times New Roman">Dangerous combinations of wave actions are 
+    now explicitly checked for and disallowed, for example you can't add the 
+    same wave that has just been deleted without committing first. This caused 
+    problems when using Alienbrain, and just doesnt work with a single 
+    changelist when using Perforce. If anything its now possibly slightly too 
+    restrictive, as its being super cautious. We might consider relaxing some of 
+    the rules in future when everything is robust. </FONT>
+    <LI><FONT face="Times New Roman">Always release all wave locks when doing a 
+    build, even if there is nothing to commit. </FONT>
+    <LI><FONT face="Times New Roman">Don't display a message box on commit 
+    completed if the commit was done automatically due to a Start Build request 
+    </FONT>
+    <LI><FONT face="Times New Roman">Use one changelist defaulted to true when 
+    committing, since this should now be safe when using perforce. </FONT>
+    <LI><FONT face="Times New Roman">Removed a bunch of user actions that 
+    weren't supported (all Moves and Renames). Some of them were commented out, 
+    some caused problems when they were triggered. </FONT>
+    <LI><FONT face="Times New Roman">Asset manager type is supplied to the build 
+    manager via the socket connection. This will allow us to run projects across 
+    multiple asset manager types per server (which we need as we migrate to 
+    perforce). NOTE: this requires the latest build manager code that Colin is 
+    about to check in</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(audioeffecttypes) Added define to allow 
+  switching between our implementation of a biquad filter and the stock PS3 
+  filter. Useful for comparison/testing purposes or routing.</FONT> 
+  <LI><FONT face="Times New Roman">(audassetmanager) Added a call to SetPort() 
+  to force a connection to the server specified by the hostName init parameter. 
+  The expected format of this string is "myserver:myport". This is necessary in 
+  order to use the server details specified in the project settings XML (or via 
+  the socket connection in the case of the build manager) and will allow the 
+  same application to connect to a number of different asset servers without the 
+  need to externally modify Perforce settings.</FONT> 
+  <LI><FONT face="Times New Roman">(audwavebuilder)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added a new wave tag - 'rebuild' - which 
+    forces a rebuild of the tagged wave assets for the specified platforms. The 
+    rebuild tag is not propagating to the built wave list, so will disappear 
+    from the wave browser in RAVE as each platform is built. This provides a 
+    convenient means to trigger a rebuild without the need to artificially tweak 
+    compression settings. </FONT>
+    <LI><FONT face="Times New Roman">Fixed a bug in the parsing of wave tags 
+    that could result in an unnecessary rebuild of assets in some very specific 
+    situations.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(rave)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">RAVE now attempts to use the Perforce 
+    client name used to obtain the project list for all project-specific asset 
+    management operations when a project-specific client name is not specified 
+    in the project list. This enables a per-user (per workstation) 
+    client/workspace name to be specified in the RAVE settings that can be used 
+    to for all Perforce access for that client. </FONT>
+    <LI><FONT face="Times New Roman">Relinquishing a wave lock now performs an 
+    undo check-out, rather than a check-in, which reduces the number of 
+    changelist commits associated with wave locks.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(audassetmanager)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">CreateValidPath() no longer attempts to 
+    substitute an ASCII escape code for the '%' symbol, as this was breaking the 
+    substitution for other symbols when this function was called more than once 
+    with the same string, which was happening in several Perforce functions. 
+    </FONT>
+    <LI><FONT face="Times New Roman">GetWorkingPath() now derives a working path 
+    without substituting Perforce-restricted symbols. Paths obtained from this 
+    function should not be passed to Perforce and any legitimate use of a local 
+    working path with be broken by character substitution. </FONT>
+    <LI><FONT face="Times New Roman">CheckOut() now deletes an individual 
+    changelist if it fails to check-out the asset. Previously these changelists 
+    were left dangling. </FONT>
+    <LI><FONT face="Times New Roman">DeleteAsset() now gets the latest version 
+    of the asset prior to issuing the delete command, as Perforce can only mark 
+    an asset for deletion if it has synced it within the active workspace. 
+    </FONT>
+    <LI><FONT face="Times New Roman">A string handling bug in 
+    InvokePerforceCmd() has been fixed. The use of StringCbPrintfA() was 
+    resulting in Perforce-compliant ASCII escape codes being intepreted as 
+    formatting information when processing the string. We now use strncpy_s 
+    instread, as no formatting is required. </FONT><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(phbullet physics) Hooked up widgets for the 
+  number of SPUs to use for collisions, and the number of pairs sent to each 
+  SPU.</FONT> 
+  <LI><FONT face="Times New Roman">(pharticulated phbullet SPU_MidPhase 
+  physics)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Self-collision support for SPU. The most 
+    interesting part is that I converted the two loops in the composite 
+    collision routine to use an iterator, which iterates over self collisions 
+    pairs for self collisions, and over the N x M pairs for composite vs. 
+    composite collisions. </FONT>
+    <LI><FONT face="Times New Roman">One change of note is that I need to 
+    maintain the self collision pairs in sorted order (which is true even of the 
+    PPU version) due to the way manifolds are matched up from frame to frame. 
+    There is a very primitive method for doing this now in SetPartsCanCollide, 
+    which can probably be improved.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(phbullet SPU_MidPhase system)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Activated Alloca on SPU, which is very 
+    useful since that's the only way to allocate memory dynmically at all. 
+    </FONT>
+    <LI><FONT face="Times New Roman">Moved several buffers from global storage 
+    to stack storage, using Alloca in some cases. This reduces the size reported 
+    by spu-lv2-size by 15k. That will hopefully help Justin, who was getting 
+    crashes after integrating the composite collision support with this WIP 
+    concave collision support. </FONT>
+    <LI><FONT face="Times New Roman">Small bonus--we were previously DMA'ing 
+    composite matrix data twice when performing self-collisions, now we only DMA 
+    it once.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(physics)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API ADDITION</FONT></B><FONT 
+    face="Times New Roman"> /</FONT><B> <FONT face="Times New Roman">PERFORMANCE 
+    CHANGE</FONT></B><FONT face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">// delete a bunch of objects at 
+      once<BR>void phSimulator::DeleteObjects(int *levelIndex, int nLevelIndex); 
+      </FONT>
+      <LI><FONT face="Times New Roman">Much more efficient than deleting 
+      individual objects. So much more so that even 1 object is faster by a few 
+      times, so I've converted DeleteObject to be equivilant to DeleteObejcts ( 
+      &amp;oneObject, 1 ). </FONT>
+      <LI><FONT face="Times New Roman">In my tests performance is somewhere 
+      between 3 and 10 times faster depending on how many objects you delete at 
+      once.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(diag file phbound physics script fragment 
+  vehbase vehdyna)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added debug logging to 
+    props/fragments.</FONT> 
+    <LI><FONT face="Times New Roman">Added debug logging to 
+    vehEngineTune.</FONT> 
+    <LI><FONT face="Times New Roman">Added debug logging to ambients.</FONT> 
+    <LI><FONT face="Times New Roman">Added debug logging to 
+    phBoundComposite.</FONT> 
+    <LI><FONT face="Times New Roman">Added some extra debugging to 
+    mcPlayer.</FONT> 
+    <LI><FONT face="Times New Roman">Reset obstaclegrid and enabled debug 
+    logging on it.</FONT> 
+    <LI><FONT face="Times New Roman">Reset matrices on wheel bounds when 
+    resetting the vehicle sim.</FONT> 
+    <LI><FONT face="Times New Roman">Sort free/active/pending lists in the 
+    ambient type when resetting the ambient manager.</FONT> 
+    <LI><FONT face="Times New Roman">Added some reasonable defaults to the 
+    mcRacer obstacle dimensions when the car is streamed out.</FONT> 
+    <LI><FONT face="Times New Roman">Added explicit add/remove all from phLevel 
+    to racemgr and propmgr to make sure objects are inserted into physlevel in a 
+    consistent order.</FONT> 
+    <LI><FONT face="Times New Roman">Changed default debuglog location to 
+    game:\debug.log on Xenon, can be overridden with -debuglog .</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(sample_fragment fragment)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">New character cloth interface in the 
+    fragManager </FONT>
+    <LI><FONT face="Times New Roman">Character cloth interface can now notify 
+    the interface user, that character cloth items have been inserted and 
+    removed from the cache entry. </FONT>
+    <LI><FONT face="Times New Roman">Frag cache entry can use a user defined 
+    callback to determine whether to update that character cloth inctance</FONT> 
+    </LI></UL>
+  <LI><FONT face="Times New Roman">(viewcollision) Added a member collision 
+  manifold to viewcollision, and stopped it from allocating one in the manifold 
+  manager every frame</FONT> 
+  <LI><FONT face="Times New Roman">(physics fragment)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added the automatic creation of position 
+    and rotation constraints for articulated bodies when the min move force is 
+    not zero. If the min move force is greater than zero, it uses it for the 
+    breaking strength of the constraint. I doubt whether the units of the 
+    breaking strength of the constraint are the same as the min move force for 
+    non-articulated fragments, but they will allow some control over breaking 
+    off the ground at least. </FONT>
+    <LI><FONT face="Times New Roman">Fixed constraint breaking, which was 
+    looking into the "enforcing contact" instead of the manifold owned by the 
+    constraint. I am not sure if the "enforcing contact" is needed anymore under 
+    the new manifold allocation scheme.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(physics)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">I moved the ShouldFindImpacts user 
+    callbacks up into the processOverlaps function on the SAP callback. This 
+    will allow them to take place before the SPU is initiated. </FONT>
+    <LI><FONT face="Times New Roman">Since moving them where I wanted to was 
+    starting to make btAxisSweep::processActiveOverlappingPairs fairly ugly, I 
+    instead changed that function into a template so that the callback could be 
+    inlined into it. That allowed me to move the active test down into the 
+    simulator where it belongs, which previously had shown to be too expensive 
+    to perform within the virtual callback function. </FONT><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Animation</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(crmotiontree)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added support for assigning worker threads 
+    to multiple cpus (useful for farming out work to multiple hardware threads 
+    on the 360). </FONT>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B> 
+    <UL>
+      <LI><FONT face="Times New Roman">Constructor and initailizer on 
+      crmtMotionTreeScheduler now take a cpu mask, not a cpu index. They also 
+      take a worker thread priority.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(cranimation)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Changes to the crAnimFrame API. Added 
+    WithDelta versions of all the composite calls. Removed clear parameter from 
+    existing composite calls. </FONT>
+    <LI><FONT face="Times New Roman">Delta calls are very crudely implemented at 
+    the moment (no filter support, blend only supports weight of 1.0, N only 
+    supports 1). This will change as these calls are ported to use frame 
+    iterators. </FONT>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <LI><FONT face="Times New Roman">crAnimFrame::Composite[Blend[N]] (no longer 
+    supports "clear" parameter)<BR>crAnimFrame::CompositeWithDelta[Blend[N]] 
+    (added)</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(crmotiontree)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added new composer data structures to 
+    worker threads in motion tree scheduler. </FONT>
+    <LI><FONT face="Times New Roman">Composer data structures don't contain 
+    anything yet, but will start moving across all the temporary buffers and 
+    data inside the composers into them (plus add on demand construction if 
+    they're not present). </FONT><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Particles</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(ParticleEditor rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added a Save All menu item to the particle 
+    editor interface. (along with corresponding net messages). </FONT>
+    <LI><FONT face="Times New Roman">Added editable keyframe shader variables. 
+    Some changes for this to work were that all of the shader vars now have 
+    pointers to their grmVariableInfo data structure, but only the shader vars 
+    in the shader template own that data. The others just hold a reference to 
+    it. Also, every rmPtfxShaderVar structure has an m_Keyframeable flag. We use 
+    this when looping over all shader vars to determine what is set as a shader 
+    var. and what goes in the vert. buffer.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Changes found while integrating rmptfx WIP 
+    into GTA </FONT>
+    <LI><FONT face="Times New Roman">Added air speed callbacks, to apply wind 
+    force to the particles. </FONT>
+    <LI><FONT face="Times New Roman">Assert that rule files are out of date is 
+    ignorable </FONT>
+    <LI><FONT face="Times New Roman">Copy shader var info for shader vars we 
+    loaded from the file </FONT>
+    <LI><FONT face="Times New Roman">Keyframe shader vars are serialized now 
+    </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">(rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added rmPtfxKeyframe::GetUiData() </FONT>
+    <LI><FONT face="Times New Roman">Added a new virtual, 
+    rmPtfxShaderVar::CopyUiDataFromTemplate, so instances can share the m_Info 
+    and the keyframe's UI data with the template.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(ParticleEditor rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added SpawnEffectOnBirth, 
+    SpawnEffectOnDeath to the particle editor. </FONT>
+    <LI><FONT face="Times New Roman">Added corresponding data to the ptx rule 
+    messages.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(rmptfx) Changed ptxTriggerEffect to hold an 
+  effect pointer instead of the effect name. Also added code to prevent loops 
+  when loading effects with circular dependencies.</FONT> 
+  <LI><FONT face="Times New Roman">(rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Particle Editor </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added support for evolution blend modes 
+      (this is temp till we implement per-property blend modes) 
+    </FONT></LI></UL></LI></UL></LI></UL></BODY></HTML>

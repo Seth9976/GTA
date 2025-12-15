@@ -1,0 +1,1 @@
+X:\3rdParty\dev\libs\DirectXTex\DDSView\DDSView.exe %1

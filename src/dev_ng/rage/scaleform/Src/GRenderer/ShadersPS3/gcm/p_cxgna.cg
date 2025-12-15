@@ -1,0 +1,12 @@
+void main (
+    uniform float4      cmul,
+    uniform float4      cadd,
+
+    float4          color : COLOR,
+
+    out float4      ocolor : COLOR)
+{
+    ocolor = cmul * color + cadd;
+}
+    
+    

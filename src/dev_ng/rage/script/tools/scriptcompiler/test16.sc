@@ -1,0 +1,10 @@
+USING "rage_builtins.sch" 
+
+BOOL CG = FALSE
+
+SCRIPT
+	FLOAT B = 1.23
+	INT A = CEIL(B)
+	PRINTINT (A)
+	BOOL C = FALSE
+ENDSCRIPT

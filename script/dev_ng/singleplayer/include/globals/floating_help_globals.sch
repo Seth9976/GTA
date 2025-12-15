@@ -1,0 +1,13 @@
+STRUCT GLOBAL_FLOATING_HELP_DATA
+	TEXT_LABEL_15 s_current_label
+	TEXT_LABEL_63 s_literal_label
+	INT i_help_number
+	INT i_timer
+	INT i_start_time
+	ENTITY_INDEX entity 
+	VECTOR v_pos
+	INT i_flags
+ENDSTRUCT
+
+CONST_INT MAX_NUMBER_OF_FLOATING_HELP 2
+GLOBAL_FLOATING_HELP_DATA g_sFloatingHelpData[MAX_NUMBER_OF_FLOATING_HELP]

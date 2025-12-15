@@ -1,0 +1,1 @@
+set OBJ_FILES=%OBJ_FILES% ..\edge\post\edgepost_downsample.o

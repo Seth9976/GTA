@@ -1,0 +1,1147 @@
+3$@@Overview$DTX_SECTION_NOT_FILLED_IN
+3$@@Components$DTX_SECTION_NOT_FILLED_IN
+3$@@Working Examples$DTX_SECTION_NOT_FILLED_IN
+3$Command$POSSIBLE_STRAY_TOPIC
+3$Working$POSSIBLE_STRAY_TOPIC
+1$rage$FUNC_PARAM_NO_DESC
+    2$rage::__attribute__@aligned16$FUNC_PARAM_NO_DESC
+    2$rage::AUD_INSTANTIATE_BASECLASS_POOL@audOcclusionGroupInterface$FUNC_PARAM_NO_DESC
+    2$rage::audCategory::SetVolume@float$FUNC_PARAM_NO_DESC
+    2$rage::audCategoryManager::GetCategoryFromIndex@const s16$FUNC_PARAM_NO_DESC
+    2$rage::audCategoryManager::GetCategoryIndex@const audCategory *$FUNC_PARAM_NO_DESC
+    2$rage::audCategoryManager::GetMetadataPtr@const u32$FUNC_PARAM_NO_DESC
+    2$rage::audCategoryManager::SetDistanceRollOffScale@const char*@float$FUNC_PARAM_NO_DESC
+    2$rage::audCategoryManager::SetPitch@const char*@s16$FUNC_PARAM_NO_DESC
+    2$rage::audCategoryManager::SetVolume@const char*@float$FUNC_PARAM_NO_DESC
+    2$rage::audCompressedVolume::SetDb@const f32$FUNC_PARAM_NO_DESC
+    2$rage::audCompressedVolume::SetLinear@const f32$FUNC_PARAM_NO_DESC
+    2$rage::audController::GetPersistentChildSoundReference@audSound*@const char*@audEntity*@audSound**$FUNC_PARAM_NO_DESC
+    2$rage::audController::RegisterOcclusionGroup@audOcclusionGroupInterface*$FUNC_PARAM_NO_DESC
+    2$rage::audController::UpdateOcclusionGroups@bool$FUNC_PARAM_NO_DESC
+    2$rage::audCurve::CalculateRescaledValue@f32@f32@f32@f32@f32$FUNC_PARAM_NO_DESC
+    2$rage::audCurve::CalculateValue@f32$FUNC_PARAM_NO_DESC
+    2$rage::audCurve::Constant_CalculateValue@f32$FUNC_PARAM_NO_DESC
+    2$rage::audCurve::DecayingExponential_CalculateValue@f32$FUNC_PARAM_NO_DESC
+    2$rage::audCurve::DecayingSquaredExponential_CalculateValue@f32$FUNC_PARAM_NO_DESC
+    2$rage::audCurve::DefaultDistanceAttenuation_CalculateValue@f32$FUNC_PARAM_NO_DESC
+    2$rage::audCurve::DistanceAttenuationValueTable_CalculateValue@f32$FUNC_PARAM_NO_DESC
+    2$rage::audCurve::EqualPower_CalculateValue@f32$FUNC_PARAM_NO_DESC
+    2$rage::audCurve::Exponential_CalculateValue@f32$FUNC_PARAM_NO_DESC
+    2$rage::audCurve::Linear_CalculateValue@f32$FUNC_PARAM_NO_DESC
+    2$rage::audCurve::LinearDb_CalculateValue@f32$FUNC_PARAM_NO_DESC
+    2$rage::audCurve::OneOverX_CalculateValue@f32$FUNC_PARAM_NO_DESC
+    2$rage::audCurve::OneOverXSquared_CalculateValue@f32$FUNC_PARAM_NO_DESC
+    2$rage::audCurve::PiecewiseLinear_CalculateValue@f32$FUNC_PARAM_NO_DESC
+    2$rage::audCurve::SineCurve_CalculateValue@f32$FUNC_PARAM_NO_DESC
+    2$rage::audCurve::ValueTable_CalculateValue@f32$FUNC_PARAM_NO_DESC
+    2$rage::audCurveRepository::AddObjectOverride@const u32@void *@const u32$FUNC_PARAM_NO_DESC
+    2$rage::audCurveRepository::GetCurveNameFromNameTableOffset@u32$FUNC_PARAM_NO_DESC
+    2$rage::audCurveRepository::GetLinearInterpolatedValue@float@float@float@float@float$FUNC_PARAM_NO_DESC
+    2$rage::audCurveRepository::GetMetadataPtr@const u32$FUNC_PARAM_NO_DESC
+    2$rage::audEffectFactory::AddObjectOverride@const u32@void *@const u32$FUNC_PARAM_NO_DESC
+    2$rage::audEffectFactory::GetEffectMetadataPtr@const u32$FUNC_PARAM_NO_DESC
+    2$rage::audEffectFactory::GetEffectNameFromNameTableOffset@u32$FUNC_PARAM_NO_DESC
+    2$rage::audEffectFactory::GetInstance@const u32@u32$FUNC_PARAM_NO_DESC
+    2$rage::audEffectFactory::GetMetadataPtr@const u32$FUNC_PARAM_NO_DESC
+    2$rage::audEffectManager::GetRouteEffectChain@u32$FUNC_PARAM_NO_DESC
+    2$rage::audEffectManager::Update@u32$FUNC_PARAM_NO_DESC
+    2$rage::audEngine::CommitListenerSettings@u32$FUNC_PARAM_NO_DESC
+    2$rage::audEngine::GetGameObject@const char *@const$FUNC_PARAM_NO_DESC
+    2$rage::audEngine::Init@sysMemAllocator *@sysMemAllocator *@const char *@u32$FUNC_PARAM_NO_DESC
+    2$rage::audEngine::SetAuditionOcclusionFactor@const f32 BANK_ONLYocclusionFactor$FUNC_PARAM_NO_DESC
+    2$rage::audEngine::SetAuditionPosition@const Vector3* BANK_ONLYpos$FUNC_PARAM_NO_DESC
+    2$rage::audEngine::SetAuditionWaveSlot@audWaveSlot* BANK_ONLYwaveSlot$FUNC_PARAM_NO_DESC
+    2$rage::audEngine::SetVolumeListenerMatrix@const Matrix34 &@u32@f32$FUNC_PARAM_NO_DESC
+    2$rage::audEngineConfig::GetOrientation@Vector3 &@Vector3 &@const$FUNC_PARAM_NO_DESC
+    2$rage::audEngineConfig::Init@const char *$FUNC_PARAM_NO_DESC
+    2$rage::audEngineUtil::ResolveProbability@f32$FUNC_PARAM_NO_DESC
+    2$rage::audEngineUtil::SetRandomSeed@s32$FUNC_PARAM_NO_DESC
+    2$rage::audEntity::CreateAndPlaySound@const char *@bool@bool@audTracker*@const Vector3*@audEffect*@audOcclusionGroupInterface*@float@s32@audWaveSlot*@bool@s32$FUNC_PARAM_NO_DESC
+    2$rage::audEntity::CreateAndPlaySound_Persistent@const char *@audSound**@bool@bool@audTracker*@const Vector3*@audEffect*@audOcclusionGroupInterface*@float@s32@bool@audWaveSlot*@bool@s32$FUNC_PARAM_NO_DESC
+    2$rage::audEntity::CreateSound_LocalReference@const char *@audSound**@bool@audEffect*@audOcclusionGroupInterface*$FUNC_PARAM_NO_DESC
+    2$rage::audEntity::CreateSound_PersistentReference@const char *@audSound**@bool@audEffect*@audOcclusionGroupInterface*$FUNC_PARAM_NO_DESC
+    2$rage::audEntity::GetChildSoundReference@audSound*@const char*@audSound**$FUNC_PARAM_NO_DESC
+    2$rage::audEntity::GetPersistentChildSoundReference@audSound*@const char*@audSound**$FUNC_PARAM_NO_DESC
+    2$rage::audEntity::PostUpdateService@u32$FUNC_PARAM_NO_DESC
+    2$rage::audEntity::PreUpdateService@u32$FUNC_PARAM_NO_DESC
+    2$rage::audEntity::SetName@const char *DEV_ONLYname$FUNC_PARAM_NO_DESC
+    2$rage::audEntity::SoundIsWaitingToBeDeleted@audSound*$FUNC_PARAM_NO_DESC
+    2$rage::audEntity::StopAndForgetSounds@audSound*@audSound*@audSound*@audSound*@audSound*@audSound*@audSound*@audSound*@audSound*@audSound*@audSound*@audSound*$FUNC_PARAM_NO_DESC
+    2$rage::audEntity::UpdateSound@audSound*@u32$FUNC_PARAM_NO_DESC
+    2$rage::audEnvironment::AddWidgets@bkBank &$FUNC_PARAM_NO_DESC
+    2$rage::audEnvironment::CommitListenerSettings@u32$FUNC_PARAM_NO_DESC
+    2$rage::audEnvironment::ComputeDistanceToClosestVolumeListener@Vector3 &$FUNC_PARAM_NO_DESC
+    2$rage::audEnvironment::GetDirectionalMicAttenuation@Vector3 &$FUNC_PARAM_NO_DESC
+    2$rage::audEnvironment::GetVolumeListenerMatrix@u32$FUNC_PARAM_NO_DESC
+    2$rage::audEnvironment::GetVolumeListenerPosition@u32$FUNC_PARAM_NO_DESC
+    2$rage::audEnvironment::GetVolumeListenerPositionLastFrame@u32$FUNC_PARAM_NO_DESC
+    2$rage::audEnvironment::SetVolumeListenerMatrix@const Matrix34 &@const u32@f32$FUNC_PARAM_NO_DESC
+    2$rage::audMetadataManager::AddObjectOverride@const u32@void *@const u32$FUNC_PARAM_NO_DESC
+    2$rage::audMetadataManager::GetBankIdFromName@const char *@const$FUNC_PARAM_NO_DESC
+    2$rage::audMetadataManager::GetBankIndexFromMetadataRef@const u32@const$FUNC_PARAM_NO_DESC
+    2$rage::audMetadataManager::GetBankNameIndexFromHash@const u32@const$FUNC_PARAM_NO_DESC
+    2$rage::audMetadataManager::GetObjectNameFromNameTableOffset@const u32@const$FUNC_PARAM_NO_DESC
+    2$rage::audMetadataManager::GetObjectOffsetFromHash@const u32@const$FUNC_PARAM_NO_DESC
+    2$rage::audMetadataManager::LoadMetadataFile@const char *$FUNC_PARAM_NO_DESC
+    2$rage::audOcclusionGroupInterface::PopulateOcclusionMetric@audOcclusionMetric*$FUNC_PARAM_NO_DESC
+    2$rage::audOcclusionGroupInterface::SetEntity@audEntity*$FUNC_PARAM_NO_DESC
+    2$rage::audPool::audPool@s32@const char*$FUNC_PARAM_NO_DESC
+    2$rage::audPool::GetSlotIndex@T*$FUNC_PARAM_NO_DESC
+    2$rage::audPool::IsValidPtr@T*$FUNC_PARAM_NO_DESC
+    2$rage::audRemoteControl::AddWidgets@bkBank &$FUNC_PARAM_NO_DESC
+    2$rage::audRemoteControl::RequestSoundMetadata@u8 *&@u32 &$FUNC_PARAM_NO_DESC
+    2$rage::audRemoteControl::SetAuditionOcclusionFactor@const f32$FUNC_PARAM_NO_DESC
+    2$rage::audRemoteControl::SetAuditionPosition@const Vector3*$FUNC_PARAM_NO_DESC
+    2$rage::audRemoteControl::SetAuditionWaveSlot@audWaveSlot*$FUNC_PARAM_NO_DESC
+    2$rage::audRequestedSettings::SetEffectChain@const audEffect*$FUNC_PARAM_NO_DESC
+    2$rage::audRequestedSettings::SetIsControllingDoppler@bool$FUNC_PARAM_NO_DESC
+    2$rage::audRequestedSettings::SetIsControllingPosition@bool$FUNC_PARAM_NO_DESC
+    2$rage::audRequestedSettings::SetPosition@const Vector3 &$FUNC_PARAM_NO_DESC
+    2$rage::audSmoother::CalculateValue@float$FUNC_PARAM_NO_DESC
+    2$rage::audSmoother::CalculateValue@float@u32$FUNC_PARAM_NO_DESC
+    2$rage::audSmoother::Init@float@float@float@float$FUNC_PARAM_NO_DESC
+    2$rage::audSoundFactory::AddObjectOverride@const u32@void *@const u32$FUNC_PARAM_NO_DESC
+    2$rage::audSoundFactory::GetBankIndexFromMetadataRef@const u32@const$FUNC_PARAM_NO_DESC
+    2$rage::audSoundFactory::GetBankIndexFromName@const char *@const$FUNC_PARAM_NO_DESC
+    2$rage::audSoundFactory::GetChildInstanceFromName@u32@audSound *@const audSoundInternalInitParams*$FUNC_PARAM_NO_DESC
+    2$rage::audSoundFactory::GetEnvironmentSound@audSound *@const audSoundInternalInitParams *@const$FUNC_PARAM_NO_DESC
+    2$rage::audSoundFactory::GetMetadataPtr@const u32@const$FUNC_PARAM_NO_DESC
+    2$rage::audSoundFactory::GetSoundMetadataPtr@const u32@const$FUNC_PARAM_NO_DESC
+    2$rage::audSoundFactory::GetSoundNameFromNameTableOffset@u32@const$FUNC_PARAM_NO_DESC
+    2$rage::audSoundFactory::LoadMetadataFile@const char *$FUNC_PARAM_NO_DESC
+    2$rage::audSoundManager::GetVariableAddress@const char *$FUNC_PARAM_NO_DESC
+    2$rage::audSoundManager::GetVariableAddress@const u32$FUNC_PARAM_NO_DESC
+    2$rage::audSoundManager::SetVariableValue@const char *@const f32$FUNC_PARAM_NO_DESC
+    2$rage::audSoundManager::SetVariableValue@const u32@const f32$FUNC_PARAM_NO_DESC
+    2$rage::audSoundManager::Update@u32$FUNC_PARAM_NO_DESC
+    2$rage::audSoundPool::AllocateVoiceId@const u32$FUNC_PARAM_NO_DESC
+    2$rage::audSoundPool::Delete@void *$FUNC_PARAM_NO_DESC
+    2$rage::audSoundPool::ForEachParentSound@u32@audSoundPoolCallback@audEngineContext *$FUNC_PARAM_NO_DESC
+    2$rage::audSoundPool::FreeVoiceId@const u32@const u32$FUNC_PARAM_NO_DESC
+    2$rage::audSoundPool::GetGlobalVoiceId@const u32@const u32$FUNC_PARAM_NO_DESC
+    2$rage::audSoundPool::GetPoolUtilisation@u32 &@u32 &@u32 &@u32 &@u32 &@u32 &@const$FUNC_PARAM_NO_DESC
+    2$rage::audSoundPool::GetSlot@const u32@const u32$FUNC_PARAM_NO_DESC
+    2$rage::audSoundPool::GetSlotIndex@const u32@const void *$FUNC_PARAM_NO_DESC
+    2$rage::audSoundPool::Init@u32@u32@u32$FUNC_PARAM_NO_DESC
+    2$rage::audSoundPool::New@size_t@u32@audSoundAllocationType$FUNC_PARAM_NO_DESC
+    2$rage::audSoundPool::ProcessChildSoundRequests@const u32@const u32$FUNC_PARAM_NO_DESC
+    2$rage::audSoundPool::RequestChildSound@const u32@const u32@const u32@const audSoundInternalInitParams &@const u32$FUNC_PARAM_NO_DESC
+    2$rage::audSoundPool::UpdateBucketVoiceSettings@const u32$FUNC_PARAM_NO_DESC
+    2$rage::audSoundPool::UpdateVoiceMap@const u32$FUNC_PARAM_NO_DESC
+    2$rage::audTracker::GetPosition@u32$FUNC_PARAM_NO_DESC
+    2$rage::audVolumeCone::ComputeAttenuation@u32$FUNC_PARAM_NO_DESC
+    2$rage::audVolumeCone::SetMatrix@const Matrix34 *$FUNC_PARAM_NO_DESC
+    2$rage::PF_VALUE_INT@Controller@AudioTiming$FUNC_PARAM_NO_DESC
+1$rage$FUNC_PARAM_NO_NAME
+    2$rage::__attribute__@aligned16$FUNC_PARAM_NO_NAME
+    2$rage::AUD_INSTANTIATE_BASECLASS_POOL@audOcclusionGroupInterface$FUNC_PARAM_NO_NAME
+    2$rage::audCategory::SetVolume@float$FUNC_PARAM_NO_NAME
+    2$rage::audCategoryManager::GetCategoryFromIndex@const s16$FUNC_PARAM_NO_NAME
+    2$rage::audCategoryManager::GetCategoryIndex@const audCategory *$FUNC_PARAM_NO_NAME
+    2$rage::audCategoryManager::GetMetadataPtr@const u32$FUNC_PARAM_NO_NAME
+    2$rage::audCategoryManager::SetDistanceRollOffScale@const char*@float$FUNC_PARAM_NO_NAME
+    2$rage::audCategoryManager::SetPitch@const char*@s16$FUNC_PARAM_NO_NAME
+    2$rage::audCategoryManager::SetVolume@const char*@float$FUNC_PARAM_NO_NAME
+    2$rage::audCompressedVolume::SetDb@const f32$FUNC_PARAM_NO_NAME
+    2$rage::audCompressedVolume::SetLinear@const f32$FUNC_PARAM_NO_NAME
+    2$rage::audController::GetPersistentChildSoundReference@audSound*@const char*@audEntity*@audSound**$FUNC_PARAM_NO_NAME
+    2$rage::audController::RegisterOcclusionGroup@audOcclusionGroupInterface*$FUNC_PARAM_NO_NAME
+    2$rage::audCurve::CalculateValue@f32$FUNC_PARAM_NO_NAME
+    2$rage::audCurve::Constant_CalculateValue@f32$FUNC_PARAM_NO_NAME
+    2$rage::audCurve::DecayingExponential_CalculateValue@f32$FUNC_PARAM_NO_NAME
+    2$rage::audCurve::DecayingSquaredExponential_CalculateValue@f32$FUNC_PARAM_NO_NAME
+    2$rage::audCurve::DefaultDistanceAttenuation_CalculateValue@f32$FUNC_PARAM_NO_NAME
+    2$rage::audCurve::DistanceAttenuationValueTable_CalculateValue@f32$FUNC_PARAM_NO_NAME
+    2$rage::audCurve::EqualPower_CalculateValue@f32$FUNC_PARAM_NO_NAME
+    2$rage::audCurve::Exponential_CalculateValue@f32$FUNC_PARAM_NO_NAME
+    2$rage::audCurve::Linear_CalculateValue@f32$FUNC_PARAM_NO_NAME
+    2$rage::audCurve::LinearDb_CalculateValue@f32$FUNC_PARAM_NO_NAME
+    2$rage::audCurve::OneOverX_CalculateValue@f32$FUNC_PARAM_NO_NAME
+    2$rage::audCurve::OneOverXSquared_CalculateValue@f32$FUNC_PARAM_NO_NAME
+    2$rage::audCurve::PiecewiseLinear_CalculateValue@f32$FUNC_PARAM_NO_NAME
+    2$rage::audCurve::SineCurve_CalculateValue@f32$FUNC_PARAM_NO_NAME
+    2$rage::audCurve::ValueTable_CalculateValue@f32$FUNC_PARAM_NO_NAME
+    2$rage::audCurveRepository::AddObjectOverride@const u32@void *@const u32$FUNC_PARAM_NO_NAME
+    2$rage::audCurveRepository::GetCurveNameFromNameTableOffset@u32$FUNC_PARAM_NO_NAME
+    2$rage::audCurveRepository::GetMetadataPtr@const u32$FUNC_PARAM_NO_NAME
+    2$rage::audEffectFactory::AddObjectOverride@const u32@void *@const u32$FUNC_PARAM_NO_NAME
+    2$rage::audEffectFactory::GetEffectMetadataPtr@const u32$FUNC_PARAM_NO_NAME
+    2$rage::audEffectFactory::GetEffectNameFromNameTableOffset@u32$FUNC_PARAM_NO_NAME
+    2$rage::audEffectFactory::GetMetadataPtr@const u32$FUNC_PARAM_NO_NAME
+    2$rage::audEffectManager::GetRouteEffectChain@u32$FUNC_PARAM_NO_NAME
+    2$rage::audEffectManager::Update@u32$FUNC_PARAM_NO_NAME
+    2$rage::audEngine::CommitListenerSettings@u32$FUNC_PARAM_NO_NAME
+    2$rage::audEngine::GetGameObject@const char *@const$FUNC_PARAM_NO_NAME
+    2$rage::audEngine::SetAuditionOcclusionFactor@const f32 BANK_ONLYocclusionFactor$FUNC_PARAM_NO_NAME
+    2$rage::audEngine::SetAuditionPosition@const Vector3* BANK_ONLYpos$FUNC_PARAM_NO_NAME
+    2$rage::audEngine::SetAuditionWaveSlot@audWaveSlot* BANK_ONLYwaveSlot$FUNC_PARAM_NO_NAME
+    2$rage::audEngineConfig::GetOrientation@Vector3 &@Vector3 &@const$FUNC_PARAM_NO_NAME
+    2$rage::audEngineConfig::Init@const char *$FUNC_PARAM_NO_NAME
+    2$rage::audEngineUtil::ResolveProbability@f32$FUNC_PARAM_NO_NAME
+    2$rage::audEngineUtil::SetRandomSeed@s32$FUNC_PARAM_NO_NAME
+    2$rage::audEntity::GetChildSoundReference@audSound*@const char*@audSound**$FUNC_PARAM_NO_NAME
+    2$rage::audEntity::GetPersistentChildSoundReference@audSound*@const char*@audSound**$FUNC_PARAM_NO_NAME
+    2$rage::audEntity::PostUpdateService@u32$FUNC_PARAM_NO_NAME
+    2$rage::audEntity::PreUpdateService@u32$FUNC_PARAM_NO_NAME
+    2$rage::audEntity::SetName@const char *DEV_ONLYname$FUNC_PARAM_NO_NAME
+    2$rage::audEntity::SoundIsWaitingToBeDeleted@audSound*$FUNC_PARAM_NO_NAME
+    2$rage::audEntity::StopAndForgetSounds@audSound*@audSound*@audSound*@audSound*@audSound*@audSound*@audSound*@audSound*@audSound*@audSound*@audSound*@audSound*$FUNC_PARAM_NO_NAME
+    2$rage::audEntity::UpdateSound@audSound*@u32$FUNC_PARAM_NO_NAME
+    2$rage::audEnvironment::AddWidgets@bkBank &$FUNC_PARAM_NO_NAME
+    2$rage::audEnvironment::CommitListenerSettings@u32$FUNC_PARAM_NO_NAME
+    2$rage::audEnvironment::ComputeDistanceToClosestVolumeListener@Vector3 &$FUNC_PARAM_NO_NAME
+    2$rage::audEnvironment::GetDirectionalMicAttenuation@Vector3 &$FUNC_PARAM_NO_NAME
+    2$rage::audEnvironment::GetVolumeListenerMatrix@u32$FUNC_PARAM_NO_NAME
+    2$rage::audEnvironment::GetVolumeListenerPosition@u32$FUNC_PARAM_NO_NAME
+    2$rage::audEnvironment::GetVolumeListenerPositionLastFrame@u32$FUNC_PARAM_NO_NAME
+    2$rage::audMetadataManager::AddObjectOverride@const u32@void *@const u32$FUNC_PARAM_NO_NAME
+    2$rage::audMetadataManager::GetBankIdFromName@const char *@const$FUNC_PARAM_NO_NAME
+    2$rage::audMetadataManager::GetBankIndexFromMetadataRef@const u32@const$FUNC_PARAM_NO_NAME
+    2$rage::audMetadataManager::GetBankNameIndexFromHash@const u32@const$FUNC_PARAM_NO_NAME
+    2$rage::audMetadataManager::GetObjectNameFromNameTableOffset@const u32@const$FUNC_PARAM_NO_NAME
+    2$rage::audMetadataManager::GetObjectOffsetFromHash@const u32@const$FUNC_PARAM_NO_NAME
+    2$rage::audMetadataManager::LoadMetadataFile@const char *$FUNC_PARAM_NO_NAME
+    2$rage::audOcclusionGroupInterface::PopulateOcclusionMetric@audOcclusionMetric*$FUNC_PARAM_NO_NAME
+    2$rage::audOcclusionGroupInterface::SetEntity@audEntity*$FUNC_PARAM_NO_NAME
+    2$rage::audPool::audPool@s32@const char*$FUNC_PARAM_NO_NAME
+    2$rage::audPool::GetSlotIndex@T*$FUNC_PARAM_NO_NAME
+    2$rage::audPool::IsValidPtr@T*$FUNC_PARAM_NO_NAME
+    2$rage::audRemoteControl::AddWidgets@bkBank &$FUNC_PARAM_NO_NAME
+    2$rage::audRemoteControl::RequestSoundMetadata@u8 *&@u32 &$FUNC_PARAM_NO_NAME
+    2$rage::audRemoteControl::SetAuditionOcclusionFactor@const f32$FUNC_PARAM_NO_NAME
+    2$rage::audRemoteControl::SetAuditionPosition@const Vector3*$FUNC_PARAM_NO_NAME
+    2$rage::audRemoteControl::SetAuditionWaveSlot@audWaveSlot*$FUNC_PARAM_NO_NAME
+    2$rage::audRequestedSettings::SetEffectChain@const audEffect*$FUNC_PARAM_NO_NAME
+    2$rage::audRequestedSettings::SetIsControllingDoppler@bool$FUNC_PARAM_NO_NAME
+    2$rage::audRequestedSettings::SetIsControllingPosition@bool$FUNC_PARAM_NO_NAME
+    2$rage::audRequestedSettings::SetPosition@const Vector3 &$FUNC_PARAM_NO_NAME
+    2$rage::audSmoother::CalculateValue@float$FUNC_PARAM_NO_NAME
+    2$rage::audSmoother::CalculateValue@float@u32$FUNC_PARAM_NO_NAME
+    2$rage::audSoundFactory::AddObjectOverride@const u32@void *@const u32$FUNC_PARAM_NO_NAME
+    2$rage::audSoundFactory::GetBankIndexFromMetadataRef@const u32@const$FUNC_PARAM_NO_NAME
+    2$rage::audSoundFactory::GetBankIndexFromName@const char *@const$FUNC_PARAM_NO_NAME
+    2$rage::audSoundFactory::GetEnvironmentSound@audSound *@const audSoundInternalInitParams *@const$FUNC_PARAM_NO_NAME
+    2$rage::audSoundFactory::GetMetadataPtr@const u32@const$FUNC_PARAM_NO_NAME
+    2$rage::audSoundFactory::GetSoundMetadataPtr@const u32@const$FUNC_PARAM_NO_NAME
+    2$rage::audSoundFactory::GetSoundNameFromNameTableOffset@u32@const$FUNC_PARAM_NO_NAME
+    2$rage::audSoundFactory::LoadMetadataFile@const char *$FUNC_PARAM_NO_NAME
+    2$rage::audSoundManager::GetVariableAddress@const char *$FUNC_PARAM_NO_NAME
+    2$rage::audSoundManager::GetVariableAddress@const u32$FUNC_PARAM_NO_NAME
+    2$rage::audSoundManager::SetVariableValue@const char *@const f32$FUNC_PARAM_NO_NAME
+    2$rage::audSoundManager::SetVariableValue@const u32@const f32$FUNC_PARAM_NO_NAME
+    2$rage::audSoundManager::Update@u32$FUNC_PARAM_NO_NAME
+    2$rage::audSoundPool::AllocateVoiceId@const u32$FUNC_PARAM_NO_NAME
+    2$rage::audSoundPool::Delete@void *$FUNC_PARAM_NO_NAME
+    2$rage::audSoundPool::ForEachParentSound@u32@audSoundPoolCallback@audEngineContext *$FUNC_PARAM_NO_NAME
+    2$rage::audSoundPool::FreeVoiceId@const u32@const u32$FUNC_PARAM_NO_NAME
+    2$rage::audSoundPool::GetGlobalVoiceId@const u32@const u32$FUNC_PARAM_NO_NAME
+    2$rage::audSoundPool::GetPoolUtilisation@u32 &@u32 &@u32 &@u32 &@u32 &@u32 &@const$FUNC_PARAM_NO_NAME
+    2$rage::audSoundPool::GetSlot@const u32@const u32$FUNC_PARAM_NO_NAME
+    2$rage::audSoundPool::GetSlotIndex@const u32@const void *$FUNC_PARAM_NO_NAME
+    2$rage::audSoundPool::New@size_t@u32@audSoundAllocationType$FUNC_PARAM_NO_NAME
+    2$rage::audSoundPool::ProcessChildSoundRequests@const u32@const u32$FUNC_PARAM_NO_NAME
+    2$rage::audSoundPool::RequestChildSound@const u32@const u32@const u32@const audSoundInternalInitParams &@const u32$FUNC_PARAM_NO_NAME
+    2$rage::audSoundPool::UpdateBucketVoiceSettings@const u32$FUNC_PARAM_NO_NAME
+    2$rage::audSoundPool::UpdateVoiceMap@const u32$FUNC_PARAM_NO_NAME
+    2$rage::audTracker::GetPosition@u32$FUNC_PARAM_NO_NAME
+    2$rage::audVolumeCone::ComputeAttenuation@u32$FUNC_PARAM_NO_NAME
+    2$rage::audVolumeCone::SetMatrix@const Matrix34 *$FUNC_PARAM_NO_NAME
+    2$rage::PF_VALUE_INT@Controller@AudioTiming$FUNC_PARAM_NO_NAME
+1$rage$FUNC_RETURN_VAL_NO_DESC
+    2$rage::__attribute__@aligned16$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audCategory::GetChildByIndex@const u16$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audCategory::GetMuteOnUserMusic$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audCategory::GetNameString@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audCategory::GetNumChildren@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audCategory::GetUnpausable$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audCategory::Init@u32@audMetadataManager*@audCategory*$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audCategoryManager::GetCategoryFromIndex@const s16$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audCategoryManager::GetCategoryIndex@const audCategory *$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audCategoryManager::GetMetadataPtr@const u32$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audCompressedVolume::GetDb@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audCompressedVolume::GetIntRepresentation@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audCompressedVolume::GetLinear@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audController::AreOcclusionGroupsUpdated$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audController::FlagControllersActive@bool$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audController::GetChildSoundReference@audSound*@const char*$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audController::ShutdownClass$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audController::UnregisterControllerForThisThread$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audController::UpdateOcclusionGroups@bool$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audCurve::Constant_CalculateValue@f32$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audCurve::DecayingExponential_CalculateValue@f32$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audCurve::DecayingSquaredExponential_CalculateValue@f32$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audCurve::DefaultDistanceAttenuation_CalculateValue@f32$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audCurve::DistanceAttenuationValueTable_CalculateValue@f32$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audCurve::EqualPower_CalculateValue@f32$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audCurve::Exponential_CalculateValue@f32$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audCurve::Linear_CalculateValue@f32$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audCurve::LinearDb_CalculateValue@f32$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audCurve::LinearDb_Init$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audCurve::OneOverX_CalculateValue@f32$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audCurve::OneOverXSquared_CalculateValue@f32$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audCurve::PiecewiseLinear_CalculateValue@f32$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audCurve::SineCurve_CalculateValue@f32$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audCurve::ValueTable_CalculateValue@f32$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audCurveRepository::GetCurveNameFromNameTableOffset@u32$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audCurveRepository::GetMetadataPtr@const u32$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audEffectFactory::GetEffectMetadataPtr@const u32$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audEffectFactory::GetEffectNameFromNameTableOffset@u32$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audEffectFactory::GetInstanceFromOffset@const u32@u32$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audEffectFactory::GetMetadataPtr@const u32$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audEffectManager::Init$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audEffectManager::InitClass$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audEffectManager::ShutdownClass$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audEffectManager::StartUpdatingEffects$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audEngine::GetAudioThreadId@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audEngine::GetConfig@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audEngine::GetGameObject@const char *@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audEngine::GetMasterVolume@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audEngine::GetMusicVolume@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audEngine::GetNumberOfActivePhysicalVoices@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audEngine::GetRemoteControl$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audEngine::GetSfxVolume@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audEngine::IsAudioEnabled@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audEngine::IsGameInControlOfMusicPlayback@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audEngineConfig::GetCategoryMetadata@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audEngineConfig::GetCurveMetadata@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audEngineConfig::GetEffectMetadata@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audEngineConfig::GetGameMetadata@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audEngineConfig::GetMaximumRelativeVelocityForDoppler@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audEngineConfig::GetMaxOcclusionGroups@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audEngineConfig::GetNumBuckets@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audEngineConfig::GetNumSlotsPerBucket@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audEngineConfig::GetRequestedSettingsPoolSize@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audEngineConfig::GetScale@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audEngineConfig::GetSoundMetadata@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audEngineConfig::GetSpeechLookupMetadata@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audEngineConfig::GetSpeedOfSound@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audEngineUtil::GetCurrentTimeInMilliseconds$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audEngineUtil::GetRandomSeed$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audEngineUtil::GetUniqueId@u16$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audEngineUtil::InitClass$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audEngineUtil::SetRandomSeed@s32$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audEngineUtil::ShutdownClass$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audEntity::GetName@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audEntity::Init$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audEntity::PostUpdateService@u32$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audEntity::PreUpdateService@u32$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audEntity::Shutdown$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audEntity::SoundIsWaitingToBeDeleted@audSound*$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audEntity::UpdateSound@audSound*@u32$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audEnvironment::ComputeDistanceToClosestVolumeListener@Vector3 &$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audEnvironment::ComputeDopplerFrequencyScalingFactor@f32@u32@f32$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audEnvironment::GetDirectionalMicAttenuation@Vector3 &$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audEnvironment::GetDistanceAttenuation@audCurve *@f32@f32$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audEnvironment::GetVolumeListenerMatrix@u32$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audEnvironment::GetVolumeListenerPosition@u32$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audEnvironment::GetVolumeListenerPositionLastFrame@u32$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audMetadataManager::GetBankIdFromName@const char *@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audMetadataManager::GetBankIndexFromMetadataRef@const u32@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audMetadataManager::GetBankNameFromIndex@const u32@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audMetadataManager::GetBankNameIndexFromHash@const u32@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audMetadataManager::GetNumberOfObjects@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audMetadataManager::GetObjectNameFromNameTableOffset@const u32@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audMetadataManager::GetObjectOffsetFromHash@const u32@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audOcclusionGroupInterface::GetEntity$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audOcclusionGroupInterface::GetNumberOfSoundReference$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audOcclusionGroupInterface::GetOcclusionMetric$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audOcclusionGroupInterface::InitClass$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audOcclusionGroupInterface::ShutdownClass$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audPool::GetNoOfFreeSpaces$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audPool::GetNoOfUsedSpaces$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audPool::GetSlotIndex@T*$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audPool::IsValidPtr@T*$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audRemoteControl::AddWidgets@bkBank &$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audRemoteControl::Init$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audRemoteControl::IsConnected@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audRemoteControl::IsPresent@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audRequestedSettings::GetOcclusionMetric$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audRequestedSettings::GetPan_AudioThread@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audRequestedSettings::GetPosition@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audRequestedSettings::InitClass$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audRequestedSettings::ShutdownClass$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audSmoother::CalculateValue@float$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audSmoother::CalculateValue@float@u32$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audSoundFactory::GetBankIndexFromMetadataRef@const u32@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audSoundFactory::GetBankIndexFromName@const char *@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audSoundFactory::GetChildInstanceFromOffset@const u32@audSound *@const audSoundInternalInitParams*$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audSoundFactory::GetEnvironmentSound@audSound *@const audSoundInternalInitParams *@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audSoundFactory::GetMetadataPtr@const u32@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audSoundFactory::GetSoundMetadataPtr@const u32@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audSoundFactory::GetSoundNameFromNameTableOffset@u32@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audSoundFactory::LoadMetadataFile@const char *$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audSoundManager::GetVariableAddress@const char *$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audSoundManager::GetVariableAddress@const u32$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audSoundManager::Init$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audSoundManager::InitClass$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audSoundManager::ShutdownClass$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audSoundPool::GetEmptiestBucketId$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audSoundPool::GetGlobalVoiceId@const u32@const u32$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audSoundPool::GetSlot@const u32@const u32$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audSoundPool::GetSlotIndex@const u32@const void *$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audSoundPool::New@size_t@u32@audSoundAllocationType$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audTracker::GetPosition@u32$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audVolumeCone::ComputeAttenuation@u32$FUNC_RETURN_VAL_NO_DESC
+    2$rage::InitializeAudio@audController &@sysMemAllocator *@sysMemAllocator *@const char *@u32$FUNC_RETURN_VAL_NO_DESC
+1$rage$SYMBOL_NO_DESC
+    2$rage::__attribute__@packed$SYMBOL_NO_DESC
+    2$rage::ALIGNED@16$SYMBOL_NO_DESC
+    2$rage::AUD_DECLARE_SOUNDDEFS_FUNCTION@ActionReleaseRequest$SYMBOL_NO_DESC
+    2$rage::AUD_DECLARE_SOUNDDEFS_FUNCTION@AudioKill$SYMBOL_NO_DESC
+    2$rage::AUD_DECLARE_SOUNDDEFS_FUNCTION@AudioPlay$SYMBOL_NO_DESC
+    2$rage::AUD_DECLARE_SOUNDDEFS_FUNCTION@AudioUpdate$SYMBOL_NO_DESC
+    2$rage::AUD_DECLARE_SOUNDDEFS_FUNCTION@ComputeDurationMsExcludingStartOffsetAndPredelay$SYMBOL_NO_DESC
+    2$rage::AUD_DECLARE_SOUNDDEFS_FUNCTION@Destruct$SYMBOL_NO_DESC
+    2$rage::AUD_DECLARE_SOUNDDEFS_FUNCTION@Pause$SYMBOL_NO_DESC
+    2$rage::AUD_DECLARE_SOUNDDEFS_FUNCTION@Prepare$SYMBOL_NO_DESC
+    2$rage::AUD_DECLARE_SOUNDDEFS_FUNCTION@RequestSampleData$SYMBOL_NO_DESC
+    2$rage::AUD_DEFINE_SOUNDDEFS_FUNCTION@ActionReleaseRequest$SYMBOL_NO_DESC
+    2$rage::AUD_DEFINE_SOUNDDEFS_FUNCTION@AudioKill$SYMBOL_NO_DESC
+    2$rage::AUD_DEFINE_SOUNDDEFS_FUNCTION@AudioPlay$SYMBOL_NO_DESC
+    2$rage::AUD_DEFINE_SOUNDDEFS_FUNCTION@AudioUpdate$SYMBOL_NO_DESC
+    2$rage::AUD_DEFINE_SOUNDDEFS_FUNCTION@ComputeDurationMsExcludingStartOffsetAndPredelay$SYMBOL_NO_DESC
+    2$rage::AUD_DEFINE_SOUNDDEFS_FUNCTION@Destruct$SYMBOL_NO_DESC
+    2$rage::AUD_DEFINE_SOUNDDEFS_FUNCTION@Pause$SYMBOL_NO_DESC
+    2$rage::AUD_DEFINE_SOUNDDEFS_FUNCTION@Prepare$SYMBOL_NO_DESC
+    2$rage::AUD_DEFINE_SOUNDDEFS_FUNCTION@RequestSampleData$SYMBOL_NO_DESC
+    2$rage::AUD_GET_TRISTATE_VALUE$SYMBOL_NO_DESC
+    2$rage::AUD_MAX_OVERRIDDEN_OBJECTS$SYMBOL_NO_DESC
+    2$rage::AUD_OBJ_TYPE_BASECURVE$SYMBOL_NO_DESC
+    2$rage::AUD_OBJ_TYPE_CATEGORY$SYMBOL_NO_DESC
+    2$rage::AUD_OBJ_TYPE_CONSTANT$SYMBOL_NO_DESC
+    2$rage::AUD_OBJ_TYPE_DECAYINGEXPONENTIAL$SYMBOL_NO_DESC
+    2$rage::AUD_OBJ_TYPE_DECAYINGSQUAREDEXPONENTIAL$SYMBOL_NO_DESC
+    2$rage::AUD_OBJ_TYPE_DEFAULTDISTANCEATTENUATION$SYMBOL_NO_DESC
+    2$rage::AUD_OBJ_TYPE_DISTANCEATTENUATIONVALUETABLE$SYMBOL_NO_DESC
+    2$rage::AUD_OBJ_TYPE_EQUALPOWER$SYMBOL_NO_DESC
+    2$rage::AUD_OBJ_TYPE_EXPONENTIAL$SYMBOL_NO_DESC
+    2$rage::AUD_OBJ_TYPE_LINEAR$SYMBOL_NO_DESC
+    2$rage::AUD_OBJ_TYPE_LINEARDB$SYMBOL_NO_DESC
+    2$rage::AUD_OBJ_TYPE_ONEOVERX$SYMBOL_NO_DESC
+    2$rage::AUD_OBJ_TYPE_ONEOVERXSQUARED$SYMBOL_NO_DESC
+    2$rage::AUD_OBJ_TYPE_PIECEWISELINEAR$SYMBOL_NO_DESC
+    2$rage::AUD_OBJ_TYPE_SINECURVE$SYMBOL_NO_DESC
+    2$rage::AUD_OBJ_TYPE_VALUETABLE$SYMBOL_NO_DESC
+    2$rage::AUD_PREFETCH$SYMBOL_NO_DESC
+    2$rage::AUD_SET_TRISTATE_VALUE$SYMBOL_NO_DESC
+    2$rage::AUD_SIZE_LARGEST_OCCLUSION_GROUP_CLASS$SYMBOL_NO_DESC
+    2$rage::AUD_U32_MAX$SYMBOL_NO_DESC
+    2$rage::AUD_UNIQUE_ID_SYNCHRONISE$SYMBOL_NO_DESC
+    2$rage::AUD_UNIQUE_ID_VIRTUALISE_AS_GROUP$SYMBOL_NO_DESC
+    2$rage::AUD_USE_POOL_SPINLOCK$SYMBOL_NO_DESC
+    2$rage::audCategory::~audCategory$SYMBOL_NO_DESC
+    2$rage::audCategory::audCategory$SYMBOL_NO_DESC
+    2$rage::audCategory::GetDistanceRollOffScale@const$SYMBOL_NO_DESC
+    2$rage::audCategory::GetEnvironmentalFilterDamping@const$SYMBOL_NO_DESC
+    2$rage::audCategory::GetEnvironmentalLoudness@const$SYMBOL_NO_DESC
+    2$rage::audCategory::GetEnvironmentalReverbDamping@const$SYMBOL_NO_DESC
+    2$rage::audCategory::GetOcclusionDamping@const$SYMBOL_NO_DESC
+    2$rage::audCategory::GetPitch@const$SYMBOL_NO_DESC
+    2$rage::audCategory::GetVolume@const$SYMBOL_NO_DESC
+    2$rage::audCategory::SetDistanceRollOffScale@float$SYMBOL_NO_DESC
+    2$rage::audCategory::SetEnvironmentalFilterDamping@f32$SYMBOL_NO_DESC
+    2$rage::audCategory::SetEnvironmentalLoudness@f32$SYMBOL_NO_DESC
+    2$rage::audCategory::SetEnvironmentalReverbDamping@f32$SYMBOL_NO_DESC
+    2$rage::audCategory::SetOcclusionDamping@f32$SYMBOL_NO_DESC
+    2$rage::audCategory::SetPitch@s16$SYMBOL_NO_DESC
+    2$rage::audCategoryManager::audCategoryMapEntry$SYMBOL_NO_DESC
+    2$rage::audCategoryManager::audCategoryMapEntry::key$SYMBOL_NO_DESC
+    2$rage::audCategoryManager::audCategoryMapEntry::ptr$SYMBOL_NO_DESC
+    2$rage::audCategoryManager::GetCategorySettingsAudioThreadIndex$SYMBOL_NO_DESC
+    2$rage::audCategoryManager::GetMetadataManager@const$SYMBOL_NO_DESC
+    2$rage::audCategoryManager::GetNumberOfCategories$SYMBOL_NO_DESC
+    2$rage::audCategoryManager::SetDistanceRollOffScale@const u32@float$SYMBOL_NO_DESC
+    2$rage::audCategoryManager::SetPitch@const u32@s16$SYMBOL_NO_DESC
+    2$rage::audCategoryManager::SetVolume@const u32@float$SYMBOL_NO_DESC
+    2$rage::audCategoryManagerSingleton$SYMBOL_NO_DESC
+    2$rage::audChildSoundRequest$SYMBOL_NO_DESC
+    2$rage::audChildSoundRequest::childIndex$SYMBOL_NO_DESC
+    2$rage::audChildSoundRequest::initParams$SYMBOL_NO_DESC
+    2$rage::audChildSoundRequest::metadataOffset$SYMBOL_NO_DESC
+    2$rage::audChildSoundRequest::parentSoundIdx$SYMBOL_NO_DESC
+    2$rage::audCompressedVolume::=@const audCompressedVolume$SYMBOL_NO_DESC
+    2$rage::audCompressedVolume::=@const f32$SYMBOL_NO_DESC
+    2$rage::audCompressedVolume::audCompressedVolume$SYMBOL_NO_DESC
+    2$rage::audCompressedVolume::audCompressedVolume@const f32$SYMBOL_NO_DESC
+    2$rage::audController::~audController$SYMBOL_NO_DESC
+    2$rage::audController::AddWidgets@bkBank &$SYMBOL_NO_DESC
+    2$rage::audController::audController$SYMBOL_NO_DESC
+    2$rage::audController::GetOcclusionGroupManager$SYMBOL_NO_DESC
+    2$rage::audController::GetPersistentSoundInstance@const u32@audEntity*@audSound**@const audSoundInitParams*$SYMBOL_NO_DESC
+    2$rage::audController::GetSoundInstance@const u32@audEntity*@const audSoundInitParams*$SYMBOL_NO_DESC
+    2$rage::audController::SetOcclusionGroupManager@audOcclusionGroupManager*$SYMBOL_NO_DESC
+    2$rage::audController::sm_ShouldUpdateOcclusionGroups$SYMBOL_NO_DESC
+    2$rage::audCurve::~audCurve$SYMBOL_NO_DESC
+    2$rage::audCurve::audCurve$SYMBOL_NO_DESC
+    2$rage::audCurve::Constant_Init$SYMBOL_NO_DESC
+    2$rage::audCurve::DecayingExponential_Init$SYMBOL_NO_DESC
+    2$rage::audCurve::DecayingSquaredExponential_Init$SYMBOL_NO_DESC
+    2$rage::audCurve::DefaultDistanceAttenuation_Init$SYMBOL_NO_DESC
+    2$rage::audCurve::DistanceAttenuationValueTable_Init$SYMBOL_NO_DESC
+    2$rage::audCurve::EqualPower_Init$SYMBOL_NO_DESC
+    2$rage::audCurve::Exponential_Init$SYMBOL_NO_DESC
+    2$rage::audCurve::GetMetadataMaxInput@const$SYMBOL_NO_DESC
+    2$rage::audCurve::GetMetadataMinInput@const$SYMBOL_NO_DESC
+    2$rage::audCurve::GetName@const$SYMBOL_NO_DESC
+    2$rage::audCurve::Init@u32$SYMBOL_NO_DESC
+    2$rage::audCurve::Init@u32*$SYMBOL_NO_DESC
+    2$rage::audCurve::Linear_Init$SYMBOL_NO_DESC
+    2$rage::audCurve::OneOverX_Init$SYMBOL_NO_DESC
+    2$rage::audCurve::OneOverXSquared_Init$SYMBOL_NO_DESC
+    2$rage::audCurve::PiecewiseLinear_Init$SYMBOL_NO_DESC
+    2$rage::audCurve::ShouldClampInput@const$SYMBOL_NO_DESC
+    2$rage::audCurve::SineCurve_Init$SYMBOL_NO_DESC
+    2$rage::audCurve::ValueTable_Init$SYMBOL_NO_DESC
+    2$rage::audCurveRepository::friend class audCurve$SYMBOL_NO_DESC
+    2$rage::audCurveRepository::LoadMetadataFile@const char *$SYMBOL_NO_DESC
+    2$rage::audCurveRepositorySingleton$SYMBOL_NO_DESC
+    2$rage::audDriver::m_NumOutputChannels$SYMBOL_NO_DESC
+    2$rage::audEffectFactorySingleton$SYMBOL_NO_DESC
+    2$rage::audEffectManager::AddWidgets@bkBank &$SYMBOL_NO_DESC
+    2$rage::audEngine::AllocatePhysical@const size_t@const size_t$SYMBOL_NO_DESC
+    2$rage::audEngine::AllocateVirtual@const size_t@const size_t$SYMBOL_NO_DESC
+    2$rage::audEngine::FreePhysical@const void *$SYMBOL_NO_DESC
+    2$rage::audEngine::FreeVirtual@const void *$SYMBOL_NO_DESC
+    2$rage::audEngine::GetEnvironment$SYMBOL_NO_DESC
+    2$rage::audEngine::GetGameMetadataManager$SYMBOL_NO_DESC
+    2$rage::audEngine::GetGameObject@const u32@const$SYMBOL_NO_DESC
+    2$rage::audEngine::IsShuttingDown$SYMBOL_NO_DESC
+    2$rage::audEngine::SetPanningListenerMatrix@const Matrix34 &@u32@f32$SYMBOL_NO_DESC
+    2$rage::audEngineConfig$SYMBOL_NO_DESC
+    2$rage::audEngineConfig::~audEngineConfig$SYMBOL_NO_DESC
+    2$rage::audEngineConfig::audEngineConfig$SYMBOL_NO_DESC
+    2$rage::audEngineContext$SYMBOL_NO_DESC
+    2$rage::audEngineContext::isEnginePausedThisFrame$SYMBOL_NO_DESC
+    2$rage::audEngineContext::pausedTimeInMs$SYMBOL_NO_DESC
+    2$rage::audEngineContext::pauseJustChanged$SYMBOL_NO_DESC
+    2$rage::audEngineContext::timeInMs$SYMBOL_NO_DESC
+    2$rage::audEntity::~audEntity$SYMBOL_NO_DESC
+    2$rage::audEntity::audEntity$SYMBOL_NO_DESC
+    2$rage::audEntity::CreateAndPlaySound@const char *@const audSoundInitParams *$SYMBOL_NO_DESC
+    2$rage::audEntity::CreateAndPlaySound@const u32@bool@bool@audTracker*@const Vector3*@audEffect*@audOcclusionGroupInterface*@float@s32@audWaveSlot*@bool@s32$SYMBOL_NO_DESC
+    2$rage::audEntity::CreateAndPlaySound@const u32@const audSoundInitParams *$SYMBOL_NO_DESC
+    2$rage::audEntity::CreateAndPlaySound_Persistent@const char *@audSound **@const audSoundInitParams *$SYMBOL_NO_DESC
+    2$rage::audEntity::CreateAndPlaySound_Persistent@const u32@audSound **@const audSoundInitParams *$SYMBOL_NO_DESC
+    2$rage::audEntity::CreateAndPlaySound_Persistent@const u32@audSound**@bool@bool@audTracker*@const Vector3*@audEffect*@audOcclusionGroupInterface*@float@s32@bool@audWaveSlot*@bool@s32$SYMBOL_NO_DESC
+    2$rage::audEntity::CreateSound_LocalReference@const char *@audSound **@const audSoundInitParams *$SYMBOL_NO_DESC
+    2$rage::audEntity::CreateSound_LocalReference@const u32@audSound **@const audSoundInitParams *$SYMBOL_NO_DESC
+    2$rage::audEntity::CreateSound_LocalReference@const u32@audSound**@bool@audEffect*@audOcclusionGroupInterface*$SYMBOL_NO_DESC
+    2$rage::audEntity::CreateSound_PersistentReference@const char *@audSound **@const audSoundInitParams *$SYMBOL_NO_DESC
+    2$rage::audEntity::CreateSound_PersistentReference@const u32@audSound **@const audSoundInitParams *$SYMBOL_NO_DESC
+    2$rage::audEntity::CreateSound_PersistentReference@const u32@audSound**@bool@audEffect*@audOcclusionGroupInterface*$SYMBOL_NO_DESC
+    2$rage::audEnvironment::~audEnvironment$SYMBOL_NO_DESC
+    2$rage::audEnvironment::AddGameWidgets@bkBank &$SYMBOL_NO_DESC
+    2$rage::audEnvironment::audEnvironment$SYMBOL_NO_DESC
+    2$rage::audEnvironment::CalculateEnvironmentEffectsMetricsForSingleListener@audEnvironmentSoundMetrics *@u32$SYMBOL_NO_DESC
+    2$rage::audEnvironment::CalculateEnvironmentSoundMetrics@audEnvironmentSoundMetrics *$SYMBOL_NO_DESC
+    2$rage::audEnvironment::CalculateEnvironmentSoundMetricsForSingleListener@audEnvironmentSoundMetrics *@u32$SYMBOL_NO_DESC
+    2$rage::audEnvironment::CalculateReverbSends@f32 *@f32@f32$SYMBOL_NO_DESC
+    2$rage::audEnvironment::CombineEnvironmentalSoundMetrics@audEnvironmentSoundMetrics *@f32 *@u32@audEnvironmentSoundMetrics *$SYMBOL_NO_DESC
+    2$rage::audEnvironment::ComputeDistanceToClosestPanningListener@Vector3 &$SYMBOL_NO_DESC
+    2$rage::audEnvironment::ComputePositionFromPan@const s32@Vector3 &$SYMBOL_NO_DESC
+    2$rage::audEnvironment::ComputePositionRelativeToPanningListener@Vector3 &@u32$SYMBOL_NO_DESC
+    2$rage::audEnvironment::ComputeSpeakerVolumesFromPan@audEnvironmentSoundMetrics *@const u32$SYMBOL_NO_DESC
+    2$rage::audEnvironment::ComputeSpeakerVolumesFromPosition@const Vector3 &@audEnvironmentSoundMetrics *@const u32$SYMBOL_NO_DESC
+    2$rage::audEnvironment::ComputeSpeakerVolumesFromSpeakerMask@audEnvironmentSoundMetrics *@const u32$SYMBOL_NO_DESC
+    2$rage::audEnvironment::GetListenerAudioThreadIndex$SYMBOL_NO_DESC
+    2$rage::audEnvironment::GetListenerContribution@u32$SYMBOL_NO_DESC
+    2$rage::audEnvironment::GetListenerVelocity@u32$SYMBOL_NO_DESC
+    2$rage::audEnvironment::GetPanningListenerMatrix@u32$SYMBOL_NO_DESC
+    2$rage::audEnvironment::GetPanningListenerPosition@u32$SYMBOL_NO_DESC
+    2$rage::audEnvironment::InitReverbCurves$SYMBOL_NO_DESC
+    2$rage::audEnvironment::IsListenerInUse@u32$SYMBOL_NO_DESC
+    2$rage::audEnvironment::SetListenerAudioThreadIndex@const u32$SYMBOL_NO_DESC
+    2$rage::audEnvironment::SetListenerContribution@f32@u32$SYMBOL_NO_DESC
+    2$rage::audEnvironment::SetPanningListenerMatrix@const Matrix34 &@const u32@f32$SYMBOL_NO_DESC
+    2$rage::audEnvironmentSoundMetrics::audEnvironmentSoundMetrics$SYMBOL_NO_DESC
+    2$rage::audEnvironmentSoundMetrics::categoryIndex$SYMBOL_NO_DESC
+    2$rage::audEnvironmentSoundMetrics::dopplerFactor$SYMBOL_NO_DESC
+    2$rage::audEnvironmentSoundMetrics::dopplerFrequencyScalingFactor$SYMBOL_NO_DESC
+    2$rage::audEnvironmentSoundMetrics::filterCutoff$SYMBOL_NO_DESC
+    2$rage::audEnvironmentSoundMetrics::lfeCurve$SYMBOL_NO_DESC
+    2$rage::audEnvironmentSoundMetrics::lfeCurveScale$SYMBOL_NO_DESC
+    2$rage::audEnvironmentSoundMetrics::occlusionMetric$SYMBOL_NO_DESC
+    2$rage::audEnvironmentSoundMetrics::pan$SYMBOL_NO_DESC
+    2$rage::audEnvironmentSoundMetrics::position$SYMBOL_NO_DESC
+    2$rage::audEnvironmentSoundMetrics::positionForDoppler$SYMBOL_NO_DESC
+    2$rage::audEnvironmentSoundMetrics::positionHasUpdated$SYMBOL_NO_DESC
+    2$rage::audEnvironmentSoundMetrics::postSubmixVolumeAttenuation$SYMBOL_NO_DESC
+    2$rage::audEnvironmentSoundMetrics::relativeDryChannelVolumes$SYMBOL_NO_DESC
+    2$rage::audEnvironmentSoundMetrics::relativeWetChannelVolumes$SYMBOL_NO_DESC
+    2$rage::audEnvironmentSoundMetrics::reverbDry$SYMBOL_NO_DESC
+    2$rage::audEnvironmentSoundMetrics::reverbWets$SYMBOL_NO_DESC
+    2$rage::audEnvironmentSoundMetrics::shouldAttenuateOverDistance$SYMBOL_NO_DESC
+    2$rage::audEnvironmentSoundMetrics::sound$SYMBOL_NO_DESC
+    2$rage::audEnvironmentSoundMetrics::speakerMask$SYMBOL_NO_DESC
+    2$rage::audEnvironmentSoundMetrics::velocity$SYMBOL_NO_DESC
+    2$rage::audEnvironmentSoundMetrics::volume$SYMBOL_NO_DESC
+    2$rage::audEnvironmentSoundMetrics::volumeCurve$SYMBOL_NO_DESC
+    2$rage::audEnvironmentSoundMetrics::volumeCurveScale$SYMBOL_NO_DESC
+    2$rage::audFluctuator$SYMBOL_NO_DESC
+    2$rage::audFluctuator::~audFluctuator$SYMBOL_NO_DESC
+    2$rage::audFluctuator::audFluctuator$SYMBOL_NO_DESC
+    2$rage::AUDIO_CONTROLLER$SYMBOL_NO_DESC
+    2$rage::audMetadataManager::~audMetadataManager$SYMBOL_NO_DESC
+    2$rage::audMetadataManager::audMetadataManager$SYMBOL_NO_DESC
+    2$rage::audMetadataManager::audObjectMapEntry$SYMBOL_NO_DESC
+    2$rage::audMetadataManager::audObjectMapEntry::key$SYMBOL_NO_DESC
+    2$rage::audMetadataManager::audObjectMapEntry::offset$SYMBOL_NO_DESC
+    2$rage::audMetadataManager::LoadBankNames@fiStream *@s32$SYMBOL_NO_DESC
+    2$rage::audOcclusionGroupInterface$SYMBOL_NO_DESC
+    2$rage::audOcclusionGroupInterface::~audOcclusionGroupInterface$SYMBOL_NO_DESC
+    2$rage::audOcclusionGroupInterface::AUD_REGISTER_BASECLASS_POOL@audOcclusionGroupInterface@AUD_SIZE_LARGEST_OCCLUSION_GROUP_CLASS$SYMBOL_NO_DESC
+    2$rage::audOcclusionGroupInterface::audOcclusionGroupInterface$SYMBOL_NO_DESC
+    2$rage::audOcclusionGroupInterface::FullyUpdate@u32$SYMBOL_NO_DESC
+    2$rage::audOcclusionGroupInterface::Init@audEntity*$SYMBOL_NO_DESC
+    2$rage::audOcclusionGroupInterface::InitPool$SYMBOL_NO_DESC
+    2$rage::audOcclusionGroupInterface::Update@u32$SYMBOL_NO_DESC
+    2$rage::audOcclusionGroupManager$SYMBOL_NO_DESC
+    2$rage::audOcclusionGroupManager::~audOcclusionGroupManager$SYMBOL_NO_DESC
+    2$rage::audOcclusionGroupManager::audOcclusionGroupManager$SYMBOL_NO_DESC
+    2$rage::audOcclusionGroupManager::UpdateOcclusionGroups@audOcclusionGroupInterface**@u32@u32$SYMBOL_NO_DESC
+    2$rage::audOcclusionMetric::~audOcclusionMetric$SYMBOL_NO_DESC
+    2$rage::audOcclusionMetric::audOcclusionMetric$SYMBOL_NO_DESC
+    2$rage::audPool$SYMBOL_NO_DESC
+    2$rage::audPool::Delete@T*$SYMBOL_NO_DESC
+    2$rage::audPool::Empty$SYMBOL_NO_DESC
+    2$rage::audPool::GetFlags@s32$SYMBOL_NO_DESC
+    2$rage::audPool::GetFreeIndex$SYMBOL_NO_DESC
+    2$rage::audPool::GetIsFree@s32$SYMBOL_NO_DESC
+    2$rage::audPool::GetSize$SYMBOL_NO_DESC
+    2$rage::audPool::GetSlot@u32$SYMBOL_NO_DESC
+    2$rage::audPool::GetStorageSize$SYMBOL_NO_DESC
+    2$rage::audPool::New$SYMBOL_NO_DESC
+    2$rage::audRemoteControl::~audRemoteControl$SYMBOL_NO_DESC
+    2$rage::audRemoteControl::audRemoteControl$SYMBOL_NO_DESC
+    2$rage::audRemoteControl::RequestCategoryMetadata@u8 *&@u32 &$SYMBOL_NO_DESC
+    2$rage::audRemoteControl::RequestCurveMetadata@u8 *&@u32 &$SYMBOL_NO_DESC
+    2$rage::audRemoteControl::RequestEffectMetadata@u8 *&@u32 &$SYMBOL_NO_DESC
+    2$rage::audRemoteControl::RequestGameObjectMetadata@u8 *&@u32 &$SYMBOL_NO_DESC
+    2$rage::audRemoteControlCommands$SYMBOL_NO_DESC
+    2$rage::audRemoteControlCommands::OVERRIDECURVEOBJECT$SYMBOL_NO_DESC
+    2$rage::audRemoteControlCommands::OVERRIDEEFFECTOBJECT$SYMBOL_NO_DESC
+    2$rage::audRemoteControlCommands::OVERRIDEGAMEOBJECT$SYMBOL_NO_DESC
+    2$rage::audRemoteControlCommands::REQUESTCATEGORYDATA$SYMBOL_NO_DESC
+    2$rage::audRemoteControlCommands::REQUESTCURVEDATA$SYMBOL_NO_DESC
+    2$rage::audRemoteControlCommands::REQUESTEFFECTDATA$SYMBOL_NO_DESC
+    2$rage::audRemoteControlCommands::REQUESTGAMEOBJECTDATA$SYMBOL_NO_DESC
+    2$rage::audRemoteControlCommands::WRITECATEGORYMETADATA$SYMBOL_NO_DESC
+    2$rage::audRemoteControlCommands::WRITECURVEMETADATA$SYMBOL_NO_DESC
+    2$rage::audRemoteControlCommands::WRITEEFFECTMETADATA$SYMBOL_NO_DESC
+    2$rage::audRemoteControlCommands::WRITEGAMEOBJECTMETADATA$SYMBOL_NO_DESC
+    2$rage::audRequestedSettings::~audRequestedSettings$SYMBOL_NO_DESC
+    2$rage::audRequestedSettings::audRequestedSettings$SYMBOL_NO_DESC
+    2$rage::audRequestedSettings::Commit@const u32$SYMBOL_NO_DESC
+    2$rage::audRequestedSettings::delete@void *$SYMBOL_NO_DESC
+    2$rage::audRequestedSettings::GetClientVariable@f32 &$SYMBOL_NO_DESC
+    2$rage::audRequestedSettings::GetClientVariable@u32 &$SYMBOL_NO_DESC
+    2$rage::audRequestedSettings::GetClientVariable@void *&$SYMBOL_NO_DESC
+    2$rage::audRequestedSettings::GetDopplerFactor@const$SYMBOL_NO_DESC
+    2$rage::audRequestedSettings::GetDopplerFactor_AudioThread@const$SYMBOL_NO_DESC
+    2$rage::audRequestedSettings::GetEffectChain@const$SYMBOL_NO_DESC
+    2$rage::audRequestedSettings::GetFilterCutoff@const$SYMBOL_NO_DESC
+    2$rage::audRequestedSettings::GetFilterCutoff_AudioThread@const$SYMBOL_NO_DESC
+    2$rage::audRequestedSettings::GetFrequencySmoothingRate@const$SYMBOL_NO_DESC
+    2$rage::audRequestedSettings::GetFrequencySmoothingRate_AudioThread@const$SYMBOL_NO_DESC
+    2$rage::audRequestedSettings::GetIsControllingDoppler$SYMBOL_NO_DESC
+    2$rage::audRequestedSettings::GetIsControllingPosition$SYMBOL_NO_DESC
+    2$rage::audRequestedSettings::GetIsSetToPlay@const$SYMBOL_NO_DESC
+    2$rage::audRequestedSettings::GetIsSetToPlay_AudioThread@const$SYMBOL_NO_DESC
+    2$rage::audRequestedSettings::GetOcclusionGroup@const$SYMBOL_NO_DESC
+    2$rage::audRequestedSettings::GetPan@const$SYMBOL_NO_DESC
+    2$rage::audRequestedSettings::GetPitch@const$SYMBOL_NO_DESC
+    2$rage::audRequestedSettings::GetPitch_AudioThread@const$SYMBOL_NO_DESC
+    2$rage::audRequestedSettings::GetPosition_AudioThread@const$SYMBOL_NO_DESC
+    2$rage::audRequestedSettings::GetPostSubmixVolumeAttenuation@const$SYMBOL_NO_DESC
+    2$rage::audRequestedSettings::GetPostSubmixVolumeAttenuation_AudioThread@const$SYMBOL_NO_DESC
+    2$rage::audRequestedSettings::GetShouldControlSubmix@const$SYMBOL_NO_DESC
+    2$rage::audRequestedSettings::GetShouldControlSubmix_AudioThread@const$SYMBOL_NO_DESC
+    2$rage::audRequestedSettings::GetSourceEffectDryMix@const$SYMBOL_NO_DESC
+    2$rage::audRequestedSettings::GetSourceEffectDryMix_AudioThread@const$SYMBOL_NO_DESC
+    2$rage::audRequestedSettings::GetSourceEffectWetMix@const$SYMBOL_NO_DESC
+    2$rage::audRequestedSettings::GetSourceEffectWetMix_AudioThread@const$SYMBOL_NO_DESC
+    2$rage::audRequestedSettings::GetSpeakerMask@const$SYMBOL_NO_DESC
+    2$rage::audRequestedSettings::GetSpeakerMask_AudioThread@const$SYMBOL_NO_DESC
+    2$rage::audRequestedSettings::GetTimeUpdated_AudioThread@const$SYMBOL_NO_DESC
+    2$rage::audRequestedSettings::GetVelocity$SYMBOL_NO_DESC
+    2$rage::audRequestedSettings::GetVolume@const$SYMBOL_NO_DESC
+    2$rage::audRequestedSettings::GetVolume_AudioThread@const$SYMBOL_NO_DESC
+    2$rage::audRequestedSettings::m_ClientVariable@1::f32Val$SYMBOL_NO_DESC
+    2$rage::audRequestedSettings::m_ClientVariable@1::ptrVal$SYMBOL_NO_DESC
+    2$rage::audRequestedSettings::m_ClientVariable@1::u32Val$SYMBOL_NO_DESC
+    2$rage::audRequestedSettings::new@size_t@u32$SYMBOL_NO_DESC
+    2$rage::audRequestedSettings::SetClientVariable@f32$SYMBOL_NO_DESC
+    2$rage::audRequestedSettings::SetClientVariable@u32$SYMBOL_NO_DESC
+    2$rage::audRequestedSettings::SetClientVariable@void *$SYMBOL_NO_DESC
+    2$rage::audRequestedSettings::SetDopplerFactor@const f32$SYMBOL_NO_DESC
+    2$rage::audRequestedSettings::SetFilterCutoff@const f32$SYMBOL_NO_DESC
+    2$rage::audRequestedSettings::SetFrequencySmoothingRate@const f32$SYMBOL_NO_DESC
+    2$rage::audRequestedSettings::SetIsSetToPlay@const bool$SYMBOL_NO_DESC
+    2$rage::audRequestedSettings::SetOcclusionGroup@audOcclusionGroupInterface*$SYMBOL_NO_DESC
+    2$rage::audRequestedSettings::SetPan@const s32$SYMBOL_NO_DESC
+    2$rage::audRequestedSettings::SetParentSound@audSound *$SYMBOL_NO_DESC
+    2$rage::audRequestedSettings::SetPitch@const s32$SYMBOL_NO_DESC
+    2$rage::audRequestedSettings::SetPostSubmixVolumeAttenuation@const f32$SYMBOL_NO_DESC
+    2$rage::audRequestedSettings::SetShouldControlSubmix@const bool$SYMBOL_NO_DESC
+    2$rage::audRequestedSettings::SetSourceEffectMix@const f32@const f32$SYMBOL_NO_DESC
+    2$rage::audRequestedSettings::SetSpeakerMask@const u8$SYMBOL_NO_DESC
+    2$rage::audRequestedSettings::SetVolume@const f32$SYMBOL_NO_DESC
+    2$rage::audSmoother::~audSmoother$SYMBOL_NO_DESC
+    2$rage::audSmoother::audSmoother$SYMBOL_NO_DESC
+    2$rage::audSoundFactory::GetInstance@const u32@const audSoundInternalInitParams*$SYMBOL_NO_DESC
+    2$rage::audSoundFactory::GetMaxSoundTypeSize@const$SYMBOL_NO_DESC
+    2$rage::audSoundFactory::GetSoundOffsetFromHash@const u32@const$SYMBOL_NO_DESC
+    2$rage::audSoundFactory::LoadBankNames@fiStream *@const s32$SYMBOL_NO_DESC
+    2$rage::audSoundFactorySingleton$SYMBOL_NO_DESC
+    2$rage::audSoundManager::AddWidgets@bkBank &$SYMBOL_NO_DESC
+    2$rage::audSoundManager::ProcessHierarchy@audEngineContext *@audSound *$SYMBOL_NO_DESC
+    2$rage::audSoundPool::~audSoundPool$SYMBOL_NO_DESC
+    2$rage::audSoundPool::audSoundAllocationType$SYMBOL_NO_DESC
+    2$rage::audSoundPool::audSoundAllocationType::AUD_REQUESTEDSETTINGS_ALLOCATION$SYMBOL_NO_DESC
+    2$rage::audSoundPool::audSoundAllocationType::AUD_SOUND_ALLOCATION$SYMBOL_NO_DESC
+    2$rage::audSoundPool::audSoundPool$SYMBOL_NO_DESC
+    2$rage::audSoundPool::DebugPrintDormantSounds@const$SYMBOL_NO_DESC
+    2$rage::audSoundPool::DebugPrintWaitingToBeDeletedSounds@const$SYMBOL_NO_DESC
+    2$rage::audSoundPool::friend class audSoundManager$SYMBOL_NO_DESC
+    2$rage::audSoundPool::GetNumBuckets@const$SYMBOL_NO_DESC
+    2$rage::audSoundPool::GetPhysicalVoiceState@const u32@const u32$SYMBOL_NO_DESC
+    2$rage::audSoundPool::GetSlotSize@const$SYMBOL_NO_DESC
+    2$rage::audSoundPool::GetVoiceSettings@u32@const u32$SYMBOL_NO_DESC
+    2$rage::audSoundPool::IsBucketProcessingChildSoundRequests@u32$SYMBOL_NO_DESC
+    2$rage::audSoundPool::sm_RequestedSettingsPointers$SYMBOL_NO_DESC
+    2$rage::audSoundPoolBucket$SYMBOL_NO_DESC
+    2$rage::audSoundPoolBucket::lock$SYMBOL_NO_DESC
+    2$rage::audSoundPoolBucket::magic$SYMBOL_NO_DESC
+    2$rage::audSoundPoolBucket::physicalVoiceState$SYMBOL_NO_DESC
+    2$rage::audSoundPoolBucket::voiceSettings$SYMBOL_NO_DESC
+    2$rage::audSoundPoolCallback$SYMBOL_NO_DESC
+    2$rage::audSoundPoolVoiceStateMask$SYMBOL_NO_DESC
+    2$rage::audSpeakerPosition@1::x$SYMBOL_NO_DESC
+    2$rage::audSpeakerPosition@1::y$SYMBOL_NO_DESC
+    2$rage::audSpeakerPosition@1::z$SYMBOL_NO_DESC
+    2$rage::audStringHash::audStringHash@const char *$SYMBOL_NO_DESC
+    2$rage::audStringHash::u32@const$SYMBOL_NO_DESC
+    2$rage::audThreadCpu$SYMBOL_NO_DESC
+    2$rage::audTracker::~audTracker$SYMBOL_NO_DESC
+    2$rage::audTracker::audTracker$SYMBOL_NO_DESC
+    2$rage::audTracker::DecrementReferenceCount$SYMBOL_NO_DESC
+    2$rage::audTracker::IncrementReferenceCount$SYMBOL_NO_DESC
+    2$rage::audVolumeCone::~audVolumeCone$SYMBOL_NO_DESC
+    2$rage::audVolumeCone::audVolumeCone$SYMBOL_NO_DESC
+    2$rage::BaseCurve$SYMBOL_NO_DESC
+    2$rage::BaseCurve::Flags$SYMBOL_NO_DESC
+    2$rage::BaseCurve::MaxInput$SYMBOL_NO_DESC
+    2$rage::BaseCurve::MinInput$SYMBOL_NO_DESC
+    2$rage::BaseCurve::NameTableOffset$SYMBOL_NO_DESC
+    2$rage::BaseCurve::ParentOverrides$SYMBOL_NO_DESC
+    2$rage::BaseCurve::SoundClassID$SYMBOL_NO_DESC
+    2$rage::BaseCurve::tParentOverrides$SYMBOL_NO_DESC
+    2$rage::BaseCurveFlagIds$SYMBOL_NO_DESC
+    2$rage::Category$SYMBOL_NO_DESC
+    2$rage::Category::CategoryRef$SYMBOL_NO_DESC
+    2$rage::Category::DistanceRollOffScale$SYMBOL_NO_DESC
+    2$rage::Category::EnvironmentalFilterDamping$SYMBOL_NO_DESC
+    2$rage::Category::EnvironmentalLoudness$SYMBOL_NO_DESC
+    2$rage::Category::EnvironmentalReverbDamping$SYMBOL_NO_DESC
+    2$rage::Category::Flags$SYMBOL_NO_DESC
+    2$rage::Category::NameTableOffset$SYMBOL_NO_DESC
+    2$rage::Category::numCategoryRefs$SYMBOL_NO_DESC
+    2$rage::Category::OcclusionDamping$SYMBOL_NO_DESC
+    2$rage::Category::ParentOverrides$SYMBOL_NO_DESC
+    2$rage::Category::Pitch$SYMBOL_NO_DESC
+    2$rage::Category::SoundClassID$SYMBOL_NO_DESC
+    2$rage::Category::tCategoryRef$SYMBOL_NO_DESC
+    2$rage::Category::tCategoryRef::CategoryId$SYMBOL_NO_DESC
+    2$rage::Category::tParentOverrides$SYMBOL_NO_DESC
+    2$rage::Category::tParentOverrides::DistanceRollOffScaleOverridesParent$SYMBOL_NO_DESC
+    2$rage::Category::tParentOverrides::EnvironmentalFilterDampingOverridesParent$SYMBOL_NO_DESC
+    2$rage::Category::tParentOverrides::EnvironmentalLoudnessOverridesParent$SYMBOL_NO_DESC
+    2$rage::Category::tParentOverrides::EnvironmentalReverbDampingOverridesParent$SYMBOL_NO_DESC
+    2$rage::Category::tParentOverrides::OcclusionDampingOverridesParent$SYMBOL_NO_DESC
+    2$rage::Category::tParentOverrides::PitchOverridesParent$SYMBOL_NO_DESC
+    2$rage::Category::tParentOverrides::VolumeOverridesParent$SYMBOL_NO_DESC
+    2$rage::Category::Volume$SYMBOL_NO_DESC
+    2$rage::CategoryFlagIds$SYMBOL_NO_DESC
+    2$rage::Constant$SYMBOL_NO_DESC
+    2$rage::Constant::Flags$SYMBOL_NO_DESC
+    2$rage::Constant::MaxInput$SYMBOL_NO_DESC
+    2$rage::Constant::MinInput$SYMBOL_NO_DESC
+    2$rage::Constant::NameTableOffset$SYMBOL_NO_DESC
+    2$rage::Constant::ParentOverrides$SYMBOL_NO_DESC
+    2$rage::Constant::SoundClassID$SYMBOL_NO_DESC
+    2$rage::Constant::tParentOverrides$SYMBOL_NO_DESC
+    2$rage::Constant::Value$SYMBOL_NO_DESC
+    2$rage::ConstantFlagIds$SYMBOL_NO_DESC
+    2$rage::curveValueFunction$SYMBOL_NO_DESC
+    2$rage::DecayingExponential$SYMBOL_NO_DESC
+    2$rage::DecayingExponential::Flags$SYMBOL_NO_DESC
+    2$rage::DecayingExponential::HorizontalScaling$SYMBOL_NO_DESC
+    2$rage::DecayingExponential::MaxInput$SYMBOL_NO_DESC
+    2$rage::DecayingExponential::MinInput$SYMBOL_NO_DESC
+    2$rage::DecayingExponential::NameTableOffset$SYMBOL_NO_DESC
+    2$rage::DecayingExponential::ParentOverrides$SYMBOL_NO_DESC
+    2$rage::DecayingExponential::SoundClassID$SYMBOL_NO_DESC
+    2$rage::DecayingExponential::tParentOverrides$SYMBOL_NO_DESC
+    2$rage::DecayingExponentialFlagIds$SYMBOL_NO_DESC
+    2$rage::DecayingSquaredExponential$SYMBOL_NO_DESC
+    2$rage::DecayingSquaredExponential::Flags$SYMBOL_NO_DESC
+    2$rage::DecayingSquaredExponential::HorizontalScaling$SYMBOL_NO_DESC
+    2$rage::DecayingSquaredExponential::MaxInput$SYMBOL_NO_DESC
+    2$rage::DecayingSquaredExponential::MinInput$SYMBOL_NO_DESC
+    2$rage::DecayingSquaredExponential::NameTableOffset$SYMBOL_NO_DESC
+    2$rage::DecayingSquaredExponential::ParentOverrides$SYMBOL_NO_DESC
+    2$rage::DecayingSquaredExponential::SoundClassID$SYMBOL_NO_DESC
+    2$rage::DecayingSquaredExponential::tParentOverrides$SYMBOL_NO_DESC
+    2$rage::DecayingSquaredExponentialFlagIds$SYMBOL_NO_DESC
+    2$rage::DECLARE_TASK_INTERFACE$SYMBOL_NO_DESC
+    2$rage::DefaultDistanceAttenuation$SYMBOL_NO_DESC
+    2$rage::DefaultDistanceAttenuation::Flags$SYMBOL_NO_DESC
+    2$rage::DefaultDistanceAttenuation::MaxInput$SYMBOL_NO_DESC
+    2$rage::DefaultDistanceAttenuation::MinInput$SYMBOL_NO_DESC
+    2$rage::DefaultDistanceAttenuation::NameTableOffset$SYMBOL_NO_DESC
+    2$rage::DefaultDistanceAttenuation::ParentOverrides$SYMBOL_NO_DESC
+    2$rage::DefaultDistanceAttenuation::SoundClassID$SYMBOL_NO_DESC
+    2$rage::DefaultDistanceAttenuation::tParentOverrides$SYMBOL_NO_DESC
+    2$rage::DefaultDistanceAttenuationFlagIds$SYMBOL_NO_DESC
+    2$rage::DistanceAttenuationValueTable$SYMBOL_NO_DESC
+    2$rage::DistanceAttenuationValueTable::Flags$SYMBOL_NO_DESC
+    2$rage::DistanceAttenuationValueTable::MaxInput$SYMBOL_NO_DESC
+    2$rage::DistanceAttenuationValueTable::MinInput$SYMBOL_NO_DESC
+    2$rage::DistanceAttenuationValueTable::NameTableOffset$SYMBOL_NO_DESC
+    2$rage::DistanceAttenuationValueTable::numValues$SYMBOL_NO_DESC
+    2$rage::DistanceAttenuationValueTable::ParentOverrides$SYMBOL_NO_DESC
+    2$rage::DistanceAttenuationValueTable::SoundClassID$SYMBOL_NO_DESC
+    2$rage::DistanceAttenuationValueTable::tParentOverrides$SYMBOL_NO_DESC
+    2$rage::DistanceAttenuationValueTable::tValue$SYMBOL_NO_DESC
+    2$rage::DistanceAttenuationValueTable::tValue::y$SYMBOL_NO_DESC
+    2$rage::DistanceAttenuationValueTable::Value$SYMBOL_NO_DESC
+    2$rage::DistanceAttenuationValueTableFlagIds$SYMBOL_NO_DESC
+    2$rage::enum@1::AUD_EFFECT_ROUTE_EFFECT_STAGE$SYMBOL_NO_DESC
+    2$rage::enum@1::AUD_MASTER_EFFECT_STAGE$SYMBOL_NO_DESC
+    2$rage::enum@1::AUD_NUM_EFFECTS_STAGES$SYMBOL_NO_DESC
+    2$rage::enum@1::AUD_PRE_LISTENER_EFFECT_STAGE$SYMBOL_NO_DESC
+    2$rage::enum@1::AUD_SFX_EFFECT_STAGE$SYMBOL_NO_DESC
+    2$rage::enum@1::AUD_SOURCE_EFFECT_STAGE$SYMBOL_NO_DESC
+    2$rage::enum@1::AUD_SOURCE_REVERB_EFFECT_STAGE$SYMBOL_NO_DESC
+    2$rage::enum@2::AUD_CUSTOM_EFFECT_CHAIN$SYMBOL_NO_DESC
+    2$rage::enum@2::AUD_FE_EFFECT_CHAIN$SYMBOL_NO_DESC
+    2$rage::enum@2::AUD_LISTENER_EFFECT_CHAIN$SYMBOL_NO_DESC
+    2$rage::enum@2::AUD_MASTER_EFFECT_CHAIN$SYMBOL_NO_DESC
+    2$rage::enum@2::AUD_MUSIC_EFFECT_CHAIN$SYMBOL_NO_DESC
+    2$rage::enum@2::AUD_NUM_ROUTE_EFFECT_CHAINS$SYMBOL_NO_DESC
+    2$rage::enum@2::AUD_PRE_LISTENER_EFFECT_CHAIN$SYMBOL_NO_DESC
+    2$rage::enum@2::AUD_SFX_EFFECT_CHAIN$SYMBOL_NO_DESC
+    2$rage::enum@2::AUD_SOURCE_REVERB_LARGE_EFFECT_CHAIN$SYMBOL_NO_DESC
+    2$rage::enum@2::AUD_SOURCE_REVERB_MEDIUM_EFFECT_CHAIN$SYMBOL_NO_DESC
+    2$rage::enum@2::AUD_SOURCE_REVERB_SMALL_EFFECT_CHAIN$SYMBOL_NO_DESC
+    2$rage::enum@3::AUD_EFFECT_OUTPUT_DRY$SYMBOL_NO_DESC
+    2$rage::enum@3::AUD_EFFECT_OUTPUT_WET$SYMBOL_NO_DESC
+    2$rage::enum@4::AUD_REMOTE_PORT$SYMBOL_NO_DESC
+    2$rage::enum@5::AUD_JOB_FINISHED$SYMBOL_NO_DESC
+    2$rage::enum@5::AUD_REQ_DMA_GET$SYMBOL_NO_DESC
+    2$rage::enum@5::AUD_REQ_DMA_PUT$SYMBOL_NO_DESC
+    2$rage::enum@5::AUD_RESP_DMA_GET$SYMBOL_NO_DESC
+    2$rage::enum@5::AUD_RESP_DMA_PUT$SYMBOL_NO_DESC
+    2$rage::enum@5::AUD_RUN_JOB$SYMBOL_NO_DESC
+    2$rage::EqualPower$SYMBOL_NO_DESC
+    2$rage::EqualPower::Flags$SYMBOL_NO_DESC
+    2$rage::EqualPower::Flip$SYMBOL_NO_DESC
+    2$rage::EqualPower::MaxInput$SYMBOL_NO_DESC
+    2$rage::EqualPower::MinInput$SYMBOL_NO_DESC
+    2$rage::EqualPower::NameTableOffset$SYMBOL_NO_DESC
+    2$rage::EqualPower::ParentOverrides$SYMBOL_NO_DESC
+    2$rage::EqualPower::SoundClassID$SYMBOL_NO_DESC
+    2$rage::EqualPower::tFlip$SYMBOL_NO_DESC
+    2$rage::EqualPower::tFlip::Flags$SYMBOL_NO_DESC
+    2$rage::EqualPower::tFlip::Flags@1::BitFields$SYMBOL_NO_DESC
+    2$rage::EqualPower::tFlip::Flags@1::BitFields@1::x$SYMBOL_NO_DESC
+    2$rage::EqualPower::tFlip::Flags@1::BitFields@1::y$SYMBOL_NO_DESC
+    2$rage::EqualPower::tFlip::Flags@1::Value$SYMBOL_NO_DESC
+    2$rage::EqualPower::tParentOverrides$SYMBOL_NO_DESC
+    2$rage::EqualPowerFlagIds$SYMBOL_NO_DESC
+    2$rage::Exponential$SYMBOL_NO_DESC
+    2$rage::Exponential::Exponent$SYMBOL_NO_DESC
+    2$rage::Exponential::Flags$SYMBOL_NO_DESC
+    2$rage::Exponential::Flip$SYMBOL_NO_DESC
+    2$rage::Exponential::MaxInput$SYMBOL_NO_DESC
+    2$rage::Exponential::MinInput$SYMBOL_NO_DESC
+    2$rage::Exponential::NameTableOffset$SYMBOL_NO_DESC
+    2$rage::Exponential::ParentOverrides$SYMBOL_NO_DESC
+    2$rage::Exponential::SoundClassID$SYMBOL_NO_DESC
+    2$rage::Exponential::tFlip$SYMBOL_NO_DESC
+    2$rage::Exponential::tFlip::Flags$SYMBOL_NO_DESC
+    2$rage::Exponential::tFlip::Flags@1::BitFields$SYMBOL_NO_DESC
+    2$rage::Exponential::tFlip::Flags@1::BitFields@1::x$SYMBOL_NO_DESC
+    2$rage::Exponential::tFlip::Flags@1::BitFields@1::y$SYMBOL_NO_DESC
+    2$rage::Exponential::tFlip::Flags@1::Value$SYMBOL_NO_DESC
+    2$rage::Exponential::tParentOverrides$SYMBOL_NO_DESC
+    2$rage::ExponentialFlagIds$SYMBOL_NO_DESC
+    2$rage::EXT_PF_GROUP@AudioSoundsAndVoices$SYMBOL_NO_DESC
+    2$rage::EXT_PF_GROUP@AudioTiming$SYMBOL_NO_DESC
+    2$rage::fakeDmaGet@void *@void *@u32$SYMBOL_NO_DESC
+    2$rage::fakeDmaPut@void *@void *@u32$SYMBOL_NO_DESC
+    2$rage::g_audEnvironment$SYMBOL_NO_DESC
+    2$rage::g_audRequestedSettingsBuffers$SYMBOL_NO_DESC
+    2$rage::g_Bucket$SYMBOL_NO_DESC
+    2$rage::g_BucketSlotSize$SYMBOL_NO_DESC
+    2$rage::g_CategoryStore$SYMBOL_NO_DESC
+    2$rage::g_DefaultConfigPath$SYMBOL_NO_DESC
+    2$rage::g_EngineConfigFilename$SYMBOL_NO_DESC
+    2$rage::g_FullCurveTweakAbility$SYMBOL_NO_DESC
+    2$rage::g_NumSlotsPerBucketAligned$SYMBOL_NO_DESC
+    2$rage::g_ResolvedCategorySettings$SYMBOL_NO_DESC
+    2$rage::g_sourceFilterCutoff$SYMBOL_NO_DESC
+    2$rage::g_TargetAudioFrameTime$SYMBOL_NO_DESC
+    2$rage::g_TaskBucketMemOffset$SYMBOL_NO_DESC
+    2$rage::g_ThreadSpecificListenerIndex$SYMBOL_NO_DESC
+    2$rage::g_VelocitySmoothRate$SYMBOL_NO_DESC
+    2$rage::Linear$SYMBOL_NO_DESC
+    2$rage::Linear::Flags$SYMBOL_NO_DESC
+    2$rage::Linear::LeftHandPair$SYMBOL_NO_DESC
+    2$rage::Linear::MaxInput$SYMBOL_NO_DESC
+    2$rage::Linear::MinInput$SYMBOL_NO_DESC
+    2$rage::Linear::NameTableOffset$SYMBOL_NO_DESC
+    2$rage::Linear::ParentOverrides$SYMBOL_NO_DESC
+    2$rage::Linear::RightHandPair$SYMBOL_NO_DESC
+    2$rage::Linear::SoundClassID$SYMBOL_NO_DESC
+    2$rage::Linear::tLeftHandPair$SYMBOL_NO_DESC
+    2$rage::Linear::tLeftHandPair::x$SYMBOL_NO_DESC
+    2$rage::Linear::tLeftHandPair::y$SYMBOL_NO_DESC
+    2$rage::Linear::tParentOverrides$SYMBOL_NO_DESC
+    2$rage::Linear::tRightHandPair$SYMBOL_NO_DESC
+    2$rage::Linear::tRightHandPair::x$SYMBOL_NO_DESC
+    2$rage::Linear::tRightHandPair::y$SYMBOL_NO_DESC
+    2$rage::LinearDb$SYMBOL_NO_DESC
+    2$rage::LinearDb::Flags$SYMBOL_NO_DESC
+    2$rage::LinearDb::LeftHandPair$SYMBOL_NO_DESC
+    2$rage::LinearDb::MaxInput$SYMBOL_NO_DESC
+    2$rage::LinearDb::MinInput$SYMBOL_NO_DESC
+    2$rage::LinearDb::NameTableOffset$SYMBOL_NO_DESC
+    2$rage::LinearDb::ParentOverrides$SYMBOL_NO_DESC
+    2$rage::LinearDb::RightHandPair$SYMBOL_NO_DESC
+    2$rage::LinearDb::SoundClassID$SYMBOL_NO_DESC
+    2$rage::LinearDb::tLeftHandPair$SYMBOL_NO_DESC
+    2$rage::LinearDb::tLeftHandPair::x$SYMBOL_NO_DESC
+    2$rage::LinearDb::tLeftHandPair::y$SYMBOL_NO_DESC
+    2$rage::LinearDb::tParentOverrides$SYMBOL_NO_DESC
+    2$rage::LinearDb::tRightHandPair$SYMBOL_NO_DESC
+    2$rage::LinearDb::tRightHandPair::x$SYMBOL_NO_DESC
+    2$rage::LinearDb::tRightHandPair::y$SYMBOL_NO_DESC
+    2$rage::LinearDbFlagIds$SYMBOL_NO_DESC
+    2$rage::LinearFlagIds$SYMBOL_NO_DESC
+    2$rage::MAX_AUDIO_ENTITIES$SYMBOL_NO_DESC
+    2$rage::MAX_CONTROLLER_SOUNDS$SYMBOL_NO_DESC
+    2$rage::MAX_CONTROLLERS$SYMBOL_NO_DESC
+    2$rage::MAX_OCCLUSION_GROUPS$SYMBOL_NO_DESC
+    2$rage::new$SYMBOL_NO_DESC
+    2$rage::ObjectDataOverride$SYMBOL_NO_DESC
+    2$rage::ObjectDataOverride@1::hash$SYMBOL_NO_DESC
+    2$rage::ObjectDataOverride@1::ptr$SYMBOL_NO_DESC
+    2$rage::OneOverX$SYMBOL_NO_DESC
+    2$rage::OneOverX::Flags$SYMBOL_NO_DESC
+    2$rage::OneOverX::HorizontalScaling$SYMBOL_NO_DESC
+    2$rage::OneOverX::MaxInput$SYMBOL_NO_DESC
+    2$rage::OneOverX::MinInput$SYMBOL_NO_DESC
+    2$rage::OneOverX::NameTableOffset$SYMBOL_NO_DESC
+    2$rage::OneOverX::ParentOverrides$SYMBOL_NO_DESC
+    2$rage::OneOverX::SoundClassID$SYMBOL_NO_DESC
+    2$rage::OneOverX::tParentOverrides$SYMBOL_NO_DESC
+    2$rage::OneOverXFlagIds$SYMBOL_NO_DESC
+    2$rage::OneOverXSquared$SYMBOL_NO_DESC
+    2$rage::OneOverXSquared::Flags$SYMBOL_NO_DESC
+    2$rage::OneOverXSquared::HorizontalScaling$SYMBOL_NO_DESC
+    2$rage::OneOverXSquared::MaxInput$SYMBOL_NO_DESC
+    2$rage::OneOverXSquared::MinInput$SYMBOL_NO_DESC
+    2$rage::OneOverXSquared::NameTableOffset$SYMBOL_NO_DESC
+    2$rage::OneOverXSquared::ParentOverrides$SYMBOL_NO_DESC
+    2$rage::OneOverXSquared::SoundClassID$SYMBOL_NO_DESC
+    2$rage::OneOverXSquared::tParentOverrides$SYMBOL_NO_DESC
+    2$rage::OneOverXSquaredFlagIds$SYMBOL_NO_DESC
+    2$rage::PF_GROUP@AudioEngine$SYMBOL_NO_DESC
+    2$rage::PF_GROUP@AudioEntities$SYMBOL_NO_DESC
+    2$rage::PF_GROUP@AudioTiming$SYMBOL_NO_DESC
+    2$rage::PF_GROUP@SoundMgrTiming$SYMBOL_NO_DESC
+    2$rage::PF_GROUP@SoundPool$SYMBOL_NO_DESC
+    2$rage::PF_LINK@AudioEnginePage@AudioEngine$SYMBOL_NO_DESC
+    2$rage::PF_LINK@AudioEntitiesPage@AudioEntities$SYMBOL_NO_DESC
+    2$rage::PF_LINK@AudioTimingPage@AudioTiming$SYMBOL_NO_DESC
+    2$rage::PF_LINK@SoundMgrTimingPage@SoundMgrTiming$SYMBOL_NO_DESC
+    2$rage::PF_LINK@SoundPoolPage@SoundPool$SYMBOL_NO_DESC
+    2$rage::PF_TIMER@CategoryUpdate@SoundMgrTiming$SYMBOL_NO_DESC
+    2$rage::PF_TIMER@SoundUpdate@SoundMgrTiming$SYMBOL_NO_DESC
+    2$rage::PF_VALUE_FLOAT@FrameLength@AudioEngine$SYMBOL_NO_DESC
+    2$rage::PF_VALUE_INT@ActiveEntities@AudioEntities$SYMBOL_NO_DESC
+    2$rage::PF_VALUE_INT@ActiveOcclGroups@AudioEntities$SYMBOL_NO_DESC
+    2$rage::PF_VALUE_INT@ActiveParentSounds@AudioSoundsAndVoices$SYMBOL_NO_DESC
+    2$rage::PF_VALUE_INT@AllocatedSounds@AudioSoundsAndVoices$SYMBOL_NO_DESC
+    2$rage::PF_VALUE_INT@AudioDriver@AudioTiming$SYMBOL_NO_DESC
+    2$rage::PF_VALUE_INT@AudioEngine@AudioTiming$SYMBOL_NO_DESC
+    2$rage::PF_VALUE_INT@AvailableSoundSlots@SoundPool$SYMBOL_NO_DESC
+    2$rage::PF_VALUE_INT@EffectManager@AudioTiming$SYMBOL_NO_DESC
+    2$rage::PF_VALUE_INT@EmptiestBucket@SoundPool$SYMBOL_NO_DESC
+    2$rage::PF_VALUE_INT@FrameTime@AudioEngine$SYMBOL_NO_DESC
+    2$rage::PF_VALUE_INT@FullestBucket@SoundPool$SYMBOL_NO_DESC
+    2$rage::PF_VALUE_INT@LeastSlotsFree@SoundPool$SYMBOL_NO_DESC
+    2$rage::PF_VALUE_INT@MostSlotsFree@SoundPool$SYMBOL_NO_DESC
+    2$rage::PF_VALUE_INT@NumSoundsDormant@SoundPool$SYMBOL_NO_DESC
+    2$rage::PF_VALUE_INT@NumSoundsPlaying@SoundPool$SYMBOL_NO_DESC
+    2$rage::PF_VALUE_INT@NumSoundsPreparing@SoundPool$SYMBOL_NO_DESC
+    2$rage::PF_VALUE_INT@NumSoundsWaitingToBeDeleted@SoundPool$SYMBOL_NO_DESC
+    2$rage::PF_VALUE_INT@OcclusionGroups@AudioTiming$SYMBOL_NO_DESC
+    2$rage::PF_VALUE_INT@SoundManager@AudioTiming$SYMBOL_NO_DESC
+    2$rage::PF_VALUE_INT@SoundSlotsAllocated@SoundPool$SYMBOL_NO_DESC
+    2$rage::PF_VALUE_INT@VoiceManager@AudioTiming$SYMBOL_NO_DESC
+    2$rage::PF_VALUE_INT@WaveSlotUpdate@AudioTiming$SYMBOL_NO_DESC
+    2$rage::PiecewiseLinear$SYMBOL_NO_DESC
+    2$rage::PiecewiseLinear::Flags$SYMBOL_NO_DESC
+    2$rage::PiecewiseLinear::MaxInput$SYMBOL_NO_DESC
+    2$rage::PiecewiseLinear::MinInput$SYMBOL_NO_DESC
+    2$rage::PiecewiseLinear::NameTableOffset$SYMBOL_NO_DESC
+    2$rage::PiecewiseLinear::numPoints$SYMBOL_NO_DESC
+    2$rage::PiecewiseLinear::ParentOverrides$SYMBOL_NO_DESC
+    2$rage::PiecewiseLinear::Point$SYMBOL_NO_DESC
+    2$rage::PiecewiseLinear::SoundClassID$SYMBOL_NO_DESC
+    2$rage::PiecewiseLinear::tParentOverrides$SYMBOL_NO_DESC
+    2$rage::PiecewiseLinear::tPoint$SYMBOL_NO_DESC
+    2$rage::PiecewiseLinear::tPoint::x$SYMBOL_NO_DESC
+    2$rage::PiecewiseLinear::tPoint::y$SYMBOL_NO_DESC
+    2$rage::PiecewiseLinearFlagIds$SYMBOL_NO_DESC
+    2$rage::Pool$SYMBOL_NO_DESC
+    2$rage::POOL_FLAG_ISFREE$SYMBOL_NO_DESC
+    2$rage::ReadDmaMessageHeader@fiHandle@u32 &@tDmaRequestHeader &$SYMBOL_NO_DESC
+    2$rage::RELOAD_TASK_BINARY$SYMBOL_NO_DESC
+    2$rage::RELOAD_TASK_DECLARE$SYMBOL_NO_DESC
+    2$rage::SendDmaMessageHeader@fiHandle@u32@tDmaRequestHeader &$SYMBOL_NO_DESC
+    2$rage::SineCurve$SYMBOL_NO_DESC
+    2$rage::SineCurve::EndPhase$SYMBOL_NO_DESC
+    2$rage::SineCurve::Flags$SYMBOL_NO_DESC
+    2$rage::SineCurve::Frequency$SYMBOL_NO_DESC
+    2$rage::SineCurve::MaxInput$SYMBOL_NO_DESC
+    2$rage::SineCurve::MinInput$SYMBOL_NO_DESC
+    2$rage::SineCurve::NameTableOffset$SYMBOL_NO_DESC
+    2$rage::SineCurve::ParentOverrides$SYMBOL_NO_DESC
+    2$rage::SineCurve::SoundClassID$SYMBOL_NO_DESC
+    2$rage::SineCurve::StartPhase$SYMBOL_NO_DESC
+    2$rage::SineCurve::tParentOverrides$SYMBOL_NO_DESC
+    2$rage::SineCurve::VerticalOffset$SYMBOL_NO_DESC
+    2$rage::SineCurve::VerticalScaling$SYMBOL_NO_DESC
+    2$rage::SineCurveFlagIds$SYMBOL_NO_DESC
+    2$rage::sm_Pool$SYMBOL_NO_DESC
+    2$rage::STREAM_READ$SYMBOL_NO_DESC
+    2$rage::sysTaskFunc$SYMBOL_NO_DESC
+    2$rage::sysTaskHandle$SYMBOL_NO_DESC
+    2$rage::sysTaskHeader::Func$SYMBOL_NO_DESC
+    2$rage::sysTaskHeader::Name$SYMBOL_NO_DESC
+    2$rage::sysTaskHeader::Parameters$SYMBOL_NO_DESC
+    2$rage::sysTaskParameters$SYMBOL_NO_DESC
+    2$rage::sysTaskParameters::Input$SYMBOL_NO_DESC
+    2$rage::sysTaskParameters::Output$SYMBOL_NO_DESC
+    2$rage::sysTaskParameters::sysTaskParameters$SYMBOL_NO_DESC
+    2$rage::sysTaskParameters::UserData$SYMBOL_NO_DESC
+    2$rage::sysTaskParameters::UserData@1::asFloat$SYMBOL_NO_DESC
+    2$rage::sysTaskParameters::UserData@1::asInt$SYMBOL_NO_DESC
+    2$rage::sysTaskParameters::UserData@1::asPtr$SYMBOL_NO_DESC
+    2$rage::sysTaskParameters::UserData@1::asUInt$SYMBOL_NO_DESC
+    2$rage::sysTaskParameters::UserDataCount$SYMBOL_NO_DESC
+    2$rage::TASK_INTERFACE$SYMBOL_NO_DESC
+    2$rage::TASK_INTERFACE_PARAMS$SYMBOL_NO_DESC
+    2$rage::TASK_INTERFACE_PARAMS_PASS$SYMBOL_NO_DESC
+    2$rage::TASK_INTERFACE_RELOADABLE$SYMBOL_NO_DESC
+    2$rage::TASK_MAX_READ_ONLY$SYMBOL_NO_DESC
+    2$rage::TASK_MAX_USER_DATA$SYMBOL_NO_DESC
+    2$rage::tCategorySettings$SYMBOL_NO_DESC
+    2$rage::tCategorySettings::DistanceRollOffScale$SYMBOL_NO_DESC
+    2$rage::tCategorySettings::EnvironmentalFilterDamping$SYMBOL_NO_DESC
+    2$rage::tCategorySettings::EnvironmentalLoudness$SYMBOL_NO_DESC
+    2$rage::tCategorySettings::EnvironmentalReverbDamping$SYMBOL_NO_DESC
+    2$rage::tCategorySettings::OcclusionDamping$SYMBOL_NO_DESC
+    2$rage::tCategorySettings::Pitch$SYMBOL_NO_DESC
+    2$rage::tCategorySettings::Volume$SYMBOL_NO_DESC
+    2$rage::tDmaRequestHeader$SYMBOL_NO_DESC
+    2$rage::tDmaRequestHeader::ptr$SYMBOL_NO_DESC
+    2$rage::tDmaRequestHeader::size$SYMBOL_NO_DESC
+    2$rage::TIME_CONTROLLER$SYMBOL_NO_DESC
+    2$rage::tRequestedSettings$SYMBOL_NO_DESC
+    2$rage::tRequestedSettings::DopplerFactor$SYMBOL_NO_DESC
+    2$rage::tRequestedSettings::FilterCutoff$SYMBOL_NO_DESC
+    2$rage::tRequestedSettings::FrequencySmoothingRate$SYMBOL_NO_DESC
+    2$rage::tRequestedSettings::IsSetToPlay$SYMBOL_NO_DESC
+    2$rage::tRequestedSettings::Pan$SYMBOL_NO_DESC
+    2$rage::tRequestedSettings::Pitch$SYMBOL_NO_DESC
+    2$rage::tRequestedSettings::PostSubmixVolumeAttenuation$SYMBOL_NO_DESC
+    2$rage::tRequestedSettings::SourceEffectDryMix$SYMBOL_NO_DESC
+    2$rage::tRequestedSettings::SourceEffectWetMix$SYMBOL_NO_DESC
+    2$rage::tRequestedSettings::SpeakerMask$SYMBOL_NO_DESC
+    2$rage::tRequestedSettings::TimeUpdated$SYMBOL_NO_DESC
+    2$rage::tRequestedSettings::Volume$SYMBOL_NO_DESC
+    2$rage::TristateValue::AUD_TRISTATE_FALSE$SYMBOL_NO_DESC
+    2$rage::TristateValue::AUD_TRISTATE_TRUE$SYMBOL_NO_DESC
+    2$rage::TristateValue::AUD_TRISTATE_UNSPECIFIED$SYMBOL_NO_DESC
+    2$rage::tSoundUpdateJobData$SYMBOL_NO_DESC
+    2$rage::tSoundUpdateJobData::bucket$SYMBOL_NO_DESC
+    2$rage::tSoundUpdateJobData::environmentListenerIndex$SYMBOL_NO_DESC
+    2$rage::tSoundUpdateJobData::environmentMgr$SYMBOL_NO_DESC
+    2$rage::tSoundUpdateJobData::numSlotsPerBucketAligned$SYMBOL_NO_DESC
+    2$rage::tSoundUpdateJobData::numWaveSlots$SYMBOL_NO_DESC
+    2$rage::tSoundUpdateJobData::requestedSettingsIndices$SYMBOL_NO_DESC
+    2$rage::tSoundUpdateJobData::resolvedCategorySettings$SYMBOL_NO_DESC
+    2$rage::tSoundUpdateJobData::resolvedCategorySettingsSize$SYMBOL_NO_DESC
+    2$rage::tSoundUpdateJobData::slotSize$SYMBOL_NO_DESC
+    2$rage::tSoundUpdateJobData::timeInMs$SYMBOL_NO_DESC
+    2$rage::tSoundUpdateJobData::waveSlots$SYMBOL_NO_DESC
+    2$rage::tSoundUpdateJobResult$SYMBOL_NO_DESC
+    2$rage::tSoundUpdateJobResult::numSoundsDormant$SYMBOL_NO_DESC
+    2$rage::tSoundUpdateJobResult::numSoundsPlaying$SYMBOL_NO_DESC
+    2$rage::tSoundUpdateJobResult::numSoundsPreparing$SYMBOL_NO_DESC
+    2$rage::tSoundUpdateJobResult::numSoundsWaitingToBeDeleted$SYMBOL_NO_DESC
+    2$rage::ValueTable$SYMBOL_NO_DESC
+    2$rage::ValueTable::Flags$SYMBOL_NO_DESC
+    2$rage::ValueTable::MaxInput$SYMBOL_NO_DESC
+    2$rage::ValueTable::MinInput$SYMBOL_NO_DESC
+    2$rage::ValueTable::NameTableOffset$SYMBOL_NO_DESC
+    2$rage::ValueTable::numValues$SYMBOL_NO_DESC
+    2$rage::ValueTable::ParentOverrides$SYMBOL_NO_DESC
+    2$rage::ValueTable::SoundClassID$SYMBOL_NO_DESC
+    2$rage::ValueTable::tParentOverrides$SYMBOL_NO_DESC
+    2$rage::ValueTable::tValue$SYMBOL_NO_DESC
+    2$rage::ValueTable::tValue::y$SYMBOL_NO_DESC
+    2$rage::ValueTable::Value$SYMBOL_NO_DESC
+    2$rage::ValueTableFlagIds$SYMBOL_NO_DESC
+    2$rage::variableNameValuePair::hash$SYMBOL_NO_DESC
+    2$rage::variableNameValuePair::value$SYMBOL_NO_DESC
+    2$rage::XPARAM@noaudiothread$SYMBOL_NO_DESC
+    2$rage::XPARAM@nospuaudio$SYMBOL_NO_DESC
+3$__attribute@aligned16$SYMBOL_NO_DESC
+3$__AUD_SOUND_TASK$SYMBOL_NO_DESC
+3$AUD_CLAMP_VOLUMES_AT_1$SYMBOL_NO_DESC
+3$AUD_GAME_ENVIRONMENT_PRIVATE_DECLARATIONS$SYMBOL_NO_DESC
+3$AUD_GAME_ENVIRONMENT_PUBLIC_DECLARATIONS$SYMBOL_NO_DESC
+3$AUD_GAME_OVERRIDDEN_ENVIRONMENT$SYMBOL_NO_DESC
+3$AUD_GAME_OVERRIDDEN_VOLUME_IMPLEMENTATION$SYMBOL_NO_DESC
+3$AUD_IMPL$SYMBOL_NO_DESC
+3$AUD_MAX_CHILD_CATEGORIES$SYMBOL_NO_DESC
+3$AUDIOENGINE$SYMBOL_NO_DESC
+3$CATEGORYMANAGER$SYMBOL_NO_DESC
+3$CURVEREPOSITORY$SYMBOL_NO_DESC
+3$DEBUG_CURVE$SYMBOL_NO_DESC
+3$DECLARE_TASK_INTERFACE@CategoryUpdateJob$SYMBOL_NO_DESC
+3$DECLARE_TASK_INTERFACE@SoundUpdateJob$SYMBOL_NO_DESC
+3$EFFECTFACTORY$SYMBOL_NO_DESC
+3$g_RunCategoryUpdateOnSPU$SYMBOL_NO_DESC
+3$INIT_AUDIOENGINE$SYMBOL_NO_DESC
+3$INIT_CATEGORYMANAGER$SYMBOL_NO_DESC
+3$INIT_CURVEREPOSITORY$SYMBOL_NO_DESC
+3$INIT_EFFECT_MANAGER$SYMBOL_NO_DESC
+3$INIT_EFFECTFACTORY$SYMBOL_NO_DESC
+3$INIT_SOUND_MANAGER$SYMBOL_NO_DESC
+3$INIT_SOUNDFACTORY$SYMBOL_NO_DESC
+3$SHUTDOWN_AUDIOENGINE$SYMBOL_NO_DESC
+3$SHUTDOWN_CATEGORYMANAGER$SYMBOL_NO_DESC
+3$SHUTDOWN_CURVEREPOSITORY$SYMBOL_NO_DESC
+3$SHUTDOWN_EFFECT_MANAGER$SYMBOL_NO_DESC
+3$SHUTDOWN_EFFECTFACTORY$SYMBOL_NO_DESC
+3$SHUTDOWN_SOUND_MANAGER$SYMBOL_NO_DESC
+3$SHUTDOWN_SOUNDFACTORY$SYMBOL_NO_DESC
+3$SOUNDFACTORY$SYMBOL_NO_DESC
+3$SYSTEM_TASKHEADER_H$SYMBOL_NO_DESC
+3$TIME_AUDIO_ENGINE$SYMBOL_NO_DESC

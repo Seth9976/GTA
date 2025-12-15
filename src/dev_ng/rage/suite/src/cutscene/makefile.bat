@@ -1,0 +1,3 @@
+set XPROJ=%RAGE_DIR%\base\src
+set LIBS= %RAGE_CORE_LIBS% %RAGE_GFX_LIBS% %RAGE_DIR%\base\src\vcproj\RageAudio\RageAudio.vcproj %RAGE_DIR%\base\src\vcproj\RageCreature\RageCreature.vcproj %RAGE_DIR%\base\src\vcproj\RageGraphics2\RageGraphics2.vcproj %RAGE_DIR%\base\src\vcproj\RagePhysics\RagePhysics.vcproj %RAGE_DIR%\suite\src\vcproj\RageSuiteCreature\RageSuiteCreature.vcproj %RAGE_DIR%\suite\src\vcproj\RageSuiteCutscene\RageSuiteCutscene.vcproj %RAGE_DIR%\suite\src\vcproj\RageSuiteMisc\RageSuiteMisc.vcproj
+set TESTERS=testcutscene

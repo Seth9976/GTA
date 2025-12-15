@@ -1,0 +1,30 @@
+<cb:scope xmlns:cb="urn:ccnet.config.builder">
+
+	<cb:define test_name                ="ci_nm"/>
+	<cb:define test_description         ="Natural Motion - Continuous integration from NYC p4 server to Rage proxy"/>
+	<cb:define subproject               ="$(test_name)"/>
+	<cb:define executable               ="ruby.exe"/>		  
+	<cb:define tools_folder             ="lib\util\perforce"/>
+	<cb:define tools_script_name        ="p4_integrate.rb"/>
+	<cb:define tools_script_args        ="--source_port=$(nmp4port)
+					                              --source_client=$(nmp4client) 
+                          		          --source_user=$(nmp4user) 
+                          		          --source_path=$(nm_src_filespec) 
+					                              --filter=*_parser.*
+                      	  		          --target_port=$(ragep4port)
+                          		          --target_client=$(ragep4client)
+                          		          --target_user=$(ragep4user) 
+                          		          --target_path=$(nm_dst_filespec)
+					                              --autosubmit
+								      --each_changelist
+					                              --autorevertunchanged
+					                              $(nm_src_filespec)"/>
+	<cb:define tools_script_path        ="$(drive)\$(game)\tools\$(tools_folder)\$(tools_script_name)"/>
+	<cb:define projectname              ="$(projectname_base)_$(subproject)"/>
+	<cb:define projectname_dev          ="$(projectname)$(dev_blanking_underbar)"/>				
+	<cb:define webURL                   ="http://$(dashboard)/ccnet/server/$(COMPUTERNAME)/project/$(projectname_dev)/ViewProjectReport.aspx"/>				
+	<cb:define artifacts_dir            ="$(artifacts_root_dir)\$(projectname_dev)"/>
+
+	<cb:include href="$(game_include_dir)\$(function)\$(function)_project.xml"/>	
+
+</cb:scope>

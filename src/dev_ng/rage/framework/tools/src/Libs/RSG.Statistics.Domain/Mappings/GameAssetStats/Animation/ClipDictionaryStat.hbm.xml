@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping assembly="RSG.Statistics.Domain" namespace="RSG.Statistics.Domain.Entities.GameAssetStats.Animation" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ClipDictionaryStat">
+    <!-- DomainEntityBase Properties -->
+    <id name="Id" generator="native" />
+    <property name="CreatedOn" not-null="true" />
+
+    <!-- ClipDictionaryStat Properties -->
+    <many-to-one name="Build" column="BuildId" not-null="true" />
+    <many-to-one name="Asset" column="ClipDictionaryId" not-null="true" />
+    <many-to-one name="Category" column="CategoryId" not-null="true" />
+
+    <!-- ClipStat Reference -->
+    <set name="ClipStats" inverse="true" cascade="all">
+      <key column="ClipDictionaryStatId" />
+      <one-to-many class="ClipStat" />
+    </set>
+  </class>
+</hibernate-mapping>

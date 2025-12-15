@@ -1,0 +1,61 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<hibernate-mapping assembly="RSG.Statistics.Domain" namespace="RSG.Statistics.Domain.Entities.Captures" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="CaptureSession">
+    <!-- DomainEntityBase Properties -->
+    <id name="Id" generator="native" />
+    <property name="CreatedOn" not-null="true" />
+
+    <!-- CaptureSession Properties -->
+    <many-to-one name="Build" column="BuildId" not-null="true" />
+    <many-to-one name="Platform" column="PlatformId" not-null="true" />
+    <many-to-one name="Level" column="LevelId" not-null="true" />
+    <many-to-one name="BuildConfig" column="BuildConfigId" not-null="false" />
+    <property name="Timestamp" not-null="true" />
+    <property name="AutomatedTestNumber" index="AutomatedTestNumberIdx"/>
+
+    <property name="ChangelistNumber" index="ChangelistNumberIdx" />
+    <property name="PerfStats" index="PerfStatsIdx" />
+              
+    <!-- Inverse Relationships for Cascades -->
+    <bag name="CpuResults" inverse="true" cascade="all">
+      <key column="SessionId" />
+      <one-to-many class="CaptureCpuResult" />
+    </bag>
+    <bag name="DrawListResults" inverse="true" cascade="all">
+      <key column="SessionId" />
+      <one-to-many class="CaptureDrawListResult" />
+    </bag>
+    <bag name="FpsResults" inverse="true" cascade="all">
+      <key column="SessionId" />
+      <one-to-many class="CaptureFpsResult" />
+    </bag>
+    <bag name="FrametimeResults" inverse="true" cascade="all">
+      <key column="SessionId" />
+      <one-to-many class="CaptureFrametimeResult" />
+    </bag>
+    <bag name="GpuResults" inverse="true" cascade="all">
+      <key column="SessionId" />
+      <one-to-many class="CaptureGpuResult" />
+    </bag>
+    <bag name="MemoryResults" inverse="true" cascade="all">
+      <key column="SessionId" />
+      <one-to-many class="CaptureMemoryResult" />
+    </bag>
+    <bag name="PedAndVehicleResults" inverse="true" cascade="all">
+      <key column="SessionId" />
+      <one-to-many class="CapturePedAndVehicleResult" />
+    </bag>
+    <bag name="ScriptMemoryResults" inverse="true" cascade="all">
+      <key column="SessionId" />
+      <one-to-many class="CaptureScriptMemoryResult" />
+    </bag>
+    <bag name="StreamingMemoryResults" inverse="true" cascade="all">
+      <key column="SessionId" />
+      <one-to-many class="CaptureStreamingMemoryResult" />
+    </bag>
+    <bag name="ThreadResults" inverse="true" cascade="all">
+      <key column="SessionId" />
+      <one-to-many class="CaptureThreadResult" />
+    </bag>
+  </class>
+</hibernate-mapping>

@@ -1,0 +1,337 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Rockstar Games Downloadable Content Packs
+  This file contains GTA5 downloadable content data that is used across our tool chain.
+-->
+<ContentPacksFile>
+  <Packs>
+    <!-- DLC Test Packs -->
+    <Item type="ProjectSummary">
+      <Key>testMaps</Key>
+      <FriendlyName>GTA5: Map Test DLC</FriendlyName>
+      <RootDirectory>x:/gta5_dlc/testPacks/$(name)</RootDirectory>
+      <ConfigurationFilename>$(root)/dlc_maps_test.xml</ConfigurationFilename>
+    </Item>
+    <Item type="ProjectSummary">
+      <Key>dlc_anim_test</Key>
+      <FriendlyName>GTA5: Animation Test</FriendlyName>
+      <RootDirectory>x:/gta5_dlc/mpPacks/$(name)</RootDirectory>
+      <ConfigurationFilename>$(root)/$(name).xml</ConfigurationFilename>
+    </Item>    
+
+    <!-- DLC Projects: Maps -->
+    <Item type="ProjectSummary">
+      <Key>mpApartment</Key>
+      <FriendlyName>GTA5: MP Apartment Pack</FriendlyName>
+      <RootDirectory>x:/gta5_dlc/testPacks/$(name)</RootDirectory>
+      <ConfigurationFilename>$(root)/mpApartment.xml</ConfigurationFilename>
+    </Item>
+    <Item type="ProjectSummary">
+      <Key>mpApartment2</Key>
+      <FriendlyName>GTA5: MP Apartment Pack 2</FriendlyName>
+      <RootDirectory>x:/gta5_dlc/testPacks/$(name)</RootDirectory>
+      <ConfigurationFilename>$(root)/mpApartment2.xml</ConfigurationFilename>
+    </Item>
+    <Item type="ProjectSummary">
+      <Key>mpMapWorking</Key>
+      <FriendlyName>GTA5: MP Map Working</FriendlyName>
+      <RootDirectory>x:/gta5_dlc/testPacks/$(name)</RootDirectory>
+      <ConfigurationFilename>$(root)/mpMapWorking.xml</ConfigurationFilename>
+    </Item>
+    <Item type="ProjectSummary">
+      <Key>mpMapTestbed</Key>
+      <FriendlyName>GTA5 MP DLC Map Testbed</FriendlyName>
+      <RootDirectory>x:/gta5_dlc/testPacks/$(name)</RootDirectory>
+      <ConfigurationFilename>$(root)/mpMapTestbed.xml</ConfigurationFilename>
+    </Item>
+    
+    <!-- DLC Projects: Pre-Order Stuff -->
+    
+    <Item type="ProjectSummary">
+      <Key>dlc_collectorsedition</Key>
+      <FriendlyName>GTA5: Collectors Edition</FriendlyName>
+      <RootDirectory>x:/gta5_dlc/preOrder/$(name)</RootDirectory>
+      <ConfigurationFilename>$(root)/mpMapTesdlc_collectorseditiontbed.xml</ConfigurationFilename>
+    </Item>
+    <Item type="ProjectSummary">
+      <Key>dlc_gta_online_pass</Key>
+      <FriendlyName>GTA5: Online Pass</FriendlyName>
+      <RootDirectory>x:/gta5_dlc/preOrder/$(name)</RootDirectory>
+      <ConfigurationFilename>$(root)/$(name).xml</ConfigurationFilename>
+    </Item>
+    <Item type="ProjectSummary">
+      <Key>dlc_specialedition</Key>
+      <FriendlyName>GTA5: Special Edition</FriendlyName>
+      <RootDirectory>x:/gta5_dlc/preOrder/$(name)</RootDirectory>
+      <ConfigurationFilename>$(root)/$(name).xml</ConfigurationFilename>
+    </Item>
+    <Item type="ProjectSummary">
+      <Key>dlc_v_atomicblimp</Key>
+      <FriendlyName>GTA5: Atomic Blimp</FriendlyName>
+      <RootDirectory>x:/gta5_dlc/preOrder/$(name)</RootDirectory>
+      <ConfigurationFilename>$(root)/$(name).xml</ConfigurationFilename>
+    </Item>
+    <Item type="ProjectSummary">
+      <Key>dlc_jpn_bonus</Key>
+      <FriendlyName>GTA5: JPN Bonus</FriendlyName>
+      <RootDirectory>x:/gta5_dlc/preOrder/$(name)</RootDirectory>
+      <ConfigurationFilename>$(root)/$(name).xml</ConfigurationFilename>
+    </Item>
+    <Item type="ProjectSummary">
+      <Key>spPreorder</Key>
+      <FriendlyName>GTA5: NextGen Preorder Bonus</FriendlyName>
+      <RootDirectory>x:/gta5_dlc/preOrder/$(name)</RootDirectory>
+      <ConfigurationFilename>$(root)/$(name).xml</ConfigurationFilename>
+    </Item>
+    
+    <!-- DLC Projects: Upgrade Bonus Packs -->
+    <Item type="ProjectSummary">
+      <Key>spUpgrade</Key>
+      <FriendlyName>GTA5: NextGen Upgrade Bonuses</FriendlyName>
+      <RootDirectory>x:/gta5_dlc/spPacks/$(name)</RootDirectory>
+      <ConfigurationFilename>$(root)/$(name).xml</ConfigurationFilename>
+    </Item>    
+    
+    <!-- DLC Projects: Compatibility Packs -->
+    <Item type="ProjectSummary">
+      <Key>patchDay1NG</Key>
+      <FriendlyName>GTA5 NG: Day 1 Patch Pack</FriendlyName>
+      <RootDirectory>x:/gta5_dlc/patchPacks/$(name)</RootDirectory>
+      <ConfigurationFilename>$(root)/$(name).xml</ConfigurationFilename>
+    </Item>
+    <Item type="ProjectSummary">
+      <Key>patchDay2NG</Key>
+      <FriendlyName>GTA5 NG: Day 2 Patch Pack</FriendlyName>
+      <RootDirectory>x:/gta5_dlc/patchPacks/$(name)</RootDirectory>
+      <ConfigurationFilename>$(root)/$(name).xml</ConfigurationFilename>
+    </Item>
+    
+    <!-- DLC Projects: Cash Packs -->
+    <Item type="ProjectSummary">
+      <Key>mpCashPack01</Key>
+      <FriendlyName>GTA5: Cash Pack 01</FriendlyName>
+      <RootDirectory>x:/gta5_dlc/cashPacks/$(name)</RootDirectory>
+      <ConfigurationFilename>$(root)/$(name).xml</ConfigurationFilename>
+    </Item>
+    <Item type="ProjectSummary">
+      <Key>mpCashPack02</Key>
+      <FriendlyName>GTA5: Cash Pack 02</FriendlyName>
+      <RootDirectory>x:/gta5_dlc/cashPacks/$(name)</RootDirectory>
+      <ConfigurationFilename>$(root)/$(name).xml</ConfigurationFilename>
+    </Item>
+    <Item type="ProjectSummary">
+      <Key>mpCashPack03</Key>
+      <FriendlyName>GTA5: Cash Pack 03</FriendlyName>
+      <RootDirectory>x:/gta5_dlc/cashPacks/$(name)</RootDirectory>
+      <ConfigurationFilename>$(root)/$(name).xml</ConfigurationFilename>
+    </Item>
+    <Item type="ProjectSummary">
+      <Key>mpCashPack04</Key>
+      <FriendlyName>GTA5: Cash Pack 04</FriendlyName>
+      <RootDirectory>x:/gta5_dlc/cashPacks/$(name)</RootDirectory>
+      <ConfigurationFilename>$(root)/$(name).xml</ConfigurationFilename>
+    </Item>
+    <Item type="ProjectSummary">
+      <Key>mpCashPack05</Key>
+      <FriendlyName>GTA5: Cash Pack 05</FriendlyName>
+      <RootDirectory>x:/gta5_dlc/cashPacks/$(name)</RootDirectory>
+      <ConfigurationFilename>$(root)/$(name).xml</ConfigurationFilename>
+    </Item>
+    
+    <!-- DLC Projects: Multiplayer Packs -->    
+    <Item type="ProjectSummary">
+      <Key>mpArmy</Key>
+      <FriendlyName>GTA5: MP Army Pack</FriendlyName>
+      <RootDirectory>x:/gta5_dlc/mpPacks/$(name)</RootDirectory>
+      <ConfigurationFilename>$(root)/$(name).xml</ConfigurationFilename>
+    </Item>
+    <Item type="ProjectSummary">
+      <Key>mpBeach</Key>
+      <FriendlyName>GTA5: MP Beach Pack</FriendlyName>
+      <RootDirectory>x:/gta5_dlc/mpPacks/$(name)</RootDirectory>
+      <ConfigurationFilename>$(root)/$(name).xml</ConfigurationFilename>
+    </Item>
+    <Item type="ProjectSummary">
+      <Key>mpBusiness</Key>
+      <FriendlyName>GTA5: MP Business Pack</FriendlyName>
+      <RootDirectory>x:/gta5_dlc/mpPacks/$(name)</RootDirectory>
+      <ConfigurationFilename>$(root)/$(name).xml</ConfigurationFilename>
+    </Item>
+    <Item type="ProjectSummary">
+      <Key>mpBusiness2</Key>
+      <FriendlyName>GTA5: MP Business Pack Part 2</FriendlyName>
+      <RootDirectory>x:/gta5_dlc/mpPacks/$(name)</RootDirectory>
+      <ConfigurationFilename>$(root)/$(name).xml</ConfigurationFilename>
+    </Item>
+    <Item type="ProjectSummary">
+      <Key>mpChristmas</Key>
+      <FriendlyName>GTA5: MP Christmas Pack</FriendlyName>
+      <RootDirectory>x:/gta5_dlc/mpPacks/$(name)</RootDirectory>
+      <ConfigurationFilename>$(root)/$(name).xml</ConfigurationFilename>
+    </Item>
+    <Item type="ProjectSummary">
+      <Key>mpCNC</Key>
+      <FriendlyName>GTA5: MP Cops and Crooks Pack</FriendlyName>
+      <RootDirectory>x:/gta5_dlc/mpPacks/$(name)</RootDirectory>
+      <ConfigurationFilename>$(root)/$(name).xml</ConfigurationFilename>
+    </Item>
+    <Item type="ProjectSummary">
+      <Key>mpFixes01</Key>
+      <FriendlyName>GTA5: Fix Pack 01</FriendlyName>
+      <RootDirectory>x:/gta5_dlc/mpPacks/$(name)</RootDirectory>
+      <ConfigurationFilename>$(root)/$(name).xml</ConfigurationFilename>
+    </Item>
+    <Item type="ProjectSummary">
+      <Key>mpFixes02</Key>
+      <FriendlyName>GTA5: Fix Pack 02</FriendlyName>
+      <RootDirectory>x:/gta5_dlc/mpPacks/$(name)</RootDirectory>
+      <ConfigurationFilename>$(root)/$(name).xml</ConfigurationFilename>
+    </Item>
+    <Item type="ProjectSummary">
+      <Key>mpHeist</Key>
+      <FriendlyName>GTA5: MP Heist Pack</FriendlyName>
+      <RootDirectory>x:/gta5_dlc/mpPacks/$(name)</RootDirectory>
+      <ConfigurationFilename>$(root)/$(name).xml</ConfigurationFilename>
+    </Item>
+    <Item type="ProjectSummary">
+      <Key>mpHeist2</Key>
+      <FriendlyName>GTA5: MP Heist Pack 2</FriendlyName>
+      <RootDirectory>x:/gta5_dlc/mpPacks/$(name)</RootDirectory>
+      <ConfigurationFilename>$(root)/$(name).xml</ConfigurationFilename>
+    </Item>
+    <Item type="ProjectSummary">
+      <Key>mpHipster</Key>
+      <FriendlyName>GTA5: MP Hipster Pack 2</FriendlyName>
+      <RootDirectory>x:/gta5_dlc/mpPacks/$(name)</RootDirectory>
+      <ConfigurationFilename>$(root)/$(name).xml</ConfigurationFilename>
+    </Item>
+    <Item type="ProjectSummary">
+      <Key>mpIndependence</Key>
+      <FriendlyName>GTA5: MP Independence Pack</FriendlyName>
+      <RootDirectory>x:/gta5_dlc/mpPacks/$(name)</RootDirectory>
+      <ConfigurationFilename>$(root)/$(name).xml</ConfigurationFilename>
+    </Item>
+    <Item type="ProjectSummary">
+      <Key>mpIntelAndSurveillance</Key>
+      <FriendlyName>GTA5: MP Intel and Surveillance Pack</FriendlyName>
+      <RootDirectory>x:/gta5_dlc/mpPacks/$(name)</RootDirectory>
+      <ConfigurationFilename>$(root)/$(name).xml</ConfigurationFilename>
+    </Item>
+    <Item type="ProjectSummary">
+      <Key>mpJobs</Key>
+      <FriendlyName>GTA5: MP Jobs Pack</FriendlyName>
+      <RootDirectory>x:/gta5_dlc/mpPacks/$(name)</RootDirectory>
+      <ConfigurationFilename>$(root)/$(name).xml</ConfigurationFilename>
+    </Item>
+    <Item type="ProjectSummary">
+      <Key>mpLowrider</Key>
+      <FriendlyName>GTA5: MP Lowrider Pack</FriendlyName>
+      <RootDirectory>x:/gta5_dlc/mpPacks/$(name)</RootDirectory>
+      <ConfigurationFilename>$(root)/$(name).xml</ConfigurationFilename>
+    </Item>
+    <Item type="ProjectSummary">
+      <Key>mpLTS</Key>
+      <FriendlyName>GTA5: MP LTS Creator Pack</FriendlyName>
+      <RootDirectory>x:/gta5_dlc/mpPacks/$(name)</RootDirectory>
+      <ConfigurationFilename>$(root)/$(name).xml</ConfigurationFilename>
+    </Item>
+    <Item type="ProjectSummary">
+      <Key>mpPromoter</Key>
+      <FriendlyName>GTA5: MP Promoter Pack</FriendlyName>
+      <RootDirectory>x:/gta5_dlc/mpPacks/$(name)</RootDirectory>
+      <ConfigurationFilename>$(root)/$(name).xml</ConfigurationFilename>
+    </Item>
+    <Item type="ProjectSummary">
+      <Key>mpRelationships</Key>
+      <FriendlyName>GTA5: MP Relationships Pack</FriendlyName>
+      <RootDirectory>x:/gta5_dlc/mpPacks/$(name)</RootDirectory>
+      <ConfigurationFilename>$(root)/$(name).xml</ConfigurationFilename>
+    </Item>
+    <Item type="ProjectSummary">
+      <Key>mpValentines</Key>
+      <FriendlyName>GTA5: MP Valentines Pack</FriendlyName>
+      <RootDirectory>x:/gta5_dlc/mpPacks/$(name)</RootDirectory>
+      <ConfigurationFilename>$(root)/$(name).xml</ConfigurationFilename>
+    </Item>
+    <Item type="ProjectSummary">
+      <Key>mpSports</Key>
+      <FriendlyName>GTA5: MP Sports Pack</FriendlyName>
+      <RootDirectory>x:/gta5_dlc/mpPacks/$(name)</RootDirectory>
+      <ConfigurationFilename>$(root)/$(name).xml</ConfigurationFilename>
+    </Item>
+    <Item type="ProjectSummary">
+      <Key>mpStPatricks</Key>
+      <FriendlyName>GTA5: MP St Patrick's Day Pack</FriendlyName>
+      <RootDirectory>x:/gta5_dlc/mpPacks/$(name)</RootDirectory>
+      <ConfigurationFilename>$(root)/$(name).xml</ConfigurationFilename>
+    </Item>
+    <Item type="ProjectSummary">
+      <Key>playerFixes01</Key>
+      <FriendlyName>GTA5: Player Fix Pack 01</FriendlyName>
+      <RootDirectory>x:/gta5_dlc/mpPacks/$(name)</RootDirectory>
+      <ConfigurationFilename>$(root)/$(name).xml</ConfigurationFilename>
+    </Item>
+    <Item type="ProjectSummary">
+      <Key>mpPatches</Key>
+      <FriendlyName>GTA5: MP Patches</FriendlyName>
+      <RootDirectory>x:/gta5_dlc/mpPacks/$(name)</RootDirectory>
+      <ConfigurationFilename>$(root)/$(name).xml</ConfigurationFilename>
+    </Item>
+    <Item type="ProjectSummary">
+      <Key>mpPatchesNG</Key>
+      <FriendlyName>GTA5: MP Patches NG</FriendlyName>
+      <RootDirectory>x:/gta5_dlc/mpPacks/$(name)</RootDirectory>
+      <ConfigurationFilename>$(root)/$(name).xml</ConfigurationFilename>
+    </Item>
+    <Item type="ProjectSummary">
+      <Key>mpPilot</Key>
+      <FriendlyName>GTA5: MP Pilot School Pack</FriendlyName>
+      <RootDirectory>x:/gta5_dlc/mpPacks/$(name)</RootDirectory>
+      <ConfigurationFilename>$(root)/$(name).xml</ConfigurationFilename>
+    </Item>
+    <Item type="ProjectSummary">
+      <Key>mpThanks</Key>
+      <FriendlyName>GTA5: MP Thanksgiving Pack</FriendlyName>
+      <RootDirectory>x:/gta5_dlc/mpPacks/$(name)</RootDirectory>
+      <ConfigurationFilename>$(root)/$(name).xml</ConfigurationFilename>
+    </Item>
+    <Item type="ProjectSummary">
+      <Key>mpHalloween</Key>
+      <FriendlyName>GTA5: MP Halloween Pack</FriendlyName>
+      <RootDirectory>x:/gta5_dlc/mpPacks/$(name)</RootDirectory>
+      <ConfigurationFilename>$(root)/$(name).xml</ConfigurationFilename>
+    </Item>  
+    
+    <!-- DLC Projects: Singleplayer Packs -->
+    <Item type="ProjectSummary">
+      <Key>spAssassination</Key>
+      <FriendlyName>GTA5: SP Assassination Pack</FriendlyName>
+      <RootDirectory>x:/gta5_dlc/spPacks/$(name)</RootDirectory>
+      <ConfigurationFilename>$(root)/$(name).xml</ConfigurationFilename>
+    </Item> 
+    <Item type="ProjectSummary">
+      <Key>spManhunt</Key>
+      <FriendlyName>GTA5: SP Manhunt Pack</FriendlyName>
+      <RootDirectory>x:/gta5_dlc/spPacks/$(name)</RootDirectory>
+      <ConfigurationFilename>$(root)/$(name).xml</ConfigurationFilename>
+    </Item> 
+    <Item type="ProjectSummary">
+      <Key>spNorman</Key>
+      <FriendlyName>GTA5: SP Norman Pack</FriendlyName>
+      <RootDirectory>x:/gta5_dlc/spPacks/$(name)</RootDirectory>
+      <ConfigurationFilename>$(root)/$(name).xml</ConfigurationFilename>
+    </Item> 
+    <Item type="ProjectSummary">
+      <Key>dlc_agentTrevor</Key>
+      <FriendlyName>GTA5: Agent Trevor</FriendlyName>
+      <RootDirectory>x:/gta5_dlc/spPacks/$(name)</RootDirectory>
+      <ConfigurationFilename>$(root)/$(name).xml</ConfigurationFilename>
+    </Item> 
+    <Item type="ProjectSummary">
+      <Key>dlc_relationship</Key>
+      <FriendlyName>GTA5: Relationship Pack</FriendlyName>
+      <RootDirectory>x:/gta5_dlc/spPacks/$(name)</RootDirectory>
+      <ConfigurationFilename>$(root)/$(name).xml</ConfigurationFilename>
+    </Item> 
+  </Packs>
+</ContentPacksFile>

@@ -1,0 +1,84 @@
+﻿<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added sysInterlockedExchange, sysInterlockedExchangePointer, sysInterlockedIncrement, sysInterlockedDecrement</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>void audManager::StartDriver(int streamBufferSize, const char* WIN32_ONLY(configFilePath), sysMemAllocator* WIN32_ONLY(audioAllocator), <b>sysMemAllocator* WIN32_ONLY(extraAllocator)</b>)<br><br>void audControlMgr::Start(const int streamBufferSize, const char* configFilePath, sysMemAllocator* audioAllocator, <b>sysMemAllocator* extraAllocator</b>)</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added hsmState::GetCurrentEvent()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>bhHotspotFinder, bhHotspotContext, and bhLookPointContext are gone. Code that included 'aicover/hotspotfinder.h' will need modifications.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added rlSchema_T::operator=()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added const versions of FindCxnByPeer() and FindCxnById()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>crAnimList [REMOVED]<br>crAnimPoolManager [REMOVED]</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>scrThread::CreateThread functions accept an optional parameter specifying the desired stack size; must be the size passed to AllocateThreads or AddThreadStack during startup.<br><br>New function scrThread::AddThreadStack lets you specify different stack sizes so that you can have (say) a very large stack for your master thread, and many small stacks for object threads.<br><br>New functions GetStack and GetStackSize are necessary for serialization because the stack is no longer part of the main serialization block now.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>BEFORE:<br>bwMovie(fiStream* pStream);<br>static bwMovie* Create(fiStream* pStream);<br>void SetMovie(fiStream* pStream);<br><br>AFTER:<br>bwMovie(fiStream* pStream, u32 extraFlags=0);<br>static bwMovie* Create(fiStream* pStream, u32 extraFlags=0);<br>void SetMovie(fiStream* pStream, u32 extraFlags=0);</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Vehicle library name changes (removed underscore)<br>- veh_base =&gt; vehbase<br>- veh_dyna =&gt; vehdyna<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added maxQueuedMessages parameter to netConnectionManager::Init().  This value is used to create a pool from which messages are allocated for connection message queues.<br><br>Previously each connection allocated its own message pool, which is potentially wasteful.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Removed rlGamer::GetIp()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added rlPeerDescriptor::SetXNADDR()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Removed rlSession::GetPeerIp()<br>Removed rlSession::GetHostIp()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>-- grcDevice changes --<br>Now available on all platforms<br><br>grcEntry grcVertexDeclaration* CreateVertexDeclaration(const grcVertexElement *pVertexElements, int elementCount);<br>	grcEntry Result SetVertexDeclaration(const grcVertexDeclaration *pDecl);<br>	grcEntry Result GetVertexDeclaration(grcVertexDeclaration **ppDecl);<br><br>	grcEntry void SetIndices(const grcIndexBuffer& pBuffer);<br><br>	grcEntry void SetStreamSource(u32 streamNumber,const grcVertexBuffer& pStreamData,u32 offsetInBytes,u32 stride);<br>	grcEntry void ClearStreamSource(u32 streamNumber);<br><br>	grcEntry void DrawIndexedPrimitive(grcDrawMode dm, int startIndex, int indexCount);<br>	grcEntry void DrawPrimitive(grcDrawMode dm, int startVertex, int vertexCount);<br>	grcEntry void DrawPrimitiveUP(grcDrawMode dm, int vertexCount, void* vertexData, int vertexSize);<br><br><br>-- grcEffect changes --<br>Available only on PS3<br><br>// PURPOSE: Set a shader constant directly on the currently bound effect/technique/pass<br>	// PARAMS:	handle - Variable handle<br>	//			value - Value of the variable to set<br>	//			count - Number of elements in the array (for array overloads)<br>	// NOTES:	These functions are only to be used after the effect has already been bound<br>	void SetVarImmediate(grcEffectVar handle,const Vector4 *value,int count);<br>	void SetVarImmediate(grcEffectVar handle,const Matrix44 &value);<br>	void SetVarImmediate(grcEffectVar handle,const Matrix44 *value,int count);</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New macro PRINTF_LIKE_N for flagging printf-style functions:<br><br>Debugf1(int level,const char *fmt,...) PRINTF_LIKE_N(2);<br><br>The value is the index of the last fixed parameter.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Code that used navActorDimensions::GetDefault() will have to use navActorCapabilities::GetDefault().GetDimensions() instead.<br></p>
+<!--END_BLOCK:API CHANGES-->

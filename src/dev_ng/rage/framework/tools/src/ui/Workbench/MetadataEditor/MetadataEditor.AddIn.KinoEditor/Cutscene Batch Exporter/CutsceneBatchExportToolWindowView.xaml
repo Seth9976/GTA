@@ -1,0 +1,98 @@
+﻿<layout:DocumentBase x:TypeArguments="local:CutsceneBatchExportToolWindowViewModel"
+                        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                        xmlns:layout="clr-namespace:Workbench.AddIn.UI.Layout;assembly=Workbench.AddIn"
+                        xmlns:local="clr-namespace:MetadataEditor.AddIn.KinoEditor.Cutscene_Batch_Exporter"
+                        xmlns:lc="clr-namespace:MetadataEditor.AddIn.KinoEditor.Cutscene_Batch_Exporter"
+                        x:Class="MetadataEditor.AddIn.KinoEditor.Cutscene_Batch_Exporter.CutsceneBatchExporterToolWindowView"
+                        Title="{x:Static local:CutsceneBatchExportToolWindowViewModel.TOOLWINDOW_TITLE}">
+
+    <Grid  Height="Auto">
+        <Grid.Resources>
+
+            <BitmapImage x:Key="LoadIcon" UriSource="Images/folder.png"/>
+            <BitmapImage x:Key="SaveIcon" UriSource="Images/disk.png"/>
+            <BitmapImage x:Key="MoboIcon" UriSource="Images/MotionBuilder.png"/>
+            <BitmapImage x:Key="HelpIcon" UriSource="Images/Help.png"/>
+            <BitmapImage x:Key="PythonIcon" UriSource="Images/python.png"/>
+            <BitmapImage x:Key="AddJob" UriSource="Images/addjob.png"/>
+            <BitmapImage x:Key="AddJobs" UriSource="Images/addjobs.png"/>
+
+        </Grid.Resources>
+
+        <Grid.RowDefinitions>
+          <RowDefinition Height="25"></RowDefinition>
+          <RowDefinition></RowDefinition>
+        </Grid.RowDefinitions>
+
+            <ToolBarTray Background="White" Grid.Row="0">
+                <ToolBar Band="1" BandIndex="1">
+                <Button ToolTip="Save Python" Click="Flatten_Button_Click">
+                    <Image Source="{StaticResource ResourceKey=PythonIcon}"/>
+                   </Button>
+                <Button ToolTip="Run Batch" Click="Run_Button_Click">
+                    <Image Source="{StaticResource ResourceKey=MoboIcon}"/>
+                </Button>
+                <Button ToolTip="Run Jobs" Click="Jobs_Button_Click">
+                    <Image Source="{StaticResource ResourceKey=AddJobs}"/>
+                </Button>
+                <Separator />
+                <Button ToolTip="Toggle the selected check box for each item. If the item is checked, it will be unchecked and vice versa" Click="Alternate_Selection_Click" Content="Toggle Selection"/>
+                <Separator />
+                <ToggleButton ToolTip="Shows only the items that are selected" Click="ToggleButton_Click" Content="Show Only Selected" />
+                <Separator />
+                <Button ToolTip="Help" Click="Help_Button_Click">
+                    <Image Source="{StaticResource ResourceKey=HelpIcon}"/>
+                </Button>
+            </ToolBar>
+            </ToolBarTray>
+
+        <DataGrid AlternatingRowBackground="LightGray" ItemsSource="{Binding GroupedEntries}" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="DarkGray" AutoGenerateColumns="False" Grid.Row="1">
+
+            <DataGrid.GroupStyle>
+                <GroupStyle>
+                    <GroupStyle.HeaderTemplate>
+                        <DataTemplate>
+                            <StackPanel>
+                                <TextBlock Text="{Binding Path=GroupName}" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </GroupStyle.HeaderTemplate>
+                    <GroupStyle.ContainerStyle>
+                        <Style TargetType="{x:Type GroupItem}">
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="{x:Type GroupItem}">
+                                        <Expander IsExpanded="False">
+                                            <Expander.Header>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="{Binding Path=Name}" Margin="0,0,8,0" />
+                                                    <TextBlock Text="("/>
+                                                    <TextBlock Text="{Binding Path=ItemCount}" Margin="0,0,4,0"/>
+                                                    <TextBlock Text="Items"/>
+                                                    <TextBlock Text=")"/>
+                                                </StackPanel>
+                                            </Expander.Header>
+                                            <ItemsPresenter />
+                                        </Expander>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </GroupStyle.ContainerStyle>
+                </GroupStyle>
+            </DataGrid.GroupStyle>
+
+            <DataGrid.Columns>
+                <DataGridCheckBoxColumn Header="Selected" Binding="{Binding IsSelected, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <DataGridCheckBoxColumn Header="Concat" Binding="{Binding Concat, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <DataGridCheckBoxColumn Header="Use Source Control" Binding="{Binding UseSourceControlFiles, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <DataGridCheckBoxColumn Header="Import CutFile" Binding="{Binding ImportCutFile, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <DataGridTextColumn Binding="{Binding FBXFile}" Header="FBX File" IsReadOnly="True" />
+                <DataGridTextColumn Binding="{Binding CutFile}" Header="Cut File" IsReadOnly="True" />
+            </DataGrid.Columns>
+        </DataGrid>
+        
+    </Grid>
+    
+</layout:DocumentBase>

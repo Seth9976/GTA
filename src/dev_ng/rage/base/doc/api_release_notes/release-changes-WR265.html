@@ -1,0 +1,377 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR265 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.6000.16608" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Michael Erickson<BR><B>Sent:</B> Thursday, February 28, 2008 
+4:55 PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> 
+RAGE - WR265 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P><FONT face="Times New Roman">RAGE users,</FONT> </P>
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the WR265 release of RAGE.&nbsp; This 
+list is intended to capture changes that end-users of Rage should be aware of – 
+e.g. changes to API, functionality, module structure, resource versions, 
+command-lines, code semantics, supported external tools, etc.</FONT></P>
+<P><FONT 
+face="Times New Roman">_____________________________________________</FONT> </P>
+<P><B><FONT face=Arial color=#0000ff>Miscellaneous</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([134385]&nbsp; atl data paging 
+  system)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Bringing over a bunch of changes from the 
+    MC4 branch to improve the usefulness of Deja memory tracking. </FONT>
+    <LI><FONT face="Times New Roman">Added memory tracking to resource file 
+    allocations including file names. Added type-info to memory tracking for ATL 
+    containers. Moved the memory free tracking from operator delete to the 
+    allocators so that freeing resource memory mid-chunk doesn't spam Deja with 
+    unknown deallocations. The ATL container type tracking is disabled by 
+    default, and is a bit of a hack. If you want to turn it on (I suggest only 
+    enabling it locally), you have to turn it on manually in each of thr 5 ATL 
+    files that are included in this changeset. </FONT>
+    <LI><FONT face="Times New Roman">Additional change getting pulled in at the 
+    same time: </FONT>
+    <LI><FONT face="Times New Roman">Moved atMap&lt;blah&gt;::Entry to 
+    atMapEntry&lt;blah&gt; and simplified some of the allocator syntax. This was 
+    necessary to allow atMapEntrys to be allocated from an atPool without a 
+    circular template parameter dependency I couldn't solve any other way. 
+    </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([134431]&nbsp; cutfile)</FONT> 
+
+  <UL>
+    <LI><FONT face="Times New Roman">New cut file format: cutfCutsceneFile2. 
+    Includes the ability to upgrade from cutfCutsceneFile. </FONT>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Moved most of the macros in cutfile.h to 
+      cutfdefines.h </FONT>
+      <LI><FONT face="Times New Roman">Added 
+      cutfCutsceneSection::GetDurationSeconds()</FONT> 
+      <LI><FONT face="Times New Roman">Added 
+      cutfCutsceneFile::GetTotalDurationSeconds() </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">MISC</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added CUTSCENE_FLAGS_SHORT_FADE_AT_END 
+      flag to cutfCutsceneFile </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">BUGS FIXED</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Wasn't gracefully handling the situation 
+      where the cutfCutsceneFile's file stream failed to load (like if the file 
+      does not exist).</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([134379]&nbsp; system) Added an elapsed 
+  unpaused time counter to the time manager. You must tell the time manager when 
+  the game is paused when calling Update().</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([134898]&nbsp; docs licence 
+  wx-2.8-msw-unicode build lib analogclock lib_setup art colourchooser 
+  editor)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Added latest version of 
+    wxPython (python UI tools)</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>Includes docs and demos, in 
+    Python25\Share\wxPython </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([134924]&nbsp; cutfile 
+  cutscene RageSuiteCutscene)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>First pass at a cutscene 
+    run-time. </FONT>
+    <LI><B><FONT face="Times New Roman" color=#000000>API 
+    CHANGES</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added ECutsceneEventType 
+      enums </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Added cutfEvent::GetType() 
+      </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>BUGS FIXED</FONT></B><FONT 
+    face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>The version attribute for a 
+      structdef is a string, not a float. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>MISC</FONT></B><FONT 
+    face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added the event args for 
+      the section's duration when creating the CUTSCENE_START_OF_SECTION_EVENT 
+      event.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([134979]&nbsp; system)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Added some new job chains and 
+    enums for specifying which chain to use.</FONT> 
+    <UL>
+      <LI><FONT face="Courier New" color=#000000 
+      size=2>SCHEDULE_LOW_PRIORITY_1ON2, // Low priority jobs, these can run on 
+      one of 2 SPUs, but only 1 job at a time<BR>SCHEDULE_LOW_PRIORITY_2ON4, // 
+      Low priority jobs, these can run on one of 4 SPUs, but only 2 jobs at a 
+      time<BR>SCHEDULE_LOW_PRIORITY_4ON4, // Low priority jobs, these can run on 
+      one of 4 SPUs.</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman" color=#000000>1ON2 will run on SPUs 1 and 
+    3, the others run on 0, 1, 2, 3. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([135063]&nbsp; flash)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 135043 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 135043 by 
+    fredrik@sanw-ffarnstrom on 2008/02/27 12:27:35 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Made 
+      swfDRAWINFO::SetTexture() decrease the ref count of the old texture, after 
+      calling LookupTextureReference(). Before, LookupTextureReference() would 
+      keep increasing the reference count, and it seems like this 
+      swfDRAWINFO::SetTexture() function gets called in our game frequently 
+      enough that the 16 bit ref count would wrap around within minutes. If the 
+      texture was rendered at that time or otherwise got Release() called on it 
+      (just as it wrapped around), it could crash the game with the dreaded 
+      SetParameterCommon() callstack we've been seeing.</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman" color=#000000>appr/de </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([134615]&nbsp; atl audioengine 
+  audiohardware data grcore net paging rline system)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Dave E is mirroring these 
+    changes on the GTA branch... hopefully merging won't be too horrible. 
+</FONT>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 134610 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 134610 by 
+    rmack@RMACK2-mc4 on 2008/02/22 15:57:14 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Integrate over Dave's 
+      memory logging changes for physical_new. Also integrated over some SPU 
+      changes to unvirtualize functions in sysMemAllocator and disable the 
+      smallocator.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>Added RAGE_LOG_ALLOCATE() 
+      and RAGE_LOG_ALLOCATE_HEAP() macros that call new 
+      sysMemAllocator::LoggedAllocate() and provide the file name and line 
+      number. Changed all occurences I found of calls to 
+      sysMemAllocator::Allocate() to sysMemAllocator::RAGE_LOG_ALLOCATE to make 
+      sure we track those allocations.</FONT> <BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Graphics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([135203]&nbsp; grcore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Added support for loading all 
+    FP format DDS's </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Always align VRAM textures to 
+    128 bytes since they could be vertex textures </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Got rid of 
+    gcm::GetTextureAlignment</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>GCM Replay in profile 
+    builds</FONT> <BR><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>AI</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([134397]&nbsp; aiveh)</FONT> 
+  <FONT face="Times New Roman">Added tunable penalty for predicted collisions. 
+  Added some debug drawing. Reduce allowance for vehicles outside corridor to 
+  still be considered valid. Added extra term to correct heading calculation 
+  when faced with a short kinked segment of raceline. </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>([134398]&nbsp; ainav 
+  ainavigation)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added non-virtual versions of navSpaceMesh 
+    culling functions that take a cullable base pointer to use for storing the 
+    result. Existing virtual versions wrap these. For a basic mesh these can be 
+    called without any thread locking worries.</FONT> 
+    <LI><FONT face="Times New Roman">Pulled over Devan's change to add a maxDist 
+    param to FindNearestToPoint to the various spaces. navSpace-derived classes 
+    not in ainav or ainavigation may need their FindNearestToPoint function 
+    updated to match the new prototype. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([135101]&nbsp; 
+  ainavigationbuild)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 133701 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 133701 by 
+    fredrik@sanw-ffarnstrom on 2008/02/14 17:40:59 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added support to the nav 
+      mesh builder to build only what's necessary to generate one or more 
+      specific assets ("tiles", if you use navBuildChunkGraphGridTiled). This is 
+      similar to some of the debugging options we had, but it doesn't require 
+      you to know the coordinates or chunk index of what you want to build. 
+      Unlike those debugging options, it also produces valid output, which 
+      should be identical to what you would have gotten if you built all assets, 
+      so it may end up being useful for repairing broken data, or a step towards 
+      distributed builds. </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([135102]&nbsp; 
+  ainavigationbuild)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 135094 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 135094 by 
+    fredrik@sanw-ffarnstrom on 2008/02/27 16:22:28 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Implemented a relatively 
+      simple feature where the nav mesh builder can run in a distributed 
+      fashion. It works by assigning one instance of the application to be the 
+      master, and others to be slaves. All of them scan the input data like 
+      normal, and then the master opens a socket to listen for connections. The 
+      slaves report to the master, who makes a decision and tells them which one 
+      of the output assets to build. When a slave is done building, it contacts 
+      the master again and lets it know, and gets a new build request. In this 
+      initial version, there is no file transfer protocol, instead all instances 
+      are meant to just share the same file path. When the master detects that 
+      all is done, it finalizes the output like normal by copying from the 
+      temporary output path to the final destination. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>I hacked this together to 
+      do a quick full rebuild of the navigation data for the milestone when I 
+      discovered that there was a problem with the incremental data, but it 
+      needs more work (more robustness against lost connections, possibly file 
+      transfers, better communication protocol,, etc) to really be ready for 
+      general use. However, even on a single modern PC it can be a big win, 
+      because normally the nav mesh builder only uses a single thread and is 
+      thus wasteful on multicore machines. It was successful (somewhat 
+      unexpectedly, given that it hadn't really been tested on any real data 
+      before that) at building data for our whole game world.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>All relevant changes are 
+      contained within the compile time option NAV_BUILD_DISTRIBUTE, but it is 
+      enabled now by default. There is no change in behavior unless the 
+      distributed build is activated by command line parameters.</FONT> 
+      <BR><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Networking</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([134591]&nbsp; rline 
+  xlsprluploadproxy sample_snet)</FONT> <FONT face="Times New Roman">Added 
+  ability to filter ReadRandomRecord() by min and max number of ratings. 0 in 
+  either indicates to not filter on that criteria. </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>([134647]&nbsp; net)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 134644 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 134644 by 
+    kbaca@KEVINBACA-001 on 2008/02/23 06:05:06 </FONT>
+    <UL>
+      <LI><B><FONT face="Times New Roman" color=#000000>API 
+      CHANGES</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman" color=#000000>netConnectionManager 
+        </FONT></LI></UL></LI></UL>
+    <LI><FONT face="Times New Roman" color=#000000>Added a variant of 
+    SetConnectionPolicies() that sets policies for all active 
+    connections.</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>netConnectionPolicies</FONT> 
+    <LI><FONT face="Times New Roman">Added SetTimeout() - A convenience function 
+    for setting the timout connection policy. Also modifies the max resend count 
+    for reliable messages based on the current resend interval and the timeout 
+    value provided.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([134706]&nbsp; snet)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 134700 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 134700 by 
+    kbaca@KEVINBACA-001 on 2008/02/25 09:23:37 </FONT>
+    <UL>
+      <LI><B><FONT face="Times New Roman" color=#000000>API 
+      CHANGES</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman" 
+        color=#000000>snSession<BR>=========<BR>Init() now returns a boolean to 
+        indicate success/failure. </FONT></LI></UL></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([134955]&nbsp; rline)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Simplified and improved 
+    reading stats from Sake. rlGamespySakeReadStatsRequest can read by rank, 
+    read a single gamer (and rows around their entry), or read multiple gamers 
+    simultaneously, and will correctly return the ranks in each case. (Previous 
+    implementation used Sake call incorrectly, and wouldn't return rank for 
+    queries on an individual player.)</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>Note that currently rlStats 
+    doesn't expose the ability to read surrounding rows around a gamer's entry; 
+    that will probably be added soon to reduce the number of queries games need 
+    to make. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([134987]&nbsp; rline 
+  sample_snet avchat)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Implemented chat and 
+    multiplayer privilege checks on PS3. </FONT>
+    <LI><B><FONT face="Times New Roman" color=#000000>API 
+    CHANGES</FONT></B><FONT face="Times New Roman" color=#000000></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>rlInit() now takes a 
+      minimum age rating parameter. This is the minimum age permitted to play 
+      the game and is used to check chat and multiplayer privileges. 
+    </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([134989]&nbsp; rline 
+  sample_snet)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>rlSessionFinder is now single 
+    threaded. </FONT>
+    <LI><B><FONT face="Times New Roman" color=#000000>API 
+    CHANGES</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" 
+      color=#000000>rlSessionFinder<BR>===============<BR>Init() - removed cpu 
+      affinity parameter. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Added Cancel() - find 
+      operations can now be canceled.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>Added Update() - Update() 
+      must be called on a regular interval while a find operation is 
+      pending.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([135026]&nbsp; rline 
+  sample_snet) Added rlStats::ReadByGamerRadius(), which reads a single gamer's 
+  stats row, and rows above and below within a specified radius.</FONT> 
+  <BR><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([134620]&nbsp; pharticulated 
+  physics)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added a collider sub-type for articulated 
+    objects where the root part is most of the mass, for treating articulated 
+    objects as rigid for certain things </FONT>
+    <LI><FONT face="Times New Roman">Made the contact manager check for 
+    articulated colliders with a dominant root part and treat them as rigid when 
+    limiting the push that is computed by the collision solver (for articulated 
+    vehicles colliding with thin surfaces at high speeds)</FONT> 
+    <LI><FONT face="Times New Roman">Renamed collider's m_Type to 
+    m_ColliderType, just to make it searchable</FONT> <BR><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Animation</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([135036]&nbsp; creature 
+  RageCreature)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Added empty files for new 
+    creature components: telemtry and shadervars.</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>Telemtry will provide 
+    tracking of physical properties for input into the expression system, while 
+    shadervars will replace the animatednormalmap component as a more 
+    generalized way of driving shader properties from degrees of freedom. 
+    </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([135071]&nbsp; 
+  creature)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Added implementation of 
+    shader variable interface creature component. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>This will support interface 
+    between shader variables and creature/motion tree/animation dofs. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Currently supports floats and 
+    float arrays (in simple strictly increasing id pattern). May extend to 
+    support other more complex patterns and types of interface in future - would 
+    be easy to extend current internal ShaderInterface class, or make 
+    polymorphic.</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>Will drop animated normal map 
+    component, and re-implement using shader var component in next commit. 
+    </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([135077]&nbsp; creature 
+  RageCreature)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Removed animated normal map 
+    creature component from Rage. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Superseded by shader var 
+    component, which supports same functionality, but is more general and 
+    extendable. Creature will automatically use this new component when 
+    automatically setting up animated normal maps. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Bumped crCreature 
+    RORC_VERSION. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Any project code that 
+    directly interfaced with the animated normal map component will need to be 
+    converted (but I'm not aware of any project code in existence yet that does 
+    that). </FONT>
+    <LI><B><FONT face="Times New Roman" color=#000000>API 
+    CHANGES</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" 
+      color=#000000>crCreatureComponentShaderVars [ADDED]</FONT> 
+      <LI><FONT face="Times New Roman" 
+      color=#000000>crCreatureComponentAnimatedNormalMaps [REMOVED - superseded 
+      by crCreatureComponentShaderVars]</FONT> 
+<BR></LI></UL></LI></UL></LI></UL></BODY></HTML>

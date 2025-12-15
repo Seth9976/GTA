@@ -1,0 +1,292 @@
+﻿<UserControl x:Class="Rave.Search.View.SearchResults"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:i="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:mvvmCommand="http://www.galasoft.ch/mvvmlight"
+             xmlns:t="clr-namespace:Rave.Search"
+             xmlns:viewModel="clr-namespace:Rave.Search.ViewModel"
+             d:DataContext="{d:DesignInstance viewModel:SearchViewModel}"
+             mc:Ignorable="d">
+
+	<Grid Name="MainGrid"
+	      Width="Auto"
+	      Margin="3"
+	      HorizontalAlignment="Stretch"
+	      VerticalAlignment="Stretch">
+		<Grid.RowDefinitions>
+			<RowDefinition Height="Auto" />
+			<RowDefinition Height="*" />
+			<RowDefinition Height="Auto" />
+		</Grid.RowDefinitions>
+
+		<ContentControl x:Name="Title" Grid.Row="0">
+			<StackPanel Orientation="Horizontal">
+				<TextBlock x:Name="StateText">
+					<TextBlock.Style>
+						<Style TargetType="TextBlock">
+							<Setter Property="TextBlock.Text" Value="Searching for: " />
+							<Style.Triggers>
+								<DataTrigger Binding="{Binding Path=IsReady}" Value="True">
+									<Setter Property="TextBlock.Text" Value="Search Results for:" />
+								</DataTrigger>
+							</Style.Triggers>
+
+						</Style>
+					</TextBlock.Style>
+				</TextBlock>
+
+				<TextBlock FontWeight="Bold" Text="{Binding Path=SearchModel.SearchTerm}" />
+				<StackPanel.Resources>
+					<Style TargetType="StackPanel">
+						<Style.Triggers>
+							<DataTrigger Binding="{Binding Path=IsReady}" Value="True">
+								<Setter Property="Background" Value="#FFB9EAB9" />
+								<Setter Property="TextBlock.Text" Value="Search Results for:" />
+							</DataTrigger>
+						</Style.Triggers>
+					</Style>
+
+				</StackPanel.Resources>
+			</StackPanel>
+		</ContentControl>
+
+
+		<ListView x:Name="ListBoxResults"
+		          Grid.Row="1"
+		          VerticalAlignment="Stretch"
+		          HorizontalContentAlignment="Stretch"
+		          VerticalContentAlignment="Stretch"
+		          Panel.ZIndex="1"
+		          AlternationCount="6"
+		          Background="Transparent"
+		          ItemsSource="{Binding Path=SearchResults}"
+		          ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+		          ScrollViewer.VerticalScrollBarVisibility="Disabled"
+		          SelectionMode="Multiple">
+
+			<ListView.Resources>
+
+				<LinearGradientBrush x:Key="BorderColor" StartPoint="0,0" EndPoint="0,1">
+					<GradientStop Offset="0.05" Color="#FF040F17" />
+					<GradientStop Offset="0.07" Color="#FF4192C9" />
+					<GradientStop Offset="1" Color="#FF4E9BC5" />
+				</LinearGradientBrush>
+
+				<AlternationConverter x:Key="BackgroundConverter">
+					<SolidColorBrush Color="#FFEEDAB6" />
+					<SolidColorBrush Color="#FFCEF5C0" />
+					<SolidColorBrush Color="#FFC4E8F5" />
+					<SolidColorBrush Color="#FFF1F7C8" />
+					<SolidColorBrush Color="#FFD4B4F3" />
+					<SolidColorBrush Color="#FFBEE8A6" />
+				</AlternationConverter>
+
+				<!--  Initialize Multiband Convertor  -->
+				<t:MultiBindConvertor x:Key="MultiBindConvertor" />
+
+				<DataTemplate x:Key="DefaultItemTemplate">
+					<Border x:Name="Border"
+					        HorizontalAlignment="Stretch"
+					        Background="{Binding RelativeSource={RelativeSource AncestorType={x:Type ListViewItem},
+					                                                            Mode=FindAncestor},
+					                             Path=(ItemsControl.AlternationIndex),
+					                             Converter={StaticResource BackgroundConverter}}"
+					        CornerRadius="7">
+						<DockPanel x:Name="NumberOfResultsStack" Width="Auto">
+							<TextBlock HorizontalAlignment="Center"
+							           DockPanel.Dock="Top"
+							           Text="{Binding ObjectType}" />
+							<Label HorizontalAlignment="Center"
+							       Content="{Binding Path=SearchResults.Count}"
+							       DockPanel.Dock="Bottom" />
+						</DockPanel>
+
+					</Border>
+				</DataTemplate>
+
+				<DataTemplate x:Key="SelectedItemTemplate">
+					<Border MaxHeight="{Binding ElementName=MainGrid,
+					                            Path=RowDefinitions[1].ActualHeight}"
+					        Background="{Binding RelativeSource={RelativeSource AncestorType={x:Type ListViewItem},
+					                                                            Mode=FindAncestor},
+					                             Path=(ItemsControl.AlternationIndex),
+					                             Converter={StaticResource BackgroundConverter}}"
+					        CornerRadius="7"
+					        Padding="3">
+						<DockPanel Width="Auto"
+						           Margin="4"
+						           HorizontalAlignment="Stretch"
+						           VerticalAlignment="Stretch"
+						           ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+						           ScrollViewer.VerticalScrollBarVisibility="Disabled">
+							<TextBlock Name="ObjectCategory"
+							           Grid.Row="0"
+							           Width="Auto"
+							           Margin="5,0,0,5"
+							           DockPanel.Dock="Top"
+							           FontWeight="Bold"
+							           Foreground="Black"
+							           Text="{Binding ObjectType}" />
+							<ListView x:Name="ListViewResult"
+							          Grid.Row="1"
+							          Margin="5"
+							          DockPanel.Dock="Bottom"
+							          ItemsSource="{Binding RelativeSource={RelativeSource TemplatedParent},
+							                                Mode=OneWay,
+							                                Path=DataContext.SearchResults}"
+							          SelectionMode="Extended" PreviewKeyDown="ListViewResult_OnPreviewKeyDown">
+
+								<ListView.ItemTemplate>
+									<DataTemplate>
+										<TextBlock Name="textBlock"
+										           Text="{Binding Path=Name}"
+										           ToolTip="{Binding Path=Episode}">
+
+											<TextBlock.InputBindings>
+												<MouseBinding Command="{Binding Path=DataContext.DoubleClickCommand, ElementName=ListBoxResults}" Gesture="LeftDoubleClick">
+													<MouseBinding.CommandParameter>
+														<MultiBinding Converter="{StaticResource MultiBindConvertor}">
+															<Binding ElementName="textBlock" Path="Text" />
+															<Binding ElementName="textBlock" Path="ToolTip" />
+															<Binding ElementName="ObjectCategory" Path="Text" />
+														</MultiBinding>
+													</MouseBinding.CommandParameter>
+												</MouseBinding>
+
+
+											</TextBlock.InputBindings>
+
+										</TextBlock>
+									</DataTemplate>
+								</ListView.ItemTemplate>
+
+								<i:Interaction.Triggers>
+									<i:EventTrigger EventName="PreviewKeyDown">
+										<mvvmCommand:EventToCommand Command="{Binding Path=DataContext.KeyDownCommand, ElementName=ListBoxResults}">
+											<mvvmCommand:EventToCommand.CommandParameter>
+												<Binding ElementName="ListViewResult" Path="SelectedItems" />
+											</mvvmCommand:EventToCommand.CommandParameter>
+										</mvvmCommand:EventToCommand>
+									</i:EventTrigger>
+								</i:Interaction.Triggers>
+							</ListView>
+						</DockPanel>
+					</Border>
+				</DataTemplate>
+
+
+
+
+			</ListView.Resources>
+
+			<ListView.ItemContainerStyle>
+				<Style TargetType="ListViewItem">
+					<!--  set properties for all items  -->
+					<Setter Property="Margin" Value="0,2,0,2" />
+
+					<Setter Property="ContentTemplate" Value="{StaticResource DefaultItemTemplate}" />
+
+					<!--  <Setter Property="IsHitTestVisible" Value="False"/>  -->
+					<Style.Resources>
+
+						<Style TargetType="Border">
+							<Setter Property="CornerRadius" Value="7" />
+						</Style>
+					</Style.Resources>
+
+					<Style.Triggers>
+
+						<Trigger Property="IsSelected" Value="True">
+							<!--  change what the selected item looks like  -->
+							<Setter Property="ContentTemplate" Value="{StaticResource SelectedItemTemplate}" />
+							<Setter Property="VerticalAlignment" Value="Stretch" />
+						</Trigger>
+
+
+
+						<DataTrigger Binding="{Binding Path=SearchResults.Count}" Value="0">
+							<Setter Property="Visibility" Value="Collapsed" />
+							<Setter Property="IsSelected" Value="False" />
+
+						</DataTrigger>
+
+						<DataTrigger Binding="{Binding Path=IsReady}" Value="True">
+
+							<Setter Property="Border.BorderBrush" Value="{StaticResource BorderColor}" />
+							<Setter Property="Border.BorderThickness" Value="2" />
+						</DataTrigger>
+					</Style.Triggers>
+
+				</Style>
+
+			</ListView.ItemContainerStyle>
+
+
+		</ListView>
+
+		<ContentControl Name="LoadingControl"
+		                Grid.Row="1"
+		                Panel.ZIndex="0">
+			<ContentControl.Resources>
+				<Storyboard x:Key="Storyboard1" RepeatBehavior="Forever">
+					<DoubleAnimationUsingKeyFrames BeginTime="00:00:00"
+					                               Storyboard.TargetName="ellipse"
+					                               Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[2].(RotateTransform.Angle)">
+						<SplineDoubleKeyFrame KeyTime="00:00:02" Value="360" />
+					</DoubleAnimationUsingKeyFrames>
+				</Storyboard>
+			</ContentControl.Resources>
+			<ContentControl.Triggers>
+				<EventTrigger RoutedEvent="FrameworkElement.Loaded">
+					<BeginStoryboard Storyboard="{StaticResource Storyboard1}" />
+				</EventTrigger>
+			</ContentControl.Triggers>
+			<Grid>
+				<Ellipse x:Name="ellipse"
+				         Height="{Binding Path=ActualWidth,
+				                          ElementName=ellipse}"
+				         MaxWidth="100"
+				         MaxHeight="100"
+				         Margin="10,10,10,10"
+				         HorizontalAlignment="Stretch"
+				         Opacity="0.2"
+				         RenderTransformOrigin="0.5,0.5"
+				         StrokeThickness="20">
+					<Ellipse.RenderTransform>
+						<TransformGroup>
+							<ScaleTransform />
+							<SkewTransform />
+							<RotateTransform />
+						</TransformGroup>
+					</Ellipse.RenderTransform>
+					<Ellipse.Stroke>
+						<LinearGradientBrush StartPoint="0.555,0.003" EndPoint="0.445,0.997">
+							<GradientStop Offset="0" Color="White" />
+							<GradientStop Offset="1" Color="#FF0052FF" />
+						</LinearGradientBrush>
+					</Ellipse.Stroke>
+				</Ellipse>
+			</Grid>
+			<ContentControl.Style>
+				<Style TargetType="ContentControl">
+					<Setter Property="Visibility" Value="Collapsed" />
+					<Style.Triggers>
+
+
+						<DataTrigger Binding="{Binding Path=IsReady}" Value="False">
+							<Setter Property="Visibility" Value="Visible" />
+						</DataTrigger>
+						<DataTrigger Binding="{Binding Path=SearchModel.SearchTerm}" Value="{x:Null}">
+							<Setter Property="Visibility" Value="Collapsed" />
+						</DataTrigger>
+
+
+					</Style.Triggers>
+				</Style>
+			</ContentControl.Style>
+		</ContentControl>
+
+	</Grid>
+</UserControl>

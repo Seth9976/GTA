@@ -1,0 +1,60 @@
+﻿<rsg:RsWindow x:Class="RSG.Editor.Controls.Customisation.RsCustomiseWindow"
+              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:commands="clr-namespace:RSG.Editor.SharedCommands;assembly=RSG.Editor"
+              xmlns:local="clr-namespace:RSG.Editor.Controls.Customisation"
+              xmlns:res="clr-namespace:RSG.Editor.Controls.Resources"
+              xmlns:rsg="clr-namespace:RSG.Editor.Controls"
+              Title="Customise"
+              Width="1200"
+              Height="475"
+              ResizeMode="CanResize"
+              ShowHelpButton="True"
+              SnapsToDevicePixels="True"
+              WindowStartupLocation="CenterOwner"
+              x:ClassModifier="internal">
+
+    <rsg:RsWindow.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+    </rsg:RsWindow.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TabControl Grid.Row="1"
+                    Margin="12,0,12,0"
+                    ItemsSource="{Binding Containers}"
+                    SelectedIndex="0"
+                    TabStripPlacement="Bottom">
+            <TabControl.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Text="{Binding Header}"/>
+                </DataTemplate>
+            </TabControl.ItemTemplate>
+            <TabControl.Resources>
+                <DataTemplate DataType="{x:Type local:ToolBarTrayViewModel}">
+                    <local:ContainerCollectionEditor/>
+                </DataTemplate>
+                <DataTemplate DataType="{x:Type local:MenuBarViewModel}">
+                    <local:ContainerCollectionEditor/>
+                </DataTemplate>
+            </TabControl.Resources>
+        </TabControl>
+
+        <StackPanel Grid.Row="2"
+                    HorizontalAlignment="Right"
+                    Orientation="Horizontal">
+            <Button Margin="10,10,10,10"
+                    HorizontalAlignment="Right"
+                    Command="{x:Static local:CustomViewCommands.ResetAll}"
+                    Content="{x:Static res:CustomisationResources.ResetAllButtonText}"
+                    ToolTip="{x:Static res:CustomisationResources.ResetAllButtonToolTip}"
+                    ToolTipService.ShowDuration="15000"
+                    ToolTipService.ShowOnDisabled="True" />
+        </StackPanel>
+    </Grid>
+</rsg:RsWindow>

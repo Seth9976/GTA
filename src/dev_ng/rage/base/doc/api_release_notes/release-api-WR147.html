@@ -1,0 +1,151 @@
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>DEPRECATED void SetUseRotationForPrimarySecondaryRollOnly(bool b);<br><br>This function is no longer necessary.  Use crIKGoal.SetUseOrientation(bool b) instead.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added HasNilFields()<br>Added HasField()<br>Added GetSize()<br>Added CopyTo()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Removed RL_XBOX_TITLE_ID global var</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added GetRank()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Not an API change in the stricted sense, but you <b>MUST</b> clean up resourced objects properly during "online" resource builds (delete the toplevel object between SaveBuild and EndBuild) now or you'll run into problems on WIN32PC builds.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added the following functions to crIKLimb:<br><br>	// PURPOSE: Sets how much of the roll/twist rotation is transfered onto<br>	// the upper mid bones post IK solve [0..1] 0-&gt;100%<br>	void SetTransferToUpperMid(float f);<br><br>	// PURPOSE: Sets how much of the roll/twist rotation is transfered onto<br>	// the lower mid bones post IK solve [0..1] 0-&gt;100%<br>	void SetTransferToLowerMid(float f);<br><br>	// PURPOSE: Sets how much of the roll/twist rotation on the appendage is<br>	// transfered onto the lower mid bones post IK solve [0..1] 0-&gt;100%<br>	void SetTransferToLowerMidFromAppendage(float f);<br><br>Removed void SetTransferToMid(float f) from crIKSolverGleicherLimb</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>api changes from current release</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added private pgStreamer&lt;class T&gt;::InplaceBuild(...)<br>Added public pgStreamer&lt;class T&gt;::InplaceLoad(...)<br>Added public pgRscBuilder::InplaceBuild(...)</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Renamed the following functions on crIKLimb<br><br>SetTransferToUpperMid -&gt; SetTransferRollToUpperMid<br>SetTransferToLowerMid -&gt; SetTransferRollToLowerMid <br>SetTransferToLowerMidFromAppendage -&gt; SetTransferRollFromAppendage</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added grmShaderGroup::UpdateTextureReferences.  Call this on any shader group if you have updated any underlying texture references and it will reconnect the shaders to the new version of the texture.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added pgStreamableBase::GetOutOfMemoryFlag and ClearOutOfMemoryFlag.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>crBoneDataIterator::GetCurrent()<br>crBoneDataIterator::GetPrev()<br>crBoneDataIterator::GetRoot()<br>crBoneDataIterator::GetFirst()<br>crBoneDataIterator::GetLast()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Removed grcViewport::GetCompositeTranspose<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>No visible changes, but behavior is more consistent with FXLite now.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added accessors to set the limits on head and spine acceleration and speed.  The default value is 0 which means no speed limit and instant acceleration.<br><br>void crIKHead::SetMaxAnglularVelocity(float f) ;<br>float crIKHead::GetMaxAnglularVelocity() const ;<br><br>void crIKHead::SetMaxAngularAcceleration(float f) ;<br>float crIKHead::GetMaxAnglularAcceleration() const ;<br><br>void crIKSpine::SetMaxAnglularVelocity(float f) ;<br>float crIKSpine::GetMaxAnglularVelocity() const ;<br><br>void crIKSpine::SetMaxAnglularAcceleration(float f) ;<br>float crIKSpine::GetMaxAnglularAcceleration() const ;<br><br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Sound definitions that were using RepeatingFields have been updated to use CompositeFields.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Made void ReleasePCRenderTarget() public</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>You must call grmShaderGroup::UpdatePresets on any shader group that contains a preset that may have been edited.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added grmShader::GetFirstShaderVar which returns the head of the linked list of per-shader variables; these structures contain the original values the shader was configured with.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added ClearValues()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>- removed rage::Matrix44::I; added rage::M44_IDENTITY.  This makes it consistant with the matrix34 identity matrix (rage::M34_IDENTITY).</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added GetVar variants for bool, float, Vector*, Matrix* types.<br><br>
+Added grmShaderVar::SetDefault which allows you to retrieve the default value for a grmShaderVar from the underlying effect.<br><br>
+</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added constructor that taks a pointer to a caller-allocated buffer that will be used as the allocator's heap.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Deprecated the following:<br>WriteU32(),WriteS32(),WriteU16(),WriteS16(),WriteU8(),WriteS8(),ReadUns32(),ReadS32(),ReadU16(),ReadS16(),ReadU8(),ReadS8()<br><br>Added NET_MESSAGE_DECL_ID macro - takes an explicit message id.<br><br>Added various incarnations of:<br>ReadUns(),ReadInt(),ReadBool(),ReadFloat(),ReadStr()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added implementations of Read*/Write* that take a non-const reference to the destination.  This is a convenience that allows easier cut/paste of Read/Write functions.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>// PURPOSE: Determine whether a vector is equal to the origin.<br>// RETURNS: a vector containing the test result, values have either all bits cleared for false or all bits set for true<br>// SEE ALSO: IsNonZero, IsZero<br>Vector3 Vector3::IsZeroV() const;<br><br>// PURPOSE: Determine whether a vector is equal to the origin.<br>// RETURNS: a vector containing the test result, values have either all bits cleared for false or all bits set for true<br>// NOTES: This function also compares the w component if it is present<br>// SEE ALSO: IsNonZero, IsZero<br>Vector3 Vector3::IsZeroV4() const;<br><br>// PURPOSE: Determine whether a vector is equal to another vector.<br>// PARAMS<br>//   a - The other vector.<br>// RETURNS: a vector containing the test result, values have either all bits cleared for false or all bits set for true<br>// SEE ALSO: IsNotEqual,IsClose,IsEqual<br>Vector3 Vector3::IsEqualV(Vector3Param a) const;</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>	// PURPOSE: Sets a transform representing the relative situation of the<br>	// point you wish to align with the goal to the bone the solver affects.<br>	// <br>	// EXAMPLES:<br>	// Set this to the offset and orientation of the sole of the shoe relative to<br>	// the ankle bone to correctly place and align the sole of the shoe on the ground.<br>	// Likewise this can be set to the offset and orientation of the palm relative<br>	// to the wrist bone to correctly place the palm on surfaces.<br>	// Also this can be set to the offset of the eyes relative to the head bone<br>	// so that when orienting the head to look at a point it bases the angle off the<br>	// position of the goal relative to the eyes instead of the head.<br><br>	void crIKSolverBase::SetGoalAdjustment(const Situation &adjust);<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>phImpact::Iterator::operator bool() is gone, replaced by phImpact::Iterator::AtEnd().</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>- added support for more than 1 channel dimension to BlendDatabase (setChannelDimension() becomes addChannelDimension())</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>None visible, as long as you use grcSetup to manage your scene.<br></p>
+<!--END_BLOCK:API CHANGES-->

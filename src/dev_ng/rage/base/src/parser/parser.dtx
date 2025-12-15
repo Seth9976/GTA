@@ -1,0 +1,4378 @@
+@@Overview
+* Overview *
+The Rage Parser module has two primary features, a way of reading and writing files in a standarized format and a reflection system
+to generate and store metadata about C++ classes and their member variables.
+
+The contents of the files that the parser reads and writes can be defined
+arbitrarily at runtime, or could be representations of C++ structures that can be automatically loaded and saved.
+
+When using the parser's reflection system, as well as automating the process of loading and saving C++ structures to files the 
+metadata can also be used for other purposes like building widgets, sending network data, or script binding. Adding reflection to your class 
+adds no overhead to the class instances, and has a small overhead for storing the class and class member information.
+
+The parser is divided into a number of levels:
+<table>
+----------      -------------------------------------------
+Layer 2         Structure I/O and Reflection
+Layer 1         Tree I/O
+Layer 0         Stream I/O (found in parsercore)
+</table>
+
+From top down, here is a brief description of the layers.
+
+Layer 2: Structure I/O lets you describe the your class or structure using the parser metadata objects. Once the parser metadata exists you can
+do many things to this structure automatically, like reading, writing, initialization and widget creation. If you need to serialize C++
+structures this is a good layer to use. The parser metadata objects also provide reflection facilities which can be used for other
+purposes, like building widgets for your C++ structures.  Structure I/O uses Layer 1 and Layer 0 for serialization. The main objects for
+this layer are parStructure, parMember, and parInstanceVisitor.
+
+Layer 1: Tree based I/O lets you manipulate a tree structure that can hold arbitrary data. Each node in the tree has an element
+(containing a name and a set of attribute=value pairs), and can have a set of child nodes or raw data. The main objects for this 
+layer are parTree and parTreeNode.
+
+Layer 0: Stream based I/O is the lowest level access to the parser system. Here you read and write data an element at a time. 
+The input and output formats can be XML or RBF (Rage Binary Format). The main objects for this layer are parElement and parStream.
+
+@@terminology
+<TITLE Terminology>
+<b>Data Inheritance</b> - The ability to load data for a single structure from multiple sources. Each data source can refer to a parent
+				source, so generic settings can be specified in the parent source and they can be overridden by more specific settings
+				in a child source. 
+
+<b>Element</b> - A name and a list of attributes, essentially what you'd find between <> brackets in XML. Note that this does not
+				include child elements or character data.
+				
+<b>Member</b> - One of the data items in a structure. AKA member variable, instance variable, field, etc.
+
+<b>Node</b> - A node is an element, plus <i>either</i> child nodes or character data, but not both.
+
+<b>Owning Pointer</b> - This pointer owns the object it points to. In other words when the pointer is deleted,
+			the object it points to should also be deleted. AKA custodial pointer.
+
+<b>Parsable Structure</b> - A C++ class or struct that has runtime metadata associated with it.
+
+<b>Runtime Metadata</b> - C++ objects (parStructure, parMember, and related classes) that describe a structure and it's members.
+
+<b>Structure</b> - A C++ class or struct (they are treated identically by the parser).
+
+<b>Structure Instance</b> - An instance of a C++ class or struct.
+
+<b>XML Metadata</b> - The XML data embedded in comments in a .psc file (usually <structdef>s) that are used to generate
+					the Runtime Metadata.
+
+@@reflection
+<TITLE Reflection in the parser>
+
+When you make a C++ struct or class parsable with the Structure I/O layer of the parser (by using 
+a <c>PAR_PARSABLE</c> macro in the class and writing the XML metadata in the .psc file) the parCodeGen tool will generate
+<i>runtime metadata</i>. This is data that describes each structure and all of the structure's members.
+
+The parStructure metadata for each structure includes:
+	* Name
+	* Size
+	* Factory function (optional) - for creating instances of that structure
+	* Member list
+	* Base class (optional)
+	* Delegate list (optional)
+	
+Name - this is a name the parser uses to refer to the structure. It does not have to match the actual name. For example <c>rage::rmPtfxKeyframe</c> 
+could have the parser name <c>'ptxKeyframe'</c>
+
+Size - size in bytes of the structure
+
+Factory function - For structures that are defined as constructible (the default) a factory function is generated to create instances 
+of that structure.
+
+Member list - A list of parMember subclasses.
+
+Base class - Each structure can have a single base class for parser purposes. The structure can actually use C++ multiple inheritance
+but the parser can only use one of those bases. (Footnote: the parStructure also stores a the offset of the base class from the beginning
+of this structure. Typically this is 0 but is non-0 in some multiple inheritance situations)
+
+Delegate list - The parStructure stores a map of (string -> atDelegate)s that it uses to implement callbacks for certain parser events.
+For example if you specify an <c>onPreSave</c> callback a new entry will be created that maps the string "PreSave" to a delegate that wraps your callback
+function. <c>parStructure::Invoke()</c> is used to call one of these callbacks and if the callback is one of the structure's methods we retarget
+the delegate so it calls the method with the correct <c>this</c> object. You can think of this essentially as a runtime definable and mutable
+virtual table for each parsable structure. 
+
+The parMember metadata for each member includes:
+	* Name
+	* Offset
+	* Type and Subtype
+	* Flags
+	* VisitFlags
+	* Type specific data
+	
+Name - This is the name the parser uses to refer to the member. This matches the actual member name, except that any leading "m_" is stripped off.
+
+Offset - The offset from the beginning of the structure for this member.
+
+Type and Subtype - The type identifies what major data type this is, e.g. a float, an int, an array, a structure. The subtypes are 
+type specific and don't always exist. Subtypes are used to define, for example, the implementation details for an array (is it a
+Type*, an atArray<Type>, a Type[N], etc.)
+
+VisitFlags - These define which of the members are visible to a parInstanceVisitor. By default all the visit flags are true, which means any
+vistor can see that member. In some cases you may want to hide the member from certain visitors (e.g. a member that should be loaded and
+saved but shouldn't have widgets created for it). See the Visitors section for more info.
+
+Type specific data - Most parMember subclasses have additional data. Numeric types have min, max, and init values. Array types
+have another parMember that describes the contents of the array (as opposed to describing the array itself). Map types have two child
+parMembers, one describing the key and one describing the value. Enum members have a list of strings representing the enumerated values. 
+
+@@visitors
+<TITLE Visitors>
+
+Visitors are a powerful way of manipulating parsable data structures. A parInstanceVisitor object can take any parsable data structure 
+iterate over each of the members, and each of the contained or referenced structures, calling parInstanceVisitor member functions
+on each one. By defining a subclass of parInstanceVisitor and overriding it's member functions you can add functionality to each 
+type of member of the parsable structure.
+
+This is like adding a virtual function to every parsable data structure, without having to change that data structure's 
+definition.
+
+A simple example:
+
+The parXmlWriterVisitor derives from parInstanceVistor. It overrides the <c>Vec2VMember()</c> member function. When <c>parXmlWriterVisitor::Visit</c> is
+called on <i>any</i> parsable data structure, all of the Vec2Vs in that data structure, and potentially in any referenced data structure
+are passed in as arguments to <c>Vec2VMember()</c> along with the metadata for each of those members. 
+
+The implementation of parXmlWriterVisitor::Vec2VMember is:
+
+<code>
+void parXmlWriterVisitor::Vec2VMember(Vec2V& data, parMemberVector& metadata)
+{
+	Indent();
+	fprintf(m_Stream, "<%s x=\"%f\" y=\"%f\"/>\n", metadata.GetName(), data.x, data.y);
+}
+</code>
+
+This lets us write out any structure without generating specific code for each of the structure's we're operating on.
+
+Likewise we can initialize data structures, create widgets for them, build parTrees, etc.
+
+Anyone can make use of parInstanceVisitor. For example if you have a complex object hierarchy but need to run validation
+functions on one specific type: <c>propLight</c>. Rather than making a virtual <c>Validate()</c> for every type in the object graph you can make a
+validation visitor. In that visitor's <c>BeginStructMember()</c> you could have something like this:
+
+<code>
+bool propLightValidationVisitor::BeginStructMember(void* structAddr, parMemberStruct& metadata)
+{
+	if (metadata.GetConcreteStructure(structAddr).IsSubclassOf("propLight"))
+	{
+		reinterpret_cast<propLight*>(structAddr)->CheckLightValues();
+	}
+	return true; // recurse into nested structures
+}
+</code>
+
+Calling <c>propLightValidationVisitor::Visit()</c> on the top of the object graph would then call <c>CheckLightValues</c> for each of the propLights
+in that hierarchy, without any changes necessary to the hierarchy objects themselves.
+
+Visitor methods:
+
+There are a number of virtual methods in visitor that a visitor subclass can override. The most useful of these are the *Member()
+functions (<c>IntMember</c>, <c>VectorMember</c>, etc). The default implementations of these functions call more general methods, so you can
+choose how specific you want to be when visiting a structure.
+
+For example the <c>IntMember()</c> calls <c>SimpleMember()</c> (also used for other scalar types), which calls <c>AnyMember()</c>. 
+
+This is useful if you don't care about the specific representation for some of your data... for example if you're writing out strings
+you can override the <c>StringMember()</c> method and don't need to worry about the distinction between atString, char* and char[]. But
+if that distinction is significant you can override <c>AtStringMember()</c>, <c>PointerStringMember()</c>, and <c>MemberStringMember()</c> respectively.
+
+Additional data:
+
+There are two member variables that the base class visitor maintains that can be useful in your visitor's Member functions 
+(i.e. <c>IntMember</c>, <c>StringMember</c>, <c>BeginStructMember</c> etc.):
+
+<c>m_ContainingStructureAddress</c> - This is the address of the structure that's currently being visited. From the perspective of a member
+variable, this is the structure the variable is a member of.
+<c>m_ContainingStructureMetadata</c> - This is the parStructure that describes the structure that contains the current member.
+
+Array elements are considered members of the same structure that the array itself is a member of, even if the array is "externally" allocated
+(i.e. the array contents are not part of the structure, but are located elsewhere in memory). Normally this won't matter to the user, 
+but if the distinction does matter, you can check the array (parMemberArray::HasExternalStorage()) or the address of the member (is it between
+m_ContainingStructureAddress and m_ContainingStructureAddress + m_ContainingStructureMetadata->GetSize()?)
+
+
+Controlling iteration:
+
+You can control the way the visitor does iteration in a number of ways. For members that have child members (structs, arrays, maps, and pointers)
+the visitor calls a pair of functions, Begin*Member() and End*Member(). The Begin function returns a bool, if it returns <c>true</c> then
+iteration continues in the contained (or referenced) object. So for example if <c>BeginStructMember()</c> is called and it returns <c>true</c>,
+then we continue visiting all of the members of the nested struct.
+
+We also provide two ways to stop iteration early. The visitor has two methods, <c>SkipSiblings()</c> and <c>EndTraversal()</c>. <c>SkipSiblings()</c> will
+stop iteration of any sibling members, but will continue iteration normally after that. This works for both the list of members
+in a structure and the list of elements in an array.
+In the sample code above calling <c>SkipSiblings()</c>
+in the <c>Vec2VMember</c> function will skip over the <c>tokens</c> and <c>next</c> members. Calling <c>SkipSiblings</c> in the first <c>IntMember()</c> function will
+skip over the second call.
+
+<c>EndTraversal()</c> will stop all iteration, but all of the nested End*Member functions still get called.
+
+An example sequence of calls:
+
+<code>
+class MoreData { int a; }
+
+class ListItem
+{
+	Vec2V position;
+	int tokens[2];
+	MoreData moreData; 
+	ListItem* next;
+};
+
+ListItem s, t;
+s.next = &t;
+t.next = NULL;
+
+myVisitor.Visit(s);
+</code>
+
+This results in the following sequence of calls (if we always return <c>true</c> from the Begin functions).
+Normally you would not need to override VisitStructure or VisitMember, they are here to make the call sequence
+more explicit.
+
+<code>
+BeginToplevelStruct(s);
+VisitStructure(s);
+	VisitMember(s.position);
+	    Vec2VMember(s.position);
+	VisitMember(s.tokens)
+	    BeginArrayMember(s.tokens, &s.tokens[0], 2);
+			VisitMember(s.tokens[0]);
+			    IntMember(s.tokens[0]);
+			VisitMember(s.tokens[1]);
+				IntMember(s.tokens[1]);
+		EndArrayMember(s.tokens, &s.tokens[0], 2);
+	VisitMember(s.moreData);
+		BeginStructMember(s.moreData);
+		VisitStructure(s.moreData);
+			VisitMember(s.moreData.a);
+				IntMember(s.moreData.a);
+		EndStructMember(s.moreData);
+	VisitMember(s.next);
+	    BeginPointerMember(s.next);
+		    BeginStructMember(s.next);
+		VisitStructure(s.next);
+			VisitMember(s.next->position);
+				Vec2VMember(s.next->position);
+			VisitMember(s.next->tokens);
+		        BeginArrayMember(s.next->tokens, &s.next->tokens[0], 2);
+					VisitMember(s.next->tokens[0]);
+					    IntMember(s.next->tokens[0]);
+					VisitMember(s.next->tokens[1]);
+				        IntMember(s.next->tokens[1]);
+		        EndArrayMember(s.next->tokens, &s.next->tokens[0], 2);
+		    VisitMember(s.next->moreData);
+				BeginStructMember(s.next->moreData);
+				VisitStructure(s.next->moreData);
+					VisitMember(s.next->moreData.a);
+						IntMember(s.next->moreData.a);
+				EndStructMember(s.next->moreData)
+		    VisitMember(s.next->next);
+		        BeginPointerMember(s.next->next);
+		        EndPointerMember(s.next->next);
+	    EndPointerMember(s.next);
+		    EndStructMember(s.next);
+EndToplevelStruct(s); 
+</code>
+
+
+Drawbacks of using visitors:
+
+Visitors are slower than using virtual functions.
+
+You potentially have to do a lot of casting from void* (though in some cases the visitor handles this for you and passes references
+to usable types)
+
+
+@@data_inheritance
+<TITLE Data Inheritance in the parser>
+
+Any parsable structure can optionally use the parser's Data Inheritance facility. This changes how structures are loaded and created 
+by the parser to allow you to split a structure's data over multiple files. A typical use for this feature is to be able to put generic
+settings in one file and have multiple child files just store a reference to the parent and the differences from that parent.
+
+To use data inheritance for your structure, add <c>usesdi="true"</c> to the <c>\<structdef></c> tag in the XML metadata. After that, whenever we load
+an instance of that structure we check for a <c>parent</c> attribute. This attribute identifies a file that we load before loading any of the
+data from the first file. The file identified with a parent node can itself have a parent file.
+
+Something important to note is that Data Inheritance currently only affects loading. We don't track which data member was loaded from
+which file, so if you save the structure the normal way through the parser the saved file will contain no parent information and will
+specify all of its member values. Likewise after loading both a parent and child file into seperate instances 
+there is no link between the two so even if a data member in the child file originally came from the parent file, changing the data
+in the parent instance does not affect the child instance.
+
+Simple example:
+<code>
+Objects.psc:
+  <\?xml version="1.0"?>
+  <\ParserSchema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="schemas/parsermetadata.xsd">
+    <structdef type="PhysicsSettings" usedi="true">
+      <float name="m_Weight"/>
+      <float name="m_Friction"/>
+      <float name="m_Bounciness"/>
+      <string name="m_Material" type="atString"/>
+    <\/structdef>
+
+    <structdef type="Prop" usedi="true">
+      <string name="m_Name" type="atString"/>
+      <float name="m_Price"/>
+      <struct name="m_PhysicalProperties" type="PhysicsSettings"/>
+    <\/structdef>
+  </ParserSchema>
+	
+default.prop:
+	<Prop>
+		<Name>default<\/Name>
+		<Price value="100.0"/>
+		<PhysicalProperties>
+			<Weight value="1.0"/>
+			<Friction value="1.0"/>
+			<Material>default<\/Material>
+		<\/PhysicalProperties>
+	<\/Prop>
+
+crate_simple.prop:
+	<Prop parent="default.prop">
+		<Name>crate<\/Name>
+		<PhysicalProperties>
+			<Weight value="2.0"/>
+		<\/PhysicalProperties>
+	<\/Prop>
+</code>
+	
+In this example, if you load crate_simple.prop the parser sees the <c>parent</c> attribute and loads the referenced file, default.prop first.
+Then it resumes loading the crate_simple.prop file. The end result is a structure that gets values from default.prop, and those values get overridden 
+with values from crate_simple.prop if they are present - so the final object is:
+
+<code>
+	<Prop>
+		<Name>crate<\/Name>					// from crate.prop
+		<Price value="100.0"/>				// from default.prop
+		<PhysicalProperties>
+			<Weight value="2.0">			// from crate.prop
+			<Friction value="1.0">			// from default.prop
+			<Bounciness value="???">		// Not specified in any file - uses default value
+			<Material>default<\/Material>	// from default.prop
+		<\/PhysicalProperties>
+	<\/Prop>
+</code>
+
+Multiple parents:
+
+Each element can only have one <c>parent</c> attribute, but its possible for some nodes in a data file to have multiple parents because
+<c>parent</c> attributes can occur on any element in the file that represents a structure (or pointer to a structure), 
+not just the first one. Consider this example using the same structures as above:
+
+<code>
+core_mp1.prop:
+	<Prop>
+	  <Name>Unnamed<\/Name>
+	  <Price value="100.0"/>
+	  <PhysicalProperties>
+		<Weight value="1.0"/>
+		<Friction value="1.0"/>
+		<Bounciness value="0.5"/>
+		<Material>default<\/Material>
+	  <\/PhysicalProperties>
+	<\/Prop>
+
+woodPhysics.phys:
+	<PhysicsSettings>
+	  <Friction value="2.0"/>
+	  <Material>standard_wood<\/Material>
+	<\/PhysicsSettings>
+
+crate_multiparent1.prop:
+	<Prop parent="core_mp1.prop">
+	  <Name>crate<\/Name>
+	  <PhysicalProperties parent="woodPhysics.phys">
+		<Weight value="3.0"/>
+		<Material>wood_planks<\/Material>
+	  <\/PhysicalProperties>
+	<\/Prop>
+
+</code>
+
+In this case, the <c>Material</c> for crate.prop has 2 parents. You can think of loading happening from outside in. So the outside 
+file (core_mp1.prop) is loaded first, and then the inside file (woodPhysics.phys) is loaded later. Which means that the <c>Material</c> is last
+set from woodPhysics.phys, so that's the one that's used.
+
+The final object looks like this:
+<code>
+<Prop>
+	<Name>crate<\/Name>				// From crate_multiparent1.prop
+	<Price value="100.0"/>			// From core_mp1.prop
+	<PhysicalProperties>
+		<Weight value="3.0"/>		// From crate_multiparent1.prop
+		<Friction value="2.0"/>		// From woodPhysics.prop
+		<Bounciness value="0.5"/>	// From core_mp1.prop
+		<Material>wood_planks<\/Material>	// From crate_multiparent1.prop
+	<\/PhysicalProperties>
+<\/Prop>
+</code>
+
+If you wanted the overriding to work the other way, that is if you had a basicPhysics.phys file that represents tunings for all 
+physical objects but wooden.prop needs to change some of those standard physics tunings to be more prop-specific, then you can do this:
+
+<code>
+basicPhysics.phys:
+	<PhysicsSettings>
+	  <Weight value="1.0"/>
+	  <Friction value="1.0"/>
+	  <Bounciness value="0.5"/>
+	<\/PhysicsSettings>
+
+core_mp2.prop:
+	<Prop>
+	  <Name>Unnamed<\/Name>
+	  <Price value="100.0"/>
+	  <PhysicalProperties parent="basicPhysics.phys">
+		<Material>standard_prop<\/Material>
+		<Friction value="2.0"/>
+	  <\/PhysicalProperties>
+	<\/Prop>
+
+crate_multiparent2.prop:
+	<Prop parent="core_mp2.prop">
+	  <Name>crate<\/Name>
+	  <PhysicalProperties>
+		<Bounciness value="2.5"/>
+	  <\/PhysicalProperties>
+	<\/Prop>
+</code>
+
+So we'd start loading crate_multiparent2.prop, see the <c>parent</c>, and load core_mp2.prop first. While loading that file we see that <c>PhysicalProperies</c> has a
+<c>parent</c>, basicPhysics.phys, so we load that and set <c>Weight</c>, <c>Friction</c> and <c>Bouncyness</c>. Popping back up to core_mp2.prop we load <c>Material</c>
+and <c>Friction</c> (overwriting any previous friction value), and then finally back to create.prop we load <c>Bouncyness</c>, overwriting any previous value.
+
+The final object would be:
+<code>
+<Prop>
+	<Name>crate<\/Name>			// From crate_multiparent2.prop
+	<Price value="100.0"/>		// From core_mp2.prop
+	<PhysicalProperties>
+		<Weight value="1.0"/>	// From basicPhysics.phys
+		<Friction value="2.0"/> // From core_mp2.prop
+		<Bounciness value="0.5"/> // From crate_multiparent2.prop
+		<Material>standard_prop<\/Material>	// From core_mp2.prop
+	<\/PhysicalProperties>
+<\/Prop>
+</code>
+
+Owning pointers and derived classes:
+
+While we normally load the parent file, read all the data from it, then load the child file and overwrite any info from the parent 
+the loading process is a little more complicated when we're loading pointers which could point to base or derived types.
+
+For example consider these two files:
+<code>
+objects.psc:
+  <\?xml version="1.0"?>
+  <\ParserSchema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="schemas/parsermetadata.xsd">
+    <structdef type="PropDerived" base="Prop" usedi="true">
+      <Vector3 name="m_Position"/>
+    </structdef>
+  <\/ParserSchema>
+
+default.prop:
+	<Prop>
+		<Name>default<\/Name>
+		<Price value="100.0"/>
+		<PhysicalProperties>
+			<Weight value="1.0"/>
+			<Friction value="1.0"/>
+			<Material>default<\/Material>
+		<\/PhysicalProperties>
+	<\/Prop>
+
+derived.prop:
+	<PropDerived parent="default.prop">
+	  <Position x="1.0" y="2.0" z="3.0"/>
+	<\/PropDerived>
+
+</code>
+
+If the C++ code to read one of these objects looked like this:
+<code>
+	Prop* newProp;
+	PARSER.LoadObjectPtr("derived.prop", "", newProp);
+</code>
+
+It's clear that if we're loading derived.prop, even if we're loading it through a <c>Prop*</c> pointer, we want to create an instance of 
+<c>PropDerived</c>.
+
+Now consider this case, with an owning pointer:
+<code>
+vehicleTuning.psc:
+  <\?xml version="1.0"?>
+  <\ParserSchema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="schemas/parsermetadata.xsd">
+    <structdef type="BaseVehicleTuneData" usedi="true">
+      <bool name="m_CanFloat"/>
+      <bool name="m_HasEngine"/>
+    </structdef>
+
+    <structdef type="CarTuningData" base="BaseVehicleTuneData" usedi="true">
+      <enum name="m_DrivenWheels" type="DrivenWheelsEnum"/>
+      <float name="m_RideHeight"/>
+    </structdef>
+
+    <structdef type="Vehicle" base="Prop" usedi="true">
+      <pointer name="m_TuningData" type="BaseVehicleTuneData" policy="owner"/>
+    </structdef>
+  <\/ParserSchema>
+	
+basic.veh:
+	<Vehicle>
+	  <TuningData type="BaseVehicleTuneData">
+		<CanFloat value="true"/>
+		<HasEngine value="true"/>
+	  <\/TuningData>
+	<\/Vehicle>
+
+lowrider.veh:
+	<Vehicle parent="basic.veh">
+	  <Name>lowrider<\/Name>
+	  <Price value="20000"/>
+	  <TuningData type="CarTuningData">
+		<CanFloat value="false"/>
+		<DrivenWheels>REAR<\/DrivenWheels>
+		<RideHeight value="10.0"/>
+	  <\/TuningData>
+	<\/Vehicle>
+
+game.cpp:
+	Prop* newCar;
+	PARSER.LoadObjectPtr("lowrider.veh", "", newCar);
+</code>
+
+In this case, when we load from lowrider.veh, we probably want <c>newCar.m_tuningData</c> to be a <c>CarTuningData*</c> instead of a <c>BaseVehicleTuneData*</c>
+
+Both of these cases violate the basic idea that we load the parent file first, then load the child file. The real rule is that we create
+instances of objects from bottom up, starting with the child file and going to the parent file, and then we load data from top down, starting with
+the parent file and going to the child files. This way the child can override the data types that the parent specifies.
+
+
+@@xmlmd
+<TITLE XML Metadata>
+
+XML Metadata can be found in two places. In a .psc (ParserSchema) file or inside comments in a .cpp file
+which is an XML file that only contains XML metadata. Either way the build system needs to know about files that contain parsable data,
+so it knows which ones to scan during builds.
+
+.cpp files can contain any number of the following elements at the top level:
+	* \<structdef\>
+	* \<enumdef\>
+	* \<autoregister\>
+	* \<stringkey\>
+
+.psc files need to have a <c>\<ParserSchema\></c> element as the top level element in the document, then can have any of the elements mentioned
+above as children, as well as:
+    * \<cinclude\>
+    * \<hinsert\>
+
+
+@@tag_parserschema
+<TITLE \<ParserSchema\> >
+<GROUP xmlmd>
+
+<c>\<ParserSchema\></c> is the root element tag you use when defining XML Metadata in a .psc file instead of in a .cpp file. 
+A <c>\<ParserSchema\></c> tag can have the following attributes:
+<table>
+Name				Required        Default		Purpose                                                                         Example
+---------			---------       -------		-------------------------------------------------------------                   ----------------------------------
+generate			No				""			Describes what kind of data parCodeGen should generate							generate="class"
+scriptFile			No				""			Defines where the script header file should be generated						generate="pad_enums"
+</table>
+
+The generate attribute says what kind of output is desired. Currently there is only one option. <c>generate="class"</c> means it will convert any <c>\<structdef\></c>s into 
+C++ classes split between a header file and a .cpp file. These classes have all public data, and automatically generated constructors and destructors
+appropriate for the type of data they contain.
+ 
+
+@@tag_cinclude
+<TITLE \<cinclude\>\, \<hinsert\> >
+<GROUP xmlmd>
+<c>\<cinclude\></c> is used when using a .psc file (see \<ParserSchema\>) to specify additional #includes for the generated .cpp files.
+
+parCodeGen will add #includes for any built in types, and add forward declarations where possible, but additional #includes are sometimes necessary.
+
+The order of the includes is not significant. They will get sorted along with any other necessary #includes that the code generator specifies and written out to the header and .CPP file in the standard rage order.
+
+<c>\<hinsert\></c> goes further than <c>\<cinclude></c> by allowing you to add arbitrary code at the top level of the generated file or inside the structdefs.
+
+* Example *
+<code>
+<ParserSchema generate="class">
+  <hinsert>
+#include  "peds/tuning.h"
+class vehTuning;
+  <\/hinsert>
+  <cinclude>
+    "vehicle/tuning.h"
+  <\/cinclude>
+  
+  <structdef type="RobotTuning">
+    <struct name="m_BipedTuning" type="pedTuning"/>
+    <pointer name="m_VehicleTuning" type="vehTuning" policy="owner"/>
+  <\/structdef>
+<\/ParserSchema>
+</code>
+
+<code>
+Header file:
+
+#include "parser/macros.h"
+
+///////// BEGIN HINSERT CODE
+#include "peds/tuning.h"
+class vehTuning;
+///////// END HINSERT CODE
+
+class RobotTuning {
+public:
+  pedTuning			m_BipedTuning;
+  vehTuning*		m_VehicleTuning;
+...
+
+CPP file:
+
+#include "robotuning.h"
+#include "vehicle\tuning.h"
+#include "robottuning_parser.h"  
+...
+
+</code>
+
+@@tag_structdef
+<TITLE \<structdef\> >
+<GROUP xmlmd>
+
+<c>\<structdef\></c> is used to define a parsable class or structure.
+A <c>\<structdef\></c> tag can have the following attributes
+<table>
+Name				Required		Default		Purpose																						Example
+----				--------		-------		----------------------------------------------------------------------------------------- 	----------------------------------
+type				Yes				N/A			Identifies the C++ type that this XML metadata corresponds to.								type="::rage::evtInstancePrintf"
+name				No				[1]			Gives the name that this type will be refered to as by the parser.							name="EventInstance"
+base				No				N/A			The (single) C++ class that is a base class for the one being described.					base="::rage::evtInstance"
+version				No				0			The major version number of the structure.
+constructible		No				true		Prevents the parser from being able to construct one of these objects.
+usesdi				No				false		If true, enables data inheritance features for this structure
+simple				No				false		If true, declares that this class doesn't use virtuals and won't be used polymorphically
+onPreLoad			No				N/A			A function that gets called before loading this structure							
+onPostLoad			No				N/A			A function that gets called after loading this structure
+onPreSave			No				N/A			A function that gets called before saving this structure
+onPostSave			No				N/A			A function that gets called after saving this structure
+onPreAddWidgets	    No				N/A			A function that gets called before adding widgets for this structure
+onPostAddWidgets	No				N/A			A function that gets called after adding widgets for this structure.
+onPreSet			No				N/A			A function that gets called for each member of the structure, before that member is read
+onPostSet			No				N/A			A function that gets called for each member of the structure, after that member is set
+autoregister		No				true		If false, this structure is not automatically registered with the parser
+template			No				false		Set this to true if the <c>\<structdef\></c> describes a specialization of a template
+preserveNames		No				false		If false, we'll strip the names of the structure and member variables from __FINAL builds
+layoutHint			No				N/A			Used to provide hints about the memory layout of this class (for the PSO file format)
+</table>
+
+[1] - If no name is specified, the type name will be used.
+
+Callbacks:
+<table>
+Name				Prototype									Description
+-------------		-------------								-----------------------------------------------------------------
+onPreLoad			void fn(parTreeNode*)						Called after the tree has been read in but before the data has been read out of the tree.
+onPostLoad			void fn(void)								Called after all data has been assigned
+onPreSave			void fn(void)								Called before the parNodeTree for this structure has been built.
+onPostSave			void fn(parTreeNode*)						Called after the tree has been created but before it has been actually written out.
+onPreAddWidgets		void fn(bkBank&)							Called before any widgets have been added to the tree
+onPostAddWidgets	void fn(bkBank&)							Called after all widgets for this structure have been added.
+onPreSet			void fn(parTreeNode*, parMember*, void*)	Called before the specified member is loaded.
+onPostSet			void fn(parTreeNode*, parMember*, void*)	Called after the specified member has been loaded.
+</table>
+
+
+* Example *
+<code>
+class Example : public BaseClass
+{
+	float m_Speed;
+};
+</code>
+
+<code>
+<structdef name="Example" base="BaseClass">
+  <float name="m_Speed"/>
+<\/structdef>
+</code>
+
+<code>
+XML Output:
+<\Example>
+  <Speed value="1.0f"/>
+<\/Example>
+</code>
+
+@@tag_enumdef
+<TITLE \<enumdef\>  and \<enumval\> >
+<GROUP xmlmd>
+
+* Description *
+<c>\<enumdef\></c> and <c>\<enumval\></c> are used to define enumerated types. 
+
+* Attributes *
+An <c>\<enumdef\></c> tag can have the following attributes
+<table>
+Name				Required		Default		Purpose																	Example
+---------			-------------	---------	-------------------------												--------------------------------------
+type				Yes				N/A			The type name for this enum. Used to reference it later.				type="BlendMode"
+generate			No				N/A			Code generation options, currently "bitset" is the only option			generate="bitset"
+values				No				incr		For enumvals that don't specify a value, how does one get assigned?		values="hash"
+scriptName			No				""			What name the enum should have in the .sch file							scriptName="CRIME_TYPES"
+</table>
+
+The values attribute can be one of "incr", "hash", "literalhash", "atHash16" or "atHash16U", and is used for any <c>\<enumval\></c> that doesn't specify a <c>value</c> attribute.
+"incr" will set the value to the previous enum value plus one (or 0 for the first enum) the same as C++ does. "hash" computes atStringHash() of the 
+enum name, "literalhash" computes the atLiteralStringHash() of the enum name, and "atHash16" and "atHash16U" compute 16 bit hashing functions using the old hashes (not recommended for new code).
+
+An <c>\<enumval\></c> tag can have the following attributes
+<table>
+Name				Required		Default			Purpose														Example
+---------			-------------	---------		-------------------------									--------------------------------------
+name				Yes				N/A				The string name to use in save files and in widgets			name="Normal"
+value				No				prev. val+1 	The value this enum represents								value="3"
+description			No				""					Descriptive text for the member													description="The maximum speed value for this entity"
+hideFrom			No				""					Specifies which systems shouldn't be exposed to this value	hideFrom="script"
+</table>
+
+* Example *
+<code>
+enum BlendMode
+{
+	Normal,
+	Additive,
+	SrcCopy,	// Copy source to output
+	DestAlpha
+};
+
+class Example
+{
+	BlendMode m_Blend;
+};
+</code>
+
+<code>
+<enumdef type="BlendMode">
+  <enumval name="Normal"/>
+  <enumval name="Additive"/>
+  <enumval name="SrcCopy" comment="Copy source to output"/>
+  <enumval name="DestAlpha"/>
+<\/enumdef\>
+
+<structdef type="Example">
+  <enum name="m_Blend" type="BlendMode"/>
+<\/structdef>
+</code>
+
+<code>
+XML Output:
+<\Example>
+  <Blend>Normal<\/Blend>
+<\/Example>
+</code>
+
+@@tag_pad
+<TITLE \<pad\> >
+<GROUP xmlmd>
+
+* Description *
+The <c>\<pad\></c> tag is used to provide a hint about the memory layout for this class. In particular you can specify room for 
+padding which couldn't be inferred by the rest of the structdef.
+
+* Attributes *
+<table>
+Name				Required		Default		Purpose														Example
+---------			-------------	---------	-------------------------									--------------------------------------
+bytes				Yes				N/A			The number of bytes to reserve between two member vars		bytes="16"
+</table>
+
+* Example *
+<code>
+<structdef type="Example">
+	<int name="m_Offset0"/>
+	<pad bytes="4"/>
+	<int name="m_Offset8"/>
+	<pad bytes="4"/> <!-- sizeof(Example) should be 16 now -->
+<\/structdef>
+</code>
+
+
+@@tag_const
+<TITLE \<const\> >
+<GROUP xmlmd>
+* Description *
+The <c>\<const\></c> tag is used to declare a named constant which can be used in a number of attributes where an integer value is expected, like
+the <c>size</c> attribute of an <c>\<array\></c> tag, or the <c>numBits</c> attribute of an <c>\<enum\></c> tag.
+
+This is primarily intended for tools use. If you are just generating code, a symbolic name like <c>size="RAGE_MAX_PATH"</c> will be pasted in
+to the output and will compile fine as long as <c>RAGE_MAX_PATH</c> is visible to the compiler. But tools don't have access to the source code
+so they need this additional declaration.
+
+* Attributes * 
+<table>
+Name				Required		Default			Purpose														Example
+---------			-------------	---------		-------------------------									--------------------------------------
+name				Yes				N/A				The name of the constant									name="Normal"
+value				Yes 			N/A			 	The integer value of the constant							value="3"
+</table>
+
+* Example *
+<code>
+<const name="MAX_VEHICLES" value="100"/>
+<const name="DAYS_IN_WEEK" value="7"/>
+</code>
+
+@@tag_autoregister
+<TITLE \<autoregister\> >
+<GROUP xmlmd>
+
+* Description *
+The <c>\<autoregister\></c> tag can be used to determine which types should be automatically registered by the parser when
+the parser is initted. Normally all types are automatically registered with the parser, but if some types explicitly disabled
+autoregistration in their <structdef>s you can explictly re-enable it here.
+
+Inside the tag you can list all the types you'd like to automatically register. The <c>\<structdef\></c>s for these types don't
+have to be in the same file. These types should all be fully qualified.
+
+* Attributes *
+<table>
+Name				Required		Default		Purpose														Example
+---------			-------------	---------	-------------------------									--------------------------------------
+allInFile			No				true		Not really any now - autoregistration is the default.		allInFile="false"
+</table>
+
+* Example *
+<code>
+<autoregister>
+  MyBase
+  MyDerived
+  MyOtherDerived
+  SomeUnrelatedClass
+<\/autoregister>
+</code>
+
+@@xmlmd_members
+<TITLE Members>
+<GROUP xmlmd>
+
+@@tag_float
+<TITLE \<float\>, \<ScalarV\>, \<Float16\>, \<double\> >
+<GROUP xmlmd_members>
+
+* Description *
+A float member (32 bit, splatted 4x32 bit, or 16 bit)
+
+* Attributes *
+<table>
+Name				Required        Default				Purpose                                                                         Example
+---------			---------       -------				-------------------------------------------------------------                   ----------------------------------
+name				Yes				N/A					The name of the member, as specified in the C++ header file						name="m_MaxSpeed"
+min					No				-FLT_MAX/1000.0f	The minimum value for this member												min="0.0f"
+max					No				FLT_MAX/1000.0f		The maximum value for this member												max="1000.0f"
+step				No				0.1f				Smallest amount to change the value by, via the widgets.						step="0.5f"
+description			No				""					Descriptive text for the member													description="The maximum speed value for this entity"
+init				No				0.0f				Initial value (or default if this member isn't specified in a file)				init="10.0f"
+onWidgetChanged		No				N/A					Function to call whenever this member's widget is modified.						onWidgetChanged="UpdateMaxSpeed"
+hideWidgets			No				false				If true, doesn't create widgets for this member									hideWidgets="false"
+type				No				""					Specifies what kind of float this is. See below.
+noInit				No				false				If true, <c>PARSER.InitObject()</c> will not modify this value.					noInit="true"
+highPrecision		No				false				If true, write out a higher precision (but maybe less readable) value			highPrecision="true"
+hideFrom			No				""					Specifies which visitors won't be able to see this member						hideFrom="file,bank"
+parName				No				N/A					If specified, use this for parser purposes, and <c>name</c> for C++				parName="MaxSpeed" name="m_MaxSpeedKph"
+</table>
+
+* Types *
+<table>
+Type			Description
+--------		--------------------------------
+(none)			A standard float
+angle			An angle value. <c>min=0.0f, max=2.0f * PI, step="0.01f"</c>
+</table>
+
+* Example *
+<code>
+class Example {
+	float m_MaxSpeed;
+	float m_InitialSpeed;
+	float m_Orientation;
+	Float16 m_Size;
+	PAR_PARSABLE;
+}
+</code>
+
+<code>
+<structdef type="Example">
+  <float name="m_MaxSpeed" min="0.0f" max="1000.0f" step="0.1f" init="100.0f" description="Fastest this object can go (in m/s)"/>
+  <float name="m_InitialSpeed" min="0.0f" max="1000.0f" step="0.1f" init="0.0f" description="The initial speed for the object (in m/s)"/>
+  <float name="m_Orientation" type="angle" description="Current heading (0.0 = north)"/>
+  <Float16 name="m_Size"/>
+<\/structdef>
+</code>
+
+<code>
+XML output:
+<\Example>
+  <MaxSpeed value="200.0"/>
+  <InitialSpeed value="0.0"/>
+  <Orientation value="34.0"/>
+  <Size value="2.0"/>
+<\/Example>
+</code>
+
+@@tag_bool
+<TITLE \<bool\>, \<BoolV\> >
+<GROUP xmlmd_members>
+
+* Description *
+A boolean value
+
+* Attributes *
+<table>
+Name				Required        Default				Purpose                                                                         Example
+---------			---------       -------				-------------------------------------------------------------                   ----------------------------------
+name				Yes				N/A					The name of the member, as specified in the C++ header file						name="m_MaxSpeed"
+description			No				""					Descriptive text for the member													description="The maximum speed value for this entity"
+init				No				false				Initial value (or default if this member isn't specified in a file)				init="true"
+onWidgetChanged		No				N/A					Function to call whenever this member's widget is modified.						onWidgetChanged="UpdateMaxSpeed"
+hideWidgets			No				false				If true, doesn't create widgets for this member									hideWidgets="false"
+noInit				No				false				If true, <c>PARSER.InitObject()</c> will not modify this value.					noInit="true"
+hideFrom			No				""					Specifies which visitors won't be able to see this member						hideFrom="file,bank"
+parName				No				N/A					If specified, use this for parser purposes, and <c>name</c> for C++				parName="HasMaxSpeed" name="m_VehHasFiniteMaxSpeed"
+</table>
+
+* Example *
+<code>
+class Example {
+	bool m_IsDoorUnlocked;
+	bool m_IsDoorOpen;
+}
+</code>
+
+<code>
+<structdef type="Example>
+  <bool name="m_IsDoorUnlocked" init="true" description="Is the door currently unlocked?"/>
+  <bool name="m_IsDoorOpen" init="false" description="Is the door currently open?"/>
+<\/structdef>
+</code>
+
+<code>
+XML Output:
+<\Example>
+  <IsDoorUnlocked value="true"/>
+  <IsDoorOpen value="false"/>
+<\/Example>
+</code>
+
+@@tag_vecboolv
+<TITLE \<VecBoolV\> >
+<GROUP xmlmd_members>
+
+* Description *
+A 4-tuple of boolean values
+
+* Attributes *
+<table>
+Name				Required        Default				Purpose                                                                         Example
+---------			---------       -------				-------------------------------------------------------------                   ----------------------------------
+name				Yes				N/A					The name of the member, as specified in the C++ header file						name="m_MaxSpeed"
+description			No				""					Descriptive text for the member													description="The maximum speed value for this entity"
+init				No				false				Initial value (or default if this member isn't specified in a file)				init="true"
+onWidgetChanged		No				N/A					Function to call whenever this member's widget is modified.						onWidgetChanged="UpdateMaxSpeed"
+hideWidgets			No				false				If true, doesn't create widgets for this member									hideWidgets="false"
+noInit				No				false				If true, <c>PARSER.InitObject()</c> will not modify this value.					noInit="true"
+hideFrom			No				""					Specifies which visitors won't be able to see this member						hideFrom="file,bank"
+parName				No				N/A					If specified, use this for parser purposes, and <c>name</c> for C++				parName="HasMaxSpeed" name="m_VehHasFiniteMaxSpeedV"
+</table>
+
+* Example *
+<code>
+class Example {
+	VecBoolV m_ConnectedSides;
+}
+</code>
+
+<code>
+<structdef type="Example>
+  <VecBoolV name="m_ConnectedSides" init="false" description="Which sides of this square are connected to neighbors"/>
+<\/structdef>
+</code>
+
+<code>
+XML Output:
+<\Example>
+  <ConnectedSides x="true" y="false" z="false" w="true"/>
+<\/Example>
+</code>
+
+@@tag_int
+<TITLE \<int\>\, \<s32\>\, \<u32\>\, \<short\>\, \<s16\>\, \<u16\>\, \<char\>\, \<s8\>\, \<u8\>\, \<s64\>\, \<u64\>>
+<GROUP xmlmd_members>
+
+* Description *
+Integer members, of various sizes.
+
+* Attributes *
+<table>
+Name				Required        Default				Purpose                                                                         Example
+---------			---------       -------				-------------------------------------------------------------                   ----------------------------------
+name				Yes				N/A					The name of the member, as specified in the C++ header file						name="m_ActiveWeapon"
+min					No				See below			The minimum value for this member												min="0"
+max					No				See below			The maximum value for this member												max="100"
+step				No				1					Smallest amount to change the value by, via the widgets.						step="1"
+description			No				""					Descriptive text for the member													description="Which weapon is selected"
+init				No				0					Initial value (or default if this member isn't specified in a file)				init="3"
+onWidgetChanged		No				N/A					Function to call whenever this member's widget is modified.						onWidgetChanged="UpdateActiveWeapon"
+hideWidgets			No				false				If true, doesn't create widgets for this member									hideWidgets="false"
+type				No				N/A					Only valid for <c>\<u32\></c>. See below.										type="color"
+noInit				No				false				If true, <c>PARSER.InitObject()</c> will not modify this value.					noInit="true"
+hideFrom			No				""					Specifies which visitors won't be able to see this member						hideFrom="file,bank"
+parName				No				N/A					If specified, use this for parser purposes, and <c>name</c> for C++				parName="ActiveWeapon" name="m_iActiveWeaponIdx"
+</table>
+
+* Sizes and default ranges *
+<table>
+Type				Size		Min					Max
+-------------		---------	-------------		---------------
+int					32 bits		INT_MIN				INT_MAX
+s32					32 bits		INT_MIN				INT_MAX
+u32					32 bits		0					UINT_MAX
+short				16 bits		SHRT_MIN			SHRT_MAX
+s16					16 bits		SHRT_MIN			SHRT_MAX
+u16					16 bits		0					USHRT_MAX
+char				8 bits		CHAR_MIN			CHAR_MAX
+s8					8 bits		CHAR_MIN			CHAR_MAX
+u8					8 bits		0					UCHAR_MAX
+s64					64 bits		LONG_MIN			LONG_MAX
+u64					64 bits		0					ULONG_MAX
+</table>
+
+* Types *
+<table>
+Type				Valid for				Description
+--------------		----------				----------------------------
+(none)				any						
+color				\<u32\>					Defines the member as representing a color. Color picker widgets will be created for it.
+</table>
+
+* Example *
+<code>
+class Example {
+	u8 m_ActiveWeapon;
+	u16 m_NumWeapons;
+	u32 m_ShotTrailColor;
+	PAR_PARSABLE;
+}
+</code>
+
+<code>
+<structdef type="Example">
+	<u8 name="m_ActiveWeapon" min="0" max="15" init="3" description="Index of the currently selected weapon"/>
+	<u16 name="m_NumWeapons" min="0" max="3" description="The number of weapons that can be held at once"/>
+	<u32 name="m_ShotTrailColor" type="color"/>
+<\/structdef>
+</code>
+
+<code>
+XML Output:
+<\Example>
+  <ActiveWeapon value="4"/>
+  <NumWeapons value="2"/>
+  <ShotTrailColor value="265257812"/>
+<\/Example>
+
+@@tag_color32
+<TITLE \<Color32\> >
+<GROUP xmlmd_members>
+* Description *
+A 32 bit packed color member.
+
+* Attributes *
+<table>
+Name				Required        Default				Purpose                                                                         Example
+---------			---------       -------				-------------------------------------------------------------                   ----------------------------------
+name				Yes				N/A					The name of the member, as specified in the C++ header file						name="m_ActiveWeapon"
+description			No				""					Descriptive text for the member													description="Which weapon is selected"
+init				No				0					Initial value (or default if this member isn't specified in a file)				init="3"
+onWidgetChanged		No				N/A					Function to call whenever this member's widget is modified.						onWidgetChanged="UpdateActiveWeapon"
+hideWidgets			No				false				If true, doesn't create widgets for this member									hideWidgets="false"
+noInit				No				false				If true, <c>PARSER.InitObject()</c> will not modify this value.					noInit="true"
+hideFrom			No				""					Specifies which visitors won't be able to see this member						hideFrom="file,bank"
+parName				No				N/A					If specified, use this for parser purposes, and <c>name</c> for C++				parName="WeaponColor" name="m_WeaponColorDiffuse1"
+</table>
+
+* Example *
+<code>
+class Example {
+	Color32 m_FrontColor, m_BackColor;
+	PAR_PARSABLE;
+};
+</code>
+
+<code>
+<structdef type="Example"/>
+  <Color32 name="m_FrontColor"/>
+  <Color32 name="m_BackColor"/>
+<\/structdef>
+</code>
+
+<code>
+XML Output:
+<\Example>
+  <FrontColor value="23652574"/>
+  <BackColor value="-12752437"/>
+<\/Example>
+</code>
+
+@@tag_enum
+<TITLE \<enum\> >
+<GROUP xmlmd_members>
+* Description *
+An enumerated type member.
+
+* Attributes *
+<table>
+Name				Required        Default				Purpose                                                                         Example
+---------			---------       -------				-------------------------------------------------------------                   ----------------------------------
+name				Yes				N/A					The name of the member, as specified in the C++ header file						name="m_BlendMode"
+type				Yes				N/A					Which enumdef to use for the possible values									type="BlendMode"
+description			No				""					Descriptive text for the member													description="Which blend mode to use"
+init				No				0					Initial value (or default if this member isn't specified in a file)				init="0"
+onWidgetChanged		No				N/A					Function to call whenever this member's widget is modified.						onWidgetChanged="UpdateActiveWeapon"
+hideWidgets			No				false				If true, doesn't create widgets for this member									hideWidgets="false"
+noInit				No				false				If true, <c>PARSER.InitObject()</c> will not modify this value.					noInit="true"
+size				No				32					The size (in bits) of the enum field. Can be 8, 16 or 32						size="8"
+hideFrom			No				""					Specifies which visitors won't be able to see this member						hideFrom="file,bank"
+parName				No				N/A					If specified, use this for parser purposes, and <c>name</c> for C++				parName="BlendMode" name="m_CurrBlendModeNew"
+</table>
+
+* Example *
+
+<code>
+enum BlendMode
+{
+	Normal,
+	Additive,
+	SrcCopy,
+	DestAlpha
+};
+
+class Example
+{
+	BlendMode m_Blend;
+};
+</code>
+
+<code>
+<enumdef type="BlendMode">
+  <enumval name="Normal"/>
+  <enumval name="Additive"/>
+  <enumval name="SrcCopy"/>
+  <enumval name="DestAlpha"/>
+<\/enumdef\>
+
+<structdef type="Example">
+  <enum name="m_Blend" type="BlendMode"/>
+<\/structdef>
+</code>
+
+<code>
+XML Output:
+<\Example>
+  <Blend>Normal<\/Blend>
+<\/Example>
+</code>
+
+
+@@tag_bitset
+<TITLE \<bitset\> >
+<GROUP xmlmd_members>
+* Description *
+A bitset - or collection of flags. This tag can represent atFixedBitSets or atBitSets (or you can treat plain old unsigned integral types as if they're atFixedBitsets and use this class)
+
+* Attributes *
+<table>
+Name				Required        Default				Purpose                                                                         Example
+---------			---------       -------				-------------------------------------------------------------                   ----------------------------------
+name				Yes				N/A					The name of the member, as specified in the C++ header file						name="m_CollisionFlags"
+type				Yes				N/A					The C++ type of the member - see below for possible values.						type="fixed32"
+values				No				N/A					If specified, which enum to use for the bit names								values="CollisionFlagEnum"
+description			No				""					Descriptive text for the member													description="What objects to collide with"
+onWidgetChanged		No				N/A					Function to call whenever this member's widget is modified.						onWidgetChanged="UpdateCollision"
+hideWidgets			No				false				If true, doesn't create widgets for this member									hideWidgets="false"
+noInit				No				false				If true, <c>PARSER.InitObject()</c> will not modify this value.					noInit="true"
+numBits				No				See below			The size (in bits) of the bitset.												numBits="8", numBits="use_values"
+hideFrom			No				""					Specifies which visitors won't be able to see this member						hideFrom="file,bank"
+parName				No				N/A					If specified, use this for parser purposes, and <c>name</c> for C++				parName="CollisionOptions" name="m_CollisionFlags"
+</table>
+
+Bitsets are currently always 0-initialized.
+
+If the attribute <c>values</c> is specified we use that enumdef as a table of bits. The enums in there should be in 1,2,3,4 order, not powers of two.
+
+If you specify <c>numBits="use_values"</c>, we use the number of values from the enumdef as the number of bits. Note that this is really just a shorthand for
+numBits="NameOfTheEnum_MAX_VALUE+1". When parCodeGen generates the enum type in a .h file it also generate that _MAX_VALUE constant, but it may not exist if parCodeGen
+did not generate the enum type.
+
+* Types *
+The following types are supported, along with the default value of the 'size' attribute if none is specified.
+<table>
+Name					Default size			Example
+---------------			----------------		------------------------------------------------------------------------
+fixed8					8						atFixedBitset8 m_Flags; atFixedBitset<10, u8> m_Flags; u8 m_Flags;
+fixed16					16						atFixedBitset16 m_Flags; atFixedBitset<10, u16> m_Flags; u16 m_Flags;
+fixed32					32						atFixedBitset32 m_Flags; atFixedBitset<10, u32> m_Flags; u32 m_Flags;
+fixed					32						synonym for fixed32
+atBitSet				N/A						atBitSet m_Flags;
+generated				N/A						A bitset that came from an enum with the generate="bitset" attribute
+</table>
+
+* Example *
+
+<code>
+enum CollisionFlagEnum
+{
+	Mover,
+	Creature,
+	Vehicle,
+	World,
+	Water,
+};
+
+class Example
+{
+	atFixedBitSet<10, u8>	m_CollideFlags
+};
+</code>
+
+<code>
+<enumdef type="CollisionFlagEnum">
+  <enumval name="Mover"/>
+  <enumval name="Creature"/>
+  <enumval name="Vehicle"/>
+  <enumval name="World"/>
+  <enumval name="Water"/>
+<\/enumdef\>
+
+<structdef type="Example">
+  <bitset name="m_CollideFlags" numBits="10" type="fixed8" values="CollisionFlagEnum"/>
+<\/structdef>
+</code>
+
+<code>
+XML Output:
+<\Example>
+  <CollideFlags>Mover Vehicle World<\/CollideFlags>
+<\/Example>
+</code>
+
+* Output Notes (XML) *
+
+Variable length bitsets will contain a <c>bits</c> attribute listing how many bits they use, e.g. <c>bits="10"</c>
+
+If a bitset does not have a <c>values</c> attribute, it will write out as if its an array of integral types, in hexadecimal format. This includes
+the appropriate <c>content</c> attribute.
+
+If it does have named values, it will output a list of those names (as in the example) and if there are any bits set in the bitset
+that do not correspond to any named values, it will also output the bitset as a list of hex integers, listing only the unnamed bits.
+
+For example if the <c>m_CollideFlags</c> value had bits 8 and 9 set, which are unnamed, the output would look like this:
+<c>\<CollideFlags>Mover Vehicle 0x00 0x03<\/CollideFlags></c>
+
+(This situation is a bit dangerous, so we also print warning messages when outputting in that format)
+
+* Input Notes (XML) *
+
+In addition to loading names, values, or a mix of the two as per the Output Notes, we support a special case to ease conversion from
+integral type to bitsets. 
+
+If a bitset is defined as using 1 storage block (i.e. a <c>fixed8</c> that uses 8 or fewer bits, a <c>fixed16</c> that uses 16 or fewer, or a <c>fixed32</c> that uses 32 or fewer)
+then we will also check the XML tag to see if there is a <c>value</c> attribute, and treat the integral value there as the contents of the bitset.
+
+i.e. <c>\<CollideFlags value="5"/></c> will set bits 0 and 2 - and is the equivalent of<c> \<CollideFlags>Mover Vehicle<\/CollideFlags></c>
+
+
+
+@@tag_vector
+<TITLE \<Vec2V\>\, \<Vec3V\>\, \<Vec4V\>\, \<Vector2\>\, \<Vector3\>\, \<Vector4\> >
+<GROUP xmlmd_members>
+
+* Description *
+2, 3, and 4 component vectors.
+
+* Attributes *
+<table>
+Name				Required        Default				Purpose                                                                         Example
+---------			---------       -------				-------------------------------------------------------------                   ----------------------------------
+name				Yes				N/A					The name of the member, as specified in the C++ header file						name="m_Position"
+min					No				-FLT_MAX/1000.0f	The minimum value for all components in this member								min="-1000.0f"
+max					No				FLT_MAX/1000.0f		The maximum value for all components in this member								max="1000.0f"
+step				No				0.1f				Smallest amount to change the each component by, via the widgets.				step="0.5f"
+description			No				""					Descriptive text for the member													description="The starting position for this entity"
+init				No				0.0f				Initial value for each component.												init="0.0f"
+onWidgetChanged		No				N/A					Function to call whenever this member's widget is modified.						onWidgetChanged="UpdateMaxSpeed"
+hideWidgets			No				false				If true, doesn't create widgets for this member									hideWidgets="false"
+type				No				""					Specifies what kind of vector this is. See below.
+noInit				No				false				If true, <c>PARSER.InitObject()</c> will not modify this value.					noInit="true"
+highPrecision		No				false				If true, write out higher precision (but maybe less readable) values			highPrecision="true"
+hideFrom			No				""					Specifies which visitors won't be able to see this member						hideFrom="file,bank"
+parName				No				N/A					If specified, use this for parser purposes, and <c>name</c> for C++				parName="Position" name="m_CurrPosV"
+</table>
+
+* Types *
+<table>
+Type			Valid For							Description
+--------		------------						--------------------
+(none)			any									A standard float
+color			\<Vec3V\>\, \<Vector3\>				A color value. Uses <c>min="0.0", "max="1.0", step="0.01"</c> as defaults. Creates color picker widget.
+</table>
+
+* Example *
+<code>
+class Example {
+	Vec3V m_Color;
+	Vec2V m_TexCoord;
+	Vec3V m_Position;
+	PAR_PARSABLE;
+}
+</code>
+
+<code>
+<structdef type="Example">
+  <Vec3V name="m_Color" type="color"/>
+  <Vec2V name="m_TexCoord" min="0.0f" max="1.0f"/>
+  <Vec3V name="m_Position" min="-1000.0f" max="1000.0f"/>
+<\/structdef>
+</code>
+
+<code>
+XML Output:
+<\Example>
+  <\Color x="1.0" y="0.0" z="1.0"/>
+  <TexCoord x="0.5" y="1.0"/>
+  <Position x="410.234" y="11.54" z="652.2"/>
+<\/Example>
+</code>
+
+@@tag_matrix
+<TITLE \<Mat33V\>\, \<Mat34V\>\, \<Mat44V\>\, \<Matrix34\>\, \<Matrix44\> >
+<GROUP xmlmd_members>
+
+* Description *
+3x3, 3x4, and 4x4 matrices
+
+* Attributes *
+<table>
+Name				Required        Default				Purpose                                                                         Example
+---------			---------       -------				-------------------------------------------------------------                   ----------------------------------
+name				Yes				N/A					The name of the member, as specified in the C++ header file						name="m_Position"
+description			No				""					Descriptive text for the member													description="The starting position for this entity"
+noInit				No				false				If true, <c>PARSER.InitObject()</c> will not modify the value.					noInit="true"
+highPrecision		No				false				If true, write out higher precision (but maybe less readable) values			highPrecision="true"
+hideWidgets			No				false				If true, doesn't create widgets for this member									hideWidgets="false"
+hideFrom			No				""					Specifies which visitors won't be able to see this member						hideFrom="file,bank"
+min					No				-FLT_MAX/1000.0f	The minimum value for all components in this member								min="-1000.0f"
+max					No				FLT_MAX/1000.0f		The maximum value for all components in this member								max="1000.0f"
+step				No				0.1f				Smallest amount to change the each component by, via the widgets.				step="0.5f"
+init				No				0.0f				Initial value for each component.												init="1.0f, 0.0f, 0.0f, 0.0f, 1.0f 0.0f, 0.0f, 0.0f, 1.0f, 2.0f, 2.0f, 2.0f"
+onWidgetChanged		No				N/A					Function to call whenever this member's widget is modified.						onWidgetChanged="UpdateMaxSpeed"
+parName				No				N/A					If specified, use this for parser purposes, and <c>name</c> for C++				parName="Position" name="m_CurrSituationMtx"
+</table>
+
+* Example *
+<code>
+class Example {
+  Mat34V m_MoverMtx;
+  Mat44V m_Projection;
+  PAR_PARSABLE
+}
+</code>
+
+<code>
+<structdef type="Example">
+  <Mat34V name="m_MoverMtx"/>
+  <Mat44V name="m_Projection"/>
+<\/structdef>
+</code>
+
+<code>
+XML Output:
+<\Example>
+  <MoverMtx content="matrix34">
+    1.0  0.0  0.0  34.0
+    0.0  1.0  0.0  2.4
+    0.0  0.0  1.0  134.1
+  <\/MoverMtx>
+  <Projection content="matrix44">
+    1.0  0.0  0.0  0.0
+    0.0  1.0  0.0  0.0
+    0.0  0.0  1.0  0.0
+    0.0  0.0  0.0  1.0
+  <\/Projection>
+<\/Example>
+</code>
+
+@@tag_struct
+<TITLE \<struct\> >
+<GROUP xmlmd_members>
+
+* Description *
+<c>\<struct\></c> members are used to define nested structures.
+
+* Attributes *
+<table>
+Name				Required        Default				Purpose                                                                         Example
+---------			---------       -------				-------------------------------------------------------------                   ----------------------------------
+name				Yes				N/A					The name of the member, as specified in the C++ header file						name="m_HealthData"
+type				Yes				N/A					The C++ type of the contained member											type="CreatureHealthData"
+description			No				""					Descriptive text for the member													description="The health data for this object"
+hideWidgets			No				false				If true, doesn't create widgets for this member or any sub-members.				hideWidgets="false"
+addGroupWidget		No				true				If false, does not create a group widget to contain all the sub-members			addGroupWidget="true"
+hideFrom			No				""					Specifies which visitors won't be able to see this member						hideFrom="file,bank"
+noInit				No				false				If true, <c>PARSER.InitObject()</c> will not modify any sub-members.			noInit="true"
+parName				No				N/A					If specified, use this for parser purposes, and <c>name</c> for C++				parName="Health" name="m_HealthData"
+</table>
+
+* Example *
+<code>
+class Inner {
+  float f1, f2;
+  PAR_PARSABLE;
+};
+
+class Outer {
+  Inner i1, i2;
+  PAR_PARSABLE;
+}
+</code>
+
+<code>
+<structdef type="Outer">
+  <struct type="Inner" name="i1" description="The first pair of floats"/>
+  <struct type="Inner" name="i2" hideWidgets="true"/>
+<\/structdef>
+</code>
+
+<code>
+XML Output:
+<Outer>
+  <i1>
+    <f1 value="3.0"/>
+    <f2 value="1.0"/>
+  <\/i1>
+  <i2>
+    <f1 value="3.0"/>
+    <f2 value="7.2"/>
+  <\/i2>
+<\/Outer>
+</code>
+
+
+@@tag_pointer
+<TITLE \<pointer\> >
+<GROUP xmlmd_members>
+* Description *
+A pointer to some other structure. The <c>policy</c> attribute governs the behavior of the pointer on load and save, and
+whether we consider this structure the owner of the pointed-to data or not.
+
+* Attributes *
+<table>
+Name				Required        Default				Purpose																									Example
+---------			---------       -------				-------------------------------------------------------------											----------------------------------
+name				Yes				N/A					The name of the member, as specified in the C++ header file												name="m_Instance"
+type				Yes				N/A					The C++ type of the pointed-to object																	type="::rage::phInstance"
+policy				Yes				N/A					What kind of pointer this is. See below.																policy="external_named"
+description			No				""					Descriptive text for the member																			description="The health data for this object"
+hideWidgets			No				false				If true, doesn't create widgets for this member or any sub-members.										hideWidgets="false"
+hideFrom			No				""					Specifies which visitors won't be able to see this member												hideFrom="file,bank"
+addGroupWidget		No				true				If false, does not create a group widget to contain all the sub-members									addGroupWidget="true"
+onUnknownType		?				N/A					Optional for <c>policy="owner"</c>, not allowed otherwise. See below for description.					onUnknownType="::BuildGenericPhInstance"	
+toString			?				N/A					Required for <c>policy="external_named"</c>. Not allowed otherwise. See below for description.			toString="GetInstanceName"
+fromString			?				N/A					Required for <c>policy="external_named"</c>. Not allowed otherwise. See below for description.			fromString="FindInstanceByName"
+userHandlesNull		?				false				For <c>external_named</c> pointers - should "NULL" values be passed on to the callback when loading?	userHandlesNull="true"
+noInit				No				false				If true, <c>PARSER.InitObject()</c> will not modify the pointer or any sub-members						noInit="true"
+parName				No				N/A					If specified, use this for parser purposes, and <c>name</c> for C++										parName="PhysInst" name="m_Instance"
+</table>
+
+* Policies *
+
+Pointer members have a <c>policy</c> attribute that defines how the pointer behaves. The available policies are:
+
+* <c>owner</c> - This pointer owns the object it points to. 
+  The actual type of the object can be the type specified in the <c>type</c> attribute or any derived type.
+  The pointed-to type must be registered with the parser, but if the file being loaded specifies a 
+  derived type that isn't registered and there is a callback specified with <c>onUnknownType</c>, that callback
+  gets called and should return an object of the correct type (or NULL).
+* <c>simple_owner</c> - This pointer owns the object it points to. The actual type of the object must be the same as the one specified in the <c>type</c> attribute.
+* <c>external_named</c> - This pointer points to some external (unowned) data, that it can refer to by name. It uses the functions specified in
+  <c>toString</c> and <c>fromString</c> to convert between pointer and string during saving and loading, respectively.
+
+* Example *
+<code>
+class Properties {
+  Vec3V m_Color;
+  float m_Mass;
+  PAR_PARSABLE;
+}
+
+class Example {
+  Properties* m_Props;  
+  phMaterial* m_Material;
+  Properties* m_SecondaryProps;
+  pedTuning*  m_PedTuning;
+  PAR_PARSABLE;
+  
+  static const char* GetMaterialName(phMaterial*);
+  static phMaterial* FindMaterial(const char*);
+};
+</code>
+
+<code>
+<structdef type="Example">
+  <pointer name="m_Props" type="Properties" policy="owner"/>
+  <pointer name="m_Material" type="phMaterial" policy="external_named" toString="::Example::GetMaterialName" fromString="::Example::FindMaterial"/>
+  <pointer name="m_SecondaryProps" type="Properties" policy="owner"/>
+  <pointer name="m_PedTuning" type="pedTuning" policy="link"/>
+<\/structdef>
+</code>
+
+<code>
+XML Output:
+<\Example>
+  <Props type="Properties">
+    <\Color x="1.0" y="1.0" z="1.0"/>
+    <Mass value="200.0"/>
+  <\/Props>
+  <Material ref="concrete"/>
+  <SecondaryProps type="NULL"/>
+  <PedTuning ref="player_settings"/>
+<\/Example>
+
+
+@@tag_array
+<TITLE \<array\> >
+<GROUP xmlmd_members>
+* Description *
+An array of parsable data. We support a number of array types, and all arrays can contain any other type of parsable data.
+
+Unlike the other tags, the array declaration comes in two parts, first you define what the type of the array is, then you 
+define what its an array <i>of</i> by using a child element. The child member does not 
+need to have a <c>name</c> attribute. There are more examples below but the basic form is
+
+<code>
+<array name="..." type="...">
+  [childDescription]
+<\/array>
+</code> 
+
+Where <c>[childDescription] </c>is just another structdef member. Think of it as a structdef description of the first item in the array, so it could be a 
+<c>\<u32\></c>, a <c>\<struct\></c>, a <c>\<Vec3V\></c>, even another <c>\<array\></c> for multidimensional arrays.
+
+* Attributes *
+<table>
+Name				Required        Default				Purpose																					Example
+---------			---------       -------				-------------------------------------------------------------							----------------------------------
+name				Yes				N/A					The name of the member, as specified in the C++ header file								name="m_Weapons"
+type				Yes				N/A					The type of array. See below.															type="atArray"
+size				?				N/A					Number of items in the array. Required for some types. See below.						size="7"
+sizeVar				?				N/A					A member variable to use for the size													sizeVar="m_ItemCount"
+indexBits			No				16					For atArray and atFixedArray - how many bits to use for the index (16 or 32)			indexBits="32"
+description			No				""					Descriptive text for the member															description="List of weapons in the inventory"
+hideWidgets			No				false				If true, doesn't create widgets for this member or any sub-members.						hideWidgets="false"
+addGroupWidget		No				true				If false, does not create a group widget to contain all the sub-members					addGroupWidget="true"
+noInit				No				false				If true, <c>PARSER.InitObject()</c> will not modify the array or any sub-members.		noInit="true"
+hideFrom			No				""					Specifies which visitors won't be able to see this member								hideFrom="file,bank"
+xValuesPerLine		No				1					For arrays of ints or floats, how many values to write on each line						xValuesPerLine="3"
+parName				No				N/A					If specified, use this for parser purposes, and <c>name</c> for C++						parName="MaxSpeed" name="m_MaxSpeedKphV"
+onVirtualRead		No				N/A					The callback function to use when reading each array item from a file					onVirtualRead="ReadItemCb"
+heap				No				virtual				Which heap should the array contents be allocated from ("virtual" or "physical")		heap="physical"
+</table>
+
+* Types *
+
+Array members have a <c>type</c> attribute that defines what kind of array this is. For some of these types, a <c>size</c> attribute is required.
+The available types are:
+<table>
+Type				Size Required			Example
+------------		----------------		--------------
+atArray				No						atArray<u32> m_Items;
+atFixedArray		Yes						atFixedArray<u32, 7> m_Items;
+atRangeArray		Yes						atRangeArray<u32, 7> m_Items;
+pointer				size or sizeVar			u32* m_Items; // m_Items points to an array of u32s
+member				Yes						u32 m_Items[7];
+virtual				No						N/A
+</table>
+
+A <c>type="pointer"</c> array has to have a <c>size</c> or a <c>sizeVar</c> specified. If <c>size</c> is specified, there are two possible states for the array.
+It can be a NULL pointer, or it can point to an array of exactly "size" items.
+
+A <c>type="virtual"</c> array 
+
+* Example *
+
+<code>
+class Example {
+	float m_Floats[3];
+	atFixedArray<u32, 5> m_Ints;
+	atArray<SomeClass> m_StreamData;
+	atArray<atFixedArray<Vec3V, 3>> m_Triangles;
+	PAR_PARSABLE;
+}
+</code>
+
+<code>
+<structdef type="Example">
+  <array name="m_Floats" type="member" size="3">
+    <float min="0.0f" max="100.0f"/>
+  <\/array>
+  <array name="m_Ints" type="atFixedArray" size="5">
+    <u32/>
+  <\/array>
+  <array name="m_StreamData" type="atArray">
+    <struct type="StreamInfo"/>
+  <\/array>
+  <array name="m_Triangles" type="atArray">
+    <array type="atFixedArray" size="3">
+      <Vec3V/>
+    <\/array>
+  <\/array>
+<\/structdef>
+</code>
+
+<code>
+XML Output:
+<\Example>
+  <Floats content="float_array">
+    0.0
+    1.0
+    1.0
+  <\/Floats>
+  <Ints content="int_array">
+    0
+    1
+    2
+    3
+    4
+  <\/Ints>
+  <StreamData>
+    <Item>
+      <Name>block_01x<\/Name>
+      <Position x="-100.0" y="0.0" z="-100.0"/>
+    <\/Item>
+    <Item>
+      <Name>block_02x<\/Name>
+      <Position x="100.0" y="0.0" z="-100.0"/>
+    <\/Item>
+    <Item>
+      <Name>block_03x<\/Name>
+      <Position x="-100.0" y="0.0" z="100.0"/>
+    <\/Item>
+  <\/StreamData>
+  <Triangles>
+    <Item content="vector3_array">
+		0.0	0.0	0.0
+		0.0	1.0	0.0
+		0.0	1.0	1.0
+	<\/Item>
+	<Item content="vector3_array">
+		0.0 0.0 0.0
+		0.0 1.0 1.0
+		0.0 0.0 1.0
+	<\/Item>
+  <\/Triangles>
+<\/Example>
+</code>
+
+
+@@tag_map
+<TITLE \<map\> >
+<GROUP xmlmd_members>
+* Description *
+A map type (a set of (key,value) pairs). We support a number of map types - the keys are a limited set, but the values can be any parsable data.
+
+Like the <c>\<array\></c> tag, the <c>\<map\></c> tag comes in two parts. First you define what the type of the map and the type of the key are,
+and then you use a child element to define the contents of the map values. The child member does not need to have a <c>name</c> attribute. 
+The basic form is
+
+<code>
+<map name="..." type="..." key="...">
+  [childDescription]
+<\/map>
+</code>
+
+Where <c>[childDescription] </c>is just another structdef member. Think of it as a structdef description of the first value in the map, so it could be a 
+<c>\<u32\></c>, a <c>\<struct\></c>, a <c>\<Vec3V\></c>, etc.
+
+* Attributes *
+<table>
+Name				Required        Default				Purpose																					Example
+---------			---------       -------				-------------------------------------------------------------							----------------------------------
+name				Yes				N/A					The name of the member, as specified in the C++ header file								name="m_Weapons"
+type				Yes				N/A					The type of map. See below.																type="atMap"
+key					Yes				N/A					The type of keys for the map. See below.
+description			No				""					Descriptive text for the member															description="List of weapons in the inventory"
+hideWidgets			No				false				If true, doesn't create widgets for this member or any sub-members.						hideWidgets="false"
+addGroupWidget		No				true				If false, does not create a group widget to contain all the sub-members					addGroupWidget="true"
+noInit				No				false				If true, <c>PARSER.InitObject()</c> will not modify the array or any sub-members.		noInit="true"
+hideFrom			No				""					Specifies which visitors won't be able to see this member								hideFrom="file,bank"
+enumKeyType			No				""					Specifies which enum type to use if the key is an enum									enumKeyType="CBehaviorIds"
+enumKeySize			No				32					Specifies the size of the key, if the key is an enum
+parName				No				N/A					If specified, use this for parser purposes, and <c>name</c> for C++						parName="MaxSpeed" name="m_MaxSpeedKphV"
+</table>
+
+* Types *
+
+Map members have a <c>type</c> attribute that defines what kind of map this is. 
+The available types are:
+<table>
+Type				Example
+------------		--------------
+atMap				atMap<atHashString, WeaponInfo*> m_Items;
+atBinaryMap			atBinaryMap<WeaponInfo*, atHashString> m_Items;
+</table>
+
+* Keys *
+
+The key must be one of a few types: s8, u8, s16, u16, s32, u32, s64, u64, size_t, ptrdiff_t, enum, atHashString, or atHashValue
+
+* Example *
+
+<code>
+class Example {
+	atMap<atHashString, SomeClass> m_NameToClassMap;
+	atBinaryMap<Color32, u8> m_ColorLUT;
+	PAR_PARSABLE;
+}
+</code>
+
+<code>
+<structdef type="Example">
+  <map name="m_NameToClassMap" type="atMap" key="atHashString">
+    <struct type="SomeClass"/>
+  <\/map>
+  <map name="m_ColorLUT" type="atBinaryMap" key="u8">
+    <Color32/>
+  <\/map>
+<\/structdef>
+</code>
+
+<code>
+XML Output:
+<\Example>
+  <NameToClassMap>
+    <Item key="block_01x">
+      <Position x="-100.0" y="0.0" z="-100.0"/>
+      <Rotation value="10.0"/>
+    <\/Item>
+    <Item key="block_02x">
+      <Position x="100.0" y="0.0" z="-100.0"/>
+      <Rotation value="40.0"/>
+    <\/Item>
+  <\/NameToClassMap>
+  <ColorLUT>
+	<Item key="0" value="0x00000000"/>
+	<Item key="1" value="0x11111111"/>
+	<Item key="2" value="0x22222222"/>
+  <\/ColorLUT>
+<\/Example>
+</code>
+
+
+@@tag_string
+<TITLE \<string\> >
+<GROUP xmlmd_members>
+* Description *
+A character string. We support a few different types of character string, described below.
+
+* Attributes *
+<table>
+Name				Required        Default				Purpose																		Example
+---------			---------       -------				-------------------------------------------------------------				----------------------------------
+name				Yes				N/A					The name of the member, as specified in the C++ header file					name="m_Name"
+type				Yes				N/A					The type of string. See below.												type="member"
+size				?				N/A					Number of items in the string. Required when <c>type="member"</c>			size="64"
+description			No				""					Descriptive text for the member												description="The character's name"
+hideWidgets			No				false				If true, doesn't create widgets for this member.							hideWidgets="false"
+noInit				No				false				If true, <c>PARSER.InitObject()</c> will not modify the string.				noInit="true"
+hideFrom			No				""					Specifies which visitors won't be able to see this member					hideFrom="file,bank"
+onWidgetChanged		No				N/A					Function to call whenever this member's widget is modified.					onWidgetChanged="UpdateMaxSpeed"
+parName				No				N/A					If specified, use this for parser purposes, and <c>name</c> for C++						parName="MaxSpeed" name="m_MaxSpeedKphV"
+</table>
+
+* Types *
+<table>
+Type							Size Required				Example
+-------------					------------------			----------------------------------------
+pointer							No							char* m_Name;
+member							Yes							char m_Name[64];
+ConstString						No							::rage::ConstString m_Name;
+atString						No							atString m_Name;
+wide_pointer					No							char16* m_Name;
+wide_member						Yes							char16 m_Name[64];
+atWideString					No							atWideString m_Name;
+atHashString					No							atHashString m_Name;
+atFinalHashString				No							atFinalHashString m_Name;
+atHashValue						No							atHashValue m_Name;
+atHashWithStringDev				No							atHashValue m_Name;
+atHashWithStringBank			No							atHashValue m_Name;
+atHashWithStringNotFinal		No							atHashValue m_Name;
+</table>
+
+* Example *
+<code>
+class Example {
+	char m_Name[64];
+	atWideString m_LocalizedName;
+};
+</code>
+
+<code>
+<structdef type="Example">
+  <string name="m_Name" type="member" size="64"/>
+  <string name="m_LocalizedName" type="atWideString"/>
+<\/structdef>
+</code>
+
+<code>
+XML Output:
+<\Example>
+  <Name>MISSION_TUT_01<\/Name>
+  <LocalizedName content="utf16">Tutorial 1: Movement<\/LocalizedName>
+<\/Example>
+</code>
+
+@@tag_assert
+<TITLE \<assert\> >
+<GROUP xmlmd_members>
+
+* Description *
+A schematron assertion that can be used to define relationships between the data. This is still somewhat work in progress, but
+simple assertions can be defined.
+
+* Attributes *
+<table>
+Name				Required        Default				Purpose																		Example
+---------			---------       -------				-------------------------------------------------------------				----------------------------------
+test				Yes				N/A					The test to perform on the data												test="m_Min/@value &lt;= m_Max/@value"
+message				No				N/A					A message to print out if the assersion fails.								message="Min must be less than max"
+</table>
+
+* Example *
+<code>
+class Example {
+	int m_InitialAmmo;
+	int m_MaxAmmo, m_MinAmmo;
+};
+</code>
+
+<code>
+<structdef>
+  <int name="m_InitialAmmo" min="0" max="10000"/>
+  <int name="m_MinAmmo" min="0" max="10000"/>
+  <int name="m_MaxAmmo" min="0" max="10000"/>
+  <assert test="m_MinAmmo/@value &lt;= m_MaxAmmo/@value"/>
+  <assert test="m_InitialAmmo/@value &lt;= m_MaxAmmo and m_InitialAmmo/@value &gt;= m_MinAmmo/@value" message="Initial ammo must be between min and max"/>
+<\/structdef>
+</code>
+
+The <c>/@value</c> is because the assersions use XPath expressions to identify data values to use for the comparisons, and in the output file the
+structure would be written like this:
+<code>
+<\Example>
+  <InitialAmmo value="10"/>
+  <MinAmmo value="5"/>
+  <MaxAmmo value="50"/>
+<\/Example>
+</code>
+
+So <c>m_MinAmmo/@value </c>specifies the contents of the <c>value</c> attribute in the <c>MinAmmo</c> element (the m_ is stripped off).
+For vectors, use <c>m_Position/@x</c>, <c>/@y</c>, <c>/@z</c>, or <c>/@w</c>. For strings, use <c>m_Name/text()</c>.
+
+Also, all special characters <c>\<</c>, <c>\></c> and <c>\&</c> must be escaped as <c>&lt;</c> <c>&gt;</c> and <c>&amp;</c> respectively.
+
+
+
+
+@@tag_report
+<TITLE \<report\> >
+<GROUP xmlmd_members>
+
+* Description *
+A schematron report that can be used to define relationships between the data. It is like an <c>\<assert\></c> but prints
+a report message when the test is true. This is still somewhat work in progress, but
+simple reports can be defined.
+
+* Attributes *
+<table>
+Name				Required        Default				Purpose																		Example
+---------			---------       -------				-------------------------------------------------------------				----------------------------------
+test				Yes				N/A					The test to perform on the data												test="m_IsBoss/@value == 'true' "
+message				No				N/A					A message to print out if the report test succeeds.							message="This is a boss character"
+</table>
+
+* Example *
+<code>
+class Example {
+	bool m_IsBoss;
+	float m_Health;
+};
+</code>
+
+<code>
+<structdef>
+  <bool name="m_IsBoss"/>
+  <float name="m_Health" min="0.0f" max="10000.0f"/>
+  <report test="m_IsBoss/@value = 'true' and m_Health/@value &lt;= 100.0f" message="This boss character has very low health"/>
+  <report test="m_IsBoss/@value = 'false' and m_Health/@value &gt;= 1000.0f" message="This character's health is very high for a non-boss character"/>
+<\/structdef>
+</code>
+
+The <c>/@value</c> is because the assersions use XPath expressions to identify data values to use for the comparisons, and in the output file the
+structure would be written like this:
+<code>
+<\Example>
+  <IsBoss value="false"/>
+  <Health value="200.0"/>
+<\/Example>
+</code>
+
+So <c>m_IsBoss/@value</c> specifies the contents of the <c>value</c> attribute in the <c>IsBoss</c> element (the m_ is stripped off). 
+For vectors, use <c>m_Position/@x</c>, <c>/@y</c>, <c>/@z</c>, or <c>/@w</c>. For strings, use <c>m_Name/text()</c>.
+
+Also, all special characters <c>\<</c>, <c>\></c> and <c>\&</c> must be escaped as <c>&lt;</c> <c>&gt;</c> and <c>&amp;</c> respectively.
+
+
+@@xml_format
+<TITLE XML>
+
+* XML Subset *
+
+One of the loading and saving options for the Rage parser is XML. The Rage parser doesn't support the full XML format,
+but uses a subset of it that has enough features that it should be generally useful and be a superset of the features
+from earlier Rage parsers.
+
+Some of the limitations of the rage parser are:
+* No namespace support. Colons are allowed in element and attribute names, but are treated like any other identifier character.
+* No mixed content. An element either has a list of child elements, or it has text data, but not both.
+* We ignore whitespace between element tags, unless there are no child elements between a begin and end tag, in which case the whitespace is significant.
+  (Note, we currently have a 1k lookahead buffer to distinguish between an element containing an upcoming element tag or one containing data. 
+   If the buffer gets full, the whitespace in the buffer will be ignored.)
+* All element and attribute names must be ASCII
+* We only write files UTF-8 encoded, but can read UTF-16 (UCS-2) big or little endian as well.
+* DTDs are ignored at runtime, and are not checked for well-formedness. Attributes can not be given default values in the DTD.
+* We only support the following entity references: <c>&amp; &lt; &gt; &apos; &quot;</c>
+* We support CDATA sections (sections delimited by <c><![CDATA[</c> and <c>]]></c> that can contain unescaped special characters) but only 
+  where ASCII or UTF8 data is expected. We do not support them inside tags with a <c>content</c> attribute whose content is one of the <c>*_array</c> types, <c>binary</c>, or <c>utf16</c>
+* Element and attribute names have a maximum length of 64 bytes
+* Attribute values have a maximum length of 1024 bytes
+* Comments are not allowed inside text data.
+
+Files containing disallowed content will produce undefined behavior if loaded at runtime.
+
+@@xinclude
+<TITLE XInclude>
+<GROUP xml_format>
+
+When loading parsable data into a tree, we support a subset of the XInclude spec available at http://www.w3.org/TR/xinclude/. 
+This feature allows you to include data from one file inside another.
+
+A simple example:
+<code>
+main.xml:
+<PlayerData>
+	<Position x="0.0" y="0.0" z="0.0"/>
+	<Health value="100"/>
+	<xi:include href="player_inv.xml"/>
+<\/PlayerData>
+
+player_inv.xml:
+<Inventory>
+	<Item>Sword<\/Item>
+	<Item>Gun<\/Item>
+	...
+<\/Inventory>
+</code>
+
+In this example, the contents of the player_inv.xml file will replace the <c>\<xi:include></c> tag in main.xml.
+
+Here's a more advanced example showing some of the variety of things you can do in an XInclude:
+<code>
+<PlayerSettings>
+	<!-- Simple inclusion -->
+	<xi:include href="player_movement.xml"/> 
+	
+	<!-- Support for xpointers, to include just a portion of another file -->
+	<xi:include href="all_inventories.xml" xpointer="xpointer(/AllInventories/PlayerCharacters/StartingInventory)">
+		<!-- And support for fallbacks if the referenced file can't be found -->
+		<xi:fallback><Inventory/><\/xi:fallback>
+	<\/xi:include>
+	
+	<!-- Support for parse="text" to include raw ascii data instead of parsed XML -->
+	<MessageLog><xi:include href="messagelog.txt" parse="text"/><\/MessageLog>
+<\/PlayerSettings>
+</code>
+
+Some notable features of our XInclude support are:
+* The <c>href</c> attribute points to the file to include - this string gets passed to <c>ASSET.Open</c>, so anything that works there will work in an xinclude.
+* The contents of<c> xi:fallback</c> are used whenever the specified <c>href</c> can't be found. Fallbacks themselves can contain<c> xi:include</c>s, so you can specify multiple search locations
+* We support the <c>xpointer</c> attribute to load just a portion of another document. For example <c>\<xi:include href="other.xml" xpointer="xpointer(/Root/ChildArray[3]/Name)"/></c>.
+* We support both <c>parse="xml"</c> (the default) and <c>parse="text"</c>. For <c>parse="text"</c> we include the contents of the referenced file byte-for-byte - no encoding conversion is done currently.
+* Included files can themselves include other files - please don't make infinite loops.
+* You can turn off this feature with the <c>parSettings::PROCESS_XINCLUDES</c> flag
+
+We don't implement the full XInclude spec. Here are some limitations in our implementation:
+* Our parser doesn't do namespaces - so the name of the node has to be the literal "<c>xi:include</c>" - If you need to make the file work with external XInclude processors you'll probably need a <c>xmlns:xi="http://www.w3.org/2001/XInclude"</c> attribute at the root level.
+* We support a very limited subset of xpointers now - the string must begin with "<c>xpointer(</c>", we only check the first specified pointer, and the XPath within uses the subset of XPath that <c>parTreeNode::FindFromXPath</c> does.
+* It only works when loading a parTree with <c>PARSER.LoadTree</c> - or loading into a parsable structure via <c>PARSER.LoadObject</c> or similar
+* You can only include a single root-level node with each <c>\<xi:include></c> - and if the fallback has multiple children you'll get an assert.
+* You can't use <c>href=""</c> to make a document reference itself.
+* <c>\<xi:include parse="text"/></c> is still considered an XML element, as far as our "can't mix text and element children" limitation is concerned. So you can't have an <c>\<xi:include parse="text"/></c> in the middle of some other text string.
+* We don't track include history, or fix up any <c>xml:base</c> attributes
+
+@@struct_format
+<TITLE Parsable Structure Format>
+
+When using the Rage Parser to read and write structures, the structures will use the format described here. The way parser documents get loaded and converted
+into runtime objects is a two pass process - the first step is converting the file, be it XML or RBF, into a tree of parTreeNode objects. The second step is
+converting those elements and their attached attributes and data blocks into a runtime object. So this section will actually describe two things. The first 
+is a description of XML subset that we can interpret and read into a parTreeNode, and the second is the structure of the tree nodes that's necessary to create
+an object at runtime.
+
+To make this distinction more concrete, consider this:
+<code>
+<IsActive value="true"/>
+</code>
+
+When converting XML to parTreeNodes we need to know how to tell that is a boolean value, and what strings are allowed for true values and what are allowed for false values.
+If a similar example were shown in the RBF format the whole node could be stored as a BoolTrueRecord or could be stored as a ContainerRecord containing a
+StringRecord for the ("value","true") pair . In both cases these get converted to the same parTreeNodes. But then during the second step of conversion we need
+to know that when reading a boolean value we take the member name from the element name, and the member's value from the "value" attribute on that node.
+
+In most cases I don't think this distinction will cause any confusion - generally when talking about how we parse string data and interpret it as numerical or other
+data that applies strictly to the XML -> parTreeNode conversion. But when talking about what attributes and elements to expect in a tree that applies to any
+parTreeNode, derived from any source, but we're using XML in the examples because its a lot easier to read than RBF.
+
+Also, when loading: Attributes that the parser doesn't understand are silently ignored. Elements that it doesn't understand can be ignored or warned about, depending on
+the <c>parSettings::WARN_ON_UNUSED_DATA</c> flag. Likewise missing elements can be warned about if <c>WARN_ON_MISSING_DATA</c> is set.
+
+* XML Basics *
+
+This section describes general XML -> parTreeNode conversion, and how we convert strings into numeric types.
+
+<b>Integers</b>
+
+Anywhere an integer value can appear in XML, we accept decimal or unsigned hex values. Hex values must be prefixed with '<c>0x</c>'. No suffixes like '<c>u</c>' are allowed.
+
+<code>
+	<ammo value="10"/>
+	<samples content="int_array">-3 -2 -1 0 1 2 3<\/samples>
+	<foreColor value="0xA830C2"/>
+	<bytes content="char_array">0x32 0x40 0x4C 0x12 0xFE<\/bytes>
+</code>
+
+Also note that we may read an unsigned hex value and need to store that value in a signed 32 bit location. Be careful - using the standard C library
+strtol to do this conversion will give you overflow problems if the high bit is set.
+
+<b>Floats</b>
+
+We use standard C formatting for floating point values, with minor exceptions. Values are always written with a decimal point,
+and we don't allow suffixes like '<c>f</c>'.  Otherwise we allow:
+
+* An optional + or - sign
+* A string of digits, a decimal point, and another string of digits
+* An optional exponent: '<c>e</c>' or '<c>E</c>' followed by an optional sign and an integer exponent value
+
+One special case to be aware of: in the <c>value</c> attribute the decimal point is <i>required</i>. So we can distinguish between bool, float and int values.
+
+<code>
+	<size value="100.0"/>
+	<rangeMin value="-3.0E20"/>
+	<samples content="float_array">
+		10.0  3  -10e30 1.
+	<\/samples>
+</code>
+
+<b>Booleans</b>
+
+Standard boolean value strings are "<c>true</c>" and "<c>false</c>", and this is what we'll use when writing. Case doesn't matter for input,
+so <c>true</c> and <c>TrUE</c> are both true values
+
+<code>
+	<isActive value="true"/>
+	<flags content="bool_array">
+		true False false TRUE
+	<\/flags>
+</code>
+
+* Name mangling *
+
+We do a bit of name mangling for convenience and to convert C++ class names into valid XML element names.
+
+Member variables in a struct or class get their leading "<c>m_</c>" stripped off when written out to a file. This is to make the data files clearer and to 
+save a couple of bytes that would otherwise be redundant.
+
+<code>
+example.h:
+class Container {
+	int m_A, m_B, m_C;
+};
+
+example.psc:
+<ParserSchema>
+  <structdef type="Container">
+	<int name="m_A"/>
+	<int name="m_B"/>
+	<int name="m_C"/>
+  <\/structdef>
+<\/ParserSchema>
+
+example.xml:
+<\Container>
+	<A value="0"/>
+	<\B value="0"/>
+	<\C value="0"/>
+<\/Container>
+</code>
+
+We convert namespace qualifiers in structdef <c>type</c> attributes using these two rules:
+	* Strip off any leading <c>::</c>
+	* Replace all other <c>::</c> with <c>__</c>
+	
+<code>
+example.h
+namespace rage {
+	class Example { 
+		class InnerExample {};
+		InnerExample* m_Pointer;
+	};
+}
+
+example.cpp:
+<ParserSchema>
+  <structdef type="::rage::Example::InnerExample"><\/structdef>
+  <structdef type="::rage::Example">
+    <pointer name="m_Pointer" type="::rage::Example::InnerExample" policy="owner"/>
+  <\/structdef>
+<\/ParserSchema>
+
+example.xml:
+<rage__Example>
+	<Pointer type="rage__Example__InnerExample"/>
+<\/rage_Example>
+</code>
+
+* Top level classes and structures *
+
+The top level structure in a file uses its type name as the root element name. For example a file containing an instance of <c>MyClass</c> would begin with an element <c>\<MyClass></c>.
+
+Structures can specify a version number with a <c>v</c> attribute containing a string like <c>"1.3"</c>. 
+If the attribute is missing, version <c>"0.0"</c> (i.e. "no version info") is assumed. 
+
+The data members within the structure are listed as child elements, whose names match the member names in the code, with any leading <c>"m_"</c> stripped off.
+
+<code>
+class Example {
+	float m_Child;
+};
+</code>
+
+<code>
+<\Example v="1.3">
+	<Child value="0.0"/>
+<\/Example>
+</code>
+
+* Int, float, and boolean members *
+
+These values are stored with an element whose name is the same as the member name, and has a <c>value</c> attribute containing the data value.
+They do not have child elements. See above for the valid values these attributes can use.
+
+<code>
+<AmmoCount value="7"/>
+<ObjectSize value="10.4"/>
+<IsFlying value="true"/>
+</code>
+
+* Strings *
+
+Strings are stored as an element containing plain text data. The element may contain a <c>content</c> attribute which tells the parser how to interpret the data. 
+Valid content values are:
+* <c>content="ascii"</c> - The contents of the string are interpreted as ascii data, suitable for casting to a <c>char*</c>
+* <c>content="utf16"</c> - The contents of the string are interpreted as (or converted to) UTF16 data, suitable for casting to a <c>char16*</c>
+
+Also, if a string contains only whitespace the element <i>must</i> have a <c>content</c> attribute, and should also have a <c>xml:space="preserve"</c> directive. 
+Otherwise the whitespace may be ignored 
+
+<code>
+<Name>Player1<\/Name>
+<Level content="ascii">lvl_sher70<\/Level>
+<LocalizedName content="utf16">Player One<\/LocalizedName>
+<ParagraphSeperator content="ascii">
+
+<\/ParagraphSeperator>
+</code>
+
+* Vectors *
+
+Vectors are stored as elements with <c>x</c>,<c>y</c>,<c>z</c> and <c>w</c> attributes.
+
+<code>
+<MouseLoc x="0.5" y="0.5"/>
+<WorldPos x="0.0" y="100.0" z="0.25"/>
+<HitPlane x="1.0" y="0.0" z="0.0" w="128.0"/>
+</code>
+
+* Nested structures *
+
+Structure or class members are stored just like other member variables. But instead of containing their value in attributes or in raw data they contain a list of their 
+own member variables as child elements.
+
+Like the top level structure, a nested structure may contain a version number in a <c>v</c> attribute.
+
+<code>
+class Contained {
+  int m_AnInt;
+};
+
+class Example {
+  Contained m_C1, m_C2;
+};
+</code>
+
+<code>
+<\Example>
+  <C1>
+    <AnInt value="2"/>
+  <\/C1>
+  <C2 v="1.34">
+    <AnInt value="-4"/>
+  <\/C2>
+<\/Example>
+</code>
+
+* Owning pointers *
+
+For pointers that own the data they point to - ones with <c>policy="owner"</c> or <c>policy="simple_owner"</c>, the XML file will 
+look mostly the same as above with a nested structure.
+
+If the pointer's <c>policy</c> is <c>owner</c> though, we need one additional bit of information, the actual type of the data that's specified. 
+That type gets stored in a <c>type</c> attribute, 
+and the value is the name of the type - the same name that would appear at the root element level if the pointed-to object were in its own file.
+
+In either case, a NULL pointer is represented as an element with no children, with a <c>type="NULL"</c> attribute.
+
+Like the top level structure, an owning pointer may contain a version number in a <c>v</c> attribute.
+
+<code>
+class Base { int m_AnInt; };
+class Derived : public Base { float m_AFloat; };
+
+class Container {
+	Base* m_PtrA; 
+	Base* m_PtrB;
+	Base* m_PtrC;
+};
+
+<structdef type="Container">
+	<pointer name="m_PtrA" type="Base" policy="simple_owner"/>
+	<pointer name="m_PtrB" type="Base" policy="owner"/>
+	<pointer name="m_PtrC" type="Base" policy="owner"/>
+<\/structdef>
+</code>
+
+<code>
+<Container>
+	<PtrA v="4.1">
+		<AnInt value="0"/>
+	<\/PtrA>
+	<PtrB type="Derived">
+		<AnInt value="1"/>
+		<AFloat value="-1.0"/>
+	<\/PtrB>
+	<PtrC type="NULL"/>
+<\/Container>
+</code>
+
+* Reference pointers *
+
+Reference pointers are pointers with a <c>policy</c> of <c>external_named</c>. These pointers, rather 
+than owning their data, refer to data that exists elsewhere and in this case refer to that data by name.
+
+They are stored with a single <c>ref</c> attribute, containing the name of the referenced data. <c>ref="NULL"</c> is used to indicate a NULL pointer 
+(although for <c>external_named</c> pointers <c>"NULL"</c> can be treated like an ordinary string, if <c>userHandlesNull</c> is true in the structdef)
+
+<code>
+<DiffuseTexture ref="chair.dds"/>
+<SpecularTexture ref="chair_spec.dds"/>
+<WeatherSettings ref="sunny"/>
+<CameraSettingsOverride ref="NULL"/>
+</code>
+
+* Arrays * 
+
+We write arrays differently depending on their contents. Arrays of numeric or boolean data will get written out
+as a whitespace delimited string and a <c>content</c> attribute that says how to interpret the data. 
+
+All other arrays are written out as a series of child elements - they are currently all named <c>\<Item\></c> but that isn't a requirement.
+
+The <c>content</c> attributes value is taken from the list below. When reading XML data the text from the XML file will be converted 
+to the appropriate type as the file is read.
+	* <c>int_array</c> - 32 bit integers (signed or unsigned), or (currently) Color32s
+	* <c>char_array</c> - 8 bit chars (signed or unsigned)
+	* <c>short_array</c> - 16 bit shorts (signed or unsigned)
+	* <c>float_array</c> - 32 bit floats
+	* <c>vec2v_array</c> - Vec2Vs
+	* <c>vector2_array</c> - Vector2s
+	* <c>vector3_array</c> - Vec3Vs, Vector3s
+	* <c>vector4_array</c> - Vec4Vs, Vector4s
+	* <c>int64_array</c> - 64 bit integers
+	* <c>double_array</c> - double precision (64-bit) floats
+
+<code>
+class A { bool m_IsActive; }
+
+class Example {
+  atFixedArray<int, 3> m_Numbers;
+  atArray<A> m_BunchOfAs;
+};
+</code>
+
+<code>
+<\Example>
+  <Numbers content="int_array">
+3
+7
+-2165
+  <\/Numbers>
+  <Strings>
+    <Item>Pistol<\/Item>
+    <Item>Flamethrower<\/Item>
+    <Item>Spoon<\/Item>
+  <\/Strings>
+  <BunchOfAs>
+	<Item>
+		<IsActive value="true"/>
+	<\/Item>
+	<Item>
+		<IsActive value="false"/>
+	<\/Item>
+	<Item/>							<!-- see note -->
+  <\/BunchOfAs>
+<\/Example>
+</code>
+
+\Note: 
+	An empty array item, as shown above, still counts as an array item. That is, the <c>BunchOfAs</c> array has 3 elements. On loading that file we'd create an array 
+	of size 3 but the m_IsActive value wouldn't be modified from its initial value.
+	
+Also note: Numeric and boolean types can be stored in the file as individual <c>\<Item\></c>s, but this is less efficient in terms of size and speed.
+
+* Maps *
+
+Unlike arrays, where the format of the array contents depends on the type of data, maps are always written as a series of child elements. 
+They are currently all named <c>\<Item\></c> but as with arrays this isn't required. Each of the child elements will have a key attribute
+that specified the map key - this attribute can be an int or a string - the interpretation of the value depends on the type of key; either
+a hashed string type (atHashString, atHashValue, etc) or an integral type.
+
+<code>
+class A { bool m_IsError; atString m_Description; }
+
+class Example {
+  atMap<u32, A> m_Status;
+  atMap<u8, u8> m_Squares;
+  atMap<atHashString, atString> m_EnglishToRomanNumerals;
+};
+</code>
+
+<code>
+<\Example>
+  <Status>
+    <Item key="404">
+		<IsError value="true"/>
+		<Description>Not Found<\/Description>
+	<\/Item>
+	<Item key="200">
+		<IsError value="false"/>
+		<Description>OK<\/Description>
+	<\/Item>
+  <\/Status>
+  <Squares>
+    <Item key="1" value="1"/>
+    <Item key="2" value="4"/>
+    <Item key="3" value="9"/>
+    <Item key="4" value="16"/>
+  <\/Squares>
+  <EnglishToRomanNumerals>
+    <Item key="one">I<\/Item>
+    <Item key="four">IV<\/Item>
+    <Item key="twenty three">XXIII<\/Item>
+  <\/EnglishToRomanNumerals>
+<\/Example>
+</code>
+
+* Matrices *
+
+There are two ways of reading matrices - as a matrix or as an array of vectors. 
+
+When reading as a matrix, we use one of the four matrix content types. "matrix33", "matrix34", "matrix43", or "matrix44". The elements
+of the matrix are always specified in row-major order, regardless of the underlying storage type of the matrix, such that what we call
+a row and a column in code look like a row and a column in the XML file. 
+
+<code>
+class Example {
+	Matrix34 m_TransformOld;
+	Mat34V m_TransformNew;
+	Mat44V m_Projection;
+};
+</code>
+
+<code>
+<\Example>
+	<TransformOld content="matrix43">			<!-- NOTE: matrix43 = 4 rows, 3 columns -->
+		1.000000	0.000000	0.000000
+		0.000000	1.000000	0.000000
+		0.000000	0.000000	1.000000
+		10.000000	20.000000	30.000000
+	<\/TransformOld>
+	<TransformNew content="matrix34">			<!-- NOTE: matrix34 = 3 rows, 4 columns -->
+		1.000000	0.000000	0.000000	10.000000
+		0.000000	1.000000	0.000000	40.000000
+		0.000000	0.000000	1.000000	90.000000
+	<\/TransformNew>
+	<Projection content="matrix44">
+		0.000000	1.000000	2.000000	3.000000
+		1.000000	2.000000	3.000000	6.000000
+		2.000000	3.000000	4.000000	9.000000
+		9.000000	10.000000	11.000000	-100.000000
+	<\/Projection>
+<\/Example>
+</code>
+
+When reading a matrix as an array of vector data, we read in the elements of the array in memory order. This can cause
+the new vectormath matrices to appear transposed, since e.g. the first 4 elements of a Mat44V represent the first column, but in the file they
+would appear as the first row.
+
+
+<code>
+<\Example>
+	<TransformOld content="vector3_array">
+		1.000000	0.000000	0.000000
+		0.000000	1.000000	0.000000
+		0.000000	0.000000	1.000000
+		10.000000	20.000000	30.000000
+	<\/TransformOld>
+	<TransformNew content="vector3_array">
+		1.000000	0.000000	0.000000
+		0.000000	1.000000	0.000000
+		0.000000	0.000000	1.000000
+		10.000000	40.000000	90.000000
+	<\/TransformNew>
+	<Projection content="vector4_array">
+		0.000000	1.000000	2.000000	9.000000
+		1.000000	2.000000	3.000000	10.000000
+		2.000000	3.000000	4.000000	11.000000
+		3.000000	6.000000	9.000000	-100.000000
+	<\/Projection>
+<\/Example>
+</code>
+
+When writing out matrices we will use the 'matrix' style for any vectormath matrices (Mat33V, Mat34V, Mat44V), and use the 'vector array' style
+for the old matrices (Matrix34, Matrix44)
+
+* Color32s * 
+
+Color32s are written out as a hex integer. Remember any integer value may be expressed as a decimal or hex value when reading, but Color32 is one of the times where 
+we explicitly write a hex value.
+
+<code>
+<ForeColor value="0xAABBCCDD"/>
+<BackColor value="0xFF000010"/>
+</code>
+
+\Note: we currently write arrays of Color32s as arrays of decimal ints.
+
+* Enums *
+
+There are two equivalent representations for an enum. Either an integer value or a string value. When writing an enum, if we can find a string value we use it,
+otherwise we'll use the int representation.
+
+<code>
+<SeverityLevel>Fatal<\/SeverityLevel>
+<TaskPriority>Highest<\/TaskPriority>
+<AltTaskPriority value="3"/>
+</code>
+
+* Bitsets *
+
+Bitsets are a little complicated, because they are like a set of enums, and can contain a mix of string and integer data.
+
+First thing's first... For a variable-length bit set, there must be a <c>bits</c> attribute containing the number of bits in the set.
+
+Then there are a few allowable representations:
+
+* Representing as a set of named bits
+
+	For bitsets which are combinations of user defined flags or something along those lines, they can be represented as a series of whitespace 
+	seperated tokens. Each token represents a single 'on' bit.
+	<code>
+		<MaterialFlags>PLAYER_WALKABLE AI_WALKABLE DIRT<\/MaterialFlags>
+		<ActivePlanes>FRONT BACK LEFT TOP<\/ActivePlanes>
+	</code>
+	
+* Representing as a series of unnamed bits
+
+	Some bitsets don't have meaningful names for their bits. In this case we write the bitset out as if it were an integral array, where the type 
+	of the array is based on the storage block size for the bitset (8, 16, or 32).
+	<code>
+		<NeedsUpdate content="char_array" bits="36">
+			0x00 0xD1 0x03 0x00 0x01
+		<\/NeedsUpdate>
+		<ActiveOccluders content="int_array">
+			0x0082E041 0x0090B010 0x00000300 0x00000000
+		<\/ActiveOccluders>
+	</code>
+	
+* Hybrid
+
+	In some cases we have meaningful names for some of the 'on' bits but not for all of them. In that case we'll write a hybrid string that contains
+	the named bits together with integral values. The order of the strings representing named bits doesn't matter, and they can be interspersed among
+	the integral values, but the integral values must be in the the correct order and may need to be padded with 0s. E.g. in a <c>fixed8</c> bitset with 32 bits,
+	and bit 30 needs to be set, you'd need to write the following integral values: <c>0x0 0x0 0x0 0x40</c> (for bits 0-7, 8-15, 16-23, 24-31).
+	All the bit values get 'or'ed together, so a name that duplicates an integral value has no effect.
+	<code>
+		<MaterialFlags>PLAYER_WALKABLE 0x00100000<\/MaterialFlags>
+		<ActivePlanes>FRONT 0x28 BACK<\/ActivePlanes>
+		<UsableMaterialFlags bits="32">PLAYER_WALKABLE 0x00 AI_WALKABLE 0x00 0x40 0x00<\/UsableMaterialFlags>
+	</code>
+	
+	Note that when we write values, all the named bits are written first, followed by all the integral values, and we don't write duplicates. This 
+	assumption shouldn't be relied upon though.
+	
+* Backwards compatibility
+
+	For making conversions from int types to bitsets easier there's also a backwards compatibility format where we read the bitset as an integer. 
+	This only applies to fixed size bitsets that take one storage block (i.e. a 32 bit <c>fixed32</c> set, 16 bit <c>fixed16</c> set, or 8 bit <c>fixed8</c> set).
+	It's only used for reading - writing will use one of the formats above.
+	<code>
+		<ActiveOccluders value="0x15"/>
+		<CanShootMask value="5412"/>
+	</code>
+	
+
+@@rbf_format
+<TITLE RBF - Rage Binary Format>
+
+The RBF format is a more compact representation of a file than XML. Its other advantages are that attributes can be stored as native types,
+rather than as ascii data, so that no parsing is necessary to read them in, and it can make use of a string table when loading
+so the load-time memory use is smaller.
+
+It has roughly the same restrictions on structure that our XML files have, in addition to a few more that shouldn't be an issue in practice.
+* The number of attributes per element is limited to 2^16
+* The number of unique element and attribute names is limited to 2^28
+
+An RBF file is composed of a header followed by a container record. Each container record has a list of attributes and either a list of
+child elements or a data block.
+
+All strings used for element and attribute names are stores as consecutively numbered string IDs. If, on loading, an ID is encountered for
+the first time, it must be followed by the string that the ID corresponds to.
+
+All integers, including RecordIDs, are stored in network byte order (big-endian)
+
+Data blocks are be stored in the native byte order of the writer, <i>unless</i> the data block is a UTF-16 string.
+
+* Header *
+<table 20c%, c%>
+Size			Field
+-------			-----------------
+32 bits			'RBF0'
+*				Records
+</table>
+
+* RecordID *
+All records begin with a 16 bit RecordID. 
+
+RecordID:
+<table 20c%, c%>
+Size			Field
+-----------		--------------------------------
+4 bits			Type
+12 bits			NameID
+</table>
+
+The first 4 bits of the RecordID determine the type of record that follows.
+<table>
+Type		Description
+-------		--------------------------------
+0x0			ContainerRecord
+0x1			IntRecord
+0x2			BoolTrueRecord
+0x3			BoolFalseRecord
+0x4			FloatRecord
+0x5			Vector3Record
+0x6			StringRecord
+0xF			Special record [PopRecord | ExtendedRecord | DataContainerRecord | CommentRecord]
+</table>
+
+For all of the non-special records above, the next 12 bits in the RecordID are the 12 bit NameID.
+If a NameID is seen in the file for the first time, it must be followed by a StringValue
+
+* StringValue *
+<table 20c%, c%>
+Size			Field
+-----------		---------------------
+32 bits			String length (in bytes)
+*				String data
+</table>
+
+Special records (those with Type = 0xF) do not use the next 12 bytes as a NameID, rather they indicate what type of special record this is:
+<table>
+RecordID			Purpose
+------------		----------------------------
+0xFFFF				PopRecord (like an end element tag)
+0xFFFE				ExtendedRecord (allows more than 2^12 name IDs)
+0xFFFD				DataRecord (for elements that contain raw data)
+0xFFFC				CommentRecord
+</table>
+
+* ContainerRecord *
+<table 20c%, c%>
+Size			Field
+-----------		--------------------------------
+16 bits			[RecordID]
+32 bits			[VersionInfo]
+16 bits			Number of attributes
+*				Attributes [FloatRecord | IntRecord | BoolTrueRecord | BoolFalseRecord | StringRecord]
+*				Child records
+16 bits			[PopRecord] (0xFFFF)
+</table>
+
+* VersionInfo *
+<table 20c%, c%>
+Size			Field
+----------		--------------------------------
+6 bits			Flags
+10 bits			Major version number
+16 bits			Minor version number
+</table>
+
+* BoolTrueRecord and BoolFalseRecord *
+<table 20c%, c%>
+Size			Field
+----------		-------------------------------
+16 bits			RecordID (true/false value is given in Type field)
+</table>
+
+Note, this is equivalent to a ContainerRecord with version number 0.0 which has one "value" bool attribute and no children.
+
+* IntRecord and FloatRecord *
+<table 20c%, c%>
+Size			Field
+----------		-------------------------------
+16 bits			RecordID
+32 bits			Int or float value
+</table>
+
+Note, this is equivalent to a ContainerRecord with version number 0.0 which has one "value" float or int attrribute and no children.
+
+* VectorRecord *
+<table 20c%, c%>
+Size			Field
+----------		-------------------------------
+16 bits			RecordID
+32 bits			X value
+32 bits			Y value
+32 bits			Z value
+</table>
+
+Note, this is equivalent to a ContainerRecord with version number 0.0 which has "x", "y", "z" float attributes and no children.
+
+* StringRecord *
+<table 20c%, c%>
+Size			Field
+----------		------------------------------
+16 bits			RecordID
+*				[StringValue]
+</table>
+
+Note, this is equivalent to a ContainerRecord with version number 0.0 which has one "content='ascii'" attribute and one DataRecord child.
+
+* PopRecord *
+<table 20c%, c%>
+Size			Field
+----------		-----------------------------
+16 bits			RecordID = 0xFFFF
+</table>
+
+* ExtendedRecord *
+<table 20c%, c%>
+Size			Field
+----------		-----------------------------
+16 bits			RecordID = 0xFFFE
+4 bits			Type
+28 bits			NameID
+</table>
+
+* DataRecord *
+<table 20c%, c%>
+Size			Field
+----------		----------------------------
+16 bits			RecordID = 0xFFFD
+*				[StringValue]
+</table>
+
+* CommentRecord *
+<table 20c%, c%>
+Size			Field
+----------		---------------------------
+16 bits			RecordID = oxFFFC
+*				[StringValue]
+</table>
+
+@@parCodeGen
+<TITLE parCodeGen - The parser code generator>
+
+* Description *
+parCodeGen is a tool used to scan a .psc or .cpp file that contains parser XML metadata, extract that metadata, and then generate code based on it.
+It is a script written in python and is located in rage/build/parCodeGen.
+
+* Usage *
+You normally don't need to do anything special to use parCodeGen, other than adding a PARSE= line to your makefile.bat and running
+genproj. This will add a prebuild step to the project that runs parCodeGen on the specified files.
+
+By default this will read your .psc files and generate _parser.h files contaning the runtime metadata structures, and a .xsd file containing
+an XML schema that you can use for offline validation of your output files.
+
+Typically this is all you'll need, but there are a few other options you can make use of. To use any of these options, either specify
+them on the command line or if you're using the parser from a prebuild step put them in a file named parcodegen_config.txt. The 
+parcodegen_config.txt file should be located either in ..\..\bin or ..\..\..\base\bin (relative to the .vcproj file).
+
+* Options *
+<table>
+Name                        Purpose
+---------------------		-------------------------------------------------------
+-s, --schema=FILE			Sends schema output to FILE.xsd (normally inputfilename.xsd)
+-c, --ccode=FILE			Sends C++ code to FILE.h (normally inputfilename_parser.h)
+-r, --rebuild				Regenerate all files (regardless of modification time)
+--noschema					Suppress XML Schema generation
+--nocode					Suppress C++ code output
+--validate					Validates the XML metadata before generating code.*
+--savemetadata				Saves all the XML metadata from the .cpp file into a .psc file
+--structdict=FILE			Writes the processed <structdef> tags into a structure dictionary file
+--structdb=FILE				Writes the processed structdefs to the FILE sqlite3 database
+--dumpstructdb=FILE			Prints out the contents of the FILE structdb database
+--schemadict=FILE			Writes the generated XSD schemas into the specified combined schema file
+--configfile=FILE			Sets the location of a config file used to read other command line options
+--noconfig					Stops parCodeGen from loading an external config file
+--outputdir=DIR				Sets the directory to output all .xsd and .h files to
+--inputdir=DIR				Sets the directory to read all .psc and .cpp files from 
+</table>
+
+*XML Metadata is validated against the schema in T:\\rage\\tools\\schemas\\parsermetadata.xsd
+
+@@tutorial_1
+<TITLE Tutorial - Making a class parsable>
+
+* Purpose *
+This tutorial describes how to take classes and make them parsable.
+
+For this tutorial we'll start out with an example from rage/base/src/crskeleton/jointdata.h
+The code below has been slightly modified from what is in the actual jointdata.h file to illustrate
+additional parser features.
+
+<code>
+#include "parser/macros.h"
+
+class crJointData : public datBase
+{
+public:
+	crJointData() { Reset(); }
+
+	crJointData(datResource&) { }
+
+	void Reset();
+
+	enum JointDOFs
+	{
+		JOINT_1_DOF = 1,
+		JOINT_3_DOF = 3
+	};
+
+	struct crJointControlPoint
+	{
+		float m_MaxSwing;
+		float m_MinTwist;
+		float m_MaxTwist;
+
+		PAR_PARSABLE;
+	};
+
+	static const int sm_MaxControlPoints = 8;
+
+private:
+
+	int			m_BoneID;
+	JointDOFs	m_JointDOFs;
+	bool        m_UseTwistLimits;
+	bool		m_UsePerControlTwistLimits;
+	datPadding<2, bool> m_Padding;
+	int			m_NumControlPoints;
+	Vector3		m_TwistAxis;
+	float		m_TwistLimitMin;
+	float		m_TwistLimitMax;
+	float		m_SoftLimitScale;
+	datPadding<1, float> m_Padding2;
+	Quaternion	m_ZeroRotation;
+	crJointControlPoint m_ControlPoints[sm_MaxControlPoints];
+
+private:
+	// Used to hold Euler angles during serialization.
+	mutable Vector3 m_ZeroRotationEulers;
+
+	// Serialization callbacks to sync zero rotation Eulers with quaternion
+	void PreSave() const			{ m_ZeroRotation.ToEulers(m_ZeroRotationEulers); }
+	void PostLoad()					{ m_ZeroRotation.FromEulers(m_ZeroRotationEulers); }
+
+	PAR_PARSABLE
+};
+
+struct crJointDataFile
+{
+	crJointDataFile() { }
+	crJointDataFile(datResource& rsc) : m_JointData(rsc) { }
+	virtual ~crJointDataFile() { }
+
+	atArray<crJointData> m_JointData;
+
+	PAR_PARSABLE
+};
+</code>
+
+* Define parsable classes *
+
+The first thing you need to do to make the classes parsable is to add the PAR_PARSABLE macro
+to each one. PAR_PARSABLE adds a static parStructure* pointer to the class. Each parsable class
+has a parStructure that stores information about the class (like its name) and has a list of 
+parMembers, one for each parsable member in the class. This structure and all the members get
+built by the autogenerated code. 
+
+Footnote: The PAR_PARSABLE macro will also add a virtual function to the
+class. If you don't want to add the additional overhead of a vtable pointer to your class you
+can use the PAR_SIMPLE_PARSABLE function, but using this function means that you can't use
+the parser on classes derived from the simple class through a simple class pointer. (For example
+you couldn't save an array of simple class pointers and get some elements in the array to be derived types)
+
+As you can see, in the class above the PAR_PARSABLE macro has already been added.
+
+* Set up automatic code generation *
+The next step is to set up the automatic code generation. Create a new crskeleton/jointdata.psc file that looks like this to hold the metadata:
+
+<code>
+<\?xml version="1.0"?>
+<\ParserSchema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="schemas/parsermetadata.xsd">
+
+<\/ParserSchema>
+</code>
+
+Then open the crskeleton/makefile.txt file and 
+add a Parse section with your new file:
+<code>
+Parse {
+	jointdata
+}
+</code>
+
+Regenerated the project files and you will have a prebuild step that runs the parCodeGen code generator on jointdata.psc.
+
+Finally, open the jointdata.cpp file and add this line:
+<code>
+#include "jointdata_parser.h"
+</code>
+
+All autogenerated code will go into the _parser.h file.
+
+* Define the structures using the XML metadata  - crJointControlPoint *
+The metadata that describes each of the parsable classes goes into the jointdata.psc file.
+The code generator scans the XML metadata and turns that into
+the autogenerated code that creates the <i>runtime</i> metadata (the parStructure and parMember objects) as
+well as an XML schema file named jointdata_parser.xsd that you can use to validate any saved jointdata
+classes.
+
+Here is the XML metadata for crJointControlPoint
+<code>
+1: <\structdef type="::rage::crJointData::crJointControlPoint">
+2:   <\float name="m_MaxSwing" min="0" max="PI" step="0.01f"/>
+3:   <\float name="m_MinTwist" min="-2.f * PI" max="2.f * PI" step="0.01f"/>
+4:   <\float name="m_MaxTwist" min="-2.f * PI" max="2.f * PI" step="0.01f"/>
+5: <\/structdef>
+</code>
+
+The \<structdef\> tag on line 1 is used to define the metadata for each structure. Each 
+structdef tag needs a type= attribute and the type attribute should contain the fully 
+qualified name of the type. 
+
+Footnote: When we write this object out to files we convert the 
+type name into an XML element name by removing any leading '::' and converting the others to '__'.
+You can also choose a different name to use in the file with a name attribute, e.g. name="JointControlPoint"
+
+Lines 2, 3 and 4 declare the float members of crJointControlPoint. Each \<float\> tag needs to
+specify a name="" attribute for the member name. When these members are saved to a file, we omit
+any leading 'm_' from the name. The min, max and step attributes are optional. If present they
+will be used if the parser builds widgets for the structure. They can also be used for offline
+validation (though in this case the offline tool wouldn't be able to interpret "2.f * PI" as a number.
+
+Finally note that even though crJointControlPoint is defined as an inner class inside crJointData, it doesn't
+get specified inside the metadata for crJointData.
+
+* Define the structures using the XML metadata - crJointData *
+
+This is a more complex data structure. The metadata for it is here and the parts will be explained
+below.
+
+<code>
+ 1: <\enumdef type="JointDOFs">
+ 2:   <\enumval name="ONE" value="1"/>
+ 3:   <\enumval name="THREE" value="3"/>
+ 4: <\/enumdef>
+ 5: <\structdef type="::rage::crJointData" onPreSave="PreSave" onPostLoad="PostLoad">
+ 6:   <\int name="m_BoneID" hideWidgets="true"/>
+ 7:   <\enum name="m_JointDOFs" type="JointDOFs" onWidgetChanged="DOFsChanged"/>
+ 8:   <\bool name="m_UseTwistLimits"/>
+ 9:   <\bool name="m_UsePerControlTwistLimits"/>
+10:   <\int name="m_NumControlPoints" min="1" max="8"/>
+11:   <\Vector3 name="m_TwistAxis" min="-1" max="1" onWidgetChanged="TwistAxisChanged"/>
+12:   <\float name="m_TwistLimitMin" min="-2.f * PI" max="2.f * PI" step="0.01f"/>
+13:   <\float name="m_TwistLimitMax" min="-2.f * PI" max="2.f * PI" step="0.01f"/>
+14:   <\float name="m_SoftLimitScale" min="0.f" max="1.f" step="0.01f"/>
+15:   <\Vector3 name="m_ZeroRotationEulers" onWidgetChanged="ZeroWidgetsChanged"/>
+16:   <\array name="m_ControlPoints" type="member" size="::rage::crJointData::sm_MaxControlPoints">
+17:     <\struct type="::rage::crJointData::crJointControlPoint"/>
+18:   <\/array>
+19: <\/structdef>
+</code>
+
+* Line 1: Enumdef *
+Only two joint DOFs are valid - 1 and 3. So we create an enumerated type here that lists the two possibilities.
+Then when widgets are created we'll get a dropdown list showing just those two options, and we can generate validation
+code to make sure the actual value used on line 7 is always one of those enumerated values.
+
+* Line 5: PreSave and PostLoad callbacks. *
+In a structdef you can define a number of callbacks. In this case there are two, a PreSave callback
+that will get called during save before we create a parTreeNode* tree representing this object and
+a PostLoad structure that gets called after we've filled out the data from this file. The reason
+for the callbacks in this case is that we want to load and save the m_ZeroRotation member as
+euler angles but store it in the file as a Quaternion. So the PreSave converts the quaternion to
+eulers and the PostLoad converts the eulers to a quaternion.
+
+The callbacks can be member functions or static functions. 
+If they are static functions they must be fully qualified.
+
+* Line 6: hideWidgets *
+If this attribute is true, we don't build widgets for that member.
+
+* Line 7: Enums *
+The type attribute here refers to a previous <\enumdef>
+
+* Line 7: onWidgetChanged *
+This is a function that gets called whenever the m_JointDOFs widget is modified.
+
+* Line 16: array *
+Arrays have a more complex specification than other member data. The type attribute is required
+and specifies what kind of array this is. In this case it's a member array because the array exists
+entirely as a member of crJointData. For member arrays the size= attribute is required. Inside the 
+<\array> element you put another element describing the contained data.
+
+* Line 17: struct *
+A <\struct> tag specfies a contained structure. If you have a pointer instead of a fully contained
+structure you would use the <\pointer> tag instead. The struct has to have a type= attribute
+that defines the type of object, and it must be a fully qualified type name.
+Also, while we typically have name="" attributes, they aren't required for array elements.
+
+* Define the structures using the XML metadata - crJointDataFile *
+The parser can only load and save structures, not arrays of structures. In this case we want
+to load in an array of crJointData objects, so we create a structure that contains an array.
+
+<code>
+1: <\structdef type="::rage::crJointDataFile">
+2:   <\array type="atArray" name="m_JointData">
+3:     <\struct type="::rage::crJointData"/>
+4:   <\/array>
+5: <\/structdef>
+</code>
+
+Note that atArray arrays don't need a size= attribute.
+
+* Use your parsable classes *
+You're now ready to use the parser to read, write, and create widgets for the classes. Here's 
+some bits of code for doing that.
+
+<code>
+crJointDataFile jointData;
+crJointDataFile* jointDataPtr = NULL;
+
+void OnInit()
+{
+  INIT_PARSER; // Creates the PARSER object and registers any autoregisterable classes
+  
+  // this isn't necessary, but can be useful if you specified any init=
+  // attributes or have any pointers you want to ensure are NULL before loading
+  // (and potentially following those pointers)
+  PARSER.Init(jointData); 
+}
+
+void OnLoad()
+{
+  // Load into an existing instance
+  PARSER.LoadObject("playerjointdata", "jntd", jointData);
+  
+  // Load into a pointer. If the pointer is NULL a new instance will
+  // be created, otherwise assumes the pointer points to an allocated
+  // instance of a crJointDataFile
+  PARSER.LoadObjectPtr("enemyjointdata", "jntd", jointDataPtr);
+}
+
+void OnAddWidgets()
+{  
+  bkBank jointBank = BANKMGR.CreateBank("Joint Data");
+  jointBank.AddButton("Load", datCallback(MFA(OnLoad)));
+  jointBank.AddButton("Save", datCallback(MFA(OnSave)));
+
+  jointBank.PushGroup("Player Joint Data", false);
+  PARSER.AddWidgets(jointBank, &jointData);  
+  jointBank.PopGroup();
+  
+  jointBank.PushGroup("Enemy Joint Data", false);
+  PARSER.AddWidgets(jointBank, jointDataPtr);
+  jointBank.PopGroup();
+  
+}
+
+void OnShutdown() 
+{ 
+  SHUTDOWN_PARSER;
+}
+</code>
+
+* See Also *
+sample_struct, sample_numericarray, sample_pointerarray
+
+@@Gotchas
+<TITLE Common errors and gotchas>
+
+* Templates *
+
+Templates can be used in the parser, but there are a few extra steps you'll need to take.
+You currently must create parser metadata for each instantiation of the template.
+The type attribute in the structdef should contain the instantiated type, using &amp;lt; and &amp;gt;
+instead of &lt; and &gt;.
+You also must use a name= attribute to give a name for the instantiation that can be used as a single C
+(and XML) token.
+
+* Errors in the generated _parser.h file or other parser files *
+
+<code>Error: A tool returned an error code from "Generating parser code..."</code>
+Something went wrong while running parCodeGen. The visual studio build output window will usually
+have more information, including a stack traceback and the exception that was raised.
+
+<code>Error: 'MyClass': is not a class or namespace name</code>
+This happens when the type="MyClass" is in a <\structdef> but the class doesn't exist or the names don't match.
+The type in the structdef should be fully qualified, so you may need type="::MyNamespace::MyClass".
+This could also happen with the base="MyClass" attribute.
+
+<code>Error: 'parser_Members': is not a member of 'MyClass'</code>
+This happens when a class has a <\structdef> but no PAR_PARSABLE macro. Either add the macro or remove the structdef.
+
+<code>Error: 'parser_Register': is not a member of 'MyClass'
+Error: 'parser_Register' : member function not declared in 'MyClass'
+Warning: 'MyBaseClass::parser_Members' : static data member cannot be initialized via derived class</code>
+This can happen if you're trying to register a class that doesn't have the PAR_PARSABLE macro
+
+<code>Error: 'MyClass': cannot instantiate abstract class</code>
+Normally all parsable classes will have a factory function created. If you have an abstract class you need to add
+constructible="false" to the structdef to suppress the factory function creation.
+
+<code>Error: 'm_MyMember': is not a member of 'MyClass'</code>
+The structdef specifies a member that doesn't exist in the class definition. 
+
+<code>Error: '_Type::parser_Structure': cannot form a qualified name</code>
+This can happen if you try to call PARSER.LoadObject and pass in a pointer rather than a reference.
+Either pass in the dereferenced pointer or use LoadObjectPtr.
+
+* Link Errors *
+<code>Error: unresolved external symbol "public: static void _cdecl MyClass::parser_Register(void)"</code>
+This will happen if you're missing a <\structdef> for MyClass, or if the code generation failed.
+Check that it's defined and that the file it's defined in is listed in a "Parse { }" section in makefile.txt
+
+<code>Error: unresolved external symbol "protected: static class rage::parStructure* MyClass::parser_Structure"</code>
+This happens if you have PAR_PARSABLE in your class and are trying to use it as a parsable class but
+aren't #including the autogenerated code. Add #include "myfile_parser.h" to myfile.cpp and add Parser { myfile }
+to the makefile.txt.
+
+@@Components
+Here's a table listing the primary components of this module.
+
+@@Relationships
+Insert text with inheritance and dependency info for the
+classes in this library.  Ideally, include UML diagrams
+(as a GIF) followed by any additional explanations.
+
+##BEGIN COMMAND-LINE-SECTION is automatically generated - do not edit this section!
+@@Command Line Options
+<TABLE>
+Parameter Name  In File      Description                                                           
+--------------  -----------  --------------------------------------------------------------------  
+parsercatalog   manager.cpp  Creates a catalog of all auto-registered parsable classes at startup  
+</TABLE>
+##END COMMAND-LINE-SECTION is automatically generated - do not edit this section!
+
+@@Working Examples
+##BEGIN SAMPLES-SECTION is automatically generated - do not edit this section!
+@@sample_bigstructure - Showing some large structures created with the parser Sample
+<GROUP Working Examples>
+
+This samples uses structures that contain many examples of parsable data, so you can
+see how the data is loaded and saved, and what the widgets created from the data look
+like.
+The sample is broken into several steps:
+1. Create callbacks for the load and save buttons
+2. Initialize the objects and create the widgets
+3. Initialize the parser, run the game, and clean up
+
+* Create callbacks for the load and save buttons *
+These callbacks just load and save the m_DataContainer object with the widgetdata.xml file
+<CODE>
+
+void Load() {
+PARSER.InitObject(m_DataContainer);
+PARSER.LoadObject("bigstruct", "xml", m_DataContainer);
+}
+
+void Save() {
+PARSER.SaveObject("bigstruct", "xml", &m_DataContainer);
+}
+
+void SaveVisitor()
+{
+parBuildTreeVisitor treeVis;
+treeVis.Visit(m_DataContainer);
+PARSER.SaveTree("bigstruct_treevis", "xml", &treeVis.m_Tree);
+}
+
+void SaveXml()
+{
+fiStream* xmlstream = ASSET.Create("bigstruct_xmlvis", "xml");
+parXmlWriterVisitor xmlVis(xmlstream);
+xmlVis.Visit(m_DataContainer);
+xmlstream->Close();
+}
+
+</CODE>
+
+
+* Initialize the objects and create the widgets *
+The InitClient() function is called from grcSampleManager::Init
+<CODE>
+
+virtual void InitClient()
+{
+ASSET.PushFolder("sample_parser");
+
+</CODE>
+Load the initial data into m_DataContainer
+<CODE>
+
+Load();
+
+m_DataContainer.m_SimpleData.m_EnumAsU32 = AllSimpleData::EIGHT;
+m_DataContainer.m_SimpleData.m_EnumAsU8 = AllSimpleData::TWELVE;
+
+m_DataContainer.m_SimpleData.m_FixedBitset.Set(AllSimpleData::ONE);
+m_DataContainer.m_SimpleData.m_FixedBitset.Set(AllSimpleData::TWO);
+m_DataContainer.m_SimpleData.m_FixedBitset.Set(AllSimpleData::THREE);
+m_DataContainer.m_SimpleData.m_FixedBitset.Set(AllSimpleData::FOUR);
+m_DataContainer.m_SimpleData.m_FixedBitset.Set(AllSimpleData::FIVE);
+m_DataContainer.m_SimpleData.m_FixedBitset.Set(AllSimpleData::SIX);
+m_DataContainer.m_SimpleData.m_FixedBitset.Set(AllSimpleData::EIGHT);
+m_DataContainer.m_SimpleData.m_FixedBitset.Set(AllSimpleData::NINE);
+m_DataContainer.m_SimpleData.m_FixedBitset.Set(AllSimpleData::TEN);
+m_DataContainer.m_SimpleData.m_FixedBitset.Set(AllSimpleData::TWELVE);
+m_DataContainer.m_SimpleData.m_FixedBitset.Set(AllSimpleData::THIRTEEN);
+m_DataContainer.m_SimpleData.m_FixedBitset.Set(AllSimpleData::FOURTEEN);
+m_DataContainer.m_SimpleData.m_FixedBitset.Set(AllSimpleData::FIFTEEN);
+m_DataContainer.m_SimpleData.m_FixedBitset.Set(AllSimpleData::SIXTEEN);
+m_DataContainer.m_SimpleData.m_FixedBitset.Set(AllSimpleData::SEVENTEEN);
+m_DataContainer.m_SimpleData.m_FixedBitset.Set(AllSimpleData::EIGHTEEN);
+
+m_DataContainer.m_SimpleData.m_VariableBitset.Init(50);
+m_DataContainer.m_SimpleData.m_VariableBitset.Set(AllSimpleData::THREE);
+m_DataContainer.m_SimpleData.m_VariableBitset.Set(AllSimpleData::FOUR);
+m_DataContainer.m_SimpleData.m_VariableBitset.Set(AllSimpleData::FIVE);
+m_DataContainer.m_SimpleData.m_VariableBitset.Set(AllSimpleData::THIRTEEN);
+m_DataContainer.m_SimpleData.m_VariableBitset.Set(AllSimpleData::FOURTEEN);
+m_DataContainer.m_SimpleData.m_VariableBitset.Set(AllSimpleData::FIFTEEN);
+
+SaveVisitor();
+SaveXml();
+
+</CODE>
+Here we create a bank for the parser widgets, add a load and save button,
+and finally call AddWidgets() to create widgets for the m_DataContainer object
+<CODE>
+
+#if __BANK
+m_ParserBank = &BANKMGR.CreateBank("Parser Widgets");
+
+m_ParserBank->AddButton("Load", datCallback(MFA(widgetSampleManager::Load), this));
+m_ParserBank->AddButton("Save", datCallback(MFA(widgetSampleManager::Save), this));
+
+m_ParserBank->AddButton("Save Tree Visitor", datCallback(MFA(widgetSampleManager::SaveVisitor), this));
+m_ParserBank->AddButton("Save XML Visitor", datCallback(MFA(widgetSampleManager::SaveXml), this));
+
+m_ParserBank->PushGroup("Old Widgets");
+PARSER.AddWidgets(*m_ParserBank, &m_DataContainer);
+m_ParserBank->PopGroup();
+
+m_ParserBank->PushGroup("New Widgets");
+parBuildWidgetsVisitor vis;
+vis.m_CurrBank = m_ParserBank;
+vis.Visit(m_DataContainer);
+m_ParserBank->PopGroup();
+#endif
+
+}
+</CODE>
+
+* Initialize the parser, run the game, and clean up *
+This creates the parser singleton and registers all parsable classes
+<CODE>
+
+INIT_PARSER;
+
+</CODE>
+Now create the main game object, initialize it, run it, and shut down.
+<CODE>
+
+ragesamples::widgetSampleManager sampleWidget;
+sampleWidget.Init();
+sampleWidget.UpdateLoop();
+sampleWidget.Shutdown();
+
+</CODE>
+Finally shut down the parser
+<CODE>
+
+SHUTDOWN_PARSER;
+
+</CODE>
+
+
+@@sample_numericarrays - Reading and writing arrays of numeric data with the parser Sample
+<GROUP Working Examples>
+This sample builds on sample_struct and shows how you can
+read and write arrays of numeric data
+The sample is broken into several steps:
+1. Set up your objects for parsing.
+2. Initialize the parser. All the classes we'll be using are automatically
+3. Create a new object containing arrays of numeric data, and populate those arrays
+4. Use the parser for serialization
+5. Cleanup
+
+* Set up your objects for parsing. *
+Add a PARSE= line to your makefile.bat. In this case PARSE=objects_container
+-- Define the parsable classes in objects_container.h
+-- Declare the structure metadata (the 'structdef' xml tags) in objects_container.cpp
+-- #include the generated code (objects_container_parser.h) in objects_container.cpp
+-STOP
+<CODE>
+
+
+int Main()
+{
+</CODE>
+
+
+* Initialize the parser. All the classes we'll be using are automatically *
+
+* Create a new object containing arrays of numeric data, and populate those arrays *
+See the sample for more
+-STOP
+<CODE>
+
+
+arr.m_UnsignedInts.Grow() = 0;
+arr.m_UnsignedInts.Grow() = 2147483648U;
+arr.m_UnsignedInts.Grow() = UINT_MAX;
+
+arr.m_SignedInts.Grow() = 0;
+arr.m_SignedInts.Grow() = -1;
+arr.m_SignedInts.Grow() = INT_MAX;
+arr.m_SignedInts.Grow() = INT_MIN;
+
+arr.m_Floats.Grow() = 0.0f;
+arr.m_Floats.Grow() = 1.0f;
+arr.m_Floats.Grow() = FLT_MAX;
+arr.m_Floats.Grow() = FLT_MIN;
+arr.m_Floats.Grow() = PI;
+arr.m_Floats.Grow() = 1.0f / 3.0f;
+
+arr.m_Vector2s.Grow().Set(0.0f, 0.0f);
+arr.m_Vector2s.Grow().Set(-1.0f, 1.0f);
+arr.m_Vector2s.Grow().Set(M_SQRT2, M_SQRT2);
+arr.m_Vector2s.Grow().Set(FLT_MAX, FLT_MIN);
+
+arr.m_Vector3s.Grow().Set(0.0f, 0.0f, 0.0f);
+arr.m_Vector3s.Grow().Set(1.0f, -1.0f, 0.1f);
+arr.m_Vector3s.Grow().Set(1.0f, 0.1f, 0.01f);
+arr.m_Vector3s.Grow().Set(0.01f, 0.02f, 0.03f);
+arr.m_Vector3s.Grow().Set(1.0f, 10.0f, 100.0f);
+arr.m_Vector3s.Grow().Set(1000.0f, 10000.0f, 100000.0f);
+arr.m_Vector3s.Grow().Set(1000000.0f, 10000000.0f, 100000000.0f);
+arr.m_Vector3s.Grow().Set(1.0f, 11.0f, 101.0f);
+arr.m_Vector3s.Grow().Set(1001.0f, 10001.0f, 100001.0f);
+arr.m_Vector3s.Grow().Set(1000001.0f, 10000001.0f, 100000001.0f);
+arr.m_Vector3s.Grow().Set(M_SQRT3, M_SQRT3, M_SQRT3);
+arr.m_Vector3s.Grow().Set(FLT_MAX, FLT_MIN, 0.00000000000001f);
+
+arr.m_Vector4s.Grow().Set(0.0f, 0.0f, 0.0f, 0.0f);
+arr.m_Vector4s.Grow().Set(1.0f, -1.0f, 0.1f, -0.1f);
+arr.m_Vector4s.Grow().Set(1.0f, 0.1f, 0.01f, 0.001f);
+arr.m_Vector4s.Grow().Set(0.01f, 0.02f, 0.03f, 0.04f);
+arr.m_Vector4s.Grow().Set(M_SQRT2, M_SQRT2, M_SQRT2, M_SQRT2);
+arr.m_Vector4s.Grow().Set(FLT_MAX, FLT_MIN, 0.00000000000001f, -0.00000000000001f);
+arr.m_Vector4s.Grow().Set(0.0f, 1.0f, 10.0f, 100.0f);
+arr.m_Vector4s.Grow().Set(0.0f, 1000.0f, 10000.0f, 100000.0f);
+arr.m_Vector4s.Grow().Set(0.0f, 1000000.0f, 10000000.0f, 100000000.0f);
+arr.m_Vector4s.Grow().Set(0.0f, 1.0f, 11.0f, 101.0f);
+arr.m_Vector4s.Grow().Set(0.0f, 1001.0f, 10001.0f, 100001.0f);
+arr.m_Vector4s.Grow().Set(0.0f, 1000001.0f, 10000001.0f, 100000001.0f);
+
+</CODE>
+
+
+* Use the parser for serialization *
+Save the object in XML format
+<CODE>
+
+PARSER.SaveObject(xmlOutName, "xml", &arr);
+
+</CODE>
+Save the object in RBF format
+<CODE>
+
+PARSER.SaveObject(rbfOutName, "rbf", &arr, parManager::BINARY);
+
+</CODE>
+Load data from the XML file into a new NumericArrays object
+<CODE>
+
+NumericArrays arr2;
+PARSER.LoadObject(xmlOutName, "xml", arr2);
+</CODE>
+
+* Cleanup *
+
+
+@@sample_pointerarray - Reading and writing arrays of pointers to parsable objects Sample
+<GROUP Working Examples>
+This sample builds on sample_struct and shows how the parser
+can read and write arrays of pointers to parsable objects, where the
+actual types of the objects in the array can vary from object to object
+(so long as they inherit from a common parsable base class)
+The sample is broken into several steps:
+1. Set up your objects for parsing.
+2. Initialize the parser. All the classes we'll be using get automatically registered here.
+3. Create a PointerArray object and add children to the array
+4. Use the parser to save and load the PointerArray obejcts
+
+* Set up your objects for parsing. *
+Add a PARSE= line to your makefile.bat. In this case PARSE=objects_hierarchy objects_container
+-- Define the parsable classes in objects_hierarchy.h and objects_container.h
+-- Declare the structure metadata (the 'structdef' xml tags) in objects_hierarchy.cpp and objects_container.cpp
+-- #include the generated code (objects_hierarchy_parser.h) in objects_hierarchy.cpp
+-- #include the generated code (objects_container_parser.h) in objects_container.cpp
+-STOP
+<CODE>
+
+
+
+int Main()
+{
+
+</CODE>
+
+
+* Initialize the parser. All the classes we'll be using get automatically registered here. *
+
+* Create a PointerArray object and add children to the array *
+One child will be a DerivedClassA instance
+<CODE>
+
+DerivedClassA* a = rage_new DerivedClassA;
+a->m_BaseFloat = 2.0f;
+a->m_DerivedInt = 45;
+
+</CODE>
+One child will be a DerivedClassB instance
+<CODE>
+
+DerivedClassB* b = rage_new DerivedClassB;
+b->m_BaseFloat = 1234.0f;
+b->m_DerivedVector.x = 100.0f;
+
+</CODE>
+Add both children to the pointer array
+<CODE>
+
+PointerArray p;
+p.m_Children.Grow() = b;
+p.m_Children.Grow() = a;
+</CODE>
+
+* Use the parser to save and load the PointerArray obejcts *
+Saving will write type information to the output file
+<CODE>
+
+const char* outFileName = "pointerout.xml";
+PARAM_outfile.Get(outFileName);
+PARSER.SaveObject(outFileName, "xml", &p);
+
+</CODE>
+Loading will use the type information in the input file to
+create objects of the correct type
+<CODE>
+
+const char* inFileName = "pointerarray.xml";
+PARAM_infile.Get(inFileName);
+
+PointerArray pointers;
+PARSER.LoadObject(inFileName, "xml", pointers);
+
+for(int i = 0; i < pointers.m_Children.GetCount(); i++) {
+Printf("Child is %s\\n", pointers.m_Children[i]->GetName());
+}
+</CODE>
+
+
+@@sample_prealloc - Reading and writing pre-allocated structures with the parser Sample
+<GROUP Working Examples>
+This sample builds on sample_struct and shows how you can
+allocate objects and then load data into the allocated objects rather
+than having the parser do the allocations.
+The sample is broken into several steps:
+1. Set up your objects for parsing.
+2. Initialize the parser.
+3. Create the new preallocated classes.
+4. Use the parser on the objects
+5. Cleanup
+
+* Set up your objects for parsing. *
+Add a PARSE= line to your makefile.bat. In this case PARSE=objects_hierarchy
+-- Define the parsable classes in objects_hierarchy.h
+-- Declare the structure metadata (the 'structdef' xml tags) in objects_hierarchy.cpp
+-- #include the generated code (objects_hierarchy_parser.h) in objects_hierarchy.cpp
+-STOP
+<CODE>
+
+
+int Main()
+{
+</CODE>
+
+
+* Initialize the parser. *
+
+* Create the new preallocated classes. *
+c1 will contain one DerivedClassA and one DerivedClassB
+<CODE>
+
+SimplePointerContainer c1;
+c1.m_ItemOne = rage_new DerivedClassA;
+c1.m_ItemTwo = rage_new DerivedClassB;
+
+</CODE>
+c2 will contain one BaseClass and one DerivedClassB
+<CODE>
+
+SimplePointerContainer c2;
+c2.m_ItemOne = rage_new BaseClass;
+c2.m_ItemTwo = rage_new DerivedClassB;
+</CODE>
+
+* Use the parser on the objects *
+Load data into c1
+The "ItemOne" member in the file may be a DerivedClassA or a BaseClass.
+The "ItemTwo" member in the file may be a DerivedClassB or a BaseClass.
+<CODE>
+
+const char* infile1a = "prealloc_1a.xml";
+PARAM_infile1a.Get(infile1a);
+PARSER.LoadObject(infile1a, "xml", c1);
+Printf("c1.m_ItemOne val is: %f\\n", c1.m_ItemOne->m_BaseFloat);
+
+</CODE>
+"reload" data into c1
+<CODE>
+
+const char* infile1b = "prealloc_1b.xml";
+PARAM_infile1b.Get(infile1b);
+PARSER.LoadObject(infile1b, "xml", c1);
+Printf("c1.m_ItemOne val is: %f\\n", c1.m_ItemOne->m_BaseFloat);
+
+</CODE>
+Load data into c2
+The "ItemOne" member in the file must be a BaseClass. It may not be DerivedClassA.
+The "ItemTwo" member in the file may be a DerivedClassB or a BaseClass.
+<CODE>
+
+const char* infile2 = "prealloc_2a.xml";
+PARAM_infile2.Get(infile2);
+PARSER.LoadObject(infile2, "xml", c2);
+</CODE>
+
+* Cleanup *
+
+
+@@sample_pull - Reading data with the parser - "Pull" style Sample
+<GROUP Working Examples>
+
+This sample shows how to read data from the parser using the "pull" style. This
+style lets the user explicitly read elements from the file one at a time, and
+is best suited to files where the structure of the file is well defined and
+known in advance.
+The sample is broken into several steps:
+1. Initialize the parser.
+2. Open a stream for reading.
+3. Read the beginning of an element.
+4. Read a nested leaf element.
+5. Read a nested element that contains raw data
+6. Finish up.
+
+* Initialize the parser. *
+Call INIT_PARSER to create the PARSER singleton. This only needs to be done once at the beginning of a program.
+<CODE>
+
+INIT_PARSER;
+
+</CODE>
+
+
+* Open a stream for reading. *
+This opens "pulldata.xml" from the current directory.
+<CODE>
+
+parStreamIn* s = PARSER.OpenInputStream("pulldata", "xml");
+
+</CODE>
+
+
+* Read the beginning of an element. *
+Create an element object to hold the results of the read
+<CODE>
+
+parElement elt;
+</CODE>
+Read data into that element object. This reads the name of the element and
+any attributes but does not read any data or child elements.
+<CODE>
+
+s->ReadBeginElement(elt);
+</CODE>
+Display the results.
+<CODE>
+
+printf("Read %s\\n", elt.GetName());
+
+</CODE>
+
+
+* Read a nested leaf element. *
+This is the same as calling ReadBeginElement() followed by ReadEndElement()
+<CODE>
+
+s->ReadLeafElement(elt);
+printf("Read vector %s %f %f %f\\n", elt.GetName(), elt.FindAttribute("x")->FindFloatValue(), elt.FindAttribute("y")->FindFloatValue(), elt.FindAttribute("z")->FindFloatValue());
+
+</CODE>
+
+
+* Read a nested element that contains raw data *
+First read the element
+<CODE>
+
+s->ReadBeginElement(elt);
+printf("Read %s\\n", elt.GetName());
+
+</CODE>
+Then create a data buffer, and read data into it
+<CODE>
+
+char buffer[64];
+s->ReadData(buffer, 64);
+printf("Data: %s\\n", buffer);
+
+</CODE>
+Finally skip over any remaining data and read the end of the element
+<CODE>
+
+s->SkipElement();
+
+</CODE>
+
+
+* Finish up. *
+Skip over any extra data in the file, and read the end of the first element we read in.
+<CODE>
+
+s->SkipElement();
+
+</CODE>
+Close and delete the stream
+<CODE>
+
+s->Close();
+delete s;
+
+</CODE>
+And finally shut down the parser
+<CODE>
+
+SHUTDOWN_PARSER;
+</CODE>
+
+
+@@sample_push - Reading data with the parser - "Push" style Sample
+<GROUP Working Examples>
+
+This sample shows how to read data with the parser using the "push" style of reading.
+In this style, the parser itself iterates over the elements in the file and calls
+user-defined callbacks on each one. It is similar to the SAX method of accessing XML files.
+The sample is broken into several steps:
+1. Define the callbacks.
+2. Initialize the parser
+3. Open the input stream and configure it
+4. Read data from the file.
+5. Cleanup
+
+* Define the callbacks. *
+When the parser iterates over a file, it calls three callbacks.
+<CODE>
+
+
+// The begin element callback takes a reference to the element that was just read.
+// This element contains a name and an attribute list, which is a list of name, value pairs.
+// It corresponds to an XML element like <Elem name="an element" size="20">
+// The second argument, isLeaf, will be true if the parser knows in advance that the element
+// has no child elements.
+void OnBegin(parElement& elt, bool /*isLeaf*/)
+{
+printf("Begin %s\\n", elt.GetName());
+}
+
+</CODE>
+The end element callback takes a single argument, isLeaf. It will be true if the isLeaf
+parameter in the corrsponding call to the begin element callback was also true.
+<CODE>
+
+void OnEnd(bool /*isLeaf*/)
+{
+printf("End\\n");
+}
+
+</CODE>
+The data callback is called when reading a raw data block from the file. You can specify
+in the parStreamIn object what the maximum amount of data to read is. If the data block in
+the input file is larger than this maximum, the callback will be called repeatedly and
+dataIncomplete will be true for all but the last call.
+<CODE>
+
+void OnData(char* data, int /*size*/, bool /*dataIncomplete*/)
+{
+printf("Data: %s\\n", data);
+}
+</CODE>
+
+* Initialize the parser *
+This creates the PARSER singleton.  This only needs to be done once at the beginning of a program.
+<CODE>
+
+INIT_PARSER;
+
+const char* name = "pushdata";
+PARAM_file.Get(name);
+
+</CODE>
+
+
+* Open the input stream and configure it *
+This will open pushdata.xml for reading, and register the three read callbacks
+<CODE>
+
+parStreamIn* s = PARSER.OpenInputStream(name, "xml");
+s->SetBeginElementCallback(atDelegate<void (parElement&, bool)>(&OnBegin));
+s->SetEndElementCallback(atDelegate<void (bool)>(&OnEnd));
+s->SetDataCallback(atDelegate<void (char*, int, bool)>(&OnData));
+
+</CODE>
+
+
+* Read data from the file. *
+This function will iterate over the contents of the pushdata.xml file and
+call the callbacks that were defined above.
+<CODE>
+
+s->ReadWithCallbacks();
+
+</CODE>
+
+
+* Cleanup *
+Close and delete the stream, then shutdown the parser singleton
+<CODE>
+
+s->Close();
+delete s;
+
+SHUTDOWN_PARSER;
+</CODE>
+
+
+@@sample_rtstruct - Building structures at runtime with parRTStructure Sample
+<GROUP Working Examples>
+
+This sample shows how to create parsable structures at runtime,
+which is useful if the object is a collection of otherwise unrelated
+data, or data from a number of different systems. A parRTStructure
+contains the absolute memory addresses of each of the members added
+to it, so it should be built based on existing objects.
+The sample is broken into several steps:
+1. #include objects we'll be using
+2. Create an example structure to load data to/from.
+3. Initialize the parser
+4. Create sample data containers, and build the parRTStructure
+5. Load data
+6. Modify the data
+7. Save out the data.
+8. Clean up
+
+* #include objects we'll be using *
+We'll be building our own structures at runtime, but these structures can contain other
+predefined structures, so we're including some of them here
+<CODE>
+
+#include "objects_simple.h"
+#include "objects_hierarchy.h"
+</CODE>
+
+* Create an example structure to load data to/from. *
+This structure will just be a container for some data. We'll create an instance of
+the structure and then load and save data from the instance.
+<CODE>
+
+struct TestRTStruct
+{
+float m_Float;
+int m_Int;
+
+</CODE>
+One feature of structures demonstrated below is external named pointers. These
+are pointers that point to some external data, and when saved out we just save a name
+instead of the object that is pointed to. In this case, m_ColorPtr points to one of the
+three static Vector3s below.
+<CODE>
+
+Vector3* m_ColorPtr; // Points to one of the three statics below
+
+static Vector3 sm_Red;
+static Vector3 sm_Green;
+static Vector3 sm_Blue;
+
+</CODE>
+To use external named pointers, we need to provide two callbacks. One for converting
+from const char* to Vector3*, and one for converting the other way.
+<CODE>
+
+static Vector3* GetColorFromName(const char* name) {
+switch(name[0]) {
+case 'R': return &sm_Red;
+case 'G': return &sm_Green;
+case 'B': return &sm_Blue;
+}
+return NULL;
+}
+
+static const char* GetColorName(const Vector3* vec) {
+if (!vec) return "NULL";
+if (vec->x != 0.0f) return "Red";
+if (vec->y != 0.0f) return "Green";
+if (vec->z != 0.0f) return "Blue";
+return "NULL";
+}
+};
+</CODE>
+
+* Initialize the parser *
+This creates the PARSER singleton
+<CODE>
+
+INIT_PARSER;
+
+</CODE>
+
+
+* Create sample data containers, and build the parRTStructure *
+These are two object instances that will have their data loaded by the structure,
+as well as a bare float that we'll read data into.
+<CODE>
+
+TestRTStruct structOne;
+SimpleStruct containedData;
+float immediateFloat;
+
+</CODE>
+We can also load derived classes through a base class pointer with parRTStructures
+<CODE>
+
+BaseClass* bc = NULL;
+
+</CODE>
+Here the parRTStructure is created, with a name for the top level element in the file
+<CODE>
+
+parRTStructure rts("RTTest");
+
+</CODE>
+AddValue adds a single value to the parRTStructure, and each of the values needs a name.
+Here we add two members from structOne and the immediate float
+<CODE>
+
+rts.AddValue("AFloat", &structOne.m_Float);
+rts.AddValue("AnInt", &structOne.m_Int);
+rts.AddValue("ImmediateFloat", &immediateFloat);
+
+</CODE>
+AddExternalNamedPtr takes a name, a pointer, and two callback functions for converting
+a string to a pointer, and a pointer to a string.
+<CODE>
+
+rts.AddExternalNamedPtr("Color", &structOne.m_ColorPtr, TestRTStruct::GetColorFromName, TestRTStruct::GetColorName);
+
+</CODE>
+AddOwningPointer takes the address of a pointer. The pointer type must already be registered
+with the parser.
+<CODE>
+
+rts.AddOwningPtr("Owning", &bc);
+
+</CODE>
+AddStructureInstance takes a reference to an instance of a parsable type.
+<CODE>
+
+rts.AddStructureInstance("ContainedStructure", containedData);
+
+</CODE>
+We can also add other parRTStructures to parRTStructures. Here an inner structure
+containing two floats is added to the base structure. In this case the name "starts" used in the
+parRTStructure is ignored, and just "StartData" will appear in the file.
+<CODE>
+
+float startX = -123.0f, startY = 456.0f;
+parRTStructure* innerRTS = rage_new parRTStructure("starts");
+innerRTS->AddValue("Start_X", &startX);
+innerRTS->AddValue("Start_Y", &startY);
+rts.AddStructure("StartData", *innerRTS);
+
+
+</CODE>
+
+
+* Load data *
+LoadFromStructure takes a parStructure that describes the object to be loaded, instead
+of the normal LoadObject and LoadObjectPtr which get the parStructure from the type of the
+object we're loading.
+It can also
+take a pointer to the object we're loading. In this case the parRTStructure contains absolute
+memory addresses to the data it's loading, so we don't need to specify an object's address.
+<CODE>
+
+PARSER.InitFromStructure(rts);
+PARSER.LoadFromStructure("rtstructin", "xml", rts);
+
+</CODE>
+
+
+* Modify the data *
+Here we make a few changes to the data we've just read in.
+<CODE>
+
+structOne.m_Float *= structOne.m_Int;
+
+containedData.m_Position.Set(0.0f, 10.0f, 20.0f);
+containedData.m_MaxSpeed = containedData.m_MinSpeed = 100.0f;
+containedData.m_NumConnections = 10;
+
+delete bc;
+DerivedClassA* dca = rage_new DerivedClassA;
+dca->m_BaseFloat = FLT_MAX;
+dca->m_DerivedInt = 123;
+bc = dca;
+
+</CODE>
+
+
+* Save out the data. *
+Like LoadFromStructure, SaveFromStructure takes a parStructure and optional pointer to
+load data into. Again since the parRTStructure contains absolute addresses the pointer isn't necessary.
+<CODE>
+
+PARSER.SaveFromStructure("rtstructout", "xml", rts);
+
+delete dca;
+
+delete innerRTS;
+</CODE>
+
+
+* Clean up *
+SHUTDOWN_PARSER will unregister all registered objects and destory the PARSER singleton.
+<CODE>
+
+SHUTDOWN_PARSER;
+</CODE>
+
+
+@@sample_struct - Reading and writing structures with the parser Sample
+<GROUP Working Examples>
+This sample shows how to declare and register structures
+with the parser so they can be directly read and written.
+In this sample, the objects are defined in sample_struct_objects.[cpp,h]
+and referenced in sample_struct.
+The sample is broken into several steps:
+1. [makefile.bat] Add a PARSE= line to the makefile.bat file
+2. [objects_simple.h] Define the parsable structures
+3. [objects_simple.cpp] #include the generated code and define the structure metadata.
+4. [sample_struct.cpp] Initialize the parser
+5. [sample_struct.cpp] Create a new SimpleContainer object and load data into it.
+6. [sample_struct.cpp] Modify the object and save it out
+7. [sample_struct.cpp] Clean up
+
+* [makefile.bat] Add a PARSE= line to the makefile.bat file *
+Adding a PARSE= line to the makefile.bat instructs the compiler to run the
+parCodeGen program on all the .cpp files listed in that line, and generate
+the parser registration functions, runtime metadata objects, and schemas.
+<CODE>
+
+set PARSE=objects_simple
+</CODE>
+
+* [objects_simple.h] Define the parsable structures *
+The parsable structures are defined as normal, but they need to
+contain either the PAR_PARSABLE or PAR_SIMPLE_PARSABLE macros.
+<CODE>
+
+#include "parser/manager.h"
+#include "vector/vector3.h"
+
+class SimpleStruct
+{
+public:
+SimpleStruct()
+: m_Position(0.0f, 0.0f, 0.0f)
+, m_MaxSpeed(10.0f)
+, m_MinSpeed(0.0f)
+, m_NumConnections(-1)
+{}
+
+rage::Vector3 m_Position;
+float m_MaxSpeed;
+float m_MinSpeed;
+int m_NumConnections;
+
+PAR_PARSABLE;
+};
+
+
+class SimpleContainer
+{
+public:
+SimpleStruct m_Struct1, m_Struct2;
+
+PAR_PARSABLE;
+};
+</CODE>
+
+* [objects_simple.cpp] #include the generated code and define the structure metadata. *
+parCodeGen will create a file named sample_struct_objects_parser.h, which should be included
+in sample_struct_objects.cpp
+<CODE>
+
+#include "objects_simple.h"
+#include "objects_simple_parser.h"
+
+</CODE>
+Now define the structure metadata. This is a bit of XML contained in a C++ comment that
+describes the structure for the parser. It contains a list of the parsable data members in the structure
+as well and widget and validation information.
+<CODE>
+
+/*
+<structdef type="SimpleStruct">
+<Vector3 name="m_Position"/>
+<float name="m_MinSpeed" min="0.0f" max="1000.0f" step="0.1f"/>
+<float name="m_MaxSpeed" min="0.0f" max="1000.0f" step="0.1f"/>
+<int name="m_NumConnections"/>
+<\/structdef>
+
+<structdef type="SimpleContainer">
+<struct name="m_Struct1" type="SimpleStruct"/>
+<struct name="m_Struct2" type="SimpleStruct"/>
+<\/structdef>
+*/
+</CODE>
+
+* [sample_struct.cpp] Initialize the parser *
+This creates the singleton PARSER object.
+<CODE>
+
+INIT_PARSER;
+
+</CODE>
+If any of the classes you want to read and write with the parser aren't
+automatically registered (via the 'autoregister' xml tag), use the
+REGISTER_PARSABLE_CLASS to register them with the parser before using them.
+<CODE>
+
+
+</CODE>
+
+
+* [sample_struct.cpp] Create a new SimpleContainer object and load data into it. *
+Create the new SimpleContainer object. All pointers in the object must be NULLed, or
+else the parser will expect that you've already allocated space for the contained objects.
+<CODE>
+
+SimpleContainer sc;
+
+</CODE>
+Call PARSER.LoadObject to load the contents of structin.xml into the sc object.
+<CODE>
+
+PARSER.InitObject(sc);
+//	PARSER.LoadObject("structin", "xml", sc);
+
+</CODE>
+
+
+* [sample_struct.cpp] Modify the object and save it out *
+Make some various modifications to the object
+<CODE>
+
+sc.m_Struct1.m_MaxSpeed *= 2.0f;
+sc.m_Struct2.m_MaxSpeed *= 2.0f;
+sc.m_Struct1.m_NumConnections++;
+sc.m_Struct2.m_NumConnections += sc.m_Struct1.m_NumConnections;
+sc.m_Struct1.m_Name = "Name";
+sc.m_Struct2.m_Name = "\\n\\n  \\n\\n";
+
+</CODE>
+Now write out the object.
+<CODE>
+
+PARSER.SaveObject("structout", "xml", &sc);
+
+</CODE>
+
+
+* [sample_struct.cpp] Clean up *
+This destroys the PARSER singleton and unregisters all classes.
+<CODE>
+
+SHUTDOWN_PARSER;
+
+return 0;
+}
+</CODE>
+
+
+@@sample_tree - Reading data with the parser - "Tree" style Sample
+<GROUP Working Examples>
+
+This sample shows how to build a parTree structure from
+a data file, and how to get data from the parTree. This is
+somewhat similar to reading XML data using a DOM reader.
+The sample is broken into several steps:
+1. Initialize the parser.
+2. Create the tree object.
+3. Get data from the tree
+4. Cleanup
+
+* Initialize the parser. *
+This creates the PARSER singleton.  This only needs to be done once at the beginning of a program.
+<CODE>
+
+INIT_PARSER;
+
+</CODE>
+
+
+* Create the tree object. *
+This function will read treedata.xml and create a new parTree containing the contents of the file.
+<CODE>
+
+parTree* tree = PARSER.LoadTree("treedata", "xml");
+
+</CODE>
+
+
+* Get data from the tree *
+tree->GetRoot() gets the root parTreeNode. Each parTreeNode has an element, and each one could have
+child nodes or raw data, but not both.
+<CODE>
+
+printf("Root element: %s\\n", tree->GetRoot()->GetElement().GetName());
+
+parElement& rootElt = tree->GetRoot()->GetElement();
+for(int i = 0; i < rootElt.GetAttributes().GetCount(); i++)
+{
+char buf[50];
+const char* outStr = rootElt.GetAttributes()[i].GetStringRepr(buf, 50);
+Printf("Attribute %s = \\"%s\\"\\n", rootElt.GetAttributes()[i].GetName(), outStr);
+}
+
+</CODE>
+Here we iterator over all this children of the root node, and print the name of each child element.
+<CODE>
+
+for(parTreeNode::ChildNodeIterator node = tree->GetRoot()->BeginChildren(); node != tree->GetRoot()->EndChildren(); ++node) {
+printf("Child: %s\\n", (*node)->GetElement().GetName());
+}
+
+</CODE>
+Finally we get the second child (the sibling of the first child) and get it's data
+(which we assume is an ascii string)
+<CODE>
+
+printf("2nd child data: %s\\n", tree->GetRoot()->GetChild()->GetSibling()->GetData());
+
+</CODE>
+
+
+* Cleanup *
+Delete the root tree node and shut down the parser
+<CODE>
+
+delete tree;
+
+SHUTDOWN_PARSER;
+</CODE>
+
+
+@@sample_widgets - Creating widgets with the parser Sample
+<GROUP Working Examples>
+
+This samples shows how to create widgets with the parser. It also shows
+an example of using the parser with a game loop. This sample uses
+some of the parsable objects defined in sample_struct
+The sample is broken into several steps:
+1. Create callbacks for the load and save buttons
+2. Initialize the objects and create the widgets
+3. Initialize the parser, run the game, and clean up
+
+* Create callbacks for the load and save buttons *
+These callbacks just load and save the m_DataContainer object with the widgetdata.xml file
+<CODE>
+
+void Load() {
+PARSER.InitObject(m_DataContainer);
+PARSER.LoadObject("widgetdata", "xml", m_DataContainer);
+}
+
+void Save() {
+PARSER.SaveObject("widgetdata", "xml", &m_DataContainer);
+}
+
+</CODE>
+
+
+* Initialize the objects and create the widgets *
+The InitClient() function is called from grcSampleManager::Init
+<CODE>
+
+virtual void InitClient()
+{
+ASSET.PushFolder("sample_parser");
+
+</CODE>
+Load the initial data into m_DataContainer
+<CODE>
+
+Load();
+
+</CODE>
+Here we create a bank for the parser widgets, add a load and save button,
+and finally call AddWidgets() to create widgets for the m_DataContainer object
+<CODE>
+
+#if __BANK
+m_ParserBank = &BANKMGR.CreateBank("Parser Widgets");
+
+m_ParserBank->AddButton("Load", datCallback(MFA(widgetSampleManager::Load), this));
+m_ParserBank->AddButton("Save", datCallback(MFA(widgetSampleManager::Save), this));
+
+PARSER.AddWidgets(*m_ParserBank, &m_DataContainer);
+#endif
+
+}
+</CODE>
+
+* Initialize the parser, run the game, and clean up *
+This creates the parser singleton and registers all parsable classes
+<CODE>
+
+INIT_PARSER;
+
+</CODE>
+Now create the main game object, initialize it, run it, and shut down.
+<CODE>
+
+ragesamples::widgetSampleManager sampleWidget;
+sampleWidget.Init();
+sampleWidget.UpdateLoop();
+sampleWidget.Shutdown();
+
+</CODE>
+Finally shut down the parser
+<CODE>
+
+SHUTDOWN_PARSER;
+
+</CODE>
+
+
+@@sample_write - Writing data with the parser Sample
+<GROUP Working Examples>
+
+This sample shows how to perform low-level writing with the parser.
+The low level write functions are analogous to the low-level "pull" style
+read functions, where the user fills out parElement objects, and then
+calls function to begin and end elements.
+The sample is broken into several steps:
+1. Initialize the parser
+2. Open a file for writing
+3. Write elements to the stream.
+4. Write raw data to the stream
+5. Cleanup.
+
+* Initialize the parser *
+This creates the PARSER singleton. This only needs to be done once at the beginning of a program.
+<CODE>
+
+INIT_PARSER;
+
+</CODE>
+
+
+* Open a file for writing *
+Opens "writedata.xml" for output. OpenOutputStream also takes an optional
+argument specifying the preferred file format (e.g. XML, RBF)
+<CODE>
+
+
+parStreamOut* s = PARSER.OpenOutputStream("writedata", "xml");
+
+</CODE>
+
+
+* Write elements to the stream. *
+This is the basic pattern, create a parElement object, set its name, add additional attributes to it,
+and then call WriteBeginElement()
+<CODE>
+
+parElement topElt;
+topElt.SetName("TopLevelElement", false);
+
+s->WriteBeginElement(topElt);
+
+</CODE>
+You can also call WriteLeafElement to write a childless element (same as calling WriteBeginElement()
+followed by WriteEndElement())
+<CODE>
+
+parElement subElt;
+subElt.SetName("Position", false);
+subElt.AddAttribute("x", 10.0f, false);
+subElt.AddAttribute("y", 40.2f, false);
+subElt.AddAttribute("z", -10.0f, false);
+s->WriteLeafElement(subElt);
+
+</CODE>
+The element objects can be used multiple files for writing. Here the element is reset and
+gets a new name and attribute.
+<CODE>
+
+subElt.Reset();
+subElt.SetName("DataContainer");
+subElt.AddAttribute("content", "binary");
+s->WriteBeginElement(subElt);
+
+</CODE>
+
+
+* Write raw data to the stream *
+Here we create an example structure and fill it with data
+<CODE>
+
+struct someExampleStruct {
+float x,y,z;
+int a,b;
+};
+
+someExampleStruct binData;
+binData.x = 34.0e5f;
+binData.y = 3125.0f;
+binData.z = 2435.0f;
+binData.a = 7865;
+binData.b = 23567;
+
+</CODE>
+Now we can call WriteData to write the raw data. It will be embedded inside subElt. An element can
+either have child elements or raw data, but not both.
+<CODE>
+
+s->WriteData(reinterpret_cast<char*>(&binData), sizeof(binData), true, parStream::BINARY);
+
+</CODE>
+
+
+* Cleanup. *
+Every WriteBeginElement() call must have a matching WriteEndElement() call that passes the same element in.
+So here we end both subElt ("DataContainer" xml tag) and topElt ("TopLevelElement" xml tag)
+<CODE>
+
+s->WriteEndElement(subElt);
+
+s->WriteEndElement(topElt);;
+
+</CODE>
+Finally, close and delete the stream, and shut down the parser.
+<CODE>
+
+s->Close();
+delete s;
+
+SHUTDOWN_PARSER;
+
+</CODE>
+
+
+##END SAMPLES-SECTION is automatically generated - do not edit this section!

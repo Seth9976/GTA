@@ -1,0 +1,66 @@
+<tasks xmlns:cb="urn:ccnet.config.builder">	
+
+	<cb:scope 	perforceExecutable	="c:\Program Files\Perforce\p4.exe"
+			ragebuilder_binary	="ragebuilder_release_unittest.exe"
+	            	ragebuilder_binaries	="$(toolp4root)/bin/$(ragebuilder_binary)"
+			independent_zip 	="$(drive)\$(game)\assets\export\levels\tools_test\tools_test.zip"
+			platform_data 		="$(gamep4root)/build/$(branch)/*/levels/tools_test/..."
+			ragebuilder_dir="$(RS_TOOLSBIN)">
+
+	      	<exec>
+	        	<executable>$(perforceExecutable)</executable>
+       	 		<buildArgs>-p $(toolp4port) -c $(toolp4client) sync $(ragebuilder_binaries)#head</buildArgs>
+        		<abortOnFail>false</abortOnFail>
+        		<description>"Cruise Control SYNC ragebuilder*.exe")</description>
+      	      	</exec>
+
+		<exec>
+        	  	<executable>$(perforceExecutable)</executable>
+	        	<buildArgs>-p $(gamep4port) -c $(gamep4client) sync $(platform_data)#head</buildArgs>
+      	 	 	<abortOnFail>false</abortOnFail>
+       		 	<description>"Cruise Control SYNC platform data")</description>
+	      	</exec>
+
+		<exec executable="$(perforceExecutable)" buildArgs="-p $(gamep4port) -c $(gamep4client) sync $(gamep4root)/build/$(buildbranch)/common/...#head" abortOnFail="true"/>
+
+
+		<exec 	executable="cmd.exe"
+		      	buildArgs="/C erase $(drive)\$(game)\build\$(branch)\ps3\levels\tools_test\_tools_test.rpf"
+			description="erase old / stale temp files"
+		    	abortOnFail="true"/>
+
+		<exec 	executable="cmd.exe"
+		      	buildArgs="/C erase $(drive)\$(game)\build\$(branch)\xbox360\levels\tools_test\_tools_test.rpf"
+			description="erase old / stale temp files"
+		    	abortOnFail="true"/>
+
+		<exec 	executable="cmd.exe"
+		      	buildArgs="/C erase $(drive)\$(game)\build\$(branch)\pc\levels\tools_test\_tools_test.rpf"
+			description="erase old / stale temp files"
+		    	abortOnFail="true"/>
+
+		<exec>
+			<executable>ruby.exe</executable>
+			<buildArgs>$(RS_TOOLSROOT)\lib\util\ragebuilder\unit_tests\ragebuilder_convert_test.rb --ragebuilder_binary=&quot;$(drive)\$(game)\tools\bin\$(ragebuilder_binary)&quot; --source=&quot;$(independent_zip)&quot;</buildArgs>
+			<abortOnFail>false</abortOnFail>
+			<description>Ragebuilder Convert tools_test zip</description>
+		</exec>
+
+		<exec 	executable="cmd.exe"
+		      	buildArgs="/C copy $(drive)\$(game)\build\$(branch)\ps3\levels\tools_test\tools_test.rpf $(drive)\$(game)\build\$(buildbranch)\ps3\levels\tools_test\_tools_test.rpf"
+			description="copy built files to temp filename"
+		    	abortOnFail="true"/>
+
+		<exec 	executable="cmd.exe"
+		      	buildArgs="/C copy $(drive)\$(game)\build\$(branch)\xbox360\levels\tools_test\tools_test.rpf $(drive)\$(game)\build\$(buildbranch)\xbox360\levels\tools_test\_tools_test.rpf"
+			description="copy built files to temp filename"
+		    	abortOnFail="true"/>
+
+		<exec 	executable="cmd.exe"
+		      	buildArgs="/C copy $(drive)\$(game)\build\$(branch)\pc\levels\tools_test\tools_test.rpf $(drive)\$(game)\build\$(buildbranch)\pc\levels\tools_test\_tools_test.rpf"
+			description="copy built files to temp filename"
+		    	abortOnFail="true"/>
+
+	</cb:scope>
+ 
+</tasks>

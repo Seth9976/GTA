@@ -1,0 +1,7 @@
+USING "types.sch"
+
+STRUCT SCRIPT_TIMER
+	TIME_DATATYPE Timer
+	BOOL bInitialisedTimer
+ENDSTRUCT 
+

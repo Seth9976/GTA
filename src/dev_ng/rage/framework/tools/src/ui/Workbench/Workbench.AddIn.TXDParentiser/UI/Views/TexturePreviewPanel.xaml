@@ -1,0 +1,94 @@
+﻿<UserControl x:Class="Workbench.AddIn.TXDParentiser.UI.Views.TexturePreviewPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:root="clr-namespace:Workbench.AddIn.TXDParentiser"
+             mc:Ignorable="d" 
+             d:DesignHeight="105" d:DesignWidth="400">
+    
+    <!--<Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid.Resources>
+            <BitmapImage x:Key="UnavailableIcon" UriSource="/Workbench.AddIn.TXDParentiser;component/Images/Icons/PreviewUnavailable.png"/>
+        </Grid.Resources>
+        
+        <Image Grid.Column="0" VerticalAlignment="Center" Margin="5,5,5,5" HorizontalAlignment="Center" Width="100" Height="100">
+            <Image.Style>
+                <Style TargetType="{x:Type Image}">
+                    <Setter Property="Source" Value="{StaticResource UnavailableIcon}"/>
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType={x:Type UserControl}, AncestorLevel=1}, Path=Source.ValidTexture, UpdateSourceTrigger=PropertyChanged}" Value="True">
+                            <Setter Property="Source" Value="{Binding RelativeSource={RelativeSource AncestorType={x:Type UserControl}, AncestorLevel=1}, Path=Source.Filename, UpdateSourceTrigger=PropertyChanged}"/>
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType={x:Type UserControl}, AncestorLevel=1}, Path=Source.IsPromoted, UpdateSourceTrigger=PropertyChanged}" Value="True">
+                            <Setter Property="Opacity" Value="5.0"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Image.Style>
+        </Image>
+
+        <StackPanel Grid.Column="1" Orientation="Vertical" Margin="0,15,0,15" HorizontalAlignment="Stretch">
+            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                <Label Content="Name:"/>
+                <TextBlock Text="{Binding RelativeSource={RelativeSource AncestorType=UserControl, AncestorLevel=1}, Path=TextureName, UpdateSourceTrigger=PropertyChanged}" VerticalAlignment="Center" Margin="2,0,5,0"
+                           FontSize="10"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                <Label Content="Stream Name:"/>
+                <TextBlock Text="{Binding RelativeSource={RelativeSource AncestorType=UserControl, AncestorLevel=1}, Path=StreamName, UpdateSourceTrigger=PropertyChanged}" VerticalAlignment="Center" Margin="2,0,5,0"
+                           FontSize="10"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                <Label Content="Size:"/>
+                <TextBlock Text="{Binding RelativeSource={RelativeSource AncestorType=UserControl, AncestorLevel=1}, Path=TextureSize, UpdateSourceTrigger=PropertyChanged}" VerticalAlignment="Center" Margin="2,0,0,0"
+                            FontSize="10">
+                    <TextBlock.Style>
+                        <Style TargetType="{x:Type TextBlock}">
+                            <Setter Property="Visibility" Value="Visible"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType=UserControl, AncestorLevel=1}, Path=TextureSize, UpdateSourceTrigger=PropertyChanged}" Value="0">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+                <TextBlock Text="KB" VerticalAlignment="Center" Margin="2,0,5,0" FontSize="10">
+                    <TextBlock.Style>
+                        <Style TargetType="{x:Type TextBlock}">
+                            <Setter Property="Visibility" Value="Visible"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType=UserControl, AncestorLevel=1}, Path=TextureSize, UpdateSourceTrigger=PropertyChanged}" Value="0">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+
+                <TextBlock Text="Not Found In Stream" VerticalAlignment="Center" Margin="2,0,5,0" FontSize="10">
+                    <TextBlock.Style>
+                        <Style TargetType="{x:Type TextBlock}">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType=UserControl, AncestorLevel=1}, Path=TextureSize, UpdateSourceTrigger=PropertyChanged}" Value="0">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+            </StackPanel>
+
+        </StackPanel>
+
+    </Grid>-->
+</UserControl>

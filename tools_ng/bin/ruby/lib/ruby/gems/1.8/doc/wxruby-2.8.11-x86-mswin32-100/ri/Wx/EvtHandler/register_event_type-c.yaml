@@ -1,0 +1,12 @@
+--- !ruby/object:RI::MethodDescription 
+aliases: []
+
+block_params: 
+comment: 
+- !ruby/struct:SM::Flow::P 
+  body: Registers the event type <tt>ev_type</tt>, which should be an instance of the Struct class +Wx::EvtHandler::EventType+. This sets up the mapping of events of that type (identified by integer id) to the appropriate ruby event class, and defines a convenience evt_xxx instance method in the class EvtHandler.
+full_name: Wx::EvtHandler::register_event_type
+is_singleton: true
+name: register_event_type
+params: (ev_type)
+visibility: public

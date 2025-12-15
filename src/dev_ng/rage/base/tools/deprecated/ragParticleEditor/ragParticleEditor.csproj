@@ -1,0 +1,259 @@
+﻿<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <ProjectType>Local</ProjectType>
+    <ProductVersion>8.0.50727</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{DA9DAFE1-B22C-46AE-BED8-88C823F6DD12}</ProjectGuid>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ApplicationIcon>
+    </ApplicationIcon>
+    <AssemblyKeyContainerName>
+    </AssemblyKeyContainerName>
+    <AssemblyName>ParticleEditor</AssemblyName>
+    <AssemblyOriginatorKeyFile>
+    </AssemblyOriginatorKeyFile>
+    <DefaultClientScript>JScript</DefaultClientScript>
+    <DefaultHTMLPageLayout>Grid</DefaultHTMLPageLayout>
+    <DefaultTargetSchema>IE50</DefaultTargetSchema>
+    <DelaySign>false</DelaySign>
+    <OutputType>Library</OutputType>
+    <RootNamespace>ragParticleEditor</RootNamespace>
+    <RunPostBuildEvent>OnOutputUpdated</RunPostBuildEvent>
+    <StartupObject>
+    </StartupObject>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <UpgradeBackupLocation>
+    </UpgradeBackupLocation>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <OutputPath>bin\Debug\</OutputPath>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <BaseAddress>285212672</BaseAddress>
+    <CheckForOverflowUnderflow>false</CheckForOverflowUnderflow>
+    <ConfigurationOverrideFile>
+    </ConfigurationOverrideFile>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DocumentationFile>
+    </DocumentationFile>
+    <DebugSymbols>true</DebugSymbols>
+    <FileAlignment>4096</FileAlignment>
+    <NoStdLib>false</NoStdLib>
+    <NoWarn>
+    </NoWarn>
+    <Optimize>false</Optimize>
+    <RegisterForComInterop>false</RegisterForComInterop>
+    <RemoveIntegerChecks>false</RemoveIntegerChecks>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <WarningLevel>4</WarningLevel>
+    <DebugType>full</DebugType>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <OutputPath>bin\Release\</OutputPath>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <BaseAddress>285212672</BaseAddress>
+    <CheckForOverflowUnderflow>false</CheckForOverflowUnderflow>
+    <ConfigurationOverrideFile>
+    </ConfigurationOverrideFile>
+    <DefineConstants>TRACE</DefineConstants>
+    <DocumentationFile>
+    </DocumentationFile>
+    <DebugSymbols>false</DebugSymbols>
+    <FileAlignment>4096</FileAlignment>
+    <NoStdLib>false</NoStdLib>
+    <NoWarn>
+    </NoWarn>
+    <Optimize>true</Optimize>
+    <RegisterForComInterop>false</RegisterForComInterop>
+    <RemoveIntegerChecks>false</RemoveIntegerChecks>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <WarningLevel>4</WarningLevel>
+    <DebugType>none</DebugType>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="ragCore, Version=1.0.2469.26045, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\tools\base\exes\rag\ragCore.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="ragUi, Version=1.0.2469.26045, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\tools\base\exes\rag\ragUi.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="ragWidgetPage, Version=1.0.2469.26046, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\tools\base\exes\rag\ragWidgetPage.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="ragWidgets, Version=1.0.2469.26046, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\tools\base\exes\rag\ragWidgets.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="SandDock, Version=2.3.4.1, Culture=neutral, PublicKeyToken=75b7ec17dd7c14c3, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\tools\base\exes\rag\SandDock.dll</HintPath>
+    </Reference>
+    <Reference Include="System">
+      <Name>System</Name>
+    </Reference>
+    <Reference Include="System.Data">
+      <Name>System.Data</Name>
+    </Reference>
+    <Reference Include="System.Drawing">
+      <Name>System.Drawing</Name>
+    </Reference>
+    <Reference Include="System.Drawing.Design">
+      <Name>System.Drawing.Design</Name>
+    </Reference>
+    <Reference Include="System.Windows.Forms">
+      <Name>System.Windows.Forms</Name>
+    </Reference>
+    <Reference Include="System.Xml">
+      <Name>System.XML</Name>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="EffectProperties.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="EmitterProperties.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="EvoProperties.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="EvoProperties.Designer.cs">
+      <DependentUpon>EvoProperties.cs</DependentUpon>
+    </Compile>
+    <Compile Include="KeyframeEditor.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="MainPtxWindow.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PlayControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ptxDomainProperties.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ptxEvtData.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ptxEvtDataEffect.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ptxEvtDataEmitter.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PtxModelData.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PtxRuleProperties.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ptxshader.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PtxSpriteData.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="TextPromptDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UserData.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ViewPlugIn.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <EmbeddedResource Include="EffectProperties.resx">
+      <DependentUpon>EffectProperties.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="EmitterProperties.resx">
+      <DependentUpon>EmitterProperties.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="EvoProperties.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>EvoProperties.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="KeyframeEditor.resx">
+      <DependentUpon>KeyframeEditor.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MainPtxWindow.resx">
+      <DependentUpon>MainPtxWindow.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PlayControl.resx">
+      <DependentUpon>PlayControl.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ptxDomainProperties.resx">
+      <DependentUpon>ptxDomainProperties.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ptxEvtData.resx">
+      <DependentUpon>ptxEvtData.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ptxEvtDataEffect.resx">
+      <DependentUpon>ptxEvtDataEffect.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ptxEvtDataEmitter.resx">
+      <DependentUpon>ptxEvtDataEmitter.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PtxModelData.resx">
+      <DependentUpon>PtxModelData.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PtxRuleProperties.resx">
+      <DependentUpon>PtxRuleProperties.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ptxshader.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>ptxshader.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PtxSpriteData.resx">
+      <DependentUpon>PtxSpriteData.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="TextPromptDialog.resx">
+      <DependentUpon>TextPromptDialog.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ragKeyframeEditorControl\ragKeyframeEditorControl.csproj">
+      <Project>{B1178291-2FB2-468E-A341-895609298B45}</Project>
+      <Name>ragKeyframeEditorControl</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\ragKeyframeEditor\ragKeyframeEditor.csproj">
+      <Project>{DCF7885A-03F7-471A-A80D-3D3C95CF8FC0}</Project>
+      <Name>ragKeyframeEditor</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\ragPtxTimeLine\ragPtxTimeLine.csproj">
+      <Project>{AD4007BC-6969-4498-B45E-0E68ADBB2DD7}</Project>
+      <Name>ragPtxTimeLine</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PreBuildEvent>
+    </PreBuildEvent>
+    <PostBuildEvent></PostBuildEvent>
+  </PropertyGroup>
+</Project>

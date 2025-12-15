@@ -1,0 +1,44 @@
+<cb:scope xmlns:cb="urn:ccnet.config.builder">
+	<cb:include href="$(RS_TOOLSCONFIG)\CruiseControl\smoketester\smoketester_base_defs.xml"/>
+
+	<cb:scope 	platform  		="xbox360"
+			platform_short       	="360"
+			ip                   	="$(smoketester_ip_360)"
+			ip_log_file          	="$(smoketester_ip_log_file_360)"				
+			publishers_file       	="$(game_include_dir)\$(function)\$(function)_publishers$(dev_blanking_underbar).xml"
+			errorsarenotfail	= "">
+
+		<cb:scope 	level="$(main_level)">
+			<cb:include href="$(game_include_dir)\$(function)\$(function)_each_level_smokes.xml"/>				
+			<cb:include href="$(game_include_dir)\$(function)\$(function)_one_level_smokes.xml"/>				
+		</cb:scope>
+	
+		<cb:scope build_state_config = "_$(build_config)">
+		
+			<cb:scope 	level="$(main_level)"
+					smoke="buildstate" 		
+					smoke_command_line="-smoketest=buildstate  -smokeDuration=800 -startupscript=test_startup -rootdir=$(drive)/$(game)/build/dev/" 
+					standard_command_line ="-noprofilesignin -noIdleCam -disablecacheloader -nopopups -randomseed=1 -noautoload"
+					tasks_file = "$(RS_TOOLSROOT)\etc\CruiseControl\smoketester\smoketester_xbox360_build_state_tasks.xml"
+
+					duration="1000" 
+					post_script_args="$(scripts_dir)\smoketest\update_build_state.rb 
+								--memvis=$(drive)\$(game)\docs\code\Buildstate\$(build_config)\Xbox360\memvisualize\*.*
+								--xlsfilename=$(drive)\$(game)\docs\code\Buildstate\$(build_config)\Xbox360\memory.xls 
+								--datafilename=$(logfile) 
+								--versionfilename=$(drive)\$(game)\build\dev\common\data\version.txt 
+								--bin=$(drive)\$(game)\build\$(buildbranch)\game_xenon_$(build_config).exe
+								--xbox360bin=$(RS_TOOLSROOT)\script\util\dumpbin.bat
+								--deltas"
+					triggers_file ="$(game_include_dir)\$(function)\$(function)_$(smoke)_triggers.xml"
+					users_file ="$(game_include_dir)\$(function)\$(function)_$(smoke)_users.xml"
+					queue_priority="3">	
+					<cb:scope build_state_config = "_$(build_config)">
+						<cb:include href="$(base_file)"/>
+					</cb:scope>
+			</cb:scope>	
+		</cb:scope>	
+	
+	</cb:scope>
+
+</cb:scope>

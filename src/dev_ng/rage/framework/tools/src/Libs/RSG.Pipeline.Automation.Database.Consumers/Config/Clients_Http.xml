@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<client>
+  <endpoint name="JobDatabaseConsumer"
+            address="http://127.0.0.1:8080/Jobs"
+            binding="webHttpBinding"
+            bindingConfiguration="defaultWebHttpBinding_IJobDatabase"
+            contract="RSG.Pipeline.Automation.Database.Common.ServiceContract.IJobDatabaseService"
+            behaviorConfiguration="webHttp_IJobDatabase"/>
+</client>

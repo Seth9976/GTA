@@ -1,0 +1,29 @@
+/* Scott Meyers */
+au-sm.lnt
+-e1904
+
+/* Dan Saks */
+au-ds.lnt
+
+/* RAGE Suppressions */
+supressions.lnt  -si4 -sp4 +fcp
+
+/* include paths */
+-i../../../rage/base/src
+-i../../../rage/suite/src
+
+-d__volatile__()=
++rw(asm)
+-sl64
+--fnn
++d__LATE_ASSERT=0   
+-elib(14)
+-d__forceinline=inline
+-function( exit, datAssert )
+-function( exit, LateAssertFailed )
+-function( exit, AssertFailed )
+-function( exit, ArrayAssertFailed )
+-function( exit, datMiniAssert )
+-etemplate(10)
+-dOPNEW=1
+-d__STDC__

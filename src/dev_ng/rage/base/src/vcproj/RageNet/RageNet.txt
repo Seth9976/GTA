@@ -1,0 +1,29 @@
+Project RageNet
+Template ragenet_configurations.xml
+BuildTemplate $(toolsroot)/etc/projgen/ragenet.build
+
+RootDirectory ..\..\..\..\..\
+
+ParserIgnore
+
+# see $(RAGE_DIR)\3rdParty\wolfssl\user_settings.h
+Define WOLFSSL_USER_SETTINGS
+
+Define CURL_STATICLIB
+
+IncludePath ..\..
+IncludePath $(RAGE_DIR)\suite\src\avchat\speex\include
+IncludePath $(RAGE_DIR)\3rdParty\curl-7.28.0\include
+IncludePath $(RAGE_DIR)\3rdParty\miniupnpc-2.0
+IncludePath $(RAGE_DIR)\3rdParty\portcullis\client\pc
+IncludePath $(RAGE_DIR)\3rdParty\twitch\include
+IncludePath $(RAGE_DIR)\3rdParty\wolfssl
+
+Directory {
+	..\..\net
+	..\..\rline
+	..\..\..\..\3rdParty\curl-7.28.0
+	..\..\..\..\3rdParty\miniupnpc-2.0
+	..\..\..\..\3rdParty\libpcp
+	..\..\..\..\3rdParty\portcullis
+}

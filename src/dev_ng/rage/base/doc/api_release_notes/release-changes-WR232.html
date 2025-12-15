@@ -1,0 +1,374 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR232 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.2900.3086" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Michael Erickson<BR><B>Sent:</B> Thursday, June 07, 2007 4:08 
+PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> RAGE 
+- WR232 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P><FONT face="Times New Roman">RAGE users,</FONT> </P>
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the WR232 release of RAGE.&nbsp; 
+</FONT><BR><FONT face="Times New Roman" color=#000000>This list is intended to 
+capture changes that end-users of Rage should be aware of – e.g. changes to 
+</FONT><BR><FONT face="Times New Roman" color=#000000>API, functionality, module 
+structure, resource versions, command-lines, code semantics, supported external 
+tools,</FONT><FONT face="Times New Roman" color=#0000ff></FONT> <FONT 
+face="Times New Roman" color=#000000>etc.&nbsp; </FONT></P>
+<P><FONT 
+face="Times New Roman">_____________________________________________<BR></FONT><BR><B><FONT 
+face=Arial color=#0000ff>Miscellaneous</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([102799]&nbsp; build) Renamed .data section 
+  of SPURS jobs during ppu-lv2-objcopy as recommended in devnet thread "SPURS 
+  Job TRC failure" (</FONT><A 
+  href="https://ps3.scedev.net/forums/thread/20798"><U><FONT 
+  face="Times New Roman" 
+  color=#0000ff>https://ps3.scedev.net/forums/thread/20798</FONT></U></A><FONT 
+  face="Times New Roman">). </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>([102974]&nbsp; gizmo 
+  viewcollision)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Modified viewcollision to continually 
+    repeat the same collision each frame. This consists of teleporting the 
+    objects once per frame, and clearing the collision manifolds every frame 
+    also. </FONT>
+    <LI><FONT face="Times New Roman">Added widgets to viewcollision to toggle 
+    the various gizmos on and off. Added a continuous collision toggle, and a 
+    toggle for each instance to be inserted as fixed.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([103113]&nbsp; sampleBuilder 
+  shadercontrollers)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">Added OuterSunSize control to 
+    sky.</FONT></B><FONT face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">This changes the outer sun size of the 
+      sky and is time configurable. </FONT>
+      <LI><FONT face="Times New Roman">Also added it to keyframe control and 
+      proceduaral control. </FONT>
+      <LI><I><FONT face="Times New Roman" color=#000000>Should be fully 
+      backwards compatible</FONT></I> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([103215]&nbsp; bin 
+  fx2cgtranslator)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Sony suggestion: compile 
+    shaders with -nobcolor. GPU time on 100 rage males drops from 22.33ms to 
+    22.06ms. I'll take a nearly 2% improvement for setting a flag! </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Also, if env var CGC_FLAGS is 
+    set to anything, it is included on every cgc invokation. Useful for testing 
+    other global flags quickly (don't forget to close and reopen devstudio). 
+    Eventually need a way to specify this per technique.</FONT> <BR></LI></UL>
+  <P><B><FONT face=Arial color=#0000ff>Tester / samples / vewiers</FONT></B> 
+</P>
+  <LI><FONT face="Times New Roman" color=#000000>([103054]&nbsp; shaderlib 
+  shadercontrollers)</FONT> <FONT face="Times New Roman">Add sun Size control to 
+  skyhat.</FONT> <BR>
+  <P><B><FONT face=Arial color=#0000ff>ATL</FONT></B> </P>
+  <LI><FONT face="Times New Roman">(atl)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added a memory policy class - defaults to 
+    dynamic allocation but allows external management of memory. </FONT>
+    <LI><FONT face="Times New Roman">Added pooled memory policy class. This 
+    makes it reasonably easy to change existing uses of atMap to use pooled 
+    memory.</FONT> <BR></LI></UL>
+  <P><B><FONT face=Arial color=#0000ff>Graphics</FONT></B> </P>
+  <LI><FONT face="Times New Roman">([102809]&nbsp; grcore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added ability to enable and disable 
+    fragment ucode caching in bank builds. It makes a huge difference with the 
+    old method, not so much with the new method. But it's still faster with the 
+    new method, and it works properly once again. </FONT>
+    <LI><FONT face="Times New Roman">I had to raise the size of a data type to 
+    catch old data correctly but the affected data is NOT resourced, but rather 
+    is only used at runtime. The old method relied on backpointers that were 
+    prone to crashing when shaders were removed from memory.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([102767]&nbsp; grcore) FIFO buffer size back 
+  to 124k. Tuned vram per fragment program segment and number of segments to 
+  eliminate PPU stalls. Unfortunately it's hogging a lot of memory now, so there 
+  may need to be a tradeoff. Reorganized some profile counters and added new 
+  ones that show the load on the patcher.</FONT> 
+  <LI><FONT face="Times New Roman">([102755]&nbsp; grcore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">SPU patching enabled. Buffer sizes and 
+    number of active segments haven't been retuned yet. Also, this version has 
+    all of the caching logic (which I suspect may not be particularly useful in 
+    any real scenes anyway) disabled. But wilderness demo doesn't have any 
+    crazy-ass flickering any longer except in the reflection map. </FONT>
+    <LI><FONT face="Times New Roman">Curious to see if this version works any 
+    better for GTA4. If you run into problems, just turn 
+    PATCH_ON_</FONT><B><FONT face="Times New Roman">SPU</FONT></B><FONT 
+    face="Times New Roman"> back off again.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([102748]&nbsp; grcore) As per sony 
+  recommendations, added a small delay loop while polling for label completion 
+  to avoid hammering the bus.</FONT> 
+  <LI><FONT face="Times New Roman">([102506]&nbsp; grcore)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added </FONT><FONT face="Times New Roman" 
+      color=#000000>grcDevice::Flush, which causes the current GPU segment to 
+      kick early before it's full. Basically the same as InsertFence on Xenon, 
+      but faster than InsertFence on PS3. You should always call this function 
+      instead of doing a flush yourself on PS3 because it knows (okay, will 
+      know) to kick off shader patching jobs if necessary so the gpu won't 
+      immediately block on them. </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman" color=#000000>A good time to call this 
+        is probably right after initiating a relatively expensive GPU operation 
+        (like a screen clear or a full screen blit).</FONT> 
+        <LI><FONT face="Times New Roman" color=#000000>Also, once you call 
+        BeginFrame you really want to make sure you’re keeping the GPU as busy 
+        as possible so that it’s not going idle while you’re still figuring out 
+        things for it to do.</FONT> 
+        <LI><FONT face="Times New Roman" color=#000000>One could argue you might 
+        as well litter your code with calls to flush to make sure the GPU is 
+        less likely to be idle, but that might not be such a good idea on PS3 as 
+        we start moving more rendering-related tasks over to SPU’s on 
+        PS3.</FONT> </LI></UL></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([103035]&nbsp; grcore grmodel)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">New feature on PSN: Track the actual inputs 
+    used by a particular shader and use that to physically disable those inputs 
+    when binding the vertex declarator. Sony claims that it will help things 
+    like shadow passes where many of the attributes go unused, but of course I 
+    measured no perceptible gain in wilderness demo (which I assume has shadows, 
+    although it's hard to tell on PS3) </FONT>
+    <LI><FONT face="Times New Roman">Had to disable geometry display lists 
+    because it interacted badly with vertex declarator masking. Real fix is a 
+    better API from Sony, which they know about anyway.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([103018]&nbsp; rmlighting)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/103006?ac=10"><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>103006</FONT></U></B></A><B><U></U></B><U></U><U></U> 
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 103006 by 
+    mkrehan@SANW-MKREHAN on 2007/06/06 11:09:21</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added an optional parameter 
+      that specifies the number of shadow map tiles to use.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>Is anyone even using this 
+      class? It defaults to two tiles and doesn't really seem to care much about 
+      PS3.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([103067]&nbsp; grcore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">New macros, GCM_STATE and GCM_STATEN. They 
+    abstract the notion of setting GCM state slightly to add the ability to 
+    eliminate redundant state changes. They only work on single-parameter state 
+    functions at the moment. </FONT>
+    <LI><FONT face="Times New Roman">As committed, they are basically disabled. 
+    </FONT>
+    <LI><FONT face="Times New Roman">For 100 rage males with -perobjectlighting: 
+    </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">no caching: 7.63ms ppu, 22.33ms gpu, 
+      1579k fifo </FONT>
+      <LI><FONT face="Times New Roman">caching: 7.34ms ppu, 22.31ms gpu, 1524k 
+      fifo </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">It's a bigger win on the PPU than the GPU. 
+    I have it disabled because it basically makes any sort of precomputed 
+    display lists (including the ones the effect code creates internally at the 
+    moment for textures) basically useless. </FONT>
+    <LI><FONT face="Times New Roman">So the next time</FONT> <FONT face=Arial 
+    color=#000000 size=2>somebody tries to tell me that redundant state changes 
+    are killing gpu performance, I can sorta tell them to kindly step aside. Not 
+    completely though, because not all state changes are cached at the moment 
+    due to API limitations I've</FONT> <FONT face="Times New Roman" 
+    color=#000000>reported to Sony. But they can</FONT> <FONT face=Arial 
+    color=#000000 size=2>basically step aside</FONT><FONT face="Times New Roman" 
+    color=#000000>. And</FONT> <FONT face="Times New Roman">it does save some 
+    PPU time. </FONT><BR></LI></UL>
+  <P><B><FONT face=Arial color=#0000ff>Networking</FONT></B> </P>
+  <LI><FONT face="Times New Roman">([102502]&nbsp; net)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <LI><FONT 
+    face="Times New Roman">netConnectionManager<BR>====================<BR>Added 
+    SetChannelPolicies(), GetChannelPolices() - set/get channel policies. 
+    Currently the only policy for channels is outbound bandwidth. </FONT>
+    <LI><FONT 
+    face="Times New Roman">netConnectionPolicies<BR>=====================<BR>Removed 
+    outbound bandwidth policy.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([103008]&nbsp; rline)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added rlCellGetErrorString() - given a 
+      cell error code returns a string. Currently implemented on ly for NP error 
+      codes. </FONT>
+      <LI><FONT face="Times New Roman">Added rlCellError() macro - Given a 
+      string and a cell error code, prints the string followed by the numeric 
+      and string versins of the error code. </FONT><BR></LI></UL></LI></UL>
+  <P><B><FONT face=Arial color=#0000ff>Audio</FONT></B> </P>
+  <LI><FONT face="Times New Roman">([102744]&nbsp; audrave Rave.Plugins 
+  Rave.RadioImport rave search UserActions WaveBrowser Properties </FONT><FONT 
+  face="Times New Roman" color=#000000>ScriptedSpeechImport audwavelib ...) 
+  Scripted Speech Plug-in implemented. Wave search updated to allow user to 
+  search wave folders as well as individual waves. Yes/no to all buttons add to 
+  override option in AddWaveAction.</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([102743]&nbsp; 
+  audiohardware)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>INTEGRATED CHANGESET 
+    </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/102740?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>102740</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 102740 by 
+    alastair.macgregor@ali-rage on 2007/06/05 02:23:50</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Reverted a change to 
+      ConvertRatioToPitch that I committed accidently.</FONT> 
+      <LI><B><FONT face="Times New Roman" color=#000000>API Changes</FONT></B> 
+      <UL>
+        <LI><FONT face="Times New Roman" color=#000000>Removed 
+        audDriverUtil::ConvertRatioToPitch_Float</FONT> </LI></UL></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([102556]&nbsp; audwavebuilder) Added export 
+  of a new marker tag to the built waves XML that encapsulates information on 
+  any unique markers found in the wave data that is built. This will be used to 
+  generate reports on the gestures that are attached to speech waves in 
+  GTA4.</FONT> 
+  <LI><FONT face="Times New Roman">([103211]&nbsp; audspeechbuilder) Improved 
+  the flexibility of the speech builder to accept voice tags at any level 
+  beneath a wave bank and above a speech wave. This allows voice tags to be 
+  added to wave folders, in addition to wave banks. In GTA4 this allows speech 
+  assets for different voices in a single mission to be packaged within the a 
+  single mission-related bank. </FONT><BR>
+  <P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> </P>
+  <LI><FONT face="Times New Roman">([102678]&nbsp; curve)</FONT> 
+  <LI><FONT face="Times New Roman">made DeclareStruct virtual </FONT>
+  <LI><FONT face="Times New Roman">added virtual function gving the derived 
+  classes the ability to store the curve name when loading the curve if needed. 
+  </FONT>
+  <LI><FONT face="Times New Roman">([102751]&nbsp; viewcollision) Added an 
+  optional world offset argument to viewcollision, to position all objects and 
+  shape tests away from the origin </FONT>
+  <LI><FONT face="Times New Roman">([102793]&nbsp; viewcollision) Added 
+  phSimulator class initialization for viewcollision to work on PS3</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([102907]&nbsp; phbound)</FONT> 
+
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/102875?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>102875</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 102875 by 
+    ecosky@sanw-ecosky on 2007/06/05 16:06:27</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added a stub for 
+      phBound::BeforeCopy(). This function is necessary to create pgDictionary 
+      objects of phBounds. Once defragmentation is up and running, this stub 
+      should be implemented properly.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([102978]&nbsp; phcore physics)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Fixed a typo causing bad CCD collisions. 
+    </FONT>
+    <LI><FONT face="Times New Roman">Added "swept cull box" profile drawing, 
+    showing the results of extending cull boxes for CCD. This is the same as 
+    what cull box profile drawing used to do, so it is just as dangerous if 
+    there are lots of collisions.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([103040]&nbsp; phbound)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Made curved geometry bounds compute the 
+    number of vertices on curved edges and curved centers correctly for edges 
+    with only 1 vertex (circles)</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([103083]&nbsp; phbound)</FONT> 
+
+  <UL>
+    <LI><FONT face="Times New Roman">Disabled TestPolygon for AABB vs. BVH culls 
+    (which are what are used for sphere vs. BVH culls) on the SPU. TestPolygon 
+    is the last cull performed and does a polygon AABB vs. node AABB test using 
+    the actual vertices of the polygons in the nodes before adding them to the 
+    culling results. This extra test actually ended up being helpful on the main 
+    processors but on the SPU we don't have the polygons and vertices in local 
+    memory and this point and I'm pretty sure that going through the trouble of 
+    DMAing them here would negate the effect of not adding them to the cull 
+    results.</FONT> <BR></LI></UL>
+  <P><B><FONT face=Arial color=#0000ff>Animation</FONT></B> </P>
+  <LI><FONT face="Times New Roman">([102869]&nbsp; cranimation)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/102867?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>102867</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 102867 by 
+    mkrehan@SANW-MKREHAN on 2007/06/05 15:54:21</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added a stub for 
+      crAnimation::BeforeCopy(). This function is necessary to create 
+      pgDictionary objects of crAnimations. Once defragmentation is up and 
+      running, this stub should be implemented properly.</FONT> 
+  <BR></LI></UL></LI></UL>
+  <P><B><FONT face=Arial color=#0000ff>Particles</FONT></B> </P>
+  <LI><FONT face="Times New Roman">([102802]&nbsp; rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added error messages (instead of an 
+    uncaught exception) if we couldn't open a file. </FONT>
+    <LI><FONT face="Times New Roman">Also you no longer need an absolute path 
+    name for the fxlist to process.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([102612]&nbsp; rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Made RMPTFXMGR.DeactivateInstance protected 
+    -should only be called internally<BR>Added RMPTFXMGR.ReturnInstance -which 
+    will only deactivate effect instances which have been reserved </FONT>
+    <LI><FONT face="Times New Roman">-Prevents a bug in rdr2 (manually 
+    deactivating an instance which has already been deactivated by the rmptfx 
+    system)</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([102541]&nbsp; rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Re-ordered the items in ptxFxList so that 
+    we load (and run rsc. c'tors on) the texture dictionary first, so that 
+    texture dict. is available when setting texture pointers for the ptx rules. 
+    </FONT>
+    <LI><FONT face="Times New Roman">Changed rmPtfxManager::LoadTexture so that 
+    it uses texture dictionaries (and not the managers' texture list) when 
+    building or loading resources. </FONT>
+    <LI><FONT face="Times New Roman">Call resource c'tor on the m_Texture 
+    pointer in shadervar. May not be necessary since we look up the texture by 
+    name later, but doesn't hurt.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([102517]&nbsp; rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Reorganized a rdr2 commit: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">effect instances always need to be 
+      returned to the reserved list when deactivateinst is called on 
+      them.<BR>however if you try to deactivate an effect that has not been 
+      started, Drawlist[0] and m_ActiveInstList's count will be off by 1 </FONT>
+      <LI><FONT face="Times New Roman">previous code would ensure that this 
+      instance would not come off the draw list but would also never become 
+      available again -eternally stuck in the m_ActiveInstList!<BR>this commit 
+      fixes all that, and keeps the list counts accurate.</FONT> 
+</LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([102952]&nbsp; rmptfx) Added 
+  HDR_TEXTURE_SAMPLER to rmptfx_common.fxh that enables HDR texture headers, if 
+  defined.</FONT> 
+  <LI><FONT face="Times New Roman">([102501]&nbsp; sample_rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added some more commands for RMPTFXCLI 
+    </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">reset - resets system </FONT>
+      <LI><FONT face="Times New Roman">spawnn &lt;effectname&gt; &lt;count&gt; - 
+      spawns N randomly placed effects </FONT>
+      <LI><FONT face="Times New Roman">spawn &lt;effectname&gt; &lt;x&gt; 
+      &lt;y&gt; &lt;z&gt; - 4 arg version of spawn to spawn at a specific 
+      location</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">( [103074]&nbsp; grcore ParticleEditor 
+  sample_rmptfx rmptfx exes)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">New version of particle editor which 
+    supports downsample buffers. The user can now choose between High, Medium 
+    and Low qualities per effect instance. TODO: edge-blur filter to reduce 
+    aliasing from depth buffer downsample. </FONT>
+    <LI><FONT face="Times New Roman">In the process added state support for 
+    switching seperate alpha blend on/off, querying stencil states, setting half 
+    pixel offset enabled and a new blend mode grcbsCompositeAlpha (src + dst * 
+    1-srcAlpha).</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([103112]&nbsp; sample_rmptfx rmptfx) Add 
+  ability to switch of particle downsample buffers via #define 
+  RMPTFX_DOWNSAMPLEBUFFERS </FONT></LI></UL></BODY></HTML>

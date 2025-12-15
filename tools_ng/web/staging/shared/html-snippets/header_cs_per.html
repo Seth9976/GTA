@@ -1,0 +1,52 @@
+	<!-- Capture Stats Header -->
+	<div id="big-header">
+		<fieldset id="platform-field" class="capture-stats">
+			<legend title="Filter by selected Platform">Platform: </legend>
+			<select id="platform" class="single"></select>
+		</fieldset>
+		
+		<fieldset id="build-field" class="capture-stats">
+			<legend title="Filter by selected Build">Build: </legend>
+			<select id="build" class="single"></select>
+		</fieldset>
+	
+		<fieldset id="build-config-field" class="capture-stats">
+			<legend title="Filter by selected BuildConfig">Build-Config: </legend>
+			<select id="build-config" class="single"></select>
+		</fieldset>
+				
+		<fieldset  id="percentiles-field" class="capture-stats">
+			<legend title="Filter by specified Date range">Percentiles: </legend>
+			
+			<div>
+				<label for="percentile-lower">Lower: </label>
+				<input type="number" name="percentile-lower" id="percentile-lower" min="0"/>
+			</div>
+			
+			<br />
+			
+			<div>
+				<label for="percentile-upper">Upper: </label>
+				<input type="number" name="percentile-upper" id="percentile-upper" max="100" />
+			</div>
+				
+		</fieldset>
+		
+		<fieldset id="game-times-field" class="capture-stats">
+			<legend title="Filter by selected Game Time">Game Time: </legend>
+			<select id="game-times" multiple="multiple"></select>
+		</fieldset>
+			
+		<div id="filter-field">
+		
+			<br />
+			
+			<input id="filter-force" type="checkbox" value="">
+			<label for="filter-force" title="Check to force recaching of the report">Force</label>
+
+			<br />
+				
+			<input type="button" name="filter" id="filter" value="Filter" title="Click to filter by the current selection" />
+		</div>	
+
+	</div>

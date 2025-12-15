@@ -1,0 +1,61 @@
+#   
+# Project to Solution config transformations/mapping.
+#
+
+Properties {
+	SolutionItems += '%RS_CODEBRANCH%\projgen\cpp.props'
+	SolutionItems += '%RS_CODEBRANCH%\projgen\projgen.props'
+	SolutionItems += '%RS_CODEBRANCH%\Directory.Build.props'
+	SolutionItems += '%RS_TOOLSSCRIPT%\coding\autoexp\rage.natvis'
+}
+
+Project_Config_Rules { 
+	^[^:]*:([^:]*):([^:]*)$                     = '(1)|(2)'
+
+	# Always build Release|x64 for the psc libs
+	^[^:]*_psc:[^:]*:[^:]*$						= 'Release|x64'
+
+	^libxslt:Beta:[^:]*$                        = 'Release-DLL|x64'
+	^configParser:Debug:[^:]*$                  = 'Debug-DLL|x64'
+	^configParser:Release:[^:]*$                = 'Release-DLL|x64'
+
+	^configParser:Beta:[^:]*$                   = 'ToolRelase-DLL|x64'
+	^configParser:Debug:[^:]*$                  = 'ToolDebug-DLL|x64'
+	^configParser:Release:[^:]*$                = 'ToolRelease-DLL|x64'
+
+	^configUtil:Beta:[^:]*$                     = 'ToolRelease-DLL|x64'
+	^configUtil:Debug:[^:]*$                    = 'ToolDebug-DLL|x64'
+	^configUtil:Release:[^:]*$                  = 'ToolRelease-DLL|x64'
+	
+	^RageCore:Beta:[^:]*$                       = 'ToolBeta|x64'
+	^RageCore:Debug:[^:]*$                      = 'ToolDebug|x64'
+	^RageCore:Release:[^:]*$                    = 'ToolRelease|x64'
+	
+	^RageProtoOpCodeReader:Beta:[^:]*$          = 'GameToolBeta|x64'
+	^RageProtoOpCodeReader:Debug:[^:]*$         = 'GameToolDebug|x64'
+	^RageProtoOpCodeReader:Release:[^:]*$       = 'GameToolRelease|x64'
+
+	^SysTrayRfs:Beta:[^:]*$                       = 'ToolBeta|x64'
+	^SysTrayRfs:Debug:[^:]*$                      = 'ToolDebug|x64'
+	^SysTrayRfs:Release:[^:]*$                    = 'ToolRelease|x64'
+}
+
+Build_Rules { # Projects to build.
+	^[^:]*:[^:]*:[^:]*$ = 'true'   # Default; none of the projects build.
+}
+
+Deploy_Rules { # Projects to Deploy.
+	^[^:]*:[^:]*:[^:]*$ = 'false'   # Default; ALL projects do not deploy by default.
+}
+
+#Deps_Path_Rules { # Rules based upon path names
+#	^(.*\\rage)\\.*$					= 'rage_lib_psc'
+#	^(.*\\rage)\\.*$				= 'framework_lib_psc'
+#	^(.*\\rage)\\.*$					= 'suite_lib_psc'
+#}
+#
+#Deps { # Auto Dependencies : if any auto dependency rules (above) are matched these projects will be added to the solution.
+#	rage_lib_psc			='$(1)\base\src\rage_lib_psc\rage_lib_psc'
+#	suite_lib_psc			='$(1)\suite\src\suite_lib_psc\suite_lib_psc'
+#	framework_lib_psc		='$(1)\framework\src\framework_lib_psc\framework_lib_psc'
+#}

@@ -1,0 +1,444 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR275 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.6000.16640" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Michael Erickson 
+[Michael.Erickson@rockstarsandiego.com]<BR><B>Sent:</B> Thursday, May 08, 2008 
+5:19 PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> 
+RAGE - WR275 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P><FONT face="Times New Roman">RAGE users,</FONT> </P>
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the WR275 release of RAGE.&nbsp; This 
+list is intended to capture changes that end-users of Rage should be aware of – 
+e.g. changes to API, functionality, module structure, resource versions, 
+command-lines, code semantics, supported external tools, etc.</FONT></P>
+<P><FONT 
+face="Times New Roman">_____________________________________________</FONT> </P>
+<P><B><FONT face=Arial color=#0000ff>Miscellaneous</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([145567]&nbsp; rockstar)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">02-May-2008 NM drop.</FONT> 
+    <LI><FONT face="Times New Roman">Wiki: </FONT><A 
+    href="https://rsgsanwiki.rockstar.t2.corp/index.php?title=NaturalMotion/TechnicalInformation/APIRevHist/05/02/2008"><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>https://rsgsanwiki.rockstar.t2.corp/index.php?title=NaturalMotion/TechnicalInformation/APIRevHist/05/02/2008</FONT></U></A><FONT 
+    face="Times New Roman"> </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([145357]&nbsp; cutfile 
+  cutftools rexMBRage)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Allow no sectioning method to be 
+      specified so when cutfanimsection and cutfsection are run, the anims and 
+      time range are just trimmed. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">BUGS FIXED</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">The Tools Installer makes rexMBRage.dll 
+      read-only which is a problem when you later go to build this tool 
+      yourself. Added a pre-link step to make it writable again. 
+    </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([145416]&nbsp; rageBuildTasks 
+  rageToolBuilderScripts sampleBuilder CutScene)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Created the ExecuteCutfSectionTool 
+      MSBuild Task. Use it to execute cutfanimsection or cutfsection because it 
+      deals with optional parameters very well. </FONT>
+      <LI><FONT face="Times New Roman">Added Rage.Build.Tasks.dll to the 
+      CutScene tools folder </FONT>
+      <LI><FONT face="Times New Roman">Added &amp; edited the CutScene MSBuild 
+      projects to perform the Animation Cropping step (cutfanimsection), and the 
+      Finalize step (cutfsection). </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">TODO</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Clip cropping </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([145966]&nbsp; site-packages numpy core 
+  tests distutils command fcompiler)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added NumPy, numeric processing and large 
+    homogeneous typed arrays for python.</FONT> 
+    <LI><FONT face="Times New Roman">(think matlab, with comparable speed) 
+    </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">([145603]&nbsp; cutscene cutftools 
+  CutScene)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">BUGS FIXED</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Fixed the tools and run-time to handle 
+      sectioned vs. non-sectioned cut files properly. Of particular note: When 
+      you click the<I> Save Playback Range</I> button, the cut file will be set 
+      back to its non-sectioned state. Animations will need to be re-sectioned 
+      at that point. </FONT>
+      <LI><FONT face="Times New Roman">In the run-time, the End Frame widget 
+      could be changed to be past the end of the scene. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">USER INTERFACE CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Default the run-time's status display 
+      units to be in frames </FONT>
+      <LI><FONT face="Times New Roman">The status display will always start at 
+      the original scene's start time, regardless if the cut file has been 
+      sectioned. </FONT>
+      <LI><FONT face="Times New Roman">The Start Frame, End Frame, Loop Start 
+      Frame, and Loop End Frame will always show the original scene's frame 
+      ranges, regardless if the cut file has been sectioned. 
+  </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([145924]&nbsp; system)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 145650 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 145650 by 
+    etherton@sanw-detherton on 2008/05/02 18:15:06 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Load Trophy system module 
+      along with the other modules. It seems to consume 128k of system memory, 
+      small enough to ignore. </FONT>
+      <LI><B><FONT face="Times New Roman" color=#000000>If you get compile 
+      errors on this code, you need to update /usr/local/cell.</FONT></B><FONT 
+      face="Times New Roman" color=#000000> </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>This is necessary before 
+      trophies have a chance of working on head of rage.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([145984]&nbsp; dateutil zoneinfo enthought 
+  etsconfig traits ui extras null tk)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Two more main modules: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">SciPy - builds on NumPy for scientific 
+      operations (stats, optimization, integration, etc. plus parallelization of 
+      algorithms) </FONT>
+      <LI><FONT face="Times New Roman">matplotlib - Interactive and printable 
+      graph plotting tools with a matlabish interface </FONT>
+      <LI><FONT face="Times New Roman">Plus looks like we got some bonus modules 
+      with those, dateutil and pytz (time zone?) </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([145968]&nbsp; Lib encodings 
+  site-packages PIL)</FONT> <FONT face="Times New Roman">Added Python Imaging 
+  Library, a package for modifying or creating images </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>([146053]&nbsp; cutftools 
+  CutScene)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" 
+    color=#000000>cutfanimdict</FONT></B><FONT face="Times New Roman" 
+    color=#000000> </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>The purpose of this tool is 
+    to generate the .animlist and .cliplist files used by rorc and srorc, 
+    respectively, and to create the anim_dict.targets file that is used to build 
+    the animation and clip dictionaries. If the "method" and/or "duration" 
+    command line arguments are specified for cutfanimsection, they also need to 
+    be specified when running this tool. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Command Line Arguments: 
+    </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>-cutfile = The cut file to 
+      create the animlist(s), cliplist(s), and MSBuild targets for. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>-outDir = The location 
+      where the scene's exported animations live. The animlist, cliplist, and 
+      MSBuild targets file 'anim_dict.targets' will be saved here. The default 
+      is the directory under the cut file with the cut file's name. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>-method = Override the 
+      sectioning method contained in the cut file: 0=Time Slice, 1=Camera Cuts, 
+      2=Section Splits. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>-duration = Overrides the 
+      duration (in seconds) for the Time Slice method of sectioning. 
+    </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([146057]&nbsp; sample_cutscene 
+  cutscene)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Replaced the guts of 
+    cutsAnimationManagerEntity with crAnimDictionary and crClipDictionary 
+    stuff.</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>Resourced dictionaries are 
+    not being loaded, yet, but individual files are. </FONT>
+    <LI><B><FONT face="Times New Roman" color=#000000>API 
+    CHANGES</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Removed most of the anim 
+      and clip accessors from cutsAnimationManagerEntity, as they won't be 
+      needed. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Added 
+      cutsAnimationManagerEntity::GetAnimLoader() and GetClipLoader() virtual 
+      functions. So far, these are only used when loading individual anims into 
+      the dictionaries. Override to provide your own anim and/or clip loading 
+      interfaces.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([146199]&nbsp; ps3debuginfo res)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">If no debuggroups.txt is found, create a 
+    single group marked "Default" so that it's useful out of the box. </FONT>
+    <LI><FONT face="Times New Roman">Changed the tristate bitmaps to use 
+    transparent instead of grey. Grey keeps making people think the controls are 
+    nonfunctional. </FONT>
+    <LI><FONT face="Times New Roman">Tweaked the font size and dialog box height 
+    to minimize scrolling. If only MC4 would switch to megaprojects... </FONT>
+    <LI><FONT face="Times New Roman">Checked in release build instead of debug 
+    build. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">([146316]&nbsp; misctools build)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Switched over to new version of 
+    compressmap, deleted old PS3-specific source code. </FONT>
+    <LI><FONT face="Times New Roman">Also supports a single command line 
+    parameter now, and deduces the output .cmpmap name from the input name. 
+    Still uses the extension to tell the difference between a 360 .map file and 
+    a PS3 .sym file.<BR></FONT><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tester / samples / vewiers</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([145482]&nbsp; 
+  sample_rope)</FONT> <FONT face="Times New Roman">Added wireframe cloth drawing 
+  to sample_rope </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>([146044]&nbsp; sample_rope 
+  cloth) Added vertex control by pendants to environment cloth</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([146138]&nbsp; sample_rope 
+  cloth) Added control for parts of cloth rope to not collide with 
+  pendants</FONT> <BR><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tools</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([145585]&nbsp; 
+  rexMBRage)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">USER INTERFACE CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Changed the text box where the cut 
+      filename goes into a label for readability </FONT>
+      <LI><FONT face="Times New Roman">Added a field to the right of the cut 
+      filename that will display "(modified)" when they are unsaved 
+      changes</FONT> </LI></UL>
+    <LI><B><FONT face="Times New Roman">CHANGES</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">The cut file will be saved when exporting 
+      any animations. This will help keep them in sync. </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([145645]&nbsp; 
+  rageTextureConverter rageTextureGEOLib)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 145637 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 145637 by 
+    krose@SANW-KROSE-soft on 2008/05/02 17:26:20</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added the ability to 
+      specify fading of mips in the geo settings</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([146185]&nbsp; MiniZip 
+  rageColladaLib)</FONT> <FONT face="Times New Roman">Added collada zipping 
+  support</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([146074]&nbsp; FCollada FUtils 
+  FArchiveXML) Added the option to a save collada to memory</FONT> 
+  <LI><FONT face="Times New Roman">([146252]&nbsp; rageToolBuilderScripts) Added 
+  cutfanimdict tool</FONT> <BR><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>ATL</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([146200]&nbsp; atl)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Added a resource constructor. A few 
+      people are deriving from atReferenceCounter and making their classes 
+      resourceable, but without this constructor, their reference count cannot 
+      be restored properly.</FONT> <BR><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Vector</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([145632]&nbsp; physics vector) Added a new 
+  vector version of segment-to-sphere intersections, used by probe and capsule 
+  tests on sphere bounds</FONT> <BR><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Graphics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([146072]&nbsp; grcore) 2 tap 
+  mode now behaves like GTA's resolve. If we are on an edge (determined from the 
+  difference between the 2 MSAA samples) then do a Gaussian lookup, otherwise 
+  return the average of the 2 MSAA samples. </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>([146059]&nbsp; grcore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Added new 2x MSAA resolve 
+    mode which does a 2 tap point sample average based on the 2 samples for a 
+    given pixel.</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>Also added some bank widgets 
+    to control which mode is used at runtime </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([146035]&nbsp; 
+  shaderlib)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Added some really useful 
+    functions for getting the sample UVs for 2x MSAA on PS3 (thanks Alex H)- 
+    </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>float2 
+      rageGetPs3Msaa2xSampleA(float2 texCoord, float bufferWidth) </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>float2 
+      rageGetPs3Msaa2xSampleB(float2 texCoord, float bufferWidth)</FONT> 
+</LI></UL>
+    <LI><FONT face="Times New Roman" color=#000000>NOTE- 'bufferWidth' is the 
+    texture width, so a 1280x720 MSAA 2x surface would have a width of 
+    1280x2=2560</FONT> <BR><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>RAG and Bank</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([146165]&nbsp; rag)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">USER INTERFACE CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Right clicking on a group in the 
+      BankTreeView now gives the option to add that group to a favorites 
+      view.<BR></FONT><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Scripting</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([145803]&nbsp; 
+  overview_scripteditor ragScriptEditor chm)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">USER INTERFACE CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added Ctrl+O to open a file </FONT>
+      <LI><FONT face="Times New Roman">Added Ctrl+N to create a new file tab 
+      </FONT>
+      <LI><FONT face="Times New Roman">Added Ctrl+W to close the current file 
+      </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">CHANGES</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Added the previously undocumented 
+      keyboard shortcut Ctrl+Shift+Tab for "previous document"</FONT> 
+      <BR><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>AI</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([146147]&nbsp; 
+  ainavigation)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 145094 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 145094 by 
+    fredrik@sanw-ffarnstrom on 2008/04/29 19:30:03</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added a bool to navPropType 
+      that can be changed from true to false to disable dynamic obstacles for 
+      all instances of that prop. m_ObstacleUseWhenBroken and 
+      m_ObstacleUseWhenPristine normally take care of this, but navPropInst has 
+      its own copies of those. I needed the additional member variable in 
+      navPropType to fix a bug related to discovering that a previously unknown 
+      prop type lacks physical presence and have that prevent dynamic obstacles 
+      from being created for existing navPropInst objects that already point to 
+      that navPropType. There was space available in the class because of 
+      alignment padding.</FONT> <BR><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Networking</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([145923]&nbsp; rline)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 145910 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 145910 by 
+    etherton@sanw-detherton on 2008/05/06 09:01:52 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Moved a bunch of code from 
+      mc4 NetManager.cpp to here where it belongs after talking it over with 
+      Kevin. Also converted the code over to use rline's more succinct error 
+      handling methods. </FONT>
+      <LI><B><FONT face="Times New Roman" color=#000000>API 
+      CHANGES</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman" color=#000000>Added 
+        rlAchievement::InitClass and ShutdownClass, which need to be called on 
+        PS3 before any achievement functions can be used. Requires the app's np 
+        comm id and comm signature. </FONT></LI></UL></LI></UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 145918 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 145918 by 
+    etherton@sanw-detherton on 2008/05/06 09:50:28 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Implemented NativeRead and 
+      NativeWrite on PS3, so now in theory the game should be able to both 
+      populate its achievement array, and correctly unlock achievements just 
+      like on 360.</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman" color=#000000>The setup / teardown code is 
+    tested and seems to work fine, but NativeRead/Write are still totally 
+    untested at the moment.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([145992]&nbsp; rline sample_snet)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added rlNp::AddFriend(). This allows adding 
+    friends from in-game (PS3 only). </FONT>
+    <LI><FONT face="Times New Roman">rlNp::GetAuthTicket() checks to see if auth 
+    ticket is expired. </FONT>
+    <LI><FONT face="Times New Roman">Public IP cached in rlGamespy, so discovery 
+    won't be done repeatedly when backend problems cause restarts. Public IP is 
+    only reset if NP or net hardware goes down.</FONT> 
+    <LI><FONT face="Times New Roman">Changed rlGamespy::SetLoginInfo() to not 
+    require long restart, since this is not in response to an error.</FONT> 
+    <BR><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([146100]&nbsp; physics)</FONT> 
+
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 146080 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 146080 by 
+    efoss@SANW-EFOSS01-soft on 2008/05/06 18:07:10</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added command line 
+      parameters to change the default values of the octree creation parameters, 
+      for tweaking without recompiling.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([146249]&nbsp; phcore) Added FastAssert to 
+  the physics validation asserts (VALIDATE_PHYSICS_FAST_ASSERT)</FONT><B> </B>
+  <LI><FONT face="Times New Roman" color=#000000>([146287]&nbsp; 
+  pharticulated)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Integrate from: 
+    //rage/RDR2/rage/base/src/pharticulated/...<BR>To: 
+    //rage/dev/rage/base/src/pharticulated/... </FONT>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 146282 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 146282 by 
+    ecosky@SANW-ECOSKY01 on 2008/05/07 20:01:08 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added accessor to retrieve 
+      the link attachment matrices, which was required by code that needed to 
+      determine whether or not the collider was using the default array. 
+      </FONT></LI></UL>
+    <LI><FONT face="Times New Roman" color=#000000>Approved by Justin.</FONT> 
+    <BR><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Animation</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([145427]&nbsp; crmotiontree)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added call to motion tree scheduler to 
+    change kick mode after initialization. </FONT>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">crmtMotionTreeScheduler::SetAutoKick() 
+      [ADDED]</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([145419]&nbsp; animExprData 
+  rageMayaAnimExpExport)</FONT> <FONT face="Times New Roman">Adding unit 
+  conversion information onto the bone transform components, and the base 
+  controller class. </FONT>
+  <LI><FONT face="Times New Roman">([145732]&nbsp; animExprData 
+  animExprScriptParser) Adding support for exporting time nodes in 
+  expressions.</FONT> 
+  <LI><FONT face="Times New Roman">([145784]&nbsp; exprtools) Added support for 
+  time and new scale conversion to makeexpression tool. </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>([145458]&nbsp; 
+  rageMaxAnimExprExport)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Expressions for point helpers are now 
+    exported. </FONT>
+    <LI><FONT face="Times New Roman">Added support for parameters being wired to 
+    float limit controllers.</FONT> 
+    <LI><FONT face="Times New Roman">Fixed creation of float constant 
+    controllers.</FONT> 
+    <LI><FONT face="Times New Roman">Some code cleanup. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([146188]&nbsp; cranimation 
+  crclip)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added LoadResource functions to both 
+      dictionary classes </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">BUG FIXES</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Need to be careful when accessing atMap 
+      entries</FONT> </LI></UL></LI></UL></LI></UL></BODY></HTML>

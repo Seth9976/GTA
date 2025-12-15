@@ -1,0 +1,223 @@
+﻿<rsg:RsUserControl x:Class="RSG.UniversalLog.View.UniversalLogControl"
+                   xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                   xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+                   xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+                   xmlns:rsg="http://schemas.rockstargames.com/2013/xaml/editor"
+                   xmlns:local="clr-namespace:RSG.UniversalLog.View"
+                   mc:Ignorable="d" 
+                   d:DesignHeight="300"
+                   d:DesignWidth="300">
+
+    <UserControl.Resources>
+        <rsg:VisibilityToBooleanConverter x:Key="VisibilityToBooleanConverter" />
+        <rsg:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+
+        <rsg:RsContextMenu x:Key="DataGridColumnHeaderContextMenu"
+                           ItemsSource="{Binding RelativeSource={RelativeSource AncestorType={x:Type DataGrid}},
+                                                 Path=Columns}">
+            <rsg:RsContextMenu.ItemContainerStyle>
+                <Style BasedOn="{StaticResource {x:Type rsg:RsMenuItem}}"
+                       TargetType="rsg:RsMenuItem">
+                    <Setter Property="IsCheckable"
+                            Value="True" />
+                    <Setter Property="Header"
+                            Value="{Binding Header}" />
+                    <Setter Property="IsChecked"
+                            Value="{Binding Visibility,
+                                            Converter={StaticResource VisibilityToBooleanConverter}}" />
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding Header}"
+                                     Value="{x:Null}">
+                            <Setter Property="Header"
+                                    Value="{Binding Path=(ToolTipService.ToolTip)}" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding Header}"
+                                     Value="Name">
+                            <Setter Property="IsEnabled"
+                                    Value="False" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </rsg:RsContextMenu.ItemContainerStyle>
+        </rsg:RsContextMenu>
+
+        <Style BasedOn="{StaticResource {x:Type DataGridColumnHeader}}"
+               TargetType="{x:Type DataGridColumnHeader}">
+            <Setter Property="ContextMenu"
+                    Value="{StaticResource DataGridColumnHeaderContextMenu}" />
+        </Style>
+
+        <Style BasedOn="{StaticResource {x:Type DataGridRow}}"
+               TargetType="{x:Type DataGridRow}">
+            <Setter Property="rsg:ContextMenuProperties.ContextMenuIdentifier"
+                    Value="{Binding Source={x:Static local:UniversalLogCommandIds.ContextMenu}}" />
+        </Style>
+    </UserControl.Resources>
+    
+    <DataGrid Name="DataGrid"
+              x:FieldModifier="public"
+              AutoGenerateColumns="False"
+              BorderThickness="0"
+              CanUserReorderColumns="False"
+              CanUserResizeRows="False"
+              EnableColumnVirtualization="True"
+              EnableRowVirtualization="True"
+              GridLinesVisibility="None"
+              HeadersVisibility="Column"
+              IsTextSearchEnabled="True"
+              ClipboardCopyMode="None"
+              SelectionMode="Extended"
+              SelectionUnit="FullRow"
+              TextSearch.TextPath="Name"
+              VirtualizingStackPanel.IsVirtualizing="True"
+              VirtualizingStackPanel.ScrollUnit="Item"
+              VirtualizingStackPanel.VirtualizationMode="Recycling"
+              ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+              rsg:SerialisationProperties.Serialise="True"
+              rsg:SerialisationProperties.SerialiseUid="DataGrid_1">
+
+        <DataGrid.InputBindings>
+            <KeyBinding Key="C" Modifiers="Control" Command="ApplicationCommands.NotACommand" />
+        </DataGrid.InputBindings>
+        
+        <DataGrid.ItemsPanel>
+            <ItemsPanelTemplate>
+                <local:UserVisibilityAwareDataGridRowsPresenter />
+            </ItemsPanelTemplate>
+        </DataGrid.ItemsPanel>
+        
+        <DataGrid.RowDetailsTemplate>
+            <DataTemplate>
+                <Border Visibility="{Binding Path=ShowDetails,
+                                             Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <StackPanel Orientation="Vertical"
+                                Margin="5">
+                        <TextBlock Text="Full Message:"
+                                   FontSize="14"
+                                   FontWeight="Bold" />
+                        <local:LogMessageTextBlock TextWrapping="Wrap"
+                                                   Margin="0,5,0,0"
+                                                   Text="{Binding Path=Message,
+                                                                  IsAsync=True}"
+                                                   HighlightExpression="{Binding RelativeSource={RelativeSource AncestorType=local:UniversalLogControl},
+                                                                                 Path=SearchExpression,
+                                                                                 UpdateSourceTrigger=PropertyChanged}" />
+                    </StackPanel>
+                </Border>
+            </DataTemplate>
+        </DataGrid.RowDetailsTemplate>
+
+        <DataGrid.Columns>
+            <DataGridTemplateColumn x:Name="LogLevelColumn"
+                                    Width="22"
+                                    MinWidth="22"
+                                    MaxWidth="22"
+                                    CanUserResize="False"
+                                    IsReadOnly="True"
+                                    SortMemberPath="Level"
+                                    ToolTipService.ToolTip="Level"
+                                    rsg:SerialisationProperties.SerialiseUid="DataGridTemplateColumn_1">
+                <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                        <rsg:RsThemeImage Name="Image"
+                                          Width="16"
+                                          Height="16"
+                                          Margin="-5,0,0,0"
+                                          IconBitmap="{Binding Path=IconBitmap,
+                                                               IsAsync=True}"
+                                          ToolTip="{Binding Level}" />
+                    </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+            <DataGridTextColumn x:Name="TimestampColumn"
+                                Width="Auto"
+                                Binding="{Binding Path=LocalTimestamp,
+                                                  IsAsync=True}"
+                                Header="Timestamp"
+                                IsReadOnly="True"
+                                SortMemberPath="LocalTimestamp"
+                                ToolTipService.ToolTip="Timestamp"
+                                rsg:SerialisationProperties.SerialiseUid="DataGridTextColumn_1" />
+            <DataGridTextColumn x:Name="TicksColumn"
+                                Width="Auto"
+                                Binding="{Binding Path=Ticks,
+                                                  IsAsync=True}"
+                                Header="Ticks"
+                                IsReadOnly="True"
+                                Visibility="Collapsed"
+                                SortMemberPath="Ticks"
+                                ToolTipService.ToolTip="Ticks"
+                                rsg:SerialisationProperties.SerialiseUid="DataGridTextColumn_2" />
+            <DataGridTextColumn x:Name="FileContextColumn"
+                                Width="130"
+                                Binding="{Binding Path=FileContext,
+                                                  IsAsync=True}"
+                                Header="File Context"
+                                Visibility="Collapsed"
+                                IsReadOnly="True"
+                                SortMemberPath="FileContext"
+                                ToolTipService.ToolTip="File Context"
+                                rsg:SerialisationProperties.SerialiseUid="DataGridTextColumn_3" />
+            <DataGridTextColumn x:Name="AppContextColumn"
+                                Width="130"
+                                Binding="{Binding Path=SystemContext,
+                                                  IsAsync=True}"
+                                Header="System Context"
+                                Visibility="Collapsed"
+                                IsReadOnly="True"
+                                SortMemberPath="SystemContext"
+                                ToolTipService.ToolTip="System Context"
+                                rsg:SerialisationProperties.SerialiseUid="DataGridTextColumn_4" />
+            <DataGridTextColumn x:Name="MessageContextColumn"
+                                Width="130"
+                                Binding="{Binding Path=MessageContext,
+                                                  IsAsync=True}"
+                                Header="Message Context"
+                                IsReadOnly="True"
+                                SortMemberPath="MessageContext"
+                                ToolTipService.ToolTip="Message Context"
+                                rsg:SerialisationProperties.SerialiseUid="DataGridTextColumn_5" />
+            <DataGridTemplateColumn x:Name="MessageColumn"
+                                    Width="*"
+                                    Header="Message"
+                                    IsReadOnly="True"
+                                    SortMemberPath="Message"
+                                    ToolTipService.ToolTip="Message"
+                                    rsg:SerialisationProperties.SerialiseUid="DataGridTemplateColumn_2"
+                                    rsg:SerialisationProperties.SerialiseWidth="false">
+                <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Vertical">
+                            <local:LogMessageTextBlock TextWrapping="Wrap"
+                                                       TextTrimming="WordEllipsis"
+                                                       MaxHeight="60"
+                                                       Text="{Binding Path=Message,
+                                                                      IsAsync=True}"
+                                                       HighlightExpression="{Binding RelativeSource={RelativeSource AncestorType=local:UniversalLogControl},
+                                                                                     Path=SearchExpression,
+                                                                                     UpdateSourceTrigger=PropertyChanged}"
+                                                       local:TextBlockTrimmingExtension.IsTextTrimmed="{Binding ShowDetails,
+                                                                                                                Mode=OneWayToSource,
+                                                                                                                UpdateSourceTrigger=PropertyChanged}">
+                                <local:LogMessageTextBlock.ToolTip>
+                                    <ToolTip>
+                                        <TextBlock Text="{Binding Path=Message,
+                                                                  IsAsync=True}"
+                                                   TextWrapping="Wrap" />
+                                    </ToolTip>
+                                </local:LogMessageTextBlock.ToolTip>
+                            </local:LogMessageTextBlock>
+                            
+                            <TextBlock Text="click to see full details"
+                                       Foreground="Gray"
+                                       HorizontalAlignment="Right"
+                                       Visibility="{Binding Path=ShowDetails,
+                                                            Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+        </DataGrid.Columns>
+    </DataGrid>
+</rsg:RsUserControl>

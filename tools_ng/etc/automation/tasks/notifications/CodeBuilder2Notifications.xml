@@ -1,0 +1,31 @@
+<?xml version='1.0'?>
+<!-- 
+ 	File: %RS_TOOLSCONFIG%/automation/notifcations/CodeBuilder2Notifications.xml
+ 	
+	Author: Derek Ward <derek@rockstarnorth.com>
+ 	Date: 02 Dec 2013
+-->
+<recipients>
+	<branches>
+		<branch name="dev">
+			<emailrecipients>
+				<emailrecipient name="Derek Ward" email="derek.ward@rockstarnorth.com" rule="alerts,errors"/>
+			</emailrecipients>
+			<emailredirects>
+				<emailredirect redirectpattern="buildernorth@rockstarnorth.com" name="tools" email="*tools@rockstarnorth.com"></emailredirect>
+			</emailredirects>						
+		</branch>
+		<branch name="dev_ng">
+			<emailrecipients>		
+				<emailrecipient name="Derek Ward" email="derek.ward@rockstarnorth.com" rule="alerts,errors"/>
+				
+				<emailrecipient name="Amir Soofi" email="amir.soofi@rockstargames.com" rule="none">
+					<location path="$(code)/extra" rule="errors,warnings,completed"/>
+				</emailrecipient>			
+			</emailrecipients>					
+			<emailredirects>
+				<emailredirect redirectpattern="buildernorth@rockstarnorth.com" name="tools" email="*tools@rockstarnorth.com"></emailredirect>
+			</emailredirects>		
+		</branch>
+	</branches>
+</recipients>	

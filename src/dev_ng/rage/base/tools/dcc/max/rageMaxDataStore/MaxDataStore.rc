@@ -1,0 +1,288 @@
+// Microsoft Visual C++ generated resource script.
+//
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#include "afxres.h"
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// English (U.S.) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
+#ifdef _WIN32
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+#pragma code_page(1252)
+#endif //_WIN32
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE 
+BEGIN
+    "#include ""afxres.h""\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE 
+BEGIN
+    "\r\n"
+    "\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+#endif    // English (U.S.) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+/////////////////////////////////////////////////////////////////////////////
+// English (U.K.) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENG)
+#ifdef _WIN32
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_UK
+#pragma code_page(1252)
+#endif //_WIN32
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// DESIGNINFO
+//
+
+#ifdef APSTUDIO_INVOKED
+GUIDELINES DESIGNINFO 
+BEGIN
+    IDD_PREFERENCES_PANEL, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 101
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 307
+    END
+
+    IDD_BLANK, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 101
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 59
+    END
+
+    IDD_RULES, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 216
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 134
+    END
+
+    IDD_CONSTRUCT, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 148
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 174
+    END
+
+    "IDD_LODDATA", DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 91
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 88
+    END
+END
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog
+//
+
+IDD_PREFERENCES_PANEL DIALOG  0, 0, 108, 314
+STYLE DS_SETFONT | WS_CHILD | WS_VISIBLE
+FONT 8, "MS Sans Serif"
+BEGIN
+    LISTBOX         IDC_RULES_LIST,13,93,81,73,LBS_NOINTEGRALHEIGHT | WS_VSCROLL | WS_HSCROLL | WS_TABSTOP
+    PUSHBUTTON      "Add",IDC_ADD_BUTTON,24,170,28,16
+    PUSHBUTTON      "Delete",IDC_DELETE_BUTTON,55,170,28,16
+    PUSHBUTTON      "Edit",IDC_EDIT_BUTTON,24,190,28,16
+    EDITTEXT        IDC_ATTRIBFILE_EDIT,7,49,78,12,ES_AUTOHSCROLL | ES_READONLY
+    PUSHBUTTON      "...",IDC_ATTRIBFILE_BUTTON,88,49,13,12
+    CTEXT           "Written by Adam Fowler\nRockstar Studios \n 2002 - 2004",IDC_AUTHOR_TEXT,15,224,77,28
+    CTEXT           "Version ",IDC_VERSION,19,299,66,8
+    CONTROL         111,IDC_STATIC,"Static",SS_BITMAP,37,261,32,30
+    CTEXT           "Attribute Class File",IDC_STATIC,7,40,88,8
+    CTEXT           "The Attribute file is only valid after a restart or reset of 3dStudioMax.",IDC_STATIC,7,7,94,26,SS_SUNKEN
+    GROUPBOX        "Class Selection Rules",IDC_STATIC,7,81,94,131
+    PUSHBUTTON      "Copy",IDC_COPY_BUTTON,55,190,28,16
+    PUSHBUTTON      "Edit Attribute Class File",IDC_EDITFILE_BUTTON,7,64,94,13
+END
+
+IDD_BLANK DIALOG  0, 0, 108, 66
+STYLE DS_SETFONT | WS_CHILD | WS_VISIBLE
+FONT 8, "MS Sans Serif"
+BEGIN
+END
+
+IDD_RULES DIALOG  0, 0, 223, 141
+STYLE DS_SETFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Attribute Class Rule List"
+FONT 8, "MS Sans Serif"
+BEGIN
+    EDITTEXT        IDC_NAME_EDIT,31,7,116,13,ES_AUTOHSCROLL
+    COMBOBOX        IDC_CLASS_COMBO,69,23,72,74,CBS_DROPDOWNLIST | CBS_SORT | WS_VSCROLL | WS_TABSTOP
+    LISTBOX         IDC_RULE_LIST,13,50,197,38,LBS_NOINTEGRALHEIGHT | WS_VSCROLL | WS_HSCROLL | WS_TABSTOP
+    PUSHBUTTON      "Add",IDC_ADDRULE_BUTTON,13,92,21,16
+    PUSHBUTTON      "Delete",IDC_DELRULE_BUTTON,40,92,28,16
+    PUSHBUTTON      "Edit",IDC_EDITRULE_BUTTON,73,92,21,16
+    DEFPUSHBUTTON   "OK",IDOK,111,120,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,166,120,50,14
+    GROUPBOX        "Rules",IDC_STATIC,7,39,209,75
+    LTEXT           "Name:",IDC_STATIC,7,9,22,8
+    LTEXT           "Attribute Class:",IDC_STATIC,7,25,56,8
+END
+
+IDD_CONSTRUCT DIALOG  0, 0, 155, 181
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Rule construction"
+FONT 8, "MS Sans Serif"
+BEGIN
+    COMBOBOX        IDC_RULETYPE_COMBO,11,16,131,99,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    COMBOBOX        IDC_SUPERCLASSLIST_COMBO,69,51,76,117,CBS_DROPDOWNLIST | CBS_SORT | WS_VSCROLL | WS_TABSTOP
+    COMBOBOX        IDC_CLASSLIST_COMBO,50,70,95,117,CBS_DROPDOWNLIST | CBS_SORT | WS_VSCROLL | WS_TABSTOP
+    COMBOBOX        IDC_MODIFIERLIST_COMBO,45,90,100,145,CBS_DROPDOWNLIST | CBS_SORT | WS_VSCROLL | WS_TABSTOP
+    EDITTEXT        IDC_FILE_EDIT,10,122,116,12,ES_AUTOHSCROLL | ES_READONLY
+    PUSHBUTTON      "...",IDC_FILE_BUTTON,129,122,13,12
+    EDITTEXT        IDC_TEXT_EDIT,30,137,112,12,ES_AUTOHSCROLL
+    DEFPUSHBUTTON   "OK",IDOK,41,159,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,98,159,50,14
+    GROUPBOX        "Rule Types",IDC_STATIC,7,7,141,38
+    RTEXT           "Class type:",IDC_CLASS_STATIC,10,70,35,8
+    RTEXT           "Super Class type:",IDC_SCLASS_STATIC,5,50,60,8
+    LTEXT           "Directory:",IDC_DIR_STATIC,10,110,48,8
+    LTEXT           "Text:",IDC_TEXT_STATIC,10,139,18,9
+    CONTROL         "Negative",IDC_NEGATIVE_CHECK,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,11,32,46,8
+    RTEXT           "Modifier:",IDC_STATIC,10,90,30,8
+END
+
+IDD_LODDATA DIALOG  0, 0, 98, 95
+STYLE DS_SETFONT | WS_CHILD | WS_VISIBLE
+FONT 8, "MS Sans Serif"
+BEGIN
+    LTEXT           "LOD Parent",IDC_STATIC,7,7,38,8
+    CONTROL         "Pick Parent",IDC_PICK_PARENT,"CustButton",WS_TABSTOP,7,35,50,14
+    LTEXT           "",IDC_PARENTNAME,7,18,83,12,WS_BORDER
+    CONTROL         "Reset",IDC_RESET_PARENT,"CustButton",WS_TABSTOP,7,54,50,14
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Bitmap
+//
+
+IDB_DMAMAN              BITMAP                  ".\\rockstar.bmp"
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Version
+//
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 1,2,1,0
+ PRODUCTVERSION 3,0,0,0
+ FILEFLAGSMASK 0x3fL
+#ifdef _DEBUG
+ FILEFLAGS 0x1L
+#else
+ FILEFLAGS 0x0L
+#endif
+ FILEOS 0x40004L
+ FILETYPE 0x2L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "080904b0"
+        BEGIN
+            VALUE "CompanyName", "DMA Design"
+            VALUE "FileDescription", "MaxDataStore"
+            VALUE "FileVersion", "1.2.1"
+            VALUE "InternalName", "MaxDataStore"
+            VALUE "LegalCopyright", "Copyright © Rockstar North 1999 - 2004"
+            VALUE "OriginalFilename", "MaxDataStore.dlu"
+            VALUE "ProductName", "3d Studio Max"
+            VALUE "ProductVersion", "3.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x809, 1200
+    END
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// String Table
+//
+
+STRINGTABLE 
+BEGIN
+    IDS_LIBDESCRIPTION      "A level editor inside Max. Ha ha ha"
+    IDS_CATEGORY            "DMA Design"
+    IDS_DATASTORE_NAME      "MaxDataStore"
+    IDS_PARAMS              "Parameters"
+    IDS_PREFERENCES_NAME    "Attribute Classes Setup"
+    IDS_VERSION             "1.2.1"
+    IDS_ATTRIBUTE_NAME      "Attributes"
+    IDS_ADD_ATTR            "Add Attributes"
+    IDS_MAXDATAMGR_NAME     "MaxDataStore_Manager"
+    IDS_COPY_ATTR           "Copy Attributes"
+    IDS_PASTE_ATTR          "Paste Attributes"
+    IDS_EDIT_ATTR           "Edit Attributes"
+    IDS_DELETE_ATTR         "Delete Attributes"
+    IDS_LODATTRIBS_NAME     "LodAttributes"
+    IDS_LODATTR             "Parent LOD"
+	IDS_EDIT_ATTR_OLD		"Edit Attributes (Old Layout)"
+END
+
+STRINGTABLE 
+BEGIN
+    IDS_MODULESETTING_CONFIGPATH "MaxDataStoreConfigPath"
+    IDS_MODULESETTING_CONFIGFILE "MaxDataStoreConfigFilePath"
+    IDS_MODULESETTING_ATTRFILE "MaxDataStoreAttrFilePath"
+END
+
+#endif    // English (U.K.) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+
+
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+

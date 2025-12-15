@@ -1,0 +1,166 @@
+3$@@Overview$DTX_SECTION_NOT_FILLED_IN
+3$@@Components$DTX_SECTION_NOT_FILLED_IN
+3$@@Relationships$DTX_SECTION_NOT_FILLED_IN
+3$@@Working Examples$DTX_SECTION_NOT_FILLED_IN
+3$Working$POSSIBLE_STRAY_TOPIC
+1$ASIOCallbacks$SYMBOL_NO_DESC
+    2$ASIOCallbacks::asioMessage$SYMBOL_NO_DESC
+    2$ASIOCallbacks::bufferSwitch$SYMBOL_NO_DESC
+    2$ASIOCallbacks::bufferSwitchTimeInfo$SYMBOL_NO_DESC
+    2$ASIOCallbacks::sampleRateDidChange$SYMBOL_NO_DESC
+3$ASIOChannelControls::future$SYMBOL_NO_DESC
+3$ASIOCreateBuffers@ASIOBufferInfo *@long@long@ASIOCallbacks *$SYMBOL_NO_DESC
+1$ASIODriverInfo$SYMBOL_NO_DESC
+    2$ASIODriverInfo::errorMessage$SYMBOL_NO_DESC
+    2$ASIODriverInfo::name$SYMBOL_NO_DESC
+3$AsioDriverList::asioGetNumDev@VOID$FUNC_PARAM_NO_DESC
+3$AsioDriverList::asioGetNumDev@VOID$FUNC_PARAM_NO_NAME
+3$AsioDriverList::asioGetNumDev@VOID$FUNC_RETURN_VAL_NO_DESC
+1$AsioDriverList$SYMBOL_NO_DESC
+    2$AsioDriverList::~AsioDriverList$SYMBOL_NO_DESC
+    2$AsioDriverList::asioCloseDriver@int$SYMBOL_NO_DESC
+    2$AsioDriverList::asioGetDriverCLSID@int@CLSID *$SYMBOL_NO_DESC
+    2$AsioDriverList::asioGetDriverName@int@char *@int$SYMBOL_NO_DESC
+    2$AsioDriverList::asioGetDriverPath@int@char *@int$SYMBOL_NO_DESC
+    2$AsioDriverList::asioOpenDriver@int@VOID **$SYMBOL_NO_DESC
+    2$AsioDriverList::numdrv$SYMBOL_NO_DESC
+1$AsioDrivers$SYMBOL_NO_DESC
+    2$AsioDrivers::~AsioDrivers$SYMBOL_NO_DESC
+    2$AsioDrivers::AsioDrivers$SYMBOL_NO_DESC
+    2$AsioDrivers::getCurrentDriverIndex$SYMBOL_NO_DESC
+    2$AsioDrivers::getCurrentDriverName@char *$SYMBOL_NO_DESC
+    2$AsioDrivers::getDriverNames@char **@long$SYMBOL_NO_DESC
+    2$AsioDrivers::loadDriver@char *$SYMBOL_NO_DESC
+    2$AsioDrivers::removeCurrentDriver$SYMBOL_NO_DESC
+1$asiodrvstruct$SYMBOL_NO_DESC
+    2$asiodrvstruct::asiodrv$SYMBOL_NO_DESC
+    2$asiodrvstruct::clsid$SYMBOL_NO_DESC
+    2$asiodrvstruct::dllpath$SYMBOL_NO_DESC
+    2$asiodrvstruct::drvID$SYMBOL_NO_DESC
+    2$asiodrvstruct::drvname$SYMBOL_NO_DESC
+    2$asiodrvstruct::next$SYMBOL_NO_DESC
+3$ASIOFuture@long@void *$SYMBOL_NO_DESC
+3$ASIOGetBufferSize@long *@long *@long *@long *$SYMBOL_NO_DESC
+3$ASIOGetChannelInfo@ASIOChannelInfo *$SYMBOL_NO_DESC
+3$ASIOGetChannels@long *@long *$SYMBOL_NO_DESC
+3$ASIOGetClockSources@ASIOClockSource *@long *$SYMBOL_NO_DESC
+3$ASIOGetLatencies@long *@long *$SYMBOL_NO_DESC
+3$ASIOGetSamplePosition@ASIOSamples *@ASIOTimeStamp *$SYMBOL_NO_DESC
+3$ASIOGetSampleRate@ASIOSampleRate *$FUNC_PARAM_NO_DESC
+3$ASIOGetSampleRate@ASIOSampleRate *$FUNC_PARAM_NO_NAME
+3$ASIOInit@ASIODriverInfo *$FUNC_PARAM_NO_DESC
+3$ASIOInit@ASIODriverInfo *$FUNC_PARAM_NO_NAME
+3$ASIOInit@ASIODriverInfo *$FUNC_RETURN_VAL_NO_DESC
+1$ASIOIoFormat_s$SYMBOL_NO_DESC
+    2$ASIOIoFormat_s::FormatType$SYMBOL_NO_DESC
+    2$ASIOIoFormat_s::future$SYMBOL_NO_DESC
+1$ASIOIoFormatType_e$SYMBOL_NO_DESC
+    2$ASIOIoFormatType_e::kASIODSDFormat$SYMBOL_NO_DESC
+    2$ASIOIoFormatType_e::kASIOFormatInvalid$SYMBOL_NO_DESC
+    2$ASIOIoFormatType_e::kASIOPCMFormat$SYMBOL_NO_DESC
+3$ASIOSampleRate::ieee$SYMBOL_NO_DESC
+1$ASIOSamples$SYMBOL_NO_DESC
+    2$ASIOSamples::hi$SYMBOL_NO_DESC
+    2$ASIOSamples::lo$SYMBOL_NO_DESC
+3$ASIOTimeCode::future$SYMBOL_NO_DESC
+1$ASIOTimeCodeFlags$SYMBOL_NO_DESC
+    2$ASIOTimeCodeFlags::kTcOnspeed$SYMBOL_NO_DESC
+    2$ASIOTimeCodeFlags::kTcReverse$SYMBOL_NO_DESC
+    2$ASIOTimeCodeFlags::kTcRunning$SYMBOL_NO_DESC
+    2$ASIOTimeCodeFlags::kTcSpeedValid$SYMBOL_NO_DESC
+    2$ASIOTimeCodeFlags::kTcStill$SYMBOL_NO_DESC
+    2$ASIOTimeCodeFlags::kTcValid$SYMBOL_NO_DESC
+1$AsioTimeInfo$SYMBOL_NO_DESC
+    2$AsioTimeInfo::reserved$SYMBOL_NO_DESC
+    2$AsioTimeInfo::samplePosition$SYMBOL_NO_DESC
+1$AsioTimeInfoFlags$SYMBOL_NO_DESC
+    2$AsioTimeInfoFlags::kClockSourceChanged$SYMBOL_NO_DESC
+    2$AsioTimeInfoFlags::kSampleRateChanged$SYMBOL_NO_DESC
+    2$AsioTimeInfoFlags::kSampleRateValid$SYMBOL_NO_DESC
+    2$AsioTimeInfoFlags::kSpeedValid$SYMBOL_NO_DESC
+1$ASIOTimeStamp$SYMBOL_NO_DESC
+    2$ASIOTimeStamp::hi$SYMBOL_NO_DESC
+    2$ASIOTimeStamp::lo$SYMBOL_NO_DESC
+1$ASIOTransportParameters$SYMBOL_NO_DESC
+    2$ASIOTransportParameters::future$SYMBOL_NO_DESC
+    2$ASIOTransportParameters::samplePosition$SYMBOL_NO_DESC
+    2$ASIOTransportParameters::track$SYMBOL_NO_DESC
+3$DEBUGGERMESSAGE@char *$SYMBOL_NO_DESC
+1$enum@1$SYMBOL_NO_DESC
+    2$enum@1::ASIOFalse$SYMBOL_NO_DESC
+    2$enum@1::ASIOTrue$SYMBOL_NO_DESC
+1$enum@2$SYMBOL_NO_DESC
+    2$enum@2::ASIOSTInt16LSB$SYMBOL_NO_DESC
+    2$enum@2::ASIOSTInt16MSB$SYMBOL_NO_DESC
+    2$enum@2::ASIOSTInt32LSB$SYMBOL_NO_DESC
+    2$enum@2::ASIOSTInt32MSB$SYMBOL_NO_DESC
+    2$enum@2::ASIOSTLastEntry$SYMBOL_NO_DESC
+3$enum@4::kAsioNumMessageSelectors$SYMBOL_NO_DESC
+1$enum@5$SYMBOL_NO_DESC
+    2$enum@5::kAsioCanInputGain$SYMBOL_NO_DESC
+    2$enum@5::kAsioCanInputMeter$SYMBOL_NO_DESC
+    2$enum@5::kAsioCanOutputGain$SYMBOL_NO_DESC
+    2$enum@5::kAsioCanOutputMeter$SYMBOL_NO_DESC
+    2$enum@5::kAsioCanTimeCode$SYMBOL_NO_DESC
+    2$enum@5::kAsioCanTimeInfo$SYMBOL_NO_DESC
+    2$enum@5::kAsioCanTransport$SYMBOL_NO_DESC
+1$enum@6$SYMBOL_NO_DESC
+    2$enum@6::kTransPunchIn$SYMBOL_NO_DESC
+    2$enum@6::kTransPunchOut$SYMBOL_NO_DESC
+    2$enum@6::kTransStart$SYMBOL_NO_DESC
+    2$enum@6::kTransStop$SYMBOL_NO_DESC
+3$loadAsioDriver@char *$SYMBOL_NO_DESC
+3$__ASIODRIVER_FWD_DEFINED__$SYMBOL_NO_DESC
+3$__AsioDrivers__$SYMBOL_NO_DESC
+3$__asiolist__$SYMBOL_NO_DESC
+3$__asiosys__$SYMBOL_NO_DESC
+3$__gInclude__$SYMBOL_NO_DESC
+3$ASIO_CPU_MIPS$SYMBOL_NO_DESC
+3$ASIO_CPU_PPC$SYMBOL_NO_DESC
+3$ASIO_CPU_X86$SYMBOL_NO_DESC
+3$ASIO_LITTLE_ENDIAN$SYMBOL_NO_DESC
+3$ASIO_PATH$SYMBOL_NO_DESC
+3$ASIOBufferInfo$SYMBOL_NO_DESC
+3$ASIOCanSampleRate@ASIOSampleRate$SYMBOL_NO_DESC
+3$ASIOChannelInfo$SYMBOL_NO_DESC
+3$ASIOClockSource$SYMBOL_NO_DESC
+3$ASIOControlPanel@void$SYMBOL_NO_DESC
+3$ASIODisposeBuffers@void$SYMBOL_NO_DESC
+3$asioDrivers$SYMBOL_NO_DESC
+3$ASIODRV_DESC$SYMBOL_NO_DESC
+3$ASIODRVSTRUCT$SYMBOL_NO_DESC
+3$asioDummySymbolSoLinkerDoesntComplain$SYMBOL_NO_DESC
+3$ASIOError$SYMBOL_NO_DESC
+3$ASIOExit@void$SYMBOL_NO_DESC
+3$ASIOInputMonitor$SYMBOL_NO_DESC
+3$ASIOIoFormat$SYMBOL_NO_DESC
+3$ASIOOutputReady@void$SYMBOL_NO_DESC
+3$ASIOSetClockSource@long$SYMBOL_NO_DESC
+3$ASIOSetSampleRate@ASIOSampleRate$SYMBOL_NO_DESC
+3$ASIOStart@void$SYMBOL_NO_DESC
+3$ASIOStop@void$SYMBOL_NO_DESC
+3$ASIOTime$SYMBOL_NO_DESC
+3$BEOS$SYMBOL_NO_DESC
+3$COM_CLSID$SYMBOL_NO_DESC
+3$DEBUG$SYMBOL_NO_DESC
+3$DEBUGGERMESSAGE$SYMBOL_NO_DESC
+3$DRVERR$SYMBOL_NO_DESC
+3$DRVERR_DEVICE_ALREADY_OPEN$SYMBOL_NO_DESC
+3$DRVERR_DEVICE_NOT_FOUND$SYMBOL_NO_DESC
+3$DRVERR_INVALID_PARAM$SYMBOL_NO_DESC
+3$IASIO$SYMBOL_NO_DESC
+3$IEEE754_64FLOAT$SYMBOL_NO_DESC
+3$INPROC_SERVER$SYMBOL_NO_DESC
+3$IUnknown$SYMBOL_NO_DESC
+3$LINUX$SYMBOL_NO_DESC
+3$LPASIODRIVERLIST$SYMBOL_NO_DESC
+3$LPASIODRVSTRUCT$SYMBOL_NO_DESC
+3$MAC$SYMBOL_NO_DESC
+3$MAXDRVNAMELEN$SYMBOL_NO_DESC
+3$MAXPATHLEN$SYMBOL_NO_DESC
+3$PC$SYMBOL_NO_DESC
+3$PPC$SYMBOL_NO_DESC
+3$SGI$SYMBOL_NO_DESC
+3$SUN$SYMBOL_NO_DESC
+3$theAsioDriver$SYMBOL_NO_DESC
+3$WINDOWS$SYMBOL_NO_DESC

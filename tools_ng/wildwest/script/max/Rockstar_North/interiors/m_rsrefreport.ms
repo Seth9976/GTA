@@ -1,0 +1,1 @@
+filein (RsConfigGetWildwestDir() + "script/3dsMax/Maps\Interiors\RsRef_Usage_Utils.ms")

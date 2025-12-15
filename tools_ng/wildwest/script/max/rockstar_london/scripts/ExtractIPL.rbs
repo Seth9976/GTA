@@ -1,0 +1,18 @@
+-- Source = rpf format only
+
+-- used for pack (rpf) format:	mount_pack/unmount_pack
+-- used for image (img) format:	mount_image/unmount_image
+
+
+
+source = get_param("input")
+outputFolder = get_param("output")
+
+mount_pack(source, "image:\\")
+local files = find_files("image:\\" .. "*.ipl")
+
+for key, value in files do
+	copy_file("image:\\" .. value,outputFolder .. value)
+end
+
+unmount_pack(source)

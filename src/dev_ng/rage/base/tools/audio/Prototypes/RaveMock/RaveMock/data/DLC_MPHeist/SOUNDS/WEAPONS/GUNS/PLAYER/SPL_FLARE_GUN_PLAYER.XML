@@ -1,0 +1,2347 @@
+<Objects>
+  <EnvelopeSound name="SPL_FLARE_GUN_PLAYER_ENV" folder="CMPNTS">
+    <Volume overrideParent="no">-2000</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>2000</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category />
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <Envelope>
+      <Attack>0</Attack>
+      <Decay>0</Decay>
+      <Sustain>100</Sustain>
+      <Hold>180</Hold>
+      <Release>500</Release>
+      <AttackCurve>LINEAR_RISE</AttackCurve>
+      <DecayCurve>LINEAR_FALL</DecayCurve>
+      <ReleaseCurve>DECAYING_EXPONENTIAL</ReleaseCurve>
+    </Envelope>
+    <AttackVariable />
+    <DecayVariable />
+    <SustainVariable />
+    <HoldVariable />
+    <ReleaseVariable />
+    <Mode>kEnvelopeSoundVolume</Mode>
+    <OutputVariable />
+    <padding>0</padding>
+    <OutputRange>
+      <min>-100.0</min>
+      <max>0.0</max>
+    </OutputRange>
+    <ShouldStopChildren>yes</ShouldStopChildren>
+    <SoundRef>SPL_FLARE_GUN_PLAYER_HI_STEREO</SoundRef>
+  </EnvelopeSound>
+  <MultitrackSound name="SPL_FLARE_GUN_PLAYER_HI_STEREO" folder="CMPNTS">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>75</Pitch>
+    <PitchVariance>75</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category />
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <StopWhenChildStops>no</StopWhenChildStops>
+    <SoundRef>
+      <SoundId>SPL_FLARE_GUN_PLAYER_L</SoundId>
+    </SoundRef>
+    <SoundRef>
+      <SoundId>SPL_FLARE_GUN_PLAYER_R</SoundId>
+    </SoundRef>
+  </MultitrackSound>
+  <SimpleSound name="SPL_FLARE_GUN_PLAYER_L" folder="SIMPLE">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>315</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category />
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <WaveSlotPtr>0</WaveSlotPtr>
+    <WaveRef>
+      <WaveName>PTL_PISTOL_SHOT.L</WaveName>
+      <BankName>WEAPONS_PLAYER\PTL_PISTOL</BankName>
+    </WaveRef>
+  </SimpleSound>
+  <SimpleSound name="SPL_FLARE_GUN_PLAYER_R" folder="SIMPLE">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>45</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category />
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <WaveSlotPtr>0</WaveSlotPtr>
+    <WaveRef>
+      <WaveName>PTL_PISTOL_SHOT.R</WaveName>
+      <BankName>RESIDENT\WEAPONS</BankName>
+    </WaveRef>
+  </SimpleSound>
+  <SimpleSound name="SPL_FLARE_GUN_PLAYER_SUB" folder="SIMPLE">
+    <Volume overrideParent="no">-500</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>300</Pitch>
+    <PitchVariance>100</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay overrideParent="no">0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category />
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <HPFCutoffVariable />
+    <VolumeCurveScaleVariable />
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <WaveRef>
+      <WaveName>PISTOL_SUB_SWEETNER</WaveName>
+      <BankName>RESIDENT\WEAPONS</BankName>
+    </WaveRef>
+    <WaveSlotIndex>0</WaveSlotIndex>
+    <Description>
+    </Description>
+  </SimpleSound>
+  <VariableBlockSound name="SPL_FLARE_GUN_INT_PLYR_HOLD_VB">
+    <Volume overrideParent="no">-1000</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category />
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff overrideParent="no">0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <VolumeCurveScaleVariable />
+    <Variable>
+      <InitialVariance>0.0</InitialVariance>
+      <Usage>VARIABLE_USAGE_CODE</Usage>
+      <VariableRef>INTERIOR_HOLD</VariableRef>
+      <VariableValue>0</VariableValue>
+    </Variable>
+    <Description />
+    <SoundRef>SPL_FLARE_GUN_INT_PLYR_HOLD_PTS</SoundRef>
+    <Variable>
+      <InitialVariance>0.0</InitialVariance>
+      <Usage>VARIABLE_USAGE_SOUND</Usage>
+      <VariableRef>HOLD</VariableRef>
+    </Variable>
+    <Variable>
+      <InitialVariance>0.0</InitialVariance>
+      <Usage>VARIABLE_USAGE_CODE</Usage>
+      <VariableRef>Predelay</VariableRef>
+    </Variable>
+  </VariableBlockSound>
+  <ParameterTransformSound name="SPL_FLARE_GUN_INT_PLYR_HOLD_PTS" folder="CMPNTS_INTERIOR">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category />
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <VolumeCurveScaleVariable />
+    <SoundRef>SPL_FLARE_GUN_INTERIOR_PLAYER_ENV</SoundRef>
+    <ParameterTransform>
+      <InputVariable>INTERIOR_HOLD</InputVariable>
+      <InputRange>
+        <Min>0</Min>
+        <Max>1</Max>
+      </InputRange>
+      <Output>
+        <InputSmoothRate>-1</InputSmoothRate>
+        <Destination>PARAM_DESTINATION_VARIABLE</Destination>
+        <padding0>0</padding0>
+        <padding1>0</padding1>
+        <padding2>0</padding2>
+        <OutputVariable>HOLD</OutputVariable>
+        <OutputRange>
+          <Min>0</Min>
+          <Max>1</Max>
+        </OutputRange>
+        <TransformPoints>
+          <x>0</x>
+          <y>0.1000000015</y>
+        </TransformPoints>
+        <TransformPoints>
+          <x>1</x>
+          <y>1</y>
+        </TransformPoints>
+      </Output>
+    </ParameterTransform>
+    <ParameterTransform>
+      <InputVariable>Predelay</InputVariable>
+      <InputRange>
+        <Min>0</Min>
+        <Max>1</Max>
+      </InputRange>
+      <Output>
+        <InputSmoothRate>-1</InputSmoothRate>
+        <Destination>PARAM_DESTINATION_PREDELAY</Destination>
+        <padding0>0</padding0>
+        <padding1>0</padding1>
+        <padding2>0</padding2>
+        <OutputVariable />
+        <OutputRange>
+          <Min>0</Min>
+          <Max>1</Max>
+        </OutputRange>
+        <TransformPoints>
+          <x>0</x>
+          <y>0</y>
+        </TransformPoints>
+        <TransformPoints>
+          <x>1</x>
+          <y>1</y>
+        </TransformPoints>
+      </Output>
+    </ParameterTransform>
+  </ParameterTransformSound>
+  <EnvelopeSound name="SPL_FLARE_GUN_INTERIOR_PLAYER_ENV" folder="CMPNTS_INTERIOR">
+    <Volume>-400</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>200</Pitch>
+    <PitchVariance>75</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>GUNS_INTERIOR_SVK</Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff overrideParent="no">170</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>2</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <Envelope>
+      <Attack>40</Attack>
+      <AttackVariance>0</AttackVariance>
+      <Decay>0</Decay>
+      <DecayVariance>0</DecayVariance>
+      <Sustain>100</Sustain>
+      <SustainVariance>0</SustainVariance>
+      <Hold>0</Hold>
+      <HoldVariance>0</HoldVariance>
+      <Release>800</Release>
+      <ReleaseVariance>0</ReleaseVariance>
+      <AttackCurve>EQUAL_POWER_RISE_CROSSFADE</AttackCurve>
+      <DecayCurve>LINEAR_FALL</DecayCurve>
+      <ReleaseCurve>DECAYING_EXPONENTIAL</ReleaseCurve>
+    </Envelope>
+    <AttackVariable />
+    <DecayVariable />
+    <SustainVariable />
+    <HoldVariable>HOLD</HoldVariable>
+    <ReleaseVariable />
+    <Mode>kEnvelopeSoundVolume</Mode>
+    <padding0>0</padding0>
+    <padding1>0</padding1>
+    <OutputVariable />
+    <OutputRange>
+      <min>-100.0</min>
+      <max>0.0</max>
+    </OutputRange>
+    <ShouldStopChildren>yes</ShouldStopChildren>
+    <ShouldCascadeRelease>no</ShouldCascadeRelease>
+    <SoundRef>SPL_FLARE_GUN_INTERIOR_PLAYER_MLT</SoundRef>
+    <EnvironmentalEffects>yes</EnvironmentalEffects>
+  </EnvelopeSound>
+  <MultitrackSound name="SPL_FLARE_GUN_INTERIOR_PLAYER_MLT" folder="CMPNTS_INTERIOR">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category />
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff overrideParent="no">200</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <StopWhenChildStops>no</StopWhenChildStops>
+    <SoundRef>
+      <SoundId>SPL_FLARE_GUN_INTERIOR_PLAYER.L</SoundId>
+    </SoundRef>
+    <SoundRef>
+      <SoundId>SPL_FLARE_GUN_INTERIOR_PLAYER.R</SoundId>
+    </SoundRef>
+  </MultitrackSound>
+  <SimpleSound name="SPL_FLARE_GUN_INTERIOR_PLAYER.L" folder="SIMPLE_INTERIOR">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>315</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category />
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <WaveSlotPtr>0</WaveSlotPtr>
+    <WaveRef>
+      <WaveName>PTL_INDOOR_2_LEFT</WaveName>
+      <BankName>RESIDENT\WEAPONS</BankName>
+    </WaveRef>
+  </SimpleSound>
+  <SimpleSound name="SPL_FLARE_GUN_INTERIOR_PLAYER.R" folder="SIMPLE_INTERIOR">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>45</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category />
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <WaveSlotPtr>0</WaveSlotPtr>
+    <WaveRef>
+      <WaveName>PTL_INDOOR_2_RIGHT</WaveName>
+      <BankName>RESIDENT\WEAPONS</BankName>
+    </WaveRef>
+  </SimpleSound>
+  <EnvelopeSound name="SPL_FLARE_GUN_PLAYER_GRENDADE_LNCHR_ENV" folder="CMPNTS">
+    <Volume overrideParent="no">0</Volume>
+    <VolumeVariance>100</VolumeVariance>
+    <Pitch overrideParent="no">500</Pitch>
+    <PitchVariance>100</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime overrideParent="no">0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>
+    </Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff overrideParent="no">85</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve>
+    </VolumeCurve>
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable>
+    </VolumeVariable>
+    <PitchVariable>
+    </PitchVariable>
+    <PanVariable>
+    </PanVariable>
+    <PreDelayVariable>
+    </PreDelayVariable>
+    <StartOffsetVariable>
+    </StartOffsetVariable>
+    <FilterCutoffVariable>
+    </FilterCutoffVariable>
+    <HPFCutoffVariable>
+    </HPFCutoffVariable>
+    <VolumeCurveScaleVariable>
+    </VolumeCurveScaleVariable>
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <Envelope>
+      <Attack>0</Attack>
+      <AttackVariance>0</AttackVariance>
+      <Decay>0</Decay>
+      <DecayVariance>0</DecayVariance>
+      <Sustain>100</Sustain>
+      <SustainVariance>0</SustainVariance>
+      <Hold>250</Hold>
+      <HoldVariance>0</HoldVariance>
+      <Release>100</Release>
+      <ReleaseVariance>0</ReleaseVariance>
+      <AttackCurve>LINEAR_RISE</AttackCurve>
+      <DecayCurve>LINEAR_FALL</DecayCurve>
+      <ReleaseCurve>DEFAULT_RELEASE_CURVE</ReleaseCurve>
+    </Envelope>
+    <AttackVariable>
+    </AttackVariable>
+    <DecayVariable>
+    </DecayVariable>
+    <SustainVariable>
+    </SustainVariable>
+    <HoldVariable>
+    </HoldVariable>
+    <ReleaseVariable>
+    </ReleaseVariable>
+    <Mode>kEnvelopeSoundVolume</Mode>
+    <padding0>0</padding0>
+    <padding1>0</padding1>
+    <OutputVariable>
+    </OutputVariable>
+    <OutputRange>
+      <min>-100.0</min>
+      <max>0.0</max>
+    </OutputRange>
+    <ShouldStopChildren>yes</ShouldStopChildren>
+    <ShouldCascadeRelease>no</ShouldCascadeRelease>
+    <SoundRef>RESIDENT_WEAPONS_SVK_GRENADE_LNCHR_C.L</SoundRef>
+  </EnvelopeSound>
+  <SimpleSound name="RESIDENT_WEAPONS_SVK_GRENADE_LNCHR_C.L" folder="CMPNTS">
+    <Volume overrideParent="no">0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch overrideParent="no">0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>200</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category />
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <HPFCutoffVariable />
+    <VolumeCurveScaleVariable />
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <WaveRef>
+      <WaveName>SVK_GRENADE_LNCHR_C.L</WaveName>
+      <BankName>RESIDENT\WEAPONS</BankName>
+    </WaveRef>
+    <WaveSlotIndex>0</WaveSlotIndex>
+  </SimpleSound>
+  <RandomizedSound name="SPL_FLARE_GUN_PLAYER_SAND_RUN_RND" folder="CMPNTS">
+    <Volume overrideParent="no">-500</Volume>
+    <VolumeVariance>100</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>100</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>
+    </Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve>
+    </VolumeCurve>
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable>
+    </VolumeVariable>
+    <PitchVariable>
+    </PitchVariable>
+    <PanVariable>
+    </PanVariable>
+    <PreDelayVariable>
+    </PreDelayVariable>
+    <StartOffsetVariable>
+    </StartOffsetVariable>
+    <FilterCutoffVariable>
+    </FilterCutoffVariable>
+    <HPFCutoffVariable>
+    </HPFCutoffVariable>
+    <VolumeCurveScaleVariable>
+    </VolumeCurveScaleVariable>
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <OrderedDirection>
+    </OrderedDirection>
+    <HistoryIndex>0</HistoryIndex>
+    <HistorySpace>2</HistorySpace>
+    <Variations>
+      <Variation>RESIDENT_FEET_MATERIALS_JW_SAND_RUN_05</Variation>
+    </Variations>
+    <Variations>
+      <Variation>RESIDENT_FEET_MATERIALS_JW_SAND_RUN_04</Variation>
+    </Variations>
+    <Variations>
+      <Variation>RESIDENT_FEET_MATERIALS_JW_SAND_RUN_03</Variation>
+    </Variations>
+    <Variations>
+      <Variation>RESIDENT_FEET_MATERIALS_JW_SAND_RUN_02</Variation>
+    </Variations>
+    <Variations>
+      <Variation>RESIDENT_FEET_MATERIALS_JW_SAND_RUN_01</Variation>
+    </Variations>
+  </RandomizedSound>
+  <MultitrackSound name="SPL_FLARE_GUN_PLAYER_SNOW_SAND_MLT" folder="CMPNTS">
+    <Volume>-700</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>
+    </Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve>
+    </VolumeCurve>
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable>
+    </VolumeVariable>
+    <PitchVariable>
+    </PitchVariable>
+    <PanVariable>
+    </PanVariable>
+    <PreDelayVariable>
+    </PreDelayVariable>
+    <StartOffsetVariable>
+    </StartOffsetVariable>
+    <FilterCutoffVariable>
+    </FilterCutoffVariable>
+    <HPFCutoffVariable>
+    </HPFCutoffVariable>
+    <VolumeCurveScaleVariable>
+    </VolumeCurveScaleVariable>
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <StopWhenChildStops>no</StopWhenChildStops>
+    <SyncChildren>no</SyncChildren>
+    <SoundRef>
+      <SoundId>SPL_FLARE_GUN_PLAYER_SNOW_SCUFF_RND</SoundId>
+    </SoundRef>
+    <SoundRef>
+      <SoundId>SPL_FLARE_GUN_PLAYER_SAND_SCUFF_RND</SoundId>
+    </SoundRef>
+    <SoundRef>
+      <SoundId>SPL_FLARE_GUN_PLAYER_SAND_RUN_RND</SoundId>
+    </SoundRef>
+  </MultitrackSound>
+  <SimpleSound name="RESIDENT_FEET_MATERIALS_JW_SAND_RUN_01" folder="SIMPLE">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>
+    </Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve>
+    </VolumeCurve>
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable>
+    </VolumeVariable>
+    <PitchVariable>
+    </PitchVariable>
+    <PanVariable>
+    </PanVariable>
+    <PreDelayVariable>
+    </PreDelayVariable>
+    <StartOffsetVariable>
+    </StartOffsetVariable>
+    <FilterCutoffVariable>
+    </FilterCutoffVariable>
+    <HPFCutoffVariable>
+    </HPFCutoffVariable>
+    <VolumeCurveScaleVariable>
+    </VolumeCurveScaleVariable>
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <WaveRef>
+      <WaveName>JW_SAND_RUN_01</WaveName>
+      <BankName>RESIDENT\FEET_MATERIALS</BankName>
+    </WaveRef>
+    <WaveSlotIndex>0</WaveSlotIndex>
+  </SimpleSound>
+  <SimpleSound name="RESIDENT_FEET_MATERIALS_JW_SAND_RUN_02" folder="SIMPLE">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>
+    </Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve>
+    </VolumeCurve>
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable>
+    </VolumeVariable>
+    <PitchVariable>
+    </PitchVariable>
+    <PanVariable>
+    </PanVariable>
+    <PreDelayVariable>
+    </PreDelayVariable>
+    <StartOffsetVariable>
+    </StartOffsetVariable>
+    <FilterCutoffVariable>
+    </FilterCutoffVariable>
+    <HPFCutoffVariable>
+    </HPFCutoffVariable>
+    <VolumeCurveScaleVariable>
+    </VolumeCurveScaleVariable>
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <WaveRef>
+      <WaveName>JW_SAND_RUN_02</WaveName>
+      <BankName>RESIDENT\FEET_MATERIALS</BankName>
+    </WaveRef>
+    <WaveSlotIndex>0</WaveSlotIndex>
+  </SimpleSound>
+  <SimpleSound name="RESIDENT_FEET_MATERIALS_JW_SAND_RUN_03" folder="SIMPLE">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>
+    </Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve>
+    </VolumeCurve>
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable>
+    </VolumeVariable>
+    <PitchVariable>
+    </PitchVariable>
+    <PanVariable>
+    </PanVariable>
+    <PreDelayVariable>
+    </PreDelayVariable>
+    <StartOffsetVariable>
+    </StartOffsetVariable>
+    <FilterCutoffVariable>
+    </FilterCutoffVariable>
+    <HPFCutoffVariable>
+    </HPFCutoffVariable>
+    <VolumeCurveScaleVariable>
+    </VolumeCurveScaleVariable>
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <WaveRef>
+      <WaveName>JW_SAND_RUN_03</WaveName>
+      <BankName>RESIDENT\FEET_MATERIALS</BankName>
+    </WaveRef>
+    <WaveSlotIndex>0</WaveSlotIndex>
+  </SimpleSound>
+  <SimpleSound name="RESIDENT_FEET_MATERIALS_JW_SAND_RUN_04" folder="SIMPLE">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>
+    </Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve>
+    </VolumeCurve>
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable>
+    </VolumeVariable>
+    <PitchVariable>
+    </PitchVariable>
+    <PanVariable>
+    </PanVariable>
+    <PreDelayVariable>
+    </PreDelayVariable>
+    <StartOffsetVariable>
+    </StartOffsetVariable>
+    <FilterCutoffVariable>
+    </FilterCutoffVariable>
+    <HPFCutoffVariable>
+    </HPFCutoffVariable>
+    <VolumeCurveScaleVariable>
+    </VolumeCurveScaleVariable>
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <WaveRef>
+      <WaveName>JW_SAND_RUN_04</WaveName>
+      <BankName>RESIDENT\FEET_MATERIALS</BankName>
+    </WaveRef>
+    <WaveSlotIndex>0</WaveSlotIndex>
+  </SimpleSound>
+  <SimpleSound name="RESIDENT_FEET_MATERIALS_JW_SAND_RUN_05" folder="SIMPLE">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>
+    </Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve>
+    </VolumeCurve>
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable>
+    </VolumeVariable>
+    <PitchVariable>
+    </PitchVariable>
+    <PanVariable>
+    </PanVariable>
+    <PreDelayVariable>
+    </PreDelayVariable>
+    <StartOffsetVariable>
+    </StartOffsetVariable>
+    <FilterCutoffVariable>
+    </FilterCutoffVariable>
+    <HPFCutoffVariable>
+    </HPFCutoffVariable>
+    <VolumeCurveScaleVariable>
+    </VolumeCurveScaleVariable>
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <WaveRef>
+      <WaveName>JW_SAND_RUN_05</WaveName>
+      <BankName>RESIDENT\FEET_MATERIALS</BankName>
+    </WaveRef>
+    <WaveSlotIndex>0</WaveSlotIndex>
+  </SimpleSound>
+  <RandomizedSound name="SPL_FLARE_GUN_PLAYER_SAND_SCUFF_RND" folder="CMPNTS">
+    <Volume overrideParent="no">3000</Volume>
+    <VolumeVariance>100</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>200</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset overrideParent="no">120</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime overrideParent="no">5</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>
+    </Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve>
+    </VolumeCurve>
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable>
+    </VolumeVariable>
+    <PitchVariable>
+    </PitchVariable>
+    <PanVariable>
+    </PanVariable>
+    <PreDelayVariable>
+    </PreDelayVariable>
+    <StartOffsetVariable>
+    </StartOffsetVariable>
+    <FilterCutoffVariable>
+    </FilterCutoffVariable>
+    <HPFCutoffVariable>
+    </HPFCutoffVariable>
+    <VolumeCurveScaleVariable>
+    </VolumeCurveScaleVariable>
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <OrderedDirection>
+    </OrderedDirection>
+    <HistoryIndex>0</HistoryIndex>
+    <HistorySpace>0</HistorySpace>
+    <Variations>
+      <Variation>RESIDENT_FEET_MATERIALS_JW_SCUFF_SAND_01</Variation>
+    </Variations>
+    <Variations>
+      <Variation>RESIDENT_FEET_MATERIALS_JW_SCUFF_SAND_02</Variation>
+    </Variations>
+  </RandomizedSound>
+  <RandomizedSound name="SPL_FLARE_GUN_PLAYER_SNOW_SCUFF_RND" folder="CMPNTS">
+    <Volume>1000</Volume>
+    <VolumeVariance>100</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>100</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset overrideParent="no">75</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime overrideParent="no">5</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>
+    </Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve>
+    </VolumeCurve>
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable>
+    </VolumeVariable>
+    <PitchVariable>
+    </PitchVariable>
+    <PanVariable>
+    </PanVariable>
+    <PreDelayVariable>
+    </PreDelayVariable>
+    <StartOffsetVariable>
+    </StartOffsetVariable>
+    <FilterCutoffVariable>
+    </FilterCutoffVariable>
+    <HPFCutoffVariable>
+    </HPFCutoffVariable>
+    <VolumeCurveScaleVariable>
+    </VolumeCurveScaleVariable>
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <OrderedDirection>
+    </OrderedDirection>
+    <HistoryIndex>0</HistoryIndex>
+    <HistorySpace>1</HistorySpace>
+    <Variations>
+      <Variation>RESIDENT_FEET_MATERIALS_JW_SCUFF_SNOW_03</Variation>
+    </Variations>
+    <Variations>
+      <Variation>RESIDENT_FEET_MATERIALS_JW_SCUFF_SNOW_02</Variation>
+    </Variations>
+    <Variations>
+      <Variation>RESIDENT_FEET_MATERIALS_JW_SCUFF_SNOW_01</Variation>
+    </Variations>
+  </RandomizedSound>
+  <SimpleSound name="RESIDENT_FEET_MATERIALS_JW_SCUFF_SAND_01" folder="SIMPLE">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>
+    </Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve>
+    </VolumeCurve>
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable>
+    </VolumeVariable>
+    <PitchVariable>
+    </PitchVariable>
+    <PanVariable>
+    </PanVariable>
+    <PreDelayVariable>
+    </PreDelayVariable>
+    <StartOffsetVariable>
+    </StartOffsetVariable>
+    <FilterCutoffVariable>
+    </FilterCutoffVariable>
+    <HPFCutoffVariable>
+    </HPFCutoffVariable>
+    <VolumeCurveScaleVariable>
+    </VolumeCurveScaleVariable>
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <WaveRef>
+      <WaveName>JW_SCUFF_SAND_01</WaveName>
+      <BankName>RESIDENT\FEET_MATERIALS</BankName>
+    </WaveRef>
+    <WaveSlotIndex>0</WaveSlotIndex>
+  </SimpleSound>
+  <SimpleSound name="RESIDENT_FEET_MATERIALS_JW_SCUFF_SAND_02" folder="SIMPLE">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>
+    </Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve>
+    </VolumeCurve>
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable>
+    </VolumeVariable>
+    <PitchVariable>
+    </PitchVariable>
+    <PanVariable>
+    </PanVariable>
+    <PreDelayVariable>
+    </PreDelayVariable>
+    <StartOffsetVariable>
+    </StartOffsetVariable>
+    <FilterCutoffVariable>
+    </FilterCutoffVariable>
+    <HPFCutoffVariable>
+    </HPFCutoffVariable>
+    <VolumeCurveScaleVariable>
+    </VolumeCurveScaleVariable>
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <WaveRef>
+      <WaveName>JW_SCUFF_SAND_02</WaveName>
+      <BankName>RESIDENT\FEET_MATERIALS</BankName>
+    </WaveRef>
+    <WaveSlotIndex>0</WaveSlotIndex>
+  </SimpleSound>
+  <SimpleSound name="RESIDENT_FEET_MATERIALS_JW_SCUFF_SNOW_01" folder="SIMPLE">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>
+    </Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve>
+    </VolumeCurve>
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable>
+    </VolumeVariable>
+    <PitchVariable>
+    </PitchVariable>
+    <PanVariable>
+    </PanVariable>
+    <PreDelayVariable>
+    </PreDelayVariable>
+    <StartOffsetVariable>
+    </StartOffsetVariable>
+    <FilterCutoffVariable>
+    </FilterCutoffVariable>
+    <HPFCutoffVariable>
+    </HPFCutoffVariable>
+    <VolumeCurveScaleVariable>
+    </VolumeCurveScaleVariable>
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <WaveRef>
+      <WaveName>JW_SCUFF_SNOW_01</WaveName>
+      <BankName>RESIDENT\FEET_MATERIALS</BankName>
+    </WaveRef>
+    <WaveSlotIndex>0</WaveSlotIndex>
+  </SimpleSound>
+  <SimpleSound name="RESIDENT_FEET_MATERIALS_JW_SCUFF_SNOW_02" folder="SIMPLE">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>
+    </Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve>
+    </VolumeCurve>
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable>
+    </VolumeVariable>
+    <PitchVariable>
+    </PitchVariable>
+    <PanVariable>
+    </PanVariable>
+    <PreDelayVariable>
+    </PreDelayVariable>
+    <StartOffsetVariable>
+    </StartOffsetVariable>
+    <FilterCutoffVariable>
+    </FilterCutoffVariable>
+    <HPFCutoffVariable>
+    </HPFCutoffVariable>
+    <VolumeCurveScaleVariable>
+    </VolumeCurveScaleVariable>
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <WaveRef>
+      <WaveName>JW_SCUFF_SNOW_02</WaveName>
+      <BankName>RESIDENT\FEET_MATERIALS</BankName>
+    </WaveRef>
+    <WaveSlotIndex>0</WaveSlotIndex>
+  </SimpleSound>
+  <SimpleSound name="RESIDENT_FEET_MATERIALS_JW_SCUFF_SNOW_03" folder="SIMPLE">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>
+    </Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve>
+    </VolumeCurve>
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable>
+    </VolumeVariable>
+    <PitchVariable>
+    </PitchVariable>
+    <PanVariable>
+    </PanVariable>
+    <PreDelayVariable>
+    </PreDelayVariable>
+    <StartOffsetVariable>
+    </StartOffsetVariable>
+    <FilterCutoffVariable>
+    </FilterCutoffVariable>
+    <HPFCutoffVariable>
+    </HPFCutoffVariable>
+    <VolumeCurveScaleVariable>
+    </VolumeCurveScaleVariable>
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <WaveRef>
+      <WaveName>JW_SCUFF_SNOW_03</WaveName>
+      <BankName>RESIDENT\FEET_MATERIALS</BankName>
+    </WaveRef>
+    <WaveSlotIndex>0</WaveSlotIndex>
+  </SimpleSound>
+  <MultitrackSound name="SPL_FLARE_GUN_PLAYER_MASTER">
+    <Volume overrideParent="no">1000</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime overrideParent="no">-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>GUNS_SVK</Category>
+    <VolumeCurve />
+    <VolumeCurveScale overrideParent="no">100</VolumeCurveScale>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <StopWhenChildStops>no</StopWhenChildStops>
+    <SoundRef>
+      <SoundId>SPL_FLARE_GUN_PLAYER_ENV</SoundId>
+    </SoundRef>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <LPFCutoff>24000</LPFCutoff>
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <SoundRef>
+      <SoundId>SPL_FLARE_GUN_PLAYER_SUB</SoundId>
+    </SoundRef>
+    <SoundRef>
+      <SoundId>SPL_FLARE_GUN_PLAYER_GRENDADE_LNCHR_ENV</SoundId>
+    </SoundRef>
+    <Description>
+    </Description>
+    <SoundRef>
+      <SoundId>SPL_FLARE_GUN_PLAYER_SNOW_SAND_MLT</SoundId>
+    </SoundRef>
+    <SoundRef>
+      <SoundId>SPL_FLARE_GUN_PLAYER_DIRT_ENV</SoundId>
+    </SoundRef>
+    <SoundRef>
+      <SoundId>SPL_FLARE_GUN_FLAME_MLT</SoundId>
+    </SoundRef>
+    <DistanceAttenuation>no</DistanceAttenuation>
+  </MultitrackSound>
+  <EnvelopeSound name="SPL_FLARE_GUN_PLAYER_DIRT_ENV" folder="CMPNTS">
+    <Volume overrideParent="no">-500</Volume>
+    <VolumeVariance>100</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>100</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime overrideParent="no">0</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>
+    </Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>5000</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve>
+    </VolumeCurve>
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable>
+    </VolumeVariable>
+    <PitchVariable>
+    </PitchVariable>
+    <PanVariable>
+    </PanVariable>
+    <PreDelayVariable>
+    </PreDelayVariable>
+    <StartOffsetVariable>
+    </StartOffsetVariable>
+    <FilterCutoffVariable>
+    </FilterCutoffVariable>
+    <HPFCutoffVariable>
+    </HPFCutoffVariable>
+    <VolumeCurveScaleVariable>
+    </VolumeCurveScaleVariable>
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <Envelope>
+      <Attack>0</Attack>
+      <AttackVariance>0</AttackVariance>
+      <Decay>0</Decay>
+      <DecayVariance>0</DecayVariance>
+      <Sustain>100</Sustain>
+      <SustainVariance>0</SustainVariance>
+      <Hold>1</Hold>
+      <HoldVariance>0</HoldVariance>
+      <Release>700</Release>
+      <ReleaseVariance>0</ReleaseVariance>
+      <AttackCurve>LINEAR_RISE</AttackCurve>
+      <DecayCurve>LINEAR_FALL</DecayCurve>
+      <ReleaseCurve>DEFAULT_RELEASE_CURVE</ReleaseCurve>
+    </Envelope>
+    <AttackVariable>
+    </AttackVariable>
+    <DecayVariable>
+    </DecayVariable>
+    <SustainVariable>
+    </SustainVariable>
+    <HoldVariable>
+    </HoldVariable>
+    <ReleaseVariable>
+    </ReleaseVariable>
+    <Mode>kEnvelopeSoundVolume</Mode>
+    <padding0>0</padding0>
+    <padding1>0</padding1>
+    <OutputVariable>
+    </OutputVariable>
+    <OutputRange>
+      <min>-100.0</min>
+      <max>0.0</max>
+    </OutputRange>
+    <ShouldStopChildren>yes</ShouldStopChildren>
+    <ShouldCascadeRelease>no</ShouldCascadeRelease>
+    <SoundRef>RESIDENT_VEHICLES_DIRT_SKID_B</SoundRef>
+  </EnvelopeSound>
+  <SimpleSound name="RESIDENT_VEHICLES_DIRT_SKID_B" folder="SIMPLE">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>
+    </Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve>
+    </VolumeCurve>
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable>
+    </VolumeVariable>
+    <PitchVariable>
+    </PitchVariable>
+    <PanVariable>
+    </PanVariable>
+    <PreDelayVariable>
+    </PreDelayVariable>
+    <StartOffsetVariable>
+    </StartOffsetVariable>
+    <FilterCutoffVariable>
+    </FilterCutoffVariable>
+    <HPFCutoffVariable>
+    </HPFCutoffVariable>
+    <VolumeCurveScaleVariable>
+    </VolumeCurveScaleVariable>
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <WaveRef>
+      <WaveName>DIRT_SKID_B</WaveName>
+      <BankName>RESIDENT\VEHICLES</BankName>
+    </WaveRef>
+    <WaveSlotIndex>0</WaveSlotIndex>
+  </SimpleSound>
+  <MultitrackSound name="SPL_FLARE_GUN_PLAYER_RPRT_MASTER">
+    <Volume overrideParent="no">-700</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>100</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>200</preDelay>
+    <preDelayVariance>20</preDelayVariance>
+    <StartOffset>60</StartOffset>
+    <StartOffsetVariance>60</StartOffsetVariance>
+    <AttackTime>50</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>GUNS_REPORTS_SVK</Category>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <StopWhenChildStops>no</StopWhenChildStops>
+    <SoundRef>
+      <SoundId>SPL_FLARE_GUN_PLAYER_RPRT_ENV</SoundId>
+    </SoundRef>
+    <SoundRef>
+      <SoundId>SPL_FLARE_GUN_PLAYER_RPRT_END_ENV</SoundId>
+    </SoundRef>
+    <DistanceAttenuation>no</DistanceAttenuation>
+    <HPFCutoff overrideParent="no">2000</HPFCutoff>
+  </MultitrackSound>
+  <EnvelopeSound name="SPL_FLARE_GUN_PLAYER_RPRT_END_ENV" folder="REPORTS">
+    <Volume>-1000</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>300</Pitch>
+    <PitchVariance>300</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>120</preDelay>
+    <preDelayVariance>20</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category />
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <Envelope>
+      <Attack>700</Attack>
+      <Decay>0</Decay>
+      <Sustain>100</Sustain>
+      <Hold>700</Hold>
+      <Release>100</Release>
+      <AttackCurve>EQUAL_POWER_RISE</AttackCurve>
+      <DecayCurve>LINEAR_FALL</DecayCurve>
+      <ReleaseCurve>DEFAULT_RELEASE_CURVE</ReleaseCurve>
+    </Envelope>
+    <AttackVariable />
+    <DecayVariable />
+    <SustainVariable />
+    <HoldVariable />
+    <ReleaseVariable />
+    <Mode>kEnvelopeSoundVolume</Mode>
+    <OutputVariable />
+    <padding>0</padding>
+    <OutputRange>
+      <min>-100.0</min>
+      <max>0.0</max>
+    </OutputRange>
+    <ShouldStopChildren>yes</ShouldStopChildren>
+    <SoundRef>SPL_FLARE_GUN_PLAYER_RPRT_END_RDM</SoundRef>
+  </EnvelopeSound>
+  <RandomizedSound name="SPL_FLARE_GUN_PLAYER_RPRT_END_RDM" folder="REPORTS">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category />
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <OrderedDirection />
+    <HistoryIndex>0</HistoryIndex>
+    <HistorySpace>0</HistorySpace>
+    <OrderedPlaylist>yes</OrderedPlaylist>
+    <Variations>
+      <Variation>SPL_FLARE_GUN_PLAYER_RPRT_A_END</Variation>
+    </Variations>
+    <Variations>
+      <Variation>SPL_FLARE_GUN_PLAYER_RPRT_B_END</Variation>
+    </Variations>
+  </RandomizedSound>
+  <EnvelopeSound name="SPL_FLARE_GUN_PLAYER_RPRT_ENV" folder="REPORTS">
+    <Volume overrideParent="no">-400</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>-200</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category />
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <Envelope>
+      <Attack>0</Attack>
+      <Decay>0</Decay>
+      <Sustain>100</Sustain>
+      <Hold>600</Hold>
+      <Release>300</Release>
+      <AttackCurve>LINEAR_RISE</AttackCurve>
+      <DecayCurve>LINEAR_FALL</DecayCurve>
+      <ReleaseCurve>EQUAL_POWER_FALL</ReleaseCurve>
+    </Envelope>
+    <AttackVariable />
+    <DecayVariable />
+    <SustainVariable />
+    <HoldVariable />
+    <ReleaseVariable />
+    <Mode>kEnvelopeSoundVolume</Mode>
+    <OutputVariable />
+    <padding>0</padding>
+    <OutputRange>
+      <min>-100.0</min>
+      <max>0.0</max>
+    </OutputRange>
+    <ShouldStopChildren>yes</ShouldStopChildren>
+    <SoundRef>SPL_FLARE_GUN_PLAYER_RPRT_RDM</SoundRef>
+  </EnvelopeSound>
+  <RandomizedSound name="SPL_FLARE_GUN_PLAYER_RPRT_RDM" folder="REPORTS">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category />
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <OrderedDirection />
+    <HistoryIndex>0</HistoryIndex>
+    <OrderedPlaylist>yes</OrderedPlaylist>
+    <HistorySpace>0</HistorySpace>
+    <Variations>
+      <Variation>SPL_FLARE_GUN_PLAYER_COLORED_01</Variation>
+    </Variations>
+    <Variations>
+      <Variation>SPL_FLARE_GUN_PLAYER_COLORED_02</Variation>
+    </Variations>
+    <Variations>
+      <Variation>SPL_FLARE_GUN_PLAYER_COLORED_03</Variation>
+    </Variations>
+  </RandomizedSound>
+  <SimpleSound name="SPL_FLARE_GUN_PLAYER_COLORED_01" folder="REPORTS_SIMPLE">
+    <Volume>-300</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category />
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <WaveSlotPtr>0</WaveSlotPtr>
+    <WaveRef>
+      <WaveName>BPW_SHARPS45_MID_COLORED_08</WaveName>
+      <BankName>RESIDENT\WEAPONS</BankName>
+    </WaveRef>
+  </SimpleSound>
+  <SimpleSound name="SPL_FLARE_GUN_PLAYER_COLORED_02" folder="REPORTS_SIMPLE">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category />
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <WaveSlotPtr>0</WaveSlotPtr>
+    <WaveRef>
+      <WaveName>BPW_SHARPS45_MID_COLORED_06</WaveName>
+      <BankName>RESIDENT\WEAPONS</BankName>
+    </WaveRef>
+  </SimpleSound>
+  <SimpleSound name="SPL_FLARE_GUN_PLAYER_COLORED_03" folder="REPORTS_SIMPLE">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category />
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <WaveSlotPtr>0</WaveSlotPtr>
+    <WaveRef>
+      <WaveName>BPW_SHARPS45_MID_COLORED_05</WaveName>
+      <BankName>RESIDENT\WEAPONS</BankName>
+    </WaveRef>
+  </SimpleSound>
+  <SimpleSound name="SPL_FLARE_GUN_PLAYER_RPRT_A_END" folder="REPORTS_SIMPLE">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category />
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <WaveSlotPtr>0</WaveSlotPtr>
+    <WaveRef>
+      <WaveName>SVK_HEAT_REPORT_SERIESD_2</WaveName>
+      <BankName>RESIDENT\WEAPONS</BankName>
+    </WaveRef>
+  </SimpleSound>
+  <SimpleSound name="SPL_FLARE_GUN_PLAYER_RPRT_B_END" folder="REPORTS_SIMPLE">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category />
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <WaveSlotPtr>0</WaveSlotPtr>
+    <WaveRef>
+      <WaveName>SVK_HEAT_REPORT_SERIESC_1</WaveName>
+      <BankName>RESIDENT\WEAPONS</BankName>
+    </WaveRef>
+  </SimpleSound>
+  <MultitrackSound name="SPL_FLARE_GUN_FLAME_MLT" folder="CMPNTS">
+    <Volume overrideParent="no">-1700</Volume>
+    <VolumeVariance>200</VolumeVariance>
+    <Pitch overrideParent="no">0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay overrideParent="no">30</preDelay>
+    <preDelayVariance>5</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>
+    </Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff overrideParent="no">100</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve>
+    </VolumeCurve>
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable>
+    </VolumeVariable>
+    <PitchVariable>
+    </PitchVariable>
+    <PanVariable>
+    </PanVariable>
+    <PreDelayVariable>
+    </PreDelayVariable>
+    <StartOffsetVariable>
+    </StartOffsetVariable>
+    <FilterCutoffVariable>
+    </FilterCutoffVariable>
+    <HPFCutoffVariable>
+    </HPFCutoffVariable>
+    <VolumeCurveScaleVariable>
+    </VolumeCurveScaleVariable>
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <StopWhenChildStops>no</StopWhenChildStops>
+    <SyncChildren>no</SyncChildren>
+    <SoundRef>
+      <SoundId>FIRE_WOOF</SoundId>
+    </SoundRef>
+    <SoundRef>
+      <SoundId>FIRE_WHOOSH_PETROL_SYNTH</SoundId>
+    </SoundRef>
+    <DistanceAttenuation>no</DistanceAttenuation>
+  </MultitrackSound>
+</Objects>

@@ -1,0 +1,285 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="ToolDebug-2016|Win32">
+      <Configuration>ToolDebug-2016</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="ToolDebug-2016|x64">
+      <Configuration>ToolDebug-2016</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="ToolRelease-2016|Win32">
+      <Configuration>ToolRelease-2016</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="ToolRelease-2016|x64">
+      <Configuration>ToolRelease-2016</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectName>RexMBRage</ProjectName>
+    <ProjectGuid>{C8487702-80A6-4191-8FCB-86AFE854CB20}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <WindowsTargetPlatformVersion>8.1</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='ToolDebug-2016|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='ToolRelease-2016|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='ToolDebug-2016|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v110</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='ToolRelease-2016|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v110</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='ToolDebug-2016|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='ToolRelease-2016|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='ToolDebug-2016|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='ToolRelease-2016|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <_ProjectFileVersion>10.0.40219.1</_ProjectFileVersion>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='ToolRelease-2016|Win32'">$(Configuration)\</IntDir>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='ToolRelease-2016|x64'">win64_toolrelease_2012\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='ToolRelease-2016|x64'">$(OutDir)</IntDir>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='ToolRelease-2016|x64'">false</LinkIncremental>
+    <EmbedManifest Condition="'$(Configuration)|$(Platform)'=='ToolRelease-2016|x64'">false</EmbedManifest>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='ToolDebug-2016|Win32'">$(Configuration)\</IntDir>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='ToolDebug-2016|x64'">win64_tooldebug_2012\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='ToolDebug-2016|x64'">$(OutDir)</IntDir>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='ToolDebug-2016|x64'">true</LinkIncremental>
+    <EmbedManifest Condition="'$(Configuration)|$(Platform)'=='ToolDebug-2016|x64'">false</EmbedManifest>
+    <IncludePath Condition="'$(Configuration)|$(Platform)'=='ToolDebug-2016|x64'">C:\Program Files (x86)\Microsoft DirectX SDK (June 2010)\Include;$(IncludePath)</IncludePath>
+    <LibraryPath Condition="'$(Configuration)|$(Platform)'=='ToolDebug-2016|x64'">C:\Program Files (x86)\Microsoft DirectX SDK (June 2010)\Lib\x64;$(LibraryPath)</LibraryPath>
+    <IncludePath Condition="'$(Configuration)|$(Platform)'=='ToolRelease-2016|x64'">C:\Program Files (x86)\Microsoft DirectX SDK (June 2010)\Include;$(IncludePath)</IncludePath>
+    <LibraryPath Condition="'$(Configuration)|$(Platform)'=='ToolRelease-2016|x64'">C:\Program Files (x86)\Microsoft DirectX SDK (June 2010)\Lib\x64;$(LibraryPath)</LibraryPath>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='ToolRelease-2016|x64'">
+    <ClCompile>
+      <Optimization>MaxSpeed</Optimization>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <OmitFramePointers>true</OmitFramePointers>
+      <AdditionalIncludeDirectories>$(RAGE_DIR)\base\src;$(RAGE_DIR)\suite\src;$(RAGE_DIR)\base\tools\dcc\libs;$(RAGE_DIR)\suite\tools\dcc\libs;$(RAGE_DIR)\base\tools\libs;$(RAGE_DIR)\suite\tools\libs;$(RAGE_DIR)\suite\tools\dcc\motionbuilder;$(RAGE_DIR)\framework\tools\src\dcc\libs;$(RAGE_DIR)\framework\src;$(RAGE_3RDPARTY)\cli\boost_1_43_0;$(RAGE_3RDPARTY)\cli\libxml2-2.7.6\include;$(RAGE_3RDPARTY)\dcc\Autodesk\MotionBuilder2016SDK\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>_USRDLL;USER_OBJECT_EXPORTS;_WINDOWS;_CRT_SECURE_NO_WARNINGS;WIN64;_WIN64;NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <StringPooling>false</StringPooling>
+      <ExceptionHandling>
+      </ExceptionHandling>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <BufferSecurityCheck>false</BufferSecurityCheck>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <ForceConformanceInForLoopScope>true</ForceConformanceInForLoopScope>
+      <RuntimeTypeInfo>true</RuntimeTypeInfo>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <PrecompiledHeaderFile>
+      </PrecompiledHeaderFile>
+      <ProgramDataBaseFileName>$(IntDir)$(TargetName).pdb</ProgramDataBaseFileName>
+      <WarningLevel>Level4</WarningLevel>
+      <TreatWarningAsError>true</TreatWarningAsError>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <CompileAs>Default</CompileAs>
+      <ForcedIncludeFiles>ForceInclude.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>fbsdk.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <ShowProgress>NotSet</ShowProgress>
+      <OutputFile>$(RS_TOOLSROOT)\dcc\current\motionbuilder2016\plugins\x64\$(ProjectName).dll</OutputFile>
+      <AdditionalLibraryDirectories>$(RAGE_3RDPARTY)\dcc\Autodesk\MotionBuilder2016SDK\lib\x64;$(RAGE_DIR)\3rdparty\OculusSDK\LibOVR\Lib\x64;$(RAGE_DIR)\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <ModuleDefinitionFile>rexMBRage.def</ModuleDefinitionFile>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <GenerateMapFile>true</GenerateMapFile>
+      <MapFileName>$(OutDir)$(ProjectName).map</MapFileName>
+      <SubSystem>Windows</SubSystem>
+      <OptimizeReferences>true</OptimizeReferences>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <LinkTimeCodeGeneration>UseLinkTimeCodeGeneration</LinkTimeCodeGeneration>
+      <ImportLibrary>$(OutDir)$(ProjectName).lib</ImportLibrary>
+      <TargetMachine>MachineX64</TargetMachine>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='ToolDebug-2016|x64'">
+    <ClCompile>
+      <Optimization>Disabled</Optimization>
+      <AdditionalIncludeDirectories>$(RAGE_DIR)\base\src;$(RAGE_DIR)\suite\src;$(RAGE_DIR)\base\tools\dcc\libs;$(RAGE_DIR)\suite\tools\dcc\libs;$(RAGE_DIR)\base\tools\libs;$(RAGE_DIR)\suite\tools\libs;$(RAGE_DIR)\suite\tools\dcc\motionbuilder;$(RAGE_DIR)\framework\tools\src\dcc\libs;$(RAGE_DIR)\framework\src;$(RAGE_3RDPARTY)\cli\boost_1_43_0;$(RAGE_3RDPARTY)\cli\libxml2-2.7.6\include;$(RAGE_3RDPARTY)\dcc\Autodesk\MotionBuilder2016SDK\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>_USRDLL;USER_OBJECT_EXPORTS;_WINDOWS;_CRT_SECURE_NO_WARNINGS;WIN64;_WIN64;_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <MinimalRebuild>true</MinimalRebuild>
+      <ExceptionHandling>
+      </ExceptionHandling>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <ForceConformanceInForLoopScope>true</ForceConformanceInForLoopScope>
+      <RuntimeTypeInfo>true</RuntimeTypeInfo>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <PrecompiledHeaderFile>
+      </PrecompiledHeaderFile>
+      <ProgramDataBaseFileName>$(IntDir)$(TargetName).pdb</ProgramDataBaseFileName>
+      <WarningLevel>Level4</WarningLevel>
+      <TreatWarningAsError>true</TreatWarningAsError>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <CompileAs>Default</CompileAs>
+      <ForcedIncludeFiles>ForceInclude.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>fbsdk.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <OutputFile>$(RS_TOOLSROOT)\dcc\current\motionbuilder2016\plugins\x64\$(ProjectName).dll</OutputFile>
+      <AdditionalLibraryDirectories>$(RAGE_3RDPARTY)\dcc\Autodesk\MotionBuilder2016SDK\lib\x64;$(RAGE_DIR)\3rdparty\OculusSDK\LibOVR\Lib\x64;$(RAGE_DIR)\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <ModuleDefinitionFile>rexMBRage.def</ModuleDefinitionFile>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <ProgramDatabaseFile>$(OutDir)$(ProjectName).pdb</ProgramDatabaseFile>
+      <GenerateMapFile>true</GenerateMapFile>
+      <MapFileName>$(OutDir)$(ProjectName).map</MapFileName>
+      <SubSystem>Windows</SubSystem>
+      <ImportLibrary>$(OutDir)$(ProjectName).lib</ImportLibrary>
+      <TargetMachine>MachineX64</TargetMachine>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="additionalmodelpopup.cpp" />
+    <ClCompile Include="addpopup.cpp" />
+    <ClCompile Include="animExportTool.cpp" />
+    <ClCompile Include="animExportToolCmgr.cpp" />
+    <ClCompile Include="concattool.cpp" />
+    <ClCompile Include="cutsceneExportTool.cpp" />
+    <ClCompile Include="editpopup.cpp" />
+    <ClCompile Include="effectstool.cpp" />
+    <ClCompile Include="entry.cpp" />
+    <ClCompile Include="eventpopup.cpp" />
+    <ClCompile Include="partpopup.cpp" />
+    <ClCompile Include="RemoteConsoleInterface.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="additionalmodelpopup.h" />
+    <ClInclude Include="addpopup.h" />
+    <ClInclude Include="animExportTool.h" />
+    <ClInclude Include="animExportToolCmgr.h" />
+    <ClInclude Include="concattool.h" />
+    <ClInclude Include="cutsceneExportTool.h" />
+    <ClInclude Include="editpopup.h" />
+    <ClInclude Include="effectstool.h" />
+    <ClInclude Include="eventpopup.h" />
+    <ClInclude Include="partpopup.h" />
+    <ClInclude Include="RemoteConsoleInterface.h" />
+    <ClInclude Include="shared.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="rexMBRage.def" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\..\..\..\..\..\3rdParty\dev\cli\libxml2-2.7.6\vcproj\libxml2_2012.vcxproj">
+      <Project>{8e3fd5be-fb96-46a7-ad64-d6738e904b65}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\..\..\..\3rdParty\dev\cli\libxslt-1.1.26\vcproj\libxslt_2012.vcxproj">
+      <Project>{30d7181e-af80-4b78-9ff3-cc9e42206d80}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\3rdparty\libjson_7.6.1\libjson\libjson_2012.vcxproj">
+      <Project>{153a6fe5-40a9-4c31-b0c2-1c68d2e37bea}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\src\cranimation\cranimation_2012.vcxproj">
+      <Project>{92242d3e-0acf-4d8b-a2b8-2ffdbbc5720c}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\src\creature\creature_2012.vcxproj">
+      <Project>{34edf090-4bb6-4b35-acc8-48ba532b1849}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\src\curve\curve_2012.vcxproj">
+      <Project>{19c95eef-fbaa-4ff2-9c86-7fb4b1a6e050}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\src\devcam\devcam_2012.vcxproj">
+      <Project>{30cf4fc8-1852-449b-8e55-cbee05809d4e}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\src\init\init_2012.vcxproj">
+      <Project>{764aad9e-e991-4c93-a875-961ffa1a81dc}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\src\phbound\phbound_2012.vcxproj">
+      <Project>{51bee825-f663-4e1a-af31-3d7697785357}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\src\phcore\phcore_2012.vcxproj">
+      <Project>{0d75d176-f339-4e09-8cf5-b8415ef41553}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\src\vcproj\RageCore\RageCore_2012.vcxproj">
+      <Project>{a332a45a-30d2-4007-96dd-e20799ed8cc6}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\src\vcproj\RageGraphics\RageGraphics_2012.vcxproj">
+      <Project>{6d33c039-c826-4279-b051-90a336be26f7}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\dcc\libs\rexBase\rexBase_2012.vcxproj">
+      <Project>{1b3975a6-417d-4841-a586-39225ba365c7}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\dcc\libs\rexGeneric\rexGeneric_2012.vcxproj">
+      <Project>{a3ecd8eb-f5e7-42fe-bfac-f151c000adc9}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\dcc\libs\rexRAGE\rexRAGE_2012.vcxproj">
+      <Project>{d3e5452c-1fec-43c2-b215-019f9d559c00}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\ClipXML\clipxml_2012.vcxproj">
+      <Project>{9745b080-0eca-4cb4-9d56-14c9897b98ac}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\configParser\configParser_2012.vcxproj">
+      <Project>{119acaa4-3912-4333-9ee8-df84a546ae79}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\configUtil\configUtil_2012.vcxproj">
+      <Project>{3e9acd38-de7a-4729-831c-2f25f14ea7c0}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\devil\devil_2012.vcxproj">
+      <Project>{fd083951-e192-4da3-a004-ed10505a56d0}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\libtiff\libtiff_2012.vcxproj">
+      <Project>{93eb5288-ddd1-4d82-b87b-6699f3fa2f87}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\rageRemoteConsole\rageRemoteConsole_2012.vcxproj">
+      <Project>{a3c4046d-ceaf-4e28-9317-8f52023d18fb}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\framework\tools\src\dcc\libs\RsULog\RsULog_2012.vcxproj">
+      <Project>{8a261ab6-2bce-4a87-9e74-e8af5c1ce84a}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\src\crclip\crclip_2012.vcxproj">
+      <Project>{09014b04-fa28-4f06-a0fc-04eade086a6d}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\src\crextra\crextra_2012.vcxproj">
+      <Project>{62be342d-601b-4834-a9e2-9f18c18a1485}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\src\crparameterizedmotion\crparameterizedmotion_2012.vcxproj">
+      <Project>{e14ac6e3-f446-4864-8564-6dc25ba2e8fc}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\src\cutfile\cutfile_2012.vcxproj">
+      <Project>{68d78122-d21c-4474-a7d9-ad626ec34b35}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\src\cutscene\cutscene_2012.vcxproj">
+      <Project>{3b37da5a-40ed-4e16-ab0e-70fabe564ee0}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\src\event\event_2012.vcxproj">
+      <Project>{1d735b76-93d1-44ce-976a-df261ef0ec02}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\rexMBAnimExportCommon\rexMBAnimExportCommon_2012.vcxproj">
+      <Project>{1a0c0e67-2e95-478a-b601-fa31f0aa0eb0}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\UserObjects\UserObjects_2012.vcxproj">
+      <Project>{58d448f5-854a-45bb-96f9-361196fbee63}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

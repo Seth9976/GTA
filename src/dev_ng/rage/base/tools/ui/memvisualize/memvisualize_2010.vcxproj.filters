@@ -1,0 +1,68 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{8346d288-8413-4b4e-bd50-e5e16b9c066c}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="res\memvisualize.ico">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="res\memvisualizeDoc.ico">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="res\toolbar.bmp">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="vsi.nul" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="memvisualize.rc">
+      <Filter>Resource Files</Filter>
+    </ResourceCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="AboutDlg.cpp" />
+    <ClCompile Include="AddressSearch.cpp" />
+    <ClCompile Include="FilterDlg.cpp" />
+    <ClCompile Include="HistoryDlg.cpp" />
+    <ClCompile Include="Main.cpp" />
+    <ClCompile Include="MainFrm.cpp" />
+    <ClCompile Include="MemConnection.cpp" />
+    <ClCompile Include="MemHeap.cpp" />
+    <ClCompile Include="MemListview.cpp" />
+    <ClCompile Include="MemStack.cpp" />
+    <ClCompile Include="MemStackListView.cpp" />
+    <ClCompile Include="MemSymFile.cpp" />
+    <ClCompile Include="MemTags.cpp" />
+    <ClCompile Include="MemTreeView.cpp" />
+    <ClCompile Include="MemView.cpp" />
+    <ClCompile Include="MemWnd.cpp" />
+    <ClCompile Include="Stdafx.cpp" />
+    <ClCompile Include="TreeListCtrl.cpp" />
+    <ClCompile Include="TreeListWnd.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="AboutDlg.h" />
+    <ClInclude Include="AddressSearch.h" />
+    <ClInclude Include="AtlOpengl.h" />
+    <ClInclude Include="FilterDlg.h" />
+    <ClInclude Include="HistoryDlg.h" />
+    <ClInclude Include="MainFrm.h" />
+    <ClInclude Include="MemConnection.h" />
+    <ClInclude Include="MemHeap.h" />
+    <ClInclude Include="MemListView.h" />
+    <ClInclude Include="MemStack.h" />
+    <ClInclude Include="MemStackListView.h" />
+    <ClInclude Include="MemSymFile.h" />
+    <ClInclude Include="MemTags.h" />
+    <ClInclude Include="MemTreeView.h" />
+    <ClInclude Include="MemView.h" />
+    <ClInclude Include="MemWnd.h" />
+    <ClInclude Include="Resource.h" />
+    <ClInclude Include="Stdafx.h" />
+    <ClInclude Include="TreeListCtrl.h" />
+    <ClInclude Include="TreeListWnd.h" />
+  </ItemGroup>
+</Project>

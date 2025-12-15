@@ -1,0 +1,94 @@
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>api changes from current release</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added hsm_ACTIVITY macro.<br><br>Added hsmState::CancelActivity()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added hsmContext* parameter to activity callbacks</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>	// RETURNS:	Pointer to serializable state block<br>	void *GetSerializedState() { return &m_Serialized; }<br><br>	// RETURNS: Size of the state block, in bytes; can change because we only serialize as much of the stack as we actually use<br>	int GetSerializedStateSize() const { return sizeof(m_Serialized) - sizeof(m_Serialized.m_Stack) + m_Serialized.m_SP * sizeof(scrValue); }<br><br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added Clear() - invalidates the functor<br>Added operator==()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>When loading, streaming, or writing a resource file you can now use the '#' character in a file or directory name and it will be replaced by the platform identifier character ('x', 'w', etc.).</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>vehChassis:: WheelProbeLOD variable name and accessors change to more descriptive names that follows RAGE coding style.<br><br>New API:<br>Get/SetWheelIsectLOD() with enum values { kSingleProbeLOD, kNormalProbeLOD, kCollisionLOD }</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added typedef for gamer unique id (rlGuid).<br>Added typedef for session unique id (rlSuid).</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added hsm_evcast template function for safe casting of events.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Add netConnectionManager::IsPendingDisconnect()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>snSessionManager::Gamer is now snGamer</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added a passthough chunkSize argument to pgPaging::BeginBuild.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Removed unused chunkSize parameter from bhCombatCoverGrid::BuildResources<br><br>Removed unused category parameter from navHierarchyGridWorldRscChunk::Init<br><br>Removed unused fileOrdinal, dataCategory, and pageSize parameters from navLevelGridWorld::StreamingEnable<br><br>Moved chunkSize paramater from navLevelGridWorld::BuildResources to navLevelGridWorld::StreamingEnable</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added sysIpcSetThreadProcessor and sysIpcGetProcessorCount.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added grcEffect::GetVar(grcEffectVar handle,void *&textureHandle);<br><br>You can check this handle against NULL to see if a texture is preset.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>bkCombo::UpdateCombo( const char *title, void *value, int numitems, const char **list, int valueOffset, datCallback callback=NullCB, const char *memo=0 ) <br><br>bkCombo::UpdateCombo( const char *title, void *value, int numitems, const char **list, datCallback callback=NullCB, const char *memo=0 )</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Removed ControlBase.m_XmlNode<br>ValueXPath should now point to the element the control should map to (instead of, for example, pointing to the value attribute of that element)<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>- added pltLightMapDirect::RenderFromLightPOVBetter(), renamed pltLightMapDirect::RenderFromLightPOV() to pltLightMapDirect::RenderFromLightPOVBroken()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Pairs of calls to navPathObjectLinks::AddIncoming() and navPathObjectLinks::AddOutgoing() should be changed to calls to navPathObjectLinks::Add(). Typically this would affect code overriding navPathObject::FindLinks().<br><br>Code that directly or indirectly included 'ainav/pathobject.h' may now have to include 'parser/manager.h' and/or 'atl/slist.h' manually.<br><br>The meaning of the parameters of navPathObjectLinkCache's constructor changed somewhat.</p>
+<!--END_BLOCK:API CHANGES-->

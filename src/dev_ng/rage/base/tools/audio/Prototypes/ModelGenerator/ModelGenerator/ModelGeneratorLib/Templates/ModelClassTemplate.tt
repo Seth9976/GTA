@@ -1,0 +1,70 @@
+﻿<#@ template language="C#" #>
+<#@ assembly name="System.Core" #>
+<#@ import namespace="System.Linq" #>
+<#@ import namespace="System.Text" #>
+<#@ import namespace="System.Collections.Generic" #>
+<#@ import namespace="ModelGeneratorLib.SchemaModel" #>
+using ModelLib;
+using ModelLib.CustomAttributes;
+using ModelLib.Types;
+using System.Xml.Serialization;
+
+namespace model {
+
+<# foreach(AttributeModel attribute in attributes) { #>
+	[<#= attribute.name #><# if(!string.IsNullOrEmpty(attribute.value)){ #>(<#= attribute.value #>)<# } #>]
+<# } #>
+	public <# if(isAbstract){ #>abstract <# } #>class <#= name+": " #> <# if(isInheriting){ #><#=inheritsFrom #><# } else { #>ModelBase <# } #>{
+
+<#
+generateFields(fields, "		");
+generateCompositeFields(compositeFields, "		");
+#>
+	}
+}
+
+
+<#+ 
+void generateFields(IEnumerable<FieldModel> fields, string intent) {
+	foreach(FieldModel field in fields) { 
+		this.WriteLine(intent+"private "+field.type+" _"+field.name+";");
+		foreach(AttributeModel attribute in field.attributes) {
+			this.WriteLine(intent+"["+attribute.name+(!string.IsNullOrEmpty(attribute.value)?"("+attribute.value+")":"")+"]");
+		}
+		this.WriteLine(intent+"public "+field.type+" "+field.name+" {");
+		this.WriteLine(intent+"	"+"get { return _"+field.name+"; }");
+		this.WriteLine(intent+"	"+"set { SetField(ref _"+field.name+", value, () => "+field.name+"); }");
+		this.WriteLine(intent+"}");
+		this.WriteLine("");
+	}
+} 
+#>
+
+<#+
+void generateCompositeFields(IEnumerable<CompositeFieldModel> compositeFields, string intent){
+	foreach(CompositeFieldModel composite in compositeFields) { 
+		this.WriteLine(intent+"public class "+composite.className+": ModelBase {");
+		generateFields(composite.fields, intent+"	");
+		generateCompositeFields(composite.compositeFields, intent+"	");
+		this.WriteLine(intent+"}");
+		if(composite.isArray)
+			this.WriteLine(intent+"private ItemsObservableCollection<"+composite.className+"> _"+composite.name+" = new ItemsObservableCollection<"+composite.className+">();");
+		else
+			this.WriteLine(intent+"private "+composite.className+" _"+composite.name+";");
+		foreach(AttributeModel attribute in composite.attributes) {
+			this.WriteLine(intent+"["+attribute.name+(!string.IsNullOrEmpty(attribute.value)?"("+attribute.value+")":"")+"]");
+		}
+		if(composite.isArray){
+			this.WriteLine(intent+"[XmlElement(\""+composite.name+"\")]");
+			this.WriteLine(intent+"public ItemsObservableCollection<"+composite.className+"> "+composite.name+" {");
+		}
+		else{
+			this.WriteLine(intent+"public "+composite.className+" "+composite.name+" {");
+		}
+		this.WriteLine(intent+"	"+"get { return _"+composite.name+"; }");
+		this.WriteLine(intent+"	"+"set { SetField(ref _"+composite.name+", value, () => "+composite.name+"); }");
+		this.WriteLine(intent+"}");
+		this.WriteLine("");
+	}
+}
+#>

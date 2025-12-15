@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<BuildSet FormatVersion="1">
+  <Environments>
+    <Environment Name="Default">
+      <Variables>
+        <Variable Name="ExeDir" Value="C:\soft\rage\rockon\tools\stresstester\stresstester\bin\release\" />
+        <Variable Name="CommonParams" Value="-class SimpleTests -method TestWebCallSpeed -numclients 1 -numiter 200 -beginargs async true delayMs 100" />
+      </Variables>
+      <Tools>
+        <Tool Name="RunLocalOnly" Path="$(ExeDir)stresstester.exe" AllowRemote="false" GroupPrefix="Running locally..." Params="$(CommonParams)"/>
+        <Tool Name="RunAnywhere" Path="$(ExeDir)stresstester.exe" AllowRemote="true" GroupPrefix="Running locally and remotely..." Params="$(CommonParams)"/>
+      </Tools>
+    </Environment>
+  </Environments>
+  <Project Env="Default" Name="RockOnStressTester" WorkingDir="C:\">
+    <TaskGroup Name="RunAll">
+      <!--<Task Name="ForceLocal" Tool="RunLocalOnly" Params="$(inherited:params) -beginargs 1000" />-->
+      <TaskGroup Name="RunAnywhere" Tool="RunLocalOnly" >
+        <Task Params="$(inherited:params)" />
+        <Task Params="$(inherited:params)" />
+      </TaskGroup>
+      <!--<TaskGroup Name="RunAnywhere" Tool="RunAnywhere" >
+        <Task Params="$(inherited:params)" />
+        <Task Params="$(inherited:params)" />
+        <Task Params="$(inherited:params)" />
+        <Task Params="$(inherited:params)" />
+        <Task Params="$(inherited:params)" />
+        <Task Params="$(inherited:params)" />
+        <Task Params="$(inherited:params)" />
+        <Task Params="$(inherited:params)" />
+        <Task Params="$(inherited:params)" />
+        <Task Params="$(inherited:params)" />
+        <Task Params="$(inherited:params)" />
+        <Task Params="$(inherited:params)" />
+        <Task Params="$(inherited:params)" />
+        <Task Params="$(inherited:params)" />
+        <Task Params="$(inherited:params)" />
+        <Task Params="$(inherited:params)" />
+        <Task Params="$(inherited:params)" />
+        <Task Params="$(inherited:params)" />
+      </TaskGroup>--> 
+    </TaskGroup>
+  </Project>
+</BuildSet>

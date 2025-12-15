@@ -1,0 +1,110 @@
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>api changes from current release</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>pgPaging class is completely gone; generally a search/replace with pgRscBuilder, and possibly adding an extension, will fix existing code.  pgChunkExt is also eliminated.<br><br>pgRscBuilder::LoadBuild, CheckBuild, SaveBuild, ReloadBuild, BeginStream, and OpenStream all require a new extension parameter to go with the resource name.  This is all passed into a new function pgRscBuilder::ConstructName.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Revised function rage::sysGetPlatform.  New function rage::sysGetByteSwap.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>added method "setParameterWithFilteredWeights": set parameter directly without parameter interpolation, set weights filtered by the given percentage</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added bool atFixedArray.::IsFull().  Should be pretty self-explanitory.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Renamed the confusingly named navMaterialFilter::AllowTransition() function which used the preferred material and not the allowed material.  Now called navMaterialFilter::IsPreferred() and takes a single argument to check.<br><br>Added a shrinkSpans argument to navSpace::TestDirectedSegment() and navSpace::CullNeighborsOnDirectedSegment2D() which defaults to true (the old behavior).  </p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>Fixed build error due to API changes.  As a bonus, the resource extension this code uses now matches what the offline tools (rorc in particular, based on the RDR2 version) actually use: wsf, xsf, etc.<br></p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>// PURPOSE:	Defines global shader constant configuration.  Call this before InitClass.<br>// PARAMS:	globalSize - Total number of registers reserved for globals (they are always based at zero,<br>//				and this number must be at least 16 to leave room for the built-in matrices)<br>//			skinningBase - Typically the same as globalSize (and must be at least as large as it),<br>	//				this defines where the skinning matrices start.<br>	grcEntry void grcDevice::ConfigureGlobalConstants(int globalSize,int skinningBase);<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added:<br><br>static void navQueryManager::SetMainThreadID(sysIpcThreadId id);<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added a variant netConnectionManager::GetPolicies() that takes a connection id.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added a variant of netConnectionManager::GetPolicies() that takes a connection id parameter.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added:<br><br>void SetTexRect(const Vector3& vTopLeft, const Vector3& vTopRight, const Vector3& vBottomLeft, const Vector3& vBottomRight);</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>pgRscBuilder::BeginBuild now only takes two parameters, not three (placement and chunkSize are gone for now).<br><br>sysMemExternalAllocator ctor now requires the pointers to storage for the heap itself and the node data, it never allocates it itself.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added a boolean fixupMaterialMgr argument to the navHierarchyGridWorldRscChunk resource constructor.  Defaults to true (previous behavior).</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>navSpaceSubgridChunk::GetExternallyLinkedChunk() was renamed to FindExternallyLinkedChunk(). I don't really expect it to be used outside of 'searchspacesubgrid.cpp' though.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Some functions in navMeshChunkSubgrid no longer require a navNodeID to be passed in. It was redundant with other arguments.<br><br>navSpaceMeshSubgrid::IsLinkExpanded() and navSpaceMeshSubgrid::HasPolygonChild() no longer exist.<br><br>navSpaceMeshSubgrid::CreateChildrenIfNotExist() was removed, use navSpaceMeshSubgrid::GetChunk().CreateChildrenIfNotExist() instead.<br><br>I don't expect these changes to really affect anybody, as the functions appeared to either be unused or only used internally.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Most of the audEntity sound-creation fns now have an additional occlusionGroupIndex parameter - this has been inserted in the middle of the parameter list, as it is far more likely to be used than some later defaulted params.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>phCollider::GetBound() now returns a reference instead of a pointer<br>
+</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added: <br><br>inline bool AreNearlyEqual(float x, float y, float tolerance)<br>{<br>	return (Abs(x - y) &lt;= tolerance * Max(1.0f, Abs(x), Abs(y)));<br>}<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>navSpaceSubgrid::GetSubgrid() now returns a non-const reference.<br><br>Renamed navMeshChunkSubgrid::CreateChildrenIfNotExist() to CreateChildrenIfNotExistPolygon(), and added CreateChildrenIfNotExistLink().<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>The following functions now have a const char* name parameter:<br><br>GeoTypeLoaderBase::LoadType<br>GeoInstanceLoaderBase::LoadInstance<br>GeoCoreManager::LoadTree<br>GeoParsableType::Init<br>GeoParsableTypeLoader::LoadType<br>GeoParsableInstance::Init<br>GeoParsableInstanceLoader::LoadInstance<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>void	ApplyScaledTorqueAndForce (const Vector3& torque, const Vector3& offset, const Vector3* suspensionAxis =0);<br></p>
+<!--END_BLOCK:API CHANGES-->

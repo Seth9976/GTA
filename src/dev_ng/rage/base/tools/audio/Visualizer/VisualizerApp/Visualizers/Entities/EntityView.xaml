@@ -1,0 +1,40 @@
+﻿<UserControl x:Class="VisualizerApp.Visualizers.Entities.EntityView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+	<UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="..\..\Resources\TextBoxRez.xaml"/>
+                <ResourceDictionary Source="..\..\Resources\GridViewRez.xaml"/>
+                <ResourceDictionary Source="..\..\Resources\ListViewRez.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+	<ListView x:Name="entityListView"
+              Style="{StaticResource HideableListViewStyle}"
+	          ItemsSource="{Binding Mode=OneWay, Path=Data}"
+	          ItemContainerStyle="{StaticResource ListViewItemContainerStyle}"
+	          SelectionChanged="OnEntityListViewSelectionChanged">
+		<ListView.Resources>
+			<DataTemplate x:Key="IdDataTemplate">
+				<TextBox Text="{Binding Path=Id, Mode=OneWay}"
+				         Style="{StaticResource TextBoxStyle}"/>
+			</DataTemplate>
+			<DataTemplate x:Key="TypeDataTemplate">
+				<TextBox Text="{Binding Path=Type, Mode=OneWay}"
+				         Style="{StaticResource TextBoxStyle}"/>
+			</DataTemplate>
+		</ListView.Resources>
+		<ListView.View>
+			<GridView AllowsColumnReorder="True"
+			          ColumnHeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle}">
+				<GridViewColumn Header="Id"
+				                CellTemplate="{StaticResource IdDataTemplate}"/>
+				<GridViewColumn Header="Type"
+				                CellTemplate="{StaticResource TypeDataTemplate}"/>
+
+			</GridView>
+		</ListView.View>
+	</ListView>
+</UserControl>

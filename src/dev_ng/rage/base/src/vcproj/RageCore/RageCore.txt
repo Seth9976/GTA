@@ -1,0 +1,31 @@
+Project RageCore
+RootDirectory ..\..\..\..\..\
+
+ParserIgnore
+
+IncludePath ..\..
+IncludePath[Platform=='x64'] $(RAGE_DIR)\3rdparty\breakpad\x64\include
+Directory {
+	..\..\atl
+	..\..\bank
+	..\..\data
+	..\..\diag
+	..\..\file
+	..\..\forceinclude
+	..\..\math
+	..\..\mathext
+	..\..\paging
+	..\..\parser
+	..\..\parsercore
+	..\..\profile
+	..\..\qa
+	..\..\string
+	..\..\system
+	..\..\vector
+	..\..\vectormath
+	..\..\zlib
+}
+
+Libraries {
+	%RAGE_DIR%\base\src\rage_lib_psc\rage_lib_psc
+}

@@ -1,0 +1,140 @@
+﻿<rsg:RsWindow x:Class="HashComputer.ProcessFile"
+              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:rsg="http://schemas.rockstargames.com/2013/xaml/editor"
+              xmlns:cmds="clr-namespace:HashComputer.Commands"
+              Title="File Processor"
+              SizeToContent="Height"
+              Width="500"
+              ResizeMode="NoResize"
+              WindowStartupLocation="CenterOwner"
+              CanMaximiseWindow="False"
+              CanMinimiseWindow="True">
+
+    <rsg:RsWindow.Resources>
+        <BitmapImage x:Key="BrowseIcon"
+                     UriSource="Resources/browse16.png" />
+    </rsg:RsWindow.Resources>
+
+    <StackPanel Margin="10">
+        <TextBlock Text="This tool will process an input file computing hashes on a line by line basis.&#x0a;&#x0a;The output will be in the CSV format and will contain the same strings along with their unsigned and signed hashes."
+                   TextWrapping="Wrap"/>
+        
+        <Grid Margin="0,10,0,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="5" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Input file -->
+            <TextBlock Text="Input File:"
+                       Grid.Row="0"
+                       Grid.Column="0"
+                       VerticalAlignment="Center" />
+            <Grid Grid.Row="0"
+                  Grid.Column="2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                
+                <TextBox Text="{Binding InputFile}"
+                         Grid.Column="0" />
+                <Button Command="{x:Static cmds:HashComputerCommands.BrowseForInputFile}"
+                        Grid.Column="1"
+                        Margin="5,0,0,0">
+                    <Button.Content>
+                        <rsg:RsThemeImage IconBitmap="{StaticResource BrowseIcon}" />
+                    </Button.Content>
+                </Button>
+            </Grid>
+
+            <!-- Output file -->
+            <TextBlock Text="Output File:"
+                       Grid.Row="1"
+                       Grid.Column="0"
+                       Margin="0,5,0,0"
+                       VerticalAlignment="Center" />
+            <Grid Grid.Row="1"
+                  Grid.Column="2"
+                  Margin="0,5,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <TextBox Text="{Binding OutputFile}"
+                         Grid.Column="0" />
+                <Button Command="{x:Static cmds:HashComputerCommands.BrowseForOutputFile}"
+                        Grid.Column="1"
+                        Margin="5,0,0,0">
+                    <Button.Content>
+                        <rsg:RsThemeImage IconBitmap="{StaticResource BrowseIcon}" />
+                    </Button.Content>
+                </Button>
+            </Grid>
+            
+            <!-- Finalise hash option -->
+            <CheckBox IsChecked="{Binding FinaliseHash}"
+                      Content="Finalise Hash?"
+                      Grid.Row="3"
+                      Grid.Column="2"
+                      Margin="0,5,0,0" />
+            
+            <!-- Hash width option. -->
+            <TextBlock Text="Hash Width:"
+                       Grid.Row="4"
+                       Grid.Column="0"
+                       VerticalAlignment="Center"
+                       Margin="0,5,0,0" />
+            <rsg:RsIntegerSpinner Value="{Binding HashWidth}"
+                                  Minimum="1"
+                                  Maximum="32"
+                                  Grid.Row="4"
+                                  Grid.Column="2"
+                                  Width="60"
+                                  HorizontalAlignment="Left"
+                                  Margin="0,5,0,0" />
+
+            <!-- Init Value option. -->
+            <TextBlock Text="Init Value:"
+                       Grid.Row="5"
+                       Grid.Column="0"
+                       VerticalAlignment="Center"
+                       Margin="0,5,0,0" />
+            <rsg:RsUnsignedIntegerSpinner Value="{Binding InitValue}"
+                                          Grid.Row="5"
+                                          Grid.Column="2"
+                                          Width="60"
+                                          HorizontalAlignment="Left"
+                                          Margin="0,5,0,0" />
+        </Grid>
+        
+        <Grid HorizontalAlignment="Right"
+              Margin="0,10,0,0"
+              Grid.IsSharedSizeScope="True">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition SharedSizeGroup="ButtonGroup" />
+                <ColumnDefinition Width="5" />
+                <ColumnDefinition SharedSizeGroup="ButtonGroup" />
+            </Grid.ColumnDefinitions>
+            
+            <Button Content="Process Input File"
+                    Command="{x:Static cmds:HashComputerCommands.ProcessFile}"
+                    Grid.Column="0" />
+            <Button Content="Close"
+                    Grid.Column="2"
+                    IsCancel="True" />
+        </Grid>
+    </StackPanel>
+</rsg:RsWindow>

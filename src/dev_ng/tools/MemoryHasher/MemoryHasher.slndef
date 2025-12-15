@@ -1,0 +1,29 @@
+#
+# Solution Definition for the LightExtractionTool
+#
+Solution MemoryHasher {
+	
+	Include %RS_TOOLSROOT%/etc/projgen/gameTools.slntargets
+	Include %RS_TOOLSROOT%/etc/projgen/gameTools.slnrules
+	
+	Projects {
+		
+		#
+		# Id	Unsuffixed Path
+		#
+		
+		MemoryHasher 	MemoryHasher { 
+
+			Dependencies { 
+	
+				#
+				# Id			Unsuffixed Path (not required if project declared elsewhere)				
+				#
+				
+				#RageCore		..\..\rage\base\src\vcproj\RageCore\RageCore
+				#RageGraphics 		..\..\rage\base\src\vcproj\RageGraphics\RageGraphics
+				#RageNet		..\..\rage\base\src\vcproj\RageNet\RageNet
+			}					
+		}
+	}
+}

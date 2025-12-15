@@ -1,0 +1,68 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+
+  <!-- Add properties required for WPF -->
+  <PropertyGroup>
+    <MSBuildAllProjects>
+      $(MSBuildAllProjects);$(SanScriptPath)\SanScriptProject.targets
+    </MSBuildAllProjects>
+    <DefaultLanguageSourceExtension>.sc</DefaultLanguageSourceExtension>
+    <Language>SanScript</Language>
+    <NewLine>%0A%0D</NewLine>
+  </PropertyGroup>
+
+  <UsingTask TaskName="SanScriptCompileTask" AssemblyFile="SanScriptProject.dll"/>
+
+  <!-- Pre build task to create the output directory and print a message -->
+  <Target Name="PreBuild">
+    <!-- Make the output directory if it doesn't exist -->
+    <MakeDir Directories="$(OutputPath)" Condition="!Exists('$(OutputPath)')" />
+    <!-- Print a message -->
+    <Message Text="$(NewLine)Building files...$(NewLine)" />
+  </Target>
+
+  <!-- Compile the script files if their object file is older than the source file -->
+  <Target Name="BuildScripts">
+    <!-- Compile only .sc files in the project! -->
+    <SanScriptCompileTask Command="$(CompilerExe)" OutputPath="$(OutputPath)" Arguments="$(CmdLineParams) $(Include) $(IncludePath) $(WarningsAsErrors)" />
+  </Target>
+
+  <!-- Compile the resource files if their output is older than the source file -->
+  <Target Name="BuildResources" Inputs="@(Compile)" Outputs="$(OutputPath)ps3\%(Filename).csc">
+    <!-- Compile .sco files into platform resources -->
+    <Exec Command="$(ResourceExe) &quot;$(OutputPath)%(Compile.Filename)&quot; &quot;$(OutputPath)ps3\%(Compile.Filename).csc&quot;" Condition="'%(Compile.Extension)' == '.sc'" />
+    <Exec Command="$(ResourceExe) &quot;$(OutputPath)%(Compile.Filename)&quot; &quot;$(OutputPath)win32\%(Compile.Filename).wsc&quot;" Condition="'%(Compile.Extension)' == '.sc'" />
+    <Exec Command="$(ResourceExe) &quot;$(OutputPath)%(Compile.Filename)&quot; &quot;$(OutputPath)xbox360\%(Compile.Filename).xsc&quot;" Condition="'%(Compile.Extension)' == '.sc'" />
+    <Exec Command="$(ResourceExe64) &quot;$(OutputPath)%(Compile.Filename)&quot; &quot;$(OutputPath)win64\%(Compile.Filename).csc&quot;" Condition="'%(Compile.Extension)' == '.sc'" />
+  </Target>
+
+  <!-- Override the standard Build task -->
+  <Target Name="Build" DependsOnTargets="PreBuild;BuildScripts;BuildResources">
+    <!-- Print message after all files have been dealt with -->
+    <Message Text="$(NewLine)All files compiled...Building Script Image...$(NewLine)" />
+    <!-- Execute the post compile command -->
+    <Exec Command="$(PostCompilePath)" />
+  </Target>
+
+  <!-- Override the standard Clean task (Can only cope with one line???) -->
+  <Target Name="Clean" DependsOnTargets="CleanMessage">
+    <!-- Delete everything in the output path, and sub directories -->
+    <Exec Command="rd /S /Q $(OutputPath)" />
+  </Target>
+  
+  <!-- Override the standard ReBuild task (just Clean, then Build) -->
+  <Target Name="Rebuild" DependsOnTargets="Clean;Build" />
+  
+  <!-- Cleaning message task -->
+  <Target Name="CleanMessage">
+    <Message Text="$(NewLine)Cleaning project...$(NewLine)" />
+  </Target>
+
+  <!-- Had to override these as they were causing problems not being there.  Not needed at the minute though -->
+  <Target Name="ResolveAssemblyReferences">
+    <Message Text="Overridden ResolveAssemblyReferences Target..." />
+  </Target>
+  <Target Name="GetFrameworkPaths">
+    <Message Text="Overridden GetFrameworkPaths Target..." />
+  </Target>
+
+</Project>

@@ -1,0 +1,71 @@
+<triggersettings>
+  <setup>
+    <location>sandiego</location>
+    <weburl>http://rsgsanp4web.rockstar.t2.corp:8080/</weburl>
+    <triggeruser>mcmonkey</triggeruser>
+  </setup>
+  <settings>
+    <setting name="MC5Assets">
+      <addrecipient>d_rsgsanmc5assets@rockstarsandiego.com</addrecipient>
+      <addsubject>mc5assets</addsubject>
+    </setting>
+    <setting name="MC5Art">
+      <addrecipient>d_rsgsanmc5artassets@rockstarsandiego.com</addrecipient>
+      <addsubject>mc5art</addsubject>
+    </setting>
+    <setting name="MC5Code">
+      <addrecipient>d_rsgsanmc5commit@rockstarsandiego.com</addrecipient>
+      <addsubject>mc5</addsubject>
+    </setting>
+    <setting name="default">
+      <bgcolor>#DDDDFF</bgcolor>
+    </setting>
+  </settings>
+  <branchlist>
+    <branch>
+      <prefix>/</prefix>
+      <setting>default</setting>
+    </branch>
+    <branch>
+      <prefix>//mc5/mc5_dev/mc5/bin</prefix>
+      <setting>MC5Assets</setting>
+    </branch>
+    <branch>
+      <prefix>//mc5/mc5_dev/mc5/build</prefix>
+      <setting>MC5Assets</setting>
+    </branch>
+    <branch>
+      <prefix>//mc5/mc5_dev/mc5/documents</prefix>
+      <setting>MC5Assets</setting>
+    </branch>
+    <branch>
+      <prefix>//mc5/mc5_dev/mc5/mc5_art</prefix>
+      <setting>MC5Art</setting>
+    </branch>
+    <branch>
+      <prefix>//mc5/mc5_dev/mc5/script</prefix>
+      <setting>MC5Assets</setting>
+    </branch>
+    <branch>
+      <prefix>//mc5/mc5_dev/mc5/src</prefix>
+      <setting>MC5Code</setting>
+    </branch>
+    <branch>
+      <prefix>//mc5/mc5_dev/mc5/xlast</prefix>
+      <setting>MC5Assets</setting>
+    </branch>
+    <branch>
+      <prefix>//mc5/mc5_dev/pipedev</prefix>
+      <setting>MC5Code</setting>
+    </branch>
+    <branch>
+      <prefix>//mc5/mc5_dev/tools</prefix>
+      <setting>MC5Assets</setting>
+    </branch>
+    <branch>
+      <prefix>//mc5/mc5_dev/tools_release</prefix>
+      <setting>MC5Assets</setting>
+    </branch>
+  </branchlist>
+</triggersettings>
+

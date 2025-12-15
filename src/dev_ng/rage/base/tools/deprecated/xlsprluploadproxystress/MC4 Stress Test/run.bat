@@ -1,0 +1,1 @@
+XGConsole mc4stresstest.xml /rebuild /openmonitor

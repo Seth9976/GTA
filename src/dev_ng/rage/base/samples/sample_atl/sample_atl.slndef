@@ -1,0 +1,56 @@
+#
+# PG3 sample definition for multiple samples at this directory level.
+#
+
+Solution sample_atl {
+
+	Include %RS_TOOLSROOT%\etc\projgen\sample.slnTargets
+	Include %RS_TOOLSROOT%\etc\projgen\sample.slnRules	
+
+	Projects {
+		
+		#
+		# Id		Unsuffixed Path
+		#
+		
+		sample_binheap 	sample_binheap { 
+			Include %RAGE_DIR%\base\src\vcproj\ragecore\ragecore.slndeps					
+		}				
+
+		sample_binmap 	sample_binmap { 
+			Include %RAGE_DIR%\base\src\vcproj\ragecore\ragecore.slndeps					
+		}
+		
+		sample_bintree 	sample_bintree { 
+			Include %RAGE_DIR%\base\src\vcproj\ragecore\ragecore.slndeps					
+		}				
+
+		sample_dynapool sample_dynapool { 
+			Include %RAGE_DIR%\base\src\vcproj\ragecore\ragecore.slndeps					
+		}	
+		
+		sample_fastfactory sample_fastfactory { 
+			Include %RAGE_DIR%\base\src\vcproj\ragecore\ragecore.slndeps					
+		}	
+		
+		sample_fibheap 	sample_fibheap { 
+			Include %RAGE_DIR%\base\src\vcproj\ragecore\ragecore.slndeps					
+		}			
+		
+		sample_functor 	sample_functor { 
+			Include %RAGE_DIR%\base\src\vcproj\ragecore\ragecore.slndeps					
+		}	
+		
+		sample_hashstring sample_hashstring {
+			Include %RAGE_DIR%\base\src\vcproj\ragecore\ragecore.slndeps						
+		}	
+		
+		sample_string 	sample_string { 
+			Include %RAGE_DIR%\base\src\vcproj\ragecore\ragecore.slndeps					
+		}	
+		
+		sample_vector 	sample_vector { 
+			Include %RAGE_DIR%\base\src\vcproj\ragecore\ragecore.slndeps					
+		}		
+	}
+}

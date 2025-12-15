@@ -1,0 +1,680 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!-- PropertyGroup -->
+  <PropertyGroup>
+    <!-- These properties are used by Maya solutions that need to be built twice, with only the second build needing the copy step.
+    These do NOT use the RAGE_MAYA_VERSION_NUMBER environment variable, but rather the configuration name itself to build with
+    differnet versions of Maya. -->
+	<frameworkDccPath>$(RS_TOOLSROOT)\dcc</frameworkDccPath>
+	<frameworkBinPath>$(RS_TOOLSROOT)\bin</frameworkBinPath>
+	<frameworkBinRagePath>$(RS_TOOLSROOT)\bin\rage</frameworkBinRagePath>
+  </PropertyGroup>
+
+  <!-- ItemGroup -->
+  <ItemGroup>
+
+    <!-- Solution node specification
+      Attributes
+        - Include: The partial or full path to the solution file.  The file extension     Required.
+            and Visual Studio suffixes (e.g. _2005, _2008) are optional.
+      Nodes
+        - config              The configuration to compile.                               Required.
+        - compileOnly         Set to true to skip the copy step.                          Optional.  Default is false.
+        - compileWithDevenv   Set to true to NOT use a distributed build system to        Optional.  Default is false.
+                                compile the solution.  
+        - compileWithoutVSI   Set to true so that a PS3 build will use devenv.  Risky     Optional.  Default is false.
+                                because most PS3 configurations will not compile.                                
+        - continueOnError     Set to true to allow us to continue the build after         Optional.  Default is false.
+                                errors are found.
+        - copyDestDir         The partial or full path to copy the solution's binaries    Required if compileOnly is true, or if copyOnly is false.
+                                to.
+        - project             Compile/copy the specified project in the solution.         Optional.  Default uses the Startup Project as defined by the solution.
+    -->
+
+    <!-- ShaderSolution node specification 
+      Same as Solution
+    -->
+
+    <!-- CopyItem node specification
+      Attributes
+        - Include             The partial or full path to copy                            Required.
+      Nodes
+        - copyDestFile        The destination file.                                       Required.
+    -->
+
+    <!-- DeleteItem node specification
+      Attributes
+        - Include             The partial or full path of the file to delete.             Required.
+    -->
+
+    <!-- HelpItem node specification
+      Attributes
+        - Include             The partial or full path to the help generator xml          Required.
+                                settings file.
+    -->
+
+	<ShaderSolution Include="base\src\shaders\shaders">
+      <config>Debug|Win32</config>
+      <compileWithDevenv>true</compileWithDevenv>
+    </ShaderSolution>
+
+    <ShaderSolution Include="base\src\shaders\shaders">
+      <config>Debug|Xbox 360</config>
+      <compileWithDevenv>true</compileWithDevenv>
+    </ShaderSolution>
+
+    <ShaderSolution Include="base\src\shaders\shaders">
+      <config>Debug|PS3SNC</config>
+      <compileWithDevenv>true</compileWithDevenv>
+      <compileWithoutVSI>true</compileWithoutVSI>
+    </ShaderSolution>
+	
+    <CSharpSolution Include="base\tools\cli\AssemblyVersionUpdater\AssemblyVersionUpdater">
+      <config>Release|Any CPU</config>
+    </CSharpSolution>
+
+    <CSharpSolution Include="base\tools\libs\rageBuildTasks\rageBuildTasks">
+      <config>Release|Any CPU</config>
+    </CSharpSolution>
+
+    <Solution Include="base\samples\sample_cranimation\viewer_anim">
+      <config>Beta|Xbox 360</config>
+    </Solution>
+    <Solution Include="base\samples\sample_cranimation\viewer_anim">
+      <config>Beta|Win32</config>
+    </Solution>
+
+	<Solution Include="base\tools\cli\fx2cgtranslator\fx2cg">
+      <config>Debug|Win32</config>
+    </Solution>
+
+	<Solution Include="base\tools\cli\meshModifier\meshModifierApp">
+      <config>Beta|Win32</config>
+    </Solution>
+
+    <Solution Include="base\tools\cli\crtools\animcombine">
+      <config>Beta|Win32</config>
+    </Solution>
+    <Solution Include="base\tools\cli\crtools\animcompare">
+      <config>Beta|Win32</config>
+    </Solution>
+    <Solution Include="base\tools\cli\crtools\animcompress">
+      <config>Beta|Win32</config>
+      <copyDestDir>framework\tools\bin\anim</copyDestDir>
+      <renameDestFile>animcompress</renameDestFile>
+    </Solution>
+    <Solution Include="base\tools\cli\crtools\animconcat">
+      <config>Beta|Win32</config>
+    </Solution>
+    <Solution Include="base\tools\cli\crtools\animdump">
+      <config>Beta|Win32</config>
+    </Solution>
+    <Solution Include="base\tools\cli\crtools\animedit">
+      <config>Beta|Win32</config>
+      <copyDestDir>framework\tools\bin\anim</copyDestDir>
+      <renameDestFile>animedit</renameDestFile>
+    </Solution>
+	<Solution Include="base\tools\cli\crtools\animoptimize">
+      <config>Beta|Win32</config>
+    </Solution>
+    <Solution Include="base\tools\cli\crtools\makeweightset">
+      <config>Beta|Win32</config>
+    </Solution>
+
+	
+	<Solution Include="base\tools\cli\debuglogdump\debuglogdump">
+      <config>Debug|Win32</config>
+    </Solution>
+	<Solution Include="base\tools\cli\debuglogdump\debuglogdump">
+      <config>Release|Win32</config>
+    </Solution>
+
+    <Solution Include="base\tools\cli\meshtools\meshinfo">
+      <config>Beta|Win32</config>
+    </Solution>
+
+   <Solution Include="base\tools\cli\meshtools\meshtodirectx">
+      <config>Release|Win32</config>
+    </Solution>
+	
+    <Solution Include="base\tools\cli\meshtools\processmesh">
+      <config>Beta|Win32</config>
+    </Solution>
+	
+   	<Solution Include="base\tools\cli\misctools\cmpmaptool">
+      <config>Release|Win32</config>
+    </Solution>
+			
+	<Solution Include="base\tools\cli\misctools\compressmap">
+      <config>Release|Win32</config>
+    </Solution>
+	
+	<Solution Include="base\tools\cli\misctools\hashstring">
+      <config>Release|Win32</config>
+    </Solution>
+	
+	<Solution Include="base\tools\cli\misctools\ragerunner">
+      <config>Release|Win32</config>
+    </Solution>
+
+    <Solution Include="base\tools\cli\misctools\rscls">
+      <config>Beta|Win32</config>
+    </Solution>
+	
+	<Solution Include="base\tools\cli\misctools\rsccompress">
+      <config>Beta|Win32</config>
+    </Solution>
+	
+	<Solution Include="base\tools\cli\misctools\rscdecompress">
+      <config>Beta|Win32</config>
+    </Solution>
+
+	<Solution Include="base\tools\cli\misctools\tracker">
+      <config>Beta|Win32</config>
+    </Solution>
+
+    <Solution Include="base\tools\cli\rorc\rorc">
+      <config>Beta|Rsc</config>
+    </Solution>
+
+    <Solution Include="base\tools\libs\rageDataStoreAttributes\rageDataStoreAttributes">
+      <config>ToolRelease|Win32</config>
+    </Solution>
+
+    <Solution Include="base\tools\libs\rageDataStoreAttributes\rageDataStoreAttributes">
+      <config>ToolRelease|x64</config>
+    </Solution>
+	
+	<CSharpSolution Include="base\tools\cli\ragePerforceChangeCommitTrigger\ragePerforceChangeCommitTrigger">
+      <config>Release|Any CPU</config>
+    </CSharpSolution>
+
+    <Solution Include="base\tools\cli\texttools\mkstrtbl">
+      <config>Beta|Win32</config>
+    </Solution>
+
+    <Solution Include="base\tools\cli\rageTextureConverter\rageTextureConvert">
+      <config>Beta|Win32</config>
+    </Solution>
+
+    <Solution Include="base\tools\ui\systrayrfs\systrayrfs">
+      <config>Beta|Win32</config>
+    </Solution>
+
+	 <Solution Include="base\tools\ui\viewbound\viewbound">
+      <config>Beta|Win32</config>
+	  <disabled>true</disabled>
+    </Solution>
+
+	<Solution Include="base\tools\ui\viewcollision\viewcollision">
+      <config>Beta|Win32</config>
+    </Solution>
+	
+	<Solution Include="base\tools\ui\viewgraph\viewgraph">
+      <config>Beta|Win32</config>
+    </Solution>
+	
+    <CSharpSolution Include="base\tools\ui\VisualObjDump\VisualObjDump">
+      <config>Release|Any CPU</config>
+    </CSharpSolution>
+    
+    <CSharpSolution Include="base\tools\cli\xlast2c\xlast2c">
+      <config>Debug|Any CPU</config>
+	  <disabled>true</disabled>
+    </CSharpSolution>
+
+    <CSharpSolution Include="base\tools\cli\xlastclans\xlastclans">
+      <config>Release|Any CPU</config>
+	  <disabled>true</disabled>
+    </CSharpSolution>
+	
+    <CSharpSolution Include="suite\tools\ui\Cracks\Cracks">
+      <project>Cracks</project>
+      <config>Release|x86</config>
+    </CSharpSolution>
+
+	<CSharpSolution Include="framework\tools\src\cli\MapExport\MapExport">
+      <config>Release|x86</config>
+	  <checkoutfile>$(RS_TOOLSBIN)\*.dll;$(RS_TOOLSBIN)\*.exe</checkoutfile>
+    </CSharpSolution>
+	
+	<CSharpSolution Include="base\tools\ui\rag\rag\rag">
+      <config>Release|x86</config>
+	  <checkoutfile>$(RS_TOOLSBIN)\rag\*.exe;$(RS_TOOLSBIN)\rag\*.dll;$(RS_TOOLSBIN)\rag\plugins\*.dll</checkoutfile>
+    </CSharpSolution>
+
+	<CSharpSolution Include="base\tools\ui\rag\rag\rag">
+	  <project>ragEventEditor</project>
+      <config>Release|x86</config>
+    </CSharpSolution>
+	
+	<CSharpSolution Include="base\tools\ui\rag\rag\rag">
+	  <project>ragPtxTimeLine</project>
+      <config>Release|x86</config>
+    </CSharpSolution>
+
+    <CSharpSolution Include="base\tools\ui\libs\ColorPickerNet\ColorPicker">
+      <config>Release|Any CPU</config>
+    </CSharpSolution>
+	
+	<CSharpSolution Include="base\tools\ui\libs\EventEditorControls\EventEditorControls">
+      <config>Release|x86</config>
+    </CSharpSolution>
+	
+    <CSharpSolution Include="base\tools\ui\rag\rag\rag">
+	  <project>ragAnimCtrlView</project>
+      <config>Release|x86</config>
+    </CSharpSolution>
+
+    <CSharpSolution Include="base\tools\ui\rag\rag\rag">
+	  <project>ragVCR</project>
+      <config>Debug|x86</config>
+    </CSharpSolution>
+
+    <CSharpSolution Include="base\tools\ui\rag\rag\rag">
+	  <project>ragColorGradientEditor</project>
+      <config>Release|x86</config>
+    </CSharpSolution>
+
+    <CSharpSolution Include="base\tools\ui\rag\rag\rag">
+	  <project>ragConsole</project>
+      <config>Release|x86</config>
+    </CSharpSolution>
+	
+	<CSharpSolution Include="base\tools\ui\rag\rag\rag">
+	  <project>ragCurveEditor</project>
+      <config>Release|x86</config>
+    </CSharpSolution>
+
+    <CSharpSolution Include="base\tools\ui\rag\rag\rag">
+	  <project>ragDebugUtils</project>
+      <config>Release|x86</config>
+    </CSharpSolution>
+
+    <CSharpSolution Include="base\tools\ui\rag\rag\rag">
+	  <project>ragEventEditor</project>
+      <config>Debug|x86</config>
+    </CSharpSolution>
+
+    <CSharpSolution Include="base\tools\ui\rag\rag\rag">
+	  <project>ragInput</project>
+      <config>Release|x86</config>
+    </CSharpSolution>
+
+    <CSharpSolution Include="base\tools\ui\rag\rag\rag">
+	  <project>ragKeyframeEditor</project>
+      <config>Release|x86</config>
+    </CSharpSolution>
+
+    <CSharpSolution Include="base\tools\ui\rag\rag\rag">
+	  <project>ragMultilineTextPlugin</project>
+      <config>Debug|x86</config>
+    </CSharpSolution>
+
+    <CSharpSolution Include="base\tools\ui\rag\rag\rag">
+	  <project>ragProfiler</project>
+      <config>Release|x86</config>
+    </CSharpSolution>
+	
+    <CSharpSolution Include="base\tools\ui\rag\rag\rag">
+	  <project>ragQuickScreenshot</project>
+      <config>Release|x86</config>
+    </CSharpSolution>
+
+    <CSharpSolution Include="base\tools\ui\rag\rag\rag">
+	  <project>Xenon</project>
+      <config>Release|x86</config>
+    </CSharpSolution>
+
+    <CSharpSolution Include="base\tools\ui\rag\rag\rag">
+	  <project>PS3</project>
+      <config>Release|x86</config>
+    </CSharpSolution>
+
+    <Solution Include="base\tools\ui\texDictViewer\texDictViewer">
+      <config>Beta|Win32</config>
+    </Solution>
+
+	<CSharpSolution Include="suite\tools\ui\Move\Move">
+      <config>Release|Any CPU</config>
+	  <disabled>true</disabled>
+    </CSharpSolution>
+	
+	<CSharpSolution Include="suite\tools\ui\Move\MockRuntimeServer\MockRuntimeServer">
+      <config>Beta|Win32</config>
+	  <disabled>true</disabled>
+    </CSharpSolution>
+
+    <CSharpSolution Include="script\tools\ragScriptEditor2\ragScriptEditor">
+      <config>Debug|x86</config>
+	  <checkoutfile>$(RS_TOOLSBIN)\RageScriptEditor\*.exe;$(RS_TOOLSBIN)\RageScriptEditor\*.dll</checkoutfile>
+	  <checkoutfile>$(RS_TOOLSBIN)\rag\*.dll</checkoutfile>
+    </CSharpSolution>
+    <CSharpSolution Include="script\tools\ragScriptEditor2\ragScriptEditor">
+      <project>ragScriptCompiler</project>
+      <config>Debug|x86</config>
+    </CSharpSolution>
+    <CSharpSolution Include="script\tools\ragScriptEditor2\ragScriptEditor">
+      <project>ragScriptDebugger</project>
+      <config>Debug|x86</config>
+    </CSharpSolution>
+    <CSharpSolution Include="script\tools\ragScriptEditor2\ragScriptEditor">
+      <project>CSharpParser</project>
+      <config>Debug|x86</config>
+    </CSharpSolution>
+    <CSharpSolution Include="script\tools\ragScriptEditor2\ragScriptEditor">
+      <project>SanScriptParser</project>
+      <config>Debug|x86</config>
+    </CSharpSolution>
+    <CSharpSolution Include="script\tools\ragScriptEditor2\ragScriptEditor">
+      <project>XmlParser</project>
+      <config>Debug|x86</config>
+    </CSharpSolution>
+
+    <Solution Include="script\tools\scriptcompiler\sc">
+      <config>Beta|Win32</config>
+    </Solution>
+    <CSharpSolution Include="script\tools\sanScriptHelpParser\sanScriptHelpParser">
+      <config>Debug|Any CPU</config>
+	  <checkoutfile>$(RS_TOOLSBIN)\RageScriptEditor\*.dll</checkoutfile>
+	  <checkoutfile>$(RS_TOOLSBIN)\rag\*.dll</checkoutfile>
+    </CSharpSolution>
+
+    <Solution Include="suite\tools\cli\cliptools\clip_tool_suite">
+		<project>clipdump</project>
+      <config>Beta|Win32</config>
+    </Solution>
+    <Solution Include="suite\tools\cli\cliptools\clip_tool_suite">
+	<project>clipedit</project>
+      <config>Beta|Win32</config>
+    </Solution>
+    <Solution Include="suite\tools\cli\cliptools\clip_tool_suite">
+		<project>clipcombine</project>
+      <config>Beta|Win32</config>
+    </Solution>
+    <Solution Include="suite\tools\cli\cliptools\clip_tool_suite">
+		<project>makeclip</project>
+      <config>Beta|Win32</config>
+    </Solution>
+    <Solution Include="suite\tools\cli\cliptools\clip_tool_suite">
+		<project>clipcoalesce</project>
+      <config>Beta|Win32</config>
+    </Solution>
+
+    <Solution Include="suite\tools\cli\exprtools\makeexpressions">
+      <config>Beta|Win32</config>
+    </Solution>
+    <Solution Include="suite\tools\cli\exprtools\dumpexpressions">
+      <config>Beta|Win32</config>
+    </Solution>
+    <Solution Include="suite\tools\cli\exprtools\applyexpressions">
+      <config>Beta|Win32</config>
+    </Solution>
+
+	<Solution Include="suite\tools\cli\pmtools\detectfeatures">
+      <config>Beta|Win32</config>
+    </Solution>
+    <Solution Include="suite\tools\cli\pmtools\makepm">
+      <config>Beta|Win32</config>
+    </Solution>
+    <Solution Include="suite\tools\cli\pmtools\movergen">
+      <config>Beta|Win32</config>
+    </Solution>
+    <Solution Include="suite\tools\cli\pmtools\pmdump">
+      <config>Beta|Win32</config>
+    </Solution>
+
+    <Solution Include="suite\tools\cli\styletools\makestyle">
+      <config>Beta|Win32</config>
+    </Solution>
+    <Solution Include="suite\tools\cli\styletools\applystyle">
+      <config>Beta|Win32</config>
+    </Solution>
+	
+	<Solution Include="suite\tools\cli\posetools\makeposedb">
+      <config>Beta|Win32</config>
+    </Solution>
+    <Solution Include="suite\tools\cli\posetools\dumpposedb">
+      <config>Beta|Win32</config>
+    </Solution>
+	
+    <Solution Include="suite\tools\cli\demeshtools\demesh_find_holes">
+      <config>Beta|Win32</config>
+    </Solution>
+    <Solution Include="suite\tools\cli\demeshtools\demesh_merge">
+      <config>Beta|Win32</config>
+    </Solution>
+    <Solution Include="suite\tools\cli\demeshtools\demesh_dice">
+      <config>Beta|Win32</config>
+    </Solution>
+    <Solution Include="suite\tools\cli\demeshtools\demesh_simplify">
+      <config>Beta|Win32</config>
+    </Solution>
+    <Solution Include="suite\tools\cli\demeshtools\demesh_view">
+      <config>Beta|Win32</config>
+    </Solution>	
+	<Solution Include="suite\tools\cli\demeshtools\demesh_add_skirt">
+      <config>Beta|Win32</config>
+    </Solution>
+	<Solution Include="suite\tools\cli\demeshtools\demesh_bdam_simplify">
+      <config>Beta|Win32</config>
+    </Solution>
+	<Solution Include="suite\tools\cli\demeshtools\demesh_offset">
+      <config>Beta|Win32</config>
+    </Solution>
+	<Solution Include="suite\tools\cli\demeshtools\demesh_to_bound">
+      <config>Beta|Win32</config>
+    </Solution>
+	<Solution Include="suite\tools\cli\demeshtools\demesh_to_entity">
+      <config>Beta|Win32</config>
+    </Solution>
+	<Solution Include="suite\tools\cli\demeshtools\demesh_to_mesh">
+      <config>Beta|Win32</config>
+    </Solution>
+	<Solution Include="suite\tools\cli\demeshtools\demesh_view_bdam">
+      <config>Beta|Win32</config>
+    </Solution>
+	<Solution Include="suite\tools\cli\demeshtools\mesh_to_demesh">
+      <config>Beta|Win32</config>
+    </Solution>
+
+    <Solution Include="suite\tools\deprecated\srorc\srorc">
+      <config>Beta|Rsc</config>
+    </Solution>
+
+    <CSharpSolution Include="base\tools\ui\MemTracker\MemTracker">
+      <config>Release|Any CPU</config>
+	  <disabled>true</disabled>
+    </CSharpSolution>
+
+	<Solution Include="base\tools\ui\memvisualize\memvisualize">
+      <config>Debug|Win32</config>
+    </Solution>
+
+	<CSharpSolution Include="base\tools\ui\ParticleEditor\ParticleEditor">
+      <config>Release|Mixed Platforms</config>
+    </CSharpSolution>
+
+    <CSharpSolution Include="base\tools\ui\xbWatson\xbWatson2005">
+      <config>Release|Any CPU</config>
+    </CSharpSolution>
+
+	<Solution Include="	base\tools\cli\xbCat\xbCat2005">
+      <config>Release|Any CPU</config>
+	  <disabled>true</disabled>
+    </Solution>
+
+	<Solution Include="naturalmotion\tools\viewfragnm\viewfragnm">
+      <config>Beta|Win32</config>
+    </Solution>
+    <Solution Include="naturalmotion\tools\viewfragnm\viewfragnm">
+      <config>Beta|Xbox 360</config>
+    </Solution>
+    
+    <CSharpSolution Include="suite\tools\ui\SubtitleEditor\SubtitleEditor">
+      <config>Debug|x86</config>
+    </CSharpSolution>
+
+    <Solution Include="suite\tools\cli\cutftools\cutftoolsuite">
+	  <project>cutfanimsection</project>
+      <config>Beta|Win32</config>
+    </Solution>
+
+    <Solution Include="suite\tools\cli\cutftools\cutftoolsuite">
+	  <project>cutfanimcombine</project>
+      <config>Beta|Win32</config>
+    </Solution>
+
+    <Solution Include="suite\tools\cli\cutftools\cutftoolsuite">
+	  <project>cutfanimcombine</project>
+      <config>Beta|Win32</config>
+    </Solution>
+
+    <Solution Include="suite\tools\cli\cutftools\cutftoolsuite">
+	  <project>cutfanimdict</project>
+      <config>Beta|Win32</config>
+    </Solution>
+    <Solution Include="suite\tools\cli\cutftools\cutftoolsuite">
+	  <project>cutfcheckmethod</project>
+      <config>Beta|Win32</config>
+    </Solution>
+    <Solution Include="suite\tools\cli\cutftools\cutftoolsuite">
+	  <project>cutfclipconcat</project>
+      <config>Beta|Win32</config>
+    </Solution>
+
+    <Solution Include="suite\tools\cli\cutftools\cutftoolsuite">
+	  <project>cutfconcat</project>
+      <config>Beta|Win32</config>
+    </Solution>
+
+    <Solution Include="suite\tools\cli\cutftools\cutftoolsuite">
+	  <project>cutfdumpsceneoffset</project>
+      <config>Beta|Win32</config>
+    </Solution>
+
+    <Solution Include="suite\tools\cli\cutftools\cutftoolsuite">
+	  <project>cutfeventdefedit</project>
+      <config>Beta|Win32</config>
+    </Solution>
+
+	<CSharpSolution Include="suite\tools\cli\cutftools\cutfSectionOptimizer\cutfSectionOptimizer">
+      <config>Debug|Any CPU</config>
+    </CSharpSolution>
+
+    <Solution Include="suite\tools\cli\cutftools\cutftoolsuite">
+	  <project>cutfsection</project>
+      <config>Beta|Win32</config>
+    </Solution>
+
+    <Solution Include="suite\tools\dcc\motionbuilder\rexMBRage\rexMBRage">
+	  <project>rexMBRage</project>
+      <config>ToolBeta-2010|Win32</config>
+	  <checkoutfile>$(frameworkDccPath)\current\motionbuilder2010\plugins\*.dll</checkoutfile>
+    </Solution>
+	<Solution Include="suite\tools\dcc\motionbuilder\rexMBRage\rexMBRage">
+      <project>MetadataEditor</project>
+      <config>ToolBeta-2010|Win32</config>
+    </Solution>
+	<Solution Include="suite\tools\dcc\motionbuilder\rexMBRage\rexMBRage">
+      <project>UserObjects</project>
+      <config>ToolBeta-2010|Win32</config>
+    </Solution>
+
+    <Solution Include="suite\tools\dcc\motionbuilder\rexMBRage\rexMBRage">
+	  <project>rexMBRage</project>
+      	  <config>ToolBeta-2010|x64</config>
+	  <checkoutfile>$(frameworkDccPath)\current\motionbuilder2010\plugins\x64\*.dll</checkoutfile>
+    </Solution>
+	<Solution Include="suite\tools\dcc\motionbuilder\rexMBRage\rexMBRage">
+      <project>MetadataEditor</project>
+      <config>ToolBeta-2010|x64</config>
+    </Solution>
+	<Solution Include="suite\tools\dcc\motionbuilder\rexMBRage\rexMBRage">
+      <project>UserObjects</project>
+      <config>ToolBeta-2010|x64</config>
+    </Solution>
+	
+    <Solution Include="framework\tools\src\dcc\max\3dsmax_Plugins">
+		<project>rageMaxCollisionVolumes</project>
+      <config>ToolReleaseMax2011|x64</config>
+      <checkoutfile>$(frameworkDccPath)\current\max2011\plugins\x64\rageMaxCollisionVolumes.dlo</checkoutfile>
+    </Solution>
+
+	<Solution Include="framework\tools\src\dcc\max\3dsmax_Plugins">
+	  <project>rageMaxLODHierarchy</project>
+      <config>ToolReleaseMax2011|x64</config>
+      <checkoutfile>$(frameworkDccPath)\current\max2011\plugins\x64\rageMaxLODHierarchy.dlo</checkoutfile>
+    </Solution>
+
+    <Solution Include="framework\tools\src\dcc\max\3dsmax_Plugins">
+		<project>rageMaxScriptExt</project>
+		<config>ToolReleaseMax2011|x64</config>
+		<checkoutfile>$(frameworkDccPath)\current\max2011\plugins\x64\rageMaxScriptExt.dlu</checkoutfile>
+    </Solution>
+	
+    <Solution Include="base\tools\dcc\max\rageMaxConstraint\rageMaxConstraint">
+      <config>ToolReleaseMax2011|x64</config>
+      <checkoutfile>$(frameworkDccPath)\current\max2011\plugins\x64\rageMaxConstraint.dlo</checkoutfile>
+    </Solution>
+
+    <Solution Include="framework\tools\src\dcc\max\3dsmax_Plugins">
+		<project>rageMaxDataStore</project>
+      <config>ToolReleaseMax2011|x64</config>
+      <checkoutfile>$(frameworkDccPath)\current\max2011\plugins\x64\rageMaxDataStore.dlu</checkoutfile>
+    </Solution>
+
+	<Solution Include="base\tools\dcc\max\rageMaxParticle\rageMaxParticle">
+      <config>ToolReleaseMax2011|x64</config>
+      <checkoutfile>$(frameworkDccPath)\current\max2011\plugins\x64\rageMaxParticle.dlo</checkoutfile>
+    </Solution>
+	
+    <Solution Include="suite\tools\dcc\max\rageMaxAnimExprExport\rageMaxAnimExprExport">
+      <config>ToolReleaseMax-2011|x64</config>
+	  <checkoutfile>$(frameworkDccPath)\current\max2011\plugins\x64\rageMaxAnimExprExport.gup</checkoutfile>
+    </Solution>
+	
+	<Solution Include="suite\tools\dcc\max\rexFaceFxRage\rexFaceFxRage">
+      <config>ToolRelease|Win32</config>
+	  <checkoutfile>$(frameworkBinPath)\anim\rexFaceFxRage.exe</checkoutfile>
+    </Solution>
+
+    <CSharpSolution Include="base\tools\ui\HelpGenerator\HelpGenerator">
+      <config>Debug|Any CPU</config>
+    </CSharpSolution>
+    <CSharpSolution Include="base\tools\ui\HelpGenerator\HelpGenerator">
+      <project>HelpGeneratorUI</project>
+      <config>Debug|Any CPU</config>
+    </CSharpSolution>
+    <CSharpSolution Include="base\tools\ui\HelpGenerator\HelpGenerator">
+      <project>HelpGenerator</project>
+      <config>Debug|Any CPU</config>
+    </CSharpSolution>
+
+    <Solution Include="base\tools\ui\rpfViewer\rpfViewer">
+      <config>Debug|Any CPU</config>
+	  <disabled>true</disabled>
+    </Solution>
+	
+	 <Solution Include="base\tools\ui\rpfViewer\rpfViewer">
+      <config>Release|Any CPU</config>
+	  <disabled>true</disabled>
+    </Solution>
+	
+	<Solution Include="base\tools\libs\rageBoundBuilder\rageBoundBuilderApp">
+      <config>Beta|Tool</config>
+    </Solution>
+
+	<Solution Include="base\tools\net\cli\rldbconsole\rldbconsole">
+      <config>Beta|Win32</config>
+    </Solution>
+	
+	<Solution Include="base\tools\net\lib\atlas\atlas">
+      <config>Release|Any CPU</config>
+    </Solution>
+	
+	<Solution Include="base\tools\net\cli\profile2atlas\profile2atlas">
+      <config>Release|Any CPU</config>
+    </Solution>
+
+  </ItemGroup>
+</Project>

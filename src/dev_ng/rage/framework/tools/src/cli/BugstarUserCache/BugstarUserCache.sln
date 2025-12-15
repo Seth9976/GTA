@@ -1,0 +1,209 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 11.00
+# Visual Studio 2010
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BugstarUserCache", "BugstarUserCache.csproj", "{3ABA9B22-023B-41EF-AE73-77E5F00F3470}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Core Libraries", "Core Libraries", "{4F9803E5-51C3-4466-8D39-C7609E801AE5}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "3rdparty", "3rdparty", "{75C5EDCC-C582-4AD1-8EA6-44AC862B7DA9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RSG.Base", "..\..\..\..\..\base\tools\libs\RSG.Base\RSG.Base.csproj", "{B7441053-E1C0-47DE-B9B1-3B1E8F1F46EE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RSG.Model.Bugstar", "..\..\Libs\Models\RSG.Model.Bugstar\RSG.Model.Bugstar.csproj", "{2BBDAF4A-C32D-4E2B-9C9F-945447C6C9C7}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "configParser", "..\..\..\..\..\base\tools\libs\configParser\configParser_2010.vcxproj", "{119ACAA4-3912-4333-9EE8-DF84A546AE79}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "configUtil", "..\..\..\..\..\base\tools\libs\configUtil\configUtil_2010.vcxproj", "{3E9ACD38-DE7A-4729-831C-2F25F14EA7C0}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "RSG.Base.ConfigParser", "..\..\..\..\..\base\tools\libs\RSG.Base.ConfigParser\RSG.Base.ConfigParser_2010.vcxproj", "{29AC4660-B27E-4AE1-9970-A6A3D4F7CC37}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "libxml2", "..\..\..\..\..\..\..\..\..\3rdParty\dev\cli\libxml2-2.7.6\vcproj\libxml2_2010.vcxproj", "{8E3FD5BE-FB96-46A7-AD64-D6738E904B65}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "libxslt", "..\..\..\..\..\..\..\..\..\3rdParty\dev\cli\libxslt-1.1.26\vcproj\libxslt_2010.vcxproj", "{30D7181E-AF80-4B78-9FF3-CC9E42206D80}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RSG.Base.Editor", "..\..\..\..\..\base\tools\ui\libs\RSG.Base.Editor\RSG.Base.Editor.csproj", "{BC3CD024-C941-417B-895B-A4AC8679F4E4}"
+EndProject
+Global
+	GlobalSection(SourceCodeControl) = preSolution
+		SccNumberOfProjects = 5
+		SccProjectUniqueName0 = ..\\..\\..\\..\\..\\base\\tools\\libs\\configParser\\configParser_2010.vcxproj
+		SccProjectTopLevelParentUniqueName0 = BugstarUserCache.sln
+		SccProjectName0 = Perforce\u0020Project
+		SccLocalPath0 = ..\\..\\..\\..\\..
+		SccProvider0 = MSSCCI:Perforce\u0020SCM
+		SccProjectFilePathRelativizedFromConnection0 = base\\tools\\libs\\configParser\\
+		SccProjectUniqueName1 = ..\\..\\..\\..\\..\\base\\tools\\libs\\configUtil\\configUtil_2010.vcxproj
+		SccProjectTopLevelParentUniqueName1 = BugstarUserCache.sln
+		SccProjectName1 = Perforce\u0020Project
+		SccLocalPath1 = ..\\..\\..\\..\\..
+		SccProvider1 = MSSCCI:Perforce\u0020SCM
+		SccProjectFilePathRelativizedFromConnection1 = base\\tools\\libs\\configUtil\\
+		SccProjectUniqueName2 = ..\\..\\..\\..\\..\\base\\tools\\libs\\RSG.Base.ConfigParser\\RSG.Base.ConfigParser_2010.vcxproj
+		SccProjectTopLevelParentUniqueName2 = BugstarUserCache.sln
+		SccProjectName2 = Perforce\u0020Project
+		SccLocalPath2 = ..\\..\\..\\..\\..
+		SccProvider2 = MSSCCI:Perforce\u0020SCM
+		SccProjectFilePathRelativizedFromConnection2 = base\\tools\\libs\\RSG.Base.ConfigParser\\
+		SccProjectUniqueName3 = ..\\..\\..\\..\\..\\..\\..\\..\\..\\3rdParty\\dev\\cli\\libxml2-2.7.6\\vcproj\\libxml2_2010.vcxproj
+		SccProjectTopLevelParentUniqueName3 = BugstarUserCache.sln
+		SccProjectName3 = Perforce\u0020Project
+		SccLocalPath3 = ..\\..\\..\\..\\..\\..\\..\\..\\..\\3rdparty\\dev
+		SccProvider3 = MSSCCI:Perforce\u0020SCM
+		SccProjectFilePathRelativizedFromConnection3 = cli\\libxml2-2.7.6\\vcproj\\
+		SccProjectUniqueName4 = ..\\..\\..\\..\\..\\..\\..\\..\\..\\3rdParty\\dev\\cli\\libxslt-1.1.26\\vcproj\\libxslt_2010.vcxproj
+		SccProjectTopLevelParentUniqueName4 = BugstarUserCache.sln
+		SccProjectName4 = Perforce\u0020Project
+		SccLocalPath4 = ..\\..\\..\\..\\..\\..\\..\\..\\..\\3rdparty\\dev
+		SccProvider4 = MSSCCI:Perforce\u0020SCM
+		SccProjectFilePathRelativizedFromConnection4 = cli\\libxslt-1.1.26\\vcproj\\
+	EndGlobalSection
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Debug|Mixed Platforms = Debug|Mixed Platforms
+		Debug|x64 = Debug|x64
+		Debug|x86 = Debug|x86
+		Release|Any CPU = Release|Any CPU
+		Release|Mixed Platforms = Release|Mixed Platforms
+		Release|x64 = Release|x64
+		Release|x86 = Release|x86
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{3ABA9B22-023B-41EF-AE73-77E5F00F3470}.Debug|Any CPU.ActiveCfg = Debug|x86
+		{3ABA9B22-023B-41EF-AE73-77E5F00F3470}.Debug|Mixed Platforms.ActiveCfg = Debug|x86
+		{3ABA9B22-023B-41EF-AE73-77E5F00F3470}.Debug|Mixed Platforms.Build.0 = Debug|x86
+		{3ABA9B22-023B-41EF-AE73-77E5F00F3470}.Debug|x64.ActiveCfg = Debug|x86
+		{3ABA9B22-023B-41EF-AE73-77E5F00F3470}.Debug|x86.ActiveCfg = Debug|x86
+		{3ABA9B22-023B-41EF-AE73-77E5F00F3470}.Debug|x86.Build.0 = Debug|x86
+		{3ABA9B22-023B-41EF-AE73-77E5F00F3470}.Release|Any CPU.ActiveCfg = Release|x86
+		{3ABA9B22-023B-41EF-AE73-77E5F00F3470}.Release|Mixed Platforms.ActiveCfg = Release|x86
+		{3ABA9B22-023B-41EF-AE73-77E5F00F3470}.Release|Mixed Platforms.Build.0 = Release|x86
+		{3ABA9B22-023B-41EF-AE73-77E5F00F3470}.Release|x64.ActiveCfg = Release|x86
+		{3ABA9B22-023B-41EF-AE73-77E5F00F3470}.Release|x86.ActiveCfg = Release|x86
+		{3ABA9B22-023B-41EF-AE73-77E5F00F3470}.Release|x86.Build.0 = Release|x86
+		{B7441053-E1C0-47DE-B9B1-3B1E8F1F46EE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B7441053-E1C0-47DE-B9B1-3B1E8F1F46EE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B7441053-E1C0-47DE-B9B1-3B1E8F1F46EE}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
+		{B7441053-E1C0-47DE-B9B1-3B1E8F1F46EE}.Debug|Mixed Platforms.Build.0 = Debug|Any CPU
+		{B7441053-E1C0-47DE-B9B1-3B1E8F1F46EE}.Debug|x64.ActiveCfg = Debug|x64
+		{B7441053-E1C0-47DE-B9B1-3B1E8F1F46EE}.Debug|x64.Build.0 = Debug|x64
+		{B7441053-E1C0-47DE-B9B1-3B1E8F1F46EE}.Debug|x86.ActiveCfg = Debug|x86
+		{B7441053-E1C0-47DE-B9B1-3B1E8F1F46EE}.Debug|x86.Build.0 = Debug|x86
+		{B7441053-E1C0-47DE-B9B1-3B1E8F1F46EE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B7441053-E1C0-47DE-B9B1-3B1E8F1F46EE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B7441053-E1C0-47DE-B9B1-3B1E8F1F46EE}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
+		{B7441053-E1C0-47DE-B9B1-3B1E8F1F46EE}.Release|Mixed Platforms.Build.0 = Release|Any CPU
+		{B7441053-E1C0-47DE-B9B1-3B1E8F1F46EE}.Release|x64.ActiveCfg = Release|x64
+		{B7441053-E1C0-47DE-B9B1-3B1E8F1F46EE}.Release|x64.Build.0 = Release|x64
+		{B7441053-E1C0-47DE-B9B1-3B1E8F1F46EE}.Release|x86.ActiveCfg = Release|x86
+		{B7441053-E1C0-47DE-B9B1-3B1E8F1F46EE}.Release|x86.Build.0 = Release|x86
+		{2BBDAF4A-C32D-4E2B-9C9F-945447C6C9C7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2BBDAF4A-C32D-4E2B-9C9F-945447C6C9C7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2BBDAF4A-C32D-4E2B-9C9F-945447C6C9C7}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
+		{2BBDAF4A-C32D-4E2B-9C9F-945447C6C9C7}.Debug|Mixed Platforms.Build.0 = Debug|Any CPU
+		{2BBDAF4A-C32D-4E2B-9C9F-945447C6C9C7}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{2BBDAF4A-C32D-4E2B-9C9F-945447C6C9C7}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{2BBDAF4A-C32D-4E2B-9C9F-945447C6C9C7}.Debug|x86.Build.0 = Debug|Any CPU
+		{2BBDAF4A-C32D-4E2B-9C9F-945447C6C9C7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2BBDAF4A-C32D-4E2B-9C9F-945447C6C9C7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2BBDAF4A-C32D-4E2B-9C9F-945447C6C9C7}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
+		{2BBDAF4A-C32D-4E2B-9C9F-945447C6C9C7}.Release|Mixed Platforms.Build.0 = Release|Any CPU
+		{2BBDAF4A-C32D-4E2B-9C9F-945447C6C9C7}.Release|x64.ActiveCfg = Release|Any CPU
+		{2BBDAF4A-C32D-4E2B-9C9F-945447C6C9C7}.Release|x86.ActiveCfg = Release|Any CPU
+		{2BBDAF4A-C32D-4E2B-9C9F-945447C6C9C7}.Release|x86.Build.0 = Release|Any CPU
+		{119ACAA4-3912-4333-9EE8-DF84A546AE79}.Debug|Any CPU.ActiveCfg = ToolRelease|x64
+		{119ACAA4-3912-4333-9EE8-DF84A546AE79}.Debug|Mixed Platforms.ActiveCfg = ToolRelease|x64
+		{119ACAA4-3912-4333-9EE8-DF84A546AE79}.Debug|Mixed Platforms.Build.0 = ToolRelease|x64
+		{119ACAA4-3912-4333-9EE8-DF84A546AE79}.Debug|x64.ActiveCfg = ToolDebug|x64
+		{119ACAA4-3912-4333-9EE8-DF84A546AE79}.Debug|x64.Build.0 = ToolDebug|x64
+		{119ACAA4-3912-4333-9EE8-DF84A546AE79}.Debug|x86.ActiveCfg = ToolDebugUnicode-DLL|Win32
+		{119ACAA4-3912-4333-9EE8-DF84A546AE79}.Debug|x86.Build.0 = ToolDebugUnicode-DLL|Win32
+		{119ACAA4-3912-4333-9EE8-DF84A546AE79}.Release|Any CPU.ActiveCfg = ToolRelease|x64
+		{119ACAA4-3912-4333-9EE8-DF84A546AE79}.Release|Mixed Platforms.ActiveCfg = ToolRelease|x64
+		{119ACAA4-3912-4333-9EE8-DF84A546AE79}.Release|Mixed Platforms.Build.0 = ToolRelease|x64
+		{119ACAA4-3912-4333-9EE8-DF84A546AE79}.Release|x64.ActiveCfg = ToolRelease|x64
+		{119ACAA4-3912-4333-9EE8-DF84A546AE79}.Release|x64.Build.0 = ToolRelease|x64
+		{119ACAA4-3912-4333-9EE8-DF84A546AE79}.Release|x86.ActiveCfg = ToolReleaseUnicode-DLL|Win32
+		{119ACAA4-3912-4333-9EE8-DF84A546AE79}.Release|x86.Build.0 = ToolReleaseUnicode-DLL|Win32
+		{3E9ACD38-DE7A-4729-831C-2F25F14EA7C0}.Debug|Any CPU.ActiveCfg = ToolRelease|x64
+		{3E9ACD38-DE7A-4729-831C-2F25F14EA7C0}.Debug|Mixed Platforms.ActiveCfg = ToolRelease|x64
+		{3E9ACD38-DE7A-4729-831C-2F25F14EA7C0}.Debug|Mixed Platforms.Build.0 = ToolRelease|x64
+		{3E9ACD38-DE7A-4729-831C-2F25F14EA7C0}.Debug|x64.ActiveCfg = ToolDebug|x64
+		{3E9ACD38-DE7A-4729-831C-2F25F14EA7C0}.Debug|x64.Build.0 = ToolDebug|x64
+		{3E9ACD38-DE7A-4729-831C-2F25F14EA7C0}.Debug|x86.ActiveCfg = ToolDebugUnicode-DLL|Win32
+		{3E9ACD38-DE7A-4729-831C-2F25F14EA7C0}.Debug|x86.Build.0 = ToolDebugUnicode-DLL|Win32
+		{3E9ACD38-DE7A-4729-831C-2F25F14EA7C0}.Release|Any CPU.ActiveCfg = ToolRelease|x64
+		{3E9ACD38-DE7A-4729-831C-2F25F14EA7C0}.Release|Mixed Platforms.ActiveCfg = ToolRelease|x64
+		{3E9ACD38-DE7A-4729-831C-2F25F14EA7C0}.Release|Mixed Platforms.Build.0 = ToolRelease|x64
+		{3E9ACD38-DE7A-4729-831C-2F25F14EA7C0}.Release|x64.ActiveCfg = ToolRelease|x64
+		{3E9ACD38-DE7A-4729-831C-2F25F14EA7C0}.Release|x64.Build.0 = ToolRelease|x64
+		{3E9ACD38-DE7A-4729-831C-2F25F14EA7C0}.Release|x86.ActiveCfg = ToolReleaseUnicode-DLL|Win32
+		{3E9ACD38-DE7A-4729-831C-2F25F14EA7C0}.Release|x86.Build.0 = ToolReleaseUnicode-DLL|Win32
+		{29AC4660-B27E-4AE1-9970-A6A3D4F7CC37}.Debug|Any CPU.ActiveCfg = Debug|x64
+		{29AC4660-B27E-4AE1-9970-A6A3D4F7CC37}.Debug|Mixed Platforms.ActiveCfg = Debug|x64
+		{29AC4660-B27E-4AE1-9970-A6A3D4F7CC37}.Debug|Mixed Platforms.Build.0 = Debug|x64
+		{29AC4660-B27E-4AE1-9970-A6A3D4F7CC37}.Debug|x64.ActiveCfg = Debug|x64
+		{29AC4660-B27E-4AE1-9970-A6A3D4F7CC37}.Debug|x64.Build.0 = Debug|x64
+		{29AC4660-B27E-4AE1-9970-A6A3D4F7CC37}.Debug|x86.ActiveCfg = Debug|Win32
+		{29AC4660-B27E-4AE1-9970-A6A3D4F7CC37}.Debug|x86.Build.0 = Debug|Win32
+		{29AC4660-B27E-4AE1-9970-A6A3D4F7CC37}.Release|Any CPU.ActiveCfg = Release|x64
+		{29AC4660-B27E-4AE1-9970-A6A3D4F7CC37}.Release|Mixed Platforms.ActiveCfg = Release|x64
+		{29AC4660-B27E-4AE1-9970-A6A3D4F7CC37}.Release|Mixed Platforms.Build.0 = Release|x64
+		{29AC4660-B27E-4AE1-9970-A6A3D4F7CC37}.Release|x64.ActiveCfg = Release|x64
+		{29AC4660-B27E-4AE1-9970-A6A3D4F7CC37}.Release|x64.Build.0 = Release|x64
+		{29AC4660-B27E-4AE1-9970-A6A3D4F7CC37}.Release|x86.ActiveCfg = Release|Win32
+		{29AC4660-B27E-4AE1-9970-A6A3D4F7CC37}.Release|x86.Build.0 = Release|Win32
+		{8E3FD5BE-FB96-46A7-AD64-D6738E904B65}.Debug|Any CPU.ActiveCfg = Debug|x64
+		{8E3FD5BE-FB96-46A7-AD64-D6738E904B65}.Debug|Mixed Platforms.ActiveCfg = Debug|x64
+		{8E3FD5BE-FB96-46A7-AD64-D6738E904B65}.Debug|Mixed Platforms.Build.0 = Debug|x64
+		{8E3FD5BE-FB96-46A7-AD64-D6738E904B65}.Debug|x64.ActiveCfg = Debug|x64
+		{8E3FD5BE-FB96-46A7-AD64-D6738E904B65}.Debug|x64.Build.0 = Debug|x64
+		{8E3FD5BE-FB96-46A7-AD64-D6738E904B65}.Debug|x86.ActiveCfg = Debug-DLL|Win32
+		{8E3FD5BE-FB96-46A7-AD64-D6738E904B65}.Debug|x86.Build.0 = Debug-DLL|Win32
+		{8E3FD5BE-FB96-46A7-AD64-D6738E904B65}.Release|Any CPU.ActiveCfg = Release|x64
+		{8E3FD5BE-FB96-46A7-AD64-D6738E904B65}.Release|Mixed Platforms.ActiveCfg = Release|x64
+		{8E3FD5BE-FB96-46A7-AD64-D6738E904B65}.Release|Mixed Platforms.Build.0 = Release|x64
+		{8E3FD5BE-FB96-46A7-AD64-D6738E904B65}.Release|x64.ActiveCfg = Release|x64
+		{8E3FD5BE-FB96-46A7-AD64-D6738E904B65}.Release|x64.Build.0 = Release|x64
+		{8E3FD5BE-FB96-46A7-AD64-D6738E904B65}.Release|x86.ActiveCfg = Release-DLL|Win32
+		{8E3FD5BE-FB96-46A7-AD64-D6738E904B65}.Release|x86.Build.0 = Release-DLL|Win32
+		{30D7181E-AF80-4B78-9FF3-CC9E42206D80}.Debug|Any CPU.ActiveCfg = Debug|x64
+		{30D7181E-AF80-4B78-9FF3-CC9E42206D80}.Debug|Mixed Platforms.ActiveCfg = Debug|x64
+		{30D7181E-AF80-4B78-9FF3-CC9E42206D80}.Debug|Mixed Platforms.Build.0 = Debug|x64
+		{30D7181E-AF80-4B78-9FF3-CC9E42206D80}.Debug|x64.ActiveCfg = Debug|x64
+		{30D7181E-AF80-4B78-9FF3-CC9E42206D80}.Debug|x64.Build.0 = Debug|x64
+		{30D7181E-AF80-4B78-9FF3-CC9E42206D80}.Debug|x86.ActiveCfg = Debug-DLL|Win32
+		{30D7181E-AF80-4B78-9FF3-CC9E42206D80}.Debug|x86.Build.0 = Debug-DLL|Win32
+		{30D7181E-AF80-4B78-9FF3-CC9E42206D80}.Release|Any CPU.ActiveCfg = Release|x64
+		{30D7181E-AF80-4B78-9FF3-CC9E42206D80}.Release|Mixed Platforms.ActiveCfg = Release|x64
+		{30D7181E-AF80-4B78-9FF3-CC9E42206D80}.Release|Mixed Platforms.Build.0 = Release|x64
+		{30D7181E-AF80-4B78-9FF3-CC9E42206D80}.Release|x64.ActiveCfg = Release|x64
+		{30D7181E-AF80-4B78-9FF3-CC9E42206D80}.Release|x64.Build.0 = Release|x64
+		{30D7181E-AF80-4B78-9FF3-CC9E42206D80}.Release|x86.ActiveCfg = Release-DLL|Win32
+		{30D7181E-AF80-4B78-9FF3-CC9E42206D80}.Release|x86.Build.0 = Release-DLL|Win32
+		{BC3CD024-C941-417B-895B-A4AC8679F4E4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BC3CD024-C941-417B-895B-A4AC8679F4E4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BC3CD024-C941-417B-895B-A4AC8679F4E4}.Debug|Mixed Platforms.ActiveCfg = Debug|x64
+		{BC3CD024-C941-417B-895B-A4AC8679F4E4}.Debug|Mixed Platforms.Build.0 = Debug|x64
+		{BC3CD024-C941-417B-895B-A4AC8679F4E4}.Debug|x64.ActiveCfg = Debug|x64
+		{BC3CD024-C941-417B-895B-A4AC8679F4E4}.Debug|x64.Build.0 = Debug|x64
+		{BC3CD024-C941-417B-895B-A4AC8679F4E4}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{BC3CD024-C941-417B-895B-A4AC8679F4E4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BC3CD024-C941-417B-895B-A4AC8679F4E4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BC3CD024-C941-417B-895B-A4AC8679F4E4}.Release|Mixed Platforms.ActiveCfg = Release|x64
+		{BC3CD024-C941-417B-895B-A4AC8679F4E4}.Release|Mixed Platforms.Build.0 = Release|x64
+		{BC3CD024-C941-417B-895B-A4AC8679F4E4}.Release|x64.ActiveCfg = Release|x64
+		{BC3CD024-C941-417B-895B-A4AC8679F4E4}.Release|x64.Build.0 = Release|x64
+		{BC3CD024-C941-417B-895B-A4AC8679F4E4}.Release|x86.ActiveCfg = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{B7441053-E1C0-47DE-B9B1-3B1E8F1F46EE} = {4F9803E5-51C3-4466-8D39-C7609E801AE5}
+		{119ACAA4-3912-4333-9EE8-DF84A546AE79} = {4F9803E5-51C3-4466-8D39-C7609E801AE5}
+		{3E9ACD38-DE7A-4729-831C-2F25F14EA7C0} = {4F9803E5-51C3-4466-8D39-C7609E801AE5}
+		{29AC4660-B27E-4AE1-9970-A6A3D4F7CC37} = {4F9803E5-51C3-4466-8D39-C7609E801AE5}
+		{8E3FD5BE-FB96-46A7-AD64-D6738E904B65} = {75C5EDCC-C582-4AD1-8EA6-44AC862B7DA9}
+		{30D7181E-AF80-4B78-9FF3-CC9E42206D80} = {75C5EDCC-C582-4AD1-8EA6-44AC862B7DA9}
+	EndGlobalSection
+EndGlobal

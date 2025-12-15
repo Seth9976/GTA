@@ -1,0 +1,16 @@
+--- !ruby/object:RI::MethodDescription 
+aliases: []
+
+block_params: 
+comment: 
+- !ruby/struct:SM::Flow::P 
+  body: Notify some information.
+- !ruby/struct:SM::Flow::P 
+  body: "Example:"
+- !ruby/struct:SM::Flow::VERB 
+  body: "  def test_notification\n    notify(&quot;I'm here!&quot;)\n    # Reached here\n    notify(&quot;Special!&quot;) if special_case?\n    # Reached here too\n  end\n"
+full_name: Test::Unit::TestCaseNotificationSupport#notify
+is_singleton: false
+name: notify
+params: (message, &block)
+visibility: public

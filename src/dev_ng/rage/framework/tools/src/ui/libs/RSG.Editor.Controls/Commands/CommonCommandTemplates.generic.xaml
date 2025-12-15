@@ -1,0 +1,1130 @@
+﻿
+<!--
+    <copyright file="StyleKeys.generic.xaml" company="Rockstar">
+    Copyright © Rockstar Games 2013. All rights reserved
+    </copyright>
+-->
+
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:adp="clr-namespace:RSG.Editor.Controls.AttachedDependencyProperties"
+                    xmlns:chromes="clr-namespace:RSG.Editor.Controls.Chromes"
+                    xmlns:ctrls="clr-namespace:RSG.Editor.Controls"
+                    xmlns:ext="clr-namespace:RSG.Editor.Controls.Extensions"
+                    xmlns:local="clr-namespace:RSG.Editor.Controls.Commands"
+                    xmlns:po="http://schemas.microsoft.com/winfx/2006/xaml/presentation/options">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/RSG.Editor.Controls;component/Converters.xaml" />
+        <ResourceDictionary Source="/RSG.Editor.Controls;component/Geometry.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <!--
+        Control template for the embedded style :-
+        x:Type={RSG.Editor.Controls.Commands.RsMenuItem+TopLevelHeaderTemplateKey}
+    -->
+    <ControlTemplate x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type local:RsMenuItem},
+                                                  ResourceId=TopLevelHeaderTemplateKey}"
+                     TargetType="{x:Type local:RsMenuItem}">
+        <Grid>
+            <Border Name="Bd"
+                    Margin="0,1,0,0"
+                    Background="{TemplateBinding Control.Background}"
+                    BorderBrush="{TemplateBinding Control.BorderBrush}"
+                    BorderThickness="{TemplateBinding Control.BorderThickness}"
+                    CornerRadius="0"
+                    Padding="{TemplateBinding Control.Padding}">
+                <Grid HorizontalAlignment="Stretch"
+                      VerticalAlignment="Stretch"
+                      SnapsToDevicePixels="True">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <ContentPresenter Name="ContentPresenter"
+                                      Margin="3,0,6,0"
+                                      HorizontalAlignment="Center"
+                                      VerticalAlignment="Center"
+                                      Content="{Binding Path=Header,
+                                                        RelativeSource={RelativeSource TemplatedParent}}"
+                                      RecognizesAccessKey="True"
+                                      SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" />
+
+                    <Grid Grid.Column="1"
+                          Margin="0,0,3,0"
+                          HorizontalAlignment="Center"
+                          VerticalAlignment="Center">
+                        <Path Data="{StaticResource DownArrowGeometry}"
+                              Fill="{TemplateBinding local:RsMenuItem.GlyphBrush}"
+                              Visibility="{TemplateBinding IsPlacedOnToolBar,
+                                                           Converter={StaticResource BooleanToVisibilityConverter}}" />
+                    </Grid>
+                </Grid>
+            </Border>
+            <Popup Name="PART_Popup"
+                   AllowsTransparency="True"
+                   Focusable="False"
+                   HorizontalOffset="0"
+                   IsOpen="{Binding Path=IsSubmenuOpen,
+                                    RelativeSource={RelativeSource TemplatedParent}}"
+                   Placement="Bottom"
+                   PopupAnimation="{DynamicResource {x:Static SystemParameters.MenuPopupAnimationKey}}"
+                   VerticalOffset="-2">
+                <chromes:SystemDropShadowChrome x:Name="Shdw"
+                                                Margin="0,0,5,5"
+                                                Colour="{ext:ThemeResource PopupShadowKey}"
+                                                SnapsToDevicePixels="True">
+                    <Grid Name="PART_PopupRoot"
+                          Background="{ext:ThemeResource PopupIconColumnBackgroundKey}">
+                        <ScrollViewer Grid.IsSharedSizeScope="True"
+                                      Style="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type FrameworkElement},
+                                                                                    ResourceId=MenuScrollViewer}}">
+                            <Grid Name="PopupGrid"
+                                  Background="{ext:ThemeResource PopupBackgroundKey}"
+                                  RenderOptions.ClearTypeHint="Enabled"
+                                  adp:ThemeProperties.ImageBackgroundColour="{ext:ThemeResource PopupIconColumnBackgroundKey}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto"
+                                                      MinWidth="25"
+                                                      SharedSizeGroup="MenuItemIconColumnGroup" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Column="0"
+                                        Width="3"
+                                        HorizontalAlignment="Stretch"
+                                        Background="{ext:ThemeResource PopupIconColumnBackgroundKey}" />
+                                <Border Grid.Column="1"
+                                        HorizontalAlignment="Stretch"
+                                        Background="{ext:ThemeResource PopupIconColumnBackgroundKey}" />
+                                <ItemsPresenter Grid.ColumnSpan="3"
+                                                Margin="3"
+                                                KeyboardNavigation.DirectionalNavigation="Cycle"
+                                                KeyboardNavigation.TabNavigation="Cycle"
+                                                SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" />
+                            </Grid>
+                        </ScrollViewer>
+                        <Border BorderBrush="{ext:ThemeResource PopupBorderKey}"
+                                BorderThickness="1" />
+                        <Border Height="2"
+                                Margin="{ext:MenuPopupPositioner ElementName=Bd}"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Top"
+                                Background="{Binding ElementName=PopupGrid,
+                                                     Path=Background,
+                                                     Converter={StaticResource BrushToSolidColourConverter}}" />
+                    </Grid>
+                </chromes:SystemDropShadowChrome>
+            </Popup>
+        </Grid>
+        <ControlTemplate.Triggers>
+            <Trigger Property="local:RsMenuItem.MakeHeadersUppercase" Value="True">
+                <Setter TargetName="ContentPresenter"
+                        Property="ContentPresenter.Content"
+                        Value="{Binding Path=Header,
+                                        RelativeSource={RelativeSource TemplatedParent},
+                                        Converter={StaticResource UppercaseConverter}}" />
+            </Trigger>
+            <Trigger Property="MenuItem.IsSubmenuOpen" Value="True">
+                <Setter TargetName="Bd"
+                        Property="Control.Background"
+                        Value="{Binding ElementName=PopupGrid,
+                                        Path=Background,
+                                        Converter={StaticResource BrushToSolidColourConverter}}" />
+                <Setter TargetName="Bd"
+                        Property="Control.BorderBrush"
+                        Value="{ext:ThemeResource PopupBorderKey}" />
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <!--
+        Control template for the embedded style :-
+        x:Type={RSG.Editor.Controls.Commands.RsMenuItem+TopLevelItemTemplateKey}
+    -->
+    <ControlTemplate x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type local:RsMenuItem},
+                                                  ResourceId=TopLevelItemTemplateKey}"
+                     TargetType="{x:Type local:RsMenuItem}">
+        <Border Name="Bd"
+                Margin="1,1,1,0"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Stretch"
+                Background="{TemplateBinding Control.Background}"
+                BorderBrush="Transparent"
+                BorderThickness="1"
+                Padding="0"
+                SnapsToDevicePixels="True">
+            <Grid Name="PART_EnclosingGrid"
+                  HorizontalAlignment="Stretch"
+                  VerticalAlignment="Stretch">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <Grid VerticalAlignment="Center">
+                    <ContentPresenter Name="IconPresenter"
+                                      Width="{Binding RelativeSource={RelativeSource Self},
+                                                      Path=ActualHeight}"
+                                      MinWidth="16"
+                                      MinHeight="16"
+                                      VerticalAlignment="Stretch"
+                                      Content="{Binding Path=Icon,
+                                                        RelativeSource={RelativeSource TemplatedParent}}"
+                                      RecognizesAccessKey="False"
+                                      SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}"
+                                      Visibility="Collapsed" />
+                    <ctrls:RsThemeImage Name="Image"
+                                        Width="{TemplateBinding IconSize}"
+                                        Height="{TemplateBinding IconSize}"
+                                        MinWidth="16"
+                                        MinHeight="16"
+                                        Margin="2"
+                                        IconBitmap="{TemplateBinding IconBitmap}"
+                                        Visibility="Collapsed" />
+                </Grid>
+
+                <ContentPresenter Name="ContentPresenter"
+                                  Grid.Column="1"
+                                  Height="Auto"
+                                  Margin="2,2,2,2"
+                                  HorizontalAlignment="Left"
+                                  VerticalAlignment="Center"
+                                  Content="{TemplateBinding Header}"
+                                  ContentStringFormat="{TemplateBinding HeaderStringFormat}"
+                                  ContentTemplate="{TemplateBinding HeaderTemplate}"
+                                  RecognizesAccessKey="True"
+                                  SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" />
+            </Grid>
+        </Border>
+        <ControlTemplate.Triggers>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding Path=Icon, RelativeSource={RelativeSource Self}}" Value="{x:Null}" />
+                    <Condition Binding="{Binding Path=IconBitmap, RelativeSource={RelativeSource Self}, Converter={StaticResource NotNullConverter}}" Value="True" />
+                </MultiDataTrigger.Conditions>
+                <Setter TargetName="IconPresenter"
+                        Property="UIElement.Visibility"
+                        Value="Collapsed" />
+                <Setter TargetName="Image"
+                        Property="UIElement.Visibility"
+                        Value="Visible" />
+            </MultiDataTrigger>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding Path=IconBitmap, RelativeSource={RelativeSource Self}}" Value="{x:Null}" />
+                    <Condition Binding="{Binding Path=Icon, RelativeSource={RelativeSource Self}, Converter={StaticResource NotNullConverter}}" Value="True" />
+                </MultiDataTrigger.Conditions>
+                <Setter TargetName="IconPresenter"
+                        Property="UIElement.Visibility"
+                        Value="Visible" />
+                <Setter TargetName="Image"
+                        Property="UIElement.Visibility"
+                        Value="Collapsed" />
+            </MultiDataTrigger>
+            <Trigger Property="MenuItem.IsCheckable" Value="True">
+                <Setter TargetName="ContentPresenter"
+                        Property="Margin"
+                        Value="3,2,3,2" />
+            </Trigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="MenuItem.IsCheckable" Value="True" />
+                    <Condition Property="MenuItem.IsChecked" Value="True" />
+                </MultiTrigger.Conditions>
+                <Setter TargetName="Bd"
+                        Property="BorderThickness"
+                        Value="1" />
+                <Setter TargetName="Bd"
+                        Property="BorderBrush"
+                        Value="{ext:ThemeResource PopupGlyphHoverKey}" />
+                <Setter TargetName="ContentPresenter"
+                        Property="Margin"
+                        Value="3,2,3,2" />
+            </MultiTrigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="MenuItem.IsCheckable" Value="True" />
+                    <Condition Property="MenuItem.IsChecked" Value="True" />
+                    <Condition Property="FrameworkElement.IsMouseOver" Value="False" />
+                    <Condition Property="FrameworkElement.IsKeyboardFocusWithin" Value="False" />
+                </MultiTrigger.Conditions>
+                <Setter TargetName="Bd"
+                        Property="Background"
+                        Value="Transparent" />
+            </MultiTrigger>
+            <Trigger Property="Header" Value="{x:Null}">
+                <Setter TargetName="ContentPresenter"
+                        Property="UIElement.Visibility"
+                        Value="Collapsed" />
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <!--
+        Control template for the embedded style :-
+        x:Type={RSG.Editor.Controls.Commands.RsMenuItem+SubmenuHeaderTemplateKey}
+    -->
+    <ControlTemplate x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type local:RsMenuItem},
+                                                  ResourceId=SubmenuHeaderTemplateKey}"
+                     TargetType="{x:Type local:RsMenuItem}">
+        <Grid Background="Transparent"
+              SnapsToDevicePixels="True">
+            <Grid MinHeight="22">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"
+                                      MinWidth="26"
+                                      SharedSizeGroup="MenuItemIconColumnGroup" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="37" />
+                    <ColumnDefinition Width="Auto"
+                                      SharedSizeGroup="MenuItemIGTColumnGroup" />
+                    <ColumnDefinition Width="17" />
+                </Grid.ColumnDefinitions>
+                <Rectangle Grid.ColumnSpan="6"
+                           Fill="{TemplateBinding Control.Background}"
+                           Stroke="{TemplateBinding Control.BorderBrush}"
+                           StrokeThickness="0" />
+
+                <ContentPresenter Grid.Column="1"
+                                  Margin="8,1,0,1"
+                                  HorizontalAlignment="Left"
+                                  VerticalAlignment="Center"
+                                  Content="{Binding Path=Header,
+                                                    RelativeSource={RelativeSource TemplatedParent}}"
+                                  RecognizesAccessKey="True"
+                                  SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" />
+
+                <Path Name="Arrow"
+                      Grid.Column="4"
+                      Margin="4,0,0,0"
+                      VerticalAlignment="Center"
+                      Data="{StaticResource RightArrow}"
+                      Fill="{TemplateBinding local:RsMenuItem.GlyphBrush}" />
+            </Grid>
+            <Popup Name="PART_Popup"
+                   AllowsTransparency="True"
+                   Focusable="False"
+                   HorizontalOffset="0"
+                   IsOpen="{Binding Path=IsSubmenuOpen,
+                                    RelativeSource={RelativeSource TemplatedParent}}"
+                   Placement="Right"
+                   PopupAnimation="{DynamicResource {x:Static SystemParameters.MenuPopupAnimationKey}}"
+                   VerticalOffset="0">
+                <chromes:SystemDropShadowChrome x:Name="Shdw"
+                                                Margin="0,0,5,5"
+                                                Colour="{ext:ThemeResource PopupShadowKey}"
+                                                SnapsToDevicePixels="True">
+                    <Grid Name="PART_PopupRoot"
+                          Background="{ext:ThemeResource PopupIconColumnBackgroundKey}">
+                        <ScrollViewer Grid.IsSharedSizeScope="True"
+                                      Style="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type FrameworkElement},
+                                                                                    ResourceId=MenuScrollViewer}}">
+                            <Grid Background="{ext:ThemeResource PopupBackgroundKey}"
+                                  RenderOptions.ClearTypeHint="Enabled"
+                                  adp:ThemeProperties.ImageBackgroundColour="{ext:ThemeResource PopupIconColumnBackgroundKey}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto"
+                                                      MinWidth="25"
+                                                      SharedSizeGroup="MenuItemIconColumnGroup" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Column="0"
+                                        Width="3"
+                                        HorizontalAlignment="Stretch"
+                                        Background="{ext:ThemeResource PopupIconColumnBackgroundKey}" />
+                                <Border Grid.Column="1"
+                                        HorizontalAlignment="Stretch"
+                                        Background="{ext:ThemeResource PopupIconColumnBackgroundKey}" />
+                                <ItemsPresenter Grid.ColumnSpan="3"
+                                                Margin="3"
+                                                KeyboardNavigation.DirectionalNavigation="Cycle"
+                                                KeyboardNavigation.TabNavigation="Cycle"
+                                                SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" />
+                            </Grid>
+                        </ScrollViewer>
+                        <Border BorderBrush="{ext:ThemeResource PopupBorderKey}"
+                                BorderThickness="1" />
+                    </Grid>
+                </chromes:SystemDropShadowChrome>
+            </Popup>
+        </Grid>
+    </ControlTemplate>
+
+    <!--
+        Control template for the embedded style :-
+        x:Type={RSG.Editor.Controls.Commands.RsMenuItem+SubmenuItemTemplateKey}
+    -->
+    <ControlTemplate x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type local:RsMenuItem},
+                                                  ResourceId=SubmenuItemTemplateKey}"
+                     TargetType="{x:Type local:RsMenuItem}">
+        <Grid Name="PART_EnclosingGrid"
+              Background="Transparent"
+              SnapsToDevicePixels="True">
+            <Grid MinHeight="22">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"
+                                      MinWidth="26"
+                                      SharedSizeGroup="MenuItemIconColumnGroup" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="37" />
+                    <ColumnDefinition Width="Auto"
+                                      SharedSizeGroup="MenuItemIGTColumnGroup" />
+                    <ColumnDefinition Width="17" />
+                </Grid.ColumnDefinitions>
+                <Rectangle Grid.ColumnSpan="6"
+                           Fill="{TemplateBinding Control.Background}"
+                           Stroke="{TemplateBinding Control.BorderBrush}"
+                           StrokeThickness="0" />
+
+                <ContentPresenter Name="IconPresenter"
+                                  Width="{TemplateBinding IconSize}"
+                                  Height="{TemplateBinding IconSize}"
+                                  MaxWidth="{TemplateBinding IconSize}"
+                                  MaxHeight="{TemplateBinding IconSize}"
+                                  Margin="1,2,2,2"
+                                  HorizontalAlignment="Center"
+                                  VerticalAlignment="Center"
+                                  Content="{Binding Path=Icon,
+                                                    RelativeSource={RelativeSource TemplatedParent}}"
+                                  RecognizesAccessKey="False"
+                                  SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}"
+                                  Visibility="Collapsed" />
+
+                <ctrls:RsThemeImage Name="Image"
+                                    Width="{TemplateBinding IconSize}"
+                                    Height="{TemplateBinding IconSize}"
+                                    MinWidth="16"
+                                    MinHeight="16"
+                                    Margin="1,2,2,2"
+                                    IconBitmap="{TemplateBinding IconBitmap}"
+                                    SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}"
+                                    Visibility="Collapsed" />
+
+                <Border Name="CheckmarkBorder"
+                        Width="{TemplateBinding IconSize}"
+                        Height="{TemplateBinding IconSize}"
+                        MinWidth="18"
+                        MinHeight="18"
+                        Margin="1,2,2,2"
+                        Background="{TemplateBinding GlyphBackgroundBrush}"
+                        BorderBrush="{TemplateBinding GlyphBorderBrush}"
+                        BorderThickness="2"
+                        Padding="0"
+                        SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}"
+                        Visibility="Collapsed">
+                    <Path Name="Glyph"
+                          Margin="0,0,0,0"
+                          Data="{StaticResource MenuItemCheckmark}"
+                          Fill="{TemplateBinding CheckmarkBrush}"
+                          FlowDirection="LeftToRight"
+                          Stretch="None" />
+                </Border>
+
+                <ContentPresenter Grid.Column="1"
+                                  Margin="8,1,0,0"
+                                  HorizontalAlignment="Left"
+                                  VerticalAlignment="Center"
+                                  Content="{Binding Path=Header,
+                                                    RelativeSource={RelativeSource TemplatedParent}}"
+                                  RecognizesAccessKey="True"
+                                  SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" />
+
+                <TextBlock Grid.Column="3"
+                           Margin="2,0,2,0"
+                           VerticalAlignment="Center"
+                           Text="{TemplateBinding MenuItem.InputGestureText}" />
+            </Grid>
+        </Grid>
+        <ControlTemplate.Triggers>
+            <Trigger Property="local:RsMenuItem.LinkCheckBoxSizeToIconSize" Value="False">
+                <Setter TargetName="CheckmarkBorder"
+                        Property="FrameworkElement.Width"
+                        Value="0.0" />
+                <Setter TargetName="CheckmarkBorder"
+                        Property="FrameworkElement.Height"
+                        Value="0.0" />
+            </Trigger>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding Path=IsCheckable, RelativeSource={RelativeSource Self}}" Value="True" />
+                    <Condition Binding="{Binding Path=IsChecked, RelativeSource={RelativeSource Self}}" Value="False" />
+                    <Condition Binding="{Binding Path=Icon, RelativeSource={RelativeSource Self}}" Value="{x:Null}" />
+                    <Condition Binding="{Binding Path=IconBitmap, RelativeSource={RelativeSource Self}, Converter={StaticResource NotNullConverter}}" Value="True" />
+                </MultiDataTrigger.Conditions>
+                <Setter TargetName="IconPresenter"
+                        Property="UIElement.Visibility"
+                        Value="Collapsed" />
+                <Setter TargetName="CheckmarkBorder"
+                        Property="UIElement.Visibility"
+                        Value="Collapsed" />
+                <Setter TargetName="Image"
+                        Property="UIElement.Visibility"
+                        Value="Visible" />
+            </MultiDataTrigger>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding Path=IsCheckable, RelativeSource={RelativeSource Self}}" Value="False" />
+                    <Condition Binding="{Binding Path=Icon, RelativeSource={RelativeSource Self}}" Value="{x:Null}" />
+                    <Condition Binding="{Binding Path=IconBitmap, RelativeSource={RelativeSource Self}, Converter={StaticResource NotNullConverter}}" Value="True" />
+                </MultiDataTrigger.Conditions>
+                <Setter TargetName="IconPresenter"
+                        Property="UIElement.Visibility"
+                        Value="Collapsed" />
+                <Setter TargetName="CheckmarkBorder"
+                        Property="UIElement.Visibility"
+                        Value="Collapsed" />
+                <Setter TargetName="Image"
+                        Property="UIElement.Visibility"
+                        Value="Visible" />
+            </MultiDataTrigger>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding Path=IsCheckable, RelativeSource={RelativeSource Self}}" Value="True" />
+                    <Condition Binding="{Binding Path=IsChecked, RelativeSource={RelativeSource Self}}" Value="False" />
+                    <Condition Binding="{Binding Path=Icon, RelativeSource={RelativeSource Self}, Converter={StaticResource NotNullConverter}}" Value="True" />
+                </MultiDataTrigger.Conditions>
+                <Setter TargetName="IconPresenter"
+                        Property="UIElement.Visibility"
+                        Value="Visible" />
+                <Setter TargetName="CheckmarkBorder"
+                        Property="UIElement.Visibility"
+                        Value="Collapsed" />
+                <Setter TargetName="Image"
+                        Property="UIElement.Visibility"
+                        Value="Collapsed" />
+            </MultiDataTrigger>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding Path=IsCheckable, RelativeSource={RelativeSource Self}}" Value="False" />
+                    <Condition Binding="{Binding Path=Icon, RelativeSource={RelativeSource Self}, Converter={StaticResource NotNullConverter}}" Value="True" />
+                </MultiDataTrigger.Conditions>
+                <Setter TargetName="IconPresenter"
+                        Property="UIElement.Visibility"
+                        Value="Visible" />
+                <Setter TargetName="CheckmarkBorder"
+                        Property="UIElement.Visibility"
+                        Value="Collapsed" />
+                <Setter TargetName="Image"
+                        Property="UIElement.Visibility"
+                        Value="Collapsed" />
+            </MultiDataTrigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="MenuItem.IsCheckable" Value="True" />
+                    <Condition Property="MenuItem.IsChecked" Value="True" />
+                </MultiTrigger.Conditions>
+                <Setter TargetName="CheckmarkBorder"
+                        Property="UIElement.Visibility"
+                        Value="Visible" />
+                <Setter TargetName="IconPresenter"
+                        Property="UIElement.Visibility"
+                        Value="Collapsed" />
+                <Setter TargetName="Image"
+                        Property="UIElement.Visibility"
+                        Value="Collapsed" />
+            </MultiTrigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    
+    
+    
+    
+    
+    
+
+
+    <!--  Style for the menu item button inside the options menu of a tool bar.  -->
+    <ControlTemplate x:Key="ToolBarOptionsMenuItemTemplate"
+                     TargetType="{x:Type local:RsMenuItem}">
+        <Grid Name="EnclosingGrid"
+              Background="Transparent"
+              SnapsToDevicePixels="True">
+            <Grid MinHeight="22">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="37" />
+                    <ColumnDefinition Width="Auto"
+                                      SharedSizeGroup="MenuItemIGTColumnGroup" />
+                    <ColumnDefinition Width="17" />
+                </Grid.ColumnDefinitions>
+                <Rectangle Grid.ColumnSpan="5"
+                           Fill="{TemplateBinding Control.Background}"
+                           Stroke="{TemplateBinding Control.BorderBrush}"
+                           StrokeThickness="0" />
+
+                <StackPanel Grid.Column="0"
+                            Orientation="Horizontal">
+                    <Border Name="CheckmarkBorder"
+                            Width="18"
+                            Height="18"
+                            Margin="4,2,2,2"
+                            Background="Transparent"
+                            BorderBrush="{TemplateBinding GlyphBorderBrush}"
+                            BorderThickness="2"
+                            Padding="3"
+                            SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}"
+                            Visibility="Hidden">
+                        <Path Name="Glyph"
+                              Data="{StaticResource Checkmark}"
+                              Fill="{TemplateBinding CheckmarkBrush}"
+                              FlowDirection="LeftToRight"
+                              Stretch="Uniform" />
+                    </Border>
+                    <ctrls:RsThemeImage Name="ImageBorder"
+                                        Width="16"
+                                        Height="16"
+                                        Margin="6,0,0,0"
+                                        VerticalAlignment="Center"
+                                        IconBitmap="{TemplateBinding IconBitmap}"
+                                        SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" />
+                </StackPanel>
+
+                <ContentPresenter Grid.Column="1"
+                                  Margin="14,1,0,0"
+                                  HorizontalAlignment="Left"
+                                  VerticalAlignment="Center"
+                                  Content="{Binding Path=Header,
+                                                    RelativeSource={RelativeSource TemplatedParent}}"
+                                  RecognizesAccessKey="True"
+                                  SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" />
+
+                <TextBlock Grid.Column="3"
+                           Margin="2,0,2,0"
+                           VerticalAlignment="Center"
+                           Text="{TemplateBinding MenuItem.InputGestureText}" />
+            </Grid>
+        </Grid>
+        <ControlTemplate.Triggers>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="MenuItem.IsCheckable" Value="True" />
+                    <Condition Property="MenuItem.IsChecked" Value="True" />
+                </MultiTrigger.Conditions>
+                <Setter TargetName="CheckmarkBorder"
+                        Property="UIElement.Visibility"
+                        Value="Visible" />
+            </MultiTrigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <!--
+        Style for the overlay button on a tool bar when the tool bars orientation is set to
+        horizontal.
+    -->
+    <Style x:Key="ToolBarHorizontalOverflowButtonStyle"
+           TargetType="{x:Type ToggleButton}">
+        <Setter Property="Control.Background"
+                Value="{ext:ThemeResource WindowBackgroundKey}" />
+        <Setter Property="FrameworkElement.MinHeight"
+                Value="0" />
+        <Setter Property="FrameworkElement.MinWidth"
+                Value="0" />
+        <Setter Property="Control.Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type ToggleButton}">
+                    <Border Name="Bd"
+                            Background="{TemplateBinding Control.Background}"
+                            TextElement.Foreground="{ext:ThemeResource DockingGlyphKey}">
+                        <Grid Margin="7,0,2,0">
+                            <Grid Name="Overflow"
+                                  Width="6"
+                                  Margin="0,4,0,0"
+                                  HorizontalAlignment="Center"
+                                  VerticalAlignment="Top"
+                                  x:Uid="Overflow">
+                                <Path Grid.Row="0"
+                                      Width="2"
+                                      Height="4"
+                                      HorizontalAlignment="Left"
+                                      VerticalAlignment="Center"
+                                      Data="M0,0L2,2 0,4z"
+                                      Fill="{Binding Path=(TextElement.Foreground),
+                                                     ElementName=Bd}"
+                                      Stretch="Fill" />
+                                <Path Grid.Row="0"
+                                      Width="2"
+                                      Height="4"
+                                      HorizontalAlignment="Right"
+                                      VerticalAlignment="Center"
+                                      Data="M0,0L2,2 0,4z"
+                                      Fill="{Binding Path=(TextElement.Foreground),
+                                                     ElementName=Bd}"
+                                      Stretch="Fill" />
+                            </Grid>
+                            <Grid Name="Options"
+                                  Width="6"
+                                  Height="6"
+                                  Margin="0,0,0,4"
+                                  HorizontalAlignment="Center"
+                                  VerticalAlignment="Bottom">
+                                <Rectangle Width="Auto"
+                                           Height="1"
+                                           VerticalAlignment="Top"
+                                           Fill="{Binding Path=(TextElement.Foreground),
+                                                          ElementName=Bd}" />
+                                <Path Width="6"
+                                      Height="3"
+                                      Margin="0,3,0,0"
+                                      VerticalAlignment="Top"
+                                      Data="M0,0L6,0 3,3z"
+                                      Fill="{Binding Path=(TextElement.Foreground),
+                                                     ElementName=Bd}"
+                                      Stretch="Fill" />
+                            </Grid>
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <DataTrigger Binding="{Binding RelativeSource={RelativeSource Mode=FindAncestor,
+                                                                                      AncestorType={x:Type local:RsToolBar}},
+                                                       Path=HasOverflowItems}"
+                                     Value="False">
+                            <Setter TargetName="Overflow"
+                                    Property="UIElement.Visibility"
+                                    Value="Hidden" />
+                        </DataTrigger>
+                        <Trigger Property="UIElement.IsMouseOver" Value="True">
+                            <Setter TargetName="Bd"
+                                    Property="Border.Background"
+                                    Value="{ext:ThemeResource DockingGlyphBackgroundHoverKey}" />
+                            <Setter TargetName="Bd"
+                                    Property="TextElement.Foreground"
+                                    Value="{ext:ThemeResource DockingGlyphHoverKey}" />
+                        </Trigger>
+                        <Trigger Property="ToggleButton.IsChecked" Value="true">
+                            <Setter TargetName="Bd"
+                                    Property="Border.Background"
+                                    Value="{ext:ThemeResource DockingGlyphBackgroundPressedKey}" />
+                            <Setter TargetName="Bd"
+                                    Property="TextElement.Foreground"
+                                    Value="{ext:ThemeResource DockingGlyphPressedKey}" />
+                        </Trigger>
+                        <Trigger Property="UIElement.IsKeyboardFocused" Value="True">
+                            <Setter TargetName="Bd"
+                                    Property="Border.Background"
+                                    Value="{ext:ThemeResource DockingGlyphBackgroundHoverKey}" />
+                            <Setter TargetName="Bd"
+                                    Property="TextElement.Foreground"
+                                    Value="{ext:ThemeResource DockingGlyphHoverKey}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!--
+        Style for the overlay button on a tool bar when the tool bars orientation is set to
+        vertical.
+    -->
+    <Style x:Key="ToolBarVerticalOverflowButtonStyle"
+           TargetType="{x:Type ToggleButton}">
+        <Setter Property="Control.Background"
+                Value="{ext:ThemeResource WindowBackgroundKey}" />
+        <Setter Property="FrameworkElement.MinHeight"
+                Value="0" />
+        <Setter Property="FrameworkElement.MinWidth"
+                Value="0" />
+        <Setter Property="Control.Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type ToggleButton}">
+                    <Border Name="Bd"
+                            Background="{TemplateBinding Control.Background}"
+                            TextElement.Foreground="{ext:ThemeResource DockingGlyphKey}">
+                        <Grid Margin="7,0,2,0">
+                            <Grid Name="Overflow"
+                                  Width="Auto"
+                                  Height="6"
+                                  Margin="4,0,0,0"
+                                  HorizontalAlignment="Left"
+                                  VerticalAlignment="Center">
+                                <Path Grid.Row="0"
+                                      Width="4"
+                                      Height="2"
+                                      HorizontalAlignment="Center"
+                                      VerticalAlignment="Top"
+                                      Data="M0,0L4,0 2,2z"
+                                      Fill="{Binding Path=(TextElement.Foreground),
+                                                     ElementName=Bd}"
+                                      Stretch="Fill" />
+                                <Path Grid.Row="0"
+                                      Width="4"
+                                      Height="2"
+                                      HorizontalAlignment="Center"
+                                      VerticalAlignment="Bottom"
+                                      Data="M0,0L4,0 2,2z"
+                                      Fill="{Binding Path=(TextElement.Foreground),
+                                                     ElementName=Bd}"
+                                      Stretch="Fill" />
+                            </Grid>
+                            <Grid Name="Options"
+                                  Width="6"
+                                  Height="6"
+                                  Margin="0,0,4,0"
+                                  HorizontalAlignment="Right"
+                                  VerticalAlignment="Center">
+                                <Rectangle Width="1"
+                                           Height="Auto"
+                                           HorizontalAlignment="Left"
+                                           VerticalAlignment="Stretch"
+                                           Fill="{Binding Path=(TextElement.Foreground),
+                                                          ElementName=Bd}" />
+                                <Path Width="3"
+                                      Height="6"
+                                      HorizontalAlignment="Right"
+                                      VerticalAlignment="Center"
+                                      Data="M0,0L0,6 3,3z"
+                                      Fill="{Binding Path=(TextElement.Foreground),
+                                                     ElementName=Bd}"
+                                      Stretch="Fill" />
+                            </Grid>
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <DataTrigger Binding="{Binding RelativeSource={RelativeSource Mode=FindAncestor,
+                                                                                      AncestorType={x:Type local:RsToolBar}},
+                                                       Path=HasOverflowItems}"
+                                     Value="False">
+                            <Setter TargetName="Overflow"
+                                    Property="UIElement.Visibility"
+                                    Value="Hidden" />
+                        </DataTrigger>
+                        <Trigger Property="UIElement.IsMouseOver" Value="True">
+                            <Setter TargetName="Bd"
+                                    Property="Border.Background"
+                                    Value="{ext:ThemeResource DockingGlyphBackgroundHoverKey}" />
+                            <Setter TargetName="Bd"
+                                    Property="TextElement.Foreground"
+                                    Value="{ext:ThemeResource DockingGlyphHoverKey}" />
+                        </Trigger>
+                        <Trigger Property="ToggleButton.IsChecked" Value="true">
+                            <Setter TargetName="Bd"
+                                    Property="Border.Background"
+                                    Value="{ext:ThemeResource DockingGlyphBackgroundPressedKey}" />
+                            <Setter TargetName="Bd"
+                                    Property="TextElement.Foreground"
+                                    Value="{ext:ThemeResource DockingGlyphPressedKey}" />
+                        </Trigger>
+                        <Trigger Property="UIElement.IsKeyboardFocused" Value="True">
+                            <Setter TargetName="Bd"
+                                    Property="Border.Background"
+                                    Value="{ext:ThemeResource DockingGlyphBackgroundHoverKey}" />
+                            <Setter TargetName="Bd"
+                                    Property="TextElement.Foreground"
+                                    Value="{ext:ThemeResource DockingGlyphHoverKey}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!--
+        Style for the drag thumb on a tool bar when the tool bars orientation is set to
+        horizontal.
+    -->
+    <Style x:Key="HorizontalToolBarThumbStyle"
+           TargetType="{x:Type Thumb}">
+        <Setter Property="Control.Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Thumb}">
+                    <Border Background="Transparent"
+                            Padding="{TemplateBinding Control.Padding}"
+                            SnapsToDevicePixels="True">
+                        <Rectangle>
+                            <Rectangle.Fill>
+                                <DrawingBrush TileMode="Tile"
+                                              Viewbox="0,0,5,4"
+                                              ViewboxUnits="Absolute"
+                                              Viewport="0,0,5,4"
+                                              ViewportUnits="Absolute">
+                                    <DrawingBrush.Drawing>
+                                        <GeometryDrawing Brush="{ext:ThemeResource PopupItemTextKey}">
+                                            <GeometryDrawing.Geometry>
+                                                <GeometryGroup>
+                                                    <GeometryGroup.Children>
+                                                        <RectangleGeometry Rect="0,0,1,1" />
+                                                        <RectangleGeometry Rect="4,0,1,1" />
+                                                        <RectangleGeometry Rect="2,2,1,1" />
+                                                    </GeometryGroup.Children>
+                                                </GeometryGroup>
+                                            </GeometryDrawing.Geometry>
+                                        </GeometryDrawing>
+                                    </DrawingBrush.Drawing>
+                                </DrawingBrush>
+                            </Rectangle.Fill>
+                        </Rectangle>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="UIElement.IsMouseOver" Value="True">
+                            <Setter Property="FrameworkElement.Cursor"
+                                    Value="SizeAll" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!--
+        Style for the drag thumb on a tool bar when the tool bars orientation is set to
+        vertical.
+    -->
+    <Style x:Key="VerticalToolBarThumbStyle"
+           TargetType="{x:Type Thumb}">
+        <Setter Property="Control.Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Thumb}">
+                    <Border Background="#00FFFFFF"
+                            Padding="{TemplateBinding Control.Padding}"
+                            SnapsToDevicePixels="True">
+                        <Rectangle>
+                            <Rectangle.Fill>
+                                <DrawingBrush TileMode="Tile"
+                                              Viewbox="0,0,4,5"
+                                              ViewboxUnits="Absolute"
+                                              Viewport="0,0,4,5"
+                                              ViewportUnits="Absolute">
+                                    <DrawingBrush.Drawing>
+                                        <GeometryDrawing Brush="{ext:ThemeResource PopupItemTextKey}">
+                                            <GeometryDrawing.Geometry>
+                                                <GeometryGroup>
+                                                    <GeometryGroup.Children>
+                                                        <RectangleGeometry Rect="0,0,1,1" />
+                                                        <RectangleGeometry Rect="0,4,1,1" />
+                                                        <RectangleGeometry Rect="2,2,1,1" />
+                                                    </GeometryGroup.Children>
+                                                </GeometryGroup>
+                                            </GeometryDrawing.Geometry>
+                                        </GeometryDrawing>
+                                    </DrawingBrush.Drawing>
+                                </DrawingBrush>
+                            </Rectangle.Fill>
+                        </Rectangle>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="UIElement.IsMouseOver" Value="True">
+                            <Setter Property="FrameworkElement.Cursor"
+                                    Value="SizeAll" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!--
+        Core control template for the tool bar type :-
+        x:Type={RSG.Editor.Controls.Commands.RsToolBar}
+    -->
+    <ControlTemplate x:Key="CoreToolBarTemplate"
+                     TargetType="{x:Type local:RsToolBar}">
+        <Grid SnapsToDevicePixels="True">
+            <Grid Name="OverflowGrid"
+                  HorizontalAlignment="Right">
+                <ToggleButton Name="OverflowButton"
+                              AutomationProperties.AutomationId="Toolbar Options"
+                              AutomationProperties.Name="Toolbar Options"
+                              ClickMode="Press"
+                              InputMethod.IsInputMethodSuspended="True"
+                              IsChecked="{Binding Path=IsOverflowOpen,
+                                                  Mode=TwoWay,
+                                                  RelativeSource={RelativeSource TemplatedParent}}"
+                              Style="{StaticResource ToolBarHorizontalOverflowButtonStyle}">
+                    <ToggleButton.ToolTip>
+                        <ToolTip Content="{Binding RelativeSource={RelativeSource TemplatedParent},
+                                                   Path=Header}"
+                                 ContentStringFormat="{}{0} Toolbar Options" />
+                    </ToggleButton.ToolTip>
+                </ToggleButton>
+            </Grid>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Name="ShifterColumn"
+                                      Width="10" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Name="ShifterRow"
+                                   Height="10" />
+                </Grid.RowDefinitions>
+                <Border Background="{TemplateBinding Control.Background}"
+                        BorderBrush="{TemplateBinding Control.BorderBrush}"
+                        BorderThickness="{TemplateBinding Control.BorderThickness}"
+                        CornerRadius="{TemplateBinding local:RsToolBar.CornerRadius}"
+                        Padding="{TemplateBinding Control.Padding}">
+                    <DockPanel KeyboardNavigation.TabIndex="1"
+                               KeyboardNavigation.TabNavigation="Local">
+                        <Thumb Name="ToolBarThumb"
+                               Width="8"
+                               Padding="2,3,1,3"
+                               Style="{StaticResource HorizontalToolBarThumbStyle}" />
+                        <ContentPresenter Name="ToolBarHeader"
+                                          Margin="4,0,4,0"
+                                          HorizontalAlignment="Center"
+                                          VerticalAlignment="Center"
+                                          ContentSource="Header"
+                                          SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" />
+                        <ToolBarPanel Name="PART_ToolBarPanel"
+                                      IsItemsHost="True"
+                                      SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" />
+                    </DockPanel>
+                </Border>
+            </Grid>
+        </Grid>
+        <ControlTemplate.Triggers>
+            <Trigger Property="IsInsideTray" Value="False">
+                <Setter TargetName="OverflowButton"
+                        Property="UIElement.Visibility"
+                        Value="Collapsed" />
+                <Setter TargetName="ToolBarThumb"
+                        Property="UIElement.Visibility"
+                        Value="Collapsed" />
+            </Trigger>
+            <Trigger Property="ShowHeader" Value="False">
+                <Setter TargetName="ToolBarHeader"
+                        Property="UIElement.Visibility"
+                        Value="Collapsed" />
+            </Trigger>
+            <Trigger Property="ToolBar.IsOverflowOpen" Value="True">
+                <Setter TargetName="ToolBarThumb"
+                        Property="UIElement.IsEnabled"
+                        Value="False" />
+            </Trigger>
+            <Trigger Property="ToolBarTray.IsLocked" Value="True">
+                <Setter TargetName="ToolBarThumb"
+                        Property="UIElement.Visibility"
+                        Value="Collapsed" />
+            </Trigger>
+
+            <Trigger Property="ToolBar.Orientation" Value="Horizontal">
+                <Setter TargetName="ShifterRow"
+                        Property="RowDefinition.Height"
+                        Value="0" />
+                <Setter Property="FrameworkElement.MinWidth"
+                        Value="0" />
+                <Setter Property="FrameworkElement.MinHeight"
+                        Value="24" />
+            </Trigger>
+            <Trigger Property="ToolBar.Orientation" Value="Vertical">
+                <Setter TargetName="ShifterColumn"
+                        Property="ColumnDefinition.Width"
+                        Value="0" />
+                <Setter Property="FrameworkElement.MinWidth"
+                        Value="24" />
+                <Setter Property="FrameworkElement.MinHeight"
+                        Value="0" />
+            </Trigger>
+            <Trigger Property="HeaderedItemsControl.Header" Value="{x:Null}">
+                <Setter TargetName="ToolBarHeader"
+                        Property="UIElement.Visibility"
+                        Value="Collapsed" />
+            </Trigger>
+            <DataTrigger Binding="{Binding ElementName=OverflowButton,
+                                           Path=Visibility}"
+                         Value="Collapsed">
+                <Setter TargetName="ShifterRow"
+                        Property="RowDefinition.Height"
+                        Value="0" />
+                <Setter TargetName="ShifterColumn"
+                        Property="ColumnDefinition.Width"
+                        Value="0" />
+            </DataTrigger>
+            <Trigger Property="UIElement.IsEnabled" Value="False">
+                <Setter Property="Control.Foreground"
+                        Value="{ext:ThemeResource PopupItemTextInactiveKey}" />
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <!--
+        Core control template for the tool bar type :-
+        x:Type={RSG.Editor.Controls.Commands.RsToolBarItem}
+    -->
+    <ControlTemplate x:Key="CoreToolBarItemTemplate"
+                     TargetType="{x:Type local:RsToolBarItem}">
+        <Border Name="Bd"
+                Height="Auto"
+                Margin="1,0,1,0"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Stretch"
+                Background="{TemplateBinding Control.Background}"
+                BorderBrush="Transparent"
+                BorderThickness="{TemplateBinding Control.BorderThickness}"
+                Padding="{TemplateBinding Control.Padding}"
+                SnapsToDevicePixels="True">
+            <Grid HorizontalAlignment="Stretch"
+                  VerticalAlignment="Stretch">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <Grid VerticalAlignment="Center">
+                    <ctrls:RsThemeImage Name="Image"
+                                        Width="16"
+                                        Height="16"
+                                        Margin="0,0,0,0"
+                                        IconBitmap="{Binding Icon}"
+                                        Visibility="Collapsed" />
+                </Grid>
+
+                <ContentPresenter Name="ContentPresenter"
+                                  Grid.Column="1"
+                                  Height="Auto"
+                                  Margin="4,-1,5,1"
+                                  HorizontalAlignment="Left"
+                                  VerticalAlignment="Center"
+                                  Content="{TemplateBinding Content}"
+                                  ContentStringFormat="{TemplateBinding ContentStringFormat}"
+                                  ContentTemplate="{TemplateBinding ContentTemplate}"
+                                  RecognizesAccessKey="True"
+                                  SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" />
+            </Grid>
+        </Border>
+        <ControlTemplate.Triggers>
+            <DataTrigger Binding="{Binding Path=IconBitmap,
+                                           RelativeSource={RelativeSource Self},
+                                           Converter={StaticResource NotNullConverter}}"
+                         Value="True">
+                <Setter TargetName="Image"
+                        Property="UIElement.Visibility"
+                        Value="Visible" />
+            </DataTrigger>
+            <Trigger Property="Content" Value="{x:Null}">
+                <Setter TargetName="ContentPresenter"
+                        Property="UIElement.Visibility"
+                        Value="Collapsed" />
+            </Trigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="ToggleButton.IsChecked" Value="True" />
+                    <Condition Property="IsEnabled" Value="True" />
+                </MultiTrigger.Conditions>
+                <Setter TargetName="Bd"
+                        Property="BorderThickness"
+                        Value="1" />
+                <Setter TargetName="Bd"
+                        Property="BorderBrush"
+                        Value="{ext:ThemeResource ContentBorderPressedKey}" />
+            </MultiTrigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="ToggleButton.IsChecked" Value="True" />
+                    <Condition Property="IsEnabled" Value="False" />
+                </MultiTrigger.Conditions>
+                <Setter TargetName="Bd"
+                        Property="BorderThickness"
+                        Value="1" />
+                <Setter TargetName="Bd"
+                        Property="BorderBrush"
+                        Value="{ext:ThemeResource ContentBorderInactiveKey}" />
+            </MultiTrigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+</ResourceDictionary>

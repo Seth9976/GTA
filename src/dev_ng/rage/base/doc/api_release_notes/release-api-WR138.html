@@ -1,0 +1,165 @@
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>navPathWaypointFinder::FindWaypoint() optionally takes an additional parameter. This is a pointer to an object in which information about an action to be performed on a path object is returned. This is only needed if the user requires path object support in the paths, so old code should compile and run just like before.<br><br>
+</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Field.cs and RepeatField.cs<br>  - ctor now accepts display name argument<br>  - added DisplayName property accessor<br><br>Sound.cs<br>  - GetField() -&gt; GetFields()<br>  - GetRepeatField() -&gt; GetRepeatFields()<br><br><br> <br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>api changes from current release</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>parManager::SaveFromStructure now takes an optional format argument<br><br>parManager::LoadObject no longer calls Init() on the object that's being loaded. This is a first step toward correct loading into a preallocated object. Without this, a preallocated object's pointer members would be set to NULL, so if they were already pointing to something the memory would be lost. Now the members aren't NULLed so the load loads into the already allocated memory.<br><br>Added parRTStructure::AddStructureInstance. Use this to add an instance of a parsable structure to a parRTStructure.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>The code that we generate to register each structure with the parser manager, the parser_Register() function, used to check that the base class and any contained classes had been registered first. If they had not been, it would register them. This was potentially dangerous in that it hides where memory might be allocated. So now it asserts that the base and contained classes have been registered instead of registering them itself. The net effect is that if you see an assert like "Foo must be registered before Bar" it means that you need to reorder your REGISTER_PARSABLE_CLASS macro invocations, or add missing ones.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>saveSoundWindowControlCompositeStart() - new method</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p><b>void xact2System::SetEffectOutputVolume(int fxIndex, XAUDIOCHANNELVOLUME channelVolume);<br>void audSfx::SetEffect(int fxIndex, bool shouldTrackSourcePosition);<br>void audStream::SetEffect(int fxIndex, bool shouldTrackSourcePosition);<br>void audVoiceSfx::SetEffect(int fxIndex, bool shouldTrackSourcePosition);<br>void audVoiceStream::SetEffect(int fxIndex, bool shouldTrackSourcePosition);<br>void audControl::SetEffect(int fxIndex, bool shouldTrackSourcePosition);<br></b></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>See sample_vehicle for usage.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Code using classes and other types from 'rage/suite/tools/ainavigationbuild' may need to add "ai::" to find the symbols inside the namespace.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>PHSIM-&gt;ProfileDraw() is now available in __PFDRAW builds. No changes are required, but to get the new features, replace the call to PHLEVEL-&gt;ProfileDraw(). Don't call them both, the simulator tells the level to draw.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>added optional text string param to qaBugstarInterface::CreateBug()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Code using classes and other types from 'rage/suite/tools/ainavigationbuild' may need to add "ai::" to find the symbols inside the namespace.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>added qaBug::SetDescription(const char*,...)<br><br>added qaBugstarInterface::CreateBug(qaBug&)<br><br>added optional "description" text to the original CreateBug()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New last optional parameter to AttachObjects and AttachObjectToWorld, float length.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New versions of AttachObjects and AttachObjectToWorld that accept world positions for both ends of the constraint.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Code using the navBuildNodeMesh, navBuildLoader, navBuildWorldFactory, and navMeshWorldBuilderWorld classes might have to add a #include "ainavigationbuild/rmworld.h".<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>- added crBoneData::Rename()<br>- changed crBoneData::InitMirror() to be public<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>- added crBoneData::Rename()<br>- changed crBoneData::InitMirror() to be public<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>The constructor of navMeshWorldBuilder no longer takes a default path.<br><br>navMeshWorldBuilder doesn't do as much initialization as before. This would only make a difference for a user that didn't go through navMeshWorldBuilderApp.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Code using navBuildMesh::AddBound(const phBoundGeometry &, ...) should work like before since the new AddBound() function is compatible and phBound is a base class of phBoundGeometry. However, the user might need to add a #include "phbound/boundgeom.h" so that the compiler knows about the inheritance. The same applies to code using navMeshBuilder::AddBound().<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added deVertex::CountSharpEdges and deEdge::IsSharp. An edge is sharp if it forms the border of a discontinuity (i.e. if the wedges on the two sides of either end point don't match, or if it is a boundary edge)<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>phSimulator::Update() now requires a time step argument (TIME.GetSeconds() from system/timemgr.h).</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>KEYBOARD class now works on a keyboard plugged directly into a xenon.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Replaced rlGamer& parameters with rlGamer* parameters.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Removed IsReady()/SetReady() methods.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added GetFieldDataType()<br><br>Added GetFieldData()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Addet SetPublicData()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added QueryPublicData()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>For grcState::SetBlendSet, Removed grcbsSub (which was implemented as a reverse subtract for some reason) and replaced it with grcbsSubtract, and added grcbsReverseSubtract, grcbsMin, and grcbsMax.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>grmModel::GetSkinFlag, SetSkinFlag.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>KillConnection() and KillAllConnections() are now protected.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>No visible changes in higher-level code, but PSN build now works with and requires the 0_4_0 beta SDK.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Implemented grcTexture::LockRect / UnlockRect for Xenon.<br></p>
+<!--END_BLOCK:API CHANGES-->

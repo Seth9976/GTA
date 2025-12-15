@@ -1,0 +1,445 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR197 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.2900.2963" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Michael Erickson<BR><B>Sent:</B> Thursday, October 05, 2006 
+6:38 PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> 
+RAGE - WR197 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P><FONT face="Times New Roman">RAGE users,</FONT> </P>
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the WR197 release of RAGE.&nbsp; 
+</FONT><BR><FONT face="Times New Roman" color=#000000>This list is intended to 
+capture changes that end-users of Rage should be aware of – e.g. changes to 
+</FONT><BR><FONT face="Times New Roman" color=#000000>API, functionality, module 
+structure, resource versions, command-lines, code semantics, supported external 
+tools, etc.&nbsp; </FONT></P>
+<P><FONT face=Tahoma 
+size=2>_____________________________________________<BR></FONT><BR><B><FONT 
+face=Arial color=#0000ff>Miscellaneous</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">All 2003-compatible vcproj and sln files have 
+  been removed from rage, except for the new megavcproj's.</FONT> 
+  <LI><FONT face="Times New Roman">All _dbr_2005 files have been removed, the 
+  savings didn't seem particularly significant.</FONT> 
+  <LI><FONT face="Times New Roman">In order to reduce the number of vcproj files 
+  in our toplevel solutions, there is a new utility ProjBuilder which constructs 
+  nested project files out of text descriptions. See 
+  rage\base\src\RageGraphics.txt for an example.</FONT> 
+  <LI><FONT face="Times New Roman">There are now makefile.txt files in many 
+  directories that contain makefile.bat's. Their format is obvious; please keep 
+  any changes to makefile.bat in sync there as well. These are used by 
+  megavcproj's, which in turn all get rebuilt by rage\top\genragevcproj.bat, 
+  which is automatically called by rage\top\genprojallallall.bat.</FONT> 
+  <LI><FONT face="Times New Roman">I have no problem with projects keeping their 
+  own versions of megavcproj files based on what they need on the main dev 
+  branch; it helps us see who is using what. (So, for example, there could be a 
+  rage\base\src\MC4RageMisc.txt).</FONT> 
+  <LI><FONT face="Times New Roman">If you add new .txt files, make sure you add 
+  both </FONT><FONT face="Times New Roman" color=#000000>vcproj files</FONT> 
+  <FONT face=Arial color=#000000 size=2>and the guid file</FONT><FONT 
+  face="Times New Roman" color=#000000>. Also</FONT> <FONT 
+  face="Times New Roman">don't forget to add the makefile.txt files in any 
+  nested directories.</FONT> 
+  <LI><FONT face="Times New Roman">For a more complex example, see 
+  rage\naturalmotion\NaturalMotion.txt.</FONT> 
+  <LI><FONT face="Times New Roman">(qa_physics sample_atl sample_audio 
+  sample_bank sample_cranimation sample_crbody sample_creature 
+  sample_curve)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">ProjBuilder now correctly detects name 
+    collisions between .c and .cpp files (anything in a Files section without an 
+    .h extension gets the extension stripped before going into the hash table). 
+    </FONT>
+    <LI><B><FONT face="Times New Roman">You need ProDG v.1.6.12RC1 or higher to 
+    build PS3 now.</FONT></B><FONT face="Times New Roman"> This version removes 
+    C++-specific flags from .c file compiles, allowing us to eliminate our 
+    clunky post_makefile step for zlib and others. (The post_makefile now prints 
+    a message telling you about the new VSI version but otherwise doesn't do 
+    anything). </FONT>
+    <LI><FONT face="Times New Roman">This in turn allowed me to move zlib into 
+    RageCore where it belonged (which required a rename of file/compress.cpp to 
+    file/ficompress.cpp), and jpeg into RageGraphics. Did another 
+    genrpojallallall (which is much faster these days now that we're only doing 
+    one vcproj per directory instead of three). </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">(build)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added easier-to-type alias for 
+    ProjBuilderHelper, pbh.bat. You can now run ProjBuilderHelper with no 
+    parameters and if it's in a directory containing a makefile.txt, it 
+    processes it correctly to produce a standalone project file.<STRIKE> 
+    </STRIKE></FONT>
+    <LI><FONT face="Times New Roman">The other main difference is that all 
+    output is created under obj\ and lib\ directories like the megavcprojs, 
+    which should keep things better organized. </FONT>
+    <LI><FONT face="Times New Roman">Eventually this will obviate the need for 
+    makefile.bat in many or most situations, but I've done enough damage to the 
+    build stability lately. I just got tired of the millionth person complaining 
+    about how changes have to be kept in synch in both makefile.bat and 
+    makefile.txt. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">(fragment) Removed DamagePassesThrough 
+  widget, since it seemed unlikely that it would be useful to people tuning 
+  fragments. It is now a hidden flag that is set automatically for "fake" 
+  children created via multiple bounds being attached to one child. Now, the 
+  presence of that flag now suppresses the creation of the damage-related 
+  widgets.</FONT> 
+  <LI><FONT face="Times New Roman">(flash)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added CountLines command (originally 
+    requested by Pong). This counts the number of lines that a text box will use 
+    given a font and some text. </FONT>
+    <LI><FONT face="Times New Roman">Also removed what appeared to be a hack 
+    that stored functions in a static array that never shrunk even after a movie 
+    was deleted.</FONT> 
+    <LI><FONT face="Times New Roman">Also integrating Ryan Mack's change that 
+    gets rid of access counters since he switched Flash to use maps instead of 
+    arrays.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(src build)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">genslnx now looks for _2005 suffix on 
+    mega-vcproj files for consistency. ProjBuilder supports include path 
+    specifications, and also generates 2003-compatible vcproj files. RageCore, 
+    etc are now the 2003 versions, and RageCore_2005, etc are the 2005 versions. 
+    </FONT>
+    <LI><FONT face="Times New Roman">Unfortunately we still need some 2003 
+    support for the 3DSMax exporter.</FONT><STRIKE> </STRIKE></LI></UL>
+  <LI><FONT face="Times New Roman">(src build art artlua include nmmath nmutils 
+  naturalmotion fragmentnm hsm nmcurve rockstar top)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">ProjBuilder now supports Defines keyword 
+    like old XDEFINE in makefile.bat. Some changes to directory traversal so 
+    that nested makefile.txt's can work. </FONT>
+    <LI><FONT face="Times New Roman">Added a megavcproj for NaturalMotion; this 
+    one is a little bit different, it lives at 
+    rage\naturalmotion\NaturalMotion[_2005].vcproj and correctly handles the 
+    unique include and src layout with additional makefile.txt's to chain 
+    everything together.</FONT><STRIKE></STRIKE><STRIKE> </STRIKE></LI></UL>
+  <LI><FONT face="Times New Roman">(qa_physics sample_atl sample_audio 
+  sample_bank sample_cranimation sample_crbody)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">genproj.bat no longer makes non-2005 vcproj 
+    or sln or _dbr_ versions (the latter didn't seem to make much difference on 
+    loading times, and the new combined vcproj's should prove superior). </FONT>
+    <LI><FONT face="Times New Roman">New switch to genprojallallall, -cleanup, 
+    causes it to p4 delete these same vcproj and sln files.</FONT> 
+    <LI><FONT face="Times New Roman">Note that</FONT><B> <FONT 
+    face="Times New Roman">only directories under makefile.bat 
+    control</FONT></B><FONT face="Times New Roman"> were affected by these 
+    changes.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(input) Integ north's "read input history" 
+  modifications from their branch. </FONT>
+  <LI><FONT face="Times New Roman">(file build)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added new function 
+    fiDeviceTcpIp::WaitForNetworkReady. Call this automatically on every 
+    fiDeviceTcpIp::Connect. End result is that RFS should be much more reliable 
+    on PS3 because we don't try to connect until we have an IP address. However, 
+    if you're not using any networking at all, you don't pay for the delay 
+    (about 4.5 seconds for me at least). </FONT>
+    <LI><FONT face="Times New Roman">(In other words, if you wait as long as 
+    possible before trying to use the network, it will typically be ready before 
+    you need it) </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">(qa_physics sample_atl sample_audio 
+  sample_bank sample_cranimation sample_crbody ) Added -lnetctl_stub dependency 
+  required by latest code.</FONT> 
+  <LI><FONT face="Times New Roman">(build src vehbase vehdyna top)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">megavcproj (well, not really, it's only two 
+    directories) for vehicle code.</FONT> 
+    <LI><FONT face="Times New Roman">Also added ProjBuilderHelper which 
+    constructs both 2003 and 2005 format vcproj files, and can handle multiple 
+    files per invokation for simplicity.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(devcam gizmo obsolete ptcore qa src build 
+  event eventtypes fragment rmptfx rageViewer)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Almost everything in rageViewer depends on 
+    megavcprojs now. </FONT>
+    <LI><FONT face="Times New Roman">Added obsolete to RagePhysics because the 
+    archmgr still depends on that module (should probably just switch to atMap 
+    instead).</FONT> 
+    <LI><FONT face="Times New Roman">Must to Eugene's chagrin, I added 
+    RageSuiteMisc, which somewhat arbitrarily bundles fragment, rmptx, event, 
+    and eventtypes together (which caused some rename headaches I had to fix). 
+    In practice these are all separate modules that just tend to get used at the 
+    same time.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(fx2cgtranslator) Reinstated +w (always 
+  writable on client) bit here too.</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tester / samples / vewiers</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(speedtree)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">SpeedTree trees now support resourcing. 
+    Currently this only works when resourced on the same platform. </FONT>
+    <LI><FONT face="Times New Roman">If you 
+    set<BR>speedTreeDataMgr::GetInstance().SetUseAutoResource();<BR>then when 
+    loading a tree it will check to see if a resourced version is there, and if 
+    not it will create it. The trees still support all the functionality they 
+    did before without any dependancy on IDV's code or structures.</FONT> 
+  </LI></UL>
+  <LI><FONT face="Times New Roman">(speedtree) Now supports offline resourcing 
+  of trees</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tools</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(GeoEdit)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added data bindings for the controls 
+</FONT>
+    <LI><FONT face="Times New Roman">(these don't set the UseInheritedValue flag 
+    yet) </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">(GeoEdit) Changed the GeoDataBinding objects 
+  to establish a binding between a GeoTypeMemberBase and a control, rather than 
+  between a generic object and a control. This is a little safer, and lets us 
+  set the UseInheritedValue flag on the member whenever the control's value 
+  changes.</FONT> 
+  <LI><FONT face="Times New Roman">(rageTextureConverter rageTextureLib)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Adding support for composing multiple 
+    exposure textures. </FONT>
+    <LI><FONT face="Times New Roman">Switched over to using the rage sysParam 
+    system for parsing cmd line arguments </FONT>
+    <LI><FONT face="Times New Roman">Cleaned up some depricated portions of the 
+    codebase. </FONT><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>ATL</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(atl) Added optional parameter to find(), 
+  lower_bound(), upper_bound() that, upon return, will contain the cost of the 
+  operation measured in number of nodes visited. </FONT><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Graphics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(sample_grcore grcore grconvert bink) Added 
+  new optional TextureCreateParams structure to the two (non-render-target) 
+  texture creation functions. This currently lets you override memory location 
+  (system or video) and whether it is linear or tiled.</FONT> 
+  <LI><FONT face="Times New Roman">(grcore) Latest versions of gcm hud work with 
+  immediate mode, so re-enable it by default but keep the code around in case we 
+  need it again.</FONT> 
+  <LI><FONT face="Times New Roman">(grcore) SetIndex will byte swap the index if 
+  required</FONT> 
+  <LI><FONT face="Times New Roman">(grcore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Byte swapping is added to the vertex 
+    buffers other than SetVertex. If you do not use set vertex you need to call 
+    </FONT>
+    <LI><FONT face="Times New Roman">vertexBuffer-&gt;ByteSwap( VertexNumber ) 
+    </FONT>
+    <LI><FONT face="Times New Roman">To swap the bytes for the vertex buffer, it 
+    will only do this if the global byte swapping is enabled. An example of this 
+    is in speedtree\treedata.cpp</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(shadercontrollers) Add widgets for 
+  reflection plane</FONT> 
+  <LI><FONT face="Times New Roman">(flash src rmdraw rmocclude rmportal 
+  spatialdata text build top) Added RageGraphics2 which contains grshadowmap, 
+  spatialdata, text, flash, rmocclude, rmdraw, and 
+  rmportal.</FONT><STRIKE></STRIKE> 
+  <LI><FONT face="Times New Roman">(srorc) Srorc now supports offline resourcing 
+  of speedtree .spt files. It also takes in a texture excludelist( texdict ) 
+  parameter to so the speedtree asset is built without the files in the texture 
+  list</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>RAG and Bank</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(rag sample_bank bank ragCompression ragUi 
+  ragWidgets)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added WidgetData/bkData and related code 
+    </FONT>
+    <LI><FONT face="Times New Roman">Fixed bug in CompressionFactory.Decompress( 
+    byte[], length ) when the length of the byte array differed from length 
+    </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">(rag ragCompression ragCore ragUi 
+  ragWidgetPage ragWidgets)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Rag changes: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Removed all postbuild steps! </FONT>
+      <LI><FONT face="Times New Roman">Fixed some problems with DLL loading. 
+      </FONT>
+      <LI><FONT face="Times New Roman">rag now works if run from a directory w/o 
+      a Plugins/ subdir. </FONT>
+      <LI><FONT face="Times New Roman">Rag only loads DLLs as plugins if they 
+      contain a type that implements ragCore.IViewPlugin or 
+      IWidgetPlugin</FONT>&nbsp;<FONT face=Arial color=#0000ff size=2></FONT> 
+      <FONT face="Times New Roman">(and only if the type is non-abstract) 
+</FONT>
+      <LI><FONT face="Times New Roman">Removed limit of 1000 pixels for the 
+      maximum width of a dockable window. </FONT>
+      <LI><FONT face="Times New Roman">Switched a message box to use our new 
+      ErrorDialog </FONT>
+      <LI><FONT face="Times New Roman">Fixed a potential bug where we could try 
+      to send a message on a non-existant pipe. 
+</FONT><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Scripting</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(scripts) Made the 
+  ModulesToAutomaticallyLoadAndSource variable understand environment 
+  variables</FONT> 
+  <LI><FONT face="Times New Roman">(scriptcompiler) Reinstated +w bit (always 
+  writable on client) that got lost in the ktext-&gt;text fix yesterday.</FONT> 
+  <LI><FONT face="Times New Roman">(scripts) Made the MTL menu always 
+  appear</FONT> 
+  <LI><FONT face="Times New Roman">(scripts) Added an "Expand Textures" 
+  button.</FONT> 
+  <LI><FONT face="Times New Roman">(scripts) added a skeleton mirroring about 
+  z-axis tool that takes axis angles, joint orients and rotation order into 
+  account.</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>AI</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(aiveh)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Finished second pass at 3D raceline 
+    calculations. Breaks gravity into fwd, lateral, and down components based on 
+    the polygon normal and computes the effect on traction and acceleration. 
+    Also computes vertical curvature based on change in polygon normals and the 
+    effect on traction as the tires have more or less downward force. </FONT>
+    <LI><FONT face="Times New Roman">At the moment, the car will always try to 
+    stay on the ground which causes the AI to drive a bit slower overall. Third 
+    pass (should be done today) lets the AI catch air as long as it doesn't need 
+    to turn more than a very small amount during its hangtime. 
+  </FONT><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Audio</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(audiohardware audiosoundtypes)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added support for overlapped playback of 
+    child streams beneath a SequentialStreamingSound, using a new overlap 
+    attribute within metadata. </FONT>
+    <LI><FONT face="Times New Roman">NOTE: This has necessitated a change to the 
+    general sound definitions, which have been updated in the RAGE sample assets 
+    AB project. Please grab this file and rebuild the sounds for your project 
+    when grabbing this code change. </FONT>
+    <LI><FONT face="Times New Roman">I have upated the sounds.dat files for PC 
+    and PS3 for the sample projects (the Xenon version was already locked by 
+    another user.) </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">(sample_audio) Removed defunct weather and 
+  time of day test widgets and added a new sound name widget. This sample should 
+  hopefully be replaced by support for stream auditioning in rave via a large 
+  streaming slot in the runtime remote control code.</FONT> 
+  <LI><FONT face="Times New Roman">(audioscriptsoundtypes 
+  audiosoundtypes)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added a new flag to the IfSound that forces 
+    it to choose a child on init (rather that playback) when set. </FONT>
+    <LI><FONT face="Times New Roman">Fixed bugs related to overlapped playback 
+    within the SequentialStreamingSound. </FONT>
+    <LI><FONT face="Times New Roman">NOTE: This change requires that your sounds 
+    are rebuilt after grabbing the new ScriptSoundDefinitions.xml.</FONT> 
+  </LI></UL>
+  <LI><FONT face="Times New Roman">(audioscriptsoundtypes 
+  audiosoundtypes)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added AttackTime to BaseSound. This is 
+    specified in metadata but can also be overridden by code. This necessitated 
+    changes to the way RemoveMyselfFromHierarchy() works, since a sound in its 
+    attack phase canÆt be removed. Sounds that want to remove themselves from 
+    hierarchy must now store the child sound to replace them in the chain as the 
+    first element of their child sounds array. Currently IfSound only does this 
+    if it picks its True branch, IÆll optimise for the False branch later once 
+    IÆve verified this new code in GTA. </FONT>
+    <LI><FONT face="Times New Roman">Both the simple attack and simple release 
+    now use audCurves rather than hardcoded linear interpolation û projects must 
+    now set up appropriate curves named DEFAULT_ATTACK_CURVE and 
+    DEFAULT_RELEASE_CURVE or audSound::InitClass() will assert. </FONT>
+    <LI><FONT face="Times New Roman">You will need to pick up new 
+    GeneralSoundDefinitions.xml from RAGE AB when you grab this code.</FONT> 
+    </LI></UL>
+  <LI><FONT face="Times New Roman">(bin audbuildcommon audbuildmanager 
+  audrpfbuilder audspeechbuilder audwaveslotbuilder audxslbuilder) - new 
+  post-build audio step to generate wave packs tagged as RPFs 
+</FONT><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(physics) Virtualized ApplyImplicitForce() 
+  for overriding by phArticulatedCollider.</FONT> 
+  <LI><FONT face="Times New Roman">(physics) Made the new island sleep system 
+  make sure that the all-done-sleeping flag is false when any collider is 
+  permanently active, to cover a single collider with a constraint that 
+  otherwise didn't have all-done-sleeping turned off </FONT>
+  <LI><FONT face="Times New Roman">(vehdyna)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrate changes form MC4 </FONT>
+    <LI><FONT face="Times New Roman">Widgets - Display the target speed of each 
+    gear (mph)</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(phbound phbullet physics)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Support for one-level nested composite 
+    bounds. This is kind of hacked in, but allows the test case sent to us by 
+    NaturalMotion to work, with feet made of multiple spheres. </FONT>
+    <LI><FONT face="Times New Roman">Added some more detailed collison timers to 
+    the ph Bullet EKG page, breaking down GJK vs. support functions vs. 
+    penetration solver.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(fragment) Sandy pointed out that fake 
+  fragment children (the ones that are created in response to multiple bounds 
+  being on a particular fragment child) do not work well with the damage system. 
+  If damage occurs to one of them, it can never have any effect because we can't 
+  associate damaged meshes with them or damaged physical versions. So, with this 
+  change the damage will "pass through" to the first child of the group. The 
+  first child of the group may not be the correct child if multiple children 
+  within a single group each have multiple bounds...so that is not yet 
+  supported. </FONT>
+  <LI><FONT face="Times New Roman">(sample_physics phbound) Added drawing for 
+  curved edges on curved geometry bounds (works with Bullet only)</FONT> 
+  <LI><FONT face="Times New Roman">(pheffects physics) Implemented explosion 
+  instance behaviors for BULLET_COLLISION == 1 by simply applying a force 
+  immediately from within the behavior. In order for that to work, an assert had 
+  to be removed from phSimulator::ApplyImpetus, but that assert was suspected of 
+  being redundant anyway. The only thing we have thought of that might go wrong 
+  is that objects awakened by such an impetus might not collide with everything 
+  they should on the first frame they are activated.</FONT> 
+  <LI><FONT face="Times New Roman">(fragment) Added new breaking command - 
+  BreakOffAboveGroup() that takes a group index rather than a component index 
+  and is the preferred method for breaking (because it does less work) when you 
+  already have a group index.</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Animation</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(crstyletransfer) Added a list of "notes" 
+  about generating and applying styls. Includes assumptions, caveats, and 
+  recommendations. </FONT>
+  <LI><FONT face="Times New Roman">(crmotiontree crstyletransfer) Added get 
+  blend weight to style player </FONT>
+  <LI><FONT face="Times New Roman">(crmotiontree)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added very basic extrapolation node (no 
+    requester yet). </FONT>
+    <LI><FONT face="Times New Roman">Added empty expression node, doesn't do 
+    anything yet. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">(crclip)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added more properties types; int, vector3, 
+    quaternion, matrix34, string. </FONT>
+    <LI><FONT face="Times New Roman">Copy and pasting fest. Thought about using 
+    templates, or some macro trickery... but neither option looked particularly 
+    pretty. There's a very limited set of basic property types, most already 
+    covered, can only think of a couple more probable candidates. 
+</FONT></LI></UL>
+  <LI><FONT face="Times New Roman">(sample_styletransfer) Switched to using zup, 
+  changed a couple of other parameters. </FONT>
+  <LI><FONT face="Times New Roman">(styletools)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added additional parameters to apply style 
+    tool. </FONT>
+    <LI><FONT face="Times New Roman">Added blendweight, disableheuristric, 
+    confidence, preference and zup to apply style. See applystyle -help for 
+    details. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">(sample_styletransfer crstyletransfer 
+  styletools)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Reversed sense of heuristic flag. Default 
+    is to have heuristic disabled. </FONT>
+    <LI><FONT face="Times New Roman">Added default parameters to 
+    sample_styletransfer so it works with no parameters (if you have latest 
+    assets from AB).</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(cliptools)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added new clip tools; clipedit and 
+    clipdump. </FONT>
+    <LI><FONT face="Times New Roman">Empty, don't do anything (except compile) 
+    at the moment. </FONT><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Particles</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(rmptfx) Added SetEvolutionTime(const 
+  char*,float) variation to set evo time by evo name </FONT>
+  <LI><FONT face="Times New Roman">(rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added public void* m_UserData to 
+    ptxEffectInst for generic purpose use </FONT>
+    <LI><FONT face="Times New Roman">m_UserData is cleared in constructor and 
+    when RMPTFXMGR hands out an instance via RMPTFXMGR.GetEffectInst 
+    </FONT><BR></LI></UL></LI></UL></BODY></HTML>

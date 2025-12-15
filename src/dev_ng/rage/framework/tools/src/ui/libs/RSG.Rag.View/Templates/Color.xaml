@@ -1,0 +1,48 @@
+﻿<!--
+    <copyright file="Color.xaml" company="Rockstar">
+    Copyright © Rockstar Games 2014. All rights reserved
+    </copyright>
+-->
+
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:RSG.Rag.View"
+                    xmlns:rsg="http://schemas.rockstargames.com/2013/xaml/editor"
+                    xmlns:vm="clr-namespace:RSG.Rag.ViewModel.Widgets;assembly=RSG.Rag.ViewModel">
+
+    <rsg:BooleanToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+    
+    <DataTemplate DataType="{x:Type vm:ColorViewModel}">
+        <local:WidgetControl>
+            <UniformGrid Rows="1">
+                <rsg:RsIntegerSpinner Value="{Binding Red}"
+                                      Foreground="Red"
+                                      Minimum="0"
+                                      Maximum="255"
+                                      Step="1" />
+
+                <rsg:RsIntegerSpinner Value="{Binding Green}"
+                                      Foreground="Green"
+                                      Minimum="0"
+                                      Maximum="255"
+                                      Step="1"
+                                      Margin="5,0,0,0" />
+
+                <rsg:RsIntegerSpinner Value="{Binding Blue}"
+                                      Foreground="Blue"
+                                      Minimum="0"
+                                      Maximum="255"
+                                      Step="1"
+                                      Margin="5,0,0,0" />
+
+                <rsg:RsIntegerSpinner Value="{Binding Alpha}"
+                                      Visibility="{Binding Path=ShowAlpha,
+                                                          Converter={StaticResource BoolToVisibilityConverter}}"
+                                      Minimum="0"
+                                      Maximum="255"
+                                      Step="1"
+                                      Margin="5,0,0,0" />
+            </UniformGrid>
+        </local:WidgetControl>
+    </DataTemplate>
+</ResourceDictionary>

@@ -1,0 +1,13 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- =============================================================================== -->
+    <!-- Explains how to render a single option group                                    -->
+    <!-- =============================================================================== -->
+    <Style x:Key="OptionGroupStyle" TargetType="MenuItem">
+        <Setter Property="Header" Value="{Binding GroupName}"/>
+        <Setter Property="ToolTip" Value="{Binding ToolTip}"/>
+        <Setter Property="ItemsSource" Value="{Binding Options}"/>
+    </Style>
+
+</ResourceDictionary>

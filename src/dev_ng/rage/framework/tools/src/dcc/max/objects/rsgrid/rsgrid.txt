@@ -1,0 +1,26 @@
+Project helpers
+Template max_configurations.xml
+
+OutputFileName rsgrid.dlo
+ConfigurationType dll
+
+WarningsAsErrors false
+WarningLevel 3
+
+EmbeddedLibAll comctl32.lib core.lib geom.lib gfx.lib maxutil.lib mesh.lib Paramblk2.lib
+
+Files {
+	Folder "Header Files" { 
+		gridhelp.h
+		helpers.h
+		resource.h
+	}
+	Folder "Resource Files" {
+		helpers.rc
+	}
+	Folder "Source Files" {
+		gridhelp.cpp
+		helpers.cpp
+		helpers.def
+	}	
+}

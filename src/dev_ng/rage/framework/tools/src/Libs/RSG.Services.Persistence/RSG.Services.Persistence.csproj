@@ -1,0 +1,104 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{57C9303F-C68B-44F3-BC7C-A0FD51D869ED}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RSG.Services.Persistence</RootNamespace>
+    <AssemblyName>RSG.Services.Persistence</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.ServiceModel.Activation" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Logging\UniversalLogLogger.cs" />
+    <Compile Include="Logging\UniversalLogLoggerFactory.cs" />
+    <Compile Include="SQLiteServiceHostFactory.cs" />
+    <Compile Include="MySQLServiceHostFactory.cs" />
+    <Compile Include="Data\DomainEntityBase.cs" />
+    <Compile Include="Data\IDomainEntity.cs" />
+    <Compile Include="Data\IHasCreatedInformation.cs" />
+    <Compile Include="Data\IHasModifiedInformation.cs" />
+    <Compile Include="Exceptions\SchemaValidationException.cs" />
+    <Compile Include="Listeners\AuditEventListener.cs" />
+    <Compile Include="Mappings\DomainEntityBaseMap.cs" />
+    <Compile Include="Migrations\DatetimeMigrationAttribute.cs" />
+    <Compile Include="Migrations\DatabaseMigrator.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="TransactionalService.cs" />
+    <Compile Include="TransactionalServiceBehaviour.cs" />
+    <Compile Include="TransactionalServiceHost.cs" />
+    <Compile Include="TransactionalServiceContextExtension.cs" />
+    <Compile Include="TransactionalServiceContextInitializer.cs" />
+    <Compile Include="TransactionalServiceHostFactory.cs" />
+    <Compile Include="Transactions\ITransactionManager.cs" />
+    <Compile Include="Transactions\ITransactionManagerFactory.cs" />
+    <Compile Include="Transactions\TransactionManager.cs" />
+    <Compile Include="Transactions\TransactionManagerFactory.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\..\..\..\..\..\3rdParty\dev\libs\fluentmigrator-1.3.0\src\FluentMigrator.Runner\FluentMigrator.Runner.csproj">
+      <Project>{cb468ad6-60c2-42e9-b3b0-01968ef94c65}</Project>
+      <Name>FluentMigrator.Runner</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\..\..\..\3rdParty\dev\libs\fluentmigrator-1.3.0\src\FluentMigrator\FluentMigrator.csproj">
+      <Project>{fd9410f9-6fea-47f7-a78e-b4f6fb0539b8}</Project>
+      <Name>FluentMigrator</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\..\..\..\3rdParty\dev\libs\nhibernate-4.0.0.GA\src\NHibernate\NHibernate.csproj">
+      <Project>{5909bfe7-93cf-4e5f-be22-6293368af01d}</Project>
+      <Name>NHibernate</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Base\RSG.Base.csproj">
+      <Project>{b7441053-e1c0-47de-b9b1-3b1e8f1f46ee}</Project>
+      <Name>RSG.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Configuration\RSG.Configuration.csproj">
+      <Project>{b1b3a5e2-b31a-4801-86f9-561fd0c3f873}</Project>
+      <Name>RSG.Configuration</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RSG.Services.Configuration\RSG.Services.Configuration.csproj">
+      <Project>{327d8793-55e0-4a47-a6ff-2ea2648a0b8e}</Project>
+      <Name>RSG.Services.Configuration</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

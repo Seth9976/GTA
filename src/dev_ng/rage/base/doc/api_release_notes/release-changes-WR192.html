@@ -1,0 +1,146 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR192 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.2900.2963" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Michael Erickson<BR><B>Sent:</B> Thursday, August 31, 2006 
+5:05 PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> 
+RAGE - WR192 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P><FONT face="Times New Roman">RAGE users,</FONT> </P>
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the WR192 release of RAGE.&nbsp; 
+</FONT><BR><FONT face="Times New Roman" color=#000000>This list is intended to 
+capture changes that end-users of Rage should be aware of – e.g. changes to 
+</FONT><BR><FONT face="Times New Roman" color=#000000>API, functionality, module 
+structure, resource versions, command-lines, code semantics, supported external 
+tools, etc.&nbsp; </FONT></P>
+<P><FONT face=Tahoma 
+size=2>_____________________________________________<BR></FONT><BR><B><FONT 
+face=Arial color=#0000ff>Miscellaneous</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(data) Added a variant of datDecompress that 
+  takes the maximum size of the destination buffer.</FONT> 
+  <LI><FONT face="Times New Roman">(data) Added 
+  NET_MAX_BYTE_SIZEOF_CONNECTION_RESPONSE_DATA</FONT> 
+  <LI><FONT face="Times New Roman">(build, shaders, bin) Reinstated previous 
+  method of doing preload.list as a custom build step, except it's smart enough 
+  to use shaderpath env var now; genprojx now respects SHADERPATH anywhere in a 
+  custom build file, not just in the outputs section. makeshader.bat no longer 
+  bootstraps the output directory or copies preload.list because the workspace 
+  in devstudio should handle all of that correctly now and always guarantee the 
+  preload.list is properly copied even if all shaders were otherwise 
+  up-to-date.</FONT> 
+  <LI><FONT face="Times New Roman">(pcbuild/bin)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">added perforce client bootstrap scripts and 
+    an example that maps a copy of the rage trunk into c:\soft_rage</FONT> 
+    <LI><FONT face="Times New Roman">C:/pcbuild/bin:</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">InstallClient.bat Locally Added</FONT> 
+      <LI><FONT face="Times New Roman">MakeClient.bat Locally Added</FONT> 
+      <LI><FONT face="Times New Roman">RAGE_Install.bat Locally Added</FONT> 
+      <LI><FONT face="Times New Roman">RAGE_viewfile.txt Locally Added</FONT> 
+      </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(buildShadersSolution rageToolBuilder qa) 
+  Skeleton project to build the shaders through the IDE.</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tools</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(rageShaderMaterialViewer) Added a tester 
+  called genRageShaderMaterialImageData. </FONT>
+  <LI><FONT face="Times New Roman">(rageShaderMaterialViewer) Added the new 
+  genRageShaderMaterialImageData project. </FONT>
+  <LI><FONT face="Times New Roman">(rageToolBuilder) Added -forceSync option 
+  because runMe.bat deletes our source code</FONT> 
+  <LI><FONT face="Times New Roman">(rageCommonPInvokes rageToolBuilder 
+  rageUsefulCSharpToolClasses rageVersionControl)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Binding to source control - Integrated 
+    Perforce by default. Use -cvs command line option to go back to override and 
+    use CVS instead</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(rageGEODataSet) Added source control 
+  bindings </FONT><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>ATL</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(atl) Added Unbind() - synonym for 
+  Reset()</FONT> 
+  <LI><FONT face="Times New Roman">(atl) </FONT>
+  <UL>
+    <LI><FONT face="Times New Roman">Added Iterative comb sorter class to 
+    ATL</FONT> 
+    <LI><FONT face="Times New Roman">Iterative sorting is where you can perform 
+    only a subset of the sort per frame, allowing for much faster sorting as the 
+    sort is amortized over multiple frames. Comb sorting is a variant of the 
+    bucket sort but without O(n*n) performance but O( Nlogn ) .&nbsp; If done 
+    iteratively it has O(1) and has a linear memory access allowing for much 
+    better prefetching.</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Graphics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(rmocclude)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Occlusion culling support for any sized 
+    array of vertices as an input culling primitive. Used to determine if all 
+    vertices are occluded by any one of the active occlusion umbras.</FONT> 
+    <LI><FONT face="Times New Roman">Added widget toggle to turn on/off active 
+    occluders after.</FONT> 
+    <LI><FONT face="Times New Roman">Don't draw active occluders that are 
+    deactivated from the secondary occlusion pass.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(grcore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">added SetGPRAllocationDefault() and 
+    GetGPRAllocationDefault(). so the application can control the default GPR 
+    allocation that is restored to when -1 is passed to 
+    SetGPRAllocation()</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">added 
+      grcGPRAllocation::SetGPRAllocationDefault(int pixelThreads) and 
+      grcGPRAllocation::GetGPRAllocationDefault() </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(grcore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added grc drawmode "drawRects" which is 
+    only supported on Xenon. grcDrawQuads now uses this method, which speeds 
+    things up slightly. From the docs:</FONT> 
+    <LI><FONT face="Times New Roman">"Each set of three vertices (upper-left 
+    corner, upper-right corner, and lower-left corner) defines a screen-aligned 
+    quadrilateral. Wherever you would usually use a full-screen quad, such as 
+    during a post-processing pass, use the D3DPT_RECTLIST type instead. This 
+    primitive type has the advantage that it avoids the performance penalty 
+    inherent in the seam that runs down the middle of a quad and so can save a 
+    few percent on both fill-rate and pixel shader cost."</FONT> 
+    <LI><FONT face="Times New Roman">(The "old" GRCDEVICE.BlitRectf function 
+    already used this optimization, so in theory we've really just restored 
+    previous performance levels)</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(grpostfxshaderlib) All blit functions now 
+  transform input by gWorldViewProj so they work properly with new blit method 
+  that doesn't disable and re-enable the viewport transform constantly (or 
+  require special shader variables on PS3 to emulate) </FONT>
+  <LI><FONT face="Times New Roman">(rmocclude) Increased number of occluders to 
+  64. Uncommented IsAABoxOccluded(), IsSphereOcclued(). Added 
+  IsAABoxVisibleThroughOccluder() used to make reverse occluders. Added support 
+  function BuildSPUPlaneUpdateData() for SPU occluder tests </FONT>
+  <LI><FONT face="Times New Roman">(grcore) New functions FastLock/Unlock are 
+  actually no-ops. New function GetFastLockPointer returns the lock pointer even 
+  if it's not officially locked. PS3 version no longer zeroes out lock ptr when 
+  vb is unlocked. Eliminates function call overhead when hitting vertex buffers 
+  hard</FONT> 
+  <LI><FONT face="Times New Roman">(grpostfx) Added gamma so it is configurable 
+  to switch it off and on. It is now switched on by default. As I there seems to 
+  be errors at the current settings.</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Events</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(eventtypes rageViewer) added a new sound 
+  event type that uses new audio engine; re-wiz'd the RAGE viewer project to 
+  link with the audio engine libs</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(fragmentnm) Added 
+  fragInstNM::SetCharacterConfiguration(). This code was meant to be in the main 
+  branch of Rage but never made it. This is basically an interface to the ART 
+  character config function.</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Terrain</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(GeoEdit) Added source control for GeoEdit 
+  project </FONT><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Particles</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(rmptfx) Particle Evolution Complete! All 
+  core functionality to add/remove/save/load/tune one evolution is now in place. 
+  Work remains on polishing the interface. </FONT><BR></LI></UL></BODY></HTML>

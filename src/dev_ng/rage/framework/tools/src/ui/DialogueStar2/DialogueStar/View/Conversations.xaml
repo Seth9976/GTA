@@ -1,0 +1,958 @@
+﻿<UserControl x:Class="DialogueStar.View.Conversations"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:DialogueStar.View"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:model="clr-namespace:RSG.Model.Dialogue;assembly=RSG.Model.Dialogue"
+             xmlns:root="clr-namespace:DialogueStar"
+             Name="ConversationUserControl"
+             Loaded="ConversationUserControl_Loaded"
+             Unloaded="ConversationUserControl_Unloaded"
+             d:DesignHeight="120"
+             d:DesignWidth="800"
+             mc:Ignorable="d">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="../Themes/DialogueStar.Generic.xaml" />
+                <ResourceDictionary Source="../Themes/DialogueStar.TabControl.Generic.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Grid>
+        <Border Background="#DDDDDD"
+                BorderBrush="#BBBBBB"
+                BorderThickness="1,1,1,1"
+                CornerRadius="10">
+            <DockPanel LastChildFill="True">
+                <DockPanel Height="25"
+                           Margin="0,5,0,0"
+                           DockPanel.Dock="Top"
+                           LastChildFill="False">
+
+                    <Button Name="AddConversation"
+                            Margin="5,0,0,0"
+                            HorizontalAlignment="Left"
+                            Click="AddConversation_Click"
+                            Style="{StaticResource ToolBarButtonStyle}"
+                            Tag="{StaticResource AddIcon}"
+                            ToolTip="Add a new conversation" />
+
+                    <Button Name="DeleteConversation"
+                            Margin="5,0,0,0"
+                            HorizontalAlignment="Left"
+                            Click="DeleteConversation_Click"
+                            Style="{StaticResource ToolBarButtonStyle}"
+                            Tag="{StaticResource DeleteIcon}"
+                            ToolTip="Delete the selected conversation" />
+
+                    <Button Name="MagicConversation"
+                            Margin="5,0,0,0"
+                            HorizontalAlignment="Left"
+                            Click="MagicConversation_Click"
+                            Style="{StaticResource ToolBarButtonStyle}"
+                            Tag="{StaticResource WandIcon}"
+                            ToolTip="Auto generate the blank filenames for all the conversations." />
+
+                    <!--
+                        <Button Name="Unlock"
+                        Width="24"
+                        Height="24"
+                        Margin="5,0,0,0"
+                        HorizontalAlignment="Left"
+                        Background="Transparent"
+                        Click="Unlock_Click"
+                        DockPanel.Dock="Left"
+                        IsEnabled="{Binding Path=HasLockedConversations}">
+                        <Button.Style>
+                        <Style TargetType="{x:Type Button}">
+                        <Setter Property="OverridesDefaultStyle"
+                        Value="True" />
+                        <Setter Property="Template">
+                        <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type Button}">
+                        
+                        <Border Name="ImageBorder"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="2"
+                        Padding="1">
+                        
+                        <Image x:Name="ButtonImage"
+                        Width="16"
+                        Height="16"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        RenderOptions.BitmapScalingMode="HighQuality"
+                        SnapsToDevicePixels="True"
+                        Source="{StaticResource LockedIcon}" />
+                        </Border>
+                        
+                        <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                        <Setter TargetName="ImageBorder"
+                        Property="BorderBrush"
+                        Value="DodgerBlue" />
+                        <Setter TargetName="ImageBorder"
+                        Property="Background">
+                        <Setter.Value>
+                        <SolidColorBrush>
+                        <SolidColorBrush.Color>
+                        <Color A="200"
+                        B="255"
+                        G="224"
+                        R="194" />
+                        </SolidColorBrush.Color>
+                        </SolidColorBrush>
+                        </Setter.Value>
+                        </Setter>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                        <Setter TargetName="ImageBorder"
+                        Property="BorderBrush"
+                        Value="DodgerBlue" />
+                        <Setter TargetName="ImageBorder"
+                        Property="Background"
+                        Value="LightSkyBlue" />
+                        </Trigger>
+                        <DataTrigger Binding="{Binding Path=HasLockedConversations}"
+                        Value="True">
+                        <Setter TargetName="ButtonImage"
+                        Property="Source"
+                        Value="{StaticResource LockedIcon}" />
+                        <Setter Property="ToolTip"
+                        Value="Unlock All Conversation" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding Path=HasLockedConversations}"
+                        Value="False">
+                        <Setter Property="ToolTip"
+                        Value="All conversations are unlocked" />
+                        <Setter TargetName="ButtonImage"
+                        Property="Source"
+                        Value="{StaticResource UnlockedIcon}" />
+                        </DataTrigger>
+                        </ControlTemplate.Triggers>
+                        
+                        </ControlTemplate>
+                        </Setter.Value>
+                        </Setter>
+                        </Style>
+                        </Button.Style>
+                        </Button>
+                    -->
+
+                    <CheckBox Name="PlaceholderOnly"
+                              Margin="10,0,0,0"
+                              VerticalAlignment="Center"
+                              Content="Show only placeholder conversations"
+                              DockPanel.Dock="Left"
+                              FontSize="12"
+                              FontWeight="Normal"
+                              Style="{StaticResource checkboxLeftSideText}" />
+
+                    <Label Margin="-5,0,10,0"
+                           Content="{Binding Path=Conversations.Count}"
+                           DockPanel.Dock="Right"
+                           FontSize="12"
+                           FontWeight="Normal" />
+                    <Label Content="Conversations:"
+                           DockPanel.Dock="Right"
+                           FontSize="12"
+                           FontWeight="Normal" />
+
+                </DockPanel>
+                <DockPanel Margin="0,10,0,0">
+                    <DataGrid Name="ConversationsGrid"
+                              Margin="10,0,10,10"
+                              AutoGenerateColumns="False"
+                              Background="White"
+                              CanUserAddRows="False"
+                              CanUserDeleteRows="False"
+                              CanUserReorderColumns="False"
+                              CanUserResizeColumns="True"
+                              CanUserResizeRows="False"
+                              CanUserSortColumns="False"
+                              DataContextChanged="ConversationGrid_DataContextChanged"
+                              FontSize="12"
+                              FontWeight="Normal"
+                              HeadersVisibility="All"
+                              ItemsSource="{Binding Path=Conversations,
+                                                    Mode=TwoWay}"
+                              PreviewKeyDown="ConversationsGrid_PreviewKeyDown_1"
+                              PreviewMouseLeftButtonUp="ConversationsGrid_PreviewMouseLeftButtonUp"
+                              PreviewMouseMove="ConversationsGrid_MouseMove"
+                              RowBackground="White"
+                              SelectedItem="{Binding Source={x:Static root:App.Controller},
+                                                     Path=SelectedConversation,
+                                                     Mode=TwoWay}"
+                              SelectionChanged="ConversationsGrid_SelectionChanged"
+                              SelectionMode="Single"
+                              SelectionUnit="FullRow">
+
+                        <DataGrid.CommandBindings>
+                            <CommandBinding CanExecute="NewCanExecute"
+                                            Command="New"
+                                            Executed="NewExecuted" />
+                            <CommandBinding CanExecute="CopyCanExecute"
+                                            Command="Copy"
+                                            Executed="CopyExecuted" />
+                            <CommandBinding CanExecute="PasteCanExecute"
+                                            Command="Paste"
+                                            Executed="PasteExecuted" />
+                            <CommandBinding CanExecute="CutCanExecute"
+                                            Command="Cut"
+                                            Executed="CutExecuted" />
+                            <CommandBinding CanExecute="DeleteCanExecute"
+                                            Command="Delete"
+                                            Executed="DeleteExecuted" />
+                        </DataGrid.CommandBindings>
+
+                        <DataGrid.CellStyle>
+                            <Style TargetType="{x:Type DataGridCell}">
+                                <EventSetter Event="GotFocus"
+                                             Handler="ConversationsGridCell_GotFocus" />
+                                <Setter Property="BorderBrush"
+                                        Value="Black" />
+                                <Setter Property="BorderThickness"
+                                        Value="0" />
+                                <Style.Triggers>
+                                    <EventTrigger RoutedEvent="GotFocus">
+                                        <EventTrigger.Actions>
+                                            <BeginStoryboard>
+                                                <Storyboard>
+                                                    <ThicknessAnimation Duration="0:0:0"
+                                                                        From="0,0,0,0"
+                                                                        Storyboard.TargetProperty="BorderThickness"
+                                                                        To="1,1,1,1" />
+                                                </Storyboard>
+                                            </BeginStoryboard>
+                                        </EventTrigger.Actions>
+                                    </EventTrigger>
+                                    <EventTrigger RoutedEvent="LostFocus">
+                                        <EventTrigger.Actions>
+                                            <BeginStoryboard>
+                                                <Storyboard>
+                                                    <ThicknessAnimation Duration="0:0:0"
+                                                                        From="1,1,1,1"
+                                                                        Storyboard.TargetProperty="BorderThickness"
+                                                                        To="0,0,0,0" />
+                                                </Storyboard>
+                                            </BeginStoryboard>
+                                        </EventTrigger.Actions>
+                                    </EventTrigger>
+                                    <MultiDataTrigger>
+                                        <MultiDataTrigger.Conditions>
+                                            <Condition Binding="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type DataGrid}}, Path=IsKeyboardFocusWithin}" Value="True" />
+                                            <Condition Binding="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type DataGridRow}}, Path=IsSelected}" Value="True" />
+                                        </MultiDataTrigger.Conditions>
+                                        <Setter Property="Background"
+                                                Value="{DynamicResource ResourceKey={x:Static SystemColors.HighlightBrushKey}}" />
+                                    </MultiDataTrigger>
+                                    <MultiDataTrigger>
+                                        <MultiDataTrigger.Conditions>
+                                            <Condition Binding="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type DataGrid}}, Path=IsKeyboardFocusWithin}" Value="False" />
+                                            <Condition Binding="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type DataGridRow}}, Path=IsSelected}" Value="True" />
+                                        </MultiDataTrigger.Conditions>
+                                        <Setter Property="Background"
+                                                Value="#CCCCCC" />
+                                    </MultiDataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </DataGrid.CellStyle>
+
+                        <DataGrid.RowStyle>
+                            <Style TargetType="{x:Type DataGridRow}">
+                                <Setter Property="Visibility"
+                                        Value="Visible" />
+                                <Setter Property="BorderThickness"
+                                        Value="0,0,0,0" />
+                                <Style.Triggers>
+                                    <MultiDataTrigger>
+                                        <MultiDataTrigger.Conditions>
+                                            <Condition Binding="{Binding Path=PlaceHolder, Mode=OneWay, UpdateSourceTrigger=PropertyChanged}" Value="False" />
+                                            <Condition Binding="{Binding ElementName=PlaceholderOnly, Path=IsChecked}" Value="True" />
+                                        </MultiDataTrigger.Conditions>
+                                        <Setter Property="Visibility"
+                                                Value="Collapsed" />
+                                    </MultiDataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </DataGrid.RowStyle>
+
+                        <DataGrid.RowHeaderStyle>
+                            <Style TargetType="{x:Type DataGridRowHeader}">
+                                <Setter Property="Width"
+                                        Value="Auto" />
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate>
+                                            <Border Name="HeaderBorder"
+                                                    Background="{StaticResource HeaderEmptyBackground}"
+                                                    BorderBrush="{StaticResource HeaderEmptyBorderBackground}"
+                                                    BorderThickness="0,1,1,1"
+                                                    MouseLeftButtonDown="HeaderBorder_MouseLeftButtonDown">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto" />
+                                                        <ColumnDefinition Width="20" />
+                                                        <ColumnDefinition Width="20" />
+                                                        <ColumnDefinition Width="20" />
+                                                    </Grid.ColumnDefinitions>
+
+                                                    <Thumb Grid.Column="0"
+                                                           Width="4"
+                                                           Margin="2,3,2,3"
+                                                           PreviewMouseLeftButtonDown="ConversationsGrid_PreviewMouseLeftButtonDown">
+                                                        <Thumb.Style>
+                                                            <Style TargetType="{x:Type Thumb}">
+                                                                <Setter Property="Control.Template">
+                                                                    <Setter.Value>
+                                                                        <ControlTemplate TargetType="{x:Type Thumb}">
+                                                                            <Border Background="#00FFFFFF"
+                                                                                    Padding="{TemplateBinding Control.Padding}"
+                                                                                    SnapsToDevicePixels="True">
+                                                                                <Rectangle>
+                                                                                    <Rectangle.Fill>
+                                                                                        <DrawingBrush TileMode="Tile"
+                                                                                                      Viewbox="0,0,4,4"
+                                                                                                      ViewboxUnits="Absolute"
+                                                                                                      Viewport="0,0,4,4"
+                                                                                                      ViewportUnits="Absolute">
+                                                                                            <DrawingBrush.Drawing>
+                                                                                                <DrawingGroup>
+                                                                                                    <DrawingGroup.Children>
+                                                                                                        <GeometryDrawing Brush="#FFFFFFFF"
+                                                                                                                         Geometry="M1,1L1,3 3,3 3,1z" />
+                                                                                                        <GeometryDrawing Brush="#FFC6C3C6"
+                                                                                                                         Geometry="M0,0L0,2 2,2 2,0z" />
+                                                                                                    </DrawingGroup.Children>
+                                                                                                </DrawingGroup>
+                                                                                            </DrawingBrush.Drawing>
+                                                                                        </DrawingBrush>
+                                                                                    </Rectangle.Fill>
+                                                                                </Rectangle>
+                                                                            </Border>
+                                                                            <ControlTemplate.Triggers>
+                                                                                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                                                                                    <Setter Property="FrameworkElement.Cursor">
+                                                                                        <Setter.Value>
+                                                                                            <Cursor>SizeAll</Cursor>
+                                                                                        </Setter.Value>
+                                                                                    </Setter>
+                                                                                </Trigger>
+                                                                            </ControlTemplate.Triggers>
+                                                                        </ControlTemplate>
+                                                                    </Setter.Value>
+                                                                </Setter>
+                                                            </Style>
+                                                        </Thumb.Style>
+                                                    </Thumb>
+
+                                                    <Image Grid.Column="1"
+                                                           Width="16"
+                                                           Height="16"
+                                                           Margin="2,2,2,2"
+                                                           VerticalAlignment="Center"
+                                                           Source="{StaticResource PlaceHolderIcon}"
+                                                           Visibility="{Binding RelativeSource={RelativeSource FindAncestor,
+                                                                                                               AncestorType={x:Type DataGridRow}},
+                                                                                Path=DataContext.PlaceHolder,
+                                                                                Converter={StaticResource boolToVisibilityConverter}}" />
+
+                                                    <Image Grid.Column="2"
+                                                           Width="16"
+                                                           Height="16"
+                                                           Margin="2,2,2,2"
+                                                           VerticalAlignment="Center"
+                                                           Source="{StaticResource CharacterMissingIcon}"
+                                                           Visibility="{Binding RelativeSource={RelativeSource FindAncestor,
+                                                                                                               AncestorType={x:Type DataGridRow}},
+                                                                                Path=DataContext.MissingCharacters,
+                                                                                Converter={StaticResource boolToVisibilityConverter}}" />
+
+                                                    <Image Grid.Column="3"
+                                                           Width="16"
+                                                           Height="16"
+                                                           Margin="2,2,2,2"
+                                                           VerticalAlignment="Center"
+                                                           Source="{StaticResource FilenameError}"
+                                                           Visibility="{Binding RelativeSource={RelativeSource FindAncestor,
+                                                                                                               AncestorType={x:Type DataGridRow}},
+                                                                                Path=DataContext.FilenameErrors,
+                                                                                Converter={StaticResource boolToVisibilityConverter}}" />
+                                                </Grid>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <DataTrigger Binding="{Binding RelativeSource={RelativeSource FindAncestor,
+                                                                                                              AncestorType={x:Type DataGridRow}},
+                                                                               Path=IsSelected}"
+                                                             Value="True">
+                                                    <Setter TargetName="HeaderBorder"
+                                                            Property="Background"
+                                                            Value="{StaticResource HeaderSelectBackground}" />
+                                                    <Setter TargetName="HeaderBorder"
+                                                            Property="BorderBrush"
+                                                            Value="{StaticResource HeaderSelectBorderBackground}" />
+                                                </DataTrigger>
+
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="HeaderBorder"
+                                                            Property="Background"
+                                                            Value="{StaticResource HeaderMouseOverBackground}" />
+                                                    <Setter TargetName="HeaderBorder"
+                                                            Property="BorderBrush"
+                                                            Value="{StaticResource HeaderMouseOverBorderBackground}" />
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </DataGrid.RowHeaderStyle>
+
+                        <DataGrid.Columns>
+
+                            <DataGridTemplateColumn>
+                                <DataGridTemplateColumn.HeaderStyle>
+                                    <Style TargetType="{x:Type DataGridColumnHeader}">
+                                        <Setter Property="Height"
+                                                Value="24" />
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="{x:Type DataGridColumnHeader}">
+                                                    <StackPanel VerticalAlignment="Center"
+                                                                Background="Transparent"
+                                                                Orientation="Horizontal">
+                                                        <TextBlock Margin="5,0,5,0"
+                                                                   VerticalAlignment="Center"
+                                                                   FontSize="12"
+                                                                   FontWeight="Normal"
+                                                                   Text="Place Holder" />
+                                                        <StackPanel.ToolTip>Tick if placeholder dialogue</StackPanel.ToolTip>
+                                                    </StackPanel>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                </DataGridTemplateColumn.HeaderStyle>
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <CheckBox HorizontalAlignment="Center"
+                                                  VerticalAlignment="Center"
+                                                  IsChecked="{Binding Path=PlaceHolder,
+                                                                      Mode=TwoWay,
+                                                                      UpdateSourceTrigger=PropertyChanged}" />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <DataGridTemplateColumn>
+                                <DataGridTemplateColumn.HeaderStyle>
+                                    <Style TargetType="{x:Type DataGridColumnHeader}">
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="{x:Type DataGridColumnHeader}">
+                                                    <StackPanel VerticalAlignment="Center"
+                                                                Background="Transparent"
+                                                                Orientation="Horizontal">
+                                                        <TextBlock Margin="5,0,5,0"
+                                                                   VerticalAlignment="Center"
+                                                                   FontSize="12"
+                                                                   FontWeight="Normal"
+                                                                   Text="Root" />
+                                                        <StackPanel.ToolTip>Use Mission ID and Short Description. EG: ARM1_GREET</StackPanel.ToolTip>
+                                                    </StackPanel>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                </DataGridTemplateColumn.HeaderStyle>
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBox HorizontalAlignment="Stretch"
+                                                 VerticalAlignment="Stretch"
+                                                 IsUndoEnabled="False"
+                                                 MaxLength="12">
+                                            <TextBox.Resources>
+                                                <local:ErrorsToMessageConverter x:Key="ErrorsToMessage" />
+                                            </TextBox.Resources>
+                                            <TextBox.Text>
+                                                <Binding Mode="TwoWay"
+                                                         Path="Root"
+                                                         UpdateSourceTrigger="PropertyChanged">
+                                                    <Binding.ValidationRules>
+                                                        <local:RootRule />
+                                                    </Binding.ValidationRules>
+                                                    <Binding.NotifyOnValidationError>True</Binding.NotifyOnValidationError>
+                                                </Binding>
+                                            </TextBox.Text>
+                                            <TextBox.Style>
+                                                <Style TargetType="{x:Type TextBox}">
+                                                    <Setter Property="Background"
+                                                            Value="Transparent" />
+                                                    <Setter Property="BorderThickness"
+                                                            Value="0" />
+                                                    <Style.Triggers>
+                                                        <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                                                            <Setter Property="Background"
+                                                                    Value="White" />
+                                                            <Setter Property="Foreground"
+                                                                    Value="Black" />
+                                                        </Trigger>
+                                                        <Trigger Property="Validation.HasError" Value="True">
+                                                            <Setter Property="ToolTip"
+                                                                    Value="{Binding RelativeSource={x:Static RelativeSource.Self},
+                                                                                    Path=(Validation.Errors),
+                                                                                    Converter={StaticResource ErrorsToMessage}}" />
+                                                            <Setter Property="BorderThickness"
+                                                                    Value="1" />
+                                                            <Setter Property="BorderBrush"
+                                                                    Value="Red" />
+                                                        </Trigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBox.Style>
+                                        </TextBox>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <DataGridTemplateColumn Visibility="{Binding (FrameworkElement.DataContext).RandomEventMission, RelativeSource={x:Static RelativeSource.Self}, Mode=OneWay, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource boolToVisibilityConverter}}">
+                                <DataGridTemplateColumn.HeaderStyle>
+                                    <Style TargetType="{x:Type DataGridColumnHeader}">
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="{x:Type DataGridColumnHeader}">
+                                                    <StackPanel VerticalAlignment="Center"
+                                                                Background="Transparent"
+                                                                Orientation="Horizontal">
+                                                        <TextBlock Margin="5,0,5,0"
+                                                                   VerticalAlignment="Center"
+                                                                   FontSize="12"
+                                                                   FontWeight="Normal"
+                                                                   Text="Role" />
+                                                        <StackPanel.ToolTip>Short description of character’s role. EG: Hitchhiker</StackPanel.ToolTip>
+                                                    </StackPanel>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                </DataGridTemplateColumn.HeaderStyle>
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBox HorizontalAlignment="Stretch"
+                                                 VerticalAlignment="Stretch"
+                                                 BorderThickness="0,0,0,0"
+                                                 IsUndoEnabled="False"
+                                                 Text="{Binding Path=Role,
+                                                                Mode=TwoWay,
+                                                                UpdateSourceTrigger=PropertyChanged}">
+                                            <TextBox.Style>
+                                                <Style TargetType="{x:Type TextBox}">
+                                                    <Setter Property="Background"
+                                                            Value="Transparent" />
+                                                    <Setter Property="BorderThickness"
+                                                            Value="0" />
+                                                    <Style.Triggers>
+                                                        <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                                                            <Setter Property="Background"
+                                                                    Value="White" />
+                                                            <Setter Property="Foreground"
+                                                                    Value="Black" />
+                                                        </Trigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBox.Style>
+                                        </TextBox>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <DataGridTemplateColumn Visibility="{Binding (FrameworkElement.DataContext).RandomEventMission, RelativeSource={x:Static RelativeSource.Self}, Mode=OneWay, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource boolToVisibilityConverter}}">
+                                <DataGridTemplateColumn.HeaderStyle>
+                                    <Style TargetType="{x:Type DataGridColumnHeader}">
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="{x:Type DataGridColumnHeader}">
+                                                    <StackPanel VerticalAlignment="Center"
+                                                                Background="Transparent"
+                                                                Orientation="Horizontal">
+                                                        <TextBlock Margin="5,0,5,0"
+                                                                   VerticalAlignment="Center"
+                                                                   FontSize="12"
+                                                                   FontWeight="Normal"
+                                                                   Text="Model Name" />
+                                                        <StackPanel.ToolTip>Ped Model playing this role for reference. EG: G_M_Y_WHITE01</StackPanel.ToolTip>
+                                                    </StackPanel>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                </DataGridTemplateColumn.HeaderStyle>
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <ComboBox ItemsSource="{Binding Source={x:Static root:App.Controller},
+                                                                        Path=ModelStringNames,
+                                                                        Mode=TwoWay,
+                                                                        UpdateSourceTrigger=PropertyChanged}"
+                                                  SelectedItem="{Binding Path=ModelName,
+                                                                         Mode=TwoWay,
+                                                                         UpdateSourceTrigger=PropertyChanged}"
+                                                  SelectionChanged="ComboBox_SelectionChanged" />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <DataGridTemplateColumn Visibility="{Binding (FrameworkElement.DataContext).RandomEventMission, RelativeSource={x:Static RelativeSource.Self}, Mode=OneWay, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource boolToVisibilityConverter}}">
+                                <DataGridTemplateColumn.HeaderStyle>
+                                    <Style TargetType="{x:Type DataGridColumnHeader}">
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="{x:Type DataGridColumnHeader}">
+                                                    <StackPanel VerticalAlignment="Center"
+                                                                Background="Transparent"
+                                                                Orientation="Horizontal">
+                                                        <TextBlock Margin="5,0,5,0"
+                                                                   VerticalAlignment="Center"
+                                                                   FontSize="12"
+                                                                   FontWeight="Normal"
+                                                                   Text="Voice" />
+                                                        <StackPanel.ToolTip>The ambient ped voice ID used by audio dept. EG: M_Y_GLOST_04_FULL_01</StackPanel.ToolTip>
+                                                    </StackPanel>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                </DataGridTemplateColumn.HeaderStyle>
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBox HorizontalAlignment="Stretch"
+                                                 VerticalAlignment="Stretch"
+                                                 BorderThickness="0,0,0,0"
+                                                 IsUndoEnabled="False"
+                                                 TextChanged="TextBox_TextChanged">
+                                            <TextBox.Text>
+                                                <Binding Mode="TwoWay"
+                                                         Path="Voice"
+                                                         UpdateSourceTrigger="PropertyChanged" />
+                                            </TextBox.Text>
+                                            <TextBox.Style>
+                                                <Style TargetType="{x:Type TextBox}">
+                                                    <Setter Property="Background"
+                                                            Value="Transparent" />
+                                                    <Setter Property="BorderThickness"
+                                                            Value="0" />
+                                                    <Style.Triggers>
+                                                        <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                                                            <Setter Property="Background"
+                                                                    Value="White" />
+                                                            <Setter Property="Foreground"
+                                                                    Value="Black" />
+                                                        </Trigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBox.Style>
+                                        </TextBox>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <DataGridTemplateColumn Visibility="{Binding (FrameworkElement.DataContext).RandomEventMission, RelativeSource={x:Static RelativeSource.Self}, Mode=OneWay, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource boolToVisibilityConverter}}">
+                                <DataGridTemplateColumn.HeaderStyle>
+                                    <Style TargetType="{x:Type DataGridColumnHeader}">
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="{x:Type DataGridColumnHeader}">
+                                                    <StackPanel VerticalAlignment="Center"
+                                                                Background="Transparent"
+                                                                Orientation="Horizontal">
+                                                        <TextBlock Margin="5,0,5,0"
+                                                                   VerticalAlignment="Center"
+                                                                   FontSize="12"
+                                                                   FontWeight="Normal"
+                                                                   Text="Use Voice" />
+                                                        <StackPanel.ToolTip>Tick to use ambient ped ‘Voice’. Leave unticked to use story ‘Character’ ID</StackPanel.ToolTip>
+                                                    </StackPanel>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                </DataGridTemplateColumn.HeaderStyle>
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <CheckBox HorizontalAlignment="Center"
+                                                  VerticalAlignment="Center"
+                                                  IsChecked="{Binding Path=UseVoice,
+                                                                      Mode=TwoWay,
+                                                                      UpdateSourceTrigger=PropertyChanged}" />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <DataGridTemplateColumn Width="3*">
+                                <DataGridTemplateColumn.HeaderStyle>
+                                    <Style TargetType="{x:Type DataGridColumnHeader}">
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="{x:Type DataGridColumnHeader}">
+                                                    <StackPanel VerticalAlignment="Center"
+                                                                Background="Transparent"
+                                                                Orientation="Horizontal">
+                                                        <TextBlock Margin="5,0,5,0"
+                                                                   VerticalAlignment="Center"
+                                                                   FontSize="12"
+                                                                   FontWeight="Normal"
+                                                                   Text="Description" />
+                                                        <StackPanel.ToolTip>Use a description that will easily identify this conversation</StackPanel.ToolTip>
+                                                    </StackPanel>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                </DataGridTemplateColumn.HeaderStyle>
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBox HorizontalAlignment="Stretch"
+                                                 VerticalAlignment="Stretch"
+                                                 BorderThickness="0,0,0,0"
+                                                 IsUndoEnabled="False"
+                                                 PreviewMouseLeftButtonDown="TripleClickMouseLeftButtonDown"
+                                                 Text="{Binding Path=Description,
+                                                                Mode=TwoWay,
+                                                                UpdateSourceTrigger=PropertyChanged}">
+                                            <TextBox.Style>
+                                                <Style TargetType="{x:Type TextBox}">
+                                                    <Setter Property="Background"
+                                                            Value="Transparent" />
+                                                    <Setter Property="BorderThickness"
+                                                            Value="0" />
+                                                    <Style.Triggers>
+                                                        <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                                                            <Setter Property="Background"
+                                                                    Value="White" />
+                                                            <Setter Property="Foreground"
+                                                                    Value="Black" />
+                                                        </Trigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBox.Style>
+                                        </TextBox>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <DataGridTemplateColumn>
+                                <DataGridTemplateColumn.HeaderStyle>
+                                    <Style TargetType="{x:Type DataGridColumnHeader}">
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="{x:Type DataGridColumnHeader}">
+                                                    <StackPanel VerticalAlignment="Center"
+                                                                Background="Transparent"
+                                                                Orientation="Horizontal">
+                                                        <TextBlock Margin="5,0,5,0"
+                                                                   VerticalAlignment="Center"
+                                                                   FontSize="12"
+                                                                   FontWeight="Normal"
+                                                                   Text="Random" />
+                                                        <StackPanel.ToolTip>Tick if Random Context Variations</StackPanel.ToolTip>
+                                                    </StackPanel>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                </DataGridTemplateColumn.HeaderStyle>
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <CheckBox HorizontalAlignment="Center"
+                                                  VerticalAlignment="Center"
+                                                  IsChecked="{Binding Path=Random,
+                                                                      Mode=TwoWay,
+                                                                      UpdateSourceTrigger=PropertyChanged}" />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <DataGridTemplateColumn Width="100">
+                                <DataGridTemplateColumn.HeaderStyle>
+                                    <Style TargetType="{x:Type DataGridColumnHeader}">
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="{x:Type DataGridColumnHeader}">
+                                                    <StackPanel VerticalAlignment="Center"
+                                                                Background="Transparent"
+                                                                Orientation="Horizontal">
+                                                        <TextBlock Margin="5,0,5,0"
+                                                                   VerticalAlignment="Center"
+                                                                   FontSize="12"
+                                                                   FontWeight="Normal"
+                                                                   Text="Category" />
+                                                        <StackPanel.ToolTip>Use Mocap for MoCap cutscene dialogue, Cellphone for phone calls, otherwise Default</StackPanel.ToolTip>
+                                                    </StackPanel>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                </DataGridTemplateColumn.HeaderStyle>
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <ComboBox ItemsSource="{Binding Path=Mission.Configurations.ConversationCategories,
+                                                                        Mode=TwoWay,
+                                                                        UpdateSourceTrigger=PropertyChanged}"
+                                                  SelectedItem="{Binding Path=Category,
+                                                                         Mode=TwoWay,
+                                                                         UpdateSourceTrigger=PropertyChanged}" />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <DataGridTemplateColumn>
+                                <DataGridTemplateColumn.HeaderStyle>
+                                    <Style TargetType="{x:Type DataGridColumnHeader}">
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="{x:Type DataGridColumnHeader}">
+                                                    <StackPanel VerticalAlignment="Center"
+                                                                Background="Transparent"
+                                                                Orientation="Horizontal">
+                                                        <TextBlock Margin="5,0,5,0"
+                                                                   VerticalAlignment="Center"
+                                                                   FontSize="12"
+                                                                   FontWeight="Normal"
+                                                                   Text="Interruptible" />
+                                                    </StackPanel>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                </DataGridTemplateColumn.HeaderStyle>
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <CheckBox HorizontalAlignment="Center"
+                                                  VerticalAlignment="Center"
+                                                  IsChecked="{Binding Path=Interruptible,
+                                                                      Mode=TwoWay,
+                                                                      UpdateSourceTrigger=PropertyChanged}" />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <DataGridTemplateColumn>
+                                <DataGridTemplateColumn.HeaderStyle>
+                                    <Style TargetType="{x:Type DataGridColumnHeader}">
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="{x:Type DataGridColumnHeader}">
+                                                    <StackPanel VerticalAlignment="Center"
+                                                                Background="Transparent"
+                                                                Orientation="Horizontal">
+                                                        <TextBlock Margin="5,0,5,0"
+                                                                   VerticalAlignment="Center"
+                                                                   FontSize="12"
+                                                                   FontWeight="Normal"
+                                                                   Text="Anim Triggered" />
+                                                    </StackPanel>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                </DataGridTemplateColumn.HeaderStyle>
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <CheckBox HorizontalAlignment="Center"
+                                                  VerticalAlignment="Center"
+                                                  IsChecked="{Binding Path=IsAnimTriggered,
+                                                                      Mode=TwoWay,
+                                                                      UpdateSourceTrigger=PropertyChanged}" />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <DataGridTemplateColumn>
+                                <DataGridTemplateColumn.HeaderStyle>
+                                    <Style TargetType="{x:Type DataGridColumnHeader}">
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="{x:Type DataGridColumnHeader}">
+                                                    <StackPanel VerticalAlignment="Center"
+                                                                Background="Transparent"
+                                                                Orientation="Horizontal">
+                                                        <TextBlock Margin="5,0,5,0"
+                                                                   VerticalAlignment="Center"
+                                                                   FontSize="12"
+                                                                   FontWeight="Normal"
+                                                                   Text="Cutscene Subtitles" />
+                                                    </StackPanel>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                </DataGridTemplateColumn.HeaderStyle>
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <CheckBox HorizontalAlignment="Center"
+                                                  VerticalAlignment="Center"
+                                                  IsChecked="{Binding Path=IsCutsceneSubtitles,
+                                                                      Mode=TwoWay,
+                                                                      UpdateSourceTrigger=PropertyChanged}" />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                        </DataGrid.Columns>
+
+                        <DataGrid.ItemContainerStyle>
+                            <Style TargetType="DataGridRow">
+                                <Setter Property="IsSelected"
+                                        Value="{Binding IsSelected,
+                                                        Mode=TwoWay,
+                                                        UpdateSourceTrigger=PropertyChanged}" />
+                            </Style>
+                        </DataGrid.ItemContainerStyle>
+                    </DataGrid>
+                </DockPanel>
+            </DockPanel>
+        </Border>
+
+        <Popup x:Name="DragPopup"
+               AllowsTransparency="True"
+               IsHitTestVisible="False"
+               Placement="RelativePoint"
+               PlacementTarget="{Binding ElementName=ConversationUserControl}">
+            <Border Background="White"
+                    BorderBrush="LightSteelBlue"
+                    BorderThickness="2"
+                    Opacity="0.75">
+                <StackPanel Margin="4,3,8,3"
+                            Orientation="Horizontal">
+                    <TextBlock Margin="0,0,0,0"
+                               VerticalAlignment="Center"
+                               FontSize="14"
+                               FontWeight="Bold"
+                               Text="Conversation: " />
+                    <TextBlock Margin="0,0,0,0"
+                               VerticalAlignment="Center"
+                               FontSize="14"
+                               FontWeight="Bold"
+                               Text="{Binding ElementName=ConversationUserControl,
+                                              Path=DraggedConversation.Root}" />
+                    <TextBlock Margin="0,0,0,0"
+                               VerticalAlignment="Center"
+                               FontSize="14"
+                               FontWeight="Bold"
+                               Text=" - " />
+                    <TextBlock Margin="0,0,0,0"
+                               VerticalAlignment="Center"
+                               FontSize="14"
+                               FontWeight="Bold"
+                               Text="{Binding ElementName=ConversationUserControl,
+                                              Path=DraggedConversation.Description}" />
+                </StackPanel>
+            </Border>
+        </Popup>
+    </Grid>
+</UserControl>

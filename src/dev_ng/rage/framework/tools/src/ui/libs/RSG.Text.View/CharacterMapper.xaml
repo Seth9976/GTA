@@ -1,0 +1,159 @@
+﻿<rsg:RsUserControl x:Class="RSG.Text.View.CharacterMapper"
+                   xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                   xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                   xmlns:local="clr-namespace:RSG.Text.View"
+                   xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                   xmlns:rsg="http://schemas.rockstargames.com/2013/xaml/editor"
+                   xmlns:s="clr-namespace:System;assembly=mscorlib"
+                   xmlns:vm="clr-namespace:RSG.Text.ViewModel;assembly=RSG.Text.ViewModel"
+                   d:DesignHeight="444"
+                   d:DesignWidth="600"
+                   mc:Ignorable="d">
+
+    <rsg:RsUserControl.Resources>
+        <local:CharacterMappingGroupNameConverter x:Key="CharacterMappingGroupNameConverter" />
+
+        <DataTemplate DataType="{x:Type vm:DialogueCharacterViewModel}">
+            <TextBlock Text="{Binding Name}" />
+        </DataTemplate>
+    </rsg:RsUserControl.Resources>
+
+    <Grid>
+        <DataGrid AutoGenerateColumns="False"
+                  CanUserReorderColumns="False"
+                  CanUserResizeColumns="False"
+                  GridLinesVisibility="None"
+                  HeadersVisibility="Column"
+                  ItemsSource="{Binding Path=Mappings}"
+                  SelectionMode="Single"
+                  SelectionUnit="Cell">
+            <DataGrid.Resources>
+                <SolidColorBrush x:Key="{x:Static rsg:ThemeBrushes.DockingItemBackgroundActiveSelectedKey}"
+                                 Color="Transparent" />
+            </DataGrid.Resources>
+            <DataGrid.CellStyle>
+                <Style TargetType="{x:Type DataGridCell}">
+                    <Setter Property="Control.Background"
+                            Value="{rsg:ThemeResource ItemsBackgroundKey}" />
+                    <Setter Property="Control.Foreground"
+                            Value="{rsg:ThemeResource ItemTextKey}" />
+                    <Setter Property="Control.BorderThickness"
+                            Value="0" />
+                    <Setter Property="Control.Padding"
+                            Value="5,3,5,3" />
+                    <Setter Property="FrameworkElement.FocusVisualStyle"
+                            Value="{x:Null}" />
+                    <Setter Property="Control.Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="{x:Type DataGridCell}">
+                                <Border Background="{TemplateBinding Control.Background}"
+                                        BorderBrush="{TemplateBinding Control.BorderBrush}"
+                                        BorderThickness="{TemplateBinding Control.BorderThickness}"
+                                        Padding="{TemplateBinding Control.Padding}"
+                                        SnapsToDevicePixels="True">
+                                    <ContentPresenter SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" />
+                                </Border>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                    <Style.Triggers>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Control.Foreground"
+                                    Value="{rsg:ThemeResource ItemTextInactiveKey}" />
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </DataGrid.CellStyle>
+            <DataGrid.Columns>
+                <DataGridTextColumn Width="90"
+                                    Binding="{Binding SpeakerId}"
+                                    Header="Speaker ID"
+                                    IsReadOnly="True" />
+
+                <DataGridTemplateColumn Width="*"
+                                        Header="Character"
+                                        IsReadOnly="True">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <DockPanel>
+                                <TextBlock Name="HyperLink"
+                                           Margin="7,0,0,0"
+                                           DockPanel.Dock="Right">
+                                    <Hyperlink Command="{x:Static local:CharacterMapper.Unmap}"
+                                               CommandParameter="{Binding}">
+                                        Unmap
+                                    </Hyperlink>
+                                </TextBlock>
+                                <ContentPresenter Name="TextBlock"
+                                                  Content="{Binding SelectedCharacter}"
+                                                  DockPanel.Dock="Left" />
+                                <ComboBox Name="ComboBox"
+                                          DockPanel.Dock="Left"
+                                          ScrollViewer.CanContentScroll="True"
+                                          TextSearch.TextPath="Name"
+                                          VirtualizingPanel.IsVirtualizing="True"
+                                          VirtualizingPanel.IsVirtualizingWhenGrouping="True"
+                                          VirtualizingPanel.ScrollUnit="Item"
+                                          Visibility="Collapsed"
+                                          rsg:ComboBoxProperties.RefreshOnOpen="True">
+                                    <ComboBox.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <VirtualizingStackPanel />
+                                        </ItemsPanelTemplate>
+                                    </ComboBox.ItemsPanel>
+                                    <ComboBox.GroupStyle>
+                                        <GroupStyle>
+                                            <GroupStyle.HeaderTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock Margin="0,0,30,0"
+                                                               FontSize="15"
+                                                               FontWeight="Bold"
+                                                               Text="{Binding Name,
+                                                                              Converter={StaticResource CharacterMappingGroupNameConverter}}" />
+                                                </DataTemplate>
+                                            </GroupStyle.HeaderTemplate>
+                                        </GroupStyle>
+                                    </ComboBox.GroupStyle>
+                                </ComboBox>
+                            </DockPanel>
+                            <DataTemplate.Triggers>
+                                <DataTrigger Binding="{Binding CharacterId}"
+                                             Value="{x:Static s:Guid.Empty}">
+                                    <Setter TargetName="TextBlock"
+                                            Property="Visibility"
+                                            Value="Collapsed" />
+                                    <Setter TargetName="ComboBox"
+                                            Property="SelectedValue"
+                                            Value="{Binding SelectedCharacter,
+                                                            Mode=TwoWay,
+                                                            UpdateSourceTrigger=PropertyChanged}" />
+                                    <Setter TargetName="ComboBox"
+                                            Property="ItemsSource"
+                                            Value="{Binding Characters}" />
+                                    <Setter TargetName="ComboBox"
+                                            Property="Visibility"
+                                            Value="Visible" />
+                                    <Setter TargetName="HyperLink"
+                                            Property="Visibility"
+                                            Value="Collapsed" />
+                                </DataTrigger>
+                            </DataTemplate.Triggers>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <DataGridTemplateColumn Width="*"
+                                        Header="Voice">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <DockPanel>
+                                <TextBox Text="{Binding VoiceName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                            </DockPanel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</rsg:RsUserControl>

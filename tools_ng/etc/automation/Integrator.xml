@@ -1,0 +1,20 @@
+<?xml version='1.0'?>
+<!-- 
+ 	File: %RS_TOOLSCONFIG%/automation/AssetBuilder.xml
+	Description: Core Asset Builder Configuration Data.
+ 	
+	Author: David Muir <david.muir@rockstarnorth.com>
+ 	Date: 13 August 2012
+ 	
+ 	This configuration file details all the core WCF service URIs that applications
+ 	can use to connect.
+-->
+<Automation>
+	<Studio name="north"> 
+		<Parameter name="Friendly Name" type="string" value="Asset Builder" />
+		<Parameter name="Workbench Visible" type="bool" value="true" />
+		<Parameter name="Automation Service" type="string" value="net.tcp://localhost:7000/automation.svc" />
+		<Parameter name="Automation Admin Service" type="string" value="net.tcp://localhost:7000/automation.svc" />
+		<Parameter name="File Transfer Service" type="string" value="net.tcp://localhost:7000/FileTransfer.svc" />
+	</Studio>
+</Automation>

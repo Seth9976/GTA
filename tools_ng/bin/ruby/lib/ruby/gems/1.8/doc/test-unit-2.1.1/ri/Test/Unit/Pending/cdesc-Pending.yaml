@@ -1,0 +1,46 @@
+--- !ruby/object:RI::ClassDescription 
+attributes: 
+- !ruby/object:RI::Attribute 
+  comment: 
+  name: location
+  rw: R
+- !ruby/object:RI::Attribute 
+  comment: 
+  name: message
+  rw: R
+- !ruby/object:RI::Attribute 
+  comment: 
+  name: test_name
+  rw: R
+class_methods: 
+- !ruby/object:RI::MethodSummary 
+  name: new
+comment: 
+constants: 
+- !ruby/object:RI::Constant 
+  comment: 
+  name: SINGLE_CHARACTER
+  value: "'P'"
+- !ruby/object:RI::Constant 
+  comment: 
+  name: LABEL
+  value: "\"Pending\""
+full_name: Test::Unit::Pending
+includes: 
+- !ruby/object:RI::IncludedModule 
+  name: Util::BacktraceFilter
+instance_methods: 
+- !ruby/object:RI::MethodSummary 
+  name: critical?
+- !ruby/object:RI::MethodSummary 
+  name: label
+- !ruby/object:RI::MethodSummary 
+  name: long_display
+- !ruby/object:RI::MethodSummary 
+  name: short_display
+- !ruby/object:RI::MethodSummary 
+  name: single_character_display
+- !ruby/object:RI::MethodSummary 
+  name: to_s
+name: Pending
+superclass: Object

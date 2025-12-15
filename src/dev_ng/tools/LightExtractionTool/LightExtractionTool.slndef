@@ -1,0 +1,45 @@
+#
+# Solution Definition for the LightExtractionTool
+#
+Solution LightExtractionTool {
+	
+	Include %RS_TOOLSROOT%/etc/projgen/gameTools.slntargets
+	Include %RS_TOOLSROOT%/etc/projgen/gameTools.slnrules
+	
+	Projects {
+		
+		#
+		# Id	Unsuffixed Path
+		#
+		
+		LightExtractionTool 	LightExtractionTool { 
+
+			Dependencies { 
+	
+				#
+				# Id			Unsuffixed Path (not required if project declared elsewhere)				
+				#
+				
+				game1_lib 		..\..\game\VS_Project1_lib\game1_lib
+				game2_lib 		..\..\game\VS_Project2_lib\game2_lib
+				game3_lib 		..\..\game\VS_Project3_lib\game3_lib
+				game4_lib 		..\..\game\VS_Project4_lib\game4_lib
+				network 		..\..\game\VS_Project_network\network					
+				RageMisc 		..\..\game\VS_Project\RageMisc\RageMisc
+
+				RageAudio		..\..\rage\base\src\vcproj\RageAudio\RageAudio
+				RageCore		..\..\rage\base\src\vcproj\RageCore\RageCore
+				RageCreature		..\..\rage\base\src\vcproj\RageCreature\RageCreature
+				RageSuiteCreature	..\..\rage\suite\src\vcproj\RageSuiteCreature\RageSuiteCreature
+				RageGraphics 		..\..\rage\base\src\vcproj\RageGraphics\RageGraphics
+				RageNet 		..\..\rage\base\src\vcproj\RageNet\RageNet
+				NaturalMotion		..\..\rage\naturalmotion\vcproj\NaturalMotion\NaturalMotion
+				RagePhysics		..\..\rage\base\src\vcproj\RagePhysics\RagePhysics
+				RageScript		..\..\rage\script\src\vcproj\RageScript\RageScript
+				RageFramework		..\..\rage\framework\src\vcproj\RageFramework\RageFramework
+				fwNavGen			..\..\rage\framework\tools\src\cli\fwnavgen\fwnavgen
+				ScaleformGfx		..\..\rage\scaleform\src\vcproj\ScaleformGfx\ScaleformGfx
+			}					
+		}
+	}
+}

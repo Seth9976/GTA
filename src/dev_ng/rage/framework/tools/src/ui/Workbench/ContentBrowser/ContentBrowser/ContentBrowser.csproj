@@ -1,0 +1,407 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{83771702-5671-4488-B37F-2FAFCD35634E}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>ContentBrowser</RootNamespace>
+    <AssemblyName>ContentBrowser</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>
+    </SccProjectName>
+    <SccLocalPath>
+    </SccLocalPath>
+    <SccAuxPath>
+    </SccAuxPath>
+    <SccProvider>
+    </SccProvider>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="PresentationFramework.Aero" />
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Commands\CommandContainer.cs" />
+    <Compile Include="ContentBrowserSettings.cs" />
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+    <Compile Include="Util\Extensions.cs" />
+    <Compile Include="ViewModel\AssetContainerViewModelBase.cs" />
+    <Compile Include="ViewModel\AssetViewModelBase.cs" />
+    <Compile Include="ViewModel\CharacterViewModels\CharacterCategoryCollectionViewModel.cs" />
+    <Compile Include="ViewModel\CharacterViewModels\CharacterCollectionViewModel.cs" />
+    <Compile Include="ViewModel\DetailViewModelFactory.cs" />
+    <Compile Include="Model\BrowserCollection.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Resources\Images.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Images.resx</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Layout\ContentBrowserWindowProxy.cs" />
+    <Compile Include="ViewModel\AssetDummyViewModel.cs" />
+    <Compile Include="ViewModel\CharacterViewModels\CharacterGridViewModel.cs" />
+    <Compile Include="ViewModel\CharacterViewModels\CharacterViewModel.cs" />
+    <Compile Include="ViewModel\ContainerViewModelBase.cs" />
+    <Compile Include="ViewModel\ContentBrowserCommandViewModel.cs" />
+    <Compile Include="ViewModel\FileAssetContainerViewModelBase.cs" />
+    <Compile Include="ViewModel\FileAssetViewModelBase.cs" />
+    <Compile Include="ViewModel\GenericBrowserViewModel.cs" />
+    <Compile Include="ViewModel\BrowserCollectionViewModel.cs" />
+    <Compile Include="ViewModel\ContentBrowserDataContext.cs" />
+    <Compile Include="ViewModel\GridViewModels\ArchetypeGridViewModel.cs" />
+    <Compile Include="ViewModel\GridViewModels\AssetContainerGridViewModel.cs" />
+    <Compile Include="ViewModel\GridViewModels\GridViewModelBase.cs" />
+    <Compile Include="ViewModel\GridViewModels\TextureGridViewModel.cs" />
+    <Compile Include="ViewModel\IGridViewModel.cs" />
+    <Compile Include="ViewModel\IAssetViewModel.cs" />
+    <Compile Include="ViewModel\IFileAssetViewModel.cs" />
+    <Compile Include="ViewModel\IHasAssetChildrenViewModel.cs" />
+    <Compile Include="ViewModel\LevelViewModels\LevelCollectionViewModel.cs" />
+    <Compile Include="ViewModel\LevelViewModels\LevelViewModel.cs" />
+    <Compile Include="ViewModel\LiveEditingViewModels\ObjectServiceGridViewModel.cs" />
+    <Compile Include="ViewModel\LiveEditingViewModels\ObjectServiceViewModel.cs" />
+    <Compile Include="ViewModel\MapViewModels3\ArchetypeGroupViewModel.cs" />
+    <Compile Include="ViewModel\MapViewModels3\DrawableArchetypeViewModel.cs" />
+    <Compile Include="ViewModel\MapViewModels3\EntityViewModel.cs" />
+    <Compile Include="ViewModel\MapViewModels3\FragmentArchetypeViewModel.cs" />
+    <Compile Include="ViewModel\MapViewModels3\InteriorArchetypeViewModel.cs" />
+    <Compile Include="ViewModel\MapViewModels3\MapAreaViewModel.cs" />
+    <Compile Include="ViewModel\MapViewModels3\MapHierarchyViewModel.cs" />
+    <Compile Include="ViewModel\MapViewModels3\MapSectionArchetypeGroupViewModel.cs" />
+    <Compile Include="ViewModel\MapViewModels3\MapSectionEntityGroupViewModel.cs" />
+    <Compile Include="ViewModel\MapViewModels3\MapSectionViewModel.cs" />
+    <Compile Include="ViewModel\MapViewModels3\RoomViewModel.cs" />
+    <Compile Include="ViewModel\MapViewModels3\MapArchetypeViewModel.cs" />
+    <Compile Include="ViewModel\MapViewModels3\StatedAnimArchetypeViewModel.cs" />
+    <Compile Include="ViewModel\MapViewModels3\TextureDetailsViewModel.cs" />
+    <Compile Include="ViewModel\MapViewModels3\TextureDictionaryGroupViewModel.cs" />
+    <Compile Include="ViewModel\MapViewModels3\TextureDictionaryViewModel.cs" />
+    <Compile Include="ViewModel\MapViewModels3\TextureViewModel.cs" />
+    <Compile Include="ViewModel\ObservableContainerViewModelBase.cs" />
+    <Compile Include="ViewModel\PerforceViewModels\DepotViewModel.cs" />
+    <Compile Include="ViewModel\PerforceViewModels\WorkspaceViewModel.cs" />
+    <Compile Include="ViewModel\ReportViewModels\ReportCategoryViewModel.cs" />
+    <Compile Include="ViewModel\ReportViewModels\ReportGridViewModel.cs" />
+    <Compile Include="ViewModel\ReportViewModels\ReportViewModel.cs" />
+    <Compile Include="ViewModel\VehicleViewModels\VehicleCollectionViewModel.cs" />
+    <Compile Include="ViewModel\VehicleViewModels\VehicleGridViewModel.cs" />
+    <Compile Include="ViewModel\VehicleViewModels\VehicleViewModel.cs" />
+    <Compile Include="ViewModel\ViewModelFactory.cs" />
+    <Compile Include="ViewModel\WeaponViewModels\WeaponCollectionViewModel.cs" />
+    <Compile Include="ViewModel\WeaponViewModels\WeaponGridViewModel.cs" />
+    <Compile Include="ViewModel\WeaponViewModels\WeaponViewModel.cs" />
+    <Compile Include="View\AttachedProperties.cs" />
+    <Compile Include="View\GenericBrowserView.xaml.cs">
+      <DependentUpon>GenericBrowserView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\BrowserCollectionView.xaml.cs">
+      <DependentUpon>BrowserCollectionView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ContentBrowserView.xaml.cs">
+      <DependentUpon>ContentBrowserView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SortAssetViewModelConverter.cs" />
+    <Compile Include="View\ToolbarResources.xaml.cs">
+      <DependentUpon>ToolbarResources.xaml</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Include="View\BrowserCollectionViewResources.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\CommonViewResources.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\GenericBrowserView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\BrowserCollectionView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\ContentBrowserView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\ContentBrowserViewResources.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\GenericBrowserViewResources.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\ToolbarResources.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\..\..\..\..\..\..\..\3rdParty\dev\ui\AvalonDock\AvalonDock-62949\AvalonDock\AvalonDock.csproj">
+      <Project>{87E61430-4243-45F2-B74E-0A4C096CEBF3}</Project>
+      <Name>AvalonDock</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\..\base\tools\libs\RSG.Base.ConfigParser\RSG.Base.ConfigParser_2010.vcxproj">
+      <Project>{29AC4660-B27E-4AE1-9970-A6A3D4F7CC37}</Project>
+      <Name>RSG.Base.ConfigParser</Name>
+      <Private>False</Private>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\..\base\tools\libs\RSG.Base.Configuration\RSG.Base.Configuration.csproj">
+      <Project>{7ff0f5e8-a94b-49a4-b659-9e3e5fc34cf7}</Project>
+      <Name>RSG.Base.Configuration</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\..\base\tools\libs\RSG.Base\RSG.Base.csproj">
+      <Project>{B7441053-E1C0-47DE-B9B1-3B1E8F1F46EE}</Project>
+      <Name>RSG.Base</Name>
+      <Private>False</Private>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\..\base\tools\libs\RSG.Platform\RSG.Platform.csproj">
+      <Project>{275ACB60-6C3D-4BF1-A0E0-EA2475E3F2B4}</Project>
+      <Name>RSG.Platform</Name>
+      <Private>False</Private>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\..\base\tools\ui\libs\RSG.Base.Editor\RSG.Base.Editor.csproj">
+      <Project>{BC3CD024-C941-417B-895B-A4AC8679F4E4}</Project>
+      <Name>RSG.Base.Editor</Name>
+      <Private>False</Private>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\..\base\tools\ui\libs\RSG.Base.Windows\RSG.Base.Windows.csproj">
+      <Project>{4B2601C3-4665-43DC-ACDA-4877A2317B02}</Project>
+      <Name>RSG.Base.Windows</Name>
+      <Private>False</Private>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\Libs\Models\RSG.Model.Asset\RSG.Model.Asset.csproj">
+      <Project>{3A092799-A558-4FDF-95A6-15277E43FE4D}</Project>
+      <Name>RSG.Model.Asset</Name>
+      <Private>False</Private>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\Libs\Models\RSG.Model.Character\RSG.Model.Character.csproj">
+      <Project>{79C3119E-9260-42CF-8495-7063C15B21C0}</Project>
+      <Name>RSG.Model.Character</Name>
+      <Private>False</Private>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\Libs\Models\RSG.Model.Common\RSG.Model.Common.csproj">
+      <Project>{655A3C0A-4114-4490-84F0-63DB23932A25}</Project>
+      <Name>RSG.Model.Common</Name>
+      <Private>False</Private>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\Libs\Models\RSG.Model.GlobalTXD\RSG.Model.GlobalTXD.csproj">
+      <Project>{b06de722-2807-45d5-bf7d-350ea9693265}</Project>
+      <Name>RSG.Model.GlobalTXD</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\Libs\Models\RSG.Model.LiveEditing\RSG.Model.LiveEditing.csproj">
+      <Project>{AC81F6BE-8B8B-448C-B152-CBB744990EEF}</Project>
+      <Name>RSG.Model.LiveEditing</Name>
+      <Private>False</Private>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\Libs\Models\RSG.Model.Map3\RSG.Model.Map3.csproj">
+      <Project>{D69E9CD3-C18E-480F-BF47-CCBFA4C6A7CF}</Project>
+      <Name>RSG.Model.Map3</Name>
+      <Private>False</Private>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\Libs\Models\RSG.Model.Perforce\RSG.Model.Perforce.csproj">
+      <Project>{EFF0DDD9-1F4E-403A-9C5F-59D4CBA5AED8}</Project>
+      <Name>RSG.Model.Perforce</Name>
+      <Private>False</Private>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\Libs\Models\RSG.Model.Report2\RSG.Model.Report2.csproj">
+      <Project>{57ECBD3E-9750-46F9-9FA8-9E872C993A6F}</Project>
+      <Name>RSG.Model.Report2</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\Libs\Models\RSG.Model.Vehicle\RSG.Model.Vehicle.csproj">
+      <Project>{48773793-5826-4EA3-BC25-4946701E49C0}</Project>
+      <Name>RSG.Model.Vehicle</Name>
+      <Private>False</Private>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\Libs\Models\RSG.Model.Weapon\RSG.Model.Weapon.csproj">
+      <Project>{DC546BAD-B5CC-4C70-9379-1467BEEDCB3E}</Project>
+      <Name>RSG.Model.Weapon</Name>
+      <Private>False</Private>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\Libs\RSG.SceneXml\RSG.SceneXml.csproj">
+      <Project>{E4058F19-0739-47BB-BAAE-FC094C7EC4A9}</Project>
+      <Name>RSG.SceneXml</Name>
+      <Private>False</Private>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\Libs\RSG.Statistics.Client\RSG.Statistics.Client.csproj">
+      <Project>{4CA7F8F5-1DC6-4113-895E-506027248C8C}</Project>
+      <Name>RSG.Statistics.Client</Name>
+      <Private>False</Private>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\Libs\RSG.Statistics.Common\RSG.Statistics.Common.csproj">
+      <Project>{35AE14CC-A3D8-4596-A3E6-CC647ABD885A}</Project>
+      <Name>RSG.Statistics.Common</Name>
+      <Private>False</Private>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Workbench.AddIn\Workbench.AddIn.csproj">
+      <Project>{D9B38D8E-AC6A-4F28-9318-8722B47B131A}</Project>
+      <Name>Workbench.AddIn</Name>
+      <Private>False</Private>
+    </ProjectReference>
+    <ProjectReference Include="..\ContentBrowser.AddIn\ContentBrowser.AddIn.csproj">
+      <Project>{C60322B3-5D1A-47F0-B786-E471F6A5F4B6}</Project>
+      <Name>ContentBrowser.AddIn</Name>
+      <Private>False</Private>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\FolderClosed.png" />
+    <Resource Include="Resources\Images\FolderOpen.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\TextureMissing.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\AssetContainerFolder.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\Report.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\Vehicle.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\BrowserIcon.png" />
+    <Resource Include="Resources\Images\Character.png" />
+    <Resource Include="Resources\Images\weapon.png" />
+    <Resource Include="Resources\Images\DefaultBrowserIcon.png" />
+    <Resource Include="Resources\Images\p4v_workspace.png" />
+    <Resource Include="Resources\Images\p4v_depot.png" />
+    <Resource Include="Resources\Images\p4v_file_add.png" />
+    <Resource Include="Resources\Images\p4v_file_add_other_ws.png" />
+    <Resource Include="Resources\Images\p4v_file_branch.png" />
+    <Resource Include="Resources\Images\p4v_file_delete.png" />
+    <Resource Include="Resources\Images\p4v_file_deleted.png" />
+    <Resource Include="Resources\Images\p4v_file_differs.png" />
+    <Resource Include="Resources\Images\p4v_file_edit_head.png" />
+    <Resource Include="Resources\Images\p4v_file_edit_other.png" />
+    <Resource Include="Resources\Images\p4v_file_lock.png" />
+    <Resource Include="Resources\Images\p4v_file_lock_other.png" />
+    <Resource Include="Resources\Images\p4v_file_needs_resolve.png" />
+    <Resource Include="Resources\Images\p4v_file_notmapped.png" />
+    <Resource Include="Resources\Images\p4v_file_notsync.png" />
+    <Resource Include="Resources\Images\p4v_file_sync.png" />
+    <Resource Include="Resources\Images\p4v_file_txt.png" />
+    <Resource Include="Resources\Images\p4v_file_ws.png" />
+    <Resource Include="Resources\Images\p4v_folder.png" />
+    <Resource Include="Resources\Images\p4v_folder_black_triangle.png" />
+    <Resource Include="Resources\Images\p4v_integrate.png" />
+    <Resource Include="Resources\Images\MissingItem.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\Images.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Images.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\Metadata.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\HidePreview.png" />
+    <Resource Include="Resources\Images\ShowPreview.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\Details.png" />
+    <Resource Include="Resources\Images\LargeIcons.png" />
+    <Resource Include="Resources\Images\MediumIcons.png" />
+    <Resource Include="Resources\Images\SmallIcons.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\drawable_archetype.png" />
+    <Resource Include="Resources\Images\drawable_entity.png" />
+    <Resource Include="Resources\Images\fragment_archetype.png" />
+    <Resource Include="Resources\Images\fragment_entity.png" />
+    <Resource Include="Resources\Images\interior_archetype.png" />
+    <Resource Include="Resources\Images\interior_entity.png" />
+    <Resource Include="Resources\Images\stated_anim_archetype.png" />
+    <Resource Include="Resources\Images\stated_anim_entity.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\room.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\has_automated_everything.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\has_automated_map_only.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\has_mag_demo_stats.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\has_memshortfall.png" />
+    <Resource Include="Resources\Images\has_shapetest.png" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PostBuildEvent>@ECHO OFF
+SET PLUGIN_DLL=$(TargetPath)
+SET PLUGIN_PDB=$(TargetDir)$(TargetName).pdb
+SET TARGET_DIR=$(SolutionDir)ui\Workbench\Workbench\$(OutDir)\Extensions
+
+ECHO Copying $(ProjectName) plugin to destination directory...
+IF NOT EXIST %25TARGET_DIR%25 MD %25TARGET_DIR%25
+XCOPY /C /I /Y /D %25PLUGIN_DLL%25 %25TARGET_DIR%25
+XCOPY /C /I /Y /D %25PLUGIN_PDB%25 %25TARGET_DIR%25
+ECHO Done.
+</PostBuildEvent>
+  </PropertyGroup>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

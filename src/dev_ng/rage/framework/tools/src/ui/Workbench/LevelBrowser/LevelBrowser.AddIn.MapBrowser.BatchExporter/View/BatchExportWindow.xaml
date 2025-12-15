@@ -1,0 +1,78 @@
+﻿<layout:ToolWindowBase x:TypeArguments="vm:BatchExportWindowViewModel"
+        x:Class="LevelBrowser.AddIn.MapBrowser.BatchExporter.View.BatchExportWindow"                
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:scm="clr-namespace:System.ComponentModel;assembly=WindowsBase"
+        xmlns:base="clr-namespace:RSG.Base.Windows.Controls;assembly=RSG.Base.Windows"
+        xmlns:vm="clr-namespace:LevelBrowser.AddIn.MapBrowser.BatchExporter.ViewModel"
+        xmlns:layout="clr-namespace:Workbench.AddIn.UI.Layout;assembly=Workbench.AddIn"
+        xmlns:dd="clr-namespace:RSG.Base.Windows.DragDrop;assembly=RSG.Base.Windows"
+        xmlns:ad="clr-namespace:AvalonDock;assembly=AvalonDock"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        d:DesignHeight="300" d:DesignWidth="300"     
+        AllowDrop="True"
+        Title="Batch Export" Height="300" Width="300">
+    <DockPanel LastChildFill="True">
+
+        <DockPanel.Resources>
+
+            <Style x:Key="LoadableStyle" TargetType="{x:Type TextBlock}">
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding IsLoaded}" Value="False">
+                        <Setter Property="Foreground" Value="{x:Static SystemColors.ControlDarkBrush}" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+
+            <CollectionViewSource x:Key="Sorter" Source="{Binding ExportItems}">
+                <CollectionViewSource.SortDescriptions>
+                    <scm:SortDescription PropertyName="SectionName" />
+                </CollectionViewSource.SortDescriptions>
+            </CollectionViewSource>
+            
+        </DockPanel.Resources>
+        
+        <ToolBarTray DockPanel.Dock="Top">
+            <ToolBar>
+                <Button Content="Load" Command="{Binding LoadCommand}" CommandParameter="{Binding}" />
+                <Button Content="Save" Command="{Binding SaveCommand}" CommandParameter="{Binding}" />
+                <Separator/>
+                <Button Content="Export" Command="{Binding ExportCommand}" CommandParameter="{Binding}" />
+                <Separator/>
+                <Button Content="Clear List" Command="{Binding ClearCommand}" CommandParameter="{Binding}" />
+                <Button Content="Remove Selection" Command="{Binding RemoveSelectionCommand}" CommandParameter="{Binding}" />
+            </ToolBar>
+        </ToolBarTray>
+        
+        <CheckBox Margin="8,4,4,4" IsChecked="{Binding SelectAll}" Content="Select A_ll" DockPanel.Dock="Top"/>
+        
+        <StatusBar DockPanel.Dock="Bottom">
+            <StatusBarItem>
+                <TextBlock Text="{Binding StatusBarText}" />
+            </StatusBarItem>
+        </StatusBar>
+
+        <ListBox AllowDrop="True" DragOver="HandleDragEvent" DragEnter="HandleDragEvent" ItemsSource="{Binding Source={StaticResource Sorter}}">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Grid Margin="0,4,0,4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="24" />
+                            <ColumnDefinition />
+                        </Grid.ColumnDefinitions>
+
+                        <CheckBox IsChecked="{Binding IsChecked}" Margin="0,2,0,0" Grid.Column="0" VerticalAlignment="Top" HorizontalAlignment="Center" />
+
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="{Binding SectionName}" FontWeight="Bold" Style="{StaticResource LoadableStyle}" />
+                            <TextBlock Text="{Binding FullPath}" FontStyle="Italic" Style="{StaticResource LoadableStyle}" />
+                        </StackPanel>
+                    </Grid>
+
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </DockPanel>
+</layout:ToolWindowBase>

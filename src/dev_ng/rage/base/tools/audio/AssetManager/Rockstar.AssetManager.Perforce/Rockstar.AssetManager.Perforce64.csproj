@@ -1,0 +1,112 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{9CF8F304-9546-44E5-B43C-17AC711698F2}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Rockstar.AssetManager.Perforce64</RootNamespace>
+    <AssemblyName>Rockstar.AssetManager.Perforce64</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisIgnoreBuiltInRuleSets>true</CodeAnalysisIgnoreBuiltInRuleSets>
+    <CodeAnalysisIgnoreBuiltInRules>true</CodeAnalysisIgnoreBuiltInRules>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisIgnoreBuiltInRuleSets>true</CodeAnalysisIgnoreBuiltInRuleSets>
+    <CodeAnalysisIgnoreBuiltInRules>true</CodeAnalysisIgnoreBuiltInRules>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="P4API, Version=2.0.0.0, Culture=neutral, processorArchitecture=AMD64">
+      <HintPath>bin\P4API\x64\P4API.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="p4dn, Version=2.0.0.0, Culture=neutral, processorArchitecture=AMD64">
+      <HintPath>bin\P4API\x64\p4dn.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PresentationFramework" />
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Attributes\P4ConstantAttribute.cs" />
+    <Compile Include="Enums\P4Cmds.cs" />
+    <Compile Include="Interfaces\IP4ChangeListUpdateRequest.cs" />
+    <Compile Include="Interfaces\IP4FetchFormRequest.cs" />
+    <Compile Include="Interfaces\IP4NewChangeListRequest.cs" />
+    <Compile Include="Interfaces\IP4RequestHandler.cs" />
+    <Compile Include="Interfaces\IP4RunCmdRequest.cs" />
+    <Compile Include="P4Asset.cs" />
+    <Compile Include="P4BaseRequest.cs" />
+    <Compile Include="P4ChangeListUpdateRequest.cs" />
+    <Compile Include="P4FetchFormRequest.cs" />
+    <Compile Include="P4NewChangeListRequest.cs" />
+    <Compile Include="P4RunCmdRequest.cs" />
+    <Compile Include="P4RequestHandler.cs" />
+    <Compile Include="P4AssetManager.cs" />
+    <Compile Include="P4ChangeList.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Utils\FileUtils.cs" />
+    <Compile Include="Utils\RecordParserUtils.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Rockstar.AssetManager.Infrastructure\Rockstar.AssetManager.Infrastructure.csproj">
+      <Project>{30456d3e-f015-4f00-bf8b-5e2f3facd9d2}</Project>
+      <Name>Rockstar.AssetManager.Infrastructure</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Rockstar.AssetManager.Interfaces\Rockstar.AssetManager.Interfaces.csproj">
+      <Project>{a9b7cd6b-f605-4a9d-a6be-51be8bdc3f19}</Project>
+      <Name>Rockstar.AssetManager.Interfaces</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

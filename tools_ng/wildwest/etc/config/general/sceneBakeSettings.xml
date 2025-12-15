@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<sceneBaker>
+	<radiositySettings>
+		<exteriorday quality="90.0" refine="0" brightness="95" contrast="100.0" midTones="0.2" physicalScale="1500" directFilter="0" filter="3"/>
+		<exteriornight quality="90.0" refine="0" brightness="120" contrast="100.0" midTones="0.5" physicalScale="1500" directFilter="3" filter="5"/>
+		<interior quality="90.0" refine="0" brightness="100.0" contrast="100.0" midTones="0.6" physicalScale="1500" directFilter="3" filter="3"/>
+	</radiositySettings>
+	
+	<presets>
+		<preset	name="Exterior Skylight"
+			useSkyLight="true"
+			useSceneLights="false"
+			useEmissive="false"
+			indirectOnly="true"
+			vertexColorChannel="true"
+			vertexIllumChannel="false"
+			vertexAlphaChannel="false"
+			collapseStackSetting="true"
+			blackenColour = "true"
+			blackenIllum = "false"
+			desaturate = "false"
+			qualityDefault="95.0"
+			refineDefault="1"
+			directFilterDefault="3"
+			filterDefault="3"
+			brightnessDefault="100"
+			contrastDefault="65.0"
+			midTonesDefault="0.01"
+			physicalScaleDefault="1500"
+		/>
+		
+		<preset name="Exterior Night Light"
+			useSkyLight="false"
+			useSceneLights="true"
+			useEmissive="false"
+			indirectOnly="false"
+			vertexColorChannel="false"
+			vertexIllumChannel="true"
+			vertexAlphaChannel="false"
+			collapseStackSetting="true"
+			blackenColour = "false"
+			blackenIllum = "true"
+			desaturate = "true"
+			qualityDefault="90.0"
+			refineDefault="0"
+			directFilterDefault="0"
+			filterDefault="0"
+			brightnessDefault="120"
+			contrastDefault="100.0"
+			midTonesDefault="0.5"
+			physicalScaleDefault="1500"
+		/>
+		
+		<preset name="Exterior Night Light SLOD"
+			useSkyLight="false"
+			useSceneLights="true"
+			useEmissive="false"
+			indirectOnly="false"
+			vertexColorChannel="false"
+			vertexIllumChannel="true"
+			vertexAlphaChannel="false"
+			collapseStackSetting="true"
+			blackenColour = "false"
+			blackenIllum = "true"
+			desaturate = "true"
+			qualityDefault="90.0"
+			refineDefault="0"
+			directFilterDefault="1"
+			filterDefault="0"
+			brightnessDefault="120"
+			contrastDefault="100.0"
+			midTonesDefault="0.5"
+			physicalScaleDefault="1500"
+		/>
+		
+		<preset	name="Interior Lights Vert Illum"
+			useSkyLight="false"
+			useSceneLights="true"
+			useEmissive="false"
+			indirectOnly="true"
+			vertexColorChannel="false"
+			vertexIllumChannel="true"
+			vertexAlphaChannel="false"
+			collapseStackSetting="true"
+			blackenColour = "false"
+			blackenIllum = "true"
+			desaturate = "false"
+			qualityDefault="90.0"
+			refineDefault="0"
+			directFilterDefault="3"
+			filterDefault="3"
+			brightnessDefault="85.0"
+			contrastDefault="100.0"
+			midTonesDefault="0.6"
+			physicalScaleDefault="1500"
+		/>
+		
+		<preset	name="Interior Sun Bake"
+			useSkyLight="true"
+			useSceneLights="false"
+			useEmissive="false"
+			indirectOnly="true"
+			vertexColorChannel="true"
+			vertexIllumChannel="false"
+			vertexAlphaChannel="false"
+			collapseStackSetting="true"
+			blackenColour = "false"
+			blackenIllum = "falsee"
+			desaturate = "false"
+			qualityDefault="90.0"
+			refineDefault="1"
+			directFilterDefault="3"
+			filterDefault="3"
+			brightnessDefault="90.0"
+			contrastDefault="100.0"
+			midTonesDefault="0.6"
+			physicalScaleDefault="1500"
+		/>
+		
+		
+	</presets>
+	<skylightSetting skyXform = "[1,0,0] [0,0.864002,0.503488] [0,-0.503488,0.864002] [0,0,0]" multiplier="1.0" skyColour="[255, 247, 235]" coverage="1.0" shadows="true" raysPerSample="20" rayBias="0.005"/>
+</sceneBaker>

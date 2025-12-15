@@ -1,0 +1,13 @@
+<cb:scope xmlns:cb="urn:ccnet.config.builder">
+
+	<cb:include href="$(RS_TOOLSCONFIG)\CruiseControl\assettester\assettester_base_defs.xml"/>	
+
+	<cb:define platform        	  	="xbox360"/>
+	<cb:define platform_short		    ="360"/>
+  
+  <cb:define ip				            ="$(assettester_ip_360)"/>
+	<cb:define ip_log_file 		    	="$(assettester_ip_log_file_360)"/>	
+
+<!--	<cb:scope 	level="gta4">		<cb:include href="$(base_file)"/></cb:scope>-->
+	<cb:scope 	level="$(main_level)">		<cb:include href="$(base_file)"/></cb:scope>
+</cb:scope>

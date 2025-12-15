@@ -1,0 +1,615 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+
+    <!-- 
+        GTA5 Models Content Tree; defining the assets and processes
+        for the model pipeline.
+    -->    
+    <graph id="component_peds" edgedefault="directed">
+		
+		<!--
+			Component Peds
+		-->
+
+		<!--
+			A_C Peds
+		-->
+		<node id="component_peds::export::A_C">
+			<data key="content_type">directory</data>
+			<data key="path">$(export)/models/cdimages/componentpeds</data>
+			<data key="wildcard">A_C*.ped.zip</data>
+		</node>
+
+		<node id="component_peds::target::A_C">
+			<data key="content_type">file</data>
+			<data key="path">$(target)/models/cdimages/componentpeds_A_C.rpf</data>
+		</node>
+
+		<edge source="component_peds::export::A_C" target="component_peds::target::A_C" >
+            <data key="processor">RSG.Pipeline.Processor.Common.CharacterProcessor</data>
+        </edge>
+
+		<!--
+			A_F_M Peds
+		-->
+		<node id="component_peds::export::A_F_M">
+			<data key="content_type">directory</data>
+			<data key="path">$(export)/models/cdimages/componentpeds</data>
+			<data key="wildcard">A_F_M*.ped.zip</data>
+		</node>
+		
+		<node id="component_peds::target::A_F_M">
+			<data key="content_type">file</data>
+			<data key="path">$(target)/models/cdimages/componentpeds_A_F_M.rpf</data>
+		</node>
+
+		<edge source="component_peds::export::A_F_M" target="component_peds::target::A_F_M" >
+            <data key="processor">RSG.Pipeline.Processor.Common.CharacterProcessor</data>
+        </edge>
+
+		<!--
+			A_F_O Peds
+		-->
+		<node id="component_peds::export::A_F_O">
+			<data key="content_type">directory</data>
+			<data key="path">$(export)/models/cdimages/componentpeds</data>
+			<data key="wildcard">A_F_O*.ped.zip</data>
+		</node>
+		
+		<node id="component_peds::target::A_F_O">
+			<data key="content_type">file</data>
+			<data key="path">$(target)/models/cdimages/componentpeds_A_F_O.rpf</data>
+		</node>
+
+		<edge source="component_peds::export::A_F_O" target="component_peds::target::A_F_O" >
+            <data key="processor">RSG.Pipeline.Processor.Common.CharacterProcessor</data>
+        </edge>
+		
+		<!--
+			A_F_Y Peds
+		-->
+		<node id="component_peds::export::A_F_Y">
+			<data key="content_type">directory</data>
+			<data key="path">$(export)/models/cdimages/componentpeds</data>
+			<data key="wildcard">A_F_Y*.ped.zip</data>
+		</node>
+		
+		<node id="component_peds::target::A_F_Y">
+			<data key="content_type">file</data>
+			<data key="path">$(target)/models/cdimages/componentpeds_A_F_Y.rpf</data>
+		</node>
+
+		<edge source="component_peds::export::A_F_Y" target="component_peds::target::A_F_Y" >
+            <data key="processor">RSG.Pipeline.Processor.Common.CharacterProcessor</data>
+        </edge>
+
+		<!--
+			A_M_M Peds
+		-->
+		<node id="component_peds::export::A_M_M">
+			<data key="content_type">directory</data>
+			<data key="path">$(export)/models/cdimages/componentpeds</data>
+			<data key="wildcard">A_M_M*.ped.zip</data>
+		</node>
+		
+		<node id="component_peds::target::A_M_M">
+			<data key="content_type">file</data>
+			<data key="path">$(target)/models/cdimages/componentpeds_A_M_M.rpf</data>
+		</node>
+
+		<edge source="component_peds::export::A_M_M" target="component_peds::target::A_M_M" >
+            <data key="processor">RSG.Pipeline.Processor.Common.CharacterProcessor</data>
+        </edge>
+
+		<!--
+			A_M_O Peds
+		-->
+		<node id="component_peds::export::A_M_O">
+			<data key="content_type">directory</data>
+			<data key="path">$(export)/models/cdimages/componentpeds</data>
+			<data key="wildcard">A_M_O*.ped.zip</data>
+		</node>
+		
+		<node id="component_peds::target::A_M_O">
+			<data key="content_type">file</data>
+			<data key="path">$(target)/models/cdimages/componentpeds_A_M_O.rpf</data>
+		</node>
+
+		<edge source="component_peds::export::A_M_O" target="component_peds::target::A_M_O" >
+            <data key="processor">RSG.Pipeline.Processor.Common.CharacterProcessor</data>
+        </edge>
+
+		<!--
+			A_M_Y Peds
+		-->
+		<node id="component_peds::export::A_M_Y">
+			<data key="content_type">directory</data>
+			<data key="path">$(export)/models/cdimages/componentpeds</data>
+			<data key="wildcard">A_M_Y*.ped.zip</data>
+		</node>
+		
+		<node id="component_peds::target::A_M_Y">
+			<data key="content_type">file</data>
+			<data key="path">$(target)/models/cdimages/componentpeds_A_M_Y.rpf</data>
+		</node>
+
+		<edge source="component_peds::export::A_M_Y" target="component_peds::target::A_M_Y" >
+            <data key="processor">RSG.Pipeline.Processor.Common.CharacterProcessor</data>
+        </edge>
+
+		<!--
+			Comp_Peds Peds
+		-->
+		<node id="component_peds::export::COMP_PEDS">
+			<data key="content_type">directory</data>
+			<data key="path">$(export)/models/cdimages/componentpeds</data>
+			<data key="wildcard">COMP_PEDS*.zip</data>
+		</node>
+		
+		<node id="component_peds::target::COMP_PEDS">
+			<data key="content_type">file</data>
+			<data key="path">$(target)/models/cdimages/componentpeds_comp_peds.rpf</data>
+		</node>
+
+		<edge source="component_peds::export::COMP_PEDS" target="component_peds::target::COMP_PEDS" >
+            <data key="processor">RSG.Pipeline.Processor.Common.CharacterProcessor</data>
+        </edge>
+
+		<!--
+			CSB Peds
+		-->
+		<node id="component_peds::export::CSB">
+			<data key="content_type">directory</data>
+			<data key="path">$(export)/models/cdimages/componentpeds</data>
+			<data key="wildcard">CSB*.ped.zip</data>
+		</node>
+		
+		<node id="component_peds::target::CSB">
+			<data key="content_type">file</data>
+			<data key="path">$(target)/models/cdimages/componentpeds_CSB.rpf</data>
+		</node>
+
+		<edge source="component_peds::export::CSB" target="component_peds::target::CSB" >
+            <data key="processor">RSG.Pipeline.Processor.Common.CharacterProcessor</data>
+        </edge>
+
+		<!--
+			G_F_Y Peds
+		-->
+		<node id="component_peds::export::G_F_Y">
+			<data key="content_type">directory</data>
+			<data key="path">$(export)/models/cdimages/componentpeds</data>
+			<data key="wildcard">G_F_Y*.ped.zip</data>
+		</node>
+		
+		<node id="component_peds::target::G_F_Y">
+			<data key="content_type">file</data>
+			<data key="path">$(target)/models/cdimages/componentpeds_G_F_Y.rpf</data>
+		</node>
+
+		<edge source="component_peds::export::G_F_Y" target="component_peds::target::G_F_Y" >
+            <data key="processor">RSG.Pipeline.Processor.Common.CharacterProcessor</data>
+        </edge>
+
+		<!--
+			G_M_M Peds
+		-->
+		<node id="component_peds::export::G_M_M">
+			<data key="content_type">directory</data>
+			<data key="path">$(export)/models/cdimages/componentpeds</data>
+			<data key="wildcard">G_M_M*.ped.zip</data>
+		</node>
+		
+		<node id="component_peds::target::G_M_M">
+			<data key="content_type">file</data>
+			<data key="path">$(target)/models/cdimages/componentpeds_G_M_M.rpf</data>
+		</node>
+
+		<edge source="component_peds::export::G_M_M" target="component_peds::target::G_M_M" >
+            <data key="processor">RSG.Pipeline.Processor.Common.CharacterProcessor</data>
+        </edge>
+
+		<!--
+			G_M_Y Peds
+		-->
+		<node id="component_peds::export::G_M_Y">
+			<data key="content_type">directory</data>
+			<data key="path">$(export)/models/cdimages/componentpeds</data>
+			<data key="wildcard">G_M_Y*.ped.zip</data>
+		</node>
+		
+		<node id="component_peds::target::G_M_Y">
+			<data key="content_type">file</data>
+			<data key="path">$(target)/models/cdimages/componentpeds_G_M_Y.rpf</data>
+		</node>
+
+		<edge source="component_peds::export::G_M_Y" target="component_peds::target::G_M_Y" >
+            <data key="processor">RSG.Pipeline.Processor.Common.CharacterProcessor</data>
+        </edge>
+
+		<!--
+			IG Peds
+		-->
+		<node id="component_peds::export::IG">
+			<data key="content_type">directory</data>
+			<data key="path">$(export)/models/cdimages/componentpeds</data>
+			<data key="wildcard">IG*.ped.zip</data>
+		</node>
+		
+		<node id="component_peds::target::IG">
+			<data key="content_type">file</data>
+			<data key="path">$(target)/models/cdimages/componentpeds_IG.rpf</data>
+		</node>
+
+		<edge source="component_peds::export::IG" target="component_peds::target::IG" >
+            <data key="processor">RSG.Pipeline.Processor.Common.CharacterProcessor</data>
+        </edge>
+
+		<!--
+			MP Peds
+		-->
+		<node id="component_peds::export::MP">
+			<data key="content_type">directory</data>
+			<data key="path">$(export)/models/cdimages/componentpeds</data>
+			<data key="wildcard">MP*.ped.zip</data>
+		</node>
+		
+		<node id="component_peds::target::MP">
+			<data key="content_type">file</data>
+			<data key="path">$(target)/models/cdimages/componentpeds_MP.rpf</data>
+		</node>
+
+		<edge source="component_peds::export::MP" target="component_peds::target::MP" >
+            <data key="processor">RSG.Pipeline.Processor.Common.CharacterProcessor</data>
+        </edge>
+
+		<!--
+			S_F_M Peds
+		-->
+		<node id="component_peds::export::S_F_M">
+			<data key="content_type">directory</data>
+			<data key="path">$(export)/models/cdimages/componentpeds</data>
+			<data key="wildcard">S_F_M*.ped.zip</data>
+		</node>
+		
+		<node id="component_peds::target::S_F_M">
+			<data key="content_type">file</data>
+			<data key="path">$(target)/models/cdimages/componentpeds_S_F_M.rpf</data>
+		</node>
+
+		<edge source="component_peds::export::S_F_M" target="component_peds::target::S_F_M" >
+            <data key="processor">RSG.Pipeline.Processor.Common.CharacterProcessor</data>
+        </edge>
+
+		<!--
+			S_F_Y Peds
+		-->
+		<node id="component_peds::export::S_F_Y">
+			<data key="content_type">directory</data>
+			<data key="path">$(export)/models/cdimages/componentpeds</data>
+			<data key="wildcard">S_F_Y*.ped.zip</data>
+		</node>
+		
+		<node id="component_peds::target::S_F_Y">
+			<data key="content_type">file</data>
+			<data key="path">$(target)/models/cdimages/componentpeds_S_F_Y.rpf</data>
+		</node>
+
+		<edge source="component_peds::export::S_F_Y" target="component_peds::target::S_F_Y" >
+            <data key="processor">RSG.Pipeline.Processor.Common.CharacterProcessor</data>
+        </edge>
+
+		<!--
+			S_M_M Peds
+		-->
+		<node id="component_peds::export::S_M_M">
+			<data key="content_type">directory</data>
+			<data key="path">$(export)/models/cdimages/componentpeds</data>
+			<data key="wildcard">S_M_M*.ped.zip</data>
+		</node>
+		
+		<node id="component_peds::target::S_M_M">
+			<data key="content_type">file</data>
+			<data key="path">$(target)/models/cdimages/componentpeds_S_M_M.rpf</data>
+		</node>
+
+		<edge source="component_peds::export::S_M_M" target="component_peds::target::S_M_M" >
+            <data key="processor">RSG.Pipeline.Processor.Common.CharacterProcessor</data>
+        </edge>
+
+		<!--
+			S_M_O Peds
+		-->
+		<node id="component_peds::export::S_M_O">
+			<data key="content_type">directory</data>
+			<data key="path">$(export)/models/cdimages/componentpeds</data>
+			<data key="wildcard">S_M_O*.ped.zip</data>
+		</node>
+		
+		<node id="component_peds::target::S_M_O">
+			<data key="content_type">file</data>
+			<data key="path">$(target)/models/cdimages/componentpeds_S_M_O.rpf</data>
+		</node>
+
+		<edge source="component_peds::export::S_M_O" target="component_peds::target::S_M_O" >
+            <data key="processor">RSG.Pipeline.Processor.Common.CharacterProcessor</data>
+        </edge>
+
+		<!--
+			S_M_Y Peds
+		-->
+		<node id="component_peds::export::S_M_Y">
+			<data key="content_type">directory</data>
+			<data key="path">$(export)/models/cdimages/componentpeds</data>
+			<data key="wildcard">S_M_Y*.ped.zip</data>
+		</node>
+		
+		<node id="component_peds::target::S_M_Y">
+			<data key="content_type">file</data>
+			<data key="path">$(target)/models/cdimages/componentpeds_S_M_Y.rpf</data>
+		</node>
+
+		<edge source="component_peds::export::S_M_Y" target="component_peds::target::S_M_Y" >
+            <data key="processor">RSG.Pipeline.Processor.Common.CharacterProcessor</data>
+        </edge>
+
+		<!--
+			SLOD Peds
+		-->
+		<node id="component_peds::export::SLOD">
+			<data key="content_type">directory</data>
+			<data key="path">$(export)/models/cdimages/componentpeds</data>
+			<data key="wildcard">SLOD*.ped.zip</data>
+		</node>
+		
+		<node id="component_peds::target::SLOD">
+			<data key="content_type">file</data>
+			<data key="path">$(target)/models/cdimages/componentpeds_slod.rpf</data>
+		</node>
+
+		<edge source="component_peds::export::SLOD" target="component_peds::target::SLOD" >
+            <data key="processor">RSG.Pipeline.Processor.Common.CharacterProcessor</data>
+        </edge>
+
+		<!--
+			U_F_M Peds
+		-->
+		<node id="component_peds::export::U_F_M">
+			<data key="content_type">directory</data>
+			<data key="path">$(export)/models/cdimages/componentpeds</data>
+			<data key="wildcard">U_F_M*.ped.zip</data>
+		</node>
+		
+		<node id="component_peds::target::U_F_M">
+			<data key="content_type">file</data>
+			<data key="path">$(target)/models/cdimages/componentpeds_U_F_M.rpf</data>
+		</node>
+
+		<edge source="component_peds::export::U_F_M" target="component_peds::target::U_F_M" >
+            <data key="processor">RSG.Pipeline.Processor.Common.CharacterProcessor</data>
+        </edge>
+
+		<!--
+			U_F_O Peds
+		-->
+		<node id="component_peds::export::U_F_O">
+			<data key="content_type">directory</data>
+			<data key="path">$(export)/models/cdimages/componentpeds</data>
+			<data key="wildcard">U_F_O*.ped.zip</data>
+		</node>
+		
+		<node id="component_peds::target::U_F_O">
+			<data key="content_type">file</data>
+			<data key="path">$(target)/models/cdimages/componentpeds_U_F_O.rpf</data>
+		</node>
+
+		<edge source="component_peds::export::U_F_O" target="component_peds::target::U_F_O" >
+            <data key="processor">RSG.Pipeline.Processor.Common.CharacterProcessor</data>
+        </edge>
+
+		<!--
+			U_F_Y Peds
+		-->
+		<node id="component_peds::export::U_F_Y">
+			<data key="content_type">directory</data>
+			<data key="path">$(export)/models/cdimages/componentpeds</data>
+			<data key="wildcard">U_F_Y*.ped.zip</data>
+		</node>
+		
+		<node id="component_peds::target::U_F_Y">
+			<data key="content_type">file</data>
+			<data key="path">$(target)/models/cdimages/componentpeds_U_F_Y.rpf</data>
+		</node>
+
+		<edge source="component_peds::export::U_F_Y" target="component_peds::target::U_F_Y" >
+            <data key="processor">RSG.Pipeline.Processor.Common.CharacterProcessor</data>
+        </edge>
+
+		<!--
+			U_M_M Peds
+		-->
+		<node id="component_peds::export::U_M_M">
+			<data key="content_type">directory</data>
+			<data key="path">$(export)/models/cdimages/componentpeds</data>
+			<data key="wildcard">U_M_M*.ped.zip</data>
+		</node>
+		
+		<node id="component_peds::target::U_M_M">
+			<data key="content_type">file</data>
+			<data key="path">$(target)/models/cdimages/componentpeds_U_M_M.rpf</data>
+		</node>
+
+		<edge source="component_peds::export::U_M_M" target="component_peds::target::U_M_M" >
+            <data key="processor">RSG.Pipeline.Processor.Common.CharacterProcessor</data>
+        </edge>
+
+		<!--
+			U_M_O Peds
+		-->
+		<node id="component_peds::export::U_M_O">
+			<data key="content_type">directory</data>
+			<data key="path">$(export)/models/cdimages/componentpeds</data>
+			<data key="wildcard">U_M_O*.ped.zip</data>
+		</node>
+		
+		<node id="component_peds::target::U_M_O">
+			<data key="content_type">file</data>
+			<data key="path">$(target)/models/cdimages/componentpeds_U_M_O.rpf</data>
+		</node>
+
+		<edge source="component_peds::export::U_M_O" target="component_peds::target::U_M_O" >
+            <data key="processor">RSG.Pipeline.Processor.Common.CharacterProcessor</data>
+        </edge>
+
+		<!--
+			U_M_Y Peds
+		-->
+		<node id="component_peds::export::U_M_Y">
+			<data key="content_type">directory</data>
+			<data key="path">$(export)/models/cdimages/componentpeds</data>
+			<data key="wildcard">U_M_Y*.ped.zip</data>
+		</node>
+		
+		<node id="component_peds::target::U_M_Y">
+			<data key="content_type">file</data>
+			<data key="path">$(target)/models/cdimages/componentpeds_U_M_Y.rpf</data>
+		</node>
+
+		<edge source="component_peds::export::U_M_Y" target="component_peds::target::U_M_Y" >
+            <data key="processor">RSG.Pipeline.Processor.Common.CharacterProcessor</data>
+        </edge>
+
+		<!--
+			Streamed Peds
+		-->
+		<!--
+			A_C Peds
+		-->
+		<node id="streamed_peds::export::A_C">
+			<data key="content_type">directory</data>
+			<data key="path">$(export)/models/cdimages/streamedpeds</data>
+			<data key="wildcard">A_C*.ped.zip</data>
+		</node>
+		
+		<node id="streamed_peds::target::A_C">
+			<data key="content_type">file</data>
+			<data key="path">$(target)/models/cdimages/streamedpeds_A_C.rpf</data>
+		</node>
+
+		<edge source="streamed_peds::export::A_C" target="streamed_peds::target::A_C" >
+            <data key="processor">RSG.Pipeline.Processor.Common.CharacterProcessor</data>
+        </edge>
+
+
+		<!--
+			HC_ Peds
+		-->
+		<node id="streamed_peds::export::HC">
+			<data key="content_type">directory</data>
+			<data key="path">$(export)/models/cdimages/streamedpeds</data>
+			<data key="wildcard">HC_*.ped.zip</data>
+		</node>
+		
+		<node id="streamed_peds::target::HC">
+			<data key="content_type">file</data>
+			<data key="path">$(target)/models/cdimages/streamedpeds_HC.rpf</data>
+		</node>
+
+		<edge source="streamed_peds::export::HC" target="streamed_peds::target::HC" >
+            <data key="processor">RSG.Pipeline.Processor.Common.CharacterProcessor</data>
+        </edge>
+
+		<!--
+			IG_ Peds
+		-->
+		<node id="streamed_peds::export::IG">
+			<data key="content_type">directory</data>
+			<data key="path">$(export)/models/cdimages/streamedpeds</data>
+			<data key="wildcard">IG_*.ped.zip</data>
+		</node>
+		
+		<node id="streamed_peds::target::IG">
+			<data key="content_type">file</data>
+			<data key="path">$(target)/models/cdimages/streamedpeds_IG.rpf</data>
+		</node>
+
+		<edge source="streamed_peds::export::IG" target="streamed_peds::target::IG" >
+            <data key="processor">RSG.Pipeline.Processor.Common.CharacterProcessor</data>
+        </edge>
+
+		<!--
+			MP_ Peds
+		-->
+		<node id="streamed_peds::export::MP">
+			<data key="content_type">directory</data>
+			<data key="path">$(export)/models/cdimages/streamedpeds</data>
+			<data key="wildcard">MP_*.ped.zip</data>
+		</node>
+		
+		<node id="streamed_peds::target::MP">
+			<data key="content_type">file</data>
+			<data key="path">$(target)/models/cdimages/streamedpeds_MP.rpf</data>
+		</node>
+
+		<edge source="streamed_peds::export::MP" target="streamed_peds::target::MP" >
+            <data key="processor">RSG.Pipeline.Processor.Common.CharacterProcessor</data>
+        </edge>
+
+		<!--
+			MP_ Peds (titleupdate)
+		-->
+		<node id="streamed_peds::export::MP_PATCH">
+			<data key="content_type">directory</data>
+			<data key="path">$(export)/patch/models/cdimages/streamedpeds</data>
+			<data key="wildcard">MP_*.ped.zip</data>
+		</node>
+		
+		<node id="streamed_peds::target::MP_PATCH">
+			<data key="content_type">file</data>
+			<data key="path">$(target)/patch/models/cdimages/streamedpeds_MP.rpf</data>
+		</node>
+
+		<edge source="streamed_peds::export::MP_PATCH" target="streamed_peds::target::MP_PATCH" >
+            <data key="processor">RSG.Pipeline.Processor.Common.CharacterProcessor</data>
+        </edge>
+
+		<!--
+			Player_ Peds
+		-->
+		<node id="streamed_peds::export::players">
+			<data key="content_type">directory</data>
+			<data key="path">$(export)/models/cdimages/streamedpeds</data>
+			<data key="wildcard">player_*.ped.zip</data>
+		</node>
+		
+		<node id="streamed_peds::target::players">
+			<data key="content_type">file</data>
+			<data key="path">$(target)/models/cdimages/streamedpeds_players.rpf</data>
+		</node>
+
+		<edge source="streamed_peds::export::players" target="streamed_peds::target::players" >
+            <data key="processor">RSG.Pipeline.Processor.Common.CharacterProcessor</data>
+        </edge>
+
+		<!--
+			Strm_ Peds
+		-->
+		<node id="streamed_peds::export::strm">
+			<data key="content_type">directory</data>
+			<data key="path">$(export)/models/cdimages/streamedpeds</data>
+			<data key="wildcard">strm_*.zip</data>
+		</node>
+		
+		<node id="streamed_peds::target::strm">
+			<data key="content_type">file</data>
+			<data key="path">$(target)/models/cdimages/streamedpeds_strm.rpf</data>
+		</node>
+
+		<edge source="streamed_peds::export::strm" target="streamed_peds::target::strm" >
+            <data key="processor">RSG.Pipeline.Processor.Common.CharacterProcessor</data>
+        </edge>
+
+	</graph>
+</graphml>

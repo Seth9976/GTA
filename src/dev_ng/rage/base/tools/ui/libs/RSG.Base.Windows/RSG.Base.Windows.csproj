@@ -1,0 +1,444 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{4B2601C3-4665-43DC-ACDA-4877A2317B02}</ProjectGuid>
+    <OutputType>library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RSG.Base.Windows</RootNamespace>
+    <AssemblyName>RSG.Base.Windows</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <TargetFrameworkProfile>
+    </TargetFrameworkProfile>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+    <SccProjectName>
+    </SccProjectName>
+    <SccLocalPath>
+    </SccLocalPath>
+    <SccAuxPath>
+    </SccAuxPath>
+    <SccProvider>
+    </SccProvider>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x86'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x86\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisIgnoreBuiltInRuleSets>false</CodeAnalysisIgnoreBuiltInRuleSets>
+    <CodeAnalysisIgnoreBuiltInRules>false</CodeAnalysisIgnoreBuiltInRules>
+    <CodeAnalysisFailOnMissingRules>false</CodeAnalysisFailOnMissingRules>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x86'">
+    <OutputPath>bin\x86\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x64\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisIgnoreBuiltInRuleSets>false</CodeAnalysisIgnoreBuiltInRuleSets>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <OutputPath>bin\x64\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisIgnoreBuiltInRuleSets>false</CodeAnalysisIgnoreBuiltInRuleSets>
+    <CodeAnalysisIgnoreBuiltInRules>false</CodeAnalysisIgnoreBuiltInRules>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="PresentationFramework.Aero" />
+    <Reference Include="PresentationFramework.Classic" />
+    <Reference Include="PresentationFramework.Luna" />
+    <Reference Include="PresentationFramework.Royale" />
+    <Reference Include="ReachFramework" />
+    <Reference Include="System" />
+    <Reference Include="System.Activities" />
+    <Reference Include="System.Activities.Core.Presentation" />
+    <Reference Include="System.Activities.Presentation" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Windows.Presentation" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="UIAutomationProvider" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Controls\BoundedApplicationLogger.cs" />
+    <Compile Include="Controls\BoundedTextBlock.cs" />
+    <Compile Include="Controls\CircularProgressBar.xaml.cs">
+      <DependentUpon>CircularProgressBar.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\ColourPicker.cs" />
+    <Compile Include="Controls\CountdownButton.cs" />
+    <Compile Include="Controls\EventControl\EventControl.cs" />
+    <Compile Include="Controls\EventControl\EventControlTrack.cs" />
+    <Compile Include="Controls\EventControl\EventPanel.cs" />
+    <Compile Include="Controls\EventControl\EventTrackItem.cs" />
+    <Compile Include="Controls\GreyableImage.cs" />
+    <Compile Include="Controls\HeaderedTreeView.cs" />
+    <Compile Include="Controls\ListViewLayout\ConverterGridViewColumn.cs" />
+    <Compile Include="Controls\ListViewLayout\FixedColumn.cs" />
+    <Compile Include="Controls\ListViewLayout\ImageGridViewColumn.cs" />
+    <Compile Include="Controls\ListViewLayout\LayoutColumn.cs" />
+    <Compile Include="Controls\ListViewLayout\ListViewLayoutManager.cs" />
+    <Compile Include="Controls\ListViewLayout\ProportionalColumn.cs" />
+    <Compile Include="Controls\ListViewLayout\RangeColumn.cs" />
+    <Compile Include="Controls\MultiSelectTreeView.cs" />
+    <Compile Include="Controls\MultiSelectTreeViewItem.cs" />
+    <Compile Include="Controls\MultiSelect\IListItemConverter.cs" />
+    <Compile Include="Controls\MultiSelect\ListSynchroniser.cs" />
+    <Compile Include="Controls\MultiSelect\MultiSelectorBehaviours.cs" />
+    <Compile Include="Controls\MultiSelect\TreeView.cs" />
+    <Compile Include="Controls\MultiSelect\SelectedItemCollection.cs" />
+    <Compile Include="Controls\NumericUpDown.cs" />
+    <Compile Include="Controls\ProgressIndicator.cs" />
+    <Compile Include="Controls\PropertyGrid.cs" />
+    <Compile Include="Controls\TimeoutButton.cs" />
+    <Compile Include="Controls\TreeListView.cs" />
+    <Compile Include="Controls\TypeEditors\NumericUpDownEditor.cs" />
+    <Compile Include="Controls\UniformWrapPanel.cs" />
+    <Compile Include="Controls\UpDownControls.cs" />
+    <Compile Include="Controls\VirtualizingWrapPanel.cs" />
+    <Compile Include="Controls\WpfViewport2D\ActionElement.cs" />
+    <Compile Include="Controls\WpfViewport2D\Actions\ActionElementControl.cs" />
+    <Compile Include="Controls\WpfViewport2D\Actions\ActionManager.cs" />
+    <Compile Include="Controls\WpfViewport2D\Controls\EmbeddedPanControl.xaml.cs">
+      <DependentUpon>EmbeddedPanControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\WpfViewport2D\Controls\EmbeddedZoomControl.xaml.cs">
+      <DependentUpon>EmbeddedZoomControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\WpfViewport2D\Controls\MouseLocationControl.xaml.cs">
+      <DependentUpon>MouseLocationControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\WpfViewport2D\Controls\MousePanControl.xaml.cs">
+      <DependentUpon>MousePanControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\WpfViewport2D\Controls\MouseSelectionControl.xaml.cs">
+      <DependentUpon>MouseSelectionControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\WpfViewport2D\Controls\MouseZoomControl.xaml.cs">
+      <DependentUpon>MouseZoomControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\WpfViewport2D\Controls\ViewportUserControl.cs" />
+    <Compile Include="Controls\WpfViewport2D\Geometry\Viewport2DCircle.cs" />
+    <Compile Include="Controls\WpfViewport2D\Geometry\Viewport2DGeometry.cs" />
+    <Compile Include="Controls\WpfViewport2D\Geometry\Viewport2DImage.cs" />
+    <Compile Include="Controls\WpfViewport2D\Geometry\Viewport2DImageOverlay.cs" />
+    <Compile Include="Controls\WpfViewport2D\Geometry\Viewport2DMultiLine.cs" />
+    <Compile Include="Controls\WpfViewport2D\Geometry\Viewport2DShape.cs" />
+    <Compile Include="Controls\WpfViewport2D\IViewportControl.cs" />
+    <Compile Include="Controls\WpfViewport2D\Viewport2D.xaml.cs">
+      <DependentUpon>Viewport2D.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Converters\BoolInverter.cs" />
+    <Compile Include="Converters\BoolToColourConverter.cs" />
+    <Compile Include="Converters\BoolToVisibilityConverter.cs" />
+    <Compile Include="Converters\ColourToIntegerConverter.cs" />
+    <Compile Include="Converters\ColourToSolidBrushConverter.cs" />
+    <Compile Include="Converters\ColourToVectorConverter.cs" />
+    <Compile Include="Converters\EnumDescriptionConverter.cs" />
+    <Compile Include="Converters\EnumFriendlyNameConverter.cs" />
+    <Compile Include="Converters\EnumToBooleanConverter.cs" />
+    <Compile Include="Converters\HTMLToXaml\HtmlCssParser.cs" />
+    <Compile Include="Converters\HTMLToXaml\HtmlFromXamlConverter.cs" />
+    <Compile Include="Converters\HTMLToXaml\HtmlLexicalAnalyzer.cs" />
+    <Compile Include="Converters\HTMLToXaml\HtmlParser.cs" />
+    <Compile Include="Converters\HTMLToXaml\HtmlSchema.cs" />
+    <Compile Include="Converters\HTMLToXaml\HtmlTokenType.cs" />
+    <Compile Include="Converters\HTMLToXaml\HTMLToXAMLConverter.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Converters\InterpolationConverter.cs" />
+    <Compile Include="Converters\StringCollectionToStringConverter.cs" />
+    <Compile Include="Converters\StringCollectionToStringOneLineConverter.cs" />
+    <Compile Include="Converters\StringToUriConverter.cs" />
+    <Compile Include="Dialogs\CompositeTaskViewModel.cs" />
+    <Compile Include="Dialogs\CustomMessageBoxViewModel.cs" />
+    <Compile Include="Dialogs\LoginViewModel.cs" />
+    <Compile Include="Dialogs\LoginWindow.xaml.cs">
+      <DependentUpon>LoginWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\CustomMessageBox.xaml.cs">
+      <DependentUpon>CustomMessageBox.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\TaskExecutionViewModel.cs" />
+    <Compile Include="Dialogs\TaskViewModel.cs" />
+    <Compile Include="Dialogs\TaskExecutionDialog.xaml.cs">
+      <DependentUpon>TaskExecutionDialog.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="DragDrop\DefaultDragHandler.cs" />
+    <Compile Include="DragDrop\DefaultDropHandler.cs" />
+    <Compile Include="DragDrop\DragDrop.cs" />
+    <Compile Include="DragDrop\DragInfo.cs" />
+    <Compile Include="DragDrop\DropInfo.cs" />
+    <Compile Include="DragDrop\IDragSource.cs" />
+    <Compile Include="DragDrop\IDropTarget.cs" />
+    <Compile Include="DragDrop\Utilities\ItemsControlExtensions.cs" />
+    <Compile Include="DragDrop\Utilities\TypeUtil.cs" />
+    <Compile Include="DragDrop\Utilities\VisualTreeUtil.cs" />
+    <Compile Include="ExceptionStackTraceDlg.xaml.cs">
+      <DependentUpon>ExceptionStackTraceDlg.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Extensions\Color.cs" />
+    <Compile Include="Extensions\Control.cs" />
+    <Compile Include="Extensions\DependencyObject.cs" />
+    <Compile Include="Extensions\EnumValuesExtension.cs" />
+    <Compile Include="Extensions\EventHandler.cs" />
+    <Compile Include="Extensions\InputBindingsManager.cs" />
+    <Compile Include="Extensions\PasswordBox.cs" />
+    <Compile Include="Extensions\ScrollBar.cs" />
+    <Compile Include="Extensions\ScrollViewerCorrector.cs" />
+    <Compile Include="Extensions\Window.cs" />
+    <Compile Include="Helpers\IListViewCustomComparer.cs" />
+    <Compile Include="Helpers\ItemChangedEventArgs.cs" />
+    <Compile Include="Helpers\ListViewCustomComparer.cs" />
+    <Compile Include="Helpers\ListViewSorter.cs" />
+    <Compile Include="Helpers\ListViewSortItem.cs" />
+    <Compile Include="Helpers\RelayCommand.cs" />
+    <Compile Include="Helpers\WpfWindowHelper.cs" />
+    <Compile Include="PluginDlg.xaml.cs">
+      <DependentUpon>PluginDlg.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Compile Include="SplashscreenDlg.xaml.cs">
+      <DependentUpon>SplashscreenDlg.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Testing\LevelToIndentConverter.cs" />
+    <Compile Include="Testing\TreeGridViewRowPresenter.cs" />
+    <Compile Include="Testing\TreeListView.cs" />
+    <Compile Include="Testing\TreeListViewItem.cs" />
+    <Compile Include="Helpers\TreeManipulation.cs" />
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <AppDesigner Include="Properties\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Include="Controls\CircularProgressBar.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Controls\WpfViewport2D\Controls\EmbeddedPanControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Controls\WpfViewport2D\Controls\EmbeddedZoomControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Controls\WpfViewport2D\Controls\MouseLocationControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Controls\WpfViewport2D\Controls\MousePanControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Controls\WpfViewport2D\Controls\MouseSelectionControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Controls\WpfViewport2D\Controls\MouseZoomControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Controls\WpfViewport2D\Viewport2D.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Dialogs\LoginWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Dialogs\CustomMessageBox.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Dialogs\TaskExecutionDialog.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="PluginDlg.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="SplashscreenDlg.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\classic.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\ColourPicker.generic.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\EventControl.generic.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\EventControlTrack.generic.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\EventTrackItem.generic.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\generic.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="ExceptionStackTraceDlg.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\HeaderedTreeView.generic.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\MultiSelectTreeView.generic.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\NumericUpDown.generic.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\ProgressIndicator.generic.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\TreeListView.generic.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\TreeListView.Testing.generic.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\UpDownControls.Generic.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\libs\RSG.Base\RSG.Base.csproj">
+      <Project>{B7441053-E1C0-47DE-B9B1-3B1E8F1F46EE}</Project>
+      <Name>RSG.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\libs\RSG.Interop.Microsoft\RSG.Interop.Microsoft.csproj">
+      <Project>{d60a927e-ab34-4307-b06f-c075f349ad0d}</Project>
+      <Name>RSG.Interop.Microsoft</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RSG.Base.Editor\RSG.Base.Editor.csproj">
+      <Project>{BC3CD024-C941-417B-895B-A4AC8679F4E4}</Project>
+      <Name>RSG.Base.Editor</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Data\MAIL.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Data\ROCKSTAR.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Data\DOWN.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Data\UP.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\login.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\rockstar.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\TaskStatus\cancelled.png" />
+    <Resource Include="Resources\TaskStatus\completed.png" />
+    <Resource Include="Resources\TaskStatus\faulted.png" />
+    <Resource Include="Resources\TaskStatus\pending.png" />
+    <Resource Include="Resources\TaskStatus\running.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\rockstar.ico" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PostBuildEvent>
+    </PostBuildEvent>
+  </PropertyGroup>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

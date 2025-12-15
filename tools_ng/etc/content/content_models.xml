@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+
+    <!-- 
+        GTA5 Models Content Tree; defining the assets and processes
+        for the model pipeline.
+    -->    
+    <graph id="models" edgedefault="directed">
+
+        <!-- 
+            Minimap; export and platform node definition and a single
+            process that uses the Rage Processor (directory->RPF).
+        -->
+        <node id="models::minimap::export">
+            <data key="content_type">directory</data>
+            <data key="path">$(export)/levels/gta5/minimap</data>
+        </node>
+        <node id="models::minimap::platform">
+            <data key="content_type">file</data>
+            <data key="path">$(target)/levels/gta5/minimap.rpf</data>
+        </node>    
+        <edge source="models::minimap::export" target="models::minimap::platform" >
+            <data key="processor">RSG.Pipeline.Processor.Platform.Rage</data>
+        </edge>  
+        
+        <!-- 
+            ComponentPedProps; export and platform node definition and a single
+            process that uses the Rage Processor (directory->RPF).
+        -->
+        <node id="models::componentpedprops::export">
+            <data key="content_type">directory</data>
+            <data key="path">$(export)/models/cdimages/pedprops</data>
+        </node>
+        <node id="models::componentpedprops::platform">
+            <data key="content_type">file</data>
+            <data key="path">$(target)/models/cdimages/pedprops.rpf</data>
+        </node>    
+        <edge source="models::componentpedprops::export" target="models::componentpedprops::platform" >
+            <data key="processor">RSG.Pipeline.Processor.Common.CharacterProcessor</data>
+        </edge> 
+		
+        <!-- 
+            StreamedPedProps; export and platform node definition and a single
+            process that uses the Rage Processor (directory->RPF).
+        -->
+        <node id="models::streamedpedprops::export">
+            <data key="content_type">directory</data>
+            <data key="path">$(export)/models/cdimages/streamedpedprops</data>
+        </node>        
+        <node id="models::streamedpedprops::platform">
+            <data key="content_type">file</data>
+            <data key="path">$(target)/models/cdimages/streamedpedprops.rpf</data>
+        </node>            
+        <edge source="models::streamedpedprops::export" target="models::streamedpedprops::platform" >
+            <data key="processor">RSG.Pipeline.Processor.Common.CharacterProcessor</data>
+        </edge>  
+		
+        <!-- 
+			TITLE UPDATE PATCH
+            StreamedPedProps; export and platform node definition and a single
+            process that uses the Rage Processor (directory->RPF).
+        -->
+        <node id="models::streamedpedprops::export_PATCH">
+            <data key="content_type">directory</data>
+            <data key="path">$(export)/patch/models/cdimages/streamedpedprops</data>
+        </node>        
+        <node id="models::streamedpedprops::platform_PATCH">
+            <data key="content_type">file</data>
+            <data key="path">$(target)/patch/models/cdimages/streamedpedprops.rpf</data>
+        </node>            
+        <edge source="models::streamedpedprops::export_PATCH" target="models::streamedpedprops::platform_PATCH" >
+            <data key="processor">RSG.Pipeline.Processor.Common.CharacterProcessor</data>
+        </edge>  
+        
+        <!-- 
+            Weapons; export and platform node definition for the weapons data.
+        -->
+        <node id="models::weapons::export">
+            <data key="content_type">file</data>
+            <data key="path">$(export)/models/cdimages/weapons.zip</data>
+        </node>        
+        <node id="models::weapons::platform">
+            <data key="content_type">file</data>
+            <data key="path">$(target)/models/cdimages/weapons.rpf</data>
+        </node>            
+        <edge source="models::weapons::export" target="models::weapons::platform" >
+            <data key="processor">RSG.Pipeline.Processor.Platform.Rage</data>
+        </edge>       
+    </graph>
+</graphml>

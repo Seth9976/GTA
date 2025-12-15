@@ -1,0 +1,4 @@
+script
+	a
+	a
+endscript

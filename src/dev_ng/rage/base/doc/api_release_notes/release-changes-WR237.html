@@ -1,0 +1,346 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR237 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.2900.3132" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Michael Erickson<BR><B>Sent:</B> Thursday, July 12, 2007 4:59 
+PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> RAGE 
+- WR237 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P><FONT face="Times New Roman">RAGE users,</FONT> </P>
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the</FONT> <FONT 
+face="Times New Roman">WR237 release of RAGE.&nbsp; </FONT><BR><FONT 
+face="Times New Roman">This list is intended to capture changes that end-users 
+of Rage should be aware of – e.g. changes </FONT><FONT face="Times New Roman" 
+color=#000000>to </FONT><BR><FONT face="Times New Roman" color=#000000>API, 
+functionality, module structure, resource versions, command-lines, code 
+semantics, supported external tools,</FONT><FONT face="Times New Roman" 
+color=#0000ff></FONT> <FONT face="Times New Roman" color=#000000>etc.&nbsp; 
+</FONT></P>
+<P><FONT 
+face="Times New Roman">_____________________________________________</FONT> </P>
+<P><B><FONT face=Arial color=#0000ff>Miscellaneous</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([106933]&nbsp; crskeleton data 
+  grcore grmodel paging rmcore system sample_gta)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Removed previous defrag manager, seemed too 
+    fragile to ever really work. Replaced it with something closer to what Klaas 
+    did on GTA4, but hopefully supplying cleaner mechanisms. </FONT>
+    <LI><FONT face="Times New Roman">In particular, there's a new member of 
+    pgBase called PatchReferences. The job of this function is to call 
+    datResorcePatch::PointerFixup on any pointers this class has which may point 
+    into a resource. That function figures out if the pointer belongs to a 
+    memory region which was just moved, and updates it accordingly. You may also 
+    need to invoke PatchReferences on your subobjects if they may own pointers 
+    to resources as well. </FONT>
+    <LI><FONT face="Times New Roman">It's obviously similar to resource 
+    construction, but is kept separate for two reasons. First, classes typically 
+    have many fewer "external" pointers than internal ones. Second, many classes 
+    which themselves are not resourced can still own pointers to resourced data, 
+    and would still need to participate in this process. </FONT>
+    <LI><FONT face="Times New Roman">Implemented suitable patch functionality 
+    for drawables, shaders, and textures on the assumption that any of these 
+    components may move during a defragmentation. </FONT>
+    <LI><FONT face="Times New Roman">The sample code constructs a remap table 
+    which associates every memory page with a backpointer to a toplevel 
+    streamable object, and is careful to update the mapping as objects come in, 
+    get defragmented, and get evicted. It currently only handles a single remap, 
+    and therefore will only work on 360 at the moment.</FONT> 
+    <LI><FONT face="Times New Roman">The sample code also still crashes at 
+    times.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([106803]&nbsp; spatialdata)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/106716?ac=10"><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>106716</FONT></U></B></A><B><U></U></B><U></U><U></U> 
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 106716 by 
+    mkrehan@SANW-MKREHAN on 2007/07/05 19:02:04</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added IsSphereVisible(), 
+      which behaves like grcViewport::IsSphereVisible() in that it returns the 
+      proper grcCullStatus and fills the zDist variable if provided. Note that 
+      this function, unlike the grcViewport variant, is not vectorized and thus 
+      much slower. Might be a good thing to do in near future.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>Added IsVisible() for 
+      rmcDrawable which behaves exactly like 
+      rmcDrawable::IsVisible(grcViewport). The reason why it is not in 
+      rmcDrawable itself is to avoid a depedency from RageGraphics to 
+      RageGraphics2.</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman" color=#000000>appr/rs</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([107325]&nbsp; forceinclude rmcore 
+  build)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">__debugbreak on SPU uses restartable insn 
+    (recommended by Nicolas from Sony WWS). </FONT>
+    <LI><FONT face="Times New Roman">Reworked CONSOLE_ONLY slightly (no 
+    effective difference).</FONT> 
+    <LI><FONT face="Times New Roman">Added __PS3 and __PPU predefines, and 
+    PS3_ONLY and PPU_ONLY macros. __PSN and PSN_ONLY are unchanged but 
+    deprecated -- __PSN means the same as __PPU does now.</FONT> 
+  <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tools</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([107223]&nbsp; rageShaderMaya)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">DEV: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">1.When texture links are broken the 
+      texture param is set to texture "none" and the material is marked as being 
+      changed. (approved by KR) </FONT>
+      <LI><FONT face="Times New Roman">2.Use full path when deleting UV sets 
+      (approved by TL)</FONT> 
+      <LI><FONT face="Times New Roman">3.Texture reloading in rage shader 
+      material viewer (approved by KR)</FONT> <BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>ATL</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([107322]&nbsp; atl) Added ValidateSpuPtr 
+  macro (nop on everything but SPU simplified atl). Array accessor checks that 
+  the element pointer is valid so that you don't walk down a bogus array.</FONT> 
+  <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Graphics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([106938]&nbsp; grcore)</FONT> 
+  <FONT face="Times New Roman">Improvements from Colin H: override GCM's use of 
+  memcpy (legally), and replace a few calls to memcpy in the effect code with 
+  inlined copies since we know more about the data. Gives about a 7% speedup on 
+  PPU draw in 100x rage_male perobjectlighting.</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([106978]&nbsp; rmcore 
+  RageGraphics)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Humble beginnings of trying to shovel 
+    rmcDrawable and its dependents down onto the SPU. </FONT>
+    <LI><FONT face="Times New Roman">I've committed a bit of an atrocity here -- 
+    I've manually cloned all of the PPU-side graphics structures in their most 
+    minimal form on the SPU so that I can make sure I don't have to pull over 
+    *any* extra crap I don't really need. I even did a minimal version of 
+    atArray to avoid problems with pulling extra constructors across that I 
+    don't really want.</FONT> 
+    <LI><FONT face="Times New Roman">However, I did add a bunch of assertions on 
+    the PPU side to guarantee that at least all of the structure sizes stay in 
+    sync, so if anybody meddles with the data we'll know.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([107306]&nbsp; rmcore) SomeClass *foo = 
+  Get(m_FooPtr) is more efficient than SomeClass *foo = m_FooPtr; Get(foo); 
+  because the latter will only cache the temporary pointer instead of the 
+  original object.</FONT> 
+  <LI><FONT face="Times New Roman">([107387]&nbsp; rmcore) Uses new job 
+  construction interface -- all input is in the Job256 structure now too, 
+  simplifying the bookkeeping. The job now does a read-modify-write of the 
+  current GCM context itself, managing its own space. It's allowing 128 jobs in 
+  flight right now to avoid stalling the PPU. It also no longer produces any 
+  visible output -- sigh. But at least it's fast!</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([107394]&nbsp; grcore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Allow render targets in memory pools that 
+    have a pitch less than or equal to the pool pitch.</FONT> 
+    <LI><FONT face="Times New Roman">Add optional parameter to memory pool 
+    creation to allow the user to specify the pitch, if creation order is not 
+    ordered by decreasing size</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Scripting</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([107020]&nbsp; MemTracker qa 
+  ragScriptEditor ragScriptEditorShared chm ScriptEditor top bin)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Removed the .chm files from copytools.bat 
+      </FONT>
+      <LI><FONT face="Times New Roman">Moved .chm files to the new output 
+      directory specified in the settings files, modifying the code to match. 
+      </FONT>
+      <LI><FONT face="Times New Roman">Added script.chm as default SanScript 
+      Language help file for Script Editor. </FONT>
+      <LI><FONT face="Times New Roman">Created a HelpGenerator settings file for 
+      MemoryTracker, Script Editor, and the HelpGeneratorUI itself, and 
+      generated the help fresh. </FONT>
+      <LI><FONT face="Times New Roman">Added these settings files to the build 
+      and commit batch file which is executed every week. 
+    </FONT><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Resourcing / Paging / Streaming</FONT><FONT 
+face="Times New Roman" color=#0000ff></FONT> </B>
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([106922]&nbsp; paging system 
+  sample_gta)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Changes to defragmentation algorithm; no 
+    longer callback based; instead, you begin the operation and receive a list 
+    of things to fix back from the defragmenter. Then you tell it when you're 
+    done. The heap is placed into a locked, unusable state during 
+    defragmentation to prevent corruption. </FONT>
+    <LI><FONT face="Times New Roman">Integrated this into the sample gta viewer. 
+    Not functional yet. </FONT><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Networking</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([107000]&nbsp; rline 
+  sample_snet)</FONT> <FONT face="Times New Roman">Each of the ids that 
+  comprises a rlTitleId on PS3 (communication id, ticketing id, scoring 
+  passphrase) is now optional.</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([107037]&nbsp; rline 
+  sample_snet snet)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Fixed stats reporting on Gamespy. </FONT>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">rlSession<BR>=========<BR>Added 
+      ChangeAttributes() - can be used by the host to change session attributes 
+      after creating the session. </FONT>
+      <LI><FONT face="Times New Roman">snSession<BR>=========<BR>Added 
+      ChangeAttributes() - can be used by the host to change session attributes 
+      after creating the session.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([107381]&nbsp; common qr2 sake 
+  sc serverbrowsing rline sample_snet snet)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated Gamespy Sake and Atlas update. 
+    This includes: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Fixes to randomly selecting a record 
+      </FONT>
+      <LI><FONT face="Times New Roman">Ability to determine the rank of a record 
+      within a subset of a table </FONT>
+      <LI><FONT face="Times New Roman">Ability to determine the table size 
+      </FONT>
+      <LI><FONT face="Times New Roman">"Matchless" stats (i.e. support for 
+      submitting stats for non-arbitrated sessions) </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">Added ability to determine table size on 
+    Xenon. </FONT>
+    <LI><FONT face="Times New Roman">Fixed bug in starting offline sessions (was 
+    creating all public slots, so host could not join). </FONT>
+    <LI><FONT face="Times New Roman">Fixed bug in friends list UI (wasn't 
+    refreshing upon changes). </FONT>
+    <LI><FONT face="Times New Roman">Changed behavior of rlUpload::RateRecord() 
+    to appear to behave the same on the PS3 (which can only rate records once) 
+    as on Xenon (which can rate records multiple times). </FONT>
+    <LI><FONT face="Times New Roman">Create rlGamespySake class for common 
+    functionality, including well-known field name access and composition of 
+    Atlas stat field names. </FONT>
+    <LI><FONT face="Times New Roman">Moved stats to their own UI page. </FONT>
+    <LI><FONT face="Times New Roman">Added __GSI_USE_STAGING in gsPlatform.h. 
+    When 1, Atlas and Sake use the staging cluster instead of live. Currently, 
+    the Gamespy updates have not been migrated to live, so we can only use 
+    staging atm.</FONT> 
+    <LI><FONT face="Times New Roman">Reimplemented upload file overwriting (was 
+    not correctly resetting ratings on PS3).</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([107315]&nbsp; rline)</FONT> 
+  <FONT face="Times New Roman">Added support for relational operators to gamespy 
+  session queries.</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([107066]&nbsp; 
+  sample_physics)</FONT> <FONT face="Times New Roman">Enabled bound reference 
+  counting in sample_multithreading</FONT> 
+  <LI><FONT face="Times New Roman">([107331]&nbsp; phbound) Added some interface 
+  necessary for clients who are interested in creating polyhedral bounds with 
+  compressed vertices without loading from a file or resource or Copy()ing 
+  directly from another polyhedral bound. Also included some comments providing 
+  explanations of how/why to use them. </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>([107336]&nbsp; phbound)</FONT> 
+  <FONT face="Times New Roman">Added static option (meant to be set during game 
+  init) to disable world space vert array creation. Those arrays are only needed 
+  for cloth, so projects not using cloth can disable them for some memory 
+  savings.</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([107150]&nbsp; physics)</FONT> 
+  <FONT face="Times New Roman">Added protection from possible divide by zero in 
+  sphere shape tests</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([107356]&nbsp; physics)</FONT> 
+  <FONT face="Times New Roman">Added asserts to all the shape test 
+  initializations to make sure the shapes are all in the universe 
+  </FONT><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Animation</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([107493]&nbsp; crmotiontree) More aggressive 
+  asynchronous worker thread - favors starting new jobs over post processing 
+  pending jobs. Seems to achieve higher through put.</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Particles</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([106919]&nbsp; ptcore 
+  sample_rmptfx rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Sync head with dev_north_gta </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>includes recent 
+      bugfixes/features submitted into dev_north_gta </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>this cut is basically 
+      everything up to and including spu rendering </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>this cut removes spu update 
+      code (as that is in the wip branch and still in developement) </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>note that gpu particle code 
+      is unaffected by this (although different between north and head branch) 
+      </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>note that ps3 sup render is 
+      disabled by default in this submit</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([106932]&nbsp; rmptfx)</FONT> 
+  <UL>
+    <UL>
+      <LI><FONT face="Times New Roman">Added new (dummied out) function required 
+      for defrag. Added fwd ref's so it should compile on its own to simplify 
+      ingtegration efforts.</FONT> </LI></UL></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([106989]&nbsp; rmptfx)</FONT> 
+  <UL>
+    <UL>
+      <LI><FONT face="Times New Roman">FrameMap is no longer a global variable 
+      </FONT>
+      <LI><FONT face="Times New Roman">everything works the same via RMPTFXMGR's 
+      api</FONT> </LI></UL></UL>
+  <LI><FONT face="Times New Roman">([107319]&nbsp; rmptfx) Set up model color 
+  control -provided accessor via RMPTFXMGR so the shader var can be named 
+  differently per project.</FONT> 
+  <LI><FONT face="Times New Roman">([107324]&nbsp; rmptfx) Set up ptxmodel to 
+  use the color shader var (defaults to "ForcedColor" in rage</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([107222]&nbsp; ptcore 
+  rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Fix bad alignment assert in 
+    ptxspuscratchpad.h </FONT>
+    <LI><FONT face="Times New Roman">Made helper checks in ptxspudebug.h asserts 
+    when DEBUG_TRACE is switched off </FONT>
+    <LI><FONT face="Times New Roman">Fix wrong alignment for size of setup data 
+    for a given task </FONT>
+    <LI><FONT face="Times New Roman">Added more informative asserts for 
+    alignment when we kick of particle jobs </FONT>
+    <LI><FONT face="Times New Roman">(Really) call virtual functions explicitly 
+    through the derived class. Did this behaviour change when we switched to Job 
+    2.0? </FONT>
+    <LI><FONT face="Times New Roman">Turn back on SPU vertex buffer building 
+    </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">([107316]&nbsp; shaderlib ParticleEditor 
+  rmptfx exes)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Fixed some bugs which caused crashes while 
+    tuning an effect which is playing: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">adding a new effect event </FONT>
+      <LI><FONT face="Times New Roman">don't delete and refetch a texture if the 
+      names are the same </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">Added rageComputeBillboardNoAspect (for 
+    screen space particles) </FONT>
+    <LI><FONT face="Times New Roman">Updated litsprite shader to support no 
+    aspect ratio screen space sprites </FONT>
+    <LI><FONT face="Times New Roman">Added new option to override directional 
+    sprites matrix generation with the identity (for screen space directional 
+    sprites) [also added this to the spu draw directional code] </FONT>
+    <LI><FONT face="Times New Roman">Upped interface communication level to 
+    3.20</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([107431]&nbsp; rmptfx) Added a better 
+  scheduler for SPU update. Now we wait for any of the prev. jobs to finish 
+  before starting a new one, instead of waiting on all of them to finish. 
+</FONT>
+  <LI><FONT face="Times New Roman">([107486]&nbsp; ParticleEditor rmptfx 
+  exes)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added new sort option "sort random" </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">particles will be assigned a random value 
+      on spawn for which to sort against</FONT> 
+      <LI><FONT face="Times New Roman">the full set of sort options are now: 
+      </FONT>
+      <LI><FONT face="Times New Roman">life (default -unsorted) </FONT>
+      <LI><FONT face="Times New Roman">distance to camera </FONT>
+      <LI><FONT face="Times New Roman">Random </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">Added a float to ptdPoint called m_SortKey 
+    -which will be used to support more sort options if the need arises. (NOTE: 
+    this needs implementation on the spu) </FONT>
+    <LI><FONT face="Times New Roman">Added sort mode selection to interface (via 
+    combo box which is enabled when sort is ticked)<BR>Upped interface 
+    communication version to 3.21 </FONT><BR></LI></UL></LI></UL></BODY></HTML>

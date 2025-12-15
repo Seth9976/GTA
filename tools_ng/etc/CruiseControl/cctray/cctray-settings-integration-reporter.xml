@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Projects>
+    <Project serverUrl="tcp://ediw-cc-6:21234/CruiseManager.rem" projectName="integration_reporter_gta5_dev_rdr3_to_gta5" showProject="true" />
+    <Project serverUrl="tcp://ediw-cc-4-rdr3:21234/CruiseManager.rem" projectName="integration_reporter_rdr3_dev_gta5_to_rdr3" showProject="true" />
+  </Projects>
+  <PollPeriodSeconds>5</PollPeriodSeconds>
+  <BuildTransitionNotification showBalloon="false" showBalloonOnRogueBuild="false" rogueBuildSeconds="120" rogueBuildNotificationIntervalMinutes="5" minimumNotificationLevel="Info">
+    <Sound />
+    <BalloonMessages>
+      <BrokenBuildMessage>
+        <Caption>Broken build</Caption>
+        <Message>Recent checkins have broken the build</Message>
+      </BrokenBuildMessage>
+      <FixedBuildMessage>
+        <Caption>Fixed build</Caption>
+        <Message>Recent checkins have fixed the build</Message>
+      </FixedBuildMessage>
+      <StillFailingBuildMessage>
+        <Caption>Build still failing</Caption>
+        <Message>The build is still broken...</Message>
+      </StillFailingBuildMessage>
+      <StillSuccessfulBuildMessage>
+        <Caption>Build successful</Caption>
+        <Message>Yet another successful build!</Message>
+      </StillSuccessfulBuildMessage>
+      <RogueBuildMessage>
+        <Caption>Rogue build</Caption>
+        <Message>The build is overdue and may have gone rogue.</Message>
+      </RogueBuildMessage>
+    </BalloonMessages>
+  </BuildTransitionNotification>
+  <TrayIconDoubleClickAction>ShowStatusWindow</TrayIconDoubleClickAction>
+  <Icons>
+    <BrokenIcon>X:\gta5\tools\bin\CruiseControl\cctray_icons\CC_ICON_IR_RED.ico</BrokenIcon>
+    <BuildingIcon>X:\gta5\tools\bin\CruiseControl\cctray_icons\CC_ICON_IR_YELLOW.ico</BuildingIcon>
+    <SuccessIcon>X:\gta5\tools\bin\CruiseControl\cctray_icons\CC_ICON_IR_GREEN.ico</SuccessIcon>
+    <NotConnectedIcon>X:\gta5\tools\bin\CruiseControl\cctray_icons\CC_ICON_IR_GREY.ico</NotConnectedIcon>
+    <BrokenAndBuildingIcon>X:\gta5\tools\bin\CruiseControl\cctray_icons\CC_ICON_IR_ORANGE.ico</BrokenAndBuildingIcon>
+  </Icons>
+  <X10>
+    <Enabled>false</Enabled>
+    <ComPort>COM1</ComPort>
+    <DeviceType>CM17A</DeviceType>
+    <HouseCode>A</HouseCode>
+    <SuccessUnitCode>1</SuccessUnitCode>
+    <FailureUnitCode>2</FailureUnitCode>
+    <StartTime>10:00:00.0000000+01:00</StartTime>
+    <EndTime>18:00:00.0000000+01:00</EndTime>
+    <ActiveDays>
+      <boolean>false</boolean>
+      <boolean>true</boolean>
+      <boolean>true</boolean>
+      <boolean>true</boolean>
+      <boolean>true</boolean>
+      <boolean>true</boolean>
+      <boolean>false</boolean>
+    </ActiveDays>
+  </X10>
+  <Speech>
+    <Enabled>false</Enabled>
+    <SpeakBuildStarted>true</SpeakBuildStarted>
+    <SpeakBuildResults>true</SpeakBuildResults>
+  </Speech>
+  <AlwaysOnTop>false</AlwaysOnTop>
+  <ShowInTaskbar>false</ShowInTaskbar>
+  <FixUserName />
+</Configuration>

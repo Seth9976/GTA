@@ -1,0 +1,8 @@
+﻿<cb:scope xmlns:cb="urn:ccnet.config.builder">
+	<cb:scope smoke="validateScripts" 	smoke_command_line="-smoketest=validatescripts -validatescripts -smokeDuration=400" duration="600">	<cb:include href="$(base_file)"/></cb:scope>
+	<cb:scope smoke="loadVehicles" 		smoke_command_line="-smoketest=loadvehicles  -smokeDuration=400" duration="600">	<cb:include href="$(base_file)"/></cb:scope>
+	<cb:scope smoke="loadPeds" 		smoke_command_line="-smoketest=loadpeds      -smokeDuration=400" duration="600">	<cb:include href="$(base_file)"/></cb:scope>
+</cb:scope>
+
+
+

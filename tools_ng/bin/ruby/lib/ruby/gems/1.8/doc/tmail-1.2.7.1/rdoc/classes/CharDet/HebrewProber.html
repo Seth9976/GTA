@@ -1,0 +1,424 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!DOCTYPE html 
+     PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+     "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+  <title>Class: CharDet::HebrewProber</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+  <meta http-equiv="Content-Script-Type" content="text/javascript" />
+  <link rel="stylesheet" href="../.././rdoc-style.css" type="text/css" media="screen" />
+  <script type="text/javascript">
+  // <![CDATA[
+
+  function popupCode( url ) {
+    window.open(url, "Code", "resizable=yes,scrollbars=yes,toolbar=no,status=no,height=150,width=400")
+  }
+
+  function toggleCode( id ) {
+    if ( document.getElementById )
+      elem = document.getElementById( id );
+    else if ( document.all )
+      elem = eval( "document.all." + id );
+    else
+      return false;
+
+    elemStyle = elem.style;
+    
+    if ( elemStyle.display != "block" ) {
+      elemStyle.display = "block"
+    } else {
+      elemStyle.display = "none"
+    }
+
+    return true;
+  }
+  
+  // Make codeblocks hidden by default
+  document.writeln( "<style type=\"text/css\">div.method-source-code { display: none }</style>" )
+  
+  // ]]>
+  </script>
+
+</head>
+<body>
+
+
+
+    <div id="classHeader">
+        <table class="header-table">
+        <tr class="top-aligned-row">
+          <td><strong>Class</strong></td>
+          <td class="class-name-in-header">CharDet::HebrewProber</td>
+        </tr>
+        <tr class="top-aligned-row">
+            <td><strong>In:</strong></td>
+            <td>
+                <a href="../../files/lib/tmail/vendor/rchardet-1_3/lib/rchardet/hebrewprober_rb.html">
+                lib/tmail/vendor/rchardet-1.3/lib/rchardet/hebrewprober.rb
+                </a>
+        <br />
+            </td>
+        </tr>
+
+        <tr class="top-aligned-row">
+            <td><strong>Parent:</strong></td>
+            <td>
+                <a href="CharSetProber.html">
+                CharSetProber
+               </a>
+            </td>
+        </tr>
+        </table>
+    </div>
+  <!-- banner header -->
+
+  <div id="bodyContent">
+
+
+
+  <div id="contextContent">
+
+
+
+   </div>
+
+    <div id="method-list">
+      <h3 class="section-bar">Methods</h3>
+
+      <div class="name-list">
+      <a href="#M000437">feed</a>&nbsp;&nbsp;
+      <a href="#M000438">get_charset_name</a>&nbsp;&nbsp;
+      <a href="#M000439">get_state</a>&nbsp;&nbsp;
+      <a href="#M000435">is_final</a>&nbsp;&nbsp;
+      <a href="#M000436">is_non_final</a>&nbsp;&nbsp;
+      <a href="#M000432">new</a>&nbsp;&nbsp;
+      <a href="#M000433">reset</a>&nbsp;&nbsp;
+      <a href="#M000434">set_model_probers</a>&nbsp;&nbsp;
+      </div>
+    </div>
+
+  </div>
+
+
+    <!-- if includes -->
+
+    <div id="section">
+
+
+
+
+
+      
+
+
+    <!-- if method_list -->
+    <div id="methods">
+      <h3 class="section-bar">Public Class methods</h3>
+
+      <div id="method-M000432" class="method-detail">
+        <a name="M000432"></a>
+
+        <div class="method-heading">
+          <a href="#M000432" class="method-signature">
+          <span class="method-name">new</span><span class="method-args">()</span>
+          </a>
+        </div>
+      
+        <div class="method-description">
+          <p><a class="source-toggle" href="#"
+            onclick="toggleCode('M000432-source');return false;">[Source]</a></p>
+          <div class="method-source-code" id="M000432-source">
+<pre>
+<span class="ruby-comment cmt"># File lib/tmail/vendor/rchardet-1.3/lib/rchardet/hebrewprober.rb, line 151</span>
+    <span class="ruby-keyword kw">def</span> <span class="ruby-identifier">initialize</span>
+      <span class="ruby-keyword kw">super</span>()
+      <span class="ruby-ivar">@_mLogicalProber</span> = <span class="ruby-keyword kw">nil</span>
+      <span class="ruby-ivar">@_mVisualProber</span> = <span class="ruby-keyword kw">nil</span>
+      <span class="ruby-identifier">reset</span>()
+    <span class="ruby-keyword kw">end</span>
+</pre>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="section-bar">Public Instance methods</h3>
+
+      <div id="method-M000437" class="method-detail">
+        <a name="M000437"></a>
+
+        <div class="method-heading">
+          <a href="#M000437" class="method-signature">
+          <span class="method-name">feed</span><span class="method-args">(aBuf)</span>
+          </a>
+        </div>
+      
+        <div class="method-description">
+          <p><a class="source-toggle" href="#"
+            onclick="toggleCode('M000437-source');return false;">[Source]</a></p>
+          <div class="method-source-code" id="M000437-source">
+<pre>
+<span class="ruby-comment cmt"># File lib/tmail/vendor/rchardet-1.3/lib/rchardet/hebrewprober.rb, line 192</span>
+    <span class="ruby-keyword kw">def</span> <span class="ruby-identifier">feed</span>(<span class="ruby-identifier">aBuf</span>)
+      <span class="ruby-comment cmt"># Final letter analysis for logical-visual decision.</span>
+      <span class="ruby-comment cmt"># Look for evidence that the received buffer is either logical Hebrew or </span>
+      <span class="ruby-comment cmt"># visual Hebrew.</span>
+      <span class="ruby-comment cmt"># The following cases are checked:</span>
+      <span class="ruby-comment cmt"># 1) A word longer than 1 letter, ending with a final letter. This is an </span>
+      <span class="ruby-comment cmt">#    indication that the text is laid out &quot;naturally&quot; since the final letter </span>
+      <span class="ruby-comment cmt">#    really appears at the end. +1 for logical score.</span>
+      <span class="ruby-comment cmt"># 2) A word longer than 1 letter, ending with a Non-Final letter. In normal</span>
+      <span class="ruby-comment cmt">#    Hebrew, words ending with Kaf, Mem, Nun, Pe or Tsadi, should not end with</span>
+      <span class="ruby-comment cmt">#    the Non-Final form of that letter. Exceptions to this rule are mentioned</span>
+      <span class="ruby-comment cmt">#    above in isNonFinal(). This is an indication that the text is laid out</span>
+      <span class="ruby-comment cmt">#    backwards. +1 for visual score</span>
+      <span class="ruby-comment cmt"># 3) A word longer than 1 letter, starting with a final letter. Final letters </span>
+      <span class="ruby-comment cmt">#    should not appear at the beginning of a word. This is an indication that </span>
+      <span class="ruby-comment cmt">#    the text is laid out backwards. +1 for visual score.</span>
+      <span class="ruby-comment cmt"># </span>
+      <span class="ruby-comment cmt"># The visual score and logical score are accumulated throughout the text and </span>
+      <span class="ruby-comment cmt"># are finally checked against each other in GetCharSetName().</span>
+      <span class="ruby-comment cmt"># No checking for final letters in the middle of words is done since that case</span>
+      <span class="ruby-comment cmt"># is not an indication for either Logical or Visual text.</span>
+      <span class="ruby-comment cmt"># </span>
+      <span class="ruby-comment cmt"># We automatically filter out all 7-bit characters (replace them with spaces)</span>
+      <span class="ruby-comment cmt"># so the word boundary detection works properly. [MAP]</span>
+
+      <span class="ruby-keyword kw">if</span> <span class="ruby-identifier">get_state</span>() <span class="ruby-operator">==</span> <span class="ruby-constant">ENotMe</span>
+        <span class="ruby-comment cmt"># Both model probers say it's not them. No reason to continue.</span>
+        <span class="ruby-keyword kw">return</span> <span class="ruby-constant">ENotMe</span>
+      <span class="ruby-keyword kw">end</span>
+
+      <span class="ruby-identifier">aBuf</span> = <span class="ruby-identifier">filter_high_bit_only</span>(<span class="ruby-identifier">aBuf</span>)
+
+      <span class="ruby-keyword kw">for</span> <span class="ruby-identifier">cur</span> <span class="ruby-keyword kw">in</span> <span class="ruby-identifier">aBuf</span>.<span class="ruby-identifier">split</span>(<span class="ruby-value str">' '</span>)
+        <span class="ruby-keyword kw">if</span> <span class="ruby-identifier">cur</span> <span class="ruby-operator">==</span> <span class="ruby-value str">' '</span>
+          <span class="ruby-comment cmt"># We stand on a space - a word just ended</span>
+          <span class="ruby-keyword kw">if</span> <span class="ruby-ivar">@_mBeforePrev</span> <span class="ruby-operator">!=</span> <span class="ruby-value str">' '</span>
+            <span class="ruby-comment cmt"># next-to-last char was not a space so self._mPrev is not a 1 letter word</span>
+            <span class="ruby-keyword kw">if</span> <span class="ruby-identifier">is_final</span>(<span class="ruby-ivar">@_mPrev</span>)
+              <span class="ruby-comment cmt"># case (1) [-2:not space][-1:final letter][cur:space]</span>
+              <span class="ruby-ivar">@_mFinalCharLogicalScore</span> <span class="ruby-operator">+=</span> <span class="ruby-value">1</span>
+            <span class="ruby-keyword kw">elsif</span> <span class="ruby-identifier">is_non_final</span>(<span class="ruby-ivar">@_mPrev</span>)
+              <span class="ruby-comment cmt"># case (2) [-2:not space][-1:Non-Final letter][cur:space]</span>
+              <span class="ruby-ivar">@_mFinalCharVisualScore</span> <span class="ruby-operator">+=</span> <span class="ruby-value">1</span>
+            <span class="ruby-keyword kw">end</span>
+          <span class="ruby-keyword kw">end</span>
+        <span class="ruby-keyword kw">else</span>
+          <span class="ruby-comment cmt"># Not standing on a space</span>
+          <span class="ruby-keyword kw">if</span> (<span class="ruby-ivar">@_mBeforePrev</span> <span class="ruby-operator">==</span> <span class="ruby-value str">' '</span>) <span class="ruby-keyword kw">and</span> (<span class="ruby-identifier">is_final</span>(<span class="ruby-ivar">@_mPrev</span>)) <span class="ruby-keyword kw">and</span> (<span class="ruby-identifier">cur</span> <span class="ruby-operator">!=</span> <span class="ruby-value str">' '</span>)
+            <span class="ruby-comment cmt"># case (3) [-2:space][-1:final letter][cur:not space]</span>
+            <span class="ruby-ivar">@_mFinalCharVisualScore</span> <span class="ruby-operator">+=</span> <span class="ruby-value">1</span>
+          <span class="ruby-keyword kw">end</span>
+        <span class="ruby-keyword kw">end</span>
+        <span class="ruby-ivar">@_mBeforePrev</span> = <span class="ruby-ivar">@_mPrev</span>
+        <span class="ruby-ivar">@_mPrev</span> = <span class="ruby-identifier">cur</span>
+      <span class="ruby-keyword kw">end</span>
+
+      <span class="ruby-comment cmt"># Forever detecting, till the end or until both model probers return eNotMe (handled above)</span>
+      <span class="ruby-keyword kw">return</span> <span class="ruby-constant">EDetecting</span>
+    <span class="ruby-keyword kw">end</span>
+</pre>
+          </div>
+        </div>
+      </div>
+
+      <div id="method-M000438" class="method-detail">
+        <a name="M000438"></a>
+
+        <div class="method-heading">
+          <a href="#M000438" class="method-signature">
+          <span class="method-name">get_charset_name</span><span class="method-args">()</span>
+          </a>
+        </div>
+      
+        <div class="method-description">
+          <p><a class="source-toggle" href="#"
+            onclick="toggleCode('M000438-source');return false;">[Source]</a></p>
+          <div class="method-source-code" id="M000438-source">
+<pre>
+<span class="ruby-comment cmt"># File lib/tmail/vendor/rchardet-1.3/lib/rchardet/hebrewprober.rb, line 252</span>
+    <span class="ruby-keyword kw">def</span> <span class="ruby-identifier">get_charset_name</span>
+      <span class="ruby-comment cmt"># Make the decision: is it Logical or Visual?</span>
+      <span class="ruby-comment cmt"># If the final letter score distance is dominant enough, rely on it.</span>
+      <span class="ruby-identifier">finalsub</span> = <span class="ruby-ivar">@_mFinalCharLogicalScore</span> <span class="ruby-operator">-</span> <span class="ruby-ivar">@_mFinalCharVisualScore</span>
+      <span class="ruby-keyword kw">if</span> <span class="ruby-identifier">finalsub</span> <span class="ruby-operator">&gt;=</span> <span class="ruby-constant">MIN_FINAL_CHAR_DISTANCE</span>
+        <span class="ruby-keyword kw">return</span> <span class="ruby-constant">LOGICAL_HEBREW_NAME</span>
+      <span class="ruby-keyword kw">end</span>
+      <span class="ruby-keyword kw">if</span> <span class="ruby-identifier">finalsub</span> <span class="ruby-operator">&lt;=</span> <span class="ruby-operator">-</span><span class="ruby-constant">MIN_FINAL_CHAR_DISTANCE</span>
+        <span class="ruby-keyword kw">return</span> <span class="ruby-constant">VISUAL_HEBREW_NAME</span>
+      <span class="ruby-keyword kw">end</span>
+
+      <span class="ruby-comment cmt"># It's not dominant enough, try to rely on the model scores instead.</span>
+      <span class="ruby-identifier">modelsub</span> = <span class="ruby-ivar">@_mLogicalProber</span>.<span class="ruby-identifier">get_confidence</span>() <span class="ruby-operator">-</span> <span class="ruby-ivar">@_mVisualProber</span>.<span class="ruby-identifier">get_confidence</span>()
+      <span class="ruby-keyword kw">if</span> <span class="ruby-identifier">modelsub</span> <span class="ruby-operator">&gt;</span> <span class="ruby-constant">MIN_MODEL_DISTANCE</span>
+        <span class="ruby-keyword kw">return</span> <span class="ruby-constant">LOGICAL_HEBREW_NAME</span>
+      <span class="ruby-keyword kw">end</span>
+      <span class="ruby-keyword kw">if</span> <span class="ruby-identifier">modelsub</span> <span class="ruby-operator">&lt;</span> <span class="ruby-operator">-</span><span class="ruby-constant">MIN_MODEL_DISTANCE</span>
+        <span class="ruby-keyword kw">return</span> <span class="ruby-constant">VISUAL_HEBREW_NAME</span>
+      <span class="ruby-keyword kw">end</span>
+
+      <span class="ruby-comment cmt"># Still no good, back to final letter distance, maybe it'll save the day.</span>
+      <span class="ruby-keyword kw">if</span> <span class="ruby-identifier">finalsub</span> <span class="ruby-operator">&lt;</span> <span class="ruby-value">0</span><span class="ruby-value">.0</span>
+        <span class="ruby-keyword kw">return</span> <span class="ruby-constant">VISUAL_HEBREW_NAME</span>
+      <span class="ruby-keyword kw">end</span>
+
+      <span class="ruby-comment cmt"># (finalsub &gt; 0 - Logical) or (don't know what to do) default to Logical.</span>
+      <span class="ruby-keyword kw">return</span> <span class="ruby-constant">LOGICAL_HEBREW_NAME</span>
+    <span class="ruby-keyword kw">end</span>
+</pre>
+          </div>
+        </div>
+      </div>
+
+      <div id="method-M000439" class="method-detail">
+        <a name="M000439"></a>
+
+        <div class="method-heading">
+          <a href="#M000439" class="method-signature">
+          <span class="method-name">get_state</span><span class="method-args">()</span>
+          </a>
+        </div>
+      
+        <div class="method-description">
+          <p><a class="source-toggle" href="#"
+            onclick="toggleCode('M000439-source');return false;">[Source]</a></p>
+          <div class="method-source-code" id="M000439-source">
+<pre>
+<span class="ruby-comment cmt"># File lib/tmail/vendor/rchardet-1.3/lib/rchardet/hebrewprober.rb, line 281</span>
+    <span class="ruby-keyword kw">def</span> <span class="ruby-identifier">get_state</span>
+      <span class="ruby-comment cmt"># Remain active as long as any of the model probers are active.</span>
+      <span class="ruby-keyword kw">if</span> (<span class="ruby-ivar">@_mLogicalProber</span>.<span class="ruby-identifier">get_state</span>() <span class="ruby-operator">==</span> <span class="ruby-constant">ENotMe</span>) <span class="ruby-keyword kw">and</span> (<span class="ruby-ivar">@_mVisualProber</span>.<span class="ruby-identifier">get_state</span>() <span class="ruby-operator">==</span> <span class="ruby-constant">ENotMe</span>)
+        <span class="ruby-keyword kw">return</span> <span class="ruby-constant">ENotMe</span>
+      <span class="ruby-keyword kw">end</span>
+      <span class="ruby-keyword kw">return</span> <span class="ruby-constant">EDetecting</span>
+    <span class="ruby-keyword kw">end</span>
+</pre>
+          </div>
+        </div>
+      </div>
+
+      <div id="method-M000435" class="method-detail">
+        <a name="M000435"></a>
+
+        <div class="method-heading">
+          <a href="#M000435" class="method-signature">
+          <span class="method-name">is_final</span><span class="method-args">(c)</span>
+          </a>
+        </div>
+      
+        <div class="method-description">
+          <p><a class="source-toggle" href="#"
+            onclick="toggleCode('M000435-source');return false;">[Source]</a></p>
+          <div class="method-source-code" id="M000435-source">
+<pre>
+<span class="ruby-comment cmt"># File lib/tmail/vendor/rchardet-1.3/lib/rchardet/hebrewprober.rb, line 174</span>
+    <span class="ruby-keyword kw">def</span> <span class="ruby-identifier">is_final</span>(<span class="ruby-identifier">c</span>)
+      <span class="ruby-keyword kw">return</span> [<span class="ruby-constant">FINAL_KAF</span>, <span class="ruby-constant">FINAL_MEM</span>, <span class="ruby-constant">FINAL_NUN</span>, <span class="ruby-constant">FINAL_PE</span>, <span class="ruby-constant">FINAL_TSADI</span>].<span class="ruby-identifier">include?</span>(<span class="ruby-identifier">c</span>)
+    <span class="ruby-keyword kw">end</span>
+</pre>
+          </div>
+        </div>
+      </div>
+
+      <div id="method-M000436" class="method-detail">
+        <a name="M000436"></a>
+
+        <div class="method-heading">
+          <a href="#M000436" class="method-signature">
+          <span class="method-name">is_non_final</span><span class="method-args">(c)</span>
+          </a>
+        </div>
+      
+        <div class="method-description">
+          <p><a class="source-toggle" href="#"
+            onclick="toggleCode('M000436-source');return false;">[Source]</a></p>
+          <div class="method-source-code" id="M000436-source">
+<pre>
+<span class="ruby-comment cmt"># File lib/tmail/vendor/rchardet-1.3/lib/rchardet/hebrewprober.rb, line 178</span>
+    <span class="ruby-keyword kw">def</span> <span class="ruby-identifier">is_non_final</span>(<span class="ruby-identifier">c</span>)
+      <span class="ruby-comment cmt"># The normal Tsadi is not a good Non-Final letter due to words like </span>
+      <span class="ruby-comment cmt"># 'lechotet' (to chat) containing an apostrophe after the tsadi. This </span>
+      <span class="ruby-comment cmt"># apostrophe is converted to a space in FilterWithoutEnglishLetters causing </span>
+      <span class="ruby-comment cmt"># the Non-Final tsadi to appear at an end of a word even though this is not </span>
+      <span class="ruby-comment cmt"># the case in the original text.</span>
+      <span class="ruby-comment cmt"># The letters Pe and Kaf rarely display a related behavior of not being a </span>
+      <span class="ruby-comment cmt"># good Non-Final letter. Words like 'Pop', 'Winamp' and 'Mubarak' for </span>
+      <span class="ruby-comment cmt"># example legally end with a Non-Final Pe or Kaf. However, the benefit of </span>
+      <span class="ruby-comment cmt"># these letters as Non-Final letters outweighs the damage since these words </span>
+      <span class="ruby-comment cmt"># are quite rare.</span>
+      <span class="ruby-keyword kw">return</span> [<span class="ruby-constant">NORMAL_KAF</span>, <span class="ruby-constant">NORMAL_MEM</span>, <span class="ruby-constant">NORMAL_NUN</span>, <span class="ruby-constant">NORMAL_PE</span>].<span class="ruby-identifier">include?</span>(<span class="ruby-identifier">c</span>)
+    <span class="ruby-keyword kw">end</span>
+</pre>
+          </div>
+        </div>
+      </div>
+
+      <div id="method-M000433" class="method-detail">
+        <a name="M000433"></a>
+
+        <div class="method-heading">
+          <a href="#M000433" class="method-signature">
+          <span class="method-name">reset</span><span class="method-args">()</span>
+          </a>
+        </div>
+      
+        <div class="method-description">
+          <p><a class="source-toggle" href="#"
+            onclick="toggleCode('M000433-source');return false;">[Source]</a></p>
+          <div class="method-source-code" id="M000433-source">
+<pre>
+<span class="ruby-comment cmt"># File lib/tmail/vendor/rchardet-1.3/lib/rchardet/hebrewprober.rb, line 158</span>
+    <span class="ruby-keyword kw">def</span> <span class="ruby-identifier">reset</span>
+      <span class="ruby-ivar">@_mFinalCharLogicalScore</span> = <span class="ruby-value">0</span>
+      <span class="ruby-ivar">@_mFinalCharVisualScore</span> = <span class="ruby-value">0</span>
+      <span class="ruby-comment cmt"># The two last characters seen in the previous buffer,</span>
+      <span class="ruby-comment cmt"># mPrev and mBeforePrev are initialized to space in order to simulate a word </span>
+      <span class="ruby-comment cmt"># delimiter at the beginning of the data</span>
+      <span class="ruby-ivar">@_mPrev</span> = <span class="ruby-value str">' '</span>
+      <span class="ruby-ivar">@_mBeforePrev</span> = <span class="ruby-value str">' '</span>
+      <span class="ruby-comment cmt"># These probers are owned by the group prober.</span>
+    <span class="ruby-keyword kw">end</span>
+</pre>
+          </div>
+        </div>
+      </div>
+
+      <div id="method-M000434" class="method-detail">
+        <a name="M000434"></a>
+
+        <div class="method-heading">
+          <a href="#M000434" class="method-signature">
+          <span class="method-name">set_model_probers</span><span class="method-args">(logicalProber, visualProber)</span>
+          </a>
+        </div>
+      
+        <div class="method-description">
+          <p><a class="source-toggle" href="#"
+            onclick="toggleCode('M000434-source');return false;">[Source]</a></p>
+          <div class="method-source-code" id="M000434-source">
+<pre>
+<span class="ruby-comment cmt"># File lib/tmail/vendor/rchardet-1.3/lib/rchardet/hebrewprober.rb, line 169</span>
+    <span class="ruby-keyword kw">def</span> <span class="ruby-identifier">set_model_probers</span>(<span class="ruby-identifier">logicalProber</span>, <span class="ruby-identifier">visualProber</span>)
+      <span class="ruby-ivar">@_mLogicalProber</span> = <span class="ruby-identifier">logicalProber</span>
+      <span class="ruby-ivar">@_mVisualProber</span> = <span class="ruby-identifier">visualProber</span>
+    <span class="ruby-keyword kw">end</span>
+</pre>
+          </div>
+        </div>
+      </div>
+
+
+    </div>
+
+
+  </div>
+
+
+<div id="validator-badges">
+  <p><small><a href="http://validator.w3.org/check/referer">[Validate]</a></small></p>
+</div>
+
+</body>
+</html>

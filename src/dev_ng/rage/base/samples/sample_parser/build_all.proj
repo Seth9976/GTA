@@ -1,0 +1,15 @@
+<Project DefaultTargets="All" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Samples Include="*_2008.sln"/>
+  </ItemGroup>
+
+  <Target Name="All">
+    <MSBuild Projects="@(Samples)" Targets="Build"/>
+  </Target>
+
+  <Target Name="Clean">
+    <MSBuild Projects="@(Samples)" Targets="Clean"/>
+  </Target>
+
+  <Target Name="Rebuild" DependsOnTargets="Clean;All"/>
+</Project>

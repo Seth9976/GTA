@@ -1,0 +1,114 @@
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New optional virtual function phInstBehavior::IsAsleep, causes attached constraints to refuse to go to sleep unless it returns true.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added:<br>bool swfCONTEXT::Get2DimArrayVariant(const char *name,int index,int index2,swfVARIANT &result);<br>bool swfCONTEXT::Set2DimArrayVariant(const char *name,int index,int index2,const swfVARIANT &value);</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>api changes from current release</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>- CShadowMap is now an abstract class as the pure virtual function CShadowMap::RenderShadowCasters() was added<br>- CShadowMap is no longer a singleton<br>- added the ability to optionally set the random texture used in the shader<br>- CShadowMap::InitShaders() argument path is optional now - if it's NULL, then it'll use the currently set ASSET path</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added NeedsToAck() - returns true if the connection needs to ack a previously received reliable message.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Slot type parameter passed to snSession::Join() is now considered a "preferred" slot type.  The host will decide the actual slot occupied by the gamer.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added fiCompressUpperBound.<br>Removed "stack" parameter from sysIpcCreateThread.<br>Removed DECLARE_STACK_... macros.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added snSession::NOTIFY_CONNECTION_DROPPED notification to notify the app when a connection has been dropped.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>More sysIpcCreateThread api changes (blind fixes)<br></p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added virtual destructor to sysMemAllocator.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>- path argument to grPostFX::InitShaders() has the default option ==NULL (if NULL, InitShaders uses currently set path)<br>- added "clearBuffers" argument to CShadowMap::RenderIntoShadowMap(), defaults to true (previous behavior)</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>MAKE SURE YOU DEPLOY THIS NEW VERSION OF SysTrayRfs OR ELSE YOU MAY GET BUFFER OVERRUN CRASHES.  (exe is in rage/base/bin)<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New config global rage::g_ManageTextures (extern it manually for now, trying to minimize tag bumpage).</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added:<br>bool audControlGroup::ShouldVisualizePlaying(void) const;</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>- grPostFX::SetPPTechnique() takes a instance of pppEffects instead of a integer</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>- rmlShadowMap::BuildVisibleListForViewport()'s return value is now void instead of integer</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added:<br>int audBankEntry::GetDurationMs() const;</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>crBoneData::GetOffset [DEPRECATED - use GetDefaultTranslation]<br>crBoneData::GetEuler [DEPRECATED - use GetDefaultEuler]<br>crBoneData::GetTransMin [DEPRECATED - use GetTranslationMin]<br>crBoneData::GetTransMax [DEPRECATED - use GetTranslationMax]<br>crBoneData::GetMirrorOffset [LEGACY - stubbed out]<br>crBoneData::GetLength [LEGACY - stubbed out]<br>crBoneData::SetLength [LEGACY - stubbed out]</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New class atPoolBase, similar to atPool but does not require an object type, just its size, which can be bound at runtime.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New function FRAGMGR-&gt;AddCachePool needs to be called after the fragment manager is created, but before it is used. To keep your behavior unchanged, use FRAGMGR-&gt;AddCachePool(7 * 1024 * 16, 64).</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added netPolicies::Set/GetNotifyAcks().<br>If this policy is set to true, netNotifyAck messages will be dispatched to message listeners.  If false, they won't be dispatched.  The default is true for backward compatibility.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>IsRenderable flag added to grcTextureFactory::CreateParams structure. The default is true.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New critical section wrappers in system/criticalsection.h; Win32 only for now.<br></p>
+<!--END_BLOCK:API CHANGES-->

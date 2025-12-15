@@ -1,0 +1,118 @@
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Slightly changed the file format and the default filename for logged searches (.navlog files saved byt sample_navhiersearch).  If anyone else has been using sample_navhiersearch, expect your logfiles not to </p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New virtual callback function on fragInst, to get notification of breaking objects override this function. You get an atFixedBitSet, with a bit set for every component that is breaking off, and the pointer to the instance that it is becoming.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>crIKBodyBoneFinderByBonePtr [ADDED]</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added functions: <br>BeginTiledRendering()<br>EndTiledRendering()<br>SetShaderGPRAllocation()<br><br>New Parameter:<br>grcTextureFactory::GetBackBuffer(bool realize=true);<br>grcTextureFactory::GetFrontBuffer(bool realize=true);<br>grcTextureFactory::GetBackDepthBuffer(bool realize=true);<br>
+</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>void  SetAllowedPenetration (float p);<br>float GetAllowedPenetration ();<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added Contnains()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Henceforth, each week's compiled API changes will be added as a separate file to the qa\notes directory during the release process.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>extra bool added to SetRingBufferParameters() to allocate two frames worth of buffers for predicted tiling. (xenon builds only)</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>The API for navPathObject and related classes was extended, but everything in the old interface should hopefully work just like before.<br><br>
+</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New functions:<br>void mshMaterial::AddChannel(u32 name)<br>void mshMaterial::DeleteChannel(int index)<br>int FindChannel(u32 name) // -1 if not found<br>mshChannel& GetChannel(int index)<br>int GetChannelCount() const<br>New mshChannel class, mshChannelData union.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>atRscOwner and atRscRef template classes are gone.  Us<br>e datOwner and datRef instead.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New fiSaveGame class in file/savegame.h which currently wraps XContent functionality on Xenon.  On other platforms it is emulated by creating files under c:\XContent (future work may involve supporting USB memory sticks to simulate memory cards)<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Removed the phInst::GetMatrix() that returned a non-const reference to the instance matrix.  In places where this was getting used, used phInst::GetMatrix() (the remaining one) and phInst::SetMatrix() instead.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added fiSaveGame::Begin/Check/EndLoad.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>Modified enumeration API to be consistent with other API's in that memory is managed by the caller.  All device-related errors now cause the profile to enter an error state which can only be exited by calling BeginSelectDevice.<br><br>
+Mdofied to match API changes; will now recover from device errors (ie yanking the memory card)</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>fiSaveGame::BeginEnumeration accepts the array of content directly.  Solves some persistence issues when trying to load content later.<br><br>fiSaveGame::CheckEnumeration returns the number of items enumerated directly instead of there being a separate accessor.<br><br>New entry point fiSaveGame::GetState which can be used to determine if we're in an error state or not.<br>
+</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>When building texture dictionaries, rorc no longer messes with the texture filenames in any way.  This means that the name is used verbatim to load the texture, and is also the exact same name that is recorded in the dictionary itself.  Previously we would strip off a leading path and force the extension to .dds, neither of which were particularly correct.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Can now connect and debug on a CEB-201x series machine.  Note that you still need to start lcnslsrv -at <br>-hd / -ip 10.xx.xx.xx (whatever the configured IP address is for the 201x machine) yourself.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>bool ReleaseConstraint(phConstraint* constraint); // releases an active constraint. Returns true on success, false if constraint not found.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New Maya rule attribute WriteBoundSituations will write out a position and quaternion for each bound in both the main entity and fragment sections of the entity.type file.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added<br>const Matrix34 * GetCurrentMatrices () const;				const Matrix34 * GetLastMatrices () const;			</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>sysStack::InitClass and ShutdownClass can be called to preload the stack traceback helper code and symbols tables.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New command line flag -missingfilesarefatal which causes any failed fiStream::Open call to halt the application.  Try running with it on your project and see how far you get!<br></p>
+<!--END_BLOCK:API CHANGES-->

@@ -1,0 +1,59 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="tools_ng\etc\projgen">
+      <UniqueIdentifier>{C3FD447F-C90D-6CF0-75B0-C1EC4BCE7A67}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="baseexportcollision.h" />
+    <ClInclude Include="baseexportcollisiongrid.h" />
+    <ClInclude Include="basetool.h" />
+    <ClInclude Include="config.h" />
+    <ClInclude Include="datatypes.h" />
+    <ClInclude Include="helperfunc.h" />
+    <ClInclude Include="main.h" />
+    <ClInclude Include="materialinterface.h" />
+    <ClInclude Include="NavGen.h" />
+    <ClInclude Include="NavGen_OCtree.h" />
+    <ClInclude Include="NavGen_Types.h" />
+    <ClInclude Include="NavGen_Store.h" />
+    <ClInclude Include="NavGen_Utils.h" />
+    <ClInclude Include="NavGen_Voxel.h" />
+    <ClInclude Include="NavGen_AntiAlias.h" />
+    <ClInclude Include="NavMeshMaker.h" />
+    <ClInclude Include="toolnavmesh.h" />
+    <ClInclude Include="workerthreads.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="baseexportcollision.cpp" />
+    <ClCompile Include="baseexportcollisiongrid.cpp" />
+    <ClCompile Include="basetool.cpp" />
+    <ClCompile Include="config.cpp" />
+    <ClCompile Include="datatypes.cpp" />
+    <ClCompile Include="helperfunc.cpp" />
+    <ClCompile Include="NavGen.cpp" />
+    <ClCompile Include="NavGen_Analyse.cpp" />
+    <ClCompile Include="NavGen_Audio.cpp" />
+    <ClCompile Include="NavGen_Cover.cpp" />
+    <ClCompile Include="NavGen_FloodFill.cpp" />
+    <ClCompile Include="NavGen_Generate.cpp" />
+    <ClCompile Include="NavGen_Hierarchical.cpp" />
+    <ClCompile Include="NavGen_MapChange.cpp" />
+    <ClCompile Include="NavGen_Merge.cpp" />
+    <ClCompile Include="NavGen_Octree.cpp" />
+    <ClCompile Include="NavGen_Optimise.cpp" />
+    <ClCompile Include="NavGen_Stitch.cpp" />
+    <ClCompile Include="NavGen_Store.cpp" />
+    <ClCompile Include="NavGen_Types.cpp" />
+    <ClCompile Include="NavGen_Utils.cpp" />
+    <ClCompile Include="NavGen_Voxel.cpp" />
+    <ClCompile Include="NavGen_AntiAlias.cpp" />
+    <ClCompile Include="NavMeshMaker.cpp" />
+    <ClCompile Include="toolnavmesh.cpp" />
+    <ClCompile Include="workerthreads.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="config.psc" />
+  </ItemGroup>
+</Project>

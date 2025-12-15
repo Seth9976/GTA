@@ -1,0 +1,361 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{70AAB6B8-24C7-4E92-AD02-DE0F805AF9D8}</ProjectGuid>
+    <RootNamespace>rgsc</RootNamespace>
+    <Keyword>Win32Proj</Keyword>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <PlatformToolset>v110_xp</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <WholeProgramOptimization>false</WholeProgramOptimization>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <PlatformToolset>v110_xp</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <PlatformToolset>v110_xp</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <WholeProgramOptimization>false</WholeProgramOptimization>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <PlatformToolset>v110_xp</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <_ProjectFileVersion>11.0.61030.0</_ProjectFileVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <OutDir>$(SolutionDir)$(Configuration)\</OutDir>
+    <IntDir>$(Configuration)\</IntDir>
+    <LinkIncremental>true</LinkIncremental>
+    <LibraryPath>$(DXSDK_DIR)/Lib/x86;$(VCInstallDir)lib;$(VCInstallDir)atlmfc\lib;$(WindowsSDK_LibraryPath_x86);</LibraryPath>
+    <TargetName>socialclub</TargetName>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <OutDir>$(SolutionDir)$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(Platform)\$(Configuration)\</IntDir>
+    <LinkIncremental>true</LinkIncremental>
+    <TargetName>socialclub</TargetName>
+    <LibraryPath>$(DXSDK_DIR)/Lib/x64;$(VCInstallDir)lib\amd64;$(VCInstallDir)atlmfc\lib\amd64;$(WindowsSDK_LibraryPath_x64);</LibraryPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <OutDir>$(SolutionDir)$(Configuration)\</OutDir>
+    <IntDir>$(Configuration)\</IntDir>
+    <LinkIncremental>false</LinkIncremental>
+    <LibraryPath>$(DXSDK_DIR)/Lib/x86;$(VCInstallDir)lib;$(VCInstallDir)atlmfc\lib;$(WindowsSDK_LibraryPath_x86);</LibraryPath>
+    <TargetName>socialclub</TargetName>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <OutDir>$(SolutionDir)$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(Platform)\$(Configuration)\</IntDir>
+    <LinkIncremental>false</LinkIncremental>
+    <TargetName>socialclub</TargetName>
+    <LibraryPath>$(DXSDK_DIR)/Lib/x64;$(VCInstallDir)lib\amd64;$(VCInstallDir)atlmfc\lib\amd64;$(WindowsSDK_LibraryPath_x64);</LibraryPath>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <Optimization>Disabled</Optimization>
+      <AdditionalIncludeDirectories>$(RAGE_DIR)\suite\src\rgsc\rgsc\rgsc\public_interface;../;$(RAGE_DIR)\framework\src;$(RAGE_DIR)\base\src;$(RAGE_DIR)\base\src\rline;..\..\..\..\3rdParty\libjson_7.4.1;..\..\..\..\3rdParty\Berkelium\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;_USRDLL;RGSC_EXPORTS;_HAS_EXCEPTIONS=0;__RGSC_DLL=1;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <MinimalRebuild>true</MinimalRebuild>
+      <ExceptionHandling />
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <PrecompiledHeader />
+      <WarningLevel>Level4</WarningLevel>
+      <TreatWarningAsError>true</TreatWarningAsError>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ForcedIncludeFiles>$(RAGE_DIR)\suite\src\rgsc\rgsc\forceinclude\win32_debug.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>statLibJsond.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(RAGE_DIR)/lib</AdditionalLibraryDirectories>
+      <OutputFile>$(OutDir)socialclub.dll</OutputFile>
+      <ModuleDefinitionFile>rgsc/rgsc.def</ModuleDefinitionFile>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <ProgramDatabaseFile>$(TargetDir)socialclub.pdb</ProgramDatabaseFile>
+      <SubSystem>Windows</SubSystem>
+      <OptimizeReferences />
+      <EnableCOMDATFolding />
+      <TargetMachine>MachineX86</TargetMachine>
+      <ImageHasSafeExceptionHandlers>false</ImageHasSafeExceptionHandlers>
+      <MapFileName>$(TargetDir)socialclub.map</MapFileName>
+      <GenerateMapFile>true</GenerateMapFile>
+    </Link>
+    <PostBuildEvent>
+      <Message>Copying Binaries</Message>
+      <Command>rgsc/post_build.bat Debug x86</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Midl>
+      <TargetEnvironment>X64</TargetEnvironment>
+    </Midl>
+    <ClCompile>
+      <Optimization>Disabled</Optimization>
+      <AdditionalIncludeDirectories>$(RAGE_DIR)\suite\src\rgsc\rgsc\rgsc\public_interface;../;$(RAGE_DIR)\framework\src;$(RAGE_DIR)\base\src;$(RAGE_DIR)\base\src\rline;..\..\..\..\3rdParty\libjson_7.4.1;..\..\..\..\3rdParty\Berkelium\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WIN64;_DEBUG;_WINDOWS;_USRDLL;RGSC_EXPORTS;_HAS_EXCEPTIONS=0;__RGSC_DLL=1;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <MinimalRebuild>true</MinimalRebuild>
+      <ExceptionHandling />
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <PrecompiledHeader />
+      <WarningLevel>Level4</WarningLevel>
+      <TreatWarningAsError>true</TreatWarningAsError>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ForcedIncludeFiles>$(RAGE_DIR)\suite\src\rgsc\rgsc\forceinclude\win64_debug.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>statLibJsond_x64.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <OutputFile>$(OutDir)socialclub.dll</OutputFile>
+      <AdditionalLibraryDirectories>$(RAGE_DIR)/lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <ModuleDefinitionFile>rgsc/rgsc64.def</ModuleDefinitionFile>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <ProgramDatabaseFile>$(TargetDir)socialclub.pdb</ProgramDatabaseFile>
+      <GenerateMapFile>true</GenerateMapFile>
+      <MapFileName>$(TargetDir)socialclub.map</MapFileName>
+      <SubSystem>Windows</SubSystem>
+      <OptimizeReferences />
+      <EnableCOMDATFolding />
+      <TargetMachine>MachineX64</TargetMachine>
+      <CLRImageType>Default</CLRImageType>
+      <LinkTimeCodeGeneration>Default</LinkTimeCodeGeneration>
+      <FixedBaseAddress>false</FixedBaseAddress>
+    </Link>
+    <PostBuildEvent>
+      <Message>Copying Binaries</Message>
+      <Command>rgsc/post_build.bat Debug x64</Command>
+    </PostBuildEvent>
+    <PreBuildEvent>
+      <Command>
+      </Command>
+    </PreBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <Optimization>Full</Optimization>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <OmitFramePointers>true</OmitFramePointers>
+      <EnableFiberSafeOptimizations>true</EnableFiberSafeOptimizations>
+      <AdditionalIncludeDirectories>$(RAGE_DIR)\suite\src\rgsc\rgsc\rgsc\public_interface;../;$(RAGE_DIR)\framework\src;$(RAGE_DIR)\base\src;$(RAGE_DIR)\base\src\rline;..\..\..\..\3rdParty\libjson_7.4.1;..\..\..\..\3rdParty\Berkelium\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;_USRDLL;RGSC_EXPORTS;_HAS_EXCEPTIONS=0;__RGSC_DLL=1;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ExceptionHandling />
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <FunctionLevelLinking>false</FunctionLevelLinking>
+      <EnableEnhancedInstructionSet>StreamingSIMDExtensions</EnableEnhancedInstructionSet>
+      <FloatingPointModel>Fast</FloatingPointModel>
+      <PrecompiledHeader />
+      <WarningLevel>Level4</WarningLevel>
+      <TreatWarningAsError>true</TreatWarningAsError>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ForcedIncludeFiles>$(RAGE_DIR)\suite\src\rgsc\rgsc\forceinclude\win32_release.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>statLibJson.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(RAGE_DIR)/lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <OutputFile>$(OutDir)socialclub.dll</OutputFile>
+      <ModuleDefinitionFile>rgsc/rgsc.def</ModuleDefinitionFile>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <ProgramDatabaseFile>$(TargetDir)socialclub.pdb</ProgramDatabaseFile>
+      <SubSystem>Windows</SubSystem>
+      <OptimizeReferences>true</OptimizeReferences>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <TargetMachine>MachineX86</TargetMachine>
+      <LinkTimeCodeGeneration>Default</LinkTimeCodeGeneration>
+      <FixedBaseAddress>false</FixedBaseAddress>
+      <GenerateMapFile>true</GenerateMapFile>
+      <MapFileName>$(TargetDir)socialclub.map</MapFileName>
+    </Link>
+    <PostBuildEvent>
+      <Message>Copying Binaries</Message>
+      <Command>rgsc/post_build.bat release x86</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Midl>
+      <TargetEnvironment>X64</TargetEnvironment>
+    </Midl>
+    <ClCompile>
+      <Optimization>Full</Optimization>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <OmitFramePointers>true</OmitFramePointers>
+      <EnableFiberSafeOptimizations>true</EnableFiberSafeOptimizations>
+      <AdditionalIncludeDirectories>$(RAGE_DIR)\suite\src\rgsc\rgsc\rgsc\public_interface;../;$(RAGE_DIR)\framework\src;$(RAGE_DIR)\base\src;$(RAGE_DIR)\base\src\rline;..\..\..\..\3rdParty\libjson_7.4.1;..\..\..\..\3rdParty\Berkelium\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WIN64;NDEBUG;_WINDOWS;_USRDLL;RGSC_EXPORTS;_HAS_EXCEPTIONS=0;__RGSC_DLL=1;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ExceptionHandling />
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <FunctionLevelLinking>false</FunctionLevelLinking>
+      <EnableEnhancedInstructionSet>NotSet</EnableEnhancedInstructionSet>
+      <FloatingPointModel>Fast</FloatingPointModel>
+      <PrecompiledHeader />
+      <WarningLevel>Level4</WarningLevel>
+      <TreatWarningAsError>true</TreatWarningAsError>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ForcedIncludeFiles>$(RAGE_DIR)\suite\src\rgsc\rgsc\forceinclude\win64_release.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>statLibJson_x64.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <OutputFile>$(OutDir)socialclub.dll</OutputFile>
+      <AdditionalLibraryDirectories>$(RAGE_DIR)/lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <ModuleDefinitionFile>rgsc/rgsc64.def</ModuleDefinitionFile>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <ProgramDatabaseFile>$(TargetDir)socialclub.pdb</ProgramDatabaseFile>
+      <GenerateMapFile>true</GenerateMapFile>
+      <MapFileName>$(TargetDir)socialclub.map</MapFileName>
+      <SubSystem>Windows</SubSystem>
+      <OptimizeReferences>true</OptimizeReferences>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <TargetMachine>MachineX64</TargetMachine>
+    </Link>
+    <PostBuildEvent>
+      <Message>Copying Binaries</Message>
+      <Command>rgsc/post_build.bat release x64</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="forceinclude\win32_debug.h" />
+    <ClInclude Include="forceinclude\win32_release.h" />
+    <ClInclude Include="forceinclude\win64_debug.h" />
+    <ClInclude Include="forceinclude\win64_release.h" />
+    <ClInclude Include="diag\output.h" />
+    <ClInclude Include="rgsc\achievements.h" />
+    <ClInclude Include="rgsc\achievementtasks.h" />
+    <ClInclude Include="rgsc\cloudsave.h" />
+    <ClInclude Include="rgsc\commerce.h" />
+    <ClInclude Include="rgsc\filesystem.h" />
+    <ClInclude Include="rgsc\mfa.h" />
+    <ClInclude Include="rgsc\gamerpics.h" />
+    <ClInclude Include="rgsc\json.h" />
+    <ClInclude Include="rgsc\memory.h" />
+    <ClInclude Include="rgsc\metadata.h" />
+    <ClInclude Include="rgsc\network.h" />
+    <ClInclude Include="rgsc\players.h" />
+    <ClInclude Include="rgsc\presence.h" />
+    <ClInclude Include="rgsc\profiles.h" />
+    <ClInclude Include="rgsc\profiles_tasks.h" />
+    <ClInclude Include="rgsc\public_interface\cloudsave_interface.h" />
+    <ClInclude Include="rgsc\public_interface\gamerpics_interface.h" />
+    <ClInclude Include="rgsc\public_interface\pad_interface.h" />
+    <ClInclude Include="rgsc\public_interface\network_interface.h" />
+    <ClInclude Include="rgsc\rgsc.h" />
+    <ClInclude Include="rgsc\rgsctasks.h" />
+    <ClInclude Include="rgsc\steam.h" />
+    <ClInclude Include="rgsc\tasks.h" />
+    <ClInclude Include="rgsc\public_interface\achievements_interface.h" />
+    <ClInclude Include="rgsc\public_interface\activation_interface.h" />
+    <ClInclude Include="rgsc\public_interface\commerce_interface.h" />
+    <ClInclude Include="rgsc\public_interface\configuration_interface.h" />
+    <ClInclude Include="rgsc\public_interface\delegate_interface.h" />
+    <ClInclude Include="rgsc\public_interface\file_delegate_interface.h" />
+    <ClInclude Include="rgsc\public_interface\file_system_interface.h" />
+    <ClInclude Include="rgsc\public_interface\patching_interface.h" />
+    <ClInclude Include="rgsc\public_interface\players_interface.h" />
+    <ClInclude Include="rgsc\public_interface\presence_interface.h" />
+    <ClInclude Include="rgsc\public_interface\profiles_interface.h" />
+    <ClInclude Include="rgsc\public_interface\rgsc_common.h" />
+    <ClInclude Include="rgsc\public_interface\rgsc_interface.h" />
+    <ClInclude Include="rgsc\public_interface\rgsc_ui_interface.h" />
+    <ClInclude Include="rgsc\public_interface\tasks_interface.h" />
+    <ClInclude Include="rgsc\public_interface\titleid_interface.h" />
+    <ClInclude Include="resource.h" />
+    <ClInclude Include="rgsc\telemetry.h" />
+    <ClInclude Include="rgsc\public_interface\telemetry_interface.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="diag\output.cpp" />
+    <ClCompile Include="rgsc\achievements.cpp" />
+    <ClCompile Include="rgsc\achievementtasks.cpp" />
+    <ClCompile Include="rgsc\cloudsave.cpp" />
+    <ClCompile Include="rgsc\commerce.cpp" />
+    <ClCompile Include="rgsc\filesystem.cpp" />
+    <ClCompile Include="rgsc\mfa.cpp" />
+    <ClCompile Include="rgsc\gamerpics.cpp" />
+    <ClCompile Include="rgsc\json.cpp" />
+    <ClCompile Include="rgsc\memory.cpp" />
+    <ClCompile Include="rgsc\metadata.cpp" />
+    <ClCompile Include="rgsc\network.cpp" />
+    <ClCompile Include="rgsc\players.cpp" />
+    <ClCompile Include="rgsc\presence.cpp" />
+    <ClCompile Include="rgsc\profiles.cpp" />
+    <ClCompile Include="rgsc\profiles_tasks.cpp" />
+    <ClCompile Include="rgsc\rgsc.cpp" />
+    <ClCompile Include="rgsc\rgsctasks.cpp" />
+    <ClCompile Include="rgsc\steam.cpp" />
+    <ClCompile Include="rgsc\tasks.cpp" />
+    <ClCompile Include="rgsc\telemetry.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="rgsc\rgsc.def" />
+    <None Include="rgsc\rgsc64.def" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="rgsc.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\base\src\vcproj\RageCore\RageCore_2012_unity.vcxproj">
+      <Project>{a332a45a-30d2-4007-96dd-e20799ed8cc6}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\base\src\vcproj\RageNet\RageNet_2012_unity.vcxproj">
+      <Project>{8fdb1600-0d42-44f0-8a2f-7d6e555a49ae}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\ipc\base\base.vcxproj">
+      <Project>{1832a374-8a74-4f9e-b536-69a699b3e165}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\ipc\ipc\ipc.vcxproj">
+      <Project>{3476f599-9139-8a7f-8043-1345f4d9571d}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\rgsc_ui\rgsc_ui.vcxproj">
+      <Project>{9b0eb23b-0d13-4836-9244-37e11d56f2f3}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

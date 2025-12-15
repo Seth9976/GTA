@@ -1,0 +1,153 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="_projgen">
+      <UniqueIdentifier>{56869F06-4999-05B0-5434-00405EF4CCB5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="_Unity">
+      <UniqueIdentifier>{86F19A78-1E86-429C-3248-C890CE573521}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="security\yubikey">
+      <UniqueIdentifier>{4614651C-840E-F20B-AD52-765A00AF8C8E}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="security\vftassert">
+      <UniqueIdentifier>{6F09C85D-EE65-EEF6-A4DD-3C4DD651DE3F}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="security\papi">
+      <UniqueIdentifier>{32773D18-FE8D-DE90-CECD-6217F57FDF55}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="security\obfuscatedtypes">
+      <UniqueIdentifier>{8E0DB401-93F3-EBFC-7EF4-E348795C8591}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="security\engine">
+      <UniqueIdentifier>{673340C6-5C2F-84A9-DFE9-62909671961E}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="security\memoryloader">
+      <UniqueIdentifier>{8FC53052-0326-2D0A-1464-9D0577AE5721}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="security">
+      <UniqueIdentifier>{C47BEC8E-8061-0B8E-8A28-783D0BEC1A3A}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\security\yubikey\yubikey.h">
+      <Filter>security\yubikey</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\security\yubikey\yubikeymanager.h">
+      <Filter>security\yubikey</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\security\vftassert\vftassert.h">
+      <Filter>security\vftassert</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\security\papi\papi.h">
+      <Filter>security\papi</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\security\papi\papi_context.h">
+      <Filter>security\papi</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\security\papi\papi_crc64.h">
+      <Filter>security\papi</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\security\papi\papi_function.h">
+      <Filter>security\papi</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\security\papi\papi_hash.h">
+      <Filter>security\papi</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\security\papi\papi_module.h">
+      <Filter>security\papi</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\security\papi\papi_peb.h">
+      <Filter>security\papi</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\security\papi\papi_random.h">
+      <Filter>security\papi</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\security\papi\papi_string.h">
+      <Filter>security\papi</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\security\papi\papi_types.h">
+      <Filter>security\papi</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\security\obfuscatedtypes.h">
+      <Filter>security\obfuscatedtypes</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\security\ragesecengine.h">
+      <Filter>security\engine</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\security\ragesecenginetasks.h">
+      <Filter>security\engine</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\security\ragesecplugin.h">
+      <Filter>security\engine</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\security\ragesecpluginmanager.h">
+      <Filter>security\engine</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\security\ragesecwinapi.h">
+      <Filter>security\engine</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\security\ragesecmemoryloader.h">
+      <Filter>security\memoryloader</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="_Unity\_unity_RageSec_security.cpp">
+      <Filter>_Unity</Filter>
+    </ClCompile>
+    <SingleClCompile Include="..\..\security\yubikey\yubikeymanager.cpp">
+      <Filter>security\yubikey</Filter>
+    </SingleClCompile>
+    <SingleClCompile Include="..\..\security\vftassert\vftassert.cpp">
+      <Filter>security\vftassert</Filter>
+    </SingleClCompile>
+    <SingleClCompile Include="..\..\security\papi\papi.cpp">
+      <Filter>security\papi</Filter>
+    </SingleClCompile>
+    <SingleClCompile Include="..\..\security\obfuscatedtypes.cpp">
+      <Filter>security\obfuscatedtypes</Filter>
+    </SingleClCompile>
+    <SingleClCompile Include="..\..\security\ragesecengine.cpp">
+      <Filter>security\engine</Filter>
+    </SingleClCompile>
+    <SingleClCompile Include="..\..\security\ragesecenginetasks.cpp">
+      <Filter>security\engine</Filter>
+    </SingleClCompile>
+    <SingleClCompile Include="..\..\security\ragesecpluginmanager.cpp">
+      <Filter>security\engine</Filter>
+    </SingleClCompile>
+    <SingleClCompile Include="..\..\security\ragesecwinapi.cpp">
+      <Filter>security\engine</Filter>
+    </SingleClCompile>
+    <SingleClCompile Include="..\..\security\ragesecmemoryloader.cpp">
+      <Filter>security\memoryloader</Filter>
+    </SingleClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <SingleClCompile Include="..\..\security\yubikey\ykaes.c">
+      <Filter>security\yubikey</Filter>
+    </SingleClCompile>
+    <SingleClCompile Include="..\..\security\yubikey\ykcrc.c">
+      <Filter>security\yubikey</Filter>
+    </SingleClCompile>
+    <SingleClCompile Include="..\..\security\yubikey\ykhex.c">
+      <Filter>security\yubikey</Filter>
+    </SingleClCompile>
+    <SingleClCompile Include="..\..\security\yubikey\yktoken.c">
+      <Filter>security\yubikey</Filter>
+    </SingleClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjGenCompile Include="RageSec.txt">
+      <Filter>_projgen</Filter>
+    </ProjGenCompile>
+    <None Include="..\..\security\makefile.txt">
+      <Filter>security</Filter>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\..\..\..\..\..\tools_ng\etc\projgen\game.build">
+      <Filter>_projgen</Filter>
+    </None>
+  </ItemGroup>
+</Project>

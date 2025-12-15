@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+	<ImportGroup Label="PropertySheets" />
+	<PropertyGroup>
+		<_PropertySheetDisplayName>RS_cpp</_PropertySheetDisplayName>
+	</PropertyGroup>
+
+	<!--Launch a Process in Parallel-->
+	<!-- https://stackoverflow.com/questions/2387456/msbuild-exec-task-without-blocking -->
+	<UsingTask TaskName="ExecAsync" TaskFactory="CodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.v4.0.dll">
+		<ParameterGroup>
+			<!--The file path is the full path to the executable file to run-->
+			<Command ParameterType="System.String" Required="true" />
+		</ParameterGroup>
+		<Task>
+			<Code Type="Fragment" Language="cs">
+<![CDATA[
+System.Diagnostics.ProcessStartInfo processStartInfo = new System.Diagnostics.ProcessStartInfo(Command, "");
+processStartInfo.UseShellExecute = true;
+System.Diagnostics.Process.Start(processStartInfo);
+  ]]>
+			</Code>
+		</Task>
+	</UsingTask>
+
+	<UsingTask TaskName="MergeJson" TaskFactory="CodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.v4.0.dll">
+		<ParameterGroup>
+			<SkuFolder ParameterType="System.String" Required="true"/>
+		</ParameterGroup>
+		<Task>
+      <Reference Include="System.Memory"/>
+      <Reference Include="System.Text.Json"/>
+      <Using Namespace="System.Text.Json"/>
+      <Using Namespace="System.IO"/>
+      <Code Type="Fragment" Language="cs">
+        <![CDATA[
+var paramFile = JsonSerializer.Deserialize<Dictionary<string, object>>(File.ReadAllText(System.IO.Path.Combine(SkuFolder, "param_base.json")));
+var paramValuesFile = JsonSerializer.Deserialize<Dictionary<string, object>>(File.ReadAllText(System.IO.Path.Combine(SkuFolder, "param_cp_values.json")));
+foreach(var kvp in paramValuesFile) 
+{
+	paramFile[kvp.Key] = kvp.Value;
+}
+File.WriteAllText(Path.Combine(SkuFolder, "param.json"), JsonSerializer.Serialize(paramFile));
+]]>
+			</Code>
+		</Task>
+	</UsingTask>
+	<Choose>
+    <When Condition="$(RS_BRANCHNAME.Contains('ng'))">
+      <PropertyGroup Label="UserMacros">
+        <SCE_ORBIS_SDK_DIR Condition="!exists('$(SCE_ORBIS_SDK_DIR)') And exists('$(MSBuildProgramFiles32)\\SCE\\ORBIS SDKs\\1.700')">$(MSBuildProgramFiles32)\\SCE\\ORBIS SDKs\\1.700</SCE_ORBIS_SDK_DIR>
+        <SCE_ORBIS_SDK_DIR>$(SCE_ORBIS_SDK_DIR)</SCE_ORBIS_SDK_DIR>
+      </PropertyGroup>
+    </When>
+    <When Condition="'$(RS_BRANCHNAME)' == 'dev_gen9'">
+			<PropertyGroup Label="UserMacros">
+				<SCE_ORBIS_SDK_DIR Condition="'$(Configuration.Contains(&quot;7.0&quot;))' == 'True'  And exists('$(MSBuildProgramFiles32)\\SCE\\ORBIS SDKs\\7.000')">$(MSBuildProgramFiles32)\\SCE\\ORBIS SDKs\\7.000</SCE_ORBIS_SDK_DIR>
+				<SCE_ORBIS_SDK_DIR Condition="'$(Configuration.Contains(&quot;7.0&quot;))' == 'False' And exists('$(MSBuildProgramFiles32)\\SCE\\ORBIS SDKs\\1.700')">$(MSBuildProgramFiles32)\\SCE\\ORBIS SDKs\\1.700</SCE_ORBIS_SDK_DIR>
+				<SCE_ORBIS_SDK_DIR>$(SCE_ORBIS_SDK_DIR)</SCE_ORBIS_SDK_DIR>
+			</PropertyGroup>
+		</When>
+		<Otherwise>
+			<PropertyGroup Label="UserMacros">
+				<SCE_ORBIS_SDK_DIR></SCE_ORBIS_SDK_DIR>
+				<SCE_ORBIS_VERSION>7.000</SCE_ORBIS_VERSION>
+				<SCE_ORBIS_SDK_DIR Condition="exists('$(MSBuildProgramFiles32)\\SCE\\ORBIS SDKs\\$(SCE_ORBIS_VERSION)')">$(MSBuildProgramFiles32)\\SCE\\ORBIS SDKs\\$(SCE_ORBIS_VERSION)</SCE_ORBIS_SDK_DIR>
+				<SCE_ORBIS_SDK_DIR>$(SCE_ORBIS_SDK_DIR)</SCE_ORBIS_SDK_DIR>
+			</PropertyGroup>
+		</Otherwise>
+	</Choose>
+
+	<PropertyGroup Label="UserMacros">
+		<!-- comment out ForceProsperoVersion if don't need to force a version. Only if not using checked in version of the sdk -->
+		<!--<ForceProsperoVersion>3.000</ForceProsperoVersion>-->
+
+		<SCE_ORBIS_SDK_DIR>$(SCE_ORBIS_SDK_DIR)</SCE_ORBIS_SDK_DIR>
+		<SCE_PROSPERO_SDK_DIR Condition="'$(ForceProsperoVersion)' != ''">$(MSBuildProgramFiles32)\SCE\Prospero SDKs\$(ForceProsperoVersion)</SCE_PROSPERO_SDK_DIR>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Platform)'=='Durango'">
+		<XDKEDITION>180710</XDKEDITION>
+	</PropertyGroup>
+
+	<!-- Use checked in version -->
+	<Import Condition="exists('$(MSBuildThisFileDirectory)..\sdk\prospero\prospero.props')" Project="$(MSBuildThisFileDirectory)..\sdk\prospero\prospero.props" />
+	<Import Condition="exists('$(MSBuildThisFileDirectory)..\sdk\scarlett\scarlett.props')" Project="$(MSBuildThisFileDirectory)..\sdk\scarlett\scarlett.props" />
+
+	<PropertyGroup Label="UserMacros" Condition="('$(Platform)' == 'Gaming.Desktop.x64' Or '$(Platform)' == 'Gaming.Xbox.XboxOne.x64' Or '$(Platform)' == 'Gaming.Xbox.Scarlett.x64')">
+		<!-- comment out ForceGDKVersion if don't need to force a version -->
+		<!--<ForceGDKVersion>210602</ForceGDKVersion>-->
+
+		<MIN_GDK_VERSION>210602</MIN_GDK_VERSION>
+		<LATEST_GDK_VERSION>$([System.IO.Path]::GetFileName('$(GameDKLatest.TrimEnd('\'))'))</LATEST_GDK_VERSION>
+	</PropertyGroup>
+	
+	<PropertyGroup Condition="'$(ForceGDKVersion)' != ''">
+		<XdkEdition>$(ForceGDKVersion)</XdkEdition>
+		<GameDKLatest>$(GameDK)$(ForceGDKVersion)\</GameDKLatest>
+		<GRDKLatest>$(GameDK)$(ForceGDKVersion)\GRDK\</GRDKLatest>
+		<GXDKLatest>$(GameDK)$(ForceGDKVersion)\GXDK\</GXDKLatest>
+	</PropertyGroup>
+
+	<!-- From RuffianHax.props -->
+<!--  
+	<ItemDefinitionGroup Condition="'$(Platform)'=='Durango'">
+		<ClCompile>
+			<AdditionalOptions>/Wv:18 /Zc:sizedDealloc- /wd4334 /wd4389 /wd4316 /DDECLARE_UMD_EXPORTS_D3D12X=0 /DD3DCOMPILE_NO_DEBUG=0 /D_AMD64_=1 /D__STDC_WANT_SECURE_LIB__=1 /DNTDDI_WINTHRESHOLD=0 %(AdditionalOptions)</AdditionalOptions>
+			<AdditionalUsingDirectories>$(Console_SdkPackagesRoot)\..\..\..\ExtensionSDKs\Xbox Services API\8.0\References\CommonConfiguration\neutral;$(Console_SdkPackagesRoot)\..\..\..\ExtensionSDKs\Xbox.Game.Chat.2.WinRT.API\8.0\References\CommonConfiguration\neutral;%(AdditionalUsingDirectories)</AdditionalUsingDirectories>
+		</ClCompile>
+	</ItemDefinitionGroup>
+
+	<ItemDefinitionGroup Condition="'$(Platform)'=='x64'">
+		<ClCompile>
+			<AdditionalOptions>/Wv:18 /Zc:sizedDealloc- /wd4334 /wd4389 /wd4316 /wd4091 /wd4244 /DDECLARE_UMD_EXPORTS_D3D12X=0 /DD3DCOMPILE_NO_DEBUG=0 /D_AMD64_=1 /D__STDC_WANT_SECURE_LIB__=1 /D_CRT_NON_CONFORMING_WCSTOK=1 %(AdditionalOptions)</AdditionalOptions>
+		</ClCompile>
+	</ItemDefinitionGroup>
+-->
+
+  <ItemDefinitionGroup>
+		<ClCompile>
+			<AdditionalIncludeDirectories>
+				$(RAGE_DIR)\3rdparty\AMD\AMD_ShadowFX\amd_lib\shared\common\inc;%(AdditionalIncludeDirectories)
+			</AdditionalIncludeDirectories>
+		</ClCompile>
+		<ClCompile Condition="'$(PlatformToolsetVersion)' != '' And $(PlatformToolsetVersion) &gt;= 141">
+			<PreprocessorDefinitions>
+				_NOEXCEPT=noexcept;
+				%(PreprocessorDefinitions)
+			</PreprocessorDefinitions>
+		</ClCompile>
+	</ItemDefinitionGroup>
+
+	<!-- RSG Options defaults -->
+	<PropertyGroup>
+		<RunTrays>true</RunTrays>
+		<ProsperoSKU>sce_sys_eu_digital</ProsperoSKU>
+	</PropertyGroup>
+
+	<!-- Build type -->
+	<Choose>
+		<When Condition="($(MSBuildProjectName.StartsWith('game', StringComparison.OrdinalIgnoreCase)) Or $(MSBuildProjectName.StartsWith('sample_', StringComparison.OrdinalIgnoreCase)))">
+			<PropertyGroup>
+				<ToolBuild>false</ToolBuild>
+			</PropertyGroup>
+		</When>
+		<Otherwise>
+			<PropertyGroup>
+				<ToolBuild>true</ToolBuild>
+			</PropertyGroup>
+		</Otherwise>
+	</Choose>
+
+	<ItemGroup Label="BuildOptionsExtension" Condition="'$(ConfigurationType)' == 'Application'">
+		<ProjectTools Include="RSG Options" />
+		<PropertyPageSchema Include="$(MSBuildThisFileDirectory)\RSG.xml">
+			<Context>Project</Context>
+		</PropertyPageSchema>
+	</ItemGroup>
+
+ <!-- ExecAsync isn't so async for some people for some reason -->
+	
+	
+	<Target Name="RunTrays" AfterTargets="Build" Condition="'$(ConfigurationType)' == 'Application' And '$(RunTrays)'=='true' And '$(RS_CONTINUOUS_BUILD)' != 'true' And '$(ToolBuild)' == 'false'">
+		<PropertyGroup>
+			<PowerShellExe Condition="'$(PowerShellExe)'==''">$(WINDIR)\System32\WindowsPowerShell\v1.0\powershell.exe</PowerShellExe>
+		</PropertyGroup>
+		<Exec Command="$(PowerShellExe) -NonInteractive -executionpolicy Unrestricted -command $(RS_TOOLSBIN)\launchTray.ps1">
+		</Exec>
+	</Target>
+
+	<Target Name="SetProsperoSKU" AfterTargets="RunTrays" Condition="'$(ConfigurationType)' == 'Application' And '$(Platform)' == 'Prospero' And '$(RS_CONTINUOUS_BUILD)' != 'true' And '$(ToolBuild)' == 'false'">
+		<PropertyGroup>
+			<PowerShellExe Condition="'$(PowerShellExe)'==''">$(WINDIR)\System32\WindowsPowerShell\v1.0\powershell.exe</PowerShellExe>
+		</PropertyGroup>
+		<Exec Command="$(PowerShellExe) -NonInteractive -executionpolicy Unrestricted -command &quot;$(RS_TITLE_UPDATE)\ps5_config\mergeparams.ps1 $(ProsperoSKU)&quot;" />
+		<Exec Command="$(PowerShellExe) -NonInteractive -executionpolicy Unrestricted -command &quot;$(RS_TITLE_UPDATE)\ps5_config\updategp5.ps1 $(ProsperoSKU)&quot;" />
+	</Target>
+
+	<Target Name="_CheckOrbisSDK" AfterTargets="_CheckForInvalidConfigurationAndPlatform" Condition="'$(Platform)' == 'ORBIS'">
+		<Error Condition="'$(SCE_ORBIS_SDK_DIR)'=='' Or !exists('$(SCE_ORBIS_SDK_DIR)')"
+			Text="You do not appear to have the correct PS4 SDK installed.%0aThe custom PS4 SDK $(SCE_ORBIS_VERSION) is required to build this project."
+		/>
+	</Target>
+
+	<Target Name="_CheckProsperoSDK" AfterTargets="_CheckForInvalidConfigurationAndPlatform" Condition="'$(Platform)' == 'Prospero'">
+		<Error Condition="'$(ForceProsperoVersion)' != '' And ('$(SCE_PROSPERO_SDK_DIR)'=='' Or !exists('$(SCE_PROSPERO_SDK_DIR)'))"
+			Text="You do not appear to have the correct Prospero SDK installed.%0aThe custom Prospero SDK $(ForceProsperoVersion) is required to build this project ( SCE_PROSPERO_SDK_DIR=$(SCE_PROSPERO_SDK_DIR) )."
+		/>
+		<Error Condition="'$(ForceProsperoVersion)' == '' And ('$(SCE_PROSPERO_SDK_DIR)'=='' Or !exists('$(SCE_PROSPERO_SDK_DIR)'))"
+			Text="You do not appear to have a Prospero SDK installed."
+		/>
+	</Target>
+<!--
+	<Target Name="_CheckXDK" AfterTargets="_CheckForInvalidConfigurationAndPlatform" Condition="'$(Platform)' == 'Durango'">
+		<Error Condition="'$(DurangoXDK)' == ''"
+			Text="DurangoXDK isn't defined. Either an XDK isn't installed, or you may need to reboot if it has recently been installed."
+		/>
+		<Error Condition="!exists('$(DurangoXDK)$(XDKEDITION)')"
+			Text="You do not appear to have the correct XDK version $(XDKEDITION) installed in $(DurangoXDK)"
+		/>
+	</Target>
+-->
+	<Target Name="_CheckGDK" AfterTargets="_CheckForInvalidConfigurationAndPlatform" Condition="'$(Platform)' == 'Gaming.Desktop.x64' Or '$(Platform)' == 'Gaming.Xbox.XboxOne.x64' Or '$(Platform)' == 'Gaming.Xbox.Scarlett.x64'">
+		<Error Condition="'$(ForceGDKVersion)' != '' And !exists('$(GameDKLatest)')"
+			Text="You do not appear to have the $(ForceGDKVersion) version of GDK installed."
+		/>
+		<Error Condition="!exists('$(GameDKLatest)')"
+			Text="You do not appear to have the GDK installed ( GameDKLatest=$(GameDKLatest) ). Install at least version $(MIN_GDK_VERSION)"
+		/>
+		<Error Condition="$(LATEST_GDK_VERSION) &lt; $(MIN_GDK_VERSION)"
+			Text="Your latest installed GDK version $(LATEST_GDK_VERSION) is less than the minimum $(MIN_GDK_VERSION)"
+		/>
+	</Target>
+
+	<Target Name="_CheckRfs" AfterTargets="_CheckForInvalidConfigurationAndPlatform" Condition="'$(ConfigurationType)' == 'Application' And '$(RunTrays)'=='true' And '$(RS_CONTINUOUS_BUILD)'!='true' And '$(ToolBuild)'=='false' And ('$(Platform)' == 'Prospero' Or '$(Platform)' == 'Gaming.Desktop.x64' Or '$(Platform)' == 'Gaming.Xbox.XboxOne.x64' Or '$(Platform)' == 'Gaming.Xbox.Scarlett.x64')">
+		<Error Condition="!exists('c:\rfs.dat')"
+					 Text="Missing c:\rfs.dat, please close Visual Studio and make sure you have run $(RS_TOOLSROOT)\install.bat as admin"
+		/>
+	</Target>
+
+	<Import Project="$(MSBuildThisFileDirectory)\projgen.props"/>
+	<Import Project="$(MSBuildThisFileDirectory)\unity.targets"/>
+
+</Project>

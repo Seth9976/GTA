@@ -1,0 +1,214 @@
+﻿<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.50727</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{19C17651-17E8-4B6C-BB27-17BE21F1C983}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>MemTracker</RootNamespace>
+    <AssemblyName>MemTracker</AssemblyName>
+    <ApplicationIcon>App.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="GlacialTreeList, Version=2.5.0.18491, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\3rdParty\GlacialComponents\GlacialTreeList.dll</HintPath>
+    </Reference>
+    <Reference Include="SandDock, Version=3.0.4.1, Culture=neutral, PublicKeyToken=75b7ec17dd7c14c3, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\3rdParty\DivelementsLimited\SandDock.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Design" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\..\..\libs\shared\CommonAssemblyInfo.cs">
+      <Link>CommonAssemblyInfo.cs</Link>
+    </Compile>
+    <Compile Include="GoToForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GoToForm.Designer.cs">
+      <DependentUpon>GoToForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="OptionsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OptionsForm.Designer.cs">
+      <DependentUpon>OptionsForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Form1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form1.Designer.cs">
+      <DependentUpon>Form1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="LoadMultiTrackerFileForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="LoadMultiTrackerFileForm.Designer.cs">
+      <DependentUpon>LoadMultiTrackerFileForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="MemTrackerControlSettings.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="GoToForm.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>GoToForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="OptionsForm.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>OptionsForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form1.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>Form1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="LoadMultiTrackerFileForm.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>LoadMultiTrackerFileForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\licenses.licx" />
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CustomizeForm.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>CustomizeForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="RefreshProgressForm.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>RefreshProgressForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SpecifyStacksForm.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>SpecifyStacksForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Compile Include="RefreshProgressForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="RefreshProgressForm.Designer.cs">
+      <DependentUpon>RefreshProgressForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Settings.cs" />
+    <Compile Include="CustomizeForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CustomizeForm.Designer.cs">
+      <DependentUpon>CustomizeForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="SpecifyStacksForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SpecifyStacksForm.Designer.cs">
+      <DependentUpon>SpecifyStacksForm.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\deprecated\rageUsefulCSharpToolClasses\rageUsefulCSharpToolClasses.csproj">
+      <Project>{C77AFFB4-ADCB-4550-972B-F82E9AEE04CD}</Project>
+      <Name>rageUsefulCSharpToolClasses</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\MemTrackerControls\MemTrackerControls.csproj">
+      <Project>{6F76A1C7-D9E1-4F33-9DCF-5E62D51EC5E0}</Project>
+      <Name>MemTrackerControls</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\StepForward.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\AllocationsWindow.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\MemoryLayoutWindow.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\NewAllocationsWindow.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\NewMemoryLayoutWindow.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\NewOverviewWindow.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\OverviewWindow.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Pause.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Play.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\SkipBackward.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\SkipForward.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\StepBackward.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="Resources\Messages.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="App.ico" />
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points ex?st, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+  <PropertyGroup>
+    <PostBuildEvent></PostBuildEvent>
+  </PropertyGroup>
+</Project>

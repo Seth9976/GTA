@@ -1,0 +1,118 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{452CA11D-F34B-4C37-A022-161D0033A8F7}</ProjectGuid>
+    <OutputType>Exe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RSG.Statistics.DataMigration</RootNamespace>
+    <AssemblyName>RSG.Statistics.DataMigration</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>true</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>true</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Script\IMigrationScript.cs" />
+    <Compile Include="Script\MigrationScriptBase.cs" />
+    <Compile Include="Script\PatchUpDifficultyTrackingFromBugstarLog.cs" />
+    <Compile Include="Script\SetBuildGameVersions.cs" />
+    <Compile Include="Script\UpdatePlaythroughComments.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\..\..\..\..\..\3rdParty\dev\libs\mysql-connector-net\VS2008\Source\MySql.Data\MySql.Data.csproj">
+      <Project>{e9df5ed1-4cbd-4226-b931-9a51610ac14d}</Project>
+      <Name>MySql.Data</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\..\..\..\3rdParty\dev\libs\nhibernate-nhibernate-core-61d471d\src\NHibernate\NHibernate.csproj">
+      <Project>{5909bfe7-93cf-4e5f-be22-6293368af01d}</Project>
+      <Name>NHibernate</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\..\..\..\3rdParty\dev\libs\nhibernate.spatial-2.1.2\src\NHibernate.Spatial.MySQL\NHibernate.Spatial.MySQL.vs2010.csproj">
+      <Project>{2a41bf37-acd3-4f0b-804a-c8ec6517d51a}</Project>
+      <Name>NHibernate.Spatial.MySQL.vs2010</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\..\..\..\3rdParty\dev\libs\nhibernate.spatial-2.1.2\src\NHibernate.Spatial\NHibernate.Spatial.vs2010.csproj">
+      <Project>{50868b60-ac38-47e1-bd09-b4a4aa06b6f2}</Project>
+      <Name>NHibernate.Spatial.vs2010</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Base.Configuration\RSG.Base.Configuration.csproj">
+      <Project>{7ff0f5e8-a94b-49a4-b659-9e3e5fc34cf7}</Project>
+      <Name>RSG.Base.Configuration</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Base\RSG.Base.csproj">
+      <Project>{b7441053-e1c0-47de-b9b1-3b1e8f1f46ee}</Project>
+      <Name>RSG.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Platform\RSG.Platform.csproj">
+      <Project>{275acb60-6c3d-4bf1-a0e0-ea2475e3f2b4}</Project>
+      <Name>RSG.Platform</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.ROS\RSG.ROS.csproj">
+      <Project>{e1821c90-d309-46bf-9d71-5f574a5b5d16}</Project>
+      <Name>RSG.ROS</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Libs\Models\RSG.Model.Common\RSG.Model.Common.csproj">
+      <Project>{655a3c0a-4114-4490-84f0-63db23932a25}</Project>
+      <Name>RSG.Model.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Libs\RSG.Pipeline.Services\RSG.Pipeline.Services.csproj">
+      <Project>{4af854cd-9d6a-475a-8fd8-11cfcfee76bf}</Project>
+      <Name>RSG.Pipeline.Services</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Libs\RSG.Statistics.Common\RSG.Statistics.Common.csproj">
+      <Project>{35ae14cc-a3d8-4596-a3e6-cc647abd885a}</Project>
+      <Name>RSG.Statistics.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Libs\RSG.Statistics.Domain\RSG.Statistics.Domain.csproj">
+      <Project>{4676b7a2-d5a1-42a8-b346-742301442b45}</Project>
+      <Name>RSG.Statistics.Domain</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Libs\RSG.Statistics.Server\RSG.Statistics.Server.csproj">
+      <Project>{0e78cb88-5a8b-46c0-a645-72ffb057cef5}</Project>
+      <Name>RSG.Statistics.Server</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

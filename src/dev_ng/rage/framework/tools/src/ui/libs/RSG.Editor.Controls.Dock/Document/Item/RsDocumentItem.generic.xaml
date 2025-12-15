@@ -1,0 +1,223 @@
+﻿
+<!--
+    <copyright file="RsDocumentItem.generic.xaml" company="Rockstar">
+    Copyright © Rockstar Games 2014. All rights reserved
+    </copyright>
+-->
+
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:dock="clr-namespace:RSG.Editor.Controls.Dock"
+                    xmlns:ext="clr-namespace:RSG.Editor.Controls.Extensions;assembly=RSG.Editor.Controls"
+                    xmlns:local="clr-namespace:RSG.Editor.Controls.Dock.Document"
+                    xmlns:rsg="http://schemas.rockstargames.com/2013/xaml/editor"
+                    xmlns:res="clr-namespace:RSG.Editor.Controls.Dock.Resources">
+
+    <!--
+        Default style for the type :-
+        x:Type={RSG.Editor.Controls.Dock.Document.RsDocumentItem}
+    -->
+    <Style TargetType="{x:Type local:RsDocumentItem}">
+        <Setter Property="ClipToBounds"
+                Value="False" />
+        <Setter Property="Background"
+                Value="{ext:ThemeResource WindowBackgroundKey}" />
+        <Setter Property="BorderBrush"
+                Value="{ext:ThemeResource WindowBackgroundKey}" />
+        <Setter Property="Foreground"
+                Value="{ext:ThemeResource DockingItemTextKey}" />
+        <Setter Property="BorderThickness"
+                Value="1,1,1,0" />
+        <Setter Property="Focusable"
+                Value="False"/>
+        <Setter Property="HorizontalContentAlignment"
+                Value="Stretch" />
+        <Setter Property="VerticalContentAlignment"
+                Value="Stretch" />
+        <Setter Property="Padding"
+                Value="3,2,3,3" />
+        <Setter Property="rsg:ContextMenuProperties.ContextMenuIdentifier"
+                    Value="{Binding Source={x:Static dock:DockingCommandIds.DocumentContextMenu}}" />
+        <Setter Property="Control.Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type local:RsDocumentItem}">
+                    <Border Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            ClipToBounds="False"
+                            Padding="{TemplateBinding Padding}">
+                        <DockPanel Name="PART_DragHandle">
+                            <rsg:RsGlyphButton Name="HideButton"
+                                               ToolTip="{x:Static res:StringTable.CloseToolTip}"
+                                               Width="{Binding ActualHeight,
+                                                               RelativeSource={RelativeSource Self}}"
+                                               Margin="25,0,0,0"
+                                               Command="{x:Static dock:DockingCommands.CloseItem}"
+                                               CommandParameter="{Binding RelativeSource={RelativeSource AncestorType={x:Type local:RsDocumentItem}}, BindsDirectlyToSource=True}"
+                                               CommandTarget="{Binding RelativeSource={RelativeSource AncestorType={x:Type local:RsDocumentItem}}, BindsDirectlyToSource=True}"
+                                               HorizontalContentAlignment="Center"
+                                               VerticalContentAlignment="Center"
+                                               Background="{ext:ThemeResource DockingItemActiveSelectedGlyphBackgroundKey}"
+                                               BorderBrush="{ext:ThemeResource DockingItemActiveSelectedGlyphBackgroundKey}"
+                                               DockPanel.Dock="Right"
+                                               Foreground="{ext:ThemeResource DockingItemActiveSelectedGlyphKey}"
+                                               Glyph="F1 M 0,0 L 2,0 5,3 8,0 10,0 6,4 10,8 8,8 5,5 2,8 0,8 4,4 0,0 Z"
+                                               HoverBackground="{ext:ThemeResource DockingItemActiveSelectedGlyphBackgroundHoverKey}"
+                                               HoverBorderBrush="{ext:ThemeResource DockingItemActiveSelectedGlyphBackgroundHoverKey}"
+                                               HoverForeground="{ext:ThemeResource DockingItemActiveSelectedGlyphHoverKey}"
+                                               Padding="1,0,0,1"
+                                               PressedBackground="{ext:ThemeResource DockingItemActiveSelectedGlyphBackgroundPressedKey}"
+                                               PressedBorderBrush="{ext:ThemeResource DockingItemActiveSelectedGlyphBackgroundPressedKey}"
+                                               PressedForeground="{ext:ThemeResource DockingItemActiveSelectedGlyphPressedKey}"
+                                               Stretch="None"
+                                               Visibility="Hidden" />
+
+                            <rsg:RsThemeImage Name="LockGlyph"
+                                              Width="10"
+                                              Height="10"
+                                              Margin="4,0,0,0"
+                                              DockPanel.Dock="Right"
+                                              IconBitmap="{x:Static dock:Icons.Lock}"
+                                              Visibility="Collapsed" />
+
+                            <Control Name="DirtyIndicator"
+                                     VerticalAlignment="Stretch"
+                                     DockPanel.Dock="Right"
+                                     Visibility="Collapsed">
+                                <Control.Template>
+                                    <DynamicResource ResourceKey="{ComponentResourceKey TypeInTargetAssembly={x:Type dock:RsDockingManager}, ResourceId=DirtyIndicatorTemplate}" />
+                                </Control.Template>
+                            </Control>
+
+                            <ContentPresenter Name="Content"
+                                              Margin="0,0,0,0"
+                                              HorizontalAlignment="Stretch"
+                                              VerticalAlignment="Stretch"
+                                              ContentSource="Header"
+                                              RecognizesAccessKey="True"
+                                              SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}">
+                                <ContentPresenter.ContentTemplate>
+                                    <DynamicResource ResourceKey="{ComponentResourceKey TypeInTargetAssembly={x:Type dock:RsDockingManager}, ResourceId=DocumentHeaderTemplate}" />
+                                </ContentPresenter.ContentTemplate>
+                            </ContentPresenter>
+                        </DockPanel>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsReadOnly" Value="True">
+                            <Setter TargetName="LockGlyph"
+                                    Property="Visibility"
+                                    Value="Visible" />
+                        </Trigger>
+                        <Trigger Property="IsModified" Value="True">
+                            <Setter TargetName="DirtyIndicator"
+                                    Property="Visibility"
+                                    Value="Visible" />
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="HideButton"
+                                    Property="Visibility"
+                                    Value="Visible" />
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="HideButton"
+                                    Property="Visibility"
+                                    Value="Visible" />
+                        </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="Selector.IsSelected" Value="True" />
+                                <Condition Property="IsActive" Value="True" />
+                            </MultiTrigger.Conditions>
+                            <Setter Property="Background"
+                                    Value="{ext:ThemeResource DockingItemBackgroundActiveSelectedKey}" />
+                            <Setter Property="BorderBrush"
+                                    Value="{ext:ThemeResource DockingItemBackgroundActiveSelectedKey}" />
+                            <Setter Property="Foreground"
+                                    Value="{ext:ThemeResource DockingItemTextActiveSelectedKey}" />
+                        </MultiTrigger>
+
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsMouseOver" Value="True" />
+                                <Condition Property="Selector.IsSelected" Value="False" />
+                            </MultiTrigger.Conditions>
+                            <Setter Property="Background"
+                                    Value="{ext:ThemeResource DockingItemBackgroundHoverKey}" />
+                            <Setter Property="BorderBrush"
+                                    Value="{ext:ThemeResource DockingItemBackgroundHoverKey}" />
+                            <Setter Property="Foreground"
+                                    Value="{ext:ThemeResource DockingItemTextHoverKey}" />
+                            <Setter TargetName="HideButton"
+                                    Property="Background"
+                                    Value="{ext:ThemeResource DockingItemHoverGlyphBackgroundKey}" />
+                            <Setter TargetName="HideButton"
+                                    Property="BorderBrush"
+                                    Value="{ext:ThemeResource DockingItemHoverGlyphBackgroundKey}" />
+                            <Setter TargetName="HideButton"
+                                    Property="Foreground"
+                                    Value="{ext:ThemeResource DockingItemHoverGlyphKey}" />
+                            <Setter TargetName="HideButton"
+                                    Property="HoverBackground"
+                                    Value="{ext:ThemeResource DockingItemHoverGlyphBackgroundHoverKey}" />
+                            <Setter TargetName="HideButton"
+                                    Property="HoverBorderBrush"
+                                    Value="{ext:ThemeResource DockingItemHoverGlyphBackgroundHoverKey}" />
+                            <Setter TargetName="HideButton"
+                                    Property="HoverForeground"
+                                    Value="{ext:ThemeResource DockingItemHoverGlyphHoverKey}" />
+                            <Setter TargetName="HideButton"
+                                    Property="PressedBackground"
+                                    Value="{ext:ThemeResource DockingItemHoverGlyphBackgroundPressedKey}" />
+                            <Setter TargetName="HideButton"
+                                    Property="PressedBorderBrush"
+                                    Value="{ext:ThemeResource DockingItemHoverGlyphBackgroundPressedKey}" />
+                            <Setter TargetName="HideButton"
+                                    Property="PressedForeground"
+                                    Value="{ext:ThemeResource DockingItemHoverGlyphPressedKey}" />
+                        </MultiTrigger>
+
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="Selector.IsSelected" Value="True" />
+                                <Condition Property="IsActive" Value="False" />
+                            </MultiTrigger.Conditions>
+                            <Setter Property="Control.Background"
+                                    Value="{ext:ThemeResource DockingItemBackgroundInactiveSelectedKey}" />
+                            <Setter Property="Control.BorderBrush"
+                                    Value="{ext:ThemeResource DockingItemBackgroundInactiveSelectedKey}" />
+                            <Setter Property="Control.Foreground"
+                                    Value="{ext:ThemeResource DockingItemTextInactiveSelectedKey}" />
+                            <Setter TargetName="HideButton"
+                                    Property="Background"
+                                    Value="{ext:ThemeResource DockingItemInactiveSelectedGlyphBackgroundKey}" />
+                            <Setter TargetName="HideButton"
+                                    Property="BorderBrush"
+                                    Value="{ext:ThemeResource DockingItemInactiveSelectedGlyphBackgroundKey}" />
+                            <Setter TargetName="HideButton"
+                                    Property="Foreground"
+                                    Value="{ext:ThemeResource DockingItemInactiveSelectedGlyphKey}" />
+                            <Setter TargetName="HideButton"
+                                    Property="HoverBackground"
+                                    Value="{ext:ThemeResource DockingItemInactiveSelectedGlyphBackgroundHoverKey}" />
+                            <Setter TargetName="HideButton"
+                                    Property="HoverBorderBrush"
+                                    Value="{ext:ThemeResource DockingItemInactiveSelectedGlyphBackgroundHoverKey}" />
+                            <Setter TargetName="HideButton"
+                                    Property="HoverForeground"
+                                    Value="{ext:ThemeResource DockingItemInactiveSelectedGlyphHoverKey}" />
+                            <Setter TargetName="HideButton"
+                                    Property="PressedBackground"
+                                    Value="{ext:ThemeResource DockingItemInactiveSelectedGlyphBackgroundPressedKey}" />
+                            <Setter TargetName="HideButton"
+                                    Property="PressedBorderBrush"
+                                    Value="{ext:ThemeResource DockingItemInactiveSelectedGlyphBackgroundPressedKey}" />
+                            <Setter TargetName="HideButton"
+                                    Property="PressedForeground"
+                                    Value="{ext:ThemeResource DockingItemInactiveSelectedGlyphPressedKey}" />
+                        </MultiTrigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

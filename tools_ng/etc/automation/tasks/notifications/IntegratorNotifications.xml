@@ -1,0 +1,79 @@
+<?xml version='1.0'?>
+<!-- 
+ 	File: %RS_TOOLSCONFIG%/automation/notifcations/IntegratorNotifications.xml
+ 	
+	Author: Derek Ward <derek@rockstarnorth.com>
+ 	Date: 9 May 2013
+-->
+<recipients>
+	<branches>
+		<branch name="dev">
+		</branch>
+		<branch name="dev_ng">
+			<emailrecipients>
+			<!-- <emailrecipient name="$owner" email="" rule="errors,warnings,completed"/> -->
+
+				<emailrecipient name="DAVE" email="david.muir@rockstarnorth.com" rule="alerts,errors"/>
+				<emailrecipient name="DEREK" email="derek@rockstarnorth.com" rule="all"/>
+				<emailrecipient name="BRETT" email="brett.laming@rockstarleeds.com" rule="all"/>
+				<emailrecipient name="ROBM" email="robin.mangham@rockstarleeds.com" rule="all"/>
+				<emailrecipient name="NICKR" email="nick.robey@rockstarleeds.com" rule="all"/>
+				<emailrecipient name="DANWEB" email="daniel.webster@rockstarleeds.com" rule="all"/>
+				<emailrecipient name="RICKF" email="richard.frankish@rockstarleeds.com" rule="all"/>
+				<emailrecipient name="DAVIDL" email="david.lloyd@rockstarleeds.com" rule="all"/>
+				<emailrecipient name="KENR" email="kenneth.ross@rockstarnorth.com" rule="alerts,errors"/>
+				<emailrecipient name="GORDO" email="gordon.mckenzie@rockstarnorth.com" rule="alerts,errors"/>
+				<emailrecipient name="THEBUTLER" email="andy.butler@rockstarnorth.com" rule="alerts,errors"/>
+				<emailrecipient name="NWALKER" email="neil.walker@rockstarnorth.com" rule="alerts,errors"/>
+				<emailrecipient name="RMCKINSTRAY" email="ross.mckinstray@rockstarnorth.com" rule="alerts,errors"/>
+				<emailrecipient name="MMOFFAT" email="michael.moffat@rockstarnorth.com" rule="alerts,errors"/>
+				<emailrecipient name="JWOODS" email="joseph.woods@rockstarnorth.com" rule="alerts,errors"/>
+				<emailrecipient name="MARK" email="mark.neill@rockstarnorth.com" rule="alerts,errors"/>
+				<emailrecipient name="GMCCORD" email="Gemma.McCord@rockstarnorth.com" rule="alerts,errors"/>
+				<emailrecipient name="RRAVI" email="Raghavendran.Ravi@rockstarindia.com" rule="alerts,errors"/>
+
+			<!--<emailrecipient name="Tools" email="*Tools@rockstarnorth.com" rule="alerts"/>-->
+			</emailrecipients>
+			<emailredirects>
+				<emailredirect redirectpattern="buildernorth@rockstarnorth.com" name="tools" email="*tools@rockstarnorth.com"></emailredirect>
+			</emailredirects>
+		</branch>
+		<branch name="dev_gen9_sga">
+			<emailrecipients>
+				<emailrecipient name="DAVE" email="david.muir@rockstarnorth.com" rule="alerts,errors"/> 
+				<emailrecipient name="DEREK" email="derek@rockstarnorth.com" rule="all"/>
+				<emailrecipient name="BRETT" email="brett.laming@rockstarleeds.com" rule="all"/>
+				<emailrecipient name="ROBM" email="robin.mangham@rockstarleeds.com" rule="all"/>
+				<emailrecipient name="NICKR" email="nick.robey@rockstarleeds.com" rule="all"/>
+				<emailrecipient name="DANWEB" email="daniel.webster@rockstarleeds.com" rule="all"/>
+				<emailrecipient name="RICKF" email="richard.frankish@rockstarleeds.com" rule="all"/>
+				<emailrecipient name="PAULD" email="paul.dransfield@rockstarleeds.com" rule="all"/>
+				<emailrecipient name="DAVIDL" email="david.lloyd@rockstarleeds.com" rule="all"/>
+				<emailrecipient name="KENR" email="kenneth.ross@rockstarnorth.com" rule="alerts,errors"/>
+				<emailrecipient name="GORDO" email="gordon.mckenzie@rockstarnorth.com" rule="alerts,errors"/>
+				<emailrecipient name="THEBUTLER" email="andy.butler@rockstarnorth.com" rule="alerts,errors"/>
+				<emailrecipient name="RMCKINSTRAY" email="ross.mckinstray@rockstarnorth.com" rule="alerts,errors"/>
+				<emailrecipient name="SSHOEMAKER" email="shawn.shoemaker@rockstarnewengland.com" rule="alerts,errors"/>
+				<emailrecipient name="NWALKER" email="neil.walker@rockstarnorth.com" rule="alerts,errors"/>
+				<emailrecipient name="MNEILL" email="mark.neill@rockstarnorth.com" rule="alerts,errors"/>
+				<emailrecipient name="BBEACOM" email="brian.beacom@rockstardundee.com" rule="alerts,errors"/>
+				<emailrecipient name="LBIRD" email="leigh.bird@rockstardundee.com" rule="alerts,errors"/>
+				<emailrecipient name="MMOFFAT" email="michael.moffat@rockstarnorth.com" rule="alerts,errors"/>
+				<emailrecipient name="JWOODS" email="joseph.woods@rockstarnorth.com" rule="alerts,errors"/>
+				<emailrecipient name="RWRIGHT" email="robert.wright@rockstarnorth.com" rule="alerts,errors"/>
+				<emailrecipient name="MMCMILLAN" email="martin.mcmillan@rockstarnorth.com" rule="alerts,errors"/>
+				<emailrecipient name="STILEY" email="steve.tiley@rockstarnorth.com" rule="alerts,errors"/>
+				<emailrecipient name="RELLIOTB" email="ryan.elliot-brown@rockstarnorth.com" rule="alerts,errors"/>
+				<emailrecipient name="ROWAN" email="rowan.cockcroft@rockstarnorth.com" rule="alerts,errors"/>
+				<emailrecipient name="JSCOTT" email="john.scott@rockstarnorth.com" rule="alerts,errors"/>
+				<emailrecipient name="CMCGUIRE" email="conor.mcguire@rockstarnorth.com" rule="alerts,errors"/>
+				<emailrecipient name="MRICHARDSON" email="mark.richardson@rockstarnorth.com" rule="alerts,errors"/>
+				<emailrecipient name="GMCCORD" email="Gemma.McCord@rockstarnorth.com" rule="alerts,errors"/>
+				<emailrecipient name="RRAVI" email="Raghavendran.Ravi@rockstarindia.com" rule="alerts,errors"/>
+			</emailrecipients>
+			<emailredirects>
+				<emailredirect redirectpattern="buildernorth@rockstarnorth.com" name="tools" email="*tools@rockstarnorth.com"></emailredirect>
+			</emailredirects>
+		</branch>
+	</branches>
+</recipients>

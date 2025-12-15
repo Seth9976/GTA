@@ -1,0 +1,200 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{DE226CA5-FE44-4F85-9D0C-E6DA3B8999C7}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>WidgetEditor</RootNamespace>
+    <AssemblyName>WidgetEditor</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>
+    </SccProjectName>
+    <SccLocalPath>
+    </SccLocalPath>
+    <SccAuxPath>
+    </SccAuxPath>
+    <SccProvider>
+    </SccProvider>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Presentation" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Xml" />
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="CompositionPoints.cs" />
+    <Compile Include="Document\IWidgetDocument.cs" />
+    <Compile Include="Document\IWidgetDocumentProxy.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Resources\Images.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Images.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Resources\Strings.Designer.cs">
+      <DependentUpon>Strings.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="UI\Toolbar\ConnectionsCombobox.cs" />
+    <Compile Include="UI\Toolbar\ConnectionsComboboxItem.cs" />
+    <Compile Include="UI\Toolbar\LiveEditingToolbar.cs" />
+    <Compile Include="UI\Toolbar\RefreshConnectionsToolbarButton.cs" />
+    <Compile Include="ViewModel\Widgets\WidgetAngleViewModel.cs" />
+    <Compile Include="ViewModel\Widgets\WidgetTextViewModel.cs" />
+    <Compile Include="ViewModel\Widgets\WidgetGroupViewModel.cs" />
+    <Compile Include="ViewModel\WidgetViewModelFactory.cs" />
+    <Compile Include="ViewModel\WidgetDocumentViewModel.cs" />
+    <Compile Include="ViewModel\Widgets\WidgetToggleViewModel.cs" />
+    <Compile Include="ViewModel\WidgetViewModel.cs" />
+    <Compile Include="View\WidgetList.xaml.cs">
+      <DependentUpon>WidgetList.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\WidgetView.xaml.cs">
+      <DependentUpon>WidgetView.xaml</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Include="View\WidgetList.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\WidgetListResources.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\WidgetView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\Images.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Images.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\Strings.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Strings.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\..\..\..\..\..\..\3rdParty\dev\cli\LitJson\LitJson\LitJson.csproj">
+      <Project>{BB9085E7-8B14-4F54-9FC3-5BF0F7274F81}</Project>
+      <Name>LitJson</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\..\..\..\..\3rdParty\dev\ui\AvalonDock\AvalonDock-62949\AvalonDock\AvalonDock.csproj">
+      <Project>{87E61430-4243-45F2-B74E-0A4C096CEBF3}</Project>
+      <Name>AvalonDock</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\libs\RSG.Base\RSG.Base.csproj">
+      <Project>{B7441053-E1C0-47DE-B9B1-3B1E8F1F46EE}</Project>
+      <Name>RSG.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\ui\libs\RSG.Base.Editor\RSG.Base.Editor.csproj">
+      <Project>{BC3CD024-C941-417B-895B-A4AC8679F4E4}</Project>
+      <Name>RSG.Base.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\ui\libs\RSG.Base.Windows\RSG.Base.Windows.csproj">
+      <Project>{4B2601C3-4665-43DC-ACDA-4877A2317B02}</Project>
+      <Name>RSG.Base.Windows</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\ui\rag\ragCompression\ragCompression.csproj">
+      <Project>{50A61714-2308-4C0D-8693-BC70CF14392D}</Project>
+      <Name>ragCompression</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\ui\rag\ragCore\ragCore.csproj">
+      <Project>{44643A07-3A2C-45CC-985D-E5847B0ABBC0}</Project>
+      <Name>ragCore</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\ui\rag\ragWidgets\ragWidgets.csproj">
+      <Project>{F4FA5B3A-81FE-4D08-99F5-5EFCC20C2B50}</Project>
+      <Name>ragWidgets</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Libs\Models\RSG.Model.Common\RSG.Model.Common.csproj">
+      <Project>{655A3C0A-4114-4490-84F0-63DB23932A25}</Project>
+      <Name>RSG.Model.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Libs\Models\RSG.Model.LiveEditing\RSG.Model.LiveEditing.csproj">
+      <Project>{AC81F6BE-8B8B-448C-B152-CBB744990EEF}</Project>
+      <Name>RSG.Model.LiveEditing</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\WidgetEditor.AddIn\WidgetEditor.AddIn.csproj">
+      <Project>{37D3BB58-3526-4BAC-AFB0-5E10AB92976B}</Project>
+      <Name>WidgetEditor.AddIn</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Workbench.AddIn\Workbench.AddIn.csproj">
+      <Project>{D9B38D8E-AC6A-4F28-9318-8722B47B131A}</Project>
+      <Name>Workbench.AddIn</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Workbench.Utilities\Workbench.Utilities.csproj">
+      <Project>{440397E3-393D-44C8-8F72-EC39C386A782}</Project>
+      <Name>Workbench.Utilities</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\refresh.png" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PostBuildEvent>@ECHO OFF
+SET PLUGIN_DLL=$(TargetPath)
+SET PLUGIN_PDB=$(TargetDir)$(TargetName).pdb
+SET TARGET_DIR=$(SolutionDir)ui\Workbench\Workbench\$(OutDir)\Extensions
+
+ECHO Copying $(ProjectName) plugin to destination directory...
+IF NOT EXIST %25TARGET_DIR%25 MD %25TARGET_DIR%25
+XCOPY /C /I /Y /D %25PLUGIN_DLL%25 %25TARGET_DIR%25
+XCOPY /C /I /Y /D %25PLUGIN_PDB%25 %25TARGET_DIR%25
+ECHO Done.
+</PostBuildEvent>
+  </PropertyGroup>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

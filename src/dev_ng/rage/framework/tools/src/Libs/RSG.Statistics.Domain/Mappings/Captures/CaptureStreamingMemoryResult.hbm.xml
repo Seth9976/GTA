@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<hibernate-mapping assembly="RSG.Statistics.Domain" namespace="RSG.Statistics.Domain.Entities.Captures" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="CaptureStreamingMemoryResult">
+    <!-- DomainEntityBase Properties -->
+    <id name="Id" generator="native" />
+    <property name="CreatedOn" not-null="true" />
+
+    <!-- CaptureResultBase Properties -->
+    <many-to-one name="Session" column="SessionId" not-null="true" />
+    <many-to-one name="Zone" column="ZoneId" not-null="true" />
+
+    <property name="Location" not-null="false">
+      <type name="NHibernate.Spatial.Type.GeometryType, NHibernate.Spatial"/>
+    </property>
+
+    <!-- CaptureStreamingMemoryResult Properties -->
+    <many-to-one name="Module" column="ModuleId" not-null="true" fetch="join" />
+    <many-to-one name="Category" column="CategoryId" not-null="true" fetch="join" />
+    <property name="VirtualMemory" not-null="true" />
+    <property name="PhysicalMemory" not-null="true" />
+  </class>
+</hibernate-mapping>

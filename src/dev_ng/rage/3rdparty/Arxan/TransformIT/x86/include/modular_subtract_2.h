@@ -1,0 +1,38 @@
+/*
+* Copyright (C) Arxan Technologies Inc. 2013.
+* All rights Reserved.
+*
+*
+* Portions of the information disclosed herein are protected by
+* U.S. Patent No. 6,941,463, U.S. Patent No. 6,957,341, U.S. Patent 7,287,166,
+* U.S. Patent 7,707,433, U.S. Patent 7,757,097, U.S. Patent 7,853,018,
+* U.S. Patent 8,510,571 and Patents Pending.
+*
+*/
+
+
+
+
+
+
+
+
+
+#ifndef __MODULAR_SUBTRACT_2_H__
+#define __MODULAR_SUBTRACT_2_H__
+
+#include "wbrsa_config.h"
+
+#ifdef __INLINE_OPS_
+INLINE_TYPE
+#endif
+
+_size modular_subtract_2(const mword *a, _size aSize, const mword *b, _size bSize, const mword *m, _size mSize, mword *result);
+
+#ifdef __INLINE_OPS_
+#include "modular_subtract_2.c"
+#endif
+
+#endif
+
+

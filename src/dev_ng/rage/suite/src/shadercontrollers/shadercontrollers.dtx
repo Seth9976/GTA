@@ -1,0 +1,104 @@
+
+@@Overview
+* Origin Of Module Name *
+Shader Controllers is called as it is a library of functions for controlling shaders. Some functionallity should be refracted into separate librarys, ( skyhat and reflection/refraction ) in the future.
+
+* Overview *
+
+@@RageWater
+<TITLE Rage Water>
+     
+Rage water is a collection of technologies, you can choose to not use some if the constraints they impose outweigh the benefits they give.
+<table>
+	Screenspace tesselation(ST)     Polygons on the water surface are tesselated on the fly.     rage::ScreenSpaceTesselatorControl
+	Wave simulation(WS)             Simulates deep ocean waves                                   none
+	Breaking wave simulation(BWS)     Simulates waves on a shore                                 none
+	Planar reflection(RE)            Does reflection from a lake.                                       rage::ProceduralReflection
+	Planar refraction(RA)             Does the refraction from a flat water surface.              rage::ProceduralReflection
+	Deep fog(DF)                      Simulates the occulsion of light in water.                   rage::WaterFogControl
+</table>
+
+Images of water tesselation and breaking waves can be found <EXTLINK http://T:\rage\documents\graphics\water.htm>here</EXTLINK>
+* FAQ *
+<B>There can only be one body of water rendered at the same time.</B>
+This is just a simple limitation with screenspace tesselation made by accident in the demo. The shader controllers were meant from representing a one to many relationship between scene settings ( such as fog, abiment lighting, etc ) were a setting is applied to all objects using the same shader function. The relationship between the tesslelation parameters is a one to one relation as each water body needs it's own tesselation parameters, by storing a tesselation object with each water body and calling it before rendering the water this issue should be resolved. I can give pseudo code and explain further if requiered. Note for each water body you could create a separate RE and RA maps as well.
+
+<B>There is no support for several bodies of water at different height levels at the same time.</B>
+Reflection and reflaction maps need to be generated for water at different hieght levels and different planes. This is expensive which is why we reuse the maps throughout the three water bodies in the wilderness demo.  
+
+<B>There is no support for water that spans different elevation levels (like a river flowing from a higher location all the way down into the ocean).</B>
+Screen space tesselation requires a quad as a starting point and I am not sure if it work with a long polygon as a basis. For reflection and refraction, having multiple planes that map approximately to the water should work fine ( ATI used it on a river demo they had ). The wave simulation could be easily modified to take in a vector field to perburb the waves in a given direction.
+
+<B>Support for curving rivers</B>
+Using a vector filed or per texture mapping should be able to give this effect. Note tessellation is separate so using russ LOD system instead might be a viable solution. Long polygon should work fine for the ST, just need to tessellate it enough.  But the only shape supported is a tessellated planar quad.
+For a river, I would just have one big quad that was mostly underground.  The ST will still give you nice detail when you get up to the bank of a river.  You’ll just need a way to avoid drawing the water that is UNDERGROUND. 
+
+
+@@SkyHatq
+<title Sky Hat>
+
+<EXTERNAL HTML,Water.htm>
+
+<EXTERNAL HTML,FastSimpleEnvironmentLighting.htm>
+
+The rage sky hat system creates a dynamic sky hat with
+customizable controls and extra lighting features derived
+from it such as enviroment map generation and fog color. It
+uses an embedded model so that no model asset is required.
+
+@@DynamicEnvironmentMap
+<TITLE Dynamic Environment Map>
+<GROUP SkyHat>
+
+By passing a true value into the second parameter for the intialization of the skydome, then every frame a small enviroment map will be created that matches the sky. The environment map is a 32x32 texture with an A8R8G8B8 format.
+To setup the code to use the minisky environment map, use the ProceduralTextureSkyHat::Params struct. This controls the resolution
+of the mini maps and also whether the reflection map is generated or the diffuse reflection map. The diffuse reflection map is
+a blurred version of the reflection map to approximate diffuse lighting from the skylight.
+<CODE>
+ProceduralTextureSkyhat::Params params( true, false, 128);
+m_skyDome->Init( SkyhatMiniNoise::SettingsCallback(), params );
+</CODE>
+
+To use the environment map texture in the shader just have a reference to __miniskyrt__.dds texture in your shader.
+
+e.g.
+<CODE>
+BeginSampler(sampler2D ,SkyReflectionTexture, SkyReflectionSampler, SkyReflectionTexture )
+	string ResourceName = "__miniskyrt__.dds";
+ContinueSampler(sampler2D,SkyReflectionTexture , SkyReflectionSampler,SkyReflectionTexture )
+	MinFilter = Linear;
+	MagFilter = Linear;
+	MipFilter = Linear;
+EndSampler;
+</CODE>
+
+
+To perform the mapping in the shader the following shader code works well.
+
+<CODE>
+float3 ReflectionSkyHat( float3 normal, float3 view  )
+{
+	float3 vReflect = reflect( -view, normal );
+	float2 Tex =  vReflect.xz * 0.47 + 0.5;
+	float3 val = tex2D( SkyReflectionSampler, Tex ).xyz  * saturate( (vReflect.y + 0.75f) * 2.0f);
+	return val;
+}
+</CODE>
+<B>Note</B>That it darkens done the reflection map as it goes below the horizon, this is due to the fact that the upper hemisphere is rendered.
+
+
+
+@@Components
+Here's a table listing the primary components of this module.
+
+@@Relationships
+Insert text with inheritance and dependency info for the
+classes in this library.  Ideally, include UML diagrams
+(as a GIF) followed by any additional explanations.
+
+##BEGIN COMMAND-LINE-SECTION is automatically generated - do not edit this section!
+##END COMMAND-LINE-SECTION is automatically generated - do not edit this section!
+
+@@Working Examples
+##BEGIN SAMPLES-SECTION is automatically generated - do not edit this section!
+##END SAMPLES-SECTION is automatically generated - do not edit this section!

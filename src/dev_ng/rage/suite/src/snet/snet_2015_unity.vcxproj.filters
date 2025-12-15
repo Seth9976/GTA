@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="_projgen">
+      <UniqueIdentifier>{56869F06-4999-05B0-5434-00405EF4CCB5}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="messages.h" />
+    <ClInclude Include="party.h" />
+    <ClInclude Include="session.h" />
+    <ClInclude Include="snet.h" />
+    <ClInclude Include="tasks.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="messages.cpp" />
+    <ClCompile Include="party.cpp" />
+    <ClCompile Include="session.cpp" />
+    <ClCompile Include="snet.cpp" />
+    <ClCompile Include="tasks.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjGenCompile Include="makefile.txt">
+      <Filter>_projgen</Filter>
+    </ProjGenCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\..\..\..\..\tools_ng\etc\projgen\rage_suite_src.build">
+      <Filter>_projgen</Filter>
+    </None>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,37 @@
+Project rageMaxLODHierarchy
+Template max_configurations.xml
+
+OutputFileName rageMaxLODHierarchy.dlo
+ConfigurationType dll
+
+Define RAGEMAXLODHIERARCHY_EXPORTS
+
+EmbeddedLibAll core.lib geom.lib gfx.lib mesh.lib maxutil.lib maxscrpt.lib paramblk2.lib comctl32.lib
+
+ForceInclude .\ForceInclude.h
+
+IncludePath $(RAGE_DIR)\base\src
+IncludePath $(RAGE_DIR)\base\tools\dcc\max\rageMaxDataStore
+IncludePath $(RAGE_DIR)\framework\tools\src\dcc\libs\MaxUtil
+
+Files {
+	DLLEntry.cpp
+	ForceInclude.h
+	LODDrawableChildLinkAttrib.cpp
+	LODDrawableChildLinkAttrib.h
+	LODDrawableLinkAttrib.cpp
+	LODDrawableLinkAttrib.h
+	HierarchyInterface.cpp
+	HierarchyInterface.h
+	LinkAttrib.cpp
+	LinkAttrib.h
+	LinkView.cpp
+	LinkView.h
+	rageMaxHierarchy.cpp
+	rageMaxLODHierarchy.def
+	rageMaxHierarchy.h
+	rageMaxLODHierarchy.rc
+	resource.h
+	Win32Res.cpp
+	Win32Res.h
+}

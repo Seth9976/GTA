@@ -1,0 +1,17 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:rsg="http://schemas.rockstargames.com/2013/xaml/editor"
+                    xmlns:vm="clr-namespace:ShortcutMenu.ViewModels"
+                    xmlns:local="clr-namespace:ShortcutMenu">
+
+    <!-- Taskbar icon for the main application. -->
+    <rsg:RsTaskbarIcon x:Key="TaskbarIcon"
+                       IconSource="Resources/rockstarGray16.ico"
+                       ToolTipText="{Binding TrayIconTooltip}">
+
+        <rsg:RsTaskbarIcon.ContextMenu>
+            <local:ColouredContextMenu />
+        </rsg:RsTaskbarIcon.ContextMenu>
+    </rsg:RsTaskbarIcon>
+
+</ResourceDictionary>

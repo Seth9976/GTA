@@ -1,0 +1,34 @@
+# Unity config file - v1.0 
+# - defines 'unity' compilation units for a project/solution.
+#
+# Top Tips
+#  Regex
+#   - Regexs can be of a form that include folders and exclude specific files / file patterns.
+#      - eg. ^(((\.*|\w:)\/)*)(ai|animation)\/(((?!exclusions_can\.|go_here\.).)*)(\.)(cpp|c)$
+#      - Interactive regexp help? :- http://www.rubular.com/
+#  Commands
+#   - In addition to regexs global exclusions are supported making it easy to see what is being excluded.
+#   - Ideally nothing should need to be excluded, too many exclusions will lead to a slow build.
+#   - Leave a comment why something is excluded.
+#   - Comment out 'set enabled' to disable the unity build.
+#  Design
+#   - Coupling related systems within each compilation unit can lead to better build speed.
+#   - Evenly balancing the number of matched files across each compilation is also good practice.
+# https://devstar.rockstargames.com/wiki/index.php/Unity_Build
+
+set enabled
+
+#set exclude ropemanager.cpp
+#set exclude ScreenQuad.cpp
+
+# compilation units ( unity files ) : unity_id, regexp, regexps_option
+winrt_files.winrt                                   ^.*\.winrt\.(cpp|c)$                                                                i
+entity_fwcontrol_fwdebug_fwdecorator                ^(((\.*|\w:)\/)*)(entity|fwcontrol|fwdebug|fwdecorator)\/(.*)(\.)(cpp|c)$           i
+fwdrawlist_fwevent_fwlocalisation_fwpheffects       ^(((\.*|\w:)\/)*)(fwdrawlist|fwevent|fwlocalisation|fwpheffects)\/(.*)(\.)(cpp|c)$  i
+fwcommerce_fwnet                                    ^(((\.*|\w:)\/)*)(fwcommerce|fwnet)\/(.*)(\.)(cpp|c)$                               i
+fwrenderer_fwscene                                  ^(((\.*|\w:)\/)*)(fwrenderer|fwscene)\/(.*)(\.)(cpp|c)$                             i
+fwscript_fwsys_fwtl_phframework                     ^(((\.*|\w:)\/)*)(fwscript|fwsys|fwtl|phframework)\/(.*)(\.)(cpp|c)$                i
+ai_fwvehicleai_streaming_timecycle                  ^(((\.*|\w:)\/)*)(ai|fwvehicleai|streaming|timecycle)\/(.*)(\.)(cpp|c)$             i
+vfx_fwutil_fwmaths_fwaudio                          ^(((\.*|\w:)\/)*)(vfx|fwutil|fwmaths|fwaudio)\/(.*)(\.)(cpp|c)$                     i
+fwanimation                                         ^(((\.*|\w:)\/)*)(fwanimation)\/(.*)(\.)(cpp|c)$                                    i
+fwui                                                ^(((\.*|\w:)\/)*)(fwui)\/(.*)(\.)(cpp|c)$                                           i

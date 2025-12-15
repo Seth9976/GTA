@@ -1,0 +1,33 @@
+﻿<ad:DockableContent x:Class="Move.UI.DebugNetworkControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ad="clr-namespace:AvalonDock;assembly=AvalonDock" 
+    Name="DebugNetworkView"
+    Title="Debug Network"
+                    MinHeight="30"
+                    MinWidth="30"
+                    >
+    
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+         </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <CheckBox Grid.Column="0" Grid.Row="0" Name="ShowUpdatesToggle" Checked="ShowUpdates_OnCheck" Unchecked="ShowUpdates_OnCheck">Show Updates</CheckBox>
+        <ListView Grid.Column="0" Grid.Row="1" MinWidth="50" MinHeight="50"  Name="_networkMsgList" Background="Black" Foreground="Green">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="Type" DisplayMemberBinding="{Binding MessageType}"/>
+                    <GridViewColumn Header="Net ID" DisplayMemberBinding="{Binding NetworkInstanceId}"/>
+                    <GridViewColumn Header="Update Pass" DisplayMemberBinding="{Binding UpdatePass}"/>
+                    <GridViewColumn Header="Payload" DisplayMemberBinding="{Binding PayloadString}" Width="200"/>
+                    <GridViewColumn Header="Size" DisplayMemberBinding="{Binding Size}"/>
+                </GridView>
+            </ListView.View>
+        </ListView>
+    </Grid>
+</ad:DockableContent>

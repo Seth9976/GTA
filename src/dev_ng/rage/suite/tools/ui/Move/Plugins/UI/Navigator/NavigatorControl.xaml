@@ -1,0 +1,37 @@
+﻿<UserControl x:Class="Move.UI.NavigatorControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:Move.UI"
+    xmlns:core="clr-namespace:New.Move.Core;assembly=Move.Core">   
+    <UserControl.Resources> 
+        <HierarchicalDataTemplate DataType ="{x:Type core:Motiontree}"
+                                  ItemsSource ="{Binding Path=Children}">
+            <TextBlock Text="{Binding Path=Name}"/>
+        </HierarchicalDataTemplate>
+        <HierarchicalDataTemplate DataType ="{x:Type core:StateMachine}"
+                                  ItemsSource ="{Binding Path=Children}">
+            <TextBlock Text="{Binding Path=Name}"/>
+        </HierarchicalDataTemplate>
+        <HierarchicalDataTemplate DataType="{x:Type core:LogicParent}"
+                                  ItemsSource="{Binding Path=Children}">
+            <TextBlock Text="{Binding Path=Name}"/>
+        </HierarchicalDataTemplate>
+        <DataTemplate DataType="{x:Type core:Logic}">
+            <TextBlock Text="{Binding Path=Name}"/>
+        </DataTemplate>
+    </UserControl.Resources>
+    <Border 
+        BorderBrush="{StaticResource DockablePaneHeaderBrush}"  
+        BorderThickness="5" 
+        Background="{StaticResource DockablePaneHeaderBrush}" 
+        CornerRadius="3">
+        <Grid>
+            <TreeView>
+                <TreeViewItem x:Name="RootTreeViewItem" Header="Root"/> 
+            </TreeView>
+        </Grid>
+    </Border>
+</UserControl>

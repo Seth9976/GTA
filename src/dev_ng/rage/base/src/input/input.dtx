@@ -1,0 +1,136 @@
+
+@@Overview
+* Origin Of Module Name *
+Input stands for "INPUT handling".
+
+* Overview *
+The AGE Input library provides cross-platform support for
+peripherals including keyboards, mouses, hand controllers
+(pads), joysticks, and memory cards.
+
+
+
+It also provides support for events, dongles (memory card
+based copy protection) and the ioMapper, which maps various
+\input devices to a device-independent structure.
+
+Major components of the input module include:
+	* ioChat (simple keyboard chat support)
+	* ioDongle (support for a dongle that can be used as thin layer of protection for builds sent to magazine and game websites)
+	* ioInput (controls most of the subsystems in the input module)
+	* ioJoystick (PC only - provides an interface for PC style joysticks)
+	* ioKeyboard (class for checking keyboard input events)
+	* ioMapper (provides a level of abstraction between a physical controller and virtual game inputs)
+	* ioMemCard (cross platform interface for saving and loading from a memory card)
+	* ioMouse (interface for mouse input)
+	* ioPad (cross platform interface for console like joysticks)
+
+@@Components
+Here's a table listing the primary components of this module.
+
+@@Relationships
+Insert text with inheritance and dependency info for the
+classes in this library.  Ideally, include UML diagrams
+(as a GIF) followed by any additional explanations.
+
+##BEGIN COMMAND-LINE-SECTION is automatically generated - do not edit this section!
+@@Command Line Options
+<TABLE>
+Parameter Name  In File       Description                                                                                                                                   
+--------------  ------------  --------------------------------------------------------------------------------------------------------------------------------------------  
+noBkgInput      keyboard.cpp  Normally __DEV PC builds will get keyboard input even when the window is in the background. Use this to disable background key presses.       
+nodi            mouse.cpp     DirectInput is on by default except when using the debugger. Use this flag to disable it anyway.                                              
+usedi           mouse.cpp     Normally DirectInput is disabled when using the debugger to avoid sluggish response under Windows 2000. Use this flag to force it on anyway.  
+</TABLE>
+##END COMMAND-LINE-SECTION is automatically generated - do not edit this section!
+
+@@Working Examples
+##BEGIN SAMPLES-SECTION is automatically generated - do not edit this section!
+@@ Sample
+<GROUP Working Examples>
+##END SAMPLES-SECTION is automatically generated - do not edit this section!
+
+@@Memory Card 
+This section describes the memory card functionality provided by the input library.
+
+@@Architecture
+<GROUP Memory Card>
+
+Memcard uses a parent virtual function class to provide
+common functionality for memory card management on all
+platforms. Memcard then derives a class for each individual
+platform. These derived classes start with the same interface
+as the parent class, and uses overrides as needed for each
+platform's unique needs. If a function is undefined by the
+platform, it will be implemented as a NULL function.
+
+
+* State Machine *
+Since the memory card library uses asynchronous IO function
+calls, a state machine is set up to poll the device
+asynchronous status and advance the device to the next needed
+function call.
+
+
+
+* Event System and Operation Manager *
+In order to leverage the benefits of a state machine,
+programmers usually implement other state machines to drive
+the main state machine for the memcard library. However, the
+complexity of multiple state machines can cause difficulty
+debugging and understanding of the flow of operations.
+
+
+
+Memcard uses an event system to simplify this problem. Instead
+\of writing state machines, the programmer only needs to
+handle an operation callback function and an error handling
+callback function. This approach to operation management can
+still provide state-machine like functionality, such as
+cascading events.
+
+
+
+* Card Management *
+In order to further simplify the implementation for
+application programmers, the library will automatically
+detect the presence of an inserted memory card, and send
+notifications to an error callback function when no memcard
+function is being executed.
+
+@@Capabilities
+<GROUP Memory Card>
+
+Memcard provides the following major capabilities:
+
+* Asynchronous Architecture *
+In order to maximize the use of hardware, the code is
+structured to use non-blocking calls. To accomplish this, a
+state machine has been implemented that can monitor the state
+\of each asynchronous function call.
+
+
+
+* Platform Independence *
+To support the management of memory cards for all platforms
+(e.g. Microsoft Xbox, Nintendo GameCube, Sony PlayStation2,
+and PC emulation), a generic API is provided for each
+supported platform. This architecture dramatically simplifies
+coding for the memory card systems of different platforms.
+
+
+
+* Simultaneous IO *
+Simultaneous input/output allows a game designer to fully
+utilize the game saving capability that's available for each
+machine. (Although the PS2 does not support simultaneous IO,
+the current implementation simulates this behavior.)
+
+
+
+* Customization *
+Customization for the individual platform needs can be done
+easily, without influencing the other platforms. To
+facilitate this need, programmers can derive a specific
+memcard class and add any custom functions to it.
+ 

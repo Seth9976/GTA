@@ -1,0 +1,21 @@
+﻿<!--
+    <copyright file="Bank.xaml" company="Rockstar">
+    Copyright © Rockstar Games 2014. All rights reserved
+    </copyright>
+-->
+
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:vm="clr-namespace:RSG.Rag.ViewModel.Widgets;assembly=RSG.Rag.ViewModel">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/RSG.Rag.View;component/Templates/GroupBase.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <DataTemplate DataType="{x:Type vm:BankViewModel}">
+        <Expander Style="{StaticResource GroupExpanderStyle}">
+            <ItemsControl ItemsSource="{Binding Children}"
+                          Margin="10,0,0,0"/>
+        </Expander>
+    </DataTemplate>
+</ResourceDictionary>

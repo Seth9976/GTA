@@ -1,0 +1,170 @@
+﻿<layout:DocumentBase x:TypeArguments="local:CutsceneEventDefEditorToolWindowViewModel"
+                        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                        xmlns:layout="clr-namespace:Workbench.AddIn.UI.Layout;assembly=Workbench.AddIn"
+                        xmlns:local="clr-namespace:MetadataEditor.AddIn.KinoEditor.Cutscene_Event_Def_Editor"
+                        xmlns:l="clr-namespace:RSG.Base.Windows.Controls;assembly=RSG.Base.Windows"
+                        x:Class="MetadataEditor.AddIn.KinoEditor.Cutscene_Event_Def_Editor.CutsceneEventDefEditorToolWindowView"
+                        Title="{x:Static local:CutsceneEventDefEditorToolWindowViewModel.TOOLWINDOW_TITLE}">
+
+    <Grid Height="Auto">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="100"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+
+        <StackPanel>
+            <GroupBox Header="Generated Header" Height="70" Name="groupBox4" Width="820" HorizontalAlignment="Left">
+                <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="670" />
+                            <ColumnDefinition Width="199*" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <StackPanel Grid.Column="0" Orientation="Horizontal">
+                                <Label Content="Filename" Height="26" Name="label20" Width="78" HorizontalAlignment="Left" />
+                                <TextBox Height="24" Name="textBox20" Width="550" Text="{Binding HeaderFilename}"/>
+                                <Button Content="..." Height="23" Name="button51" Width="25" HorizontalAlignment="Left" Click="Browse_Header_Click"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="0" Orientation="Horizontal">
+                                <Label Content="Namespace" Height="26" Name="label21" Width="78" HorizontalAlignment="Left" />
+                                <TextBox Height="24" Name="textBox21" Width="550" Text="{Binding HeaderNamespace}"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <Button Grid.Column="1" Content="Generate Header File" Height="40" Name="button52" Width="125" HorizontalAlignment="Left" Click="Generate_Header_Click"/>
+                    </Grid>
+                </StackPanel>
+            </GroupBox>
+        </StackPanel>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="393" />
+                <ColumnDefinition Width="10" />
+                <ColumnDefinition Width="199*" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0">
+
+                <ListView VerticalContentAlignment="Stretch" HorizontalAlignment="Left" SelectedItem="{Binding SelectedEvent}" Width="390" Height="200" ItemsSource="{Binding EventEntries}">
+                    <ListView.View>
+                        <GridView>
+                            <GridViewColumn Width="100" Header="Event" DisplayMemberBinding="{Binding FullEventName, Mode=TwoWay}"/>
+                            <GridViewColumn Width="40" Header="Rank" DisplayMemberBinding="{Binding Rank}"/>
+                            <GridViewColumn Width="140" Header="Opposite Event" DisplayMemberBinding="{Binding OppositeEvent.FullEventName, UpdateSourceTrigger=PropertyChanged}"/>
+                            <GridViewColumn Width="140" Header="Event Args" DisplayMemberBinding="{Binding AssociatedEventArg.Name, UpdateSourceTrigger=PropertyChanged}"/>
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+
+                <ListView VerticalContentAlignment="Stretch" HorizontalAlignment="Left" SelectedItem="{Binding SelectedEventArg}" Width="390" Height="200" ItemsSource="{Binding EventArgEntries}">
+                    <ListView.View>
+                        <GridView>
+                            <GridViewColumn Width="100" Header="Event Arg" DisplayMemberBinding="{Binding Name}"/>
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+
+            </StackPanel>
+
+            <StackPanel Grid.Column="2">
+
+                <GroupBox Header="Event Definition" Height="150" Name="groupBox1" Width="420" HorizontalAlignment="Left">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Label Content="Name" Height="26" Name="label1" Width="98" HorizontalAlignment="Right" />
+                            <TextBox Height="24" Name="textBox1" Width="300" Text="{Binding SelectedEvent.EventName}"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Label Content="Sorting Rank" Height="26" Name="label2" Width="98" HorizontalAlignment="Right" />
+                            <l:NumericUpDown Height="24" Name="textBox2" Width="300" Minimum="0" Maximum="500"  Value="{Binding SelectedEvent.Rank, Mode=TwoWay}"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Label Content="Opposite Event" Height="26" Name="label3" Width="98" HorizontalAlignment="Right" />
+                            <ComboBox Height="23" Name="comboBox1" Width="300" ItemsSource="{Binding OppositeEventEntries}" SelectedValue="{Binding SelectedEvent.OppositeEvent}">
+                                <ComboBox.Resources>
+                                    <DataTemplate DataType="{x:Type local:Event}">
+                                        <TextBlock Text="{Binding Path=FullEventName, UpdateSourceTrigger=PropertyChanged}"/>
+                                    </DataTemplate>
+                                </ComboBox.Resources>
+                            </ComboBox>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Label Content="Event Args" Height="26" Name="label4" Width="98" HorizontalAlignment="Right" />
+                            <ComboBox Height="23" Name="comboBox2" Width="300" ItemsSource="{Binding EventArgEntries}" SelectedValue="{Binding SelectedEvent.AssociatedEventArg}">
+                                <ComboBox.Resources>
+                                    <DataTemplate DataType="{x:Type local:EventArg}">
+                                        <TextBlock Text="{Binding Path=Name, UpdateSourceTrigger=PropertyChanged}"/>
+                                    </DataTemplate>
+                                </ComboBox.Resources>
+                            </ComboBox>
+
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" FlowDirection="RightToLeft">
+                            <Button Content="Delete Event" Height="23" Name="button3" Width="95" HorizontalAlignment="Left" Click="Delete_Event_Click"/>
+                            <Button Content="Add Event" Height="23" Name="button2" Width="95" HorizontalAlignment="Left" Click="Add_Event_Click"/>
+                            <Button Content="New Event" Height="23" Name="button21" Width="95" HorizontalAlignment="Left" Click="New_Event_Click"/>
+                        </StackPanel>
+                    </StackPanel>
+                </GroupBox>
+
+                <GroupBox Header="Event Args Definition" Height="315" Name="groupBox2" Width="420" HorizontalAlignment="Left">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Label Content="Name" Height="26" Name="label5" Width="98" HorizontalAlignment="Right" />
+                            <TextBox Height="24" Name="textBox3" Width="300" Text="{Binding SelectedEventArg.Name}"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Separator Height="22" Name="separator1" Width="98" Visibility="Hidden"/>
+                            <ListView VerticalContentAlignment="Stretch" HorizontalAlignment="Left" Width="300" Height="100" SelectedItem="{Binding SelectedAttribute}" ItemsSource="{Binding SelectedEventArg.Attributes}">
+                                <ListView.View>
+                                    <GridView>
+                                        <GridViewColumn Width="100" Header="Attribute" DisplayMemberBinding="{Binding Name}"/>
+                                        <GridViewColumn Width="40" Header="Type" DisplayMemberBinding="{Binding Type}"/>
+                                        <GridViewColumn Width="140" Header="Default Value" DisplayMemberBinding="{Binding DefaultValue}"/>
+                                    </GridView>
+                                </ListView.View>
+                            </ListView>
+                        </StackPanel>
+
+                        <GroupBox Header="Attribute" Height="135" Name="groupBox3" Width="410" HorizontalAlignment="Left">
+                            <StackPanel>
+
+                                <StackPanel Orientation="Horizontal">
+                                    <Label Content="Name" Height="26" Name="label8" Width="98" HorizontalAlignment="Right" />
+                                    <TextBox Height="24" Name="textBox8" Width="300" Text="{Binding SelectedAttribute.Name}"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <Label Content="Type" Height="26" Name="label9" Width="98" HorizontalAlignment="Right" />
+                                    <ComboBox Height="23" Name="comboBox5" Width="300" ItemsSource="{Binding AttributeTypes}" SelectedValue="{Binding SelectedAttribute.Type}"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <Label Content="Default Value" Height="26" Name="label10" Width="98" HorizontalAlignment="Right" />
+                                    <TextBox Height="24" Name="textBox10" Width="300" Text="{Binding SelectedAttribute.DefaultValue}"/>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal" FlowDirection="RightToLeft">
+                                    <Button Content="Delete Attribute" Height="23" Name="button6" Width="95" HorizontalAlignment="Left" Click="Delete_Attribute_Click"/>
+                                    <Button Content="Add Attribute" Height="23" Name="button7" Width="95" HorizontalAlignment="Left" Click="Add_Attribute_Click"/>
+                                    <Button Content="New Attribute" Height="23" Name="button71" Width="95" HorizontalAlignment="Left" Click="New_Attribute_Click"/>
+                                </StackPanel>
+
+                            </StackPanel>
+                        </GroupBox>
+
+                        <StackPanel Orientation="Horizontal" FlowDirection="RightToLeft">
+                            <Button Content="Delete EventArg" Height="23" Name="button5" Width="95" HorizontalAlignment="Left" Click="Delete_EventArg_Click"/>
+                            <Button Content="Add EventArg" Height="23" Name="button4" Width="95" HorizontalAlignment="Left" Click="Add_EventArg_Click"/>
+                            <Button Content="New EventArg" Height="23" Name="button41" Width="95" HorizontalAlignment="Left" Click="New_EventArg_Click"/>
+                        </StackPanel>
+
+                    </StackPanel>
+
+                </GroupBox>
+            </StackPanel>
+        </Grid>
+    </Grid>
+    
+</layout:DocumentBase>

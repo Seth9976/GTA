@@ -1,0 +1,180 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.30729</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{24BA7A46-C26A-4998-B377-79355B5C8301}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Rave.Plugins</RootNamespace>
+    <AssemblyName>Rave.Plugins</AssemblyName>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <OldToolsVersion>3.5</OldToolsVersion>
+    <UpgradeBackupLocation>
+    </UpgradeBackupLocation>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <TargetFrameworkProfile />
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\rave\bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>..\rave\bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="audassetmanager2">
+      <HintPath>..\..\..\..\..\..\..\..\tools_migrate\bin\audio\rave\audassetmanager2.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core, Version=3.5.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AssetManager.cs" />
+    <Compile Include="Configuration.cs" />
+    <Compile Include="ErrorManager.cs" />
+    <Compile Include="frmError.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmError.Designer.cs">
+      <DependentUpon>frmError.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmReport.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmReport.Designer.cs">
+      <DependentUpon>frmReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="IActionLog.cs" />
+    <Compile Include="IBusy.cs" />
+    <Compile Include="IObjectBank.cs" />
+    <Compile Include="IObjectInstance.cs" />
+    <Compile Include="IPendingWaveList.cs" />
+    <Compile Include="IPendingWaveLists.cs" />
+    <Compile Include="IPropertiesEditor.cs" />
+    <Compile Include="IRAVEEditorPlugin.cs" />
+    <Compile Include="IRAVEObjectBrowserPlugin.cs" />
+    <Compile Include="IRAVEObjectEditorPlugin.cs" />
+    <Compile Include="IRAVEReportPlugin.cs" />
+    <Compile Include="IRAVESpeechSearchPlugin.cs" />
+    <Compile Include="IRemoteControl.cs" />
+    <Compile Include="ISoundBrowser.cs" />
+    <Compile Include="IWaveEditorTreeView.cs" />
+    <Compile Include="IRAVEWaveBrowserPlugin.cs" />
+    <Compile Include="IRAVEPlugin.cs" />
+    <Compile Include="IWaveBrowser.cs" />
+    <Compile Include="ActionParams.cs" />
+    <Compile Include="PropertyEditorUtil.cs" />
+    <Compile Include="ScrollableTreeView.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="SoundBrowserNodes\BaseNode.cs" />
+    <Compile Include="SoundBrowserNodes\SoundBankNode.cs" />
+    <Compile Include="SoundBrowserNodes\SoundFolderNode.cs" />
+    <Compile Include="SoundBrowserNodes\SoundNode.cs" />
+    <Compile Include="SoundBrowserNodes\VirtualFolderNode.cs" />
+    <Compile Include="SoundHeirarchyNodes\SoundHeirarchyNode.cs" />
+    <Compile Include="SoundHeirarchyNodes\SoundNode.cs" />
+    <Compile Include="SoundHeirarchyNodes\SoundRefNode.cs" />
+    <Compile Include="TypeDefinitions.cs" />
+    <Compile Include="WaveBrowserNodes\BankFolderNode.cs" />
+    <Compile Include="WaveBrowserNodes\BankNode.cs" />
+    <Compile Include="WaveBrowserNodes\PresetNode.cs" />
+    <Compile Include="WaveBrowserNodes\EditorTreeNode.cs" />
+    <Compile Include="IRAVEWaveImportPlugin.cs" />
+    <Compile Include="WaveBrowserNodes\PackFolderNode.cs" />
+    <Compile Include="WaveBrowserNodes\PackNode.cs" />
+    <Compile Include="WaveBrowserNodes\TagNode.cs" />
+    <Compile Include="WaveBrowserNodes\WaveContainerNode.cs" />
+    <Compile Include="WaveBrowserNodes\WaveFolderNode.cs" />
+    <Compile Include="WaveBrowserNodes\WaveNode.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="IUserAction.cs" />
+    <Compile Include="Utilities.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Rockstar.Common.ProjectSettings\Rockstar.Common.ProjectSettings.csproj">
+      <Project>{9EBA5019-7E53-4781-88F0-13F0EF5E5A8F}</Project>
+      <Name>Rockstar.Common.ProjectSettings</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Rockstar.Common.Tools\Rockstar.Common.Tools.csproj">
+      <Project>{28B79225-4465-4B64-9AD6-0379E90DE74C}</Project>
+      <Name>Rockstar.Common.Tools</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="frmReport.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmReport.cs</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="defaultss.xsl" />
+    <EmbeddedResource Include="frmError.resx">
+      <DependentUpon>frmError.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ScrollableTreeView.resx">
+      <DependentUpon>ScrollableTreeView.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1 Client Profile</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Windows.Installer.3.1">
+      <Visible>False</Visible>
+      <ProductName>Windows Installer 3.1</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

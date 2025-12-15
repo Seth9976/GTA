@@ -1,0 +1,24 @@
+void main (
+    uniform sampler2D   tex_y, 
+    uniform sampler2D   tex_u,
+    uniform sampler2D   tex_v,
+    uniform float4      cmul,
+    uniform float4      cadd,
+
+    float2          tc0 : TEXCOORD0,
+
+    out float4      ocolor : COLOR)
+{
+    half  Y = (half)tex2D(tex_y, tc0).r;
+    half  U = (half)tex2D(tex_u, tc0).r - 128.f/255.f;
+    half  V = (half)tex2D(tex_v, tc0).r - 128.f/255.f;
+    half3 color = (half3(Y, Y, Y) - half3(16.f/255.f, 16.f/255.f, 16.f/255.f)) * 1.164;
+
+    color.r +=  V * 1.596f;
+    color.g += -U * 0.392f - V * 0.813f;
+    color.b +=  U * 2.017f;
+
+    ocolor = cmul * float4(color,1) + cadd;
+}
+    
+    

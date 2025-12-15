@@ -1,0 +1,91 @@
+﻿<rsg:RsUserControl x:Class="RSG.Automation.View.AutomationMonitorControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:rsg="http://schemas.rockstargames.com/2013/xaml/editor"
+             xmlns:local="clr-namespace:RSG.Automation.View"
+             xmlns:vm="clr-namespace:RSG.Automation.ViewModel;assembly=RSG.Automation.ViewModel"
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="1000">
+
+    <rsg:RsSplitterItemsControl Orientation="Horizontal">
+        <rsg:RsSplitterItemsControl.Resources>
+            <DataTemplate x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type rsg:RsDockingManager},
+                                                  ResourceId=ToolWindowHeaderTemplate}">
+                <TextBlock Text="{Binding Header}"/>
+            </DataTemplate>
+        </rsg:RsSplitterItemsControl.Resources>
+        <rsg:RsSplitterItem rsg:RsSplitterPanel.SplitterLength="*">
+            <rsg:RsToolWindowPane>
+                <!-- Treeview -->
+                <rsg:RsToolWindowItem Header="Servers">
+                <TreeView Grid.Column="0"
+                  ItemsSource="{Binding Projects}"
+                  SelectedItemChanged="SelectedItemChanged">
+                    <TreeView.Resources>
+                       <!-- Project Template -->
+                        <HierarchicalDataTemplate DataType="{x:Type vm:ProjectViewModel}"
+                                          ItemsSource="{Binding Studios}">
+                            <TextBlock Text="{Binding FriendlyName}" />
+                        </HierarchicalDataTemplate>
+
+                        <!-- Studio Template -->
+                        <HierarchicalDataTemplate DataType="{x:Type vm:StudioViewModel}"
+                                          ItemsSource="{Binding AutomationServices}">
+                            <TextBlock Text="{Binding Studio.FriendlyName}">
+                                <TextBlock.Style>
+                                    <Style TargetType="{x:Type TextBlock}">
+                                        <!--Defaults -->
+                                        <Setter Property="FontWeight" Value="Normal" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsCurrentStudio}"
+                                                         Value="True">
+                                                <Setter Property="FontWeight"
+                                                        Value="Bold" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </HierarchicalDataTemplate>
+
+                        <!-- Automation Service Template -->
+                        <HierarchicalDataTemplate DataType="{x:Type vm:AutomationServiceViewModel}">
+                            <TextBlock Text="{Binding DisplayName}" />
+                        </HierarchicalDataTemplate>
+                    </TreeView.Resources>
+                    <TreeView.ItemContainerStyle>
+                        <Style TargetType="TreeViewItem"
+                       BasedOn="{StaticResource {x:Type TreeViewItem}}">
+                            <Setter Property="IsExpanded" Value="{Binding Path=IsExpanded, Mode=TwoWay}"/>
+                        </Style>
+                    </TreeView.ItemContainerStyle>
+                </TreeView>
+                </rsg:RsToolWindowItem>
+            </rsg:RsToolWindowPane>
+        </rsg:RsSplitterItem>
+        <rsg:RsSplitterItem rsg:RsSplitterPanel.SplitterLength="5*">
+            <rsg:RsSplitterItemsControl Orientation="Vertical" >
+                <rsg:RsSplitterItem rsg:RsSplitterPanel.SplitterLength="3*">
+                    <rsg:RsDocumentPane>
+                        <rsg:RsDocumentItem Header="Jobs">
+                            <local:JobDataGridControl x:Name="JobDataGrid" 
+                                              SelectedItems="{Binding SelectedJobs, Mode=OneWayToSource}" />
+                        </rsg:RsDocumentItem>
+                        <rsg:RsDocumentItem Header="Clients">
+                            <local:ClientDataGridControl x:Name="ClientDataGrid" />
+                        </rsg:RsDocumentItem>
+                    </rsg:RsDocumentPane>
+                </rsg:RsSplitterItem>
+                <rsg:RsSplitterItem rsg:RsSplitterPanel.SplitterLength="1*">
+                    <rsg:RsToolWindowPane>
+                        <rsg:RsToolWindowItem Header="Downloads">
+                            <local:DownloadJobDataGridControl x:Name="DownloadJobDataGrid"/>                          
+                        </rsg:RsToolWindowItem>
+                    </rsg:RsToolWindowPane>
+                </rsg:RsSplitterItem>
+            </rsg:RsSplitterItemsControl>
+        </rsg:RsSplitterItem>
+    </rsg:RsSplitterItemsControl>
+</rsg:RsUserControl>

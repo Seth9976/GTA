@@ -1,0 +1,99 @@
+﻿<UserControl x:Class="RSG.Editor.Controls.Wizard.Wizard"
+             Name="WizardUserControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:rsg="clr-namespace:RSG.Editor.Controls.Wizard"
+             xmlns:res="clr-namespace:RSG.Editor.Controls.Wizard.Resources"
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="400">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="5"/>
+            <RowDefinition Height="30" />
+        </Grid.RowDefinitions>
+        
+        <!-- Converters -->
+        <Grid.Resources>
+            <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+        </Grid.Resources>
+
+        <!-- Wizard Page Layout -->
+        <TextBlock Grid.Row="0" 
+                   FontSize="30" Margin="20,20,20,20" VerticalAlignment="Center"
+                   Text="{Binding RelativeSource={RelativeSource AncestorType=rsg:Wizard}, Path=ActivePage.Header}" />
+        <ContentControl Grid.Row="1" x:Name="PageContent" Margin="20,10,20,10" 
+                        Content="{Binding RelativeSource={RelativeSource AncestorType=rsg:Wizard}, Path=ActivePage}" />
+        <Separator Grid.Row="2" />
+
+        <!-- Navigation Panel -->
+        <Grid Grid.Row="3">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+            
+            <!-- Page Progress Display -->
+            <TextBlock Grid.Column="0" Margin="2" VerticalAlignment="Center"
+                       Visibility="{Binding RelativeSource={RelativeSource AncestorType=rsg:Wizard}, Path=ShowPageProgress, Converter={StaticResource BooleanToVisibilityConverter}}">
+                <TextBlock.Text>
+                    <MultiBinding StringFormat="Page {0} of {1}">
+                        <Binding RelativeSource="{RelativeSource AncestorType=rsg:Wizard}" Path="ActivePageDisplayIndex" />
+                        <Binding RelativeSource="{RelativeSource AncestorType=rsg:Wizard}" Path="Pages.Count" />
+                    </MultiBinding>
+                </TextBlock.Text>
+            </TextBlock>
+            
+            <!-- Navigation Buttons -->
+            <StackPanel Grid.Column="1" Height="Auto" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom" Grid.IsSharedSizeScope="True">
+                <UniformGrid Rows="1" Columns="3">
+                    <Button Margin="2" Grid.Column="0" Width="Auto" Content="{Binding Source={x:Static res:StringTable.ButtonPrevious}}" 
+                        Command="{Binding Source={x:Static rsg:WizardCommands.Previous}}"
+                        CommandTarget="{Binding ElementName=WizardUserControl}">
+                        <Button.Style>
+                            <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                                <Setter Property="IsEnabled" Value="True" />
+                                <Style.Triggers>
+                                    <MultiDataTrigger>
+                                        <MultiDataTrigger.Conditions>
+                                            <Condition Binding="{Binding RelativeSource={RelativeSource AncestorType=rsg:Wizard}, Path=ActivePageIndex}" Value="0" />
+                                            <Condition Binding="{Binding RelativeSource={RelativeSource AncestorType=rsg:Wizard}, Path=ActivePage.AllowPrevious}" Value="False" />
+                                        </MultiDataTrigger.Conditions>
+                                        <Setter Property="Button.IsEnabled" Value="False" />
+                                    </MultiDataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+                    <Button Margin="2" Grid.Column="1" Width="Auto" x:Name="btnNext" Content="{Binding Source={x:Static res:StringTable.ButtonNext}}" 
+                        Command="{Binding Source={x:Static rsg:WizardCommands.Next}}"
+                        CommandTarget="{Binding ElementName=WizardUserControl}"
+                        IsEnabled="{Binding RelativeSource={RelativeSource AncestorType=rsg:Wizard}, Path=ActivePage.AllowNext}">
+                    </Button>
+                    <Button Margin="2" Grid.Column="2" Width="Auto" x:Name="btnFinish"
+                        CommandTarget="{Binding ElementName=WizardUserControl}">
+                        <Button.Style>
+                            <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType=rsg:Wizard}, Path=ActivePage.AllowFinish}"
+                                             Value="True">
+                                        <Setter Property="Button.Content" Value="{Binding Source={x:Static res:StringTable.ButtonFinish}}" />
+                                        <Setter Property="Button.Command" Value="{Binding Source={x:Static rsg:WizardCommands.Finish}}" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType=rsg:Wizard}, Path=ActivePage.AllowFinish}"
+                                             Value="False">
+                                        <Setter Property="Button.Content" Value="{Binding Source={x:Static res:StringTable.ButtonCancel}}" />
+                                        <Setter Property="Button.Command" Value="{Binding Source={x:Static rsg:WizardCommands.Cancel}}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+                </UniformGrid>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</UserControl>

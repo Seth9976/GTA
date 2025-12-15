@@ -1,0 +1,1 @@
+ffplay.exe -i "srt://rsgadcvdr1:30000?streamid=live.rsgstream/live/gta5"

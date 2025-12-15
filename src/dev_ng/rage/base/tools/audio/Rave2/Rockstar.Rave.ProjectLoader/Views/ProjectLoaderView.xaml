@@ -1,0 +1,120 @@
+﻿<Window x:Class="ProjectLoader3.Views.ProjectLoaderView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="RAVE Project Loader"
+        Height="615" Width="440"
+        WindowStartupLocation="CenterOwner"
+        FocusManager.FocusedElement="{Binding ElementName=password}">
+    
+    <StackPanel Orientation="Vertical" Margin="20">
+        <GroupBox Header="Project Settings">
+            <Grid Margin="0 10 0 0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <Label Content="Project" Grid.Row="0" Grid.Column="0" />
+                <ComboBox Name="project" Grid.Row="0" Grid.Column="1" SelectionChanged="ProjectSelectionChanged" />
+                <Button Name="newProjectBtn" Content="New" Padding="10 0" Margin="10 0 0 0"  Grid.Row="0" Grid.Column="2" />
+                
+            </Grid>
+        </GroupBox>
+
+        <GroupBox Header="Asset Manager Settings" Margin="0 20 0 0">
+            <Grid Margin="0 10 0 0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="16" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                
+                <Label Content="User Name" Grid.Row="0" Grid.Column="0" />
+                <TextBox Name="userName" Grid.Row="0" Grid.Column="1" ToolTip="Windows user name" />
+
+                <Label Content="Password" Grid.Row="1" Grid.Column="0"/>
+                <TextBox Name="password" Grid.Row="1" Grid.Column="1" ToolTip="Windows password" />
+
+                <Label Content="Asset Manager" Grid.Row="3" Grid.Column="0"/>
+                <ComboBox Name="assetManager" Grid.Row="3" Grid.Column="1" />
+
+                <Label Content="Server" Grid.Row="4" Grid.Column="0" />
+                <TextBox Name="server" Grid.Row="4" Grid.Column="1" ToolTip="Server name followed by the port e.g. RSGEDIP4D1:1666" />
+
+                <Label Content="Project/Workspace" Grid.Row="5" Grid.Column="0" />
+                <TextBox Name="workspace" Grid.Row="5" Grid.Column="1" ToolTip="Perforce workspace" />
+                
+                <Label Content="Project Settings" Grid.Row="6" Grid.Column="0" />
+                <TextBox Name="settings" Grid.Row="6" Grid.Column="1" ToolTip="Project settings path relative to the depot root" />
+
+                <Label Content="Depot Root" Grid.Row="7" Grid.Column="0" />
+                <TextBox Name="depotRoot" Grid.Row="7" Grid.Column="1" ToolTip="Perforce depot root, used to obtain a full depot path for the paths in the project settings e.g.&#xa;Perforce path: //depot/jimmy/audio/dev/assets/Objects/Core/Audio/Categories/&#xa;Project Settings Path: /jimmy/audio/dev/assets/Objects/Core/Audio/Categories/&#xa;Depot Root: //depot" />
+
+                <Label Content="Soft Root" Grid.Row="8" Grid.Column="0" />
+                <TextBox Name="softRoot" Grid.Row="8" Grid.Column="1" ToolTip="Optional path used for header generation when building metadata code" />
+            </Grid>
+        </GroupBox>
+        
+        <GroupBox Header="RAVE Settings" Margin="0 20 0 0">
+            <StackPanel Orientation="Vertical" Margin="0 10 0 0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    
+                    <Label Content="Get Latest on Startup for PS3" Grid.Row="0" Grid.Column="0" />
+                    <CheckBox Name="getLatestPS3" Grid.Row="0" Grid.Column="1" ToolTip="Grab latest data on start up for PS3" />
+
+                    <Label Content="Get Latest on Startup for Xbox 360" Grid.Row="1" Grid.Column="0" />
+                    <CheckBox Name="getLatestXbox360" Grid.Row="1" Grid.Column="1" ToolTip="Grab latest data on start up for Xbox 360" />
+
+                    <Label Content="Get Latest on Startup for PC" Grid.Row="2" Grid.Column="0" />
+                    <CheckBox Name="getLatestPC" Grid.Row="2" Grid.Column="1" ToolTip="Grab latest data on start up for PC" />
+                </Grid>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Label Content="Wave Editor" Grid.Row="0" Grid.Column="0" />
+                    <TextBox Name="waveEditor" Grid.Row="0" Grid.Column="1" ToolTip="Path to wave editing software" />
+                </Grid>
+            </StackPanel>
+        </GroupBox>
+        
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"  Margin="0 20 0 0">
+            <Button Name="closeBtn" Content="Close" Width="80" Click="CloseBtnClick" />
+            <Button Name="okayBtn" Content="OK" Width="80" Margin="20 0 0 0" Click="OkayBtnClick" />
+        </StackPanel>
+        
+    </StackPanel>
+        
+</Window>

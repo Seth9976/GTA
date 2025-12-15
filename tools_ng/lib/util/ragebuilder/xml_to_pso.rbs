@@ -1,0 +1,14 @@
+
+src = get_param("src")
+dst = get_param("dst")
+plat = get_param("platform")
+
+if plat == nil or src == nil or dst == nil then
+	error("Usage: ragebuilder xml_to_pso.rbs -src [SOURCE_FILE] -dst [DEST_FILE] -platform [PLATFORM]")
+	return
+end
+
+set_platform(plat)
+load_meta(src)
+save_pso(dst)
+

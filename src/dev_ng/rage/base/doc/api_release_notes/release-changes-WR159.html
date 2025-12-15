@@ -1,0 +1,531 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR159 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.2900.2802" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Michael Erickson<BR><B>Sent:</B> Thursday, December 22, 2005 
+5:51 PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> 
+RAGE - WR159 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P><FONT face="Times New Roman">RAGE users,</FONT> </P>
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the WR159 release of RAGE.&nbsp; 
+</FONT><BR><FONT face="Times New Roman" color=#000000>This list is intended to 
+capture changes that end-users of Rage should be aware of – e.g. changes to 
+</FONT><BR><FONT face="Times New Roman" color=#000000>API, functionality, module 
+structure, resource versions, command-lines, code semantics, supported external 
+tools, etc.&nbsp; </FONT></P>
+<P><FONT face=Tahoma 
+size=2>_____________________________________________<BR></FONT><BR><B><FONT 
+face=Arial color=#0000ff>Miscellaneous</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">Here’s a summary of recent PS3 
+  changes:</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">You must install VSI.Net 1.51 now. Don’t 
+    install the version that comes with the debugger, it may be older.</FONT> 
+    <LI><FONT face="Times New Roman">If you see complaints about 
+    incompatibilities with VisualAssist, you need a newer version (for S*RD, 
+    it’s in </FONT><A href="file:///\\xena\setup\programs\VisualAssist"><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>\\xena\setup\programs\VisualAssist</FONT></U></A><FONT 
+    face="Times New Roman">, version 1418).</FONT> 
+    <LI><FONT face="Times New Roman">CELL_SDK env var is no longer used or 
+    allowed. Remove it.</FONT> 
+    <LI><FONT face="Times New Roman">SCE_PS3_ROOT env var should point to 
+    c:\usr\local\cell\0_5_0. I’ve seen a few machines that are missing the 0_5_0 
+    part for some reason.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">If all else fails, here are the current build 
+  instructions (from </FONT><A 
+  href="file:///\\xena\setup\PSN-TOOLS\readme-win32.txt"><U><FONT 
+  face="Times New Roman" 
+  color=#0000ff>\\xena\setup\PSN-TOOLS\readme-win32.txt</FONT></U></A><FONT 
+  face="Times New Roman">)</FONT> 
+  <P><FONT face="Times New Roman">(Several paths are SD-specific, but you get 
+  the idea)\</FONT> 
+  <UL>
+    <P><FONT face="Times New Roman">1. If you're upgrading an existing 
+    installation I suggest deleting your \usr\local\cell subdirectory</FONT> 
+    <BR><FONT face="Times New Roman">to make sure you have no old mismatched 
+    tools lying around.</FONT> <BR><FONT face="Times New Roman">2. Extract 
+    </FONT><A href="file://\\xena\setup\PSN-TOOLS\Cell_SDK-050_006.zip"><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>\\xena\setup\PSN-TOOLS\Cell_SDK-050_006.zip</FONT></U></A><FONT 
+    face="Times New Roman"> into c:\usr\local.</FONT> <BR><FONT 
+    face="Times New Roman">3. Extract </FONT><A 
+    href="file://\\xena\setup\PSN-TOOLS\Cell_Toolchain-Win_050_004.zip"><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>\\xena\setup\PSN-TOOLS\Cell_Toolchain-Win_050_004.zip</FONT></U></A><FONT 
+    face="Times New Roman"> into c:\usr\local.</FONT> <BR><FONT 
+    face="Times New Roman">4. Extract </FONT><A 
+    href="file://\\xena\setup\PSN-TOOLS\Cell_Cgtool-050_006.zip"><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>\\xena\setup\PSN-TOOLS\Cell_Cgtool-050_006.zip</FONT></U></A><FONT 
+    face="Times New Roman"> into c:\usr\local.</FONT> <BR><FONT 
+    face="Times New Roman">5. Extract </FONT><A 
+    href="file://\\xena\setup\PSN-TOOLS\Cell_SDKDoc-050_004-English.zip"><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>\\xena\setup\PSN-TOOLS\Cell_SDKDoc-050_004-English.zip</FONT></U></A><FONT 
+    face="Times New Roman"> into c:\usr\local.</FONT> <BR><FONT 
+    face="Times New Roman">6. Install </FONT><A 
+    href="file://\\xena\setup\PSN-TOOLS\ProDGforPlayStation3v1.3.8.exe"><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>\\xena\setup\PSN-TOOLS\ProDGforPlayStation3v1.3.8.exe</FONT></U></A><FONT 
+    face="Times New Roman">; do NOT install VSI from here.</FONT> <BR><FONT 
+    face="Times New Roman">7. (You'll need to license the software; see 
+    licenses.txt and your name should already be in there)</FONT> <BR><FONT 
+    face="Times New Roman">(If you are ONLY compiling you do not need a license 
+    yet)</FONT> <BR><FONT face="Times New Roman">9. Install </FONT><A 
+    href="file://\\xena\setup\PSN-TOOLS\VSI.NETv1.5.1.zip"><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>\\xena\setup\PSN-TOOLS\VSI.NETv1.5.1.zip</FONT></U></A><FONT 
+    face="Times New Roman">, enabling PSN support.</FONT> <BR><FONT 
+    face="Times New Roman">10. Install </FONT><A 
+    href="file://\\xena\setup\PSN-TOOLS\SN-DBSv1.0.0.exe"><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>\\xena\setup\PSN-TOOLS\SN-DBSv1.0.0.exe</FONT></U></A><FONT 
+    face="Times New Roman">.</FONT> <BR><FONT face="Times New Roman">11. Make 
+    sure the following environment variables are set:</FONT> 
+    <UL>
+      <P><FONT 
+      face="Times New Roman">SCE_PS3_ROOT=c:\usr\local\cell\0_5_0</FONT> 
+      <BR><FONT face="Times New Roman">SN_PS3_PATH=C:\Program Files\SN 
+      Systems\PS3</FONT> <BR><FONT face="Times New Roman">The second one may not 
+      be exact depending on your choice of installation directory.</FONT> 
+  </P></UL></UL>
+  <LI><FONT face="Times New Roman">Starting with WR159, there are several 
+  important changes to the rage build system:</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Most of it is gone – all of the weird 
+    scripts and wrappers are nuked, only the vcproj/sln template generators 
+    remain. </FONT>
+    <LI><FONT face="Times New Roman">This means that you no longer need 
+    rage\build in your DevStudio exe path. </FONT>
+    <LI><FONT face="Times New Roman">You *</FONT><B><FONT 
+    face="Times New Roman">do</FONT></B><FONT face="Times New Roman">* need 
+    VSI.Net 1.51 (</FONT><A href="file:///\\xena\setup\psn-tools"><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>\\xena\setup\psn-tools</FONT></U></A><FONT 
+    face="Times New Roman"> for R*SD) installed if you want PS3 builds to work. 
+    </FONT>
+    <LI><FONT face="Times New Roman">PSP is no longer a supported platform, so 
+    there is no reason to install the toolchain. </FONT>
+    <LI><FONT face="Times New Roman">There were two sets of PS3 configurations, 
+    one using VSI.Net (SN PS3…) and one using our build system (PSN…). The 
+    latter is now gone, so any automated builds will need to be adjusted 
+    accordingly.</FONT> 
+    <LI><FONT face="Times New Roman">NOTE: The SPU build setup is currently 
+    broken but will be fixed soon as I revamp it for SPURS and VSI.Net.</FONT> 
+    <LI><FONT face="Times New Roman">David (data) Autmated fixups (as used by 
+    datRef and datOwner) now check that the pointer they're trying to fix up 
+    lives in the current resource heap. This is useful when something in a 
+    resource constructor creates an object on the main game heap that happens to 
+    contain datRef or datOwner objects -- hacks that use 
+    datResource::SetCurrent(NULL) should no longer be necessary.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(build) DEATH TO THE OLD BUILD SYSTEM! DEATH 
+  I SAY!<BR>Removed all PSN... and PSP... configurations. VSI.Net 1.51 is 
+  now</FONT><B> <FONT face="Times New Roman">required</FONT></B><FONT 
+  face="Times New Roman"> in order to build PS3 configurations -- use the new SN 
+  PS3 configs. You no longer need rage\build in your DevStudio path (many people 
+  already removed it for IB compatibility).</FONT> 
+  <LI><FONT face="Times New Roman">(build) Removed the script wrappers too in 
+  order to reduce confusion since they will never be invoked again. Good 
+  riddance.</FONT> 
+  <LI><FONT face="Times New Roman">(build) Added -Wno-multichar to PS3 builds. 
+  Switch SPU builds over to use VSI.Net.</FONT> 
+  <LI><FONT face="Times New Roman">(profile) Added AutoSort toggle to control 
+  whether or not the labels are displayed in order of magnatude, largest to 
+  smallest. Same behavior by default: true. If the rank is changing requently, 
+  it's nice to disable the sorting so you can keep an eye on a particulate 
+  value.</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">pfEkg::SetAutoSort(bool) - Default is 
+    true</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(file) Added ASSET.Set/Get/ClearAttributes 
+  functions which simplify managing file attirbutes without having to mess with 
+  fiDevice code yourself</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added ASSET.Set/Get/ClearAttributes 
+    functions.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(file) Added FILE_ATTRIBUTE_INVALID #define 
+  to avoid ~0U magic number in higher-level code. This is what GetAttributes 
+  returns on failure.</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added FILE_ATTRIBUTE_INVALID 
+    definition.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(system) Added a spinCount parameter to the 
+  sysInitializeCriticalSection call and the sysCriticalSectionToken constructor 
+  to allow the user to specify a number of cycles to spin before waiting on the 
+  mutex. The default Windows implementation requires a multiple of 256 cycles 
+  and rounds down however this wrapper rounds up to make sure you get some 
+  spinning if you specify any non-zero number of spins.</FONT> 
+  <LI><FONT face="Times New Roman">(fx2cgtranslator)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added support for BORDER sampler 
+    state</FONT> 
+    <LI><FONT face="Times New Roman">Parser supports hex literals 
+    (0xfff...)</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(fx2cgtranslator) Check SCE_PS3_ROOT instead 
+  of CELL_SDK.</FONT> 
+  <LI><FONT face="Times New Roman">(bin) Don't use or allow CELL_SDK env var any 
+  longer; use more standard SCE_PS3_ROOT variable (same one VSI.Net uses). We 
+  need this in order to locate the cgc shader compiler.</FONT> 
+  <LI><FONT face="Times New Roman">(FilterProj) A .xml file is read for 
+  specifying options to create the .vcprojs, also committed an example .xml 
+  file</FONT> 
+  <LI><FONT face="Times New Roman">(FilterProj, build)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added copy of FilterProj.exe in the build 
+    directory</FONT> 
+    <LI><FONT face="Times New Roman">FilterProj.csproj outputs to build\ 
+    directory</FONT> 
+    <LI><FONT face="Times New Roman">.guid are written to the same directory as 
+    the .vcprojs</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(system) Added access functions for the first 
+  and last entries in a message queue</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added GetTail() and GetHead()</FONT> 
+  </LI></UL>
+  <LI><FONT face="Times New Roman">(paging) Returns the last streaming request 
+  on the request list.</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added 
+    pgStreamer::GetLastRequest(pgStreamerRequest&amp; request)</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(sample_simpleworld, sample_file, grpostfx, 
+  sample_grcore) </FONT>
+  <UL>
+    <LI><FONT face="Times New Roman">Implemented sample_hdr for Cube Map (aka 
+    MK) demo. (suite\samples\sample_simpleworld\sample_hdr.sln)</FONT> 
+    <LI><FONT face="Times New Roman">Implemeneted CFileListLoader as a temporary 
+    way to easily load up a list of entities, animations, camera, lights, 
+    post-processing, and whatever settings we need.</FONT> 
+    <LI><FONT face="Times New Roman">Re-organized the PostFX widgets to only 
+    show you those that are appropriate for the currently selected 
+    post-processing preset.</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Resource versions</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">Bumped RORC to 18 in </FONT><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tester / samples / vewiers</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" 
+  color=#000000>base\tools\rageMayaGeoEditServer\rageMayaGeoEditServer.sln - See 
+  Tools</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>build\FilterProj\FilterProj.sln 
+  - See Tools</FONT> 
+  <LI><FONT face="Times New Roman" 
+  color=#000000>suite\samples\sample_charactercloth\sample_multicharactercloth.sln 
+  - See Physics</FONT> 
+  <LI><FONT face="Times New Roman" 
+  color=#000000>suite\samples\sample_wilderness\sample_wilderness.sln - See 
+  Graphics</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tools</FONT></B> 
+<UL>
+  <LI><FONT 
+  face="Times New Roman">base\tools\rageMayaGeoEditServer\rageMayaGeoEditServer.sln 
+  - Initial commit for the rageMayaGeoEditServer</FONT> 
+  <LI><FONT face="Times New Roman">build\FilterProj\FilterProj.sln - New tool 
+  that reads a top level makefile for an application, extracts the library list 
+  and then creates new .vcprojs for each library with a user specified set of 
+  configurations. </FONT>
+  <LI><FONT face="Times New Roman">(rexMaxUtility) return "." for bone id of 
+  undefined bone tags so rage will use the short name to generate the bone 
+  id</FONT> 
+  <LI><FONT face="Times New Roman">(rexMax) added load/save template functions 
+  for rex graph</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>ATL</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(atl - cache class) </FONT>
+  <UL>
+    <LI><FONT face="Times New Roman">Added the atCache class to atl; call it a 
+    xmas present from R*N. This is a small and simple cache template class that 
+    stores a number of keys/value pairs, and reuses the oldest entry when it 
+    runs out of space. </FONT>
+    <LI><FONT face="Times New Roman">An example use would be:<BR><BR>CNode* 
+    ExpensiveCalculation(int input)<BR>{<BR>static atCache&lt;int, CNode*&gt; 
+    cache;<BR>CNode* output;<BR>if (cache.Read(input, output) == 
+    true)<BR>{<BR>return output;<BR>}<BR><BR>... do expensive calculation 
+    ...<BR><BR>cache.Store(input, output);<BR>return output;<BR>}</FONT> 
+    <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Vector</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>(vector) Changed 
+  geomSegments::CollideRayTriangle implementation to actually match its 
+  declaration.</FONT> <BR>
+  <P><B><FONT face=Arial color=#0000ff>Graphics</FONT></B> </P>
+  <LI><FONT face="Times New Roman">(grcore) Draw the safe zone at 90% (the 
+  correct value based on Xenon TCR #023) instead of 85%.</FONT> 
+  <LI><FONT face="Times New Roman">(shaders) major shadows update. There are two 
+  ways to fight against baising now. </FONT>
+  <UL>
+    <LI><FONT face="Times New Roman">First of all one can adjust the bias in the 
+    first pass during shadow generation. There are two values that can be 
+    adjusted ... bias can be adjusted following the light direction (Bias A) and 
+    bias can be adjusted following the vertex position in world space (Bias 
+    B).</FONT> 
+    <LI><FONT face="Times New Roman">Second bias can be adjusted in the second 
+    pass while the shadow is drawn on the object.<BR>So we end up with a bias 
+    adjustment for the whole scene in the first pass and a second way to adjust 
+    bias per object in the second pass ... the remaining problems with biasing 
+    need to be tuned away by tweaking geometry.</FONT> 
+    <LI><FONT face="Times New Roman">Furthermore this update keeps a simple 
+    tweak in case the shadow map is fetched by crossing the 0..1 range. There is 
+    a white color around the border of the shadow map, that is used in this case 
+    ... the shadow just disappears in that case …</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(grpostfx) Separated sepia from tone mapping 
+  ... so you can choose now sepia only. Looks much cooler. Please notice that 
+  this sepia filter is not a black and white filter ... it is a bit more 
+  complicated and simulates a the sepia effect from TV sets in the end 
+  50th.<BR>Together with the contrast and saturation filters of the 
+  post-processing pipeline we can get interesting flashback effects here 
+  ....</FONT> 
+  <LI><FONT face="Times New Roman">(grmodel) Added an alternate API for querying 
+  and setting shader variables which works even when CLONE_EFFECTS is disabled. 
+  CLONE_EFFECTS now lives in shader.h but its default is unchanged. Use this 
+  when procedurally modifying a variable that is controlled by an .sva file. 
+  Continue to use the grcEffect::Set[Global]Var functions when modifying a 
+  variable that is not controlled by an .sva file. Note that grmShaderGroupVar 
+  still uses grcEffect directly so it cannot currently be used to modify 
+  variables controlled by an .sva file.</FONT><B></B> 
+  <UL>
+    <LI><FONT face="Times New Roman">New function 
+    grmShader::LookupShaderVar.</FONT> 
+    <LI><FONT face="Times New Roman">New funcsions 
+    grmShader::SetShaderVar(grmShaderVar*,...).</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(shaders) </FONT>
+  <UL>
+    <LI><FONT face="Times New Roman">Support for a floating-point depth buffer. 
+    You need to set the value in</FONT> 
+    <LI><FONT face="Times New Roman">#define FLOATDEPTHBUFFER 0</FONT> 
+    <LI><FONT face="Times New Roman">To one and specify at the same time -fpz on 
+    the command line.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(speedtree) speedTreeInstace now sets the 
+  position when the SetMatrix functions are called.</FONT><B></B> 
+  <LI><FONT face="Times New Roman">(grcore) </FONT>
+  <UL>
+    <LI><FONT face="Times New Roman">Added button "Save Screenshot (.jpg)" and 
+    changed "Save Screenshot" to "Save Screenshot (.dds)" - so now you can save 
+    a .dds or a .jpg</FONT> 
+    <LI><FONT face="Times New Roman">Added 
+    grcSetup::&lt;TakeScreenShotDDS(),TakeScreenShotJPG()&gt; </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">(grcore) NVPerfHUD is now auto-detected at 
+  startup, so -perfhud flag, while still allowed, is not necessary. Note that 
+  since rage uses DirectInput by default for the keyboard when not running under 
+  a debugger, you probably want to change the keyboard intercept method to 
+  DirectInput for rage applications.</FONT> 
+  <LI><FONT 
+  face="Times New Roman">suite\samples\sample_wilderness\sample_wilderness.sln - 
+  Copied code from Gfx_Demo to a more appropriately-named directory and 
+  solution<BR></FONT>
+  <P><B><FONT face=Arial color=#0000ff>RAG and Bank</FONT></B> </P>
+  <LI><FONT face="Times New Roman">(ragParticleeditor) </FONT>
+  <UL>
+    <LI><FONT face="Times New Roman">Cleanup pass on particle tuner 
+    interface</FONT> 
+    <LI><FONT face="Times New Roman">Properly re-named elements</FONT> 
+    <LI><FONT face="Times New Roman">Reorganized keyframe locations</FONT> 
+    <LI><FONT face="Times New Roman">Added interface for velocity and emitter 
+    domains</FONT> 
+    <LI><FONT face="Times New Roman">Added ability for effects to "saveall" 
+    </FONT><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Scripting</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(sanScriptHelpParser) - replace "&lt;/br&gt;" 
+  with "\n//" so doc-o-matic doesn't complain when creating help files</FONT> 
+  <LI><FONT face="Times New Roman">(bin, SanScriptParser)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">The ':' character is required for comment 
+    sections now ("PURPOSE", "RETURNS", "PARAMS", etc.) This fixes a bug where a 
+    line that started with a section keyword would cause the parser to parse the 
+    comment as another section.</FONT> 
+    <LI><FONT face="Times New Roman">Also committed 
+    alienbrain://SANRAGE/rage/tools/Modules/base/rage/exes/sanScriptHelpParser.exe</FONT> 
+    <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>AI</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>(ainavigation) Have 
+  navFindValidActorPos queries execute the physics bound probe in the main 
+  thread by temporarily placing it onto the syncronous queue.</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>(ainavigation) Instead of 
+  requiring fine-grained locking on obstacles, we now keep two copies of the 
+  obstacle state, one set by the main thread and one read by the pathfinding 
+  thread. The pathfinding thread copy is updated within the main loop when the 
+  pathfinding thread is asleep. This prevents the obstacles moving or being 
+  partially updated while a pathfinding operation is running.</FONT> 
+<BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Networking</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(rline)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added support for arbitrated sessions - 
+    work in progress</FONT> 
+    <LI><FONT face="Times New Roman">Added dummy arbitration data structures so 
+    we don't have to include xtl.h</FONT> 
+    <LI><FONT face="Times New Roman">Removed calls to XOnlineStartup()</FONT> 
+    <BR></LI></UL>
+  <P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> </P>
+  <LI><FONT face="Times New Roman">(collisions) Added a warning message 
+  containing the object names when more than 3/4 of the maximum number of 
+  impacts are used in a single collision</FONT> 
+  <LI><FONT face="Times New Roman">(physics, pharticulated)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Accumulation LCP Solver now supports 
+    ragdolls and is fully functional.</FONT> 
+    <LI><FONT face="Times New Roman">Off by default, but you can enable it by 
+    setting<BR>bool phContactMgr::sm_UseAccSolver = true;</FONT> 
+    <LI><FONT face="Times New Roman">Which can be done in contactmgr.cpp or 
+    runtime via widgets:<BR>rage - Physics-&gt;Simulator-&gt;Use Acc 
+    Solver</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(vehdyna)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Created Profile Stats/EKG: 
+    VehicleStats<BR>o Engine<BR>- RPM<BR>- Torque<BR>- HP<BR>o Drivetrain<BR>- 
+    AngVel<BR>- Torque (Geared)</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(vehdyna) Profile Stats/EKG</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added SpeedMPH</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(fragment) When using the fragment type 
+  paging system (calling FRAGMGR-&gt;GetType instead of fragType::Load), strip 
+  off a trailing entity.type if it is there, so that the same string will work 
+  passed into either function.</FONT> 
+  <LI><FONT 
+  face="Times New Roman">suite\samples\sample_charactercloth\sample_multicharactercloth.sln 
+  - Created non-mulitthreaded character cloth example.</FONT> 
+  <LI><FONT face="Times New Roman">(viewgraph) Added a collision screen to 
+  viewgraph, for the new poly-poly collision detection method</FONT> 
+  <LI><FONT face="Times New Roman">(fragment) Made all the places where 
+  fragments add mass and angular inertia for multiple body parts include the 
+  extra angular inertia from the point mass at the part's relative position, for 
+  better articulated body behavior</FONT> 
+  <LI><FONT face="Times New Roman">(artlua, rockstar, art, nmutils)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">New code drop from NaturalMotion, including 
+    Active_Pose technology. Here is what Tom said about using it: "The behaviour 
+    is (as we discussed) to drive the character towards an animation frame. The 
+    procedure is like so: call setComponentTransforms to pass in the matrix 
+    information for the required animation frame to drive towards, then invoke 
+    the Active_Pose behaviour which will drive towards these transforms."</FONT> 
+
+    <LI><FONT face="Times New Roman">This also fixes the Pedal behavior problem 
+    that Bryan reported.</FONT> 
+    <LI><FONT face="Times New Roman">As usual, this requires new assets from AB, 
+    at assets/naturalmotion</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Terrain</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(grass) Added save/load ability for grass 
+  field parameters</FONT> 
+  <LI><FONT face="Times New Roman">(grass) Added widgets to tune fields of 
+  grass</FONT> 
+  <LI><FONT face="Times New Roman">(shaders) Code base for Graphics Demo. Added 
+  terrain and water. (</FONT><B><FONT 
+  face="Times New Roman">suite\samples\Gfx_Demo)</FONT></B> 
+  <LI><FONT face="Times New Roman">(GeoEdit)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added GeoTypeMemberBase.cs and 
+    GeoTypeMembers.cs, which parallel the template member classes.</FONT> 
+    <LI><FONT face="Times New Roman">Added GeoTemplate.CreateType() to create a 
+    type based on a template, and started work on creating widgets from 
+    GeoTypeMemberBase subclasses.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(GeoEdit) Added saving for GeoType 
+  objects</FONT> 
+  <LI><FONT face="Times New Roman">(GeoEdit) </FONT>
+  <UL>
+    <LI><FONT face="Times New Roman">Rearranged the classes from GeoTemplate.cs 
+    into:</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">DataTypes.cs (containing vector and 
+      matrix types)</FONT> 
+      <LI><FONT face="Times New Roman">GeoTemplateMemberBase.cs (the former 
+      GeoTemplateMember class)</FONT> 
+      <LI><FONT face="Times New Roman">GeoTemplateMembers.cs (all subclasses of 
+      GTMBase)</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman">Added a PreSave and PostLoad virtual 
+    methods to GTMBase to do any work that XmlSerialize can't do. As an example, 
+    we have a string representing what levels a particular member can be viewed 
+    at. The PostLoad converts this to a bitmask, and the PreSave converts the 
+    bitmask back to a string.</FONT> <BR></LI></UL>
+  <P><B><FONT face=Arial color=#0000ff>Animation</FONT></B> </P>
+  <LI><FONT face="Times New Roman">(crskeleton)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">crBoneData::m_Name is now a const char* 
+    pointer now</FONT> 
+    <LI><FONT face="Times New Roman">used STRUCT_FIELD(m_Name) instead of 
+    STRUCT_CONTAINED_ARRAY_COUNT(m_Name, (n+1))</FONT> 
+    <LI><FONT face="Times New Roman">used STRUCT_CONTAINED_ARRAY to 
+    STRUCT_CONTAINED_ARRAY_COUNT(m_Padding)</FONT> 
+    <LI><FONT face="Times New Roman">The result is now that there's no padding 
+    warning issued when offline resourcing. It would be great if we had some QA 
+    tests in RAGE that would test offline resources! (There might be some tests, 
+    but it looks like at least crBoneData is not checked.)</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(crskeleton) </FONT>
+  <UL>
+    <LI><FONT face="Times New Roman">Refactored crSkeleton and crBone. Removed 
+    dead code, documented all functions, all code now Rage standard. Aside from 
+    a few ancillary classes, this completes the tidy up of the skeleton 
+    module.</FONT> 
+    <LI><FONT face="Times New Roman">Some changes to support this made to 
+    crBoneData.</FONT> 
+    <LI><FONT face="Times New Roman">Please note, there's no double buffering in 
+    this version. This feature was requested by Vienna and will be addressed by 
+    a commit later this week.</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Deprecated following functions:</FONT> 
+      <UL>
+        <LI><FONT face="Times New Roman">crSkeleton::UpdateNoVu0</FONT> 
+        <LI><FONT face="Times New Roman">crSkeleton::GetBonesAllocated</FONT> 
+        <LI><FONT face="Times New Roman">crSkeleton::GetAuthoredMtx</FONT> 
+        <LI><FONT face="Times New Roman">crSkeleton::GetOffset - use 
+        GetBoneOffsets()</FONT> 
+        <LI><FONT face="Times New Roman">crSkeleton::FindGlobalMtx</FONT> 
+        <LI><FONT face="Times New Roman">crSkeleton::InAuthoredOrientation - use 
+        crSkeletonData</FONT> 
+        <LI><FONT face="Times New Roman">crSkeleton::GetParentIndex - parent 
+        indices moved to crSkeletonData</FONT> </LI></UL>
+      <LI><FONT face="Times New Roman">+ all crBoneData* functions have been 
+      deprecated, all crSkeleton functions that need a bone specified are now 
+      standardized on bone index and bone data references.</FONT> 
+      <UL>
+        <LI><FONT face="Times New Roman">Stubbed out following functions:</FONT> 
+
+        <LI><FONT face="Times New Roman">crSkeleton::GetOtherGlobalMtx - double 
+        buffering is changing</FONT> 
+        <LI><FONT face="Times New Roman">crSkeleton::UpdateRemapped</FONT> 
+        <LI><FONT face="Times New Roman">crSkeleton::TransformBoneByParent - use 
+        partial update</FONT> </LI></UL></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(mfruntime) Fixed an allocation problem in 
+  mfMotionClipFactory::setGlobalHierarchy(). The client must pass in a 
+  'manageMemory' boolean to decide if the heap can change or not.</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">mfMotionClipFactory::setGlobalHierarchy() 
+    requires a boolean to allow or disallow heap changes.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(crskeleton)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added support for a ring of global matrix 
+    buffers in crSkeleton. </FONT>
+    <LI><FONT face="Times New Roman">Double buffering was requested by R*Vienna, 
+    to remove multi-threaded update/rendering issues. </FONT>
+    <LI><FONT face="Times New Roman">Since Pong already effectively tripple 
+    buffers global matrices, I've added a ring of matrices for future 
+    flexibility. The ring is indexed by independent update and render 
+    indices.</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Added following calls to crSkeleton to 
+      support buffer ring:<BR>Matrix34* GetUpdateBuffer();<BR>const Matrix34* 
+      GetUpdateBuffer() const;<BR>void SwapUpdateBuffer();<BR>int 
+      GetUpdateBufferIndex() const;<BR>void SetUpdateBufferIndex(int 
+      idx);<BR>Matrix34* GetRenderBuffer();<BR>const Matrix34* GetRenderBuffer() 
+      const;<BR>void SwapRenderBuffer();<BR>int GetRenderBufferIndex() 
+      const;<BR>void SetRenderBufferIndex(int idx);<BR>Matrix34* GetBuffer(int 
+      idx);<BR>const Matrix34* GetBuffer(int idx) const;<BR>int GetNumBuffers() 
+      const;<BR>void ResetBufferIndices();<BR>Matrix34* Attach();<BR>const 
+      Matrix34* Attach() const;</FONT> <BR></LI></UL></LI></UL>
+  <P><B><FONT face=Arial color=#0000ff>Particles</FONT></B> </P>
+  <LI><FONT face="Times New Roman">(rmptfx) </FONT>
+  <UL>
+    <LI><FONT face="Times New Roman">Added Concept of emitter and velocity 
+    domains </FONT>
+    <LI><FONT face="Times New Roman">Implemented box shaped velocity 
+    domain</FONT> 
+    <LI><FONT face="Times New Roman">Implemented box and sphere shaped emitter 
+    domain</FONT> 
+    <LI><FONT face="Times New Roman">New file format ver 2.0</FONT> 
+    <LI><FONT face="Times New Roman">Backwards compatible to version 0</FONT> 
+    <LI><FONT face="Times New Roman">Added "save all" feature to effects.</FONT> 
+    </LI></UL></LI></UL></BODY></HTML>

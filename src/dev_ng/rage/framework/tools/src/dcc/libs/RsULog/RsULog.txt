@@ -1,0 +1,23 @@
+Project RsULog
+Template tool_library_configurations.xml
+
+ConfigurationType library
+ForceInclude ForceInclude.h
+
+IncludePath $(RAGE_DIR)\base\src
+IncludePath $(RAGE_3RDPARTY)\cli\libxml2-2.7.6\include
+
+Files {
+	Folder Header Files {
+		RsULog.h
+		WindowsFuncs.h
+		ULogger.h
+	}
+
+	Folder Implementations {
+		RsULog.cpp
+		WindowsFuncs.cpp
+		ULogger.cpp
+	}
+}
+

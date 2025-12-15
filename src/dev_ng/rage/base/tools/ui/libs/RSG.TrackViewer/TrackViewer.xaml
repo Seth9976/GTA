@@ -1,0 +1,144 @@
+﻿<UserControl x:Class="RSG.TrackViewer.TrackViewer"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:RSG.TrackViewer"
+             xmlns:lclVM="clr-namespace:RSG.TrackViewer.ViewModel"
+             xmlns:rsg="clr-namespace:RSG.Base;assembly=RSG.Base"
+             
+             xmlns:diagnostics="clr-namespace:System.Diagnostics;assembly=WindowsBase"
+             mc:Ignorable="d" 
+             d:DesignHeight="600" d:DesignWidth="800" >
+
+    <!-- Add diagnostics:PresentationTraceSources.TraceLevel=High to a binding to debug it -->
+
+    <UserControl.CommandBindings>
+        <CommandBinding Command="Delete" CanExecute="DeleteCanExecute" Executed="DeleteExecuted"></CommandBinding>
+        <CommandBinding Command="Zoom" CanExecute="ZoomCanExecute" Executed="ZoomExecuted"></CommandBinding>
+        
+    </UserControl.CommandBindings>
+
+
+    <UserControl.InputBindings>
+        <KeyBinding Command="Delete" Key="Delete" />
+        <KeyBinding Command="Zoom" Key="F" Modifiers="Ctrl" />
+    </UserControl.InputBindings>
+
+    <DockPanel Background="Transparent">
+        <!-- 
+        <ToolBarTray DockPanel.Dock="Top">
+            <ToolBar AllowDrop="False">
+                <Button Command="Zoom" CommandParameter="0.5">
+                    <Image Source="Images/Zoom_In.png"/>
+                </Button>
+                <Button Command="Zoom" CommandParameter="2.0">
+                    <Image Source="Images/Zoom_Out.png" />
+                </Button>
+                <Button Command="Zoom" CommandParameter="Fit">
+                    <Image Source="Images/ZoomToFit.png"/>
+                </Button>
+                <Button Command="FirstPage">
+                    <Image Source="Images/DataContainer_MoveFirstHS.png" Margin="0"/>
+                </Button>
+                <Button Command="LastPage">
+                    <Image Source="Images/DataContainer_MoveLastHS.png"/>
+                </Button>
+                <ToggleButton Name="_AutoSort">
+                    AutoSort
+                </ToggleButton>
+                <Button Command="Refresh">
+                    Refresh
+                </Button>
+            </ToolBar>
+        </ToolBarTray>
+        -->
+        
+        
+        <Grid x:Name="ParentGrid" ClipToBounds="True">
+        
+           
+        <Grid.RowDefinitions>
+             <RowDefinition Height="50"/>
+             <RowDefinition Height="Auto"/>
+             <RowDefinition />
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200" MinWidth="100"/>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition MinWidth="30"/>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="100"/>
+        </Grid.ColumnDefinitions>
+            
+            <Border Grid.Column="2" Grid.Row="1" Grid.ColumnSpan="3" Grid.RowSpan="3" BorderThickness="3" CornerRadius="5" BorderBrush="{DynamicResource ShadeBrush}" />
+            <!--<Border Grid.Column="2" Grid.Row="1" Grid.ColumnSpan="3" Grid.RowSpan="3" BorderThickness="3" CornerRadius="5" />-->
+            <local:Timespan Grid.Column="3" Grid.Row="1" VerticalAlignment="Bottom" x:Name="_HorizTimespan" TimespanAxis="0" WinTimeline="{Binding HorizTimeline}">
+            </local:Timespan>
+
+            <local:Timespan Grid.Column="2" Grid.Row="2" HorizontalAlignment="Right" x:Name="_VertTimespan" TimespanAxis="1" WinTimeline="{Binding VertTimeline}">
+            </local:Timespan>
+
+            <local:Grid  Grid.Column="3" Grid.Row="2" x:Name="_Grid" Focusable="True" HorizTimeline="{Binding HorizTimeline}" VertTimeline="{Binding VertTimeline}">
+            </local:Grid>
+
+            <local:KeyDataPresenter  Grid.Column="3" Grid.Row="4" x:Name="_KeyDataPres" >
+            </local:KeyDataPresenter>
+
+            <ScrollBar Name="VertScrollbar" Grid.Column="4" Grid.Row="2" Scroll="VertScroll_Changed"/>
+            <ScrollBar Name="HorizScrollbar" Grid.Column="3" Grid.Row="3" Orientation="Horizontal" Scroll="HorizScroll_Changed"/>
+
+
+            <local:DataLayer  Grid.Column="3" Grid.Row="2" x:Name="_DataLayer" Focusable="True" HorizTimeline="{Binding HorizTimeline}" VertTimeline="{Binding VertTimeline}">
+            </local:DataLayer>
+
+
+            <Border Grid.Column="0" Grid.Row="1" Grid.RowSpan="3" BorderThickness="3" CornerRadius="5" BorderBrush="{DynamicResource ShadeBrush}">
+            <!--<Border Grid.Column="0" Grid.Row="1" Grid.RowSpan="3" BorderThickness="3" CornerRadius="5">-->
+                <ScrollViewer Name="TreeScroller" ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Auto" Background="Transparent">
+
+                    <TreeView Name="TrackTreeView" TreeViewItem.Selected="InvalidateDataRepresentation" FontSize="14"
+                              ItemsSource="{Binding Path=TrackGroupCollectionViewModel.TrackGroupViewModels}" Background="Transparent" >
+                              <!--ItemsSource="{Binding Path=Children}" Background="Transparent" >-->
+                          <!-- 
+                            The ItemContainerStyle controls the style of the TreeViewItems that the TreeView creates.
+                            The HierarchicalDataTemplate controls the _contents_ of each of those TreeViewItems
+                        -->
+                        <TreeView.Resources>
+                            <HierarchicalDataTemplate
+                            DataType="{x:Type lclVM:TrackGroupViewModel}"
+                            ItemsSource="{Binding TrackViewModels}">
+                                <TextBlock Text="{Binding Path=ShortName}"/>
+                            </HierarchicalDataTemplate>
+                            <HierarchicalDataTemplate
+                            DataType="{x:Type lclVM:TrackViewModel}"
+                            ItemsSource="{Binding Track}">
+                                <TextBlock Text="{Binding Path=ShortName}"/>
+                            </HierarchicalDataTemplate>
+                        </TreeView.Resources>
+
+                        <TreeView.ItemContainerStyle>
+                            <Style TargetType="{x:Type TreeViewItem}" BasedOn="{StaticResource {x:Type TreeViewItem}}">
+                                <Setter Property="IsExpanded" Value="true"/>
+                                <Setter Property="IsSelected" Value="{Binding Visible, Mode=OneWayToSource}"/>
+                                <Setter Property="IsEnabled" Value="{Binding Enabled, Mode=TwoWay}"/>
+                            </Style>
+                        </TreeView.ItemContainerStyle>
+
+                    </TreeView>
+
+                </ScrollViewer>
+            </Border>
+
+            <GridSplitter HorizontalAlignment="Center" Name="gridSplitter1" Grid.Row="1" Grid.RowSpan="2" Grid.Column="1" Width="5" Background="Transparent"/>
+
+        
+        
+       
+    </Grid>
+    </DockPanel>
+</UserControl>

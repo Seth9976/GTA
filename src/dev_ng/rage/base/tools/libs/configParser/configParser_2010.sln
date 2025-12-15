@@ -1,0 +1,120 @@
+Microsoft Visual Studio Solution File, Format Version 11.00
+# Visual Studio 2010
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "3rdparty", "3rdparty", "{E878D040-3F7D-40F8-8E61-DA4F95E8A9B5}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "unit_test", "unit_test", "{9B654A5C-9FFE-4F7F-A0A5-9B85756BFF92}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "configParser", "configParser_2010.vcxproj", "{119ACAA4-3912-4333-9EE8-DF84A546AE79}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "configUtil", "..\configUtil\configUtil_2010.vcxproj", "{3E9ACD38-DE7A-4729-831C-2F25F14EA7C0}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "zlib", "..\..\3rdParty\zlib-1.2.3\projects\visualc6\zlib_2010.vcxproj", "{3AAC3E90-1515-4CA2-B062-0E3139BB1DBF}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "cppunit", "..\..\3rdParty\xUnit\cppunit-1.12.1\src\cppunit\cppunit_2010.vcxproj", "{3F153822-B216-4C14-9514-89B5EAA689FF}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "libxml2", "..\..\3rdParty\libxml2-2.7.6\vcproj\libxml2_2010.vcxproj", "{8E3FD5BE-FB96-46A7-AD64-D6738E904B65}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RSG.Base.ConfigParser.UnitTests", "..\RSG.Base.ConfigParser\unit_test\RSG.Base.ConfigParser.UnitTests\RSG.Base.ConfigParser.UnitTests.csproj", "{6FA1D426-14E1-47E2-BD4A-EEC86D393956}"
+	ProjectSection(ProjectDependencies) = postProject
+		{3E9ACD38-DE7A-4729-831C-2F25F14EA7C0} = {3E9ACD38-DE7A-4729-831C-2F25F14EA7C0}
+		{3AAC3E90-1515-4CA2-B062-0E3139BB1DBF} = {3AAC3E90-1515-4CA2-B062-0E3139BB1DBF}
+		{119ACAA4-3912-4333-9EE8-DF84A546AE79} = {119ACAA4-3912-4333-9EE8-DF84A546AE79}
+		{8E3FD5BE-FB96-46A7-AD64-D6738E904B65} = {8E3FD5BE-FB96-46A7-AD64-D6738E904B65}
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RSG.Base.ConfigParser.UnitTestFormsApp", "..\RSG.Base.ConfigParser\unit_test\RSG.Base.ConfigParser.UnitTestFormsApp\RSG.Base.ConfigParser.UnitTestFormsApp.csproj", "{6AC2262C-1EEB-4FDB-BB24-BAB220A51CE8}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "configParserUnitTest", "unit_test\configParserUnitTest_2010.vcxproj", "{6C28239A-97EC-4A12-A6F2-04D1DA35B517}"
+	ProjectSection(ProjectDependencies) = postProject
+		{3F153822-B216-4C14-9514-89B5EAA689FF} = {3F153822-B216-4C14-9514-89B5EAA689FF}
+		{3E9ACD38-DE7A-4729-831C-2F25F14EA7C0} = {3E9ACD38-DE7A-4729-831C-2F25F14EA7C0}
+		{3AAC3E90-1515-4CA2-B062-0E3139BB1DBF} = {3AAC3E90-1515-4CA2-B062-0E3139BB1DBF}
+		{119ACAA4-3912-4333-9EE8-DF84A546AE79} = {119ACAA4-3912-4333-9EE8-DF84A546AE79}
+		{8E3FD5BE-FB96-46A7-AD64-D6738E904B65} = {8E3FD5BE-FB96-46A7-AD64-D6738E904B65}
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SimpleTest", "..\RSG.Base.ConfigParser\unit_test\SimpleTest\SimpleTest.csproj", "{AE518520-75F8-4136-A1B7-94DF9306C256}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "RSG.Base.ConfigParser_2010", "..\RSG.Base.ConfigParser\RSG.Base.ConfigParser_2010.vcxproj", "{33D0DCA8-624B-4843-9FAA-6CC45E8CB9A8}"
+EndProject
+Global
+	GlobalSection(SourceCodeControl) = preSolution
+		SccNumberOfProjects = 5
+		SccProjectName0 = Perforce\u0020Project
+		SccLocalPath0 = ..\\..
+		SccProvider0 = MSSCCI:Perforce\u0020SCM
+		SccProjectFilePathRelativizedFromConnection0 = libs\\configParser\\
+		SccProjectUniqueName1 = ..\\..\\3rdParty\\libxml2-2.7.6\\vcproj\\libxml2_2010.vcxproj
+		SccProjectTopLevelParentUniqueName1 = configParser_2010.sln
+		SccLocalPath1 = ..\\..\\..\\..
+		SccProjectFilePathRelativizedFromConnection1 = base\\tools\\3rdParty\\libxml2-2.7.6\\vcproj\\
+		SccProjectUniqueName2 = configParser_2010.vcxproj
+		SccLocalPath2 = ..\\..
+		SccProjectFilePathRelativizedFromConnection2 = libs\\configParser\\
+		SccProjectUniqueName3 = ..\\configUtil\\configUtil_2010.vcxproj
+		SccLocalPath3 = ..\\..
+		SccProjectFilePathRelativizedFromConnection3 = libs\\configUtil\\
+		SccProjectUniqueName4 = ..\\..\\3rdParty\\zlib-1.2.3\\projects\\visualc6\\zlib_2010.vcxproj
+		SccProjectTopLevelParentUniqueName4 = configParser_2010.sln
+		SccLocalPath4 = ..\\..
+		SccProjectFilePathRelativizedFromConnection4 = 3rdParty\\zlib-1.2.3\\projects\\visualc6\\
+	EndGlobalSection
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Win32 = Debug|Win32
+		Release|Win32 = Release|Win32
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{119ACAA4-3912-4333-9EE8-DF84A546AE79}.Debug|Win32.ActiveCfg = ToolDebugUnicode|Win32
+		{119ACAA4-3912-4333-9EE8-DF84A546AE79}.Debug|Win32.Build.0 = ToolDebugUnicode|Win32
+		{119ACAA4-3912-4333-9EE8-DF84A546AE79}.Release|Win32.ActiveCfg = ToolReleaseUnicode|Win32
+		{119ACAA4-3912-4333-9EE8-DF84A546AE79}.Release|Win32.Build.0 = ToolReleaseUnicode|Win32
+		{3E9ACD38-DE7A-4729-831C-2F25F14EA7C0}.Debug|Win32.ActiveCfg = ToolDebugUnicode|Win32
+		{3E9ACD38-DE7A-4729-831C-2F25F14EA7C0}.Debug|Win32.Build.0 = ToolDebugUnicode|Win32
+		{3E9ACD38-DE7A-4729-831C-2F25F14EA7C0}.Release|Win32.ActiveCfg = ToolReleaseUnicode|Win32
+		{3E9ACD38-DE7A-4729-831C-2F25F14EA7C0}.Release|Win32.Build.0 = ToolReleaseUnicode|Win32
+		{3AAC3E90-1515-4CA2-B062-0E3139BB1DBF}.Debug|Win32.ActiveCfg = LIB Debug|Win32
+		{3AAC3E90-1515-4CA2-B062-0E3139BB1DBF}.Debug|Win32.Build.0 = LIB Debug|Win32
+		{3AAC3E90-1515-4CA2-B062-0E3139BB1DBF}.Release|Win32.ActiveCfg = LIB Release|Win32
+		{3AAC3E90-1515-4CA2-B062-0E3139BB1DBF}.Release|Win32.Build.0 = LIB Release|Win32
+		{3F153822-B216-4C14-9514-89B5EAA689FF}.Debug|Win32.ActiveCfg = Debug|Win32
+		{3F153822-B216-4C14-9514-89B5EAA689FF}.Debug|Win32.Build.0 = Debug|Win32
+		{3F153822-B216-4C14-9514-89B5EAA689FF}.Release|Win32.ActiveCfg = Release|Win32
+		{3F153822-B216-4C14-9514-89B5EAA689FF}.Release|Win32.Build.0 = Release|Win32
+		{8E3FD5BE-FB96-46A7-AD64-D6738E904B65}.Debug|Win32.ActiveCfg = Debug|Win32
+		{8E3FD5BE-FB96-46A7-AD64-D6738E904B65}.Debug|Win32.Build.0 = Debug|Win32
+		{8E3FD5BE-FB96-46A7-AD64-D6738E904B65}.Release|Win32.ActiveCfg = Release|Win32
+		{8E3FD5BE-FB96-46A7-AD64-D6738E904B65}.Release|Win32.Build.0 = Release|Win32
+		{6FA1D426-14E1-47E2-BD4A-EEC86D393956}.Debug|Win32.ActiveCfg = ToolDebug|x86
+		{6FA1D426-14E1-47E2-BD4A-EEC86D393956}.Debug|Win32.Build.0 = ToolDebug|x86
+		{6FA1D426-14E1-47E2-BD4A-EEC86D393956}.Release|Win32.ActiveCfg = ToolRelease|x86
+		{6FA1D426-14E1-47E2-BD4A-EEC86D393956}.Release|Win32.Build.0 = ToolRelease|x86
+		{6AC2262C-1EEB-4FDB-BB24-BAB220A51CE8}.Debug|Win32.ActiveCfg = Debug|Any CPU
+		{6AC2262C-1EEB-4FDB-BB24-BAB220A51CE8}.Debug|Win32.Build.0 = Debug|Any CPU
+		{6AC2262C-1EEB-4FDB-BB24-BAB220A51CE8}.Release|Win32.ActiveCfg = Release|Any CPU
+		{6AC2262C-1EEB-4FDB-BB24-BAB220A51CE8}.Release|Win32.Build.0 = Release|Any CPU
+		{6C28239A-97EC-4A12-A6F2-04D1DA35B517}.Debug|Win32.ActiveCfg = ToolDebug|Win32
+		{6C28239A-97EC-4A12-A6F2-04D1DA35B517}.Debug|Win32.Build.0 = ToolDebug|Win32
+		{6C28239A-97EC-4A12-A6F2-04D1DA35B517}.Release|Win32.ActiveCfg = ToolRelease|Win32
+		{6C28239A-97EC-4A12-A6F2-04D1DA35B517}.Release|Win32.Build.0 = ToolRelease|Win32
+		{AE518520-75F8-4136-A1B7-94DF9306C256}.Debug|Win32.ActiveCfg = Debug|x86
+		{AE518520-75F8-4136-A1B7-94DF9306C256}.Debug|Win32.Build.0 = Debug|x86
+		{AE518520-75F8-4136-A1B7-94DF9306C256}.Release|Win32.ActiveCfg = Release|x86
+		{AE518520-75F8-4136-A1B7-94DF9306C256}.Release|Win32.Build.0 = Release|x86
+		{33D0DCA8-624B-4843-9FAA-6CC45E8CB9A8}.Debug|Win32.ActiveCfg = Debug|Win32
+		{33D0DCA8-624B-4843-9FAA-6CC45E8CB9A8}.Debug|Win32.Build.0 = Debug|Win32
+		{33D0DCA8-624B-4843-9FAA-6CC45E8CB9A8}.Release|Win32.ActiveCfg = Release|Win32
+		{33D0DCA8-624B-4843-9FAA-6CC45E8CB9A8}.Release|Win32.Build.0 = Release|Win32
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{3AAC3E90-1515-4CA2-B062-0E3139BB1DBF} = {E878D040-3F7D-40F8-8E61-DA4F95E8A9B5}
+		{3F153822-B216-4C14-9514-89B5EAA689FF} = {E878D040-3F7D-40F8-8E61-DA4F95E8A9B5}
+		{8E3FD5BE-FB96-46A7-AD64-D6738E904B65} = {E878D040-3F7D-40F8-8E61-DA4F95E8A9B5}
+		{6FA1D426-14E1-47E2-BD4A-EEC86D393956} = {9B654A5C-9FFE-4F7F-A0A5-9B85756BFF92}
+		{6AC2262C-1EEB-4FDB-BB24-BAB220A51CE8} = {9B654A5C-9FFE-4F7F-A0A5-9B85756BFF92}
+		{6C28239A-97EC-4A12-A6F2-04D1DA35B517} = {9B654A5C-9FFE-4F7F-A0A5-9B85756BFF92}
+		{AE518520-75F8-4136-A1B7-94DF9306C256} = {9B654A5C-9FFE-4F7F-A0A5-9B85756BFF92}
+	EndGlobalSection
+EndGlobal

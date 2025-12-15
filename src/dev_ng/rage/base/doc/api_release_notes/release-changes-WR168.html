@@ -1,0 +1,555 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR168 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.2900.2802" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Michael Erickson<BR><B>Sent:</B> Thursday, March 09, 2006 
+7:22 PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> 
+RAGE - WR168 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P><FONT face="Times New Roman">RAGE users,</FONT> </P>
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the WR168 release of RAGE.&nbsp; 
+</FONT><BR><FONT face="Times New Roman" color=#000000>This list is intended to 
+capture changes that end-users of Rage should be aware of – e.g. changes to 
+</FONT><BR><FONT face="Times New Roman" color=#000000>API, functionality, module 
+structure, resource versions, command-lines, code semantics, supported external 
+tools, etc.&nbsp; </FONT></P>
+<P><FONT face=Tahoma 
+size=2>_____________________________________________<BR></FONT><BR><B><FONT 
+face=Arial color=#0000ff>Miscellaneous</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(top)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">HTML application that will become the index 
+    to RAGE samples. The main interesting thing is the button that triggers the 
+    accompanying script which will build the sample if it is not built already, 
+    and then run it.</FONT> 
+    <LI><FONT face="Times New Roman">Things that still need to be done: 
+    formatting of the application into a table, adding descriptions and 
+    screenshots. Off in the future, this will need to support builds other than 
+    Win32 Beta, and we will want some kind of structure to support sets of 
+    command line parameters for the same samples.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(paging, data) </FONT>
+  <UL>
+    <LI><FONT face="Times New Roman">Updated for latest API changes.</FONT> 
+    <LI><FONT face="Times New Roman">Added more documentation to 
+    datResourceHeader to clarify the exact meaning of several fields; added 
+    RoundSize member function and ALLOCATION_GRANULARITY static int to get rid 
+    of several magic numbers creeping throughout the code.</FONT> 
+    <LI><FONT face="Times New Roman">Compressed resource heaps now have implicit 
+    padding between the datResourceHeader and the start of the actual compressed 
+    data in order to round the final size up to an ALLOCATION_GRANULARITY 
+    boundary. This is so that streamed compressed resources can now work 
+    optimally.</FONT> 
+    <LI><FONT face="Times New Roman">pgStreamable now supports compressed 
+    resource heaps; decompression is done in an internal callback in the 
+    pgStreamer context, so on Xenon you should make sure the streamer is running 
+    in a separate core. pgStreamable::Init now requires a version number, which 
+    is checked for correctness immediately to catch invalid assets.</FONT> 
+    <LI><FONT face="Times New Roman">pgStreamer now caches the resource header 
+    at ::Open time so that it can be obtained efficiently later. For now, this 
+    requires reading the firs t part of every streamable file as it's opened, 
+    which obviously is unsuitable for a final dvd -- eventually this data will 
+    be made available in the fiPackFile metadata so that it comes in efficiently 
+    when the archive is mounted.</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">pgStreamable::Init now requires a version 
+      number to match.</FONT> 
+      <LI><FONT face="Times New Roman">Added pgStreamer::GetResourceHeader which 
+      retrieves the resource header for a streamable handle. Note that this data 
+      may not be valid if the underlying object isn't really a resource (ie XACT 
+      audio data).</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(system)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Heap locking is now a property of the 
+    thread, not the allocator. The heap lock count is now in TLS (and also now 
+    nests, obviating the need for SetHeapLock).</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">sysMemAllocator::LockHeap and UnlockHeap 
+      are now static, and properly nest. IsHeapLocked is now static. SetHeapLock 
+      is now gone.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(rockstar) Activated phSleep for 
+  NaturalMotion ragdolls.</FONT> 
+  <LI><FONT face="Times New Roman">(7-zip)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">7-zip.chm 7za.exe -added these files to 
+    pcbuild\bin. 7-zip is a freeware zip compressor,<BR>and I decided to add it 
+    since it has more command line options than zip.exe - specifically list file 
+    support for certain actions. </FONT>
+    <LI><FONT face="Times New Roman">More info: </FONT><A 
+    href="http://www.7-zip.org/"><U><FONT face="Times New Roman" 
+    color=#0000ff>http://www.7-zip.org/</FONT></U></A> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Resource versions</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>Bumped RORC to 28 in 
+  base\src\rmcore\drawable.cpp during weekly build solution tests. 
+  </FONT><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tester / samples / vewiers</FONT></B> 
+<UL>
+  <LI><FONT 
+  face="Times New Roman">rad\samples\sample_vehcamclient\sample_vehcam.sln - See 
+  Tools</FONT> 
+  <LI><FONT 
+  face="Times New Roman">base\tools\rageMayaColladaLocator\rageMayaColladaLocator.sln 
+  - See Tools</FONT> 
+  <LI><FONT 
+  face="Times New Roman">base\tools\rageLightMapper\rageLightMapper.sln - See 
+  Tools</FONT> 
+  <LI><FONT face="Times New Roman">(sample_wilderness: lookcam 
+  improvements)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Zoom capability</FONT> 
+    <LI><FONT face="Times New Roman">Use CamMach -&gt; FollowCam widgets to 
+    adjust the LookstickXSpeed and LookstickYSpeed. By changing from positive to 
+    negative, you can effectively reverse the controls.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(sample_simpleworld)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added virtual BlendClientShadows function 
+    that can be overridden by child classes to change the behavior of the new 
+    blended shadow maps.</FONT> 
+    <LI><FONT face="Times New Roman">Added member variables to replace hardcoded 
+    physics level parameters</FONT> </LI></UL>
+  <LI><FONT 
+  face="Times New Roman">base\samples\sample_paging\sample_liveupdate.sln 
+  Removed sample_liveupdate. Added sample_terrain, which demonstrates basic 
+  streaming functionality. Needs latest AB assets in 
+  t:\rage\assets\sample_paging.</FONT> 
+  <LI><FONT face="Times New Roman">(sample_simpletree)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">sample_speedtree now derrives from 
+    sample_simpleworld. This gives access to physics and shadows.</FONT> 
+    <LI><FONT face="Times New Roman">Added the -notrees parameter to start with 
+    a blank forest.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(speedtree)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added support for physics bounds on 
+    speedtrees</FONT> 
+    <LI><FONT face="Times New Roman">Added support for the new blended shadow 
+    map method</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(sample_speedtree, sample_cornmaze)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added dynamic billboard regeneration to 
+    sample_speedtree</FONT> 
+    <LI><FONT face="Times New Roman">Added shadow support to 
+    sample_cornmaze</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tools</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(GeoEdit)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Renaming types can only be done through 
+    Edit-&gt;Rename menu option now.</FONT> 
+    <LI><FONT face="Times New Roman">When renaming an existing type or creating 
+    a new type or instance, you will be prompted for a new name. If GeoEdit is 
+    connected to maya, the default name will be taken from the currently open 
+    file. If not, we use our old name generation system.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(rexMaxToGeneric) add integer keys from note 
+  tracks</FONT> 
+  <LI><FONT face="Times New Roman">(rexMaxUtility) added total animation time to 
+  include final frame of animation</FONT> 
+  <LI><FONT face="Times New Roman">(rstMaxMtl) added perspective/orthographic 
+  switch in locked viewport view</FONT> 
+  <LI><FONT 
+  face="Times New Roman">rad\samples\sample_vehcamclient\sample_vehcam.sln - 
+  Moved vehicle camera sample from rage\samples\sample_camclient</FONT> 
+  <LI><FONT 
+  face="Times New Roman">base\tools\rageMayaColladaLocator\rageMayaColladaLocator.sln 
+  - A plugin that allows you to display a collada file within Maya, using 
+  openGL.</FONT> 
+  <LI><FONT face="Times New Roman">(GeoEdit) Added "Remove last array item" 
+  button for arrays</FONT> 
+  <LI><FONT 
+  face="Times New Roman">base\tools\rageLightMapper\rageLightMapper.sln - A new 
+  tools to generate bakesets, render lightmaps and then export the whole thing 
+  to the game/viewers.</FONT> 
+  <LI><FONT face="Times New Roman">(GeoEdit)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Rearranged controls in ControlNode</FONT> 
+    <LI><FONT face="Times New Roman">Added some initial work on data inheritance 
+    with arrays and contained geos (we create the right widgets now if you 
+    create a child type after filling out array or inner geo data)</FONT> 
+  </LI></UL>
+  <LI><FONT face="Times New Roman">(rexGeneric, rexMaya, rexRAGE, 
+  rexMayaToGeneric) Updated REX to support lightmaps. This is only when using 
+  the rageShaderMaterial library. The lightmap file names are used when writing 
+  out the shader group info.</FONT> 
+  <LI><FONT face="Times New Roman">(rexMaya)</FONT><FONT 
+  face="Times New Roman"></FONT> <FONT face="Times New Roman">Updating with a 
+  change to rexMayaUtility::GetSkeletonWorldMatrix that will allow us to 
+  properly retrieve the world matrix of joints that are referenced into a Maya 
+  scene.</FONT> 
+  <LI><FONT face="Times New Roman">(GeoEdit) Clicking on an "Add Geo" button 
+  will now dim everything in the side panels except those templates that can be 
+  dragged onto that Add Geo button to create a new inner geo.</FONT> 
+  <LI><FONT face="Times New Roman">(GeoEdit) </FONT>
+  <UL>
+    <LI><FONT face="Times New Roman">The viewStages and editStages attributes 
+    from the GeoTemplates can now be used to determine when widgets should be 
+    visible or editable.</FONT> 
+    <LI><FONT face="Times New Roman">A non-viewable widget won't appear, a 
+    viewable but non-editable one will be greyed out, and an viewable, editable 
+    one follows the normal editing rules.</FONT> 
+    <LI><FONT face="Times New Roman">Added a menu for testing view and edit 
+    stages. Can currently choose stage 1, 2 or 3. </FONT>
+    <LI><FONT face="Times New Roman">Changes currently don't take effect until 
+    you close and reopen any geotype windows.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(GeoEdit)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added Vector2, 3, and 4 controls</FONT> 
+    <LI><FONT face="Times New Roman">Added preferences file that should have 
+    been in last commit.</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Graphics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(grcore) Default resolution on PS3 is 
+  1280x720 to match Xenon. Seem to have the best results with a PS2 Component 
+  (five connectors, not three) AV cable.</FONT> 
+  <LI><FONT face="Times New Roman">(grcore - Need XeDK upgrade!) Expect 2638 
+  now. Please upgrade!</FONT> 
+  <LI><FONT face="Times New Roman">(shaders) Added an optional non megashader 
+  version that correctly does directional lighting. This is disabled by 
+  default.</FONT> 
+  <LI><FONT face="Times New Roman">(shaders) - Added a function to compute the 
+  blended shadow color used in the new blended shadowmap technique.</FONT> 
+  <LI><FONT face="Times New Roman">(shaders) - Added support for the new blended 
+  shadow method in the speedtree shaders</FONT> 
+  <LI><FONT face="Times New Roman">(grcore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Kelley's suggestion: Add widgets in 
+    grcSetup to control floating-point exceptions at runtime through widgets. 
+    Should interoperate with existing code just fine because the code doesn't 
+    run unless you trigger the widget (debug spew there too just in case). Win32 
+    only (PC and Xenon) for now.</FONT> 
+    <LI><FONT face="Times New Roman">Note that we also call _clearfp before 
+    changing the state, because errors are otherwise sticky and you'd get a 
+    bogus exception on the next floating-point operation you did if that 
+    exception had tripped any time before you flipped the switch.</FONT> 
+</LI></UL>
+  <LI><FONT face="Times New Roman">(grcore) Added new render target type 
+  grctfA16B16G16R16F_NoExpand. This is identical to the original version on all 
+  platforms but Xenon, where we don't use the _EXPAND version so that surfaces 
+  can be saved correctly.</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added new render target type 
+    grctfA16B16G16R16F_NoExpand.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(shaders) Added the concept of "embeddable" 
+  effect files so that certain key effects (currently just rage_im, but 
+  eventually some shadow and postfx stuff) can be compiled into the library 
+  instead of being kept as separate files.</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>(grcore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Any effect loaded with an 
+    embedded:/ prefix is automatically loaded from the list of embedded files 
+    instead; this is currently done for rage_im.</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>In order to embed an effect, 
+    add it to rage/base/src/shaders/embedded.list, specifying the basename of 
+    the shader and the output directory for the header file. Then modify the 
+    code that needs the shader to explicitly include all of the header files 
+    (there's one per platform, two for pc), and change your effect init call to 
+    use the embedded:/ prefix; see device_d3d.cpp or device_ogl.cpp for 
+    examples.</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>The intent of this work is to 
+    decouple shaders required by and used only by rage code from the 
+    project-specific shaders which are typically actually applied by artists. 
+    This means that projects should no longer have to pull in copies of rage 
+    shaders in order to use rage code, or, even worse, run into strange bugs 
+    because their revision of the rage shader didn’t match what the rage library 
+    code was expecting.</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>One caveat</FONT> <FONT 
+    face="Times New Roman" color=#000000>–</FONT><FONT face="Times New Roman" 
+    color=#000000> the binary format for effects on Xenon at least changes 
+    periodically</FONT> <FONT face="Times New Roman" color=#000000>–</FONT><FONT 
+    face="Times New Roman" color=#000000> the embedded shaders currently all 
+    expect March XeDK, so you’ll need to either upgrade or run makeshaders 
+    locally.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>(grmodel, rmcore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Made primitive count a u32 as 
+    well -- fixes missing geometry on PC builds. (Xenon doesn't use the 
+    primitive count, which is why it didn't show up there). Also added 
+    grmGeometry::RORC_VERSION and defined rmcDrawable::RORC_VERSION in terms of 
+    it.</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>FWIW I definitely recommend 
+    Win32 Beta instead of Win32 Release for offline resource converters.</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>I just ran a test on a 
+    relatively large dataset and the Beta version was done in 33.7 seconds 
+    versus 34.2 seconds for the Release version even in spite of all the 
+    assertion overhead. The best part is that I can’t see any relevant different 
+    in compile options between the two builds in DevStudio. The only difference 
+    I see in linking is that the release build removes redundant COMDATs while 
+    the Beta build does not.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>(rmworld) Made ~rmwSkydome() 
+  more tolerant to some pointers being NULL or pointing to the same object, as 
+  it was crashing since somebody made them all be the same and one object</FONT> 
+  <FONT face="Times New Roman">got deleted multiple times (there are most likely 
+  still leaks after this fix). It's annoying to me that the part of 'rmworld' 
+  that belongs the least in that module and would be the easiest to separate out 
+  is the one part that keeps changing and breaking.</FONT> 
+  <LI><FONT face="Times New Roman">(shaders, bin)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Idea from Ben Padget -- keep preload.list 
+    in cvs along with the rest of the source code, and simply copy it up into AB 
+    when running makeshaders. This avoids the long-standing problem of being 
+    out-of-date in AB but up-to-date in base/src/shaders and not building the 
+    correct files.</FONT> 
+    <LI><FONT face="Times New Roman">Also improved makeshaders.bat so that it 
+    creates the output path first if necessary before copying preload.list up, 
+    so you can safely nuke the entire subtree if you want and it will properly 
+    resurrect itself. Finally, makeshaderworkspace.bat includes preload.list in 
+    the project.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(grcore, file)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Moved special-case EmbeddedCheck code out 
+    of the effect framework -- it's now a recognized device in the common 
+    filesystem code and should work anywhere. This is important because shader 
+    code was trying to load embedded:/whatever.dcl, and the device code was 
+    routing that to RFS which in turn would throw a security alert if you didn't 
+    have the -trusted switch.</FONT> 
+    <LI><FONT face="Times New Roman">The embedded:/ device is recognized by any 
+    rage code now. It's handled by the memory: device which internally 
+    translates it without having to go through MakeMemoryFilename.</FONT> 
+  </LI></UL>
+  <LI><FONT face="Times New Roman">(rmocclude)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Debug draw fixes.</FONT> 
+    <LI><FONT face="Times New Roman">Animated occluders linked to an active view 
+    of an rmOccluderSystem instance are colored cyan in debug draw mode.</FONT> 
+    <LI><FONT face="Times New Roman">Static occluders manged by a 
+    rmOccluderSystem instance are colored magenta in debug draw mode.</FONT> 
+    <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Parser</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(parser) When loading data into an array and 
+  changing the size of the array, only init members that were added to the 
+  array.</FONT> 
+  <LI><FONT face="Times New Roman">(parser)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">parRTStructure::AddValue now returns a 
+    parMember* instead of a parMemberSimple*</FONT> 
+    <LI><FONT face="Times New Roman">Added parRTStructure::AddVectorMember for 
+    adding vectors (you can still add vectors through 
+  AddValue)<BR></FONT></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>RAG and Bank</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(bin, ragconsole)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">0-9 keys can be bound using the bind 
+    key</FONT> 
+    <LI><FONT face="Times New Roman">If you call bind on the same key combo 
+    it'll warn you that there's already a bounded key, but it'll bind it 
+    anyways</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Scripting</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(scriptcompiler, script, bin)</FONT> 
+  <LI><FONT face="Times New Roman">Added CATCH and THROW to the</FONT> <FONT 
+  face="Times New Roman" color=#000000>scripting language. These are used to 
+  allow a script to "pop" execution from anywhere (even C++ code) during a THROW 
+  statement back to the original CATCH expression.</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Added scrThread::Throw which 
+    has the same effect as invoking THROW within the scripting language itself. 
+    Cannot be used on the currently executing script, if there is one.</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>These are two new opcodes. 
+    Existing compiled scripts will continue to work fine, but obviously if you 
+    switch to the new compiler you need to get the matching runtime support 
+    (script/src/script).</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Networking</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(rline)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Packet notifications are now sent for local 
+    gamers as well as remote gamers.</FONT> 
+    <LI><FONT face="Times New Roman">Added rlVoice::IsTalking() - returns true 
+    if the specified gamer is talking.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(net) Added signature compoenet to nethoster 
+  allowing applciations to filter request from clients of the same app on the 
+  network.</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Audio</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(audiosoundtypes) Added a DistanceAttenuation 
+  flag to the base sound, allowing interesting effects like a stereo sound 
+  locked to left and right channels (using a speaker mask) with attenuating over 
+  distance.</FONT> 
+  <LI><FONT face="Times New Roman">(audiosoundtypes) Default to no distance 
+  attenuation when using pan/speaker mask.</FONT> 
+  <LI><FONT face="Times New Roman">(audiosoundtypes) DistanceAttenuation flag 
+  now also affects 3d positioned sounds</FONT> 
+  <LI><FONT face="Times New Roman">(audiosoundtypes) In BANK builds audSound 
+  pulls metadata values every update, re-enabled runtime tweaking of playing 
+  sounds via RAVE (for the past few weeks metadata tweaks were only being picked 
+  up when a sound was initialized).</FONT> 
+  <LI><FONT face="Times New Roman">(audrave) Create a dummy UserAction when the 
+  user edits a wave using their external editor to ensure that there is 
+  something to commit to the pending wave list.</FONT> 
+  <LI><FONT face="Times New Roman">(audiodriver, audioengine, 
+  sample_audio)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Re-enabled 
+    audVoiceVirtual::UpdateWaveMetadataPtr().</FONT> 
+    <LI><FONT face="Times New Roman">Added GetRandomSeed and SetRandomSeed 
+    accessors to audEngineUtil.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(audiosoundtypes)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added a ReleaseTime back into BaseSound. 
+    This allows for simple metadata releases, without the need for a full-blown 
+    EnvelopeSound. If this is -1, sounds will release via their children, 
+    cascading down eventually to an EnvironmentSound, which should have a 0 
+    ReleaseTime.</FONT> 
+    <LI><FONT face="Times New Roman">I think it should have very little 
+    performance overhead, but I've not actually checked that yet, so it's 
+    possible it's doing more checking than it needs to, and introducing cache 
+    misses. Will sort that in conjunction with EnvelopeSound's 
+    performance.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(audioengine, audiosoundtypes)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Renamed the RAGE Audio pool type to avoid 
+    conflicting with the generic GTA pool type.</FONT> 
+    <LI><FONT face="Times New Roman">Added an optional string argument to the 
+    audio engine initialization function to enable a game-specific audio root 
+    path to be specified (relative to the root working path of the game.)</FONT> 
+
+    <LI><FONT face="Times New Roman">Added a 2ms sleep to the audio thread 
+    update loop for PC.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(audioengine) Added a new curve type, 
+  LinearDb, which enables the use of linear roll-off curves (as all roll-off 
+  curves are expected to return attenuation values in dB.)</FONT> 
+  <LI><FONT face="Times New Roman">(audiosoundtypes)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added a dedicated combine buffer to every 
+    sound. This enables valid combination of settings up the sound hierarchy - 
+    avoiding the bugs associated with propagating a single static combine buffer 
+    through the dependencies of a top-level sound. Previously the settings of 
+    siblings would affect each other.</FONT> 
+    <LI><FONT face="Times New Roman">This isn't the most cache-friendly of 
+    fixes, given it adds an additional 32 bytes to every sound instance, but it 
+    is guaranteed to work for all sound types without needing custom code in 
+    each. We should revisit this during the next phase of optimization.</FONT> 
+    </LI></UL>
+  <LI><FONT face="Times New Roman">(sample_audio) Added seperate WaveSlot 
+  initialisation</FONT> 
+  <LI><FONT face="Times New Roman">(audiosoundtypes) StreamingSound now 
+  calculates its correct StartOffset on Prepare(), so that it can preload the 
+  correct section of the stream.</FONT> 
+  <LI><FONT face="Times New Roman">(audiosoundtypes) Added param 
+  "fullsoundhierarchy" - if this is specified then sounds won't be dynamically 
+  removed from the sound hierarchy at runtime. If you want to be able to tweak 
+  sound metadata parameters and hear the results in real time on sounds that are 
+  playing, this flag needs to be set - otherwise metadata changes will only be 
+  picked up when the sound is next triggered.</FONT> 
+  <LI><FONT face="Times New Roman">(audiosoundtypes) Added a flag 
+  IsBeingRemovedFromHierarchy to audSound - if this is set then sounds shouldn't 
+  delete their child sounds in their destructor.</FONT> 
+  <LI><FONT face="Times New Roman">(audiosoundtypes)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added a new sound type: 
+    PitchStepSound</FONT> 
+    <LI><FONT face="Times New Roman">A pitch step sound varies the pitch of the 
+    child sound on consecutive triggers using a predefined step size, in cents, 
+    through a predefined number of steps around 0 pitch. This sound is intended 
+    to manage the mitigation of the phasing effects that can occur when 
+    overlapping the playback of similar wave assets.</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>Fixed problems that would occur 
+  if soft limits were used in articulated bodies.</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>Activated phSleep for 
+  NaturalMotion ragdolls.</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>(sample_rope) Added a page to 
+  sample_rope with rope ends attached to spheres rolling down a ramp, with the 
+  rope wrapping around a box and pulling it down, to demonstrate rope collisions 
+  with active objects</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>(sample_physics</FONT><FONT 
+  face="Times New Roman">) Made demo world set time warp after activating 
+  instead of before, so that different demo worlds in the same multi world can 
+  have different base frame times</FONT> 
+  <LI><FONT face="Times New Roman">(vehdyna) Widgets - Increase engine torque 
+  curve value limit from 1000 to 2000.</FONT> 
+  <LI><FONT face="Times New Roman">( fragment, pharticulated)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added soft angle limit tuning for 
+    articulated joints via the fragment tuning widgets.</FONT> 
+    <LI><FONT face="Times New Roman">Added the ability to remove a single self 
+    collision pair at a time, instead of having to reset the entire list.</FONT> 
+
+    <LI><FONT face="Times New Roman">Relaxed an assert on soft limits that was 
+    preventing min and max soft limits from being exactly equal, and from being 
+    equal to the hard</FONT> <FONT face="Times New Roman">limits</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(phbound, phcore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added transparency to solid bound drawing, 
+    controllable by a slider in the bound profile drawing widgets.</FONT> 
+  </LI></UL>
+  <LI><FONT face="Times New Roman">(sample_fragment, viewfrag)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added a new key to viewfrag, "c" now forces 
+    the instance into the cache.</FONT> 
+    <LI><FONT face="Times New Roman">Added a disabled bit of debug code to stop 
+    drawing the fragment world when the physics is paused. This is useful if you 
+    are need to use the skeleton drawing while paused (which otherwise causes 
+    the batcher buffer to keep getting filled with duplicate skeletons).</FONT> 
+    </LI></UL>
+  <LI><FONT face="Times New Roman">(fragment)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Allow the articulated body to take 
+    possession of the matrices of a fragment, and so stop using the matrices 
+    allocated in the cache entry. Many of the changes here are just referring to 
+    the matrix through the bound pointer instead of through the 
+    fragHierarchyInst.</FONT> 
+    <LI><FONT face="Times New Roman">The only other significant change is to go 
+    ahead and Init the articulated collider when allocating the cache entry, 
+    that way the ownership of those matrices gets transferred right away at that 
+    time. That way we don't have to copy matrices around during 
+    activation.</FONT> 
+    <LI><FONT face="Times New Roman">This is a step in the road to releasing 
+    responsibility for bound matrix maintenence to the bound itself. Next step: 
+    the articulated body will stop allocating the matrices, and then we can 
+    completely take away the ability to pass your own matrix arrays into the 
+    composite bound.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(vehdyna) Added 
+  vehPlayerInput::Lerp(value,min,max) for linear interpolation between two tune 
+  objects.</FONT> 
+  <LI><FONT face="Times New Roman">(fragment, pharticulated, rockstar, phbound, 
+  pheffects)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">A fairly dramatic change to composite 
+    bounds: composites now always own their own matrices. The only way to modify 
+    the matrices without const-casting is via phBoundComposite::SetCurrentMatrix 
+    and SetLastMatrix. There is now an option to control whether 
+    phBoundComposite::Init creates last matrices (needed if the object will be 
+    moving internally).</FONT> 
+    <LI><FONT face="Times New Roman">The reason for this change is that all of 
+    these different systems (articulated bodies, fragment, rope and 
+    NaturalMotion) all wanted to take over control of the arrays of matrices, 
+    and keeping them all working together was a nightmare. Now the 
+    responsibility is clear: the matrices are owned by the bound itself.</FONT> 
+    </LI></UL>
+  <LI><FONT face="Times New Roman">(profile drawing)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added BoundDistanceOpacity to profile 
+    drawing to fade objects with distance (</FONT><FONT face="Times New Roman" 
+    color=#000000>Brendon's suggestion from a long time ago)</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>Removed some duplicate 
+    polygon centroid calculations in polyhedron profile drawing</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>Changed asset names in 
+    sample_maze to work with asset loading changes</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(rageBoundBuilder) Add support for outputting 
+  octree grids with the -outputgrid command line argument.</FONT> 
+  <LI><FONT face="Times New Roman">(vehbase) AddWidgets() - Change the group 
+  name from &lt;name&gt;.&lt;ext&gt; to &lt;ext&gt; and added a title of 
+  &lt;name&gt; to the group. This will allow RAG favorites to be more general 
+  purpose.</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Animation</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(cranimation)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added crAnimChannelStaticInt</FONT> 
+    <LI><FONT face="Times New Roman">Provides crude compression for int channels 
+    in animations, until I get around to something like RLE.</FONT> 
+    <LI><FONT face="Times New Roman">Also crAnimChannelFloatDelta has crept in, 
+    but this is only in an experimental phase at the moment, and is disabled 
+    from mainstream use.</FONT> 
+    <LI><FONT face="Times New Roman">Bumped .anim file format version to 3. New 
+    tools will be required to load new file format versions..</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">crAnimChannelStaticInt [ADDED]</FONT> 
+      <LI><FONT face="Times New Roman">.anim file format changed to 3</FONT> 
+      </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(cranimation) Switched interpolation off on 
+  int dofs for the moment. </FONT></LI></UL></BODY></HTML>

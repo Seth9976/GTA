@@ -1,0 +1,325 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR264 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.6000.16608" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Michael Erickson<BR><B>Sent:</B> Thursday, February 21, 2008 
+4:36 PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> 
+RAGE - WR264 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P><FONT face="Times New Roman">RAGE users,</FONT> </P>
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the WR264 release of RAGE.&nbsp; This 
+list is intended to capture changes that end-users of Rage should be aware of – 
+e.g. changes to API, functionality, module structure, resource versions, 
+command-lines, code semantics, supported external tools, etc.</FONT></P>
+<P><FONT 
+face="Times New Roman">_____________________________________________</FONT> </P>
+<P><B><FONT face=Arial color=#0000ff>Miscellaneous</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([134279]&nbsp; art bspy 
+  rockstar NaturalMotion) 19-Feb-2008 NM drop. </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>([134174]&nbsp; 
+  actiontree)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 132979 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 132979 by 
+    laubach@SANW-TLAUBACH on 2008/02/11 10:46:30</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>created a function to get 
+      the actor name from the action context (for use in the print task. it's a 
+      global function pointer which can be set by the application (I've created 
+      an RDR version that returns the sagActor name based on the context)</FONT> 
+      </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([133766]&nbsp; string) Added 
+  char16 version of vfomatf (and formatf by extension) </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>([134163]&nbsp; site-packages 
+  rage pyRage)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Added new python module 
+    'rage.string', including two functions, atStringHash and 
+    atLiteralStringHash. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>(I tried adding these a while 
+    back, but had problems with different versions of python. Now there's a rage 
+    std. version) </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Also updated the README for 
+    how to rebuild the module. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Usage:</FONT> 
+    <UL>
+      <LI><FONT face="Courier New" color=#000000 size=2>from rage.string import 
+      *<BR>mystr = "test string"<BR>print "Hash of '%s' is %d" % (mystr, 
+      atStringHash(mystr))</FONT> <BR><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Resource versions</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([134384]&nbsp; drawable) 
+  Bumped</FONT> <FONT face="Times New Roman">RORC to 58 in 
+  base\src\rmcore\drawable.cpp during weekly build solution tests. 
+  </FONT><BR><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tester / samples / vewiers</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([134365]&nbsp; 
+  sample_fragment)</FONT> <FONT face="Times New Roman">Added shaders to fragment 
+  samples</FONT> <BR><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>ATL</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([134119]&nbsp; atl)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>added Swap function to the 
+    atSlist class</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>added Remove function to try 
+    to remove a particular element in the list.</FONT> <BR><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Graphics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([133820]&nbsp; grcore squish) 
+  grcore/squish changes related to- </FONT>
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 133812 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 133812 by 
+    tjohnstone@sanw-tjohnstone on 2008/02/15 14:50:08 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>[PS3 only] </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Create independent render 
+      targets for each mip level of the vinyl texture. Since we never use the 
+      uncompressed vinyl as a texture, allocating in this manner means that each 
+      mip doesn't need to preserve the pitch of the top level, saving us a good 
+      chunk of memory.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>Also added a new squish SPU 
+      entry point which takes a list of render targets (mips) instead of a 
+      single mip mapped texture.</FONT> <BR><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Parser</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([134299]&nbsp; parser 
+  parCodeGen)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Added a new feature to the 
+    code generator. In any .cpp file that's scanned for XML metadata, you can 
+    use the new macro PAR_STRINGKEY(x) where x is a token. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>At compile time, we compute 
+    the hash value of x (using atStringHash()) and create a const int in the 
+    _parser.h file. PAR_STRINGKEY(x) then evaluates to that const int. </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Example usage:</FONT> 
+      <UL>
+        <LI><FONT face="Courier New" color=#000000 size=2>switch(nameHash) 
+        {<BR>case PAR_STRINGKEY(global): return Get_global();<BR>case 
+        PAR_STRINGKEY(root): return Get_root();<BR>...<BR>}</FONT> 
+    </LI></UL></LI></UL>
+    <LI><FONT face="Times New Roman" color=#000000>Notes:</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>We don't currently check 
+      for hash collisions, though that could be added later (at least checking 
+      for all</FONT> <FONT face="Times New Roman" color=#000000>collisions 
+      within a single .cpp file) </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>If you wanted to for some 
+      reason generate string keys without using the PAR_STRINGKEY macro, you can 
+      add a comment like this: //&lt;stringkey&gt;token&lt;/stringkey&gt; 
+      "token" still needs to be a valid C++ token though. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Oh yeah, also since we're 
+      using atStringHash instead of atLiteralStringHash, the hashes are case 
+      insensitive (e.g. PAR_STRINGKEY(Global) == PAR_STRINGKEY(global) ). If 
+      there is popular demand for it I can add another version for 
+      atLiteralStringHash.</FONT> <BR><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Resourcing / Paging / Streaming</FONT><FONT 
+face="Times New Roman" color=#0000ff></FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([134122]&nbsp; paging)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 133930 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 133930 by 
+    rmack@RMACK2-mc4 on 2008/02/18 12:13:18 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added some critical 
+      sections to the queuescheduler to make it threadsafe. Moved the code to 
+      change the streamable state from pending to unplaced from inside 
+      streamable base to inside basicscheduler and queuescheduler, so it can be 
+      inside the critical section. Moved 1 bit in the pgstreamable 
+      m_StateAndSize from the size to the map index (now two bits). Max 
+      streamable size is now only 128MB, but that seems fine for us for now. 
+      Went from 2 to 4 maps. The need for the old doublebuffered map should be 
+      eliminated by the addition of the critical sections, so we can use all 4 
+      in one frame. When one read completes, immediately start on the next one, 
+      unless we've already finished four in a frame. When a read completes, add 
+      the streamable to a pending queue, so we can remember to place them in the 
+      correct order (otherwise we might end up placing a model before its 
+      textures).</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>This is based on some 
+      suggestions from Krehan, but simplified a bit so I could get it running 
+      sooner than later. I specifically avoided having a pool of maps and trying 
+      to record in the queue entry which map to use, because it got really nasty 
+      trying to return things to the pool correctly when requests were canceled. 
+      The limitation is I can only have as many maps as I can find bits in the 
+      pgstreamable m_StateAndSize, and I must place all completed reads in the 
+      next call to update. The benefit is that I'm much more confident this is 
+      correct than I would be having to manage a pool of maps across frames. If 
+      we really want more maps (or a larger max streamable size) we can probably 
+      steal bits from the memtracking buckets by moving memtracking buckets out 
+      of m_StateAndSize to their own DEV_ONLY u8 array.</FONT> 
+    <BR><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Networking</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([133926]&nbsp; rline) On PS3 
+  detect when friends are removed from the friends list.</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([133969]&nbsp; rline) Gamespy 
+  namespace/partner ID on PS3 determined by environment we are logged into on NP 
+  (either sp-int or np), rather than the environment specified in 
+  rlGamespyTitleId. </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>([134027]&nbsp; net)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 134023 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 134023 by 
+    kbaca@KEVINBACA-001 on 2008/02/19 10:17:41 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Connections are now ref 
+      counted. If OpenConnection() or AcceptConnection() is called with a 
+      address/channel for which a connection already exists, the id of the 
+      existing connection will be returned and the connection's ref count will 
+      be incremented.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>Therefore, for every 
+      OpenConnection()/AcceptConnection() called for the same address/channel, 
+      there must be a corresponding CloseConnection(). </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([134048]&nbsp; rline)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 134047 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 134047 by 
+    kbaca@KEVINBACA-001 on 2008/02/19 11:06:29 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Changed how session 
+      advertisement works. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Sessions are no longer 
+      advertised, per se, rather session attributes are advertised.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>Advertisement of session 
+      attributes is now stack based. The most recently created session is the 
+      one whose attributes are advertised. As sessions are destroyed, the 
+      session at the top of the stack is always the one that has its attributes 
+      advertised. </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([134063]&nbsp; rline)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 134059 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 134059 by 
+    kbaca@KEVINBACA-001 on 2008/02/19 11:42:15 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" 
+      color=#000000>rlSessionInfo::GetHostPeerAddress() is now available on all 
+      platforms. </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([134078]&nbsp; snet)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 134077 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 134077 by 
+    kbaca@KEVINBACA-001 on 2008/02/19 12:04:58 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>When responding to a 
+      SNET_EVENT_JOIN_REQUEST event the host can now send response data with a 
+      request denial as well as with an accept.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>This permits the host to 
+      give a reason for the denial. </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([134239]&nbsp; net)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 134230 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 134230 by 
+    daniel.yelland@danielyelland on 2008/02/20 10:41:43 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added 
+      netMessage::GetNetMessageHeaderSize() </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Added 
+      netConnectionManager::GetSequenceOfOldestResendCount() </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Stopped unreliable messages 
+      from being queued when the bandwidth is exceeded </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Added SampleData() 
+      interface to netPacketRecorder - allows manual sampling of collected 
+      bandwidth data</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>Checked by Kevin Baca, 
+      approved by Obbe.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([134031]&nbsp; rline 
+  sample_snet)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Disabled arbitrated sessions 
+    from stopping advertising when starting. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Disabled ability to create or 
+    search for ranked sessions on PS3.</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>Reenabled QoS of sessions 
+    returned by search in sample_session (was accidentally checked in 
+    disabled).</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([134355]&nbsp; rline 
+  snet)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Removed snSession::SetJoinable(). This is 
+      better handled by the game by using matchmaking attributes to hide/reveal 
+      a session from matchmaking queries.</FONT> 
+      <LI><FONT face="Times New Roman">Fixed failure to advertise a session on 
+      the gamespy master server after a host migration.</FONT> 
+    <BR><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([133647]&nbsp; pharticulated) 
+  Added body part angular velocity accessor by bound component to articulated 
+  colliders, for use by rotation constraints</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([133652]&nbsp; physics) Made 
+  constraints use composite bound component numbers when getting angular 
+  velocities from articulated colliders, and made contacts use them when 
+  applying angular impulses, for rotation constraints on body parts</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([133655]&nbsp; 
+  phbullet)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Made an improvement to the 
+    somewhat dubious code that culls out polygons that are facing 'away' from 
+    the motion of the bound that is hitting them. The purpose of this code is to 
+    prevent a convex object that is colliding with concave object from finding 
+    contacts with the polygons on the 'backside' of the concave object. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>It generally worked fine when 
+    there was (little or) no rotation involved as all points on the bound would 
+    have the same linear motion, but it broke down when there was any kind of 
+    significant rotation as, in that case, two different points on the bound 
+    could have very different and possibly opposite linear motion. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>This change adjusts the 
+    tolerance used and makes the test more conservative when rotation is present 
+    - if it culls out a polygon then it's very likely that the polygon should 
+    have been culled out. However, when rotation is present, it might not cull 
+    out polygons that it should have.</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>The next (and more correct) 
+    thing to do would be to add a similar check per-contact-point (that is, 
+    after collision detection has run and a contact point has been determined) 
+    and check motion of *that contact point* against the polygon. That will 
+    allow us to not have to make approximations based on the gross motion of the 
+    object and will allow the already-existing (and conservative) check 
+    mentioned above to serve only as an optimization to weed out cases that we 
+    know should be rejected.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([133838]&nbsp; physics) Added 
+  elasticity averaging compile option to the contact manager, turned off for the 
+  same behavior as before, to try to get per-contact elasticity working with 
+  recent sleep changes </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>([134029]&nbsp; phspurs)</FONT> 
+
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 134028 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 134028 by 
+    efoss@efoss_gta2 on 2008/02/19 10:26:31</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>New fail-safe handling of 
+      out of memory condition in SPU collisions. Previously we went into an 
+      emergency mode and then asserted if that failed. Now if the emergency mode 
+      fails, we go into a double-emergency mode. If *that* fails we print a 
+      warning to the TTY and abort the collision.</FONT> 
+  <BR><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Animation</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([134175]&nbsp; creature) 
+  </FONT>
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Added temporary 
+    implementation of creature signatures. Only uses skeleton at present, but at 
+    least api is in place. </FONT>
+    <LI><B><FONT face="Times New Roman" color=#000000>API 
+    CHANGES</FONT></B><FONT face="Times New Roman" color=#000000></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>crCreature::GetSignature 
+      [ADDED]</FONT> </LI></UL></LI></UL></LI></UL></BODY></HTML>

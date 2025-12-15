@@ -1,0 +1,40 @@
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>- added bkBank::AddList()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>fragInst::ReportTypePagedIn() no longer takes a fragTypeStub * parameter.  Any derived instances will need to remove that.  If they were using that parameter, they can call GetType() to get their fragType and they shouldn't actually need their fragTypeStub at all.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Changed required pointer arguments to references in GetInertiaMatrix and GetInverseInertiaMatrix</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>evtTypeManager::RegisterTypeInstancePair now takes a group name and type name. So does evtTypeManager::RegisterEventType.<br><br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>grcLightGroup has completely changed -- you no longer have direct access to member variables.  Use the accessor methods instead.  Scan through grcore\light.h for an idea of the new API.<br><br>grcLightGroup::c_MaxLights has gone away.  You now have 3 choices: <br> - grcLightGroup::MAX_LIGHTS represents the maximum lights allowed in the grcLightGroup (currently 8)<br>- grcLightGroup::DEFAULT_LIGHT_COUNT represents the maximum lights currently supported by RAGE reference shaders (currently 3)<br>- grcLightGroup::GetActiveCount() returns the number of lights currently active for that instance of the grcLightGroup<br><br>Point light specific queries were removed in favor of GetLightType() API in order to more easily allow for future light types.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>Updated code to compile with latest api changes to grcLightGroup</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Code that used to directly or indirectly include 'ainavigation/query.h' may now need to explicitly use namespaces ai and/or ai::navSpaceDefs.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>netHardware::CreateSocket() now takes no arguments.<br><br>Added:  netSocket::Bind(), netSocket::CanBind(), netSocket::CanSendReceive()<br><br>Removed:  netSocket::IsAvailable()</p>
+<!--END_BLOCK:API CHANGES-->

@@ -1,0 +1,35 @@
+﻿
+<!--
+    <copyright file="Hyperlink.xaml" company="Rockstar">
+    Copyright © Rockstar Games 2014. All rights reserved
+    </copyright>
+-->
+
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:ext="clr-namespace:RSG.Editor.Controls.Extensions">
+
+    <Style TargetType="{x:Type Hyperlink}">
+        <Setter Property="TextDecorations"
+                Value="Underline" />
+        <Setter Property="IsEnabled"
+                Value="{Binding RelativeSource={RelativeSource AncestorType={x:Type FrameworkElement}},
+                                Path=IsEnabled}" />
+        <Setter Property="Foreground"
+                Value="#FF007ACC" />
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Foreground"
+                        Value="#FF77AAFF" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Foreground"
+                        Value="{ext:ThemeResource ItemTextInactiveKey}" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="True">
+                <Setter Property="Cursor"
+                        Value="Hand" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+</ResourceDictionary>

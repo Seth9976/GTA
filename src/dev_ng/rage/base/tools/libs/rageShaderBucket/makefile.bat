@@ -1,0 +1,4 @@
+set ARCHIVE=rageShaderBucket
+set XPROJ=%RAGE_DIR%\base\src
+set FILES=rageShaderBucketManager rageShaderGlobalData rageShaderBucket rageShaderBucketData
+set PARSE=rageShaderBucketManager rageShaderGlobalData rageShaderBucket

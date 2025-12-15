@@ -1,0 +1,20 @@
+﻿<VSTemplate Version="3.0.0" Type="Project" xmlns="http://schemas.microsoft.com/developer/vstemplate/2005">
+    <TemplateData>
+        <Name>Script Pack File</Name>
+        <Description>A project for creating a Rockstar script pack file (.rpf)</Description>
+        <Icon>__TemplateIcon.ico</Icon>
+        <ProjectType>SanScript</ProjectType>
+        <SortOrder>50</SortOrder>
+        <NumberOfParentCategoriesToRollUp>1</NumberOfParentCategoriesToRollUp>
+        <CreateNewFolder>true</CreateNewFolder>
+        <DefaultName>Script</DefaultName>
+        <ProvideDefaultName>true</ProvideDefaultName>
+        <PromptForSaveOnCreation>false</PromptForSaveOnCreation>
+        <EnableEditOfLocationField>true</EnableEditOfLocationField>
+        <EnableLocationBrowseButton>true</EnableLocationBrowseButton>
+    </TemplateData>
+    <TemplateContent>
+        <Project File="ScriptLibrary.ssproj" ReplaceParameters="true">
+        </Project>
+    </TemplateContent>
+</VSTemplate>

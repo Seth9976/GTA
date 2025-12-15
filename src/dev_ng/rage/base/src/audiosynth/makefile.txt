@@ -1,0 +1,342 @@
+Project audiosynth
+
+IncludePath ..\..\..\3rdparty\freetype-2.3.7\include
+
+Files {
+Folder UI {
+	Folder ModuleViews {
+		1poleview.cpp
+		1poleview.h
+		allpassview.cpp
+		allpassview.h		
+		audioinputview.cpp
+		audioinputview.h
+		audiooutputview.cpp
+		audiooutputview.h
+		biquadfilterview.cpp
+		biquadfilterview.h
+		chartrecorderview.cpp
+		chartrecorderview.h
+		clipperview.cpp
+		clipperview.h
+		egview.cpp
+		egview.h
+		envelopefollowerview.cpp
+		envelopefollowerview.h
+		feedbackpinview.cpp
+		feedbackpinview.h
+		fftview.cpp
+		fftview.h
+		hardkneeview.cpp
+		hardkneeview.h
+		maxview.cpp
+		maxview.h
+		minview.cpp
+		minview.h
+		midiccinview.cpp
+		midiccinview.h
+		midiinview.cpp
+		midiinview.h
+		mixerview.cpp
+		mixerview.h
+		multitapdelayview.cpp
+		multitapdelayview.h
+		notchview.cpp
+		notchview.h
+		note2freqview.cpp
+		note2freqview.h
+		oscillatorview.cpp
+		oscillatorview.h
+		phaserview.cpp
+		phaserview.h
+		polycurveview.cpp
+		polycurveview.h
+		pwmnoiseview.cpp
+		pwmnoiseview.h
+		randomizerview.cpp
+		randomizerview.h
+		rescalerview.cpp
+		rescalerview.h
+		revswitchview.cpp
+		revswitchview.h
+		sampleandholdview.cpp
+		sampleandholdview.h
+		sampleplayerview.cpp
+		sampleplayerview.h
+		sequencerview.cpp
+		sequencerview.h
+		smalldelayview.cpp
+		smalldelayview.h
+		svfilterview.cpp
+		svfilterview.h
+		switchview.cpp
+		switchview.h
+		timedtriggerview.cpp
+		timedtriggerview.h
+		triggerview.cpp
+		triggerview.h
+		variableinputview.cpp
+		variableinputview.h
+		junctionview.cpp
+		junctionview.h
+		}
+		
+	moduleview.cpp
+	moduleview.h
+	pinview.cpp
+	pinview.h
+	synthesizerview.cpp
+	synthesizerview.h
+	uiview.cpp
+	uiview.h
+	
+	Folder UIComponents {
+		numericinputbox.cpp
+		numericinputbox.h
+		uibutton.cpp
+		uibutton.h
+		uicomponent.cpp
+		uicomponent.h
+		uicurveview.cpp
+		uicurveview.h
+		uidropdownlist.cpp
+		uidropdownlist.h
+		uihorizontallayout.cpp
+		uihorizontallayout.h
+		uilabel.cpp
+		uilabel.h
+		uilevelmeter.cpp
+		uilevelmeter.h
+		uimenuitem.cpp
+		uimenuitem.h
+		uimenuview.cpp
+		uimenuview.h
+		uiplane.cpp
+		uiplane.h
+		uirangeview.cpp
+		uirangeview.h
+		uiscrollbar.cpp
+		uiscrollbar.h
+		uitextbox.cpp
+		uitextbox.h
+		uiwavedataview.cpp
+		uiwavedataview.h
+		}
+	
+#	Folder Shaders {
+#		embedded_waveform_win32_30.h
+#	}
+}
+
+Folder Filter {
+1polelpf.cpp
+1polelpf.h
+allpass.cpp
+allpass.h
+biquadfilter.cpp
+biquadfilter.h
+framesmoother.cpp
+framesmoother.h
+fv_combfilter.cpp
+fv_combfilter.h
+fv_allpassfilter.cpp
+fv_allpassfilter.h
+notchfilter.cpp
+notchfilter.h
+pinkingfilter.cpp
+pinkingfilter.h
+statevariable.cpp
+statevariable.h
+}
+
+Folder Generate {
+Folder KissFFT {
+		_kiss_fft_guts.h
+		kiss_fft.c
+		kiss_fft.h
+		kiss_fftr.c
+		kiss_fftr.h
+	}
+
+awnoise.cpp
+awnoise.h
+envelopegenerator.cpp
+envelopegenerator.h
+dsfoscillator.cpp
+dsfoscillator.h
+noisegenerator.cpp
+noisegenerator.h
+oscillator.cpp
+oscillator.h
+pwmnoise.cpp
+pwmnoise.h
+randomizer.cpp
+randomizer.h
+readtime.cpp
+readtime.h
+sampleandhold.cpp
+sampleandhold.h
+sequencer.cpp
+sequencer.h
+timedtrigger.cpp
+timedtrigger.h
+trigger.cpp
+trigger.h
+sampleplayer.cpp
+sampleplayer.h
+}
+
+Folder Transform {
+abs.cpp
+abs.h
+ceil.cpp
+ceil.h
+clipper.cpp
+clipper.h
+compressor.cpp
+compressor.h
+convertor.cpp
+convertor.h
+counter.cpp
+counter.h
+decimator.cpp
+decimator.h
+delayline.cpp
+delayline.h
+envelopefollower.cpp
+envelopefollower.h
+exp.cpp
+exp.h
+floor.cpp
+floor.h
+fftmodule.cpp
+fftmodule.h
+gate.cpp
+gate.h
+hardknee.cpp
+hardknee.h
+inputsmoother.cpp
+inputsmoother.h
+inverter.cpp
+inverter.h
+min.cpp
+min.h
+max.cpp
+max.h
+mod.cpp
+mod.h
+multitapdelay.cpp
+multitapdelay.h
+note2freq.cpp
+note2freq.h
+phaser.cpp
+phaser.h
+polycurve.cpp
+polycurve.h
+rectifier.cpp
+rectifier.h
+rescaler.cpp
+rescaler.h
+revswitch.cpp
+revswitch.h
+round.cpp
+round.h
+sign.cpp
+sign.h
+smalldelay.cpp
+smalldelay.h
+switch.cpp
+switch.h
+tremolo.cpp
+tremolo.h
+}
+
+Folder Combine {
+adder.cpp
+adder.h
+divider.cpp
+divider.h
+mixer.cpp
+mixer.h
+multiplier.cpp
+multiplier.h
+power.cpp
+power.h
+subtracter.cpp
+subtracter.h
+}
+
+Folder Reverb {
+blocks.h
+dattorro.cpp
+dattorro.h
+freeverb.cpp
+freeverb.h
+mverb.h
+mverb.cpp
+progenitor.cpp
+progenitor.h
+}
+
+Folder IO {
+audioinput.cpp
+audioinput.h
+audiooutput.cpp
+audiooutput.h
+constant.cpp
+constant.h
+junction.cpp
+junction.h
+midiccin.cpp
+midiccin.h
+midiin.cpp
+midiin.h
+feedbackpin.cpp
+feedbackpin.h
+}
+
+Folder Debug {
+chartrecorder.cpp
+chartrecorder.h
+
+}
+
+commentbox.cpp
+commentbox.h
+sampleframe.cpp
+sampleframe.h
+module.cpp
+module.h
+modulefactory.cpp
+modulefactory.h
+modulegroup.cpp
+modulegroup.h
+moduleserializer.cpp
+moduleserializer.h
+pin.cpp
+pin.h
+synthcontext.cpp
+synthcontext.h
+synthcore.cpp
+synthcore.h
+synthcoredisasm.cpp
+synthcoredisasm.h
+synthcorejob.cpp
+synthcorejob.h
+synthcorejobdeps.h
+synthcoretest.cpp
+synthcoretest.h
+synthcorexapo.cpp
+synthcorexapo.h
+synthesizer.cpp
+synthesizer.h
+synthdefs.h
+synthobjects.h
+synthopcodes.h
+synthutil.h
+}
+Custom {
+	Folder Jobs {
+		synthcorejob.job
+	}
+}

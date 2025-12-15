@@ -1,0 +1,45 @@
+<cb:scope xmlns:cb="urn:ccnet.config.builder"
+	  category = "Core Code">
+  
+  <cb:include href="$(RS_TOOLSCONFIG)\CruiseControl\codebuilder\codebuilder_base_defs.xml"/>
+
+  <cb:define platform        	    ="orbis"/>
+  <cb:define platform_compiler	    ="Orbis"/>				
+  <cb:define platform_type 	    ="orbis"/>
+  <cb:define build_exe		    ="$(SCE_ROOT_DIR)\common\VSI\bin\vsibuild.exe"/>
+  <cb:define task_exec_file 	    ="$(game_include_dir)\$(function)\$(function)_task_vsi.xml"/>
+
+  <cb:scope project_working_dir="$(drive_alias)\$(sourceroot)\game\VS_Project\">
+	
+	  <cb:scope 	visual_studio_version="2012" 
+	  		vs="_2012" 
+	  		unity="_unity" 
+	  		build_exe="C:\Program Files (x86)\SCE\Common\SceVSI-VS11\bin\vs11build.exe" 
+	  		solution_file="game$(vs)$(unity).sln">
+
+		  <cb:scope	project_group="build"
+				tasks_file="$(game_include_dir)\$(function)\$(function)_$(project_group)_$(platform)_tasks.xml">
+			  <cb:scope 	build_config ="bankrelease" subproject ="$(project_group)_$(build_config)">	<cb:include href="$(base_file)"/></cb:scope>
+		  </cb:scope>
+
+		  <cb:scope	project_group="rebuild"
+				tasks_file="$(game_include_dir)\$(function)\$(function)_$(project_group)_$(platform)_tasks.xml"
+				buildpublisher_file = "codebuilder_publishers_buildpublisher_empty.xml">
+			  <cb:scope 	build_config ="bankrelease" subproject ="$(project_group)_$(build_config)">	<cb:include href="$(base_file)"/></cb:scope>
+		  </cb:scope>
+
+		  <cb:scope	project_group="build"
+				tasks_file="$(game_include_dir)\$(function)\$(function)_$(project_group)_$(platform)_tasks.xml">
+			  <cb:scope 	build_config ="final" subproject ="$(project_group)_$(build_config)">	<cb:include href="$(base_file)"/></cb:scope>
+		  </cb:scope>
+
+		  <cb:scope	project_group="rebuild"
+				tasks_file="$(game_include_dir)\$(function)\$(function)_$(project_group)_$(platform)_tasks.xml"
+				buildpublisher_file = "codebuilder_publishers_buildpublisher_empty.xml">
+			  <cb:scope 	build_config ="final" subproject ="$(project_group)_$(build_config)">	<cb:include href="$(base_file)"/></cb:scope>
+		  </cb:scope>
+
+	   </cb:scope>
+
+	</cb:scope>
+</cb:scope>

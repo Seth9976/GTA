@@ -1,0 +1,128 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="tools\etc\projgen">
+      <UniqueIdentifier>{0AE06369-23A8-83EF-265D-D98989E1C0C3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Type">
+      <UniqueIdentifier>{86B8DFD9-41AC-D13D-52F1-9A27E4788E21}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Cache">
+      <UniqueIdentifier>{AAFB72F3-574F-5918-F733-FA61A4206891}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Event">
+      <UniqueIdentifier>{4673B975-8EA0-84D3-4A39-F6EF4D7774DB}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="fragmentconfig.h" />
+    <ClInclude Include="instance.h" />
+    <ClInclude Include="manager.h" />
+    <ClInclude Include="tune.h" />
+    <ClInclude Include="animation.h">
+      <Filter>Type</Filter>
+    </ClInclude>
+    <ClInclude Include="drawable.h">
+      <Filter>Type</Filter>
+    </ClInclude>
+    <ClInclude Include="locatorhandle.h">
+      <Filter>Type</Filter>
+    </ClInclude>
+    <ClInclude Include="meshcache.h">
+      <Filter>Type</Filter>
+    </ClInclude>
+    <ClInclude Include="resourceversions.h">
+      <Filter>Type</Filter>
+    </ClInclude>
+    <ClInclude Include="type.h">
+      <Filter>Type</Filter>
+    </ClInclude>
+    <ClInclude Include="typechild.h">
+      <Filter>Type</Filter>
+    </ClInclude>
+    <ClInclude Include="typegroup.h">
+      <Filter>Type</Filter>
+    </ClInclude>
+    <ClInclude Include="typecloth.h">
+      <Filter>Type</Filter>
+    </ClInclude>
+    <ClInclude Include="typephysicslod.h">
+      <Filter>Type</Filter>
+    </ClInclude>
+    <ClInclude Include="cache.h">
+      <Filter>Cache</Filter>
+    </ClInclude>
+    <ClInclude Include="cacheheap.h">
+      <Filter>Cache</Filter>
+    </ClInclude>
+    <ClInclude Include="cachemanager.h">
+      <Filter>Cache</Filter>
+    </ClInclude>
+    <ClInclude Include="fragshaft.h">
+      <Filter>Cache</Filter>
+    </ClInclude>
+    <ClInclude Include="eventplayer.h">
+      <Filter>Event</Filter>
+    </ClInclude>
+    <ClInclude Include="eventtypes.h">
+      <Filter>Event</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="instance.cpp" />
+    <ClCompile Include="manager.cpp" />
+    <ClCompile Include="tune.cpp" />
+    <ClCompile Include="animation.cpp">
+      <Filter>Type</Filter>
+    </ClCompile>
+    <ClCompile Include="drawable.cpp">
+      <Filter>Type</Filter>
+    </ClCompile>
+    <ClCompile Include="meshcache.cpp">
+      <Filter>Type</Filter>
+    </ClCompile>
+    <ClCompile Include="type.cpp">
+      <Filter>Type</Filter>
+    </ClCompile>
+    <ClCompile Include="typechild.cpp">
+      <Filter>Type</Filter>
+    </ClCompile>
+    <ClCompile Include="typegroup.cpp">
+      <Filter>Type</Filter>
+    </ClCompile>
+    <ClCompile Include="typecloth.cpp">
+      <Filter>Type</Filter>
+    </ClCompile>
+    <ClCompile Include="typephysicslod.cpp">
+      <Filter>Type</Filter>
+    </ClCompile>
+    <ClCompile Include="typexml.cpp">
+      <Filter>Type</Filter>
+    </ClCompile>
+    <ClCompile Include="cache.cpp">
+      <Filter>Cache</Filter>
+    </ClCompile>
+    <ClCompile Include="cacheheap.cpp">
+      <Filter>Cache</Filter>
+    </ClCompile>
+    <ClCompile Include="cachemanager.cpp">
+      <Filter>Cache</Filter>
+    </ClCompile>
+    <ClCompile Include="fragshaft.cpp">
+      <Filter>Cache</Filter>
+    </ClCompile>
+    <ClCompile Include="eventplayer.cpp">
+      <Filter>Event</Filter>
+    </ClCompile>
+    <ClCompile Include="eventtypes.cpp">
+      <Filter>Event</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="tune.psc" />
+    <CustomBuild Include="eventtypes.psc" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="fragment.dtx" />
+  </ItemGroup>
+</Project>

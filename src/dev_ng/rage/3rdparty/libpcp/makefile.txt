@@ -1,0 +1,47 @@
+Project libpcp_rage
+
+IncludePath $(RAGE_DIR)\3rdParty\libpcp\libpcp\include
+IncludePath $(RAGE_DIR)\3rdParty\libpcp\libpcp\src
+IncludePath $(RAGE_DIR)\3rdParty\libpcp\libpcp\src\net
+IncludePath $(RAGE_DIR)\3rdParty\libpcp\libpcp\src\windows
+
+Files {
+	Folder include {
+		.\libpcp\include\pcp.h
+	}
+	Folder src {
+		Folder net {
+			.\libpcp\src\net\findsaddr.h
+			.\libpcp\src\net\findsaddr-udp.c
+			.\libpcp\src\net\gateway.c
+			.\libpcp\src\net\gateway.h
+			.\libpcp\src\net\pcp_socket.c
+			.\libpcp\src\net\pcp_socket.h
+			.\libpcp\src\net\sock_ntop.c
+			.\libpcp\src\net\unp.h
+		}
+		
+		Folder windows {
+			.\libpcp\src\windows\pcp_gettimeofday.c
+			.\libpcp\src\windows\pcp_gettimeofday.h
+			.\libpcp\src\windows\pcp_win_defines.h
+		}
+		
+		.\libpcp\src\default_config.h
+		.\libpcp\src\pcp_api.c
+		.\libpcp\src\pcp_client_db.c
+		.\libpcp\src\pcp_client_db.h
+		.\libpcp\src\pcp_event_handler.c
+		.\libpcp\src\pcp_event_handler.h
+		.\libpcp\src\pcp_logger.c
+		.\libpcp\src\pcp_logger.h
+		.\libpcp\src\pcp_msg.c
+		.\libpcp\src\pcp_msg.h
+		.\libpcp\src\pcp_msg_structs.h
+		.\libpcp\src\pcp_rockstar_custom.cpp
+		.\libpcp\src\pcp_rockstar_custom.h
+		.\libpcp\src\pcp_server_discovery.c
+		.\libpcp\src\pcp_server_discovery.h
+		.\libpcp\src\pcp_utils.h
+	}
+}

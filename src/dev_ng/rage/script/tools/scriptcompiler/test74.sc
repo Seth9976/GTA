@@ -1,0 +1,25 @@
+SCRIPT
+	INT A	// NO WARNING
+
+	IF TRUE
+		INT B
+		FOR B = 1 TO 10	// NO WARNING
+			INT C
+			INT C2 = 0
+			IF C <> 0		// WARNING
+			ENDIF
+			IF C2 <> 0		// NO WARNING
+			ENDIF
+			IF TRUE
+				INT D
+				D = 7
+				IF D <> 0	// NO WARNING
+				ENDIF
+			ENDIF
+			
+			VECTOR V
+			V = << 1, 2, 3 >>
+			FLOAT FF = V.X
+		ENDFOR
+	ENDIF
+ENDSCRIPT

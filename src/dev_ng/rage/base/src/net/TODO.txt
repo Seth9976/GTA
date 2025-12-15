@@ -1,0 +1,244 @@
+TODO
+====
+20051115    Remove slot type from join request.
+20050810    Remove atSafeContainer
+20051013    Handle symmetric muting in rlVoice
+20051017    Fix binding id (tag) logic in netsync
+                Don't use random numbers
+                Put tag generator in netSyncObject instead of netSyncManager
+20051031    Remove recursive initial transition in hsm
+20051111    Don't reuse cxn ids in cxn mgr - could inadvertantly invalidate a connection
+            in snSessionMgr
+20051111    Add version numbers to NET_MESSAGE macros to support backward compat
+20051207    Add CRC to broadcast packets/messages.
+20051115    Templatize hsmEventQueue
+20051115    Use RPC for session mgr
+20060113    Unreliable/unordered messages
+20051122    Reliable, unordered messages with resend policy per message
+                Use this to send migrate messages so a call to Rebind() doesn't
+                cause a remote peer to drop currently queued messages.
+20051205    Update() functions that take current time should take a time step.
+20051207    Implement Cancel() in all async (rline) classes.
+20051212    Handle recycled connection ids in netConnectionManager.
+20060105    Move netSeq* functions to system dir - use in nsyn time manager
+20060105    Add spectator support to snet
+
+20060123    Debug output filtered on connection, message type, message id.
+
+20060208    After host migration new host should send current state of session
+            members in case host dropped during a join/leave operation.  Part of this
+            should involve the new host verifying, with each peer, that that peer's
+            local gamers are still joined to the session.
+            
+20060327    Leaderboard tool
+            - Easily read/modify leaderboards on Live.
+20060329    Reconcile userindex/guid/controller usage in sample - i.e. don't
+            always assume user index 0.
+20060426    Check if gamers are guests:
+            When you look at guest XUIDs you can see that they are the same as the user
+            account but with bits 54 and 55 set.
+            In other words this :
+            0x0009000000001234 : Main user
+            0x0049000000001234 : Guest 1
+            0x0089000000001234 : Guest 2
+            0x00C9000000001234 : Guest 3
+20060429    Check for cxn with all peers before reporting successfully joining a session.
+            This will handle the case where b/c of NATs I can comm w/the host but not one
+            of the peers.
+20060429    Filter-able debug spew.
+20060429    Add individual ignore for each Assert, instead of global ignore.
+20060502    Host migration falls appart if the new host has different connection policies
+            from any other members of the session.  E.g. if a peer takes 10 seconds to detect
+            a drop (resend 200 ms, retries 50) and the new host takes 5 seconds (resend 100
+            ms, retries 50) the peer might never transition to the "Waiting for new host state"
+            in time to receive the migrate command from the new host.
+            This occurred in pong because the spectators were configured with much looser
+            policies in order to conserve bandwidth.
+            Thus there is a dependency between the timeouts set for host migration
+            (how long the new host will try to notify peers of the migration and
+            how long peers will wait for a notification) and the timeouts set for detecting
+            drops.
+20060503    Extract max matching search results from xlast file.
+20060506    Timestamp in Asserts.  Useful for soak tests.
+20060507    ping, tracert, qos tools for 360/PS3
+20060507    Implement QOS module
+20060508    When a gamer signs in immediately read his profile.  Don't send a signin
+            notification until the profile has been read.  Then his profile will always
+            be available.
+20060509    Better handling of host migration after signing out of Live.
+20060509    Policies per packet (retry count, resend interval)
+20060509    Send packet in X number of seconds
+
+20060510    Add a system to detect connection to Xbox Live (use profile reader).
+20060510    Print cmd line, build no., etc. with stack trace.  Custom output with
+            stack trace.
+20060510    Net packet types:
+                unreliable/unordered
+                unreliable/ordered
+                semi-reliable/unordered
+                semi-reliable/ordered
+            Semi-reliables notify the app when delivered or not delivered.
+20060513    Give mem heaps names so we can determine in release/final builds which
+            heaps run out of mem.
+20070125    Factor NAT negotiation out of snet into net.
+
+20070317    Concurrent join/leave on snSession, rlSession
+
+--------------
+
+20050225    Message prioritization.
+20050413    More dynamic session and socket management.
+            Remove pre-allocated arrays.
+20050422    Single net::Init() function.
+20050602    Use VDP socket for Xenon packets.
+                - Use separate socket for broadcasts
+20050603    Use XNetRandom to generate nonces.
+20050609    Consolidate netMessage read/write methods and rpcCall read/write methods.
+20050610    Move rtry to system/
+20050615    Wiki pages for RPC, rline, net
+20050620    Documentation (dtx files)
+                - net, rpc, sync, rline, xlast2c
+                - Sample documentation
+                - HOWTOs
+20050620    Copy ctor, assignment for RpcObject
+20050701    Handle cases where a recycled object id (rpc/sync) can result in
+            an object receiving messages/acks from a stale object on the other
+            side of a connection.
+20050701    Look into providing special message types that are delivered regardless
+            of sequence number (request from Tim).
+20050727    Distill Live TCRs
+20050727    Live checklist
+20050727    Atomic write stats/end session
+20050727    Title-/gamer-specific storage
+20050727    Optimize message processing loop
+20050727    Implement "go away" message.
+20050801	Gamer pictures/achievement pictures
+		XUserReadGamerPicture(), XUserReadGamerPictureByKey(),
+		XUserAwardGamerPicture(), XUserReadAchievementPicture()
+20050801    Access to gamer rich presence.
+
+20050829    In sample, join invited gamers to private slots
+20050829    Remove calls to XOnlineStartup()/Cleanup() - move these to app level
+20050829    Thread-harden net module
+20050829    Handle full low level socket queues
+20050908    Support in netSyncManager for slave -> master communication
+20050908    Support for critical events in netSyncManager
+20050908    Locale/globalization support in Rage
+20050908    Optimize processing of connections with pending messages
+                - Don't process connections w/empty queues
+20050908    Implement warning levels
+20050908    AssertVerifyMsg()
+20050908    Move net physics time sync into net module
+20050908    Id generation for net physics objects
+20050921    Semi-reliable message (unreliable messages with retries)
+20051020    Talker groups
+20051026    Packet compression callback
+
+DONE
+====
+20050310/20050301   Variable sized messages.
+20050328/20050304   Flags for IsConnecting and IsConnected
+20050328/20050304   Implement clean disconnect
+20050328/20050304   Notification of successful connection (message in queue)
+20050405/20050225   Quality of service detection.
+20050411/20050225   Handle packet floods.
+20050418/20050413   Jitter, latency, drop simulation
+20050601/20050610   Simplify usage of netMessageReader/Writer
+20050606/20050610   Throw away broadcast messages from self.
+20050609/20050610   Remove netConnectionManager::QueueRemoveConnection()
+20050304/20050610   Notification of reliable delivery
+20050603/20050613   Unify broadcast/non-broadcast ports.
+20050609/20050613   Consolidate rpcEndian and netEndian
+20050622/20050727   Check in latest xlast2c
+20050802/20050802   Remove column names from leaderboard schemas - they're incorrect and
+                    not localized.
+20050616/20050802   Check all string serialization functions (netMessage, netSyncData, rpcCall)
+20050719/20050803   Protect corruption of iterators in netSyncManager and netConnectionManager.
+20050609/20050803   Rline - cannot obtain peer ip until after calling rlSession::Connect().
+20050603/20050803   Test XOnlineStartup delay bug on June xdk.
+20050802/20050803   Make Reset() available to rl*Reader classes.  (See rlStatsReader).
+20050422/20050804   Remove dynamic socket allocation.
+20050422/20050804   Heap size configuration.
+20050727/20050804   Graceful recovery from empty message pool.
+                    Unreliable - warn, no error
+                    Reliable - Remove unreliable from outgoing queue
+                             - or, send immediately
+20050727/20050804   Network profiler
+20050727/20050810   Bandwidth optimization - implement bit packing
+20050727/20050825   Handle XN_LIVE_INVITE_ACCEPTED
+20050727/20050825   Abstract XSessionModify()
+20050829/20050829   Rename rlStatsQuery to rlStatsView
+20050727/20050906   Privileges API
+20050727/20050906   XSessionCreate() - check permissions before calling
+20051006/20051006   Better rlGamer notifications.
+20051010/20051012   Fix clipped viewports
+20051006/20051012   Typedef for netSyncObject priority
+20050829/20051012   Remove session pointer from rlgamer
+20051026/20051028   u64 support in netBitBuffer.
+20051004/20051111   Policy config on a per-connection basis.
+20051129/20051203   Create notify base class passed to notifier callbacks instead of void*.
+20051122/20051205   Test offline profiles for system link
+20051122/20051205   Implement sys link with no access to Live
+20050727/20060105   App-specific packet signature
+20050829/20060105   Refactor sample_matchq
+20050829/20060105   Support in rline for system link sessions
+20050829/20060105   Runtime configurable outgoing message queue size
+20050829/20060105   Handle multiple gamers per box in sample_match
+20050923/20060105   Heap for outgoing message queue
+20050916/20060105   netBitBuffer allocators
+20050829/20060105   Handle multiple sessions per gamer
+20051114/20060105   Remove session array from rlGamer.
+20051111/20060110   Optimize size of rlSession.
+20051207/20060110   Test syslink on LAN (no Internet).
+20050908/20060120   Support in rline for host migration
+20050908/20060120   Finish support for arbitrated sessions
+                - Enforce XSessionDelete() at end of ranked/arbitrated sessions
+                - Disallow session restart
+                - Permit arbitrated, non-ranked sessions
+                - Arbitration registration
+20050916/20060120   Support in rline for host migration of arbitrated sessions
+20051031/20060201   Handle closed connections in session mgr
+20051209/20060201   Test inviting to a migrated session.
+20051209/20060201   Test join-in-progress on a migrated session.
+20060105/20060201   Add support for creating sessions with disabled invites and
+            join-in-progress
+20050727/20060201   Handle mid-game profile changes
+20050727/20060201   Handle simultaneous session joins/leaves for multiple gamers
+20051018/20060215   Add access to vibration setting in rlGamerProfile
+20060203/20060301   Look at implementing fast delegates
+                    http://www.codeproject.com/cpp/FastDelegate.asp
+20060118/20060301   Investigate problems with voice
+20060307/20060327   In xlast2c generate a schema for retrieving TrueSkill.
+20050802/20060327   Add access to skill leaderboards.
+20050923/20070123   Remove rlGamer (use guids)
+20051130/20070123   Remove calls to XNetStartup/XOnlineStartup
+20051205/20070123   All netMessage Read() methods should return bool.
+20060105/20070123   Move nsyn time mgmt into net
+20060105/20070123   Consolidate disparate event handling mechanisms
+20060105/20070123   Remove app id - it's confusing
+20060105/20070123   Remove AckNotify policy - send AckNotifies only to callers requesting them
+20060105/20070123   Implement request/response handlers with unique request ids
+20060105/20070123   Implement async sequence api
+20060118/20070123   Unique connections per session in snet
+20060119/20070123   Multiple channels per connection
+					Allow user to specify channel ids/aliases.
+20060119/20070123   Unique policies per channel
+20060202/20070123	Make rlGuid/rlSuid not dependent on XUID, sessionId.  Use some combo
+					of ethernet address instead.
+20060429/20070123   Fix SpewDebug so it's completely removed during __NOOUTPUT.
+20060509/20070123   Don't drop cxns based on individual channel timeouts - wait for app
+					to command a drop or for keepalives to time out.
+20050829/20070123   Remove netMessage::Serialize methods
+20050829/20070123   Warn on message under-reads
+20050829/20070123   Convenience netMessage read/write methods to make cut/paste easier
+20050921/20070123   Selective ACK (based on RFCs 2018 and 2883)
+20050927/20070123   Configurable streams per net connection
+20051013/20070123   Remove xtl.h from all .h files
+20060119/20070123   Filter messages per connection, per channel.  E.g. listen for specific
+                    messages on a specific channel on a specific connection.
+20060113/20070124   Implement large packet streaming
+20060330/20070215   Combine Leaderboard/StatsRecord in xlast2c
+20070215/20070315   Bandwidth limiters per connection
+20070215/20070315   Change spinlocks to crit sections to avoid priority inversion.
+20070215/20070315   Add bandwidth stats facility to netSocket.
+20070319/20070319   Sockets should be allocated by app.

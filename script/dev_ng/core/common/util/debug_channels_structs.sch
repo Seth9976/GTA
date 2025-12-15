@@ -1,0 +1,25 @@
+///    Enumeration of all of the script TTY channels. These are registered in DEBUG_REGISTER_CHANNELS() in debug_channels_core.sch
+///    New channels can be added in core/game/util/debug_channels_structs_GAME.sch,
+///    and registered in DEBUG_REGISTER_CHANNELS_CUSTOM() in core/game/util/debug_channels_GAME.sch
+ENUM DEBUG_CHANNELS
+	DEBUG_CHANNEL_INVALID = -1,
+	DEBUG_SYSTEM,
+	DEBUG_DEBUG_MENU,
+	DEBUG_FLOW,
+	DEBUG_FLOW_AUDIO,
+	DEBUG_FLOW_COMMANDS,
+	DEBUG_FLOW_STORAGE,
+	DEBUG_FLOW_DIAGRAM,
+	DEBUG_FLOW_DIAGRAM_LOAD,
+	DEBUG_FLOW_DIAGRAM_SORT,
+	DEBUG_FLOW_DIAGRAM_POSITION,
+	DEBUG_FLOW_DIAGRAM_DRAW,
+	DEBUG_FLOW_DIAGRAM_BUGSTAR_LOAD,
+	DEBUG_FLOW_LAUNCHER,
+	DEBUG_METRICS,
+	DEBUG_NETWORK,
+	DEBUG_BUGSTAR,
+	DEBUG_LAST_CORE_CHANNEL	= DEBUG_BUGSTAR,
+	USING "debug_channels_structs_GAME.sch"
+	DEBUG_LAST_CHANNEL
+ENDENUM

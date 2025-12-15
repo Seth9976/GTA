@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<client>
+  <endpoint name="DeploymentVersionConsumer"
+            address="http://127.0.0.1:8080/DeploymentService/DeploymentVersions"
+            binding="webHttpBinding"
+            bindingConfiguration="defaultWebHttpBinding"
+            contract="RSG.Deployment.Consumers.ServiceContracts.IDeploymentVersionServiceAsync"
+            behaviorConfiguration="webHttp"/>
+</client>

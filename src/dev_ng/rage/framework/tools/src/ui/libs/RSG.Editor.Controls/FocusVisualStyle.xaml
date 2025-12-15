@@ -1,0 +1,121 @@
+﻿
+<!--
+    <copyright file="FocusVisualStyle.xaml" company="Rockstar">
+    Copyright © Rockstar Games 2013. All rights reserved
+    </copyright>
+-->
+
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:ext="clr-namespace:RSG.Editor.Controls.Extensions">
+
+    <Style x:Key="ButtonFocusVisualStyle"
+           TargetType="{x:Type IFrameworkInputElement}">
+        <Style.Resources>
+            <ResourceDictionary />
+        </Style.Resources>
+        <Setter Property="Control.Template">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Rectangle Margin="2,2,2,2"
+                               SnapsToDevicePixels="True"
+                               Stroke="{ext:ThemeResource ContentTextKey}"
+                               StrokeDashArray="1 2"
+                               StrokeThickness="1" />
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="ComboBoxFocusVisualStyle"
+           TargetType="{x:Type IFrameworkInputElement}">
+        <Style.Resources>
+            <ResourceDictionary />
+        </Style.Resources>
+        <Setter Property="Control.Template">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Rectangle Margin="2,2,15,2"
+                               SnapsToDevicePixels="True"
+                               Stroke="{ext:ThemeResource ContentTextKey}"
+                               StrokeDashArray="1 2"
+                               StrokeThickness="1" />
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="CheckBoxFocusVisualStyle"
+           TargetType="{x:Type IFrameworkInputElement}">
+        <Style.Resources>
+            <ResourceDictionary />
+        </Style.Resources>
+        <Setter Property="Control.Template">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Rectangle Margin="18,2,0,2"
+                               SnapsToDevicePixels="True"
+                               Stroke="{ext:ThemeResource ContentTextKey}"
+                               StrokeDashArray="1 2"
+                               StrokeThickness="1" />
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="DataGridCheckBoxFocusVisualStyle"
+           TargetType="{x:Type IFrameworkInputElement}">
+        <Style.Resources>
+            <ResourceDictionary />
+        </Style.Resources>
+        <Setter Property="Control.Template">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Rectangle Margin="1"
+                               SnapsToDevicePixels="True"
+                               Stroke="{ext:ThemeResource ContentTextKey}"
+                               StrokeDashArray="1 2"
+                               StrokeThickness="1" />
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="TabItemFocusVisualStyle"
+           TargetType="{x:Type IFrameworkInputElement}">
+        <Style.Resources>
+            <ResourceDictionary />
+        </Style.Resources>
+        <Setter Property="Control.Template">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Rectangle Margin="2,2,2,2"
+                               SnapsToDevicePixels="True"
+                               Stroke="{ext:ThemeResource ContentTextKey}"
+                               StrokeDashArray="1 2"
+                               StrokeThickness="1" />
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="ExpanderToggleFocusVisualStyle"
+           TargetType="{x:Type IFrameworkInputElement}">
+        <Style.Resources>
+            <ResourceDictionary />
+        </Style.Resources>
+        <Setter Property="Control.Template">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Border>
+                        <Rectangle Margin="0,0,0,0"
+                                   SnapsToDevicePixels="True"
+                                   Stroke="{ext:ThemeResource ContentTextKey}"
+                                   StrokeDashArray="1 2"
+                                   StrokeThickness="1" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

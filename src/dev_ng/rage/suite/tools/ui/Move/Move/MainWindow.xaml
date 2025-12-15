@@ -1,0 +1,98 @@
+﻿<Window x:Class="Rage.Move.MainWindow"    
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2006"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="d"
+    xmlns:ad="clr-namespace:AvalonDock;assembly=AvalonDock"
+    xmlns:local="clr-namespace:Rage.Move"
+    Title="RAGE>MOVE"
+    Height="{Binding Source={x:Static local:Properties.Settings.Default}, Path=Height, Mode=TwoWay}"
+    Width="{Binding Source={x:Static local:Properties.Settings.Default}, Path=Width, Mode=TwoWay}"
+    Loaded="MainWindow_Loaded"
+    Background="{StaticResource WindowBackgroundBrush}">
+        
+    <Window.CommandBindings>
+        <CommandBinding Command="ApplicationCommands.Close" Executed="ApplicationCommand_Close" />
+        <CommandBinding Command="ApplicationCommands.Open" Executed="ApplicationCommand_Open" />
+        <CommandBinding Command="ApplicationCommands.Save" Executed="ApplicationCommand_Save" />
+        <CommandBinding Command="ApplicationCommands.SaveAs" Executed="ApplicationCommand_SaveAs" />
+        <CommandBinding Command="ApplicationCommands.Undo" Executed="ApplicationCommand_Undo" />
+        <CommandBinding Command="ApplicationCommands.Redo" Executed="ApplicationCommand_Redo" />
+        <CommandBinding Command="NavigationCommands.GoToPage" Executed="NavigationCommand_GoToPage" />
+    </Window.CommandBindings>
+    
+    <Window.Resources>
+        <Style x:Key="RuntimeTargetMenuItemStyle" BasedOn="{StaticResource {x:Type MenuItem}}" TargetType="{x:Type MenuItem}">
+            <Setter Property="MenuItem.Header" Value="{Binding Path=Name}"/>
+            <Setter Property="MenuItem.ToolTip" Value="{Binding Path=Description}"/>
+            <Setter Property="MenuItem.Tag" Value="{Binding}"/>
+        </Style>
+    </Window.Resources>
+    
+    <Grid>
+        <ContentControl x:Name="ContentControl">
+            <DockPanel>
+                <Border x:Name="MenuBorder" VerticalAlignment="Top" DockPanel.Dock="Top" Margin="0,0,0,0">
+                    <Menu VerticalAlignment="Bottom" Margin="0,0,0,0">
+                        <MenuItem Header="_File" x:Name="FileMenu">
+                            <MenuItem Header="_New" x:Name="NewMenu">
+                                <MenuItem Header="State machine..." Click="WelcomeControl_NewStateMachineButtonClick"/>
+                                <MenuItem Header="Motion tree.." Click="WelcomeControl_NewMotiontreeButtonClick"/>
+                            </MenuItem>
+                            <MenuItem Header="_Open" x:Name="OpenMenu" Command="Open"/>
+                            <MenuItem Header="_Close" x:Name="CloseMenu" />
+                            <Separator />
+                            <MenuItem Header="Save" Command="Save" />
+                            <MenuItem Header="Save As..." Command="SaveAs" />
+                            <Separator />
+                            <MenuItem Header="_Export" x:Name="ExportMenu" Click="ExportMenu_Click" />
+                            <Separator />
+                            <MenuItem Header="_Connect" x:Name="ConnectMenu">
+                                <MenuItem Header="Edit Runtime Targets" x:Name="EditRuntimeTargetsMenu" Click="EditRuntimeTargetsMenu_Click"/>
+                                <MenuItem Header="Attach to Runtime Network" Click="AttachToNetworkMenu_Click"/>
+                                <MenuItem Header="Targets" x:Name="TargetsMenu" ItemsSource="{Binding}"
+                                          Click="RuntimeTargetMenuItem_Click"
+                                          ItemContainerStyle="{StaticResource RuntimeTargetMenuItemStyle}"/>
+                                <!--
+                                <Separator />
+                                -->
+                            </MenuItem>
+                            <Separator />
+                            <MenuItem Header="OpenRecent" x:Name="OpenRecentMenu" />
+                            <Separator />
+                            <MenuItem Header="Exit" x:Name="ExitMenu" />
+                        </MenuItem>
+                        <MenuItem Header="_Edit" x:Name="EditMenu">
+                            <MenuItem Header="Undo" x:Name="UndoMenu" Command="Undo"/>
+                            <MenuItem Header="Redo" x:Name="RedoMenu" Command="Redo"/>
+                            <Separator/>
+                            <MenuItem Header="Requests..." x:Name="RequestsMenu" Command="local:MainWindow.EditRequests"/>
+                            <MenuItem Header="Flags..." x:Name="FlagsMenu" Command="local:MainWindow.EditFlags" />
+                            <MenuItem Header="Signals..." x:Name="SignalsMenu" Command="local:MainWindow.EditSignals"/>
+                            <Separator/>
+                            <MenuItem Header="Preferences..." x:Name="PreferencesMenu"/>
+                        </MenuItem>
+                        <MenuItem Header="_Windows" x:Name="WindowsMenu" PreviewMouseDown="WindowsMenu_PreviewMouseDown" />
+                    </Menu>
+                </Border>
+                <ad:DockingManager x:Name="DockingManagerControl" Loaded="DockManager_Loaded">
+                    <ad:ResizingPanel Orientation="Vertical">
+                        <ad:ResizingPanel Orientation="Horizontal">
+                            <ad:DockablePane x:Name="LeftPane" x:FieldModifier="public" />
+                            <ad:DocumentPane x:Name="DocumentHost" x:FieldModifier="public" />
+                            <ad:DockablePane x:Name="RightPane" x:FieldModifier="public" />
+                        </ad:ResizingPanel>
+                        <ad:DockablePane x:Name="BottomPane" x:FieldModifier="public" />
+                    </ad:ResizingPanel>
+                </ad:DockingManager>
+            </DockPanel>
+        </ContentControl>
+        
+        <local:Welcome x:Name="WelcomeControl"
+            HorizontalAlignment="Center" VerticalAlignment="Center" 
+            NewStateMachineButtonClick="WelcomeControl_NewStateMachineButtonClick" 
+            NewMotiontreeButtonClick="WelcomeControl_NewMotiontreeButtonClick" 
+            OpenButtonClick="WelcomeControl_OpenButtonClick" 
+            OpenRecentFileButtonClick="WelcomeControl_OpenRecentFileButtonClick" />
+    </Grid>
+</Window>

@@ -1,0 +1,250 @@
+<?xml version="1.0"?>
+<Main>
+    <Startup>
+        <SlicePlaneOps code="fileIn (RsConfigGetWildWestDir() + 'script\max\Rockstar_London\helpers\RSL_SlicePlaneOps.ms')"/>
+        <WorkingPivotOps code="fileIn (RsConfigGetWildWestDir() + 'script\max\Rockstar_London\helpers\RSL_WorkingPivotOps.ms')"/>
+    </Startup>
+    <groups>
+        <Axis tooltip="Scripts that affect the display of the axis">
+            <Working_Pivot_View
+            name="View"
+            code="toolMode.coordsys #view"
+			icon=""
+			tooltip="Set Working Pivot to View"/>
+            <Working_Pivot_Local
+            name="Local"
+            code="toolMode.coordsys #local"
+			icon=""
+			tooltip="Set Working Pivot to Local"/>
+            <Working_Pivot_Vert
+            name="Verts"
+            code="workingPivotToVerts()"
+			icon=""
+			tooltip="Set Working Pivot to Selected Verts"/>
+            <Working_Pivot_Edge
+            name="Edge"
+            code="workingPivotToEdge()"
+			icon=""
+			tooltip="Set Working Pivot to Selected Edge"/>
+            <Working_Pivot_Face
+            name="Face"
+            code="workingPivotToFace()"
+			icon=""
+			tooltip="Set Working Pivot to Selected Face"/>
+        </Axis>
+        <Object tooltip="Scripts that affect the object as a whole">
+            <Object_Cleaner
+            name="Object Cleaner"
+            code="fileIn (RsConfigGetWildWestDir() + 'script\max\Rockstar_London\helpers\RSL_ObjectCleaner.ms')"
+			icon=""
+			tooltip=""/>
+            <Print_transform
+            name="Print Trans"
+            code="format 'Object:%\nPosition:%\nRotation:%\n\n' selection[1].name selection[1].pos (quatToEuler selection[1].rotation)"
+			icon=""
+			tooltip=""/>
+            <Normal_Ops
+            name="Normal Ops"
+            code="fileIn (RsConfigGetWildWestDir() + 'script\max\Rockstar_London\helpers\RSL_NormalOps.ms')"
+			icon=""
+			tooltip="Blends normals between multiple objects or bake from one object to a selection"/>
+            <Normal_Display
+            name="Normal Display"
+            code="fileIn (RsConfigGetWildWestDir() + 'script\max\Rockstar_London\helpers\RSL_NormalDisplay.ms')"
+			icon=""
+			tooltip="Controls for displaying normals on editable mesh and editable poly objects"/>
+            <Remove_Material
+            name="Remove Material"
+            code="for object in (selection as array) do object.material = undefined"
+			icon=""
+			tooltip="Removes materials from the selection"/>
+            <Hide_Collision
+            name="Hide Collision"
+            code="hide (for object in objects where (getAttrClass object) == 'Gta Collision' collect object)"
+			icon=""
+			tooltip="Hides Gta Collision objects"/>
+            <Hide_Xrefs
+            name="Hide Xrefs"
+            code="hide (for object in objects where (classOf object) == XrefObject collect object)"
+			icon=""
+			tooltip="Hides Xref objects"/>
+        </Object>
+        <Modifiers tooltip="Scripts that affect modifiers">
+            <Apply_VolumeBreaker
+            name="Volume Breaker"
+            code="try (okToContinue = true ;
+			if okToContinue then ;
+			( ;
+				volumeBreakerMod = VolumeBreaker() ;
+				try (volumeBreakerMod.breaktype = 1) catch(print 'Failed to set break type to spherical density') ;
+				try (volumeBreakerMod.selected = (subObjectLevel > 2 and selection[1].selectedFaces.count > 0)) catch(print 'falied to set selected') ;
+				try (volumeBreakerMod.straighten = true) catch(print 'Failed to set straighten to true') ;
+				try (volumeBreakerMod.nonormals = true) catch(print 'Failed to set ignore normals to true') ;
+			) ;
+			modPanel.addModToSelection volumeBreakerMod) ;
+			catch(print 'VolumeBreaker modifier not present')"
+			icon=""
+			tooltip="Assigns Volume Breaker to selected"/>
+            <Align_Gizmo
+            name="Gizmo > Face"
+            code="fileIn (RsConfigGetWildWestDir() + 'script\max\Rockstar_London\helpers\RSL_alignGizmoToFace.ms')"
+			icon=""
+			tooltip=""/>
+            <Epoly_Push
+            name="Epoly Push"
+            code="( ;
+				local epMod = Edit_Poly() ;
+				local pushMod = Push Push_Value:0.002 ;
+				modPanel.addModToSelection epMod ;
+				modPanel.addModToSelection pushMod ;
+				modPanel.setCurrentObject $.baseObject ;
+				subObjectLevel = 1 ;
+				showEndResult = true ;
+			) ;"
+			icon=""
+			tooltip=""/>
+		<MM_VPaint
+            name="MM V Paint"
+            code="for i = 1 to 3 do ;
+			( ;
+				local vpMod = vertexPaint() ;
+				if i > 1 then ;
+				( ;
+					vpMod.layerMode = 'Add' ;
+				) ;
+				modPanel.addModToSelection vpMod ;
+			) ;
+			if selection.count == 1 then ;
+			( ;
+				modPanel.setCurrentObject $.modifiers[3] ;
+				(VertexPaintTool()).paintColor = blue ;
+			)"
+			icon=""
+			tooltip=""/>
+        </Modifiers>
+	   <UV tooltip="Scripts that affect UV mapping">
+		<Unwrap_Mod
+            name="Unwrap Mod"
+            code="modPanel.addModToSelection (Unwrap_UVW())"
+			icon=""
+			tooltip=""/>
+		<Unfold_Faces
+            name="Unfold Faces"
+            code="fileIn (RsConfigGetWildWestDir() + 'script\max\Rockstar_London\helpers\RSL_UnfoldFaces.ms')"
+			icon=""
+			tooltip=""/>
+	   </UV>
+        <Vert tooltip="Scripts that affect vertices">
+            <Slice_Plane_To_Verts
+            name="Set Slice Plane"
+            code="slicePlaneToVerts()"
+			icon=""
+			tooltip=""/>
+            <Remove_Verts
+            name="Remove Verts"
+            code="fileIn (RsConfigGetWildWestDir() + 'script\max\Rockstar_London\helpers\RSL_RemoveVerts.ms')"
+			icon=""
+			tooltip=""/>
+            <Weld_Verts
+            name="Weld 0.01"
+            code="( ;
+				local theObject = selection[1] ;
+				if (classOf theObject) == editable_poly then ;
+				( ;
+					local before = theObject.verts.count
+					theObject.weldThreshold = 0.001
+					polyop.weldVertsByThreshold theObject (for vert in theObject.verts collect vert.index)
+					local after = theObject.verts.count
+					
+					format '% verts welded\n' (before - after)
+				) ;
+			)"
+			icon=""
+			tooltip=""/>
+        </Vert>
+        <Edge tooltip="Scripts that affect edges">
+            <Slice_Plane_To_Edges
+            name="Set Slice Plane"
+            code="slicePlaneToEdges()"
+			icon=""
+			tooltip=""/>
+            <Remove_Edges
+            name="Remove Edges"
+            code="fileIn (RsConfigGetWildWestDir() + 'script\max\Rockstar_London\helpers\RSL_RemoveEdges.ms')"
+			icon=""
+			tooltip=""/>
+        </Edge>
+        <Poly tooltip="Scripts that affect polygons">
+            <Slice_Plane_To_Face
+            name="Set Slice Plane"
+            code="slicePlaneToFace()"
+			icon=""
+			tooltip=""/>
+            <Slice_Plane_Center
+            name="S Plane Center"
+			code="
+					undo 'S Plane Center' on ;
+					( ;
+						if selection[1].selectedFaces.count > 0 then ;
+						( ;
+							local center = [0,0,0] ;
+							for face in selection[1].selectedFaces do ;
+							( ;
+								center += polyOp.getFaceCenter selection[1] face.index ;
+							) ;
+							center /= selection[1].selectedFaces.count ;
+							local plane = polyop.getSlicePlane selection[1];
+							plane.pos = center
+							if not (polyop.inSlicePlaneMode selection[1]) then ;
+							( ;
+								selection[1].toggleCommandMode #SlicePlane ;
+							) ;
+							polyop.setSlicePlane selection[1] plane 0.25;
+						) ;
+					)"
+			icon=""
+			tooltip=""/>
+            <Slice_Polys
+            name="Slice Polys"
+            code="try ;
+					( ;
+						undo 'Slice Polys' on ;
+						( ;
+							local plane = polyop.getSlicePlane selection[1];
+							polyop.slice selection[1] selection[1].selectedFaces plane;
+						) ;
+						completeRedraw() ;
+					) ;
+					catch(format 'Failed to slice %\n' selection[1])"
+			icon=""
+			tooltip=""/>
+            <Weld_Selected
+            name="Weld Selected"
+            code="fileIn (RsConfigGetWildWestDir() + 'script\max\Rockstar_London\helpers\RSL_WeldSelectedFaces.ms')"
+			icon=""
+			tooltip=""/>
+            <Explode_To_Elements
+            name="Polys > Elements"
+            code="fileIn (RsConfigGetWildWestDir() + 'script\max\Rockstar_London\helpers\RSL_ExplodeToElements.ms')"
+			icon=""
+			tooltip=""/>
+            <Remove_Interior
+            name="Remove Interior"
+            code="fileIn (RsConfigGetWildWestDir() + 'script\max\Rockstar_London\helpers\RSL_RemoveInteriorFaces.ms')"
+			icon=""
+			tooltip=""/>
+        </Poly>
+        <Element tooltip="Scripts that affect elements">
+            <Element_To_Objects
+            name="Elements > Objects"
+            code="fileIn (RsConfigGetWildWestDir() + 'script\max\Rockstar_London\helpers\RSL_ExplodeElements.ms')"
+			icon=""
+			tooltip=""/>
+            <Join_Elements
+            name="Join Elements"
+            code="fileIn (RsConfigGetWildWestDir() + 'script\max\Rockstar_London\helpers\RSL_JoinElements.ms')"
+			icon=""
+			tooltip=""/>
+        </Element>
+    </groups>
+ </Main>

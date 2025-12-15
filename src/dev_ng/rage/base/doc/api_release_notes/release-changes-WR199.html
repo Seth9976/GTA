@@ -1,0 +1,395 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR199 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.2900.2963" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Michael Erickson<BR><B>Sent:</B> Thursday, October 19, 2006 
+3:59 PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> 
+RAGE - WR199 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P><FONT face="Times New Roman">RAGE users,</FONT> </P>
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the WR199 release of RAGE.&nbsp; 
+</FONT><BR><FONT face="Times New Roman" color=#000000>This list is intended to 
+capture changes that end-users of Rage should be aware of – e.g. changes to 
+</FONT><BR><FONT face="Times New Roman" color=#000000>API, functionality, module 
+structure, resource versions, command-lines, code semantics, supported external 
+tools, etc.&nbsp; </FONT></P>
+<P><FONT face=Tahoma 
+size=2>_____________________________________________<BR></FONT><BR><B><FONT 
+face=Arial color=#0000ff>Miscellaneous</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(bank) Added bkBank::GetCurrentGround() to 
+  get a pointer to the current group widgets would be added to. </FONT>
+  <LI><FONT face="Times New Roman">(data) Added ReadBits(), WriteBits() that 
+  take datBitBuffer destination and source parameters, respectively. </FONT>
+  <LI><FONT face="Times New Roman">(build)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added simple script and executable which, 
+    given a range of changeset numbers, will generate a report containing all 
+    special headings. The currently recognized headings are </FONT>
+    <UL>
+      <LI><B><FONT face="Times New Roman">TESTABLES</FONT></B><FONT 
+      face="Times New Roman"> </FONT>
+      <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+      face="Times New Roman"> </FONT>
+      <LI><B><FONT face="Times New Roman">PERFORMANCE CHANGES</FONT></B><FONT 
+      face="Times New Roman"> </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">The html it generates is utter crap, but 
+    hopefully somebody will improve that part.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(build)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">generate_change_report now requires an 
+    additional parameter which is the repository path to limit changes to. This 
+    allows you to produce a change report for a particular project, or a 
+    particular branch, or a particular subtree, etc. </FONT>
+    <LI><FONT face="Times New Roman">The changelist ranges can be numbers, WR### 
+    labels, or the keyword "now" (anything that can appear in a valid p4 @N1,N2 
+    revision range). </FONT>
+    <LI><FONT face="Times New Roman">So to report on all changes between WR197 
+    and now in the MC4 branch of rage, use: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">generate_change_report WR197 now 
+      //rage/MC4</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(bin)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Feed this script a changelist number and it 
+    will let you edit the description. </FONT>
+    <LI><FONT face="Times New Roman">Useful for fixing missing "data mining" 
+    sections. </FONT>
+    <LI><B><FONT face="Times New Roman">NEW FEATURE</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">p4EditChangelist.bat script lets you edit 
+      changelist descriptions after the fact. </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(build) Turns out @WR198, etc in 
+  generate_change_report doesn't actually work properly because tags refer<BR>to 
+  individual files, not changesets. So I came up with a text file that maps 
+  releases to the<BR>appropriate changeset that marks the nominal end of the 
+  release -- namely, from the changeset<BR>of rage/build/version.h, which is the 
+  first file edited when beginning the release process.</FONT> 
+  <LI><FONT face="Times New Roman">(input) MAX_PADS is now (correctly) 7 on PS3. 
+  Also enabled pressure-sensitive mode, although currently we only support L2 
+  and R2 for consistency with Xenon.</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Resource versions</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>Bumped RORC to 39 in 
+  base\src\rmcore\drawable.cpp during weekly build solution tests.</FONT> 
+  <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tester / samples / vewiers</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(grass) Added pushable grass shader </FONT>
+  <LI><FONT face="Times New Roman">(grass) Added saving and loading to xml for 
+  the grass managers. </FONT>
+  <LI><FONT face="Times New Roman">(grass) Added new parsable setting to patch 
+  file</FONT> 
+  <LI><FONT face="Times New Roman">(sample_grass) Added example of saving and 
+  loading widgets for grass manager</FONT> 
+  <LI><FONT face="Times New Roman">(sample_physics sample_simpleworld 
+  rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">FPS control: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Exposed demoworld's FPS control in Demo 
+      World / Frag World bank </FONT>
+      <LI><FONT face="Times New Roman">Added FPS control to Rmptfx bank</FONT> 
+      <LI><FONT face="Times New Roman">Linked the 2 so that they are always 
+      synchronized</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(sample_wilderness) Added the option to have 
+  Rigid bodies without bounds.</FONT> 
+  <LI><FONT face="Times New Roman">(sample_skydome) Gamma is now editable in 
+  skydome</FONT> 
+  <LI><FONT face="Times New Roman">(Samplebuilder) Added sample lighting to the 
+  sample builder execution</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tools</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(genRageShaderMaterialMaya 
+  rageMayaColladaLocator rageMayaEntitySystem )</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Rejigged all the environment variables that 
+    were required to build Maya plugins. </FONT>
+    <LI><FONT face="Times New Roman">Previously you needed the following 3 
+    environment variables to build a Maya plugin: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">MAYA_DEV_PATH_6_0=C:\Program 
+      Files\Alias\Maya 
+      RAGE_MAYA_PLUG_IN_BUILD_PATH=%RAGE_ROOT_FOLDER%\tools\maya\\plug-ins<BR>TOOL_SUFFIX=Maya 
+      </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">Now you just need one Maya specific 
+    environment variable: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">RAGE_MAYA_VERSION_NUMBER= </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">And one general purpose environent 
+    variable: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">RAGE_ROOT_FOLDER= </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">And these two environment variables are 
+    also set by running the relative SetupEnvironmentFor... files in 
+    rage/tools/base/exes</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(rageShaderMaya rageShaderViewer scripts) 
+  Added an option to turn off input, this might fix some of Steven's issues with 
+  the viewer being shakey.</FONT> 
+  <LI><FONT face="Times New Roman">(exes) Added tool support for RageLand 
+</FONT>
+  <LI><FONT face="Times New Roman">(module) Added tool support to rageland 
+  </FONT><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>ATL</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(atl) Added atBinaryMap::Remove. Removes an 
+  item in O(1) time if the map is unsorted, O(N) time otherwise. 
+</FONT><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Graphics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(grcore)</FONT><B> <FONT 
+  face="Times New Roman">API CHANGES</FONT></B><FONT 
+  face="Times New Roman"><BR>Added new function bool grcTexture::Copy(const 
+  grcImage*) which will shove an image into an existing texture. Returns true on 
+  success, false on failre (likely due to size/format mismatch). Note that this 
+  function is internally used by the various (non-public) grcTexture*::Init 
+  functions. </FONT>
+  <LI><FONT face="Times New Roman">(grcore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Thinking a bit more about the 4 DRAM pages 
+    we have on the PS3. Iif a color and a depth buffer access the same DRAM page 
+    simulataneously, a page miss will occur ... whatever the result of a page 
+    miss is will then happen :-) . To move as most render targets as possible in 
+    different banks, I just added a counter that counts up for each render 
+    target that is moved into tiled memory and resets to 0 if 3 is reached. 
+    Because we have four different DRAM banks from my understanding, render 
+    targets that are used with each other should be created close to each other 
+    ... so they should always end up in different banks. </FONT>
+    <LI><FONT face="Times New Roman">If you think a bit more over the whole DRAM 
+    thing. One of the things that is possible is to store multiple buffers in 
+    one tile region. Because one tile region can only be in one DRAM page, this 
+    will only work out, if you access those render targets / textures at the 
+    same time. </FONT>
+    <LI><FONT face="Times New Roman">What I would think this means for a 
+    deferred renderer is, that it make sense here to give every render target in 
+    the geometry pass its own DRAM page == its own tiled memory region. This 
+    should improve performance because it should hide memory latency a 
+    bit.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(grmodel)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added a function to FixupTextureSizes() 
+    this function fixes up shader variables size value. </FONT>
+    <LI><FONT face="Times New Roman">The size is neccessary for non-Xenon 
+    shaders that use height values to calculate a normal. This sets the width 
+    and height from the texture into the shader variable named "Sampler Name" + 
+    Size.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(shaders)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">added a .fx build rule </FONT>
+    <LI><FONT face="Times New Roman">added rmptfx_bgimage.fx </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">(shaders) added sparkwave shader </FONT>
+  <LI><FONT face="Times New Roman">(grpostfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">This is the new support to move front 
+    buffers and back buffers to tiled memory. Currently only the front and back 
+    buffers are supported. Render target support follows.<BR>To move buffers in 
+    tiled memory you specify </FONT>
+    <LI><FONT face="Times New Roman">grcTextureFactory::CreateParams 
+    params;<BR>params.InTiledMemory = true; </FONT>
+    <LI><FONT face="Times New Roman">in the CreateRenderTarget() call.</FONT> 
+    </LI></UL>
+  <LI><FONT face="Times New Roman">(shaders) added vortex shader</FONT> 
+  <LI><FONT face="Times New Roman">(srorc) </FONT>
+  <UL>
+    <LI><FONT face="Times New Roman">Added command line parameters so that you 
+    can pass in seed, size and size varancie overrides</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">e.g -seed=2 -size=2.0 
+      -sizeVariance=0.25</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(grpostfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Added night blue shift 
+    filter. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Added Kawase light streak 
+    filter. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>They are both disabled by 
+    default. The Kawase light streak has to be compiled in to be turned on, and 
+    the night blue shift can be enabled by changing the tune parameters.</FONT> 
+    <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>RAG and Bank</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(bin Plugins ragScriptCompiler 
+  ragScriptEditor) Added -version commandline arg. With no arguments, prints 
+  version number and exits (pointless since a Windows Forms app can't output to 
+  your dos box), so always include a file name to write it out to.</FONT> 
+  <LI><FONT face="Times New Roman">(rag) Added -version command line argument to 
+  display the version number in a message box. -version=[textfile] will save the 
+  version number to a file instead.</FONT> 
+  <LI><FONT face="Times New Roman">(rag ragCompression ragCore) </FONT>
+  <UL>
+    <LI><FONT face="Times New Roman">-version=[textfile] no longer exits 
+    immediately </FONT>
+    <LI><FONT face="Times New Roman">Darker yellow and darker orange for white 
+    backgrounds </FONT>
+    <LI><FONT face="Times New Roman">Running with -admin will also debug the 
+    CompressionFactory (looking for Oscar's ArgumentOutOfRangeException) 
+    </FONT><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Scripting</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(bin script scriptcompiler)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Alternate versions of PRINTFLOAT and 
+    PRINTINT, imaginatively named PRINTFLOAT2 and PRINTINT2. accept extra 
+    parameters that control the field width. Alllows you to nicely line up 
+    columns of numbers or force a specific number of decimal places after the 
+    decimal point. </FONT>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">The signatures of the internal script 
+      printing functions changed to support optional width and precision 
+      specifiers. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">SCRIPT CHANGES</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">New proc PRINTFLOAT(INT width,INT 
+      prec,FLOAT value) does a C-style printf("%*.*f",width,prev,value);</FONT> 
+      <LI><FONT face="Times New Roman">New proc PRINTINT(INT width,INT value) 
+      does a C-style printf("%*d",width,value);</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(script) Added API to find out how many 
+  instructions a thread took last time it updated.</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>AI</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(ainav ainavigation) Integrated #71080 from 
+  RDR2 branch: Made functions of navPathPostprocessor virtual and added a 
+  mechanism for the user to instantiate a different subclass. Also, 
+  'ainav/pathfinder.h' no longer #includes 'ainav/pathpostprocessor.h'. </FONT>
+  <LI><FONT face="Times New Roman">(ainav) Integrated change #71197 from RDR2 
+  branch: Added a public function which works like (and uses) 
+  navPath::InternalCopyFrom(), i.e. allows copying of the path data while 
+  drawing the nodes from the navPathGroup the (destination) path was using 
+  before. </FONT>
+  <LI><FONT face="Times New Roman">(ainav) Integrated change #71457 from RDR2 
+  branch: Extended navPath with accessors to modify an existing path. </FONT>
+  <LI><FONT face="Times New Roman">(ainav ainavigation) Integrated change #71658 
+  from RDR2 branch: </FONT>
+  <UL>
+    <LI><FONT face="Times New Roman">Changed navPathPostprocessor::Init() to 
+    take a reference to a navPathPostprocessorInitArgs object, which is a struct 
+    introduced by this commit. It encapsulates the arguments that were 
+    previously passed in to Init(), so that changes to the arguments in the 
+    future can be made without affecting the virtual footprint. </FONT>
+    <LI><FONT face="Times New Roman">Added another struct, 
+    navPathPostprocessorParameters. There is nothing in this base class, but the 
+    intention is that subclasses of navPathPostprocessor can get additional, 
+    possibly game-specific, input parameters through this. </FONT>
+    <LI><FONT face="Times New Roman">Integrated change #71667 from RDR2 branch: 
+    </FONT>
+    <LI><FONT face="Times New Roman">Modified navPathfinder to pass through a 
+    navPathPostprocessorParameters and work with the new 
+    navPathPostprocessor::Init() interface. Also added documentation for 
+    navPathfinder::Start(). </FONT>
+    <LI><FONT face="Times New Roman">Integrated change #71668 from RDR2 branch: 
+    </FONT>
+    <LI><FONT face="Times New Roman">Made navQueryPath contain a pointer to a 
+    navPathPostprocessorParameters that the user can supply, and made its 
+    handler pass it on to navPathfinder.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(ainav) Added 
+  navSpaceMesh::IsPointOnMesh(position, distUpToLook, distDownToLook, filter). 
+  Added filter argument to navSpaceMesh::IsPointOnMesh2D(). Re-implemented 
+  mcNavLevel::IsPointOnNavMesh to use navSpaceMesh::IsPointOnMesh. 
+  Re-implemented mcBrainNavigation::IsPointOnNavMesh and IsPointOnRoad to use 
+  mcNavLevel::IsPointOnNavMesh. Should eliminate the false negatives Devan was 
+  seeing from mcNavLevel::IsPointOnNavMesh when on the edge between navmesh 
+  polys. </FONT>
+  <LI><FONT face="Times New Roman">(aiveh) Added support for timing jumps to be 
+  on the ground early enough to make an upcoming turn. Fixed the tangent 
+  calculation for the last point of the sampled section of the raceline.</FONT> 
+  <LI><FONT face="Times New Roman">(ainavigationbuild) Integrated #71169: Set up 
+  the nav mesh builder delete the temporary "new/" directory even if it's 
+  non-empty, and improved an error on attempts to copy over a file that already 
+  exists when overwriting is disallowed (before, an assert would fail). This 
+  change fixes an annoying case where restarting the nav mesh builder after a 
+  previous failed run without manually cleaning up the old temp data would lead 
+  to a failed assert. </FONT><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Audio</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(audioengine audiohardware audiosoundtypes 
+  RageAudio)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated dev_north_gta audio changes. 
+    audOcclusion metrics made game-specific, and definitions of occlusion 
+    groups/metrics moved into their own files. New (pure virtual) 
+    audGameEnvironment class defined - games have their own one, which is 
+    registered with the engine, and is then used for calculating a bunch of 
+    reverb and filter parameters in the environment sound. </FONT>
+    <LI><FONT face="Times New Roman">New categories added for some environmental 
+    factors - sample porject needs new categorydefinitions.xml file to be 
+    compatable - I've updating the RAGEAudio_SampleAssets one on the San Diego 
+    AB server. </FONT>
+    <LI><FONT face="Times New Roman">Changes made to the way some initialisation 
+    parameters are passed down the sound hierarchy - typically, very little is 
+    passed, and one-off things are stored in the top level requested settings 
+    structure, and pulled out when needed, making the base sound smaller. 
+</FONT>
+    <LI><FONT face="Times New Roman">[note: I had genProj issues, so manualy 
+    edited a proj file or two - seems all good, but if it dies, be well worth 
+    genProjing audioengine in particular.]</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(audioeffecttypes audioengine 
+  RageAudio)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Ported PONG's dynamic range compressor DSP 
+    effect to the new RAGE audio effect framework. This requires the latest 
+    version of EffectDefinitions.xml from the RAGEAudio_SampleAssets AB project. 
+    </FONT>
+    <LI><FONT face="Times New Roman">Currently untested -- instantiate at your 
+    own risk ;)</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(audioengine audiohardware) Implemented 
+  pitching in PS3 voice </FONT>
+  <UL>
+    <LI><FONT face="Times New Roman">Increased audio thread stack size </FONT>
+    <LI><FONT face="Times New Roman">Improved ps3 voice lifecycle 
+    management</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(audiohardware) - added playback of looping 
+  sfx on PS3</FONT> 
+  <LI><FONT face="Times New Roman">(audioengine audioscriptsoundtypes 
+  audiosoundtypes)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrate from GTA branch. </FONT>
+    <LI><FONT face="Times New Roman">Allow effect chains to be setup using 
+    requested settings on children rather just on the parent sound. </FONT>
+    <LI><FONT face="Times New Roman">See associated email on the rage audio list 
+    for details.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(audassetmanager audbuildmanager)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">When an exception occurs (infrequent though 
+    they should be!) in the audio build service, revert the built/pending wave 
+    lists and any other files open in the master changelist during shutdown. 
+    </FONT>
+    <LI><FONT face="Times New Roman">Added code to correctly handle UndoCheckout 
+    to the asset management abstraction for master changelist mode. 
+    </FONT><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(physics) Added a flat-ended cylinder 
+  constructor to phDemoWorld, Bullet-only, and changed the crates falling on the 
+  octree grid into barrels in sample_contacts when Bullet is on</FONT> 
+  <LI><FONT face="Times New Roman">(phbound) Added solid drawing for polygons 
+  with curved edges (but not curved faces)</FONT> 
+  <LI><FONT face="Times New Roman">(vehdyna) Added assignemnt/copy contructor to 
+  vehGyroTune.</FONT> 
+  <LI><FONT face="Times New Roman">(phbound) Added number-of-octrees accessor to 
+  octree grid bounds, for use by composites containing octree grids.</FONT> 
+  <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Particles</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(rmptfx) Added new emitter property "Spawn 
+  over distance"</FONT> 
+  <LI><FONT face="Times New Roman">(rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added reference counting to rmptfx 
+    ptxEmitRule and ptxRule objects (since they can be shared among many 
+    ptxEffectRules) </FONT>
+    <LI><FONT face="Times New Roman">Added functions to the manager to remove a 
+    ptxEffectRule from the system. It will decrement ref counts and remove any 
+    unused objects. </FONT>
+    <LI><FONT face="Times New Roman">Note that removing an effect that is in use 
+    will currently cause a crash (the effect instances will still exist and try 
+    to update).</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added a widget to remove effects </FONT>
+    <LI><FONT face="Times New Roman">Removing an effect now stops all instances 
+    of that effect first (immediatly. particles disappear) 
+  </FONT><BR></LI></UL></LI></UL></BODY></HTML>

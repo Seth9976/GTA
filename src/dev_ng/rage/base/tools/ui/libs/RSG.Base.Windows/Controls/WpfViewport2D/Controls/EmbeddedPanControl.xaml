@@ -1,0 +1,60 @@
+﻿<local:ViewportUserControl x:Class="RSG.Base.Windows.Controls.WpfViewport2D.Controls.EmbeddedPanControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="61" d:DesignWidth="61"
+             xmlns:local="clr-namespace:RSG.Base.Windows.Controls.WpfViewport2D.Controls">
+    
+    <Grid>
+        
+        <Grid.RowDefinitions>
+            <RowDefinition Height="18"></RowDefinition>
+            <RowDefinition Height="25"></RowDefinition>
+            <RowDefinition Height="18"></RowDefinition>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="18"></ColumnDefinition>
+            <ColumnDefinition Width="25"></ColumnDefinition>
+            <ColumnDefinition Width="18"></ColumnDefinition>
+        </Grid.ColumnDefinitions>
+        
+        <Button Width="12" Height="25" Grid.Column="0" Grid.Row="1"
+                Name="PanRight" HorizontalAlignment="Left">
+            <Button.Content>
+                <TextBlock VerticalAlignment="Center" HorizontalAlignment="Center" Text="&lt;"/>
+            </Button.Content>
+        </Button>
+
+        <Button Width="12" Height="25" Grid.Column="2" Grid.Row="1"
+                Name="PanLeft" HorizontalAlignment="Right">
+            <Button.Content>
+                <TextBlock VerticalAlignment="Center" HorizontalAlignment="Center" Text=">"/>
+            </Button.Content>
+        </Button>
+
+        <Button Width="25" Height="12" Grid.Column="1" Grid.Row="0"
+                Name="PanUp" VerticalAlignment="Top">
+            <Button.Content>
+                <TextBlock VerticalAlignment="Center" HorizontalAlignment="Center" Text="^"/>
+            </Button.Content>
+        </Button>
+
+        <Button Width="25" Height="12" Grid.Column="1" Grid.Row="2"
+                Name="PanDown" VerticalAlignment="Bottom">
+            <Button.Content>
+                <TextBlock VerticalAlignment="Bottom" HorizontalAlignment="Center" Text="v"/>
+            </Button.Content>
+        </Button>
+
+        <Button Width="25" Height="25" Grid.Column="1" Grid.Row="1"
+                Name="PanCenter">
+            <Button.Content>
+                <TextBlock VerticalAlignment="Center" HorizontalAlignment="Center" Text="C"/>
+            </Button.Content>
+        </Button>
+        
+    </Grid>
+    
+</local:ViewportUserControl>

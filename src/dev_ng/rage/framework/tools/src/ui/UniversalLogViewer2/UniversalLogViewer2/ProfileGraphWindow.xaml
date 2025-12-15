@@ -1,0 +1,31 @@
+﻿<Window x:Class="UniversalLogViewer.ProfileGraphWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:RSG.UniversalLog.Controls;assembly=RSG.UniversalLog"
+        xmlns:ulog="clr-namespace:RSG.UniversalLog;assembly=RSG.UniversalLog"
+        Title="{Binding Filename,
+                        StringFormat='Graph Viewer{0}'}"
+        Width="{Binding WindowWidth,
+                        Mode=TwoWay,
+                        UpdateSourceTrigger=PropertyChanged}"
+        Height="{Binding WindowHeight,
+                         Mode=TwoWay,
+                         UpdateSourceTrigger=PropertyChanged}"
+        Left="{Binding WindowLeft,
+                       Mode=TwoWay,
+                       UpdateSourceTrigger=PropertyChanged}"
+        TextOptions.TextFormattingMode="Display"
+        Top="{Binding WindowTop,
+                      Mode=TwoWay,
+                      UpdateSourceTrigger=PropertyChanged}"
+        UseLayoutRounding="True" mc:Ignorable="d" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" d:DesignHeight="431" d:DesignWidth="637" SizeToContent="Manual" ResizeMode="CanResize" Closing="ProfileGraphWindow_Closing">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <ulog:UniversalLogProfileGraph Grid.Row="0" Name="UniversalLogGraph" Margin="5, 5, 5, 5" Grid.ColumnSpan="3" />
+    </Grid>
+</Window>

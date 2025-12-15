@@ -1,0 +1,161 @@
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>There is now an additional two arguments to the crIKBodyBoneFinderByName constructor that let you specify the bone naming conventions.<br><br>/*<br>PURPOSE<br>	A bone finder that works using names.<br>NOTES<br>	Set up with list of bones names, will add left/right/l/r and numbers to find matches.<br>	'#' at the start means what follows is an index, not a name.<br>	'+' at the end means that last numbered bone with that name should be returned.<br><br>	You can also set a custom set of bone format rules.  Bone format rules<br>	specify how and where to place Left/Right and bone index number when<br>	searching for a bone in the skeleton.<br><br>	When writing bone name formats, use the following string substitutions:<br><br>	%s is the bone name<br>	%d is the bone index<br>	%D is the bone index with a leading 0<br>	%l is the side, either 'l' or 'r'<br>	%L is the side, either "left" or "right"<br><br>	See crIKBodyBoneFinderByName::sm_DefaultBoneFormats for examples.<br>*/<br>	crIKBodyBoneFinderByName(const char** boneNames, int numNames,<br>							 const char** boneFormats = sm_DefaultBoneFormats,<br>							 int numFormats = sm_NumDefaultBoneFormats);</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>- added Color32::operator+=(const Color32 that)<br>
+- added NON_COPYABLE() macro: "This a macro for declaring a class as noncopyable.  This is useful for subclass or instances where you don't want to derive from sysNonCopyable, or if you can't compile a class that complains that the copy constructor can't be defined due to the class layout."<br>
+- added functions: <br><code>grmModel::SetMeshLoaderHook(atFunctor2&lt;bool,mshMesh&,const char*&gt; functor)<br>grmModel::RemoveMeshLoaderHook()</code><br>These allow you to hook/unhook in a functor that is called everytime a mesh is loaded - this allows the client to grab a pointer to that mesh and keep it around by preventing grmModel::Create() from deleting it </p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added:<br><br><b>EFFECT_INDEX_GLOBAL</b> #define in rageaudio.h for manipulating global effects.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Too many to list!  The grmShaderData parameters from many grmModel and grmShader and rmcDrawable parameter lists are just gone now, this is the single biggest user-visible change.<br><br>Requires latest AB assets, including new shaders rage_im.fx and globals.fx (the latter is only necessary for PC builds).</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>Merged shader_rework branch to head in here as well, to deal with shader variable API changes.<br></p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added functions to set the roll and bend axis for the Gleicher limb solver.<br><br>	// PURPOSE: Sets the axis the roll bones rotate around.<br>	void crIKSolverGleicherLimb::SetRollAxis(const Vector3& rollAxis);<br><br>	// PURPOSE: Sets the axis the knee or elbow joint bends around.<br>void crIKSolverGleicherLimb::SetBendAxis(const Vector3& bendAxis);</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>Compile fixes for recent API changes.  Stubbed out the two scatter effects for now, although converting them to the new api's would be simple enough if they're still being used.<br></p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>api changes from current release</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>Fixed some compile errors due to shader api changes.<br></p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>Compile fixes for shader api changes.<br></p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>Change physics level TestObject to use the same optional argument list as the other physcis level Test methods</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Physics level TestObject used to take only state include flags after the instance and optional intersection; now it takes an exclude instance, include flags, type flags and state include flags in the same order as the other Test methods (all are optional)</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New fragType::SetUserData(u32) and fragType::GetUserData()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Removed grmShader::GetInstancedValue.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>DECLARE_THREAD_FUNC is now platform-independent.<br><br>THREAD_FUNC_RETURN is no longer necessary or allowed since threads never return values to their callers now (since it's not possible on all platforms).</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>crAnimFrame::BlendN() [CHANGED - two new bools added, with defaults]<br>crAnimFrame::DofOpFn() [CHANGED - weight output float& -&gt; float*]<br><br>crAnimFrame::GetMoverMatrix() [ADDED]<br>crAnimFrame::SetMoverMatrix() [ADDED]<br>crAnimFrame::GetBoneMatrix() [ADDED]<br>crAnimFrame::SetBoneMatrix() [ADDED]<br>crAnimFrame::GetBoneMatrix3x3() [ADDED]<br>crAnimFrame::SetBoneMatrix3x3() [ADDED]<br>crAnimFrame::GetMatrix() [ADDED]<br>crAnimFrame::SetMatrix() [ADDED]</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New function fragInst::SetNoRevive, will cause that fragInst to disappear when its cache entry is recycled, instead of standing back up where it was created.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>- mfRegisteredPlayback::getCurrentU() is now const<br>- mfRegisteredPlayback::getRegistrationCurve() is now const<br>- added more functions to interface of mfParameterizedMotion (continueFromAdvanceTime, continueFromMasterClock, setHandleLooping, isLooping, updateMCMNew, reset, isFinished, timeAlignFrom, hasTagAtU -&gt; hasTagAtCurrentU, getDeltaMasterClock, getMasterClock, getRemainingPlayTime, getMaxDuration, getFirstMasterClockFrame, hasLooped, getPlayback)<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>None visible to user-level code.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added Set[Global]Var(...,const int *value,int count).</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added functions to set the up and forward axis on the head solver:<br><br>	// PURPOSE: Sets the up axis around which the neck rotates.<br>	void SetUpAxis(const Vector3& upAxis) { m_UpAxis = upAxis; }<br><br>	// PURPOSE: Set the forward axis which is the direction the head faces.<br>	void SetFwdAxis(const Vector3& fwdAxis) { m_UpAxis = fwdAxis; }<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added an alternative to ApplyLimits that tries to calculate each of the euler rotations independantly and apply the limit.  This seems to avoid some weirdness with gimble lock when applying the limits.<br><br>void crBoneData::ApplyLimitsIndependent(Matrix34 &local) const;</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>To many to list.  The biggest change is the addition of the '3' version of the Vector4 functions.  These operate on the xyz components only and preserve the w component.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>crSkeleton::GetAuthoredGlobalMtx() [ADDED x2]</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>pfGroup constructor takes a new optional boolean parameter.<br><br>Added macro PF_GROUP_OFF.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added Get/SetGrip()<br>Removed Get/SetSndFx()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added datResource::SetCurrent<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>crBoneData::CalcAuthoredOffset()  [ADDED]</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>void SetUpAxis(const Vector3& upAxis);<br>void SetFwdAxis(const Vector3& fwdAxis);<br><br>moved from crIKSolverSimpleHead and crIKSolverSimpleSpine to crIKHead and crIKSpine.<br><br>void SetRollAxis(const Vector3& rollAxis);<br>void SetBendAxis(const Vector3& bendAxis);<br><br>moved from crIKSolverGleicherLimb to crIKLimb.<br><br>Added getters for each of those functions.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>netConnectionManager::Init() - change port parameter to unsigned short so it matches the decl of the port member of various socket data structures.<br><br>Added netConnectionManager::GetDataPort()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>// PURPOSE: Release ownership of this device so another thread can Acquire it<br>	// NOTES: The thread that created the device initially has ownership of it<br>	grcEntry void grcDevice::ReleaseThreadOwnership();<br><br>	// PURPOSE: Acquire the ownership of this device.<br>	// NOTES: The previous owner must release ownership before it can be acquired.<br>	grcEntry void grcDevice::AcquireThreadOwnership();</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New function FinalizeArticulatedBody should be called after the last call to AddChild, if using STIFFNESS_NO_DAMPING == 0.</p>
+<!--END_BLOCK:API CHANGES-->

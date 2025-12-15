@@ -1,0 +1,13 @@
+--- !ruby/object:RI::MethodDescription 
+aliases: 
+- !ruby/object:RI::AliasName 
+  name: get_item_path
+block_params: 
+comment: 
+- !ruby/struct:SM::Flow::P 
+  body: The TreeCtrl contained in a GenericDirCtrl already has C++ data associated with the items. If these are returned to Ruby crashes will result. So this module sets the TreeCtrl to return the path string.
+full_name: Wx::GenericDirCtrl::DirCtrlTree#get_item_data
+is_singleton: false
+name: get_item_data
+params: (tree_id)
+visibility: public

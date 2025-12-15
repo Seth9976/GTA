@@ -1,0 +1,41 @@
+﻿<UserControl x:Class="SanScriptLanguageMEF.Popups.StructMembersToolTip"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:SanScriptLanguageMEF.Popups"
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="300">
+    <Grid>
+        
+        <Grid.Resources>
+            
+            <DataTemplate DataType="{x:Type local:MemberViewModel}">
+                <StackPanel Orientation="Horizontal">
+                    <Image Source="{Binding Icon}" Margin="16,0,8,0"/>
+                    <TextBlock Text="{Binding DataType}" Foreground="Blue" Visibility="{Binding DataTypeVisibility}" Margin="0,0,8,0" MinWidth="128" />
+                    <TextBlock Text="{Binding MemberName}" Foreground="Teal" />
+                </StackPanel>
+            </DataTemplate>
+
+        </Grid.Resources>
+        
+        <StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Foreground="Purple" Text="{Binding StartElement}" />
+                <TextBlock Text=" " />
+                <TextBlock Foreground="Teal" Text="{Binding StructName}" />
+            </StackPanel>
+            
+            <ItemsControl ItemsSource="{Binding Members}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+            </ItemsControl>
+
+            <TextBlock Foreground="Purple" Text="{Binding EndElement}" />
+        </StackPanel>
+    </Grid>
+</UserControl>

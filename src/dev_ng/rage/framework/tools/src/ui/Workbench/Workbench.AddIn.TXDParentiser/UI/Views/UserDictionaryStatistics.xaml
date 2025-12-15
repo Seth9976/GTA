@@ -1,0 +1,130 @@
+﻿<UserControl x:Class="Workbench.AddIn.TXDParentiser.UI.Views.UserDictionaryStatistics"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:root="clr-namespace:Workbench.AddIn.TXDParentiser"
+             mc:Ignorable="d" 
+             d:DesignHeight="200" d:DesignWidth="300">
+
+    <!--<Border BorderThickness="1,0,1,1" BorderBrush="#828790" Background="Transparent" RenderOptions.EdgeMode="Aliased" RenderOptions.BitmapScalingMode="Fant">
+        <ScrollViewer CanContentScroll="True" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <DockPanel Grid.Column="0" LastChildFill="True">
+                    <Label Content="Promoted Textures:" DockPanel.Dock="Top" FontSize="12" FontWeight="Bold"/>
+
+                    <Border BorderBrush="#828790" BorderThickness="0,1,1,0" RenderOptions.EdgeMode="Aliased" RenderOptions.BitmapScalingMode="Fant">
+                        <Grid>
+                            <ItemsControl Name="Previews" DockPanel.Dock="Top" 
+                                ItemsSource="{Binding RelativeSource={RelativeSource AncestorType=UserControl, AncestorLevel=1}, Path=TexturePreviews, UpdateSourceTrigger=PropertyChanged}">
+                            </ItemsControl>
+
+                            <Label>
+                                <Label.Style>
+                                    <Style TargetType="{x:Type Label}">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType=UserControl, AncestorLevel=1}, Path=TexturePreviews.Count, UpdateSourceTrigger=PropertyChanged}" Value="0">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Label.Style>
+                                <TextBlock>No Textures have been<LineBreak/>promoted here</TextBlock>
+                            </Label> 
+                        </Grid>
+                    </Border>
+                </DockPanel>
+
+                <DockPanel Grid.Column="1" LastChildFill="True">
+                    <Label Content="Statistics:" DockPanel.Dock="Top" FontSize="12" FontWeight="Bold"/>
+
+                    <StackPanel Grid.Column="1" Orientation="Vertical" Margin="5,0,10,5">
+
+                        <StackPanel Orientation="Horizontal">
+                            <Label Content="Name:"/>
+                            <TextBlock Margin="2,0,0,0" VerticalAlignment="Center" Text="{Binding Data, Path=Name}"/>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal">
+                            <Label Content="Current Size:"/>
+                            <TextBlock VerticalAlignment="Center"  Margin="2,0,0,0">
+                                <TextBlock.Style>
+                                    <Style TargetType="{x:Type TextBlock}">
+                                        <Setter Property="Text" Value="{Binding RelativeSource={RelativeSource AncestorType={x:Type UserControl}, AncestorLevel=1}, Path=Source.CurrentSize, UpdateSourceTrigger=PropertyChanged}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType={x:Type UserControl}, AncestorLevel=1}, Path=Source.Parent.Parent, UpdateSourceTrigger=PropertyChanged}" Value="{x:Null}">
+                                                <Setter Property="Text" Value="N/A"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                            <TextBlock VerticalAlignment="Center" Margin="2,0,0,0">
+                                <TextBlock.Style>
+                                    <Style TargetType="{x:Type TextBlock}">
+                                        <Setter Property="Text" Value="KB"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType={x:Type UserControl}, AncestorLevel=1}, Path=Source.Parent.Parent, UpdateSourceTrigger=PropertyChanged}" Value="{x:Null}">
+                                                <Setter Property="Text" Value=""/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>          
+                            </TextBlock>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal">
+                            <Label Content="Texture Count:"/>
+                            <TextBlock Text="{Binding RelativeSource={RelativeSource AncestorType={x:Type UserControl}, AncestorLevel=1}, Path=Source.PromotedTextureCount, UpdateSourceTrigger=PropertyChanged}"
+                                       Margin="2,0,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal">
+                            <Label Content="Is Root Dictionary:"/>
+                            <TextBlock VerticalAlignment="Center"  Margin="2,0,0,0">
+                                <TextBlock.Style>
+                                    <Style TargetType="{x:Type TextBlock}">
+                                        <Setter Property="Text" Value="False"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType={x:Type UserControl}, AncestorLevel=1}, Path=Source.Parent.Parent.Parent, UpdateSourceTrigger=PropertyChanged}" Value="{x:Null}">
+                                                <Setter Property="Text" Value="True"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </StackPanel>
+                        
+                        <StackPanel Orientation="Horizontal">
+                            <Label Content="Parent Name:"/>
+                            <TextBlock VerticalAlignment="Center"  Margin="2,0,0,0">
+                                <TextBlock.Style>
+                                    <Style TargetType="{x:Type TextBlock}">
+                                        <Setter Property="Text" Value="{Binding RelativeSource={RelativeSource AncestorType={x:Type UserControl}, AncestorLevel=1}, Path=Source.Parent.Name, UpdateSourceTrigger=PropertyChanged}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType={x:Type UserControl}, AncestorLevel=1}, Path=Source.Parent.Parent, UpdateSourceTrigger=PropertyChanged}" Value="{x:Null}">
+                                                <Setter Property="Text" Value="N/A"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType={x:Type UserControl}, AncestorLevel=1}, Path=Source.Parent.Parent.Parent, UpdateSourceTrigger=PropertyChanged}" Value="{x:Null}">
+                                                <Setter Property="Text" Value="N/A"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </StackPanel>
+                        
+                    </StackPanel>
+                </DockPanel>
+            </Grid>
+        </ScrollViewer>
+    </Border>-->
+    
+</UserControl>

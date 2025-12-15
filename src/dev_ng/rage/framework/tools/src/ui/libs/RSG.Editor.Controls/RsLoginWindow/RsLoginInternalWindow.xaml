@@ -1,0 +1,112 @@
+﻿<local:RsWindow x:Class="RSG.Editor.Controls.RsLoginInternalWindow"
+                xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:converters="clr-namespace:RSG.Editor.Controls.Converters"
+                xmlns:editor="clr-namespace:RSG.Editor;assembly=RSG.Editor"
+                xmlns:ext="clr-namespace:RSG.Editor.Controls.Extensions"
+                xmlns:local="clr-namespace:RSG.Editor.Controls"
+                xmlns:res="clr-namespace:RSG.Editor.Controls.Resources"
+                Width="560"
+                Height="190"
+                CanMaximiseWindow="False"
+                CanMinimiseWindow="False"
+                FocusManager.FocusedElement="{Binding ElementName=PasswordBox,
+                                                      BindsDirectlyToSource=True}"
+                ResizeMode="NoResize"
+                TextOptions.TextFormattingMode="Display"
+                UseLayoutRounding="True"
+                WindowStartupLocation="CenterOwner"
+                x:ClassModifier="internal">
+
+    <Grid Margin="0,0,8,8"
+          Grid.IsSharedSizeScope="True">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <DockPanel Margin="4,0,0,0"
+                   HorizontalAlignment="Stretch"
+                   VerticalAlignment="Stretch">
+            <Image Name="LoginIcon"
+                   Width="32"
+                   Height="32"
+                   Margin="25,25,0,0"
+                   VerticalAlignment="Top"
+                   Visibility="Collapsed"/>
+            <Grid Margin="50,15,0,0"
+                  HorizontalAlignment="Stretch"
+                  VerticalAlignment="Top">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <TextBlock Margin="0,2,59,0"
+                           Text="{x:Static res:LoginWindowResources.UsernameLabel}" />
+                <TextBlock Grid.Row="1"
+                           Margin="0,11,59,0"
+                           Text="{x:Static res:LoginWindowResources.PasswordLabel}" />
+
+                <TextBox Name="UserNameBox"
+                         Grid.Column="1"
+                         HorizontalAlignment="Stretch" />
+                <PasswordBox Name="PasswordBox"
+                             Grid.Row="1"
+                             Grid.Column="1"
+                             Margin="0,7,0,0"
+                             HorizontalAlignment="Stretch" />
+
+                <StackPanel Grid.Row="2"
+                            Grid.Column="1"
+                            Margin="0,7,0,0"
+                            HorizontalAlignment="Center"
+                            Orientation="Horizontal">
+                    <StackPanel Name="CapsLockMessage"
+                                Orientation="Horizontal">
+                        <local:RsThemeImage Width="16"
+                                            Height="16"
+                                            IconBitmap="{x:Static editor:CommonIcons.Warning}" />
+
+                        <TextBlock Margin="5,0,0,0"
+                                   VerticalAlignment="Center"
+                                   Text="{x:Static res:LoginWindowResources.CapsLockWarning}" />
+                    </StackPanel>
+                </StackPanel>
+
+                <TextBlock Name="ErrorMessage"
+                           Grid.Row="3"
+                           Grid.ColumnSpan="2"
+                           Margin="0,7,15,0"
+                           HorizontalAlignment="Stretch"
+                           Foreground="{ext:ThemeResource ErrorVisualKey}"
+                           TextWrapping="WrapWithOverflow" />
+            </Grid>
+        </DockPanel>
+
+        <Grid Grid.Row="1"
+              HorizontalAlignment="Right">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"
+                                  SharedSizeGroup="ButtonWidth" />
+                <ColumnDefinition Width="Auto"
+                                  SharedSizeGroup="ButtonWidth" />
+            </Grid.ColumnDefinitions>
+            <Button Grid.Column="0"
+                    Margin="0,0,8,0"
+                    Command="{x:Static local:RsLoginInternalWindow.AttemptCommand}"
+                    Content="{x:Static res:LoginWindowResources.OKButtonContent}"
+                    IsDefault="True" />
+            <Button Grid.Column="1"
+                    Click="CancelButtonClicked"
+                    Content="{x:Static res:LoginWindowResources.CancelButtonContent}"
+                    IsCancel="True" />
+        </Grid>
+    </Grid>
+</local:RsWindow>

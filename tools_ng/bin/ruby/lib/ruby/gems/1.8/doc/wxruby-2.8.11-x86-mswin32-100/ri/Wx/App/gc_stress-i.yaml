@@ -1,0 +1,12 @@
+--- !ruby/object:RI::MethodDescription 
+aliases: []
+
+block_params: 
+comment: 
+- !ruby/struct:SM::Flow::P 
+  body: For use in development only, of no practical use in production code. This method causes Ruby's garbage collection to run (roughly) at interval <tt>interval</tt> (seconds) - the default is 1, i.e. every second. This should help ferret out bugs in memory management more quickly.
+full_name: Wx::App#gc_stress
+is_singleton: false
+name: gc_stress
+params: (interval = 1)
+visibility: public

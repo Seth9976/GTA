@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping assembly="RSG.Statistics.Domain" namespace="RSG.Statistics.Domain.Entities.Playthrough" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="PlaythroughUser">
+    <!-- DomainEntityBase Properties -->
+    <id name="Id" generator="native" />
+    <property name="CreatedOn" not-null="true" />
+
+    <!-- PlaythroughUser Properties -->
+    <property name="ModifiedOn" not-null="true" />
+    <property name="Name" />
+    <property name="GamerHandle" />
+    <many-to-one name="Platform" column="PlatformId" />
+    <property name="LeaderboardVersion" />
+  </class>
+</hibernate-mapping>

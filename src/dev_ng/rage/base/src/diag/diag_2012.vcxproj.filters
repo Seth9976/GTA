@@ -1,0 +1,79 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="tools_ng\etc\projgen">
+      <UniqueIdentifier>{C3FD447F-C90D-6CF0-75B0-C1EC4BCE7A67}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Tracker">
+      <UniqueIdentifier>{D81B871C-458B-881A-0DDA-232F552DE582}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="REST">
+      <UniqueIdentifier>{C15BF43A-316D-9D5C-F575-AFB9FC19A527}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="art_channel.h" />
+    <ClInclude Include="channel.h" />
+    <ClInclude Include="debuglog.h" />
+    <ClInclude Include="diagerrorcodes.h" />
+    <ClInclude Include="email.h" />
+    <ClInclude Include="errorcodes.h" />
+    <ClInclude Include="xmllog.h" />
+    <ClInclude Include="memstats.h" />
+    <ClInclude Include="output.h" />
+    <ClInclude Include="pedantic.h" />
+    <ClInclude Include="trap.h" />
+    <ClInclude Include="hexdump.h" />
+    <ClInclude Include="stats.h" />
+    <ClInclude Include="seh.h" />
+    <ClInclude Include="tracker.h">
+      <Filter>Tracker</Filter>
+    </ClInclude>
+    <ClInclude Include="tracker_remote2.h">
+      <Filter>Tracker</Filter>
+    </ClInclude>
+    <ClInclude Include="civetweb.h">
+      <Filter>REST</Filter>
+    </ClInclude>
+    <ClInclude Include="restcommand.h">
+      <Filter>REST</Filter>
+    </ClInclude>
+    <ClInclude Include="restconsole.h">
+      <Filter>REST</Filter>
+    </ClInclude>
+    <ClInclude Include="restservice.h">
+      <Filter>REST</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="channel.cpp" />
+    <ClCompile Include="debuglog.cpp" />
+    <ClCompile Include="diagerrorcodes.cpp" />
+    <ClCompile Include="email.cpp" />
+    <ClCompile Include="xmllog.cpp" />
+    <ClCompile Include="memstats.cpp" />
+    <ClCompile Include="pedantic.cpp" />
+    <ClCompile Include="assert.cpp" />
+    <ClCompile Include="tracker.cpp">
+      <Filter>Tracker</Filter>
+    </ClCompile>
+    <ClCompile Include="tracker_remote2.cpp">
+      <Filter>Tracker</Filter>
+    </ClCompile>
+    <ClCompile Include="civetweb.cpp">
+      <Filter>REST</Filter>
+    </ClCompile>
+    <ClCompile Include="restcommand.cpp">
+      <Filter>REST</Filter>
+    </ClCompile>
+    <ClCompile Include="restconsole.cpp">
+      <Filter>REST</Filter>
+    </ClCompile>
+    <ClCompile Include="restservice.cpp">
+      <Filter>REST</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="diag.dtx" />
+  </ItemGroup>
+</Project>

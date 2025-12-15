@@ -1,0 +1,31 @@
+// 
+// geometrybuilderspu.job
+// 
+// Copyright (C) 1999-2009 Rockstar Games.  All Rights Reserved. 
+// 
+
+struct CellSpursJobContext2;
+struct CellSpursJob256;
+
+namespace rage
+{
+	struct sysTaskContext;
+	void geometrybuilderspu(sysTaskContext& context, CellSpursJobContext2* jobContext, CellSpursJob256* job);
+} // namespace rage
+
+#if !__FINAL
+#define SYS_DMA_EVERYTHING
+#endif // !__FINAL
+#define PASS_SPURS_ARGS (1)
+#define ENTRYPOINT ::rage::geometrybuilderspu
+#include "system/dma.h"
+#include "system/task_spu2.h"
+
+#if __ASSERT
+#define EDGE_GEOM_DEBUG
+#endif // __ASSERT
+
+#include "math/random.cpp"
+#include "vector/color32.cpp"
+#include "geometrybuildercommon.cpp"
+#include "geometrybuilderspu.cpp"

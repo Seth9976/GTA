@@ -1,0 +1,55 @@
+﻿<UserControl x:Class="Workbench.AddIn.MapDebugging.OverlayViews.CargenOverlayView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             d:DesignHeight="300"
+             d:DesignWidth="300"
+             mc:Ignorable="d">
+
+    <DockPanel Margin="5">
+        <RadioButton DockPanel.Dock="Top"
+                     GroupName="Show"
+                     IsChecked="{Binding ShowSpecific,
+                                         Mode=TwoWay}">
+            <RadioButton.Content>
+                <ComboBox Width="150"
+                          ItemsSource="{Binding Models}"
+                          SelectedIndex="0"
+                          SelectedItem="{Binding Specific,
+                                                 Mode=TwoWay}" />
+            </RadioButton.Content>
+        </RadioButton>
+        <RadioButton Content="Show Police vehicles"
+                     DockPanel.Dock="Top"
+                     GroupName="Show"
+                     IsChecked="{Binding ShowPolice,
+                                         Mode=TwoWay}" />
+        <RadioButton Content="Show Fire vehicles"
+                     DockPanel.Dock="Top"
+                     GroupName="Show"
+                     IsChecked="{Binding ShowFire,
+                                         Mode=TwoWay}" />
+        <RadioButton Content="Show Ambulance vehicles"
+                     DockPanel.Dock="Top"
+                     GroupName="Show"
+                     IsChecked="{Binding ShowAmbulance,
+                                         Mode=TwoWay}" />
+        <RadioButton DockPanel.Dock="Top"
+                     GroupName="Show"
+                     IsChecked="{Binding ShowExpression,
+                                         Mode=TwoWay}">
+            <RadioButton.Content>
+                <TextBox Width="150"
+                         Text="{Binding Expression,
+                                        Mode=TwoWay,
+                                        UpdateSourceTrigger=PropertyChanged}" />
+            </RadioButton.Content>
+        </RadioButton>
+        <RadioButton Content="Show All"
+                     DockPanel.Dock="Top"
+                     GroupName="Show"
+                     IsChecked="{Binding ShowAll,
+                                         Mode=TwoWay}" />
+    </DockPanel>
+</UserControl>

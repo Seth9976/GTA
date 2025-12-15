@@ -1,0 +1,561 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE></TITLE>
+<META http-equiv=Content-Type content="text/html; charset=us-ascii">
+<META content="MSHTML 6.00.2900.2769" name=GENERATOR></HEAD>
+<BODY><!-- Converted from text/plain format --><FONT face=Arial 
+size=2></FONT><FONT face=Arial size=2></FONT><STRONG>Subject:</STRONG> RAGE - 
+WR149 API and other changes release notes<BR><!-- Converted from text/plain format --><FONT face=Arial 
+size=2></FONT>
+<DIV>RAGE users,</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>Below are notes regarding API and other structural changes that are part of 
+the WR149 release of RAGE. This list is intended to capture <FONT 
+color=#000080>c</FONT>hanges that end-users of Rage should be aware of &#8211; e.g. 
+changes to API, functionality, module structure, resource versions, 
+command-lines, code semantics, supported external tools, etc.<FONT face=Arial 
+color=#0000ff size=2> </DIV></FONT><B><FONT face=Arial 
+color=#000080></B></FONT><FONT face=Tahoma size=2>
+<DIV>_____________________________________________<BR></DIV></FONT><B><FONT 
+face=Arial color=#000080 size=2></FONT><FONT face=Arial color=#0000ff>
+<DIV>&nbsp;</DIV>
+<DIV>Miscellaneous</DIV>
+<DIR></B></FONT>
+<LI>(input) - Added the ability to wire up a debug button (as per 
+ioPad::GetDebugButtons()) to a mapped input; behavior is identical to the 
+IOMS_PAD_DIGITALBUTTON source type but is named IOMS_PAD_DEBUGBUTTON. It is only 
+active on builds which define __DEBUGBUTTONS, which are currently all non-final 
+builds. 
+<LI>(system) Added macros BIT_SET, BIT_CLEAR, BIT_ISSET 
+<LI>(system) Converted macros BIT_SET, BIT_CLEAR, BIT_ISSET to template 
+functions in order to handle u64. 
+<LI>rage/base/src/shaders was added right after the 147 release so it didn't 
+make it into the notes. All of the sample_rmcore samples now include it in the 
+workspace directly and it's proven to be very convenient -- you can edit your 
+C++ code and shader code and hit F7 to build all of it at once. 
+<DIR>
+<LI>The makeshaderworkspace script in rage/base/bin ought to be handy here. 
+<LI>Go into the new directory rage/base/src/shaders and run makeshaders to 
+rebuild them all. </LI></DIR>
+<LI>(AB commit: tune/shaders) - I removed all of the shader source code from AB 
+to avoid any confusion. preload.list is still there, as is the pre-compiled 
+output. The source code to the shaders is now in rage/base/src/shaders 
+<LI>(AB commit: ragerstmaya) 
+<DIR>
+<LI>New mll has my Vector4 fix -- not sure what this was really affecting, but 
+it was definitely wrong even though it wasn't related to the current problem. 
+<LI>Some Kevin-approved fixes to the melscript -- it looks like it wasn't 
+properly handling the "Count" marker in a shader variable save, causing it to 
+see certain fields as zero when they should not have been. It also was starting 
+one column too late when retrieving the value of a Vector3 or Vector4, causing 
+insufficient data to be sent to the serializer, triggering what (is now?) a 
+fatal error in parsing. 
+<LI>Can now create a preset based on pong_skin [b]and[/b] save it back out to 
+the database without crashing. 
+<LI>An addendum &#8211; these bugs have been in the code for a while, and Kevin and I 
+were both concerned about why they were manifesting themselves now. 
+<LI>My theory is that the old shader code was more fault-tolerant of missing 
+data; this, combined with the fact that load/save of presets was historically 
+correct on the game engine side even though maya didn&#8217;t bootstrap correct 
+values, explains why we still have lots of correct data in .sps files. 
+<LI>Since many shaders don&#8217;t expose any Vector3 or Vector4 parameters to the 
+artists, this problem took a few weeks to show up after the introduction of the 
+new shader code.</LI></DIR>
+<LI>(spatialdata) 
+<DIR>
+<LI>Added a function to aabb.cpp that covers intersections between a vector and 
+a AABB. 
+<LI>Added two functions to plane.cpp that calculate the dot product between a 
+plane and a vector.</LI></DIR><B><FONT face=Arial color=#0000ff></LI></DIR>
+<DIV>Resource versions</DIV>
+<DIR></B></FONT>
+<LI>Bumped RORC to 13.<FONT face=Arial color=#000080 size=2></FONT><B><FONT 
+face=Arial color=#0000ff></LI></DIR>
+<DIV>Tester / samples / vewiers</DIV>
+<DIR></B></FONT>
+<LI>naturalmotion\tools\viewfragnm/viewfragnm.sln - See Physics 
+<LI>base\tools\rmptfxtuner\rmptfxtuner.sln - See Particles 
+<LI>base\tools\rexColladaMain/rexColladaMain.Net2005.sln - See Tools 
+<LI>base\tools\rageNameShape/rageNameShape.sln - See Tools 
+<LI>base\samples\sample_physics\sample_rope page added - See Physics 
+<LI>suite\samples\sample_fragment\sample_fragcloth.sln removed and replaced with 
+sample_threadcloth. 
+<LI>sample_simpleworld &#8211; See Tools<B><FONT face=Arial color=#0000ff></LI></DIR>
+<DIV>Tools</DIV>
+<DIR></B></FONT>
+<LI>sample_simpleworld<FONT color=#000080>:</FONT> Adding the following 
+functionality: 
+<DIR>
+<LI>Hide entities 
+<LI>Unhide all hidden entities 
+<LI>Frame entity in the camera view</LI></DIR>
+<LI>(prttools) Added uvaUvAtlasHelper::AddSmearedBorder() 
+<DIR>
+<LI>radiosity lightmap smears its border 
+<LI>lightmaps are reloaded for subsequent lightmap renders 
+<LI>added occlusion query method for direct lighting, not more speedup 
+though</LI></DIR>
+<LI>(rexColladaMain) Latest iteration changes: 
+<DIR>
+<LI>Much improved mesh support 
+<LI>Full texture support 
+<LI>.Net 2005 support 
+<LI>Removed geometry support 
+<LI>base\tools\rexColladaMain/rexColladaMain.Net2005.sln </LI></DIR>
+<LI>(fx2cgtranslator) Renderstates and initial values for parameters are now 
+written out to the effect file (which is now at version cgx3) 
+<LI>(rageUsefulCSharpToolClasses) Made the "GetLatest" function more fault 
+tolerant. 
+<DIR>
+<LI>WARNING : Will now replace local data reguardless of state it is in - This 
+is usually the desired tool behaviour anyway.</LI></DIR>
+<LI>(devcam) Updated the devCam module to support "framing" of a supplied 
+bounding sphere within the camera view. 
+<DIR>
+<LI>Added to dcamCam: virtual void Frame(const spdSphere&amp; frameSphere) = 
+0;</LI></DIR>
+<LI>(rageNameShape) 
+<DIR>
+<LI>A Maya locator that can be used to display any arbitary text in a scene 
+<LI>base\tools\rageNameShape/rageNameShape.sln</LI></DIR>
+<LI>(rageNameShape) Added support for displaying Ints and not just 
+Names.<B><FONT face=Arial color=#0000ff></LI></DIR>
+<DIV>ATL</DIV>
+<DIR></B></FONT>
+<LI>(atl) Added additional functionality to atFixedBitset class, specificly for 
+bitcounting, equality testing, set tests and retriving the index of an arbitary 
+on bit. 
+<LI>(atl) atMap&lt;&gt;::Delete() won't throw an integer divide by zero 
+exception if m_Slots==0<B><FONT face=Arial color=#0000ff></LI></DIR>
+<DIV>Graphics</DIV>
+<DIR></B></FONT>
+<LI>(shaders) Changed the interface for ComputeSkinMtx to accept the indices as 
+a float4 as it had been originally passed down; this allows me to abstract the 
+D3DCOLORtoUBYTE4 kludge which is only necessary at present on Win32 builds 
+(there's also a magic red/blue swap there as well). 
+<LI>If a file named shaderpath.bat exists in the current directory, use its 
+contents to override the computed value of SHADERPATH. This directory defines 
+both where compiled shaders are placed, and also the location of the 
+preload.list file used by makeshaders.bat and the game engine. preload.list is 
+the only file that needs to exist where the shaders used to live, and the 
+platform-dependent compiled output directories remain unchanged.\ 
+<LI>(grmodel, grcore) 
+<DIR>
+<LI>Default res on PS3 is <FONT color=#000080>1</FONT>280x720. Implemented 
+GetValue functions for shader parameters, although they're not particularly 
+useful yet until I get the initial values written out into the compiled 
+effect.<BR>Temporary hack on PS3 -- don't try to bootstrap new variables into 
+presets because that doesn't work yet and immediately triggers "widget slider 
+out of range" assertions. 
+<LI>Amazing but true: With current rage assets, when running sample_drawable, 
+the command 
+line<BR>-file=t:\rage\assets\sample_cranimation\HorseSkel\entity.type 
+-anim=rdr2Horse_WalkAnimation.anim -rag<BR>produces a properly animating horse 
+on PS3.<BR>(Don't forget to run make_file_list.bat in 
+t:\rage\assets\tune\shaders\db so that shader preload recurse will work 
+properly) 
+<LI>NOTE: you need the latest version of 
+t:\rage\assets\tune\shaders\db\default.sps, which changes the default shader to 
+rage_diffuse. The old shaderbasic code is being phased out and does not work 
+properly on PS3. 
+<LI>ComputeSkinMtx now accepts a float4 instead of an int4. Numerous instances 
+of an IndexVector were deleted from calling code since it's now done 
+internally.</LI></DIR>
+<LI>(grcore) Version 3 of effect format now contains renderstates (not used yet) 
+and initial values for variables (so that preset widgets should be correct on 
+new variables like on other platforms). 
+<LI>(grcore) Added new draw primitive function 
+<DIR>
+<LI>Added DrawIndexedPrimitive()</LI></DIR><FONT color=#000080>
+<LI>(</FONT>shaders) Moved shader code to base\src\shaders so that we can 
+include it in workspaces. 
+<LI>(grlspshadowmap) 
+<DIR>
+<LI>Added the ability to create a camera frustum from a world-view-projection 
+matrix. 
+<LI>Added a new function to the frustum class that can check, if a AABB is 
+inside/intersecting the frustum. 
+<LI>Added a TestSphere function, that tests if a sphere is within a frustum 
+<LI>Added a TestSweptSphere function, that tests if a sphere that is displaced 
+by a vector is within the frustum 
+<LI>Added the function XFormBoundingBox() to utility.cpp. It transforms an 
+axis-aligned bounding box by the specified matrix, and computes a new 
+axis-aligned bounding box. 
+<LI>Added two new contructors that can increase or decrease the size of a AABB 
+depending on </LI></DIR>
+<UL>
+  <UL>
+    <LI>STL vector of Vector3's 
+    <LI>STL vector of AABB's</LI></UL>
+  <LI>I additionally added the STL vector fix by providing adding the vector.h 
+  file to the directory.</LI></UL>
+<LI>(grlspshadowmap, Doc) The main light-space perspective shadow map functions 
+are now compiling. So 
+<DIR>
+<LI>BuildOrthoShadowProjectionMatrix() 
+<LI>BuildLSPSMProjectionMatrix() 
+<LI>ComputeVirtualCameraParameters() 
+<LI>I added a bunch of utility functions to the utility files. My overall target 
+is to get rid of both utiltiy files at some point.</LI></DIR>
+<LI>(grcore) Provided a callback function that allows grcTexture to know in 
+which effect(s) it is being used. useful for texture-streaming. 
+<DIR>
+<LI>Added grcTexture::SetEffectInfo() 
+<LI>This function is called when an effect is selecting this grcTexture. the 
+idea is that through this function grcTexture gets a chance to know in which 
+effect(s) this texture is used. this can be helpful if you had a 
+streamable-texture that would update the texture-pointer in all effects that use 
+this texture, once the texture has become resident.</LI></DIR>
+<LI>(sample_grspeedtree_rmDraw) Added a widget to lock the camera in place for 
+the lod calculations. Good for visualizing the frustum culling. 
+<LI>(rmcore) Added new function for setting the edge model for a drawable 
+<DIR>
+<LI>Added SetEdgeModel()</LI></DIR>
+<LI>(grcore) Added GetUnclippedWindow() - returns unclipped viewport parameters, 
+whereas GetWindow() returns possibly clipped viewport parameters. 
+<LI>(grlspshadowmap) Added functions that keep track of the instance. The 
+light-space perspective shadow map interface offers now the following publicly 
+available functions: 
+<DIR>
+<LI>void InitShaders(const char *path); <BR>void CreateRenderTargets(int iWidth, 
+int iHeight);<BR>void DeleteRenderTargets(void);<BR>void 
+RenderIntoShadowMap(void); 
+<LI>// keep track of the instance<BR>static void Init();<BR>static void 
+Terminate();<BR>static LiSPSM *GetInstance() {return sm_instance;}</LI></DIR>
+<LI>(shaders) Use relative instead of absolute path to invoke "real" 
+makeshader.bat 
+<LI>(grcore) Added batching of grcDrawLabel commands, allowing world-space text 
+to be held in the batcher buffer<A 
+href="http://www.badgerbadgerbadger.com/"><U><FONT 
+color=#0000ff>.</U></FONT></A> In particular, the type labels I wanted to apply 
+to fragment objects now come through correctly. 
+<LI>(grcore) Documented the grcEffect class. 
+<LI>Offsite erwin (grcore) when grcDevice::InitClass() fails due to the missing 
+"rage_im" default shader, we are outputting the full path-name to give the user 
+a better hint of why it failed 
+<LI>(grcore) Added Set/GetRender/SamplerState API to grcEffect which lets you 
+control the states that the effect system will restore to. Also moved the 
+variable/technique/annotation enumerants into the rage namespace as had been 
+originally intended. 
+<LI>(grcore) Added grcbsAlphaSubtract, which is defined as: 
+<DIR>
+<LI>GRCDEVICE.SetRenderState(D3DRS_SRCBLEND, D3DBLEND_SRCALPHA); 
+<LI>GRCDEVICE.SetRenderState(D3DRS_DESTBLEND, D3DBLEND_ONE); 
+<LI>GRCDEVICE.SetRenderState(D3DRS_BLENDOP, D3DBLENDOP_REVSUBTRACT);</LI></DIR>
+<LI>(grlspshadowmap)<FONT color=#000080> A</FONT>dded more functions to access 
+data. Now we have the following functions available. 
+<DIR>
+<LI>void InitShaders(const char *path); <BR><BR>// if the device changes or the 
+user wants a different resolution: <BR>// delete and create new shadow 
+map<BR>void CreateRenderTargets(int iWidth, int iHeight);<BR>void 
+DeleteRenderTargets(void);<BR><BR>void RenderIntoShadowMap(void);<BR><BR>// set 
+the shadow entities<BR>void 
+SetShadowEntities(atArray&lt;ragesamples::SimpleWorldEntity*&gt; Entities) 
+{m_ShadowEntities = Entities;}<BR><BR>// get/set number of shadow 
+entities<BR>u32 GetNumberOfShadowEntities() const {return 
+m_NumOfShadowEntities;}<BR>void SetNumberOfShadowEntities(u32 i) 
+{m_NumOfShadowEntities = i;}<BR><BR>// switching unit clipping on/off<BR>bool 
+GetBUniteClip() const {return m_bUnitCubeClip;}<BR>void SetBUniteClip(bool b) 
+{m_bUnitCubeClip = b;}<BR><BR>// set/get slope scale bias<BR>float 
+GetBiasSlope() const {return m_fBiasSlope;}<BR>void SetBiasSlope(float f) 
+{m_fBiasSlope = f;}<BR><BR>// set/get depth bias value<BR>u32 GetDepthBias() 
+const {return m_iDepthBias;}<BR>void SetDepthBias(u32 i) {m_iDepthBias = 
+i;}<BR><BR>// set/get nopt weight<BR>float GetNoptWeight() const {return 
+m_fLSPSM_NoptWeight;}<BR>void SetNoptWeight(float f) {m_fLSPSM_NoptWeight = 
+f;}<BR><BR>// set the view matrix from the camera<BR>void 
+SetCameraViewMatrix(Matrix44&amp; m) {m_View = m;}<BR><BR>// static 
+functions<BR>// keep track of the instance<BR>static void Init();<BR>static void 
+Terminate();<BR>static LiSPSM *GetInstance() {return 
+sm_instance;}</LI></DIR><B><FONT face=Arial color=#0000ff></LI></DIR>
+<DIV>Parser</DIV>
+<DIR></B></FONT>
+<DIR>
+<LI>(parsercore) - WriteEscapedString handles a null string pointer 
+now.</LI></DIR><FONT face=Arial color=#0000ff size=2></FONT><B><FONT face=Arial 
+color=#0000ff></DIR>
+<DIV>RAG and Bank</DIV>
+<DIR></B></FONT><FONT color=#000080>
+<LI>(</FONT>bank) - Added ability to place widget bank using parameters -bankx 
+and -banky 
+<LI>(rag) - Added set methods to the widgets. Setting a widgets value will 
+update all widget visibles and the remote value. 
+<LI>(ragKeyFrameEditor) 
+<DIR>
+<LI>It's now possible to move all selected points at once 
+<LI>Hooked up slidercontrols for smart 2-way communication and fine tuneing 
+<LI>Added Undo feature 
+<LI>Added x/y range to keyframe editor 
+<LI>Clamp values to range 
+<LI>Dragging and adding points respect range values and screen space pegs 
+<LI>Visualize the 0 line 
+<LI>Added hooks for when data should be compressed 
+<LI>Added stubbed function for compressing data</LI></DIR>
+<LI>(ragCore) 
+<DIR>
+<LI>Added FindWidgetsFromPath and FindFirstWidgetFromPath methods to search a 
+widget tree. FindWidgetsFromPath returns all widgets with the matching path 
+name, or null if none are found. FindFirstWidgetFromPath returns either a widget 
+or null 
+<LI>Added Widget.ToString()</LI></DIR>
+<LI>(rag) 
+<DIR>
+<LI>Added new method BankManager.SendDelayedPing. This sends a ping message to 
+an application that won't be responded to until the next frame. When the 
+response is recieved, the bank manager calls a callback. 
+<LI>The particle editor main window uses SendDelayedPing to rebuild the list 
+view once an emitter has been created or loaded. 
+<LI>Also added a 100ms timer to the particle editor window to update the profile 
+info.</LI></DIR>
+<LI>(bank) Added a new message that bkManager responds to: PING. The payload for 
+ping is a u32 for data and a bool for whether or not the response should be 
+delayed. If the bool is false, the manager responds immediatly, otherwise it 
+responds on the next frame. The response contains the same data that the request 
+contained.<B><FONT face=Arial color=#0000ff></LI></DIR>
+<DIV>Scripting </DIV>
+<DIR></B></FONT>
+<LI>(scriptcompiler) Allow implicit conversion from enumerant to an integer when 
+used as an array index and a FOR loop counter, allowing code like: ENUM FIRST, 
+SECOND, THIRD ENDENUM 
+<LI>(scriptcompiler) Allow arbitrary integer expressions for initial count in 
+REPEAT block.<FONT color=#000080> 
+<LI>(</FONT>script) Script compiler now depends on math library because of use 
+of Vector3 class. 
+<DIR>
+<LI>Modified the wrapper code to no longer attempt to cast a float[3] to a 
+Vector3&amp;, because that doesn't account for VECTORIZED_PADDING or the 
+required alignment. Instead, augment scrThread::Info class with some helper 
+logic that emulates reference parameters with a copyin/copyout process 
+instead.</LI></DIR>
+<LI>(bin, SanScriptParser) Added ENUM_TO_INT so that it'll show up in 
+intellisense and it'll be syntax highlighted in the scripting edito 
+<LI>(scriptcompiler, script) Added ENUM_TO_INT operator which will convert an 
+enumerant directly into an integer for special situations (like debug printouts, 
+etc). Also updated documentation.<FONT face=Arial size=2></FONT><B><FONT 
+face=Arial color=#0000ff></LI></DIR>
+<DIV>AI</DIV>
+<DIR></B></FONT>
+<LI>(aicover, ainavigationbuild, sample_aicover, tools) Remove support for the 
+old XML cover format.<FONT color=#000080> 
+<LI>(</FONT>ainavigation) The internal hierarchy setup function for 
+navLevelGridWorld now allocates a culled node buffer for the path-objects 
+hierarchy space, in addition to the others it was allocating already (for the 
+normal hierarchy space and its subspaces). 
+<LI>(ainavigation) 
+<DIR>
+<LI>Added a simple manager for named path object types corresponding to props, 
+and made it able to load and save data from XML files using 'parser'. 
+<LI>Made navPathObjectPropBaseType derive from aiRefCountingBase. Since the ref 
+count is initialized to 0 and it's only used for extra safety, there is no rush 
+for its users to make full use of it. 
+<LI>These changes should only extend functionality, so old code should work like 
+before.</LI></DIR><B><FONT face=Arial color=#0000ff></LI></DIR>
+<DIV>Resouring / Paging / Streaming </DIV>
+<DIR></B></FONT>
+<LI>(paging) Check g_ByteSwap, not __RSC, when deciding whether to enable the 
+"missing delete" warning. This allows "dual mode" code to not have to delete the 
+underlying object if it's already byte-swapped it.<B><FONT face=Arial 
+color=#0000ff></LI></DIR>
+<DIV>Networking</DIV>
+<DIR></B></FONT><FONT color=#000080>
+<LI>(</FONT>sample_net_physics, sample_physics) 
+<DIR>
+<LI>Added additional functionality to the managed net framework, specificly with 
+object updates and authority negotation 
+<LI>Added more robust time filtering for net time, filters out bad pings getting 
+processed in one timestep on remote side. 
+<LI>Tweaked rigid net objects so they enter sleep state uniformly across the 
+network. 
+<LI>Added update scope for controlling object updates. 
+<LI>Changed line in demoworld update to correctly accumulate evauated physics 
+time</LI></DIR>
+<LI>(net) 
+<DIR>
+<LI>Added RebindMaster() 
+<LI>Added GetPriority() 
+<LI>Added GetBaseBitOffset() 
+<LI>Added ReadBits(), WriteBits() 
+<LI>SetWriteBuffer() and SetReadBuffer() now take all buffer sizes and offsets 
+in bits instead of bytes.</LI></DIR>
+<LI>(net) Added support for reading/writing arbitrary strings of bits. 
+<DIR>
+<LI>Added WriteBits(), WriteBitsAt() 
+<LI>Added ReadBits(), ReadBitsAt() 
+<LI>Added PeekBits(), PeekBitsAt()</LI></DIR>
+<LI>(net) All functions that previously took a netSyncData parameter now take a 
+netBitBuffer parameter. 
+<LI>(net) 
+<DIR>
+<LI>Added function to syncobject IsInSyncManager() to check for inclusion in the 
+sync system. 
+<LI>Changed line in netSyncManager::ReceiveSync to calucate the readsize alittle 
+differently. 
+<LI>Passed missing param into remove slave in netSynManager.h</LI></DIR>
+<LI>(sample_net_physics, sample_physics) 
+<DIR>
+<LI>Added more functionality for reseting the world 
+<LI>Added support for fixed frame mode only works for client right now 
+<LI>Added additional callbacks in demoworld for the net code 
+<LI>Added event broadcasting functionality for sending messages to 
+non-authortive remote objects.</LI></DIR><B><FONT face=Arial 
+color=#0000ff></LI></DIR>
+<DIV>Audio </DIV>
+<DIR></B></FONT>
+<LI>(audiodriver) 
+<DIR>
+<LI>Updated XACT 2 driver to use the latest version of XACT for PC. This has the 
+added bonus of getting rid of that stupid hard-coded #include path since XACT is 
+now officially part of DirectX. This also means the appropriate DLLs will 
+automatically be in the right place as well as the import libs, etc.<B> 
+<DIR>
+<LI>NOTE:</B> The next version of RAGE (WR149) will require the October 2005 
+DirectX 9.0c update, but you're then free to get rid of any old XACT beta 
+installations and DLLs that might be laying around (in a project AB repository 
+or elsewhere etc.)</LI></DIR></LI></DIR>
+<LI>(audiocommand, audiodriver, audiocontrol) Added two new static speaker 
+routings; one for mono LFE data only and one for stereo data to be routed to the 
+rears as well as the LFE (this complements the SPEAKER_ROUTING_FRONT_STEREO_LFE 
+routing that already existed.) 
+<DIR>
+<LI>Added<B> rage::SPEAKER_ROUTING_LFE_ONLY</B> 
+<LI>Added<B> rage::SPEAKER_ROUTING_REAR_STEREO_LFE</LI></DIR></B>
+<LI>(audiodriver, audiocommand) 
+<DIR>
+<LI>Implemented a dual shelving filter DSP effect (high shelf, low shelf, or 
+both) for Xenon. Obviously the low and high shelf cutoff frequencies are 
+adjustable as well as the boost or cut of each. There is also an overall gain 
+control for the filter as well as a "slope" control for adjusting the filter 
+slope over the transition band(s). 
+<LI>Added several new effect parameters to the rage::EffectParameters enum for 
+manipulating the filter. 
+<LI>PARAM_HIGHCUT and PARAM_LOWCUT parameters have had "FREQ" appended to their 
+names to make it clear that these are cutoff frequencies and not gain 
+parameters. 
+<LI>Added 3 new modes to the rage::FilterModes enum for the shelving filter. 
+<LI>Fixed a bug where the voice output of an effect was set numerous times 
+unnecessarily because the function was being called inside a per-channel loop 
+rather than after. 
+<DIR>
+<LI>Added:<BR><B>PARAM_HIGHGAIN</B>,<BR><B>PARAM_LOWGAIN</B>, 
+and<BR><B>PARAM_SLOPE</B><BR>to the <B>rage::EffectParameters</B> enum. 
+<LI>Added:<BR><B>FILTER_MODE_LOW_SHELF</B>,<BR><B>FILTER_MODE_HIGH_SHELF</B>, 
+and<BR><B>FILTER_MODE_DUAL_SHELF</B><BR>to the <B>rage::FilterModes</B> enum. 
+<LI>Changed:<BR><B>PARAM_HIGHCUT</B> to <B>PARAM_HIGHCUTFREQ</B> 
+and<BR><B>PARAM_LOWCUT</B> to <B>PARAM_LOWCUTFREQ</B><BR>in the 
+<B>rage::EffectParamters</B> enum</LI></DIR></LI></DIR>
+<LI>(sample_audio) Modifications to test/demo the new shelving filter effect. 
+<B>Requires latest</B> of: alienbrain://SANRAGE/rage/assets/audio/effects.list 
+<LI>(audiodriver) 
+<DIR>
+<LI>Added support for applying the new shelving EQ as a mastering effect. If 
+used in a !__FINAL build, it is inserted in the mastering fx chain prior to the 
+peak meter effect. 
+<LI>A new line is now required at the top of the <B>$/audio/effects.list</B> 
+file. The format is "MASTER_SHELVING_EQ [0 | 1]". If the value is 0, the effect 
+is not created. Otherwise, the effect is created but is initially disabled (in 
+bypass) until an application calls the <B>audManager::EnableEffect()</B> method. 
+An example can be seen at alienbrain://SANRAGE/rage/assets/audio/effects.list 
+<LI>The pre-existing <B>EFFECT_INDEX_MASTERING</B> #define can be used to 
+interact with this effect via the standard audManager effect methods. 
+<LI>Changed the proper name of the shelving filter effect (used for 
+instantiation as a regular submix voice effect) from "Shelving" to "ShelvingEQ" 
+to be more clear .</LI></DIR>
+<LI>(sample_audio) Changed the sample to test/demonstrate the shelving EQ as a 
+mastering effect. 
+<DIR>
+<LI>Requires latest of: 
+alienbrain://SANRAGE/rage/assets/audio/effects.list</LI></DIR><FONT 
+face=Arial></FONT><B><FONT face=Arial color=#0000ff></LI></DIR>
+<DIV>Physics </DIV>
+<DIR></B></FONT>
+<LI>(fragment, fragmentnm, lib, sample_naturalmotion, srorc) 
+<DIR>
+<LI>Integrated NaturalMotion into fragment, by creating a new module in the 
+naturalmotion top-level directory called fragmentnm. There is also a new viewer 
+for NM/fragment assets, called viewfragnm. 
+<LI>The bulk of the intelligence is in a new class derived from fragInst, called 
+fragInstNM. Users will derive their character instances from fragInstNM in order 
+to take advantage of this new module. 
+<LI>The current state is that the basic functionality is all there, but there 
+are a few bugs. It's not ready for use yet, the main problem being that I can't 
+get it to create the character away from the world origin. I'm checking it in 
+now in order to be able to send it to NaturalMotion for them to fix some 
+problems. 
+<LI>The viewer for fragment/NaturalMotion assets is: 
+naturalmotion\tools\viewfragnm/viewfragnm.sln </LI></DIR>
+<LI>(physics) Added additional functionality to atFixedBitset class, specificly 
+for bitcounting, equality testing, set tests and retriving the index of an 
+arbitary on bit. 
+<LI>(phcore) Added the ability to load and save the default material. Note: it 
+has to be in your materials.list file for the load to actually work. 
+<LI>(profile, physics) 
+<DIR>
+<LI>Added parameters to profile draw items' Begin member function that control 
+automatic performance of the two most oft-repeated things you need to do when 
+profile drawing: turning off lighting and setting the world matrix to identity. 
+By default, now, those two things are done for you, if you don't want them done 
+you should provide false for the parameter(s). 
+<LI>Used the new parameter in the physics drawing where I don't want lighting 
+turned off for me. 
+<DIR>
+<LI>By default, profile draw items' Begin automatically turns off lighting and 
+sets the world matrix to identity. Parameters were added to override this 
+behavior</LI></DIR></LI></DIR>
+<LI>(sample_physics) Added callback through a functor to notifty external 
+systems of a world reset. 
+<LI>(grlspshadowmap) Added a method to count entities that should be shadow 
+casters 
+<LI>(lib, fragment, fragmentnm, physics, viewfragnm) - 
+<DIR>
+<LI>Fixed problem with applying the tuned damping constants of fragment types, 
+only the X component of the first value was taking effect. 
+<LI>Added a LosingCacheEntry to fragInst, which is used by fragmentnm to recycle 
+the agent. It's not working yet though, needs some attention from NM. 
+<LI>New libs from NM, that work better with recent code changes. Also added a 
+new function to phInst, GetNMAgentID, which will prevent them from having to 
+store their agent ID in the user data field. 
+<LI>Changed viewfragnm to load an animation at start, and to give the character 
+an initial non-identity matrix. This will help demonstrate some problems. 
+<LI>Added a call to the NM message Get_Animation_Pose, which is supposed to 
+transfer motion animation pose info into the NM agent. Unfortunately, it's not 
+working, it is reporting incorrectly that the agent doesn't exist. Yet something 
+else that NM needs to fix.</LI></DIR>
+<LI>(sample_rope) Added a rope ponytail page to sample_rope<B><FONT face=Arial 
+color=#0000ff></LI></DIR>
+<DIV>Terrain</DIV>
+<DIR></B></FONT>
+<LI>(demeshtools) 
+<DIR>
+<LI>Added new (untested) option -highlod for specifing the highest detail LOD 
+you want to view. 
+<LI>Example: demesh_view_bdam.exe -lod 6 -highlod 2<BR>This will only show tiles 
+in LODs 2 through 6.</LI></DIR><FONT face=Arial></FONT><B><FONT face=Arial 
+color=#0000ff></LI></DIR>
+<DIV>Animation</DIV>
+<DIR></B></FONT>
+<LI>(mfruntime, mffactory) 
+<DIR>
+<LI>Updated feature detection tool to support footplants cut of by start and end 
+of clip. 
+<LI>Refactored sampler, translator and misc hardcodings for StrafeLoop into 
+StrafeAimLoop &amp; StrafeNoAimLoop.</LI></DIR>
+<LI>(cranimation) Modified crAnimTrack::ConvertTrackNameToIndex at request of 
+Greg Smith, R*North. 
+<DIR>
+<LI>Now recognises projectData as a known track, that maps to 
+TRACK_FIRST_RESERVED_FOR_PROJECT_USE. Also matches the start of the string with 
+the known track string, and uses any remainder as an integer offset to the track 
+index.</LI></DIR>
+<LI>(crskeleton) Added crSkeleton::ResetOffsets(), at request of Jon Ashcroft, 
+R*North. Resets offsets in skeleton local matrices to default values. 
+<DIR>
+<LI>crSkeleton::ResetOffsets() [ADDED]</LI></DIR>
+<LI>(crbody) Significant changes to fix Xenon resource building on PC.<B><FONT 
+face=Arial color=#0000ff></LI></DIR>
+<DIV>Particles</DIV>
+<DIR></B></FONT>
+<LI>(rmptfxtuner) "Mock functional" rmptfx tuner 
+<B>base\tools\rmptfxtuner</B>\rmptfxtuner.sln 
+<LI>(rmptfx)<FONT color=#000080> A</FONT>dded an m_PtxRule member to 
+stdKeyframeData 
+<DIR><FONT face=Arial color=#000080 size=2>
+<P><FONT 
+color=#000000></FONT>&nbsp;</P></DIR></LI></DIR></FONT><BR><BR></BODY></HTML>

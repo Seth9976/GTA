@@ -1,0 +1,17 @@
+ENUM TEST
+	A,
+	B,
+	USING "test101a.sch"
+ENDENUM
+
+
+STRUCT TEST2
+	INT AA
+	USING "test101b.sch"
+ENDSTRUCT
+
+SCRIPT
+USING "test101c.sch"
+	D = D + 1
+ENDSCRIPT
+

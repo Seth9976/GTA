@@ -1,0 +1,1 @@
+fileIn ( RsConfigGetWildWestDir() + "script/3dsMax/Lighting/RSsetShadowAtrributesTool.ms")

@@ -1,0 +1,1 @@
+RPFChecker.exe -all -ignore ignore.txt -output all_errors.txt x:/gta5/build/dev_gen9_sga/ x:/gta5/titleupdate/dev_gen9_sga/

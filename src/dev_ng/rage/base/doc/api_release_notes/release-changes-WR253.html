@@ -1,0 +1,290 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR253 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.2900.3199" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Michael Erickson<BR><B>Sent:</B> Thursday, November 08, 2007 
+4:39 PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> 
+RAGE - WR253 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P><FONT face="Times New Roman">RAGE users,</FONT> </P>
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the WR253 release of RAGE.&nbsp; 
+</FONT><BR><FONT face="Times New Roman" color=#000000>This list is intended to 
+capture changes that end-users of Rage should be aware of – e.g. changes to 
+</FONT><BR><FONT face="Times New Roman" color=#000000>API, functionality, module 
+structure, resource versions, command-lines, code semantics, supported external 
+tools,</FONT><FONT face="Times New Roman" color=#0000ff></FONT> <FONT 
+face="Times New Roman" color=#000000>etc.&nbsp; </FONT></P>
+<P><FONT 
+face="Times New Roman">_____________________________________________</FONT> </P>
+<P><B><FONT face=Arial color=#0000ff>Miscellaneous</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([121437]&nbsp; gcm info text 
+  license cell development_basic)</FONT> <FONT face="Times New Roman">Final 
+  release of SDK 2.00; only some docs and minor GCM header changes.</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([121472]&nbsp; zlib)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">XCOMPRESS_LZXNATIVE_VERSION_MINOR 
+    apparently changed in Nov XeDK, so to avoid having to recompress gigabytes 
+    of existing data, I nerfed the format check because old data still appears 
+    to load properly. </FONT>
+    <LI><FONT face="Times New Roman">(On the compression side, we use a 
+    different version of the header file for legacy reasons and it will continue 
+    to use the old version number even with new libraries)</FONT> 
+    <LI><FONT face="Times New Roman">Fixes immediate crash loading any Xenon 
+    resource under November XeDK.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([121498]&nbsp; Properties 
+  ActiproSoftware Lexers SimpleAddon TestApplication-CSharp.Net20 QuickStart 
+  )</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Upgrade to ActiproSoftware SyntaxEditor 
+    4.0.262 </FONT>
+    <LI><B><FONT face="Times New Roman">BUGS FIXED</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">NullReferenceException in 
+      ActiproSoftware.SyntaxEditor.VisualStudio2005SyntaxEditorRenderer.MeasureLineNumberMarginWidth(...)</FONT> 
+      </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([121689]&nbsp; forms lib)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/121683?ac=10"><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>121683</FONT></U></B></A><B><U></U></B><U></U><U></U> 
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 121683 by 
+    charles@CEUBA on 2007/11/07 10:27:28</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Enabled keyboard 
+      accelerators to make it easier and quicker to edit an action tree. 
+      Currently supported accelerators:</FONT> 
+      <UL>
+        <LI><FONT face="Times New Roman" color=#000000>Ctrl+A - New 
+        ActionNode</FONT> 
+        <LI><FONT face="Times New Roman" color=#000000>Ctrl+B - New Bank</FONT> 
+        <LI><FONT face="Times New Roman" color=#000000>Ctrl+F - New File 
+        Reference</FONT> 
+        <LI><FONT face="Times New Roman" color=#000000>F2 - Rename Node</FONT> 
+        <LI><FONT face="Times New Roman" color=#000000>Ctrl +X - Cut</FONT> 
+        <LI><FONT face="Times New Roman" color=#000000>Ctrl+C - Copy</FONT> 
+        <LI><FONT face="Times New Roman" color=#000000>Ctrl+V - Paste</FONT> 
+        <LI><FONT face="Times New Roman" color=#000000>Del - Delete</FONT> 
+      </LI></UL>
+      <LI><FONT face="Times New Roman" color=#000000>These are also listed in 
+      the right-click context menu, in case you forget.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([121762]&nbsp; forms generated lib)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 121749 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Removed keyPressEvent and 
+    keyReleaseEvent virtual overrides, and implemented their hotkeys in a more 
+    straightforward manner. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>After deleting nodes, select 
+    the current item. This prevents the ActionTree view from ending up with 
+    nothing selected, which was happening in some situations. Makes it easier to 
+    edit your ActionTree with hotkeys. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Never allow the global bank 
+    to be deleted.<BR></FONT></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tools</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([121329]&nbsp; drvtool)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">DrVGui.vcproj cleanup: </FONT>
+    <LI><FONT face="Times New Roman">Fixed broken links to images </FONT>
+    <LI><FONT face="Times New Roman">Moved *.ui.h files out of "Source Files" 
+    and into "Forms", so they're easy to match up with their corresponding *.ui 
+    file </FONT>
+    <LI><FONT face="Times New Roman">Removed datamemberstring.ui.h, because it 
+    doesn't exist </FONT>
+    <LI><FONT face="Times New Roman">Added trackslistcreateview.ui.h, because it 
+    does exist and is being #included </FONT>
+    <LI><FONT face="Times New Roman">Removed .moc files that don't exist </FONT>
+    <LI><FONT face="Times New Roman">drvtool_2005.vcproj cleanup:</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Removed reference to application.h, which 
+      actually lives in drvToolInclude, not drvtool.</FONT> 
+  <BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Graphics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([121366]&nbsp; grcore)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>INTEGRATED CHANGESET 
+    </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/121363?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>121363</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 121363 by 
+    rmack@RMACK2-mc4 on 2007/11/02 16:28:30</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Re-use Alloc'd temp buffer 
+      for subsequent labels in the batcher if the existing buffer is big enough, 
+      otherwise we end up trying to allocate more stack space for every label 
+      being drawn in the batcher which quickly gobbles up our render thread 
+      stack space.</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman" color=#000000>DE approved</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([121184]&nbsp; grcore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added global booleans to control depth 
+    replace, pixel kill and TXP-&gt;TEX demotion for fragment shaders. </FONT>
+    <LI><FONT 
+    face="Times New Roman">g_EnableDepthReplace<BR>g_EnablePixelKill<BR>g_EnableTexpToTexDemotion</FONT> 
+
+    <LI><FONT face="Times New Roman">Currently depth replace and pixel kill are 
+    costing us about 2ms in the Wilderness demo</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([121182]&nbsp; grpostfx 
+  sample_wilderness)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added RenderFogPass() which decouples 
+    rendered post processing fog from the post processing stage. </FONT>
+    <LI><FONT face="Times New Roman">Added test code for it to sample 
+    wilderness.</FONT> 
+    <LI><FONT face="Times New Roman">Also added shader for alpha blended pp fog. 
+    This allows for PP fog which doesn't require a resolve on the 360.</FONT> 
+    <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>RAG and Bank</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([121495]&nbsp; profile 
+  RageCore tools ragProfiler Properties qa rageToolBuilderScripts)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Rag Profiler</FONT> 
+    <LI><FONT face="Times New Roman">Run the game with -profilerrag on the 
+    command line. Open the Profiler View via Rag's Plugins menu. You can open as 
+    many windows as you want, but at the cost of performance. .Net is 
+    notoriously slow at drawing, but if you keep them stacked on top of each 
+    other so only one is showing at any given time, things aren't as bad.</FONT> 
+    </LI></UL>
+  <LI><FONT face="Times New Roman">([121566]&nbsp; ragScriptEditor 
+  ragScriptEditorShared)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">BUGS FIXED</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">System.ArgumentException in 
+      ragScriptEditorShared.ScriptEditor.SaveDocumentOutline because more than 
+      one node in the Document Outline had the same FullPath. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">USER INTERFACE CHANGES</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <LI><FONT face="Times New Roman">While fixing this bug, included the 
+    Document Outline state for each Text Editor when the program is 
+    closed.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([121672]&nbsp; rag Properties)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">BUGS FIXED</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">The File -&gt; Recent Layouts' displayed 
+      file names were jacked up. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">USER INTERFACE CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">The items in File -&gt; Recent Layouts is 
+      remembered. </FONT>
+      <LI><FONT face="Times New Roman">The last layout loaded is remembered. If 
+      not found, fall back to the default layout name in the UserPrefsDir. If 
+      that is not found, fall back to default layout name in the Main 
+      Application's directory. Otherwise, no layout is loaded. 
+    </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([121685]&nbsp; ragUi)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">USER INTERFACE CHANGES</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">If someone creates a read-only slider 
+      widget by setting Step to 0, they shouldn't have to specify valid minimum 
+      and maximum values in order to avoid any ArgumentOutOfRangeExceptions or 
+      the like.</FONT> <BR><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>AI</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([121594]&nbsp; aicore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated change #121587 and #121592 from 
+    RDR2: </FONT>
+    <LI><FONT face="Times New Roman">Added support to the aiGuid template, so 
+    that it can reallocate its slot array if needed, because the user has 
+    created more objects than requested in the InitClass() call. Before, it was 
+    a fatal error to exceed this. This is still just an option, which the user 
+    can turn on by calling aiGuid::ClassSetRealloc(), specifying how much the 
+    array grows per reallocation, and the threshold at which this happens 
+    (because of how available slots are found, there may be some performance 
+    benefit from always keeping a few slots open, reallocating before the array 
+    fills up). </FONT>
+    <LI><FONT face="Times New Roman">I also cleaned up a few minor things in 
+    these classes a bit. </FONT>
+    <LI><FONT face="Times New Roman">Fixed a minor issue with the new code in 
+    aiGuidManager::NewID(), as it would not work reliably if m_ReallocThreshold 
+    was ~0, due to how some slots may be reserved for special objects </FONT>
+    <LI><B><FONT face="Times New Roman">API changes</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Added aiGuid::ClassSetRealloc().</FONT> 
+      <BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Networking</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([121601]&nbsp; rline 
+  sample_snet)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">rlUpload tracks valid port ranges per SG 
+    now. </FONT>
+    <LI><FONT face="Times New Roman">sample_session does a find by sessionId in 
+    response to accepting an invite or joining via presense; this is just to 
+    demonstrate rlSessionFinder's find-bt-rlSessionInfo, and is not a fix for 
+    the Xenon issue MC4 has seen with it.</FONT> 
+    <LI><FONT face="Times New Roman">Fixed sample_session rlUpload::Init() call 
+    to new parameters.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([121616]&nbsp; rline)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">rlUpload no longer disconnects after each 
+    request completes; it now disconnects from the server if five seconds have 
+    gone by idle. This is primarily to cut down on overall time to perform 
+    chains of requests like Rate My Ride currently does.</FONT> 
+    <LI><FONT face="Times New Roman">Added rlWorker::IsPerforming(), which 
+    returns true if the worker is currently in its Perform() method.</FONT> 
+  </LI></UL>
+  <LI><FONT face="Times New Roman">([121591]&nbsp; rline)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">rlUpload support for multiple title servers 
+    behind a single SG. rlUpload::Init() now requires a port range. When 
+    connecting, it tries to find the highest port that is actually served, and 
+    once found it thereafter randomly selects from that range (and tries all 
+    ports within it if it fails to connect).</FONT> 
+    <LI><FONT face="Times New Roman">This is a first pass; currently it assumes 
+    all SGs point to the same title servers, which might not be the case. That 
+    will be fixed in next pass.</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([121255]&nbsp; physics)</FONT> 
+  <FONT face="Times New Roman">Made collisions keep elasticity per contact 
+  instead of averaging over the colliding group, for better simultaneous 
+  collisions on low-elasticity (pool table) and high-elasticity (pool table 
+  bumper) objects</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([121243]&nbsp; cloth)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Changes for cloth to support compressed 
+    vertices. This involved increasing the tolerance for a proximity test for 
+    vertices that occurs when remapping mesh verts to sim verts from SMALL_FLOAT 
+    (1.0e-6f) to 1e-4f. </FONT>
+    <LI><FONT face="Times New Roman">Also, the 
+    clothController::GenerateMeshBound needed to intialize the quantization for 
+    the bounds after iterating the verts to get the bounding box.</FONT> 
+    <LI><FONT face="Times New Roman">Approved by Justin (which is a good thing, 
+    since he pretty much wrote this code :)</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([121662]&nbsp; physics) Added inverse 
+  quantize with an accessor to the physics level's axis sweep broadphase, and 
+  made ActivateObject use that instead of quantize to enlarge the bounding box, 
+  to stop culling too many objects and to fix a replay divergence</FONT> 
+  <LI><FONT face="Times New Roman">([121648]&nbsp; fragment)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Breaking off a piece that is, itself, going 
+    to be articulated is not supported by the fragment system. Nonetheless, if 
+    you set up a prop such that that could happen, and it did happen, something 
+    would still break off, but that something was not anything particularly good 
+    or useful.</FONT> 
+    <LI><FONT face="Times New Roman">With this change, we no longer consider 
+    breaking at any point that would result in an articulated piece breaking 
+    off. Note also that we do not simply supress anything from breaking at all 
+    when it would have resulted in an articulated piece breaking off. The 
+    breaking forces are still propagated throughout the hierarchy as normal to 
+    give parts elsewhere in the hierachy (that would not result in an 
+    articulated piece of they broke off) the opportunity to break off.</FONT> 
+    </LI></UL>
+  <LI><FONT face="Times New Roman">([121758]&nbsp; sample_replay) Added a 
+  fragment prop page to sample_replay_physics</FONT> <BR></LI></UL></BODY></HTML>

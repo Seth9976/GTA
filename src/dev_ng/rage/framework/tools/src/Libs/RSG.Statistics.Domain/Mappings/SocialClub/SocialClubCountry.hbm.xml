@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping assembly="RSG.Statistics.Domain" namespace="RSG.Statistics.Domain.Entities.SocialClub" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="SocialClubCountry">
+    <!-- DomainEntityBase Properties -->
+    <id name="Id" generator="native" />
+    <property name="CreatedOn" not-null="true" />
+
+    <!-- SocialClubCountry Properties -->
+    <property name="CountryCode" not-null="true" index="CountryCodeIdx" />
+    <property name="Name" not-null="true" />
+  </class>
+</hibernate-mapping>

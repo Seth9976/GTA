@@ -1,0 +1,27 @@
+<?xml version='1.0'?>
+<!-- 
+ 	File: %RS_TOOLSCONFIG%/automation/notifcations/CodeBuilderNotifications.xml
+ 	
+	Author: Travis Primm <travis.primm@rockstarsandiego.com>
+ 	Date: 24 June 2013
+-->
+<recipients>
+	<branches>
+		<branch name="dev">
+			<emailrecipients>
+				<emailrecipient name="$owner" email="" rule="errors,completed"/>
+				<emailrecipient name="Travis Primm" email="travis.primm@rockstarsandiego.com" rule="all" />
+				<emailrecipient name="Kevin Weinberg" email="kevin.weinberg@rockstarsandiego.com" rule="all" />
+				<emailrecipient name="Tom Francis" email="tom.francis@rockstarsandiego.com" rule="all" />
+				<emailrecipient name="Jeffrey Tamayo" email="Jeffrey.Tamayo@rockstarsandiego.com" rule="errors, completed" />
+				<emailrecipient name="Sean Letts" email="sean.letts@rockstarsandiego.com" rule="errors, completed" />
+				<emailrecipient name="Hytham Morsy" email="hytham.morsy@rockstarsandiego.com" rule="errors, completed" />
+				<emailrecipient name="Sarah LaPenna Onheiber" email="sarah.lapenna@rockstarsandiego.com" rule="errors, completed" />
+				<emailrecipient name="Eric Smith" email="eric.smith@rockstarsandiego.com" rule="errors, completed" />
+			</emailrecipients>
+			<bugrecipients>			
+				<bugrecipient rule="errors" owner="*Tools*" qa="tfrancis" reviewer="kweinberg" cc="sletts;jtamayo" component="Tools" class="A" priority="1 - HIGH" tag="Asset Error" estimatedTime="-1.0"/>
+			</bugrecipients>
+		</branch>
+	</branches>
+</recipients>

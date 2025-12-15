@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ProjectControl version="1.0">
+	<project root="x:\gta5\"/>
+	
+	<!-- Paths to executables -->
+	<exe>
+	</exe>
+	
+	<continuous>
+		<mailer ini="mailer.ini"/>
+		<!-- <slack ini="slack.ini"/> -->
+		<p4 ini="p4.ini"/>
+		
+		<data name="Checkout Files">
+			<batch name="Checkout files">
+				<command dir="tools_ng\script\util\BuildDept\GTA5_NG_BuildTool_V2\Batchfiles_Automation" cmd="PreBuild_Files_Checkout.bat" args="dev_ng_live_release"/>
+			</batch>
+		</data>
+		
+		<!--
+		<branch src="dev_ng_live" titleupdate="dev_ng_live" platform="Prospero;Scarlett">
+			<data name="Generate Cache Files $(src)" packagename="$(src)">
+				<task name="Start SysTrayRFS" function="StartProcess" args="x:\gta5\tools_ng\bin\SysTrayRfs.exe"/>
+				<batch name="Generate PS4 Debug Cache">
+					<command dir="patches\ps4\package\$(src)\gta5-orbis" cmd="RunOrbis.bat" args=""/>
+				</batch>
+				<batch name="Generate PS4 Release Cache">
+					<command dir="patches\ps4\package\$(src)\gta5-orbis" cmd="RunOrbis.bat" args="release dev_ng_live"/>
+				</batch>
+				<batch name="Generate XBSX Debug Cache">
+					<command dir="patches\xboxone\package\$(src)\gta5-durango" cmd="RunDurango.bat" args=""/>
+				</batch>
+				<batch name="Generate XBSX Release Cache">
+					<command dir="patches\xboxone\package\$(src)\gta5-durango" cmd="RunDurango.bat" args=""/>
+				</batch>
+			</data>
+		</branch>
+		-->
+		
+		<branch name="Packages">
+			<data name="Package Orbis" packagename="$(src)">
+				<batch name="Pack Orbis">
+					<command dir="patches\ps4" cmd="PackOrbisPatch_Automated.bat" args=""/>
+				</batch>
+				<batch name="Pack Durango">
+					<command dir="patches\xboxone" cmd="PackDurangoPatch_Automated.bat" args=""/>
+				</batch>
+			</data>
+		</branch>
+
+		
+		<branch src="dev_ng_live">
+			<data name="Update package list $(src)">
+				<batch name="Update package lists">
+					<command dir="tools_ng\script\util\BuildDept\GTA5_NG_BuildTool_V2\Batchfiles_Automation" cmd="Update_RPF_Package_lists.bat" args="dev_ng_live"/>
+				</batch>
+			</data>
+		</branch>
+		
+		<branch src="dev_ng_live" titleupdate="dev_ng_live" platform="Orbis;Durango">
+			<data name="Copy Packages $(src)" >
+				<batch name="Copy Orbis Package to Resilio">
+					<command dir="tools_ng\script\util\BuildDept\GTA5_NG_BuildTool_V2\Batchfiles_Automation" cmd="Copy_PreBuild_To_Resilio.bat" args="dev_ng_live Orbis" />
+				</batch>
+				<batch name="Copy Durango Package to Resilio">
+					<command dir="tools_ng\script\util\BuildDept\GTA5_NG_BuildTool_V2\Batchfiles_Automation" cmd="Copy_PreBuild_To_Resilio.bat" args="dev_ng_live Durango" />
+				</batch>
+				<batch name="Copy Orbis Package to Distro">
+					<command dir="tools_ng\script\util\BuildDept\GTA5_NG_BuildTool_V2\Batchfiles_Automation" cmd="Copy_PreBuild_Deployed_To_Distribution.bat" args="dev_ng_live Orbis" />
+				</batch>
+				<batch name="Copy Durango Package to Distro">
+					<command dir="tools_ng\script\util\BuildDept\GTA5_NG_BuildTool_V2\Batchfiles_Automation" cmd="Copy_PreBuild_Deployed_To_Distribution.bat" args="dev_ng_live Durango" />
+				</batch>
+			</data>
+		</branch>
+
+		<branch src="dev_ng_live" titleupdate="dev_ng_live" platform="Orbis;Durango">
+			<data name="Copy Release Packages $(src)" packagename="$(src)">
+				<batch name="Copy Orbis Package to Resilio">
+					<command dir="tools_ng\script\util\BuildDept\GTA5_NG_BuildTool_V2\Batchfiles_Automation" cmd="Copy_Deployed_To_Resilio.bat" args="dev_ng_live Orbis"/>
+				</batch>
+				<batch name="Copy Durango Package to Resilio">
+					<command dir="tools_ng\script\util\BuildDept\GTA5_NG_BuildTool_V2\Batchfiles_Automation" cmd="Copy_Deployed_To_Resilio.bat" args="dev_ng_live Durango"/>
+				</batch>
+				<batch name="Copy Orbis Package to Distro">
+					<command dir="tools_ng\script\util\BuildDept\GTA5_NG_BuildTool_V2\Batchfiles_Automation" cmd="Copy_Deployed_To_Distribution.bat" args="dev_ng_live Orbis"/>
+				</batch>
+				<batch name="Copy Durango Package to Distro">
+					<command dir="tools_ng\script\util\BuildDept\GTA5_NG_BuildTool_V2\Batchfiles_Automation" cmd="Copy_Deployed_To_Distribution.bat" args="dev_ng_live Durango"/>
+				</batch>
+			</data>
+		</branch>
+
+		<branch src="dev_gen9_sga">
+			<data name="Label Build $(src)" packagename="$(src)">
+				<batch name="Label Prebuild">
+					<command dir="tools_ng\script\util\BuildDept\GTA5_NG_BuildTool_V2\Batchfiles_Automation" cmd="PreBuild_Label.bat" args="dev_ng_live"/>
+				</batch>
+				<batch name="Label Current">
+					<command dir="tools_ng\script\util\BuildDept\GTA5_NG_BuildTool_V2\Batchfiles_Automation" cmd="GTA5_NG_Current Label.bat" args="dev_ng_live"/>
+				</batch>
+				<batch name="Label Version XXX">
+					<command dir="tools_ng\script\util\BuildDept\GTA5_NG_BuildTool_V2\Batchfiles_Automation" cmd="GTA5_NG_version_xxx label.bat" args="dev_ng_live"/>
+				</batch>
+			</data>
+		</branch>
+		<!--
+		<branch src="dev_ng_live" titleupdate="dev_ng_live">
+			<data name="Generate Master Packages $(src)" packagename="$(src)">
+				<batch name="Generate Orbis Shared Binary">
+					<command dir="patches\ps4\package\$(src)\gta5-orbis" cmd="MakeOrbisInstallPack_EU_SubMaster.bat" args=""/>
+					<command dir="patches\ps4\package\$(src)\gta5-orbis" cmd="MakeOrbisInstallPack_JA_SubMaster.bat" args=""/>
+					<command dir="patches\ps4\package\$(src)\gta5-orbis" cmd="MakeOrbisInstallPack_US_SubMaster.bat" args=""/>
+				</batch>
+				<batch name="Generate Durango XVC">
+					<command dir="patches\xboxone\package\$(src)\gta5-durango" cmd="MakeDurangoInstallPack_SubMaster.bat" args=""/>
+				</batch>
+			</data>
+		</branch>
+		-->
+		
+		<!--		
+		<branch src="dev_gen9_sga" titleupdate="dev_gen9_sga" platform="Prospero;Scarlett">
+			<data name="Copy Master Packages $(src)" packagename="$(src)">
+				<batch name="Copy Prospero Master to Distro">
+					<command dir="tools_ng\script\util\BuildDept\GTA5_NG_BuildTool_V2\Batchfiles_Automation" cmd="Copy_Masters_To_Distribution.bat" args="dev_ng_live Prospero" />
+				</batch>
+				<batch name="Copy Scarlett Master to Distro">
+					<command dir="tools_ng\script\util\BuildDept\GTA5_NG_BuildTool_V2\Batchfiles_Automation" cmd="Copy_Masters_To_Distribution.bat" args="dev_ng_live Scarlett" />
+				</batch>
+			</data>
+		</branch>
+		-->
+		
+	</continuous>
+</ProjectControl>

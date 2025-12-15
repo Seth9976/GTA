@@ -1,0 +1,1 @@
+@CALL automation_rebuild.bat %~n0 %1

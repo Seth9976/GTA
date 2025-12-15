@@ -1,0 +1,26 @@
+Project rageMaxRemoteConsole
+Template max_configurations.xml
+
+OutputFileName rageMaxRemoteConsole.gup
+ConfigurationType dll
+
+Define RAGEMAXREMOTECONNECTION_EXPORTS
+
+EmbeddedLibAll  comctl32.lib acap.lib biped.lib bmm.lib composite.lib core.lib crowd.lib CustDlg.lib edmodel.lib expr.lib flt.lib geom.lib gfx.lib gup.lib IGame.lib imageViewers.lib ManipSys.lib maxnet.lib Maxscrpt.lib maxutil.lib MenuMan.lib menus.lib mesh.lib MNMath.lib Paramblk2.lib particle.lib ParticleFlow.lib physique.lib Poly.lib RenderUtil.lib rtmax.lib SpringSys.lib tessint.lib viewfile.lib zlibdll.lib
+
+ForceInclude .\ForceInclude.h
+
+IncludePath $(RAGE_DIR)\base\src
+IncludePath $(RAGE_DIR)\base\tools\libs
+
+Files {
+	DLLEntry.cpp
+	ForceInclude.h
+	rageMaxRemoteConsole.cpp
+	rageMaxRemoteConsole.def
+	rageMaxRemoteConsole.h
+	rageMaxRemoteConsole.rc
+	resource.h
+	Win32Res.cpp
+	Win32Res.h
+}

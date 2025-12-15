@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!DOCTYPE html 
+     PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+     "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html>
+<head>
+  <title>diff (Test::Unit::Diff::UnifiedDiffer)</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+  <link rel="stylesheet" href="../../../../.././rdoc-style.css" type="text/css" media="screen" />
+</head>
+<body class="standalone-code">
+  <pre><span class="ruby-comment cmt"># File lib/test/unit/diff.rb, line 628</span>
+        <span class="ruby-keyword kw">def</span> <span class="ruby-identifier">diff</span>(<span class="ruby-identifier">options</span>={})
+          <span class="ruby-identifier">groups</span> = <span class="ruby-constant">SequenceMatcher</span>.<span class="ruby-identifier">new</span>(<span class="ruby-ivar">@from</span>, <span class="ruby-ivar">@to</span>).<span class="ruby-identifier">grouped_operations</span>
+          <span class="ruby-keyword kw">return</span> [] <span class="ruby-keyword kw">if</span> <span class="ruby-identifier">groups</span>.<span class="ruby-identifier">empty?</span>
+          <span class="ruby-keyword kw">return</span> [] <span class="ruby-keyword kw">if</span> <span class="ruby-identifier">same_content?</span>(<span class="ruby-identifier">groups</span>)
+
+          <span class="ruby-identifier">show_context</span> = <span class="ruby-identifier">options</span>[<span class="ruby-identifier">:show_context</span>]
+          <span class="ruby-identifier">show_context</span> = <span class="ruby-keyword kw">true</span> <span class="ruby-keyword kw">if</span> <span class="ruby-identifier">show_context</span>.<span class="ruby-identifier">nil?</span>
+          <span class="ruby-identifier">result</span> = [<span class="ruby-node">&quot;--- #{options[:from_label]}&quot;</span>.<span class="ruby-identifier">rstrip</span>,
+                    <span class="ruby-node">&quot;+++ #{options[:to_label]}&quot;</span>.<span class="ruby-identifier">rstrip</span>]
+          <span class="ruby-identifier">groups</span>.<span class="ruby-identifier">each</span> <span class="ruby-keyword kw">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">operations</span><span class="ruby-operator">|</span>
+            <span class="ruby-identifier">result</span> <span class="ruby-operator">&lt;&lt;</span> <span class="ruby-identifier">format_summary</span>(<span class="ruby-identifier">operations</span>, <span class="ruby-identifier">show_context</span>)
+            <span class="ruby-identifier">operations</span>.<span class="ruby-identifier">each</span> <span class="ruby-keyword kw">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">args</span><span class="ruby-operator">|</span>
+              <span class="ruby-identifier">operation_tag</span>, <span class="ruby-identifier">from_start</span>, <span class="ruby-identifier">from_end</span>, <span class="ruby-identifier">to_start</span>, <span class="ruby-identifier">to_end</span> = <span class="ruby-identifier">args</span>
+              <span class="ruby-keyword kw">case</span> <span class="ruby-identifier">operation_tag</span>
+              <span class="ruby-keyword kw">when</span> <span class="ruby-identifier">:replace</span>
+                <span class="ruby-identifier">result</span>.<span class="ruby-identifier">concat</span>(<span class="ruby-identifier">tag</span>(<span class="ruby-value str">&quot;-&quot;</span>, <span class="ruby-ivar">@from</span>[<span class="ruby-identifier">from_start</span><span class="ruby-operator">...</span><span class="ruby-identifier">from_end</span>]))
+                <span class="ruby-identifier">result</span>.<span class="ruby-identifier">concat</span>(<span class="ruby-identifier">tag</span>(<span class="ruby-value str">&quot;+&quot;</span>, <span class="ruby-ivar">@to</span>[<span class="ruby-identifier">to_start</span><span class="ruby-operator">...</span><span class="ruby-identifier">to_end</span>]))
+              <span class="ruby-keyword kw">when</span> <span class="ruby-identifier">:delete</span>
+                <span class="ruby-identifier">result</span>.<span class="ruby-identifier">concat</span>(<span class="ruby-identifier">tag</span>(<span class="ruby-value str">&quot;-&quot;</span>, <span class="ruby-ivar">@from</span>[<span class="ruby-identifier">from_start</span><span class="ruby-operator">...</span><span class="ruby-identifier">from_end</span>]))
+              <span class="ruby-keyword kw">when</span> <span class="ruby-identifier">:insert</span>
+                <span class="ruby-identifier">result</span>.<span class="ruby-identifier">concat</span>(<span class="ruby-identifier">tag</span>(<span class="ruby-value str">&quot;+&quot;</span>, <span class="ruby-ivar">@to</span>[<span class="ruby-identifier">to_start</span><span class="ruby-operator">...</span><span class="ruby-identifier">to_end</span>]))
+              <span class="ruby-keyword kw">when</span> <span class="ruby-identifier">:equal</span>
+                <span class="ruby-identifier">result</span>.<span class="ruby-identifier">concat</span>(<span class="ruby-identifier">tag</span>(<span class="ruby-value str">&quot; &quot;</span>, <span class="ruby-ivar">@from</span>[<span class="ruby-identifier">from_start</span><span class="ruby-operator">...</span><span class="ruby-identifier">from_end</span>]))
+              <span class="ruby-keyword kw">end</span>
+            <span class="ruby-keyword kw">end</span>
+          <span class="ruby-keyword kw">end</span>
+          <span class="ruby-identifier">result</span>
+        <span class="ruby-keyword kw">end</span></pre>
+</body>
+</html>

@@ -1,0 +1,47 @@
+Project VehiclePath
+Template max_configurations.xml
+
+OutputFileName VehiclePath.dlo
+ConfigurationType dll
+
+WarningsAsErrors false
+WarningLevel 3
+
+Define GTA_PC
+
+IncludePath $(RAGE_DIR)\base\src
+IncludePath $(RAGE_DIR)\base\tools\libs\rageDataStoreAttributes
+IncludePath $(RAGE_DIR)\base\tools\dcc\max\rageMaxDataStore
+
+EmbeddedLibAll odbc32.lib odbccp32.lib comctl32.lib bmm.lib core.lib geom.lib gfx.lib mesh.lib maxutil.lib maxscrpt.lib paramblk2.lib gup.lib menus.lib
+
+ForceInclude forceinclude.h
+
+Files {
+	Folder "Header Files" { 
+		forceinclude.h
+		IConnection.h
+		PickVehConnection.h
+		resource.h
+		Utility.h
+		VehicleNode.h
+		VehLink.h
+	}
+	Folder "Resource Files" {	
+		connect.cur
+		connect1.cur
+		dmaman48x48.bmp
+		..\..\rockstar.bmp
+		VehiclePath.rc
+	}
+	Folder "Source Files" {
+		DLLEntry.cpp
+		NodeCreateMgr.cpp
+		PickVehConnection.cpp
+		script.cpp
+		Utility.cpp
+		VehicleNode.cpp
+		VehiclePath.def
+		VehLink.cpp
+	}	
+}

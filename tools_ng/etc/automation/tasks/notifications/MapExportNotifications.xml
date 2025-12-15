@@ -1,0 +1,33 @@
+<?xml version='1.0'?>
+<!-- 
+ 	File: %RS_TOOLSCONFIG%/automation/notifcations/MapExportNotifications.xml
+ 	
+	Author: David Muir <david.muir@rockstarnorth.com>
+ 	Date: 10 December 2012
+-->
+<recipients>
+	<branches>
+		<branch name="dev">
+			<emailrecipients>
+				<emailrecipient name="$owner" email="" rule="errors,warnings,completed"/>
+				<emailrecipient name="Adam Munson" email="adam.munson@rockstarnorth.com" rule="alerts"/>	
+				<emailrecipient name="Liam Anderson" email="liam.anderson@rockstarnorth.com" rule="alerts"/>
+				<emailrecipient name="Geoffrey Barber" email="geoffrey.barber@rockstarsandiego.com" rule="all"/>
+			</emailrecipients>
+			<emailredirects>
+				<emailredirect redirectpattern="buildernorth@rockstarnorth.com" name="tools" email="*tools@rockstarnorth.com"></emailredirect>
+			</emailredirects>
+		</branch>
+		<branch name="dev_ng">
+			<emailrecipients>		
+				<emailrecipient name="$owner" email="" rule="errors,warnings,completed"/>
+				<emailrecipient name="Adam Munson" email="adam.munson@rockstarnorth.com" rule="alerts"/>	
+				<emailrecipient name="Liam Anderson" email="liam.anderson@rockstarnorth.com" rule="alerts"/>
+				<emailrecipient name="Geoffrey Barber" email="geoffrey.barber@rockstarsandiego.com" rule="all"/>
+			</emailrecipients>	
+			<emailredirects>
+				<emailredirect redirectpattern="buildernorth@rockstarnorth.com" name="tools" email="*tools@rockstarnorth.com"></emailredirect>
+			</emailredirects>			
+		</branch>
+	</branches>
+</recipients>

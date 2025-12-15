@@ -1,0 +1,11 @@
+
+#define SYS_DMA_VALIDATION 0
+
+#define ENTRYPOINT synthcorejob 
+#include "../../../../rage/base/src/system/task_spu.h"
+
+#define AUD_PCMGENERATOR_JOB 1
+
+#include "synthcorejobdeps.h"
+#include "synthcorejob.cpp"
+

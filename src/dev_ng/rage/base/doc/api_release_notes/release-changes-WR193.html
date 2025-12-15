@@ -1,0 +1,355 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR193 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.2900.2963" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Michael Erickson<BR><B>Sent:</B> Thursday, September 07, 2006 
+4:00 PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> 
+RAGE - WR193 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P><FONT face="Times New Roman">RAGE users,</FONT> </P>
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the WR192 release of RAGE.&nbsp; 
+</FONT><BR><FONT face="Times New Roman" color=#000000>This list is intended to 
+capture changes that end-users of Rage should be aware of – e.g. changes to 
+</FONT><BR><FONT face="Times New Roman" color=#000000>API, functionality, module 
+structure, resource versions, command-lines, code semantics, supported external 
+tools, etc.&nbsp; </FONT></P>
+<P><FONT face=Tahoma 
+size=2>_____________________________________________<BR></FONT><BR><B><FONT 
+face=Arial color=#0000ff>Miscellaneous</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>(bin)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>New</FONT><B> <FONT 
+    face="Times New Roman" color=#000000>-local</FONT></B><FONT 
+    face="Times New Roman" color=#000000> switch causes p4status to run with a * 
+    wildcard, which has the side effect of listing all unknown files in the 
+    current directory. Doesn't support anything like .cvsignore yet, so it's not 
+    so hot. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Hint: You can put any html 
+    you want into your description, our commit trigger doesn't do any special 
+    processing other than to embed a &lt;br&gt; at the end of every line of 
+    input (otherwise intentional newlines would be lost).</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" 
+  color=#000000>(ragePerforceChangeCommitTrigger) Change set is clickable now 
+  (points to a p4web readonly client running on my<BR>second machine). Scans the 
+  Affected files... to know where to forward the<BR>email.</FONT> 
+  <LI><FONT face="Times New Roman">(art artlua nmmath nmutils rockstar 
+  viewfragnm) New drop from NM. Several of the files listed here are only an 
+  end-of-file newline change, which at first I was worried would cause PS3 
+  problems, but doesn't seem to (although there are other PS3 issues). I am 
+  hoping this is only because of the filtering that CEC used to do for us, but 
+  we no longer have, so that future drops won't have any problem.</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>(build)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>New feature: genproj 
+    generates a combined_<I>projectname</I>.cpp file for you for every library. 
+    If you define COMBINED_LIBS</FONT> <FONT face="Times New Roman" 
+    color=#000000>in the makefile.bat, genproj will search your XPROJ list for 
+    each library listed and attempts to add that combined_</FONT><I><FONT 
+    face="Times New Roman" color=#000000>projectname</FONT></I><FONT 
+    face="Times New Roman" color=#000000>.cpp file to the toplevel tester 
+    project file. In most cases you can just change your set LIBS= line to set 
+    COMBINED_LIBS= instead. Be careful not to list a library in both places. 
+    </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>The intent here is to improve 
+    overall compile and link time; lots of anecdotal evidence on the newsgroups 
+    support it, and my own brief experiments seem to show at least 2x compile 
+    time improvement on libraries I tested on PS3. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Note that this feature isn't 
+    quite ready for prime time yet, because some libraries don't compile cleanly 
+    yet this way due to dodgy code. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>And yes, I'm well aware of 
+    all the reasons this isn't such a great idea -- it will cause code bloat 
+    unless we get good dead-stripping in our linkers again. People on the 
+    newsgroups are reporting 5x-10x overall improvement in their codebases; not 
+    clear to me whether code that is refactored as heavily as ours is will fare 
+    better or worse than this average. Also, this is best for code you're not 
+    directly manipulating, because the individual files no longer appear 
+    directly in your workspace. You also run the risk of getting problems where 
+    code that compiles well "at once" doesn't compile well standalone, although 
+    I expect the opposite situation to be more common.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(diag) Added RAGE_TRACK_NAME( var ) which 
+  allows for strings to be passed in to create the tag for the tracker 
+  allocations. </FONT>
+  <LI><FONT face="Times New Roman">(system)</FONT><B> <FONT 
+  face="Times New Roman">Important:</FONT></B><FONT face="Times New Roman"> 
+  stumbled across a place where we'd been #undef'ing new without<BR>re-enabling 
+  it, causing a lot of memory to not be properly tracked. </FONT><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Resource versions</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>Bumped RORC to 37 in 
+  base\src\rmcore\drawable.cpp during weekly build solution tests. 
+  </FONT><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tools</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(rageTextureConverter qa)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Cleaned up list of build configurations for 
+    rageTextureConvert (now there's only Debug, Beta and Release Win32) </FONT>
+    <LI><FONT face="Times New Roman">rageTextureConvert now writes its output to 
+    a subdirectory in the project directory. copytools.bat and tools.txt 
+    reference rageTextureConvert so that the tool will get copied into AB. 
+    </FONT>
+    <LI><FONT face="Times New Roman">Also fixed a bug with the cropping, cleaned 
+    up the output, and changed the command line param to -onetoonecrop</FONT> 
+    </LI></UL>
+  <LI><FONT face="Times New Roman">&nbsp;(rageTextureConverter)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added new cropping method to 
+    rageTextureConverter. This method will crop the image to the specified U and 
+    V ranges but will actually expand the U and V ranges to make the output 
+    image a power of two (as opposed to scaling the cropped image up to make a 
+    power of two). During cropping the tool will print out what the U and V 
+    ranges are in the new image that represent the cropped area. </FONT>
+    <LI><FONT face="Times New Roman">Also rearranged some code to make 
+    conversion between D3D textures and devil images easier, and added some 
+    utility routines to get image properties. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">(rageTextureConverter) Adding ability to 
+  perform gamma correction when converting the texture. </FONT>
+  <LI><FONT face="Times New Roman">(Plugins ragMemTracker) </FONT>
+  <UL>
+    <LI><FONT face="Times New Roman">Added Show Stack filter to Overview tab 
+    </FONT>
+    <LI><FONT face="Times New Roman">Added Show Datatype filter to Overview tab 
+    </FONT>
+    <LI><FONT face="Times New Roman">Added Show empty items toggle to Overview 
+    tab </FONT><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Graphics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(grcore grmodel)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Experimental change requested by MC4: If we 
+    are unable to find a technique name match, leave the</FONT> <FONT 
+    face="Times New Roman">technique handle as NULL. This in turn will now cause 
+    BeginDraw to return zero (the pass count), so properly written code will 
+    know not to attempt to render with a bad technique. EndDraw must still be 
+    called in this case (which simplifies calling code and keeps backward 
+    compatibility). </FONT>
+    <LI><FONT face="Times New Roman">Rendering with the wrong technique (skinned 
+    data with an unskinned technique, or a forced tech group for shadows just 
+    doing a normal non-shadow rendering) is almost never what you wanted, so 
+    it's better to have it get skipped entirely. </FONT>
+    <LI><FONT face="Times New Roman">Obviously keep an eye out for suddenly 
+    missing geometry -- this may mean that your technique names in your shader 
+    were incorrect and the old fallbacks were saving you. Also make sure that if 
+    you are calling grmShader::BeginDraw or grcEffect::BeginDraw directly, you 
+    are properly respecting the return value as a pass count. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">(grcore grpostfx) Got the post-processing 
+  pipeline running today. The color filters and the HDR effect work. 
+  Nevertheless it currently runs on 16-bit fp render targets. I need to find out 
+  tomorrow what is wrong with the 8-bit integer render targets. They look like 
+  the red and blue channel is exchanged ... probably the color remapping does 
+  not work right. Then I need to implement more render target formats tomorrow 
+  ... this commit was about the PS3 support of the post-processing 
+  pipeline</FONT> 
+  <LI><FONT face="Times New Roman">(sample_lighting lightshaders)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added manyemissive which allows for easy 
+    setup and modification of lights glows. </FONT>
+    <LI><FONT face="Times New Roman">This and volumetric effects are documented 
+    in<BR>alienbrain://SANRAGE/rage/documents/DynamicLighting/Dynamic Lighting 
+    based Effects.doc </FONT>
+    <LI><FONT face="Times New Roman">Added two more techniques for bounce 
+    lighting. </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">1. Upbouce lighting which only uses one 
+      per vertex color and can be easily generated from maya / max. </FONT>
+      <LI><FONT face="Times New Roman">2. Real time global illumination - 
+      calculates dynamic single bounce global illumination from the direct 
+      lights and is developed with outdoor city scenes in mind. </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">More information is in 
+    alienbrain://SANRAGE/rage/documents/DynamicLighting/DynamicLightingUsingCachedShadowMaps.doc 
+    </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">(grmodel) Reworked the code to be closer to 
+  how it was before; don't ever load shaders if building a resource heap (that 
+  would cause the shader guts to end up on the heap) but still provide a 
+  fallback shader in that case. Also in __TOOL builds, push and pop any shader 
+  path if there is one for consistency with previous behavior.</FONT> 
+  <LI><FONT face="Times New Roman">(shaders sample_skydome 
+  shadercontrollers)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Fix for moon edge border, which was caused 
+    by pixel shader branch messing up drivative calculation for texture. </FONT>
+    <LI><FONT face="Times New Roman">Added sun centre control which allows the 
+    artist to set up a sun disc in the centre with a given size and falloff. 
+    </FONT>
+    <LI><FONT face="Times New Roman">Reorganzed interface to skyhat so all 
+    elements have Load / Save accessors that perform their action with the 
+    passed in filename and at the given file location. </FONT>
+    <LI><FONT face="Times New Roman">Neatened up widget interface to the 
+    code.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(grcore) PS3 now has memory tracking support 
+  on textures and shaders </FONT>
+  <LI><FONT face="Times New Roman">(rmocclude)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Changed default occluder activation 
+    distance multiplier back to 1.0 </FONT>
+    <LI><FONT face="Times New Roman">Added a widget control for occluder 
+    activation biasing.</FONT> 
+    <LI><FONT face="Times New Roman">commit to head of rage</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(grmodel) If loading the preload.list list of 
+  shaders fails, add two copies of embedded:/rage_im to the grmShaderFxTemplate 
+  list, so that future calls to grmShaderFxTemplate::Lookup() will return one of 
+  those two to use as the fallback shader. </FONT><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Scripting</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(scriptcompiler) Automatically does a p4 edit 
+  on the "official" binary before trying to copy over it. Will not autocommit, 
+  leave that up to the user.</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>AI</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(ainavigationbuild) Extended the concept of 
+  the incremental nav mesh builder having a debug mode. In addition to the 
+  existing ability to only build around a specific location, which is useful if 
+  you know the coordinates of a problematic area, you can now specify a single 
+  mesh chunk by index to build. This is more useful when a previous run on the 
+  same input data resulted in a fatal error, as the mesh chunk index in that 
+  case can typically be found in the output log while the coordinates are less 
+  likely to be easily obtainable. </FONT>
+  <LI><FONT face="Times New Roman">(ainavtools) Added a check in 
+  navBuildMesh::MergeNeighborsNTo1Iteration(), to see if merging the polygons 
+  would result in a new polygon with more than AINAVTOOLS_MAX_VERTS_PER_POLY 
+  vertices. If so, the merge is rejected. Before, it could result in array 
+  overruns. The max is currently set to 32, which certainly is way more than 
+  most polygons need, but in a large data set I did have an array overrun before 
+  because of the limit. </FONT>
+  <LI><FONT face="Times New Roman">(ainav) Changed 
+  navSpaceMesh::StreamingUnlockAll() to make use of the existing linked list of 
+  locked nav mesh chunks, instead of iterating over all chunks. In a larger mesh 
+  only a small fraction of the chunks is expected to be locked. This was 
+  particularly wasteful in our game when processing a large number of otherwise 
+  cheap navQueryWithinAllowedSpace queries, as it was (possibly unnecessarily) 
+  calling StreamingUnlockAll() for each one, in a test case using up almost 30% 
+  of the time in the navigation thread (though this would probably be lower in a 
+  more busy case, and was "only" about 0.5-1 ms). Note that 
+  navSpaceMesh::Reset() has a similar (already documented) scalability issue, 
+  but it's not called as often and is a little bit trickier to fix.</FONT> 
+  <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Resouring / Paging / Streaming</FONT><FONT 
+face="Times New Roman" color=#0000ff></FONT> </B>
+<UL>
+  <LI><FONT face="Times New Roman">(data paging)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Request from Toronto: Add a type 
+    identifier, name identifier, and two user data slots to the resource header, 
+    which is now 40 bytes in size, up from 32.</FONT><B> <FONT 
+    face="Times New Roman">The master version number changed 
+    again</FONT></B><FONT face="Times New Roman">, sorry about that, hope your 
+    asset pipelines can regenerate only resources effectively. (I couldn't keep 
+    backward compatibility without significant danger of introducing new bugs). 
+    </FONT>
+    <LI><FONT face="Times New Roman">The type identifier has already come up on 
+    other occasions -- it could be used to either automate resource construction 
+    with a class factory, or determine the type of memory pool we should be 
+    allocating from without having to play games with the filename. </FONT>
+    <LI><FONT face="Times New Roman">The name could be useful for debugging. 
+    Toronto needed it to be able to identify redundant resources at runtime. 
+    </FONT>
+    <LI><FONT face="Times New Roman">Toronto needed the other user data to hold 
+    an offset to the next resource in a multi-resource package. If other people 
+    would find that useful I can formalize the definition. </FONT>
+    <LI><FONT face="Times New Roman">At present, all four of these new 
+    parameters are just specified at SaveBuild time. The name hash is computed 
+    from the base name of the file (including platform-specific extension) if 
+    left specified as zero. </FONT><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Audio</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(audioengine audiosoundtypes)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Changes to the way the triple-buffered 
+    RequestedSettings read-write indexes work. Instead of every reqSet having 
+    its own read-write indexes, there's now one pair per controller. </FONT>
+    <LI><FONT face="Times New Roman">This is neater, and solves a few 
+    limitations: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">All sound changes within one frame on any 
+      game-thread are now atomic, and will be actioned on the same audio frame. 
+      This is especially important for pitch changes on phase-locked sounds, 
+      where non-atomic changes are unrecoverable. </FONT>
+      <LI><FONT face="Times New Roman">Any sounds Play()ed on the same game 
+      frame will be kicked off on the same audio-frame, removing the need to use 
+      SyncPlayback unless you're triggering cross-thread or 
+      cross-frame.<BR>...and fixes a few bugs with game-referenced child sounds: 
+      </FONT>
+      <LI><FONT face="Times New Roman">Pausing the audio engine no longer 
+      triggers an assert when directly referencing child sounds from game. 
+      </FONT>
+      <LI><FONT face="Times New Roman">Child sounds positioned directly from 
+      game-code no longer cause audio blips at the origin when kicked off. 
+      </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">Also, I've changed assert/blocking 
+    behaviour when the game thread runs faster than the audio thread. To ensure 
+    atomic changes, this still blocks the game while the audio catches up. This 
+    should rarely happen, and is the correct behaviour for one-off occurances. 
+    In the event of this happening because of a bug, it aborts blocking after 1 
+    second, and throws an ignorable Assert. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">(sample_audio audioeffecttypes 
+  audiohardware)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Fleshed out software mixer routing to 
+    support effects architecture required by RAGE Audio. This means that source 
+    and listener reverbs now work on PC, as will any other project specific 
+    effect route DSP (note that as with Xenon, reverb is only enabled on 
+    __OPTIMIZED builds). </FONT>
+    <LI><FONT face="Times New Roman">Fixed numerous small effects bugs found 
+    while tracking down output artefacts. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">(audioengine audiosoundtypes)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Plumbing for access to custom wave metadata 
+    from audio entities. audEnvironmentSounds search up for their nearest 
+    waveMetadataProcessor, and if they find one, call it every AudioUpdate(). 
+    Added a new WaveMetadataMarkerSound for processing wave metadata of type 
+    Marker (all there is just now). </FONT>
+    <LI><FONT face="Times New Roman">This is all skeletal, and doesn't actually 
+    DO anything yet. WaveSlot changes aren't checked in yet either.</FONT> 
+    <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(sample_physics phbound) Added curved edges 
+  and curved polygons for Bullet collisions (no asset support yet)<BR>Added a 
+  curved-top mailbox to sample_contacts (Bullet only, and no rendering of the 
+  curved part) </FONT>
+  <LI><FONT face="Times New Roman">(fragment)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added click-select by group for fragment 
+    tuning. Now when you Alt-click a fragment instance in the viewer or game, 
+    the actual group you clicked on will be at the top level of the tuning 
+    widgets, so you don't have to dig through the widget tree to find the part 
+    you want to tune. It will also be highlighted in green. </FONT>
+    <LI><FONT face="Times New Roman">Also improved the clicking interface to not 
+    conflict as much with the Maya camera. Now, you have to click and release 
+    the mouse button without moving the mouse to select a fragment type (and 
+    group). This prevents accidental selections while using the Alt+mouse for 
+    Maya cam maneuvers. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">(phcore) Default the Bounds profile draw 
+  group to "on". The Physics group still defaults to off, so this doesn't change 
+  the normal initial views, but it saves a few clicks for anybody that turns on 
+  physics drawing. I doubt very many people are regularly turning on Physics 
+  drawing group that don't want bounds drawing. </FONT><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Terrain</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(meshModifier) Mesh modifier takes a -urange 
+  and -vrange argument to let you specify the output range for U and V (instead 
+  of being fixed at 0-1) </FONT>
+  <LI><FONT face="Times New Roman">(meshtools)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added a new tool "meshinfo" that prints out 
+    information about the input .mesh file </FONT>
+    <LI><FONT face="Times New Roman">Usage: meshinfo input_name [-ranges] 
+    [-materials] </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">-ranges will find mins and maxes for many 
+      of the vertex attributes (position, cpv, UV, etc) per material. </FONT>
+      <LI><FONT face="Times New Roman">-materilas will print out per material 
+      information. </FONT><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Animation</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(creature) Added table to the blend shape 
+  creature component to cache the weight values (so inverse pose now actually 
+  works). Also skip near zero weights when posing, should save some work in 
+  typical animation uses. </FONT><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Particles</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(rmptfx) Particles now store their evolution 
+  time rather than using the effect's evolution time 
+</FONT><BR></LI></UL></BODY></HTML>

@@ -1,0 +1,15 @@
+Solution SysTrayRfs {
+	Include sysTrayRfs.slntargets
+	Include sysTrayRfs.slnrules
+	Projects {
+		SysTrayRfs SysTrayRfs {
+			Dependencies {
+				Include					%RAGE_DIR%\base\src\vcproj\RageCore\RageCore.slndeps
+				configParser			%RAGE_DIR%\base\tools\libs\configParser\configParser
+				configUtil				%RAGE_DIR%\base\tools\libs\configUtil\configUtil
+				libxml2					%RAGE_3RDPARTY%\cli\libxml2-2.7.6\vcproj\libxml2
+				libxslt					%RAGE_3RDPARTY%\cli\libxslt-1.1.26\vcproj\libxslt
+			}
+		}
+	}
+}

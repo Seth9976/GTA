@@ -1,0 +1,1057 @@
+﻿<layout:ToolWindowBase x:TypeArguments="local:MapBrowserViewModel"
+                       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                       xmlns:local="clr-namespace:Workbench.AddIn.MapBrowser"
+                       xmlns:layout="clr-namespace:Workbench.AddIn.UI.Layout;assembly=Workbench.AddIn"
+                       xmlns:controls="clr-namespace:RSG.Base.Windows.Controls;assembly=RSG.Base.Windows"
+                       xmlns:ad="clr-namespace:AvalonDock;assembly=AvalonDock"
+                       xmlns:multiSelect="clr-namespace:RSG.Base.Windows.Controls.MultiSelect;assembly=RSG.Base.Windows"
+                       xmlns:viewmodel="clr-namespace:RSG.Model.Map.ViewModel;assembly=RSG.Model.Map"
+                       xmlns:extensions="clr-namespace:RSG.Base.Windows.Extensions;assembly=RSG.Base.Windows"
+                       xmlns:res="clr-namespace:Workbench.AddIn.MapBrowser.Resources"
+                       Title="{x:Static res:Strings.MapBrowser_Title}"
+                       x:Class="Workbench.AddIn.MapBrowser.MapBrowserView"
+                       x:ClassModifier="internal"
+                       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                       mc:Ignorable="d"
+                       d:DesignHeight="300" d:DesignWidth="300">
+    
+    <ContentControl.Resources>
+        
+        <BitmapImage x:Key="FolderOpen" UriSource="Resources/Images/FolderOpen.png"/>
+        <BitmapImage x:Key="FolderClosed" UriSource="Resources/Images/FolderClosed.png"/>
+        <BitmapImage x:Key="LevelsSpace" UriSource="Resources/Images/Levels.png"/>
+        <BitmapImage x:Key="RpfFile" UriSource="Resources/Images/rpf.png"/>
+        <BitmapImage x:Key="PropFile" UriSource="Resources/Images/prop.png"/>
+        <BitmapImage x:Key="RefreshIcon" UriSource="Resources/Images/Refresh.png"/>
+        <BitmapImage x:Key="Properties" UriSource="Resources/Images/MapProperties.png"/>
+        <BitmapImage x:Key="MapIcon" UriSource="Resources/Images/map.png"/>
+        <BitmapImage x:Key="StatIcon" UriSource="Resources/Images/stats.png"/>
+        <BitmapImage x:Key="TextureMissing" UriSource="Resources/Images/TextureMissing.png"/>
+        <BitmapImage x:Key="DefinitionIcon" UriSource="Resources/Images/definition.png"/>
+        <BitmapImage x:Key="InstanceIcon" UriSource="Resources/Images/definition.png"/>
+        <BitmapImage x:Key="InteriorIcon" UriSource="Resources/Images/interior.png"/>
+        <BitmapImage x:Key="PropGroupIcon" UriSource="Resources/Images/propGroup.png"/>
+        <BitmapImage x:Key="MiloIcon" UriSource="Resources/Images/milo.png"/>
+        <BitmapImage x:Key="RoomIcon" UriSource="Resources/Images/room.png"/>
+        <BitmapImage x:Key="SearchIcon" UriSource="Resources/Images/search.png"/>
+
+        <local:CollectionFilterConverter x:Key="collectionFilterConverter"/>
+        <local:MapSectionChildren x:Key="MapSectionChildren"/>
+
+        <HierarchicalDataTemplate DataType="{x:Type viewmodel:LevelViewModel}" ItemsSource="{Binding Children, IsAsync=True}">
+            <!--<HierarchicalDataTemplate.ItemsSource>
+                    <MultiBinding Converter="{StaticResource collectionFilterConverter}">
+                        <Binding RelativeSource="{RelativeSource Mode=FindAncestor, AncestorLevel=1, AncestorType={x:Type multiSelect:TreeView}}" Path="DataContext.TickedFilteringMenuItems" UpdateSourceTrigger="PropertyChanged" Mode="OneWay"/>
+                        <Binding RelativeSource="{RelativeSource Mode=FindAncestor, AncestorLevel=1, AncestorType={x:Type multiSelect:TreeView}}" Path="DataContext.TickedSectionFilteringMenuItems" UpdateSourceTrigger="PropertyChanged" Mode="OneWay"/>
+                        <Binding Path="Children" UpdateSourceTrigger="PropertyChanged" Mode="OneWay"/>
+                        <Binding Path="ViewModelUserData.UserDataSource" UpdateSourceTrigger="PropertyChanged" Mode="OneWay"/>
+                    </MultiBinding>
+                </HierarchicalDataTemplate.ItemsSource>-->
+
+            <StackPanel Orientation="Horizontal" Height="16">
+                <Image x:Name="ComponentImage" Margin="2,2" VerticalAlignment="Center"  />
+                <TextBlock Text="{Binding Path=Model.Name}" Margin="2,0,0,0" VerticalAlignment="Center" FontFamily="Segoe UI" FontSize="12"/>
+                <ProgressBar Width="100" Margin="5,0,0,0" Visibility="Collapsed"/>
+            </StackPanel>
+
+            <HierarchicalDataTemplate.Triggers>
+                <DataTrigger Binding="{Binding Path=IsExpanded, RelativeSource={RelativeSource TemplatedParent}}" Value="True">
+                    <Setter TargetName="ComponentImage" Property="Source" Value="{StaticResource FolderOpen}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Path=IsExpanded, RelativeSource={RelativeSource TemplatedParent}}" Value="False">
+                    <Setter TargetName="ComponentImage" Property="Source" Value="{StaticResource FolderClosed}" />
+                </DataTrigger>
+            </HierarchicalDataTemplate.Triggers>
+
+        </HierarchicalDataTemplate>
+
+        <HierarchicalDataTemplate DataType="{x:Type viewmodel:MapAreaViewModel}" ItemsSource="{Binding Children, IsAsync=True}">
+            <!--<HierarchicalDataTemplate.ItemsSource>
+                    <MultiBinding Converter="{StaticResource collectionFilterConverter}">
+                        <Binding RelativeSource="{RelativeSource Mode=FindAncestor, AncestorLevel=1, AncestorType={x:Type multiSelect:TreeView}}" Path="DataContext.TickedFilteringMenuItems" UpdateSourceTrigger="PropertyChanged" Mode="OneWay"/>
+                        <Binding RelativeSource="{RelativeSource Mode=FindAncestor, AncestorLevel=1, AncestorType={x:Type multiSelect:TreeView}}" Path="DataContext.TickedSectionFilteringMenuItems" UpdateSourceTrigger="PropertyChanged" Mode="OneWay"/>
+                        <Binding Path="Children" UpdateSourceTrigger="PropertyChanged" Mode="OneWay"/>
+                        <Binding Path="ViewModelUserData.UserDataSource" UpdateSourceTrigger="PropertyChanged" Mode="OneWay"/>
+                    </MultiBinding>
+                </HierarchicalDataTemplate.ItemsSource>-->
+
+            <StackPanel Orientation="Horizontal" Height="16">
+                <Image x:Name="ComponentImage" />
+                <TextBlock Text="{Binding Path=Model.Name}" Margin="2,0,0,0" />
+                <ProgressBar Width="100" Margin="5,0,0,0" Visibility="Collapsed"/>
+            </StackPanel>
+
+            <HierarchicalDataTemplate.Triggers>
+                <DataTrigger Binding="{Binding Path=IsExpanded, RelativeSource={RelativeSource TemplatedParent}}" Value="True">
+                    <Setter TargetName="ComponentImage" Property="Source" Value="{StaticResource FolderOpen}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Path=IsExpanded, RelativeSource={RelativeSource TemplatedParent}}" Value="False">
+                    <Setter TargetName="ComponentImage" Property="Source" Value="{StaticResource FolderClosed}" />
+                </DataTrigger>
+            </HierarchicalDataTemplate.Triggers>
+
+        </HierarchicalDataTemplate>
+
+        <HierarchicalDataTemplate DataType="{x:Type viewmodel:MapSectionViewModel}">
+            <HierarchicalDataTemplate.ItemsSource>
+                <MultiBinding Converter="{StaticResource MapSectionChildren}" UpdateSourceTrigger="PropertyChanged" Mode="OneWay">
+                    <Binding Path="Children" IsAsync="True" />
+                    <Binding Path="Instances" IsAsync="True"/>
+                    <Binding Path="TextureDictionaries" IsAsync="True"/>
+                </MultiBinding>
+            </HierarchicalDataTemplate.ItemsSource>
+
+            <StackPanel Orientation="Horizontal" Height="16">
+                <Image Source="{StaticResource RpfFile}" />
+                <TextBlock Text="{Binding Path=Model.Name}" Margin="2,0,0,0">
+                    <TextBlock.Style>
+                        <Style TargetType="{x:Type TextBlock}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Path=Model.ValidMapData, UpdateSourceTrigger=PropertyChanged}" Value="False">
+                                    <Setter Property="Foreground" Value="Red"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+            </StackPanel>
+        </HierarchicalDataTemplate>
+
+        <HierarchicalDataTemplate DataType="{x:Type viewmodel:PropSectionViewModel}">
+            <HierarchicalDataTemplate.ItemsSource>
+                <MultiBinding Converter="{StaticResource collectionFilterConverter}" UpdateSourceTrigger="PropertyChanged" Mode="OneWay">
+                    <Binding Path="Children" IsAsync="True" />
+                    <Binding Path="ViewModelUserData.UserDataSource" IsAsync="True"/>
+                    <Binding Path="Definitions" IsAsync="True"/>
+                </MultiBinding>
+            </HierarchicalDataTemplate.ItemsSource>
+
+            <StackPanel Orientation="Horizontal" Height="16">
+                <Image Source="{StaticResource PropFile}" />
+                <TextBlock Text="{Binding Path=Model.Name}" Margin="2,0,0,0">
+                    <TextBlock.Style>
+                        <Style TargetType="{x:Type TextBlock}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Path=Model.ValidMapData, UpdateSourceTrigger=PropertyChanged}" Value="False">
+                                    <Setter Property="Foreground" Value="Red"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+            </StackPanel>
+        </HierarchicalDataTemplate>
+
+        <HierarchicalDataTemplate DataType="{x:Type viewmodel:InteriorSectionViewModel}">
+            <HierarchicalDataTemplate.ItemsSource>
+                <MultiBinding Converter="{StaticResource collectionFilterConverter}" UpdateSourceTrigger="PropertyChanged" Mode="OneWay">
+                    <Binding Path="Children" IsAsync="True" />
+                    <Binding Path="ViewModelUserData.UserDataSource" IsAsync="True"/>
+                    <Binding Path="Definitions" IsAsync="True"/>
+                </MultiBinding>
+            </HierarchicalDataTemplate.ItemsSource>
+
+            <StackPanel Orientation="Horizontal" Height="16">
+                <Image Source="{StaticResource InteriorIcon}" />
+                <TextBlock Text="{Binding Path=Model.Name}" Margin="2,0,0,0">
+                    <TextBlock.Style>
+                        <Style TargetType="{x:Type TextBlock}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Path=Model.ValidMapData, UpdateSourceTrigger=PropertyChanged}" Value="False">
+                                    <Setter Property="Foreground" Value="Red"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+            </StackPanel>
+        </HierarchicalDataTemplate>
+
+        <HierarchicalDataTemplate DataType="{x:Type viewmodel:PropGroupSectionViewModel}">
+            <HierarchicalDataTemplate.ItemsSource>
+                <MultiBinding Converter="{StaticResource collectionFilterConverter}" UpdateSourceTrigger="PropertyChanged" Mode="OneWay">
+                    <Binding Path="Children" IsAsync="True" />
+                    <Binding Path="ViewModelUserData.UserDataSource" IsAsync="True"/>
+                    <Binding Path="Instances" IsAsync="True"/>
+                </MultiBinding>
+            </HierarchicalDataTemplate.ItemsSource>
+
+            <StackPanel Orientation="Horizontal" Height="16">
+                <Image Source="{StaticResource PropGroupIcon}" />
+                <TextBlock Text="{Binding Path=Model.Name}" Margin="2,0,0,0">
+                    <TextBlock.Style>
+                        <Style TargetType="{x:Type TextBlock}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Path=Model.ValidMapData, UpdateSourceTrigger=PropertyChanged}" Value="False">
+                                    <Setter Property="Foreground" Value="Red"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+            </StackPanel>
+        </HierarchicalDataTemplate>
+        
+        <HierarchicalDataTemplate DataType="{x:Type viewmodel:MapMiloViewModel}">
+            <HierarchicalDataTemplate.ItemsSource>
+                <MultiBinding Converter="{StaticResource collectionFilterConverter}" UpdateSourceTrigger="PropertyChanged" Mode="OneWay">
+                    <Binding Path="Children" IsAsync="True" />
+                    <Binding Path="ViewModelUserData.UserDataSource" IsAsync="True"/>
+                    <Binding Path="Instances" IsAsync="True"/>
+                </MultiBinding>
+            </HierarchicalDataTemplate.ItemsSource>
+
+            <StackPanel Orientation="Horizontal" Height="16">
+                <Image Source="{StaticResource DefinitionIcon}" />
+                <TextBlock Text="{Binding Path=Model.Name}" Margin="2,0,0,0" />
+            </StackPanel>
+        </HierarchicalDataTemplate>
+
+        <HierarchicalDataTemplate DataType="{x:Type viewmodel:MapRoomViewModel}">
+            <HierarchicalDataTemplate.ItemsSource>
+                <MultiBinding Converter="{StaticResource collectionFilterConverter}" UpdateSourceTrigger="PropertyChanged" Mode="OneWay">
+                    <Binding Path="Children" IsAsync="True" />
+                    <Binding Path="ViewModelUserData.UserDataSource" IsAsync="True"/>
+                    <Binding Path="Instances" IsAsync="True"/>
+                </MultiBinding>
+            </HierarchicalDataTemplate.ItemsSource>
+
+            <StackPanel Orientation="Horizontal" Height="16">
+                <Image Source="{StaticResource RoomIcon}" />
+                <TextBlock Text="{Binding Path=Model.Name}" Margin="2,0,0,0" />
+            </StackPanel>
+        </HierarchicalDataTemplate>
+
+        <HierarchicalDataTemplate DataType="{x:Type viewmodel:MapDefinitionViewModel}" ItemsSource="{Binding Textures}">
+            <StackPanel Orientation="Horizontal" Height="16">
+                <Image Source="{StaticResource DefinitionIcon}" />
+                <TextBlock Text="{Binding Path=Model.Name}" Margin="2,0,0,0" />
+            </StackPanel>
+        </HierarchicalDataTemplate>
+
+        <HierarchicalDataTemplate DataType="{x:Type viewmodel:MapInstanceViewModel}" ItemsSource="{Binding Textures}">
+            <StackPanel Orientation="Horizontal" Height="16">
+                <Image Source="{StaticResource InstanceIcon}" Opacity="0.5" />
+                <TextBlock Text="{Binding Path=Model.Name}" Margin="2,0,0,0" />
+            </StackPanel>
+        </HierarchicalDataTemplate>
+
+        <HierarchicalDataTemplate DataType="{x:Type viewmodel:TextureDictionarySetViewModel}" ItemsSource="{Binding Children}" >
+            <StackPanel>
+                <TextBlock Text="Texture Dictionaries"/>
+            </StackPanel>
+        </HierarchicalDataTemplate>
+
+        <HierarchicalDataTemplate DataType="{x:Type viewmodel:TextureDictionaryViewModel}" ItemsSource="{Binding Textures}" >
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="{Binding Path=Model.Name}"/>
+            </StackPanel>
+        </HierarchicalDataTemplate>
+       
+        <DataTemplate DataType="{x:Type viewmodel:TextureViewModel}">
+            <StackPanel Orientation="Horizontal" Height="16">
+                <Image VerticalAlignment="Center" Width="16" Height="16" RenderOptions.BitmapScalingMode="LowQuality" RenderOptions.EdgeMode="Unspecified">
+                    <Image.Source>
+                        <PriorityBinding FallbackValue="{StaticResource TextureMissing}" TargetNullValue="{StaticResource TextureMissing}">
+                            <Binding Path="Thumbnail" IsAsync="True" Mode="OneTime"/>
+                            <Binding Path="ThumbnailSmall" IsAsync="True" Mode="OneTime"/>
+                            <Binding Path="ThumbnailFast" Mode="OneTime"/>
+                        </PriorityBinding>
+                    </Image.Source>
+                </Image>
+                <TextBlock Text="{Binding Path=Model.StreamName}" VerticalAlignment="Center" Margin="2,0,0,0"/>
+            </StackPanel>
+        </DataTemplate>
+
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+        
+    </ContentControl.Resources>
+    
+    <Grid Background="White" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+            <RowDefinition Height="Auto"></RowDefinition>
+        </Grid.RowDefinitions>
+        
+        <DockPanel Grid.Row="0" Height="Auto" VerticalAlignment="Stretch" LastChildFill="False">
+            <DockPanel DockPanel.Dock="Top" HorizontalAlignment="Stretch" Background="#BCC7D8" Height="26" LastChildFill="True">
+
+                <Button DockPanel.Dock="Left" ToolTip="Refresh Map Data" VerticalAlignment="Center" Click="RefreshMapData">
+                    <Button.Style>
+                        <Style TargetType="{x:Type Button}">
+                            <Setter Property="OverridesDefaultStyle" Value="True"/>
+                            <Setter Property="Margin" Value="4,0,2,0"/>
+                            <Setter Property="Height" Value="24" />
+                            <Setter Property="Width" Value="24" />
+                            <Setter Property="Background" Value="Transparent"/>
+                            <Setter Property="IsEnabled" Value="True"/>
+                            <Setter Property="SnapsToDevicePixels" Value="True"/>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="{x:Type Button}">
+
+                                        <Border Name="ImageBorder" Padding="1" BorderThickness="1" CornerRadius="2" SnapsToDevicePixels="True"
+                                                    BorderBrush="{TemplateBinding BorderBrush}" Background="{TemplateBinding Background}">
+
+                                            <controls:GreyableImage Width="16" Height="16" Source="{StaticResource RefreshIcon}" 
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center" SnapsToDevicePixels="True"/>
+
+                                        </Border>
+
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="ImageBorder" Property="BorderBrush" Value="DodgerBlue" />
+                                                <Setter TargetName="ImageBorder" Property="Background" Value="#C2E0FF"/>
+                                            </Trigger>
+                                            <Trigger Property="IsPressed" Value="True">
+                                                <Setter TargetName="ImageBorder" Property="BorderBrush" Value="DodgerBlue" />
+                                                <Setter TargetName="ImageBorder" Property="Background" Value="LightSkyBlue" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Data, Path=RefreshingMapData, UpdateSourceTrigger=PropertyChanged}" Value="True">
+                                    <Setter Property="IsEnabled" Value="False"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+
+                <Button DockPanel.Dock="Left" ToolTip="Map" VerticalAlignment="Center" Click="OnMapClick">
+                    <Button.Style>
+                        <Style TargetType="{x:Type Button}">
+                            <Setter Property="OverridesDefaultStyle" Value="True"/>
+                            <Setter Property="Margin" Value="4,0,2,0"/>
+                            <Setter Property="Height" Value="24" />
+                            <Setter Property="Width" Value="24" />
+                            <Setter Property="Background" Value="Transparent"/>
+                            <Setter Property="IsEnabled" Value="True"/>
+                            <Setter Property="SnapsToDevicePixels" Value="True"/>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="{x:Type Button}">
+
+                                        <Border Name="ImageBorder" Padding="1" BorderThickness="1" CornerRadius="2" SnapsToDevicePixels="True"
+                                                    BorderBrush="{TemplateBinding BorderBrush}" Background="{TemplateBinding Background}">
+
+                                            <controls:GreyableImage Width="16" Height="16" Source="{StaticResource MapIcon}" 
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center" SnapsToDevicePixels="True"/>
+
+                                        </Border>
+
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="ImageBorder" Property="BorderBrush" Value="DodgerBlue" />
+                                                <Setter TargetName="ImageBorder" Property="Background" Value="#C2E0FF"/>
+                                            </Trigger>
+                                            <Trigger Property="IsPressed" Value="True">
+                                                <Setter TargetName="ImageBorder" Property="BorderBrush" Value="DodgerBlue" />
+                                                <Setter TargetName="ImageBorder" Property="Background" Value="LightSkyBlue" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </Button.Style>
+                </Button>
+
+                <Button DockPanel.Dock="Left" ToolTip="Statistics" VerticalAlignment="Center" Click="OnStatisticClick">
+                    <Button.Style>
+                        <Style TargetType="{x:Type Button}">
+                            <Setter Property="OverridesDefaultStyle" Value="True"/>
+                            <Setter Property="Margin" Value="4,0,2,0"/>
+                            <Setter Property="Height" Value="24" />
+                            <Setter Property="Width" Value="24" />
+                            <Setter Property="Background" Value="Transparent"/>
+                            <Setter Property="IsEnabled" Value="True"/>
+                            <Setter Property="SnapsToDevicePixels" Value="True"/>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="{x:Type Button}">
+
+                                        <Border Name="ImageBorder" Padding="1" BorderThickness="1" CornerRadius="2" SnapsToDevicePixels="True"
+                                                    BorderBrush="{TemplateBinding BorderBrush}" Background="{TemplateBinding Background}">
+
+                                            <controls:GreyableImage Width="16" Height="16" Source="{StaticResource StatIcon}" 
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center" SnapsToDevicePixels="True"/>
+
+                                        </Border>
+
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="ImageBorder" Property="BorderBrush" Value="DodgerBlue" />
+                                                <Setter TargetName="ImageBorder" Property="Background" Value="#C2E0FF"/>
+                                            </Trigger>
+                                            <Trigger Property="IsPressed" Value="True">
+                                                <Setter TargetName="ImageBorder" Property="BorderBrush" Value="DodgerBlue" />
+                                                <Setter TargetName="ImageBorder" Property="Background" Value="LightSkyBlue" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding ValidMapData, UpdateSourceTrigger=PropertyChanged}" Value="False">
+                                    <Setter Property="IsEnabled" Value="False"/>
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+
+                <ToggleButton Name="SearchToggle" DockPanel.Dock="Right" ToolTip="Search Map Data" VerticalAlignment="Center">
+                    <ToggleButton.Style>
+                        <Style TargetType="{x:Type ToggleButton}">
+                            <Setter Property="OverridesDefaultStyle" Value="True"/>
+                            <Setter Property="Margin" Value="4,0,2,0"/>
+                            <Setter Property="Height" Value="24" />
+                            <Setter Property="Width" Value="24" />
+                            <Setter Property="Background" Value="Transparent"/>
+                            <Setter Property="IsEnabled" Value="True"/>
+                            <Setter Property="SnapsToDevicePixels" Value="True"/>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="{x:Type ToggleButton}">
+
+                                        <Border Name="ImageBorder" Padding="1" BorderThickness="1" CornerRadius="2" SnapsToDevicePixels="True"
+                                                    BorderBrush="{TemplateBinding BorderBrush}" Background="{TemplateBinding Background}">
+
+                                            <controls:GreyableImage Width="16" Height="16" Source="{StaticResource SearchIcon}" 
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center" SnapsToDevicePixels="True"/>
+
+                                        </Border>
+
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="ImageBorder" Property="BorderBrush" Value="DodgerBlue" />
+                                                <Setter TargetName="ImageBorder" Property="Background" Value="#C2E0FF"/>
+                                            </Trigger>
+                                            <Trigger Property="IsChecked" Value="True">
+                                                <Setter TargetName="ImageBorder" Property="BorderBrush" Value="DodgerBlue" />
+                                                <Setter TargetName="ImageBorder" Property="Background" Value="LightSkyBlue" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding ValidMapData, UpdateSourceTrigger=PropertyChanged}" Value="False">
+                                    <Setter Property="IsEnabled" Value="False"/>
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ToggleButton.Style>
+                </ToggleButton>
+                
+                <Menu Background="Transparent" VerticalAlignment="Center" Height="22">
+                    <Menu.Style>
+                        <Style TargetType="{x:Type Menu}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding ValidMapData, UpdateSourceTrigger=PropertyChanged}" Value="False">
+                                    <Setter Property="IsEnabled" Value="False"/>
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Menu.Style>
+                    
+                    <MenuItem Header="Filter">
+                        <MenuItem Header="Level"
+                              ItemsSource="{Binding ContentLevel.Levels, UpdateSourceTrigger=PropertyChanged}">
+                            <MenuItem.ItemContainerStyle>
+                                <Style TargetType="MenuItem">
+                                    <Setter Property="IsCheckable" Value="True"/>
+                                    <Setter Property="IsChecked" Value="{Binding IsSelected}"/>
+                                    <EventSetter Event="Click" Handler="OnMenuItemChecked"/>
+                                </Style>
+                            </MenuItem.ItemContainerStyle>
+                        </MenuItem>
+                    </MenuItem>
+                </Menu>
+                
+                <Grid>
+                    <ProgressBar x:Name="LoadProgress" Height="22" HorizontalAlignment="Stretch" Margin="4,0,2,0" DockPanel.Dock="Left">
+                        <ProgressBar.Style>
+                            <Style TargetType="{x:Type ProgressBar}">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Data, Path=RefreshingMapData, UpdateSourceTrigger=PropertyChanged}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </ProgressBar.Style>
+                    </ProgressBar>
+                </Grid>
+
+            </DockPanel>
+            <DockPanel DockPanel.Dock="Top" HorizontalAlignment="Stretch" Background="#BCC7D8" Height="26" LastChildFill="True"
+                       Visibility="{Binding ElementName=SearchToggle, Path=IsChecked, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource BooleanToVisibilityConverter}}">
+                
+                <Button DockPanel.Dock="Right" Content="A" Margin="5,2" ToolTip="Open Advanced Search Window">
+
+                </Button>
+
+                <Menu DockPanel.Dock="Right" Background="Transparent">
+                    <MenuItem DockPanel.Dock="Right" Padding="2" Margin="0,2,0,0" Header="Previous">
+
+                    </MenuItem>
+                    <MenuItem Padding="2" Margin="5,2,0,0" Header="Next">
+
+                    </MenuItem>
+                </Menu>
+
+                <TextBox DockPanel.Dock="Left" Margin="5,2" TextChanged="OnSimpleSearchChanged">
+
+                </TextBox>
+                
+            </DockPanel>
+        </DockPanel>
+
+        <DockPanel Grid.Row="1" Height="Auto" VerticalAlignment="Stretch" LastChildFill="True">
+
+            <ScrollViewer CanContentScroll="True" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
+                              extensions:ScrollViewerCorrector.FixScrolling="True">
+                
+                <multiSelect:TreeView Name="MapTreeView" ItemsSource="{Binding SelectedLevel.This}" 
+                                      multiSelect:MultiSelectorBehaviours.SelectedItemsSource="{Binding SelectedItems, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                      Height="Auto" HorizontalAlignment="Stretch" SelectionMode="Extended" FontFamily="Segoe UI" FontSize="12"
+                                      Background="Transparent" BorderThickness="0" BorderBrush="Transparent" AllowDrop="False" 
+                                      VirtualizingStackPanel.IsVirtualizing="False">
+
+                    <multiSelect:TreeView.Style>
+                        <Style TargetType="{x:Type multiSelect:TreeView}">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+
+                            <Setter Property="ItemsPanel">
+                                <Setter.Value>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Orientation="Vertical"/>
+                                    </ItemsPanelTemplate>
+                                </Setter.Value>
+                            </Setter>
+
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Data, Path=ValidMapData, UpdateSourceTrigger=PropertyChanged}" Value="True">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </multiSelect:TreeView.Style>
+
+                    <multiSelect:TreeView.ItemContainerStyle>
+                        <Style TargetType="{x:Type multiSelect:TreeViewItem}">
+                            <Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}" />
+                            <Setter Property="IsSelected" Value="{Binding IsSelected, Mode=TwoWay}" />
+                            <Setter Property="AllowDrop" Value="False"/>
+                            <Setter Property="FontWeight" Value="Normal" />
+                            <EventSetter Event="Expanded" Handler="OnExpanded"/>
+                            <EventSetter Event="MouseDoubleClick" Handler="OnDoubleClicked"/>
+                            <EventSetter Event="Selected" Handler="OnSelected"/>
+                            <EventSetter Event="DragAreaMouseDown" Handler="OnDragAreaMouseDown"/>
+                            <EventSetter Event="PreviewMouseMove" Handler="OnMouseMove"/>
+                        </Style>
+                    </multiSelect:TreeView.ItemContainerStyle>
+
+                </multiSelect:TreeView>
+
+            </ScrollViewer>
+
+        </DockPanel>
+
+    </Grid>
+    
+</layout:ToolWindowBase>
+    
+
+    <!--<DataTemplate DataType="{x:Type local:MapBrowserViewModel}">
+        <DataTemplate.Resources>
+
+            <local:CollectionFilterConverter x:Key="collectionFilterConverter"/>
+            <local:OptionsConverter x:Key="optionsConverter"/>
+
+            <BitmapImage x:Key="FolderOpen" UriSource="Resources/Images/FolderOpen.png"/>
+            <BitmapImage x:Key="FolderClosed" UriSource="Resources/Images/FolderClosed.png"/>
+            <BitmapImage x:Key="LevelsSpace" UriSource="Resources/Images/Levels.png"/>
+            <BitmapImage x:Key="RpfFile" UriSource="Resources/Images/rpf.png"/>
+            <BitmapImage x:Key="Refresh" UriSource="Resources/Images/Refresh.png"/>
+            <BitmapImage x:Key="Properties" UriSource="Resources/Images/MapProperties.png"/>
+
+            <HierarchicalDataTemplate DataType="{x:Type viewmodel:LevelDictionaryViewModel}">
+                <HierarchicalDataTemplate.ItemsSource>
+                    <MultiBinding Converter="{StaticResource collectionFilterConverter}">
+                        <Binding RelativeSource="{RelativeSource Mode=FindAncestor, AncestorLevel=1, AncestorType={x:Type multiSelect:TreeView}}" Path="DataContext.TickedFilteringMenuItems" UpdateSourceTrigger="PropertyChanged" Mode="OneWay"/>
+                        <Binding RelativeSource="{RelativeSource Mode=FindAncestor, AncestorLevel=1, AncestorType={x:Type multiSelect:TreeView}}" Path="DataContext.TickedSectionFilteringMenuItems" UpdateSourceTrigger="PropertyChanged" Mode="OneWay"/>
+                        <Binding Path="Children" UpdateSourceTrigger="PropertyChanged" Mode="OneWay"/>
+                        <Binding Path="ViewModelUserData.UserDataSource" UpdateSourceTrigger="PropertyChanged" Mode="OneWay"/>
+                    </MultiBinding>
+                </HierarchicalDataTemplate.ItemsSource>
+                
+                <StackPanel Orientation="Horizontal" Height="16">
+                    <Image x:Name="ComponentImage" Source="{StaticResource LevelsSpace}" VerticalAlignment="Center" />
+                    <TextBlock Text="Levels" Margin="2,0,0,0" VerticalAlignment="Center" FontFamily="Segoe UI" FontSize="12"/>
+                </StackPanel>
+
+            </HierarchicalDataTemplate>
+            
+            <HierarchicalDataTemplate DataType="{x:Type viewmodel:LevelViewModel}">
+                <HierarchicalDataTemplate.ItemsSource>
+                    <MultiBinding Converter="{StaticResource collectionFilterConverter}">
+                        <Binding RelativeSource="{RelativeSource Mode=FindAncestor, AncestorLevel=1, AncestorType={x:Type multiSelect:TreeView}}" Path="DataContext.TickedFilteringMenuItems" UpdateSourceTrigger="PropertyChanged" Mode="OneWay"/>
+                        <Binding RelativeSource="{RelativeSource Mode=FindAncestor, AncestorLevel=1, AncestorType={x:Type multiSelect:TreeView}}" Path="DataContext.TickedSectionFilteringMenuItems" UpdateSourceTrigger="PropertyChanged" Mode="OneWay"/>
+                        <Binding Path="Children" UpdateSourceTrigger="PropertyChanged" Mode="OneWay"/>
+                        <Binding Path="ViewModelUserData.UserDataSource" UpdateSourceTrigger="PropertyChanged" Mode="OneWay"/>
+                    </MultiBinding>
+                </HierarchicalDataTemplate.ItemsSource>
+                
+                <StackPanel Orientation="Horizontal" Height="16">
+                    <Image x:Name="ComponentImage" Margin="2,2" VerticalAlignment="Center"  />
+                    <TextBlock Text="{Binding Path=Model.Name}" Margin="2,0,0,0" VerticalAlignment="Center" FontFamily="Segoe UI" FontSize="12"/>
+                </StackPanel>
+
+                <HierarchicalDataTemplate.Triggers>
+                    <DataTrigger Binding="{Binding Path=IsExpanded, RelativeSource={RelativeSource TemplatedParent}}" Value="True">
+                        <Setter TargetName="ComponentImage" Property="Source" Value="{StaticResource FolderOpen}" />
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Path=IsExpanded, RelativeSource={RelativeSource TemplatedParent}}" Value="False">
+                        <Setter TargetName="ComponentImage" Property="Source" Value="{StaticResource FolderClosed}" />
+                    </DataTrigger>
+                </HierarchicalDataTemplate.Triggers>
+
+            </HierarchicalDataTemplate>
+
+            <HierarchicalDataTemplate DataType="{x:Type viewmodel:MapAreaViewModel}">
+                <HierarchicalDataTemplate.ItemsSource>
+                    <MultiBinding Converter="{StaticResource collectionFilterConverter}">
+                        <Binding RelativeSource="{RelativeSource Mode=FindAncestor, AncestorLevel=1, AncestorType={x:Type multiSelect:TreeView}}" Path="DataContext.TickedFilteringMenuItems" UpdateSourceTrigger="PropertyChanged" Mode="OneWay"/>
+                        <Binding RelativeSource="{RelativeSource Mode=FindAncestor, AncestorLevel=1, AncestorType={x:Type multiSelect:TreeView}}" Path="DataContext.TickedSectionFilteringMenuItems" UpdateSourceTrigger="PropertyChanged" Mode="OneWay"/>
+                        <Binding Path="Children" UpdateSourceTrigger="PropertyChanged" Mode="OneWay"/>
+                        <Binding Path="ViewModelUserData.UserDataSource" UpdateSourceTrigger="PropertyChanged" Mode="OneWay"/>
+                    </MultiBinding>
+                </HierarchicalDataTemplate.ItemsSource>
+
+                <StackPanel Orientation="Horizontal" Height="16">
+                    <Image x:Name="ComponentImage" />
+                    <TextBlock Text="{Binding Path=Model.Name}" Margin="2,0,0,0" />
+                </StackPanel>
+
+                <HierarchicalDataTemplate.Triggers>
+                    <DataTrigger Binding="{Binding Path=IsExpanded, RelativeSource={RelativeSource TemplatedParent}}" Value="True">
+                        <Setter TargetName="ComponentImage" Property="Source" Value="{StaticResource FolderOpen}" />
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Path=IsExpanded, RelativeSource={RelativeSource TemplatedParent}}" Value="False">
+                        <Setter TargetName="ComponentImage" Property="Source" Value="{StaticResource FolderClosed}" />
+                    </DataTrigger>
+                </HierarchicalDataTemplate.Triggers>
+
+            </HierarchicalDataTemplate>
+            
+            <HierarchicalDataTemplate DataType="{x:Type viewmodel:MapSectionViewModel}">
+                <HierarchicalDataTemplate.ItemsSource>
+                    <MultiBinding Converter="{StaticResource collectionFilterConverter}">
+                        <Binding RelativeSource="{RelativeSource Mode=FindAncestor, AncestorLevel=1, AncestorType={x:Type multiSelect:TreeView}}" Path="DataContext.TickedFilteringMenuItems" UpdateSourceTrigger="PropertyChanged" Mode="OneWay"/>
+                        <Binding RelativeSource="{RelativeSource Mode=FindAncestor, AncestorLevel=1, AncestorType={x:Type multiSelect:TreeView}}" Path="DataContext.TickedSectionFilteringMenuItems" UpdateSourceTrigger="PropertyChanged" Mode="OneWay"/>
+                        <Binding Path="Children" UpdateSourceTrigger="PropertyChanged" Mode="OneWay"/>
+                        <Binding Path="ViewModelUserData.UserDataSource" UpdateSourceTrigger="PropertyChanged" Mode="OneWay"/>
+                        <Binding Path="ViewModelUserDataSource" UpdateSourceTrigger="PropertyChanged" Mode="OneWay"/>
+                        <Binding RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType={x:Type multiSelect:TreeViewItem}}" Path="DataContext" UpdateSourceTrigger="PropertyChanged" Mode="OneWay"/>
+                        <Binding RelativeSource="{RelativeSource Mode=Self}" UpdateSourceTrigger="PropertyChanged" Mode="OneWay"/>
+                    </MultiBinding>
+                </HierarchicalDataTemplate.ItemsSource>
+                
+                <StackPanel Orientation="Horizontal" Height="16">
+                    <Image Source="{StaticResource RpfFile}" />
+                    <TextBlock Text="{Binding Path=Model.Name}" Margin="2,0,0,0" />
+                </StackPanel>
+
+            </HierarchicalDataTemplate>
+
+        </DataTemplate.Resources>
+        
+        <Grid Background="White" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+            
+            <Grid.Resources>
+
+                <Style x:Key="ToolBarButtonStyle" TargetType="{x:Type Button}">
+                    <Setter Property="OverridesDefaultStyle" Value="True"/>
+                    <Setter Property="Margin" Value="4,0,2,0"/>
+                    <Setter Property="Height" Value="24" />
+                    <Setter Property="Width" Value="24" />
+                    <Setter Property="Background" Value="Transparent"/>
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="{x:Type Button}">
+
+                                <Border Name="ImageBorder" Padding="1" BorderThickness="1" CornerRadius="2" 
+                                                    BorderBrush="{TemplateBinding BorderBrush}" Background="{TemplateBinding Background}">
+
+                                    <Image Width="16" Height="16" Source="{TemplateBinding Tag}" 
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+
+                                </Border>
+
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="ImageBorder" Property="BorderBrush" Value="DodgerBlue" />
+                                        <Setter TargetName="ImageBorder" Property="Background" Value="#C2E0FF"/>
+                                    </Trigger>
+                                    <Trigger Property="IsPressed" Value="True">
+                                        <Setter TargetName="ImageBorder" Property="BorderBrush" Value="DodgerBlue" />
+                                        <Setter TargetName="ImageBorder" Property="Background" Value="LightSkyBlue" />
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+
+                <ObjectDataProvider x:Key="MapAreaFilters" MethodName="GetValues" ObjectType="{x:Type sys:Enum }">
+                    <ObjectDataProvider.MethodParameters>
+                        <x:Type TypeName="local:MapAreaFilters" />
+                    </ObjectDataProvider.MethodParameters>
+                </ObjectDataProvider>
+
+                <local:MapAreaFilters x:Key="AllFilter">All</local:MapAreaFilters>
+                <local:MapAreaFilters x:Key="OnlyMapSectionsFilter">ShowMapSections</local:MapAreaFilters>
+                
+            </Grid.Resources>
+            
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"></RowDefinition>
+                <RowDefinition Height="*"></RowDefinition>
+                <RowDefinition Height="Auto"></RowDefinition>
+            </Grid.RowDefinitions>
+ 
+            <DockPanel Grid.Row="0" Height="Auto" VerticalAlignment="Stretch" LastChildFill="False">
+                <DockPanel DockPanel.Dock="Top" HorizontalAlignment="Stretch" Background="#BCC7D8" Height="26" LastChildFill="True">
+
+                    <Button DockPanel.Dock="Left" ToolTip="Reload Map Data" VerticalAlignment="Center" Click="ReloadData_Click">
+                        <Button.Style>
+                            <Style TargetType="{x:Type Button}">
+                                <Setter Property="OverridesDefaultStyle" Value="True"/>
+                                <Setter Property="Margin" Value="4,0,2,0"/>
+                                <Setter Property="Height" Value="24" />
+                                <Setter Property="Width" Value="24" />
+                                <Setter Property="Background" Value="Transparent"/>
+                                <Setter Property="IsEnabled" Value="True"/>
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="{x:Type Button}">
+
+                                            <Border Name="ImageBorder" Padding="1" BorderThickness="1" CornerRadius="2" 
+                                                    BorderBrush="{TemplateBinding BorderBrush}" Background="{TemplateBinding Background}">
+
+                                                <controls:GreyableImage Width="16" Height="16" Source="{StaticResource Refresh}" 
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+
+                                            </Border>
+
+                                            <ControlTemplate.Triggers>
+                                                <MultiDataTrigger>
+                                                    <MultiDataTrigger.Conditions>
+                                                        <Condition Binding="{Binding ValidMapData}" Value="False"/>
+                                                        <Condition Binding="{Binding ReloadingMapData}" Value="False"/>
+                                                        <Condition Binding="{Binding RelativeSource={RelativeSource Mode=Self}, Path=IsEnabled}" Value="True"/>
+                                                    </MultiDataTrigger.Conditions>
+                                                    <MultiDataTrigger.EnterActions>
+                                                        <BeginStoryboard Name="BlinkingButton">
+                                                            <Storyboard>
+                                                                <DoubleAnimation Storyboard.TargetProperty="Opacity" From="1.0" To="0.25" Duration="0:0:1" RepeatBehavior="Forever" AutoReverse="True"/>
+                                                            </Storyboard>
+                                                        </BeginStoryboard>
+                                                    </MultiDataTrigger.EnterActions>
+                                                    <MultiDataTrigger.ExitActions>
+                                                        <StopStoryboard BeginStoryboardName="BlinkingButton"/>
+                                                    </MultiDataTrigger.ExitActions>
+                                                </MultiDataTrigger>
+                                                
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="ImageBorder" Property="BorderBrush" Value="DodgerBlue" />
+                                                    <Setter TargetName="ImageBorder" Property="Background" Value="#C2E0FF"/>
+                                                </Trigger>
+                                                <Trigger Property="IsPressed" Value="True">
+                                                    <Setter TargetName="ImageBorder" Property="BorderBrush" Value="DodgerBlue" />
+                                                    <Setter TargetName="ImageBorder" Property="Background" Value="LightSkyBlue" />
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Data, Path=ReloadingMapData, UpdateSourceTrigger=PropertyChanged}" Value="True">
+                                        <Setter Property="IsEnabled" Value="False"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+                   
+                    <Separator DockPanel.Dock="Left">
+                        <Separator.LayoutTransform>
+                            <RotateTransform Angle="90" />
+                        </Separator.LayoutTransform>
+
+                        <Separator.Style>
+                            <Style TargetType="{x:Type Separator}">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Data, Path=ValidMapData, UpdateSourceTrigger=PropertyChanged}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Separator.Style>
+
+
+                    </Separator>
+
+                    <Button DockPanel.Dock="Left" ToolTip="Properties" VerticalAlignment="Center">
+                        <Button.Style>
+                            <Style TargetType="{x:Type Button}">
+                                <Setter Property="OverridesDefaultStyle" Value="True"/>
+                                <Setter Property="Margin" Value="4,0,2,0"/>
+                                <Setter Property="Height" Value="24" />
+                                <Setter Property="Width" Value="24" />
+                                <Setter Property="Background" Value="Transparent"/>
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="{x:Type Button}">
+
+                                            <Border Name="ImageBorder" Padding="1" BorderThickness="1" CornerRadius="2" 
+                                                        BorderBrush="{TemplateBinding BorderBrush}" Background="{TemplateBinding Background}">
+
+                                                <Image Width="16" Height="16" Source="{StaticResource Properties}" 
+                                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+
+                                            </Border>
+
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="ImageBorder" Property="BorderBrush" Value="DodgerBlue" />
+                                                    <Setter TargetName="ImageBorder" Property="Background" Value="#C2E0FF"/>
+                                                </Trigger>
+                                                <Trigger Property="IsPressed" Value="True">
+                                                    <Setter TargetName="ImageBorder" Property="BorderBrush" Value="DodgerBlue" />
+                                                    <Setter TargetName="ImageBorder" Property="Background" Value="LightSkyBlue" />
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Data, Path=ValidMapData, UpdateSourceTrigger=PropertyChanged}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+
+                    <Menu Background="Transparent" Margin="4,0,0,0" Width="Auto" DockPanel.Dock="Left">
+                        <Menu.Style>
+                            <Style TargetType="{x:Type Menu}">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Data, Path=ValidMapData, UpdateSourceTrigger=PropertyChanged}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Menu.Style>
+
+                        <MenuItem Header="Map Filtering" Background="Transparent" Height="22" ToolTip="Filter Map Types" VerticalAlignment="Center" Margin="0,2,0,0">
+
+                            <MenuItem IsCheckable="False">
+                                <MenuItem.Style>
+                                    <Style TargetType="{x:Type MenuItem}">
+                                    </Style>
+                                </MenuItem.Style>
+
+                                <MenuItem.Header>
+                                    <StackPanel>
+                                        <ComboBox Height="22" VerticalAlignment="Center" ToolTip="Content Levels" Width="150" Margin="2,0,2,0" FontFamily="Segoe UI Symbol" FontSize="11"
+                                                  ItemsSource="{Binding RelativeSource={RelativeSource Mode=Self}, Path=DataContext.LevelDictionary.Levels, NotifyOnTargetUpdated=True}"
+                                                  TargetUpdated="LevelOption_TargetUpdated" SelectionChanged="OnLevelChanged">
+                                            
+                                            <ComboBox.Resources>
+
+                                                <DataTemplate DataType="{x:Type model:Level}">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <TextBlock FontFamily="Segoe UI Symbol" FontSize="11" Text="{Binding Path=Name, Mode=OneWay, UpdateSourceTrigger=PropertyChanged}">
+                                                        </TextBlock>
+                                                    </StackPanel>
+                                                </DataTemplate>
+
+                                            </ComboBox.Resources>
+
+                                            </ComboBox>
+                                    </StackPanel>
+                                </MenuItem.Header>
+                            </MenuItem>
+
+                            <MenuItem IsCheckable="False" Header="Map Components"
+                                      ItemsSource="{Binding Path=FilteringSectionMenuItems, UpdateSourceTrigger=PropertyChanged, Mode=OneWay}">
+                                <MenuItem.Style>
+                                    <Style TargetType="{x:Type MenuItem}">
+                                    </Style>
+                                </MenuItem.Style>
+
+                                <MenuItem.Resources>
+                                    <DataTemplate DataType="{x:Type local:BaseMapFiltering}">
+                                        <TextBlock Text="{Binding Name}" />
+                                    </DataTemplate>
+                                </MenuItem.Resources>
+
+                            </MenuItem>
+
+                            <Separator>
+                                <Separator.Style>
+                                    <Style TargetType="{x:Type Separator}">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding ElementName=ToolDataFiltering, Path=Items.Count}" Value="0">
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Separator.Style>
+                            </Separator>
+
+                            <MenuItem Header="Tool Data" x:Name="ToolDataFiltering"
+                                      ItemsSource="{Binding Path=FilteringMenuItems, UpdateSourceTrigger=PropertyChanged, Mode=OneWay}">
+                                <MenuItem.Style>
+                                    <Style TargetType="{x:Type MenuItem}">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Items.Count}" Value="0">
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </MenuItem.Style>
+                                
+                                <MenuItem.Resources>
+                                    <DataTemplate DataType="{x:Type local:MapUserDataProperties}">
+                                        <TextBlock Text="{Binding DisplayName}" />
+                                    </DataTemplate>
+                                </MenuItem.Resources>
+                                
+                            </MenuItem>
+                            
+                        </MenuItem>
+                        
+                    </Menu>
+
+                    <Grid>
+                        <ProgressBar x:Name="LoadProgress" Height="22" HorizontalAlignment="Stretch" Margin="4,0,2,0" DockPanel.Dock="Left" Loaded="ReloadDataProgress_Loaded">
+                            <ProgressBar.Style>
+                                <Style TargetType="{x:Type ProgressBar}">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Data, Path=ReloadingMapData, UpdateSourceTrigger=PropertyChanged}" Value="True">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </ProgressBar.Style>
+                        </ProgressBar>
+                    </Grid>
+                    
+                </DockPanel>
+            </DockPanel>
+
+            <DockPanel Grid.Row="1" Height="Auto" VerticalAlignment="Stretch" LastChildFill="True">
+
+                <ScrollViewer CanContentScroll="True" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
+                              extensions:ScrollViewerCorrector.FixScrolling="True">
+
+                    <multiSelect:TreeView Name="MapTreeView" ItemsSource="{Binding SelectedLevel.This}" 
+                                          multiSelect:MultiSelectorBehaviours.SelectedItemsSource="{Binding SelectedItems, UpdateSourceTrigger=PropertyChanged}"
+                                          Height="Auto" HorizontalAlignment="Stretch" SelectionMode="Extended" FontFamily="Segoe UI" FontSize="12"
+                                          Background="Transparent" BorderThickness="0" BorderBrush="Transparent" SelectionChanged="MapTreeViewSelectionChanged"
+                                          Loaded="OnMapTreeViewLoaded" Unloaded="OnMapTreeViewUnloaded" AllowDrop="False">
+
+                        <multiSelect:TreeView.Style>
+                            <Style TargetType="{x:Type multiSelect:TreeView}">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                
+                                <Setter Property="ItemsPanel">
+                                    <Setter.Value>
+                                        <ItemsPanelTemplate>
+                                            <StackPanel Orientation="Vertical"/>
+                                        </ItemsPanelTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                                
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Data, Path=ValidMapData, UpdateSourceTrigger=PropertyChanged}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </multiSelect:TreeView.Style>
+                    
+                        <multiSelect:TreeView.ItemContainerStyle>
+                            <Style TargetType="{x:Type multiSelect:TreeViewItem}">
+                                <Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}" />
+                                <Setter Property="IsSelected" Value="{Binding IsSelected, Mode=TwoWay}" />
+                                <Setter Property="AllowDrop" Value="False"/>
+                                <Setter Property="FontWeight" Value="Normal" />
+                                <EventSetter Event="Selected" Handler="SelectedOrExpanded"/>
+                                <EventSetter Event="Expanded" Handler="SelectedOrExpanded"/>
+                                <EventSetter Event="DragAreaMouseDown" Handler="OnDragAreaMouseDown"/>
+                                <EventSetter Event="PreviewMouseMove" Handler="OnMouseMove"/>
+                            </Style>
+                        </multiSelect:TreeView.ItemContainerStyle>
+                    
+                    </multiSelect:TreeView>
+                    
+                </ScrollViewer>
+
+            </DockPanel>
+
+            <DockPanel Grid.Row="2" Height="Auto" VerticalAlignment="Stretch" LastChildFill="False">
+
+                <TextBlock HorizontalAlignment="Left" VerticalAlignment="Center" Margin="4">
+                            <TextBlock.Text>
+                                <MultiBinding StringFormat="{}{0:F0}% : {1}">
+                                    <Binding ElementName="LoadProgress" Path="Value"/>
+                                    <Binding Path="LoadingMessage"/>                                    
+                                </MultiBinding>
+                            </TextBlock.Text>
+                            <TextBlock.Style>
+                                <Style TargetType="{x:Type TextBlock}">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Data, Path=ReloadingMapData, UpdateSourceTrigger=PropertyChanged}" Value="True">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                </TextBlock>
+
+            </DockPanel>
+
+        </Grid>
+    </DataTemplate>
+
+</ResourceDictionary>-->

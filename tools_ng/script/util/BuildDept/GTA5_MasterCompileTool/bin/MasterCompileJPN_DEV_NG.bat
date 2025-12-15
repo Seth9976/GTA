@@ -1,0 +1,1 @@
+call MasterCompile.bat JPNDEVNG

@@ -1,0 +1,52 @@
+﻿<tasks xmlns:cb="urn:ccnet.config.builder">
+	<cb:scope logfile="$(log_dir)/$(level)_$(ip_log_file).log">
+		<exec 	executable="ruby" 	                       
+			buildArgs="$(scripts_dir)\kill_process.rb --process_name=systrayrfs.exe"   
+			description="Killing SysTrayRfs"
+			abortOnFail="true"			
+			buildTimeoutSeconds="60" />
+
+		<exec 	executable="ruby" 	                       
+			buildArgs="$(scripts_dir)\ping.rb --ip_address=$(ip) --retries=10"   
+			description="Pinging devkit"
+			abortOnFail="true"			
+			buildTimeoutSeconds="60"/>
+
+		<exec 	executable="$(RS_TOOLSBIN)\systrayrfs.exe"          
+			buildArgs="-trusted"   
+			description="Starting up SysTrayRfs"
+			abortOnFail="true"
+			buildTimeoutSeconds="-1"/>
+
+		<exec 	executable="cmd.exe"          
+			buildArgs="/C mkdir $(log_dir)"   
+			description="Making log_dir"
+			abortOnFail="true"
+			buildTimeoutSeconds="-1"/>
+
+		<exec 	executable="cmd.exe" 
+			buildArgs="/C dir $(drive)\$(game)\build\$(buildbranch)\game_xenon_$(build_config).xex"  
+			description="Checking XEX Exists"
+			abortOnFail="true"/>
+
+		<exec 	executable="cmd.exe"          
+			buildArgs="/C erase $(logfile)"   
+			description="Erase last log"
+			abortOnFail="false"
+			buildTimeoutSeconds="-1"/>		
+
+		<exec 	executable="$(RS_TOOLSBIN)\Devkit\Devkit.exe" 
+			buildArgs="-platform $(platform_short) -workingdir $(drive)\$(game)\build\$(buildbranch)// -exe game_xenon_$(build_config).xex -commandline &quot;-level=$(level) -logfile=$(logfile) $(standard_command_line)&quot; -duration $(duration) -deploydir xE:\$(game) -reboot 0 -ip $(ip)" baseDirectory="$(base_dir)"  
+			description="Running Game On Devkit"/>
+
+		<exec 	executable="ruby" 	                       
+			buildArgs="$(scripts_dir)\assettest\spit_error.rb --filename=$(logfile)"   
+			description="Parsing Logfile And Spitting Errors"
+			buildTimeoutSeconds="600"/>
+
+		<exec 	executable="ruby" 	                       
+			buildArgs="$(scripts_dir)\kill_process.rb --process_name=systrayrfs.exe"  
+			description="Killing SysTrayRfs"
+			buildTimeoutSeconds="60"/>
+	</cb:scope>
+</tasks>

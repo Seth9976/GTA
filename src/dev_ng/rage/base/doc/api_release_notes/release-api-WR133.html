@@ -1,0 +1,45 @@
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>float GetPenetrationRecoveryTau()<br>void SetPenetrationRecoveryTau()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New function grmModel::SetShaderSorter.<br><br>New class grmShaderSorter.<br><br>See rage/base/samples/sample_rmcore/sample_level.sln for example.<br><br>Rearranged some bitfields in grmShader base class to make a shared field larger.  Removed some old bit flags and some RemapInfo-related functions leftover from AGE code.  Note that the shader sorter re-uses a data field currently used by the old grmShaderTemplate class, so the two cannot co-exist!<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>1. GetRotationLimit(Quaternion&) to GetRotationLimitOrigin(Quaternion&)<br>2. added const Vector3& GetConstrainedCGOffset()<br>3. added const Vector3& GetRotationDir()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>grcRenderTarget::Realize and grcTextureFactory::UnlockRenderTarget both take an additional optional grcResolveFlags* parameter. <br><br>Marked grcDevice::Resolve as deprecated because we need a version that takes many more parameters and it's easier to just call the device directly.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added sysTimer::GetUsTime which returns elapsed time in microseconds.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>None visible to the user.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>ASSET.InsertPathElement<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New overloads of pgPaging::SaveBuild and CheckBuild which let you specify the file extension.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>* made all spdQuadTree::FindIntersectingData(),::FindAllData() template member functions that can take an array type that can be a point to an array of pointers or an atRangeArray<br>* added spdQuadTree::SetBoundingBoxFunction()<br>* added spdSphere::GetVector4()</p>
+<!--END_BLOCK:API CHANGES-->

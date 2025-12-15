@@ -1,0 +1,13 @@
+<cb:scope 	xmlns:cb="urn:ccnet.config.builder"
+		category = "Core Code">
+  	<cb:include href="$(RS_TOOLSCONFIG)\CruiseControl\codebuilder\codebuilder_base_defs.xml"/>
+
+	<cb:define platform          	    	="xbox360"/>
+	<cb:define platform_compiler	    	="Xbox 360"/>
+	<cb:define platform_type 	    	="xenon"/>
+	<cb:define build_exe		    	="C:\Program Files (x86)\Xoreax\IncrediBuild\BuildConsole.exe"/>
+	<cb:define task_exec_file 		="$(game_include_dir)\$(function)\$(function)_task_incredibuild.xml"/>
+	
+	<cb:include href="$(build_file)"/>
+  
+</cb:scope>

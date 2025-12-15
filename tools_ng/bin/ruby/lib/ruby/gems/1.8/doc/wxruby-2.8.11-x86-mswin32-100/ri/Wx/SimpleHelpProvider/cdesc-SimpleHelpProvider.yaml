@@ -1,0 +1,25 @@
+--- !ruby/object:RI::ClassDescription 
+attributes: []
+
+class_methods: 
+- !ruby/object:RI::MethodSummary 
+  name: new
+comment: 
+- !ruby/struct:SM::Flow::P 
+  body: Pure-ruby implementation of the corresponding Wx class. Simply shows the Window's help text in a tooltip.
+constants: []
+
+full_name: Wx::SimpleHelpProvider
+includes: []
+
+instance_methods: 
+- !ruby/object:RI::MethodSummary 
+  name: add_help
+- !ruby/object:RI::MethodSummary 
+  name: get_help
+- !ruby/object:RI::MethodSummary 
+  name: remove_help
+- !ruby/object:RI::MethodSummary 
+  name: show_help
+name: SimpleHelpProvider
+superclass: Wx::HelpProvider

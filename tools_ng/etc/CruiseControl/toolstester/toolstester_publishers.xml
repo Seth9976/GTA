@@ -1,0 +1,38 @@
+<publishers xmlns:cb="urn:ccnet.config.builder">
+	<xmllogger logDir=".\buildlogs" />
+
+	<artifactcleanup cleanUpMethod="DeleteBuildsOlderThanXDays" cleanUpValue="30" />
+
+  <!-- adds a simple rss feed xml file to the $(artifacts_dir) -->
+  <rss />
+
+  <cb:include href="toolstester_stats.xml"/>
+
+  <email_rockstar 
+            
+	    RegexpSubjectPattern="^([^_]+)_([^_]+)_([^_]+)_([^_]+)_([^_]+)_([\S]+)\s(.+):(.+)"
+	    RegexpSubjectReplacement="$2: $4 $5 $6 ($7)"
+      from="$(mail_from)"
+      mailhost="$(mail_host)"
+      mailhostUsername="$(mail_hostUsername)"
+      includeDetails="true">
+
+	    <cb:include href="$(users_file)"/>
+
+      <groups>
+        <group name="buildgrandmasters" notification="always"/>
+        <group name="buildmasters" 	    notification="always"/>
+        <group name="developers" 	      notification="$(developers_email_notification_rule)"/>
+        <group name="winners" 		      notification="success"/>
+        <group name="losers" 		        notification="failed"/>
+        <group name="menders" 		      notification="fixed"/>
+        <group name="crashers" 		      notification="exception"/>
+      </groups>
+
+      <modifierNotificationTypes>
+        <NotificationType>Failed</NotificationType>
+        <NotificationType>Fixed</NotificationType>
+      </modifierNotificationTypes>
+	
+  </email_rockstar>
+</publishers>

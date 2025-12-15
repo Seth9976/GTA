@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="_excluded_files">
+      <UniqueIdentifier>{03ab78ed-9521-4e74-b3f4-a30e17e61eab}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="file_descriptor_set_posix.cc">
+      <Filter>_excluded_files</Filter>
+    </ClCompile>
+    <ClCompile Include="ipc_channel_posix.cc">
+      <Filter>_excluded_files</Filter>
+    </ClCompile>
+    <ClCompile Include="ipc_channel_proxy.cc" />
+    <ClCompile Include="ipc_channel_win.cc" />
+    <ClCompile Include="ipc_logging.cc" />
+    <ClCompile Include="ipc_message.cc" />
+    <ClCompile Include="ipc_message_utils.cc" />
+    <ClCompile Include="ipc_switches.cc" />
+    <ClCompile Include="ipc_sync_channel.cc" />
+    <ClCompile Include="ipc_sync_message.cc" />
+    <ClCompile Include="ipc_sync_message_filter.cc" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="file_descriptor_set_posix.h" />
+    <ClInclude Include="ipc_channel.h" />
+    <ClInclude Include="ipc_channel_handle.h" />
+    <ClInclude Include="ipc_channel_posix.h" />
+    <ClInclude Include="ipc_channel_proxy.h" />
+    <ClInclude Include="ipc_channel_win.h" />
+    <ClInclude Include="ipc_descriptors.h" />
+    <ClInclude Include="ipc_logging.h" />
+    <ClInclude Include="ipc_message.h" />
+    <ClInclude Include="ipc_message_macros.h" />
+    <ClInclude Include="ipc_message_utils.h" />
+    <ClInclude Include="ipc_param_traits.h" />
+    <ClInclude Include="ipc_platform_file.h" />
+    <ClInclude Include="ipc_switches.h" />
+    <ClInclude Include="ipc_sync_channel.h" />
+    <ClInclude Include="ipc_sync_message.h" />
+    <ClInclude Include="ipc_sync_message_filter.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="ipc.gyp" />
+  </ItemGroup>
+</Project>

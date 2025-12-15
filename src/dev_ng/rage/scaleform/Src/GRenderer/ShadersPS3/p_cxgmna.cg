@@ -1,0 +1,13 @@
+void main (
+    uniform float4      cmul,
+    uniform float4      cadd,
+
+    float4          color : COLOR,
+
+    out float4      ocolor : COLOR)
+{
+    color = cmul * color.abgr + cadd;
+    ocolor = lerp (float4(1,1,1,1), color, color.a);
+}
+    
+    

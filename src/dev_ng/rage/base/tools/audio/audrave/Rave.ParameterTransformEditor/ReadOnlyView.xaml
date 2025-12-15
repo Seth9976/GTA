@@ -1,0 +1,257 @@
+﻿<UserControl x:Class="Rave.ParameterTransformEditor.ReadOnlyView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:curveEditor2="clr-namespace:Rave.CurveEditor2;assembly=Rave.CurveEditor2">
+	<UserControl.Resources>
+		<ResourceDictionary>
+			<Style x:Key="StackPanelStyle" TargetType="{x:Type StackPanel}">
+				<Setter Property="Orientation" Value="Horizontal" />
+				<Setter Property="VerticalAlignment" Value="Center" />
+			</Style>
+
+			<Style x:Key="TextBlockStyle" TargetType="{x:Type TextBlock}">
+				<Setter Property="TextAlignment" Value="Center" />
+				<Setter Property="VerticalAlignment" Value="Center" />
+			</Style>
+
+			<Style x:Key="HeaderTextBlockStyle"
+			       BasedOn="{StaticResource TextBlockStyle}"
+			       TargetType="{x:Type TextBlock}">
+				<Setter Property="FontSize" Value="10 pt" />
+			</Style>
+
+			<Style x:Key="HeaderVariableTextBlockStyle"
+			       BasedOn="{StaticResource HeaderTextBlockStyle}"
+			       TargetType="{x:Type TextBlock}">
+				<Setter Property="FontSize" Value="14 pt" />
+				<Setter Property="Foreground" Value="Purple" />
+				<Style.Triggers>
+					<DataTrigger Binding="{Binding Path=IsInputVariableValid}" Value="False">
+						<Setter Property="Background" Value="Tomato" />
+						<Setter Property="Foreground" Value="Wheat" />
+						<Setter Property="ToolTip" Value="Invalid input variable" />
+					</DataTrigger>
+				</Style.Triggers>
+			</Style>
+
+			<DataTemplate x:Key="TransformHeaderTemplate">
+				<StackPanel Style="{StaticResource StackPanelStyle}">
+					<TextBlock MinWidth="25"
+					           Style="{StaticResource HeaderVariableTextBlockStyle}"
+					           Text="{Binding Path=InputVariable}" />
+
+					<TextBlock Margin="10,0,10,0"
+					           Style="{StaticResource HeaderTextBlockStyle}"
+					           Text="-" />
+
+					<StackPanel Style="{StaticResource StackPanelStyle}">
+						<TextBlock Style="{StaticResource HeaderTextBlockStyle}" Text="Input Range:" />
+						<TextBlock Margin="5,0,0,0"
+						           Style="{StaticResource HeaderTextBlockStyle}"
+						           Text="[" />
+						<TextBlock Style="{StaticResource HeaderTextBlockStyle}" Text="{Binding Path=InputRange.Min}" />
+						<TextBlock Margin="2,0,2,0"
+						           Style="{StaticResource HeaderTextBlockStyle}"
+						           Text="," />
+						<TextBlock Style="{StaticResource HeaderTextBlockStyle}" Text="{Binding Path=InputRange.Max}" />
+						<TextBlock Style="{StaticResource HeaderTextBlockStyle}" Text="]" />
+					</StackPanel>
+				</StackPanel>
+			</DataTemplate>
+
+			<Style x:Key="OutputStackPanelStyle"
+			       BasedOn="{StaticResource StackPanelStyle}"
+			       TargetType="{x:Type StackPanel}">
+				<Setter Property="MinHeight" Value="18" />
+				<Setter Property="Margin" Value="3" />
+				<Setter Property="VerticalAlignment" Value="Center" />
+			</Style>
+
+			<Style x:Key="BorderStyle" TargetType="{x:Type Border}">
+				<Setter Property="BorderBrush" Value="Black" />
+				<Setter Property="BorderThickness" Value="1" />
+				<Setter Property="VerticalAlignment" Value="Center" />
+			</Style>
+
+			<Style x:Key="OutputVariableBorderStyle"
+			       BasedOn="{StaticResource BorderStyle}"
+			       TargetType="{x:Type Border}">
+				<Setter Property="Margin" Value="3,0,0,0" />
+				<Setter Property="Padding" Value="2" />
+				<Setter Property="CornerRadius" Value="2" />
+				<Setter Property="Visibility" Value="Collapsed" />
+				<Style.Triggers>
+					<DataTrigger Binding="{Binding Path=Destination}" Value="{x:Static curveEditor2:ParameterDestinations.Variable}">
+						<Setter Property="Visibility" Value="Visible" />
+					</DataTrigger>
+					<DataTrigger Binding="{Binding Path=IsOutputVariableValid}" Value="False">
+						<Setter Property="Background" Value="Tomato" />
+						<Setter Property="ToolTip" Value="Invalid output variable" />
+					</DataTrigger>
+				</Style.Triggers>
+			</Style>
+
+			<Style x:Key="DestinationTextBlockStyle"
+			       BasedOn="{StaticResource TextBlockStyle}"
+			       TargetType="{x:Type TextBlock}">
+				<Setter Property="FontSize" Value="10 pt" />
+				<Setter Property="FontWeight" Value="DemiBold" />
+			</Style>
+
+			<DataTemplate x:Key="TransformOutputDestinationItemTemplate">
+				<StackPanel Style="{StaticResource OutputStackPanelStyle}">
+					<Grid>
+						<Border Style="{StaticResource BorderStyle}">
+							<Rectangle Width="15"
+							           Height="15"
+							           VerticalAlignment="Center"
+							           Fill="{Binding Path=CurveEvaluator.Curve.Color}" />
+						</Border>
+					</Grid>
+
+					<TextBlock Margin="3,0,0,0"
+					           Style="{StaticResource DestinationTextBlockStyle}"
+					           Text="{Binding Path=Destination}" />
+
+					<Border Style="{StaticResource OutputVariableBorderStyle}">
+						<TextBlock MinWidth="25" Text="{Binding Path=OutputVariable}">
+							<TextBlock.Style>
+								<Style BasedOn="{StaticResource DestinationTextBlockStyle}" TargetType="{x:Type TextBlock}">
+									<Setter Property="Foreground" Value="Purple" />
+									<Style.Triggers>
+										<DataTrigger Binding="{Binding Path=IsOutputVariableValid}" Value="False">
+											<Setter Property="Background" Value="Tomato" />
+											<Setter Property="Foreground" Value="Wheat" />
+										</DataTrigger>
+									</Style.Triggers>
+								</Style>
+							</TextBlock.Style>
+						</TextBlock>
+					</Border>
+				</StackPanel>
+			</DataTemplate>
+
+			<DataTemplate x:Key="TransformOutputRangeItemTemplate">
+				<StackPanel Style="{StaticResource OutputStackPanelStyle}">
+					<TextBlock Style="{StaticResource TextBlockStyle}" Text="Output Range:" />
+					<TextBlock Margin="3,0,0,0"
+					           Style="{StaticResource TextBlockStyle}"
+					           Text="[" />
+					<TextBlock Style="{StaticResource TextBlockStyle}" Text="{Binding Path=OutputRange.MinText}" />
+					<TextBlock Margin="2,0,0,0" Text="{Binding Path=OutputRange.Unit}">
+						<TextBlock.Style>
+							<Style BasedOn="{StaticResource TextBlockStyle}" TargetType="{x:Type TextBlock}">
+								<Style.Triggers>
+									<DataTrigger Binding="{Binding Path=OutputRange.Unit}" Value="{x:Null}">
+										<Setter Property="Visibility" Value="Collapsed" />
+									</DataTrigger>
+								</Style.Triggers>
+							</Style>
+						</TextBlock.Style>
+					</TextBlock>
+					<TextBlock Margin="2,0,2,0"
+					           Style="{StaticResource TextBlockStyle}"
+					           Text="," />
+					<TextBlock Style="{StaticResource TextBlockStyle}" Text="{Binding Path=OutputRange.MaxText}" />
+					<TextBlock Margin="2,0,0,0" Text="{Binding Path=OutputRange.Unit}">
+						<TextBlock.Style>
+							<Style BasedOn="{StaticResource TextBlockStyle}" TargetType="{x:Type TextBlock}">
+								<Style.Triggers>
+									<DataTrigger Binding="{Binding Path=OutputRange.Unit}" Value="{x:Null}">
+										<Setter Property="Visibility" Value="Collapsed" />
+									</DataTrigger>
+								</Style.Triggers>
+							</Style>
+						</TextBlock.Style>
+					</TextBlock>
+					<TextBlock Style="{StaticResource TextBlockStyle}" Text="]" />
+				</StackPanel>
+			</DataTemplate>
+
+			<DataTemplate x:Key="TransformOutputSmoothRateItemTemplate">
+				<StackPanel Style="{StaticResource OutputStackPanelStyle}">
+					<TextBlock Style="{StaticResource TextBlockStyle}" Text="Smooth Rate:" />
+					<TextBlock Margin="3,0,0,0">
+						<TextBlock.Style>
+							<Style BasedOn="{StaticResource TextBlockStyle}" TargetType="{x:Type TextBlock}">
+								<Setter Property="Text" Value="{Binding Path=InputSmoothRate.Rate}" />
+								<Style.Triggers>
+									<DataTrigger Binding="{Binding Path=InputSmoothRate.NoSmoothing}" Value="True">
+										<Setter Property="Text" Value="None" />
+									</DataTrigger>
+								</Style.Triggers>
+							</Style>
+						</TextBlock.Style>
+					</TextBlock>
+				</StackPanel>
+			</DataTemplate>
+
+			<Style x:Key="ItemBorderStyle"
+			       BasedOn="{StaticResource BorderStyle}"
+			       TargetType="{x:Type Border}">
+				<Setter Property="BorderThickness" Value="2" />
+				<Setter Property="CornerRadius" Value="7" />
+				<Setter Property="Margin" Value="5" />
+				<Setter Property="Padding" Value="5" />
+			</Style>
+
+			<Style x:Key="OutputItemsControlStyle" TargetType="{x:Type ItemsControl}">
+				<Setter Property="BorderThickness" Value="0" />
+				<Setter Property="Margin" Value="2" />
+				<Setter Property="ItemsSource" Value="{Binding Path=Outputs}" />
+			</Style>
+
+			<DataTemplate x:Key="TransformItemTemplate">
+				<Border Style="{StaticResource ItemBorderStyle}">
+					<HeaderedContentControl Header="{Binding}" HeaderTemplate="{StaticResource TransformHeaderTemplate}">
+						<Grid Grid.Row="0" VerticalAlignment="Center">
+							<Grid.RowDefinitions>
+								<RowDefinition Height="10" />
+								<RowDefinition Height="Auto" />
+								<RowDefinition Height="40" />
+								<RowDefinition Height="Auto" />
+								<RowDefinition Height="10" />
+							</Grid.RowDefinitions>
+
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition Width="50" />
+								<ColumnDefinition Width="Auto" />
+								<ColumnDefinition Width="*" />
+							</Grid.ColumnDefinitions>
+
+							<ContentControl Grid.Row="1"
+							                Grid.Column="1"
+							                Content="{Binding Path=ReadOnlyCurveEditorView}" />
+
+							<Grid Grid.Row="3" Grid.Column="1">
+								<Grid.ColumnDefinitions>
+									<ColumnDefinition Width="Auto" />
+									<ColumnDefinition Width="Auto" />
+									<ColumnDefinition Width="Auto" />
+									<ColumnDefinition Width="*" />
+								</Grid.ColumnDefinitions>
+
+								<ItemsControl Grid.Column="0"
+								              ItemTemplate="{StaticResource TransformOutputDestinationItemTemplate}"
+								              Style="{StaticResource OutputItemsControlStyle}" />
+
+								<ItemsControl Grid.Column="1"
+								              ItemTemplate="{StaticResource TransformOutputRangeItemTemplate}"
+								              Style="{StaticResource OutputItemsControlStyle}" />
+
+								<ItemsControl Grid.Column="2"
+								              ItemTemplate="{StaticResource TransformOutputSmoothRateItemTemplate}"
+								              Style="{StaticResource OutputItemsControlStyle}" />
+							</Grid>
+						</Grid>
+					</HeaderedContentControl>
+				</Border>
+			</DataTemplate>
+		</ResourceDictionary>
+	</UserControl.Resources>
+
+	<ItemsControl Margin="2"
+	              BorderThickness="0"
+	              ItemTemplate="{StaticResource TransformItemTemplate}"
+	              ItemsSource="{Binding Path=Transforms}" />
+</UserControl>

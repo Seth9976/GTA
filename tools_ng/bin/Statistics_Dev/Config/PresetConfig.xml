@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<config>
+  <!-- Predefined Presets -->
+  <presets>
+    <preset>
+      <param name="PlatformNames" value="PS3" />
+    </preset>
+
+    <preset>
+      <param name="PlatformNames" value="Xbox360" />
+    </preset>
+
+    <preset>
+      <param name="PlatformNames" value="Win32,Win64" />
+    </preset>
+
+    <preset generate_preset="true" name="{0} - All Platforms">
+      <param name="PlatformNames" value="PS3,Xbox360,Win32,Win64" />
+    </preset>
+  </presets>
+
+  <!-- Reports that need generating for each preset -->
+  <reports>
+    <!-- Profile Stat Reports -->
+    <report name="VerticaCombinedProfileStats" desc="Total playing time.">
+      <param name="StatNames" value="SP0_TOTAL_PLAYING_TIME,SP1_TOTAL_PLAYING_TIME,SP2_TOTAL_PLAYING_TIME,MP0_TOTAL_PLAYING_TIME,MP1_TOTAL_PLAYING_TIME,MP2_TOTAL_PLAYING_TIME,MP3_TOTAL_PLAYING_TIME,MP4_TOTAL_PLAYING_TIME" />
+      <param name="BucketSize" value="10" />
+    </report>
+
+    <report name="VerticaCombinedProfileStats" desc="Time per character.">
+      <param name="StatNames" value="TOTAL_PROGRESS_MADE" />
+      <param name="BucketSize" value="10" />
+    </report>
+
+    <!-- Telemetry Reports -->
+    <report name="VerticaCutscenesWatched" />
+    <report name="VerticaFreemodeAmbientMissions" />
+    <report name="VerticaMissionAttempts" />
+    <report name="VerticaRadioStationListeners" />
+    <report name="VerticaShopPurchases" />
+    <report name="VerticaTVShowViewers" />
+    <report name="VerticaVehicleDistanceDriven" />
+  </reports>
+</config>

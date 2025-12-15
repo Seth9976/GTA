@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping assembly="RSG.Statistics.Domain" namespace="RSG.Statistics.Domain.Entities.GameAssetStats" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="MapSectionAggregateStat">
+    <!-- DomainEntityBase Properties -->
+    <id name="Id" generator="native" />
+    <property name="CreatedOn" not-null="true" />
+
+    <!-- MapSectionAggregateStat Properties -->
+    <many-to-one name="MapSectionStat" column="MapSectionStatId" not-null="true" />
+    <many-to-one name="Group" column="GroupId" not-null="true" fetch="join" />
+    <many-to-one name="LodLevel" column="LodLevelId" not-null="true" fetch="join" />
+    <many-to-one name="EntityType" column="EntityTypeId" not-null="true" fetch="join" />
+
+    <property name="IncludesPropGroup" not-null="true" />
+    <property name="TotalCount" not-null="true" />
+    <property name="UniqueCount" not-null="true" />
+    <property name="DrawableCost" not-null="true" />
+    <property name="TXDCost" not-null="true" />
+    <property name="TXDCount" not-null="true" />
+    <property name="ShaderCount" not-null="true" />
+    <property name="TextureCount" not-null="true" />
+    <property name="PolygonCount" not-null="true" />
+    <property name="CollisionCount" not-null="true" />
+
+    <bag name="CollisionTypePolygonCounts" inverse="true" cascade="all">
+      <key column="ReferencedStatId" />
+      <!-- NHibernate doesn't handle generic types very well.  We need to use the full assembly qualified name for this to work... -->
+      <one-to-many class="CollisionPolyStat`1[RSG.Statistics.Domain.Entities.GameAssetStats.MapSectionAggregateStat, RSG.Statistics.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]" />
+    </bag>
+    
+    <property name="LodDistance" not-null="true" />
+  </class>
+</hibernate-mapping>

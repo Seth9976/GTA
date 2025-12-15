@@ -1,0 +1,159 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{97306F59-69B7-4C0B-BD9D-D41F792A1CEF}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RSG.Statistics.Client.Common</RootNamespace>
+    <AssemblyName>RSG.Statistics.Client.Common</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="PresentationCore" />
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AssetSyncService.cs" />
+    <Compile Include="CaptureStatSyncService.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ResourceStatSyncService.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\..\..\..\..\..\3rdParty\dev\cli\LitJson\LitJson\LitJson.csproj">
+      <Project>{BB9085E7-8B14-4F54-9FC3-5BF0F7274F81}</Project>
+      <Name>LitJson</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\..\..\..\3rdParty\dev\libs\AutoMapper-2.0.0\src\AutoMapper\AutoMapper.csproj">
+      <Project>{DDF551F9-B27D-4283-BFA0-E7068E05967D}</Project>
+      <Name>AutoMapper</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Base.ConfigParser\RSG.Base.ConfigParser_2010.vcxproj">
+      <Project>{29AC4660-B27E-4AE1-9970-A6A3D4F7CC37}</Project>
+      <Name>RSG.Base.ConfigParser %28Visual Studio 2010%29</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Base.Configuration\RSG.Base.Configuration.csproj">
+      <Project>{7FF0F5E8-A94B-49A4-B659-9E3E5FC34CF7}</Project>
+      <Name>RSG.Base.Configuration</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Base\RSG.Base.csproj">
+      <Project>{B7441053-E1C0-47DE-B9B1-3B1E8F1F46EE}</Project>
+      <Name>RSG.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Interop.Bugstar\RSG.Interop.Bugstar.csproj">
+      <Project>{abef8fcc-bb7e-4498-9fb4-a0e5126e2545}</Project>
+      <Name>RSG.Interop.Bugstar</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.ManagedRage\RSG.ManagedRage_2010.vcxproj">
+      <Project>{404D5117-34D5-4042-AA44-D085BDB91CBF}</Project>
+      <Name>RSG.ManagedRage %28Visual Studio 2010%29</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Platform\RSG.Platform.csproj">
+      <Project>{275ACB60-6C3D-4BF1-A0E0-EA2475E3F2B4}</Project>
+      <Name>RSG.Platform</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.ROS\RSG.ROS.csproj">
+      <Project>{E1821C90-D309-46BF-9D71-5F574A5B5D16}</Project>
+      <Name>RSG.ROS</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\ui\libs\RSG.Base.Editor\RSG.Base.Editor.csproj">
+      <Project>{BC3CD024-C941-417B-895B-A4AC8679F4E4}</Project>
+      <Name>RSG.Base.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Models\RSG.Model.Animation\RSG.Model.Animation.csproj">
+      <Project>{2CBD43D5-0B17-418C-B9C0-65C8DCA4E8C6}</Project>
+      <Name>RSG.Model.Animation</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Models\RSG.Model.Asset\RSG.Model.Asset.csproj">
+      <Project>{3A092799-A558-4FDF-95A6-15277E43FE4D}</Project>
+      <Name>RSG.Model.Asset</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Models\RSG.Model.Character\RSG.Model.Character.csproj">
+      <Project>{79C3119E-9260-42CF-8495-7063C15B21C0}</Project>
+      <Name>RSG.Model.Character</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Models\RSG.Model.Common\RSG.Model.Common.csproj">
+      <Project>{655A3C0A-4114-4490-84F0-63DB23932A25}</Project>
+      <Name>RSG.Model.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Models\RSG.Model.Map3\RSG.Model.Map3.csproj">
+      <Project>{D69E9CD3-C18E-480F-BF47-CCBFA4C6A7CF}</Project>
+      <Name>RSG.Model.Map3</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Models\RSG.Model.Statistics\RSG.Model.Statistics.csproj">
+      <Project>{491A6E0C-19BE-4D29-8357-2E6293020972}</Project>
+      <Name>RSG.Model.Statistics</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Models\RSG.Model.Vehicle\RSG.Model.Vehicle.csproj">
+      <Project>{48773793-5826-4EA3-BC25-4946701E49C0}</Project>
+      <Name>RSG.Model.Vehicle</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Models\RSG.Model.Weapon\RSG.Model.Weapon.csproj">
+      <Project>{DC546BAD-B5CC-4C70-9379-1467BEEDCB3E}</Project>
+      <Name>RSG.Model.Weapon</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RSG.Pipeline.Content\RSG.Pipeline.Content.csproj">
+      <Project>{28af7948-04dc-46bd-a276-0cd96eb67be9}</Project>
+      <Name>RSG.Pipeline.Content</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RSG.Pipeline.Core\RSG.Pipeline.Core.csproj">
+      <Project>{33e5b420-02ea-4a0d-a642-a098a055413d}</Project>
+      <Name>RSG.Pipeline.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RSG.Pipeline.Services\RSG.Pipeline.Services.csproj">
+      <Project>{4af854cd-9d6a-475a-8fd8-11cfcfee76bf}</Project>
+      <Name>RSG.Pipeline.Services</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RSG.Services.Common\RSG.Services.Common.csproj">
+      <Project>{1d1d79d6-82b8-4cba-96c0-d2a0185908b4}</Project>
+      <Name>RSG.Services.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RSG.Statistics.Client\RSG.Statistics.Client.csproj">
+      <Project>{4CA7F8F5-1DC6-4113-895E-506027248C8C}</Project>
+      <Name>RSG.Statistics.Client</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RSG.Statistics.Common\RSG.Statistics.Common.csproj">
+      <Project>{35AE14CC-A3D8-4596-A3E6-CC647ABD885A}</Project>
+      <Name>RSG.Statistics.Common</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

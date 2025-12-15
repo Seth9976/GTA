@@ -1,0 +1,422 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR248 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.2900.3157" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Michael Erickson<BR><B>Sent:</B> Thursday, September 27, 2007 
+5:15 PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> 
+RAGE - WR248 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P><FONT face="Times New Roman">RAGE users,</FONT> </P>
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the WR248 release of RAGE.&nbsp; 
+</FONT><BR><FONT face="Times New Roman" color=#000000>This list is intended to 
+capture changes that end-users of Rage should be aware of – e.g. changes to 
+</FONT><BR><FONT face="Times New Roman" color=#000000>API, functionality, module 
+structure, resource versions, command-lines, code semantics, supported external 
+tools,</FONT><FONT face="Times New Roman" color=#0000ff></FONT> <FONT 
+face="Times New Roman" color=#000000>etc.&nbsp; </FONT></P>
+<P><FONT 
+face="Times New Roman">_____________________________________________</FONT> </P>
+<P><B><FONT face=Arial color=#0000ff>Miscellaneous</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([116573]&nbsp; include lib)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Matching header and lib for GCM Replay 
+    0.5.2 beta. (Been running it for a bit). </FONT>
+    <LI><FONT face="Times New Roman">Also, if you create a DWORD key named 
+    "CheatCode" HKCU\Software\SCE\GCMReplay\Network and assign it the hex value 
+    4e738000 there's a debug option on the toolbar (click on it AFTER you launch 
+    replay app with green circle button) that lets you see which batches hit a 
+    particular pixel. </FONT>
+    <LI><FONT face="Times New Roman">Windows Registry Editor Version 5.00 
+</FONT>
+    <LI><FONT 
+    face="Times New Roman">[HKEY_CURRENT_USER\Software\SCE\GCMReplay\Network]<BR>"CheatCode"=dword:4e738000</FONT> 
+    </LI></UL>
+  <LI><FONT face="Times New Roman">([116843]&nbsp; script)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Experimental code: each thread now has a 
+    typestack that runs parallel to its data stack. It currently only tracks 
+    whether the item on the stack is a scalar (int or float), string, or 
+    reference. Also added "GetTypeStack" accessor for serialization. </FONT>
+    <LI><FONT face="Times New Roman">The intent here is to be able to at least 
+    catch potentially unsupported data during serialization, so we can gauge the 
+    severity of the problem. This is also a starting point for being able to fix 
+    the problem properly, because we can translate addresses during 
+    serialization and deserialization if we write the type stack out as 
+    well.</FONT> 
+    <LI><FONT face="Times New Roman">Seems safest at this point to only mess 
+    with the addresses during serialization / deserialization rather than 
+    changing the fundamental pointer representation.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([116912]&nbsp; sample_grcore input)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added basic, simulated control input in 
+    ioPad. </FONT>
+    <LI><FONT face="Times New Roman">Call the static fucntion<I> 
+    ioPad::AddWidgets()</I> to create the "rage - Pad" bank with a set of 
+    Widgets to control Pad 0. Call the member function<I> 
+    ioPad::AddPadWidgets()</I> on additional ioPads to add them individually. 
+    They'll be added to the same bank. </FONT>
+    <LI><FONT face="Times New Roman">I added a call to ioPad::AddWidgets() 
+    inside grcSampleManager::Init(...) so that all Rage samples display this 
+    bank. </FONT>
+    <LI><FONT face="Times New Roman">Drawbacks: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Only does buttons pressed, not held down. 
+      So clickety-click that mouse button as fast as you can. </FONT>
+      <LI><FONT face="Times New Roman">Directional controls only have Up, Down, 
+      Left, and Right (although I can add Up-Left, Up-Right, Down-Left and 
+      Down-Right easily enough). </FONT>
+      <LI><FONT face="Times New Roman">No button combos.</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman">To attempt to address any of these 
+    shortcomings is going to require creating a whole new widget type.</FONT> 
+    <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tools</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([116646]&nbsp; rageAssetBuild 
+  rageAssetBuildTargets rageAssetBuildTasks rageCompileAssetTask 
+  rageExportMaxTask )</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">start of a collada based pipeline</FONT> 
+    <LI><FONT face="Times New Roman">collada geometry to rage mesh </FONT>
+    <LI><FONT face="Times New Roman">collada conditioning pipeline (refinery) 
+    </FONT>
+    <LI><FONT face="Times New Roman">start of a msbuild driven content build 
+    system. </FONT>
+    <LI><FONT face="Times New Roman">exporting collada docs from maya</FONT> 
+    <LI><FONT face="Times New Roman">material &amp; texture dependencies </FONT>
+    <LI><FONT face="Times New Roman">converting &amp; resourcing textures</FONT> 
+    </LI></UL>
+  <LI><FONT face="Times New Roman">([116826]&nbsp; rageDDSTool qa)</FONT> <FONT 
+  face="Times New Roman">A new tool written by (and supported by) Alexander 
+  Ehrath, that extracts debug information from a DDS file.</FONT> 
+  <LI><FONT face="Times New Roman">([116986]&nbsp; etc include mak.macosx 
+  mak.vs2002 mak.vs2003 mak.vs2005 mak.vs6 lua5.1 src) Initial check-in of Lua 
+  5.1.2 source and project files.</FONT> 
+  <LI><FONT face="Times New Roman">([116921]&nbsp; rageAssetBuild 
+  rageAssetBuildTargets rageRorcTask rageColladaCompileLib 
+  rageColladaConditioners rageTriangulate ...)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">collada-&gt;phBoundBox, 
+    collada-&gt;phBoundCapsule, collada-&gt;phBoundSphere. </FONT>
+    <LI><FONT face="Times New Roman">asset compiler spits out bounds as part of 
+    compile.</FONT> 
+    <LI><FONT face="Times New Roman">collada triangulate conditioner</FONT> 
+  </LI></UL>
+  <LI><FONT face="Times New Roman">([117001]&nbsp; FColladaSWIG FColladaLua) 
+  Initial commit of SWIG wrapper project for the Feeling Software FCollada 
+  library. </FONT>
+  <LI><FONT face="Times New Roman">([117015]&nbsp; rageDiplomat) itial check-in 
+  of rageDiplomat library. This library is used for determining "tagging" 
+  information from a COLLADA scene.</FONT> 
+  <LI><FONT face="Times New Roman">([117016]&nbsp; rageLuaScriptHost) Initial 
+  check-in of the lua scipt host library for use with the rageCollada 
+  pipeline.</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Vector</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([116851]&nbsp; sample_vectormath 
+  vectormath)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added optional "errVal" arguments to all 
+    free func *Safe() funcs.</FONT> 
+    <LI><FONT face="Times New Roman">Improved some logical ops' 
+    implementations.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([117033]&nbsp; vector) Added an optional 
+  zero inverse parameter to Vector3::InvertSafe </FONT>
+  <LI><FONT face="Times New Roman">([117094]&nbsp; sample_vectormath 
+  vectormath)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Adding matrix functionality. </FONT>
+    <LI><FONT face="Times New Roman">non-inlined matrix funcs pass by registers 
+    on PS3 PPU/SPU and Xenon (but aren't returned unfortunately). SSE won't let 
+    it happen. </FONT>
+    <LI><FONT face="Times New Roman">A macro is used for passing a matrix arg as 
+    4 vector args, and a compile-time error is generated if the macro is used 
+    improperly (i.e. if the macro wraps a function).</FONT> 
+    <LI><FONT face="Times New Roman">Better Vec*V const generation syntax thru 
+    extra constructors (also helped work around a VS bug involving default 
+    parameters and namespaces).</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Graphics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([117325]&nbsp; grshadowmap shaderlib 
+  sample_simpleworld)</FONT> <FONT face="Times New Roman">first version of 
+  propability-based Cascaded Shadow Maps running in the wilderness demo. Next 
+  step are quality improvements.</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>RAG and Bank</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([116648]&nbsp; grcore ragMemTracker 
+  ragAnimCtrlView tools ragCompressionTest ragConsole ragCore ragDebugUtils 
+  ragMultilineTextPlugin ...)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">The purpose of these changes is to provide 
+    a way for remote desktop users to be able to run their Xenon or PS3 game 
+    through Rag with some sense of what is going on. </FONT>
+    <LI><B><FONT face="Times New Roman">BUGS FIXED</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Or an oversight, really: Implemented 
+      Copy, Paste, and Undo for the ImageViewer Widget. </FONT>
+      <LI><FONT face="Times New Roman">Perhaps just an oversight, as well: when 
+      taking a regular screen shot, update the picture in the ImageViewer 
+      Widget. When taking multiple screen shots, the first, last, and a set 
+      interval in between will be displayed so as to not overload Rag and your 
+      harddrive. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">USER INTERFACE CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Replaced "rage - gfx\Numbered 
+      Screenshots" Toggle Widget with "File Naming Convention" Combo Widget. 
+      Select between Prompt, Numbered, and Overwrite. </FONT>
+      <LI><FONT face="Times New Roman">Added "rage - gfx\Interval (seconds)" 
+      Slider Widget. Determines how often a screen shot gets taken when "Number 
+      of Screenshots" &gt; 1. </FONT>
+      <LI><FONT face="Times New Roman">Added "rage - gfx\Disable mouse pointer 
+      for Screenshot" Toggle Widget. Defaults to checked (current behavior). 
+      Uncheck so you can utilize the mouse while taking a series of screenshots. 
+      </FONT>
+      <LI><FONT face="Times New Roman">Put the "Take Screenshot" menu item under 
+      the Plugins menu into a sub-menu called "Screenshots", and added links to 
+      the following 2 (new) widgets: </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman">Added "rage - gfx\Start Screenshots in 
+        Rag's Application Window" to set some default values and begin taking 
+        screen shots, overwriting a single file, and displaying them in the 
+        Application Window. </FONT>
+        <LI><FONT face="Times New Roman">Added "rage - gfx\Display last 
+        Screenshot in Rag's Application Window" </FONT></LI></UL></LI></UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Moved ragSamplePlugin files into ragUi 
+      and ragWidgets project as appropriate. </FONT>
+      <LI><FONT face="Times New Roman">grcSetup::NumberScreenShots() now asserts 
+      (deprecated) if used. Use grcSetup::SetScreenShotNamingConvention() 
+      instead. </FONT>
+      <LI><FONT face="Times New Roman">Redesigned the IViewPlugIn interface 
+      class</FONT> 
+      <LI><FONT face="Times New Roman">Added the IRageApplication 
+      interface</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([116736]&nbsp; bank grcore)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">BUGS FIXED</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Need to check 
+      bkRemotePacket::IsConnected() before dispatching any non-CREATE messages. 
+      </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Add bkBank::AddImageViewer(...) function 
+      (should have done that earlier).</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([117249]&nbsp; input RageGraphics tools 
+  ragInput Properties Resources qa)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">NEW FEATURES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Pad Widget: a better way to simulate 
+      controller input from within Rag. (When not using Rag and __BANK is on, 
+      you'll get just the basic Widgets that I committed a couple days ago). 
+      </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman">Toggle the "Send Inputs" button to 
+        update the game or not. </FONT>
+        <LI><FONT face="Times New Roman">Click the "Clear" button to release any 
+        held Pad Buttons (more on that below). </FONT>
+        <LI><FONT face="Times New Roman">To Press a Pad Button: Click (and 
+        optionally hold) any Pad Button on the image of the PS3 or 360 
+        controller. </FONT>
+        <LI><FONT face="Times New Roman">To Move an Analog Stick: Click and drag 
+        the Analog Stick on the image (you'll see a white line to show you the 
+        direction).</FONT> 
+        <LI><FONT face="Times New Roman">To Hold (so you can click or hold other 
+        Pad Buttons or move an Analog Stick "simultaneously"): Click and hold 
+        (on anything), hold Shift, then release the mouse button. Release a Pad 
+        Button or Analog Stick by clicking again, or press the Clear button. 
+        </FONT>
+        <LI><FONT face="Times New Roman">To do a "one-off": Turn off "Send 
+        Inputs", select and Hold the Buttons/Sticks you want, then double-click 
+        "Send Inputs" to send the inputs then turn it off again.</FONT> 
+      </LI></UL></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([117250]&nbsp; rag)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">USER INTERFACE CHANGES</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Per request, allow DockableWindows to be 
+      docked in the center (where only the TabDocuments (aka Application Window) 
+      could live before).</FONT> <BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Networking</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([116542]&nbsp; rline)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/116541?ac=10"><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>116541</FONT></U></B></A><B><U></U></B><U></U><U></U> 
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 116541 by 
+    kbaca@KEVINBACA-001 on 2007/09/21 04:06:49</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Make sure the rlGamerInfo 
+      passed to SIGNIN_STATUS_CHANGED events contains the *current* sign-in 
+      state of the gamer.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([116412]&nbsp; rline)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/116411?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>116411</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 116411 by 
+    kbaca@KEVINBACA-001 on 2007/09/20 13:01:08</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added a new session state - 
+      STATE_DESTROYING.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>This state is set when 
+      rlSession::Destroy() is called</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([116397]&nbsp; rline sample_snet 
+  snet)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added snSession::QueryConfig, which can be 
+    used to get the rlSession::ConfigParams for a remote session without 
+    actually joining it. This is mostly useful for examining a friend or 
+    presence invite session before joining, to see if it passes game-level 
+    rules.</FONT> 
+    <LI><FONT face="Times New Roman">Removed some commented out code in 
+    rlPresence.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([116351]&nbsp; rline)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/116350?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>116350</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 116350 by 
+    kbaca@KEVINBACA-001 on 2007/09/20 09:01:45</FONT></U> 
+    <UL>
+      <LI><B><FONT face="Times New Roman" color=#000000>API CHANGES</FONT></B> 
+      <UL>
+        <LI><FONT face="Times New Roman" 
+        color=#000000>rlStatus<BR>========<BR>Added Pending() - returns true if 
+        an operation is pending completion.</FONT> </LI></UL></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([116668]&nbsp; diag lsprluploadproxy 
+  rageEmailer rageUsefulCSharpToolClasses exes)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">LSP server emails crash report to recipient 
+    specified by "emailasserts" cmdline param. The report identifies the host 
+    and the logfile containing the callstack. </FONT>
+    <LI><FONT face="Times New Roman">Added cmdline param "emailsmtpserver". By 
+    default this is "smtp.angelstudios.com", but LSP server currently needs to 
+    run its own SMTP server so this needed to be specified. </FONT>
+    <LI><FONT face="Times New Roman">Added ability to specify SMTP server to 
+    rageemailer.</FONT> 
+    <LI><FONT face="Times New Roman">Fixed minor bug in email output sent during 
+    asserts (username and computername are on opposite lines).</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([116965]&nbsp; net)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/116964?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>116964</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 116964 by 
+    kbaca@KEVINBACA-001 on 2007/09/25 07:56:51</FONT></U> 
+    <UL>
+      <LI><B><FONT face="Times New Roman" color=#000000>API CHANGES</FONT></B> 
+      <UL>
+        <LI><FONT face="Times New Roman" 
+        color=#000000>netConnectionManager<BR>====================<BR>Added 
+        GetOldestResendCount() - returns the resend count (retries) of the 
+        oldest un-acked reliable message.</FONT> </LI></UL></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([117187]&nbsp; net)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/117186?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>117186</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 117186 by 
+    kbaca@KEVINBACA-001 on 2007/09/26 11:57:44</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>More robust handling of 
+      plug pulling.</FONT> 
+      <LI><B><FONT face="Times New Roman" color=#000000>API CHANGES</FONT></B> 
+      <UL>
+        <LI><FONT face="Times New Roman" color=#000000>netHardware</FONT> 
+        <P><FONT face="Times New Roman" color=#000000>=========</FONT> <BR><FONT 
+        face="Times New Roman" color=#000000>Removed StartNetwork() and 
+        StopNetwork(). It’s enough to simply instantiate a netHardware instance 
+        and call Update() every 
+frame.</FONT></P></LI></UL></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([116414]&nbsp; 
+  fragment)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Integrate 112701:</FONT> 
+    <LI><FONT face="Times New Roman">Don't call fragInst::Remove() in 
+    fragCacheEntry::UnInit() because fragInst::Remove() has the undesirable side 
+    effect of making it so that the instance won't be reinserted upon 
+    fragInst::Reset() (which I guess makes sense, but it's very poorly defined 
+    as to what states Reset() will re-set and to what point in time it is 
+    expected to be resetting). </FONT>
+    <LI><FONT face="Times New Roman">Instead, remove the instance from the 
+    physics level and call fragInst::SetDead(). The dead flag essentially means 
+    'don't draw even though your movable is still inserted' which is essentially 
+    what I'm after here. Really I'd like to actually remove both the physics 
+    instance and the drawable instead of merely disabling the drawing. </FONT>
+    <LI><FONT face="Times New Roman">In order to make this work correctly I also 
+    had to change fragInst::Reset() to still call ReportTypePagedIn() even if 
+    the dead flag is set. This makes sense since the dead flag also gets cleared 
+    by Reset(). </FONT>
+    <LI><FONT face="Times New Roman">Testables:</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">This should fix the "props that have been 
+      disturbed won't reset upon a reset". I could reproduce this very easily by 
+      simply knocking over a few props and then hitting "Start+Back" to reset, 
+      but resetting in races and any other relevant situations should also be 
+      tested (although apparently the "Start+Back" scenario is the only one that 
+      was having the problem).</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([116377]&nbsp; phbullet 
+  phspurs physics)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Change 116195 by efoss@SANW-EFOSS01-soft on 
+    2007/09/19 12:08:23 </FONT>
+    <LI><FONT face="Times New Roman">Allow CCD misses within the manifold margin 
+    (2 cm) to be accepted, which is the same criteria we use for DCD. </FONT>
+    <LI><FONT face="Times New Roman">Prevented CCD from returning right away 
+    when going past lambda 1.0, without first doing a GJK test at 1.0. Without 
+    this change, we seemed to sometimes be missing with CCD when DCD was 
+    hitting. </FONT>
+    <LI><FONT face="Times New Roman">Reset the point collector in CCD before 
+    each GJK test, so old collisions don't cause false positive tests, and 
+    subsequent reuse of normals from previous iterations.</FONT> 
+    <LI><FONT face="Times New Roman">Disable normal filtering for concave CCD 
+    collisions, it was causing some missed collisions.</FONT> 
+  <BR><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Particles</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([116444]&nbsp; rmptfx)</FONT> <FONT 
+  face="Times New Roman">Added options to display evolutions values, num phys 
+  polys, and effect time when drawing effect names. </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>([116571]&nbsp; rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Performance Optimization: 
+    </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Reworked pointlists so they 
+    can be configured as multithreaded or not. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Toggle is within ptxConfig.h 
+    default is multithreaded</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Added assert for non-threaded version to 
+      try and catch an overlaping draw/update situation. </FONT>
+      <LI><FONT face="Times New Roman">updated and tested spu vertex 
+      builder/updater code (still working in sample_viewer) </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">non-multithreaded version's pointlists cost 
+    ¼55% less memory than the threaded version and take about 2% less cpu time 
+    to update and draw due to reduced time within their corrisponding functions 
+    (as reported by pix)</FONT> 
+    <LI><FONT face="Times New Roman">Note that strangely the l2 cache misses are 
+    slightly higher in non-threaded build where I was expecting there to be 
+    fewer due to reduced particle size... )</FONT> 
+<BR></LI></UL></LI></UL></BODY></HTML>

@@ -1,0 +1,24 @@
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added PlaceConstraint and ClearConstraint functions, for testbed client use.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>	// PURPOSE:	Returns the number of global variables; only valid after call to ComputeDefaultGlobals<br>	static int GetGlobalVarCount();<br><br>	// PURPOSE:	Retrieves information about the specified global variable<br>	// PARAMS:	idx - Variable index, between 0 and GetGlobalVarCount-1<br>	//			name - Pointer into static storage of the variable name<br>	//			type - variable type<br>	static void GetGlobalVarDesc(int idx,const char *&name,VarType &type);<br><br>	// PURPOSE: Looks up an annotation associated with the specified global variable<br>	// PARAMS:	idx - Variable index, between 0 and GetGlobalVarCount-1<br>	//			name - Annotation name to look up<br>	//			defaultValue - Default value to return if annotation wasn't found<br>	// RETURNS:	Value associated with the annoation, or the default value if the annotation wasn't found.<br>	static const char *GetGlobalVarAnnotationData(int idx,const char *name,const char *defaultValue);<br>	static float GetGlobalVarAnnotationData(int idx,const char *name,float defaultValue);<br>	static int GetGlobalVarAnnotationData(int idx,const char *name,int defaultValue);<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p><b>Swapped order of "bucket" and "lod" parameters in the commandbuffer draw functions, they were inconsistent with the original API.</b>  Since they're both int parameters, unfixed code will silently break!  I looked into switching both over to enumerants but it was a massive chance and command buffers aren't widely used yet.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added void SetState(const Vector3& velocity, const Vector3& angVelocity)</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Don't need hacky make_file_list.bat file for PS3 file enumeration any longer.  GetAttributes and GetFileTime now work on PS3, although their matching Set... functions are still not available.<br></p>
+<!--END_BLOCK:API CHANGES-->

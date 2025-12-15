@@ -1,0 +1,66 @@
+Microsoft Visual Studio Solution File, Format Version 8.00
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "sample_task_spu", "sample_task_spu.vcproj", "{38B3FA69-3C5C-4FBF-9689-E456BFF6754B}"
+	ProjectSection(ProjectDependencies) = postProject
+		{79B6E3CE-6270-4358-84BF-4EAF91BB6587} = {79B6E3CE-6270-4358-84BF-4EAF91BB6587}
+		{0F019718-90C9-441E-B490-719EC8CE60A8} = {0F019718-90C9-441E-B490-719EC8CE60A8}
+		{EB0662F4-294A-405B-B1D7-FA46907A081F} = {EB0662F4-294A-405B-B1D7-FA46907A081F}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "sample_system", "sample_system.vcproj", "{EB0662F4-294A-405B-B1D7-FA46907A081F}"
+	ProjectSection(ProjectDependencies) = postProject
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "system", "..\..\..\..\rage\base\src\system\system_spu.vcproj", "{0F019718-90C9-441E-B490-719EC8CE60A8}"
+	ProjectSection(ProjectDependencies) = postProject
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "diag", "..\..\..\..\rage\base\src\diag\diag_spu.vcproj", "{79B6E3CE-6270-4358-84BF-4EAF91BB6587}"
+	ProjectSection(ProjectDependencies) = postProject
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfiguration) = preSolution
+		SPU Beta Win32 = SPU Beta Win32
+		SPU Debug Win32 = SPU Debug Win32
+		SPU Release Win32 = SPU Release Win32
+		SPU Final Win32 = SPU Final Win32
+	EndGlobalSection
+	GlobalSection(ProjectConfiguration) = postSolution
+		{38B3FA69-3C5C-4FBF-9689-E456BFF6754B}.SPU Beta Win32.ActiveCfg = SPU Beta|Win32
+		{38B3FA69-3C5C-4FBF-9689-E456BFF6754B}.SPU Beta Win32.Build.0 = SPU Beta|Win32
+		{38B3FA69-3C5C-4FBF-9689-E456BFF6754B}.SPU Debug Win32.ActiveCfg = SPU Debug|Win32
+		{38B3FA69-3C5C-4FBF-9689-E456BFF6754B}.SPU Debug Win32.Build.0 = SPU Debug|Win32
+		{38B3FA69-3C5C-4FBF-9689-E456BFF6754B}.SPU Release Win32.ActiveCfg = SPU Release|Win32
+		{38B3FA69-3C5C-4FBF-9689-E456BFF6754B}.SPU Release Win32.Build.0 = SPU Release|Win32
+		{38B3FA69-3C5C-4FBF-9689-E456BFF6754B}.SPU Final Win32.ActiveCfg = SPU Final|Win32
+		{38B3FA69-3C5C-4FBF-9689-E456BFF6754B}.SPU Final Win32.Build.0 = SPU Final|Win32
+		{EB0662F4-294A-405B-B1D7-FA46907A081F}.SPU Beta Win32.ActiveCfg = SPU Beta|Win32
+		{EB0662F4-294A-405B-B1D7-FA46907A081F}.SPU Beta Win32.Build.0 = SPU Beta|Win32
+		{EB0662F4-294A-405B-B1D7-FA46907A081F}.SPU Debug Win32.ActiveCfg = SPU Debug|Win32
+		{EB0662F4-294A-405B-B1D7-FA46907A081F}.SPU Debug Win32.Build.0 = SPU Debug|Win32
+		{EB0662F4-294A-405B-B1D7-FA46907A081F}.SPU Release Win32.ActiveCfg = SPU Release|Win32
+		{EB0662F4-294A-405B-B1D7-FA46907A081F}.SPU Release Win32.Build.0 = SPU Release|Win32
+		{EB0662F4-294A-405B-B1D7-FA46907A081F}.SPU Final Win32.ActiveCfg = SPU Final|Win32
+		{EB0662F4-294A-405B-B1D7-FA46907A081F}.SPU Final Win32.Build.0 = SPU Final|Win32
+		{0F019718-90C9-441E-B490-719EC8CE60A8}.SPU Beta Win32.ActiveCfg = SPU Beta|Win32
+		{0F019718-90C9-441E-B490-719EC8CE60A8}.SPU Beta Win32.Build.0 = SPU Beta|Win32
+		{0F019718-90C9-441E-B490-719EC8CE60A8}.SPU Debug Win32.ActiveCfg = SPU Debug|Win32
+		{0F019718-90C9-441E-B490-719EC8CE60A8}.SPU Debug Win32.Build.0 = SPU Debug|Win32
+		{0F019718-90C9-441E-B490-719EC8CE60A8}.SPU Release Win32.ActiveCfg = SPU Release|Win32
+		{0F019718-90C9-441E-B490-719EC8CE60A8}.SPU Release Win32.Build.0 = SPU Release|Win32
+		{0F019718-90C9-441E-B490-719EC8CE60A8}.SPU Final Win32.ActiveCfg = SPU Final|Win32
+		{0F019718-90C9-441E-B490-719EC8CE60A8}.SPU Final Win32.Build.0 = SPU Final|Win32
+		{79B6E3CE-6270-4358-84BF-4EAF91BB6587}.SPU Beta Win32.ActiveCfg = SPU Beta|Win32
+		{79B6E3CE-6270-4358-84BF-4EAF91BB6587}.SPU Beta Win32.Build.0 = SPU Beta|Win32
+		{79B6E3CE-6270-4358-84BF-4EAF91BB6587}.SPU Debug Win32.ActiveCfg = SPU Debug|Win32
+		{79B6E3CE-6270-4358-84BF-4EAF91BB6587}.SPU Debug Win32.Build.0 = SPU Debug|Win32
+		{79B6E3CE-6270-4358-84BF-4EAF91BB6587}.SPU Release Win32.ActiveCfg = SPU Release|Win32
+		{79B6E3CE-6270-4358-84BF-4EAF91BB6587}.SPU Release Win32.Build.0 = SPU Release|Win32
+		{79B6E3CE-6270-4358-84BF-4EAF91BB6587}.SPU Final Win32.ActiveCfg = SPU Final|Win32
+		{79B6E3CE-6270-4358-84BF-4EAF91BB6587}.SPU Final Win32.Build.0 = SPU Final|Win32
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+	EndGlobalSection
+	GlobalSection(ExtensibilityAddIns) = postSolution
+	EndGlobalSection
+	EndGlobal

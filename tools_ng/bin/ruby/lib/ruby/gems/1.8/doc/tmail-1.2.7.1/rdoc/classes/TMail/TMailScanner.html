@@ -1,0 +1,404 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!DOCTYPE html 
+     PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+     "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+  <title>Class: TMail::TMailScanner</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+  <meta http-equiv="Content-Script-Type" content="text/javascript" />
+  <link rel="stylesheet" href="../.././rdoc-style.css" type="text/css" media="screen" />
+  <script type="text/javascript">
+  // <![CDATA[
+
+  function popupCode( url ) {
+    window.open(url, "Code", "resizable=yes,scrollbars=yes,toolbar=no,status=no,height=150,width=400")
+  }
+
+  function toggleCode( id ) {
+    if ( document.getElementById )
+      elem = document.getElementById( id );
+    else if ( document.all )
+      elem = eval( "document.all." + id );
+    else
+      return false;
+
+    elemStyle = elem.style;
+    
+    if ( elemStyle.display != "block" ) {
+      elemStyle.display = "block"
+    } else {
+      elemStyle.display = "none"
+    }
+
+    return true;
+  }
+  
+  // Make codeblocks hidden by default
+  document.writeln( "<style type=\"text/css\">div.method-source-code { display: none }</style>" )
+  
+  // ]]>
+  </script>
+
+</head>
+<body>
+
+
+
+    <div id="classHeader">
+        <table class="header-table">
+        <tr class="top-aligned-row">
+          <td><strong>Class</strong></td>
+          <td class="class-name-in-header">TMail::TMailScanner</td>
+        </tr>
+        <tr class="top-aligned-row">
+            <td><strong>In:</strong></td>
+            <td>
+                <a href="../../files/ext/tmailscanner/tmail/tmailscanner_c.html">
+                ext/tmailscanner/tmail/tmailscanner.c
+                </a>
+        <br />
+            </td>
+        </tr>
+
+        <tr class="top-aligned-row">
+            <td><strong>Parent:</strong></td>
+            <td>
+                Object
+            </td>
+        </tr>
+        </table>
+    </div>
+  <!-- banner header -->
+
+  <div id="bodyContent">
+
+
+
+  <div id="contextContent">
+
+    <div id="description">
+      <hr size="10"></hr><pre>
+                         ruby interface
+</pre>
+<hr size="10"></hr>
+    </div>
+
+
+   </div>
+
+    <div id="method-list">
+      <h3 class="section-bar">Methods</h3>
+
+      <div class="name-list">
+      <a href="#M000324">debug</a>&nbsp;&nbsp;
+      <a href="#M000325">debug=</a>&nbsp;&nbsp;
+      <a href="#M000322">new</a>&nbsp;&nbsp;
+      <a href="#M000323">scan</a>&nbsp;&nbsp;
+      </div>
+    </div>
+
+  </div>
+
+
+    <!-- if includes -->
+
+    <div id="section">
+
+
+    <div id="constants-list">
+      <h3 class="section-bar">Constants</h3>
+
+      <div class="name-list">
+        <table summary="Constants">
+        <tr class="top-aligned-row context-row">
+          <td class="context-item-name">Version</td>
+          <td>=</td>
+          <td class="context-item-value">tmp</td>
+        </tr>
+        </table>
+      </div>
+    </div>
+
+
+
+      
+
+
+    <!-- if method_list -->
+    <div id="methods">
+      <h3 class="section-bar">Public Class methods</h3>
+
+      <div id="method-M000322" class="method-detail">
+        <a name="M000322"></a>
+
+        <div class="method-heading">
+          <a href="#M000322" class="method-signature">
+          <span class="method-name">new</span><span class="method-args">(p1, p2, p3)</span>
+          </a>
+        </div>
+      
+        <div class="method-description">
+          <p>
+Document-method: mails_s_new
+</p>
+<p>
+Creates a <a href="TMailScanner.html#M000322">new</a> mail
+</p>
+          <p><a class="source-toggle" href="#"
+            onclick="toggleCode('M000322-source');return false;">[Source]</a></p>
+          <div class="method-source-code" id="M000322-source">
+<pre>
+/*
+ * Document-method: mails_s_new
+ *
+ * Creates a new mail
+ *
+ */
+static VALUE
+mails_s_new(klass, str, ident, cmt)
+    VALUE klass, str, ident, cmt;
+{
+    struct scanner *sc;
+    const char *tmp;
+
+    sc = ALLOC_N(struct scanner, 1);
+
+    StringValue(str);
+    sc-&gt;pbeg = RSTRING_PTR(str);
+    sc-&gt;p    = sc-&gt;pbeg;
+    sc-&gt;pend = sc-&gt;p + RSTRING_LEN(str);
+
+    sc-&gt;flags = 0;
+    Check_Type(ident, T_SYMBOL);
+    tmp = rb_id2name(SYM2ID(ident));
+    if      (strcmp(tmp, &quot;RECEIVED&quot;)     == 0) sc-&gt;flags |= MODE_RECV;
+    else if (strcmp(tmp, &quot;CTYPE&quot;)        == 0) sc-&gt;flags |= MODE_MIME;
+    else if (strcmp(tmp, &quot;CENCODING&quot;)    == 0) sc-&gt;flags |= MODE_MIME;
+    else if (strcmp(tmp, &quot;CDISPOSITION&quot;) == 0) sc-&gt;flags |= MODE_MIME;
+
+    tmp = rb_get_kcode();
+    if (strcmp(tmp, &quot;EUC&quot;) == 0 || strcmp(tmp, &quot;SJIS&quot;) == 0) {
+        sc-&gt;flags |= MODE_ISO2022;
+    }
+
+    sc-&gt;comments = Qnil;
+    if (! NIL_P(cmt)) {
+        Check_Type(cmt, T_ARRAY);
+        sc-&gt;comments = cmt;
+    }
+
+    return Data_Wrap_Struct(TMailScanner, 0, mails_free, sc);
+}
+</pre>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="section-bar">Public Instance methods</h3>
+
+      <div id="method-M000324" class="method-detail">
+        <a name="M000324"></a>
+
+        <div class="method-heading">
+          <a href="#M000324" class="method-signature">
+          <span class="method-name">debug</span><span class="method-args">()</span>
+          </a>
+        </div>
+      
+        <div class="method-description">
+          <p>
+Document-method: mails_debug_get
+</p>
+<p>
+TODO: Documentation needed
+</p>
+          <p><a class="source-toggle" href="#"
+            onclick="toggleCode('M000324-source');return false;">[Source]</a></p>
+          <div class="method-source-code" id="M000324-source">
+<pre>
+/*
+ * Document-method: mails_debug_get
+ *
+ * TODO: Documentation needed
+ *
+ */
+static VALUE
+mails_debug_get(self)
+    VALUE self;
+{
+    struct scanner *sc;
+
+    GET_SCANNER(self, sc);
+    if (sc-&gt;flags &amp; MODE_DEBUG)
+        return Qtrue;
+    else
+        return Qfalse;
+}
+</pre>
+          </div>
+        </div>
+      </div>
+
+      <div id="method-M000325" class="method-detail">
+        <a name="M000325"></a>
+
+        <div class="method-heading">
+          <a href="#M000325" class="method-signature">
+          <span class="method-name">debug=</span><span class="method-args">(p1)</span>
+          </a>
+        </div>
+      
+        <div class="method-description">
+          <p>
+Document-method: mails_debug_set
+</p>
+<p>
+TODO: Documentation needed
+</p>
+          <p><a class="source-toggle" href="#"
+            onclick="toggleCode('M000325-source');return false;">[Source]</a></p>
+          <div class="method-source-code" id="M000325-source">
+<pre>
+/*
+ * Document-method: mails_debug_set
+ *
+ * TODO: Documentation needed
+ *
+ */
+static VALUE
+mails_debug_set(self, flag)
+    VALUE self, flag;
+{
+    struct scanner *sc;
+
+    GET_SCANNER(self, sc);
+    if (RTEST(flag))
+        sc-&gt;flags |= MODE_DEBUG;
+    else
+        sc-&gt;flags &amp;= ~MODE_DEBUG;
+    return Qnil;
+}
+</pre>
+          </div>
+        </div>
+      </div>
+
+      <div id="method-M000323" class="method-detail">
+        <a name="M000323"></a>
+
+        <div class="method-heading">
+          <a href="#M000323" class="method-signature">
+          <span class="method-name">scan</span><span class="method-args">()</span>
+          </a>
+        </div>
+      
+        <div class="method-description">
+          <p>
+Document-method: mails_scan
+</p>
+<p>
+TODO: Documentation needed
+</p>
+          <p><a class="source-toggle" href="#"
+            onclick="toggleCode('M000323-source');return false;">[Source]</a></p>
+          <div class="method-source-code" id="M000323-source">
+<pre>
+/*
+ * Document-method: mails_scan
+ *
+ * TODO: Documentation needed
+ *
+ */
+static VALUE
+mails_scan(self)
+    VALUE self;
+{
+    struct scanner *sc;
+    VALUE arr;
+
+#define PASS(s,v) pass_token(sc,s,v,arr)
+    GET_SCANNER(self, sc);
+    if (!sc-&gt;p) {
+        rb_raise(ScanError, &quot;Mails#scan called before reset&quot;);
+    }
+    arr = rb_assoc_new(Qnil, Qnil);
+
+    while (sc-&gt;p &lt; sc-&gt;pend) {
+        D(puts(&quot;new loop&quot;));
+        D(printf(&quot;char='%c'\n&quot;, *sc-&gt;p));
+        if (IS_LWSP(*sc-&gt;p)) {
+            D(puts(&quot;lwsp&quot;));
+            skip_lwsp(sc);
+            if (sc-&gt;p &gt;= sc-&gt;pend)
+                break;
+        }
+
+        if (MIME_MODE_P(sc)) {
+            if (IS_TOKENCHAR(*sc-&gt;p) ||
+                    (ISO2022_MODE_P(sc) &amp;&amp; (*sc-&gt;p == ESC)) ||
+                    IS_JCHAR(*sc-&gt;p)) {
+                D(puts(&quot;token&quot;));
+                PASS(tok_token, scan_token(sc));
+                continue;
+            }
+        }
+        else {
+            if (IS_ATOMCHAR(*sc-&gt;p) ||
+                    (ISO2022_MODE_P(sc) &amp;&amp; (*sc-&gt;p == ESC)) ||
+                    IS_JCHAR(*sc-&gt;p)) {
+                VALUE tmp;
+                D(puts(&quot;atom&quot;));
+                tmp = scan_atom(sc);
+                PASS(atomsym(sc, tmp), tmp);
+                continue;
+            }
+        }
+
+        if (*sc-&gt;p == '&quot;') {
+            D(puts(&quot;quoted&quot;));
+            PASS(tok_quoted, scan_quoted_word(sc));
+            D(puts(&quot;quoted&quot;));
+        }
+        else if (*sc-&gt;p == '(') {
+            VALUE c;
+            D(puts(&quot;comment&quot;));
+            c = scan_comment(sc);
+            if (! NIL_P(sc-&gt;comments))
+                rb_ary_push(sc-&gt;comments, c);
+        }
+        else if (*sc-&gt;p == '[') {
+            D(puts(&quot;domlit&quot;));
+            PASS(tok_domlit, scan_domain_literal(sc));
+        }
+        else {
+            VALUE ch;
+            D(puts(&quot;char&quot;));
+            ch = rb_str_new(sc-&gt;p, 1);
+            sc-&gt;p++;
+            PASS(ch, ch);
+        }
+    }
+
+    PASS(Qfalse, rb_str_new(&quot;$&quot;, 1));
+    return Qnil;
+}
+</pre>
+          </div>
+        </div>
+      </div>
+
+
+    </div>
+
+
+  </div>
+
+
+<div id="validator-badges">
+  <p><small><a href="http://validator.w3.org/check/referer">[Validate]</a></small></p>
+</div>
+
+</body>
+</html>

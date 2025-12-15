@@ -1,0 +1,408 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR160 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.2900.2802" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Michael Erickson<BR><B>Sent:</B> Thursday, January 05, 2006 
+8:54 PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> 
+RAGE - WR160 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P><FONT face="Times New Roman">RAGE users,</FONT> </P>
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the WR160 release of RAGE.&nbsp; 
+</FONT><BR><FONT face="Times New Roman" color=#000000>This list is intended to 
+capture changes that end-users of Rage should be aware of – e.g. changes to 
+</FONT><BR><FONT face="Times New Roman" color=#000000>API, functionality, module 
+structure, resource versions, command-lines, code semantics, supported external 
+tools, etc.&nbsp; </FONT></P>
+<P><FONT face=Tahoma 
+size=2>_____________________________________________<BR></FONT><BR><B><FONT 
+face=Arial color=#0000ff>Miscellaneous</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>(math) Swapped out our stale 
+  RNG stolen from Visual C++ (which only provided 15 bits of randomness per 
+  call) with a more advanced one which gives us a full 32 bits (truncated to 31 
+  to avoid sign problems) while still only needing a simple seed. Added several 
+  references, including one that is crypto-quality but</FONT> <FONT 
+  face="Times New Roman" color=#000080>m</FONT><FONT face="Times New Roman" 
+  color=#000000>uch more complex.</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>GetInt, if you called it 
+    directly, used to return a 15 bit random int. Now it returns a 31 bit random 
+    int.</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>Something else I wanted to 
+    point out: While I did check the output with a few different seeds and am 
+    confident it works as advertised, this is a fundamental change to some very 
+    old code.</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>Presumably most people are 
+    reinitializing the default random number streams with a seed taken from 
+    sysTimer::GetTicks() to avoid getting the same random numbers every time you 
+    run your game anyway, but if you were not doing this, the “default” stream 
+    of random numbers you will receive has obviously changed.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>(system) Added (disable) malloc 
+  stub (see comments in file) which allow you to trap unintentional use of 
+  malloc/free in your code. This is useful because they are totally</FONT> <FONT 
+  face="Times New Roman">untracked by any of our code. Also added extern "C" 
+  rage_malloc and rage_free functions which thunk to new and delete; this allows 
+  external libraries written in C (zllib and jpeg) to correctly use the game 
+  heap</FONT> 
+  <LI><FONT face="Times New Roman">(system)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Changed '#include &lt;diag/output.h&gt;' to 
+    '#include "diag/output.h"'</FONT> 
+    <LI><FONT face="Times New Roman">Sprinkled calls to the RAGE_TRACK_REPORT() 
+    macro throughout the allocator code in places where we run out of 
+    memory</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(system) Put XTL: prefix on names of all 
+  XTL-related memory buckets so they're easier to spot in the report.</FONT> 
+  <LI><FONT face="Times New Roman">(system) -trackerfile replaces -trackerlocal 
+  option. Use -trackerfile=tcp:9050:whatever (for example) to connect to a 
+  machine on port 9050, or just specify a normal filename. Tracker is shut down 
+  properly during teardown so any remote connections can be closed.</FONT> 
+  <LI><FONT face="Times New Roman">(grpostfx, aicover, ainavigation) Sprinkled a 
+  couple of RAGE_TRACK() around the code for memory tracking</FONT> 
+  <LI><FONT face="Times New Roman">(FilterProj, build) If an OutputDirectory 
+  attribute is specified, all .vcprojs and .slns are outputted to that 
+  directory</FONT> 
+  <LI><FONT face="Times New Roman">(parCodeGen) Added command line options 
+  "--inputdir" and "--outputdir"; these prefix any input files for reading and 
+  writing (used in the .vcprojs outputted by FilterProj)</FONT> 
+  <LI><FONT face="Times New Roman">(file) fiDeviceTcpIp supports new syntax: if 
+  the filename is "listen" then install a listen socket and pickup the next 
+  connection available. So for example, given a standard rage application that 
+  writes output to a file specified on the command line, using 
+  "tcpip:1234:machine" will, instead of creating a normal file, will instead 
+  attempt to connect on port 1234 of "machine". Likewise, given a standard rage 
+  applications that reads input from a file specified on the command line, using 
+  "tcpip:1234:listen" will cause the application to instead wait for an incoming 
+  connection on port 1234 and read all data from that socket instead. Obviously 
+  seeking won't work, so it sorta depends on the underlying parsing code in use 
+  a bit.</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Rage device "tcpip:" can be used just about 
+    anywhere to either establish a listen socket or connect to a server.</FONT> 
+    </LI></UL>
+  <LI><FONT face="Times New Roman">(bin) Having CELL_SDK set as a fatal error is 
+  just mean. So just whine a little bit instead. There's a good chance it will 
+  fail again immediately if SCE_PS3_ROOT isn't correct, though.</FONT> 
+  <LI><FONT face="Times New Roman">(jpeg, zlib) Changed malloc and free calls 
+  over to rage_malloc and rage_free so that they go through our normal memory 
+  management.</FONT> 
+  <LI><FONT face="Times New Roman">(data) Removed PSN size hack in datBase in 
+  anticipation of 32bit pointers. Removed datPointer class. Added some missing 
+  qaitem files so that guids are stable. (base\src\data\qaitems.sln)</FONT> 
+  <LI><FONT face="Times New Roman">(diag, paging, system, misctools)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Simplified tracker interface slightly since 
+    we support Win32-side separate tool now; raised several internal limits now 
+    that memory usage is not critical. Removed threaded tracker; instead, 
+    tracker_file logs the current thread ID out with every request, and the 
+    "tracker" tool maintains separate trackers per thread as necessary.</FONT> 
+    <LI><FONT face="Times New Roman">Local tracker is now longer automatically 
+    supported on the target platform.</FONT> 
+    <LI><FONT face="Times New Roman">Multi-thread support hoisted up to this 
+    level for simplicity; the tracker file format now includes the thread id 
+    with each request, and we just maintain an associative array of trackers for 
+    each thread.</FONT> 
+    <LI><FONT face="Times New Roman">Eliminated diagTrackerId typedef, it's no 
+    longer necessary on the target platform as an optimization and the internal 
+    limits are much higher now.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(diag) Forgot to mention, diagTrackerLocal is 
+  only defined on __WIN32PC builds now to avoid temptation. Just use the 
+  "tracker" tool in rage/base/tools/misctools instead, you'll be much happier. 
+  The data stream is just text so a sexy realtime rag visualizer should be 
+  possible now.</FONT> 
+  <LI><FONT face="Times New Roman">(crowd) </FONT>
+  <UL>
+    <LI><FONT face="Times New Roman">Changed static animation filename to a 
+    relative asset located in the current folder</FONT> 
+    <LI><FONT face="Times New Roman">Removed call to grcState::Dirty on every 
+    crowdManager::Draw</FONT> 
+    <LI><FONT face="Times New Roman">Disabled creation of packed crowd vertex 
+    buffers</FONT> 
+    <LI><FONT face="Times New Roman">Added ambient light to the crowd</FONT> 
+    </LI></UL>
+  <LI><FONT face="Times New Roman">(rage/base/bin, fx2cgtranslator)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Process #line directives in the input so 
+    that error messages finally take you to the correct (original!) source 
+    file.</FONT> 
+    <LI><FONT face="Times New Roman">Use boost wave instead of cl.exe for 
+    preprocessing so that we don't depend on C++ install in order to rebuild 
+    shaders. Also important because the SN VSI driver was getting confused and 
+    screwing things up if you tried to compile shaders under SN PS3 
+    configurations. Since there's no way to turn #line directives off in wave, I 
+    realized the smart thing to do would be support them so F4 error tracking 
+    finally works properly.</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Resource versions</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>bumped RORC to 20 in 
+  base\src\rmcore drawable.h during weekly build solution tests.</FONT> 
+<BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tester / samples / vewiers</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">base\tools\misctools\tracker.sln - (See 
+  Tools)</FONT> 
+  <LI><FONT face="Times New Roman">(sample_simpleworld)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added a user data field to 
+    SimpleWorldEntity</FONT> 
+    <LI><FONT face="Times New Roman">Added shaders project to sample_hdr and 
+    sample_multidrawable</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(sample_wilderness) Added grass to the 
+  wilderness sample</FONT> <BR>
+  <P><B><FONT face=Arial color=#0000ff>Tools</FONT></B> </P>
+  <LI><FONT face="Times New Roman">(rexMayaRAGE, rexBase) Adding base converter 
+  property "AuthoredOrientation".</FONT> 
+  <LI><FONT face="Times New Roman">base\tools\misctools\tracker.sln - Tracker 
+  server (for use with -trackerfile option). Can process a file or wait on a 
+  TCP/IP port (use tcpip:listen:9050 to wait on port 9050).</FONT> 
+  <LI><FONT face="Times New Roman">(GeoEdit)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added ability to create new types based on 
+    existing templates or types.</FONT> 
+    <LI><FONT face="Times New Roman">The "Inheritance" panel now has context 
+    menus for templates and types. From a template you can create a type. And 
+    from a type you can create a new child type or instance, or duplicate the 
+    type.</FONT> 
+    <LI><FONT face="Times New Roman">Also, added an event to GeoProject, 
+    ProjectTreeChanged. This is signalled whenever items are added to the tree, 
+    and will also be signalled if items are removed or renamed, so that the 
+    Template* panels can rebuild themselves.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(GeoEdit)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Moved the context menus out of 
+    TemplateInherit and into MainWindow, so that TemplateInherit, TemplateGroup, 
+    and TemplateAlpha can all share the same context menus.</FONT> 
+    <LI><FONT face="Times New Roman">Also, added support for renaming types and 
+    instances.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(GeoEdit)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">The GeoType window will create controls for 
+    string, color members now.</FONT> 
+    <LI><FONT face="Times New Roman">Restored multiple selection to 
+    TemplateAlpha</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(GeoEdit)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Opening a GeoType editor window will now 
+    populate the tree view with a root node and any composite (and 
+    non-value-type) members under the root. It will also use the Members list to 
+    build controls for the geo.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(GeoEdit)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added more functionality to the list of geo 
+    type members.</FONT> 
+    <LI><FONT face="Times New Roman">From a writable member you can inherit the 
+    base member value (if a base exists)</FONT> 
+    <LI><FONT face="Times New Roman">From an inherited member you can override 
+    the inherited value, or open the window containing the inherited 
+    value.</FONT> 
+    <LI><FONT face="Times New Roman">Added a method in GeoType to find the base 
+    geotype that defines the value for a given member.</FONT> 
+    <LI><FONT face="Times New Roman">Added a new member status: TypeOnly, for a 
+    member that is shown in a GeoInstance but is only editable in the 
+    GeoType.</FONT> 
+    <LI><FONT face="Times New Roman">Also some cleanup w.r.t context menus. 
+    Instead of each GeoTypeDataItemControl having a context menu for each 
+    ControlStatus, we dynamically generate the context menu when the mouse 
+    enters the control.</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>ATL</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(atl) Added Key() to ConstIterator - returns 
+  the key associated with the value of the current iterator.</FONT> <BR>
+  <P><B><FONT face=Arial color=#0000ff>Graphics</FONT></B> </P>
+  <LI><FONT face="Times New Roman">(shaders) floating-point depth buffer support 
+  switched off by default.</FONT> 
+  <LI><FONT face="Times New Roman">(speedtree)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Set default wind strength to 0</FONT> 
+    <LI><FONT face="Times New Roman">Set default billboard distances to 
+    50</FONT> 
+    <LI><FONT face="Times New Roman">Moved the camera to outside the cull sphere 
+    when rendering tree billboard textures</FONT> 
+    <LI><FONT face="Times New Roman">Added an extra clear after rendering the 
+    billboard texture</FONT> 
+    <LI><FONT face="Times New Roman">Reduced speedtree render target size from 
+    512x512 to 128x128</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(grmodel, rmcore) </FONT>
+  <UL>
+    <LI><FONT face="Times New Roman">Added new optional feature to 
+    grmShaderGroup which (although disabled by default to minimize chances of 
+    affecting existing code) will cause it to attempt to automatically generate 
+    texture dictionaries for all *.dds files in the active folder. This avoids a 
+    long-standing rage gotcha where using the same texture in different shaders 
+    will, in the absence of higher-level code explicitly creating its own 
+    texture dictionary, now properly share the texture between shaders. Saves 3M 
+    (down from 6M) on RDR2 Player000 model.</FONT> 
+    <LI><FONT face="Times New Roman">Note that lacking a standard place to list 
+    of all textures used in a shadergroup, we scan the current folder for all 
+    .dds files. This happens to be suitable for RDR2 but may not be right for 
+    all projects, which is why the feature is disabled by default. It's also 
+    prone to accidentally including files that don't belong if your export path 
+    doesn't clean output directories properly.</FONT><B></B> 
+    <UL>
+      <LI><FONT face="Times New Roman">Added 
+      grmShaderGroup::Get/SetAutoTexDict.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(shaders) Added rage_crowd shader. This is a 
+  port of the pong_crowd shader.</FONT> <BR>
+  <P><B><FONT face=Arial color=#0000ff>AI</FONT></B> </P>
+  <LI><FONT face="Times New Roman">(sample_ai)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Removed the following command line options, 
+    as neither of them would work correctly and make sense in their current 
+    form:<BR>-streamnav (no calls to request which data to stream in were 
+    made)<BR>-regennav (already unused, since we don't support on-demand 
+    resource building anymore)<BR>-resource (file name only really used if 
+    -streamnav was there)</FONT> 
+    <LI><FONT face="Times New Roman">Made -threadnav create the navPathGroup 
+    with a mutex (already existing feature inside navPathGroup), as it would 
+    probably not be safe otherwise.</FONT> 
+    <LI><FONT face="Times New Roman">Changed the default path and name for the 
+    data loaded by sample_navquery. The data it was using would work, but it was 
+    unfortunate in that the algorithm used to compute a starting position for 
+    the camera made it end up miles (well, almost, at least) away from anything 
+    interesting, because of some misplaced object at the origin or 
+    something.</FONT> 
+    <LI><FONT face="Times New Roman">Added plenty of "STEP #X. ... -- ... -- .. 
+    -STOP." style sample documentation for sample_navquery, and moved things 
+    around a bit. The steps are now in sequential order in the file, and cover 
+    the part of the sample that is its central content, i.e. setting up a 
+    navLevel and use a navQuery with it to perform a pathfinding 
+    operation.</FONT> 
+    <LI><FONT face="Times New Roman">Created separate Vector3 objects for the 
+    start and destination positions in sample_navquery, rather than updating 
+    inside the navPoint objects directly. The reason is that it's awkward and 
+    not at all recommended to try to change the position while a search is in 
+    progress. It tends to work somewhat alright now doing it, but we have talked 
+    about copying the navLocus subclassed objects rather than storing pointers 
+    to them, and there are also issues with thread safety as well as a potential 
+    for A* weirdness if the points move.</FONT> 
+    <LI><FONT face="Times New Roman">Made the navQuery object in sample_navquery 
+    be allocated rather than a member of navQuerySample, to better demonstrate 
+    how to set one up in the step-by-step documentation. I also changed it so 
+    that Init()/Shutdown() gets called when each query is going to be submitted, 
+    which should be a better model for the clients to use in that it doesn't 
+    rely on pointers to navLocus objects being stored.</FONT> 
+    <LI><FONT face="Times New Roman">Added more comments for sample_navquery 
+    code that is not covered by step-by-step documentation, for things like 
+    debug drawing, the navQuerySample class declaration, and controller 
+    input.</FONT> 
+    <LI><FONT face="Times New Roman">Removed 'fragment' from the 'sample_ai' 
+    makefile. None of the samples there should need it, and its dependency on 
+    'event' was missing from the makefile, which could result in link errors if 
+    incremental linking was used. Rewizzed.</FONT> 
+    <LI><FONT face="Times New Roman">sample_navquery compiles, runs, and should 
+    show a navigation mesh as it starts up, with no command line parameters 
+    needed. The user should be able to move the camera, set start and 
+    destination points, and perform pathfinding operations using the X, B, and A 
+    pad buttons. The sample code should be well documented.</FONT> 
+    <LI><FONT face="Times New Roman">Other AI samples should compile and work 
+    just like before.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(aicover) In bhCombatCoverNode, added 
+  accessors IsInUse and GetUserLastReportedTime.</FONT> <BR>
+  <P><B><FONT face=Arial color=#0000ff>Resouring / Paging / Streaming</FONT> 
+  </B></P>
+  <LI><FONT face="Times New Roman" color=#000000>(paging) Renamed "paging" 
+  tracker type to pgRscAllocator::AllocateMemory, and made it only active on pc 
+  builds, because it's redundant on Xenon and was causing memory to incorrectly 
+  get double-billed.</FONT><B></B> 
+  <LI><FONT face="Times New Roman" color=#000000>(paging) RAGE_TRACK_REPORT() is 
+  called when pgRscBuilder::AllocateMemory() runs out of memory</FONT> 
+<BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Networking</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(net)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">netConnection::Init() now takes an appId 
+    (application id) parameter.</FONT> 
+    <LI><FONT face="Times New Roman">The app id helps discriminate packets sent 
+    from different applications. If the app id of a received packet doesn't 
+    match the connection's app id it will be dropped.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(net) netConnectionManager::Init() now takes 
+  an appId (application id) parameter. The app id should be unique among 
+  applications that use netConnectionManager. The app id is included in every 
+  packet sent, and if a received packet contains a non-matching app id it will 
+  be dropped.</FONT> 
+  <LI><FONT face="Times New Roman">(net) Added rlSessionFinder::IsPending() - 
+  returns true if a find operation is pending.</FONT> 
+  <LI><FONT face="Times New Roman">(rline)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added rlSession::Cancel() - Cleanly cancels 
+    any pending operation.</FONT> 
+    <LI><FONT face="Times New Roman">rlArbRegNotify structure (passed to a 
+    notifcation handler with the NOTIFY_ARB_REGISTER_SUCCEEDED notification) is 
+    now called ArbitratedGamers.</FONT> 
+    <LI><FONT face="Times New Roman">rlSession::RegisterForArbitration() is now 
+    declared public.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(sample_rline)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added virtual destructors where 
+    necessary.</FONT> 
+    <LI><FONT face="Times New Roman">Updates to reflect changes in supporting 
+    APIs (e.g. net)</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(snet) </FONT>
+  <UL>
+    <LI><FONT face="Times New Roman">hsmState::HandleEvent() is now 
+    OnEvent()</FONT> 
+    <LI><FONT face="Times New Roman">hsmEvent is now a virtual base class. Must 
+    be overridden by event subclasses.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(snet) snAppData is now a subclass of 
+  datBitBuffer.</FONT> 
+  <LI><FONT face="Times New Roman">(snet) Added snInit() and snShutdown(). These 
+  must be called prior to using the snet module.</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(sample_articulated) Changed the hanging 
+  ragdoll in sample_articulated to hang from a spring constraint instead of a 
+  fixed constraint, and added a hanging sphere with the same mass/spring 
+  constant ratio, to see that they hang at the same height</FONT> 
+  <LI><FONT face="Times New Roman">(rope) </FONT>
+  <UL>
+    <LI><FONT face="Times New Roman">Made rope pendants able to collide with 
+    some rope edges - default is still for pendants to not collide with any of 
+    the attached rope</FONT> 
+    <LI><FONT face="Times New Roman">Renamed rope's total (including unused) 
+    numbers of vertices and edges to m_TotalNumVertices and 
+    m_TotalNumEdges</FONT> 
+    <LI><FONT face="Times New Roman">Added some documentation to rope</FONT> 
+    </LI></UL>
+  <LI><FONT face="Times New Roman">(sample_physics) collision with sphere bound 
+  added (base\samples\sample_physics\sample_cloth_verlet.cpp)</FONT> 
+  <LI><FONT face="Times New Roman">(sample_physics) Added resets (F4) to 
+  sample_physics/sample_basic, since it doesn't use the demo world or the 
+  physics sample manager</FONT> 
+  <LI><FONT face="Times New Roman">(sample_physics) Added mouse control to push 
+  and pull objects in sample_physics/sample_basic</FONT> 
+  <LI><FONT face="Times New Roman">(sample_constrainst)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Removed the ponytail page from 
+    sample_constraint</FONT> 
+    <LI><FONT face="Times New Roman">Changed the torque on the orientation 
+    constraints for attached boxes in sample_constraint for more 
+    stability</FONT> 
+    <LI><FONT face="Times New Roman">Increased the height of objects on the last 
+    page of sample_constraint to avoid collisions on the first frame</FONT> 
+    <LI><FONT face="Times New Roman">Made the last page of sample_constraint 
+    start paused, to see the large pushes and turns applied by 
+    constraints</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Particles</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(rmptfx)</FONT><B> </B>
+  <UL>
+    <LI><FONT face="Times New Roman">Cleanup of rmptfx shader 
+    system:<BR>-removed outdated shader code<BR>-works with new shader 
+    system<BR>-setting/getting variable info is still broken<BR>-interface 
+    elements are still missing </FONT>
+    <LI><FONT face="Times New Roman">Texture Animation:<BR>Added ability to hold 
+    the last frame of a texture animation<BR>Animation rate can be keyed off of 
+    effect time or particle time<BR>Added feature to scale the animation rate by 
+    particle lifetime<BR>-Separated texture frame selection.<BR>-set the initial 
+    random range as before and now you can specify which frame is considered the 
+    last frame of the animation<BR>-slightly optimized animation code, hold, 
+    loop and random supported</FONT> 
+    <LI><FONT face="Times New Roman">Other new features:<BR>Added new keyframe 
+    channel in spawnrate which caps the number of emitted 
+    particles<BR>Consolidated ptxTrail and ptxSprite clas ses together</FONT> 
+    <LI><FONT face="Times New Roman">Initial work on event triggering 
+    system:<BR>currently support "SpawnEffect" event.<BR>Event data is saved in 
+    the emitter file<BR>-added OnbirthEvent<BR>-defaulted behavior to play and 
+    attach any other effect when particles are spawned.</FONT> 
+</LI></UL></LI></UL></BODY></HTML>

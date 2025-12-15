@@ -1,0 +1,34 @@
+<Project DefaultTargets = "CreateSampleExes"	 xmlns="http://schemas.microsoft.com/developer/msbuild/2003" >
+
+  <PropertyGroup>
+    <!--- Set srorc as property could have a which group to select debug / release versions -->
+    <baseToolPath>$(RAGE_ROOT_FOLDER)</baseToolPath>
+    <baseSrcPath>..\..\..\..\..\rage</baseSrcPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!--                                 Compile Test Samples                       -->
+    <BuildInfo Include="Crap">
+      <SlnFile>$(baseSrcPath)\base\tools\rageMtlsToTextures\rageMtlsToTextures_2005.sln"</SlnFile>
+      <BuildConfig>"Beta|Win32"</BuildConfig>
+    </BuildInfo>
+
+    <DataFileCompareTestInfo Include="diffuse">
+      <CommandLineToRun>$(baseSrcPath)\base\tools\rageMtlsToTextures\win32_beta\rageMtlsToTextures_win32_beta.exe -breakonalloc 0 –nopopups -mtlfile $(MSBuildProjectDirectory)/source/rage_diffuse_diffuse.mtlgeo -batchout $(TEMP)\rageGenerateTextures.bat</CommandLineToRun>
+      <ExpectedResultImageFile>$(MSBuildProjectDirectory)/control/rageGenerateTextures.bat</ExpectedResultImageFile>
+      <ActualResultImageFile>$(TEMP)\rageGenerateTextures.bat</ActualResultImageFile>
+    </DataFileCompareTestInfo>
+
+    <StdOutCompareTestInfo Include="diffuse.stdout">
+      <CommandLineToRun>$(baseSrcPath)\base\tools\rageMtlsToTextures\win32_beta\rageMtlsToTextures_win32_beta.exe -breakonalloc 0 –nopopups -mtlfile $(MSBuildProjectDirectory)/source/rage_diffuse_diffuse.mtlgeo -batchout $(TEMP)\rageGenerateTextures.bat</CommandLineToRun>
+      <ExpectedResultStdOutFile>$(MSBuildProjectDirectory)/control/rageMtlsToTexturesStdOut.txt</ExpectedResultStdOutFile>
+    </StdOutCompareTestInfo>
+  </ItemGroup>
+
+  <Target Name="TestEveryThing" DependsOnTargets="GetLatestGeoData; BuildShaderTemplates; BuildSolution; DataFileCompareTest; ">
+  </Target>
+  
+  <Import Project="$(baseSrcPath)/qa/AutomatedTests/AutomatedTests.targets" />
+
+</Project>
+

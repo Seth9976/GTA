@@ -1,0 +1,201 @@
+﻿<UserControl x:Class="RSG.Editor.Controls.Customisation.CommandInstanceEditor"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:RSG.Editor.Controls.Customisation"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:res="clr-namespace:RSG.Editor.Controls.Resources"
+             d:DesignHeight="301"
+             d:DesignWidth="600"
+             x:ClassModifier="internal"
+             mc:Ignorable="d">
+
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <AccessText Grid.Row="0"
+                    Grid.Column="0"
+                    Grid.ColumnSpan="2"
+                    FontSize="14"
+                    FontWeight="Bold"
+                    Text="{Binding Text}" />
+
+        <TextBlock Grid.Row="1"
+                   Grid.Column="0"
+                   Margin="0,5,0,0"
+                   VerticalAlignment="Center"
+                   Text="{x:Static res:CustomisationResources.TextEditLabel}" />
+        <TextBox Grid.Row="1"
+                 Grid.Column="1"
+                 Width="175"
+                 Margin="15,5,0,0"
+                 HorizontalAlignment="Left"
+                 VerticalAlignment="Center"
+                 Text="{Binding Text,
+                                UpdateSourceTrigger=PropertyChanged}" />
+
+        <TextBlock Grid.Row="2"
+                   Grid.Column="0"
+                   Margin="0,5,0,0"
+                   VerticalAlignment="Center"
+                   Text="{x:Static res:CustomisationResources.IsVisibleEditLabel}" />
+        <CheckBox Grid.Row="2"
+                  Grid.Column="1"
+                  Margin="15,5,0,0"
+                  HorizontalAlignment="Left"
+                  VerticalAlignment="Center"
+                  IsChecked="{Binding IsVisible,
+                                      Mode=TwoWay}" />
+
+        <TextBlock Grid.Row="3"
+                   Grid.Column="0"
+                   Margin="0,5,0,0"
+                   VerticalAlignment="Center"
+                   Text="{x:Static res:CustomisationResources.StartsGroupEditLabel}" />
+        <CheckBox Grid.Row="3"
+                  Grid.Column="1"
+                  Margin="15,5,0,0"
+                  HorizontalAlignment="Left"
+                  VerticalAlignment="Center"
+                  IsChecked="{Binding StartsGroup,
+                                      Mode=TwoWay}" />
+
+        <TextBlock Grid.Row="4"
+                   Grid.Column="0"
+                   Margin="0,5,0,0"
+                   VerticalAlignment="Center"
+                   Text="{x:Static res:CustomisationResources.StyleEditLabel}" />
+        <ComboBox Grid.Row="4"
+                  Grid.Column="1"
+                  Width="175"
+                  Margin="15,5,0,0"
+                  HorizontalAlignment="Left"
+                  VerticalAlignment="Center"
+                  ItemsSource="{Binding CommandStyles}"
+                  SelectedItem="{Binding SelectedCommandStyle,
+                                         Mode=TwoWay,
+                                         UpdateSourceTrigger=PropertyChanged}">
+            <ComboBox.ItemContainerStyle>
+                <Style BasedOn="{StaticResource {x:Type ComboBoxItem}}"
+                       TargetType="ComboBoxItem">
+                    <Setter Property="HorizontalContentAlignment"
+                            Value="Left" />
+                    <Setter Property="VerticalContentAlignment"
+                            Value="Center" />
+                </Style>
+            </ComboBox.ItemContainerStyle>
+            <ComboBox.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Text="{Binding DisplayName}" />
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
+
+        <TextBlock Grid.Row="5"
+                   Grid.Column="0"
+                   Margin="0,5,0,0"
+                   VerticalAlignment="Center"
+                   Text="{x:Static res:CustomisationResources.ShowMultiItemsEditLabel}"
+                   Visibility="{Binding CanEditMultiItemProperties,
+                                        Converter={StaticResource BooleanToVisibilityConverter}}" />
+        <CheckBox Grid.Row="5"
+                  Grid.Column="1"
+                  Margin="15,5,0,0"
+                  HorizontalAlignment="Left"
+                  VerticalAlignment="Center"
+                  IsChecked="{Binding AreMultiItemsShown,
+                                      Mode=TwoWay}"
+                  Visibility="{Binding CanEditMultiItemProperties,
+                                       Converter={StaticResource BooleanToVisibilityConverter}}" />
+
+        <TextBlock Grid.Row="6"
+                   Grid.Column="0"
+                   Margin="0,5,0,0"
+                   VerticalAlignment="Center"
+                   Text="{x:Static res:CustomisationResources.SeparateMultiItemsEditLabel}"
+                   Visibility="{Binding CanEditMultiItemProperties,
+                                        Converter={StaticResource BooleanToVisibilityConverter}}" />
+        <CheckBox Grid.Row="6"
+                  Grid.Column="1"
+                  Margin="15,5,0,0"
+                  HorizontalAlignment="Left"
+                  VerticalAlignment="Center"
+                  IsChecked="{Binding EachItemStartsGroup,
+                                      Mode=TwoWay}"
+                  Visibility="{Binding CanEditMultiItemProperties,
+                                       Converter={StaticResource BooleanToVisibilityConverter}}" />
+
+        <TextBlock Grid.Row="7"
+                   Grid.Column="0"
+                   Margin="0,5,0,0"
+                   VerticalAlignment="Center"
+                   Text="{x:Static res:CustomisationResources.WidthEditLabel}"
+                   Visibility="{Binding CanEditWidth,
+                                        Converter={StaticResource BooleanToVisibilityConverter}}" />
+        <TextBox Grid.Row="7"
+                 Grid.Column="1"
+                 Width="175"
+                 Margin="15,5,0,0"
+                 HorizontalAlignment="Left"
+                 VerticalAlignment="Center"
+                 Text="{Binding Width,
+                                Mode=TwoWay,
+                                UpdateSourceTrigger=PropertyChanged}"
+                 Visibility="{Binding CanEditWidth,
+                                      Converter={StaticResource BooleanToVisibilityConverter}}" />
+
+        <TextBlock Grid.Row="8"
+                   Grid.Column="0"
+                   Margin="0,5,0,0"
+                   VerticalAlignment="Center"
+                   Text="{x:Static res:CustomisationResources.ShowFilterCountEditLabel}"
+                   Visibility="{Binding CanEditShowFilterCount,
+                                        Converter={StaticResource BooleanToVisibilityConverter}}" />
+        <CheckBox Grid.Row="8"
+                  Grid.Column="1"
+                  Margin="15,5,0,0"
+                  HorizontalAlignment="Left"
+                  VerticalAlignment="Center"
+                  IsChecked="{Binding ShowFilterCount,
+                                      Mode=TwoWay}"
+                   Visibility="{Binding CanEditShowFilterCount,
+                                        Converter={StaticResource BooleanToVisibilityConverter}}" />
+
+        <TextBlock Grid.Row="9"
+                   Grid.Column="0"
+                   Margin="0,5,0,0"
+                   VerticalAlignment="Center"
+                   IsEnabled="False"
+                   Text="{x:Static res:CustomisationResources.PriorityEditLabel}" />
+        <TextBox Grid.Row="9"
+                 Grid.Column="1"
+                 Width="175"
+                 Margin="15,5,0,0"
+                 HorizontalAlignment="Left"
+                 VerticalAlignment="Center"
+                 IsEnabled="False"
+                 Text="{Binding Priority,
+                                Mode=OneWay,
+                                UpdateSourceTrigger=PropertyChanged}" />
+
+    </Grid>
+</UserControl>

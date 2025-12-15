@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+    
+  <!-- 
+        GTA5 Waterbed Level; defining the assets and processes for 
+        the waterbed level.
+    -->
+  <graph id="level:waterbed" edgedefault="directed">
+    <!-- Assets -->
+    <node id="level:waterbed:waterbed:source">
+      <data key="content_type">file</data>
+      <data key="path">$(art)/Models/waterbed/waterbed.max</data>
+      <data key="max_type">map_container</data>
+      <data key="archetypes">true</data>
+      <data key="entities">true</data>
+      <data key="prefix">tt_</data>
+    </node>
+    <node id="level:waterbed:waterbed:export">
+      <data key="content_type">file</data>
+      <data key="path">$(export)/levels/waterbed/waterbed.zip</data>
+    </node>
+    <node id="level:waterbed:waterbed:scenexml">
+      <data key="content_type">file</data>
+      <data key="path">$(export)/levels/waterbed/waterbed.xml</data>
+    </node>
+    <node id="level:waterbed:waterbed:processed">
+      <data key="content_type">file</data>
+      <data key="path">$(processed)/levels/waterbed/waterbed.zip</data>
+    </node>
+    <node id="level:waterbed:waterbed:target">
+      <data key="content_type">file</data>
+      <data key="path">$(target)/levels/waterbed/waterbed.rpf</data>
+    </node>
+    <!-- Processes -->
+    <edge source="level:waterbed:waterbed:source" target="level:waterbed:waterbed:export">
+      <data key="processor">RSG.Pipeline.Processor.Common.Dcc3dsmaxExportProcessor</data>
+      <data key="dcc_export_process">true</data>
+    </edge>
+    <edge source="level:waterbed:waterbed:export" target="level:waterbed:waterbed:processed">
+      <data key="processor">RSG.Pipeline.Processor.Map.PreProcess</data>
+    </edge>
+    <edge source="level:waterbed:waterbed:processed" target="level:waterbed:waterbed:target">
+      <data key="processor">RSG.Pipeline.Processor.Platform.Rage</data>
+    </edge>
+  </graph>
+</graphml>

@@ -1,0 +1,1 @@
+<%@ WebService Language="C#" CodeBehind="EnvDbService.asmx.cs" Class="Rockstar.Rockon.Services.Env.EnvDbService" %>

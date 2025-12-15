@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<services>
+  <!-- Resource stat Service -->
+  <service name="RSG.Pipeline.Automation.Database.Server.Services.JobDatabaseService"
+           behaviorConfiguration="ServiceBehaviour_IJobDatabase">
+    <host>
+      <baseAddresses>
+        <add baseAddress="http://*:8080/Jobs" />
+        <add baseAddress="https://*:8081/Jobs" />
+        <add baseAddress="net.tcp://*:9000/Jobs.svc" />
+        <add baseAddress="net.pipe://*/Jobs.svc" />
+      </baseAddresses>
+    </host>
+
+    <endpoint binding="webHttpBinding"
+              bindingConfiguration="defaultWebHttpBinding_IJobDatabase"
+              behaviorConfiguration="webHttp_IJobDatabase" 
+              contract="RSG.Pipeline.Automation.Database.Common.ServiceContract.IJobDatabaseService" />
+
+    <endpoint binding="webHttpBinding"
+              bindingConfiguration="defaultWebHttpsBinding_IJobDatabase"
+              behaviorConfiguration="webHttp_IJobDatabase"
+              contract="RSG.Pipeline.Automation.Database.Common.ServiceContract.IJobDatabaseService" />
+
+    <endpoint binding="netTcpBinding"
+              bindingConfiguration="defaultNetTcpBinding_IJobDatabase"
+              contract="RSG.Pipeline.Automation.Database.Common.ServiceContract.IJobDatabaseService" />
+
+    <endpoint binding="netNamedPipeBinding"
+              bindingConfiguration="defaultNetPipeBinding_IJobDatabase"
+              contract="RSG.Pipeline.Automation.Database.Common.ServiceContract.IJobDatabaseService" />
+  </service>
+</services>

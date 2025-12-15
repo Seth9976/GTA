@@ -1,0 +1,17 @@
+<cb:scope xmlns:cb="urn:ccnet.config.builder">
+	<project 
+		name			      ="$(projectname_dev)"
+		queue			      ="Queue" 
+		queuePriority		="1" 
+		category		    ="Admin">
+
+		<state type="state" directory="$(states_dir)"/>
+  	<workingDirectory>$(project_working_dir)</workingDirectory>
+		<artifactDirectory>$(artifacts_dir)</artifactDirectory>
+		<webURL>$(webURL)</webURL>
+
+  	<tasks>
+			<exec executable="ruby" 	buildArgs="$(scripts_dir)\machine_analysis.rb --project=$(game) --branch=$(branch) --cruisecontrol" abortOnFail="true"/>
+  	</tasks>
+	</project>
+</cb:scope>

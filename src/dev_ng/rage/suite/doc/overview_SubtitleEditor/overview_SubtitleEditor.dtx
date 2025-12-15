@@ -1,0 +1,1169 @@
+
+@@General
+<title General>
+
+@@Overview
+<group General>
+
+The Subtitle Editor is a powerful tool for creating cutscene subtitles from script or screenplay all the way into your game.
+It features a spreadsheet-like editor for writing lines of localized text, a robust interface for laying out
+the localized text on a timeline, and a preview window capable of playing audio and video files while overlaying 
+your subtitles.
+
+@@GettingStarted
+<title Getting Started>
+<group General>
+
+* Administrator *
+An Administrator is just someone on your project with authority.  The job of the Subtitle Administrator is to decide what game-specific options 
+to expose to the Subtitle Editors.  Because of this, the Adminstrator will typically be a programmer.  Before anyone starts creating Subtitle
+Projects, the Administrator should first create the options files that link the Subtitle Data to your game.
+  1. Run the Subtitle Editor with the -admin command line argument.  See <link CommandLine, Command Line>.
+  2. Go to <i>Tools -> Localized Text Options...</i>, input your settings, and click OK.  You will be prompted to save the Localized Text Options File.  See <link LocalizedTextOptionsDialog, Localized Text Options Dialog>.
+  3. Go to <i>Tools -> Subtitle Options...</i>, input your settings, and click OK.  You will be prompted to save the Subtitle Options File.  See <link SubtitleOptionsDialog, Subtitle Options Dialog>.
+  4. Add the files to source control or distribute them in some other fashion to the people who will be editing subtitles.
+  
+Once these files have been created and they've been used in subtitle projects, change them only at your own risk.  Some settings can handle a 
+change of order, but most settings cannot handle being deleted.  However, don't be afraid to add new options.
+
+* Create *
+The following is an example of how a typical user might go about creating a new subtitle project:
+  1. Start a new project.
+  2. Go to <i>Tools -> Settings... -> General</i> and load your game's Localized Text Options and Subtitle Options files if they are not there already.
+  3. Using the <link Toolbar, Toolbar>, create a Language that your cutscene is going to support.
+  4. Right-click anywhere in the <link ScriptWindow, Script Window> and open up the script for the current language.
+  5. Right-click anywhere in the <link PreviewWindow, Preview Window> and open up the cutscene's media file for the current language.
+  6. Repeat steps 3, 4 and 5 for each of the Language(s) that your game supports.
+  7. Save the Subtitle Project.  
+  
+You may want to add the Subtitle Project to source control at this time.  Each user will have to enable source control 
+individually by going to <i>Tools -> Settings... -> Source Control</i>.  Additionally, the script and media files
+are external references, so those should be added to Perforce as well.
+
+* Edit *
+After the project has been created, a normal workflow may look like this:
+  1. Using the <link Toolbar, Toolbar>, select the Language that you want to edit.
+  2. in the <link ScriptWindow, Script Window>, highlight one or more lines of dialog that belong to a single Speaker.  Right-click and select <i>Add Localized Text</i>.
+  3. In the <link LocalizedTextWindow, Localized Text Window>, edit the different fields as desired.  Be sure to specify the Speaker.
+  4. Repeat steps 2 and 3 for each line of dialog in the cutscene.
+  5. On the <link TimelineWindow, Timeline Window>, create a Track for one of the Speakers.
+  6. On that Track, create a Subtitle by double-clicking the left mouse button and selecting one of the pieces of Localized Text that belongs to that Speaker.
+  7. Move the Subtitle to the correct point in time and adjust it to the length desired.  Use the <link PreviewWindow, Preview Window> to help you.
+  8. Repeat steps 6 and 7 for each of a given Speaker's lines of dialog.
+  9. Repeat steps 5 through 9 for each of the remaining Speakers in the cutscene.
+  10. Repeat steps 1 through 9 for each of the other Languages in the project.
+  
+* Export *
+Once editing is complete, you can export the subtitle data into your game.
+
+<i>Subtitle Editor</i>
+  1. Go to <i>Tools -> Settings... -> Export</i> to change the export settings.
+  2. Go to <i>Tools -> Export</i> to export the data.
+  3. Information about the export process will appear in the <link OutputWindow, Output Window>.
+  
+<i>Subtitle Exporter</i>
+  1. On the command line:  <i>SubtitleExporter.exe \<subproj filename\></i>
+  2. Optionally, the export options may be overridden.  See <link CommandLine, Command Line>.
+
+@@Menus
+\ \ 
+
+@@FileMenu
+<title File Menu>
+<group Menus>
+
+\ \ 
+<table>
+Menu Item   \Description
+----------  ---------------------------------------------------------------------------------------------------------------------------
+New         Starts a new Subtitle Project.
+Open        Opens a Subtitle Project file.
+Save        Saves the current Subtitle Project.
+Save As     Saves the current Subtitle Project to the specified
+             filename.
+Import      Imports the Localized Text data from a Localized Text
+ Localized   Project file. Unique Identifiers per language are
+ Text        enforced. When a duplicate is found, the <link LocalizedTextResolveConflictDialog, Import Localized Text Collision Dialog>
+             appears so the conflict can be resolved.
+Export      Exports the Localized Text data to a Localized Text
+ Localized   Project file.
+ Text        
+Recent      A list of the 10 most recently opened Subtitle
+ Projects    Project files.
+Exit        Close the application.
+</table>
+
+@@LocalizedTextResolveConflictDialog
+<title Import Localized Text Collision Dialog>
+<group FileMenu>
+
+When importing Localized Text from a Localized Text Project,
+we must ensure that all Identifiers per language are unique. When
+they are not, the use is presented with some choices on how
+to handle the collision.
+
+
+
+<image subtitle_import_localized_text_collision>
+
+
+
+<i>Edit the new item</i>
+
+When selected, the New Item will become editable. Any field
+can be changed at this time, but you will not be allowed to
+commit the changes until the Identifier and/or Language
+selection produces no conflicts.
+
+
+
+<i>Keep the original item</i>
+
+With this option selected, the new item is not imported.
+
+
+
+<i>Replace the original item with the new one</i>
+
+This option will cause the original item to be replaced with
+the new one.
+
+
+
+<i>Apply this decision to all remaining items</i>
+
+When checked, the decision that was selected will be applied
+to any remaining conflicts that are found during the import
+process.
+
+
+@@ToolsMenu
+<title Tools Menu>
+<group Menus>
+
+\ \ 
+<table>
+Menu Item     \Description
+------------  ---------------------------------------------------------------------------
+Settings...   Opens the <link SettingsDialog, Settings Dialog>.
+Localized     Opens the <link LocalizedTextOptionsDialog, Localized Text Options Dialog>
+ Text          (only available in Admin mode).
+ Options...    
+Subtitle      Opens the <link SubtitleOptionsDialog, Subtitle Options Dialog> (only available
+ Options...    in Admin mode).
+Export        Exports the Subtitle and Localized Text data. Information
+               about the process is displayed in the <link OutputWindow, Output Window>.
+</table>
+
+@@SettingsDialog
+<title Settings Dialog>
+<group ToolsMenu>
+
+* General *
+<image subtitle_settings_general>
+
+<i>Localized Text Options Filename</i>
+
+The filename of the Localized Text Options for your game, as created by your Administrator using the <link LocalizedTextOptionsDialog, Localized Text Options Dialog>.
+
+<i>Subtitle Options Filename</i>
+
+The filename of the Subtitle Options for your game, as created by your Administrator using the <link SubtitleOptionsDialog, Subtitle Options Dialog>.
+
+
+* Export *
+<image subtitle_settings_export>
+
+
+
+The Export Settings are stored in each Subtitle Project file.
+
+
+
+<i>Localized Text Export</i>
+  * The Output Path indicates where to save the <i>stringtable.txt</i>
+    \file, which is a tab-separated spreadsheet of data.
+  * When the Generate String Table option is checked, the
+    String Table Generator will be invoked to transform the <i>stringtable.txt</i>
+    \file into the game-ready <i>stringtable.strtbl</i> data
+    \file.
+  * The Executable Filename is the path and filename to the
+    String Table Generator. The default Generator is <i>mkstrtbl.exe</i>
+    which transforms the <i>stringtable.txt</i> file into the
+    string table format used by the class <i>rage::txtStringTable</i>.
+  * The Output Path underneath is the Path in which to save <i>stringtable.strtbl</i>.
+
+<i>Subtitle Export</i>
+  * The Output Path is the directory in which to save the
+    .cutsub file. The default is the Rage tune directory for
+    cutscenes, <i>%RAGE_ASSET_ROOT/tune/cutscenes</i>.
+
+* Source Control *
+<image subtitle_settings_source_control>
+
+
+
+All files saved by the Subtitle Editor may utilize Source
+Control. These settings are stored for each user at the
+project level.
+
+@@LocalizedTextOptionsDialog
+<title Localized Text Options Dialog>
+<group ToolsMenu>
+
+This options dialog is only available in Admin mode. It is
+meant to create and edit the game-specific array of options
+that are available to authors of that game's Localized Text.
+
+
+
+Upon pressing the OK button, if changes have been made, the
+user will be prompted to export the Localized Text Options
+\file.
+
+* General *
+<image localized_text_options_general>
+
+
+
+<i>Screen Resolution</i>
+
+This field is for specifying the native screen resolution
+that your game will be using. It is used to render the
+Localized Text at the correct size and resolution for your
+game.
+
+
+
+<i>Text Exporter Plugin</i>
+
+While the Editor contains a default method of exporting
+Localized Text to the <i>stringtable.txt</i> file, a game may
+decide to use a different format. Use this field to specify
+which plugin to use. See <link LocalizedTextExporterPlugin, Localized Text Exporter Plugin>
+for more information.
+
+
+
+<i>Text Renderer Plugin</i>
+
+Similar to the Text Exporter Plugin, games may write their
+\own plugin for rendering the Localized Text on screen. See <link LocalizedTextRendererPlugin, Localized Text Renderer Plugin>
+for more information.
+
+
+
+<i>Import Button</i>
+
+After starting a new Project, you may import an existing
+Localized Text Options file using this button.
+
+* Languages *
+<image localized_text_options_languages>
+
+
+
+The available Languages that your game supports can be added
+and edited here.
+
+
+
+<i>Add Button</i>
+
+Adds a new Language.
+
+
+
+<i>Edit Button</i>
+
+Edits the currently selected language.
+
+
+
+<i>Remove Button</i>
+
+Removes the currently selected language(s).
+
+
+
+<i>Move Up Button</i>
+
+Moves the currently selected language up in the list.
+
+
+
+<i>Move Down Button</i>
+
+Moves the currently selected language down in the list.
+
+
+
+<i>Default</i>
+
+Specifies which Language is the default language. When
+creating new Localized Text items on the <link LocalizedTextWindow, Localized Text Window>,
+their Language field will be initialized with this value.
+
+
+
+When adding or editing a Language option, this dialog
+appears:
+
+
+
+<image localized_text_options_edit_language>
+
+
+
+Certain items are required to be entered, and they are
+labeled. You will not be able to save your changes until the
+required items are filled out.
+
+* Regions *
+The layout of this tab is very similar to the Languages tab.
+
+* Platforms *
+The layout of this tab is very similar to the Languages tab.
+
+* Fonts *
+The layout of this tab is very similar to the Languages tab.
+
+* Flags *
+The layout of this tab is vary similar to the Language tab,
+except there is no Default. That option is grayed out.
+
+* Variables *
+The layout of this tab is vary similar to the Language tab,
+except there is no Default. That option is grayed out.
+
+@@SubtitleOptionsDialog
+<title Subtitle Options Dialog>
+<group ToolsMenu>
+
+This options dialog is only available in Admin mode. It is
+meant to create and edit the game-specific array of options
+that are available to authors of that game's Subtitles.
+
+
+
+Upon pressing the OK button, if changes have been made, the
+user will be prompted to export the Subtitle Options file.
+
+* General *
+<image subtitle_options_general>
+
+
+
+<i>Import Button</i>
+
+After starting a new Project, you may import an existing
+Subtitle Options file using this button.
+
+* Transitions *
+<image subtitle_options_transitions>
+
+
+
+The available Transitions that your game supports can be
+added and edited here.
+
+
+
+<i>Add Button</i>
+
+Adds a new Transition.
+
+
+
+<i>Edit Button</i>
+
+Edits the currently selected transition.
+
+
+
+<i>Remove Button</i>
+
+Removes the currently selected transition(s).
+
+
+
+<i>Move Up Button</i>
+
+Moves the currently selected transition up in the list.
+
+
+
+<i>Move Down Button</i>
+
+Moves the currently selected transition down in the list.
+
+
+
+<i>Default</i>
+
+Specifies which Language is the default transition. When
+creating new Subtitles on the <link TimelineWindow, Timeline Window>,
+their Transition field will be initialized with this value.
+
+
+
+When adding or editing a Transition option, a dialog similar
+to this appears:
+
+
+
+<image localized_text_options_edit_language>
+
+
+
+Certain items are required to be entered, and they are
+labeled. You will not be able to save your changes until the
+required items are filled out.
+
+@@WindowsMenu
+<title Windows Menu>
+<group Menus>
+
+Each of the 5 <link Windows> in the application are
+represented on this menu. Each window's drop-down menu item
+contains the following:
+<table>
+Menu Item   \Description
+----------  --------------------------------------------------------
+Show        Shows the window and gives it focus.
+Center      Centers the window over the Main Window.
+Dock        If the window is floating, it returns to its last known
+             docked position, if any.
+Float       If the window is docked, it will float in its last
+             known floating position or in its default floating
+             position.
+</table>
+
+@@HelpMenu
+<title Help Menu>
+<group Menus>
+
+\ \ 
+<table>
+Menu Item     \Description
+------------  -----------------------------------------------
+Contents      Opens this help file.
+Submit        Opens a dialog which allows the user to submit
+ Feedback...   feedback to the authors of this application.
+About...      Opens a dialog with copyright and version
+               information about the application.
+</table>
+
+@@Toolbar
+<image subtitle_toolbar>
+
+
+
+<i>New</i>
+
+Starts a new Subtitle Project.
+
+
+
+<i>Open</i>
+
+Opens a Subtitle Project file.
+
+
+
+<i>Save</i>
+
+Saves the current Subtitle Project.
+
+
+
+<i>Language</i>
+
+Select the language to edit.
+
+
+
+<i>New Language</i>
+
+Create a new language in the Subtitle Project. The list of
+available languages is provided by the Localized Text Options
+\file. See <link LocalizedTextOptionsDialog, Localized Text Options Dialog>
+for more information.
+
+
+
+<image subtitle_new_language>
+
+
+
+<i>Delete Language</i>
+
+Removes the current language from the Subtitle Project.
+
+@@Windows
+
+\ \
+
+@@LocalizedTextWindow
+<title Localized Text Window>
+<titleimg subtitle_localized_text_icon>
+<group Windows>
+
+The Localized Text Window is for adding and editing the
+different lines of Localized Text. Each line has its own set
+\of attributes.
+
+
+
+<image localized_text_spreadsheet>
+
+
+
+<i>Identifier</i>
+
+The ID for the line of Localized Text. It must be unique
+amongst all lines in the same language.
+
+
+
+<i>Language</i>
+
+The Language that the line of Localized Text belongs to. See <link LocalizedTextOptionsDialog, Localized Text Options Dialog>
+for information about providing the list of Languages to
+choose from.
+
+
+
+<i>Region</i>
+
+The region (North America, Europe, Japan, etc.) that the
+Localized Text belongs to. See <link LocalizedTextOptionsDialog, Localized Text Options Dialog>
+for information about providing the list of Regions to choose
+from.
+
+
+
+<i>Platform</i>
+
+The platform (Win32, Xenon, PSN, etc.) that the Localized
+Text belongs to. See <link LocalizedTextOptionsDialog, Localized Text Options Dialog>
+for information about providing the list of Platforms to
+choose from.
+
+
+
+<i>Speaker</i>
+
+The person, if any, who is speaking.
+
+
+
+<i>String</i>
+
+The text that is displayed by the game. It can be formatted
+with bold, italics, underline, and color, and may contain any
+unicode character (UTF16). These are controlled by the
+standard text-editing keyboard shortcuts, as well as a
+right-click context menu. See <link LocalizedTextMultiLineEditorDialog, Multi-Line Editor Dialog>
+for the list of menu items.
+
+
+
+<i>Uppercase</i>
+
+When checked, the String Table Generator will automatically
+force the text in <i>String</i> to be uppercase before
+exporting the <i>stringtable.strtbl</i> file. See the section
+titled "Export" in the <link SettingsDialog, Settings Dialog>
+topic for more information.
+
+
+
+<i>Font</i>
+
+The Font to use for the displayed text. This can be a Windows
+System Font or a game-specific font. However, game-specific
+fonts can only be rendered true-to-form if a custom Localized
+Text Renderer Plugin is provided. See <link LocalizedTextRendererPlugin, Localized Text Renderer Plugin>
+for more information about rendering.
+
+
+
+See <link LocalizedTextOptionsDialog, Localized Text Options Dialog>
+for information about providing the list of Fonts to choose
+from.
+
+
+
+<i>Scale X and Scale Y</i>
+
+Adjusts the size of the displayed text in either the X
+direction (width) or the Y (height).
+
+
+
+<i>Offset X and Offset Y</i>
+
+Adjust the location of the displayed text.
+
+
+
+The direction these offsets move the text is highly depended
+upon the rendering algorithm used, and may vary between game
+systems. For example, User Interface text may always be drawn
+from the upper left-hand corner of the menu area, while
+Subtitle text may always be drawn from the center of the
+screen starting at the bottom of the safe area.
+
+
+
+<i>Flags</i>
+
+This field is a bitmask of game-specific on/off values that
+allow the Localized Text to be tagged in a custom way. By
+default, a flag named <i>Enabled</i> is always present and is
+turned on which allows the String Table Generator to include
+the line when generating the <i>stringtable.strtble</i> file.
+
+
+
+See <link LocalizedTextOptionsDialog, Localized Text Options Dialog>
+for information about providing the list of Flags to choose
+from.
+
+
+
+<i>Comments</i>
+
+A field to provide helpful information about the line of
+Localized Text. This is not included in the Exported data.
+
+* Right-Click Context Menu *
+<table>
+Menu Item    \Description
+-----------  ----------------------------------------------------------------------------------------
+Undo         Undoes the last edit.
+Redo         Performs the last edit that was undone.
+Add          Adds a new Localized Text line that is initialized
+              according to the defaults specified by the Localized
+              Text Options file. See <link LocalizedTextOptionsDialog, Localized Text Options Dialog>
+              for more information. In addition, the Identifier is
+              initialized with a unique name for your convenience.
+Cut          Removes the currently selected line(s) and copies them
+              to the Clipboard.
+Copy         Copies the currently selected line(s) to the Clipboard.
+Paste        Pastes the line(s) from the Clipboard to the end of the
+              list.
+Delete       Deletes the currently selected line(s).
+Select All   Selects all of the lines.
+Show         Opens the <link PreviewWindow, Preview Window> which
+ Preview      displayed a render of the text as it might look in the
+              game.
+</table>
+
+@@LocalizedTextInsertVariable
+<title Insert Variable Dialog>
+<group LocalizedTextWindow>
+
+The list of game-specific variables that can be added to the
+String field of a Localized Text line are provided by the
+Localized Text Options file. See <link LocalizedTextOptionsDialog, Localized Text Options Dialog>
+for more information. In addition, a line of Localized Text
+can become a variable to be used in other lines of Localized
+Text.
+
+
+
+Once defined, this dialog can be used to place variables in
+the String field instead of typing them out by hand. Variables
+will be resolved at run-time. If the game cannot locate a
+variable's definition, it may choose to display an empty
+string or an indicator for missing text such as "???".
+
+
+
+<image localized_text_insert_variable>
+
+@@LocalizedTextMultiLineEditorDialog
+<title Multi-Line Editor Dialog>
+<group LocalizedTextWindow>
+
+The String field in a piece of Localized Text can be made up
+\of multiple lines of text. The <link LocalizedTextWindow, Localized Text Window>
+cannot display the String field any taller that one line, nor
+can the height be changed. This dialog is used to more easily
+edit the text.
+
+
+
+<image localized_text_multiline_editor>
+
+* Toolbar *
+The Toolbar contains most of the same items that can be found
+\on the String field's right-click context menu. In fact, the
+text editing area of this dialog contains the exact same
+right-click context menu as the String field.
+
+* Right-Click Context Menu *
+<table>
+Menu Item     \Description
+------------  ------------------------------------------------------------------------------
+Undo          Undoes the last edit that was made.
+Redo          Redoes the last edit that was undone.
+Cut           Deletes the currently selected text and copies it to
+               the Clipboard.
+Copy          Copies the currently selected text to the Clipboard.
+Paste         Pastes text from the Clipboard.
+Delete        Deletes the currently selected text, or any characters
+               after the cursor.
+Select All    Selects all text.
+Bold          Makes the currently selected text Bold, or enables Bold
+               for any new characters that are typed.
+Italic        Italicizes the currently selected text, or enables
+               Italics for any new characters that are typed.
+Underline     Underlines the currently selected text, or enables
+               Underline for any new characters that are typed.
+Color         Opens a drop-down menu with several options for
+               changing the color of currently selected text or new
+               characters that are typed.
+               * Auto: Set the color to SystemColors.WindowText.
+               * Choose...: Use the Color Picker to choose a custom
+                 color.
+               * Standard colors: The 12 Standard colors
+Insert        Opens the <link LocalizedTextInsertVariable, Insert Variable Dialog>.
+ Variable...   
+Multi-line    Opens the <link LocalizedTextMultiLineEditorDialog, Multi-Line Editor Dialog>
+ Editor...     (does nothing when we are already on the Multi-line
+               Editor Dialog).
+</table>
+
+@@LocalizedTextPreviewDialog
+<title Preview Dialog>
+<group LocalizedTextWindow>
+
+The Preview Dialog gives the user a rough idea of how the
+Localized Text will look in the game. It invokes the
+Localized Text Renderer with all current settings. See <link LocalizedTextRendererPlugin, Localized Text Renderer Plugin>
+for more information.
+
+
+
+<image localized_text_preview>
+
+@@OutputWindow
+<title Output Window>
+<titleimg subtitle_output_icon>
+<group Windows>
+
+The Output Window displays the results from the Export.
+
+* Right-Click Context Menu *
+<table>
+Menu Item    \Description
+-----------  -----------------------------------------------------
+Find         Opens a simple Find/Replace Dialog (with Replace
+              disabled).
+Copy         Copies the currently selected text to the Clipboard.
+Select All   Selects all text in the window.
+</table>
+
+@@PreviewWindow
+<title Preview Window>
+<titleimg subtitle_preview_icon>
+<group Windows>
+
+The Preview Window is used to play a media file and display
+the Subtitles. The media file can be an audio file from the
+recording session, it can be a video of the motion capture
+session, or it can be a render of the cutscene in
+MotionBuilder. Files of type *.mpeg, *.mpg, *.wma, *.wmv,
+\*.avi, *.wav, *.au,*.aif, *.aiff, *.mp3 are supported,
+however different file types support different types of
+scrubbing. In practice, .avi files provide the most
+capability.
+
+
+
+<image subtitle_preview_window>
+
+
+
+<i>Scrub Bar</i>
+
+The Scrub Bar displays the time range of the loaded file and
+the user can grab the bar to scrub to different times on the
+time line.
+
+
+
+<i>Playback Start and End Frame</i>
+
+These fields, located below the Scrub Bar, control where the
+looping begins and ends, when that option is enabled.
+
+
+
+<i>Playback Bar</i>
+
+This bar, located in between the Playback Start and End
+Frames, provide another way to adjust those values. Simple
+click and drag the button at either end to make adjustments.
+
+
+
+<i>Playback Buttons</i>
+
+These buttons control normal playback. Depending on what the
+media file supports, certain buttons will become enabled or
+disabled.
+
+* Right-Click Context Menu *
+<table>
+Menu Item               \Description
+----------------------  -----------------------------------------
+Open Audio/Video File   Opens a new media file.
+Close Audio/Video       Closed the current media file.
+ \File                   
+Loop                    When enabled, the media file will
+                         continuously play the media file in the
+                         defined Playback Range.
+Display Timecode        Displays the current playback time in
+                         the upper left-hand corner of the video
+                         window.
+Display Save Zone       Displays a green box in the video window
+                         that marks the edge of the area in which
+                         it is safe to display Subtitles.
+Play Forwards/Pause     
+Play Backwards/Pause    
+Rewind                  
+Fast Forward            
+Step Backward           
+Step Forward            
+Volume Up               
+Volume Down             
+Mute                    
+Fullscreen              (Not currently supported)
+</table>
+
+@@ScriptWindow
+<title Script Window>
+<titleimg subtitle_script_icon>
+<group Windows>
+
+For your convenience, a .txt or .rtf file may be loaded in the
+Script Window to make it easier to create Localized Text from
+a script or other document.
+
+* Right-Click Context Menu *
+<table>
+Menu Item     \Description
+------------  --------------------------------------------------------------------------------------------
+Open Script   Opens a new file.
+Close         Closed the current file.
+ Script        
+Find          Opens a simple Find/Replace Dialog (with Replace
+               disabled).
+New           Adds a new piece of Localized Text to the <link LocalizedTextWindow, Localized Text Window>
+ Localized     using the currently selected text.
+ Text          
+Copy          Copies the currently selected text to the
+               Clipboard.
+</table>
+
+@@TimelineWindow
+<title Timeline Window>
+<titleimg subtitle_timeline_icon>
+<group Windows>
+
+The Timeline Window is where the pieces of Localized Text
+become Subtitles. A Track for each unique Speaker, as defined
+\on the <link LocalizedTextWindow, Localized Text Window>,
+may be created to help organize the Subtitles and allow more
+than one piece of Localized Text to be displayed
+simultaneously. Pieces of Localized Text are placed on a
+Track and once there, you may alter its length as well as its
+start and end times. Each Subtitle may also have a
+TransitionIn and a TransitionOut.
+
+
+
+<image event_editor_timeline>
+
+
+
+<i>Filter Button</i>
+
+Clicking this reveals a drop-down menu with an item for each
+Speaker. Enable or Disable a menu item to hide or show that
+Speaker's Track(s).
+
+
+
+<i>Create Button</i>
+
+Clicking this button also reveals a drop-down menu with an
+item for each Speaker. Select a speaker to create a new Track
+for that Speaker.
+
+
+
+<b>Note:</b> At this time, you cannot delete a Track once it
+has been created.
+
+
+
+* Tracks *
+
+On the left, the name of the Track is displayed. On the
+right, are the Tracks' Events.
+
+
+
+Double-click anywhere in a Track's Events area to add a new
+Subtitle Event.
+
+
+
+<image subtitle_edit_event>
+  * Localized Text: Select the piece of Localized Text for
+    the Event. You will only be able to select items with the
+    same Speaker.
+  * Transition In: Optionally, you may select from one of the
+    game-specific transitions and give it a duration.
+  * Transition Out: Same as Transition In.
+
+The list of available Transitions are provided by the
+Subtitle Options file. See <link SubtitleOptionsDialog, Subtitle Options Dialog>
+for more information.
+
+
+
+* Subtitle Event *
+
+Each rectagular control on a Track is a Subtitle Event. It
+displays the plain text of the Subtitle, as well as the Words
+Per Minute based on its current length.
+
+  * Over the center of the Event, click and drag the mouse to
+    the left or right to move the entire Event.
+  * Over the left or right side of the Event, click and drag
+    the mouse to the left or right to change the start or stop
+    time.
+  * Middle-click the mouse to open the Edit Event Dialog to
+    change the Subtitle Event's attributes.
+  * Delete and Backspace keys: Delete the Event.
+  * F Key: Hold F while click and dragging to snap to frame.
+  * C Key: Hold C while click and dragging to snap to the
+    current Scrub Bar's position.
+  * +/- Key: Press either + or -, then type a numerical
+    value, then press Enter. The Event will move forward or
+    backwards by the value specified. Press Escape to cancel.
+  * Hover the mouse over the Event to display the full text,
+    WPM, and start/stop times.
+
+@@Plugins
+\ \ 
+
+@@LocalizedTextExporterPlugin
+<title Localized Text Exporter Plugin>
+<group Plugins>
+
+Defined in LocalizedTextControls.dll, the
+ILocalizedTextExporter interface defines a single function
+for exporting a collection of Localized Text data to a file,
+and it defines an event through which progress may be
+reported back to the Editor.
+
+<code>
+    /// \<summary\>
+    /// An interface for exporting a collection of Localized Text Data to a file.
+    /// \</summary\>
+    public interface ILocalizedTextExporter
+    {
+        /// \<summary\>
+        /// Exports the collection to a file in a game-specific format.
+        /// \</summary\>
+        /// \<param name="filename"\>The full path of the file to save.\</param\>
+        /// \<param name="collection"\>The list of LocalizedTextData items.\</param\>
+        /// \<param name="options"\>The LocalizedTextOptions that were used when creating the collection.  Can be used to turn LocalizedTextData.FontName into an index, for example.\</param\>
+        /// \<param name="status"\>Out parameter for success or failure\</param\>
+        void Export( string filename, LocalizedTextDataCollection collection, LocalizedTextOptions options, out rageStatus status );
+
+        /// \<summary\>
+        /// Invokers of Export will add a handler to this event.  Implementers should invoke ProgressChanged in their Export function appropriately.
+        /// \</summary\>
+        event ProgressChangedEventHandler ProgressChanged;
+    }
+</code>
+
+* Default Exporter *
+The LocalizedTextControls library provides a default Exporter
+that saves the file in the format expected by the Rage tool <i>mkstrtbl.exe.</i>
+  1. Writes out the column headers, separated by tabs.
+  2. For each Localized Text in the list, writes out the
+     value for each column, separated by tabs.
+
+The RTF is converted to a special Xml format to preserve the
+bold, italics, underline, and colors of the String field in a
+compact way. Tabs in the RTF are converted to spaces. The
+Language field is stored as its abbreviation. The Speaker and
+Comments fields are also exported, but they are completely 
+ignored by <i>mkstrtbl.exe</i>.
+
+* Making a Custom Exporter Plugin *
+At its simpliest, you just have to implement the
+ILocalizedTextExporter interface in your own library, then
+add the path of the library to the <link LocalizedTextOptionsDialog, Localized Text Options Dialog>'s
+General settings tab. The same library may even contain your
+custom ILocalizedTextRenderer, as well.
+
+The ProgressChanged event should be invoked at various points inside the Export function.  Standard usage:
+
+<code>
+    protected void OnProgressChanged( ProgressChangedEventArgs e )
+    {
+        if ( this.ProgressChanged != null )
+        {
+            this.ProgressChanged( this, e );
+        }
+    }
+    
+    public void Export( string filename, LocalizedTextDataCollection collection, LocalizedTextOptions options, out rageStatus status )
+    {
+		try
+		{
+			// Open the file for writing
+		
+			for ( int i = 0; i < collection.Count; ++i )
+			{
+				// Write the LocalizedTextData to the file
+				
+				OnProgressChanged( new ProgressChangedEventArgs( (int)(((float)i / (float)collection.Count) * 100.0f), collection[i].ToString() ) );		
+			}
+			
+			// close the file		
+		}
+		catch
+		{
+		
+		}
+    }
+</code>
+
+To generate something that is more compact than the Rage
+format, you could use indexes instead of names for the
+Language, Region, Platform, and Font fields. These indexes
+would come from the LocalizedTextOptions and would have to
+match your game exactly.
+
+@@LocalizedTextRendererPlugin
+<title Localized Text Renderer Plugin>
+<group Plugins>
+
+Defined in LocalizedTextControls.dll, the
+ILocalizedTextRenderer interface defines a single function
+for rendering a piece of Localized Text to a Bitmap.
+
+<code>
+    /// \<summary\>
+    /// An interface for rendering LocalizedTextData to a Bitmap.
+    /// \</summary\>
+    public interface ILocalizedTextRenderer
+    {
+        /// \<summary\>
+        /// Renders the bitmap for the given localized text, setting LocalizedTextData.Bitmap.
+        /// \</summary\>
+        /// \<param name="data"\>The Localized Text Data to render.\</param\>
+        /// \<param name="screenResolution"\>The size of the bitmap to create.\</param\>
+        /// \<param name="bmp"\>Where to save the bitmap.  Only create a new one if bmp is null, or set it to null on error.\</param\>
+        void Render( LocalizedTextData data, Size screenResolution, ref Bitmap bmp );
+    }
+</code>
+
+* Default Renderer *
+The LocalizedTextControls library provides a default Renderer
+that constructs a bitmap in the following manner:
+  1. If the reference "bmp" is null, create a new one,
+     \otherwise clear it. This is done because the Bitmap is
+     stored in a Dictionary and we don't want to have to reset the
+     entry for this LocalizedTextData.
+  2. Parse the RTF into a list of "DrawText" objects that
+     describe how to draw a span of text (bold, italic, underline,
+     color). There is a list for each line of text.
+  3. Calculate the x-coordinate of the center of the screen.
+     Each line of text will be center-justified.  Adjust the x-coordinate using Offset X.
+  4. Calculate the y-coordinate where the top line should be
+     drawn. Starting at the bottom of the safe area, we subtract
+     the number of lines multiplied by the height of the selected
+     Font.  Adjust the y-coordinate using Offset Y.
+  5. Go through each list of "DrawText" objects and draw them
+     into the Bitmap at the appropriate coordinates.
+     
+<b>Note:</b>  Scale X and Scale Y are not currently used.
+
+* Making a Custom Renderer Plugin *
+At its simpliest, you just have to implement the
+ILocalizedTextRenderer interface in your own library, then
+add the path of the library to the <link LocalizedTextOptionsDialog, Localized Text Options Dialog>'s
+General settings tab. The same library may even contain your
+custom ILocalizedTextExporter, as well.
+
+
+
+For the best fidelity between the Editor and your Game, you
+may consider writing a custom plugin that invokes a special
+executable that is able to render the Localized Text using
+your game's renderer. Here's how this type of plugin might
+work:
+  1. Invoke the Localized Text Exporter (the default or your
+     custom one). This will put the data in the correct format for
+     the game, the most important part being the RTF.
+  2. Invoke your executable and pass it the necessary
+     Localized Text data fields to perform the render. The
+     executable would save a screen grab or something similar.
+  3. Load the screen grab into a Bitmap structure.
+
+<i>Advantages</i>
+  * WYSIWYG (what you see is what you get)
+  * Use your game's Fonts.
+  * Use your game's colors.
+
+<i>Disadvantages</i>
+  * Might be slower than generating a Bitmap entirely in C#.
+  * A little bit more work to implement and maintain.
+
+@@CommandLine
+<title Command Line>
+
+Both the Subtitle Editor and the Subtitle Exporter support a
+few command line arguments.
+
+* Subtitle Editor *
+<table>
+Argument    Parameter(s)   Required   \Description
+----------  -------------  ---------  ------------------------------------------------------------------------------------------
+(unnamed)   filename       Yes        The filename of the subtitle project to load at
+                                       startup.
+admin       [true|false]   No         Starts the Editor in administration mode,
+                                       allowing the user to access the <link LocalizedTextOptionsDialog, Localized Text Options>
+                                       and <link SubtitleOptionsDialog, Subtitle Options>
+                                       editing dialogs.
+</table>
+
+* Subtitle Exporter *
+<table>
+Argument     Parameter(s)   Required   \Description
+-----------  -------------  ---------  -------------------------------------------------
+(unnamed)    filename       Yes        The filename of the subtitle project to
+                                        export.
+cutsubPath   directory      No         Override the project's 'scene.cutsub' output
+                                        path. Default: %RAGE_ASSET_ROOT%\\tune\\cutscene
+txtPath      directory      No         Override the project's 'stringtable.txt'
+                                        \output path. Default: project directory.
+strtblPath   directory      No         Override the project's 'stringtable.strtbl'
+                                        \output path. Default: project directory.
+makeStrtbl   [true|false]   No         Override the project's make string table
+                                        setting.
+log          [filename]     No         The log file to write the output to. Default:
+                                        log.txt
+</table>

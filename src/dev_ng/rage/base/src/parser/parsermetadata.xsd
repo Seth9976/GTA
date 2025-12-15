@@ -1,0 +1,452 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<xsd:schema
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+    xmlns:sch="http://www.ascc.net/xml/schematron"
+    xmlns:par="http://www.rockstargames.com/RageParserSchema"
+    elementFormDefault="qualified"
+    targetNamespace="http://www.rockstargames.com/RageParserSchema"
+    xmlns="http://www.rockstargames.com/RageParserSchema">
+
+	<xsd:simpleType name="C_float">
+		<xsd:restriction base="xsd:string">
+<!--			<xsd:pattern value="[\-+]?([0-9]+.?|[0-9]*.[0-9]+)f?"/> -->
+		</xsd:restriction>
+	</xsd:simpleType>
+
+	<xsd:attributeGroup name="standardMemberAttributes">
+		<xsd:attribute name="name" type="xsd:string"/>
+		<xsd:attribute name="description" type="xsd:string"/>
+		<xsd:attribute name="hideWidgets" type="xsd:boolean"/>
+		<xsd:attribute name="noInit" type="xsd:boolean"/>
+		<xsd:attribute name="hideFrom" type="xsd:string"/>
+		<xsd:attribute name="parName" type="xsd:string"/>
+    <xsd:anyAttribute processContents="skip"/>
+	</xsd:attributeGroup>
+
+	<xsd:attributeGroup name="standardDataAttributes">
+		<xsd:attribute name="min" type="C_float"/>
+		<xsd:attribute name="max" type="C_float"/>
+		<xsd:attribute name="init" type="C_float"/>
+		<xsd:attribute name="step" type="C_float"/>
+		<xsd:attribute name="onWidgetChanged" type="xsd:string"/>
+	</xsd:attributeGroup>
+	
+	<xsd:complexType name="float_base_type">
+		<xsd:attributeGroup ref="standardMemberAttributes"/>
+		<xsd:attributeGroup ref="standardDataAttributes"/>
+		<xsd:attribute name="type">
+			<xsd:simpleType>
+				<xsd:restriction base="xsd:string">
+					<xsd:enumeration value="angle"/>
+				</xsd:restriction>
+			</xsd:simpleType>
+		</xsd:attribute>
+    <xsd:attribute name="highPrecision" type="xsd:boolean"/>
+	</xsd:complexType>
+
+  <xsd:complexType name="bool_type">
+		<xsd:attributeGroup ref="standardMemberAttributes"/>
+		<xsd:attribute name="init" type="xsd:boolean"/>
+		<xsd:attribute name="onWidgetChanged" type="xsd:string"/>
+	</xsd:complexType>
+
+	<xsd:complexType name="integer_base_type">
+		<xsd:attributeGroup ref="standardMemberAttributes"/>
+		<xsd:attributeGroup ref="standardDataAttributes"/>
+	</xsd:complexType>
+	
+
+	<xsd:complexType name="int32_base_type">
+		<xsd:attributeGroup ref="standardMemberAttributes"/>
+		<xsd:attributeGroup ref="standardDataAttributes"/>
+		<xsd:attribute name="type">
+			<xsd:simpleType>
+				<xsd:restriction base="xsd:string">
+					<xsd:enumeration value="color"/>
+				</xsd:restriction>
+			</xsd:simpleType>
+		</xsd:attribute>
+	</xsd:complexType>
+
+  <xsd:complexType name="Color32_type">
+		<xsd:attributeGroup ref="standardMemberAttributes"/>
+		<xsd:attribute name="init" type="xsd:int"/>
+		<xsd:attribute name="onWidgetChanged" type="xsd:string"/>
+	</xsd:complexType>
+
+	<xsd:complexType name="vector_base_type">
+		<xsd:attributeGroup ref="standardMemberAttributes"/>
+		<xsd:attributeGroup ref="standardDataAttributes"/>
+    <xsd:attribute name="highPrecision" type="xsd:boolean"/>
+	</xsd:complexType>
+
+  <xsd:complexType name="Vector3_type">
+		<xsd:attributeGroup ref="standardMemberAttributes"/>
+		<xsd:attributeGroup ref="standardDataAttributes"/>
+    <xsd:attribute name="highPrecision" type="xsd:boolean"/>
+		<xsd:attribute name="type">
+			<xsd:simpleType>
+				<xsd:restriction base="xsd:string">
+					<xsd:enumeration value="color"/>
+				</xsd:restriction>
+			</xsd:simpleType>
+		</xsd:attribute>
+	</xsd:complexType>
+
+  <xsd:complexType name="struct_type">
+		<xsd:attributeGroup ref="standardMemberAttributes"/>
+		<xsd:attribute name="type" type="xsd:string" use="required"/>
+		<xsd:attribute name="addGroupWidget" type="xsd:boolean"/>
+	</xsd:complexType>
+	
+	<xsd:complexType name="pad_type">
+		<xsd:attribute name="bytes" type="xsd:int" use="required"/>
+	</xsd:complexType>
+
+  <xsd:complexType name="pointer_type">
+		<xsd:attributeGroup ref="standardMemberAttributes"/>
+		<xsd:attribute name="type" type="xsd:string" use="required"/>
+		<xsd:attribute name="policy" use="required">
+			<xsd:simpleType>
+				<xsd:restriction base="xsd:string">
+					<xsd:enumeration value="owner"/>
+					<xsd:enumeration value="simple_owner"/>
+					<xsd:enumeration value="external_named"/>
+				</xsd:restriction>
+			</xsd:simpleType>
+		</xsd:attribute>
+		<xsd:attribute name="addGroupWidget" type="xsd:boolean"/>
+		<xsd:attribute name="onUnknownType" type="xsd:string"/>
+		<xsd:attribute name="toString" type="xsd:string"/>
+		<xsd:attribute name="fromString" type="xsd:string"/>
+		<xsd:attribute name="userHandlesNull" type="xsd:boolean"/>
+	</xsd:complexType>
+
+  <xsd:complexType name="string_type">
+		<xsd:attributeGroup ref="standardMemberAttributes"/>
+		<xsd:attribute name="onWidgetChanged" type="xsd:string"/>
+		<xsd:attribute name="size" type="xsd:string"/>
+    <xsd:attribute name="init" type="xsd:string"/>
+		<xsd:attribute name="type">
+			<xsd:simpleType>
+				<xsd:restriction base="xsd:string">
+					<xsd:enumeration value="pointer"/>
+					<xsd:enumeration value="member"/>
+					<xsd:enumeration value="ConstString"/>
+          <xsd:enumeration value="atString"/>
+          <xsd:enumeration value="wide_member"/>
+          <xsd:enumeration value="wide_pointer"/>
+          <xsd:enumeration value="atWideString"/>
+          <xsd:enumeration value="atHashString"/>
+          <xsd:enumeration value="atFinalHashString"/>
+          <xsd:enumeration value="atHashValue"/>
+          <xsd:enumeration value="atHashWithStringDev"/>
+          <xsd:enumeration value="atHashWithStringBank"/>
+          <xsd:enumeration value="atHashWithStringNotFinal"/>
+          <xsd:enumeration value="atDiagHashString"/>
+        </xsd:restriction>
+			</xsd:simpleType>
+		</xsd:attribute>
+	</xsd:complexType>
+
+  <xsd:complexType name="array_type">
+    <xsd:group ref="memberitem"/>
+    <xsd:attributeGroup ref="standardMemberAttributes"/>
+    <xsd:attribute name="type" use="required">
+      <xsd:simpleType>
+        <xsd:restriction base="xsd:string">
+          <xsd:enumeration value="atArray"/>
+          <xsd:enumeration value="atFixedArray"/>
+          <xsd:enumeration value="atRangeArray"/>
+          <xsd:enumeration value="member"/>
+          <xsd:enumeration value="pointer"/>
+		  <xsd:enumeration value="virtual"/>
+        </xsd:restriction>
+      </xsd:simpleType>
+    </xsd:attribute>
+    <xsd:attribute name="size" type="xsd:string"/>
+    <xsd:attribute name="sizeVar" type="xsd:string"/>
+	<xsd:attribute name="heap">
+		<xsd:simpleType>
+			<xsd:restriction base="xsd:string">
+				<xsd:enumeration value="virtual"/>
+				<xsd:enumeration value="physical"/>
+			</xsd:restriction>
+		</xsd:simpleType>
+	</xsd:attribute>
+    <xsd:attribute name="indexBits">
+      <xsd:simpleType>
+        <xsd:restriction base="xsd:integer">
+          <xsd:enumeration value="16"/>
+          <xsd:enumeration value="32"/>
+        </xsd:restriction>
+      </xsd:simpleType>
+    </xsd:attribute>
+    <xsd:attribute name="xValuesPerLine" type="xsd:integer"/>
+	<xsd:attribute name="onVirtualRead" type="xsd:string"/>
+  </xsd:complexType>
+
+  <xsd:complexType name="map_type">
+    <xsd:group ref="memberitem"/>
+    <xsd:attributeGroup ref="standardMemberAttributes"/>
+    <xsd:attribute name="type" use="required">
+      <xsd:simpleType>
+        <xsd:restriction base="xsd:string">
+          <xsd:enumeration value="atMap"/>
+          <xsd:enumeration value="atBinaryMap"/>
+        </xsd:restriction>
+      </xsd:simpleType>
+    </xsd:attribute>
+    <xsd:attribute name="key" use="required">
+      <xsd:simpleType>
+        <xsd:restriction base="xsd:string">
+          <xsd:enumeration value="s8"/>
+          <xsd:enumeration value="u8"/>
+          <xsd:enumeration value="s16"/>
+          <xsd:enumeration value="u16"/>
+          <xsd:enumeration value="s32"/>
+          <xsd:enumeration value="u32"/>
+          <xsd:enumeration value="s64"/>
+          <xsd:enumeration value="u64"/>
+          <xsd:enumeration value="size_t"/>
+          <xsd:enumeration value="ptrdiff_t"/>
+          <xsd:enumeration value="atHashString"/>
+          <xsd:enumeration value="atFinalHashString"/>
+          <xsd:enumeration value="atHashValue"/>
+          <xsd:enumeration value="atHashWithStringDev"/>
+          <xsd:enumeration value="atHashWithStringBank"/>
+          <xsd:enumeration value="atHashWithStringNotFinal"/>
+          <xsd:enumeration value="atDiagHashString"/>
+    		  <xsd:enumeration value="enum"/>
+        </xsd:restriction>
+      </xsd:simpleType>
+    </xsd:attribute>
+    <xsd:attribute name="addGroupWidget" type="xsd:boolean"/>
+	<xsd:attribute name="enumKeyType" type="xsd:string"/>
+	<xsd:attribute name="enumKeySize">
+		<xsd:simpleType>
+			<xsd:restriction base="xsd:integer">
+				<xsd:enumeration value="8"/>
+				<xsd:enumeration value="16"/>
+				<xsd:enumeration value="32"/>
+			</xsd:restriction>
+		</xsd:simpleType>
+	</xsd:attribute>
+  </xsd:complexType>
+
+  <xsd:complexType name="enum_type">
+    <xsd:attributeGroup ref="standardMemberAttributes"/>
+    <xsd:attribute name="init" type="xsd:string"/>
+    <xsd:attribute name="type" use="required" type="xsd:Name"/>
+    <xsd:attribute name="onWidgetChanged" type="xsd:string"/>
+    <xsd:attribute name="size">
+      <xsd:simpleType>
+        <xsd:restriction base="xsd:integer">
+          <xsd:enumeration value="8"/>
+          <xsd:enumeration value="16"/>
+          <xsd:enumeration value="32"/>
+        </xsd:restriction>
+      </xsd:simpleType>
+    </xsd:attribute>
+  </xsd:complexType>
+
+  <xsd:complexType name="bitset_type">
+    <xsd:attributeGroup ref="standardMemberAttributes"/>
+    <!-- <xsd:attribute name="init" type="xsd:string"/> Bitsets are always 0-initted now -->
+    <xsd:attribute name="type" use="required">
+      <xsd:simpleType>
+        <xsd:restriction base="xsd:string">
+          <xsd:enumeration value="fixed"/>
+          <xsd:enumeration value="fixed8"/>
+          <xsd:enumeration value="fixed16"/>
+          <xsd:enumeration value="fixed32"/>
+          <xsd:enumeration value="atBitSet"/>
+          <xsd:enumeration value="generated"/>
+        </xsd:restriction>
+      </xsd:simpleType>
+    </xsd:attribute>
+    <xsd:attribute name="onWidgetChanged" type="xsd:string"/>
+    <xsd:attribute name="numBits" type="xsd:string"/>
+    <xsd:attribute name="values" type="xsd:Name"/>
+  </xsd:complexType>
+  
+	<xsd:group name="memberitem">
+		<xsd:choice>
+			<xsd:element name="float" type="float_base_type"/>
+      <xsd:element name="Float16" type="float_base_type"/>
+			<xsd:element name="ScalarV" type="float_base_type"/>
+      <xsd:element name="double" type="float_base_type"/>
+      <xsd:element name="bool" type="bool_type"/>
+			<xsd:element name="BoolV" type="bool_type"/>
+			<xsd:element name="int" type="int32_base_type"/>
+			<xsd:element name="s32" type="int32_base_type"/>
+			<xsd:element name="u32" type="int32_base_type"/>
+			<xsd:element name="short" type="integer_base_type"/>
+			<xsd:element name="s16" type="integer_base_type"/>
+			<xsd:element name="u16" type="integer_base_type"/>
+			<xsd:element name="char" type="integer_base_type"/>
+			<xsd:element name="s8" type="integer_base_type"/>
+			<xsd:element name="u8" type="integer_base_type"/>
+      <xsd:element name="s64" type="integer_base_type"/>
+      <xsd:element name="u64" type="integer_base_type"/>
+      <xsd:element name="size_t" type="integer_base_type"/>
+      <xsd:element name="ptrdiff_t" type="integer_base_type"/>
+      <xsd:element name="Color32" type="Color32_type"/>
+			<xsd:element name="Vector2" type="vector_base_type"/>
+			<xsd:element name="Vector3" type="Vector3_type"/>
+			<xsd:element name="Vector4" type="vector_base_type"/>
+			<xsd:element name="Vec2V" type="vector_base_type"/>
+			<xsd:element name="Vec3V" type="Vector3_type"/>
+			<xsd:element name="Vec4V" type="vector_base_type"/>
+			<xsd:element name="VecBoolV" type="vector_base_type"/> <!-- should we use our own type here? -->
+			<xsd:element name="struct" type="struct_type"/>
+			<xsd:element name="pointer" type="pointer_type"/>
+			<xsd:element name="string" type="string_type"/>
+			<xsd:element name="array" type="array_type"/>
+			<xsd:element name="enum" type="enum_type"/>
+			<xsd:element name="bitset" type="bitset_type"/>
+			<xsd:element name="Matrix34" type="float_base_type"/> <!-- float_base_type is good enough here, surprisingly -->
+			<xsd:element name="Matrix44" type="float_base_type"/> <!-- float_base_type is good enough here, surprisingly -->
+			<xsd:element name="Mat33V" type="float_base_type"/> <!-- float_base_type is good enough here, surprisingly -->
+			<xsd:element name="Mat34V" type="float_base_type"/> <!-- float_base_type is good enough here, surprisingly -->
+			<xsd:element name="Mat44V" type="float_base_type"/> <!-- float_base_type is good enough here, surprisingly -->
+			<xsd:element name="map" type="map_type"/>
+			<xsd:element name="pad" type="pad_type"/>
+		</xsd:choice>
+	</xsd:group>
+
+	<xsd:element name="assert">
+		<xsd:complexType>
+			<xsd:simpleContent>
+				<xsd:extension base="xsd:string">
+					<xsd:attribute name="test" use="required" type="xsd:string"/>
+          <xsd:attribute name="message" type="xsd:string"/>
+				</xsd:extension>
+			</xsd:simpleContent>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:element name="report">
+		<xsd:complexType>
+			<xsd:simpleContent>
+				<xsd:extension base="xsd:string">
+					<xsd:attribute name="test" use="required" type="xsd:string"/>
+          <xsd:attribute name="message" type="xsd:string"/>
+				</xsd:extension>
+			</xsd:simpleContent>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:element name="structdef">
+		<xsd:complexType>
+			<xsd:choice minOccurs="0" maxOccurs="unbounded">
+				<xsd:group ref="memberitem"/>
+				<xsd:element ref="assert"/>
+				<xsd:element ref="report"/>
+        <xsd:element name="hinsert" type="xsd:string"/>
+			</xsd:choice>
+			<xsd:attribute name="type" type="xsd:string" use="required"/>
+			<xsd:attribute name="name" type="xsd:string"/>
+			<xsd:attribute name="base" type="xsd:string"/>
+			<xsd:attribute name="version" type="xsd:int"/>
+			<xsd:attribute name="usedi" type="xsd:boolean"/>
+			<xsd:attribute name="constructible" type="xsd:boolean"/>
+			<xsd:attribute name="onPreLoad" type="xsd:string"/>
+			<xsd:attribute name="onPostLoad" type="xsd:string"/>
+			<xsd:attribute name="onPreSave" type="xsd:string"/>
+			<xsd:attribute name="onPostSave" type="xsd:string"/>
+			<xsd:attribute name="onPreSet" type="xsd:string"/>
+			<xsd:attribute name="onPostSet" type="xsd:string"/>
+			<xsd:attribute name="onPreAddWidgets" type="xsd:string"/>
+			<xsd:attribute name="onPostAddWidgets" type="xsd:string"/>
+			<xsd:attribute name="autoregister" type="xsd:boolean"/>
+			<xsd:attribute name="template" type="xsd:boolean"/>
+			<xsd:attribute name="cond" type="xsd:string"/>
+			<xsd:attribute name="preserveNames" type="xsd:boolean"/>
+			<xsd:attribute name="layoutHint" type="xsd:string"/>
+			<xsd:attribute name="generate" type="xsd:string"/>
+      <xsd:attribute name="simple" type="xsd:boolean"/>
+      <xsd:anyAttribute processContents="skip"/>
+		</xsd:complexType>
+	</xsd:element>
+
+  <xsd:element name="enumval">
+    <xsd:complexType>
+      <xsd:attribute name="name" type="xsd:NCName" use="required"/>
+      <xsd:attribute name="value" type="xsd:string"/>
+      <xsd:attribute name="description" type="xsd:string" />
+      <xsd:attribute name="hideFrom" type="xsd:string" />
+      <xsd:anyAttribute processContents="skip"/>
+    </xsd:complexType>
+  </xsd:element>
+    
+    <xsd:element name="enumdef">
+      <xsd:complexType>
+        <xsd:sequence minOccurs="0" maxOccurs="unbounded">
+          <xsd:element ref="enumval"/>
+        </xsd:sequence>
+        <xsd:attribute name="type" type="xsd:string" use="required"/>
+        <xsd:attribute name="generate" type="xsd:string"/>
+        <xsd:attribute name="scriptName" type="xsd:string"/>
+        <xsd:attribute name="values">
+          <xsd:simpleType>
+            <xsd:restriction base="xsd:string">
+              <xsd:enumeration value="incr"/>
+              <xsd:enumeration value="hash"/>
+              <xsd:enumeration value="literalhash"/>
+              <xsd:enumeration value="atHash16"/>
+              <xsd:enumeration value="atHash16U"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+        </xsd:attribute>
+        <xsd:anyAttribute processContents="skip"/>
+      </xsd:complexType>
+    </xsd:element>
+    
+	<xsd:element name="rageStructureDictionary">
+		<xsd:complexType>
+			<xsd:sequence maxOccurs="unbounded">
+				<xsd:element ref="structdef"/>
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+  <xsd:element name="autoregister">
+    <xsd:complexType>
+      <xsd:simpleContent>
+        <xsd:extension base="xsd:string">
+          <xsd:attribute name="allInFile" type="xsd:boolean"/>
+        </xsd:extension>
+      </xsd:simpleContent>
+    </xsd:complexType>
+  </xsd:element>
+
+  <xsd:element name="stringkey">
+    <xsd:complexType>
+      <xsd:attribute name="name" type="xsd:Name"/>
+      <xsd:attribute name="string" type="xsd:string"/>
+    </xsd:complexType>
+  </xsd:element>
+  
+  <xsd:element name="import">
+    <xsd:complexType>
+        <xsd:attribute name="href" type="xsd:string"/>
+    </xsd:complexType>
+  </xsd:element>
+  
+	<xsd:element name="ParserSchema">
+		<xsd:complexType>
+			<xsd:choice minOccurs="0" maxOccurs="unbounded">
+				<xsd:element ref="structdef"/>
+        <xsd:element ref="enumdef"/>
+        <xsd:element ref="autoregister"/>
+        <xsd:element ref="stringkey"/>
+        <xsd:element name="hinsert" type="xsd:string"/>
+        <xsd:element name="cinclude" type="xsd:string"/>
+			</xsd:choice>
+      <xsd:attribute name="generate" type="xsd:string"/>
+      <xsd:attribute name="scriptFile" type="xsd:string"/>
+		</xsd:complexType>
+	</xsd:element>
+    
+</xsd:schema>

@@ -1,0 +1,24 @@
+<cb:scope 	xmlns:cb="urn:ccnet.config.builder"
+		category = "Core Code">
+  <cb:include href="$(RS_TOOLSCONFIG)\CruiseControl\codebuilder\codebuilder_base_defs.xml"/>
+
+	<cb:define platform          	    ="durango"/>
+	<cb:define platform_compiler	    ="Durango"/>
+	<cb:define platform_type 	    ="durango"/>
+	<cb:define build_exe		    ="C:\Program Files (x86)\Xoreax\IncrediBuild\BuildConsole.exe"/>
+	<cb:define task_exec_file           ="$(game_include_dir)\$(function)\$(function)_task_incredibuild.xml"/>
+
+  	<cb:scope	visual_studio_version="2012" vs="_2012"
+  		project_group="build"
+		tasks_file="$(game_include_dir)\$(function)\$(function)_$(project_group)_$(platform)_tasks.xml">
+		<cb:scope build_config ="beta" subproject ="$(project_group)_$(build_config)">	<cb:include href="$(base_file)"/></cb:scope>
+	</cb:scope>
+
+	<cb:scope	visual_studio_version="2012" vs="_2012"
+			project_group="rebuild"
+			tasks_file="$(game_include_dir)\$(function)\$(function)_$(project_group)_$(platform)_tasks.xml"
+			buildpublisher_file = "$(function)_publishers_buildpublisher_empty.xml">
+		<cb:scope 	build_config ="beta" 		      subproject ="$(project_group)_$(build_config)">	<cb:include href="$(base_file)"/></cb:scope>
+	</cb:scope>
+  
+</cb:scope>

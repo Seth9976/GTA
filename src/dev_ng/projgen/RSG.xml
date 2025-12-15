@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ProjectSchemaDefinitions xmlns="http://schemas.microsoft.com/build/2009/properties" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+	<Rule	Name="RSG_Settings"
+			DisplayName="RSG Settings"
+			PageTemplate="generic"
+			Description="User based RSG Settings"
+			xmlns="http://schemas.microsoft.com/build/2009/properties"
+		>
+
+		<Rule.Categories>
+		  <Category Name="RSG_UserSettings" DisplayName="RSG User Settings" />
+		</Rule.Categories>
+
+		<Rule.DataSource>
+			<DataSource Persistence="UserFile" />
+		</Rule.DataSource>
+
+		<BoolProperty Name="RunTrays" DisplayName="Start Rockstar Trays" Description="Start SysTrayRfs, RagTray, and Shortcutmenu after build" Category="RSG_UserSettings">
+			<BoolProperty.DataSource>
+				<DataSource Persistence="UserFile" HasConfigurationCondition="true" />
+			</BoolProperty.DataSource>
+		</BoolProperty>
+		<EnumProperty Name="ProsperoSKU" DisplayName="Propsero SKU" Description="Which Shared Binary SKU to run, disks have standalone access by default, digital requires entitlements." Category="RSG_UserSettings">
+			<EnumValue Name="sce_sys_eu_digital" DisplayName="EU Digital (primary RoW)" />
+			<EnumValue Name="sce_sys_eu_disk" DisplayName="EU Disk" />
+			<EnumValue Name="sce_sys_us_digital" DisplayName="US Digital" />
+			<EnumValue Name="sce_sys_us_disk" DisplayName="US Disk" />
+			<EnumValue Name="sce_sys_jp_digital" DisplayName="JP Digital (primary JP)" />
+			<EnumValue Name="sce_sys_jp_disk" DisplayName="JP Disk" />
+			<EnumProperty.DataSource>
+				<DataSource Persistence="UserFile" HasConfigurationCondition="true" />
+			</EnumProperty.DataSource>
+		</EnumProperty>
+<!--
+		<BoolProperty Name="RunRag" DisplayName="Start Rag" Description="Start Rag after build" Category="RSG_UserSettings">
+			<BoolProperty.DataSource>
+				<DataSource Persistence="UserFile" HasConfigurationCondition="true" />
+			</BoolProperty.DataSource>
+		</BoolProperty>
+-->
+	</Rule>
+
+</ProjectSchemaDefinitions>

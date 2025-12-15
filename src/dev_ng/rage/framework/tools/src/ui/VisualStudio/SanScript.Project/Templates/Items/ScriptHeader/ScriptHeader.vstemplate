@@ -1,0 +1,17 @@
+﻿<VSTemplate Version="3.0.0" Type="Item" xmlns="http://schemas.microsoft.com/developer/vstemplate/2005">
+    <TemplateData>
+        <Name>SanScript Header File (.sch)</Name>
+        <Description>Creates a SanScript header file</Description>
+        <Icon>__TemplateIcon.ico</Icon>
+        <ProjectType>SanScript</ProjectType>
+        <DefaultName>Header</DefaultName>
+        <ProvideDefaultName>true</ProvideDefaultName>
+        <SortOrder>11</SortOrder>
+        <SupportsLanguageDropDown>false</SupportsLanguageDropDown>
+        <CreateInPlace>true</CreateInPlace>
+        <Hidden>false</Hidden>
+    </TemplateData>
+    <TemplateContent>
+        <ProjectItem SubType="Code" TargetFileName="$fileinputname$.sch" ReplaceParameters="true">ScriptHeader.sch</ProjectItem>
+    </TemplateContent>
+</VSTemplate>

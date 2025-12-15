@@ -1,0 +1,41 @@
+﻿<Window x:Class="Workbench.Services.ProgressWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:RSG.Base.Windows.Extensions;assembly=RSG.Base.Windows"
+        Title="{Binding Title}" Height="200" Width="500" WindowStartupLocation="CenterOwner"
+        local:WindowExtension.AttachedDialogResult="{Binding DialogState}" Loaded="Window_Loaded" Closing="Window_Closing">
+    
+    <DockPanel Background="White" LastChildFill="False">
+        <Grid DockPanel.Dock="Top">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0" Text="{Binding Message, UpdateSourceTrigger=PropertyChanged}" Margin="50,10,50,0" TextWrapping="WrapWithOverflow"/>
+            <TextBlock Grid.Row="1" Margin="50,20,0,0" Text="Status:"/>
+            <TextBlock Grid.Row="2" Margin="50,0,0,0" Text="{Binding Status, UpdateSourceTrigger=PropertyChanged}"/>
+            <ProgressBar Grid.Row="3" Margin="50,5,0,0" Height="16" Width="360" HorizontalAlignment="Left"
+                         Value="{Binding Progress}">
+                <ProgressBar.Style>
+                    <Style TargetType="{x:Type ProgressBar}">
+                        <Setter Property="IsIndeterminate" Value="False"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsIndeterminate}" Value="True">
+                                <Setter Property="IsIndeterminate" Value="True"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ProgressBar.Style>
+            </ProgressBar>
+        </Grid>
+        
+        <StackPanel DockPanel.Dock="Bottom" Background="#EFEFEF">
+            <Button Content="Cancel" Width="120" Height="24" Margin="10" HorizontalAlignment="Right"
+                    Command="{Binding CancelCommand}"/>
+        </StackPanel>
+
+    </DockPanel>
+</Window>

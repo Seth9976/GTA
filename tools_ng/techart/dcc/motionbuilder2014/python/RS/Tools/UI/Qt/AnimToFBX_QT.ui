@@ -1,0 +1,702 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Form</class>
+ <widget class="QWidget" name="Form">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>801</width>
+    <height>902</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Anim to FBX</string>
+  </property>
+  <widget class="QWidget" name="verticalLayoutWidget_2">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>801</width>
+     <height>41</height>
+    </rect>
+   </property>
+   <layout class="QVBoxLayout" name="lytBanner"/>
+  </widget>
+  <widget class="QGroupBox" name="groupBox_3">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>40</y>
+     <width>401</width>
+     <height>861</height>
+    </rect>
+   </property>
+   <property name="title">
+    <string/>
+   </property>
+   <widget class="QPushButton" name="lLoadSelected">
+    <property name="geometry">
+     <rect>
+      <x>5</x>
+      <y>650</y>
+      <width>386</width>
+      <height>23</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Import Selected Items</string>
+    </property>
+   </widget>
+   <widget class="QLineEdit" name="animSearch">
+    <property name="geometry">
+     <rect>
+      <x>70</x>
+      <y>620</y>
+      <width>111</width>
+      <height>20</height>
+     </rect>
+    </property>
+    <property name="toolTip">
+     <string>Filter will show you all the folders and anims that match your filter. If a folder matches your criteria, all its siblings will also be listed.</string>
+    </property>
+    <property name="text">
+     <string/>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="filterNowButton">
+    <property name="geometry">
+     <rect>
+      <x>186</x>
+      <y>620</y>
+      <width>66</width>
+      <height>23</height>
+     </rect>
+    </property>
+    <property name="toolTip">
+     <string>Must press this to activate filter, as filtering takes a little time.</string>
+    </property>
+    <property name="text">
+     <string>Filter away</string>
+    </property>
+   </widget>
+   <widget class="QComboBox" name="lDlcCombo">
+    <property name="geometry">
+     <rect>
+      <x>5</x>
+      <y>15</y>
+      <width>386</width>
+      <height>22</height>
+     </rect>
+    </property>
+   </widget>
+   <widget class="QTreeView" name="treeView">
+    <property name="geometry">
+     <rect>
+      <x>5</x>
+      <y>45</y>
+      <width>386</width>
+      <height>531</height>
+     </rect>
+    </property>
+   </widget>
+   <widget class="QLabel" name="label">
+    <property name="geometry">
+     <rect>
+      <x>15</x>
+      <y>625</y>
+      <width>56</width>
+      <height>16</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Anim Filter</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="btnExpandAll">
+    <property name="geometry">
+     <rect>
+      <x>255</x>
+      <y>620</y>
+      <width>66</width>
+      <height>23</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Expand All</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="btnCollapseAll">
+    <property name="geometry">
+     <rect>
+      <x>324</x>
+      <y>620</y>
+      <width>66</width>
+      <height>23</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Collapse All</string>
+    </property>
+   </widget>
+   <widget class="QProgressBar" name="treeLoadingProgress">
+    <property name="geometry">
+     <rect>
+      <x>150</x>
+      <y>585</y>
+      <width>236</width>
+      <height>23</height>
+     </rect>
+    </property>
+    <property name="value">
+     <number>24</number>
+    </property>
+   </widget>
+   <widget class="QLabel" name="lblLoadingBar">
+    <property name="geometry">
+     <rect>
+      <x>15</x>
+      <y>590</y>
+      <width>181</width>
+      <height>16</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string/>
+    </property>
+   </widget>
+   <widget class="QGroupBox" name="groupBox_4">
+    <property name="geometry">
+     <rect>
+      <x>10</x>
+      <y>680</y>
+      <width>376</width>
+      <height>161</height>
+     </rect>
+    </property>
+    <property name="title">
+     <string/>
+    </property>
+    <widget class="QCheckBox" name="syncCheckbox">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>90</y>
+       <width>281</width>
+       <height>21</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Sync to latest depot revision before import</string>
+     </property>
+     <property name="checked">
+      <bool>true</bool>
+     </property>
+    </widget>
+    <widget class="QComboBox" name="useSkelCombo">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>60</y>
+       <width>361</width>
+       <height>22</height>
+      </rect>
+     </property>
+     <property name="autoFillBackground">
+      <bool>true</bool>
+     </property>
+    </widget>
+    <widget class="QCheckBox" name="lRunGimbleFilterButton">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>140</y>
+       <width>281</width>
+       <height>17</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Run 'Gimbal Killer' Filter on Mover Animation</string>
+     </property>
+    </widget>
+    <widget class="QCheckBox" name="lImportOriginAndOffsetPos">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>115</y>
+       <width>281</width>
+       <height>17</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Import the OriginObject and the Offset Position</string>
+     </property>
+    </widget>
+    <widget class="QCheckBox" name="useSkelCheckbox">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>35</y>
+       <width>281</width>
+       <height>17</height>
+      </rect>
+     </property>
+     <property name="toolTip">
+      <string>Unchecking will bring up the popup box</string>
+     </property>
+     <property name="text">
+      <string>Use .skel file for all imported .anims</string>
+     </property>
+     <property name="checked">
+      <bool>true</bool>
+     </property>
+    </widget>
+    <widget class="QCheckBox" name="cbImportToCurrentTake">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>10</y>
+       <width>281</width>
+       <height>17</height>
+      </rect>
+     </property>
+     <property name="toolTip">
+      <string>This will only work on a single file selection.</string>
+     </property>
+     <property name="text">
+      <string>Import anim to Current Take</string>
+     </property>
+     <property name="checked">
+      <bool>false</bool>
+     </property>
+    </widget>
+   </widget>
+  </widget>
+  <widget class="QWidget" name="verticalLayoutWidget">
+   <property name="geometry">
+    <rect>
+     <x>400</x>
+     <y>40</y>
+     <width>401</width>
+     <height>861</height>
+    </rect>
+   </property>
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <item>
+     <widget class="QTabWidget" name="tabWidget">
+      <property name="enabled">
+       <bool>true</bool>
+      </property>
+      <property name="currentIndex">
+       <number>0</number>
+      </property>
+      <widget class="QWidget" name="lFullAnimTabContainer">
+       <attribute name="title">
+        <string>Import Animations</string>
+       </attribute>
+       <widget class="QPushButton" name="addToSelectionButton">
+        <property name="geometry">
+         <rect>
+          <x>0</x>
+          <y>145</y>
+          <width>21</width>
+          <height>23</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>&gt;&gt;</string>
+        </property>
+       </widget>
+       <widget class="QPushButton" name="removeFromSelectionButton">
+        <property name="geometry">
+         <rect>
+          <x>1</x>
+          <y>185</y>
+          <width>20</width>
+          <height>23</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>&lt;&lt;</string>
+        </property>
+       </widget>
+       <widget class="QGroupBox" name="groupBox">
+        <property name="geometry">
+         <rect>
+          <x>20</x>
+          <y>0</y>
+          <width>371</width>
+          <height>461</height>
+         </rect>
+        </property>
+        <property name="title">
+         <string/>
+        </property>
+        <widget class="QTreeView" name="selectionListView">
+         <property name="geometry">
+          <rect>
+           <x>10</x>
+           <y>10</y>
+           <width>351</width>
+           <height>261</height>
+          </rect>
+         </property>
+        </widget>
+        <widget class="QWidget" name="layoutWidget">
+         <property name="geometry">
+          <rect>
+           <x>10</x>
+           <y>370</y>
+           <width>351</width>
+           <height>83</height>
+          </rect>
+         </property>
+         <layout class="QGridLayout" name="gridLayout">
+          <item row="0" column="0">
+           <widget class="QPushButton" name="lLoadSelectionList">
+            <property name="text">
+             <string>Import Selection List</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="0">
+           <widget class="QPushButton" name="lSaveSelSetList">
+            <property name="text">
+             <string>Save As Selection Set</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QPushButton" name="clearList">
+            <property name="text">
+             <string>Clear Selection List</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+        <widget class="QWidget" name="layoutWidget">
+         <property name="geometry">
+          <rect>
+           <x>10</x>
+           <y>280</y>
+           <width>351</width>
+           <height>76</height>
+          </rect>
+         </property>
+         <layout class="QVBoxLayout" name="lytDataMapper"/>
+        </widget>
+       </widget>
+       <widget class="QGroupBox" name="devOnly">
+        <property name="geometry">
+         <rect>
+          <x>5</x>
+          <y>860</y>
+          <width>741</width>
+          <height>146</height>
+         </rect>
+        </property>
+        <property name="title">
+         <string>Dev Only</string>
+        </property>
+        <widget class="QLineEdit" name="animSearch_hidden">
+         <property name="geometry">
+          <rect>
+           <x>10</x>
+           <y>115</y>
+           <width>606</width>
+           <height>20</height>
+          </rect>
+         </property>
+         <property name="toolTip">
+          <string>Type string to search for</string>
+         </property>
+         <property name="text">
+          <string/>
+         </property>
+        </widget>
+       </widget>
+       <widget class="QGroupBox" name="groupBox_5">
+        <property name="geometry">
+         <rect>
+          <x>20</x>
+          <y>470</y>
+          <width>371</width>
+          <height>331</height>
+         </rect>
+        </property>
+        <property name="title">
+         <string/>
+        </property>
+        <widget class="QTreeView" name="SetListView">
+         <property name="geometry">
+          <rect>
+           <x>10</x>
+           <y>10</y>
+           <width>351</width>
+           <height>221</height>
+          </rect>
+         </property>
+        </widget>
+        <widget class="QWidget" name="layoutWidget_2">
+         <property name="geometry">
+          <rect>
+           <x>10</x>
+           <y>240</y>
+           <width>351</width>
+           <height>83</height>
+          </rect>
+         </property>
+         <layout class="QGridLayout" name="gridLayout_2">
+          <item row="1" column="0">
+           <widget class="QPushButton" name="lLoadSelSetList">
+            <property name="text">
+             <string>Load Selection Set</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="0">
+           <widget class="QPushButton" name="lDelSelSetList">
+            <property name="text">
+             <string>Delete Set</string>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="0">
+           <widget class="QPushButton" name="lDeleteAllSets">
+            <property name="text">
+             <string>Delete All Sets</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </widget>
+      </widget>
+      <widget class="QWidget" name="lSingleAnimTabContainer">
+       <attribute name="title">
+        <string>Single Anim Import</string>
+       </attribute>
+       <widget class="QGroupBox" name="groupBox_2">
+        <property name="geometry">
+         <rect>
+          <x>10</x>
+          <y>5</y>
+          <width>301</width>
+          <height>321</height>
+         </rect>
+        </property>
+        <property name="title">
+         <string>Single Animations:</string>
+        </property>
+        <widget class="QPushButton" name="lLoadCameraAnimButton">
+         <property name="geometry">
+          <rect>
+           <x>5</x>
+           <y>285</y>
+           <width>291</width>
+           <height>23</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>Camera File</string>
+         </property>
+        </widget>
+        <widget class="QPushButton" name="lLoadFacialButton">
+         <property name="geometry">
+          <rect>
+           <x>5</x>
+           <y>95</y>
+           <width>291</width>
+           <height>23</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>Ambient Facial File</string>
+         </property>
+        </widget>
+        <widget class="QPushButton" name="lLoadPropFolderButton">
+         <property name="geometry">
+          <rect>
+           <x>5</x>
+           <y>225</y>
+           <width>291</width>
+           <height>23</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>Environment Prop Folder</string>
+         </property>
+        </widget>
+        <widget class="QLabel" name="lCameraAnimLabel">
+         <property name="geometry">
+          <rect>
+           <x>10</x>
+           <y>260</y>
+           <width>281</width>
+           <height>16</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>Load Camera Animation:</string>
+         </property>
+        </widget>
+        <widget class="QLabel" name="lPropAnimLabel">
+         <property name="geometry">
+          <rect>
+           <x>10</x>
+           <y>165</y>
+           <width>281</width>
+           <height>16</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>Load Environment Prop Animation:</string>
+         </property>
+        </widget>
+        <widget class="QLabel" name="lFacialAnimLabel">
+         <property name="geometry">
+          <rect>
+           <x>10</x>
+           <y>70</y>
+           <width>281</width>
+           <height>16</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>Load Ambient Facial Animation:</string>
+         </property>
+        </widget>
+        <widget class="QPushButton" name="lLoadFacialFolderButton">
+         <property name="geometry">
+          <rect>
+           <x>5</x>
+           <y>130</y>
+           <width>291</width>
+           <height>23</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>Ambient Facial Folder</string>
+         </property>
+        </widget>
+        <widget class="QPushButton" name="lLoadPropButton">
+         <property name="geometry">
+          <rect>
+           <x>5</x>
+           <y>190</y>
+           <width>291</width>
+           <height>23</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>Environment Prop File</string>
+         </property>
+        </widget>
+        <widget class="QPushButton" name="lLoadCharButton">
+         <property name="geometry">
+          <rect>
+           <x>5</x>
+           <y>40</y>
+           <width>291</width>
+           <height>23</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>Anim File</string>
+         </property>
+        </widget>
+        <widget class="QLabel" name="lCharAnimLabel">
+         <property name="geometry">
+          <rect>
+           <x>10</x>
+           <y>20</y>
+           <width>281</width>
+           <height>16</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>Load Character Animation</string>
+         </property>
+        </widget>
+       </widget>
+      </widget>
+      <widget class="QWidget" name="lPoseAnimTabContainer">
+       <attribute name="title">
+        <string>Create Pose</string>
+       </attribute>
+       <widget class="QLabel" name="lPoseAnimLabel">
+        <property name="geometry">
+         <rect>
+          <x>20</x>
+          <y>15</y>
+          <width>281</width>
+          <height>13</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Create a pose from the first frame of an .anim file/folder:</string>
+        </property>
+       </widget>
+       <widget class="QPushButton" name="lPoseAnimButton">
+        <property name="geometry">
+         <rect>
+          <x>20</x>
+          <y>45</y>
+          <width>281</width>
+          <height>23</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Male - Generate Pose from Character File</string>
+        </property>
+       </widget>
+       <widget class="QPushButton" name="lPoseAnimFolderButton">
+        <property name="geometry">
+         <rect>
+          <x>20</x>
+          <y>80</y>
+          <width>281</width>
+          <height>23</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Male - Generate Pose from Character Folder</string>
+        </property>
+       </widget>
+       <widget class="QPushButton" name="lFemalePoseAnimButton">
+        <property name="geometry">
+         <rect>
+          <x>20</x>
+          <y>115</y>
+          <width>281</width>
+          <height>23</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Female - Generate Pose from Character File</string>
+        </property>
+       </widget>
+       <widget class="QPushButton" name="lFemalePoseAnimFolderButton">
+        <property name="geometry">
+         <rect>
+          <x>20</x>
+          <y>150</y>
+          <width>281</width>
+          <height>23</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Female - Generate Pose from Character Folder</string>
+        </property>
+       </widget>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

@@ -1,0 +1,27 @@
+# A Perforce Label Specification.
+#
+#  Label:       The label name.
+#  Update:      The date this specification was last modified.
+#  Access:      The date of the last 'labelsync' on this label.
+#  Owner:       The user who created this label.
+#  Description: A short description of the label (optional).
+#  Options:     Label update options: [un]locked, [no]autoreload.
+#  Revision:    Optional revision specification to make an automatic label.
+#  ServerID:    If set, restricts access to the named server.
+#  View:        Lines to select depot files for the label.
+#
+# Use 'p4 help label' to see more about label views.
+Label:	GTA5_NG_version_553-dev_ng_Live
+Update:	2015/12/10 13:37:59
+Access:	2015/12/08 20:03:14
+Owner:	BuilderNorth
+Description:
+	Created by .
+Options:	unlocked noautoreload
+View:
+	//rage/...
+	//ps3sdk/...
+	//IT/...
+	//gta5_dlc/...
+	//gta5_liberty/...
+	//depot/...

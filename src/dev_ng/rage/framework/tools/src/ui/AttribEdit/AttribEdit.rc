@@ -1,0 +1,741 @@
+//Microsoft Developer Studio generated resource script.
+//
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#include "afxres.h"
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// English (U.S.) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
+#ifdef _WIN32
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+#pragma code_page(1252)
+#endif //_WIN32
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Menu
+//
+
+IDR_MAINFRAME MENU PRELOAD DISCARDABLE 
+BEGIN
+    POPUP "&File"
+    BEGIN
+        MENUITEM "&New\tCtrl+N",                ID_FILE_NEW
+        MENUITEM "&Open...\tCtrl+O",            ID_FILE_OPEN
+        MENUITEM "&Save\tCtrl+S",               ID_FILE_SAVE
+        MENUITEM "Save &As...",                 ID_FILE_SAVE_AS
+        MENUITEM SEPARATOR
+        MENUITEM "Recent File",                 ID_FILE_MRU_FILE1, GRAYED
+        MENUITEM SEPARATOR
+        MENUITEM "E&xit",                       ID_APP_EXIT
+    END
+    POPUP "&Edit"
+    BEGIN
+        MENUITEM "&Undo\tCtrl+Z",               ID_EDIT_UNDO
+        MENUITEM SEPARATOR
+        MENUITEM "Create &Class\tCtrl+C",       ID_CLASS_NEW
+        MENUITEM "Add Class &Member\tCtrl+M",   ID_CLASS_NEW_MEMBER
+        MENUITEM "&Include Class\tCtrl+I",      ID_CLASS_INCLUDE
+        MENUITEM "&Edit Default Value",         ID_CLASS_DEFAULT
+        MENUITEM "Delete Class",                ID_CLASS_DELETE
+        MENUITEM "Delete Class Member",         ID_CLASS_DELETE_MEMBER
+        MENUITEM SEPARATOR
+        MENUITEM "Create &Dialog\tCtrl+D",      ID_DIALOG_NEW
+        MENUITEM "Create A&utomatic Dialog\tCtrl+Shift+D", ID_DIALOG_AUTO
+        POPUP "Add C&ontrol"
+        BEGIN
+            MENUITEM "&Group box\tCtrl+G",          ID_DIALOG_GROUPBOX
+            MENUITEM "&Edit box\tCtrl+E",           ID_DIALOG_EDITBOX
+            MENUITEM "Check bo&x\tCtrl+X",          ID_DIALOG_CHECKBOX
+            MENUITEM "&Combo box\tCtrl+L",          ID_DIALOG_COMBOBOX
+            MENUITEM "&Spinner\tCtrl+P",            ID_DIALOG_SPINNER
+            MENUITEM "&File Browser\tCtrl+F",       ID_DIALOG_FILEBROWSER
+        END
+        MENUITEM "Edit Control &Attributes",    ID_DIALOG_ATTRIBUTES
+        MENUITEM "Delete Dialog",               ID_DIALOG_DELETE
+        MENUITEM "Delete Dialog Control",       ID_DIALOG_DELETE_CONTROL
+        MENUITEM "&Test Dialog\tCtrl+T",        ID_DIALOG_TEST
+    END
+    POPUP "&View"
+    BEGIN
+        MENUITEM "&Toolbar",                    ID_VIEW_TOOLBAR
+        MENUITEM "&Status Bar",                 ID_VIEW_STATUS_BAR
+    END
+    POPUP "&Help"
+    BEGIN
+        MENUITEM "AttribEdit &Help\tF1",        ID_HELP_ATTRIBEDIT
+        MENUITEM "Attribute &System Help",      ID_HELP_ATTRIBUTE
+        MENUITEM SEPARATOR
+        MENUITEM "&About Attribute Edit",       ID_APP_ABOUT
+    END
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Accelerator
+//
+
+IDR_MAINFRAME ACCELERATORS PRELOAD MOVEABLE PURE 
+BEGIN
+    "A",            ID_DIALOG_ATTRIBUTES,   VIRTKEY, CONTROL, NOINVERT
+    "C",            ID_CLASS_NEW,           VIRTKEY, CONTROL, NOINVERT
+    "D",            ID_DIALOG_NEW,          VIRTKEY, CONTROL, NOINVERT
+    "D",            ID_DIALOG_AUTO,         VIRTKEY, SHIFT, CONTROL, 
+                                                    NOINVERT
+    "E",            ID_DIALOG_EDITBOX,      VIRTKEY, CONTROL, NOINVERT
+    "F",            ID_DIALOG_FILEBROWSER,  VIRTKEY, CONTROL, NOINVERT
+    "G",            ID_DIALOG_GROUPBOX,     VIRTKEY, CONTROL, NOINVERT
+    "I",            ID_CLASS_INCLUDE,       VIRTKEY, CONTROL, NOINVERT
+    "L",            ID_DIALOG_COMBOBOX,     VIRTKEY, CONTROL, NOINVERT
+    "M",            ID_CLASS_NEW_MEMBER,    VIRTKEY, CONTROL, NOINVERT
+    "N",            ID_FILE_NEW,            VIRTKEY, CONTROL, NOINVERT
+    "O",            ID_FILE_OPEN,           VIRTKEY, CONTROL, NOINVERT
+    "P",            ID_DIALOG_SPINNER,      VIRTKEY, CONTROL, NOINVERT
+    "S",            ID_FILE_SAVE,           VIRTKEY, CONTROL, NOINVERT
+    "T",            ID_DIALOG_TEST,         VIRTKEY, CONTROL, NOINVERT
+    "V",            ID_CLASS_DEFAULT,       VIRTKEY, CONTROL, NOINVERT
+    VK_DOWN,        ID_MOVE_DOWN,           VIRTKEY, CONTROL, NOINVERT
+    VK_F1,          ID_HELP_ATTRIBEDIT,     VIRTKEY, NOINVERT
+    VK_UP,          ID_MOVE_UP,             VIRTKEY, CONTROL, NOINVERT
+    "X",            ID_DIALOG_CHECKBOX,     VIRTKEY, CONTROL, NOINVERT
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog
+//
+
+IDD_ABOUTBOX DIALOG DISCARDABLE  0, 0, 235, 55
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "About AttribEdit"
+FONT 8, "MS Sans Serif"
+BEGIN
+    LTEXT           "AttribEdit Version 1.3.2",IDC_STATIC,50,10,119,8,
+                    SS_NOPREFIX
+    LTEXT           "Written by Adam Fowler\nCopyright Rockstar North, 1999 - 2004",
+                    IDC_STATIC,50,25,126,18
+    DEFPUSHBUTTON   "OK",IDOK,178,7,50,14,WS_GROUP
+    CONTROL         166,IDC_STATIC,"Static",SS_BITMAP,7,7,32,30
+END
+
+IDR_MAINFRAME DIALOG DISCARDABLE  0, 0, 330, 16
+STYLE WS_CHILD
+FONT 8, "MS Sans Serif"
+BEGIN
+    LTEXT           "TODO: layout dialog bar ",IDC_STATIC,12,4,300,8
+END
+
+
+#ifndef _MAC
+/////////////////////////////////////////////////////////////////////////////
+//
+// Version
+//
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 1,3,1,0
+ PRODUCTVERSION 1,3,1,0
+ FILEFLAGSMASK 0x3fL
+#ifdef _DEBUG
+ FILEFLAGS 0x1L
+#else
+ FILEFLAGS 0x0L
+#endif
+ FILEOS 0x4L
+ FILETYPE 0x1L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "Comments", "\0"
+            VALUE "CompanyName", "DMA Design\0"
+            VALUE "FileDescription", "AttributeEdit Application\0"
+            VALUE "FileVersion", "1.3.1\0"
+            VALUE "InternalName", "AttribEdit\0"
+            VALUE "LegalCopyright", "Copyright DMA Design, 1999\0"
+            VALUE "LegalTrademarks", "\0"
+            VALUE "OriginalFilename", "AttribEdit.EXE\0"
+            VALUE "PrivateBuild", "\0"
+            VALUE "ProductName", "AttribEdit Application\0"
+            VALUE "ProductVersion", "1.3.1\0"
+            VALUE "SpecialBuild", "\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END
+
+#endif    // !_MAC
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// DESIGNINFO
+//
+
+#ifdef APSTUDIO_INVOKED
+GUIDELINES DESIGNINFO DISCARDABLE 
+BEGIN
+    IDD_ABOUTBOX, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 228
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 48
+    END
+END
+#endif    // APSTUDIO_INVOKED
+
+#endif    // English (U.S.) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+/////////////////////////////////////////////////////////////////////////////
+// English (U.K.) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENG)
+#ifdef _WIN32
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_UK
+#pragma code_page(1252)
+#endif //_WIN32
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog
+//
+
+IDD_NEWDIALOG_DIALOG DIALOG DISCARDABLE  0, 0, 166, 97
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "New dialog"
+FONT 8, "MS Sans Serif"
+BEGIN
+    EDITTEXT        IDC_DIALOGNAME_EDIT,11,41,83,12,ES_AUTOHSCROLL
+    COMBOBOX        IDC_CLASS_COMBO,7,75,94,78,CBS_DROPDOWNLIST | WS_VSCROLL | 
+                    WS_TABSTOP
+    DEFPUSHBUTTON   "OK",IDOK,109,7,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,109,24,50,14
+    LTEXT           "Choose class to edit",IDC_STATIC,7,63,94,8
+    CONTROL         "Enter name of dialog",IDC_ENTERNAME_RADIO,"Button",
+                    BS_AUTORADIOBUTTON | WS_GROUP,12,17,83,9
+    CONTROL         "Use class name",IDC_CLASSNAME_RADIO,"Button",
+                    BS_AUTORADIOBUTTON,12,29,83,9
+    GROUPBOX        "Dialog name",IDC_STATIC,7,7,96,52
+END
+
+IDD_LISTCTRL_DIALOG DIALOG DISCARDABLE  0, 0, 134, 126
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Dialog"
+FONT 8, "MS Sans Serif"
+BEGIN
+    DEFPUSHBUTTON   "OK",IDOK,7,105,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,63,105,50,14
+    CONTROL         "List1",IDC_LIST1,"SysListView32",WS_BORDER | WS_TABSTOP,
+                    7,7,120,92
+END
+
+IDD_NEWMEMBER_DIALOG DIALOG DISCARDABLE  0, 0, 144, 113
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "New class member"
+FONT 8, "MS Sans Serif"
+BEGIN
+    EDITTEXT        IDC_NAME_EDIT,7,22,74,12,ES_AUTOHSCROLL | ES_WANTRETURN
+    COMBOBOX        IDC_TYPE_COMBO,7,48,74,66,CBS_DROPDOWNLIST | WS_TABSTOP
+    EDITTEXT        IDC_DEFAULT_EDIT,13,76,63,12,ES_AUTOHSCROLL | 
+                    ES_WANTRETURN
+    CONTROL         "True",IDC_TRUE_RADIO,"Button",BS_AUTORADIOBUTTON | 
+                    WS_GROUP | WS_TABSTOP,13,93,30,8
+    CONTROL         "False",IDC_FALSE_RADIO,"Button",BS_AUTORADIOBUTTON | 
+                    WS_TABSTOP,45,93,31,8
+    DEFPUSHBUTTON   "OK",IDOK,87,7,50,14,WS_GROUP
+    PUSHBUTTON      "Cancel",IDCANCEL,87,24,50,14
+    LTEXT           "Member name",IDC_NAME_STATIC,7,11,74,8
+    GROUPBOX        "Default value",IDC_STATIC,7,65,74,40
+    LTEXT           "Type",IDC_TYPE_STATIC,7,37,74,8
+END
+
+IDD_CLASSNAME_DIALOG DIALOG DISCARDABLE  0, 0, 186, 50
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "New class"
+FONT 8, "MS Sans Serif"
+BEGIN
+    EDITTEXT        IDC_CLASSNAME_EDIT,7,23,116,12,ES_AUTOHSCROLL
+    DEFPUSHBUTTON   "OK",IDOK,129,7,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,129,24,50,14
+    LTEXT           "Enter name of class",IDC_STATIC,7,10,96,8
+END
+
+IDD_ADDCONTROL DIALOG DISCARDABLE  0, 0, 186, 206
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Add control"
+FONT 8, "MS Sans Serif"
+BEGIN
+    DEFPUSHBUTTON   "OK",IDOK,74,185,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,129,185,50,14
+    CONTROL         "List2",IDC_LIST2,"SysListView32",WS_BORDER | WS_TABSTOP,
+                    7,16,172,105
+    GROUPBOX        "Properties",IDC_PROPERTIES,7,123,172,58
+    CONTROL         "",IDC_DLG,"Static",SS_BLACKFRAME,11,133,164,44
+    LTEXT           "Choose class member to edit",IDC_CHOOSE,7,7,172,8
+END
+
+IDD_GROUPBOX DIALOG DISCARDABLE  0, 0, 158, 23
+STYLE WS_CHILD | WS_VISIBLE
+FONT 8, "MS Sans Serif"
+BEGIN
+    EDITTEXT        IDC_NAME,0,10,98,12,ES_AUTOHSCROLL
+    LTEXT           "Enter group box name",IDC_STATIC,0,0,98,8
+END
+
+IDD_COMBOBOX DIALOG DISCARDABLE  0, 0, 153, 44
+STYLE WS_CHILD | WS_VISIBLE
+FONT 8, "MS Sans Serif"
+BEGIN
+    EDITTEXT        IDC_NAME,0,10,153,34,ES_MULTILINE | ES_AUTOVSCROLL | 
+                    ES_WANTRETURN | WS_VSCROLL
+    CONTROL         "List entries",IDC_STATIC,"Static",SS_LEFTNOWORDWRAP | 
+                    WS_GROUP,0,0,148,8
+END
+
+IDD_SPINNER DIALOG DISCARDABLE  0, 0, 158, 23
+STYLE WS_CHILD | WS_VISIBLE
+FONT 8, "MS Sans Serif"
+BEGIN
+    EDITTEXT        IDC_MINIMUM,32,4,36,12,ES_AUTOHSCROLL
+    EDITTEXT        IDC_MAXIMUM,108,4,36,12,ES_AUTOHSCROLL
+    LTEXT           "Minimum",IDC_STATIC,1,6,27,8
+    LTEXT           "Maximum",IDC_STATIC,74,6,30,8
+END
+
+IDD_FLOAT_SPINNER DIALOG DISCARDABLE  0, 0, 158, 44
+STYLE WS_CHILD | WS_VISIBLE
+FONT 8, "MS Sans Serif"
+BEGIN
+    EDITTEXT        IDC_MINIMUM,74,4,44,12,ES_AUTOHSCROLL
+    LTEXT           "Minimum:",IDC_STATIC,38,6,32,8
+    EDITTEXT        IDC_MAXIMUM,74,22,44,12,ES_AUTOHSCROLL
+    LTEXT           "Maximum:",IDC_STATIC,38,24,33,8
+END
+
+IDD_EDITCONTROL DIALOG DISCARDABLE  0, 0, 186, 109
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Edit control properties"
+FONT 8, "MS Sans Serif"
+BEGIN
+    DEFPUSHBUTTON   "OK",IDOK,7,84,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,63,84,50,14
+    GROUPBOX        "Properties",IDC_PROPERTIES,7,23,172,59
+    CONTROL         "",IDC_DLG,"Static",SS_BLACKFRAME,11,33,164,44
+    EDITTEXT        IDC_NAME_EDIT,7,7,104,12,ES_AUTOHSCROLL
+END
+
+IDD_FILEBROWSE DIALOG DISCARDABLE  0, 0, 158, 44
+STYLE WS_CHILD | WS_VISIBLE
+FONT 8, "MS Sans Serif"
+BEGIN
+    EDITTEXT        IDC_DESCRIPTION,60,22,76,12,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EXTENSION,60,4,23,12,ES_AUTOHSCROLL
+    LTEXT           "Description:",IDC_STATIC,21,24,37,8
+    LTEXT           "Extension:",IDC_STATIC,21,6,34,8
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// DESIGNINFO
+//
+
+#ifdef APSTUDIO_INVOKED
+GUIDELINES DESIGNINFO DISCARDABLE 
+BEGIN
+    IDD_NEWDIALOG_DIALOG, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 159
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 90
+    END
+
+    IDD_LISTCTRL_DIALOG, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 127
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 119
+    END
+
+    IDD_NEWMEMBER_DIALOG, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 137
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 106
+    END
+
+    IDD_CLASSNAME_DIALOG, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 179
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 43
+    END
+
+    IDD_ADDCONTROL, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 179
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 199
+    END
+
+    IDD_EDITCONTROL, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 179
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 102
+    END
+END
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Icon
+//
+
+// Icon with lowest ID value placed first to ensure application icon
+// remains consistent on all systems.
+IDR_MAINFRAME           ICON    DISCARDABLE     "res\\AttribEdit.ico"
+IDR_ATTRIBTYPE          ICON    DISCARDABLE     "res\\AttribEditDoc.ico"
+IDI_OPENFOLD            ICON    DISCARDABLE     "res\\Openfold.ico"
+IDI_CLOSEFOLD           ICON    DISCARDABLE     "res\\Clsdfold.ico"
+IDI_DIALOG              ICON    DISCARDABLE     "res\\Note01.ico"
+IDI_CLASS               ICON    DISCARDABLE     "res\\Form.ico"
+IDI_ELEMENT             ICON    DISCARDABLE     "res\\Misc14.ico"
+IDI_EDITBOX             ICON    DISCARDABLE     "res\\editbox.ico"
+IDI_GROUPBOX            ICON    DISCARDABLE     "res\\groupbox.ico"
+IDI_CHECKBOX            ICON    DISCARDABLE     "res\\checkbox.ico"
+IDI_COMBOBOX            ICON    DISCARDABLE     "res\\combobox.ico"
+IDI_SPINNER             ICON    DISCARDABLE     "res\\spinner.ico"
+IDI_FILEBROWSER         ICON    DISCARDABLE     "res\\filebrow.ico"
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Bitmap
+//
+
+IDR_MAINFRAME           BITMAP  MOVEABLE PURE   "res\\Toolbar.bmp"
+IDR_CLASS               BITMAP  DISCARDABLE     "res\\class.bmp"
+IDR_DIALOG              BITMAP  DISCARDABLE     "res\\dialog.bmp"
+IDR_MOVE                BITMAP  DISCARDABLE     "res\\move.bmp"
+IDB_BITMAP2             BITMAP  DISCARDABLE     "res\\bitmap2.bmp"
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Toolbar
+//
+
+IDR_MAINFRAME TOOLBAR DISCARDABLE  16, 15
+BEGIN
+    BUTTON      ID_FILE_NEW
+    BUTTON      ID_FILE_OPEN
+    BUTTON      ID_FILE_SAVE
+    SEPARATOR
+    BUTTON      ID_VIEW_LARGEICON
+    BUTTON      ID_VIEW_SMALLICON
+    BUTTON      ID_VIEW_LIST
+    BUTTON      ID_VIEW_DETAILS
+    SEPARATOR
+    BUTTON      ID_APP_ABOUT
+END
+
+IDR_CLASS TOOLBAR DISCARDABLE  16, 15
+BEGIN
+    BUTTON      ID_CLASS_NEW
+    BUTTON      ID_CLASS_NEW_MEMBER
+    BUTTON      ID_CLASS_INCLUDE
+    SEPARATOR
+    BUTTON      ID_CLASS_DEFAULT
+    BUTTON      ID_CLASS_DELETE
+    BUTTON      ID_CLASS_DELETE_MEMBER
+END
+
+IDR_DIALOG TOOLBAR DISCARDABLE  16, 15
+BEGIN
+    BUTTON      ID_DIALOG_NEW
+    BUTTON      ID_DIALOG_AUTO
+    SEPARATOR
+    BUTTON      ID_DIALOG_GROUPBOX
+    BUTTON      ID_DIALOG_EDITBOX
+    BUTTON      ID_DIALOG_CHECKBOX
+    BUTTON      ID_DIALOG_COMBOBOX
+    BUTTON      ID_DIALOG_SPINNER
+    BUTTON      ID_DIALOG_FILEBROWSER
+    SEPARATOR
+    BUTTON      ID_DIALOG_ATTRIBUTES
+    BUTTON      ID_DIALOG_DELETE
+    BUTTON      ID_DIALOG_DELETE_CONTROL
+    SEPARATOR
+    BUTTON      ID_DIALOG_TEST
+END
+
+IDR_MOVE TOOLBAR DISCARDABLE  16, 15
+BEGIN
+    BUTTON      ID_MOVE_UP
+    BUTTON      ID_MOVE_DOWN
+END
+
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "#include ""afxres.h""\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "#define _AFX_NO_OLE_RESOURCES\r\n"
+    "#define _AFX_NO_TRACKER_RESOURCES\r\n"
+    "#define _AFX_NO_PROPERTY_RESOURCES\r\n"
+    "\r\n"
+    "#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)\r\n"
+    "#ifdef _WIN32\r\n"
+    "LANGUAGE 9, 1\r\n"
+    "#pragma code_page(1252)\r\n"
+    "#endif //_WIN32\r\n"
+    "#include ""res\\AttribEdit.rc2""  // non-Microsoft Visual C++ edited resources\r\n"
+    "#include ""afxres.rc""         // Standard components\r\n"
+    "#endif\r\n"
+    "\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog Info
+//
+
+IDD_NEWMEMBER_DIALOG DLGINIT
+BEGIN
+    IDC_TYPE_COMBO, 0x403, 8, 0
+0x6e49, 0x6574, 0x6567, 0x0072, 
+    IDC_TYPE_COMBO, 0x403, 15, 0
+0x6c46, 0x616f, 0x6974, 0x676e, 0x7020, 0x696f, 0x746e, "\000" 
+    IDC_TYPE_COMBO, 0x403, 8, 0
+0x6f42, 0x6c6f, 0x6165, 0x006e, 
+    IDC_TYPE_COMBO, 0x403, 7, 0
+0x7453, 0x6972, 0x676e, "\000" 
+    0
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// String Table
+//
+
+STRINGTABLE PRELOAD DISCARDABLE 
+BEGIN
+    IDR_MAINFRAME           "Attribute Edit\nAttribute file\nAttributes\nAttributes file(*.att)\n.att\nAttribEdit.Document\nAttribute Class File"
+END
+
+STRINGTABLE PRELOAD DISCARDABLE 
+BEGIN
+    AFX_IDS_APP_TITLE       "Attribute Editor"
+    AFX_IDS_IDLEMESSAGE     "Ready"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    ID_INDICATOR_EXT        "EXT"
+    ID_INDICATOR_CAPS       "CAP"
+    ID_INDICATOR_NUM        "NUM"
+    ID_INDICATOR_SCRL       "SCRL"
+    ID_INDICATOR_OVR        "OVR"
+    ID_INDICATOR_REC        "REC"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    ID_FILE_NEW             "Create a new document (Ctrl+N)\nNew"
+    ID_FILE_OPEN            "Open an existing document (Ctrl+O)\nOpen"
+    ID_FILE_CLOSE           "Close the active document\nClose"
+    ID_FILE_SAVE            "Save the active document (Ctrl+S)\nSave"
+    ID_FILE_SAVE_AS         "Save the active document with a new name\nSave As"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    ID_APP_ABOUT            "Display program information, version number and copyright\nAbout"
+    ID_APP_EXIT             "Quit the application; prompts to save documents\nExit"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    ID_FILE_MRU_FILE1       "Open this document"
+    ID_FILE_MRU_FILE2       "Open this document"
+    ID_FILE_MRU_FILE3       "Open this document"
+    ID_FILE_MRU_FILE4       "Open this document"
+    ID_FILE_MRU_FILE5       "Open this document"
+    ID_FILE_MRU_FILE6       "Open this document"
+    ID_FILE_MRU_FILE7       "Open this document"
+    ID_FILE_MRU_FILE8       "Open this document"
+    ID_FILE_MRU_FILE9       "Open this document"
+    ID_FILE_MRU_FILE10      "Open this document"
+    ID_FILE_MRU_FILE11      "Open this document"
+    ID_FILE_MRU_FILE12      "Open this document"
+    ID_FILE_MRU_FILE13      "Open this document"
+    ID_FILE_MRU_FILE14      "Open this document"
+    ID_FILE_MRU_FILE15      "Open this document"
+    ID_FILE_MRU_FILE16      "Open this document"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    ID_NEXT_PANE            "Switch to the next window pane\nNext Pane"
+    ID_PREV_PANE            "Switch back to the previous window pane\nPrevious Pane"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    ID_WINDOW_SPLIT         "Split the active window into panes\nSplit"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    ID_EDIT_CLEAR           "Erase the selection\nErase"
+    ID_EDIT_CLEAR_ALL       "Erase everything\nErase All"
+    ID_EDIT_COPY            "Copy the selection and put it on the Clipboard\nCopy"
+    ID_EDIT_CUT             "Cut the selection and put it on the Clipboard\nCut"
+    ID_EDIT_FIND            "Find the specified text\nFind"
+    ID_EDIT_PASTE           "Insert Clipboard contents\nPaste"
+    ID_EDIT_REPEAT          "Repeat the last action\nRepeat"
+    ID_EDIT_REPLACE         "Replace specific text with different text\nReplace"
+    ID_EDIT_SELECT_ALL      "Select the entire document\nSelect All"
+    ID_EDIT_UNDO            "Undo the last action\nUndo"
+    ID_EDIT_REDO            "Redo the previously undone action\nRedo"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    ID_VIEW_TOOLBAR         "Show or hide the toolbar\nToggle ToolBar"
+    ID_VIEW_STATUS_BAR      "Show or hide the status bar\nToggle StatusBar"
+    ID_VIEW_AUTOARRANGE     "Arrange icons on a grid."
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    AFX_IDS_SCSIZE          "Change the window size"
+    AFX_IDS_SCMOVE          "Change the window position"
+    AFX_IDS_SCMINIMIZE      "Reduce the window to an icon"
+    AFX_IDS_SCMAXIMIZE      "Enlarge the window to full size"
+    AFX_IDS_SCNEXTWINDOW    "Switch to the next document window"
+    AFX_IDS_SCPREVWINDOW    "Switch to the previous document window"
+    AFX_IDS_SCCLOSE         "Close the active window and prompts to save the documents"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    AFX_IDS_SCRESTORE       "Restore the window to normal size"
+    AFX_IDS_SCTASKLIST      "Activate Task List"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    ID_VIEW_SMALLICON       "Display items by using small icons.\nSmall Icons"
+    ID_VIEW_LARGEICON       "Display items by using large icons.\nLarge Icons"
+    ID_VIEW_LIST            "Displays items in a list.\nList"
+    ID_VIEW_DETAILS         "Displays detailed information about each item in the window.\nDetails"
+    ID_VIEW_LINEUP          "Arranges icons in a grid."
+    ID_VIEW_BYNAME          "Sorts the icons alphabetically."
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    ID_DIALOG_NEW_CONTROL   "Add editbox to selected dialog\nEdit box"
+    ID_DIALOG_INCLUDE       "Include another dialog in selected dialog"
+    ID_DIALOG_DELETE        "Delete selected dialog\nDelete dialog"
+    ID_DIALOG_DELETE_CONTROL "Delete selected controls\nDelete control"
+    ID_DIALOG_GROUPBOX      "Add groupbox to selected dialog (Ctrl+G)\nGroup box"
+    ID_DIALOG_CHECKBOX      "Add checkbox to selected dialog (Ctrl+X)\nCheck box"
+    ID_DIALOG_COMBOBOX      "Add combobox to selected dialog (Ctrl+L)\nCombo box"
+    ID_DIALOG_SPINNER       "Add spinner to selected dialog (Ctrl+P)\nSpinner"
+    ID_DIALOG_EDITBOX       "Add editbox to selected dialog (Ctrl+E)\nEdit box"
+    ID_MOVE_DOWN            "Move selected down list (Ctrl+ArrowDown)\nMove down"
+    ID_MOVE_UP              "Move selected up list (Ctrl+ArrowUp)\nMove up"
+    ID_DIALOG_TEST          "Run the dialog to test appearance and behaviour\nTest dialog"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    ID_CLASS_DELETE         "Delete selected class\nDelete class"
+    ID_CLASS_NEW            "Create a new class (Ctrl+C)\nNew class"
+    ID_CLASS_NEW_MEMBER     "Add new member to selected class (Ctrl+M)\nNew member"
+    ID_CLASS_INCLUDE        "Include another class in selected class (Ctrl+I)\nInclude class"
+    ID_CLASS_DELETE_MEMBER  "Delete class member\nDelete member"
+    ID_DIALOG_NEW           "Create a new dialog (Ctrl+D)\nNew dialog"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    ID_CLASS_DEFAULT        "Edit default value for class member\nEdit default value"
+    ID_DIALOG_ATTRIBUTES    "Edit selected controls properties\nEdit control properties"
+    ID_DIALOG_FILEBROWSER   "Add file browser to selected dialog (Ctrl+F)\nFile Browser"
+    ID_DIALOG_AUTO          "Automatically create a dialog (Ctrl+Shift+D)\nAuto dialog"
+END
+
+#endif    // English (U.K.) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+#define _AFX_NO_OLE_RESOURCES
+#define _AFX_NO_TRACKER_RESOURCES
+#define _AFX_NO_PROPERTY_RESOURCES
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
+#ifdef _WIN32
+LANGUAGE 9, 1
+#pragma code_page(1252)
+#endif //_WIN32
+#include "res\AttribEdit.rc2"  // non-Microsoft Visual C++ edited resources
+#include "afxres.rc"         // Standard components
+#endif
+
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+

@@ -1,0 +1,31 @@
+Solution sample_scaleform { 
+	Include %RS_TOOLSROOT%\etc\projgen\sample.slnTargets 
+	Include %RS_TOOLSROOT%\etc\projgen\sample.slnRules 
+	Projects { 
+		sample_sfbasic sample_sfbasic { 
+			Include %RAGE_DIR%\base\src\vcproj\ragecore\ragecore.slndeps					
+			Include %RAGE_DIR%\base\src\vcproj\ragegraphics\ragegraphics.slndeps	
+			Dependencies { 
+				RageBaseSample %RAGE_DIR%\base\samples\vcproj\RageBaseSample\RageBaseSample 
+				ScaleformGfx %RAGE_DIR%\scaleform\Src\vcproj\scaleformgfx\ScaleformGfx 
+				scaleform %RAGE_DIR%\base\src\scaleform\scaleform 
+				sample_rmcore %RAGE_DIR%\base\samples\sample_rmcore\sample_rmcore 
+				script %RAGE_DIR%\script\src\script\script 
+				scr_scaleform %RAGE_DIR%\script\src\scr_scaleform\scr_scaleform 
+			} 
+		} 
+
+		sample_sfviewer sample_sfviewer { 
+			Include %RAGE_DIR%\base\src\vcproj\ragecore\ragecore.slndeps					
+			Include %RAGE_DIR%\base\src\vcproj\ragegraphics\ragegraphics.slndeps	
+			Dependencies { 
+				RageBaseSample %RAGE_DIR%\base\samples\vcproj\RageBaseSample\RageBaseSample 
+				ScaleformGfx %RAGE_DIR%\scaleform\Src\vcproj\scaleformgfx\ScaleformGfx 
+				scaleform %RAGE_DIR%\base\src\scaleform\scaleform 
+				sample_rmcore %RAGE_DIR%\base\samples\sample_rmcore\sample_rmcore 
+				script %RAGE_DIR%\script\src\script\script 
+				scr_scaleform %RAGE_DIR%\script\src\scr_scaleform\scr_scaleform 
+			} 
+		} 
+	} 
+} 

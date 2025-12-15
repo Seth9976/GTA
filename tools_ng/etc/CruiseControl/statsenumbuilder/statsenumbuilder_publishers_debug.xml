@@ -1,0 +1,38 @@
+<publishers xmlns:cb="urn:ccnet.config.builder">
+	<xmllogger logDir=".\buildlogs" />
+
+	<artifactcleanup cleanUpMethod="DeleteBuildsOlderThanXDays" cleanUpValue="30" />
+  
+  <!-- adds a simple rss feed xml file to the $(artifacts_dir) -->
+  <rss />
+
+  <cb:include href="statsenumbuilder_stats.xml"/>
+
+  <email_rockstar 
+            
+	    RegexpSubjectPattern="^([^_]+)_([^_]+)_([^_]+)_([^_]+)_([^_]+)_([\S]+)\s(.+):(.+)"
+	    RegexpSubjectReplacement="$2: $4 $5 $6 ($7)"
+      from="$(mail_from)"
+      mailhost="$(mail_host)"
+      mailhostUsername="$(mail_hostUsername)"
+      includeDetails="true">
+
+	    <!-- <cb:include href="scriptbuilder_users.xml"/> -->
+
+      <groups>
+        <group name="buildgrandmasters$(dev_blanking_underbar)" notification="always"/>
+        <group name="buildmasters$(dev_blanking_underbar)" 	    notification="always"/>
+        <group name="developers$(dev_blanking_underbar)" 	      notification="change"/>
+        <group name="winners$(dev_blanking_underbar)" 		      notification="success"/>
+        <group name="losers$(dev_blanking_underbar)" 		        notification="failed"/>
+        <group name="menders$(dev_blanking_underbar)" 		      notification="fixed"/>
+        <group name="crashers$(dev_blanking_underbar)" 		      notification="exception"/>
+      </groups>
+
+      <modifierNotificationTypes>
+        <NotificationType>Failed</NotificationType>
+        <NotificationType>Fixed</NotificationType>
+      </modifierNotificationTypes>
+	
+  </email_rockstar>
+</publishers>

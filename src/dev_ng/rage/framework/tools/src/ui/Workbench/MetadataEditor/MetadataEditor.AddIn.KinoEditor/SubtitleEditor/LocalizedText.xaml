@@ -1,0 +1,283 @@
+﻿<UserControl x:Class="MetadataEditor.AddIn.KinoEditor.Subtitle_Editor.UserControl1"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:l="clr-namespace:RSG.Base.Windows.Controls;assembly=RSG.Base.Windows"
+             xmlns:local="clr-namespace:MetadataEditor.AddIn.KinoEditor.Subtitle_Editor"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d">
+    <Grid>
+
+
+
+        <TabControl Name="tabControl1"
+                    Width="Auto"
+                    Height="250"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    DockPanel.Dock="Bottom"
+                    TabStripPlacement="Bottom">
+            <TabItem Name="tabItem1"
+                     Header="Localized Text">
+                <Grid>
+                    <DataGrid Name="TextGrid"
+                              Height="Auto"
+                              AutoGenerateColumns="False"
+                              CanUserAddRows="False"
+                              CanUserDeleteRows="False"
+                              CanUserSortColumns="False"
+                              ItemsSource="{Binding Path=EventEntries}"
+                              SelectedItem="{Binding Path=SelectedEvent}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Width="200"
+                                                Binding="{Binding Path=Identifier}"
+                                                Header="Identifier" />
+                            <DataGridTemplateColumn Width="100"
+                                                    Header="Speaker">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <ComboBox IsEditable="True"
+                                                  ItemsSource="{Binding RelativeSource={RelativeSource AncestorType={x:Type DataGrid}},
+                                                                        Path=DataContext.SpeakerEntries,
+                                                                        UpdateSourceTrigger=PropertyChanged}"
+                                                  SelectedValue="{Binding Speaker,
+                                                                          UpdateSourceTrigger=PropertyChanged}"
+                                                  Text="{Binding RelativeSource={RelativeSource AncestorType={x:Type DataGrid}},
+                                                                 Path=DataContext.SpeakerText,
+                                                                 UpdateSourceTrigger=LostFocus,
+                                                                 Mode=OneWayToSource}" />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTextColumn Width="*"
+                                                Binding="{Binding Path=String}"
+                                                Header="String" />
+                        </DataGrid.Columns>
+                        <DataGrid.ContextMenu>
+                            <ContextMenu DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
+                                <MenuItem Command="{Binding OpenDialogueStarCommand}"
+                                          Header="Import D* File" />
+                                <Separator />
+                                <MenuItem Command="{Binding AddEventCommand}"
+                                          Header="Add Event" />
+                                <MenuItem Command="{Binding RemoveEventCommand}"
+                                          CommandParameter="{Binding ElementName=TextGrid,
+                                                                     Path=SelectedItems}"
+                                          Header="Remove Event" />
+                                <Separator />
+                                <MenuItem Command="{Binding AddTimeLineCommand}"
+                                          Header="Add To TimeLine" />
+                                <MenuItem Command="{Binding RemoveTimeLineCommand}"
+                                          Header="Remove From TimeLine" />
+                            </ContextMenu>
+                        </DataGrid.ContextMenu>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+            <TabItem Header="Timeline">
+
+
+                <Grid Background="#2A3B57">
+                    <DockPanel Background="#FFC2C2C2">
+                        <ScrollViewer Name="scrollViewer"
+                                      Width="Auto"
+                                      Height="20"
+                                      Margin="125,0,0,0"
+                                      HorizontalAlignment="Left"
+                                      VerticalAlignment="Top"
+                                      HorizontalContentAlignment="Left"
+                                      VerticalContentAlignment="Bottom"
+                                      DockPanel.Dock="Top"
+                                      HorizontalScrollBarVisibility="Hidden"
+                                      VerticalScrollBarVisibility="Disabled">
+                            <local:EventTimeLine x:Name="eventTimeLine1"
+                                                 Width="{Binding SceneLengthFrames,
+                                                                 Mode=TwoWay,
+                                                                 UpdateSourceTrigger=PropertyChanged}"
+                                                 Height="110"
+                                                 DockPanel.Dock="Bottom"
+                                                 OpacityMask="{x:Null}" />
+                        </ScrollViewer>
+                        <Border Grid.ColumnSpan="2"
+                                BorderBrush="#A0A0A0"
+                                BorderThickness="0,0,0,1">
+                            <Border.Resources>
+                                <HierarchicalDataTemplate DataType="{x:Type local:EventTrackViewModel}"
+                                                          ItemsSource="{Binding Events}">
+                                    <Border Background="#F0F0F0"
+                                            BorderBrush="#696969"
+                                            BorderThickness="0,0,1,0">
+                                        <TextBlock Width="120"
+                                                   Margin="5,0,0,0"
+                                                   HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center"
+                                                   Text="{Binding Name}" />
+                                    </Border>
+                                </HierarchicalDataTemplate>
+                                <DataTemplate DataType="{x:Type local:EventViewModel}">
+                                    <TextBlock HorizontalAlignment="Left">
+                                        <TextBlock.Text>
+                                            <MultiBinding StringFormat=" {0}">
+                                                <Binding Path="String"
+                                                         UpdateSourceTrigger="PropertyChanged" />
+                                            </MultiBinding>
+                                        </TextBlock.Text>
+                                        <TextBlock.ContextMenu>
+                                            <ContextMenu>
+                                                <MenuItem Click="RemoveFromTimelineClicked"
+                                                          Header="Remove From Timeline" />
+                                            </ContextMenu>
+                                        </TextBlock.ContextMenu>
+                                    </TextBlock>
+                                </DataTemplate>
+                                <Style TargetType="l:EventTrackItem">
+                                    <Setter Property="l:EventPanel.Start"
+                                            Value="{Binding Start,
+                                                            Mode=TwoWay,
+                                                            UpdateSourceTrigger=PropertyChanged}" />
+                                    <Setter Property="l:EventPanel.UnitLength"
+                                            Value="{Binding UnitLength,
+                                                            Mode=TwoWay,
+                                                            UpdateSourceTrigger=PropertyChanged}" />
+                                    <Setter Property="l:EventPanel.Top"
+                                            Value="3.0" />
+                                    <Setter Property="Margin"
+                                            Value="0,0,0,3" />
+                                </Style>
+
+                                <Style TargetType="l:EventControlTrack">
+                                    <Setter Property="Background"
+                                            Value="#E3E3E3" />
+                                    <Setter Property="BorderBrush"
+                                            Value="#A9A9A9" />
+                                    <Setter Property="ItemsSource"
+                                            Value="{Binding Events}" />
+                                </Style>
+                            </Border.Resources>
+
+                        </Border>
+                        <Border Grid.ColumnSpan="2"
+                                BorderBrush="#A0A0A0"
+                                BorderThickness="0,1,0,0">
+                            <Border.Resources>
+                                <HierarchicalDataTemplate DataType="{x:Type local:EventTrackViewModel}"
+                                                          ItemsSource="{Binding Events}">
+                                    <Border Background="#F0F0F0"
+                                            BorderBrush="#696969"
+                                            BorderThickness="0,0,1,0">
+                                        <TextBlock Width="120"
+                                                   Margin="5,0,0,0"
+                                                   HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center"
+                                                   Text="{Binding Name}" />
+                                    </Border>
+                                </HierarchicalDataTemplate>
+                                <DataTemplate DataType="{x:Type local:EventViewModel}">
+                                    <TextBlock HorizontalAlignment="Left">
+                                        <TextBlock.Text>
+                                            <MultiBinding StringFormat=" {0}">
+                                                <Binding Path="String"
+                                                         UpdateSourceTrigger="PropertyChanged" />
+                                            </MultiBinding>
+                                        </TextBlock.Text>
+                                        <TextBlock.ContextMenu>
+                                            <ContextMenu>
+                                                <MenuItem Click="RemoveFromTimelineClicked"
+                                                          Header="Remove From Timeline" />
+                                            </ContextMenu>
+                                        </TextBlock.ContextMenu>
+                                    </TextBlock>
+                                </DataTemplate>
+                                <Style TargetType="l:EventTrackItem">
+                                    <Setter Property="l:EventPanel.Start"
+                                            Value="{Binding Start,
+                                                            Mode=TwoWay,
+                                                            UpdateSourceTrigger=PropertyChanged}" />
+                                    <Setter Property="l:EventPanel.UnitLength"
+                                            Value="{Binding UnitLength,
+                                                            Mode=TwoWay,
+                                                            UpdateSourceTrigger=PropertyChanged}" />
+                                    <Setter Property="l:EventPanel.Top"
+                                            Value="3.0" />
+                                    <Setter Property="Margin"
+                                            Value="0,0,0,3" />
+                                </Style>
+
+                                <Style TargetType="l:EventControlTrack">
+                                    <Setter Property="Background"
+                                            Value="#E3E3E3" />
+                                    <Setter Property="BorderBrush"
+                                            Value="#A9A9A9" />
+                                    <Setter Property="ItemsSource"
+                                            Value="{Binding Events}" />
+                                </Style>
+                            </Border.Resources>
+
+                            <l:EventControl Name="eventControl"
+                                            Width="Auto"
+                                            Margin="0"
+                                            Background="#c2c2c2"
+                                            BorderBrush="#696969"
+                                            DockPanel.Dock="Bottom"
+                                            IndicatorVisibility="Visible"
+                                            ItemsSource="{Binding TrackEntries}"
+                                            MaximumUnitValue="{Binding SceneLengthFrames,
+                                                                       Mode=TwoWay,
+                                                                       UpdateSourceTrigger=PropertyChanged}"
+                                            PixelsPerUnit="1"
+                                            PixelsPerUnitMax="25"
+                                            PixelsPerUnitMin="1"
+                                            ScrollBarValue="{Binding ElementName=scrollViewer,
+                                                                     Path=(local:ScrollViewerUtilities.HorizontalOffset),
+                                                                     Mode=TwoWay}"
+                                            ShowUnitTracker="True">
+                                <l:EventControl.Resources>
+                                    <DataTemplate DataType="{x:Type local:EventViewModel}">
+                                        <TextBlock HorizontalAlignment="Left">
+                                            <TextBlock.Text>
+                                                <MultiBinding StringFormat=" {0}">
+                                                    <Binding Path="String"
+                                                             UpdateSourceTrigger="PropertyChanged" />
+                                                </MultiBinding>
+                                            </TextBlock.Text>
+                                            <TextBlock.ContextMenu>
+                                                <ContextMenu>
+                                                    <MenuItem Click="RemoveFromTimelineClicked"
+                                                              Header="Remove From Timeline" />
+                                                </ContextMenu>
+                                            </TextBlock.ContextMenu>
+                                        </TextBlock>
+                                    </DataTemplate>
+                                </l:EventControl.Resources>
+                                <l:EventControl.ItemContainerStyle>
+                                    <Style BasedOn="{StaticResource {x:Type l:EventControlTrack}}"
+                                           TargetType="l:EventControlTrack">
+                                        <Setter Property="ItemContainerStyle">
+                                            <Setter.Value>
+                                                <Style BasedOn="{StaticResource {x:Type l:EventTrackItem}}"
+                                                       TargetType="l:EventTrackItem">
+                                                    <Setter Property="ContextMenu">
+                                                        <Setter.Value>
+                                                            <ContextMenu>
+                                                                <MenuItem Command="{Binding RemoveTimeLineCommand}"
+                                                                          Header="Remove From Timeline" />
+                                                            </ContextMenu>
+                                                        </Setter.Value>
+                                                    </Setter>
+                                                </Style>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                </l:EventControl.ItemContainerStyle>
+                            </l:EventControl>
+
+                        </Border>
+                    </DockPanel>
+                </Grid>
+
+
+            </TabItem>
+        </TabControl>
+
+    </Grid>
+</UserControl>

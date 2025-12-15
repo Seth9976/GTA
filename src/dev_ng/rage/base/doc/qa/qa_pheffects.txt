@@ -1,0 +1,980 @@
+3$@@Overview$DTX_SECTION_NOT_FILLED_IN
+3$@@Components$DTX_SECTION_NOT_FILLED_IN
+3$@@Relationships$DTX_SECTION_NOT_FILLED_IN
+3$@@Working Examples$DTX_SECTION_NOT_FILLED_IN
+3$Working$POSSIBLE_STRAY_TOPIC
+1$rage$FUNC_PARAM_NO_DESC
+    2$rage::phClothBodyPolygonData::IsBodyPolygonConvex@int@const$FUNC_PARAM_NO_DESC
+    2$rage::phClothData::ReindexEdges@int *@phClothConnectivityData *$FUNC_PARAM_NO_DESC
+    2$rage::phClothData::SetVertexPosition@int@const Vector3&$FUNC_PARAM_NO_DESC
+    2$rage::phClothVerletBehavior::CollideObjects@phInst*@phCollider*@phInst*@phCollider*@phInstBehavior*$FUNC_PARAM_NO_DESC
+    2$rage::phInstBehaviorExplosion::CollideObjects@phInst*@phCollider*@phInst*@phCollider*@phInstBehavior*$FUNC_PARAM_NO_DESC
+    2$rage::phInstBehaviorLiquid::CollideObjects@phInst*@phCollider*@phInst*@phCollider*@phInstBehavior*$FUNC_PARAM_NO_DESC
+    2$rage::phMorphGeometry::GetBound@int@const$FUNC_PARAM_NO_DESC
+    2$rage::phMorphGeometry::GetWeight@int@const$FUNC_PARAM_NO_DESC
+    2$rage::phMorphGeometry::Init@int$FUNC_PARAM_NO_DESC
+    2$rage::phMorphGeometry::InitMorphTargetBound@const phBoundGeometry*$FUNC_PARAM_NO_DESC
+    2$rage::phMorphGeometry::NewRscTypeSpecific@phBound*@datResource&$FUNC_PARAM_NO_DESC
+    2$rage::phMorphGeometry::NewTypeSpecific@const char*$FUNC_PARAM_NO_DESC
+    2$rage::phMorphGeometry::phMorphGeometry@datResource &$FUNC_PARAM_NO_DESC
+    2$rage::phMorphGeometry::RemoveBound@int$FUNC_PARAM_NO_DESC
+    2$rage::phMorphGeometry::SetBound@int@phBoundGeometry*$FUNC_PARAM_NO_DESC
+    2$rage::phMorphGeometry::SetWeight@int@float$FUNC_PARAM_NO_DESC
+    2$rage::phRope::CollideObjects@phImpact&@phInstBehavior*$FUNC_PARAM_NO_DESC
+    2$rage::phRope::ComputeHangingRestEndPosition@float@const$FUNC_PARAM_NO_DESC
+    2$rage::phRope::ComputeHangingRestLength@float@const$FUNC_PARAM_NO_DESC
+    2$rage::phRope::LoopRope@int@int$FUNC_PARAM_NO_DESC
+    2$rage::phRope::LoopRopeBound@int@int@phBoundComposite*$FUNC_PARAM_NO_DESC
+    2$rage::phRope::TeleportAndOrient@const Matrix34&$FUNC_PARAM_NO_DESC
+    2$rage::phRopeConstraint::ComputeNormalsAndDepth@const Vector3&@const Vector3&@Vector3&@Vector3&@const$FUNC_PARAM_NO_DESC
+    2$rage::phRopeContact::ApplyPushesWithImpulse@float@const Vector3&@const$FUNC_PARAM_NO_DESC
+    2$rage::phRopeContact::ComputeNormalSpeedFromForce@float@const$FUNC_PARAM_NO_DESC
+    2$rage::phRopeContact::ComputeNormalSpeedWithForce@float@const$FUNC_PARAM_NO_DESC
+    2$rage::phRopeContact::GetComponent@int@const$FUNC_PARAM_NO_DESC
+    2$rage::phRopeContact::GetInstance@int@const$FUNC_PARAM_NO_DESC
+    2$rage::phRopeContact::GetInstanceData@int@phInst*&@phCollider*&@int&@Vector3&@const$FUNC_PARAM_NO_DESC
+    2$rage::phRopeContact::GetNormalScale@int@const$FUNC_PARAM_NO_DESC
+    2$rage::phRopeContact::InteractsWithInstance@const phInst*@int@const$FUNC_PARAM_NO_DESC
+    2$rage::phRopeInstance::ApplyForce@const Vector3&@const Vector3&@int$FUNC_PARAM_NO_DESC
+    2$rage::phRopeInstance::SetLastMatrix@const Matrix34&$FUNC_PARAM_NO_DESC
+    2$rage::phSpring::AttachToThis@const Vector3&$FUNC_PARAM_NO_DESC
+    2$rage::phSpring::CollideObjects@phInst* UNUSED_PARAMmyInst@phCollider* UNUSED_PARAMmyCollider@phInst* UNUSED_PARAMotherInst@phCollider* UNUSED_PARAMotherCollider@phInstBehavior* UNUSED_PARAMotherInstBehavior$FUNC_PARAM_NO_DESC
+    2$rage::phSpring::phSpring@datResource&$FUNC_PARAM_NO_DESC
+    2$rage::phSpring::phSpring@phInst*@const Vector3 &@const Vector3 &@float@float@float$FUNC_PARAM_NO_DESC
+    2$rage::phSpring::PreUpdate@float UNUSED_PARAMTimeStep$FUNC_PARAM_NO_DESC
+    2$rage::phSpring::Update@float UNUSED_PARAMTimeStep$FUNC_PARAM_NO_DESC
+    2$rage::phSpringAninmatedAttachment::AttachToThis@const Vector3&$FUNC_PARAM_NO_DESC
+    2$rage::phSpringAninmatedAttachment::CollideObjects@phInst* UNUSED_PARAMmyInst@phCollider* UNUSED_PARAMmyCollider@phInst* UNUSED_PARAMotherInst@phCollider* UNUSED_PARAMotherCollider@phInstBehavior* UNUSED_PARAMotherInstBehavior$FUNC_PARAM_NO_DESC
+    2$rage::phSpringAninmatedAttachment::phSpringAninmatedAttachment@const Vector3 &@const Vector3 &@float@float@float$FUNC_PARAM_NO_DESC
+    2$rage::phSpringAninmatedAttachment::phSpringAninmatedAttachment@datResource&$FUNC_PARAM_NO_DESC
+    2$rage::phSpringAninmatedAttachment::PreUpdate@float UNUSED_PARAMTimeStep$FUNC_PARAM_NO_DESC
+    2$rage::phSpringAninmatedAttachment::Update@float UNUSED_PARAMTimeStep$FUNC_PARAM_NO_DESC
+    2$rage::phSpringAninmatedAttachment::UpdateAttachmentPosition@const Vector3&$FUNC_PARAM_NO_DESC
+    2$rage::phVerletCloth::AddBendSprings@phClothConnectivityData *@const float *@const float *$FUNC_PARAM_NO_DESC
+    2$rage::phVerletCloth::AddCollidableEdge@int@atArray<int>&$FUNC_PARAM_NO_DESC
+    2$rage::phVerletCloth::AddCollidableEdges@int@const atArray<int>&$FUNC_PARAM_NO_DESC
+    2$rage::phVerletCloth::AddCollidableFringe@int@phClothConnectivityData *@atArray<int>&@int@int@bool@bool@const Vector3&$FUNC_PARAM_NO_DESC
+    2$rage::phVerletCloth::AddCollisionPart@int$FUNC_PARAM_NO_DESC
+    2$rage::phVerletCloth::AddCollisionParts@const atArray< int >&$FUNC_PARAM_NO_DESC
+    2$rage::phVerletCloth::AddInfluenceGroup@const atArray<int> &$FUNC_PARAM_NO_DESC
+    2$rage::phVerletCloth::ApplyAirResistance@const Vector3 *@int@float@const Vector3&$FUNC_PARAM_NO_DESC
+    2$rage::phVerletCloth::ApplyCollisionBasic@Vector3::Vector3Param@Vector3::Vector3Param@Vector3::Vector3Ref@Vector3::Vector3Param@u16$FUNC_PARAM_NO_DESC
+    2$rage::phVerletCloth::ApplyProbeCollision@const Matrix34 &@const Vector3&@const Vector3&@const phSegment &@Vector3 *@int$FUNC_PARAM_NO_DESC
+    2$rage::phVerletCloth::CalcMassAtVertex@int@phClothConnectivityData *$FUNC_PARAM_NO_DESC
+    2$rage::phVerletCloth::CollideWithExternalObjects@const atArray<phInst*> *@float@const datCallback *@Vector3 *$FUNC_PARAM_NO_DESC
+    2$rage::phVerletCloth::CollideWithImmovable@const phBound &@const Vector3 &@const Matrix34 &@const Matrix34 &@Vector3 &@Vector3 &$FUNC_PARAM_NO_DESC
+    2$rage::phVerletCloth::DetectAndEnforceCollisionConstraints@u16@bool$FUNC_PARAM_NO_DESC
+    2$rage::phVerletCloth::DetectAndEnforceList@phInstDatRefArray&@phColliderDatRefArray&$FUNC_PARAM_NO_DESC
+    2$rage::phVerletCloth::DetectAndEnforceOne@const phBound *@int@const Vector3&@const Vector3&@u16$FUNC_PARAM_NO_DESC
+    2$rage::phVerletCloth::DetectAndEnforceOneSphere@const phBoundSphere*@int@const Vector3&@const Vector3&@u16$FUNC_PARAM_NO_DESC
+    2$rage::phVerletCloth::GetBoundingSphere@Vector3 &@Vector3 &@const$FUNC_PARAM_NO_DESC
+    2$rage::phVerletCloth::GetEdgeStrain@int$FUNC_PARAM_NO_DESC
+    2$rage::phVerletCloth::InitDiamond@const Vector2&@int@int@const Vector3&@const Vector3&@bool$FUNC_PARAM_NO_DESC
+    2$rage::phVerletCloth::InitStrand@const Vector3*@int$FUNC_PARAM_NO_DESC
+    2$rage::phVerletCloth::InitWithBound@phBoundGeometry&$FUNC_PARAM_NO_DESC
+    2$rage::phVerletCloth::InitWithPolylist@const Vector3 *@int@const phPolygon *@int$FUNC_PARAM_NO_DESC
+    2$rage::phVerletCloth::IsPinned@int@const$FUNC_PARAM_NO_DESC
+    2$rage::phVerletCloth::PinVerts@atArray< int > &@phClothConnectivityData *@atFunctor2< void, int, int > *@float *$FUNC_PARAM_NO_DESC
+    2$rage::phVerletCloth::PrecomputeInfluencePredictor@atArray<int> &$FUNC_PARAM_NO_DESC
+    2$rage::phVerletCloth::ReserveCollidableEdgesData@int@int$FUNC_PARAM_NO_DESC
+    2$rage::phVerletCloth::ResetBaseTimeStep@float$FUNC_PARAM_NO_DESC
+    2$rage::phVerletCloth::SetBodyInstance@const phInst*$FUNC_PARAM_NO_DESC
+    2$rage::phVerletCloth::SetBodyInstance@phInst*@int$FUNC_PARAM_NO_DESC
+    2$rage::phVerletCloth::SetBodyInstancePointer@phInst*$FUNC_PARAM_NO_DESC
+    2$rage::phVerletCloth::SetTuneDataOnly@phVerletClothTuneData &$FUNC_PARAM_NO_DESC
+    2$rage::phVerletCloth::UnPinVerts@atArray< int > &$FUNC_PARAM_NO_DESC
+    2$rage::phVerletCloth::Update@float@const datCallback *$FUNC_PARAM_NO_DESC
+    2$rage::phVerletCloth::UpdateSimple@float@phInstDatRefArray&@phColliderDatRefArray&$FUNC_PARAM_NO_DESC
+    2$rage::phVerletCloth::Wrinkle@Vector3 *$FUNC_PARAM_NO_DESC
+1$rage$FUNC_PARAM_NO_NAME
+    2$rage::phClothBodyPolygonData::IsBodyPolygonConvex@int@const$FUNC_PARAM_NO_NAME
+    2$rage::phClothData::ReindexEdges@int *@phClothConnectivityData *$FUNC_PARAM_NO_NAME
+    2$rage::phClothData::SetVertexPosition@int@const Vector3&$FUNC_PARAM_NO_NAME
+    2$rage::phClothVerletBehavior::CollideObjects@phInst*@phCollider*@phInst*@phCollider*@phInstBehavior*$FUNC_PARAM_NO_NAME
+    2$rage::phInstBehaviorExplosion::CollideObjects@phInst*@phCollider*@phInst*@phCollider*@phInstBehavior*$FUNC_PARAM_NO_NAME
+    2$rage::phInstBehaviorLiquid::CollideObjects@phInst*@phCollider*@phInst*@phCollider*@phInstBehavior*$FUNC_PARAM_NO_NAME
+    2$rage::phMorphGeometry::GetBound@int@const$FUNC_PARAM_NO_NAME
+    2$rage::phMorphGeometry::GetWeight@int@const$FUNC_PARAM_NO_NAME
+    2$rage::phMorphGeometry::Init@int$FUNC_PARAM_NO_NAME
+    2$rage::phMorphGeometry::InitMorphTargetBound@const phBoundGeometry*$FUNC_PARAM_NO_NAME
+    2$rage::phMorphGeometry::NewRscTypeSpecific@phBound*@datResource&$FUNC_PARAM_NO_NAME
+    2$rage::phMorphGeometry::NewTypeSpecific@const char*$FUNC_PARAM_NO_NAME
+    2$rage::phMorphGeometry::phMorphGeometry@datResource &$FUNC_PARAM_NO_NAME
+    2$rage::phMorphGeometry::RemoveBound@int$FUNC_PARAM_NO_NAME
+    2$rage::phMorphGeometry::SetBound@int@phBoundGeometry*$FUNC_PARAM_NO_NAME
+    2$rage::phMorphGeometry::SetWeight@int@float$FUNC_PARAM_NO_NAME
+    2$rage::phRope::CollideObjects@phImpact&@phInstBehavior*$FUNC_PARAM_NO_NAME
+    2$rage::phRope::ComputeHangingRestEndPosition@float@const$FUNC_PARAM_NO_NAME
+    2$rage::phRope::ComputeHangingRestLength@float@const$FUNC_PARAM_NO_NAME
+    2$rage::phRope::LoopRope@int@int$FUNC_PARAM_NO_NAME
+    2$rage::phRope::LoopRopeBound@int@int@phBoundComposite*$FUNC_PARAM_NO_NAME
+    2$rage::phRopeConstraint::ComputeNormalsAndDepth@const Vector3&@const Vector3&@Vector3&@Vector3&@const$FUNC_PARAM_NO_NAME
+    2$rage::phRopeContact::ApplyPushesWithImpulse@float@const Vector3&@const$FUNC_PARAM_NO_NAME
+    2$rage::phRopeContact::ComputeNormalSpeedFromForce@float@const$FUNC_PARAM_NO_NAME
+    2$rage::phRopeContact::ComputeNormalSpeedWithForce@float@const$FUNC_PARAM_NO_NAME
+    2$rage::phRopeContact::GetComponent@int@const$FUNC_PARAM_NO_NAME
+    2$rage::phRopeContact::GetInstance@int@const$FUNC_PARAM_NO_NAME
+    2$rage::phRopeContact::GetInstanceData@int@phInst*&@phCollider*&@int&@Vector3&@const$FUNC_PARAM_NO_NAME
+    2$rage::phRopeContact::GetNormalScale@int@const$FUNC_PARAM_NO_NAME
+    2$rage::phRopeContact::InteractsWithInstance@const phInst*@int@const$FUNC_PARAM_NO_NAME
+    2$rage::phRopeInstance::ApplyForce@const Vector3&@const Vector3&@int$FUNC_PARAM_NO_NAME
+    2$rage::phRopeInstance::SetLastMatrix@const Matrix34&$FUNC_PARAM_NO_NAME
+    2$rage::phSpring::AttachToThis@const Vector3&$FUNC_PARAM_NO_NAME
+    2$rage::phSpring::CollideObjects@phInst* UNUSED_PARAMmyInst@phCollider* UNUSED_PARAMmyCollider@phInst* UNUSED_PARAMotherInst@phCollider* UNUSED_PARAMotherCollider@phInstBehavior* UNUSED_PARAMotherInstBehavior$FUNC_PARAM_NO_NAME
+    2$rage::phSpring::phSpring@datResource&$FUNC_PARAM_NO_NAME
+    2$rage::phSpring::phSpring@phInst*@const Vector3 &@const Vector3 &@float@float@float$FUNC_PARAM_NO_NAME
+    2$rage::phSpring::PreUpdate@float UNUSED_PARAMTimeStep$FUNC_PARAM_NO_NAME
+    2$rage::phSpring::Update@float UNUSED_PARAMTimeStep$FUNC_PARAM_NO_NAME
+    2$rage::phSpringAninmatedAttachment::AttachToThis@const Vector3&$FUNC_PARAM_NO_NAME
+    2$rage::phSpringAninmatedAttachment::CollideObjects@phInst* UNUSED_PARAMmyInst@phCollider* UNUSED_PARAMmyCollider@phInst* UNUSED_PARAMotherInst@phCollider* UNUSED_PARAMotherCollider@phInstBehavior* UNUSED_PARAMotherInstBehavior$FUNC_PARAM_NO_NAME
+    2$rage::phSpringAninmatedAttachment::phSpringAninmatedAttachment@const Vector3 &@const Vector3 &@float@float@float$FUNC_PARAM_NO_NAME
+    2$rage::phSpringAninmatedAttachment::phSpringAninmatedAttachment@datResource&$FUNC_PARAM_NO_NAME
+    2$rage::phSpringAninmatedAttachment::PreUpdate@float UNUSED_PARAMTimeStep$FUNC_PARAM_NO_NAME
+    2$rage::phSpringAninmatedAttachment::Update@float UNUSED_PARAMTimeStep$FUNC_PARAM_NO_NAME
+    2$rage::phSpringAninmatedAttachment::UpdateAttachmentPosition@const Vector3&$FUNC_PARAM_NO_NAME
+    2$rage::phVerletCloth::AddBendSprings@phClothConnectivityData *@const float *@const float *$FUNC_PARAM_NO_NAME
+    2$rage::phVerletCloth::AddCollidableEdge@int@atArray<int>&$FUNC_PARAM_NO_NAME
+    2$rage::phVerletCloth::AddCollidableEdges@int@const atArray<int>&$FUNC_PARAM_NO_NAME
+    2$rage::phVerletCloth::AddCollidableFringe@int@phClothConnectivityData *@atArray<int>&@int@int@bool@bool@const Vector3&$FUNC_PARAM_NO_NAME
+    2$rage::phVerletCloth::AddCollisionPart@int$FUNC_PARAM_NO_NAME
+    2$rage::phVerletCloth::AddCollisionParts@const atArray< int >&$FUNC_PARAM_NO_NAME
+    2$rage::phVerletCloth::AddInfluenceGroup@const atArray<int> &$FUNC_PARAM_NO_NAME
+    2$rage::phVerletCloth::ApplyAirResistance@const Vector3 *@int@float@const Vector3&$FUNC_PARAM_NO_NAME
+    2$rage::phVerletCloth::ApplyCollisionBasic@Vector3::Vector3Param@Vector3::Vector3Param@Vector3::Vector3Ref@Vector3::Vector3Param@u16$FUNC_PARAM_NO_NAME
+    2$rage::phVerletCloth::ApplyProbeCollision@const Matrix34 &@const Vector3&@const Vector3&@const phSegment &@Vector3 *@int$FUNC_PARAM_NO_NAME
+    2$rage::phVerletCloth::CalcMassAtVertex@int@phClothConnectivityData *$FUNC_PARAM_NO_NAME
+    2$rage::phVerletCloth::CollideWithExternalObjects@const atArray<phInst*> *@float@const datCallback *@Vector3 *$FUNC_PARAM_NO_NAME
+    2$rage::phVerletCloth::CollideWithImmovable@const phBound &@const Vector3 &@const Matrix34 &@const Matrix34 &@Vector3 &@Vector3 &$FUNC_PARAM_NO_NAME
+    2$rage::phVerletCloth::DetectAndEnforceCollisionConstraints@u16@bool$FUNC_PARAM_NO_NAME
+    2$rage::phVerletCloth::DetectAndEnforceList@phInstDatRefArray&@phColliderDatRefArray&$FUNC_PARAM_NO_NAME
+    2$rage::phVerletCloth::DetectAndEnforceOne@const phBound *@int@const Vector3&@const Vector3&@u16$FUNC_PARAM_NO_NAME
+    2$rage::phVerletCloth::DetectAndEnforceOneSphere@const phBoundSphere*@int@const Vector3&@const Vector3&@u16$FUNC_PARAM_NO_NAME
+    2$rage::phVerletCloth::GetBoundingSphere@Vector3 &@Vector3 &@const$FUNC_PARAM_NO_NAME
+    2$rage::phVerletCloth::GetEdgeStrain@int$FUNC_PARAM_NO_NAME
+    2$rage::phVerletCloth::InitDiamond@const Vector2&@int@int@const Vector3&@const Vector3&@bool$FUNC_PARAM_NO_NAME
+    2$rage::phVerletCloth::InitStrand@const Vector3*@int$FUNC_PARAM_NO_NAME
+    2$rage::phVerletCloth::InitWithBound@phBoundGeometry&$FUNC_PARAM_NO_NAME
+    2$rage::phVerletCloth::InitWithPolylist@const Vector3 *@int@const phPolygon *@int$FUNC_PARAM_NO_NAME
+    2$rage::phVerletCloth::IsPinned@int@const$FUNC_PARAM_NO_NAME
+    2$rage::phVerletCloth::PinVerts@atArray< int > &@phClothConnectivityData *@atFunctor2< void, int, int > *@float *$FUNC_PARAM_NO_NAME
+    2$rage::phVerletCloth::PrecomputeInfluencePredictor@atArray<int> &$FUNC_PARAM_NO_NAME
+    2$rage::phVerletCloth::ReserveCollidableEdgesData@int@int$FUNC_PARAM_NO_NAME
+    2$rage::phVerletCloth::ResetBaseTimeStep@float$FUNC_PARAM_NO_NAME
+    2$rage::phVerletCloth::SetBodyInstance@const phInst*$FUNC_PARAM_NO_NAME
+    2$rage::phVerletCloth::SetBodyInstance@phInst*@int$FUNC_PARAM_NO_NAME
+    2$rage::phVerletCloth::SetBodyInstancePointer@phInst*$FUNC_PARAM_NO_NAME
+    2$rage::phVerletCloth::SetTuneDataOnly@phVerletClothTuneData &$FUNC_PARAM_NO_NAME
+    2$rage::phVerletCloth::UnPinVerts@atArray< int > &$FUNC_PARAM_NO_NAME
+    2$rage::phVerletCloth::Update@float@const datCallback *$FUNC_PARAM_NO_NAME
+    2$rage::phVerletCloth::UpdateSimple@float@phInstDatRefArray&@phColliderDatRefArray&$FUNC_PARAM_NO_NAME
+    2$rage::phVerletCloth::Wrinkle@Vector3 *$FUNC_PARAM_NO_NAME
+1$rage$FUNC_RETURN_VAL_NO_DESC
+    2$rage::phClothBodyPolygonData::IsBodyPolygonConvex@int@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::phClothVerletBehavior::CollideObjects@phInst*@phCollider*@phInst*@phCollider*@phInstBehavior*$FUNC_RETURN_VAL_NO_DESC
+    2$rage::phInstBehaviorExplosion::CollideObjects@phInst*@phCollider*@phInst*@phCollider*@phInstBehavior*$FUNC_RETURN_VAL_NO_DESC
+    2$rage::phInstBehaviorExplosion::GetRadius@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::phInstBehaviorExplosion::IsForceField@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::phInstBehaviorLiquid::CollideObjects@phInst*@phCollider*@phInst*@phCollider*@phInstBehavior*$FUNC_RETURN_VAL_NO_DESC
+    2$rage::phInstBehaviorLiquid::IsForceField@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::phMorphGeometry::GetBound@int@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::phMorphGeometry::GetNumBounds@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::phMorphGeometry::GetWeight@int@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::phMorphGeometry::NewRscTypeSpecific@phBound*@datResource&$FUNC_RETURN_VAL_NO_DESC
+    2$rage::phMorphGeometry::NewTypeSpecific@const char*$FUNC_RETURN_VAL_NO_DESC
+    2$rage::phRope::CollideObjects@phImpact&@phInstBehavior*$FUNC_RETURN_VAL_NO_DESC
+    2$rage::phRope::CreateRopeBound@int@float@float@float$FUNC_RETURN_VAL_NO_DESC
+    2$rage::phRope::IsActive@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::phRopeConstraint::ComputeNormalsAndDepth@const Vector3&@const Vector3&@Vector3&@Vector3&@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::phRopeConstraint::GetDerivedContact$FUNC_RETURN_VAL_NO_DESC
+    2$rage::phRopeContact::ApplyImpulses@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::phRopeContact::ApplyPushesWithImpulse@float@const Vector3&@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::phRopeContact::ComputeNormalSpeedFromForce@float@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::phRopeContact::ComputeNormalSpeedWithForce@float@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::phRopeContact::GetComponent@int@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::phRopeContact::GetInstance@int@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::phRopeContact::GetInstanceData@int@phInst*&@phCollider*&@int&@Vector3&@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::phRopeContact::GetNormalScale@int@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::phRopeContact::GetNumInstances@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::phRopeContact::InteractsWithInstance@const phInst*@int@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::phRopeContact::IsManaged@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::phRopeContact::Reset$FUNC_RETURN_VAL_NO_DESC
+    2$rage::phRopeInstance::ApplyForce@const Vector3&@const Vector3&@int$FUNC_RETURN_VAL_NO_DESC
+    2$rage::phRopeInstance::GetLastMatrix@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::phRopeInstance::SetLastMatrix@const Matrix34&$FUNC_RETURN_VAL_NO_DESC
+    2$rage::phSpring::ActivateWhenHit@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::phSpring::CollideObjects@phInst* UNUSED_PARAMmyInst@phCollider* UNUSED_PARAMmyCollider@phInst* UNUSED_PARAMotherInst@phCollider* UNUSED_PARAMotherCollider@phInstBehavior* UNUSED_PARAMotherInstBehavior$FUNC_RETURN_VAL_NO_DESC
+    2$rage::phSpring::GetAttachedPositionOther$FUNC_RETURN_VAL_NO_DESC
+    2$rage::phSpring::GetAttachedPositionThis$FUNC_RETURN_VAL_NO_DESC
+    2$rage::phSpring::GetSpringConstantPtr$FUNC_RETURN_VAL_NO_DESC
+    2$rage::phSpring::IsActive@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::phSpring::PreUpdate@float UNUSED_PARAMTimeStep$FUNC_RETURN_VAL_NO_DESC
+    2$rage::phSpring::Reset$FUNC_RETURN_VAL_NO_DESC
+    2$rage::phSpring::Update@float UNUSED_PARAMTimeStep$FUNC_RETURN_VAL_NO_DESC
+    2$rage::phSpringAninmatedAttachment::ActivateWhenHit@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::phSpringAninmatedAttachment::CollideObjects@phInst* UNUSED_PARAMmyInst@phCollider* UNUSED_PARAMmyCollider@phInst* UNUSED_PARAMotherInst@phCollider* UNUSED_PARAMotherCollider@phInstBehavior* UNUSED_PARAMotherInstBehavior$FUNC_RETURN_VAL_NO_DESC
+    2$rage::phSpringAninmatedAttachment::GetAttachedPositionOther$FUNC_RETURN_VAL_NO_DESC
+    2$rage::phSpringAninmatedAttachment::GetAttachedPositionThis$FUNC_RETURN_VAL_NO_DESC
+    2$rage::phSpringAninmatedAttachment::GetSpringConstantPtr$FUNC_RETURN_VAL_NO_DESC
+    2$rage::phSpringAninmatedAttachment::IsActive@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::phSpringAninmatedAttachment::PreUpdate@float UNUSED_PARAMTimeStep$FUNC_RETURN_VAL_NO_DESC
+    2$rage::phSpringAninmatedAttachment::Reset$FUNC_RETURN_VAL_NO_DESC
+    2$rage::phSpringAninmatedAttachment::Update@float UNUSED_PARAMTimeStep$FUNC_RETURN_VAL_NO_DESC
+    2$rage::phVerletCloth::CalcMassAtVertex@int@phClothConnectivityData *$FUNC_RETURN_VAL_NO_DESC
+    2$rage::phVerletCloth::GetBodyInstance$FUNC_RETURN_VAL_NO_DESC
+    2$rage::phVerletCloth::GetBodyPolyhedron$FUNC_RETURN_VAL_NO_DESC
+    2$rage::phVerletCloth::GetClothData@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::phVerletCloth::GetEdgeStrain@int$FUNC_RETURN_VAL_NO_DESC
+    2$rage::phVerletCloth::GetPinCount@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::phVerletCloth::IsPinned@int@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::phVerletCloth::MeasureConstraintError$FUNC_RETURN_VAL_NO_DESC
+1$rage$SYMBOL_NO_DESC
+    2$rage::BAD_POLY_INDEX$SYMBOL_NO_DESC
+    2$rage::c_fringeAngleTolerance$SYMBOL_NO_DESC
+    2$rage::c_fringeSearchAngleCull$SYMBOL_NO_DESC
+    2$rage::c_timeWarpMin$SYMBOL_NO_DESC
+    2$rage::CLOTH_MAX_COLLISION_OBJECTS$SYMBOL_NO_DESC
+    2$rage::DECLARE_TASK_INTERFACE$SYMBOL_NO_DESC
+    2$rage::DEFAULT_BEND_PERIOD$SYMBOL_NO_DESC
+    2$rage::DEFAULT_BODY_MOVE_ACCEL_FACTOR$SYMBOL_NO_DESC
+    2$rage::DEFAULT_BODY_MOVE_DAMPING$SYMBOL_NO_DESC
+    2$rage::DEFAULT_COLLISION_PERIOD$SYMBOL_NO_DESC
+    2$rage::DEFAULT_VERLET_BENDSPRING_LENGTH_SCALE$SYMBOL_NO_DESC
+    2$rage::DEFAULT_VERLET_BENDSPRING_STIFFNESS$SYMBOL_NO_DESC
+    2$rage::DEFAULT_VERLET_COLLISION_MASS$SYMBOL_NO_DESC
+    2$rage::DEFAULT_VERLET_DAMPING$SYMBOL_NO_DESC
+    2$rage::DEFAULT_VERLET_FRICTION_MU$SYMBOL_NO_DESC
+    2$rage::DEFAULT_VERLET_ITERS$SYMBOL_NO_DESC
+    2$rage::DEFAULT_VERLET_LINEAR_DEFORMATION_DAMPING$SYMBOL_NO_DESC
+    2$rage::DEFAULT_VERLET_OVERRELAXATION_CONSTANT$SYMBOL_NO_DESC
+    2$rage::DEFAULT_VERLET_PINNING_SCALE$SYMBOL_NO_DESC
+    2$rage::DEFAULT_VERLET_STATIC_CLING$SYMBOL_NO_DESC
+    2$rage::DEFAULT_VERLET_VERTEX_RADIUS$SYMBOL_NO_DESC
+    2$rage::DrawClothPrevWireframe@phClothData&$SYMBOL_NO_DESC
+    2$rage::DrawClothWireframe@phClothData&@phVerletCloth&$SYMBOL_NO_DESC
+    2$rage::EXT_PFD_DECLARE_ITEM@BodyRelativeMove$SYMBOL_NO_DESC
+    2$rage::EXT_PFD_DECLARE_ITEM@ClothWrinkle$SYMBOL_NO_DESC
+    2$rage::EXT_PFD_DECLARE_ITEM@ComponentIndices$SYMBOL_NO_DESC
+    2$rage::EXT_PFD_DECLARE_ITEM@LeastSquaresIP$SYMBOL_NO_DESC
+    2$rage::EXT_PFD_DECLARE_ITEM@RopeVertices$SYMBOL_NO_DESC
+    2$rage::EXT_PFD_DECLARE_ITEM@UseFriction$SYMBOL_NO_DESC
+    2$rage::IDX$SYMBOL_NO_DESC
+    2$rage::IMPLEMENT_PLACE@intA<2>$SYMBOL_NO_DESC
+    2$rage::IMPLEMENT_PLACE@intA<3>$SYMBOL_NO_DESC
+    2$rage::IMPLEMENT_PLACE@intA<MAX_EDGES_ON_VERTEX+1>$SYMBOL_NO_DESC
+    2$rage::IMPLEMENT_PLACE@phClothBodyPolygonData$SYMBOL_NO_DESC
+    2$rage::IMPLEMENT_PLACE@phClothConnectivityData$SYMBOL_NO_DESC
+    2$rage::IMPLEMENT_PLACE@phClothData$SYMBOL_NO_DESC
+    2$rage::IMPLEMENT_PLACE@phClothVerletBehavior$SYMBOL_NO_DESC
+    2$rage::IMPLEMENT_PLACE@phClothVerletInst$SYMBOL_NO_DESC
+    2$rage::IMPLEMENT_PLACE@phEdgeData$SYMBOL_NO_DESC
+    2$rage::IMPLEMENT_PLACE@phVerletCloth$SYMBOL_NO_DESC
+    2$rage::intA$SYMBOL_NO_DESC
+    2$rage::intA::[]@int$SYMBOL_NO_DESC
+    2$rage::intA::[]@int@const$SYMBOL_NO_DESC
+    2$rage::intA::const int*@const$SYMBOL_NO_DESC
+    2$rage::intA::DECLARE_PLACE@intA<N>$SYMBOL_NO_DESC
+    2$rage::intA::DeclareStruct@datTypeStruct &$SYMBOL_NO_DESC
+    2$rage::intA::int*$SYMBOL_NO_DESC
+    2$rage::intA::m_ints$SYMBOL_NO_DESC
+    2$rage::intA2$SYMBOL_NO_DESC
+    2$rage::intA3$SYMBOL_NO_DESC
+    2$rage::LAMatrix::()@int@int$SYMBOL_NO_DESC
+    2$rage::LAMatrix::()@int@int@const$SYMBOL_NO_DESC
+    2$rage::LAMatrix::~LAMatrix$SYMBOL_NO_DESC
+    2$rage::LAMatrix::AbandonData@int@int$SYMBOL_NO_DESC
+    2$rage::LAMatrix::InvertMxM$SYMBOL_NO_DESC
+    2$rage::LAMatrix::LAMatrix@int@int@int$SYMBOL_NO_DESC
+    2$rage::LAMatrix::MakeIdentity$SYMBOL_NO_DESC
+    2$rage::LAMatrix::MakeZero$SYMBOL_NO_DESC
+    2$rage::LAreal$SYMBOL_NO_DESC
+    2$rage::PFD_DECLARE_GROUP@Cloth$SYMBOL_NO_DESC
+    2$rage::PFD_DECLARE_ITEM@ClothMeshPrev@Color_grey50@Cloth$SYMBOL_NO_DESC
+    2$rage::PFD_DECLARE_ITEM@ClothMeshStrain@Color_white@Cloth$SYMBOL_NO_DESC
+    2$rage::PFD_DECLARE_ITEM@ClothWrinkle@Color_white@Cloth$SYMBOL_NO_DESC
+    2$rage::PFD_DECLARE_ITEM@DebugToggle1@Color_white@Cloth$SYMBOL_NO_DESC
+    2$rage::PFD_DECLARE_ITEM@DebugToggle2@Color_white@Cloth$SYMBOL_NO_DESC
+    2$rage::PFD_DECLARE_ITEM@EdgeCollisions@Color_red@Cloth$SYMBOL_NO_DESC
+    2$rage::PFD_DECLARE_ITEM@LeastSquaresIP@Color_white@Cloth$SYMBOL_NO_DESC
+    2$rage::PFD_DECLARE_ITEM@PostSimCollisions@Color_white@Cloth$SYMBOL_NO_DESC
+    2$rage::PFD_DECLARE_ITEM@UseSpider@Color_white@Cloth$SYMBOL_NO_DESC
+    2$rage::PFD_DECLARE_ITEM_ON@BendSprings@Color_white@Cloth$SYMBOL_NO_DESC
+    2$rage::PFD_DECLARE_ITEM_ON@BodyRelativeMove@Color_white@Cloth$SYMBOL_NO_DESC
+    2$rage::PFD_DECLARE_ITEM_ON@ClothConstraints@Color_white@Cloth$SYMBOL_NO_DESC
+    2$rage::PFD_DECLARE_ITEM_ON@ClothMesh@Color_white@Cloth$SYMBOL_NO_DESC
+    2$rage::PFD_DECLARE_ITEM_ON@ClothMeshPinned@Color_red@Cloth$SYMBOL_NO_DESC
+    2$rage::PFD_DECLARE_ITEM_ON@Collisions@Color_white@Cloth$SYMBOL_NO_DESC
+    2$rage::PFD_DECLARE_ITEM_ON@DebugLines@Color_white@Cloth$SYMBOL_NO_DESC
+    2$rage::PFD_DECLARE_ITEM_ON@DeformationDamping@Color_white@Cloth$SYMBOL_NO_DESC
+    2$rage::PFD_DECLARE_ITEM_ON@GravityAffectsCloth@Color_white@Cloth$SYMBOL_NO_DESC
+    2$rage::PFD_DECLARE_ITEM_ON@InfluencePredictor@Color_white@Cloth$SYMBOL_NO_DESC
+    2$rage::PFD_DECLARE_ITEM_ON@Integration@Color_white@Cloth$SYMBOL_NO_DESC
+    2$rage::PFD_DECLARE_ITEM_ON@PinningCallBack@Color_white@Cloth$SYMBOL_NO_DESC
+    2$rage::PFD_DECLARE_ITEM_ON@PreIntCollisions@Color_white@Cloth$SYMBOL_NO_DESC
+    2$rage::PFD_DECLARE_ITEM_ON@UseFriction@Color_white@Cloth$SYMBOL_NO_DESC
+    2$rage::PFD_DECLARE_ITEM_SLIDER@BendFreq@Color_white@Cloth@DEFAULT_BEND_PERIOD@64@1$SYMBOL_NO_DESC
+    2$rage::PFD_DECLARE_ITEM_SLIDER@CollisionFreq@Color_white@Cloth@DEFAULT_COLLISION_PERIOD@64@1$SYMBOL_NO_DESC
+    2$rage::PFD_DECLARE_ITEM_SLIDER@ConstraintIterations@Color_white@Cloth@DEFAULT_VERLET_ITERS@128@1$SYMBOL_NO_DESC
+    2$rage::PFD_DECLARE_ITEM_SLIDER@Damping@Color_white@Cloth@0.975@1.0@0.001$SYMBOL_NO_DESC
+    2$rage::PFD_DECLARE_ITEM_SLIDER@LinearDeformationDamping@Color_white@Cloth@DEFAULT_VERLET_LINEAR_DEFORMATION_DAMPING@1.0@0.05$SYMBOL_NO_DESC
+    2$rage::PFD_DECLARE_ITEM_SLIDER@OverRelaxationConstant@Color_white@Cloth@1.1@2.0@0.01$SYMBOL_NO_DESC
+    2$rage::PFD_DECLARE_ITEM_SLIDER@RotationalDeformationDamping@Color_white@Cloth@0.1@1.0@0.05$SYMBOL_NO_DESC
+    2$rage::PFD_DECLARE_ITEM_SLIDER@SpiderIterations@Color_white@Cloth@16@64@1$SYMBOL_NO_DESC
+    2$rage::phClothBodyPolygonData$SYMBOL_NO_DESC
+    2$rage::phClothBodyPolygonData::DECLARE_PLACE@phClothBodyPolygonData$SYMBOL_NO_DESC
+    2$rage::phClothBodyPolygonData::DeclareStruct@datTypeStruct &$SYMBOL_NO_DESC
+    2$rage::phClothBodyPolygonData::GetBodyPolygonIndex@int@const$SYMBOL_NO_DESC
+    2$rage::phClothBodyPolygonData::GetBodyPolygonIndexPointer$SYMBOL_NO_DESC
+    2$rage::phClothBodyPolygonData::Init@int$SYMBOL_NO_DESC
+    2$rage::phClothBodyPolygonData::InstanceFromTemplate@const phClothBodyPolygonData &$SYMBOL_NO_DESC
+    2$rage::phClothBodyPolygonData::m_BodyPolygonConvex$SYMBOL_NO_DESC
+    2$rage::phClothBodyPolygonData::m_InitialVertexBodyPolygons$SYMBOL_NO_DESC
+    2$rage::phClothBodyPolygonData::m_VertexBodyPolygons$SYMBOL_NO_DESC
+    2$rage::phClothBodyPolygonData::phClothBodyPolygonData$SYMBOL_NO_DESC
+    2$rage::phClothBodyPolygonData::phClothBodyPolygonData@class datResource&$SYMBOL_NO_DESC
+    2$rage::phClothBodyPolygonData::SetBodyPolygonIndex@int@u16$SYMBOL_NO_DESC
+    2$rage::phClothConnectivityData$SYMBOL_NO_DESC
+    2$rage::phClothConnectivityData::BuildConnectivity@const phPolygon *@int$SYMBOL_NO_DESC
+    2$rage::phClothConnectivityData::ConnectEdgeToVertices@int@int@int$SYMBOL_NO_DESC
+    2$rage::phClothConnectivityData::ConnectTriangle@int@int@int@int$SYMBOL_NO_DESC
+    2$rage::phClothConnectivityData::DECLARE_PLACE@phClothConnectivityData$SYMBOL_NO_DESC
+    2$rage::phClothConnectivityData::DeclareStruct@datTypeStruct &$SYMBOL_NO_DESC
+    2$rage::phClothConnectivityData::FindCommonEdge@int@int@const$SYMBOL_NO_DESC
+    2$rage::phClothConnectivityData::GetEdgeToTriangleIndices@int@const$SYMBOL_NO_DESC
+    2$rage::phClothConnectivityData::GetNumTriangles@const$SYMBOL_NO_DESC
+    2$rage::phClothConnectivityData::GetTriangleEdges@int@const$SYMBOL_NO_DESC
+    2$rage::phClothConnectivityData::GetTriangleIndices@int@const$SYMBOL_NO_DESC
+    2$rage::phClothConnectivityData::GetTriangleVertexIndex@int@int@const$SYMBOL_NO_DESC
+    2$rage::phClothConnectivityData::GetVertexToEdgeIndices@int@const$SYMBOL_NO_DESC
+    2$rage::phClothConnectivityData::Init@int@int@int$SYMBOL_NO_DESC
+    2$rage::phClothConnectivityData::m_TriangleToVertexIndices$SYMBOL_NO_DESC
+    2$rage::phClothConnectivityData::phClothConnectivityData$SYMBOL_NO_DESC
+    2$rage::phClothConnectivityData::phClothConnectivityData@class datResource&$SYMBOL_NO_DESC
+    2$rage::phClothConnectivityData::SetEdgeToTriangleIndices@int@int@int$SYMBOL_NO_DESC
+    2$rage::phClothData$SYMBOL_NO_DESC
+    2$rage::phClothData::~phClothData$SYMBOL_NO_DESC
+    2$rage::phClothData::ComputeCollisionVelocity@const Vector3&@const Matrix34&@const Matrix34&@float$SYMBOL_NO_DESC
+    2$rage::phClothData::ConnectEdgeToVertices@int@int@int$SYMBOL_NO_DESC
+    2$rage::phClothData::DECLARE_PLACE@phClothData$SYMBOL_NO_DESC
+    2$rage::phClothData::DeclareStruct@datTypeStruct &$SYMBOL_NO_DESC
+    2$rage::phClothData::friend class phVerletCloth$SYMBOL_NO_DESC
+    2$rage::phClothData::GetBodyOffset@const$SYMBOL_NO_DESC
+    2$rage::phClothData::GetClothBound$SYMBOL_NO_DESC
+    2$rage::phClothData::GetClothBound@const$SYMBOL_NO_DESC
+    2$rage::phClothData::GetEdgeToVertexIndices@int@const$SYMBOL_NO_DESC
+    2$rage::phClothData::GetEdgeToVertexPointer@const$SYMBOL_NO_DESC
+    2$rage::phClothData::GetInitialPosition@const$SYMBOL_NO_DESC
+    2$rage::phClothData::GetNumEdges@const$SYMBOL_NO_DESC
+    2$rage::phClothData::GetNumVertices@const$SYMBOL_NO_DESC
+    2$rage::phClothData::GetTriangle@int@const$SYMBOL_NO_DESC
+    2$rage::phClothData::GetTriangleVertexIndex@int@int@const$SYMBOL_NO_DESC
+    2$rage::phClothData::GetVertexAdjacentEdge@int@int@phClothConnectivityData *@const$SYMBOL_NO_DESC
+    2$rage::phClothData::GetVertexInitialPosition@int@const$SYMBOL_NO_DESC
+    2$rage::phClothData::GetVertexOnEdge@int@int@const$SYMBOL_NO_DESC
+    2$rage::phClothData::GetVertexPointer$SYMBOL_NO_DESC
+    2$rage::phClothData::GetVertexPosition@int@const$SYMBOL_NO_DESC
+    2$rage::phClothData::GetVertexPrevPointer$SYMBOL_NO_DESC
+    2$rage::phClothData::GetVertexPrevPosition@int@const$SYMBOL_NO_DESC
+    2$rage::phClothData::Init@int@int@int@const Vector3&$SYMBOL_NO_DESC
+    2$rage::phClothData::InitBodyPolygon@int$SYMBOL_NO_DESC
+    2$rage::phClothData::InitCollisionData@const phBoundPolyhedron&@const Matrix34&$SYMBOL_NO_DESC
+    2$rage::phClothData::InstanceFromTemplate@const phClothData &$SYMBOL_NO_DESC
+    2$rage::phClothData::MoveVertexPositions@const Vector3&$SYMBOL_NO_DESC
+    2$rage::phClothData::phClothData$SYMBOL_NO_DESC
+    2$rage::phClothData::phClothData@class datResource&$SYMBOL_NO_DESC
+    2$rage::phClothData::PointOutsideTriangleEdge@const Vector3&@const Vector3&@float@const Vector3&@const Vector3&@const Vector3&$SYMBOL_NO_DESC
+    2$rage::phClothData::ResetVertices$SYMBOL_NO_DESC
+    2$rage::phClothData::RotateVertexPositions@const Matrix34&$SYMBOL_NO_DESC
+    2$rage::phClothData::SetClothBound@phBoundGeometry*$SYMBOL_NO_DESC
+    2$rage::phClothData::SetInitialVertexPositions$SYMBOL_NO_DESC
+    2$rage::phClothData::SetPolyList@const phPolygon *@int$SYMBOL_NO_DESC
+    2$rage::phClothData::SetVertexPrevPosition@int@const Vector3 &$SYMBOL_NO_DESC
+    2$rage::phClothData::SwapVertex@int@int@phClothConnectivityData *$SYMBOL_NO_DESC
+    2$rage::phClothData::TransformVertexPositions@const Matrix34&$SYMBOL_NO_DESC
+    2$rage::phClothData::VerifyMesh@phClothConnectivityData *$SYMBOL_NO_DESC
+    2$rage::phClothStats$SYMBOL_NO_DESC
+    2$rage::phClothStats::PF_GROUP@Update$SYMBOL_NO_DESC
+    2$rage::phClothStats::PF_LINK@PHCloth@Update$SYMBOL_NO_DESC
+    2$rage::phClothStats::PF_TIMER@VerletClothCollision@Update$SYMBOL_NO_DESC
+    2$rage::phClothStats::PF_TIMER@VerletClothCollisionEdge@Update$SYMBOL_NO_DESC
+    2$rage::phClothStats::PF_TIMER@VerletClothCollisionPost@Update$SYMBOL_NO_DESC
+    2$rage::phClothStats::PF_TIMER@VerletClothCollisionPre@Update$SYMBOL_NO_DESC
+    2$rage::phClothStats::PF_TIMER@VerletClothUpdate@Update$SYMBOL_NO_DESC
+    2$rage::phClothVerletBehavior$SYMBOL_NO_DESC
+    2$rage::phClothVerletBehavior::~phClothVerletBehavior$SYMBOL_NO_DESC
+    2$rage::phClothVerletBehavior::ActivateWhenHit@const$SYMBOL_NO_DESC
+    2$rage::phClothVerletBehavior::DECLARE_PLACE@phClothVerletBehavior$SYMBOL_NO_DESC
+    2$rage::phClothVerletBehavior::DeclareStruct@datTypeStruct &$SYMBOL_NO_DESC
+    2$rage::phClothVerletBehavior::GetCloth$SYMBOL_NO_DESC
+    2$rage::phClothVerletBehavior::IsActive@const$SYMBOL_NO_DESC
+    2$rage::phClothVerletBehavior::m_ClothThreadCoordinator$SYMBOL_NO_DESC
+    2$rage::phClothVerletBehavior::m_MultithreadedCloth$SYMBOL_NO_DESC
+    2$rage::phClothVerletBehavior::phClothVerletBehavior$SYMBOL_NO_DESC
+    2$rage::phClothVerletBehavior::phClothVerletBehavior@class datResource&$SYMBOL_NO_DESC
+    2$rage::phClothVerletBehavior::SetCloth@phVerletCloth *$SYMBOL_NO_DESC
+    2$rage::phClothVerletBehavior::Update@float$SYMBOL_NO_DESC
+    2$rage::phClothVerletBehavior::UpdateSim@float$SYMBOL_NO_DESC
+    2$rage::phClothVerletInst$SYMBOL_NO_DESC
+    2$rage::phClothVerletInst::DECLARE_PLACE@phClothVerletInst$SYMBOL_NO_DESC
+    2$rage::phClothVerletInst::DeclareStruct@datTypeStruct &$SYMBOL_NO_DESC
+    2$rage::phClothVerletInst::phClothVerletInst$SYMBOL_NO_DESC
+    2$rage::phClothVerletInst::phClothVerletInst@class datResource&$SYMBOL_NO_DESC
+    2$rage::phClothVerletInst::SetCloth@phClothVerletBehavior*$SYMBOL_NO_DESC
+    2$rage::phColliderDatRefArray$SYMBOL_NO_DESC
+    2$rage::phEdgeData$SYMBOL_NO_DESC
+    2$rage::phEdgeData::DECLARE_PLACE@phEdgeData$SYMBOL_NO_DESC
+    2$rage::phEdgeData::DeclareStruct@datTypeStruct &$SYMBOL_NO_DESC
+    2$rage::phEdgeData::m_vertIndices$SYMBOL_NO_DESC
+    2$rage::phEdgeData::phEdgeData$SYMBOL_NO_DESC
+    2$rage::phEdgeData::phEdgeData@class datResource&$SYMBOL_NO_DESC
+    2$rage::phExplosionCollisionInfo$SYMBOL_NO_DESC
+    2$rage::phExplosionCollisionInfo::m_Component$SYMBOL_NO_DESC
+    2$rage::phExplosionCollisionInfo::m_ForceDir$SYMBOL_NO_DESC
+    2$rage::phExplosionCollisionInfo::m_ForceMag$SYMBOL_NO_DESC
+    2$rage::phExplosionCollisionInfo::m_OtherInst$SYMBOL_NO_DESC
+    2$rage::phExplosionMgr$SYMBOL_NO_DESC
+    2$rage::phExplosionMgr::~phExplosionMgr$SYMBOL_NO_DESC
+    2$rage::phExplosionMgr::Init@u16$SYMBOL_NO_DESC
+    2$rage::phExplosionMgr::phExplosionMgr$SYMBOL_NO_DESC
+    2$rage::phExplosionMgr::Shutdown$SYMBOL_NO_DESC
+    2$rage::phExplosionMgr::SpawnExplosion@Vector3::Vector3Param@const phExplosionType *$SYMBOL_NO_DESC
+    2$rage::phExplosionMgr::Update$SYMBOL_NO_DESC
+    2$rage::phExplosionType$SYMBOL_NO_DESC
+    2$rage::phExplosionType::!=@const phExplosionType&@const$SYMBOL_NO_DESC
+    2$rage::phExplosionType::=@const phExplosionType&$SYMBOL_NO_DESC
+    2$rage::phExplosionType::==@const phExplosionType&@const$SYMBOL_NO_DESC
+    2$rage::phExplosionType::m_DecayFactor$SYMBOL_NO_DESC
+    2$rage::phExplosionType::m_ForceFactor$SYMBOL_NO_DESC
+    2$rage::phExplosionType::m_InitialRadiusSpeed$SYMBOL_NO_DESC
+    2$rage::phExplosionType::phExplosionType$SYMBOL_NO_DESC
+    2$rage::phExplosionType::phExplosionType@const phExplosionType&$SYMBOL_NO_DESC
+    2$rage::phInstBehaviorExplosion$SYMBOL_NO_DESC
+    2$rage::phInstBehaviorExplosion::~phInstBehaviorExplosion$SYMBOL_NO_DESC
+    2$rage::phInstBehaviorExplosion::ActivateWhenHit@const$SYMBOL_NO_DESC
+    2$rage::phInstBehaviorExplosion::GetRadiusSpeed@const$SYMBOL_NO_DESC
+    2$rage::phInstBehaviorExplosion::IsActive@const$SYMBOL_NO_DESC
+    2$rage::phInstBehaviorExplosion::phInstBehaviorExplosion$SYMBOL_NO_DESC
+    2$rage::phInstBehaviorExplosion::Reset$SYMBOL_NO_DESC
+    2$rage::phInstBehaviorExplosion::SetExplosionType@const phExplosionType *$SYMBOL_NO_DESC
+    2$rage::phInstBehaviorExplosion::Update@float$SYMBOL_NO_DESC
+    2$rage::phInstBehaviorLiquid$SYMBOL_NO_DESC
+    2$rage::phInstBehaviorLiquid::~phInstBehaviorLiquid$SYMBOL_NO_DESC
+    2$rage::phInstBehaviorLiquid::ActivateWhenHit@const$SYMBOL_NO_DESC
+    2$rage::phInstBehaviorLiquid::FindLiquidImpacts@phLiquidImpactSet &$SYMBOL_NO_DESC
+    2$rage::phInstBehaviorLiquid::IsActive@const$SYMBOL_NO_DESC
+    2$rage::phInstBehaviorLiquid::phInstBehaviorLiquid$SYMBOL_NO_DESC
+    2$rage::phInstBehaviorLiquid::Reset$SYMBOL_NO_DESC
+    2$rage::phInstBehaviorLiquid::Update@float$SYMBOL_NO_DESC
+    2$rage::phInstDatRefArray$SYMBOL_NO_DESC
+    2$rage::phLiquidMgr$SYMBOL_NO_DESC
+    2$rage::phLiquidMgr::~phLiquidMgr$SYMBOL_NO_DESC
+    2$rage::phLiquidMgr::AddLiquidInst@phInst *$SYMBOL_NO_DESC
+    2$rage::phLiquidMgr::DeleteLiquidInst@phInst *$SYMBOL_NO_DESC
+    2$rage::phLiquidMgr::Init@u16@u16$SYMBOL_NO_DESC
+    2$rage::phLiquidMgr::phLiquidMgr$SYMBOL_NO_DESC
+    2$rage::phLiquidMgr::SetCameraMatrix@const Matrix34 &$SYMBOL_NO_DESC
+    2$rage::phMorphGeometry$SYMBOL_NO_DESC
+    2$rage::phMorphGeometry::~phMorphGeometry$SYMBOL_NO_DESC
+    2$rage::phMorphGeometry::BoundType::GEOMETRY_MORPH$SYMBOL_NO_DESC
+    2$rage::phMorphGeometry::BoundType::NUM_BOUND_TYPES$SYMBOL_NO_DESC
+    2$rage::phMorphGeometry::phMorphGeometry$SYMBOL_NO_DESC
+    2$rage::phRigidBodyTet$SYMBOL_NO_DESC
+    2$rage::phRigidBodyTet::=@const phRigidBodyTet&$SYMBOL_NO_DESC
+    2$rage::phRigidBodyTet::CreateTetrahedron@Vector3::Vector3Param$SYMBOL_NO_DESC
+    2$rage::phRigidBodyTet::GetVelocityChange@Vector3 &@Vector3 &$SYMBOL_NO_DESC
+    2$rage::phRigidBodyTet::InitForCollisions$SYMBOL_NO_DESC
+    2$rage::phRigidBodyTet::IntegratePushes$SYMBOL_NO_DESC
+    2$rage::phRigidBodyTet::m_PrevVert$SYMBOL_NO_DESC
+    2$rage::phRigidBodyTet::m_Vert$SYMBOL_NO_DESC
+    2$rage::phRigidBodyTet::m_VertSpacing2$SYMBOL_NO_DESC
+    2$rage::phRigidBodyTet::phRigidBodyTet$SYMBOL_NO_DESC
+    2$rage::phRigidBodyTet::phRigidBodyTet@Vector3::Vector3Param$SYMBOL_NO_DESC
+    2$rage::phRigidBodyTet::RespondToPush@Vector3::Vector3Param@Vector3::Vector3Param@Vector3::Vector3Param$SYMBOL_NO_DESC
+    2$rage::phRope$SYMBOL_NO_DESC
+    2$rage::phRope::~phRope$SYMBOL_NO_DESC
+    2$rage::phRope::ActivateWhenHit@const$SYMBOL_NO_DESC
+    2$rage::phRope::AddVertex@int@const Vector3&@int$SYMBOL_NO_DESC
+    2$rage::phRope::ApplyForce@const Vector3&@const Vector3&@int$SYMBOL_NO_DESC
+    2$rage::phRope::CollideObjects@phInst*@phCollider*@phInst*@phCollider*@phInstBehavior*$SYMBOL_NO_DESC
+    2$rage::phRope::CollideVertex@int@float@const Vector3&@const Vector3&@const phRopeEdge&@int@phInst*@const Vector3&$SYMBOL_NO_DESC
+    2$rage::phRope::ComputeEdgeDelForces@atArray<Matrix34>&@atArray<Matrix34>&@atArray<Matrix34>&@atArray<Matrix34>&@atArray<Matrix34>&$SYMBOL_NO_DESC
+    2$rage::phRope::ComputeInstanceAndCullingSphere@int$SYMBOL_NO_DESC
+    2$rage::phRope::ComputeNormals$SYMBOL_NO_DESC
+    2$rage::phRope::ConfigureBound$SYMBOL_NO_DESC
+    2$rage::phRope::ControlVertex@int$SYMBOL_NO_DESC
+    2$rage::phRope::ControlVertex@int@const Vector3&@const Vector3&$SYMBOL_NO_DESC
+    2$rage::phRope::ControlVertexWithPendant@int@const Vector3&@const Vector3&$SYMBOL_NO_DESC
+    2$rage::phRope::FixVertex@int$SYMBOL_NO_DESC
+    2$rage::phRope::GetCompositeBound$SYMBOL_NO_DESC
+    2$rage::phRope::GetLastVertexIndex@int*@const$SYMBOL_NO_DESC
+    2$rage::phRope::GetNumRopeVertices@const$SYMBOL_NO_DESC
+    2$rage::phRope::GetPendantVertex@int$SYMBOL_NO_DESC
+    2$rage::phRope::GetVertexForce@int@const$SYMBOL_NO_DESC
+    2$rage::phRope::GetVertexLocalPosition@int@const$SYMBOL_NO_DESC
+    2$rage::phRope::GetVertexPrevLocalPosition@int@const$SYMBOL_NO_DESC
+    2$rage::phRope::GetVertexPrevWorldPosition@int@const$SYMBOL_NO_DESC
+    2$rage::phRope::GetVertexWorldPosition@int@const$SYMBOL_NO_DESC
+    2$rage::phRope::Init@phInst&@float@float@float@float$SYMBOL_NO_DESC
+    2$rage::phRope::InitWithBound@phBoundComposite&$SYMBOL_NO_DESC
+    2$rage::phRope::IsAsleep@const$SYMBOL_NO_DESC
+    2$rage::phRope::m_AirFriction$SYMBOL_NO_DESC
+    2$rage::phRope::m_Asleep$SYMBOL_NO_DESC
+    2$rage::phRope::m_BendDampingN$SYMBOL_NO_DESC
+    2$rage::phRope::m_BendDampingP$SYMBOL_NO_DESC
+    2$rage::phRope::m_BendStrengthN$SYMBOL_NO_DESC
+    2$rage::phRope::m_BendStrengthP$SYMBOL_NO_DESC
+    2$rage::phRope::m_EdgeFromCapsule$SYMBOL_NO_DESC
+    2$rage::phRope::m_MaxSleepingDelPos$SYMBOL_NO_DESC
+    2$rage::phRope::m_MaxSleepingDelVel$SYMBOL_NO_DESC
+    2$rage::phRope::m_NumPendants$SYMBOL_NO_DESC
+    2$rage::phRope::m_PendantNoCollideEdgeIndices$SYMBOL_NO_DESC
+    2$rage::phRope::m_PendantNoCollidePartIndices$SYMBOL_NO_DESC
+    2$rage::phRope::m_PendantNumNoCollideEdges$SYMBOL_NO_DESC
+    2$rage::phRope::m_PendantNumNoCollideParts$SYMBOL_NO_DESC
+    2$rage::phRope::m_Pendants$SYMBOL_NO_DESC
+    2$rage::phRope::m_PendantVertices$SYMBOL_NO_DESC
+    2$rage::phRope::m_RopeConstraint$SYMBOL_NO_DESC
+    2$rage::phRope::m_RopeDensity$SYMBOL_NO_DESC
+    2$rage::phRope::m_RopeEdges$SYMBOL_NO_DESC
+    2$rage::phRope::m_RopeVertices$SYMBOL_NO_DESC
+    2$rage::phRope::m_StretchDamping$SYMBOL_NO_DESC
+    2$rage::phRope::m_StretchStrength$SYMBOL_NO_DESC
+    2$rage::phRope::m_TotalNumEdges$SYMBOL_NO_DESC
+    2$rage::phRope::m_TotalNumVertices$SYMBOL_NO_DESC
+    2$rage::phRope::m_TwistDamping$SYMBOL_NO_DESC
+    2$rage::phRope::m_TwistStrength$SYMBOL_NO_DESC
+    2$rage::phRope::m_UseBend$SYMBOL_NO_DESC
+    2$rage::phRope::m_UseTwist$SYMBOL_NO_DESC
+    2$rage::phRope::phRope$SYMBOL_NO_DESC
+    2$rage::phRope::ProfileDraw@const$SYMBOL_NO_DESC
+    2$rage::phRope::RemoveEdge@int$SYMBOL_NO_DESC
+    2$rage::phRope::RemoveEdgeByPartIndex@int$SYMBOL_NO_DESC
+    2$rage::phRope::Reset$SYMBOL_NO_DESC
+    2$rage::phRope::SetBend@float@float$SYMBOL_NO_DESC
+    2$rage::phRope::SetBend@float@float@float@float$SYMBOL_NO_DESC
+    2$rage::phRope::SetMaxSleepingDelPos@float$SYMBOL_NO_DESC
+    2$rage::phRope::SetMaxSleepingDelVel@float$SYMBOL_NO_DESC
+    2$rage::phRope::SetTotalNumEdges@int$SYMBOL_NO_DESC
+    2$rage::phRope::SetTotalNumVertices@int$SYMBOL_NO_DESC
+    2$rage::phRope::SetTwist@float@float$SYMBOL_NO_DESC
+    2$rage::phRope::Update@float$SYMBOL_NO_DESC
+    2$rage::phRope::UpdateConstraint@phConstraint&@float@phImpactData&$SYMBOL_NO_DESC
+    2$rage::phRopeConstraint$SYMBOL_NO_DESC
+    2$rage::phRopeContact$SYMBOL_NO_DESC
+    2$rage::phRopeContact::~phRopeContact$SYMBOL_NO_DESC
+    2$rage::phRopeContact::GetWorldNormal@int@const$SYMBOL_NO_DESC
+    2$rage::phRopeContact::GetWorldPosition@int@const$SYMBOL_NO_DESC
+    2$rage::phRopeContact::phRopeContact$SYMBOL_NO_DESC
+    2$rage::phRopeEdge$SYMBOL_NO_DESC
+    2$rage::phRopeEdge::GetEdgeNormal@const$SYMBOL_NO_DESC
+    2$rage::phRopeEdge::GetInitialRestLength@const$SYMBOL_NO_DESC
+    2$rage::phRopeEdge::GetLength@const$SYMBOL_NO_DESC
+    2$rage::phRopeEdge::GetNextEdgeIndex@const$SYMBOL_NO_DESC
+    2$rage::phRopeEdge::GetNextVertexIndex@const$SYMBOL_NO_DESC
+    2$rage::phRopeEdge::GetPartIndex@const$SYMBOL_NO_DESC
+    2$rage::phRopeEdge::GetPredictedCompression@const$SYMBOL_NO_DESC
+    2$rage::phRopeEdge::GetPredictedCurvature@const$SYMBOL_NO_DESC
+    2$rage::phRopeEdge::GetPrevEdgeIndex@const$SYMBOL_NO_DESC
+    2$rage::phRopeEdge::GetPrevVertexIndex@const$SYMBOL_NO_DESC
+    2$rage::phRopeEdge::GetRestLength@const$SYMBOL_NO_DESC
+    2$rage::phRopeEdge::InitIndices@int@int@int@int@int$SYMBOL_NO_DESC
+    2$rage::phRopeEdge::Reset$SYMBOL_NO_DESC
+    2$rage::phRopeEdge::ResetIndices$SYMBOL_NO_DESC
+    2$rage::phRopeEdge::SetEdgeNormal@const Vector3&$SYMBOL_NO_DESC
+    2$rage::phRopeEdge::SetIndices@int@int@int@int@int$SYMBOL_NO_DESC
+    2$rage::phRopeEdge::SetInitialEdgeNormal@const Vector3&$SYMBOL_NO_DESC
+    2$rage::phRopeEdge::SetInitialNextVertex@int$SYMBOL_NO_DESC
+    2$rage::phRopeEdge::SetInitialPrevVertex@int$SYMBOL_NO_DESC
+    2$rage::phRopeEdge::SetInitialRestLength@float$SYMBOL_NO_DESC
+    2$rage::phRopeEdge::SetLength@float$SYMBOL_NO_DESC
+    2$rage::phRopeEdge::SetNextEdgeIndex@int$SYMBOL_NO_DESC
+    2$rage::phRopeEdge::SetNextVertexIndex@int$SYMBOL_NO_DESC
+    2$rage::phRopeEdge::SetPredictedCompression@float$SYMBOL_NO_DESC
+    2$rage::phRopeEdge::SetPredictedCurvature@float$SYMBOL_NO_DESC
+    2$rage::phRopeEdge::SetPrevEdgeIndex@int$SYMBOL_NO_DESC
+    2$rage::phRopeEdge::SetPrevVertexIndex@int$SYMBOL_NO_DESC
+    2$rage::phRopeEdge::SetRestLength@float$SYMBOL_NO_DESC
+    2$rage::phRopeImpactData$SYMBOL_NO_DESC
+    2$rage::phRopeImpactData::m_Collider$SYMBOL_NO_DESC
+    2$rage::phRopeImpactData::m_Component$SYMBOL_NO_DESC
+    2$rage::phRopeImpactData::m_Instance$SYMBOL_NO_DESC
+    2$rage::phRopeImpactData::m_VertexIndex$SYMBOL_NO_DESC
+    2$rage::phRopeImpactData::m_WorldNormal$SYMBOL_NO_DESC
+    2$rage::phRopeImpactData::m_WorldPosition$SYMBOL_NO_DESC
+    2$rage::phRopeInstance$SYMBOL_NO_DESC
+    2$rage::phRopeStats$SYMBOL_NO_DESC
+    2$rage::phRopeStats::PF_GROUP@Update$SYMBOL_NO_DESC
+    2$rage::phRopeStats::PF_LINK@PHRope@Update$SYMBOL_NO_DESC
+    2$rage::phRopeStats::PF_TIMER@StressStrainSetup@Update$SYMBOL_NO_DESC
+    2$rage::phRopeStats::PF_TIMER@StressStrainSolve@Update$SYMBOL_NO_DESC
+    2$rage::phRopeStats::PF_TIMER@UpdateRope@Update$SYMBOL_NO_DESC
+    2$rage::phRopeVertex$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::AddMass@float$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::ApplyForce@const Vector3&$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::ApplyImpulse@const Vector3&$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::CheckAwake@float@float@const$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::CollideVertex@const Vector3&@float@const Vector3&$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::ControlFreeze$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::ControlVertex@const Vector3&@const Vector3&$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::GetCollisionDelPos@const$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::GetCollisionDelVel@const$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::GetControlledDelPos2@const$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::GetControlledDelVel2@const$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::GetForce@const$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::GetImpulse@const$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::GetInitialPosition@const$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::GetInvMass@const$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::GetMass@const$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::GetNextVertexIndex@const$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::GetPosition@const$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::GetVelocity@const$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::Init@int$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::InitForSampling@float$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::InitForUpdating@const Vector3&@float$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::m_AppliedForce$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::m_Colliding$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::m_CollisionDelPos$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::m_CollisionDelVel$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::m_CollisionNormal$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::m_CollisionNormalSpeed$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::m_CollisionSubDelPos$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::m_CollisionSubDelVel$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::m_Controlled$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::m_ControlledDelPos$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::m_ControlledDelVel$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::m_ControlledSubDelPos$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::m_ControlledSubDelVel$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::m_DelForce$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::m_DelPosition$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::m_DelVelocity$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::m_Force$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::m_Impulse$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::m_InitialMass$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::m_InitialNextVertex$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::m_InitialPosition$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::m_InvMass$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::m_Mass$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::m_NextVertex$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::m_Position$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::m_PrevPosition$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::m_PrevVelocity$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::m_StayControlled$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::m_Velocity$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::PostUpdate$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::PreUpdate@float@float$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::Reset$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::SetForce@const Vector3&$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::SetImpulse@const Vector3&$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::SetInitialMass@float$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::SetInitialNextVertex@int$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::SetInitialPosition@const Vector3&$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::SetMass@float$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::SetNextVertex@int$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::SetPosition@const Vector3&$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::SetVelocity@const Vector3&$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::StayControlled@bool$SYMBOL_NO_DESC
+    2$rage::phRopeVertex::Update@float@float$SYMBOL_NO_DESC
+    2$rage::phSmallTriangle$SYMBOL_NO_DESC
+    2$rage::phSmallTriangle::m_NeighboringPolygons$SYMBOL_NO_DESC
+    2$rage::phSmallTriangle::m_UnitNormal$SYMBOL_NO_DESC
+    2$rage::phSmallTriangle::m_VertexIndices$SYMBOL_NO_DESC
+    2$rage::phSpring$SYMBOL_NO_DESC
+    2$rage::phSpring::AttachToOther@const Vector3&$SYMBOL_NO_DESC
+    2$rage::phSpring::GetOtherAttachment@const$SYMBOL_NO_DESC
+    2$rage::phSpring::GetOtherAttachmentPtr$SYMBOL_NO_DESC
+    2$rage::phSpring::GetSpringConstant@const$SYMBOL_NO_DESC
+    2$rage::phSpring::GetSpringDampening@const$SYMBOL_NO_DESC
+    2$rage::phSpring::GetSpringDampeningPtr$SYMBOL_NO_DESC
+    2$rage::phSpring::GetSpringLength@const$SYMBOL_NO_DESC
+    2$rage::phSpring::GetSpringLengthPtr$SYMBOL_NO_DESC
+    2$rage::phSpring::GetThisAttachment@const$SYMBOL_NO_DESC
+    2$rage::phSpring::GetThisAttachmentPtr$SYMBOL_NO_DESC
+    2$rage::phSpring::SetOtherAttachment@Vector3 &$SYMBOL_NO_DESC
+    2$rage::phSpring::SetSpringConstant@float$SYMBOL_NO_DESC
+    2$rage::phSpring::SetSpringDampening@float$SYMBOL_NO_DESC
+    2$rage::phSpring::SetSpringLength@float$SYMBOL_NO_DESC
+    2$rage::phSpring::SetThisAttachment@Vector3 &$SYMBOL_NO_DESC
+    2$rage::phSpringAninmatedAttachment$SYMBOL_NO_DESC
+    2$rage::phSpringAninmatedAttachment::AttachToOther@const Vector3&$SYMBOL_NO_DESC
+    2$rage::phSpringAninmatedAttachment::GetOtherAttachment@const$SYMBOL_NO_DESC
+    2$rage::phSpringAninmatedAttachment::GetOtherAttachmentPtr$SYMBOL_NO_DESC
+    2$rage::phSpringAninmatedAttachment::GetSpringConstant@const$SYMBOL_NO_DESC
+    2$rage::phSpringAninmatedAttachment::GetSpringDampening@const$SYMBOL_NO_DESC
+    2$rage::phSpringAninmatedAttachment::GetSpringDampeningPtr$SYMBOL_NO_DESC
+    2$rage::phSpringAninmatedAttachment::GetSpringLength@const$SYMBOL_NO_DESC
+    2$rage::phSpringAninmatedAttachment::GetSpringLengthPtr$SYMBOL_NO_DESC
+    2$rage::phSpringAninmatedAttachment::GetThisAttachment@const$SYMBOL_NO_DESC
+    2$rage::phSpringAninmatedAttachment::GetThisAttachmentPtr$SYMBOL_NO_DESC
+    2$rage::phSpringAninmatedAttachment::SetOtherAttachment@Vector3 &$SYMBOL_NO_DESC
+    2$rage::phSpringAninmatedAttachment::SetSpringConstant@float$SYMBOL_NO_DESC
+    2$rage::phSpringAninmatedAttachment::SetSpringDampening@float$SYMBOL_NO_DESC
+    2$rage::phSpringAninmatedAttachment::SetSpringLength@float$SYMBOL_NO_DESC
+    2$rage::phSpringAninmatedAttachment::SetThisAttachment@Vector3 &$SYMBOL_NO_DESC
+    2$rage::phVelocityField$SYMBOL_NO_DESC
+    2$rage::phVelocityField::~phVelocityField$SYMBOL_NO_DESC
+    2$rage::phVelocityField::AddForce@int@int@const Vector3&$SYMBOL_NO_DESC
+    2$rage::phVelocityField::GetResolution@const$SYMBOL_NO_DESC
+    2$rage::phVelocityField::GetVelocity@int@int@const$SYMBOL_NO_DESC
+    2$rage::phVelocityField::Init@int@float@float@phvfBoundary$SYMBOL_NO_DESC
+    2$rage::phVelocityField::phVelocityField$SYMBOL_NO_DESC
+    2$rage::phVelocityField::phvfBoundary$SYMBOL_NO_DESC
+    2$rage::phVelocityField::phvfBoundary::phvfbBounce$SYMBOL_NO_DESC
+    2$rage::phVelocityField::phvfBoundary::phvfbZero$SYMBOL_NO_DESC
+    2$rage::phVelocityField::Update$SYMBOL_NO_DESC
+    2$rage::phVerletCloth$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::~phVerletCloth$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::AddCollidableFringeHelper@int@phClothConnectivityData *@int@int@bool@const Vector3&$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::ApplyEdgeInfluencePredictor@Vector3 *$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::CacheContact@int@const Vector3 &@float@const Vector3 *$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::CalcBoundingVolume$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::CalcuateVertexNormals@Vector3*@phClothConnectivityData *$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::CollideWithBody@const phBoundPolyhedron&@const Vector3&@const Vector3&@u16$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::CountEdges@const phPolygon*@int$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::DECLARE_PLACE@phVerletCloth$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::DeclareStruct@datTypeStruct &$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::DetectAndEnforceListPreIntegration@phInstDatRefArray&@phColliderDatRefArray&$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::DetectAndEnforceOneCapsule@const phBoundCapsule*@int@const Vector3&@const Vector3&@u16$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::DetectAndEnforceOneTaperedCapsule@const phBoundTaperedCapsule*@int@const Vector3&@const Vector3&@u16$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::enum@1::FRICTION_RESPONSE_DYNAMIC$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::enum@1::FRICTION_RESPONSE_NONE$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::FindTrianglesBelowVerts@const phBoundPolyhedron&$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::GetClothData$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::GetCollisionBodyLastMatrix$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::GetEdgeData@int$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::GetMoveWithBodyVector$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::GetNumEdges@const$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::GetTuning@phVerletClothTuneData &$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::Init$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::InitEdgeData@const float *$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::InitSimpleData$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::InstallExternalCollisionCallback@datCallback *$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::InstanceFromTemplate@const phVerletCloth &$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::m_BendSpringLengthScale$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::m_BendSprings$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::m_BendSpringStiffness$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::m_BodyMoveAccelFactor$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::m_BodyMoveDamping$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::m_boundPart_prevTcurr$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::m_ClothData$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::m_CollidableEdges$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::m_CollisionBodyLastLastPosition$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::m_CollisionBodyLastMatrix$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::m_collisionMass$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::m_CompressionStiffnessScale$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::m_currentBoundPart$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::m_Damping$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::m_EdgeStrain$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::m_FrictionConst$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::m_InfluencePredictor$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::m_InfluenceVerts$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::m_LinearDeformationDamping$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::m_MoveWithBodyVector$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::m_nIterationsPerBendCalculation$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::m_nIterationsPerCollision$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::m_nPin$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::m_NumEdges$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::m_NumVertices$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::m_OverRelaxationConstant$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::m_pad1$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::m_pad2$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::m_partsList$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::m_partsVertLists$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::m_PrevTimeStep$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::m_sphereRadius$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::m_StaticCling$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::m_UseBendSprings$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::m_UseComplexPartsVertListFilter$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::m_UsePreIntegrationCollision$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::m_VertexDetectionRadius$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::m_VertexRadius$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::MoveClothWithBody$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::phVerletCloth$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::phVerletCloth@class datResource&$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::PreIntCollideWithBound@const phBound*@const Matrix34&@const Matrix34&@const Vector3&@const Vector3&$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::ProbeWithBody@const phBoundPolyhedron&@const Matrix34&@const Matrix34&$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::Reset$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::ResetBodyPosition$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::SetBodyPartLastMatrices$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::SetBoundVertexList@int@const bool*@int$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::SetCollisionBodyLastMatrix@const Matrix34&$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::SetUsePreIntegrationCollision@bool$SYMBOL_NO_DESC
+    2$rage::phVerletCloth::Tune@const phVerletClothTuneData &@phClothConnectivityData *$SYMBOL_NO_DESC
+    2$rage::phVerletClothTuneData$SYMBOL_NO_DESC
+    2$rage::phVerletClothTuneData::~phVerletClothTuneData$SYMBOL_NO_DESC
+    2$rage::phVerletClothTuneData::AddWidgets@bkBank&$SYMBOL_NO_DESC
+    2$rage::phVerletClothTuneData::DestroyWidgets@bkBank &$SYMBOL_NO_DESC
+    2$rage::phVerletClothTuneData::Dirty$SYMBOL_NO_DESC
+    2$rage::phVerletClothTuneData::enum@1::kMaxFileNameSize$SYMBOL_NO_DESC
+    2$rage::phVerletClothTuneData::enum@1::kTuningPathMaxSize$SYMBOL_NO_DESC
+    2$rage::phVerletClothTuneData::GetDirty$SYMBOL_NO_DESC
+    2$rage::phVerletClothTuneData::GetFileName@const$SYMBOL_NO_DESC
+    2$rage::phVerletClothTuneData::GetForcedTuningPath$SYMBOL_NO_DESC
+    2$rage::phVerletClothTuneData::GetNumIterations$SYMBOL_NO_DESC
+    2$rage::phVerletClothTuneData::GetNumIterationsPerCollision$SYMBOL_NO_DESC
+    2$rage::phVerletClothTuneData::Load$SYMBOL_NO_DESC
+    2$rage::phVerletClothTuneData::LoadFromFile@fiTokenizer&$SYMBOL_NO_DESC
+    2$rage::phVerletClothTuneData::m_BendSpringStiffness$SYMBOL_NO_DESC
+    2$rage::phVerletClothTuneData::m_BodyMoveAccelFactor$SYMBOL_NO_DESC
+    2$rage::phVerletClothTuneData::m_BodyMoveDamping$SYMBOL_NO_DESC
+    2$rage::phVerletClothTuneData::m_ClothToReceiveChanges$SYMBOL_NO_DESC
+    2$rage::phVerletClothTuneData::m_collisionMass$SYMBOL_NO_DESC
+    2$rage::phVerletClothTuneData::m_CompressionStiffnessScale$SYMBOL_NO_DESC
+    2$rage::phVerletClothTuneData::m_Damping$SYMBOL_NO_DESC
+    2$rage::phVerletClothTuneData::m_dirty$SYMBOL_NO_DESC
+    2$rage::phVerletClothTuneData::m_fileName$SYMBOL_NO_DESC
+    2$rage::phVerletClothTuneData::m_FrictionMu$SYMBOL_NO_DESC
+    2$rage::phVerletClothTuneData::m_LinearDeformationDamping$SYMBOL_NO_DESC
+    2$rage::phVerletClothTuneData::m_nIterations$SYMBOL_NO_DESC
+    2$rage::phVerletClothTuneData::m_nIterationsPerBendCalculation$SYMBOL_NO_DESC
+    2$rage::phVerletClothTuneData::m_nIterationsPerCollision$SYMBOL_NO_DESC
+    2$rage::phVerletClothTuneData::m_OverRelaxationConstant$SYMBOL_NO_DESC
+    2$rage::phVerletClothTuneData::m_PinningScale$SYMBOL_NO_DESC
+    2$rage::phVerletClothTuneData::m_StaticCling$SYMBOL_NO_DESC
+    2$rage::phVerletClothTuneData::m_VertexRadius$SYMBOL_NO_DESC
+    2$rage::phVerletClothTuneData::m_widgetInitialized$SYMBOL_NO_DESC
+    2$rage::phVerletClothTuneData::OnBankChange$SYMBOL_NO_DESC
+    2$rage::phVerletClothTuneData::phVerletClothTuneData$SYMBOL_NO_DESC
+    2$rage::phVerletClothTuneData::phVerletClothTuneData@class datResource &$SYMBOL_NO_DESC
+    2$rage::phVerletClothTuneData::ResetClothToReceiveChanges$SYMBOL_NO_DESC
+    2$rage::phVerletClothTuneData::ResetTuneDataParentNotifier$SYMBOL_NO_DESC
+    2$rage::phVerletClothTuneData::Save$SYMBOL_NO_DESC
+    2$rage::phVerletClothTuneData::SaveToFile@fiAsciiTokenizer&$SYMBOL_NO_DESC
+    2$rage::phVerletClothTuneData::SetClothToReceiveChanges@phVerletCloth*$SYMBOL_NO_DESC
+    2$rage::phVerletClothTuneData::SetDirty@bool$SYMBOL_NO_DESC
+    2$rage::phVerletClothTuneData::SetFileName@const char *$SYMBOL_NO_DESC
+    2$rage::phVerletClothTuneData::SetForcedTuningPath@const char*$SYMBOL_NO_DESC
+    2$rage::phVerletClothTuneData::SetTuneDataParentNotifier@const TuneDataParentNotifier&$SYMBOL_NO_DESC
+    2$rage::phVerletClothTuneData::sm_ForcedTuningPath$SYMBOL_NO_DESC
+    2$rage::RELOAD_TASK_BINARY$SYMBOL_NO_DESC
+    2$rage::RELOAD_TASK_DECLARE$SYMBOL_NO_DESC
+    2$rage::s_ExplosionCount$SYMBOL_NO_DESC
+    2$rage::shareData$SYMBOL_NO_DESC
+    2$rage::SWAP$SYMBOL_NO_DESC
+    2$rage::sysTaskFunc$SYMBOL_NO_DESC
+    2$rage::sysTaskHandle$SYMBOL_NO_DESC
+    2$rage::sysTaskHeader::Func$SYMBOL_NO_DESC
+    2$rage::sysTaskHeader::Name$SYMBOL_NO_DESC
+    2$rage::sysTaskHeader::Parameters$SYMBOL_NO_DESC
+    2$rage::sysTaskParameters$SYMBOL_NO_DESC
+    2$rage::sysTaskParameters::Input$SYMBOL_NO_DESC
+    2$rage::sysTaskParameters::Output$SYMBOL_NO_DESC
+    2$rage::sysTaskParameters::sysTaskParameters$SYMBOL_NO_DESC
+    2$rage::sysTaskParameters::UserData$SYMBOL_NO_DESC
+    2$rage::sysTaskParameters::UserData@1::asFloat$SYMBOL_NO_DESC
+    2$rage::sysTaskParameters::UserData@1::asInt$SYMBOL_NO_DESC
+    2$rage::sysTaskParameters::UserData@1::asPtr$SYMBOL_NO_DESC
+    2$rage::sysTaskParameters::UserData@1::asUInt$SYMBOL_NO_DESC
+    2$rage::sysTaskParameters::UserDataCount$SYMBOL_NO_DESC
+    2$rage::TASK_INTERFACE$SYMBOL_NO_DESC
+    2$rage::TASK_INTERFACE_PARAMS$SYMBOL_NO_DESC
+    2$rage::TASK_INTERFACE_PARAMS_PASS$SYMBOL_NO_DESC
+    2$rage::TASK_INTERFACE_RELOADABLE$SYMBOL_NO_DESC
+    2$rage::TASK_MAX_READ_ONLY$SYMBOL_NO_DESC
+    2$rage::TASK_MAX_USER_DATA$SYMBOL_NO_DESC
+    2$rage::TuneDataParentNotifier$SYMBOL_NO_DESC
+    2$rage::UpdateEdges@int@Vector3* RESTRICT@const phEdgeData* RESTRICT@const float$SYMBOL_NO_DESC
+    2$rage::v3eps$SYMBOL_NO_DESC
+    2$rage::VEC3_EPSILON@FLT_EPSILON@FLT_EPSILON@FLT_EPSILON$SYMBOL_NO_DESC
+    2$rage::VEC3_EPSILON@v3eps$SYMBOL_NO_DESC
+    2$rage::VEC3_NEG@-1.0@-1.0@-1.0$SYMBOL_NO_DESC
+    2$rage::XMemCpy$SYMBOL_NO_DESC
+    2$rage::XMemSet$SYMBOL_NO_DESC
+3$__lvlx$SYMBOL_NO_DESC
+3$__lvrx$SYMBOL_NO_DESC
+3$__stvlx$SYMBOL_NO_DESC
+3$__stvrx$SYMBOL_NO_DESC
+3$__vaddfp$SYMBOL_NO_DESC
+3$__vand$SYMBOL_NO_DESC
+3$__vcfsx$SYMBOL_NO_DESC
+3$__vcmpbfp$SYMBOL_NO_DESC
+3$__vcmpeqfp$SYMBOL_NO_DESC
+3$__vcmpequw$SYMBOL_NO_DESC
+3$__vcmpgefp$SYMBOL_NO_DESC
+3$__vcmpgtfp$SYMBOL_NO_DESC
+3$__vcsxwfp$SYMBOL_NO_DESC
+3$__vctsxs$SYMBOL_NO_DESC
+3$__vector4$SYMBOL_NO_DESC
+3$__vexptefp$SYMBOL_NO_DESC
+3$__vlogefp$SYMBOL_NO_DESC
+3$__vmaddfp$SYMBOL_NO_DESC
+3$__vmaxfp$SYMBOL_NO_DESC
+3$__vminfp$SYMBOL_NO_DESC
+3$__vmrghw$SYMBOL_NO_DESC
+3$__vmrglw$SYMBOL_NO_DESC
+3$__vmulfp$SYMBOL_NO_DESC
+3$__vnmsubfp$SYMBOL_NO_DESC
+3$__vor$SYMBOL_NO_DESC
+3$__vpkuwum$SYMBOL_NO_DESC
+3$__vrefp$SYMBOL_NO_DESC
+3$__vrfin$SYMBOL_NO_DESC
+3$__vrfip$SYMBOL_NO_DESC
+3$__vrfiz$SYMBOL_NO_DESC
+3$__vrsqrtefp$SYMBOL_NO_DESC
+3$__vsel$SYMBOL_NO_DESC
+3$__vsldoi$SYMBOL_NO_DESC
+3$__vspltw$SYMBOL_NO_DESC
+3$__vsubfp$SYMBOL_NO_DESC
+3$__vupkhsb$SYMBOL_NO_DESC
+3$__vupkhsh$SYMBOL_NO_DESC
+3$__vxor$SYMBOL_NO_DESC
+3$_CountLeadingZeros$SYMBOL_NO_DESC
+3$_CountLeadingZeros64$SYMBOL_NO_DESC
+3$_cvector4$SYMBOL_NO_DESC
+3$_hvector4$SYMBOL_NO_DESC
+3$_uvector4$SYMBOL_NO_DESC
+3$_vall1$SYMBOL_NO_DESC
+3$_vequalfp$SYMBOL_NO_DESC
+3$_vgequalfp$SYMBOL_NO_DESC
+3$_vgreaterfp$SYMBOL_NO_DESC
+3$_vlequalfp$SYMBOL_NO_DESC
+3$_vlessfp$SYMBOL_NO_DESC
+3$_vmuleq$SYMBOL_NO_DESC
+3$_vnegeq$SYMBOL_NO_DESC
+3$_vscalar$SYMBOL_NO_DESC
+3$_vsplatf$SYMBOL_NO_DESC
+3$BAD_INDEX_U16$SYMBOL_NO_DESC
+3$BEND_DAMPING_N$SYMBOL_NO_DESC
+3$BEND_DAMPING_P$SYMBOL_NO_DESC
+3$BEND_STRENGTH_N$SYMBOL_NO_DESC
+3$BEND_STRENGTH_P$SYMBOL_NO_DESC
+3$CLOTH_RESTITUTION$SYMBOL_NO_DESC
+3$DECLARE_TASK_INTERFACE@UpdateEdges$SYMBOL_NO_DESC
+3$DEFAULT_AIR_FRICTION$SYMBOL_NO_DESC
+3$DEFAULT_MAX_NUM_EDGES$SYMBOL_NO_DESC
+3$DEFAULT_MAX_NUM_VERTS$SYMBOL_NO_DESC
+3$DEFAULT_MAX_SLEEPING_DEL_POS$SYMBOL_NO_DESC
+3$DEFAULT_MAX_SLEEPING_DEL_VEL$SYMBOL_NO_DESC
+3$ENABLE_SURFACE_NOISE$SYMBOL_NO_DESC
+3$ENABLE_SURFACE_REACTION$SYMBOL_NO_DESC
+3$ERROR_TOLERANCE_SQ$SYMBOL_NO_DESC
+3$fcnUpdateEdges$SYMBOL_NO_DESC
+3$fcnUpdateEdgesExtra$SYMBOL_NO_DESC
+3$MATH_INTRINSICS_H$SYMBOL_NO_DESC
+3$MAX_EDGES_ON_VERTEX$SYMBOL_NO_DESC
+3$MAX_NO_COLLIDE_PARTS$SYMBOL_NO_DESC
+3$MAX_NUM_HELD_VERTICES$SYMBOL_NO_DESC
+3$MAX_NUM_ITERATIONS$SYMBOL_NO_DESC
+3$MAX_NUM_PENDANTS$SYMBOL_NO_DESC
+3$MIN_VERTEX_DIST$SYMBOL_NO_DESC
+3$QR_ROUND$SYMBOL_NO_DESC
+3$s_FrameCount$SYMBOL_NO_DESC
+3$s_UpdateTime$SYMBOL_NO_DESC
+3$STRETCH_DAMPING$SYMBOL_NO_DESC
+3$STRETCH_STRENGTH$SYMBOL_NO_DESC
+3$SYSTEM_TASKHEADER_H$SYMBOL_NO_DESC
+3$TWIST_DAMPING$SYMBOL_NO_DESC
+3$TWIST_STRENGTH$SYMBOL_NO_DESC
+3$UpdateEdges_Input$SYMBOL_NO_DESC
+3$USE_DEBUG_PANEL$SYMBOL_NO_DESC
+3$USE_LAGRANGE_MULT$SYMBOL_NO_DESC
+3$USING_VERLET_CLOTH$SYMBOL_NO_DESC
+3$V4CAST$SYMBOL_NO_DESC
+3$V4VERSION$SYMBOL_NO_DESC
+3$VEC_PERM_W$SYMBOL_NO_DESC
+3$VEC_PERM_Y$SYMBOL_NO_DESC
+3$VEC_PERM_Z$SYMBOL_NO_DESC
+3$VERLET_BOUNDING_SPHERE_BLOAT$SYMBOL_NO_DESC
+3$VERLET_IMPLICIT_PREDICTOR_STIFFNESS$SYMBOL_NO_DESC
+3$VERLET_IMPLICIT_PREDICTOR_VERTEX_MASS_INV$SYMBOL_NO_DESC
+3$VERLET_STRAIN_SCALE$SYMBOL_NO_DESC
+3$VERLET_STRAIN_THRESHOLD$SYMBOL_NO_DESC
+3$VERLET_TAU$SYMBOL_NO_DESC

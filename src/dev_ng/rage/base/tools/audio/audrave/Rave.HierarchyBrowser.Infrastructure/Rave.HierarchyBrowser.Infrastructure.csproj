@@ -1,0 +1,92 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{4FEEB691-E81F-4E62-BC99-A30C7E182187}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Rave.HierarchyBrowser.Infrastructure</RootNamespace>
+    <AssemblyName>Rave.HierarchyBrowser.Infrastructure</AssemblyName>
+    <TargetFrameworkVersion>v4.6.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.Practices.ServiceLocation, Version=1.3.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\CommonServiceLocator.1.3\lib\portable-net4+sl5+netcore45+wpa81+wp8\Microsoft.Practices.ServiceLocation.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Annotations\ObjectAnnotation.cs" />
+    <Compile Include="Annotations\ObjectAnnotationNode.cs" />
+    <Compile Include="Enums\HierarchyBrowserModes.cs" />
+    <Compile Include="Enums\PropertyViewMode.cs" />
+    <Compile Include="Interfaces\ICategoriesMessageListener.cs" />
+    <Compile Include="Interfaces\IHierarchyBrowser.cs" />
+    <Compile Include="Nodes\AnnotationGroupNode.cs" />
+    <Compile Include="Nodes\AnnotationNode.cs" />
+    <Compile Include="Nodes\HierarchyNode.cs" />
+    <Compile Include="Nodes\ObjectNode.cs" />
+    <Compile Include="Nodes\ObjectRefNode.cs" />
+    <Compile Include="Nodes\TemplateNode.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Rave.Plugins.Infrastructure\Rave.Plugins.Infrastructure.csproj">
+      <Project>{31444A1D-E713-403E-A109-4A34F81E5F31}</Project>
+      <Name>Rave.Plugins.Infrastructure</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Rave.RemoteControl.Infrastructure\Rave.RemoteControl.Infrastructure.csproj">
+      <Project>{DACD5B4F-6639-44C5-AB4C-3930BEC757A6}</Project>
+      <Name>Rave.RemoteControl.Infrastructure</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Rave.TypeDefinitions.Infrastructure\Rave.TypeDefinitions.Infrastructure.csproj">
+      <Project>{18793721-B663-41EC-9BBD-22FC3E581FC5}</Project>
+      <Name>Rave.TypeDefinitions.Infrastructure</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Rave.Types.Infrastructure\Rave.Types.Infrastructure.csproj">
+      <Project>{BDA0A3F9-DAC8-49D8-B501-1C41CEC71575}</Project>
+      <Name>Rave.Types.Infrastructure</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

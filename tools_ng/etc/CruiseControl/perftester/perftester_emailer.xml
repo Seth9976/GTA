@@ -1,0 +1,14 @@
+
+<cb:scope xmlns:cb="urn:ccnet.config.builder">
+	<cb:scope
+		smoke="fps"
+		variant="_emailer"
+		triggers_file = "$(game_include_dir)\$(function)\$(function)_emailer_triggers.xml"
+		tasks_file = "$(game_include_dir)\$(function)\$(function)_emailer_tasks.xml"
+		report_name="PerBuildLabel"
+		source_control_file   ="$(game_include_dir)\$(function)\$(function)_emailer_source_control.xml">
+		
+		<cb:include href="$(base_file)"/>
+		
+	</cb:scope>
+</cb:scope>

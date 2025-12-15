@@ -1,0 +1,172 @@
+<!DOCTYPE UI><UI version="3.1" stdsetdef="1">
+<class>ListViewItemCreator</class>
+<widget class="QWidget">
+    <property name="name">
+        <cstring>ListViewItemCreator</cstring>
+    </property>
+    <property name="geometry">
+        <rect>
+            <x>0</x>
+            <y>0</y>
+            <width>380</width>
+            <height>296</height>
+        </rect>
+    </property>
+    <property name="sizePolicy">
+        <sizepolicy>
+            <hsizetype>5</hsizetype>
+            <vsizetype>5</vsizetype>
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+        </sizepolicy>
+    </property>
+    <property name="caption">
+        <string>TracksListView</string>
+    </property>
+    <grid>
+        <property name="name">
+            <cstring>unnamed</cstring>
+        </property>
+        <widget class="QListView" row="2" column="0">
+            <column>
+                <property name="text">
+                    <string>Item</string>
+                </property>
+                <property name="clickable">
+                    <bool>false</bool>
+                </property>
+                <property name="resizable">
+                    <bool>true</bool>
+                </property>
+            </column>
+            <property name="name">
+                <cstring>listView</cstring>
+            </property>
+        </widget>
+        <widget class="QLabel" row="0" column="0">
+            <property name="name">
+                <cstring>groupName</cstring>
+            </property>
+            <property name="text">
+                <string>Class</string>
+            </property>
+        </widget>
+        <widget class="QLayoutWidget" row="1" column="0">
+            <property name="name">
+                <cstring>layout4</cstring>
+            </property>
+            <hbox>
+                <property name="name">
+                    <cstring>unnamed</cstring>
+                </property>
+                <widget class="QComboBox">
+                    <property name="name">
+                        <cstring>itemDisplay</cstring>
+                    </property>
+                    <property name="sizePolicy">
+                        <sizepolicy>
+                            <hsizetype>3</hsizetype>
+                            <vsizetype>0</vsizetype>
+                            <horstretch>0</horstretch>
+                            <verstretch>0</verstretch>
+                        </sizepolicy>
+                    </property>
+                    <property name="minimumSize">
+                        <size>
+                            <width>50</width>
+                            <height>21</height>
+                        </size>
+                    </property>
+                    <property name="maximumSize">
+                        <size>
+                            <width>32767</width>
+                            <height>21</height>
+                        </size>
+                    </property>
+                </widget>
+                <widget class="QPushButton">
+                    <property name="name">
+                        <cstring>createButton</cstring>
+                    </property>
+                    <property name="sizePolicy">
+                        <sizepolicy>
+                            <hsizetype>3</hsizetype>
+                            <vsizetype>0</vsizetype>
+                            <horstretch>0</horstretch>
+                            <verstretch>0</verstretch>
+                        </sizepolicy>
+                    </property>
+                    <property name="minimumSize">
+                        <size>
+                            <width>21</width>
+                            <height>21</height>
+                        </size>
+                    </property>
+                    <property name="maximumSize">
+                        <size>
+                            <width>70</width>
+                            <height>21</height>
+                        </size>
+                    </property>
+                    <property name="text">
+                        <string>Create</string>
+                    </property>
+                </widget>
+            </hbox>
+        </widget>
+    </grid>
+</widget>
+<connections>
+    <connection>
+        <sender>createButton</sender>
+        <signal>clicked()</signal>
+        <receiver>ListViewItemCreator</receiver>
+        <slot>newItemFromItemDisplay()</slot>
+    </connection>
+    <connection>
+        <sender>listView</sender>
+        <signal>rightButtonClicked(QListViewItem*,const QPoint&amp;,int)</signal>
+        <receiver>ListViewItemCreator</receiver>
+        <slot>activatePopUp(QListViewItem*,const QPoint&amp;)</slot>
+    </connection>
+    <connection>
+        <sender>listView</sender>
+        <signal>selectionChanged(QListViewItem*)</signal>
+        <receiver>ListViewItemCreator</receiver>
+        <slot>itemSelected(QListViewItem*)</slot>
+    </connection>
+    <connection>
+        <sender>listView</sender>
+        <signal>currentChanged(QListViewItem*)</signal>
+        <receiver>ListViewItemCreator</receiver>
+        <slot>itemSelected(QListViewItem*)</slot>
+    </connection>
+</connections>
+<includes>
+    <include location="global" impldecl="in implementation">qpopupmenu.h</include>
+</includes>
+<forwards>
+    <forward>class QPopupMenu</forward>
+</forwards>
+<variables>
+    <variable>QPopupMenu* m_PopUpMenu;</variable>
+</variables>
+<slots>
+    <slot>newItemFromItemDisplay()</slot>
+    <slot>deleteItem()</slot>
+    <slot>copyItem()</slot>
+    <slot>cutItem()</slot>
+    <slot>pasteItem()</slot>
+    <slot>moveItem()</slot>
+    <slot>refreshItems()</slot>
+    <slot>activatePopUp(QListViewItem * item, const QPoint &amp; position)</slot>
+    <slot specifier="pure virtual">itemSelected( QListViewItem * )</slot>
+    <slot>convertToSpawn()</slot>
+</slots>
+<functions>
+    <function access="private" specifier="non virtual">init()</function>
+    <function>newItem( QString &amp; itemName )</function>
+</functions>
+<pixmapinproject/>
+<layoutdefaults spacing="6" margin="11"/>
+</UI>

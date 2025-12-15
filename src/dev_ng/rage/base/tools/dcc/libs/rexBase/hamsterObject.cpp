@@ -1,0 +1,1 @@
+#include "rexBase/hamsterObject.h"

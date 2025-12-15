@@ -1,0 +1,9 @@
+<tasks xmlns:cb="urn:ccnet.config.builder">		
+	<exec 	executable="$(RS_TOOLSBIN)\ReportGenerator\ReportGenerator.exe" 
+			buildArgs="--level $(main_level) --reports RDUGraph --nopopups --outputdir $(RS_ASSETS)\reports --p4edit --p4submit --cldesc &quot;Daily outsource reports&quot; --skiplevelload"
+			baseDirectory="$(base_dir)\$(game)"  
+			description="Creating outsource reports"
+			abortOnFail="true"			
+			buildTimeoutSeconds="600" />
+</tasks>
+

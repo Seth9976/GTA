@@ -1,0 +1,70 @@
+
+
+<!DOCTYPE html>
+<html>
+
+<head>
+	<title>Universal Log Web Viewer</title>
+	<meta charset="utf-8" />
+	<!-- IE set to latest comp mode -->
+   	<meta http-equiv="X-UA-Compatible" content="IE=edge" >
+	
+	<link rel="shortcut icon" href="../images/rockstar.png" />
+	
+	<!-- JQuery and JQuery UI -->
+	<script type="text/javascript" src="../js/libs/jquery-1.8.2.min.js"></script>
+	<script type="text/javascript" src="../libs/jquery-ui-1.8.23/js/jquery-ui-1.8.23.custom.min.js"></script>
+	<link rel="stylesheet" type="text/css" href="../libs/jquery-ui-1.8.23/css/ui-lightness/jquery-ui-1.8.23.custom.css" />	
+	
+	<!-- Detect and old browsers  before loading any new libraries that will crash IE -->
+	<script type="text/javascript" src="/js/detect_browser_error.js"></script>
+	
+	<!-- d3js -->
+	<script type="text/javascript" src="../js/libs/d3.v2.js"></script>
+	
+	<!-- generic stats functions -->
+	<script type="text/javascript" src="/shared/js/generic.js"></script>
+	
+	<!-- blockUI plugin -->
+	<script type="text/javascript" src="/js/libs/jquery.blockUI.js"></script>
+	
+	<!-- JQuery Tablesorter -->
+	<script type="text/javascript" src="../js/libs/jquery.tablesorter.min.js"></script>
+
+	<link rel="stylesheet" type="text/css" href="css/ulogs.css" />
+	<script type="text/javascript" src="js/ulogs.js"></script>
+</head>
+
+<body>
+	
+	<div id="header">
+		
+		<input type="checkbox" id="errors" checked="checked" />
+		<label for="errors" class="error">Errors</label>
+		
+		<input type="checkbox" id="warnings" checked="checked" />
+		<label for="warnings" class="warning">Warnings</label>
+		
+		<input type="checkbox" id="messages" checked="checked" />
+		<label for="messages" class="message">Messages</label>
+		
+		<input type="checkbox" id="debug" checked="checked" />
+		<label for="debug" class="message">Debug Messages</label>
+		
+		<input type="text" id="filter" />
+		
+	</div>
+	
+	<div id="content">
+		<table id="ulogs-table" class="tablesorter">
+		</table>
+	</div>
+
+	<script type="text/javascript">
+		$(document).ready(function() {
+			init();
+		});
+ 	</script>
+</body>
+
+</html>

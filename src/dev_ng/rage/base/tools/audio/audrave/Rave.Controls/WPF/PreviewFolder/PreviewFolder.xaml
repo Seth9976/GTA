@@ -1,0 +1,95 @@
+﻿<UserControl x:Class="Rave.Controls.WPF.PreviewFolder.PreviewFolder"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:model="clr-namespace:Rave.Controls.WPF.PreviewFolder.Model"
+             xmlns:previewFolder="clr-namespace:Rave.Controls.WPF.PreviewFolder"
+             xmlns:wpfToolLib="clr-namespace:WPFToolLib;assembly=WPFToolLib"
+             d:DataContext="{d:DesignInstance previewFolder:PreviewFolderViewModel}"
+             d:DesignHeight="300"
+             d:DesignWidth="300"
+             mc:Ignorable="d">
+    <ContentControl>
+        <ContentControl.Resources>
+
+            <wpfToolLib:BindingProxy x:Key="DataContextProxy" Data="{Binding}" />
+
+            <HierarchicalDataTemplate DataType="{x:Type model:PreviewBank}">
+                <StackPanel Orientation="Horizontal">
+                    <StackPanel.ContextMenu>
+                        <ContextMenu>
+                            <MenuItem Command="{Binding Path=Data.DeleteCommand,
+                                                        Source={StaticResource DataContextProxy}}"
+                                      CommandParameter="{Binding}"
+                                      Header="Remove" />
+                        </ContextMenu>
+
+                    </StackPanel.ContextMenu>
+                    <Path Width="16"
+                          Height="16"
+                          VerticalAlignment="Center"
+                          Data="m 10.769344,10.502077 0,1.405135 -1.0592274,0 0,-2.8102708 -1.0592273,0 0,1.8735138 -1.0592273,0 0,1.405135 -1.059227,0 0,-0.468378 -1.0592271,0 0,-1.405135 -1.0592273,0 0,-2.3418928 -1.0592272,0 0,4.2154058 0,0.936757 0,4.215407 1.0592272,0 0,-2.341893 1.0592273,0 0,-1.405135 1.0592271,0 0,-0.468379 1.059227,0 0,1.405136 1.0592273,0 0,1.873514 1.0592273,0 0,-2.810271 1.0592274,0 0,1.405135 1.059227,0 0,-1.405135 1.059227,0 0,-0.468379 1.059228,0 0,-0.936757 -1.059228,0 0,-0.468378 -1.059227,0 0,-1.405135 z m 1.059227,-10.3043268 -10.5922722,0 c -0.58469343,0 -1.05922724,0.41966711 -1.05922724,0.9367569 l 0,18.7351379 c 0,0.517559 0.47449896,0.936758 1.05922724,0.936758 l 14.8291812,0 c 0.584693,0 1.059227,-0.419199 1.059227,-0.936758 l 0,-14.98811 z m 0,1.4051354 3.707295,3.2786494 -3.707295,0 z m 4.236909,18.2667594 -14.8291812,0 0,-18.7351379 9.5330452,0 0,4.2154063 c 0,0.2590133 0.237267,0.4683784 0.529614,0.4683784 l 4.766522,0 z"
+                          Fill="Black"
+                          Stretch="Fill" />
+                    <TextBlock Margin="3,0,3,0"
+                               VerticalAlignment="Center"
+                               FontWeight="Bold"
+                               Text="{Binding Name}" />
+                    <TextBlock Margin="3,0,0,0"
+                               VerticalAlignment="Center"
+                               FontSize="10"
+                               Text="{Binding BuiltTime}" />
+                </StackPanel>
+            </HierarchicalDataTemplate>
+            <HierarchicalDataTemplate DataType="{x:Type model:PreviewPack}" ItemsSource="{Binding Items}">
+                <StackPanel Orientation="Horizontal">
+                    <StackPanel.ContextMenu>
+                        <ContextMenu>
+                            <MenuItem Command="{Binding Path=Data.DeleteCommand,
+                                                        Source={StaticResource DataContextProxy}}"
+                                      CommandParameter="{Binding}"
+                                      Header="Clear" />
+                        </ContextMenu>
+
+                    </StackPanel.ContextMenu>
+                    <Path Width="16"
+                          Height="16"
+                          VerticalAlignment="Center"
+                          Data="M12,6h20c0.553,0,1-0.447,1-1c0-0.552-0.447-1-1-1H12c-0.553,0-1,0.448-1,1C11,5.553,11.447,6,12,6z M10,10h24    c0.553,0,1-0.447,1-1c0-0.552-0.447-1-1-1H10C9.448,8,9,8.448,9,9C9,9.553,9.448,10,10,10z M36,12H8c-0.553,0-1,0.448-1,1    c0,0.553,0.447,1,1,1h28c0.553,0,1-0.447,1-1C37,12.448,36.553,12,36,12z M43.843,16.494l0.015-0.009l-7.936-15.87    c-0.001-0.004-0.004-0.008-0.005-0.012l-0.06-0.118l-0.015,0.009C35.668,0.204,35.363,0,35,0H9C8.637,0,8.332,0.204,8.157,0.494    L8.143,0.485L8.084,0.604C8.082,0.607,8.079,0.611,8.078,0.615l-7.936,15.87l0.015,0.009C0.066,16.645,0,16.812,0,17v8    c0,0.553,0.447,1,1,1h1v17c0,0.553,0.447,1,1,1h38c0.553,0,1-0.447,1-1V26h1c0.553,0,1-0.447,1-1v-8    C44,16.812,43.934,16.645,43.843,16.494z M9.615,2h24.771l6.999,14H2.615L9.615,2z M40,42H4V26h36V42z M42,24H2v-6h40V24z"
+                          Fill="Black"
+                          Stretch="Fill" />
+                    <TextBlock Margin="3,0,3,0"
+                               VerticalAlignment="Center"
+                               FontWeight="DemiBold"
+                               Text="{Binding Name}"
+                               ToolTip="{Binding Path}" />
+                </StackPanel>
+            </HierarchicalDataTemplate>
+            <HierarchicalDataTemplate DataType="{x:Type model:PreviewPlatform}" ItemsSource="{Binding Items}">
+                <StackPanel Orientation="Horizontal">
+                    <StackPanel.ContextMenu>
+                        <ContextMenu>
+                            <MenuItem Command="{Binding Path=Data.DeleteCommand,
+                                                        Source={StaticResource DataContextProxy}}"
+                                      CommandParameter="{Binding}"
+                                      Header="Clear" />
+                        </ContextMenu>
+
+                    </StackPanel.ContextMenu>
+                    <Path Width="20"
+                          Height="16"
+                          VerticalAlignment="Center"
+                          Data="M31,25c-1.104,0-2,0.896-2,2s0.896,2,2,2s2-0.896,2-2S32.104,25,31,25z M12,20h-2v4H6v2h4v4h2v-4h4v-2h-4V20z M35,21    c-1.104,0-2,0.896-2,2s0.896,2,2,2s2-0.896,2-2S36.104,21,35,21z M33,14h-9.937C23.79,2.01,31,2,31,2c0.553,0,1-0.447,1-1    s-0.447-1-1-1c0,0-9.137,0.011-9.938,14H11C4.925,14,0,18.925,0,25s4.925,11,11,11c3.414,0,6.464-1.555,8.481-3.995h5.037    C26.536,34.445,29.587,36,33,36c6.075,0,11-4.925,11-11S39.075,14,33,14z M33,33.991c-3.117,0-5.862-1.587-7.475-3.995h-7.051    c-1.612,2.408-4.357,3.995-7.475,3.995c-4.966,0-8.991-4.025-8.991-8.991S6.034,16.009,11,16.009c0.002,0,0.005,0,0.007,0h21.986    c0.002,0,0.005,0,0.007,0c4.966,0,8.991,4.025,8.991,8.991S37.966,33.991,33,33.991z"
+                          Fill="Black"
+                          Stretch="Uniform" />
+                    <TextBlock Margin="3,0,3,0"
+                               VerticalAlignment="Center"
+                               FontWeight="DemiBold"
+                               Text="{Binding Name}" />
+                </StackPanel>
+            </HierarchicalDataTemplate>
+        </ContentControl.Resources>
+        <TreeView ItemsSource="{Binding Items}" />
+    </ContentControl>
+</UserControl>

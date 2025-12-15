@@ -1,0 +1,390 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR241 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.2900.3132" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Michael Erickson<BR><B>Sent:</B> Thursday, August 09, 2007 
+3:11 PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> 
+RAGE - WR241 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P><FONT face="Times New Roman">RAGE users,</FONT> </P>
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the WR241 release of RAGE.&nbsp; 
+</FONT><BR><FONT face="Times New Roman" color=#000000>This list is intended to 
+capture changes that end-users of Rage should be aware of – e.g. changes to 
+</FONT><BR><FONT face="Times New Roman" color=#000000>API, functionality, module 
+structure, resource versions, command-lines, code semantics, supported external 
+tools,</FONT><FONT face="Times New Roman" color=#0000ff></FONT> <FONT 
+face="Times New Roman" color=#000000>etc.&nbsp; </FONT></P>
+<P><FONT 
+face="Times New Roman">_____________________________________________</FONT> </P>
+<P><B><FONT face=Arial color=#0000ff>Miscellaneous</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([110471]&nbsp; gcm)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Copied GCM headers from 1.9.0 on SPU side 
+    (to limit how much is affected). </FONT>
+    <LI><FONT face="Times New Roman">Main reason for this was to get fragment 
+    programs running in main memory, because it avoids a bunch of nasty race 
+    conditions trying to synchronize the fifo (in main memory) with the fragment 
+    program cache (formerly in vram). Obviously not ideal since we're already 
+    short on main memory, but for the current implementation we're using less 
+    memory for the fragment cache than we were before for the SPU command 
+    buffer, so we're 1M ahead on main memory and the 4M vram fragment cache is 
+    gone entirely.</FONT> 
+    <LI><FONT face="Times New Roman">Having said all that, the cache size does 
+    affect performance. Here's hoping sony figures out how to make the command 
+    fifo work in vram as well so that we can hoist both back into vram.</FONT> 
+    </LI></UL>
+  <LI><FONT face="Times New Roman">([110856]&nbsp; sample_system system) 
+  Reworked the defragmentation interface again; now it simply allocates the 
+  destination subtree for you but does nothing else, expecting the caller to 
+  free all the source memory after it moves it. This also means that the heap is 
+  always in a usable state. You don't even have to move all of the blocks if you 
+  don't want to, as long as you free the matching destination block instead to 
+  avoid leaks. There's no Begin/End any more, just a single Defragment 
+  call.</FONT> 
+  <LI><FONT face="Times New Roman">([110285]&nbsp; qa overview_scripteditor 
+  CSharpParser ragScriptCompiler ragScriptDebugger ragScriptEditor Properties 
+  ragScriptEditorShared ...)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Big EditorSettings re-organization to 
+      better support multiple languages. </FONT>
+      <LI><FONT face="Times New Roman">Support previous versions of the settings 
+      file better. Keep older versions of the files for backwards compatibility. 
+      Project files are an exception.</FONT> 
+      <LI><FONT face="Times New Roman">Re-wrote the Settings Form.</FONT> 
+    </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([110500]&nbsp; cgb grcore 
+  shadercontrollers)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Reinstated clip planes post-Cgb conversion. 
+    Turned them back on in the wilderness demo too. </FONT>
+    <LI><FONT face="Times New Roman">*** IMPORTANT *** </FONT>
+    <LI><FONT face="Times New Roman">I have had to hack files from the Cell SDK, 
+    please make sure you sync on this if you get any compiler errors about an 
+    unknown member 'clipMask' </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">([110864]&nbsp; bin xbWatson Forms)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/110863?ac=10"><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>110863</FONT></U></B></A><B><U></U></B><U></U><U></U> 
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 110863 by 
+    kbaca@KEVINBACA-001 on 2007/08/08 03:54:21</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Usability 
+      improvements.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>Name and version are now in 
+      the window title.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>Closing an exception/assert 
+      dialog is the same as pressing the "Continue" button.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>Console logs now include a 
+      timestamp to avoid overwriting old logs.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([111011]&nbsp; input)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">(History feature, which based on a total 
+    lack of responses to my email query, must be only used by GTA4, is now off 
+    by default) </FONT>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/110872?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>110872</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 110872 by 
+    adam@ADAMFOWLER-001 on 2007/08/08 06:47:39</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Re-structured ioValue so 
+      history code is optional. 512 bytes per ioValue was a bit excessive</FONT> 
+      </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([111010]&nbsp; file)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/110936?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>110936</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 110936 by 
+    graeme.williamson@graemewilliamson_rage on 2007/08/08 14:17:32</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Implemented FreeSpaceCheck 
+      for Xenon</FONT> <BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tools</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([110967]&nbsp; rageLevelMaya) Made all LOD 
+  textures generated in Gamma 2.2 space</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Graphics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([110450]&nbsp; grcore) Fragment program 
+  patching with memory being managed entirely on the SPU now working (when 
+  SPU_GCM_FIFO is enabled; off by default). As usual, another damned race 
+  condition somwhere so it's glitchy. The new code never attempts to cache 
+  fragment programs like the old code did, since I suspect it doesn't help much 
+  in a real game (although it definitely helps in test situations like 100 rage 
+  males). The glitches basically go away if I make my fragment ucode vram buffer 
+  large enough, so it's some sort of synch problem.</FONT> 
+  <LI><FONT face="Times New Roman">([111025]&nbsp; grcore grmodel rmcore)</FONT> 
+
+  <UL>
+    <LI><FONT face="Times New Roman">Several bugfixes: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Viewport matrix was totally wrong. Now 
+      send the view and projection matrices down to ucode so that it can 
+      generate the correct composite matrices instead of being all zero. </FONT>
+      <LI><FONT face="Times New Roman">Always do a "call" to vertex program; 
+      tried to make it like the PPU but that ended in sorrow because it needed a 
+      bunch of scratch space to hold the copy of the ucode. </FONT>
+      <LI><FONT face="Times New Roman">Track forced technique group and current 
+      lighting mode so that the correct technique is invoked down in ucode. 
+      </FONT>
+      <LI><FONT face="Times New Roman">Improved GPU FIFO disassembly on 
+      SPU</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman">Basic rendering entirely from SPU finally 
+    works again, but lighting is broken, presumably due to broke fragment shader 
+    patching. As usual, this is all disabled by default</FONT> 
+<BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Scripting</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([110374]&nbsp; scriptgui ragScriptCompiler 
+  ragScriptDebugger ragScriptEditor ragScriptEditorShared)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">BUGS FIXED</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">The script file used in the 
+      scrWidgeEditor constructor was wrong. Caused the Rag Script Debugger 
+      widget to load the wrong file first. </FONT>
+      <LI><FONT face="Times New Roman">SemanticParsingService.IsBusy seems to 
+      return true when really nothing should be going on. Would sometimes cause 
+      us to hang during a Project or Rag load forcing us to quit out. 
+      </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">If a script is ABORTED due to a fault, 
+      the Program Counters will remain in place so you know where the Fault 
+      occurred. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">scrWidgetEditor::Exit() now takes a bool 
+      parameter (true if normal exit, otherwise false). </FONT>
+      <LI><FONT face="Times New Roman">scrWidgetEditor::UpdateThreadState(...) 
+      now takes a const char* parameter to provide more detail about the thread 
+      state, including the abort reason. </FONT>
+      <LI><FONT face="Times New Roman">WidgetScriptEditor.Stop() now takes a 
+      bool parameter (true if normal exit, otherwise false).</FONT> 
+      <LI><FONT face="Times New Roman">ScriptEditor.Stop() now takes a bool 
+      parameter (true if normal exit, otherwise false).</FONT> 
+  <BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>AI</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([110839]&nbsp; aicore ainav 
+  ainavigation)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated change #110835 from RDR2 branch: 
+    </FONT>
+    <LI><FONT face="Times New Roman">Updated a bunch of #includes in 
+    navigation-related headers. It used to be the case that aiRefCountingBase 
+    was declared in 'aicore/misc.h', but it was moved to 'aicore/ref.h' quite a 
+    while back. 'aicore/misc.h' was still #including 'aicore/ref.h' so that we 
+    didn't have to touch a bunch of files at the time, but I figured it was time 
+    to to fix it. </FONT>
+    <LI><B><FONT face="Times New Roman">API changes</FONT></B> 
+    <UL>
+      <LI><FONT face="Times New Roman">Code that was deriving from 
+      ai::aiRefCountingBase and (directly or indirectly) #included 
+      'aicore/misc.h' may need to add a #include 'aicore/ref.h' to 
+      compile.</FONT> <BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Networking</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([110518]&nbsp; rline)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Added rlPresenceEventJoinedViaPresence 
+      event. This should disambiguate between joining a session as a result of 
+      receiving an invitation and joining a session as a result of joining 
+      through a gamer's gamer card (join via presence).</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([110514]&nbsp; snet)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">snSession<BR>=========<BR>Removed Join() 
+      </FONT>
+      <LI><FONT face="Times New Roman">Removed privSlot param from GuestCreate() 
+      and replaced with slotType param </FONT>
+      <LI><FONT face="Times New Roman">GuestCreate() is now Join() 
+    </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">BUGFIX</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">snSession::DropGamers() was verifying 
+      that the requesting peer was the host by comparing the requesting peer's 
+      peer address to the host's peer address. </FONT>
+      <LI><FONT face="Times New Roman">Problem was that during a host migration 
+      the host's peer address might not yet be the address of the new host (i.e. 
+      the host making the drop request).</FONT> 
+      <LI><FONT face="Times New Roman">The host's peer address is not updated 
+      until the host migration succeeds.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([110788]&nbsp; rline sample_snet 
+  snet)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">First pass at integrating Gamespy ELO 
+    ratings into rlMatch scoring. Only works for ranked games (appears to 
+    succeed for standard, but nothing actually stored in stats DB). </FONT>
+    <LI><FONT face="Times New Roman">Added "gametype" key when advertising 
+    sessions on Gamespy, so we can tell if session is GAMETYPE_STANDARD or 
+    GAMETYPE_RANKED. </FONT>
+    <LI><FONT face="Times New Roman">Added UI page to sample_session for viewing 
+    skill rankings for Exhibition games.</FONT> 
+    <LI><FONT face="Times New Roman">Updated Atlas for smaple_session (Atlas 
+    generated header/cpp matches now).</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([110966]&nbsp; rline) Implemented PS3 
+  rlSession::NativeChangeAttrs()</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([110569]&nbsp; phbound)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated change #108624 from RDR2 
+    branch:</FONT> 
+    <LI><FONT face="Times New Roman">Made phBound::Load(fiAsciiTokenizer&amp;) 
+    recognize files containing "GRID" as well as "OTGRID", like 
+    phBound::Load(const char*). I made some attempts to reduce this whole code 
+    duplication by making Load(const char*) call Load(fiAsciiTokenizer&amp;), 
+    but it turned into too big of a change when I started looking at the 
+    VERSION_101 loading of phBoundGeometry and encountered another loading 
+    function mess.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([110781]&nbsp; pharticulated) Added an 
+  option to articulated body's InitFromBound to add joints in a chain instead of 
+  all to the root</FONT> 
+  <LI><FONT face="Times New Roman">([110625]&nbsp; fragment) Added a 
+  FRAGMENT_SUPPORT_TYPE_STREAMING to control whether to include fragment type 
+  streaming support in the fragment system. Enabled by default to be consistant 
+  with previous behavior. If disabled, saves 16 bytes per fragInst. Currently 
+  being left enabled to avoid breaking prop resources. </FONT><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Animation</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([110874]&nbsp; 
+  crmotiontree)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Modified blend and addsubtract nodes. Now 
+    both derive from new common base node, crmtNodePair. </FONT>
+    <LI><FONT face="Times New Roman">Main motivation for doing this (aside, from 
+    being a similar re-organsization to crmtNodeN) was to improve 
+    crmtNodeAddSubtract by adding support for weight rates. Addsubtract nodes 
+    also gain the weight modifiers formerly just present in blend nodes. </FONT>
+    <LI><FONT face="Times New Roman">Addsubtract nodes don't support destroy 
+    when complete (or any messages triggered on certian weight values being 
+    achieved) as unlike blends they have no concept of limits to the possible 
+    weights (zero means do nothing, positive add, negative subtract - but it is 
+    possible to have add/subtract weights greater than one). </FONT>
+    <LI><FONT face="Times New Roman">Change requested by Liberty Walker 
+    R*Vancouver. </FONT>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">crmtNodeBlend: Changed interface to 
+      remove use of "blend" and replace with more generic "weight" term (as 
+      functions moved to base class, common to both blends and add/subtracts). 
+      </FONT>
+      <LI><FONT face="Times New Roman">crmtNodeBlend::Get/SetBlend (RENAMED, use 
+      crmtNodePair::Get/SetWeight)<BR>crmtNodeBlend::Get/SetBlendRate (RENAMED, 
+      use 
+      crmtNodePair::Get/SetWeightRate)<BR>crmtNodeBlend::Get/SetBlendModifier 
+      (RENAMED, use 
+      crmtNodePair::Get/SetWeightModifier)<BR>crmtNodeBlend::GetBlendModified 
+      (RENAMED, use crmtNodePair::GetWeightModified)</FONT> 
+  <BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Particles</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([110517]&nbsp; rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Changed behaviour of effect duration 
+</FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">-before, effects would let their events 
+      play out regardless of the tuned effect duration </FONT>
+      <LI><FONT face="Times New Roman">-now when an effect ends, it will stop 
+      its emitter events </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">This was changed because basically duration 
+    min/max had no real affect other than determining the timeframe for which 
+    global keyframes would be interpolated at.</FONT> 
+    <LI><FONT face="Times New Roman">Now Duration min/max actually controls the 
+    duration of the effect (stopping the events from creating more particles 
+    when the effect's time is up)</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([110499]&nbsp; rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added an m_InternalFlags u8 bitset to 
+    ptxeffectinst </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">-this provides better separation from 
+      game level inst flag control (so as to avoid potential conflicts) 
+      </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">Changed behaviour of spawning effects 
+    attached to particles </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">-they no longer use the KEEP_RESERVED 
+      flag </FONT>
+      <LI><FONT face="Times New Roman">-now they make use of the new internal 
+      SPAWN_CONTROLLED flag </FONT>
+      <LI><FONT face="Times New Roman">-effects are now only recycled if the 
+      KEEP_RESERVED flag is not set (and the internal SPAWN_CONTROLLED) flag is 
+      also not set </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">When reset is called on an effectinst -the 
+    inst is only recycled if the KEEP_RESERVED is not set </FONT>
+    <LI><FONT face="Times New Roman">Note that all flag bitsets are cleared when 
+    an instance is pulled off the queue </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">-added 4 user bitset flags to 
+      ptxEffectInst which game level code can make use of (rmptfx will not touch 
+      these flags)</FONT> 
+      <LI><FONT face="Times New Roman">-added handy accessors for these flags 
+      (ptxEffectinst::GetFlag, SetFlag ClearFlag) </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([110175]&nbsp; ptcore system rmptfx)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/110168?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>110168</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 110168 by 
+    tjohnstone@thomjohnston-001 on 2007/08/02 10:26:06</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Better scheduler for 
+      particle draw. Rather than wait for all our task handles (if we run out), 
+      wait any. Also had to increase MAX_WAIT_ANY to MaxTasks on PS3 since we 
+      can potentially have more than 64 task handles to wait on. Still 64 on 
+      Win32 SKUs.</FONT> </LI></UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/110173?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>110173</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 110173 by 
+    tjohnstone@thomjohnston-001 on 2007/08/02 10:31:47</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added 
+      ptxScratchPad::ReportUsage function</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([110949]&nbsp; rmptfx RageSuiteMisc)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added a new way of scheduling SPU jobs. Now 
+    there is an iterator on the PPU that iterates over all emit instances. We 
+    run through this iterator filling up all of the available jobs in the job 
+    list (currently 10), and kick them. </FONT>
+    <LI><FONT face="Times New Roman">When each job finishes, it checks the 
+    iterator on the ppu for more work, then loads those rules and processes the 
+    next set of particles. This way we don't need spurs to schedule the jobs, so 
+    don't need 1 job for each emitinst and/or don't need to wait on any emit 
+    insts before kicking new ones off. </FONT>
+    <LI><FONT face="Times New Roman">If an emitinst can't be processed on the 
+    SPU, the job sets a flag on the emitinst and writes it back to the PPU. In 
+    UpdateFinalize we do another pass over the emit instances checking for that 
+    flag, and process those then (on the PPU)</FONT> 
+    <LI><FONT face="Times New Roman">Future improvements would be to sort the 
+    emitinst list by which rules they use, so we don't have to reload rules 
+    we've already got resident. And we could schedule DMAs better if 
+    needed.</FONT> <BR></LI></UL></LI></UL></BODY></HTML>

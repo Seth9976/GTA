@@ -1,0 +1,2313 @@
+﻿<ad:DockableContent x:Class="Rockstar.MoVE.Components.PropertyEditor.PropertyEditor"
+                    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:ad="clr-namespace:AvalonDock;assembly=AvalonDock"
+                    xmlns:core="clr-namespace:New.Move.Core;assembly=Move.Core"
+                    xmlns:dmcore="clr-namespace:Rockstar.MoVE.Framework.DataModel;assembly=Move.Core"
+                    xmlns:framework="clr-namespace:Rockstar.MoVE.Framework;assembly=Rockstar.MoVE.Framework"
+                    xmlns:fwdm="clr-namespace:Rockstar.MoVE.Framework.DataModel;assembly=Rockstar.MoVE.Framework"
+                    xmlns:local="clr-namespace:Rockstar.MoVE.Components.PropertyEditor"
+                    xmlns:prototypes="clr-namespace:Rockstar.MoVE.Framework.DataModel.Prototypes;assembly=Rockstar.MoVE.Framework"
+                    xmlns:rmc="clr-namespace:Rockstar.MoVE.Components"
+                    xmlns:rsgwin="clr-namespace:RSG.Base.Windows.Controls;assembly=RSG.Base.Windows"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib"
+                    xmlns:utils="clr-namespace:Move.Utils;assembly=Move.Utils"
+                    Name="Editor"
+                    Title="Node Property Editor"
+                    Width="100">
+    <ad:DockableContent.Resources>
+        <!--  Converters  -->
+        <BooleanToVisibilityConverter x:Key="VisibilityOfBool" />
+
+        <local:PropertyFlagConverter x:Key="PropertyFlagConverter" />
+        <core:SyncTypeConverter x:Key="SyncTypeConverter" />
+
+        <!--  Animation  -->
+        <DataTemplate DataType="{x:Type core:AnimationLogicalProperty}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Name="NameColumn"
+                                      Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="18" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Label Grid.Column="0"
+                       Margin="0,0,4,0"
+                       Content="{Binding Path=Name}" />
+                <TextBox x:Name="TextBox"
+                         Grid.Column="1"
+                         Text="{Binding Path=Filename,
+                                        UpdateSourceTrigger=PropertyChanged}"
+                         Visibility="Collapsed" />
+                <ComboBox Grid.Column="2"
+                          ItemsSource="{Binding Path=Flags,
+                                                Converter={StaticResource PropertyFlagConverter}}"
+                          SelectedItem="{Binding Path=Input}" />
+                <CheckBox x:Name="CheckBox"
+                          Grid.Column="3"
+                          IsChecked="{Binding Path=OutputEnabled,
+                                              UpdateSourceTrigger=PropertyChanged}" />
+                <ComboBox Grid.Column="4"
+                          DisplayMemberPath="Name"
+                          ItemsSource="{Binding ElementName=Editor,
+                                                Path=Events}"
+                          SelectedValue="{Binding Path=SelectedEvent}"
+                          Visibility="{Binding Path=OutputEnabled,
+                                               Converter={StaticResource VisibilityOfBool},
+                                               UpdateSourceTrigger=PropertyChanged}" />
+            </Grid>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding Input}">
+                    <DataTrigger.Value>
+                        <core:PropertyInput>Filename</core:PropertyInput>
+                    </DataTrigger.Value>
+                    <Setter TargetName="TextBox"
+                            Property="Visibility"
+                            Value="Visible" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Path=Name}"
+                             Value="{x:Null}">
+                    <!--  Hide the name column altogether if there's nothing to display  -->
+                    <Setter TargetName="NameColumn"
+                            Property="MaxWidth"
+                            Value="0" />
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+
+        <!--  Boolean  -->
+        <DataTemplate DataType="{x:Type core:BooleanLogicalProperty}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Name="NameColumn"
+                                      Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="18" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Label Grid.Column="0"
+                       Margin="0,0,4,0"
+                       Content="{Binding Path=Name}" />
+                <CheckBox x:Name="CheckBox"
+                          Grid.Column="1"
+                          IsChecked="{Binding Path=Value,
+                                              UpdateSourceTrigger=PropertyChanged}"
+                          Visibility="Collapsed" />
+                <ComboBox Grid.Column="2"
+                          ItemsSource="{Binding Path=Flags,
+                                                Converter={StaticResource PropertyFlagConverter}}"
+                          SelectedItem="{Binding Path=Input}" />
+                <CheckBox Grid.Column="3"
+                          IsChecked="{Binding Path=OutputEnabled,
+                                              UpdateSourceTrigger=PropertyChanged}" />
+                <ComboBox Grid.Column="4"
+                          DisplayMemberPath="Name"
+                          ItemsSource="{Binding ElementName=Editor,
+                                                Path=BooleanParameters}"
+                          SelectedValue="{Binding Path=SelectedEvent}"
+                          Visibility="{Binding Path=OutputEnabled,
+                                               Converter={StaticResource VisibilityOfBool},
+                                               UpdateSourceTrigger=PropertyChanged}" />
+            </Grid>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding Input}">
+                    <DataTrigger.Value>
+                        <core:PropertyInput>Value</core:PropertyInput>
+                    </DataTrigger.Value>
+                    <Setter TargetName="CheckBox"
+                            Property="Visibility"
+                            Value="Visible" />
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+
+        <!--  Clip  -->
+        <DataTemplate DataType="{x:Type core:ClipLogicalProperty}">
+            <Grid>
+                <Grid.Resources>
+                    <ObjectDataProvider x:Key="ClipSourceValues"
+                                        MethodName="GetValues"
+                                        ObjectType="{x:Type sys:Enum}">
+                        <ObjectDataProvider.MethodParameters>
+                            <x:Type TypeName="core:ClipSource" />
+                        </ObjectDataProvider.MethodParameters>
+                    </ObjectDataProvider>
+                </Grid.Resources>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Name="NameColumn"
+                                      Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="18" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Label Grid.Column="0"
+                       Margin="0,0,4,0"
+                       Content="{Binding Path=Name}" />
+                <!--  Context/source  -->
+                <Label x:Name="labelSource"
+                       Grid.Row="0"
+                       Grid.Column="1">
+                    Context
+                </Label>
+                <ComboBox x:Name="comboBoxClipSource"
+                          Grid.Row="0"
+                          Grid.Column="2"
+                          ItemsSource="{Binding Source={StaticResource ClipSourceValues}}"
+                          SelectedValue="{Binding Path=Source}" />
+                <!--  Local file  -->
+                <Label x:Name="labelPathname"
+                       Grid.Row="1"
+                       Grid.Column="1">
+                    Pathname
+                </Label>
+                <TextBox x:Name="textBoxFileName"
+                         Grid.Row="1"
+                         Grid.Column="2"
+                         Grid.ColumnSpan="4"
+                         Text="{Binding Path=Filename,
+                                        UpdateSourceTrigger=PropertyChanged}" />
+                <Button x:Name="buttonBrowseFileName"
+                        Grid.Row="2"
+                        Grid.Column="2"
+                        Grid.ColumnSpan="4"
+                        Click="OnBrowseLocalClip"
+                        Content="Browse..." />
+                <!--  Dictionary clip  -->
+                <Label x:Name="labelDictionary"
+                       Grid.Row="1"
+                       Grid.Column="1">
+                    Dictionary
+                </Label>
+                <ComboBox x:Name="comboBoxClipDictionaries"
+                          Grid.Row="1"
+                          Grid.Column="2"
+                          Grid.ColumnSpan="4"
+                          ItemsSource="{Binding Path=ClipDictionaries,
+                                                UpdateSourceTrigger=PropertyChanged,
+                                                Mode=TwoWay}"
+                          SelectedItem="{Binding Path=ClipDictionary}"
+                          Visibility="Collapsed" />
+                <Label x:Name="labelDictionaryClip"
+                       Grid.Row="2"
+                       Grid.Column="1">
+                    Clip
+                </Label>
+                <ComboBox x:Name="comboBoxClipDictionaryClips"
+                          Grid.Row="2"
+                          Grid.Column="2"
+                          Grid.ColumnSpan="4"
+                          ItemsSource="{Binding Path=ClipDictionaryClips,
+                                                UpdateSourceTrigger=PropertyChanged,
+                                                Mode=TwoWay}"
+                          SelectedItem="{Binding Path=ClipDictionaryClip}"
+                          Visibility="Collapsed" />
+                <!--  Absolute clip set  -->
+                <Label x:Name="labelAbsoluteClipSet"
+                       Grid.Row="1"
+                       Grid.Column="1">
+                    Clip set
+                </Label>
+                <ComboBox x:Name="comboBoxAbsoluteClipSets"
+                          Grid.Row="1"
+                          Grid.Column="2"
+                          Grid.ColumnSpan="4"
+                          ItemsSource="{Binding Path=AbsoluteClipSets,
+                                                UpdateSourceTrigger=PropertyChanged,
+                                                Mode=TwoWay}"
+                          SelectedItem="{Binding Path=AbsoluteClipSet}"
+                          Visibility="Collapsed" />
+                <Label x:Name="labelAbsoluteClipSetClip"
+                       Grid.Row="2"
+                       Grid.Column="1">
+                    Clip
+                </Label>
+                <TextBox x:Name="textBoxAbsoluteClipSetClip"
+                         Grid.Row="2"
+                         Grid.Column="2"
+                         Grid.ColumnSpan="4"
+                         Text="{Binding Path=AbsoluteClipSetClip,
+                                        UpdateSourceTrigger=PropertyChanged}"
+                         Visibility="Collapsed" />
+                <!--  Variable clip set  -->
+                <Label x:Name="labelVariableClipSet"
+                       Grid.Row="1"
+                       Grid.Column="1">
+                    Clip set
+                </Label>
+                <ComboBox x:Name="comboBoxVariableClipSets"
+                          Grid.Row="1"
+                          Grid.Column="2"
+                          Grid.ColumnSpan="4"
+                          DisplayMemberPath="Name"
+                          ItemsSource="{Binding ElementName=Editor,
+                                                Path=VariableClipSets,
+                                                UpdateSourceTrigger=PropertyChanged}"
+                          SelectedItem="{Binding Path=VariableClipSet}"
+                          Visibility="Collapsed" />
+                <Label x:Name="labelVariableClipSetClip"
+                       Grid.Row="2"
+                       Grid.Column="1">
+                    Clip
+                </Label>
+                <TextBox x:Name="textBoxVariableClipSet"
+                         Grid.Row="2"
+                         Grid.Column="2"
+                         Grid.ColumnSpan="4"
+                         Text="{Binding Path=VariableClipSetClip,
+                                        UpdateSourceTrigger=PropertyChanged}"
+                         Visibility="Collapsed" />
+                <ComboBox Grid.Row="0"
+                          Grid.Column="3"
+                          ItemsSource="{Binding Path=Flags,
+                                                Converter={StaticResource PropertyFlagConverter}}"
+                          SelectedItem="{Binding Path=Input}" />
+                <CheckBox x:Name="CheckBox"
+                          Grid.Row="0"
+                          Grid.Column="4"
+                          IsChecked="{Binding Path=OutputEnabled,
+                                              UpdateSourceTrigger=PropertyChanged}" />
+                <ComboBox Grid.Row="0"
+                          Grid.Column="5"
+                          DisplayMemberPath="Name"
+                          ItemsSource="{Binding ElementName=Editor,
+                                                Path=ClipParameters}"
+                          SelectedValue="{Binding Path=SelectedEvent}"
+                          Visibility="{Binding Path=OutputEnabled,
+                                               Converter={StaticResource VisibilityOfBool},
+                                               UpdateSourceTrigger=PropertyChanged}" />
+            </Grid>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding Path=Name}"
+                             Value="{x:Null}">
+                    <!--  Hide the name column altogether if there's nothing to display  -->
+                    <Setter TargetName="NameColumn"
+                            Property="MaxWidth"
+                            Value="0" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Source}">
+                    <DataTrigger.Value>
+                        <core:ClipSource>LocalFile</core:ClipSource>
+                    </DataTrigger.Value>
+                    <Setter TargetName="labelPathname"
+                            Property="Visibility"
+                            Value="Visible" />
+                    <Setter TargetName="textBoxFileName"
+                            Property="Visibility"
+                            Value="Visible" />
+                    <Setter TargetName="buttonBrowseFileName"
+                            Property="Visibility"
+                            Value="Visible" />
+                    <Setter TargetName="labelDictionary"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="comboBoxClipDictionaries"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="labelDictionaryClip"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="comboBoxClipDictionaryClips"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="labelAbsoluteClipSet"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="comboBoxAbsoluteClipSets"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="labelAbsoluteClipSetClip"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="textBoxAbsoluteClipSetClip"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="labelVariableClipSet"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="comboBoxVariableClipSets"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="labelVariableClipSetClip"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="textBoxVariableClipSet"
+                            Property="Visibility"
+                            Value="Hidden" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Source}">
+                    <DataTrigger.Value>
+                        <core:ClipSource>ClipDictionary</core:ClipSource>
+                    </DataTrigger.Value>
+                    <Setter TargetName="labelPathname"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="textBoxFileName"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="buttonBrowseFileName"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="labelDictionary"
+                            Property="Visibility"
+                            Value="Visible" />
+                    <Setter TargetName="comboBoxClipDictionaries"
+                            Property="Visibility"
+                            Value="Visible" />
+                    <Setter TargetName="labelDictionaryClip"
+                            Property="Visibility"
+                            Value="Visible" />
+                    <Setter TargetName="comboBoxClipDictionaryClips"
+                            Property="Visibility"
+                            Value="Visible" />
+                    <Setter TargetName="labelAbsoluteClipSet"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="comboBoxAbsoluteClipSets"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="labelAbsoluteClipSetClip"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="textBoxAbsoluteClipSetClip"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="labelVariableClipSet"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="comboBoxVariableClipSets"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="labelVariableClipSetClip"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="textBoxVariableClipSet"
+                            Property="Visibility"
+                            Value="Hidden" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Source}">
+                    <DataTrigger.Value>
+                        <core:ClipSource>ClipSet</core:ClipSource>
+                    </DataTrigger.Value>
+                    <Setter TargetName="labelPathname"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="textBoxFileName"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="buttonBrowseFileName"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="labelDictionary"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="comboBoxClipDictionaries"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="labelDictionaryClip"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="comboBoxClipDictionaryClips"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="labelAbsoluteClipSet"
+                            Property="Visibility"
+                            Value="Visible" />
+                    <Setter TargetName="comboBoxAbsoluteClipSets"
+                            Property="Visibility"
+                            Value="Visible" />
+                    <Setter TargetName="labelAbsoluteClipSetClip"
+                            Property="Visibility"
+                            Value="Visible" />
+                    <Setter TargetName="textBoxAbsoluteClipSetClip"
+                            Property="Visibility"
+                            Value="Visible" />
+                    <Setter TargetName="labelVariableClipSet"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="comboBoxVariableClipSets"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="labelVariableClipSetClip"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="textBoxVariableClipSet"
+                            Property="Visibility"
+                            Value="Hidden" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Source}">
+                    <DataTrigger.Value>
+                        <core:ClipSource>VariableClipSet</core:ClipSource>
+                    </DataTrigger.Value>
+                    <Setter TargetName="labelPathname"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="textBoxFileName"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="buttonBrowseFileName"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="labelDictionary"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="comboBoxClipDictionaries"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="labelDictionaryClip"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="comboBoxClipDictionaryClips"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="labelAbsoluteClipSet"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="comboBoxAbsoluteClipSets"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="labelAbsoluteClipSetClip"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="textBoxAbsoluteClipSetClip"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="labelVariableClipSet"
+                            Property="Visibility"
+                            Value="Visible" />
+                    <Setter TargetName="comboBoxVariableClipSets"
+                            Property="Visibility"
+                            Value="Visible" />
+                    <Setter TargetName="labelVariableClipSetClip"
+                            Property="Visibility"
+                            Value="Visible" />
+                    <Setter TargetName="textBoxVariableClipSet"
+                            Property="Visibility"
+                            Value="Visible" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Input}">
+                    <DataTrigger.Value>
+                        <core:PropertyInput>Filename</core:PropertyInput>
+                    </DataTrigger.Value>
+                    <Setter TargetName="labelSource"
+                            Property="Visibility"
+                            Value="Visible" />
+                    <Setter TargetName="comboBoxClipSource"
+                            Property="Visibility"
+                            Value="Visible" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Input}">
+                    <DataTrigger.Value>
+                        <core:PropertyInput>Clip</core:PropertyInput>
+                    </DataTrigger.Value>
+                    <Setter TargetName="labelSource"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="comboBoxClipSource"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="labelPathname"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="textBoxFileName"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="buttonBrowseFileName"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="labelDictionary"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="comboBoxClipDictionaries"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="labelDictionaryClip"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="comboBoxClipDictionaryClips"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="labelAbsoluteClipSet"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="comboBoxAbsoluteClipSets"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="labelAbsoluteClipSetClip"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="textBoxAbsoluteClipSetClip"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="labelVariableClipSet"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="comboBoxVariableClipSets"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="labelVariableClipSetClip"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="textBoxVariableClipSet"
+                            Property="Visibility"
+                            Value="Hidden" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Input}">
+                    <DataTrigger.Value>
+                        <core:PropertyInput>Invalid</core:PropertyInput>
+                    </DataTrigger.Value>
+                    <Setter TargetName="labelSource"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="comboBoxClipSource"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="labelPathname"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="textBoxFileName"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="buttonBrowseFileName"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="labelDictionary"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="comboBoxClipDictionaries"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="labelDictionaryClip"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="comboBoxClipDictionaryClips"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="labelAbsoluteClipSet"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="comboBoxAbsoluteClipSets"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="labelAbsoluteClipSetClip"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="textBoxAbsoluteClipSetClip"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="labelVariableClipSet"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="comboBoxVariableClipSets"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="labelVariableClipSetClip"
+                            Property="Visibility"
+                            Value="Hidden" />
+                    <Setter TargetName="textBoxVariableClipSet"
+                            Property="Visibility"
+                            Value="Hidden" />
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type core:ClipPropertyLogicalProperty}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="18" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBox x:Name="TextBox"
+                         Grid.Column="0"
+                         Text="{Binding Path=PropertyName,
+                                        UpdateSourceTrigger=PropertyChanged}"
+                         Visibility="Collapsed" />
+                <ComboBox Grid.Column="1"
+                          ItemsSource="{Binding Path=Flags,
+                                                Converter={StaticResource PropertyFlagConverter}}"
+                          SelectedItem="{Binding Path=Input}" />
+                <CheckBox x:Name="CheckBox"
+                          Grid.Column="2"
+                          IsChecked="{Binding Path=OutputEnabled,
+                                              UpdateSourceTrigger=PropertyChanged}" />
+                <ComboBox Grid.Column="3"
+                          DisplayMemberPath="Name"
+                          ItemsSource="{Binding ElementName=Editor,
+                                                Path=ClipParameters}"
+                          SelectedValue="{Binding Path=SelectedEvent}"
+                          Visibility="{Binding Path=OutputEnabled,
+                                               Converter={StaticResource VisibilityOfBool},
+                                               UpdateSourceTrigger=PropertyChanged}" />
+
+            </Grid>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding Input}">
+                    <DataTrigger.Value>
+                        <core:PropertyInput>String</core:PropertyInput>
+                    </DataTrigger.Value>
+                    <Setter TargetName="TextBox"
+                            Property="Visibility"
+                            Value="Visible" />
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type core:ClipPropertyLogicalPropertyArray}">
+            <DockPanel>
+                <Button Click="AddArrayItem_Click"
+                        Content="Add"
+                        DockPanel.Dock="Top" />
+                <ListBox x:Name="ItemsListBox"
+                         Width="Auto"
+                         DockPanel.Dock="Top"
+                         ItemsSource="{Binding Items}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <ContentPresenter Content="{TemplateBinding Property=ContentControl.Content}" />
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type core:TagEventToSignalLogicalProperty}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="60" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Label Grid.Row="0"
+                       Grid.Column="0">
+                    Tag:
+                </Label>
+                <ComboBox Grid.Row="0"
+                          Grid.Column="1"
+                          ItemsSource="{Binding Path=AvailableEvents,
+                                                UpdateSourceTrigger=PropertyChanged}"
+                          SelectedItem="{Binding Path=TagEventName,
+                                                 Mode=TwoWay,
+                                                 UpdateSourceTrigger=PropertyChanged}" />
+                <Label Grid.Row="1"
+                       Grid.Column="0">
+                    Parameter:
+                </Label>
+                <ComboBox Grid.Row="1"
+                          Grid.Column="1"
+                          ItemsSource="{Binding Path=AvailableSignals,
+                                                UpdateSourceTrigger=PropertyChanged}"
+                          SelectedItem="{Binding Path=SignalName,
+                                                 Mode=TwoWay,
+                                                 UpdateSourceTrigger=PropertyChanged}" />
+                <Button Grid.Row="2"
+                        Grid.Column="0"
+                        Grid.ColumnSpan="2"
+                        Click="OnRemoveTagEventToSignalProperty"
+                        Content="Remove" />
+            </Grid>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type core:TagEventToSignalLogicalPropertyArray}">
+            <DockPanel>
+                <Button Click="AddNewTagEventToSignalProperty"
+                        Content="Add"
+                        DockPanel.Dock="Top" />
+                <ListBox x:Name="ItemsListBox"
+                         Width="Auto"
+                         DockPanel.Dock="Top"
+                         ItemsSource="{Binding Items}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <ContentPresenter Content="{TemplateBinding Property=ContentControl.Content}" />
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type core:PropertyLogicalPropertyArray}">
+            <DockPanel>
+                <ListBox x:Name="ItemsListBox"
+                         Width="Auto"
+                         DockPanel.Dock="Top"
+                         ItemsSource="{Binding Items}">
+                    <ListBox.ItemTemplate>
+                        <!--  Not sure if this actually does anything - JWR  -->
+                        <DataTemplate>
+                            <ContentPresenter Content="{TemplateBinding Property=ContentControl.Content}" />
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type core:RestorableObjectLogicalProperty}">
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBox x:Name="TextBox"
+                         Grid.Column="0"
+                         Text="{Binding Path=Name,
+                                        UpdateSourceTrigger=PropertyChanged}" />
+                <ComboBox x:Name="RestorableObjects"
+                          Grid.Column="1"
+                          DisplayMemberPath="Name"
+                          SelectedItem="{Binding Path=SelectedObject}" />
+            </Grid>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding ObjectType}">
+                    <DataTrigger.Value>
+                        <core:RestorableObjectType>Request</core:RestorableObjectType>
+                    </DataTrigger.Value>
+                    <Setter TargetName="RestorableObjects"
+                            Property="ItemsSource"
+                            Value="{Binding ElementName=Editor,
+                                            Path=Requests}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding ObjectType}">
+                    <DataTrigger.Value>
+                        <core:RestorableObjectType>Flag</core:RestorableObjectType>
+                    </DataTrigger.Value>
+                    <Setter TargetName="RestorableObjects"
+                            Property="ItemsSource"
+                            Value="{Binding ElementName=Editor,
+                                            Path=Flags}" />
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type core:RestorableObjectLogicalPropertyArray}">
+            <DockPanel>
+                <ListBox x:Name="ItemsListBox"
+                         Width="Auto"
+                         DockPanel.Dock="Top"
+                         ItemsSource="{Binding Items}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <ContentPresenter Content="{TemplateBinding Property=ContentControl.Content}" />
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+        </DataTemplate>
+
+
+        <!--  Expressions  -->
+        <DataTemplate DataType="{x:Type core:ExpressionsLogicalProperty}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Name="NameColumn"
+                                      Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="18" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Label Grid.Column="0"
+                       Margin="0,0,4,0"
+                       Content="{Binding Path=Name}" />
+                <TextBox x:Name="TextBox"
+                         Grid.Column="1"
+                         Text="{Binding Path=Filename,
+                                        UpdateSourceTrigger=PropertyChanged}"
+                         Visibility="Collapsed" />
+                <ComboBox Grid.Column="2"
+                          ItemsSource="{Binding Path=Flags,
+                                                Converter={StaticResource PropertyFlagConverter}}"
+                          SelectedItem="{Binding Path=Input}" />
+                <CheckBox x:Name="CheckBox"
+                          Grid.Column="3"
+                          IsChecked="{Binding Path=OutputEnabled,
+                                              UpdateSourceTrigger=PropertyChanged}" />
+                <ComboBox Grid.Column="4"
+                          DisplayMemberPath="Name"
+                          ItemsSource="{Binding ElementName=Editor,
+                                                Path=ExpressionsParameters}"
+                          SelectedValue="{Binding Path=SelectedEvent}"
+                          Visibility="{Binding Path=OutputEnabled,
+                                               Converter={StaticResource VisibilityOfBool},
+                                               UpdateSourceTrigger=PropertyChanged}" />
+                <Label x:Name="ExpressionDictionaryLabel"
+                       Grid.Row="1"
+                       Grid.Column="1"
+                       Margin="0,0,4,0"
+                       Visibility="Collapsed">
+                    Dictionary
+                </Label>
+                <ComboBox x:Name="ExpressionDictionary"
+                          Grid.Row="1"
+                          Grid.Column="2"
+                          ItemsSource="{Binding Path=ExpressionDictionaries}"
+                          SelectedItem="{Binding Path=SelectedExpressionDictionary}"
+                          Visibility="Collapsed" />
+                <Label x:Name="ExpressionLabel"
+                       Grid.Row="2"
+                       Grid.Column="1"
+                       Margin="0,0,4,0"
+                       Visibility="Collapsed">
+                    Expression
+                </Label>
+                <ComboBox x:Name="Expression"
+                          Grid.Row="2"
+                          Grid.Column="2"
+                          ItemsSource="{Binding Path=Expressions}"
+                          SelectedItem="{Binding Path=SelectedExpression}"
+                          Visibility="Collapsed" />
+            </Grid>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding Input}">
+                    <DataTrigger.Value>
+                        <core:PropertyInput>Filename</core:PropertyInput>
+                    </DataTrigger.Value>
+                    <Setter TargetName="TextBox"
+                            Property="Visibility"
+                            Value="Visible" />
+                </DataTrigger>
+
+                <DataTrigger Binding="{Binding Input}">
+                    <DataTrigger.Value>
+                        <core:PropertyInput>Dictionary</core:PropertyInput>
+                    </DataTrigger.Value>
+                    <Setter TargetName="ExpressionDictionaryLabel"
+                            Property="Visibility"
+                            Value="Visible" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Input}">
+                    <DataTrigger.Value>
+                        <core:PropertyInput>Dictionary</core:PropertyInput>
+                    </DataTrigger.Value>
+                    <Setter TargetName="ExpressionDictionary"
+                            Property="Visibility"
+                            Value="Visible" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Input}">
+                    <DataTrigger.Value>
+                        <core:PropertyInput>Dictionary</core:PropertyInput>
+                    </DataTrigger.Value>
+                    <Setter TargetName="ExpressionLabel"
+                            Property="Visibility"
+                            Value="Visible" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Input}">
+                    <DataTrigger.Value>
+                        <core:PropertyInput>Dictionary</core:PropertyInput>
+                    </DataTrigger.Value>
+                    <Setter TargetName="Expression"
+                            Property="Visibility"
+                            Value="Visible" />
+                </DataTrigger>
+
+                <DataTrigger Binding="{Binding Path=Name}"
+                             Value="{x:Null}">
+                    <!--  Hide the name column altogether if there's nothing to display  -->
+                    <Setter TargetName="NameColumn"
+                            Property="MaxWidth"
+                            Value="0" />
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+
+        <!--  Filename  -->
+        <DataTemplate DataType="{x:Type core:FilenameLogicalProperty}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBox Grid.Column="0"
+                         Text="{Binding Path=Value,
+                                        UpdateSourceTrigger=PropertyChanged}" />
+                <Button Grid.Column="1"
+                        Click="OnBrowseFilenameLogicalProperty"
+                        Content="Browse..." />
+            </Grid>
+        </DataTemplate>
+
+        <!--  Filter  -->
+        <DataTemplate DataType="{x:Type core:FilterLogicalProperty}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <ComboBox Grid.Row="0"
+                          Grid.Column="0"
+                          ItemsSource="{Binding Path=Flags,
+                                                Converter={StaticResource PropertyFlagConverter}}"
+                          SelectedItem="{Binding Path=Input}" />
+                <CheckBox x:Name="CheckBox"
+                          Grid.Row="0"
+                          Grid.Column="1"
+                          IsChecked="{Binding Path=OutputEnabled,
+                                              UpdateSourceTrigger=PropertyChanged}" />
+                <ComboBox Grid.Row="0"
+                          Grid.Column="2"
+                          DisplayMemberPath="Name"
+                          ItemsSource="{Binding ElementName=Editor,
+                                                Path=FilterParameters}"
+                          SelectedValue="{Binding Path=SelectedEvent}"
+                          Visibility="{Binding Path=OutputEnabled,
+                                               Converter={StaticResource VisibilityOfBool},
+                                               UpdateSourceTrigger=PropertyChanged}" />
+                <ComboBox x:Name="FilterDictionariesComboBox"
+                          Grid.Row="1"
+                          Grid.Column="0"
+                          ItemsSource="{Binding Path=FilterDictionaries,
+                                                UpdateSourceTrigger=PropertyChanged}"
+                          SelectedItem="{Binding Path=FilterDictionary}"
+                          Visibility="Collapsed" />
+                <ComboBox x:Name="FilterNamesComboBox"
+                          Grid.Row="2"
+                          Grid.Column="0"
+                          ItemsSource="{Binding Path=FilterNames,
+                                                UpdateSourceTrigger=PropertyChanged}"
+                          SelectedItem="{Binding Path=FilterName}"
+                          Visibility="Collapsed" />
+                <CheckBox x:Name="IsDynamic"
+                          Grid.Row="1"
+                          Grid.Column="1"
+                          Content="Is Dynamic"
+                          IsChecked="{Binding Path=IsDynamic,
+                                              UpdateSourceTrigger=PropertyChanged}"
+                          Visibility="Collapsed" />
+            </Grid>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding Input}">
+                    <DataTrigger.Value>
+                        <core:PropertyInput>Value</core:PropertyInput>
+                    </DataTrigger.Value>
+                    <Setter TargetName="FilterDictionariesComboBox"
+                            Property="Visibility"
+                            Value="Visible" />
+                    <Setter TargetName="FilterNamesComboBox"
+                            Property="Visibility"
+                            Value="Visible" />
+                    <Setter TargetName="IsDynamic"
+                            Property="Visibility"
+                            Value="Visible" />
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+
+        <!--  Filter N  -->
+        <DataTemplate DataType="{x:Type core:FilterNLogicalProperty}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <ComboBox Grid.Row="0"
+                          Grid.Column="0"
+                          ItemsSource="{Binding Path=Flags,
+                                                Converter={StaticResource PropertyFlagConverter}}"
+                          SelectedItem="{Binding Path=Input}" />
+                <CheckBox x:Name="CheckBox"
+                          Grid.Row="0"
+                          Grid.Column="1"
+                          IsChecked="{Binding Path=OutputEnabled,
+                                              UpdateSourceTrigger=PropertyChanged}" />
+                <ComboBox Grid.Column="2"
+                          DisplayMemberPath="Name"
+                          ItemsSource="{Binding ElementName=Editor,
+                                                Path=FilterParameters}"
+                          SelectedValue="{Binding Path=SelectedEvent}"
+                          Visibility="{Binding Path=OutputEnabled,
+                                               Converter={StaticResource VisibilityOfBool},
+                                               UpdateSourceTrigger=PropertyChanged}" />
+            </Grid>
+        </DataTemplate>
+
+        <!--  Frame  -->
+        <DataTemplate DataType="{x:Type core:FrameLogicalProperty}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <ComboBox Grid.Column="0"
+                          ItemsSource="{Binding Path=Flags,
+                                                Converter={StaticResource PropertyFlagConverter}}"
+                          SelectedItem="{Binding Path=Input}" />
+                <CheckBox x:Name="CheckBox"
+                          Grid.Column="1"
+                          IsChecked="{Binding Path=OutputEnabled,
+                                              UpdateSourceTrigger=PropertyChanged}" />
+                <ComboBox Grid.Column="2"
+                          DisplayMemberPath="Name"
+                          ItemsSource="{Binding ElementName=Editor,
+                                                Path=FrameParameters}"
+                          SelectedValue="{Binding Path=SelectedEvent}"
+                          Visibility="{Binding Path=OutputEnabled,
+                                               Converter={StaticResource VisibilityOfBool},
+                                               UpdateSourceTrigger=PropertyChanged}" />
+            </Grid>
+        </DataTemplate>
+
+        <!--  Parameterized Motion  -->
+        <DataTemplate DataType="{x:Type core:ParameterizedMotionLogicalProperty}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Name="NameColumn"
+                                      Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="18" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Label Grid.Column="0"
+                       Margin="0,0,4,0"
+                       Content="{Binding Path=Name}" />
+                <TextBox x:Name="TextBox"
+                         Grid.Column="1"
+                         Text="{Binding Path=Filename,
+                                        UpdateSourceTrigger=PropertyChanged}"
+                         Visibility="Collapsed" />
+                <ComboBox Grid.Column="2"
+                          ItemsSource="{Binding Path=Flags,
+                                                Converter={StaticResource PropertyFlagConverter}}"
+                          SelectedItem="{Binding Path=Input}" />
+                <CheckBox x:Name="CheckBox"
+                          Grid.Column="3"
+                          IsChecked="{Binding Path=OutputEnabled,
+                                              UpdateSourceTrigger=PropertyChanged}" />
+                <ComboBox Grid.Column="4"
+                          DisplayMemberPath="Name"
+                          ItemsSource="{Binding ElementName=Editor,
+                                                Path=ParameterizedMotionParameters}"
+                          SelectedValue="{Binding Path=SelectedEvent}"
+                          Visibility="{Binding Path=OutputEnabled,
+                                               Converter={StaticResource VisibilityOfBool},
+                                               UpdateSourceTrigger=PropertyChanged}" />
+            </Grid>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding Input}">
+                    <DataTrigger.Value>
+                        <core:PropertyInput>Filename</core:PropertyInput>
+                    </DataTrigger.Value>
+                    <Setter TargetName="TextBox"
+                            Property="Visibility"
+                            Value="Visible" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Path=Name}"
+                             Value="{x:Null}">
+                    <!--  Hide the name column altogether if there's nothing to display  -->
+                    <Setter TargetName="NameColumn"
+                            Property="MaxWidth"
+                            Value="0" />
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+
+        <!--  Named Variable  -->
+        <DataTemplate DataType="{x:Type core:NamedVariableLogicalProperty}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="80" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="18" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Label Grid.Column="0"
+                       Grid.Row="0" 
+                       Margin="0,4,4,0"
+                       Content="Variable Name: " />
+                <TextBox Grid.Column="1"
+                           Grid.Row="0" 
+                           Text="{Binding Path=VariableName, 
+                                            UpdateSourceTrigger=PropertyChanged, 
+                                            Mode=TwoWay}"/>
+                <Label Grid.Column="0"
+                       Grid.Row="1" 
+                       Margin="0,4,4,0"
+                       Content="Value: " />
+                <rsgwin:DecimalUpDown x:Name="NumericUpDown"
+                                      Grid.Column="1"
+                                      Grid.Row="1" 
+                                      Increment="0.005"
+                                      Maximum="100"
+                                      Minimum="-100"
+                                      Value="{Binding Path=Value,
+                                                      UpdateSourceTrigger=PropertyChanged,
+                                                      Mode=TwoWay}" />
+                <ComboBox Grid.Column="2"
+                          Grid.Row="1" 
+                          ItemsSource="{Binding Path=Flags,
+                                                Converter={StaticResource PropertyFlagConverter}}"
+                          SelectedItem="{Binding Path=Input}" />
+                <CheckBox Grid.Column="3"
+                          Grid.Row="1" 
+                          IsChecked="{Binding Path=OutputEnabled,
+                                              UpdateSourceTrigger=PropertyChanged}" />
+                <ComboBox Grid.Column="4"
+                          Grid.Row="1" 
+                          DisplayMemberPath="Name"
+                          ItemsSource="{Binding ElementName=Editor,
+                                                Path=RealParameters}"
+                          SelectedValue="{Binding Path=SelectedEvent}"
+                          Visibility="{Binding Path=OutputEnabled,
+                                               Converter={StaticResource VisibilityOfBool},
+                                               UpdateSourceTrigger=PropertyChanged}" />
+            </Grid>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding Input}">
+                    <DataTrigger.Value>
+                        <core:PropertyInput>Value</core:PropertyInput>
+                    </DataTrigger.Value>
+                    <Setter TargetName="NumericUpDown"
+                            Property="Visibility"
+                            Value="Visible" />
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+
+        <!--  Real  -->
+        <DataTemplate DataType="{x:Type core:RealLogicalProperty}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Name="NameColumn"
+                                      Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="18" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Label Grid.Column="0"
+                       Margin="0,0,4,0"
+                       Content="{Binding Path=Name}" />
+                <rsgwin:DecimalUpDown x:Name="NumericUpDown"
+                                      Grid.Column="1"
+                                      Increment="0.005"
+                                      Maximum="100"
+                                      Minimum="-100"
+                                      Value="{Binding Path=Value,
+                                                      UpdateSourceTrigger=PropertyChanged,
+                                                      Mode=TwoWay}" />
+                <ComboBox Grid.Column="2"
+                          ItemsSource="{Binding Path=Flags,
+                                                Converter={StaticResource PropertyFlagConverter}}"
+                          SelectedItem="{Binding Path=Input}" />
+                <CheckBox Grid.Column="3"
+                          IsChecked="{Binding Path=OutputEnabled,
+                                              UpdateSourceTrigger=PropertyChanged}" />
+                <ComboBox Grid.Column="4"
+                          DisplayMemberPath="Name"
+                          ItemsSource="{Binding ElementName=Editor,
+                                                Path=RealParameters}"
+                          SelectedValue="{Binding Path=SelectedEvent}"
+                          Visibility="{Binding Path=OutputEnabled,
+                                               Converter={StaticResource VisibilityOfBool},
+                                               UpdateSourceTrigger=PropertyChanged}" />
+            </Grid>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding Input}">
+                    <DataTrigger.Value>
+                        <core:PropertyInput>Value</core:PropertyInput>
+                    </DataTrigger.Value>
+                    <Setter TargetName="NumericUpDown"
+                            Property="Visibility"
+                            Value="Visible" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Path=Name}"
+                             Value="{x:Null}">
+                    <!--  Hide the name column altogether if there's nothing to display  -->
+                    <Setter TargetName="NameColumn"
+                            Property="MaxWidth"
+                            Value="0" />
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+
+        <!--  String  -->
+        <DataTemplate DataType="{x:Type core:StringLogicalProperty}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBox Grid.Column="0"
+                         Text="{Binding Path=Value,
+                                        UpdateSourceTrigger=PropertyChanged}" />
+            </Grid>
+        </DataTemplate>
+
+        <!--  Source Influence  -->
+        <DataTemplate DataType="{x:Type core:SourceInfluenceLogicalProperty}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <ComboBox Grid.Column="0"
+                          ItemsSource="{Binding Path=Items}"
+                          SelectedItem="{Binding Path=SelectedItem}" />
+            </Grid>
+        </DataTemplate>
+
+        <!--  Event  -->
+        <DataTemplate DataType="{x:Type core:TransformArray}">
+            <DockPanel>
+                <Button Click="AddArrayItem_Click"
+                        Content="Add"
+                        DockPanel.Dock="Top" />
+                <ListBox x:Name="ItemsListBox"
+                         Width="Auto"
+                         DockPanel.Dock="Top"
+                         ItemsSource="{Binding Items}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <ContentPresenter Grid.Column="0"
+                                                  Content="{TemplateBinding Property=ContentControl.Content}" />
+                                <Button Grid.Column="1"
+                                        Click="RemoveArrayItem_Click"
+                                        Content="Remove"
+                                        Tag="{Binding RelativeSource={RelativeSource FindAncestor,
+                                                                                     AncestorType={x:Type ItemsControl}},
+                                                      Path=DataContext}" />
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type dmcore:NamedFloatVariableArray}">
+            <DockPanel>
+                <Button Click="AddArrayItem_Click"
+                        Content="Add Variable"
+                        DockPanel.Dock="Top" />
+                <ListBox x:Name="ItemsListBox"
+                         Width="Auto"
+                         DockPanel.Dock="Top"
+                         ItemsSource="{Binding Items}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <ContentPresenter Content="{TemplateBinding Property=ContentControl.Content}" />
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type dmcore:WeightFilteredTransformArray}">
+            <DockPanel>
+                <Button Click="AddArrayItem_Click"
+                        Content="Add"
+                        DockPanel.Dock="Top" />
+                <ListBox x:Name="ItemsListBox"
+                         Width="Auto"
+                         DockPanel.Dock="Top"
+                         ItemsSource="{Binding Items}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <ContentPresenter Content="{TemplateBinding Property=ContentControl.Content}" />
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type core:WeightedTransformArray}">
+            <DockPanel>
+                <Button Click="AddArrayItem_Click"
+                        Content="Add"
+                        DockPanel.Dock="Top" />
+                <ListBox x:Name="ItemsListBox"
+                         Width="Auto"
+                         DockPanel.Dock="Top"
+                         ItemsSource="{Binding Items}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <ContentPresenter Content="{TemplateBinding Property=ContentControl.Content}" />
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type core:SourceTransform}">
+            <Label Content="Input" />
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type dmcore:NamedFloatVariable}">
+            <DockPanel>
+                <Grid DockPanel.Dock="Top">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <ContentPresenter Grid.Column="0"
+                                      Content="{Binding First}" />
+                    <Button Grid.Column="1"
+                            Click="RemoveArrayItem_Click"
+                            Content="Remove"
+                            Tag="{Binding RelativeSource={RelativeSource FindAncestor,
+                                                                         AncestorType={x:Type ItemsControl}},
+                                          Path=DataContext}" />
+                </Grid>
+                <ContentPresenter Content="{Binding NamedVariable}"
+                                  DockPanel.Dock="Top" />
+            </DockPanel>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type dmcore:WeightFilteredTransform}">
+            <DockPanel>
+                <Grid DockPanel.Dock="Top">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <ContentPresenter Grid.Column="0"
+                                      Content="{Binding First}" />
+                    <Button Grid.Column="1"
+                            Click="RemoveArrayItem_Click"
+                            Content="Remove"
+                            Tag="{Binding RelativeSource={RelativeSource FindAncestor,
+                                                                         AncestorType={x:Type ItemsControl}},
+                                          Path=DataContext}" />
+                </Grid>
+                <ContentPresenter Content="{Binding Weight}"
+                                  DockPanel.Dock="Top" />
+                <ContentPresenter Content="{Binding Filter}"
+                                  DockPanel.Dock="Top" />
+                <StackPanel Orientation="Horizontal">
+                    <Label>Immutable</Label>
+                    <ContentPresenter Margin="10,0,0,0"
+                                      Content="{Binding Immutable}"
+                                      DockPanel.Dock="Top" />
+                </StackPanel>
+            </DockPanel>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type core:WeightedTransform}">
+            <DockPanel>
+                <Grid DockPanel.Dock="Top">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <ContentPresenter Grid.Column="0"
+                                      Content="{Binding First}" />
+                    <Button Grid.Column="1"
+                            Click="RemoveArrayItem_Click"
+                            Content="Remove"
+                            Tag="{Binding RelativeSource={RelativeSource FindAncestor,
+                                                                         AncestorType={x:Type ItemsControl}},
+                                          Path=DataContext}" />
+                </Grid>
+                <ContentPresenter Content="{Binding Second}"
+                                  DockPanel.Dock="Top" />
+            </DockPanel>
+        </DataTemplate>
+
+        <DataTemplate x:Key="PropertyCategoryTemplate"
+                      DataType="{x:Type framework:PropertyCategory}">
+            <Expander Header="{Binding Path=Key}"
+                      IsExpanded="true">
+                <ItemsControl ItemsSource="{Binding Path=Value}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Grid.IsSharedSizeScope="True">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="128"
+                                                      SharedSizeGroup="Names" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0"
+                                           Text="{Binding Path=Key}" />
+                                <ContentPresenter Grid.Column="1"
+                                                  Content="{Binding Path=Value}" />
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Expander>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type core:Transition}">
+            <TextBlock Text="{Binding Path=Name}" />
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type core:TransitionCollection}">
+            <DockPanel>
+                <ListBox x:Name="ListBox"
+                         DockPanel.Dock="Top"
+                         ItemsSource="{Binding}" />
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Button Grid.Column="1"
+                            Width="76"
+                            Height="32"
+                            Click="MoveTransitionUp_Click"
+                            Content="Up"
+                            Tag="{Binding ElementName=ListBox,
+                                          Path=SelectedItem}" />
+                    <Button Grid.Column="2"
+                            Width="76"
+                            Height="32"
+                            Click="MoveTransitionDown_Click"
+                            Content="Down"
+                            Tag="{Binding ElementName=ListBox,
+                                          Path=SelectedItem}" />
+                </Grid>
+            </DockPanel>
+        </DataTemplate>
+
+        <ObjectDataProvider x:Key="ModifierItems"
+                            MethodName="GetValues"
+                            ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type TypeName="core:Modifier" />
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+
+        <ObjectDataProvider x:Key="SyncEventItems"
+                            MethodName="GetValues"
+                            ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type TypeName="core:SyncEvent" />
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+
+        <DataTemplate DataType="{x:Type core:LogicalEventProperty}">
+            <DockPanel>
+                <CheckBox x:Name="Enabled"
+                          IsChecked="{Binding Path=Enabled,
+                                              UpdateSourceTrigger=PropertyChanged}" />
+                <StackPanel DockPanel.Dock="Top">
+                    <ComboBox DisplayMemberPath="Name"
+                              DockPanel.Dock="Left"
+                              ItemsSource="{Binding ElementName=Editor,
+                                                    Path=Events}"
+                              SelectedValue="{Binding Path=SelectedEvent}"
+                              Visibility="{Binding Path=Enabled,
+                                                   Converter={StaticResource VisibilityOfBool},
+                                                   UpdateSourceTrigger=PropertyChanged}" />
+                </StackPanel>
+            </DockPanel>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type core:LogicalTunnelEventProperty}">
+            <DockPanel>
+                <CheckBox x:Name="Enabled"
+                          IsChecked="{Binding Enabled,
+                                              UpdateSourceTrigger=PropertyChanged}" />
+                <StackPanel DockPanel.Dock="Top">
+                    <ComboBox DisplayMemberPath="Name"
+                              DockPanel.Dock="Left"
+                              ItemsSource="{Binding ElementName=Editor,
+                                                    Path=Events}"
+                              SelectedValue="{Binding Path=SelectedEvent, UpdateSourceTrigger=PropertyChanged}"
+                              Visibility="{Binding Path=Enabled,
+                                                   Converter={StaticResource VisibilityOfBool},
+                                                   UpdateSourceTrigger=PropertyChanged}" />
+
+
+                    <!--  <ComboBox DockPanel.Dock="Right" ItemsSource="{Binding Source={StaticResource dispatchEventSubTypes}}" SelectedValue="{Binding Path=SyncSubEventValues[0], UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" Visibility="{Binding Path=VisibleSyncCombo, Converter={StaticResource VisibilityOfBool}, UpdateSourceTrigger=PropertyChanged}"/>  -->
+                </StackPanel>
+            </DockPanel>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type core:ModifierTransitionProperty}">
+            <ComboBox ItemsSource="{Binding Source={StaticResource ModifierItems}}"
+                      SelectedItem="{Binding Path=Value,
+                                             UpdateSourceTrigger=PropertyChanged,
+                                             Mode=TwoWay}" />
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type core:RealTransitionProperty}">
+            <DockPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <rsgwin:DecimalUpDown Grid.Column="0"
+                                          Increment="0.01"
+                                          Minimum="0.0"
+                                          Value="{Binding Path=Value,
+                                                          UpdateSourceTrigger=PropertyChanged,
+                                                          Mode=TwoWay}" />
+                    <ComboBox Grid.Column="1"
+                              Margin="4"
+                              ItemsSource="{Binding Path=Flags,
+                                                    Converter={StaticResource PropertyFlagConverter}}"
+                              SelectedItem="{Binding Path=Input}" />
+                    <ComboBox x:Name="Signals"
+                              Grid.Column="2"
+                              Margin="4"
+                              DisplayMemberPath="Name"
+                              ItemsSource="{Binding ElementName=Editor,
+                                                    Path=RealParameters}"
+                              SelectedValue="{Binding Path=SelectedSignal}"
+                              Visibility="Hidden" />
+                </Grid>
+            </DockPanel>
+
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding Input}">
+                    <DataTrigger.Value>
+                        <core:PropertyInput>Real</core:PropertyInput>
+                    </DataTrigger.Value>
+                    <Setter TargetName="Signals"
+                            Property="Visibility"
+                            Value="Visible" />
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type core:RealSignalOutputProperty}">
+            <DockPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <CheckBox Grid.Column="0"
+                              IsChecked="{Binding Path=Enabled,
+                                                  UpdateSourceTrigger=PropertyChanged,
+                                                  Mode=TwoWay}" />
+                    <ComboBox x:Name="Signals"
+                              Grid.Column="1"
+                              DisplayMemberPath="Name"
+                              ItemsSource="{Binding ElementName=Editor,
+                                                    Path=RealParameters}"
+                              SelectedValue="{Binding Path=SelectedSignal}" />
+                </Grid>
+            </DockPanel>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type core:BoolTransitionProperty}">
+            <CheckBox IsChecked="{Binding Path=Value, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" />
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type core:BooleanConditionProperty}">
+            <CheckBox IsChecked="{Binding Path=Value, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" />
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type core:IntConditionProperty}">
+            <TextBox Text="{Binding Path=Value, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" />
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type core:StringConditionProperty}">
+            <TextBox Text="{Binding Path=Value, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" />
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type core:RealConditionProperty}">
+            <rsgwin:DecimalUpDown Increment="0.01"
+                                  Maximum="100.0"
+                                  Minimum="-100.0"
+                                  Value="{Binding Path=Value,
+                                                  UpdateSourceTrigger=PropertyChanged,
+                                                  Mode=TwoWay}" />
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type core:SignalConditionProperty}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="50" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <ComboBox Grid.Row="0"
+                          Grid.ColumnSpan="2"
+                          DisplayMemberPath="Name"
+                          ItemsSource="{Binding ElementName=Editor,
+                                                Path=Parameters}"
+                          SelectedItem="{Binding Value}" />
+                <TextBlock Grid.Row="1"
+                           Grid.Column="0"
+                           Visibility="{Binding Path=SignalIsTagSignal,
+                                                Converter={StaticResource VisibilityOfBool},
+                                                UpdateSourceTrigger=PropertyChanged}">
+                    Tag Type:
+                </TextBlock>
+                <ComboBox Grid.Row="1"
+                          Grid.Column="1"
+                          ItemsSource="{Binding Path=TagTypes}"
+                          SelectedItem="{Binding Path=TagType}"
+                          Visibility="{Binding Path=SignalIsTagSignal,
+                                               Converter={StaticResource VisibilityOfBool},
+                                               UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock Grid.Row="2"
+                           Grid.Column="0"
+                           Visibility="{Binding Path=SignalIsTagSignal,
+                                                Converter={StaticResource VisibilityOfBool},
+                                                UpdateSourceTrigger=PropertyChanged}">
+                    Attribute:
+                </TextBlock>
+                <ComboBox Grid.Row="2"
+                          Grid.Column="1"
+                          ItemsSource="{Binding Path=TagAttributes}"
+                          SelectedItem="{Binding Path=TagAttribute}"
+                          Visibility="{Binding Path=SignalIsTagSignal,
+                                               Converter={StaticResource VisibilityOfBool},
+                                               UpdateSourceTrigger=PropertyChanged}" />
+            </Grid>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type core:TagConditionProperty}">
+            <ComboBox DisplayMemberPath="Name"
+                      ItemsSource="{Binding ElementName=Editor,
+                                            Path=TagParameters}"
+                      SelectedItem="{Binding Value}" />
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type core:EventConditionProperty}">
+            <ComboBox DisplayMemberPath="Name"
+                      ItemsSource="{Binding ElementName=Editor,
+                                            Path=Events}"
+                      SelectedItem="{Binding Event}" />
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type core:FlagConditionProperty}">
+            <ComboBox DisplayMemberPath="Name"
+                      ItemsSource="{Binding ElementName=Editor,
+                                            Path=Flags}"
+                      SelectedItem="{Binding Value}" />
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type core:RequestConditionProperty}">
+            <ComboBox DisplayMemberPath="Name"
+                      ItemsSource="{Binding ElementName=Editor,
+                                            Path=Requests}"
+                      SelectedItem="{Binding Value}" />
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type prototypes:AtEventCondition}">
+            <DockPanel>
+                <Grid DockPanel.Dock="Top"
+                      Grid.IsSharedSizeScope="True">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="64"
+                                          SharedSizeGroup="Names" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0"
+                               Text="Event" />
+                    <ContentPresenter Grid.Column="1"
+                                      Content="{Binding Path=Event}" />
+                </Grid>
+                <Grid DockPanel.Dock="Top"
+                      Grid.IsSharedSizeScope="True">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="64"
+                                          SharedSizeGroup="Names" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0"
+                               Text="Not Set" />
+                    <ContentPresenter Grid.Column="1"
+                                      Content="{Binding Path=NotSet}" />
+                </Grid>
+            </DockPanel>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type prototypes:BoolEqualCondition}">
+            <DockPanel>
+                <Grid DockPanel.Dock="Top"
+                      Grid.IsSharedSizeScope="True">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="64"
+                                          SharedSizeGroup="Names" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0"
+                               Text="Signal" />
+                    <ContentPresenter Grid.Column="1"
+                                      Content="{Binding Path=Signal}" />
+                </Grid>
+                <Grid DockPanel.Dock="Top"
+                      Grid.IsSharedSizeScope="True">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="64"
+                                          SharedSizeGroup="Names" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0"
+                               Text="Value" />
+                    <ContentPresenter Grid.Column="1"
+                                      Content="{Binding Path=Value}" />
+                </Grid>
+            </DockPanel>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type prototypes:IntCondition}">
+            <DockPanel>
+                <Grid DockPanel.Dock="Top"
+                      Grid.IsSharedSizeScope="True">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="64"
+                                          SharedSizeGroup="Names" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0"
+                               Text="Signal" />
+                    <ContentPresenter Grid.Column="1"
+                                      Content="{Binding Path=Signal}" />
+                </Grid>
+                <Grid DockPanel.Dock="Top"
+                      Grid.IsSharedSizeScope="True">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="64"
+                                          SharedSizeGroup="Names" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0"
+                               Text="Value" />
+                    <ContentPresenter Grid.Column="1"
+                                      Content="{Binding Path=Value}" />
+                </Grid>
+            </DockPanel>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type prototypes:StringCondition}">
+            <DockPanel>
+                <Grid DockPanel.Dock="Top"
+                      Grid.IsSharedSizeScope="True">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="64"
+                                          SharedSizeGroup="Names" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0"
+                               Text="Signal" />
+                    <ContentPresenter Grid.Column="1"
+                                      Content="{Binding Path=Signal}" />
+                </Grid>
+                <Grid DockPanel.Dock="Top"
+                      Grid.IsSharedSizeScope="True">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="64"
+                                          SharedSizeGroup="Names" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0"
+                               Text="Value" />
+                    <ContentPresenter Grid.Column="1"
+                                      Content="{Binding Path=Value}" />
+                </Grid>
+            </DockPanel>
+        </DataTemplate>
+
+        <ObjectDataProvider x:Key="SyncEvents"
+                            MethodName="GetValues"
+                            ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type TypeName="core:EventId" />
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+
+        <DataTemplate DataType="{x:Type core:SyncConditionProperty}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <ComboBox Grid.Row="0"
+                          Grid.Column="0"
+                          ItemsSource="{Binding Path=Flags,
+                                                Converter={StaticResource SyncTypeConverter}}"
+                          SelectedItem="{Binding Path=Input}" />
+                <ComboBox x:Name="TagSyncFiles0"
+                          Grid.Row="1"
+                          Grid.Column="0"
+                          ItemsSource="{Binding Source={StaticResource SyncEvents}}"
+                          SelectedItem="{Binding Path=CurrentEvent0}"
+                          Visibility="Collapsed" />
+                <ComboBox x:Name="TagSyncFiles1"
+                          Grid.Row="2"
+                          Grid.Column="0"
+                          ItemsSource="{Binding Source={StaticResource SyncEvents}}"
+                          SelectedItem="{Binding Path=CurrentEvent1}"
+                          Visibility="Collapsed" />
+            </Grid>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding Input}">
+                    <DataTrigger.Value>
+                        <core:SyncType>Tag</core:SyncType>
+                    </DataTrigger.Value>
+                    <Setter TargetName="TagSyncFiles0"
+                            Property="Visibility"
+                            Value="Visible" />
+                    <Setter TargetName="TagSyncFiles1"
+                            Property="Visibility"
+                            Value="Visible" />
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type prototypes:GreaterThanCondition}">
+            <DockPanel>
+                <Grid DockPanel.Dock="Top"
+                      Grid.IsSharedSizeScope="True">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="64"
+                                          SharedSizeGroup="Names" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0"
+                               Text="Signal" />
+                    <ContentPresenter Grid.Column="1"
+                                      Content="{Binding Path=Signal}" />
+                </Grid>
+                <Grid DockPanel.Dock="Top"
+                      Grid.IsSharedSizeScope="True">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="64"
+                                          SharedSizeGroup="Names" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                </Grid>
+                <TextBlock Grid.Column="0"
+                           Text="Trigger Value" />
+                <ContentPresenter Grid.Column="1"
+                                  Content="{Binding Path=TriggerValue}" />
+            </DockPanel>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type prototypes:GreaterThanEqualCondition}">
+            <DockPanel>
+                <Grid DockPanel.Dock="Top"
+                      Grid.IsSharedSizeScope="True">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="64"
+                                          SharedSizeGroup="Names" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0"
+                               Text="Signal" />
+                    <ContentPresenter Grid.Column="1"
+                                      Content="{Binding Path=Signal}" />
+                </Grid>
+                <Grid DockPanel.Dock="Top"
+                      Grid.IsSharedSizeScope="True">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="64"
+                                          SharedSizeGroup="Names" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0"
+                               Text="Trigger Value" />
+                    <ContentPresenter Grid.Column="1"
+                                      Content="{Binding Path=TriggerValue}" />
+                </Grid>
+            </DockPanel>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type prototypes:InRangeCondition}">
+            <DockPanel>
+                <Grid DockPanel.Dock="Top"
+                      Grid.IsSharedSizeScope="True">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="64"
+                                          SharedSizeGroup="Names" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0"
+                               Text="Signal" />
+                    <ContentPresenter Grid.Column="1"
+                                      Content="{Binding Path=Signal}" />
+                </Grid>
+                <Grid DockPanel.Dock="Top"
+                      Grid.IsSharedSizeScope="True">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="64"
+                                          SharedSizeGroup="Names" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0"
+                               Text="Lower Value" />
+                    <ContentPresenter Grid.Column="1"
+                                      Content="{Binding Path=LowerValue}" />
+                </Grid>
+                <Grid DockPanel.Dock="Top"
+                      Grid.IsSharedSizeScope="True">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="64"
+                                          SharedSizeGroup="Names" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0"
+                               Text="Upper Value" />
+                    <ContentPresenter Grid.Column="1"
+                                      Content="{Binding Path=UpperValue}" />
+                </Grid>
+            </DockPanel>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type prototypes:NotInRangeCondition}">
+            <DockPanel>
+                <Grid DockPanel.Dock="Top"
+                      Grid.IsSharedSizeScope="True">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="64"
+                                          SharedSizeGroup="Names" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0"
+                               Text="Signal" />
+                    <ContentPresenter Grid.Column="1"
+                                      Content="{Binding Path=Signal}" />
+                </Grid>
+                <Grid DockPanel.Dock="Top"
+                      Grid.IsSharedSizeScope="True">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="64"
+                                          SharedSizeGroup="Names" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0"
+                               Text="Lower Value" />
+                    <ContentPresenter Grid.Column="1"
+                                      Content="{Binding Path=LowerValue}" />
+                </Grid>
+                <Grid DockPanel.Dock="Top"
+                      Grid.IsSharedSizeScope="True">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="64"
+                                          SharedSizeGroup="Names" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0"
+                               Text="Upper Value" />
+                    <ContentPresenter Grid.Column="1"
+                                      Content="{Binding Path=UpperValue}" />
+                </Grid>
+            </DockPanel>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type prototypes:LessThanCondition}">
+            <DockPanel>
+                <Grid DockPanel.Dock="Top"
+                      Grid.IsSharedSizeScope="True">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="64"
+                                          SharedSizeGroup="Names" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0"
+                               Text="Signal" />
+                    <ContentPresenter Grid.Column="1"
+                                      Content="{Binding Path=Signal}" />
+                </Grid>
+                <Grid DockPanel.Dock="Top"
+                      Grid.IsSharedSizeScope="True">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="64"
+                                          SharedSizeGroup="Names" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0"
+                               Text="Trigger Value" />
+                    <ContentPresenter Grid.Column="1"
+                                      Content="{Binding Path=TriggerValue}" />
+                </Grid>
+            </DockPanel>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type prototypes:LessThanEqualCondition}">
+            <DockPanel>
+                <Grid DockPanel.Dock="Top"
+                      Grid.IsSharedSizeScope="True">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="64"
+                                          SharedSizeGroup="Names" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0"
+                               Text="Signal" />
+                    <ContentPresenter Grid.Column="1"
+                                      Content="{Binding Path=Signal}" />
+                </Grid>
+                <Grid DockPanel.Dock="Top"
+                      Grid.IsSharedSizeScope="True">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="64"
+                                          SharedSizeGroup="Names" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0"
+                               Text="Trigger Value" />
+                    <ContentPresenter Grid.Column="1"
+                                      Content="{Binding Path=TriggerValue}" />
+                </Grid>
+            </DockPanel>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type prototypes:OnFlagCondition}">
+            <DockPanel>
+                <Grid DockPanel.Dock="Top"
+                      Grid.IsSharedSizeScope="True">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="64"
+                                          SharedSizeGroup="Names" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0"
+                               Text="Flag" />
+                    <ContentPresenter Grid.Column="1"
+                                      Content="{Binding Path=Flag}" />
+                </Grid>
+                <Grid DockPanel.Dock="Top"
+                      Grid.IsSharedSizeScope="True">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="64"
+                                          SharedSizeGroup="Names" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0"
+                               Text="Not Set" />
+                    <ContentPresenter Grid.Column="1"
+                                      Content="{Binding Path=NotSet}" />
+                </Grid>
+            </DockPanel>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type prototypes:OnTagCondition}">
+            <DockPanel>
+                <Grid DockPanel.Dock="Top"
+                      Grid.IsSharedSizeScope="True">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="64"
+                                          SharedSizeGroup="Names" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0"
+                               Text="Tag" />
+                    <ContentPresenter Grid.Column="1"
+                                      Content="{Binding Path=Tag}" />
+                </Grid>
+                <Grid DockPanel.Dock="Top"
+                      Grid.IsSharedSizeScope="True">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="64"
+                                          SharedSizeGroup="Names" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0"
+                               Text="Not Set" />
+                    <ContentPresenter Grid.Column="1"
+                                      Content="{Binding Path=NotSet}" />
+                </Grid>
+            </DockPanel>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type prototypes:OnRequestCondition}">
+            <DockPanel>
+                <Grid DockPanel.Dock="Top"
+                      Grid.IsSharedSizeScope="True">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="64"
+                                          SharedSizeGroup="Names" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0"
+                               Text="Request" />
+                    <ContentPresenter Grid.Column="1"
+                                      Content="{Binding Path=Request}" />
+                </Grid>
+                <Grid DockPanel.Dock="Top"
+                      Grid.IsSharedSizeScope="True">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="64"
+                                          SharedSizeGroup="Names" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0"
+                               Text="Not Set" />
+                    <ContentPresenter Grid.Column="1"
+                                      Content="{Binding Path=NotSet}" />
+                </Grid>
+            </DockPanel>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type prototypes:LifetimeLessThanCondition}">
+            <DockPanel>
+                <Grid DockPanel.Dock="Top"
+                      Grid.IsSharedSizeScope="True">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="64"
+                                          SharedSizeGroup="Names" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0"
+                               Text="Trigger Value" />
+                    <ContentPresenter Grid.Column="1"
+                                      Content="{Binding Path=TriggerValue}" />
+                </Grid>
+            </DockPanel>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type prototypes:LifetimeGreaterThanCondition}">
+            <DockPanel>
+                <Grid DockPanel.Dock="Top"
+                      Grid.IsSharedSizeScope="True">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="64"
+                                          SharedSizeGroup="Names" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                </Grid>
+                <TextBlock Grid.Column="0"
+                           Text="Trigger Value" />
+                <ContentPresenter Grid.Column="1"
+                                  Content="{Binding Path=TriggerValue}" />
+            </DockPanel>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type core:Condition}">
+            <DockPanel>
+                <ComboBox DisplayMemberPath="Name"
+                          DockPanel.Dock="Top"
+                          ItemsSource="{Binding ElementName=Editor,
+                                                Path=Conditions}"
+                          SelectedItem="{Binding Path=Descriptor,
+                                                 Mode=TwoWay}" />
+                <Grid DockPanel.Dock="Top"
+                      Grid.IsSharedSizeScope="True">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"
+                                          SharedSizeGroup="Names" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                </Grid>
+                <ContentPresenter Content="{Binding Path=Content}"
+                                  DockPanel.Dock="Top" />
+            </DockPanel>
+        </DataTemplate>
+
+        <DataTemplate x:Name="ConditionCollectionTemplate"
+                      DataType="{x:Type core:ConditionCollection}">
+            <DockPanel>
+                <Button Click="CreateCondition_Click"
+                        Content="Create Condition"
+                        DockPanel.Dock="Top" />
+                <ItemsControl DockPanel.Dock="Top"
+                              ItemsSource="{Binding}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <DockPanel>
+                                <Button Click="RemoveCondition_Click"
+                                        Content="Remove"
+                                        DockPanel.Dock="Top"
+                                        Tag="{Binding RelativeSource={RelativeSource FindAncestor,
+                                                                                     AncestorType={x:Type ItemsControl}},
+                                                      Path=DataContext}" />
+                                <ContentPresenter Content="{TemplateBinding Property=ContentControl.Content}"
+                                                  DockPanel.Dock="Top" />
+                            </DockPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </DockPanel>
+        </DataTemplate>
+
+    </ad:DockableContent.Resources>
+    <Grid>
+        <Border BorderThickness="5"
+                CornerRadius="3">
+            <DockPanel>
+                <Grid DockPanel.Dock="Top">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="95" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Label Grid.Row="0"
+                           Grid.Column="0"
+                           Content="Name" />
+                    <TextBox Grid.Row="0"
+                             Grid.Column="1"
+                             IsEnabled="true"
+                             Text="{Binding Path=Name,
+                                            UpdateSourceTrigger=PropertyChanged}" />
+                    <Label Grid.Row="1"
+                           Grid.Column="0"
+                           Content="Type" />
+                    <Label Grid.Row="1"
+                           Grid.Column="1"
+                           Content="{Binding Path=Type}"
+                           FontStyle="Italic" />
+                    <Label Grid.Row="2"
+                           Grid.Column="0"
+                           Content="Enable Node"
+                           Visibility="Hidden" />
+                    <CheckBox x:Name="EnabledCheckBox"
+                              Grid.Row="2"
+                              Grid.Column="1"
+                              IsChecked="{Binding Path=Enabled,
+                                                  UpdateSourceTrigger=PropertyChanged}"
+                              Visibility="Hidden" />
+                </Grid>
+                <ScrollViewer DockPanel.Dock="Top"
+                              HorizontalScrollBarVisibility="Visible"
+                              VerticalScrollBarVisibility="Visible">
+                    <ItemsControl x:Name="Items"
+                                  ItemTemplate="{StaticResource PropertyCategoryTemplate}" />
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+    </Grid>
+</ad:DockableContent>

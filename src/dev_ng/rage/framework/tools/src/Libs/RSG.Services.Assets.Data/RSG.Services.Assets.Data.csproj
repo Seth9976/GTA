@@ -1,0 +1,85 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{58D49E85-80B4-45E5-B8DF-2BE32C9DEA82}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RSG.Services.Assets.Data</RootNamespace>
+    <AssemblyName>RSG.Services.Assets.Data</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Entities\Attribute.cs" />
+    <Compile Include="Entities\Material.cs" />
+    <Compile Include="Entities\Object.cs" />
+    <Compile Include="Entities\Parameter.cs" />
+    <Compile Include="Entities\Scene.cs" />
+    <Compile Include="Entities\Texture.cs" />
+    <Compile Include="Mappings\AttributeMap.cs" />
+    <Compile Include="Mappings\MaterialMap.cs" />
+    <Compile Include="Mappings\ObjectMap.cs" />
+    <Compile Include="Mappings\ParameterMap.cs" />
+    <Compile Include="Mappings\SceneMap.cs" />
+    <Compile Include="Mappings\TextureMap.cs" />
+    <Compile Include="Migrations\M20140915_1601_InitialDatabaseCreation.cs" />
+    <Compile Include="Migrations\M20140916_1132_AddSceneXmlParameterTable.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\..\..\..\..\..\3rdParty\dev\libs\fluentmigrator-1.3.0\src\FluentMigrator\FluentMigrator.csproj">
+      <Project>{fd9410f9-6fea-47f7-a78e-b4f6fb0539b8}</Project>
+      <Name>FluentMigrator</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\..\..\..\3rdParty\dev\libs\nhibernate-4.0.0.GA\src\NHibernate\NHibernate.csproj">
+      <Project>{5909bfe7-93cf-4e5f-be22-6293368af01d}</Project>
+      <Name>NHibernate</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RSG.Services.Assets.Contracts\RSG.Services.Assets.Contracts.csproj">
+      <Project>{3067d956-98b6-4172-935c-f4ae02572453}</Project>
+      <Name>RSG.Services.Assets.Contracts</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RSG.Services.Persistence\RSG.Services.Persistence.csproj">
+      <Project>{57c9303f-c68b-44f3-bc7c-a0fd51d869ed}</Project>
+      <Name>RSG.Services.Persistence</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

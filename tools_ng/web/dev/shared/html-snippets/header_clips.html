@@ -1,0 +1,37 @@
+	<!-- Unused Clips Header / integrated from asset stats -->
+
+	<div id="big-header">
+		
+		<fieldset id="build-field" class="asset-stats">
+			<legend title="Filter by selected Source Build">Source Build: </legend>
+			<select id="build" class="single"></select>
+		</fieldset>
+	
+		<fieldset id="builds-field" class="asset-stats">
+			<legend title="Filter by selected Data Builds">Data Builds: </legend>
+			<select id="builds" multiple="multiple"></select>
+		</fieldset>
+		
+		<fieldset id="clip-category-field" class="asset-stats">
+			<legend title="Filter by selected Clip Category">Clip Category:
+				<input type="checkbox" name="use-clip-category" id="use-clip-category" val="" />
+				<label for="use-clip-category">(Check to Use)<label>
+			</legend>
+			
+			<select id="clip-category" class="single"></select>
+		</fieldset>
+	
+		<div id="filter-field">
+		
+			<br />
+			
+			<input id="filter-force" type="checkbox" value="">
+			<label for="filter-force" title="Check to force recaching of the report">Force</label>
+
+			<br />
+				
+			<input type="button" name="filter" id="filter" value="Filter" title="Click to filter by the current selection" />
+		</div>	
+		
+	</div>
+	

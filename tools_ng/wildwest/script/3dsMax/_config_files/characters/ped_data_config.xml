@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<pedData>
+
+	<ped_global_variables>
+		<ped_modelnamelength value = "18" />
+		<ped_defaultambientmatslot value = "13"/>
+	</ped_global_variables>
+	
+	
+	<pedcomponenttypes>
+		<item>
+			<pedcomponentname>Head</pedcomponentname>
+			<pedcomponenttype>HEAD</pedcomponenttype>
+			<peddefaultambientsubid value = "1"/>
+			<peddefaultplayermatslot value = "7"/>
+			<pedcomponentshaders>
+				<item>ped</item>
+				<item>ped_wrinkle</item>
+			</pedcomponentshaders>
+			<pedcomponentsuffix>
+				<item>R</item>
+				<item>M</item>
+				<item>U</item>
+			</pedcomponentsuffix>
+		</item>	
+		<item>
+			<pedcomponentname>Upper</pedcomponentname>
+			<pedcomponenttype>UPPR</pedcomponenttype>
+			<peddefaultambientsubid value = "2"/>
+			<peddefaultplayermatslot value = "8"/>
+			<pedcomponentshaders>
+				<item>ped</item>
+				<item>ped_wrinkle</item>
+			</pedcomponentshaders>
+			<pedcomponentsuffix>
+				<item>U</item>
+				<item>R</item>
+				<item>M</item>
+			</pedcomponentsuffix>			
+		</item>	
+		<item>
+			<pedcomponentname>Lower</pedcomponentname>
+			<pedcomponenttype>LOWR</pedcomponenttype>
+			<peddefaultambientsubid value = "3"/>
+			<peddefaultplayermatslot value = "9"/>
+			<pedcomponentshaders>
+				<item>ped</item>
+				<item>ped_wrinkle</item>
+			</pedcomponentshaders>
+			<pedcomponentsuffix>
+				<item>U</item>
+				<item>R</item>
+				<item>M</item>
+			</pedcomponentsuffix>			
+		</item>	
+	</pedcomponenttypes>	
+
+	<pedproptypes>
+		<item>
+			<pedpropname>Head</pedpropname>
+			<pedproptype>P_HEAD</pedproptype>
+			<pedproptransform>SKEL_HEAD</pedproptransform>
+			<peddefaulttmatslot value = "5"/>
+			<defaultnumberofshaders value = "1"/>
+			<pedpropshaders>
+				<item>ped</item>
+			</pedpropshaders>
+		</item>	
+		<item>
+			<pedpropname>Glasses</pedpropname>
+			<pedproptype>P_EYES</pedproptype>
+			<pedproptransform>SKEL_HEAD</pedproptransform>
+			<peddefaulttmatslot value = "6"/>
+			<defaultnumberofshaders value = "2"/>
+			<pedpropshaders>
+				<item>ped</item>
+				<item>ped_alpha</item>
+			</pedpropshaders>
+		</item>			
+	</pedproptypes>
+	
+	<pedcomponenttextures>
+	
+		<texturemaxx value = "512"/>
+		<texturemaxy value = "512"/>
+		
+		<pedraces>
+			<item>UNI</item>
+			<item>WHI</item>
+			<item>BLA</item>
+			<item>CHI</item>
+			<item>LAT</item>
+			<item>ARA</item>
+			<item>PAK</item>
+			<item>BAL</item>
+			<item>JAM</item>
+			<item>KOR</item>
+			<item>ITA</item>
+		</pedraces>
+		
+		<texturetypes>
+			<item>*.tga</item>
+			<item>*.png</item>
+			<item>*.bmp</item>
+			<item>*.tif</item>
+		</texturetypes>
+	
+		<diffusetexture>
+			<diffusetexturenamelength value = "19" />
+			<diffusetexturenamesegments value = "5"> <!-- HEAD 000 DIFF A UNI is five segments  -->
+				<diffusetexturesegmentlength value = "4" /> <!-- maps to ped components -->
+				<diffusetexturesegmentlength value = "3" /> <!-- maps to a numberical field-->
+				<diffusetexturesegmentlength value = "4" /> <!-- mapps to DIFF -->
+				<diffusetexturesegmentlength value = "1" /> <!-- maps to a, b, c etc. -->
+				<diffusetexturesegmentlength value = "3" /> <!-- maps to race or uni-->
+			</diffusetexturenamesegments>
+			
+			
+		</diffusetexture>
+	</pedcomponenttextures>
+	
+</pedData>

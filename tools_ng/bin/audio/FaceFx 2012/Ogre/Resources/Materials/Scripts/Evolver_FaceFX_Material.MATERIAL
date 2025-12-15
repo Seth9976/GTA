@@ -1,0 +1,210 @@
+
+material shadowCaster
+{
+	// Material Defaults.
+    //set $alpha_reject       "0.5"
+
+    technique
+    {
+        pass
+        {
+            vertex_program_ref shadow_caster_vs
+            {
+            }
+            
+            fragment_program_ref shadow_caster_ps
+            {
+                //param_named iAlphaReject float $alpha_reject
+            }
+            
+            texture_unit
+            {
+                texture Black.png
+            }
+        }    
+    }
+}
+
+material /Evolver_FaceFX_Material/Default
+{
+    // Material Defaults.
+    set $alpha_reject       "0.5"
+    
+    set $maxLights          "8"
+    
+    set $scale              "1 1"
+    set $scroll             "0 0"
+    set $shininess          "128"
+    
+    set $defaultDiffuseMap  "White.png"
+    set $defaultSpecMap     "Black.png"
+    set $defaultNormalMap   "Flat.png"
+    
+    set $ambientCol         "0 0 0 0"
+    set $diffuseCol         "1 1 1 1"
+    set $specularCol        "0 0 0 0"
+    set $emissiveCol        "0 0 0 0"
+    
+    // Main technique. Diffuse, specular and normal mapped in shaders.
+    technique Main
+    {
+        pass Ambient
+        {
+            ambient $ambientCol
+        
+            vertex_program_ref ambient_vs
+            {
+            }
+
+            fragment_program_ref ambient_ps
+            {
+                param_named iScale float2 $scale
+                param_named iScroll float2 $scroll
+            }
+
+            texture_unit diffuseMap
+            {
+                texture $defaultDiffuseMap
+            }
+        }
+
+        pass Directional
+        {
+            max_lights $maxLights
+            scene_blend add
+            iteration once_per_light directional
+
+            vertex_program_ref diffuse_directional_normal_shadow_vs
+            {
+            }
+
+            fragment_program_ref diffuse_directional_specular_normal_shadow_ps
+            {
+                param_named iScale float2 $scale
+                param_named iScroll float2 $scroll
+                param_named iShininess float $shininess
+            }
+
+            texture_unit diffuseMap
+            {
+                texture $defaultDiffuseMap
+            }
+
+            texture_unit specMap
+            {
+                texture $defaultSpecMap
+            }
+
+            texture_unit normalMap
+            {
+                texture $defaultNormalMap
+            }
+
+            texture_unit
+            {
+                content_type shadow
+                tex_address_mode clamp
+            }
+        }
+
+        pass Point
+        {
+            max_lights $maxLights
+            scene_blend add
+            iteration once_per_light point
+
+            vertex_program_ref diffuse_point_normal_shadow_vs
+            {
+            }
+
+            fragment_program_ref diffuse_point_specular_normal_shadow_ps
+            {
+                param_named iScale float2 $scale
+                param_named iScroll float2 $scroll
+                param_named iShininess float $shininess
+            }
+
+            texture_unit diffuseMap
+            {
+                texture $defaultDiffuseMap
+            }
+
+            texture_unit specMap
+            {
+                texture $defaultSpecMap
+            }
+
+            texture_unit normalMap
+            {
+                texture $defaultNormalMap
+            }
+
+            texture_unit
+            {
+                content_type shadow
+                tex_address_mode clamp
+            }
+        }
+
+        pass Spot
+        {
+            max_lights $maxLights
+            scene_blend add
+            iteration once_per_light spot
+
+            vertex_program_ref diffuse_spot_normal_shadow_vs
+            {
+            }
+
+            fragment_program_ref diffuse_spot_specular_normal_shadow_ps
+            {
+                param_named iScale float2 $scale
+                param_named iScroll float2 $scroll
+                param_named iShininess float $shininess
+            }
+
+            texture_unit diffuseMap
+            {
+                texture $defaultDiffuseMap
+            }
+
+            texture_unit specMap
+            {
+                texture $defaultSpecMap
+            }
+
+            texture_unit normalMap
+            {
+                texture $defaultNormalMap
+            }
+
+            texture_unit
+            {
+                content_type shadow
+                tex_address_mode clamp
+            }
+        }
+    }
+
+    // Fallback technique, fixed-function, diffuse map only.
+    technique
+    {
+        pass
+        {
+            ambient $ambientCol
+            diffuse $diffuseCol
+            specular $specularCol
+            emissive $emissiveCol
+            
+            texture_unit diffuseMap
+            {
+                texture $defaultDiffuseMap
+                tex_coord_set 0
+                colour_op modulate
+                scale $scale
+                scroll $scroll
+                rotate 0
+            }
+        }
+    }
+}

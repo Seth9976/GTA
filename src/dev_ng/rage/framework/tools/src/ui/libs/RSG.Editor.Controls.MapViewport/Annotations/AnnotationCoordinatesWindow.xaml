@@ -1,0 +1,74 @@
+﻿<rsg:RsWindow x:Class="RSG.Editor.Controls.MapViewport.Annotations.AnnotationCoordinatesWindow"
+              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+              xmlns:rsg="http://schemas.rockstargames.com/2013/xaml/editor"
+              mc:Ignorable="d"
+              CanMaximiseWindow="False"
+              CanMinimiseWindow="False"
+              ResizeMode="NoResize"
+              SizeToContent="WidthAndHeight"
+              WindowStartupLocation="CenterOwner">
+    
+    <Grid Margin="5">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        
+        <TextBlock Grid.Row="0"
+                   Text="Please enter the coordinates for the annotation:" />
+        
+        <Grid Grid.IsSharedSizeScope="True"
+              Grid.Row="1"
+              Margin="0,5,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition SharedSizeGroup="CoordsGroup" />
+                <ColumnDefinition Width="20" />
+                <ColumnDefinition SharedSizeGroup="CoordsGroup" />
+            </Grid.ColumnDefinitions>
+            
+            <StackPanel Grid.Column="0"
+                        Orientation="Horizontal">
+                <TextBlock Text="X:"
+                           VerticalAlignment="Center" />
+                
+                <rsg:RsDoubleSpinner Margin="5,0,0,0"
+                                     Value="{Binding X}"
+                                     Width="100" />
+            </StackPanel>
+
+            <StackPanel Grid.Column="2"
+                        Orientation="Horizontal">
+                <TextBlock Text="Y:"
+                           VerticalAlignment="Center" />
+
+                <rsg:RsDoubleSpinner Margin="5,0,0,0"
+                                     Value="{Binding Y}"
+                                     Width="100" />
+            </StackPanel>
+        </Grid>
+        
+        <Grid Grid.IsSharedSizeScope="True"
+              Grid.Row="2"
+              HorizontalAlignment="Right"
+              Margin="0,5,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition SharedSizeGroup="ButtonsGroup" />
+                <ColumnDefinition Width="5" />
+                <ColumnDefinition SharedSizeGroup="ButtonsGroup" />
+            </Grid.ColumnDefinitions>
+
+            <Button Command="{x:Static rsg:RockstarViewCommands.ConfirmDialog}"
+                    Content="OK"
+                    Grid.Column="0" />
+
+            <Button Command="{x:Static rsg:RockstarViewCommands.CancelDialog}"
+                    Content="Cancel"
+                    Grid.Column="2"
+                    IsCancel="True" />
+        </Grid>
+    </Grid>
+</rsg:RsWindow>

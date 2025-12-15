@@ -1,0 +1,1 @@
+<%@ WebService Language="C#" CodeBehind="AdminNpService.asmx.cs" Class="Rockstar.Rockon.Services.Admin.AdminNpService" %>

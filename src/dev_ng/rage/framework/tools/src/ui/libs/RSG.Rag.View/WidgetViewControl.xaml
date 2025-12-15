@@ -1,0 +1,85 @@
+﻿<rsg:RsUserControl x:Class="RSG.Rag.View.WidgetViewControl"
+                   xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                   xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+                   xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+                   xmlns:rsg="http://schemas.rockstargames.com/2013/xaml/editor"
+                   xmlns:vm="clr-namespace:RSG.Rag.ViewModel.Widgets;assembly=RSG.Rag.ViewModel"
+                   mc:Ignorable="d" 
+                   d:DesignHeight="300"
+                   d:DesignWidth="300">
+    
+    <rsg:RsUserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/RSG.Rag.View;component/Templates/Bank.xaml" />
+                <ResourceDictionary Source="/RSG.Rag.View;component/Templates/Button.xaml" />
+                <ResourceDictionary Source="/RSG.Rag.View;component/Templates/Color.xaml" />
+                <ResourceDictionary Source="/RSG.Rag.View;component/Templates/Combo.xaml" />
+                <ResourceDictionary Source="/RSG.Rag.View;component/Templates/Data.xaml" />
+                <ResourceDictionary Source="/RSG.Rag.View;component/Templates/Group.xaml" />
+                <ResourceDictionary Source="/RSG.Rag.View;component/Templates/ImageViewer.xaml" />
+                <ResourceDictionary Source="/RSG.Rag.View;component/Templates/Separator.xaml" />
+                <ResourceDictionary Source="/RSG.Rag.View;component/Templates/Slider.xaml" />
+                <ResourceDictionary Source="/RSG.Rag.View;component/Templates/Text.xaml" />
+                <ResourceDictionary Source="/RSG.Rag.View;component/Templates/Title.xaml" />
+                <ResourceDictionary Source="/RSG.Rag.View;component/Templates/Toggle.xaml" />
+                <ResourceDictionary Source="/RSG.Rag.View;component/Templates/Unknown.xaml" />
+                <ResourceDictionary Source="/RSG.Rag.View;component/Templates/Vector.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </rsg:RsUserControl.Resources>
+    
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="3*" />
+        </Grid.ColumnDefinitions>
+        
+        <rsg:RsVirtualisedTreeView Name="BankTreeView"
+                                   Grid.Column="0"
+                                   RootItemsSource="{Binding GroupChildren}"
+                                   ItemsPath="GroupChildren"
+                                   IsExpandablePath="HasChildGroups"
+                                   ShowRootExpander="True"
+                                   SelectedItem="{Binding Path=SelectedGroupNode,
+                                                          Mode=OneWayToSource}"/>
+        
+        <GridSplitter Grid.Column="1"
+                      ResizeDirection="Columns"
+                      Height="Auto"
+                      Width="3"
+                      HorizontalAlignment="Stretch"
+                      VerticalAlignment="Stretch" />
+
+        <ScrollViewer Grid.Column="2"
+                      HorizontalScrollBarVisibility="Disabled"
+                      VerticalScrollBarVisibility="Auto">
+            <Expander DataContext="{Binding ElementName=BankTreeView,
+                                            Path=SelectedItem.Item}"
+                      IsExpanded="{Binding ElementName=BankTreeView,
+                                           Path=DataContext.RootGroupExpanded}">
+                <Expander.Style>
+                    <Style TargetType="{x:Type Expander}"
+                           BasedOn="{StaticResource GroupExpanderStyle}">
+                        <Setter Property="Visibility"
+                                Value="Visible" />
+                        
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding ElementName=BankTreeView,
+                                                           Path=SelectedItem.Item}"
+                                         Value="{x:Null}">
+                                <Setter Property="Visibility"
+                                        Value="Collapsed" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Expander.Style>
+                
+                <ItemsControl ItemsSource="{Binding Children}"
+                              Margin="10,0,0,0"/>
+            </Expander>
+        </ScrollViewer>
+    </Grid>
+</rsg:RsUserControl>

@@ -1,0 +1,52 @@
+﻿<!--
+    <copyright file="Combo.xaml" company="Rockstar">
+    Copyright © Rockstar Games 2014. All rights reserved
+    </copyright>
+-->
+
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:rsg="http://schemas.rockstargames.com/2013/xaml/editor"
+                    xmlns:local="clr-namespace:RSG.Rag.View"
+                    xmlns:vm="clr-namespace:RSG.Rag.ViewModel.Widgets;assembly=RSG.Rag.ViewModel">
+
+    <!-- Data template for floating point sliders. -->
+    <DataTemplate x:Key="ComboBaseTemplate">
+        <local:WidgetControl>
+            <rsg:RsComboBox ItemsSource="{Binding Items}"
+                            SelectedIndex="{Binding SelectedItem}"
+                            Height="20" />
+        </local:WidgetControl>
+    </DataTemplate>
+
+    <!-- Data templates for the various combo view models. -->
+    <DataTemplate DataType="{x:Type vm:ComboUInt8ViewModel}">
+        <ContentPresenter Content="{Binding}"
+                          ContentTemplate="{StaticResource ComboBaseTemplate}" />
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:ComboUInt16ViewModel}">
+        <ContentPresenter Content="{Binding}"
+                          ContentTemplate="{StaticResource ComboBaseTemplate}" />
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:ComboUInt32ViewModel}">
+        <ContentPresenter Content="{Binding}"
+                          ContentTemplate="{StaticResource ComboBaseTemplate}" />
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:ComboInt8ViewModel}">
+        <ContentPresenter Content="{Binding}"
+                          ContentTemplate="{StaticResource ComboBaseTemplate}" />
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:ComboInt16ViewModel}">
+        <ContentPresenter Content="{Binding}"
+                          ContentTemplate="{StaticResource ComboBaseTemplate}" />
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:ComboInt32ViewModel}">
+        <ContentPresenter Content="{Binding}"
+                          ContentTemplate="{StaticResource ComboBaseTemplate}" />
+    </DataTemplate>
+</ResourceDictionary>

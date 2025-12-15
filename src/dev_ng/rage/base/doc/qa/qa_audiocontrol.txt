@@ -1,0 +1,279 @@
+3$Command$POSSIBLE_STRAY_TOPIC
+1$audBankMgr$SYMBOL_NO_DESC
+    2$audBankMgr::sm_Instance$SYMBOL_NO_DESC
+    2$audBankMgr::sm_Path$SYMBOL_NO_DESC
+1$audControl$SYMBOL_NO_DESC
+    2$audControl::sm_ControlList$SYMBOL_NO_DESC
+    2$audControl::sm_DefaultControlGroup$SYMBOL_NO_DESC
+    2$audControl::sm_MinVolume$SYMBOL_NO_DESC
+    2$audControl::sm_ReverbVolume$SYMBOL_NO_DESC
+    2$audControl::sm_VisualizePlaying$SYMBOL_NO_DESC
+1$audControl3d$SYMBOL_NO_DESC
+    2$audControl3d::sm_DefaultDopperFactor$SYMBOL_NO_DESC
+    2$audControl3d::sm_DefaultInnerRadius$SYMBOL_NO_DESC
+    2$audControl3d::sm_DefaultOuterRadius$SYMBOL_NO_DESC
+    2$audControl3d::sm_DriverHandles3d$SYMBOL_NO_DESC
+    2$audControl3d::sm_DriverHandlesDistAtten$SYMBOL_NO_DESC
+    2$audControl3d::sm_DriverHandlesDoppler$SYMBOL_NO_DESC
+    2$audControl3d::sm_HeadCount$SYMBOL_NO_DESC
+    2$audControl3d::sm_IsNewCameraPosition$SYMBOL_NO_DESC
+    2$audControl3d::sm_IsNewDefaultRolloff$SYMBOL_NO_DESC
+    2$audControl3d::sm_VisualizePlaying3d$SYMBOL_NO_DESC
+3$audControlGroup::sm_DriverHandlesCategories$SYMBOL_NO_DESC
+3$audVoiceSfx::sm_FreeList$SYMBOL_NO_DESC
+1$audVoiceStream$SYMBOL_NO_DESC
+    2$audVoiceStream::sm_FreeList$SYMBOL_NO_DESC
+    2$audVoiceStream::sm_StoppingList$SYMBOL_NO_DESC
+    2$audVoiceStream::sm_StreamPath$SYMBOL_NO_DESC
+1$rage$FUNC_PARAM_NO_DESC
+    2$rage::audBankEntry::audBankEntry@const BankType@const bool@const int$FUNC_PARAM_NO_DESC
+    2$rage::audBankMgr::GetBankName@int$FUNC_PARAM_NO_DESC
+    2$rage::audBankSlot::IsOccupied@void$FUNC_PARAM_NO_DESC
+    2$rage::audBankSlot::Unload@void$FUNC_PARAM_NO_DESC
+    2$rage::audBankSlot::Update@void$FUNC_PARAM_NO_DESC
+    2$rage::audControl::AddWidgets@bkBank &$FUNC_PARAM_NO_DESC
+    2$rage::audControl::GetMinVolume@void$FUNC_PARAM_NO_DESC
+    2$rage::audControl3d::AddFrameCamera@const Matrix34 *@const Vector3*@const bool$FUNC_PARAM_NO_DESC
+    2$rage::audControl3d::audControl3d@class datResource &$FUNC_PARAM_NO_DESC
+    2$rage::audControl3d::GetRadius@float &@float &@const$FUNC_PARAM_NO_DESC
+    2$rage::audControlGroup::AddAllWidgets@bkBank &$FUNC_PARAM_NO_DESC
+    2$rage::audControlGroup::Create@const bool@const char*@const bool$FUNC_PARAM_NO_DESC
+    2$rage::audControlGroup::GetDriverHandlesCategories@void$FUNC_PARAM_NO_DESC
+    2$rage::audControlGroup::SetChanged@const int$FUNC_PARAM_NO_DESC
+    2$rage::audControlGroup::SetDirectVolume@const float$FUNC_PARAM_NO_DESC
+    2$rage::audControlGroup::SetDriverHandlesCategories@bool$FUNC_PARAM_NO_DESC
+    2$rage::audControlGroup::SetEffectVolume@const float$FUNC_PARAM_NO_DESC
+    2$rage::audControlGroup::SetFrequency@const float$FUNC_PARAM_NO_DESC
+    2$rage::audControlGroup::SetPause@const bool$FUNC_PARAM_NO_DESC
+    2$rage::audControlGroup::SetReverbVolume@const float$FUNC_PARAM_NO_DESC
+    2$rage::audControlGroup::ShouldVisualizePlaying@void@const$FUNC_PARAM_NO_DESC
+    2$rage::audControlMgr::CreateInstance@const bool@const int$FUNC_PARAM_NO_DESC
+    2$rage::audControlPool::GetAudioControl@const char*@int@bool@bool$FUNC_PARAM_NO_DESC
+    2$rage::audRpcData::Set@const audRpcData &$FUNC_PARAM_NO_DESC
+    2$rage::audRpcData::SetRegisterNumber@const int$FUNC_PARAM_NO_DESC
+    2$rage::audRpcManager::ClearRpcData@const int$FUNC_PARAM_NO_DESC
+    2$rage::audRpcManager::GetRpcRegisterData@const int$FUNC_PARAM_NO_DESC
+    2$rage::audRpcManager::SetRpcData@const audRpcData &$FUNC_PARAM_NO_DESC
+    2$rage::audVoice::ShutdownClass@void$FUNC_PARAM_NO_DESC
+1$rage$FUNC_PARAM_NO_NAME
+    2$rage::audBankMgr::GetBankName@int$FUNC_PARAM_NO_NAME
+    2$rage::audBankSlot::IsOccupied@void$FUNC_PARAM_NO_NAME
+    2$rage::audBankSlot::Unload@void$FUNC_PARAM_NO_NAME
+    2$rage::audBankSlot::Update@void$FUNC_PARAM_NO_NAME
+    2$rage::audControl::AddWidgets@bkBank &$FUNC_PARAM_NO_NAME
+    2$rage::audControl::GetMinVolume@void$FUNC_PARAM_NO_NAME
+    2$rage::audControl3d::GetRadius@float &@float &@const$FUNC_PARAM_NO_NAME
+    2$rage::audControlGroup::AddAllWidgets@bkBank &$FUNC_PARAM_NO_NAME
+    2$rage::audControlGroup::Create@const bool@const char*@const bool$FUNC_PARAM_NO_NAME
+    2$rage::audControlGroup::GetDriverHandlesCategories@void$FUNC_PARAM_NO_NAME
+    2$rage::audControlGroup::SetChanged@const int$FUNC_PARAM_NO_NAME
+    2$rage::audControlGroup::SetDriverHandlesCategories@bool$FUNC_PARAM_NO_NAME
+    2$rage::audControlGroup::SetPause@const bool$FUNC_PARAM_NO_NAME
+    2$rage::audControlGroup::ShouldVisualizePlaying@void@const$FUNC_PARAM_NO_NAME
+    2$rage::audControlMgr::CreateInstance@const bool@const int$FUNC_PARAM_NO_NAME
+    2$rage::audRpcData::Set@const audRpcData &$FUNC_PARAM_NO_NAME
+    2$rage::audRpcData::SetRegisterNumber@const int$FUNC_PARAM_NO_NAME
+    2$rage::audRpcManager::ClearRpcData@const int$FUNC_PARAM_NO_NAME
+    2$rage::audRpcManager::GetRpcRegisterData@const int$FUNC_PARAM_NO_NAME
+    2$rage::audRpcManager::SetRpcData@const audRpcData &$FUNC_PARAM_NO_NAME
+    2$rage::audVoice::ShutdownClass@void$FUNC_PARAM_NO_NAME
+1$rage$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audBankMgr::CreateEmptyBank@const char *@const BankType$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audBankMgr::CreateInstance@const char*$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audBankMgr::FindBank@const char *$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audBankMgr::FindBank@const char *@const int$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audBankMgr::FindEntry@const char *$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audBankMgr::GetBankName@int$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audBankMgr::LoadBank@const char *@const bool@const bool$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audBankMgr::LoadBankAlias@const char *@const char *@const bool@const bool$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audBankMgr::ShutdownInstance$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControl::~audControl$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControl::AddWidgets@bkBank &$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControl::ApplyChangesToPlayingSound@unsigned int$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControl::Begin$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControl::End$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControl::GetDebugSoundName@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControl::GetMinVolume@void$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControl::InitClass@const int@const int@const char*$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControl::Pause$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControl::Play$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControl::Prime$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControl::Resume$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControl::SetDefaultControlGroup@audControlGroup*$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControl::SetGlobalReverbVolume@float$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControl::SetMinVolume@float$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControl::ShutdownClass$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControl::Stop$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControl::StopAll$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControl::Update$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControl::UpdateAll$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControl3d::AddFrameCamera@const Matrix34 *@const Vector3*@const bool$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControl3d::CalcVolume@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControl3d::DebugDraw$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControl3d::GetDefaultInnerRadius$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControl3d::GetDefaultOuterRadius$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControl3d::GetDistanceAtten@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControl3d::GetRadius@float &@float &@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControl3d::Is3d@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControl3d::PostUpdate$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControl3d::SetDefaultDopplerFactor@float$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControl3d::SetDefaultRadius@float@float$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControl3d::SetDefaultRolloffFactor@float$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControl3d::SetDriverHandles3d@const bool$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControl3d::SetDriverHandlesDistAtten@const bool$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControl3d::SetDriverHandlesDoppler@const bool$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControl3d::StartFrameUpdate$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControlGroup::AddAllWidgets@bkBank &$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControlGroup::AddRef$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControlGroup::Create@const bool@const char*@const bool$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControlGroup::GetChangedFlags@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControlGroup::GetDirectVolume@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControlGroup::GetDriverHandlesCategories@void$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControlGroup::GetEffectVolume@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControlGroup::GetFrequency@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControlGroup::GetMasterVolume@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControlGroup::GetNext@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControlGroup::GetReverbVolume@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControlGroup::GetUseGlobalEffects@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControlGroup::InitClass$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControlGroup::LoadTuning$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControlGroup::Release$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControlGroup::SaveTuning$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControlGroup::SetDriverHandlesCategories@bool$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControlGroup::SetPause@const bool$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControlGroup::ShouldVisualizePlaying@void@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControlGroup::ShutdownClass$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControlGroup::UpdateAll$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControlMgr::~audControlMgr$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControlMgr::CreateInstance@const bool@const int$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControlMgr::GetInstance$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControlMgr::PauseOff$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControlMgr::PauseOn$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControlMgr::ShutdownInstance$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControlMgr::Start@const int@const char*@sysMemAllocator*@sysMemAllocator*$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControlMgr::Stop$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControlMgr::Update$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControlMgr::UpdateInstance$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audControlPool::GetAudioControl@const char*@int@bool@bool$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audRpcData::CalculateValue$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audRpcData::IsFlagNormalize@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audRpcManager::ClearRpcData@const int$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audRpcManager::GetNumRpcData$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audRpcManager::GetRpcRegisterData@const int$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audRpcManager::SetRpcData@const audRpcData &$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audVoice::InitClass@const int@const int@const char*$FUNC_RETURN_VAL_NO_DESC
+    2$rage::audVoice::ShutdownClass@void$FUNC_RETURN_VAL_NO_DESC
+1$rage$SYMBOL_NO_DESC
+    2$rage::ALLOC_AUDIO_CONTROL$SYMBOL_NO_DESC
+    2$rage::audBank::friend class audBankMgr$SYMBOL_NO_DESC
+    2$rage::audBank::GetEntry@int$SYMBOL_NO_DESC
+    2$rage::AUDBANKMGR$SYMBOL_NO_DESC
+    2$rage::audBankMgr::friend class audBank$SYMBOL_NO_DESC
+    2$rage::audBankSlot::enum@1::AUD_MAX_QUEUED_OPERATIONS$SYMBOL_NO_DESC
+    2$rage::audControl::ControlState::PAUSED$SYMBOL_NO_DESC
+    2$rage::audControl::ControlState::PLAYING$SYMBOL_NO_DESC
+    2$rage::audControl::ControlState::STARTING$SYMBOL_NO_DESC
+    2$rage::audControl::ControlState::STOPPED$SYMBOL_NO_DESC
+    2$rage::audControl::DebugDraw$SYMBOL_NO_DESC
+    2$rage::audControl::DebugDrawAll$SYMBOL_NO_DESC
+    2$rage::audControl::ParamFlags::EFFECT$SYMBOL_NO_DESC
+    2$rage::audControl::ParamFlags::EFFECT_TYPE$SYMBOL_NO_DESC
+    2$rage::audControl::ParamFlags::FREQUENCY$SYMBOL_NO_DESC
+    2$rage::audControl::ParamFlags::PAN$SYMBOL_NO_DESC
+    2$rage::audControl::ParamFlags::PARAM_FLAGS_END$SYMBOL_NO_DESC
+    2$rage::audControl::ParamFlags::PAUSE$SYMBOL_NO_DESC
+    2$rage::audControl::ParamFlags::REVERB$SYMBOL_NO_DESC
+    2$rage::audControl::ParamFlags::VOLUME$SYMBOL_NO_DESC
+    2$rage::audControl2dWrapper::friend class audControlPool$SYMBOL_NO_DESC
+    2$rage::audControl3d::AddWidgets@bkBank &$SYMBOL_NO_DESC
+    2$rage::audControl3d::AddWidgetsNoPosition@bkBank &$SYMBOL_NO_DESC
+    2$rage::audControl3d::enum@1::MAX_HEADS$SYMBOL_NO_DESC
+    2$rage::audControl3d::ParamFlags3d::POSITION$SYMBOL_NO_DESC
+    2$rage::audControl3d::ParamFlags3d::RADIUS$SYMBOL_NO_DESC
+    2$rage::audControl3d::ParamFlags3d::ROLLOFF$SYMBOL_NO_DESC
+    2$rage::audControl3dWrapper::friend class audControlPool$SYMBOL_NO_DESC
+    2$rage::audControlGroup::ParamFlags::DIRECT$SYMBOL_NO_DESC
+    2$rage::audControlGroup::ParamFlags::EFFECT$SYMBOL_NO_DESC
+    2$rage::audControlGroup::ParamFlags::FREQUENCY$SYMBOL_NO_DESC
+    2$rage::audControlGroup::ParamFlags::MASTER_VOLUME$SYMBOL_NO_DESC
+    2$rage::audControlGroup::ParamFlags::PARAM_FLAGS_END$SYMBOL_NO_DESC
+    2$rage::audControlGroup::ParamFlags::PAUSE$SYMBOL_NO_DESC
+    2$rage::audControlGroup::ParamFlags::REVERB$SYMBOL_NO_DESC
+    2$rage::AUDCONTROLMGR$SYMBOL_NO_DESC
+    2$rage::audControlMgr::AddWidgets@bkBank &$SYMBOL_NO_DESC
+    2$rage::audControlMgr::DebugDraw$SYMBOL_NO_DESC
+    2$rage::audControlWrapper::friend class audControlPool$SYMBOL_NO_DESC
+    2$rage::audRpcData::~audRpcData$SYMBOL_NO_DESC
+    2$rage::audRpcData::audRpcData$SYMBOL_NO_DESC
+    2$rage::audRpcData::ClearFlagNormalize$SYMBOL_NO_DESC
+    2$rage::audRpcData::eRpcFlags$SYMBOL_NO_DESC
+    2$rage::audRpcData::eRpcType$SYMBOL_NO_DESC
+    2$rage::audRpcData::eRpcType::kRpcBool$SYMBOL_NO_DESC
+    2$rage::audRpcData::eRpcType::kRpcChar$SYMBOL_NO_DESC
+    2$rage::audRpcData::eRpcType::kRpcInt$SYMBOL_NO_DESC
+    2$rage::audRpcData::eRpcType::kRpcPtrBool$SYMBOL_NO_DESC
+    2$rage::audRpcData::eRpcType::kRpcPtrChar$SYMBOL_NO_DESC
+    2$rage::audRpcData::eRpcType::kRpcPtrInt$SYMBOL_NO_DESC
+    2$rage::audRpcData::GetRange@float &@float &@const$SYMBOL_NO_DESC
+    2$rage::audRpcData::GetRegisterNumber@const$SYMBOL_NO_DESC
+    2$rage::audRpcData::GetType@const$SYMBOL_NO_DESC
+    2$rage::audRpcData::IsFlagActive@const$SYMBOL_NO_DESC
+    2$rage::audRpcData::IsFlagUpdate@const$SYMBOL_NO_DESC
+    2$rage::audRpcData::SetFlagNormalize$SYMBOL_NO_DESC
+    2$rage::audRpcData::SetRange@const float@const float$SYMBOL_NO_DESC
+    2$rage::audRpcData::SetType@const eRpcType$SYMBOL_NO_DESC
+    2$rage::audRpcData::SetValue@bool *$SYMBOL_NO_DESC
+    2$rage::audRpcData::SetValue@char *$SYMBOL_NO_DESC
+    2$rage::audRpcData::SetValue@const bool$SYMBOL_NO_DESC
+    2$rage::audRpcData::SetValue@const char$SYMBOL_NO_DESC
+    2$rage::audRpcData::SetValue@const float$SYMBOL_NO_DESC
+    2$rage::audRpcData::SetValue@const int$SYMBOL_NO_DESC
+    2$rage::audRpcData::SetValue@float *$SYMBOL_NO_DESC
+    2$rage::audRpcData::SetValue@int *$SYMBOL_NO_DESC
+    2$rage::audRpcData::uRpcType$SYMBOL_NO_DESC
+    2$rage::audRpcData::uRpcType::m_bValue$SYMBOL_NO_DESC
+    2$rage::audRpcData::uRpcType::m_cValue$SYMBOL_NO_DESC
+    2$rage::audRpcData::uRpcType::m_fValue$SYMBOL_NO_DESC
+    2$rage::audRpcData::uRpcType::m_iValue$SYMBOL_NO_DESC
+    2$rage::audRpcData::uRpcType::m_pbValue$SYMBOL_NO_DESC
+    2$rage::audRpcData::uRpcType::m_pcValue$SYMBOL_NO_DESC
+    2$rage::audRpcData::uRpcType::m_pfValue$SYMBOL_NO_DESC
+    2$rage::audRpcData::uRpcType::m_piValue$SYMBOL_NO_DESC
+    2$rage::audRpcManager::~audRpcManager$SYMBOL_NO_DESC
+    2$rage::audRpcManager::CreateInstance$SYMBOL_NO_DESC
+    2$rage::audRpcManager::enum@1::kMaxRpcData$SYMBOL_NO_DESC
+    2$rage::audRpcManager::GetInstance$SYMBOL_NO_DESC
+    2$rage::audRpcManager::GetRpcData@const int$SYMBOL_NO_DESC
+    2$rage::audRpcManager::ShutdownInstance$SYMBOL_NO_DESC
+    2$rage::audRpcManager::Update$SYMBOL_NO_DESC
+    2$rage::audRpcManager::UpdateInstance$SYMBOL_NO_DESC
+    2$rage::AUDRPCMGR$SYMBOL_NO_DESC
+    2$rage::audVoice::friend class audControl3d$SYMBOL_NO_DESC
+    2$rage::audVoice::friend class audVoiceStream$SYMBOL_NO_DESC
+    2$rage::audVoiceSfx::friend class audControl$SYMBOL_NO_DESC
+    2$rage::audVoiceSfx::friend class audVoice$SYMBOL_NO_DESC
+    2$rage::audVoiceStream::friend class audControl$SYMBOL_NO_DESC
+    2$rage::audVoiceStream::friend class audVoice$SYMBOL_NO_DESC
+    2$rage::BankOperation::friend class audBankSlot$SYMBOL_NO_DESC
+    2$rage::BankOperation::LoadOperation$SYMBOL_NO_DESC
+    2$rage::BankOperation::LoadOperation::AUD_BANK_LOAD$SYMBOL_NO_DESC
+    2$rage::BankOperation::LoadOperation::AUD_BANK_UNLOAD$SYMBOL_NO_DESC
+    2$rage::BankType::AUD_BANK_NONE$SYMBOL_NO_DESC
+    2$rage::BankType::AUD_BANK_SFX$SYMBOL_NO_DESC
+    2$rage::BankType::AUD_BANK_STREAM$SYMBOL_NO_DESC
+    2$rage::RELEASE_AUDIO_CONTROL$SYMBOL_NO_DESC
+3$__NOSTREAM$SYMBOL_NO_DESC
+3$AUDIOCONTROL_AUDIOMGR_H$SYMBOL_NO_DESC
+3$AUDIOCONTROL_BANK_H$SYMBOL_NO_DESC
+3$AUDIOCONTROL_BANKENTRY_H$SYMBOL_NO_DESC
+3$AUDIOCONTROL_BANKMGR_H$SYMBOL_NO_DESC
+3$AUDIOCONTROL_BANKSLOT_H$SYMBOL_NO_DESC
+3$AUDIOCONTROL_CONTROL_H$SYMBOL_NO_DESC
+3$AUDIOCONTROL_CONTROL3D_H$SYMBOL_NO_DESC
+3$AUDIOCONTROL_CONTROLGROUP_H$SYMBOL_NO_DESC
+3$AUDIOCONTROL_CONTROLPOOL_H$SYMBOL_NO_DESC
+3$AUDIOCONTROL_RPC_H$SYMBOL_NO_DESC
+3$AUDIOCONTROL_SOUNDVOICE_H$SYMBOL_NO_DESC
+3$INV_SPEED_OF_SOUND$SYMBOL_NO_DESC
+3$XPARAM@debugsnd$FUNC_PARAM_NO_DESC
+3$XPARAM@debugsnd$FUNC_PARAM_NO_NAME

@@ -1,0 +1,24 @@
+function OnMaintUIBefore()
+	number  nResult, nLevel, nSize, nSetupType;
+    string  szTitle, szMsg, szOpt1, szOpt2, szLicenseFile;
+    string  szName, szCompany, szTargetPath, szDir, szFeatures;
+begin	
+
+	// Remove the computer icon from screens. 
+	nResult = DialogSetInfo(DLG_INFO_ALTIMAGE, "", TRUE);
+
+
+// Beginning of UI Sequence
+Dlg_Start:
+
+    nResult = 0;
+
+Dlg_SdWelcomeMaint:
+    szTitle = "Test";
+    szMsg = "";
+    //{{IS_SCRIPT_TAG(Dlg_SdWelcome)
+    nResult = SdWelcomeMaint( szTitle, szMsg, nSetupType );
+    //}}IS_SCRIPT_TAG(Dlg_SdWelcome)
+    //if (nResult = BACK) goto Dlg_Start;
+
+end;

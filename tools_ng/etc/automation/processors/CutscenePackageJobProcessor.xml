@@ -1,0 +1,26 @@
+<?xml version='1.0'?>
+<!-- 
+ 	File: %RS_TOOLSCONFIG%/automation/CutscenePackageJobProcessor.xml
+	Description: Cutscene Package.
+ 	
+	Author: David Muir <david.muir@rockstarnorth.com>
+ 	Date: 8 August 2012
+ 	
+ 	Edit: Luke Openshaw <luke.openshaw@rockstarnorth.com>
+ 	Date: 14 August 2012
+-->
+<Parameters>
+  <!--
+      Parameter to point to command for packaging cutscene data.
+  -->
+  <Parameter name="Package Command" type="string" value="$(toolsroot)\script\util\anim\cutscene\package_cutscene_all.bat"/>
+  <Parameter name="Package Command Arguments" type="string" value=""/>  
+  <Parameter name="Input Zip Directory" type="string" value="$(export)\anim\cutscene"/>
+  <Parameter name="Asset Dependency Directory" type="string" value="$(assets)\cuts"/>   
+  <Parameter name="Upload With Errors" type="bool" value="true"/>   
+  <Parameter name="Content Wildcard" type="string" value="*.*"/>  
+  <Parameter name="Sync to Label" type="bool" value="false"/>  
+  
+  <Parameter name="Monitor DLC Projects" type="bool" value="true" />
+  <Parameter name="Monitor Core Project" type="bool" value="true" />
+</Parameters>

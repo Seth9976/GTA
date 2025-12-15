@@ -1,0 +1,566 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR256 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.2900.3199" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Michael Erickson<BR><B>Sent:</B> Thursday, November 29, 2007 
+6:18 PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> 
+RAGE - WR256 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P><FONT face="Times New Roman">RAGE users,</FONT> </P>
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the WR256 release of RAGE.&nbsp; This 
+list is intended to capture changes that end-users of Rage should be aware of – 
+e.g. changes to API, functionality, module structure, resource</FONT><FONT 
+face=Arial color=#0000ff size=2></FONT> <FONT face="Times New Roman" 
+color=#000000>versions, command-lines, code semantics, supported external 
+tools,</FONT><FONT face="Times New Roman" color=#0000ff></FONT> <FONT 
+face="Times New Roman" color=#000000>etc.</FONT></P>
+<P><FONT 
+face="Times New Roman">_____________________________________________</FONT> </P>
+<P><B><FONT face=Arial color=#0000ff>Miscellaneous</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([123555]&nbsp; sampleBuilder 
+  consoleExec)</FONT><B></B><B></B> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B> 
+    <UL>
+      <LI><FONT face="Times New Roman">Added ColdBoot property. Set to true to 
+      perform a Cold reboot at the end instead of a Title reboot. 
+    </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([124185]&nbsp; rageBuildTasks 
+  Properties)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">This is a preliminary MSBuild task library 
+    for Rage. It includes the following Tasks: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">BuildSolution: builds a solution with 
+      devenv, incredibuild, or vsibuild. Advantages over using an MSBuild Exec 
+      task to compile: </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman">Can handle converting from the 
+        tools.txt solution specification to a fully qualified path name, if 
+        needed. </FONT>
+        <LI><FONT face="Times New Roman">Optional logging to a separate file. 
+        </FONT>
+        <LI><FONT face="Times New Roman">Can send error emails </FONT>
+        <LI><FONT face="Times New Roman">Keeps the main output clean by 
+        reporting only warnings, errors, and final results </FONT>
+        <LI><FONT face="Times New Roman">Unlike Exec, the MSBuild verbosity 
+        level will change what is in the output (needs more work in this area). 
+        </FONT></LI></UL>
+      <LI><FONT face="Times New Roman">CopySolutionBinaries: copies the output 
+      binaries from a built solution to a destination folder. </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman">Can handle converting from the 
+        tools.txt solution specification to a fully qualified path name, if 
+        needed. </FONT>
+        <LI><FONT face="Times New Roman">Optional logging to a separate file. 
+        </FONT>
+        <LI><FONT face="Times New Roman">Can send error emails </FONT>
+        <LI><FONT face="Times New Roman">Can rename the main 
+        exe/xex/self/elf/dll and its map file, if any, in the destination 
+        directory. </FONT></LI></UL>
+      <LI><FONT face="Times New Roman">SyncPerforce (untested) </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman">Optional logging to a separate file. 
+        </FONT>
+        <LI><FONT face="Times New Roman">Can send error emails</FONT> 
+        <LI><FONT face="Times New Roman">Saves an html of the source code 
+        changes. (need to make this an option)</FONT> </LI></UL></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([123544]&nbsp; 
+  shadercontrollers)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Added fix for normalize so 
+    matches the PS3. </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Note PS3 normalize by zero 
+      returns NAN </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>where Xbox normaize by zero 
+      returns zero.</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman" color=#000000>Also added ablity to switch 
+    shader quickly between halfs and floats.</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Vector</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([123707]&nbsp; sample_vectormath 
+  vectormath)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Normal+Fast vectorized trig functions. (as 
+    of now, the trig funcs are fast and stable) </FONT>
+    <LI><FONT face="Times New Roman">Updated trig benchmarks + graphing. </FONT>
+    <LI><FONT face="Times New Roman">Exposed vectorized integer 
+    add,subtract,shift right algebraic (performant on all 3 platforms).</FONT> 
+    <LI><FONT face="Times New Roman">Other small updates.</FONT> 
+  <BR><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Graphics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([123690]&nbsp; grcore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added gamma correction enable render state. 
+    </FONT>
+    <LI><FONT face="Times New Roman">Added warning to catch when we don't output 
+    half's with gamma correction enabled. </FONT>
+    <LI><FONT face="Times New Roman">Reinstated register shmooing for SPU GCM 
+    FIFO.</FONT> 
+    <LI><FONT face="Times New Roman">Added force controls for depth replace, 
+    pixel kill and TEXP-&gt;TEX demotion to SPU GCM FIFO.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([123924]&nbsp; grcore)</FONT> 
+  <FONT face="Times New Roman" color=#000000>"Rage requires Cell SDK 200.002 or 
+  later"</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([124133]&nbsp; spatialdata 
+  RageGraphics2)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 123188 
+    ===</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 123188 by 
+    mkrehan@SANW-MKREHAN on 2007/11/19 18:47:28 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Introducing 
+      spdWorldDebugDraw. This class is useful to get an overview of the game's 
+      spatial divisioning. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>The user creates an object, 
+      specifies the dimensions on the screen and the extent in 3D space it 
+      represents. The class has helper functions that take objects in 3D space 
+      (like spheres, AABBs, and shafts) and renders them in the 2D 
+      representation (which is currently always on the XZ plane). </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>It also provides a set of 
+      widgets that allow modification of the representation by changing the 
+      background color or moving/zooming it.</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman" color=#000000>appr/rs</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([124142]&nbsp; 
+  spatialdata)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 124103 
+    ===</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 124103 by 
+    mkrehan@SANW-MKREHAN on 2007/11/28 13:38:28 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Fixed several issues in 
+      spdPolygon::Project(), which didn't work as soon as a polygon intersected 
+      with any of the shaft's planes. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>The whole function is 
+      simplified now and works in all cases, even when the polygon clips the 
+      near plane (which was handled through a special case that also didn't 
+      work). </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>It could still be improved 
+      a bit, the resulting shaft of an spdShaft::Intersect() operation can be 
+      bigger than necessary if the polygon intersects a plane. Besides, some 
+      optimization and vectorization couldn't hurt. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Thanks to Russ for wading 
+      through this code with me. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>As a side-effect, since the 
+      function no longer uses a global temporary buffer, this function is now 
+      thread-safe.<BR>appr/rs</FONT> <BR><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Scripting</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([123545]&nbsp;</FONT> <FONT 
+  face="Times New Roman">scriptgui)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Made scrDebugger::PopulateComboBoxItems() 
+      public and renamed it to PopulateMasterDebuggerComboBox(). </FONT>
+      <LI><FONT face="Times New Roman">Currently, the scrDebugger constructor 
+      and destructor call this function in order to find the active scrThreads 
+      and populate the combo box. I realized that is kind of limiting, so if you 
+      choose to start a scrThread without creating a scrDebugger for it, you can 
+      still make it available for debugging on the "rage - Script" bank if you 
+      call scrDebugger::PopulateMasterDebuggerComboBox() when you create and 
+      destroy your scrThread. </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>(rage submit: [123543]&nbsp; 
+  ragUi sample_scr_grcore scriptgui)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>User Interface 
+    Changes</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added "Script" combo box to 
+      "rage - Script" bank. Select a thread in the list to display it in a 
+      "Master Script" group. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Added "View as Master 
+      Script" button to all non-master script widgets. Click it to set the 
+      aforementiond combo box to that script. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>API 
+    Changes</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added 
+      scrDebugger::SetMasterDebugger(...) function to programmatically set the 
+      "Master Script". </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>Misc</FONT></B><FONT 
+    face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>sample_scr_generic now 
+      defaults to Managed Debugging Mode so the appropriate scrDebugger static 
+      functions are called to demonstrate the new functionality.</FONT> 
+    </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([123669]&nbsp; ragScriptEditorShared 
+  SanScriptParser2)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">USER INTERFACE CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Collapse PROC, FUNC, EVENT, etc. by 
+      default in the Document Outliner. Easier to add/remove more of these 
+      now.</FONT> <BR><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>AI</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([123827]&nbsp; 
+  ainavigationbuild)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 123812 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 123812 by 
+    fredrik@sanw-ffarnstrom on 2007/11/27 08:40:14</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>navBuildSourceObject and 
+      navBuildPropInstance now contain a string that can optionally be used to 
+      describe how that object came to be loaded into the world. When duplicate 
+      objects are detected, this information is now displayed in the warning 
+      messages, which can make it a lot easier to fix the problem as it lets you 
+      see where in the world hierarchy the duplication originated. Also, the 
+      warning messages have been simplified in the case where both objects are 
+      in the same location and have the same name (this is a true duplicated 
+      object, as opposed to a spurious hash value collision which is 
+      theoretically possible but hasn't been seen in practice).</FONT> 
+    </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([123829]&nbsp; 
+  ainavigation)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 123814 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 123814 by 
+    fredrik@sanw-ffarnstrom on 2007/11/27 09:05:45</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Implemented viewport 
+      culling for navSpaceSubgrid's debug drawing, as there are often many nodes 
+      that could quickly fill up a grcBatcher's buffer. The change also helps by 
+      doing just a single grcWorldIdentity() call instead of one for each node, 
+      which presumably saves buffer space too.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([123957]&nbsp; aicover)</FONT> 
+
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 123926 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 123926 by 
+    fredrik@sanw-ffarnstrom on 2007/11/27 17:08:47 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Switched over a lot of the 
+      debug drawing in 'aicover' to be conditional on the new AICOVER_DEBUGDRAW, 
+      instead of using __DEV directly. This should make it easier if we need it 
+      in non-__DEV __BANK builds or whatever. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Implemented viewport 
+      culling for AI cover location debug drawing. In our game, debug drawing of 
+      cover locations was almost completely broken in batched mode, because 
+      there were just too many of them to even be close to fitting in the 
+      buffer. There is a new widget too, for adjusting the cull distance. I also 
+      added an early out to reduce grcWorldMtx() calls when certain draw options 
+      aren't used, which I think will also save buffer space.</FONT> 
+      <UL>
+        <LI><FONT face="Times New Roman" color=#000000>Note: Also contains an 
+        integration of #123929, which was meant to have been included in 
+        #123926.</FONT> <BR><BR></LI></UL></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Networking</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([123857]&nbsp; rline)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Fix to problem with server 
+    discovery thread getting created repeatedly in failure case. The worker is 
+    now only started the first time the state is entered, and only stopped when 
+    it successfully finished (or rlGamespy is restarted).</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>Added an optional delay to 
+    rlGamespy::Restart() and RetryState(). The default is 10000ms. This should 
+    alleviate some spammy behavior when rlGamespy can't startup for one reason 
+    or another.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([123805]&nbsp; snet)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 123801 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 123801 by 
+    kbaca@KEVINBACA-001 on 2007/11/27 04:57:26 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Handle the case where the 
+      local player leaves while in the midst of a host migration. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Leaving causes a leave 
+      command to be sent to the host, who then removes that peer from the 
+      session. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>When the leaver then 
+      finished the host migration it would send an accept message to the host. 
+      </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>The host could not process 
+      the message because that sending peer was no longer a member of the 
+      session.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>This is now handled by 
+      canceling a host migration if the local player leaves.</FONT> 
+  </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([124143]&nbsp; rline)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added rlGamespyMatch::Exists(), which 
+    returns true between Create() and Destroy() calls. </FONT>
+    <LI><FONT face="Times New Roman">Changed rlMatch for PS3 to only call 
+    rlGamespyMatch calls if rlGamespy::IsOnline() is true. Previously, sessions 
+    were prevented from starting while either the cable was disconnected, or not 
+    logged into either NP or Gamespy, even for offline sessions.</FONT> 
+    <LI><FONT face="Times New Roman">Changed PS3 rlPeerAddress to set private IP 
+    to 127.0.0.1 if it failed to get an IP from the net hardware (e.g. cable 
+    disconnected, or DHCP down).</FONT> <BR><BR><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([123492]&nbsp; pharticulated physics vector) 
+  Marked Matrix33(const Matrix34&amp;) explicit. Implicit conversions are 
+  usually evil and this was no exception. It caught out Tom from NM when a 
+  matrix was demoted to a Matrix33 in a function parameter. </FONT>
+  <LI><FONT face="Times New Roman">([123520]&nbsp; phbullet phspurs 
+  physics)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrate Change 123486 by 
+    efoss@efoss-north-002 on 2007/11/21 12:46:42</FONT> 
+    <LI><FONT face="Times New Roman">Added switch to turn "CCD handles rotation" 
+    on and off at runtime, including necessary transport to inform the SPU task 
+    of the setting. I tested to compare the compile option to the runtime switch 
+    and saw no noticable difference in speed. Having it on seems to make the GTA 
+    pool game collisions between the balls and bumpers work better, but we don't 
+    want it on all the time because it is slower.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([123636]&nbsp; phbullet phspurs physics 
+  RagePhysics</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">New DMA infrastructure that uses a state 
+    machine to track multiple in-flight collisions. This allows better overlap 
+    between DMA and processing. Each CollisionInFlight object is assigned a pair 
+    to work on, and a DMA tag. When one collision is stuck waiting for some data 
+    to transfer, there's a good chance that another one can get some work done. 
+    </FONT>
+    <LI><FONT face="Times New Roman">One tricky thing is that we were keeping 
+    some variable-sized data on the stack while working on an individual 
+    collision. I had to move that to a heap so that individual bits of data 
+    could come and go out of LIFO order. I employed the RAGE simple allocator 
+    for that.</FONT> 
+    <LI><FONT face="Times New Roman">Right now this covers everything from the 
+    instances and manifolds down to the vertices of geometry and composite 
+    matrices. However it does not handle any BVH data or the part bound data of 
+    composites. Composite part data DMA is a bottleneck in GTA since they have 
+    so many complex composites, and it's the next thing on my list. I wanted to 
+    get this checked in first since it's working for all the RAGE samples as 
+    is.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([123741]&nbsp; rmcore fragment)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated a number of change sets related 
+    to the tuning of frag types. I had to do a bit of manual merging/editing to 
+    account for the DAMAGE_IN_CHILD still being present in our branch by 
+    removing the DAMAGE_IN_CHILD blocks (This #define had been removed from head 
+    in changeset 122902). Another change was to effectively revert changeset 
+    116250 which was a partial solution for some of the issues the commits below 
+    were related to. Tested fragViewer and rageViewer. </FONT>
+    <LI><FONT face="Times New Roman">Approved by Eugene </FONT>
+    <LI><FONT face="Times New Roman">117969: </FONT>
+    <LI><FONT face="Times New Roman">------------- </FONT>
+    <LI><FONT face="Times New Roman">fragType: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">API CHANGE===&gt; Added ProfileDraw() 
+      which now does the work previously in Draw(). This function needs to be 
+      called by the render thread as needed, or adjacent to existing calls to 
+      the Draw function if existing behavior is desired. </FONT>
+      <LI><FONT face="Times New Roman">Removed profile draw function calls from 
+      the main Draw function. This should increase performance of profile 
+      drawing quite a bit because previously these profile draws were occurring 
+      with every pass (as I understand it). </FONT>
+      <LI><FONT face="Times New Roman">Added ProfileDrawHover() which causes a 
+      frag type to have it's bounding box rendered if it is the HoverFragType" 
+      set by the mouse update logic. </FONT>
+      <LI><FONT face="Times New Roman">Made the profile draw code a bit more 
+      robust in dealing with null pointers. With multithreading going on with 
+      the widgets it appears the widgets can be changed while they are being 
+      iterated. </FONT>
+      <LI><FONT face="Times New Roman">Added compiled-out debug spam that can be 
+      enabled to spam fragType construction/destruction. </FONT>
+      <LI><FONT face="Times New Roman">Added compiled-out debug spam used for 
+      tracking current frag type. </FONT>
+      <LI><FONT face="Times New Roman">When a fragType is destroyed, the widgets 
+      are now cleaned up if the fragType was the current selection. </FONT>
+      <LI><FONT face="Times New Roman">GetTypedBeingTuned() now confirms the 
+      widget selection matches the pointer being tracked before returning the 
+      pointer being tracked. </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">rmcDrawable: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added ProfileDrawBoundingBox(), which is 
+      used by the fragType profile draw code. </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">fragTypeGroup: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Made the profile draw function DrawPhys() 
+      more tolerant of null pointers resulting from widgets being updated during 
+      iteration. </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">fragTuneStruct: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Improved mouse selection for fragment 
+      tuning. There is now a widget in the "rage - fragment" called "Left click 
+      selects frag type". When this is enabled, the user can click on frags and 
+      have them become the selected one. Hovering over frags will cause their 
+      bounding box to be shown. </FONT>
+      <LI><FONT face="Times New Roman">A new function, UpdateMouseSelection(), 
+      is available for the application to call from the render thread in order 
+      to pass in inclusion/exclusion flags to be used by the probe doing mouse 
+      selection. For RDR2, the render thread needs to be the one making this 
+      call because of sync issues with the current viewport. Also, the mouse 
+      probes were hitting things like mover instances. </FONT>
+      <LI><FONT face="Times New Roman">The Update(const grcViewport* viewport = 
+      NULL) function has been changed to "Update(const grcViewport* viewport = 
+      NULL, bool updateMouseSelection=true);". The default behavior is 
+      unchanged, but apps can opt to skip the mouse selection or specify a 
+      viewport to pass to mouse selection as needed. </FONT>
+      <LI><FONT face="Times New Roman">Changed most of the code that was using 
+      "ComboTypes[ComboSelection]" to "CurrentFragType". Previously the array 
+      lookup was having problems dealing with frags getting streamed in &amp; 
+      out. Now, the current frag type is tracked independently of the combo box 
+      index. </FONT>
+      <LI><FONT face="Times New Roman">Some __BANK code that was asserting &amp; 
+      potentially using null pointers now checks the null pointers before use. 
+      </FONT>
+      <LI><FONT face="Times New Roman">Some debug output spam was added, but 
+      #define'd out via #define DEBUG_FRAG_TUNE_STRUCT 0 </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">--- </FONT>
+    <LI><FONT face="Times New Roman">117977: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">BankRelease fix. </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">118244: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">If a fragment type is selected by mouse 
+      for editing, and the widget combobox with all the frag types doesn't 
+      contain that particular fragment yet due to streaming events, rebuild the 
+      widget list so that the widgets for the selected type may appear. 
+      </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">118245: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">If fragment type tuning via mouse 
+      selection is enabled, and the fragment type currently being hovered over 
+      is the current selection, show the bounding boxes for all frags that are 
+      using the selected type because it is useful for seeing which frags in the 
+      view that share the same type. </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">118498: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added checkbox to frag tuning widget to 
+      disable profile draw of the selected frag type. </FONT>
+      <LI><FONT face="Times New Roman">Added a "No selection" entry to the combo 
+      box for frag type selection, which is automatically switched to if the 
+      current frag type being edited becomes invalid for some reason (ie 
+      streamed out). </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">118499: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Missed this file with my last commit, 
+      this actually checks the FRAGTUNE to see if profile draw of selected 
+      fragtype is enabled before drawing it. </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">118818: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Restored the ability to turn off 
+      rendering of models from within the PFD Physics bank. </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">118822: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Quick build fix, apparently PFD_Models 
+      isn't available. Will correct this later. </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">118944: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Re-enabled PFD_Model.Enabled() check to 
+      disable frag drawing via widget. </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">118947: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">BankRelease fix. </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">121322: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Re-enabled the ability to turn off model 
+      rendering from within the physics widgets.</FONT> 
+      <LI><FONT face="Times New Roman">NOTE:</FONT> 
+      <UL>
+        <LI><FONT face="Times New Roman">I forgot to add, the API change listed 
+        below is not required. During the pre-commit review, Eugene &amp; I 
+        decided to add a static bool to control the profile draw behavior so 
+        that it defaults to the existing behavior and no changes are needed for 
+        app code. This bool, when true (which is the default), will cause the 
+        profile draw code to be invoked during the standard draw. This is 
+        essentially the same behavior as before this commit. If a team 
+        needs/wants to manually control when the profile draw occurs (as is the 
+        case with RDR2 where we have our render thread call it), then turn off 
+        automatic profile drawing and call the DrawProfile() function yourself 
+        whenever it is appropriate.</FONT> 
+        <LI><FONT face="Times New Roman">These static member functions on 
+        fragType are used to enable/disable/query the state of the automatic 
+        profile drawing:</FONT> 
+        <LI><FONT face="Times New Roman">static bool IsProfileDrawAutomatic() { 
+        return sm_bProfileDrawAutomatic; }</FONT> 
+        <LI><FONT face="Times New Roman">static void 
+        SetProfileDrawAutomatic(bool mode) { sm_bProfileDrawAutomatic = mode; 
+        }</FONT> </LI></UL></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([123744]&nbsp; sample_fragment)</FONT><FONT 
+  face="Times New Roman" color=#000000></FONT> <FONT 
+  face="Times New Roman">Modified call to FRAGTUNE-&gt;Update() to instruct it 
+  to highlight the fragment the cursor is hovering over, if any. Note that the 
+  objects I tested with do not for some reason have a valid bounding box (it is 
+  a box degenerated into a point), and so they did not show the hover indicator 
+  however I checked the code and it is going through and doing the work it is 
+  supposed to. Perhaps the bounding box is just not defined for these assets, or 
+  perhaps the code is querying the wrong data for the box. It works with RDR2 
+  assets, and any fixes are bound to be within the rage functions that extract 
+  or create the bounding box for profile drawing and this change will still be 
+  required.</FONT> 
+  <LI><FONT face="Times New Roman">([123763]&nbsp; phbullet)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added an alternative implementation of 
+    contact filtering that I had been messing around with in GTA. </FONT>
+    <LI><FONT face="Times New Roman">Essentially the two implementations do the 
+    same thing in different ways but there are minor differences. The new code 
+    doesn't distinguish between inward facing normals and outward facing normals 
+    (which isn't really much of a problem since inward facing normals shouldn't 
+    happen and they don't appear to be happening) and the new code will always 
+    handle acute edges (convex edges whose adjacent polygons' normals differ by 
+    more than 90 degrees) properly whereas the old code would not. </FONT>
+    <LI><FONT face="Times New Roman">This change is controlled by a #define at 
+    the top of the file, CONTACT_FILTERING_IMPL, and is currently at 0 which is 
+    to use the previous implementation.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([123889]&nbsp; 
+  phbullet)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Eliminated one source of 
+    precision loss in contact filtering and normal clamping by changing the 
+    "IsPointOnSegment" calculation by performing the distance calculations in 
+    the local space of the first endpoint. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>To go along with this change 
+    I also decreased the tolerance used when determining whether a point is on 
+    an edge or not, although not by as much as I'd like to. (I tested it in GTA 
+    and found that 1.02 seemed to be a good value, but I'm erring on the 
+    conservative side and only reducing it to 1.04.) </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Ordinarily it wouldn't be too 
+    big of a deal to have this tolerance be too large because we'd just be 
+    considering for removal face contacts whose normal will pass the edge test 
+    anyway (so it would just waste time), but it can be problem if we 
+    inappropriately consider an edge contact to be a vertex contact. In that 
+    case, we may subject a valid contact normal to a test against an edge that 
+    it has no connection with and that could potentially fail, resulting in 
+    valid contacts near vertices being rejected.</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>Unfortunately there is 
+    another source of precision loss at work here - GJK steps are performed in a 
+    local space for improved precision but then a (potentially) large offset is 
+    added to the contact point locations to get them back into world space. Then 
+    an inverse transform is performed (essentially subtracting off that same 
+    offset) to get the points back into local space. I plan to address that 
+    problem next.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([123818]&nbsp; 
+  viewcollision)</FONT> <FONT face="Times New Roman" color=#000000>Added world 
+  offset to the optional object positions in viewcollision</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([123847]&nbsp; vehdyna)</FONT> 
+
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 123844 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 123844 by 
+    roorda@SANW-JROORDA-mc4soft on 2007/11/27 11:23:27</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added m_AutoReverseInput - 
+      used to control the input value threshold for autoreverse.</FONT> 
+    </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([123998]&nbsp; phbullet 
+  phspurs) Added composite collision parts to the state machine for overlapping 
+  DMA. Now, when sub-part bound data is needed from main memory, the in-flight 
+  collision can cede processing time to other collisions which hopefully already 
+  have the data they need. This was the main goal of all this work, prompted 
+  when Tuner captures of GTA showed a large amount of time waiting for DMA in 
+  the composite collision function.</FONT> <BR><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Animation</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([123743]&nbsp; cranimation)</FONT> <FONT 
+  face="Times New Roman">Added performance tracking of anim cache block find and 
+  decompress operations.</FONT> </LI></UL></BODY></HTML>

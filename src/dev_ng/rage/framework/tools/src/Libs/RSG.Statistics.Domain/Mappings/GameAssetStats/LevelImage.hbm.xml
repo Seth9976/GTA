@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping assembly="RSG.Statistics.Domain" namespace="RSG.Statistics.Domain.Entities.GameAssetStats" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="LevelImage">
+    <!-- EntityBase Properties -->
+    <id name="Id" generator="native" />
+    <property name="CreatedOn" not-null="true" />
+
+    <!-- LevelImage Properties -->
+    <property name="BugstarId" not-null="true" unique="true" />
+    <property name="ImageData" />
+  </class>
+</hibernate-mapping>

@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<testfarm>
+	<test 	name		= "everything" 
+		desc		= "capture telemetry stats from all of map with scripts running"
+		split_axis	= "y" 
+		dest_dir	= "N:\RSGEDI\QA\AutomatedFPS"
+		min_x		= "-3500" max_x		= "4500" 
+		min_y		= "-4000" max_y		= "8000"
+		grid_dim	= "100"
+		farm_size	= "5"
+		commandline	= "-output -level=gta5 -logfile=X:/maptester.log -noIdleCam -disablecacheloader -nopopups -randomseed=1 -All_log=display -legacy_log=display -rootdir=X:/gta5/build/dev/ -net_telemetry_tty=debug3 -rline_telemetry_tty=debug3 -rline_ros_tty=debug3 -automatedtest=2 -runscript=fullmap_test_flow -smokeDuration=54000"
+		run_script	= "%RS_BUILDBRANCH%/game_psn_bankrelease_SNC.bat"
+	/>
+
+	<test 	name		= "maponly" 
+		desc		= "capture telemetry stats from all of map with no scripts running"
+		split_axis	= "y" 
+		dest_dir	= "N:\RSGEDI\QA\AutomatedFPS"
+		min_x		= "-3500" max_x		= "4500" 
+		min_y		= "-4000" max_y		= "8000"
+		grid_dim	= "100"
+		farm_size	= "6"
+		commandline	="-output -level=gta5 -logfile=X:/maptester.log -noIdleCam -disablecacheloader -nopopups -randomseed=1 -All_log=display -legacy_log=display -rootdir=X:/gta5/build/dev/ -net_telemetry_tty=debug3 -rline_telemetry_tty=debug3 -rline_ros_tty=debug3 -automatedtest=1 -startupscript=fullmap_test -smokeDuration=54000"
+		run_script	= "%RS_BUILDBRANCH%/game_psn_bankrelease_SNC.bat"
+	/>
+</testfarm>

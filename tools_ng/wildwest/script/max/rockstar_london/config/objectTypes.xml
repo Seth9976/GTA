@@ -1,0 +1,15 @@
+<objectClasses>
+  <Gta_Object_Types class="Gta_Object">
+    <Static_Object Is_Dynamic="false" Is_Fragment="false" Attribute="None" description="An object that does not move either by physics or animation. It can have UV animation though." />
+    <Dynamic_Object Is_Fixed="false" Is_Dynamic="true" Is_Fragment="false" Attribute="None" description="An object that can be moved by physics." />
+    <Fragment_Object Is_Fixed="false" Is_Dynamic="true" Is_Fragment="true" Attribute="None" description="An object made from mutiple objects that breaks apart when hit\collided with." />
+    <Door_Object Is_Fixed="false" Is_Dynamic="true" Is_Fragment="false" Attribute="Is Door" Has_Door_Physics="true" description="An object which is a door." />
+    <Window_Glass Is_Dynamic="true" Attribute="Is Smashable" Is_Fragment="false" description="An object which uses WINDOW GLASS* as it's collision type. Used for glass panes, not props." />
+    <Has_UV_Animation Has_UvAnim="true" description="An object that has animated UVs." />
+    <Not_Exported Dont_Add_To_IPL="true" Dont_Export="true" description="An object that is not exported or added to an IPL." />
+    <Horizon_Object Attribute="Horizon Object" description="A horizon object is one that is always drawn at a distance." />
+    <Is_Smashable Attribute="Is Smashable" description="An object that smashes e.g. glass." />
+    <Has_PRS_Animation Has_Anim="true" description="An object that is animated either by positon, rotation or both." />
+    <Cloth Attribute="Bendy Plant" Is_Fragment="true" Is_Cloth="true" description="Bendy Plant" />
+  </Gta_Object_Types>
+</objectClasses>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!DOCTYPE html 
+     PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+     "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html>
+<head>
+  <title>gc_stress (Wx::App)</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+  <link rel="stylesheet" href="../../.././rdoc-style.css" type="text/css" media="screen" />
+</head>
+<body class="standalone-code">
+  <pre><span class="ruby-comment cmt"># File lib/wx/classes/app.rb, line 39</span>
+  <span class="ruby-keyword kw">def</span> <span class="ruby-identifier">gc_stress</span>(<span class="ruby-identifier">interval</span> = <span class="ruby-value">1</span>)
+    <span class="ruby-comment cmt"># Ruby 1.9 provides this built-in version, but doesn't like the 1.8</span>
+    <span class="ruby-comment cmt"># version at all - results in frequent segfaults.</span>
+    <span class="ruby-keyword kw">if</span> <span class="ruby-constant">RUBY_VERSION</span> <span class="ruby-operator">&gt;=</span> <span class="ruby-value str">&quot;1.9.0&quot;</span>
+      <span class="ruby-constant">GC</span>.<span class="ruby-identifier">stress</span>
+    <span class="ruby-keyword kw">else</span> <span class="ruby-comment cmt"># Ruby 1.8</span>
+      <span class="ruby-identifier">t</span> = <span class="ruby-constant">Wx</span><span class="ruby-operator">::</span><span class="ruby-constant">Timer</span>.<span class="ruby-identifier">new</span>(<span class="ruby-keyword kw">self</span>, <span class="ruby-value">9999</span>)
+      <span class="ruby-identifier">evt_timer</span>(<span class="ruby-value">9999</span>) { <span class="ruby-constant">Thread</span>.<span class="ruby-identifier">pass</span> }
+      <span class="ruby-constant">Thread</span>.<span class="ruby-identifier">new</span> { <span class="ruby-identifier">loop</span> { <span class="ruby-identifier">sleep</span> <span class="ruby-identifier">interval</span>; <span class="ruby-constant">GC</span>.<span class="ruby-identifier">start</span> } }
+      <span class="ruby-identifier">t</span>.<span class="ruby-identifier">start</span>(<span class="ruby-value">100</span>)
+    <span class="ruby-keyword kw">end</span>
+  <span class="ruby-keyword kw">end</span></pre>
+</body>
+</html>

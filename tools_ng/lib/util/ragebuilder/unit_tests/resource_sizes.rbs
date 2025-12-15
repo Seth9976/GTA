@@ -1,0 +1,52 @@
+----
+-- File::					resource_sizes.rbs
+-- Description::	Testing the resource size functions.
+--
+-- Author::				David Muir <david.muir@rockstarnorth.com>
+-- Date::					5 November 2010
+--
+
+-----------------------------------------------------------------------------
+-- Uses
+-----------------------------------------------------------------------------
+-- None
+
+-----------------------------------------------------------------------------
+-- File Globals
+-----------------------------------------------------------------------------
+local iterations = 10
+local compress = false
+local rpf_filename = "x:\\gta5\\build\\dev\\independent\\levels\\gta5\\vehicles.rpf"
+local ps3_filename = "x:\\gta5\\build\\dev\\ps3\\levels\\gta5\\vehicles.rpf"
+local mount_point = "pack:/"
+
+-----------------------------------------------------------------------------
+-- Functions
+-----------------------------------------------------------------------------
+-- None
+
+-----------------------------------------------------------------------------
+-- Entry-Point
+-----------------------------------------------------------------------------
+
+mount_pack( ps3_filename, mount_point )
+local files = find_files( mount_point .. "*.*" )
+for key, value in files do
+
+	local file = get_filename_from_path( value )
+	local file_size = filesize( mount_point .. file )
+	local res_size = resource_size( mount_point .. file )
+	local res_phys = resource_physical_size( mount_point .. file )
+	local res_virt = resource_virtual_size( mount_point .. file )
+
+	print( "File: " .. file )
+	print( "\tSize                  :      " .. file_size )
+	print( "\tResource Total Size   :      " .. res_size )
+	print( "\tResource Physical Size:      " .. res_phys )
+	print( "\tResource Virtual Size :      " .. res_virt )
+end
+unmount_pack( ps3_filename )
+
+wait()
+
+-- resource_sizes.rbs

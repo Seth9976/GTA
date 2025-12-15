@@ -1,0 +1,70 @@
+﻿<Window x:Class="MixerQueryEditor.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:w="clr-namespace:MixerQueryEditor"
+        xmlns:avalonEdit="http://icsharpcode.net/sharpdevelop/avalonedit"
+        Title="MainWindow" Height="350" Width="525">
+    <Window.CommandBindings>
+        <CommandBinding Command="w:Command.ShowAutocompleteWindow" Executed="CommandBinding_ShowAutocomplete" />
+    </Window.CommandBindings>
+    <Window.InputBindings>
+        <KeyBinding Command="w:Command.ShowAutocompleteWindow" Key="Space" Modifiers="Ctrl" />
+    </Window.InputBindings>
+    <DockPanel>
+        <ToolBar DockPanel.Dock="Top">
+            <ToolBar.Resources>
+                <Style TargetType="{x:Type Image}">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType={x:Type ButtonBase}, AncestorLevel=1}, Path=IsEnabled}" Value="False">
+                            <Setter Property="Opacity" Value="0.30" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </ToolBar.Resources>
+            <Button Click="openFileClick">
+                <Image Source="Icons/Open.png" Height="16"/>
+            </Button>
+            <Button Click="saveFileClick">
+                <Image Source="Icons/Save.png" Height="16"/>
+            </Button>
+            <Separator/>
+            <Button Click="runFileClick">
+                <Image Source="Icons/Run.png" Height="16"/>
+            </Button>
+        </ToolBar>
+        <ToolBar DockPanel.Dock="Top">
+            <Button Click="taggedWithAnyClick">
+                Tagged with any
+            </Button>
+            <Separator/>
+            <Button Click="taggedWithAllClick">
+                Tagged with all
+            </Button>
+            <Separator/>
+            <Button Click="inCategoryClick">
+                In Category
+            </Button>
+            <Separator/>
+            <Button Click="inMixGroupClick">
+                In MixGroup
+            </Button>
+            <Separator/>
+            <Button Click="orClick">
+                or
+            </Button>
+        </ToolBar>
+        <TextBox DockPanel.Dock="Bottom" Name="outputTextBox" IsReadOnly="True"  Text="Parseroutput"/>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1*"/>
+            </Grid.ColumnDefinitions>
+            <avalonEdit:TextEditor
+				Name="textEditor"
+				FontFamily="Consolas"
+				FontSize="10pt"
+				SyntaxHighlighting="RaveMixer Highlighting"
+			>
+            </avalonEdit:TextEditor>
+        </Grid>
+    </DockPanel>
+</Window>

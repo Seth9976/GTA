@@ -1,0 +1,74 @@
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>added: sysMemFixedAllocator(void *heapBase, int fixedSizeCount, const size_t elSizes[], const u8 counts[]);<br><br>added: static void pgRscBuilder::SetFixedAllocatorCheckCallback(bool (*callback)(const char *, const datResourceHeader &) );<br><br>added FIXED_VIRTUAL_RESOURCE_ALLOCATOR and FIXED_PHYSICAL_RESOURCE_ALLOCATOR check in main.h</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>navSearchGoalQuickestPath::SetFindPathToClosestPointIfFailed(true) can be called to find paths close to a destination even if it doesn't completely reach it.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>There is now a navQueryQuickestPath::Init() function which takes an additional bool parameter compared to navQueryPathBinary, and a few new accessors. Default behavior is the same as before.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added grmShaderGroup::Set/GetDictDict to set and retrieve the current texture dictionary associated with a shadergroup.  Note that the shadergroup must already have a texture dictionary in use before you call SetTexDict.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>diagTracker::Tally takes a new third parameter, the MEMTYPE_ of the memory it is logging.  Likewise, RAGE_TRACKING_TALLY requires a second parameter which is that MEMTYPE_.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>STRUCT_CONTAINED_2D_ARRAY_COUNT now calls AddField() to verify the struct's integrity. If you had been using this function in your code and used some work-around to call AddField() manually, please remove this hack.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p><br>	// get and set fog parameters: x=topheight, y=bottomheight, z=density<br>	void SetFogParams(const Vector4 &params)	{m_PPPPresets.m_FogParams = params;}<br>	const Vector4 &GetFogParams() const { return m_PPPPresets.m_FogParams; }<br><br>	// get and set minimum fog color<br>	void SetFogMinColor(const Vector4 &color)	{m_PPPPresets.m_FogMinColor = color;}<br>	const Vector4 &GetFogMinColor() const { return m_PPPPresets.m_FogMinColor; }<br><br>	// get and set maximum fog color<br>	void SetFogMaxColor(const Vector4 &color)	{m_PPPPresets.m_FogMaxColor = color;}<br>	const Vector4 &GetFogMaxColor() const { return m_PPPPresets.m_FogMaxColor; }<br>	// Runs bright pass filter. Shared by HDR effects.<br>	void BrightPass();<br>	<br>	// Sets up things needed for tone mapping.<br>	void ToneMappingSetup();<br><br>	// Sets up things needed for depth of field.<br>	void SetupDOF();<br><br>	// setup from 1-9 gauss taps. The less taps, the faster the blur.<br>	eNumTaps SetupGaussTaps();<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>	void InitRenderTargets(int width, int height);<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Renamed the ShouldPositionSourceEffect flag to ShouldControlSubmix to better reflect the implementation.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New functions fiDevice::Open/Read/CloseBulk.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added net_inet_addr() - generates a 32-bit IP address in network byte order from an IP address string.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added fiDevice::Rename, only implemented for local devices so far (ie not rfs).  Could be emulated with a CopyFile and Delete of the original (arguably that could be the default implementation).</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Changed netDebug*, netWarning, netError macros so that they are completely removed (including side effects of their parameters) in __NO_OUTPUT builds.  This requires using two open/close parentheses when invoking the macros.<br><br>E.g. netDebug2(( "This is debug spew" )).</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added Bind() variant that takes an IP address, allowing binding a socket to a specific IP.<br><br>Broadcast() now takes a port parameter, i.e. the port to which the broadcast will go.<br><br>Removed GetBroadcastAddress().</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>ShouldFindImpacts(const phImpact&) is now ShouldFindImpacts(const phInst*)<br>ShouldComputeImpacts(const phImpact&) is now ShouldComputeImpacts(phImpact::Iterator)<br>(phImpact&, phInst*) is now PreComputeImpacts(phImpact::Iterator)</p>
+<!--END_BLOCK:API CHANGES-->

@@ -1,0 +1,2 @@
+%RS_TOOLSROOT%\bin\ruby\bin\ruby.exe X:\gta5\tools_ng\script\coding\protection\launcherTester\launcherTester.rb -k -e "%USERNAME%@rockstarlincoln.com" -t "%USERNAME%@rockstarlincoln.com;andrew.boothroyd@rockstarleeds.com" -l "N:\RSGLIN\Project Documents\GTA V\Launcher Logs" -d 3000
+pause

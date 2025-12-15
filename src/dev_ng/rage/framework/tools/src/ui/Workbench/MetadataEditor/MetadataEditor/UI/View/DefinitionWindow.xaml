@@ -1,0 +1,82 @@
+﻿<Window x:Class="MetadataEditor.UI.View.DefinitionWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:metadataparser="clr-namespace:RSG.Metadata.Parser;assembly=RSG.Metadata"
+        xmlns:metadatamodel="clr-namespace:RSG.Metadata.Model;assembly=RSG.Metadata"
+        xmlns:metadataviewmodel="clr-namespace:MetadataEditor.AddIn.DefinitionEditor.ViewModel;assembly=MetadataEditor.AddIn.DefinitionEditor"
+        Title="Create new Metadata File..." 
+        Height="500" 
+        Width="500"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner"
+        Icon="../../Data/Definition.png">
+    <Window.Resources>
+        <BitmapImage x:Key="Definition" UriSource="../../Data/Definition.png" />
+        <BitmapImage x:Key="Namespace" UriSource="../../Data/Namespace.png" />
+
+        <!--
+                RSG.Metadata.Parser.Namespace Template
+            
+                Note: the 'DataType' is only used if no x:Key attribute is
+                      specified.
+                See: http://msdn.microsoft.com/en-us/library/ms600655.aspx
+            -->
+        <HierarchicalDataTemplate DataType="{x:Type metadataviewmodel:NamespaceViewModel}"
+                                      ItemsSource="{Binding Path=Children}">
+            <StackPanel Orientation="Horizontal">
+                <Image Source="{StaticResource ResourceKey=Namespace}" Margin="2,2" />
+                <TextBlock Text="{Binding Path=Model.Name}" Margin="2,2" />
+            </StackPanel>
+        </HierarchicalDataTemplate>
+
+        <!--
+                RSG.Metadata.Parser.Structure Template
+            
+                Note: the 'DataType' is only used if no x:Key attribute is
+                      specified.
+                See: http://msdn.microsoft.com/en-us/library/ms600655.aspx
+            -->
+        <HierarchicalDataTemplate DataType="{x:Type metadataviewmodel:StructureViewModel}"
+                                  ItemsSource="{Binding Path=Children}">
+            <StackPanel Orientation="Horizontal">
+                <Image Source="{StaticResource ResourceKey=Definition}" Margin="2,2" />
+                <TextBlock Text="{Binding Path=Model.ShortDataType}" Margin="2,2" />
+            </StackPanel>
+        </HierarchicalDataTemplate>
+    </Window.Resources>
+   
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="20" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="30" />
+        </Grid.RowDefinitions>
+        
+        <TextBlock Grid.Row="0" 
+                   Margin="2,2,2,2"
+                   Text="Please select the Metadata type to create." />
+        
+        <!--
+            ListView of Definitions
+        -->
+        <TreeView Grid.Row="1" 
+                  SelectedItemChanged="TreeView_SelectedItemChanged"
+                  ItemsSource="{Binding RootNamespaces}">
+
+            <TreeView.ItemContainerStyle>
+                <Style TargetType="{x:Type TreeViewItem}">
+                    <Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}" />
+                    <Setter Property="IsSelected" Value="{Binding IsSelected, Mode=TwoWay}" />
+                </Style>
+            </TreeView.ItemContainerStyle>
+        </TreeView>
+            
+        <!--
+            Button Bar
+        -->
+        <StackPanel Grid.Row="2"  Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Margin="2,2,2,2" Width="80" Click="Button_Click" IsDefault="True">_OK</Button>
+            <Button Margin="2,2,2,2" Width="80" IsCancel="True">_Cancel</Button>
+        </StackPanel>
+    </Grid>
+</Window>

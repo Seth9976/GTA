@@ -1,0 +1,156 @@
+﻿@model ToolsPortal.ViewModels.BaseViewModel
+
+<div id="navigation">
+
+    <div id="nav-logo">
+        @if (@Model.SelectedProject != null){
+            <img src="@Url.Content(@Model.SelectedProject.LogoPath)" 
+                    title="@Model.SelectedProject.Name" alt="@Model.SelectedProject.Name Logo" />    
+        }
+        else {
+            <img src="@Url.Content(@Model.LogoPath)" 
+                    title="Rockstar Games" alt="Rockstar Games Logo" />    
+        }
+        
+    </div>
+
+    <div class="antiscroll-wrap">
+        <div id="nav-ul-wrap">
+            <ul id="nav-ul" class="antiscroll-inner">
+                <li style="display: inherit;">
+                    <a class="noChildren @Helpers.AddClass(@Url.Action("Index", "Home"), "active")"
+                        href="@Url.Action("Index", "Home")" title="Projects">Projects</a>
+                </li>
+
+                @if (@Model.SelectedProject != null) {
+                <li style="display: inherit;">
+                    <a class="noChildren @Helpers.AddClass(@Url.Action("Index", "Project"), "active")"
+                        href="@Url.Action("Index", "Project")" title="@Model.SelectedProject.Name Home">
+                            @Model.SelectedProject.Name Home
+                    </a>
+                </li>
+                }
+
+                @if (@Model.AutomationServices.Count() > 0)
+                {
+                <li>
+                    <a href="#" title="Automation">Automation</a>
+                    <ul class="hidden">
+
+                    <li>
+                        <a href="@Url.Action("AutomationStatus")"
+                            title="Services Status"
+                            class='@Helpers.AddClass(@Url.Action("AutomationStatus"), "active")'>
+                            Services Status
+                        </a>
+                    </li>
+
+                    @{
+                        int i = 0;
+                        foreach(var service in @Model.AutomationServices) 
+                        {
+                           <li>
+                             <a href="@Url.Action("Automation", new {id = @i})"
+                                 title="@service.FriendlyName [@service.WebHost]"
+                                 class='@Helpers.AddClass(@Url.Action("Automation", new {id = @i++}), "active")'
+                                 >
+                                 @service.FriendlyName <br/> @service.Studio.FriendlyName
+                             </a>
+                           </li>
+                        }
+                    }
+                    </ul>
+                </li>
+                }
+                     
+               <!-- Stats -->
+               @if (@Model.StatisticsServers.Count() > 0) 
+               {
+               <li>
+                    <a href="#" title="Stats">Statistics</a>
+                    <ul class="hidden">
+                    @{
+                        foreach(var server in @Model.StatisticsServers) 
+                        {
+                           <li>
+                             <a href="@server.WebHost" title="@server.Name" target="_blank">
+                                 @server.Name
+                             </a>
+                           </li>
+                        }
+                    }
+                    </ul>
+                </li>
+               }
+
+                <!-- Constant Tools Links -->
+                <li>
+                    <a class="noChildren" href="https://devstar.rockstargames.com/wiki/index.php"
+				            title="Devstar Wiki" target="_blank">Devstar Wiki</a>
+                </li>
+                <li>
+                    <a class="noChildren" href="mailto:*Tools@rockstarnorth.com?subject=Tools Portal"
+					        title="Contact Tools" target="_blank">Contact Tools</a>
+                </li>
+
+                <!-- Moved to content-title -->
+                @*
+                @if (Request.IsAuthenticated) {
+                <li>
+                    @using (Html.BeginForm("Logout", "Account", FormMethod.Post, new { id = "logoutForm" })) {
+                        @Html.AntiForgeryToken()
+                        <a class="noChildren" 
+                           title="Log out (@User.Identity.Name)"
+                           href="javascript:document.getElementById('logoutForm').submit()">Log Out</a>
+                    }
+                </li>
+                }
+                *@
+                       
+            </ul>
+
+        </div>
+    </div>
+
+    <!-- run this when the menu is loaded / perhaps we should move it to a separate script file -->
+    <script type="text/javascript">
+        $(function () {
+            // Enable the antiscroll plugin and bind event on windows resize
+            $(window).on("load resize", function () {
+                $("#nav-ul-wrap").css({
+                    height: $(window).height() - $("#nav-logo").height(),
+                });
+            }).resize();
+
+            var scroller = $("#nav-ul-wrap").antiscroll().data("antiscroll");
+
+            $(window).resize(function () {
+                scroller.refresh();
+            });
+
+            $("#nav-ul-wrap").antiscroll().data("antiscroll");
+            
+            // Expand the parent element of an active link
+            $("#navigation").find("a.active").each(function() {
+                $(this).parent().parent().removeClass("hidden"); // parent ul is hidden
+                $(this).parent().parent().parent().addClass("expanded"); // parent li should ne expanded
+            });
+
+            // Bind the show/hide events in "#" parent links
+            $("#navigation").find("a").click(function (e) {
+                if ($(this).attr("href") == "#") {
+                    e.preventDefault();
+
+                    $(this).next().slideToggle();
+                }
+
+                if ($(this).parent().hasClass("expanded")) // find the parent ul
+                    $(this).parent().removeClass("expanded");
+                else
+                    $(this).parent().addClass("expanded");
+            }); // End of click
+        });
+
+    </script>
+
+</div>

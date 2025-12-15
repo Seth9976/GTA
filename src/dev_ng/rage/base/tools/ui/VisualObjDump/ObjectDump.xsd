@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="ObjectDump" targetNamespace="http://tempuri.org/ObjectDump.xsd" xmlns:mstns="http://tempuri.org/ObjectDump.xsd" xmlns="http://tempuri.org/ObjectDump.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+        </Connections>
+        <Tables>
+        </Tables>
+        <Sources>
+        </Sources>
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="ObjectDump" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msdata:EnforceConstraints="False" msprop:Generator_UserDSName="ObjectDump" msprop:Generator_DataSetName="ObjectDump">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="SymbolInfo" msprop:Generator_UserTableName="SymbolInfo" msprop:Generator_RowDeletedName="SymbolInfoRowDeleted" msprop:Generator_TableClassName="SymbolInfoDataTable" msprop:Generator_RowChangedName="SymbolInfoRowChanged" msprop:Generator_RowClassName="SymbolInfoRow" msprop:Generator_RowChangingName="SymbolInfoRowChanging" msprop:Generator_RowEvArgName="SymbolInfoRowChangeEvent" msprop:Generator_RowEvHandlerName="SymbolInfoRowChangeEventHandler" msprop:Generator_TablePropName="SymbolInfo" msprop:Generator_TableVarName="tableSymbolInfo" msprop:Generator_RowDeletingName="SymbolInfoRowDeleting">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Name" msprop:Generator_UserColumnName="Name" msprop:Generator_ColumnPropNameInRow="Name" msprop:Generator_ColumnVarNameInTable="columnName" msprop:Generator_ColumnPropNameInTable="NameColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="Section" msprop:Generator_UserColumnName="Section" msprop:Generator_ColumnPropNameInRow="Section" msprop:Generator_ColumnVarNameInTable="columnSection" msprop:Generator_ColumnPropNameInTable="SectionColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="Size" msprop:Generator_UserColumnName="Size" msprop:Generator_ColumnPropNameInRow="Size" msprop:Generator_ColumnVarNameInTable="columnSize" msprop:Generator_ColumnPropNameInTable="SizeColumn" type="xs:unsignedInt" minOccurs="0" />
+              <xs:element name="Address" msprop:Generator_UserColumnName="Address" msprop:Generator_ColumnPropNameInRow="Address" msprop:Generator_ColumnVarNameInTable="columnAddress" msprop:Generator_ColumnPropNameInTable="AddressColumn" type="xs:unsignedInt" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="SectionInfo" msprop:Generator_UserTableName="SectionInfo" msprop:Generator_RowDeletedName="SectionInfoRowDeleted" msprop:Generator_TableClassName="SectionInfoDataTable" msprop:Generator_RowChangedName="SectionInfoRowChanged" msprop:Generator_RowClassName="SectionInfoRow" msprop:Generator_RowChangingName="SectionInfoRowChanging" msprop:Generator_RowEvArgName="SectionInfoRowChangeEvent" msprop:Generator_RowEvHandlerName="SectionInfoRowChangeEventHandler" msprop:Generator_TablePropName="SectionInfo" msprop:Generator_TableVarName="tableSectionInfo" msprop:Generator_RowDeletingName="SectionInfoRowDeleting">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Name" msprop:Generator_UserColumnName="Name" msprop:Generator_ColumnPropNameInRow="Name" msprop:Generator_ColumnVarNameInTable="columnName" msprop:Generator_ColumnPropNameInTable="NameColumn" type="xs:string" />
+              <xs:element name="Size" msprop:Generator_UserColumnName="Size" msprop:Generator_ColumnPropNameInRow="Size" msprop:Generator_ColumnVarNameInTable="columnSize" msprop:Generator_ColumnPropNameInTable="SizeColumn" type="xs:unsignedInt" minOccurs="0" />
+              <xs:element name="Offset" msprop:Generator_UserColumnName="Offset" msprop:Generator_ColumnPropNameInRow="Offset" msprop:Generator_ColumnVarNameInTable="columnOffset" msprop:Generator_ColumnPropNameInTable="OffsetColumn" type="xs:unsignedInt" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+    <xs:unique name="Constraint1" msdata:PrimaryKey="true">
+      <xs:selector xpath=".//mstns:SymbolInfo" />
+      <xs:field xpath="mstns:Name" />
+    </xs:unique>
+    <xs:unique name="SectionInfo_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+      <xs:selector xpath=".//mstns:SectionInfo" />
+      <xs:field xpath="mstns:Name" />
+    </xs:unique>
+  </xs:element>
+</xs:schema>

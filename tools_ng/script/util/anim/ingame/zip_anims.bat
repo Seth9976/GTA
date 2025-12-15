@@ -1,0 +1,5 @@
+
+CALL setenv.bat >NUL
+CALL %RS_TOOLSROOT%\ironlib\prompt.bat %RS_TOOLSIR% %RS_TOOLSROOT%\ironlib\util\anim\ingame\zip_animations.rb
+echo Press any key to continue...
+pause

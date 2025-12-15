@@ -1,0 +1,346 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!DOCTYPE html 
+     PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+     "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+  <title>Class: CharDet::UniversalDetector</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+  <meta http-equiv="Content-Script-Type" content="text/javascript" />
+  <link rel="stylesheet" href="../.././rdoc-style.css" type="text/css" media="screen" />
+  <script type="text/javascript">
+  // <![CDATA[
+
+  function popupCode( url ) {
+    window.open(url, "Code", "resizable=yes,scrollbars=yes,toolbar=no,status=no,height=150,width=400")
+  }
+
+  function toggleCode( id ) {
+    if ( document.getElementById )
+      elem = document.getElementById( id );
+    else if ( document.all )
+      elem = eval( "document.all." + id );
+    else
+      return false;
+
+    elemStyle = elem.style;
+    
+    if ( elemStyle.display != "block" ) {
+      elemStyle.display = "block"
+    } else {
+      elemStyle.display = "none"
+    }
+
+    return true;
+  }
+  
+  // Make codeblocks hidden by default
+  document.writeln( "<style type=\"text/css\">div.method-source-code { display: none }</style>" )
+  
+  // ]]>
+  </script>
+
+</head>
+<body>
+
+
+
+    <div id="classHeader">
+        <table class="header-table">
+        <tr class="top-aligned-row">
+          <td><strong>Class</strong></td>
+          <td class="class-name-in-header">CharDet::UniversalDetector</td>
+        </tr>
+        <tr class="top-aligned-row">
+            <td><strong>In:</strong></td>
+            <td>
+                <a href="../../files/lib/tmail/vendor/rchardet-1_3/lib/rchardet/universaldetector_rb.html">
+                lib/tmail/vendor/rchardet-1.3/lib/rchardet/universaldetector.rb
+                </a>
+        <br />
+            </td>
+        </tr>
+
+        <tr class="top-aligned-row">
+            <td><strong>Parent:</strong></td>
+            <td>
+                Object
+            </td>
+        </tr>
+        </table>
+    </div>
+  <!-- banner header -->
+
+  <div id="bodyContent">
+
+
+
+  <div id="contextContent">
+
+
+
+   </div>
+
+    <div id="method-list">
+      <h3 class="section-bar">Methods</h3>
+
+      <div class="name-list">
+      <a href="#M000426">close</a>&nbsp;&nbsp;
+      <a href="#M000425">feed</a>&nbsp;&nbsp;
+      <a href="#M000423">new</a>&nbsp;&nbsp;
+      <a href="#M000424">reset</a>&nbsp;&nbsp;
+      </div>
+    </div>
+
+  </div>
+
+
+    <!-- if includes -->
+
+    <div id="section">
+
+
+
+
+
+    <div id="attribute-list">
+      <h3 class="section-bar">Attributes</h3>
+
+      <div class="name-list">
+        <table>
+        <tr class="top-aligned-row context-row">
+          <td class="context-item-name">result</td>
+          <td class="context-item-value">&nbsp;[RW]&nbsp;</td>
+          <td class="context-item-desc"></td>
+        </tr>
+        </table>
+      </div>
+    </div>
+      
+
+
+    <!-- if method_list -->
+    <div id="methods">
+      <h3 class="section-bar">Public Class methods</h3>
+
+      <div id="method-M000423" class="method-detail">
+        <a name="M000423"></a>
+
+        <div class="method-heading">
+          <a href="#M000423" class="method-signature">
+          <span class="method-name">new</span><span class="method-args">()</span>
+          </a>
+        </div>
+      
+        <div class="method-description">
+          <p><a class="source-toggle" href="#"
+            onclick="toggleCode('M000423-source');return false;">[Source]</a></p>
+          <div class="method-source-code" id="M000423-source">
+<pre>
+<span class="ruby-comment cmt"># File lib/tmail/vendor/rchardet-1.3/lib/rchardet/universaldetector.rb, line 38</span>
+    <span class="ruby-keyword kw">def</span> <span class="ruby-identifier">initialize</span>
+      <span class="ruby-ivar">@_highBitDetector</span> = <span class="ruby-regexp re">/[\x80-\xFF]/</span>
+      <span class="ruby-ivar">@_escDetector</span> = <span class="ruby-regexp re">/(\033|\~\{)/</span>
+      <span class="ruby-ivar">@_mEscCharSetProber</span> = <span class="ruby-keyword kw">nil</span>
+      <span class="ruby-ivar">@_mCharSetProbers</span> = []
+      <span class="ruby-identifier">reset</span>()
+    <span class="ruby-keyword kw">end</span>
+</pre>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="section-bar">Public Instance methods</h3>
+
+      <div id="method-M000426" class="method-detail">
+        <a name="M000426"></a>
+
+        <div class="method-heading">
+          <a href="#M000426" class="method-signature">
+          <span class="method-name">close</span><span class="method-args">()</span>
+          </a>
+        </div>
+      
+        <div class="method-description">
+          <p><a class="source-toggle" href="#"
+            onclick="toggleCode('M000426-source');return false;">[Source]</a></p>
+          <div class="method-source-code" id="M000426-source">
+<pre>
+<span class="ruby-comment cmt"># File lib/tmail/vendor/rchardet-1.3/lib/rchardet/universaldetector.rb, line 134</span>
+    <span class="ruby-keyword kw">def</span> <span class="ruby-identifier">close</span>
+      <span class="ruby-keyword kw">return</span> <span class="ruby-keyword kw">if</span> <span class="ruby-ivar">@done</span>
+      <span class="ruby-keyword kw">if</span> <span class="ruby-keyword kw">not</span> <span class="ruby-ivar">@_mGotData</span>
+        <span class="ruby-identifier">$stderr</span> <span class="ruby-operator">&lt;&lt;</span> <span class="ruby-value str">&quot;no data received!\n&quot;</span> <span class="ruby-keyword kw">if</span> <span class="ruby-identifier">$debug</span>
+        <span class="ruby-keyword kw">return</span>
+      <span class="ruby-keyword kw">end</span>
+      <span class="ruby-ivar">@done</span> = <span class="ruby-keyword kw">true</span>
+        
+      <span class="ruby-keyword kw">if</span> <span class="ruby-ivar">@_mInputState</span> <span class="ruby-operator">==</span> <span class="ruby-constant">EPureAscii</span>  
+        <span class="ruby-ivar">@result</span> = {<span class="ruby-value str">'encoding'</span> =<span class="ruby-operator">&gt;</span> <span class="ruby-value str">'ascii'</span>, <span class="ruby-value str">'confidence'</span> =<span class="ruby-operator">&gt;</span> <span class="ruby-value">1.0</span>}
+        <span class="ruby-keyword kw">return</span> <span class="ruby-ivar">@result</span>
+      <span class="ruby-keyword kw">end</span>
+        
+      <span class="ruby-keyword kw">if</span> <span class="ruby-ivar">@_mInputState</span> <span class="ruby-operator">==</span> <span class="ruby-constant">EHighbyte</span>
+        <span class="ruby-identifier">confidences</span> = {}
+        <span class="ruby-ivar">@_mCharSetProbers</span>.<span class="ruby-identifier">each</span>{ <span class="ruby-operator">|</span><span class="ruby-identifier">prober</span><span class="ruby-operator">|</span> <span class="ruby-identifier">confidences</span>[<span class="ruby-identifier">prober</span>] = <span class="ruby-identifier">prober</span>.<span class="ruby-identifier">get_confidence</span> }
+        <span class="ruby-identifier">maxProber</span> = <span class="ruby-ivar">@_mCharSetProbers</span>.<span class="ruby-identifier">max</span>{ <span class="ruby-operator">|</span><span class="ruby-identifier">a</span>,<span class="ruby-identifier">b</span><span class="ruby-operator">|</span> <span class="ruby-identifier">confidences</span>[<span class="ruby-identifier">a</span>] <span class="ruby-operator">&lt;=&gt;</span> <span class="ruby-identifier">confidences</span>[<span class="ruby-identifier">b</span>] }
+        <span class="ruby-keyword kw">if</span> <span class="ruby-identifier">maxProber</span> <span class="ruby-keyword kw">and</span> <span class="ruby-identifier">maxProber</span>.<span class="ruby-identifier">get_confidence</span> <span class="ruby-operator">&gt;</span> <span class="ruby-constant">MINIMUM_THRESHOLD</span>
+          <span class="ruby-ivar">@result</span> = {<span class="ruby-value str">'encoding'</span> =<span class="ruby-operator">&gt;</span>  <span class="ruby-identifier">maxProber</span>.<span class="ruby-identifier">get_charset_name</span>(),
+                     <span class="ruby-value str">'confidence'</span> =<span class="ruby-operator">&gt;</span>  <span class="ruby-identifier">maxProber</span>.<span class="ruby-identifier">get_confidence</span>()}
+          <span class="ruby-keyword kw">return</span> <span class="ruby-ivar">@result</span>
+        <span class="ruby-keyword kw">end</span>
+      <span class="ruby-keyword kw">end</span>
+
+      <span class="ruby-keyword kw">if</span> <span class="ruby-identifier">$debug</span>
+        <span class="ruby-identifier">$stderr</span> <span class="ruby-operator">&lt;&lt;</span> <span class="ruby-value str">&quot;no probers hit minimum threshhold\n&quot;</span> <span class="ruby-keyword kw">if</span> <span class="ruby-identifier">$debug</span>
+        <span class="ruby-keyword kw">for</span> <span class="ruby-identifier">prober</span> <span class="ruby-keyword kw">in</span> <span class="ruby-ivar">@_mCharSetProbers</span>[<span class="ruby-value">0</span>].<span class="ruby-identifier">_mProbers</span>
+          <span class="ruby-keyword kw">next</span> <span class="ruby-keyword kw">if</span> <span class="ruby-keyword kw">not</span> <span class="ruby-identifier">prober</span>
+          <span class="ruby-identifier">$stderr</span> <span class="ruby-operator">&lt;&lt;</span> <span class="ruby-node">&quot;#{prober.get_charset_name} confidence = #{prober.get_confidence}\n&quot;</span> <span class="ruby-keyword kw">if</span> <span class="ruby-identifier">$debug</span>
+        <span class="ruby-keyword kw">end</span>
+      <span class="ruby-keyword kw">end</span>
+    <span class="ruby-keyword kw">end</span>
+</pre>
+          </div>
+        </div>
+      </div>
+
+      <div id="method-M000425" class="method-detail">
+        <a name="M000425"></a>
+
+        <div class="method-heading">
+          <a href="#M000425" class="method-signature">
+          <span class="method-name">feed</span><span class="method-args">(aBuf)</span>
+          </a>
+        </div>
+      
+        <div class="method-description">
+          <p><a class="source-toggle" href="#"
+            onclick="toggleCode('M000425-source');return false;">[Source]</a></p>
+          <div class="method-source-code" id="M000425-source">
+<pre>
+<span class="ruby-comment cmt"># File lib/tmail/vendor/rchardet-1.3/lib/rchardet/universaldetector.rb, line 61</span>
+    <span class="ruby-keyword kw">def</span> <span class="ruby-identifier">feed</span>(<span class="ruby-identifier">aBuf</span>)
+      <span class="ruby-keyword kw">return</span> <span class="ruby-keyword kw">if</span> <span class="ruby-ivar">@done</span>
+
+      <span class="ruby-identifier">aLen</span> = <span class="ruby-identifier">aBuf</span>.<span class="ruby-identifier">length</span>
+      <span class="ruby-keyword kw">return</span> <span class="ruby-keyword kw">if</span> <span class="ruby-keyword kw">not</span> <span class="ruby-identifier">aLen</span>
+
+      <span class="ruby-keyword kw">if</span> <span class="ruby-keyword kw">not</span> <span class="ruby-ivar">@_mGotData</span>
+        <span class="ruby-comment cmt"># If the data starts with BOM, we know it is UTF</span>
+        <span class="ruby-keyword kw">if</span> <span class="ruby-identifier">aBuf</span>[<span class="ruby-value">0</span><span class="ruby-operator">...</span><span class="ruby-value">3</span>] <span class="ruby-operator">==</span> <span class="ruby-value str">&quot;\xEF\xBB\xBF&quot;</span>
+          <span class="ruby-comment cmt"># EF BB BF  UTF-8 with BOM</span>
+          <span class="ruby-ivar">@result</span> = {<span class="ruby-value str">'encoding'</span> =<span class="ruby-operator">&gt;</span> <span class="ruby-value str">&quot;UTF-8&quot;</span>, <span class="ruby-value str">'confidence'</span> =<span class="ruby-operator">&gt;</span> <span class="ruby-value">1.0</span>}
+        <span class="ruby-keyword kw">elsif</span> <span class="ruby-identifier">aBuf</span>[<span class="ruby-value">0</span><span class="ruby-operator">...</span><span class="ruby-value">4</span>] <span class="ruby-operator">==</span> <span class="ruby-value str">&quot;\xFF\xFE\x00\x00&quot;</span>
+          <span class="ruby-comment cmt"># FF FE 00 00  UTF-32, little-endian BOM</span>
+          <span class="ruby-ivar">@result</span> = {<span class="ruby-value str">'encoding'</span> =<span class="ruby-operator">&gt;</span> <span class="ruby-value str">&quot;UTF-32LE&quot;</span>, <span class="ruby-value str">'confidence'</span> =<span class="ruby-operator">&gt;</span> <span class="ruby-value">1.0</span>}
+        <span class="ruby-keyword kw">elsif</span> <span class="ruby-identifier">aBuf</span>[<span class="ruby-value">0</span><span class="ruby-operator">...</span><span class="ruby-value">4</span>] <span class="ruby-operator">==</span> <span class="ruby-value str">&quot;\x00\x00\xFE\xFF&quot;</span>
+          <span class="ruby-comment cmt"># 00 00 FE FF  UTF-32, big-endian BOM</span>
+          <span class="ruby-ivar">@result</span> = {<span class="ruby-value str">'encoding'</span> =<span class="ruby-operator">&gt;</span> <span class="ruby-value str">&quot;UTF-32BE&quot;</span>, <span class="ruby-value str">'confidence'</span> =<span class="ruby-operator">&gt;</span> <span class="ruby-value">1.0</span>}
+        <span class="ruby-keyword kw">elsif</span> <span class="ruby-identifier">aBuf</span>[<span class="ruby-value">0</span><span class="ruby-operator">...</span><span class="ruby-value">4</span>] <span class="ruby-operator">==</span> <span class="ruby-value str">&quot;\xFE\xFF\x00\x00&quot;</span>
+          <span class="ruby-comment cmt"># FE FF 00 00  UCS-4, unusual octet order BOM (3412)</span>
+          <span class="ruby-ivar">@result</span> = {<span class="ruby-value str">'encoding'</span> =<span class="ruby-operator">&gt;</span> <span class="ruby-value str">&quot;X-ISO-10646-UCS-4-3412&quot;</span>, <span class="ruby-value str">'confidence'</span> =<span class="ruby-operator">&gt;</span> <span class="ruby-value">1.0</span>}
+        <span class="ruby-keyword kw">elsif</span> <span class="ruby-identifier">aBuf</span>[<span class="ruby-value">0</span><span class="ruby-operator">...</span><span class="ruby-value">4</span>] <span class="ruby-operator">==</span> <span class="ruby-value str">&quot;\x00\x00\xFF\xFE&quot;</span>
+          <span class="ruby-comment cmt"># 00 00 FF FE  UCS-4, unusual octet order BOM (2143)</span>
+          <span class="ruby-ivar">@result</span> = {<span class="ruby-value str">'encoding'</span> =<span class="ruby-operator">&gt;</span>  <span class="ruby-value str">&quot;X-ISO-10646-UCS-4-2143&quot;</span>, <span class="ruby-value str">'confidence'</span> =<span class="ruby-operator">&gt;</span>  <span class="ruby-value">1.0</span>}
+        <span class="ruby-keyword kw">elsif</span> <span class="ruby-identifier">aBuf</span>[<span class="ruby-value">0</span><span class="ruby-operator">...</span><span class="ruby-value">2</span>] <span class="ruby-operator">==</span> <span class="ruby-value str">&quot;\xFF\xFE&quot;</span>
+          <span class="ruby-comment cmt"># FF FE  UTF-16, little endian BOM</span>
+          <span class="ruby-ivar">@result</span> = {<span class="ruby-value str">'encoding'</span> =<span class="ruby-operator">&gt;</span>  <span class="ruby-value str">&quot;UTF-16LE&quot;</span>, <span class="ruby-value str">'confidence'</span> =<span class="ruby-operator">&gt;</span>  <span class="ruby-value">1.0</span>}
+        <span class="ruby-keyword kw">elsif</span> <span class="ruby-identifier">aBuf</span>[<span class="ruby-value">0</span><span class="ruby-operator">...</span><span class="ruby-value">2</span>] <span class="ruby-operator">==</span> <span class="ruby-value str">&quot;\xFE\xFF&quot;</span>
+          <span class="ruby-comment cmt"># FE FF  UTF-16, big endian BOM</span>
+          <span class="ruby-ivar">@result</span> = {<span class="ruby-value str">'encoding'</span> =<span class="ruby-operator">&gt;</span>  <span class="ruby-value str">&quot;UTF-16BE&quot;</span>, <span class="ruby-value str">'confidence'</span> =<span class="ruby-operator">&gt;</span>  <span class="ruby-value">1.0</span>}
+        <span class="ruby-keyword kw">end</span>
+      <span class="ruby-keyword kw">end</span>
+         
+      <span class="ruby-ivar">@_mGotData</span> = <span class="ruby-keyword kw">true</span>
+      <span class="ruby-keyword kw">if</span> <span class="ruby-ivar">@result</span>[<span class="ruby-value str">'encoding'</span>] <span class="ruby-keyword kw">and</span> (<span class="ruby-ivar">@result</span>[<span class="ruby-value str">'confidence'</span>] <span class="ruby-operator">&gt;</span> <span class="ruby-value">0</span><span class="ruby-value">.0</span>)  
+        <span class="ruby-ivar">@done</span> = <span class="ruby-keyword kw">true</span>
+        <span class="ruby-keyword kw">return</span>
+      <span class="ruby-keyword kw">end</span>
+      
+      <span class="ruby-keyword kw">if</span> <span class="ruby-ivar">@_mInputState</span> <span class="ruby-operator">==</span> <span class="ruby-constant">EPureAscii</span>
+        <span class="ruby-keyword kw">if</span> <span class="ruby-ivar">@_highBitDetector</span> <span class="ruby-operator">=~</span> (<span class="ruby-identifier">aBuf</span>)
+          <span class="ruby-ivar">@_mInputState</span> = <span class="ruby-constant">EHighbyte</span>
+        <span class="ruby-keyword kw">elsif</span> (<span class="ruby-ivar">@_mInputState</span> <span class="ruby-operator">==</span> <span class="ruby-constant">EPureAscii</span>) <span class="ruby-keyword kw">and</span> <span class="ruby-ivar">@_escDetector</span> <span class="ruby-operator">=~</span> (<span class="ruby-ivar">@_mLastChar</span> <span class="ruby-operator">+</span> <span class="ruby-identifier">aBuf</span>)
+          <span class="ruby-ivar">@_mInputState</span> = <span class="ruby-constant">EEscAscii</span>
+        <span class="ruby-keyword kw">end</span>
+      <span class="ruby-keyword kw">end</span>
+        
+      <span class="ruby-ivar">@_mLastChar</span> = <span class="ruby-identifier">aBuf</span>[<span class="ruby-value">-1</span><span class="ruby-operator">..</span><span class="ruby-value">-1</span>]
+      <span class="ruby-keyword kw">if</span> <span class="ruby-ivar">@_mInputState</span> <span class="ruby-operator">==</span> <span class="ruby-constant">EEscAscii</span>
+        <span class="ruby-keyword kw">if</span> <span class="ruby-keyword kw">not</span> <span class="ruby-ivar">@_mEscCharSetProber</span>
+          <span class="ruby-ivar">@_mEscCharSetProber</span> = <span class="ruby-constant">EscCharSetProber</span>.<span class="ruby-identifier">new</span>()
+        <span class="ruby-keyword kw">end</span>
+        <span class="ruby-keyword kw">if</span> <span class="ruby-ivar">@_mEscCharSetProber</span>.<span class="ruby-identifier">feed</span>(<span class="ruby-identifier">aBuf</span>) <span class="ruby-operator">==</span> <span class="ruby-constant">EFoundIt</span>
+          <span class="ruby-ivar">@result</span> = {<span class="ruby-value str">'encoding'</span> =<span class="ruby-operator">&gt;</span>  <span class="ruby-keyword kw">self</span>.<span class="ruby-identifier">_mEscCharSetProber</span>.<span class="ruby-identifier">get_charset_name</span>(),
+                     <span class="ruby-value str">'confidence'</span> =<span class="ruby-operator">&gt;</span>  <span class="ruby-ivar">@_mEscCharSetProber</span>.<span class="ruby-identifier">get_confidence</span>()
+          }
+          <span class="ruby-ivar">@done</span> = <span class="ruby-keyword kw">true</span>
+        <span class="ruby-keyword kw">end</span>
+      <span class="ruby-keyword kw">elsif</span> <span class="ruby-ivar">@_mInputState</span> <span class="ruby-operator">==</span> <span class="ruby-constant">EHighbyte</span>
+        <span class="ruby-keyword kw">if</span> <span class="ruby-keyword kw">not</span> <span class="ruby-ivar">@_mCharSetProbers</span> <span class="ruby-keyword kw">or</span> <span class="ruby-ivar">@_mCharSetProbers</span>.<span class="ruby-identifier">empty?</span>
+          <span class="ruby-ivar">@_mCharSetProbers</span> = [<span class="ruby-constant">MBCSGroupProber</span>.<span class="ruby-identifier">new</span>(), <span class="ruby-constant">SBCSGroupProber</span>.<span class="ruby-identifier">new</span>(), <span class="ruby-constant">Latin1Prober</span>.<span class="ruby-identifier">new</span>()]
+        <span class="ruby-keyword kw">end</span>
+        <span class="ruby-keyword kw">for</span> <span class="ruby-identifier">prober</span> <span class="ruby-keyword kw">in</span> <span class="ruby-ivar">@_mCharSetProbers</span>
+          <span class="ruby-keyword kw">if</span> <span class="ruby-identifier">prober</span>.<span class="ruby-identifier">feed</span>(<span class="ruby-identifier">aBuf</span>) <span class="ruby-operator">==</span> <span class="ruby-constant">EFoundIt</span>
+            <span class="ruby-ivar">@result</span> = {<span class="ruby-value str">'encoding'</span> =<span class="ruby-operator">&gt;</span>  <span class="ruby-identifier">prober</span>.<span class="ruby-identifier">get_charset_name</span>(),
+                       <span class="ruby-value str">'confidence'</span> =<span class="ruby-operator">&gt;</span>  <span class="ruby-identifier">prober</span>.<span class="ruby-identifier">get_confidence</span>()}
+            <span class="ruby-ivar">@done</span> = <span class="ruby-keyword kw">true</span>
+            <span class="ruby-keyword kw">break</span>
+          <span class="ruby-keyword kw">end</span>
+        <span class="ruby-keyword kw">end</span>
+      <span class="ruby-keyword kw">end</span>
+        
+    <span class="ruby-keyword kw">end</span>
+</pre>
+          </div>
+        </div>
+      </div>
+
+      <div id="method-M000424" class="method-detail">
+        <a name="M000424"></a>
+
+        <div class="method-heading">
+          <a href="#M000424" class="method-signature">
+          <span class="method-name">reset</span><span class="method-args">()</span>
+          </a>
+        </div>
+      
+        <div class="method-description">
+          <p><a class="source-toggle" href="#"
+            onclick="toggleCode('M000424-source');return false;">[Source]</a></p>
+          <div class="method-source-code" id="M000424-source">
+<pre>
+<span class="ruby-comment cmt"># File lib/tmail/vendor/rchardet-1.3/lib/rchardet/universaldetector.rb, line 46</span>
+    <span class="ruby-keyword kw">def</span> <span class="ruby-identifier">reset</span>
+      <span class="ruby-ivar">@result</span> = {<span class="ruby-value str">'encoding'</span> =<span class="ruby-operator">&gt;</span> <span class="ruby-keyword kw">nil</span>, <span class="ruby-value str">'confidence'</span> =<span class="ruby-operator">&gt;</span> <span class="ruby-value">0</span><span class="ruby-value">.0</span>}
+      <span class="ruby-ivar">@done</span> = <span class="ruby-keyword kw">false</span>
+      <span class="ruby-ivar">@_mStart</span> = <span class="ruby-keyword kw">true</span>
+      <span class="ruby-ivar">@_mGotData</span> = <span class="ruby-keyword kw">false</span>
+      <span class="ruby-ivar">@_mInputState</span> = <span class="ruby-constant">EPureAscii</span>
+      <span class="ruby-ivar">@_mLastChar</span> = <span class="ruby-value str">''</span>
+      <span class="ruby-keyword kw">if</span> <span class="ruby-ivar">@_mEscCharSetProber</span>
+        <span class="ruby-ivar">@_mEscCharSetProber</span>.<span class="ruby-identifier">reset</span>()
+      <span class="ruby-keyword kw">end</span>
+      <span class="ruby-keyword kw">for</span> <span class="ruby-identifier">prober</span> <span class="ruby-keyword kw">in</span> <span class="ruby-ivar">@_mCharSetProbers</span>
+        <span class="ruby-identifier">prober</span>.<span class="ruby-identifier">reset</span>()
+      <span class="ruby-keyword kw">end</span>
+    <span class="ruby-keyword kw">end</span>
+</pre>
+          </div>
+        </div>
+      </div>
+
+
+    </div>
+
+
+  </div>
+
+
+<div id="validator-badges">
+  <p><small><a href="http://validator.w3.org/check/referer">[Validate]</a></small></p>
+</div>
+
+</body>
+</html>

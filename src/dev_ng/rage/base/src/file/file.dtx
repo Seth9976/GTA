@@ -1,0 +1,39 @@
+
+@@Overview
+* Origin Of Module Name *
+File stands for "FILE input/output".
+
+* Overview *
+The file module supplies basic file input and output.  It is built up in three layers:
+
+* fiDevice is the device driver abstraction; a device driver accepts a filname and returns a handle in its Open and Create calls that is used by its other functions to perform unbuffered Read, Write, and Seek operations.
+* fiStream adds buffering on top of an fiDevice.  It also supplies endian-neutral binary read and write routines.
+* fiAssetManager adds the notion of a current folder on top of an fiStream.  It is used only to open or create the stream, after which you can just use the other fiStream functions directly.
+
+The file module is also home to a simple toknizing class fiTokenizer which can be used for basic text file parsing.  It will be deprecated in the future once we have a unified parsing solution.
+
+@@Components
+Here's a table listing the primary components of this module.
+
+@@Relationships
+Insert text with inheritance and dependency info for the
+classes in this library.  Ideally, include UML diagrams
+(as a GIF) followed by any additional explanations.
+
+##BEGIN COMMAND-LINE-SECTION is automatically generated - do not edit this section!
+@@Command Line Options
+<TABLE>
+Parameter Name        In File        Description                                                   
+--------------------  -------------  ------------------------------------------------------------  
+cleardiskcache        diskcache.cpp  Force console disk cache to be cleared                        
+fullresourcenames     packfile.cpp   Keep full resource names around for debugging (costs memory)  
+missingfilesarefatal  stream.cpp     If set, any file open failure is considered a fatal abort.    
+nodiskcache           diskcache.cpp  Disable disk cache to console hard drive                      
+path                  asset.cpp      Set default asset path root                                   
+rfsport               remote.cpp     Specify non-default port for rfs usage.                       
+</TABLE>
+##END COMMAND-LINE-SECTION is automatically generated - do not edit this section!
+
+@@Working Examples
+##BEGIN SAMPLES-SECTION is automatically generated - do not edit this section!
+##END SAMPLES-SECTION is automatically generated - do not edit this section!

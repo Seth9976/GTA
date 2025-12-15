@@ -1,0 +1,89 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<hibernate-mapping assembly="RSG.Statistics.Domain" namespace="RSG.Statistics.Domain.Entities.Captures" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="CapturePedAndVehicleResult">
+    <!-- DomainEntityBase Properties -->
+    <id name="Id" generator="native" />
+    <property name="CreatedOn" not-null="true" />
+
+    <!-- CaptureResultBase Properties -->
+    <many-to-one name="Session" column="SessionId" not-null="true" />
+    <many-to-one name="Zone" column="ZoneId" not-null="true" />
+
+    <property name="Location" not-null="false">
+      <type name="NHibernate.Spatial.Type.GeometryType, NHibernate.Spatial"/>
+    </property>
+
+    <!-- CapturePedAndVehicleResult Properties -->
+    <property name="MinNumPeds" />
+    <property name="AvgNumPeds" />
+    <property name="MaxNumPeds" />
+
+    <property name="MinActivePeds" />
+    <property name="AvgActivePeds" />
+    <property name="MaxActivePeds" />
+
+    <property name="MinInactivePeds" />
+    <property name="AvgInactivePeds" />
+    <property name="MaxInactivePeds" />
+
+    <property name="MinEventScanHiPeds" />
+    <property name="AvgEventScanHiPeds" />
+    <property name="MaxEventScanHiPeds" />
+
+    <property name="MinEventScanLoPeds" />
+    <property name="AvgEventScanLoPeds" />
+    <property name="MaxEventScanLoPeds" />
+
+    <property name="MinMotionTaskHiPeds" />
+    <property name="AvgMotionTaskHiPeds" />
+    <property name="MaxMotionTaskHiPeds" />
+
+    <property name="MinMotionTaskLoPeds" />
+    <property name="AvgMotionTaskLoPeds" />
+    <property name="MaxMotionTaskLoPeds" />
+
+    <property name="MinPhysicsHiPeds" />
+    <property name="AvgPhysicsHiPeds" />
+    <property name="MaxPhysicsHiPeds" />
+
+    <property name="MinPhysicsLoPeds" />
+    <property name="AvgPhysicsLoPeds" />
+    <property name="MaxPhysicsLoPeds" />
+
+    <property name="MinEntityScanHiPeds" />
+    <property name="AvgEntityScanHiPeds" />
+    <property name="MaxEntityScanHiPeds" />
+
+    <property name="MinEntityScanLoPeds" />
+    <property name="AvgEntityScanLoPeds" />
+    <property name="MaxEntityScanLoPeds" />
+
+    <property name="MinNumVehicles" />
+    <property name="AvgNumVehicles" />
+    <property name="MaxNumVehicles" />
+
+    <property name="MinActiveVehicles" />
+    <property name="AvgActiveVehicles" />
+    <property name="MaxActiveVehicles" />
+
+    <property name="MinInactiveVehicles" />
+    <property name="AvgInactiveVehicles" />
+    <property name="MaxInactiveVehicles" />
+
+    <property name="MinRealVehicles" />
+    <property name="AvgRealVehicles" />
+    <property name="MaxRealVehicles" />
+
+    <property name="MinDummyVehicles" />
+    <property name="AvgDummyVehicles" />
+    <property name="MaxDummyVehicles" />
+
+    <property name="MinSuperDummyVehicles" />
+    <property name="AvgSuperDummyVehicles" />
+    <property name="MaxSuperDummyVehicles" />
+
+    <property name="MinNetworkDummyVehicles" />
+    <property name="AvgNetworkDummyVehicles" />
+    <property name="MaxNetworkDummyVehicles" />
+  </class>
+</hibernate-mapping>

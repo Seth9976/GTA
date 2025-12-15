@@ -1,0 +1,650 @@
+
+@@Overview
+* Origin Of Module Name *
+Diag stands for "DIAGnostics".
+
+* Overview *
+The diag module provides a home for diagnostic-related functionality.  In particular, tty output and assertion handling lives here.  Classes that allow us to track memory usage over time are also available.
+
+@@Components
+Here's a table listing the primary components of this module.
+
+@@Relationships
+Insert text with inheritance and dependency info for the
+classes in this library.  Ideally, include UML diagrams
+(as a GIF) followed by any additional explanations.
+
+##BEGIN COMMAND-LINE-SECTION is automatically generated - do not edit this section!
+@@Command Line Options
+<TABLE>
+Parameter Name    In File       Description                                                                                                                                                     
+----------------  ------------  --------------------------------------------------------------------------------------------------------------------------------------------------------------  
+automatedtestlog  assert.cpp    Disables and logs various popups, this includes asserts and remote dialogs, used in automated tests.                                                            
+debugassertson    assert.cpp    Turn on debug asserts - we can't leave them all all the time because they will cause a hang when connected to XbWatson or RAG when not running in the debugger  
+debuglog          debuglog.cpp  file to write the debuglog to                                                                                                                                   
+debugMemstats     memstats.cpp  Print memory logging information to standard output.  Supply an optional parameter to increase logging detail.                                                  
+emailasserts      assert.cpp    Email address to send all asserts to                                                                                                                            
+loadstats         memstats.cpp  Enable hierarchical logging of load times.  Supply an optional parameter to specify filename.                                                                   
+memstats          memstats.cpp  Enable hierarchical logging of memory usage.  Supply an optional parameter to specify filename.                                                                 
+nopopups          output.cpp    Never display popup message boxes                                                                                                                               
+noquitonassert    assert.cpp    Turns off the retry and abort buttons for asserts, thus preventing accidental exit of non-fatal asserts or errors.                                              
+noquits           output.cpp    Never terminate application due to application-detected errors                                                                                                  
+</TABLE>
+##END COMMAND-LINE-SECTION is automatically generated - do not edit this section!
+
+@@Working Examples
+##BEGIN SAMPLES-SECTION is automatically generated - do not edit this section!
+##END SAMPLES-SECTION is automatically generated - do not edit this section!
+
+@@MemTracker
+<title MemTracker Rag Plugin>
+
+* Overview *
+The Memory Tracker is a Rag Plugin for the presentation of
+the state of memory usage at any given time. It is activated
+by adding -trackerrag to the command line of the game or
+\sample.
+
+
+
+Due to the enormous amount of data involved, this Plugin does
+not display information in real-time. Instead, certain points
+in time are tagged and can be viewed as Reports. A Report
+consists of every memory allocation that exists at that point
+in time since the beginning of the game. Additionally,
+deallocation information can only be tracked when Track
+Deallocations is enabled. See <link MemTrackerTopBar, Top Bar>
+and <link Command Line Options> to see how to change it.
+
+
+
+It's important to note here that there are several items that
+are not getting tracked. These are the items that were
+created before the game-side memory tracker system was
+activated, including the tracker system itself.
+
+
+
+\Reports can be specified from the code with the
+RAGE_TRACK_REPORT, RAGE_TRACK_REPORT_FREES,
+RAGE_TRACK_REPORT_NAME, and RAGE_TRACK_REPORT_NAME_FREES
+macros, and they can be created by pressing any of the
+Generate Report buttons in the Plugin Window. To view a
+different report, simply select it from one of the many
+Report combo boxes and click Refresh. Similarly, many of the
+display options require the user to click the Refresh button
+after changing them. Again, this is due to the long amount of
+time it takes to examine the data in order to create a Report
+View.
+
+
+
+In addition to a few items on the Top Bar, there are three
+tabs of information: Overview, Allocations, and Memory
+Layout. Each of these is outlined in the following sections.
+
+@@MemTrackerTopBar
+<GROUP MemTracker>
+<title Top Bar>
+
+<image memtracker_topbar>
+
+
+
+On the left, is the current status of the connection to the
+game, including the Ports it connected with.
+
+* Progress Bar *
+Since refreshing a Report View takes a large amount time,
+this will indicate how far along the process is.
+
+* Generate Report (All) Button *
+Tags a new Report and Refreshes the View on all 3 tabs with
+the Report that was just tagged.
+
+* Main Options Drop Down Menu *
+<table>
+Item            \Description
+--------------  ---------------------------------------------------------
+Save Report     You can save any of the Reports that have been generated
+ Drop Down       from here. Simply select it from <i>Save Report</i>'s
+ Menu            drop down menu. These reports can later be viewed in a
+                 text editor or passed to tracker.exe.
+Show Errors     Unfortunately, errors still exist in the game-side code
+ Button          as far as tracking memory allocations goes. The user
+                 will be prompted when an inconsistency is detected and
+                 given an option on how to proceed. Every problem that
+                 \occurs can be viewed on the Errors Window (not shown)
+                 that appears by clicking this button.
+Track           At times it may be useful to view the memory
+ Deallocations   deallocations that occurred during a Report. Due to the
+ Check Box       large memory impact that tracking this information
+                 incurs, it must be turned on manually. When the state of
+                 this check box is changed, a new Report is generated.
+                 That way, a Report will always contain either all of
+                 it's deallocation information or none at all.
+</table>
+
+* Refresh All Button *
+Refreshes all 3 tabs with their currently selected Report. If
+none is selected for a tab, the last Report that was tagged
+is used.
+
+@@MemTrackerOverviewTab
+<GROUP MemTracker>
+<title Overview Tab>
+
+At the moment, the Overview Tab is the only tab that allows
+the user to compare Reports from two different moments in
+time. The total size of each line is displayed for both
+\Reports, as well as the difference between them.
+
+
+
+It contains a right-click context menu with Copy and Select
+All options, or the user can press Ctrl+C and Ctrl+A,
+respectively. Those can be used to copy the selected rows to
+the clipboard to past into a text file or email.
+
+
+
+At the bottom is a status bar that shows basic information
+about what the report contains. These fields update when the
+Overview List is refreshed. Additionally, the <i>Selected
+Size</i> item will contain the total number of bytes for all
+highlighted rows.
+
+
+
+<image memtracker_overview>
+* Generate Report Button *
+Clicking this button will tag a new Report and Refresh the
+view with the new Report as the Left Report. If Left Report
+already contains a report, it is moved to the Right Report
+automatically.
+
+* Left and Right Report Combo Boxes *
+Select the more recent report in the <i>Left Report Combo Box</i>
+and the earlier report in the <i>Right Report Combo Box</i>
+and click Refresh. Report Names with an asterisk at the end
+indicate that the Report contains deallocation information.
+
+* Options Drop Drown Menu *
+This menu contains several filtering options to help the user
+choose what they want to display.
+
+<table>
+Item          \Description
+------------  ----------------------------------------------------------
+Show By       Contains 3 categories of items to display: Stack Name,
+ Drop Down     Data Type and Memory Type.
+ Menu          * Stack Names are specified by RAGE_TRACK,
+                 RAGE_TRACK_NAME, and RAGE_NEW_TRACK in the game code.
+                 These are typically used to denote blocks of memory
+                 allocation code pertaining to a specific event or
+                 subsystem of the game. Because the Stack Names are
+                 hierarchical, this particular Show By has a column for
+                 Inclusive size totals and Exclusive totals. Inclusive
+                 shows the totals for the current Stack Name and all
+                 Stacks underneath it. Exclusive shows only what was
+                 allocated at the level of that Stack.
+               * Data Type shows you the total memory consumed by each
+                 data type in the game.
+               * Memory Type (shown) displays the memory usage totals
+                 for each sysMemAllocator in use and the total memory
+                 consumption of the game.
+               Also contains 2 options that can be applied to any
+               category. These items are only enabled if both the Left
+               Report and Right Report match as far as if they did or
+               did not track deallocation information:
+               * Allocations: Displays what was allocated during the
+                 time of the Report.
+               * Deallocations: Displays what was free'd during the time
+                 \of the Report.
+Stacks Drop   There may be an overwhelming number of Stack Names
+ Down Menu     created and sifting through a long list can be difficult.
+               Only active when <i>Show By</i> is set to Stack Name,
+               this option allows the user to select which Stack Names
+               to display data for.
+Datatypes     Similar to the <i>Stacks Drop Down Menu</i>, this option
+ Drop Down     allows the user to choose which Datatypes to display when
+ Menu          <i>Show By</i> is set to Data Type.
+Show Empty    By default, this is unchecked so that items with 0 bytes
+ Items Check   are not displayed in the list.
+ Box           
+</table>
+
+* Refresh Button *
+Active when the Left Report, Right Report, or one of the
+filtering Options has changed, this updates the contents of
+the Overview List for what has been selected. After the
+refresh, the information in the Status bar at the bottom of
+the window is updated.
+
+@@MemTrackerAllocationsTab
+<GROUP MemTracker>
+<title Allocations Tab>
+
+By far the most complex and memory-intensive Report View, the
+Allocations Tab displays a Tree List view of each individual
+allocation. Please be aware that it is very easy to run out
+\of system memory when viewing a Report on this Tab. You may
+be prompted to de-select Stacks, Data Types Memory Types,
+and/or change the Size Range to display a sub-set of the data
+within the bounds of system memory.
+
+
+
+A right-click context menu exists over the Tree List that
+allows you to quickly collapse or expand all Stack Name
+nodes. Nodes that do not collapse are array nodes. For
+thoroughness, each item in an array has its own line in the
+Tree View. There is also a Copy menu item with Ctrl+C as its
+shortcut. No Select All exists due to memory restrictions,
+but Multi-Select can be enabled and the user can manually
+select what they want to copy. Be warned, that enabling
+Multi-Select may slow things down considerably and is not
+recommended.
+
+
+
+Similar to the Overview Tab, a Status bar at the bottom of
+the window contains information pertinent to the current
+Report. Again, the <i>Selected Size</i> item will contain a
+total size of all of the item(s) selected. If a node is
+selected that contains sub-nodes, only the top node's size is
+added.
+
+
+
+<image memtracker_allocations>
+* Generate Report Button *
+Functions just as it does on the <link MemTrackerOverviewTab, Overview Tab>.
+
+* Report Combo Box *
+Used to select the Report to view, similar to the <link MemTrackerOverviewTab, Overview Tab>'s
+Left Report Combo Box.
+
+* Min and Max Size Text Boxes *
+Only Allocations whose size in bytes fits between the Min and
+Max size are displayed.
+
+* Options Drop Down Menu *
+Contains options that are very similar to the <link MemTrackerOverviewTab, Overview Tab>.
+
+<table>
+Item           \Description
+-------------  -----------------------------------------------------------------
+Group By       Two settings govern how the nodes are organized
+ Drop Down      hierarchically.
+ Menu           * Allocation Order displays each Allocation in the
+                  \order it was made.
+                * Stack Name groups all Allocations by the full path
+                  \of their Stack Name regardless of when the item was
+                  allocated.
+                Also contains 2 options that can be applied to either
+                \of the above settings:
+                * Allocations: Displays what was allocated during the
+                  time of the Report.
+                * Deallocations: Displays what was free'd during the
+                  time of the Report.
+Stacks Drop    Behaves the same as the like-named Drop Down Menu on
+ Down Menu      the <link MemTrackerOverviewTab, Overview Tab>.
+Datatypes      Also behaves like its <link MemTrackerOverviewTab, Overview Tab>
+ DropDown       counterpart of the same name.
+ Menu           
+Memory         View Allocations that were made with certain
+ Types Drop     sysMemAllocators.
+ Down Menu      
+Multi-Select   By default, this is unchecked. The TreeList control's
+ Combo Box      performance suffers greatly with Multi-Select enabled.
+                It is recommended that this option is only enabled
+                when trying to select nodes for copying, and that it
+                should be disabled immediately afterwards.
+</table>
+
+* Refresh Button *
+Similar to the Refresh Button on the <link MemTrackerOverviewTab, Overview Tab>.
+
+@@MemTrackerMemoryLayoutTab
+<GROUP MemTracker>
+<title Memory Layout Tab>
+
+Unlike the other tabs, all of the options except for the <i>Report
+Combo Box</i> will update immediately after the option is
+changed. The Memory Layout Tab is useful for viewing where
+Allocations and blocks of Allocations are made and for seeing
+fragmented memory.
+
+
+
+The Left Pane contains the view of memory and the Right Pane
+contains the color key. Holding the left mouse button and
+dragging the area of the Left Pane will allow you to see
+hidden areas of the memory view. Right-click and select
+Re-center to reset the view back to the top left.
+
+
+
+Once again, the bottom of the window contains a list of
+Status items. These update according to the allocation that
+is underneath the mouse when it is hovering inside the Left
+Pane.
+
+
+
+<image memtracker_memory>
+* Generate Report Button *
+Just like the ones on the <link MemTrackerOverviewTab, Overview Tab>
+and <link MemTrackerAllocationsTab, Allocations Tab>.
+
+* Report Combo Box *
+Select which Report to view, just like on the <link MemTrackerOverviewTab, Overview Tab>
+and <link MemTrackerAllocationsTab, Allocations Tab>.
+
+* Refresh Button *
+Refreshes the view for the current Report.
+
+* Bytes / Pixel Combo Box *
+Select how many bytes each pixel in the Left Panel
+represents. Ranges from 4 to 1024 bytes.
+
+* Width / Address Range Combo Box *
+Specifies how many pixels across to display. The smaller the
+number, the taller the display area needed to see all of
+memory. Conversely, the larger the number the wider the Left
+Pane will need to be to see everything. Ranges from 32 to
+1024 pixels.
+
+* Colorize By Combo Box *
+To help differentiate different areas of the view, things are
+colorized by Stack Name, the Full Stack Path, Allocation
+Size, or Data Type. There is an upper limit to the colors
+provided, and when that occurs, the items are truncated or
+consolidated into one color. For example, when we run out of
+colors for Colorize By Data Type, each of the native types
+(char, int, etc.) receives a color, while all Structs get one
+color and all Classes get another.
+
+* Size Scale Combo Box *
+When Colorizing by Allocation Size, you can select the
+granularity of the colorization, ranging from Coarse to Very
+Fine.
+
+@@MemTrackerPerformanceNotes
+<GROUP MemTracker>
+<title Performance Notes>
+
+The Memory Tracker is a complicated piece of software. It was
+written with speed in mind so it is a bit memory intensive,
+even on the game-side. However, the Memory Tracker will still
+affect the performance of your game.
+
+
+
+Expect the startup of your game to take 3 to 4 times longer
+than usual. At times, the initial load may appear to have
+stopped. I believe this is due to thread priority and the
+speed at which the Tracker can process the network messages
+received from the game. This is unconfirmed, but opening the
+Memory Tracker Window and Generating or Refreshing a Report
+seems to help speed things along.
+
+
+
+Once in the game, things should run pretty close to normal,
+with minor frame rate jitters during intense run-time loads.
+
+@@MemTrackerTool
+<title MemTracker Offline Tool>
+
+The MemTracker is an tool created with the intention of
+replacing tracker.exe by providing all of the same
+functionality as the Rag MemTracker Plugin but in an offline
+environment. It reads tracker files that have been saved by
+running -trackerfile on the command line of your game, or
+with -trackerrag and then using the MemTracker window in Rag
+to save a Report.
+
+
+
+This tool is capable of displaying the same types of Reports
+as the Plugin but on their own dockable windows rather than a
+static tab page. Additionally, more than one instance of each
+Report type window can be created.
+
+
+
+The real power of the MemTracker offline tool is its playback
+mechanism. Using standard playback controls (play, pause,
+fast forward, reverse, etc.) the user has precise control
+\over the "playback head" so Reports can be generated exactly
+where desired, allowing the user to analyze the state of
+memory at a very fine level of detail.
+
+
+
+One final note:
+
+Preliminary testing indicates that it is possible to run this
+tool <i>simultaneously</i> with a game that has -trackerfile
+\on its command line. This means the game will not suffer the
+performance degradation associated with the MemTracker Rag
+Plugin and the user will still be able to view the memory in
+close to real-time.
+
+@@MemTrackerToolMenus
+<GROUP MemTrackerTool>
+<title Menus>
+
+\ \ 
+
+@@MemTrackerToolWindows
+<GROUP MemTrackerTool>
+<title Windows>
+
+* Overview Window *
+See <link MemTrackerOverviewTab, Overview Tab>
+
+* Allocations Window *
+See <link MemTrackerAllocationsTab, Allocations Tab>
+
+* Memory Layout Window *
+See <link MemTrackerMemoryLayoutTab, Memory Layout Tab>
+
+* Messages Window *
+This window will contain, line by line, each message found in
+the tracker file(s). Use it to help you determine where you
+are in the data stream.
+
+@@MemTrackerToolToolStrips
+<GROUP MemTrackerTool>
+<title ToolStrips>
+
+\ \ 
+<table>
+ToolStrip   \Description
+----------  --------------------------------------------------
+Window      Contains 3 buttons for creating new view windows:
+ ToolStrip   Overview, Allocations, and Memory Layout.
+Playback    Contains familiar playback controls for
+ ToolStrip   controlling the "playback head".
+</table>
+
+@@MemTrackerToolFileMenu
+<GROUP MemTrackerToolMenus>
+<title File Menu>
+
+\ \ 
+<table>
+Menu Item     \Description
+------------  -----------------------------------------------------------
+Open          * Single Tracker File: Opens a single tracker file.
+               * Tracker File Series: Also known as mulit-tracker file.
+                 After choosing the source directory, a dialog appears
+                 for the user to provide the naming convention of the
+                 tracker files that were generated by running
+                 \-trackerfile with a filename that contained a plus sign
+                 denoting the multi-file mode.
+Close         Closes the current open tracker file(s).
+ Tracker       
+ \File         
+Save Report   Each Report that is generated by the user or read from
+               the tracker file(s) will appear in this drop down menu
+               and can be saved to disk.
+Recent        After closing a tracker file, it will be added to this
+ Files         drop down menu for easy reloading.
+Exit          Close the application.
+</table>
+
+@@MemTrackerToolPlaybackMenu
+<GROUP MemTrackerToolMenus>
+<title Playback Menu>
+
+<table>
+Menu Item     \Description
+------------  ------------------------------------------------------------------------------------
+Skip          Skips the "playback head" the specified number of
+ Backward      messages from the <link MemTrackerToolToolsMenu, Tools>:
+               Options menu.
+Step          Steps backward one message, undoing whatever action
+ Backward      it triggered.
+Pause         Pauses playback
+Play          Begins playback at the rate specified on the <link MemTrackerToolToolsMenu, Tools>:
+               Options menu.
+Step          Steps forward one message, performing whatever
+ Forward       action is indicated.
+Skip          Skips forward just like the Skip Backward menu item.
+ Forward       
+Go To...      Launches the Go To... form to jump to specific
+               points in the tracker file.
+Go To Again   Re-executes the last Go To that was performed.
+</table>
+
+@@MemTrackerToolToolsMenu
+<GROUP MemTrackerToolMenus>
+<title Tools Menu>
+
+\ \ 
+<table>
+Menu Item   \Description
+----------  ---------------------------------------------------------
+Customize   Launches a dialog that allows you to customize the
+             default settings for each of the 3 View types. When
+             creating a new view window, it's options will be set
+             according to what is specified here.
+Options     Launches a dialog that allows you to do the following:
+             * Decide if you want to load the last file at startup
+             * Clear the Recent Files list
+             * Adjust the Playback Rate
+             * Specify the number of messages to skip when using Skip
+               Backward or Skip Forward.
+</table>
+
+@@MemTrackerToolWindowMenu
+<GROUP MemTrackerToolMenus>
+<title Window Menu>
+
+<table>
+Menu Item     \Description
+------------  --------------------------------------------------------------
+New           Creates a new <link MemTrackerOverviewTab, Overview>
+ Overview      window initialized with the settings specified on
+ Window        the Tools: Customize dialog.
+New           Creates a new <link MemTrackerAllocationsTab, Allocations>
+ Allocations   window initialized with the settings specified on
+ Window        the Tools: Customize dialog.
+New Memory    Creates a new <link MemTrackerMemoryLayoutTab, Memory Layout>
+ Layout        window initialized with the settings specified on
+ Window        the Tools: Customize dialog.
+View Errors   Opens the Errors dialog to view all of the tracking
+               errors that have been encountered.
+</table>
+
+@@MemTrackerToolHelpMenu
+<GROUP MemTrackerToolMenus>
+<title Help Menu>
+
+\ \ 
+<table>
+Menu Item   \Description
+----------  ----------------------------------------
+Contents    View this help file.
+About...    View copyright and version information.
+</table>
+
+@@MemTrackerToolGoToForm
+<GROUP MemTrackerToolPlaybackMenu>
+<title Go To... Form>
+
+The Go To Form allow the user to skip forward or backward to
+a specific point in the playback data. There are four basic
+skip types: Message Number, Report, Stack, and Allocation. The
+details of each type are described below.
+
+* Message Number *
+Select this radio button and input the message number that
+you want to skip to.
+
+* Report *
+Go to a Report message.
+
+<table>
+Item       \Description
+---------  -------------------------------------------------------------
+Previous   Skips to the first Report found before the current
+            message. If none are found, the "playback head" will
+            \return to the beginning of the tracker file(s).
+Next       Skips to the next Report found after the current message. If
+            none are found, the "playback head" will go to the end of
+            the tracker file(s).
+Select     Use the combo box to select the Report you wish to skip
+            to. The list will contain all Reports encountered thus far
+            during playback, even if the user has since skipped
+            backward "erasing" a Report from the current snapshot of
+            memory.
+</table>
+
+* Stack *
+Go to a Push or Pop stack message.
+
+<table>
+Item        \Description
+----------  -------------------------------------------------------
+Previous    Skip to the last Push message.
+ Push        
+Next Push   Skip to the next Push message.
+Previous    Skip to the previous Pop message.
+ Pop         
+Next Pop    Skip to the next Pop message.
+Select      When checked, the Select... button will light up,
+ Stacks      enabling you to specify which stack name(s) to search
+             for. The dialog that appears will contain all Reports
+             encountered thus far during playback, even if the user
+             has since skipped backward "erasing" a Report from the
+             current snapshot of memory.
+Specified   Sometimes, the stack name you wish to skip ahead to
+ Stacks      has not been encountered yet. Use the dialog that
+             appears when clicking the Specify... button to type in
+             your own stack name(s).
+</table>
+
+* Allocation *
+Go to a Tally or Untally message.
+
+<table>
+Item         \Description
+-----------  ----------------------------------------------------
+Previous     Skip to the previous memory allocation.
+ Tally        
+Next Tally   Skip to the next memory allocation.
+Previous     Skip to the previous memory deallocation.
+ Untally      
+Next         Skip to the next memory deallocation.
+ Untally      
+Address      When checked, you can specify the hexadecimal
+              address, or a range of addresses, for the
+              allocation to skip to.
+Size         When checked, you can specify the size, or range of
+              sizes, of the allocation to skip to.
+</table>

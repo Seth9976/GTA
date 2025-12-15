@@ -1,0 +1,94 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{884C103B-93DD-4E24-9B88-01D60AFA3BD0}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RSG.Interop.Adobe</RootNamespace>
+    <AssemblyName>RSG.Interop.Adobe</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="PresentationCore" />
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AdobeException.cs" />
+    <Compile Include="PhotoshopApplication.cs" />
+    <Compile Include="Photoshop\ActionDescriptor.cs" />
+    <Compile Include="Photoshop\ActionList.cs" />
+    <Compile Include="Photoshop\ActionReference.cs" />
+    <Compile Include="Photoshop\Application.cs" />
+    <Compile Include="Photoshop\Channel.cs" />
+    <Compile Include="Photoshop\Colors\HSBColor.cs" />
+    <Compile Include="Photoshop\Colors\RGBColor.cs" />
+    <Compile Include="Photoshop\Colors\SolidColor.cs" />
+    <Compile Include="Photoshop\Document.cs" />
+    <Compile Include="Photoshop\Enumerations.cs" />
+    <Compile Include="Photoshop\Helpers.cs" />
+    <Compile Include="Photoshop\ComWrapper.cs" />
+    <Compile Include="Photoshop\Interfaces\ILayer.cs" />
+    <Compile Include="PhotoshopVersion.cs" />
+    <Compile Include="Photoshop\Interfaces\ISaveOptions.cs" />
+    <Compile Include="Photoshop\Layer\ArtLayer.cs" />
+    <Compile Include="Photoshop\Layer\ArtLayers.cs" />
+    <Compile Include="Photoshop\Layer\LayerSet.cs" />
+    <Compile Include="Photoshop\Layer\LayerSets.cs" />
+    <Compile Include="Photoshop\PathItem.cs" />
+    <Compile Include="Photoshop\Preferences.cs" />
+    <Compile Include="Photoshop\SaveOptions\PhotoshopSaveOptions.cs" />
+    <Compile Include="Photoshop\SaveOptions\TargaSaveOptions.cs" />
+    <Compile Include="Photoshop\SaveOptions\TiffSaveOptions.cs" />
+    <Compile Include="Photoshop\Selection.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\RSG.Base.Configuration\RSG.Base.Configuration.csproj">
+      <Project>{7ff0f5e8-a94b-49a4-b659-9e3e5fc34cf7}</Project>
+      <Name>RSG.Base.Configuration</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RSG.Base\RSG.Base.csproj">
+      <Project>{b7441053-e1c0-47de-b9b1-3b1e8f1f46ee}</Project>
+      <Name>RSG.Base</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

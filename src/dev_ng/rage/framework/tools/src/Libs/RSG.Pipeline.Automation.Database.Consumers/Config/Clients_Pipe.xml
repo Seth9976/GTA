@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<client>
+  <endpoint name="JobDatabaseConsumer"
+            address="net.tcp://127.0.0.1/Jobs.svc"
+            binding="netNamedPipeBinding"
+            bindingConfiguration="defaultNetPipeBinding_IJobDatabase"
+            contract="RSG.Pipeline.Automation.Database.Common.ServiceContract.IJobDatabaseService"/>
+</client>

@@ -1,0 +1,544 @@
+﻿
+<!--
+    <copyright file="RsMenu.generic.xaml" company="Rockstar">
+    Copyright © Rockstar Games 2013. All rights reserved
+    </copyright>
+-->
+
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:adp="clr-namespace:RSG.Editor.Controls.AttachedDependencyProperties"
+                    xmlns:ctrls="clr-namespace:RSG.Editor.Controls"
+                    xmlns:ext="clr-namespace:RSG.Editor.Controls.Extensions"
+                    xmlns:local="clr-namespace:RSG.Editor.Controls.Commands"
+                    xmlns:po="http://schemas.microsoft.com/winfx/2006/xaml/presentation/options"
+                    xmlns:rsg="http://schemas.rockstargames.com/2013/xaml/editor">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="../CommonCommandTemplates.generic.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <!--
+        Default style for the type :-
+        x:Type={RSG.Editor.Controls.Commands.RsMenuItem}
+    -->
+    <Style TargetType="{x:Type local:RsMenuItem}">
+        <Style.Resources>
+            <Style x:Key="{x:Static MenuItem.SeparatorStyleKey}"
+                   TargetType="{x:Type Separator}">
+                <Setter Property="Background"
+                        Value="{ext:ThemeResource PopupBorderKey}" />
+                <Setter Property="RenderOptions.ClearTypeHint"
+                        Value="Enabled" />
+                <Setter Property="Focusable"
+                        Value="False" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type Separator}">
+                            <Grid Background="Transparent"
+                                  SnapsToDevicePixels="True">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="{Binding RelativeSource={RelativeSource AncestorType=Grid,
+                                                                                                     AncestorLevel=2},
+                                                                      Path=Children[1].ActualWidth,
+                                                                      UpdateSourceTrigger=PropertyChanged,
+                                                                      FallbackValue=0.0,
+                                                                      TargetNullValue=0.0}"
+                                                      MinWidth="26" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Rectangle Grid.Column="1"
+                                           Height="1"
+                                           Margin="4,1,1,1"
+                                           Fill="{TemplateBinding Background}" />
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </Style.Resources>
+        <Setter Property="TextElement.Foreground"
+                Value="{ext:ThemeResource PopupItemTextKey}" />
+        <Setter Property="local:RsMenuItem.GlyphBrush"
+                Value="{ext:ThemeResource PopupGlyphKey}" />
+        <Setter Property="local:RsMenuItem.GlyphBorderBrush"
+                Value="{ext:ThemeResource PopupCheckBoxBorderKey}" />
+        <Setter Property="local:RsMenuItem.GlyphBackgroundBrush"
+                Value="{ext:ThemeResource PopupCheckBoxBackgroundKey}" />
+        <Setter Property="local:RsMenuItem.CheckmarkBrush"
+                Value="{ext:ThemeResource PopupCheckBoxGlyphKey}" />
+        <Setter Property="Control.HorizontalContentAlignment"
+                Value="Left" />
+        <Setter Property="Control.VerticalContentAlignment"
+                Value="Top" />
+        <Setter Property="VerticalAlignment"
+                Value="Stretch" />
+        <Setter Property="Control.Template">
+            <Setter.Value>
+                <DynamicResource ResourceKey="{ComponentResourceKey TypeInTargetAssembly={x:Type local:RsMenuItem}, ResourceId=SubmenuItemTemplateKey}" />
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="MenuItem.Role" Value="{x:Static MenuItemRole.TopLevelHeader}">
+                <Setter Property="Control.Padding"
+                        Value="6,0,0,1" />
+                <Setter Property="BorderThickness"
+                        Value="1,1,1,1" />
+                <Setter Property="Control.Background"
+                        Value="{ext:ThemeResource WindowBackgroundKey}" />
+                <Setter Property="Control.BorderBrush"
+                        Value="{ext:ThemeResource WindowBackgroundKey}" />
+                <Setter Property="Control.Template">
+                    <Setter.Value>
+                        <StaticResource ResourceKey="{ComponentResourceKey TypeInTargetAssembly={x:Type local:RsMenuItem}, ResourceId=TopLevelHeaderTemplateKey}" />
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+            <Trigger Property="MenuItem.Role" Value="{x:Static MenuItemRole.TopLevelItem}">
+                <Setter Property="Control.Padding"
+                        Value="1,0,0,1" />
+                <Setter Property="BorderThickness"
+                        Value="1,1,1,1" />
+                <Setter Property="Control.Background"
+                        Value="{ext:ThemeResource WindowBackgroundKey}" />
+                <Setter Property="Control.BorderBrush"
+                        Value="{ext:ThemeResource WindowBackgroundKey}" />
+                <Setter Property="Control.Template">
+                    <Setter.Value>
+                        <StaticResource ResourceKey="{ComponentResourceKey TypeInTargetAssembly={x:Type local:RsMenuItem}, ResourceId=TopLevelItemTemplateKey}" />
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+            <Trigger Property="MenuItem.Role" Value="{x:Static MenuItemRole.SubmenuHeader}">
+                <Setter Property="BorderThickness"
+                        Value="0,0,0,0" />
+                <Setter Property="Control.Background"
+                        Value="Transparent" />
+                <Setter Property="Control.BorderBrush"
+                        Value="Transparent" />
+                <Setter Property="Control.Template">
+                    <Setter.Value>
+                        <StaticResource ResourceKey="{ComponentResourceKey TypeInTargetAssembly={x:Type local:RsMenuItem}, ResourceId=SubmenuHeaderTemplateKey}" />
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+            <Trigger Property="MenuItem.Role" Value="{x:Static MenuItemRole.SubmenuItem}">
+                <Setter Property="BorderThickness"
+                        Value="0,0,0,0" />
+                <Setter Property="Control.Background"
+                        Value="Transparent" />
+                <Setter Property="Control.BorderBrush"
+                        Value="Transparent" />
+                <Setter Property="Control.Template">
+                    <Setter.Value>
+                        <StaticResource ResourceKey="{ComponentResourceKey TypeInTargetAssembly={x:Type local:RsMenuItem}, ResourceId=SubmenuItemTemplateKey}" />
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+            <Trigger Property="IsHighlighted" Value="True">
+                <Setter Property="TextElement.Foreground"
+                        Value="{ext:ThemeResource PopupItemTextHoverKey}" />
+                <Setter Property="Control.Background"
+                        Value="{ext:ThemeResource PopupItemBackgroundHoverKey}" />
+                <Setter Property="Control.BorderBrush"
+                        Value="{ext:ThemeResource PopupItemBorderHoverKey}" />
+                <Setter Property="local:RsMenuItem.GlyphBrush"
+                        Value="{ext:ThemeResource PopupGlyphHoverKey}" />
+                <Setter Property="local:RsMenuItem.GlyphBorderBrush"
+                        Value="{ext:ThemeResource PopupCheckBoxBorderHoverKey}" />
+                <Setter Property="local:RsMenuItem.GlyphBackgroundBrush"
+                        Value="{ext:ThemeResource PopupCheckBoxBackgroundHoverKey}" />
+                <Setter Property="local:RsMenuItem.CheckmarkBrush"
+                        Value="{ext:ThemeResource PopupCheckBoxGlyphHoverKey}" />
+            </Trigger>
+            <Trigger Property="UIElement.IsEnabled" Value="False">
+                <Setter Property="TextElement.Foreground"
+                        Value="{ext:ThemeResource PopupItemTextInactiveKey}" />
+                <Setter Property="local:RsMenuItem.GlyphBrush"
+                        Value="{ext:ThemeResource PopupGlyphInactiveKey}" />
+                <Setter Property="local:RsMenuItem.GlyphBorderBrush"
+                        Value="{ext:ThemeResource PopupCheckBoxBorderInactiveKey}" />
+                <Setter Property="local:RsMenuItem.GlyphBackgroundBrush"
+                        Value="{ext:ThemeResource PopupCheckBoxBackgroundInactiveKey}" />
+                <Setter Property="local:RsMenuItem.CheckmarkBrush"
+                        Value="{ext:ThemeResource PopupCheckBoxGlyphInactiveKey}" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!--
+        Style for the embedded style resource key -
+        resource key={RSG.Editor.Controls.Commands.RsMenuItem+MenuStyleKey}
+    -->
+    <Style x:Key="{x:Static local:RsMenuItem.MenuStyleKey}"
+           TargetType="{x:Type local:RsMenuItem}">
+        <Setter Property="UIElement.IsEnabled"
+                Value="{Binding IsEnabled,
+                                UpdateSourceTrigger=PropertyChanged}" />
+        <Setter Property="HeaderedItemsControl.Header"
+                Value="{Binding Text,
+                                UpdateSourceTrigger=PropertyChanged}" />
+        <Setter Property="FrameworkElement.ToolTip"
+                Value="{x:Null}" />
+        <Setter Property="ItemsControl.ItemsSource"
+                Value="{Binding Children}" />
+        <Setter Property="MenuItem.IsCheckable"
+                Value="False" />
+        <Setter Property="Control.Template">
+            <Setter.Value>
+                <StaticResource ResourceKey="{ComponentResourceKey TypeInTargetAssembly={x:Type local:RsMenuItem}, ResourceId=SubmenuHeaderTemplateKey}" />
+            </Setter.Value>
+        </Setter>
+        <Setter Property="BorderThickness"
+                Value="0,0,0,0" />
+    </Style>
+
+    <!--
+        Style for the embedded style resource key -
+        resource key={RSG.Editor.Controls.Commands.RsMenuItem+SeparatorStyleKey}
+    -->
+    <Style x:Key="{x:Static local:RsMenuItem.SeparatorStyleKey}"
+           TargetType="{x:Type local:RsMenuItem}">
+        <Setter Property="Focusable"
+                Value="False" />
+        <Setter Property="IsHitTestVisible"
+                Value="False" />
+        <Setter Property="Background"
+                Value="{ext:ThemeResource PopupBorderKey}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type local:RsMenuItem}">
+                    <Grid Background="Transparent"
+                          SnapsToDevicePixels="True">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="{Binding RelativeSource={RelativeSource AncestorType=Grid,
+                                                                                             AncestorLevel=2},
+                                                              Path=Children[1].ActualWidth,
+                                                              UpdateSourceTrigger=PropertyChanged,
+                                                              FallbackValue=0.0,
+                                                              TargetNullValue=0.0}"
+                                              MinWidth="26" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Rectangle Grid.Column="1"
+                                   Height="1"
+                                   Margin="4,1,1,1"
+                                   Fill="{TemplateBinding Background}" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!--
+        Style for the embedded style resource key -
+        resource key={RSG.Editor.Controls.Commands.RsMenuItem+ButtonStyleKey}
+    -->
+    <Style x:Key="{x:Static local:RsMenuItem.ButtonStyleKey}"
+           TargetType="{x:Type local:RsMenuItem}">
+        <Setter Property="UIElement.IsEnabled"
+                Value="{Binding IsEnabled,
+                                UpdateSourceTrigger=PropertyChanged}" />
+        <Setter Property="HeaderedItemsControl.Header"
+                Value="{Binding Text,
+                                UpdateSourceTrigger=PropertyChanged}" />
+        <Setter Property="ToolTipService.ShowOnDisabled"
+                Value="True" />
+        <Setter Property="MenuItem.IsCheckable"
+                Value="False" />
+        <Setter Property="local:RsMenuItem.IconBitmap"
+                Value="{Binding Icon}" />
+        <Setter Property="MenuItem.CommandParameter"
+                Value="{Binding CommandParameter,
+                                UpdateSourceTrigger=PropertyChanged}" />
+        <Setter Property="MenuItem.Command"
+                Value="{Binding Command,
+                                UpdateSourceTrigger=PropertyChanged}" />
+        <Setter Property="MenuItem.InputGestureText"
+                Value="{Binding KeyGestureText}" />
+        <Setter Property="Control.Template">
+            <Setter.Value>
+                <StaticResource ResourceKey="{ComponentResourceKey TypeInTargetAssembly={x:Type local:RsMenuItem}, ResourceId=SubmenuItemTemplateKey}" />
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Control.Padding"
+                Value="1,0,0,1" />
+        <Setter Property="BorderThickness"
+                Value="1,1,1,1" />
+        <Style.Triggers>
+            <Trigger Property="UIElement.IsEnabled" Value="False">
+                <Setter Property="FrameworkElement.ToolTip">
+                    <Setter.Value>
+                        <ToolTip Content="{Binding ToolTip,
+                                                   Mode=OneTime}"
+                                 ContentStringFormat="{}{0} (Disabled)" />
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+            <DataTrigger Binding="{Binding DisplayStyle,
+                                           UpdateSourceTrigger=PropertyChanged}"
+                         Value="{x:Static rsg:CommandItemDisplayStyle.TextOnly}">
+                <Setter Property="local:RsMenuItem.IconBitmap"
+                        Value="{x:Null}" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <!--
+        Style for the embedded style resource key -
+        resource key={RSG.Editor.Controls.Commands.RsMenuItem+ToggleStyleKey}
+    -->
+    <Style x:Key="{x:Static local:RsMenuItem.ToggleStyleKey}"
+           TargetType="{x:Type local:RsMenuItem}">
+        <Setter Property="UIElement.IsEnabled"
+                Value="{Binding IsEnabled,
+                                UpdateSourceTrigger=PropertyChanged}" />
+        <Setter Property="HeaderedItemsControl.Header"
+                Value="{Binding Text,
+                                UpdateSourceTrigger=PropertyChanged}" />
+        <Setter Property="ToolTipService.ShowOnDisabled"
+                Value="True" />
+        <Setter Property="IsCheckable"
+                Value="True" />
+        <Setter Property="IsChecked"
+                Value="{Binding IsToggled,
+                                Mode=TwoWay}" />
+        <Setter Property="local:RsMenuItem.IconBitmap"
+                Value="{x:Null}" />
+        <Setter Property="MenuItem.CommandParameter"
+                Value="{Binding RelativeSource={RelativeSource Self},
+                                Path=IsChecked}" />
+        <Setter Property="MenuItem.Command"
+                Value="{Binding Command,
+                                UpdateSourceTrigger=PropertyChanged}" />
+        <Setter Property="MenuItem.InputGestureText"
+                Value="{Binding KeyGestureText}" />
+        <Setter Property="Control.Template">
+            <Setter.Value>
+                <StaticResource ResourceKey="{ComponentResourceKey TypeInTargetAssembly={x:Type local:RsMenuItem}, ResourceId=SubmenuItemTemplateKey}" />
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Control.Padding"
+                Value="1,0,0,1" />
+        <Setter Property="BorderThickness"
+                Value="1,1,1,1" />
+        <Style.Triggers>
+            <Trigger Property="UIElement.IsEnabled" Value="False">
+                <Setter Property="FrameworkElement.ToolTip">
+                    <Setter.Value>
+                        <ToolTip Content="{Binding ToolTip,
+                                                   Mode=OneTime}"
+                                 ContentStringFormat="{}{0} (Disabled)" />
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+            <DataTrigger Binding="{Binding DisplayStyle,
+                                           UpdateSourceTrigger=PropertyChanged}"
+                         Value="{x:Static rsg:CommandItemDisplayStyle.ImageAndText}">
+                <Setter Property="local:RsMenuItem.IconBitmap"
+                        Value="{Binding Icon}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding CommandParameter,
+                                           UpdateSourceTrigger=PropertyChanged,
+                                           Converter={StaticResource NotNullConverter}}"
+                         Value="True">
+                <Setter Property="MenuItem.CommandParameter"
+                        Value="{Binding CommandParameter}" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <!--
+        Style for the embedded style resource key -
+        resource key={RSG.Editor.Controls.Commands.RsMenuItem+ComboBoxStyleKey}
+    -->
+    <Style x:Key="{x:Static local:RsMenuItem.ComboBoxStyleKey}"
+           TargetType="{x:Type local:RsMenuItem}">
+        <Setter Property="UIElement.IsEnabled"
+                Value="{Binding IsEnabled,
+                                UpdateSourceTrigger=PropertyChanged}" />
+        <Setter Property="ToolTipService.ShowOnDisabled"
+                Value="True" />
+        <Setter Property="MenuItem.IsCheckable"
+                Value="False" />
+        <Setter Property="MenuItem.StaysOpenOnClick"
+                Value="True" />
+        <Setter Property="Control.Template">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Grid Name="EnclosingGrid"
+                          Background="Transparent"
+                          SnapsToDevicePixels="True"
+                          adp:ThemeProperties.ImageBackgroundColour="{ext:ThemeResource PopupIconColumnBackgroundKey}">
+                        <Grid MinHeight="22">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"
+                                                  MinWidth="26"
+                                                  SharedSizeGroup="MenuItemIconColumnGroup" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Rectangle Grid.ColumnSpan="2"
+                                       Fill="{TemplateBinding Control.Background}"
+                                       Stroke="{TemplateBinding Control.BorderBrush}"
+                                       StrokeThickness="0" />
+
+                            <StackPanel Grid.Column="1"
+                                        Margin="8,2,2,2"
+                                        HorizontalAlignment="Left"
+                                        VerticalAlignment="Center"
+                                        Orientation="Horizontal"
+                                        SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}">
+                                <TextBlock VerticalAlignment="Center"
+                                           Text="{Binding Text}" />
+                                <ctrls:RsComboBox x:Name="PART_FocusTarget"
+                                                  Width="{Binding Width}"
+                                                  MinHeight="22"
+                                                  Margin="7,0,0,0"
+                                                  Command="{Binding Command}"
+                                                  ItemsSource="{Binding ComboItems}"
+                                                  SelectedItem="{Binding SelectedItem,
+                                                                         Mode=TwoWay}">
+                                    <ctrls:RsComboBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal">
+                                                <ctrls:RsThemeImage Width="16"
+                                                                    Height="16"
+                                                                    Margin="2,0,0,0"
+                                                                    IconBitmap="{Binding Icon,
+                                                                                         UpdateSourceTrigger=PropertyChanged}"
+                                                                    adp:ThemeProperties.ImageBackgroundColour="{Binding RelativeSource={RelativeSource AncestorType=Border},
+                                                                                                                        Path=Background}" />
+                                                <TextBlock Margin="5,0,0,0"
+                                                           VerticalAlignment="Center"
+                                                           Text="{Binding Text}"
+                                                           TextTrimming="CharacterEllipsis" />
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </ctrls:RsComboBox.ItemTemplate>
+                                    <ctrls:RsComboBox.ItemContainerStyle>
+                                        <Style TargetType="ctrls:RsComboBoxItem">
+                                            <Setter Property="CommandParameter"
+                                                    Value="{Binding CommandParameter,
+                                                                    UpdateSourceTrigger=PropertyChanged}" />
+                                        </Style>
+                                    </ctrls:RsComboBox.ItemContainerStyle>
+                                </ctrls:RsComboBox>
+                            </StackPanel>
+                        </Grid>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Control.Padding"
+                Value="1,0,0,1" />
+        <Setter Property="BorderThickness"
+                Value="1,1,1,1" />
+        <Style.Triggers>
+            <Trigger Property="UIElement.IsEnabled" Value="False">
+                <Setter Property="FrameworkElement.ToolTip">
+                    <Setter.Value>
+                        <ToolTip Content="{Binding ToolTip,
+                                                   Mode=OneTime}"
+                                 ContentStringFormat="{}{0} (Disabled)" />
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+            <DataTrigger Binding="{Binding DisplayStyle,
+                                           UpdateSourceTrigger=PropertyChanged}"
+                         Value="{x:Static rsg:CommandItemDisplayStyle.TextOnly}">
+                <Setter Property="local:RsMenuItem.IconBitmap"
+                        Value="{x:Null}" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <!--
+        Style for the embedded style resource key -
+        resource key={RSG.Editor.Controls.Commands.RsMenuItem+FilterComboStyleKey}
+    -->
+    <Style x:Key="{x:Static local:RsMenuItem.FilterComboStyleKey}"
+           TargetType="{x:Type local:RsMenuItem}">
+        <Setter Property="UIElement.IsEnabled"
+                Value="{Binding IsEnabled,
+                                UpdateSourceTrigger=PropertyChanged}" />
+        <Setter Property="FrameworkElement.ToolTip"
+                Value="{Binding ToolTip}" />
+        <Setter Property="ToolTipService.ShowOnDisabled"
+                Value="True" />
+        <Setter Property="MenuItem.IsCheckable"
+                Value="False" />
+        <Setter Property="Control.Margin"
+                Value="3,1,3,0" />
+        <Setter Property="Control.Height"
+                Value="Auto" />
+        <Setter Property="Control.Width"
+                Value="{Binding Width}" />
+        <Setter Property="Control.Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="local:RsMenuItem">
+                    <ctrls:RsToggleComboBox x:Name="PART_FocusTarget"
+                                            CheckCount="{Binding FilterCount}"
+                                            Command="{Binding Command}"
+                                            DisplayText="{Binding Text}"
+                                            ItemsSource="{Binding ComboItems}"
+                                            ShowCheckCount="{Binding ShowFilterCount}">
+                        <ctrls:RsToggleComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel HorizontalAlignment="Stretch"
+                                            VerticalAlignment="Center"
+                                            Background="Transparent"
+                                            Orientation="Horizontal">
+                                    <ctrls:RsThemeImage Width="16"
+                                                        Height="16"
+                                                        Margin="2,1,0,0"
+                                                        IconBitmap="{Binding Icon,
+                                                                             UpdateSourceTrigger=PropertyChanged}"
+                                                        adp:ThemeProperties.ImageBackgroundColour="{Binding RelativeSource={RelativeSource AncestorType=Border},
+                                                                                                            Path=Background}" />
+                                    <TextBlock Margin="5,1,0,0"
+                                               VerticalAlignment="Center"
+                                               Text="{Binding Text}"
+                                               TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ctrls:RsToggleComboBox.ItemTemplate>
+                        <ctrls:RsToggleComboBox.ItemContainerStyle>
+                            <Style TargetType="ctrls:RsToggleComboBoxItem">
+                                <Setter Property="ToolTip"
+                                        Value="{Binding Text}" />
+                                <Setter Property="CommandParameter">
+                                    <Setter.Value>
+                                        <MultiBinding Converter="{StaticResource MultiCommandParameterConverter}"
+                                                      UpdateSourceTrigger="PropertyChanged">
+                                            <MultiBinding.Bindings>
+                                                <Binding BindsDirectlyToSource="True" />
+                                                <Binding Path="CommandParameter"
+                                                         UpdateSourceTrigger="PropertyChanged" />
+                                                <Binding Path="IsToggled"
+                                                         UpdateSourceTrigger="PropertyChanged" />
+                                            </MultiBinding.Bindings>
+                                        </MultiBinding>
+                                    </Setter.Value>
+                                </Setter>
+                                <Setter Property="IsChecked"
+                                        Value="{Binding IsToggled,
+                                                        Mode=TwoWay,
+                                                        UpdateSourceTrigger=PropertyChanged}" />
+                            </Style>
+                        </ctrls:RsToggleComboBox.ItemContainerStyle>
+                    </ctrls:RsToggleComboBox>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="UIElement.IsEnabled" Value="False">
+                <Setter Property="FrameworkElement.ToolTip">
+                    <Setter.Value>
+                        <ToolTip Content="{Binding ToolTip}"
+                                 ContentStringFormat="{}{0} (Disabled)" />
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+</ResourceDictionary>

@@ -1,0 +1,40 @@
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p><b>IMPORTANT</b>: Except on __TOOL builds, and unless USE_STOCK_ALLOCATOR is defined, we now default to using a SIMPLE_HEAP_SIZE of 128M and the rage heap.  This is because the stock allocator doesn't respect alignment requires but the rage game heap (finally!) now does.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>sysMemAllocator::Allocate and ::Free now accept an optional heapIndex parameter; this is for use by the new sysMemMultiAllocator class, which maintains multiple subheaps on the application's behalf.  <br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Renamed old grcGetTexture overloads to grcCreateTexture.<br>Added grcReleaseTexture and grcFixupTexture.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>No longer necessary to declare plugin functions for textures in the flash player.  Note that audio still uses a plugin for now because historically audio is authored outside of the flash movie anyway.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>aligned_new and aligned_delete are now gone.  Use new(alignment) int (or whatever type you want) to get aligned memory.  Deleting aligned memory can be done with normal delete now.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added sysMem{Virtual,Physical}{Allocate,Free} functions which go directly to the underlying OS; intended for large allocations as used by our game heaps.  Abstracts VirtualAlloc, XPhysicalAlloc, etc.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Changed some phMath functions to take references instead of required pointers: FindPrincipalAxes, AddInertia, FindGeomAngInertia, and FindGeomMassAngInertia<br>
+</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>LookupGlobalVar supports specifying command-buffer-friendly fixed variable locations, only has an effect on Xenon.  Many restrictions, see commit log for details.</p>
+<!--END_BLOCK:API CHANGES-->

@@ -1,0 +1,413 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR158 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.2900.2802" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Michael Erickson<BR><B>Sent:</B> Thursday, December 15, 2005 
+6:11 PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> 
+RAGE - WR158 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P><FONT face="Times New Roman">RAGE users,</FONT> </P>
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the WR158 release of RAGE.&nbsp; 
+</FONT><BR><FONT face="Times New Roman" color=#000000>This list is intended to 
+capture changes that end-users of Rage should be aware of – e.g. changes to 
+</FONT><BR><FONT face="Times New Roman" color=#000000>API, functionality, module 
+structure, resource versions, command-lines, code semantics, supported external 
+tools, etc.&nbsp; </FONT></P>
+<P><FONT face=Tahoma 
+size=2>_____________________________________________<BR></FONT><BR><B><FONT 
+face=Arial color=#0000ff>Miscellaneous</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" 
+  color=#000000>(rage\buildandcommitalldocumentation.bat) This runs doc update 
+  and commit scripts in the base, suite, and script trees. It also checks that 
+  you have the appropriate Help2 tools installed (assuming you installed them in 
+  their default directories).</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#0000ff>NOTE:</FONT></B> <FONT 
+    face="Times New Roman" color=#0000ff>buildandcommitalldocumentation.bat will 
+    be run once a week as part of the weekly release.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>(system) Added the 
+  sysIpcAutoSema class which locks/unlocks the given semaphore on 
+  construction/destruction.</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>(file, system, paging) Minor 
+  tweaks to compression; added API to determine suitable output buffer size. 
+  Changed sysIpcCreateThread to no longer accept a stack parameter, it's not 
+  actually used on any currently supported platforms. Also removed the klunky 
+  DECLARE_STACK_... macros that attempted to abstract this on last-generation 
+  platforms.&nbsp; Added fiCompressUpperBound.</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>(system) Added virtual 
+  destructor to sysMemAllocator.</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>(system) sysIpcCreateThread api 
+  change (PS3-specific code)</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>(flash)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Added accessors to get/set 
+    variants in 2 dimensional arrays</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>bool 
+      swfCONTEXT::Get2DimArrayVariant(const char *name,int index,int 
+      index2,swfVARIANT &amp;result);</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>bool 
+      swfCONTEXT::Set2DimArrayVariant(const char *name,int index,int 
+      index2,const swfVARIANT &amp;value);</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman" color=#000000>Added negative index check in 
+    swfCONTEXT::GetArrayVariant</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>(flash) Added support for 
+  FSCommands. When an fscommand is encountered in action script, the FSCommand 
+  handler is called if one has been provided. You can provide an FSCommand 
+  handler using the swfCONTEXT::SetFSCommandHandler function.</FONT> 
+  <LI><FONT face="Times New Roman">(flash) Added support for more 
+  fscommands</FONT> 
+  <LI><FONT face="Times New Roman">(flash) Added support for target in GetURL 
+  version of the fs command handler</FONT> 
+  <LI><FONT face="Times New Roman">(flash) Added a flag to prevent Activating 
+  and Deactivating the pools in the middle of an update.</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>(file)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Made transfer buffer 16k (up 
+    from 4k and 1k) to hopefully improve transfer rates even more. SysTrayRfs 
+    now has a 16k bounce buffer regardless of what the code is configured for 
+    and we compile-time-assert that it's large enough.</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>File transfer should be even 
+    faster than it was before I fucked it up.</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>MAKE SURE YOU DEPLOY THIS 
+      NEW VERSION OF SysTrayRfs OR ELSE YOU MAY GET BUFFER OVERRUN CRASHES. (exe 
+      is in rage/base/bin)</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(cutscene) sysIpcCreateThread api 
+  change</FONT> 
+  <LI><FONT face="Times New Roman">(rst) sysIpcCreateThread api change</FONT> 
+  <LI><FONT face="Times New Roman">(sample_system, sample_grcore, sample_net) 
+  More sysIpcCreateThread api changes.</FONT><B></B> 
+  <LI><FONT face="Times New Roman">(system) New critical section wrappers in 
+  system/criticalsection.h; Win32 only for now.</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Resource versions</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>Bumped RORC to 17</FONT> 
+  <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tester / samples / vewiers</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">base\tools\ziptools\makerpf.sln - See 
+  Tools</FONT> <BR>
+  <P><B><FONT face=Arial color=#0000ff>Tools</FONT></B> </P>
+  <LI><FONT face="Times New Roman">(rexMayaNodes, rexMayaToGeneric, rexMaya, 
+  rex) Removed the old depricated physics nodes.</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Removed Files: base\tools:</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">rexMayaNodes/nodeAGEPhysics.cpp </FONT>
+      <LI><FONT face="Times New Roman">rexMayaNodes/nodeAGEPhysics.h </FONT>
+      <LI><FONT face="Times New Roman">rexMayaNodes/nodeAGEShader.cpp </FONT>
+      <LI><FONT face="Times New Roman">rexMayaNodes/nodeAGEShader.h 
+    </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(rexMax) Print all debug output to 
+  listener</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>(rexMaxRage) Added properties 
+  required for new style bounds transform in entity file</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>(rexMaxToGeneric) Added 
+  property for zeroing bounds centroids</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>(rexMaxToGeneric) Added a 
+  property to write bounds situations for the entity file</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>(rexMaxUtility) Had to up array 
+  size in alpha check function</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>(rexMaxMtl) Added 
+  RstGetIsAlphaShader maxscript function</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>(ziptools) Disallow filenames 
+  with drive letters in them. When printing filename, allow either slash. Allow 
+  but ignore leading ./ on filenames so that unix "find ." can be used to easily 
+  generate proper response files.</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>(file, ziptools)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Reconfigured some hard-coded 
+    compression parameters for slightly better results. Fixed bug with bogus 
+    percentages on large files. It looks like this algorithm is overall slightly 
+    worse (a few percent) than zip on smallish files (which makes sense, because 
+    we basically have a fixed, non-adaptive encoding tree) but it kicks major 
+    ass on large files with a lot of repeated information (ie our typical 
+    resource files), about two or three times better than zip (which also makes 
+    sense, because we support a much larger lookback and max window length than 
+    zip)</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>Trying a larger</FONT> <FONT 
+    face="Times New Roman">set of pong levels (63 files, 844M uncompressed) I 
+    found that it zipped down to 393M but my algorithm with default settings 
+    (16) knocked it down to 277M, a significant improvement.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">base\tools\ziptools\makerpf.sln - Refactored 
+  directory creation code out into its own class so that I could re-use it in 
+  the new rpf generator, which is still a work in progress. It will process 
+  every file listed in the response file but doesn't create the final output 
+  archive yet.</FONT> <BR>
+  <P><B><FONT face=Arial color=#0000ff>ATL</FONT></B> </P>
+  <LI><FONT face="Times New Roman">(atl)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Refactored atPool, making a new base class 
+    atPoolBase. If you use the existing interface, the only change you will 
+    experience is that the atPool class itself is getting bigger by four bytes 
+    since it now stores the size of the type of objects it holds.</FONT> 
+    <LI><FONT face="Times New Roman">The new interface, atPoolBase, allows you 
+    to pass in the size of a pool entry instead of the type of object. This 
+    allows, for example, using the memory allocated by the pool in a mini heap. 
+    The main functional change is that the size is determined at runtime and so 
+    can be data driven.</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Vector</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(src) Added function ShrinkAVector() to the 
+  STL tester that demonstrates how to shrink the capacity of a std::vector. Also 
+  added asserts that trigger in case some future version of STLport behaves 
+  differently.</FONT> <BR>
+  <P><B><FONT face=Arial color=#0000ff>Graphics</FONT></B> </P>
+  <LI><FONT face="Times New Roman">(grcore) </FONT>
+  <UL>
+    <LI><FONT face="Times New Roman">There are two new functions in 
+    device_d3d.cpp.<BR><BR>BeginTiledRenderingDepthBuffer()<BR>EndTiledRenderingDepthBuffer()<BR><BR>They 
+    allow to use predicated tiling on shadow maps. There are a few gotchas 
+    here.<BR>Steve extended the render target class with a flag 
+    called<BR><BR>IsRenderable<BR><BR>This is necessary because our RAGE render 
+    targets create the render target and the texture to resolve for the 360 at 
+    the same time. The D3D run-time will post an error message in case the 
+    render target is bigger than what fits in EDRAM. A predicated tiled render 
+    target for shadow maps can easily cross that limit. So we had to prevent the 
+    render target to be created in these cases.<BR>Another challenge was to 
+    render everthing only into the depth buffer, because BeginTiling() in XDK's 
+    &lt; 2417 did expect a color render target and a depth render target. This 
+    was fixed in 2417.<BR><BR>In other words: it might not work on XDK's &lt; 
+    2417.<BR><BR>One other problem was that BeginTilin g() does not clear depth 
+    buffers correctly. So we had to work around this by using an extra 
+    clear.<BR><BR>Great thanks to Steve Reed. He solved all the esoteric 
+    problems here ...<BR><BR>Checking in 
+    device.h;<BR>/Angel/soft/CVS/rage/base/src/grcore/device.h,v &lt;-- 
+    device.h<BR>new revision: 1.84; previous revision: 1.83<BR>done<BR>Checking 
+    in device_d3d.cpp;<BR>/Angel/soft/CVS/rage/base/src/grcore/device_d3d.cpp,v 
+    &lt;-- device_d3d.cpp<BR>new revision: 1.231; previous revision: 
+    1.230</FONT> 
+    <UL>
+      <LI><FONT 
+      face="Times New Roman">Added<BR>BeginTiledRenderingDepthBuffer()<BR>EndTiledRenderingDepthBuffer()</FONT> 
+      </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(grshadowmap)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Refactored the shadowmap code so it no 
+    longer does scene management for shadow caster rendering.</FONT> 
+    <LI><FONT face="Times New Roman">CShadowMap is now an abstract class as the 
+    pure virtual function CShadowMap::RenderShadowCasters() was added</FONT> 
+    <LI><FONT face="Times New Roman">CShadowMap is no longer a singleton</FONT> 
+    <LI><FONT face="Times New Roman">Added the ability to optionally set the 
+    random texture used in the shader</FONT> 
+    <LI><FONT face="Times New Roman">CShadowMap::InitShaders() argument path is 
+    optional now - if it's NULL, then it'll use the currently set ASSET 
+    path</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(grcore) sysIpcCreateThread api change</FONT> 
+
+  <LI><FONT face="Times New Roman">(grshadowmap, grpostfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Path argument to grPostFX::InitShaders() 
+    has the default option ==NULL (if NULL, InitShaders uses currently set 
+    path)</FONT> 
+    <LI><FONT face="Times New Roman">If connected to RAG, "Color Correction" and 
+    "Color Addition" are color sliders</FONT> 
+    <LI><FONT face="Times New Roman">Added "clearBuffers" argument to 
+    CShadowMap::RenderIntoShadowMap(), defaults to true (previous 
+    behavior)</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(grmodel) Added the ability to use a bool 
+  value in the *.fx file.</FONT> 
+  <LI><FONT face="Times New Roman">(grpostfx) m_ShowRenderTargets is to false 
+  instead of true in grPostFX::grPostFX()</FONT> 
+  <LI><FONT face="Times New Roman">(grpostfx) grPostFX::SetPPTechnique() takes a 
+  instance of pppEffects instead of a integer</FONT> 
+  <LI><FONT face="Times New Roman">(rmlighting) 
+  rmlShadowMap::BuildVisibleListForViewport()'s return value is now void instead 
+  of integer</FONT> 
+  <LI><FONT face="Times New Roman">(grcore) Allow whether or not we use managed 
+  textures to be decided at runtime (default is current behavior -- don't use 
+  them, but this limits you to the amount of VRAM+AGP texture memory available 
+  on the target system, which is potentially fragile. Set 
+  rage::g_ManageTextures=true before starting up the pipeline to enable old 
+  behavior.</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">New config global rage::g_ManageTextures 
+    (extern it manually for now, trying to minimize tag bumpage).</FONT> 
+</LI></UL>
+  <LI><FONT face="Times New Roman">(atmospheric scattering sample) Sample 
+  changes: Added a 2nd cloud layer, sky color changes towards azymuth, sun 
+  bleeding on landscape, extra widgets for further control.</FONT> 
+  <LI><FONT face="Times New Roman">(grcore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added "IsRenderable" flag to 
+    grcTextureFactory's CreateParams structure (default = true). </FONT>
+    <LI><FONT face="Times New Roman">At first it may seem silly to have a 
+    rendertarget flag that says "don't allow rendering" to the target, but with 
+    predicated tiling on Xenon, you may want a rendertarget larger than can fit 
+    in EDRAM as a target for the tiling.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(grshadowmap) Predicate tiled shadow maps for 
+  the 360. This file shows how to use tiled shadow maps. You can use now 
+  resolutions &gt; 1536x1536 on the 360. If you use for example 3072x3072 
+  resolving the four tiles takes overall &gt; 3.2ms. 
+  (base\src\grshadowmap\shadowmap.cpp)</FONT> <BR>
+  <P><B><FONT face=Arial color=#0000ff>AI</FONT></B> </P>
+  <LI><FONT face="Times New Roman" color=#000000>(ainavigation) 
+  sysIpcCreateThread api change.</FONT> <BR>
+  <P><B><FONT face=Arial color=#0000ff>Networking</FONT></B> </P>
+  <LI><FONT face="Times New Roman">(net) Added NeedsToAck() - returns true if 
+  the connection needs to ack a previously received reliable message.</FONT> 
+  <LI><FONT face="Times New Roman">(snet) Slot type parameter passed to 
+  snSession::Join() is now considered a "preferred" slot type. The host will 
+  decide the actual slot occupied by the gamer.</FONT> 
+  <LI><FONT face="Times New Roman">(snet) Added 
+  snSession::NOTIFY_CONNECTION_DROPPED notification to notify the app when a 
+  connection has been dropped.</FONT> 
+  <LI><FONT face="Times New Roman">(net) Added 
+  netPolicies::Set/GetNotifyAcks().&nbsp; If this policy is set to true, 
+  netNotifyAck messages will be dispatched to message listeners. If false, they 
+  won't be dispatched. The default is true for backward compatibility.</FONT> 
+  <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Audio</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(audiocontrol)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Debug visualization of playing 3d sounds is 
+    now based on control groups so that individual categories can be visualized 
+    by themselves.</FONT> 
+    <LI><FONT face="Times New Roman">Commented out debug drawing of inner radii 
+    for 3d sounds.</FONT> 
+    <LI><FONT face="Times New Roman">Added: bool 
+    audControlGroup::ShouldVisualizePlaying(void) const;</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(xap2td, xapcore) </FONT>
+  <UL>
+    <LI><FONT face="Times New Roman">xap2td.exe now calculates the length of 
+    each cue (in mS) and stores it to the third field of each .td file cue 
+    entry. Because this field was previously reserved, the .td file version 
+    number has not changed.</FONT> 
+    <UL>
+      <LI><B><FONT face="Times New Roman">NOTE:</FONT></B><FONT 
+      face="Times New Roman"> Timing data is based solely on the last wave of 
+      the last sound in each cue and does not take any delays or other scripting 
+      into account. In general practice, this means that timing data is only 
+      accurate for cues with a 1:1:1 cue:sound:wave mapping.</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman">Increased xap2td version number to 
+    1.5.</FONT> 
+    <LI><FONT face="Times New Roman">Fixed a couple minor bugs when 
+    programatically creating new sound or wave banks in an xap file where the 
+    file extension was in all caps (.XAP).</FONT><B></B> </LI></UL>
+  <LI><FONT face="Times New Roman">(audiocontrol) Added support for retrieving 
+  the duration of a sound. Assumes the assets have been prepared correctly 
+  (inaccurate, but harmless otherwise).</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added: int audBankEntry::GetDurationMs() 
+    const;</FONT> <BR></LI></UL>
+  <P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> </P>
+  <LI><FONT face="Times New Roman">(fragment, </FONT><FONT 
+  face="Times New Roman" color=#000000>sample_fragment) </FONT>
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>New fragment cache memory 
+    management scheme. Instead of each cache entry containing its own cache 
+    memory, memory is obtained from a set of pools configured by the 
+    user.</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>The user now needs to call 
+    FRAGMGR-&gt;AddCachePool once for each desired block size, telling the size 
+    of a block and the number of entries. As the cache entry is initialized, one 
+    or more blocks are allocated from the pools for use by the cache 
+    entry.</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>The algorithm for choosing 
+    blocks is really primitive: it just grabs the smallest block available that 
+    will fit the current allocation, even if a larger block would be a better 
+    fit for the entire data of the cache entry. So, a large cache entry could 
+    consume lots of small blocks instead of one large, more appropriate block. 
+    More work needs to be done here, but the code here is progress since the 
+    previous behavior can be replicated simply by declaring the same layout of 
+    blocks as the cache entries used to have, in other words, 
+    FRAGMGR-&gt;AddCache Pool(7 * 1024 * 16, 64) if you had 64 cache 
+    entries.</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>If anybody starts 
+    experimenting with different pool configurations, I highly recommend futzing 
+    with the two #defines at the top of cacheheap.cpp, they turn on reports of 
+    allocations into the pools and the internal fragmentation of the cache 
+    memory.</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>New function 
+      FRAGMGR-&gt;AddCachePool needs to be called after the fragment manager is 
+      created, but before it is used. To keep your behavior unchanged, use 
+      FRAGMGR-&gt;AddCachePool(7 * 1024 * 16, 64).</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>(physics, pheffects)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Some changes to the wait 
+    constraint sleep and behavior sleep work together. This prevents constraint 
+    sleep from incorrectly deactivating the call to the behaviors' 
+    UpdateConstraint function. The biggest change is that now inst behaviors 
+    have an IsAsleep function that prevents constraint sleep if it returns 
+    false.</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>Added colorization of the 
+    constraint and the rope behavior's profile drawing, so we can see that it is 
+    going to sleep when we expect it to.</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>New optional virtual function 
+    phInstBehavior::IsAsleep, causes attached constraints to refuse to go to 
+    sleep unless it returns true.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>(articulated) </FONT>
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Fixed articulated body's 
+    JointBackPositionsAndVelocities2 to include rotational motion of parts about 
+    the center when conserving linear momentum, stopped it from recomputing the 
+    root spatial velocity, and renamed it to 
+    JoinBackPositionsAndVelocities</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>Changed articulated body's 
+    JointBackPositionsAndVelocities to JointBackPositionsAndVelocitiesToRoot, 
+    since it doesn't try to conserve momentum or keep the same center of mass 
+    location</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>Made articulated colliders 
+    use the JointBackPositionsAndVelocities that keeps the same center of mass 
+    and conserves linear momentum</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>Ragdolls and articulated 
+    vehicles are more stable at low frame rates now, and certain articulated 
+    objects shouldn't slide slowly and strangely along the ground any 
+    more</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>(pheffects) Added 
+  phVelocityField class. This is a generic velocity field implementation based 
+  on the J Stam algorithm. (</FONT><B><FONT face="Times New Roman" 
+  color=#000000>base\src\pheffects)</FONT></B> 
+  <LI><FONT face="Times New Roman" color=#000000>(rope) Added initialization for 
+  rope with loops, and added a lasso page to sample_rope</FONT> 
+  <LI><FONT face="Times New Roman">(phbound)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Changed all the refcounts of cloned bounds 
+    to initialize to 1. This is consistent with the value of the refcount of a 
+    newly constructed bound (and with the rest of RAGE, ideally).</FONT> 
+    <LI><FONT face="Times New Roman">Added a new function CloneParts to the 
+    phBoundComposite. This replaces all the references to bound parts in the 
+    composite with copies created via Clone.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(fragment) Added a new tuning flag, 
+  CLONE_BOUND_PARTS_IN_CACHE, which causes the cache entry to make copies of all 
+  the bound parts when it initializes a cache entry. This is useful if someone 
+  wanted to, say, modify the vertices of those bounds due to deformation.</FONT> 
+  <BR>
+  <P><B><FONT face=Arial color=#0000ff>Terrain</FONT></B> </P>
+  <LI><FONT face="Times New Roman">(grass) Added velocity based wind on Xenon, 
+  other platforms dont have wind yet.</FONT> <BR>
+  <P><B><FONT face=Arial color=#0000ff>Animation</FONT></B> </P>
+  <LI><FONT face="Times New Roman" color=#000000>(mfruntime, mfcore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" 
+    color=#000000>mfruntime\registeredplayback.cpp : Added support to update 
+    parameter even when deltatime is zero.</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>mfruntime\common.cpp : 
+    Disabled projectToGround (turned into no-op)</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>mfcore\motioncliprage.cpp : 
+    Added support for -1 -1 tag intervals in hasTagBetweenFrames.</FONT> 
+</LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>(crskeleton)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Revised crBoneData class to 
+    bring it up to Rage coding standards, added documentation, deprecated a 
+    number of questionable functions. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Also changed initialization 
+    of skeletondata, improved performance of some functions. Some further prep 
+    work for authored skeletons.</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>Tested with all of Rage 
+    modules, let me know asap if this causes any unwanted behaviour in project 
+    code.</FONT><B></B> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>crBoneData::GetOffset 
+      [DEPRECATED - use GetDefaultTranslation]<BR>crBoneData::GetEuler 
+      [DEPRECATED - use GetDefaultEuler]<BR>crBoneData::GetTransMin [DEPRECATED 
+      - use GetTranslationMin]<BR>crBoneData::GetTransMax [DEPRECATED - use 
+      GetTranslationMax]<BR>crBoneData::GetMirrorOffset [LEGACY - stubbed 
+      out]<BR>crBoneData::GetLength [LEGACY - stubbed 
+      out]<BR>crBoneData::SetLength [LEGACY - stubbed out]</FONT> 
+  </LI></UL></LI></UL></LI></UL></BODY></HTML>

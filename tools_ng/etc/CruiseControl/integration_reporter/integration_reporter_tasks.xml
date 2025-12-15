@@ -1,0 +1,62 @@
+<tasks xmlns:cb="urn:ccnet.config.builder">	
+	<cb:scope
+		build_timeout		    ="99999">
+
+		<modificationWriter/>
+
+		<exec>
+			<executable>cmd</executable>
+			<buildArgs>/C echo INFO_MSG: For a full report summary, please see http://$(dashboard)/ccnet/custom_reports/$(outputpath)/conflict_summary.html.</buildArgs>
+			<abortOnFail>false</abortOnFail>
+			<description>Notification of output to the artifacts directory.</description>
+		</exec>
+		
+		<exec>
+			<executable>cmd.exe</executable>
+			<buildArgs>/C echo [colourise=blue]INFO_MSG: $(executable) $(tools_script_args)</buildArgs>
+		</exec>
+		
+		<exec>
+			<executable>cmd.exe</executable>
+			<buildArgs>/C mkdir $(destination)>>ignore.log 2&gt;&amp;1</buildArgs>
+			<description>Creating destination directory.</description>
+			<abortOnFail>false</abortOnFail>
+			<successExitCodes>0,1</successExitCodes>
+		</exec>		
+				
+		<exec>
+			<executable>$(executable)</executable>
+			<buildArgs>$(tools_script_args)</buildArgs>
+			<buildTimeoutSeconds>$(build_timeout)</buildTimeoutSeconds>
+			<abortOnFail>false</abortOnFail>
+			<description>$(test_description)</description>
+			<environment>
+				<variable>
+					<name>RAGE_DIR</name>
+					<value>$(rage_dir)</value>
+				</variable>
+			</environment>
+		</exec>
+		
+		<exec>
+			<executable>cmd.exe</executable>
+			<buildArgs>/C mkdir \\$(dashboard)\custom_reports$\$(outputpath)>>ignore.log 2&gt;&amp;1</buildArgs>
+			<description>Creating directory on the WebDashboard.</description>
+			<abortOnFail>false</abortOnFail>
+			<successExitCodes>0,1</successExitCodes>
+		</exec>
+		
+		<exec>
+			<executable>cmd.exe</executable>
+			<buildArgs>/C echo $(artifacts_dir)\temp\*.html \\$(dashboard)\custom_reports$\$(outputpath)</buildArgs>
+			<description>Copying to the WebDashboard</description>
+		</exec>
+		
+		<exec>
+			<executable>cmd.exe</executable>
+			<buildArgs>/C copy $(artifacts_dir)\temp\*.html \\$(dashboard)\custom_reports$\$(outputpath)>>ignore.log 2&gt;&amp;1</buildArgs>
+			<description>Copying to the WebDashboard</description>
+		</exec>
+		
+	</cb:scope>
+</tasks>

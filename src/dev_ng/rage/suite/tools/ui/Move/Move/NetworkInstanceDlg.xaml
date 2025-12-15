@@ -1,0 +1,42 @@
+﻿<Window x:Class="Rage.Move.NetworkInstanceDlg"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Debug Network Instances" Height="300" Width="500"
+    Background="{StaticResource WindowBackgroundBrush}">
+    
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="40"/>
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0">
+            <TextBlock VerticalAlignment="Center">
+                Please select a network to debug
+            </TextBlock>
+        </Grid>
+        <Grid Grid.Row="1">
+            <ListView Name="_networkList" ItemsSource="{Binding}">
+                <ListView.View>
+                    <GridView>
+                        <GridViewColumn Width="80" Header="Id"
+                                        DisplayMemberBinding="{Binding Path=NetworkInstanceId}"/>
+                        <GridViewColumn Width="200" Header="Description"
+                                        DisplayMemberBinding="{Binding Path=Description}"/>
+                        <GridViewColumn Width="200" Header="Network File" 
+                                        DisplayMemberBinding="{Binding Path=Filename}"/>
+                    </GridView>
+                </ListView.View>
+            </ListView>
+        </Grid>
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="300"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Button x:Name="OkButton" Grid.Column="1" Content="Ok" Click="Ok_Click" IsDefault="True" Margin="8"/>
+            <Button x:Name="CancelButton" Grid.Column="2" Content="Cancel" Click="Cancel_Click" Margin="8"/>
+        </Grid>
+    </Grid>
+</Window>

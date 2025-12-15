@@ -1,0 +1,20 @@
+--- !ruby/object:RI::MethodDescription 
+aliases: []
+
+block_params: 
+comment: 
+- !ruby/struct:SM::Flow::P 
+  body: Takes an array of switches. Each array consists of up to three elements that indicate the name and type of switch. Returns a hash containing each switch name, minus the '-', as a key. The value for each key depends on the type of switch and/or the value provided by the user.
+- !ruby/struct:SM::Flow::P 
+  body: The long switch <em>must</em> be provided. The short switch defaults to the first letter of the short switch. The default type is BOOLEAN.
+- !ruby/struct:SM::Flow::P 
+  body: "Example:"
+- !ruby/struct:SM::Flow::VERB 
+  body: " opts = Getopt::Long.getopts(\n    ['--debug'                   ],\n    ['--verbose', '-v'           ],\n    ['--level',   '-l', INCREMENT]\n )\n"
+- !ruby/struct:SM::Flow::P 
+  body: See the README file for more information.
+full_name: Getopt::Long::getopts
+is_singleton: true
+name: getopts
+params: (*switches)
+visibility: public

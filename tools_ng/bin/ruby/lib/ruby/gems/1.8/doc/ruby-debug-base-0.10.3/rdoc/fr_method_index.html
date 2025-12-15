@@ -1,0 +1,91 @@
+
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!DOCTYPE html 
+     PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+     "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<!--
+
+    Methods
+
+  -->
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+  <title>Methods</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+  <link rel="stylesheet" href="rdoc-style.css" type="text/css" />
+  <base target="docwin" />
+</head>
+<body>
+<div id="index">
+  <h1 class="section-bar">Methods</h1>
+  <div id="index-entries">
+    <a href="classes/Debugger.html#M000013">add_breakpoint (Debugger)</a><br />
+    <a href="classes/Debugger.html#M000015">add_catchpoint (Debugger)</a><br />
+    <a href="classes/Kernel.html#M000065">binding_n (Kernel)</a><br />
+    <a href="classes/Kernel.html#M000064">breakpoint (Kernel)</a><br />
+    <a href="classes/Debugger/Context.html#M000061">breakpoint (Debugger::Context)</a><br />
+    <a href="classes/Debugger.html#M000012">breakpoints (Debugger)</a><br />
+    <a href="classes/Debugger.html#M000016">catchpoints (Debugger)</a><br />
+    <a href="classes/Debugger.html#M000018">contexts (Debugger)</a><br />
+    <a href="classes/Debugger.html#M000019">current_context (Debugger)</a><br />
+    <a href="classes/Debugger/Context.html#M000060">dead? (Debugger::Context)</a><br />
+    <a href="classes/Debugger.html#M000027">debug_at_exit (Debugger)</a><br />
+    <a href="classes/Debugger.html#M000025">debug_load (Debugger)</a><br />
+    <a href="classes/Module.html#M000001">debug_method (Module)</a><br />
+    <a href="classes/Kernel.html#M000063">debugger (Kernel)</a><br />
+    <a href="classes/Debugger/Context.html#M000049">frame_args (Debugger::Context)</a><br />
+    <a href="classes/Debugger/Context.html#M000050">frame_args_info (Debugger::Context)</a><br />
+    <a href="classes/Debugger/Context.html#M000051">frame_binding (Debugger::Context)</a><br />
+    <a href="classes/Debugger/Context.html#M000035">frame_binding (Debugger::Context)</a><br />
+    <a href="classes/Debugger/Context.html#M000052">frame_class (Debugger::Context)</a><br />
+    <a href="classes/Debugger/Context.html#M000053">frame_file (Debugger::Context)</a><br />
+    <a href="classes/Debugger/Context.html#M000054">frame_id (Debugger::Context)</a><br />
+    <a href="classes/Debugger/Context.html#M000055">frame_line (Debugger::Context)</a><br />
+    <a href="classes/Debugger/Context.html#M000056">frame_locals (Debugger::Context)</a><br />
+    <a href="classes/Debugger/Context.html#M000057">frame_method (Debugger::Context)</a><br />
+    <a href="classes/Debugger/Context.html#M000058">frame_self (Debugger::Context)</a><br />
+    <a href="classes/Debugger.html#M000007">handle_post_mortem (Debugger)</a><br />
+    <a href="classes/Debugger/Context.html#M000048">ignored? (Debugger::Context)</a><br />
+    <a href="classes/Debugger/Context.html#M000034">interrupt (Debugger::Context)</a><br />
+    <a href="classes/Debugger.html#M000003">interrupt (Debugger)</a><br />
+    <a href="classes/Debugger.html#M000004">interrupt_last (Debugger)</a><br />
+    <a href="classes/Debugger.html#M000031">keep_frame_binding= (Debugger)</a><br />
+    <a href="classes/Debugger.html#M000030">keep_frame_binding? (Debugger)</a><br />
+    <a href="classes/Debugger.html#M000017">last_context (Debugger)</a><br />
+    <a href="classes/Debugger.html#M000006">post_mortem (Debugger)</a><br />
+    <a href="classes/Debugger.html#M000029">post_mortem= (Debugger)</a><br />
+    <a href="classes/Debugger.html#M000028">post_mortem? (Debugger)</a><br />
+    <a href="classes/Module.html#M000002">post_mortem_method (Module)</a><br />
+    <a href="classes/Debugger.html#M000014">remove_breakpoint (Debugger)</a><br />
+    <a href="classes/Debugger/Context.html#M000045">resume (Debugger::Context)</a><br />
+    <a href="classes/Debugger.html#M000022">resume (Debugger)</a><br />
+    <a href="classes/Debugger/Context.html#M000062">set_breakpoint (Debugger::Context)</a><br />
+    <a href="classes/Debugger.html#M000026">skip (Debugger)</a><br />
+    <a href="classes/Debugger.html#M000005">source_reload (Debugger)</a><br />
+    <a href="classes/Debugger/Context.html#M000059">stack_size (Debugger::Context)</a><br />
+    <a href="classes/Debugger.html#M000008">start (Debugger)</a><br />
+    <a href="classes/Debugger.html#M000009">start_ (Debugger)</a><br />
+    <a href="classes/Debugger.html#M000011">started? (Debugger)</a><br />
+    <a href="classes/Debugger/Context.html#M000037">step (Debugger::Context)</a><br />
+    <a href="classes/Debugger/Context.html#M000038">step_over (Debugger::Context)</a><br />
+    <a href="classes/Debugger.html#M000010">stop (Debugger)</a><br />
+    <a href="classes/Debugger/Context.html#M000039">stop_frame= (Debugger::Context)</a><br />
+    <a href="classes/Debugger/Context.html#M000036">stop_next= (Debugger::Context)</a><br />
+    <a href="classes/Debugger/Context.html#M000042">stop_reason (Debugger::Context)</a><br />
+    <a href="classes/Debugger/Context.html#M000043">suspend (Debugger::Context)</a><br />
+    <a href="classes/Debugger.html#M000021">suspend (Debugger)</a><br />
+    <a href="classes/Debugger/Context.html#M000044">suspended? (Debugger::Context)</a><br />
+    <a href="classes/Debugger/Context.html#M000041">thnum (Debugger::Context)</a><br />
+    <a href="classes/Debugger/Context.html#M000040">thread (Debugger::Context)</a><br />
+    <a href="classes/Debugger.html#M000020">thread_context (Debugger)</a><br />
+    <a href="classes/Debugger/Context.html#M000046">tracing (Debugger::Context)</a><br />
+    <a href="classes/Debugger.html#M000023">tracing (Debugger)</a><br />
+    <a href="classes/Debugger.html#M000024">tracing= (Debugger)</a><br />
+    <a href="classes/Debugger/Context.html#M000047">tracing= (Debugger::Context)</a><br />
+    <a href="classes/Debugger.html#M000033">track_frame_args= (Debugger)</a><br />
+    <a href="classes/Debugger.html#M000032">track_frame_args? (Debugger)</a><br />
+  </div>
+</div>
+</body>
+</html>

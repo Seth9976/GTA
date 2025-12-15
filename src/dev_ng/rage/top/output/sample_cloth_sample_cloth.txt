@@ -1,0 +1,19 @@
+Preloading shaders from 't:/rage/assets//tune/shaders/lib'...
+Warning: Edgemodel packet count > 1, can cause shadow volume artifacts!  May need to increase packet size
+>>>>>>>>>>>>>>>>>>>>>>>>>> FRAME: 0 <<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+[traceback] Parsing symbols from [C:\soft\rage\suite\samples\sample_cloth\win32_beta\sample_cloth_win32_beta.map]
+[traceback] Allocating space for 13357 symbols, heap 696364, total 803220
+48c1ff - int __cdecl rage::AssertFailed(char const *,char const *,int,char *)+df
+441880 - public: virtual __thiscall rage::phBound::~phBound(void)+40
+469d6e - public: virtual void * __thiscall rage::phBoundSphere::`scalar deleting destructor'(unsigned int)+e
+487070 - public: virtual __thiscall rage::environmentCloth::~environmentCloth(void)+30
+487348 - public: virtual void * __thiscall rage::environmentCloth::`scalar deleting destructor'(unsigned int)+8
+4011f0 - public: virtual void __thiscall ragesamples::clothSampleManager::ShutdownClient(void)+10
+4eb247 - public: virtual void __thiscall ragesamples::grcSampleManager::Shutdown(void)+17
+401804 - int __cdecl Main(void)+64
+48ce82 - int __cdecl rage::ExceptMain(void)+62
+48d20f - int __cdecl rage::CommonMain(int,char * *)+14f
+4ee0b2 - _mainCRTStartup+16c
+7c816d4f - notfound+0
+Fatal Error: Assert((m_RefCount==0 && "phBound:~phBound - deleting a bound with outstanding references") || !phConfig::IsRefCountingEnabled()) failed in [C:\soft\rage\base\src\phbound\bound.cpp, line 147] [pedantic=0].

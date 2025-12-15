@@ -1,0 +1,1 @@
+filein (RsConfigGetWildwestDir() + "script/3dsMax/Props/Prop_Rigging/bonedoftagger.ms")

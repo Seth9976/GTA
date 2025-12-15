@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- 
+  XML based configuration file for JobModel. This is set to eager loading (lazy="false") as by the time we return 
+  the data via WCF the session is closed and it causes a crash.
+  
+  This also includes multiple other job classes as joined-subclass. This is due to them being a child class of JobModel. This will 
+  result in each job type having its own table which links to JobModel.  JobModel will contain all common data and each other table will
+  contain the bespoke information for that job.
+  
+  @see RSG.Pipeline.Automation.Database.Domain.Entities.Jobs.JobModel
+-->
+<hibernate-mapping assembly="RSG.Pipeline.Automation.Database.Domain" namespace="RSG.Pipeline.Automation.Database.Domain.Entities.Logs" xmlns="urn:nhibernate-mapping-2.2" >
+
+  <class name="MessageModel" table="LogMessages">
+    <!-- BaseModel Properties -->
+    <id name="ID" type="guid" >
+      <generator class="assigned" />
+    </id>
+    <property name="Level" type="string"/>
+    <property name="Timestamp" />
+    <property name="Context" />
+    <property name="Message">
+      <column sql-type="TEXT" name="Message"/>
+    </property>
+    <property name="JobId" />
+  </class>
+</hibernate-mapping>

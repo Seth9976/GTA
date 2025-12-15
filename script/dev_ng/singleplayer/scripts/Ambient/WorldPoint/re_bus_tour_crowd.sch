@@ -1,0 +1,13 @@
+USING "globals.sch"
+USING "model_enums.sch"
+
+FUNC BOOL PED_CAN_TALK(PED_INDEX pi)
+	IF NOT IS_ENTITY_DEAD(pi)
+		IF DOES_CONTEXT_EXIST_FOR_THIS_PED(pi, "TOUR_ABOUT_TO_START")
+			return TRUE
+		ENDIF
+	ENDIF
+	
+	return FALSE
+ENDFUNC
+

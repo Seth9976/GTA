@@ -1,0 +1,562 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR243 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.2900.3157" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Michael Erickson<BR><B>Sent:</B> Thursday, August 23, 2007 
+4:38 PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> 
+RAGE - WR243 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P><FONT face="Times New Roman">RAGE users,</FONT> </P>
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the WR243 release of RAGE.&nbsp; 
+</FONT><BR><FONT face="Times New Roman" color=#000000>This list is intended to 
+capture changes that end-users of Rage should be aware of – e.g. changes to 
+</FONT><BR><FONT face="Times New Roman" color=#000000>API, functionality, module 
+structure, resource versions, command-lines, code semantics, supported external 
+tools,</FONT><FONT face="Times New Roman" color=#0000ff></FONT> <FONT 
+face="Times New Roman" color=#000000>etc.&nbsp; </FONT></P>
+<P><FONT 
+face="Times New Roman">_____________________________________________</FONT> </P>
+<P><B><FONT face=Arial color=#0000ff>Miscellaneous</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([112263]&nbsp; system)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/112220?ac=10"><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>112220</FONT></U></B></A><B><U></U></B><U></U><U></U> 
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 112220 by 
+    matt.shepcar@readonly_matt on 2007/08/21 02:35:51</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added some extra 
+      interlocked ops </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Add, Subtract, Or and 
+      And</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>also added some safety 
+      checks so a bad Interlocked op doesn't take your devkit down</FONT> 
+      <BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tools</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([111980]&nbsp; rag)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">USER INTERFACE CHANGES</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Implemented Save Favorites. Forgot to do 
+      that earlier.</FONT> <BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>ATL</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([112520]&nbsp; atl) Added new type, 
+  atCaseSensitiveStringMap, that uses atLiteralStringHash to compare strings, 
+  instead of atStringHash</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Parser</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([112538]&nbsp; parsercore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Changed the mini name table so that we do 
+    case-sensitive lookups. Also added some common element names and have 
+    elements check the name table before allocating strings. </FONT>
+    <LI><FONT face="Times New Roman">ReadToken had a potential array overrun 
+    problem, now we can optionally pass in the size of the buffer we're reading 
+    into. Default is MAX_ELEMENT_NAME_LEN (=64) </FONT><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>RAG and Bank</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([112034]&nbsp; rag)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">USER INTERFACE CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Add a menu item to the Output menu for 
+      each Custom Output Window that gets created. </FONT>
+      <LI><FONT face="Times New Roman">Each menu item under Output and Window 
+      now have a set of 4 sub-items: Show, Center, Dock, and Float. 
+    </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([112132]&nbsp; rag)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">BUGS FIXED</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">-admin on the command line was being 
+      ignored. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">USER INTERFACE CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added (or rather, enabled) "Report Bug 
+      and Quit" button on the ErrorDialog that appears when Rag encounters an 
+      unhandled exception. Sends me an bug report email when a user clicks 
+      it.</FONT> 
+      <LI><FONT face="Times New Roman">Added an input text box to the 
+      ErrorDialog so the user can add comments about the crash that 
+      ocurred.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([112454]&nbsp; sample_bank rag 
+  ragCore)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">BUGS FIXED</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Save Favorites failed with 
+      NullReferenceException. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">NEW FEATURES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Groups can now be added to the Favorites 
+      and Single Widget Wiews. </FONT>
+      <LI><FONT face="Times New Roman">Groups can now be included in the Find 
+      View's search.</FONT> 
+      <LI><FONT face="Times New Roman">The open or closed state of each group 
+      within a View is remembered as long as the View is not closed. The state 
+      will be restored at startup for all widgets added before the first frame 
+      of the game. Will try to extend beyond that at a later date.</FONT> 
+      <BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>AI</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([111895]&nbsp; ainav)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated change #111867 from RDR2 branch: 
+    </FONT>
+    <LI><FONT face="Times New Roman">When (debug-)drawing the OPEN/CLOSED node 
+    sets during an A* search, drawing of the text labels that show the 
+    connection info/cost for each node is now optional, and off by default. That 
+    option can be handy if that's the information you need, but in many cases it 
+    would just get in the way, in particular if hundreds or even thousands of 
+    nodes were displayed. </FONT>
+    <LI><B><FONT face="Times New Roman">API changes:</FONT></B> 
+    <UL>
+      <LI><FONT face="Times New Roman">navNodeStorage::DrawStored() now takes an 
+      addtional parameter, for whether to draw labels or not. It has a default 
+      value that is false, which is a change in behavior but probably better for 
+      most users. </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([111896]&nbsp; ainav ainavigation)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated change #111808 from RDR2 branch: 
+    </FONT>
+    <LI><FONT face="Times New Roman">Detached navQueryQuickestPathToAllowedSpace 
+    from inheriting navQueryQuickestPathAway (and by extension, 
+    navQueryPathBinary). Instead, it just derives from navQueryPath, so that 
+    there is no need for an extra bogus navLocus pointer and other stuff. 
+    Updated its Init() function to also not require the user to pass in bogus 
+    values. Amongst other benefits, navQueryQuickestPathToAllowedSpace should be 
+    16 bytes or so smaller than before. </FONT>
+    <LI><FONT face="Times New Roman">Pushed clearing of the output path in 
+    StartProcess() overrides up to a new navQueryPath::StartProcess(). Before, I 
+    believe all subclasses of navQueryPath did this clearing individually, but 
+    it seems to just belong in navQueryPath instead. </FONT>
+    <LI><FONT face="Times New Roman">Made use of a macro for casting query 
+    classes in the handlers of 'levelsimple.cpp'. It expands to what it was 
+    before (static_cast), it just makes it easier to validate that we don't have 
+    invalid casts when making changes to the query class hierarchy (by easily 
+    allowing a temporary switch to dynamic_cast or something). </FONT>
+    <LI><FONT face="Times New Roman">Refactored a bit so that 
+    navSearchGoalQuickestPathToAllowedSpace::Init() doesn't need to call 
+    navSearchGoalQuickestPathAway::Init() and initialize with a bogus navLocus 
+    pointer. I would like to take this further and break out the functionality 
+    that is shared into a common base class, without 
+    navSearchGoalQuickestPathToAllowedSpace deriving from 
+    navSearchGoalQuickestPathAway, but not right now. </FONT>
+    <LI><FONT face="Times New Roman">Made some corrections to the documentation 
+    of "quickest path to allowed space" code. </FONT>
+    <LI><B><FONT face="Times New Roman">API changes:</FONT></B> 
+    <UL>
+      <LI><FONT face="Times New Roman">Added 
+      navQueryQuickestPathToAllowedSpace::Init(const navLocus&amp;, float, const 
+      navActorCapabilities* = NULL), replacing 
+      navQueryQuickestPathToAllowedSpace::Init(const navLocus&amp;, const 
+      navLocus&amp;, float, float, const navActorCapabilities* = NULL). The old 
+      function still exists, but is marked by DEPRECATED. 
+</FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([111902]&nbsp; ainavigation)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated change #111886 from RDR2: 
+</FONT>
+    <LI><FONT face="Times New Roman">Implemented 
+    navSearchGoalQuickestPathToAllowedSpace::EstimateRemainingCost() so it 
+    doesn't always just return 0. Instead, for volumes that the actor is 
+    supposed to get/stay within, it measures the distance to their bounding 
+    sphere, from the outside. For volumes to stay out of, it measures the 
+    distance to an inscribed sphere, from the inside. On the other side 
+    (inside/outside respectively) of these spheres, the distance is still 
+    considered to be 0. If there are multiple constraint volumes, it uses the 
+    maximum distance to any of the spheres as computed as mentioned. The 
+    distances estimated this way should be true underestimates suitable for A*. 
+    </FONT>
+    <LI><FONT face="Times New Roman">The effect of this is that the 
+    navQueryQuickestPathToAllowedSpace queries are no longer processed 
+    effectively as breadth first searches, but instead should work much like A* 
+    searches to get to a particular destination. This makes them much more 
+    reliable when pathfinding into a volume that's far away, or out from the 
+    inside of a large volume, as before they would often exhaust the A* search 
+    node limit before reaching the goal. I expect it to almost always be faster 
+    in terms of CPU time than what it was before, though there is a little more 
+    math involved for each node (whose neighbor was) visited. </FONT>
+    <LI><FONT face="Times New Roman">Of course, there is always room for 
+    improvement. At the moment, a maximum of four constraints will get these 
+    spheres for the estimate, and they are arbitrarily chosen if the user has 
+    more constraints than that - having a limit mostly makes sense to me, but I 
+    would have liked a better way to make the choice. Also, the whole 
+    box-&gt;sphere approximation works well for cube-like boxes, but it may be 
+    worthwhile to spend more time on computing better estimates by measuring 
+    point-to-box distances instead of point-to-sphere.</FONT> 
+    <LI><FONT face="Times New Roman">I also fixed what I think was a bug that 
+    caused QuickestPathAway and QuickestPathToAllowedSpace queries to not be 
+    counted on an EKG page, and added a timer for QuickestPathToAllowedSpace 
+    queries.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([112082]&nbsp; ainavigation)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated changes 112065, 112078, and 
+    112080 from RDR2 branch, adding support for sysTask-based navigation 
+    threading: </FONT>
+    <LI><FONT face="Times New Roman">Replaced navLevelSimple::m_FlagUseThreading 
+    with an int m_ThreadMode, which can be set to kThreadModeNone (corresponding 
+    to m_FlagUseThreading = false), m_ThreadModeDedicated (corresponding to 
+    m_FlagUseThreading = true), or kThreadModeTask. </FONT>
+    <LI><FONT face="Times New Roman">Implemented a first version of the 
+    kThreadModeTask mode, in which navigation queries are processed from 
+    sysTaskManager's threads instead of creating a dedicated hardware thread. 
+    There is still just one navigation thread in use at any given time, and 
+    pretty much all of the synchronization works like before. The main benefit 
+    of doing it like this (at least for us) instead of having a dedicated thread 
+    is that when the navigation thread isn't busy, other tasks can run on that 
+    hardware thread - before, that wouldn't really be possible unless the 
+    sysTask scheduler somehow knew exactly when that hardware thread was 
+    available. </FONT>
+    <LI><FONT face="Times New Roman">In this version, the support for the new 
+    feature is controlled with a compile time option, 
+    AINAV_LEVEL_SYSTASK_SUPPORT. This option is on now except for PS3 (for now, 
+    to not get SPU-related compile problems and stuff) and tool builds, but that 
+    just means that the new threading can be enabled by a call to 
+    SetUseTaskThreading(). </FONT>
+    <LI><FONT face="Times New Roman">Added some PIX events for the AI navigation 
+    sysTask, and added a note regarding a possible further improvement to the 
+    threading in case another thread needs access to the navigation data. 
+</FONT>
+    <LI><FONT face="Times New Roman">I also renamed the dedicated navigation 
+    thread, from just "navigation" to "[RAGE] Navigation Thread", to be more 
+    consistent with how other RAGE threads are named. </FONT>
+    <LI><FONT face="Times New Roman">Fixed a bug in navLevelSimple::Shutdown() 
+    when using the new sysTask-based navigation threading. It didn't free the 
+    sysTask handle like it was supposed to. </FONT>
+    <LI><B><FONT face="Times New Roman">API changes</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added 
+      navLevelSimple::SetUseTaskThreading(). Call this instead of 
+      SetUseThreading() to activate the new sysTask-based navigation 
+      thread.</FONT> 
+      <LI><FONT face="Times New Roman">Renamed several protected member 
+      variables and functions in navLevelSimple, so that it's clear what applies 
+      only in the dedicated thread mode.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([112530]&nbsp; ainav ainavigation)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated change #112515 from RDR2 branch: 
+    </FONT>
+    <LI><FONT face="Times New Roman">Added a flag to navMeshChunkSubgrid, which 
+    controls whether the polygons in that chunk should ever be allowed to expand 
+    into a subgrid. The data goes into some padding space, so there is no memory 
+    overhead or resource incompaibility. </FONT>
+    <LI><FONT face="Times New Roman">Fixed a bug in 
+    navMeshPolygon::GetWorldPlane(). A comment indicated a past suspicion of it 
+    being wrong, but for as long as the mesh chunks had matrices without 
+    rotation, it produced the correct result. </FONT>
+    <LI><B><FONT face="Times New Roman">API changes:</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added </FONT>
+      <UL>
+        <LI><FONT 
+        face="Times New Roman">navSpaceMeshSubgrid::GetChunkAllowSubgrid() 
+        </FONT>
+        <LI><FONT 
+        face="Times New Roman">navSpaceMeshSubgrid::SetChunkAllowSubgrid() 
+        </FONT>
+        <LI><FONT 
+        face="Times New Roman">navMeshChunkSubgrid::GetAllowSubgrid()</FONT> 
+        <LI><FONT 
+        face="Times New Roman">navMeshChunkSubgrid::SetAllowSubgrid()</FONT> 
+        <BR></LI></UL></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Networking</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([111877]&nbsp; common rline xlast2c 
+  sample_snet exes)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added XLAST-to-Atlas XML conversion to 
+    XLAST2C. You need to provide the -gsgamename parameter so it knowns what 
+    game to output for, otherwise it doesn't create the file. </FONT>
+    <LI><FONT face="Times New Roman">Removed assert in gsXML.c that was getting 
+    hit when trying to clear out a binary field in Sake. </FONT>
+    <LI><FONT face="Times New Roman">Added check for initializing a record with 
+    null userdata when uploading a file.</FONT> 
+    <LI><FONT face="Times New Roman">Per MC4 request, downloading updates the 
+    "bytes downloaded" parameter passed-in as bytes are downloading, rather than 
+    only on success.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([112224]&nbsp; avchat)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/112223?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>112223</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 112223 by 
+    kbaca@KEVINBACA-001 on 2007/08/21 03:56:00</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Set a talker as initially 
+      having a headset connected. If he doesn't have one connected he'll send us 
+      a message telling us so.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([112286]&nbsp; data 
+  rline)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Minor fix in datBitBuffer 
+    (Read/WriteInt wasn't asserting</FONT> <FONT face="Times New Roman">if too 
+    few bits). </FONT>
+    <LI><FONT face="Times New Roman">Changed PS3 rlGamerId to always use sign-in 
+    name, so the ID will not change when the user logs in. </FONT>
+    <LI><FONT face="Times New Roman">Added team score reporting to PS3 rlMatch. 
+    Scores are reported in team mode only if there are exactly two teams of 
+    equal size; otherwise scores are reported in FFA mode (Gamespy Atlas 
+    limitation). WIN/DRAW/LOSS/DISCONNECT is now correctly reported (this comes 
+    into play for Atlas team skill calculations). It is assumed the winning team 
+    is always the one with the highest total score. </FONT>
+    <LI><FONT face="Times New Roman">Minor fix in rlGamerInfo import/export 
+    (wasn't accounting for sign bit).</FONT> 
+    <LI><FONT face="Times New Roman">Minor formatting fixes in rlGamespy.</FONT> 
+    </LI></UL>
+  <LI><FONT face="Times New Roman">([112451]&nbsp; rline sample_snet 
+  snet)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Simplified the join process. Instead of a 
+    session join comprising two steps (first connect, then join) the 
+    connect/join has been coalesced into a single network request. </FONT>
+    <LI><FONT face="Times New Roman">This also permitted removing the 
+    snAddLocalGamerTask state machine. </FONT>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">snSession<BR>=========<BR>HostCreate() 
+      was renamed Host(). </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([112381]&nbsp; common rline xlast2c 
+  sample_snet exes</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Changed __GSI_USE_STAGING to 0, so we are 
+    using the live servers again. </FONT>
+    <LI><FONT face="Times New Roman">Misc minor cleanup regarding Atlas key/stat 
+    lookup. </FONT>
+    <LI><FONT face="Times New Roman">Fixed bugs in XLAST2C Atlas XML output (was 
+    outputing EXISTS fields for skillLbs twice, was outputing keys for fields 
+    referenced by multiple columns multiple times).</FONT> 
+    <LI><FONT face="Times New Roman">Updated Atlas-generated h and cpp for 
+    sample_session.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([112512]&nbsp; rline sample_snet)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Changed the way finishing place is 
+    calculated for matches that do not qualify for Atlas team processing. 
+    Previously, all gamers were sorted by their individual score and assigned 
+    place accordingly. Now, teams are sorted by their total score, and all 
+    gamers on the same team tie for the same place (as well as gamers on other 
+    teams who also have the same total score). This should allow configurations 
+    not handled by Atlas (more than two teams, or unbalanced teams) to behave 
+    nearly the same as Atlas team processing. </FONT>
+    <LI><FONT face="Times New Roman">Added Leaderboard_ArbHits to 
+    Atlas-generated header and source.</FONT> 
+    <LI><FONT face="Times New Roman">Fixed bug introduced yesterday with cleanup 
+    of looking up Atlas key IDs.</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([111797]&nbsp; phbullet physics)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrate Change 111793 by 
+    efoss@efoss-north-002 on 2007/08/16 11:48:37 </FONT>
+    <LI><FONT face="Times New Roman">Modified normal clamping on quads to check 
+    all four possible neighbors regardless of whether triangle 1 or 2 is hit. 
+    This prevents the clamping from incorrectly dealing with collisions near the 
+    two corners shared by the two triangles that did not happen to hit both 
+    triangles. </FONT>
+    <LI><FONT face="Times New Roman">Also made the normal clamping runtime 
+    switchable. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">([111851]&nbsp; phspurs physics) Renamed 
+  phManifold's GetCacheEntry to GetClosestPointWithinMargin and added 
+  documentation</FONT> 
+  <LI><FONT face="Times New Roman">([112259]&nbsp; phcore) Added 
+  phPolygon::GetNeighborFromEdgeNormal, which takes a collision edge normal and 
+  returns the polygon's index for the neighbor or edge most perpendicular to the 
+  normal (not reliable for rectangles but the place using it gets the correct 
+  result anyway and hopefully we'll phase out quads) </FONT><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Animation</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([111933]&nbsp; cranimation)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added template parameter to crFrameFilters 
+    to control if the filters it contains are reference counted or not. </FONT>
+    <LI><FONT face="Times New Roman">Under normal circumstances this needs to be 
+    true (the default), but in limited circumstances where the combining of the 
+    filters is temporary and another reference count is guaranteed this template 
+    parameter can be false to improve performance (as is the case in the 
+    optimized composer). </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">([111935]&nbsp; crextra)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Two changes to the expression procesor 
+    code: </FONT>
+    <LI><FONT face="Times New Roman">Added support for positive filters, where 
+    expressions can request that their input tracks are not the subject of 
+    overly agressive early optimization (by pushing down of filters too far). 
+    There is a subsequent commit to the optimized composer that makes use of ths 
+    feature. </FONT>
+    <LI><FONT face="Times New Roman">Extended the hacks in the expression system 
+    to support R*North's upper body spine/root fixup. This allows this code to 
+    be moved into the motion tree (and on the the SPU, with a subsequent 
+    commit). Roll on data driven expression nodes, so I can delete all this! 
+    </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">([111947]&nbsp; crmotiontree)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Modifed pushdown of filters in optimized 
+    composer to take advantage of positive filter provided by expression system. 
+    </FONT>
+    <LI><FONT face="Times New Roman">This means filters above an expression node 
+    can be pushed down right to a leaf node, without fear of being over 
+    agressive and filtering out tracks that the expression node could 
+    legitimately expect to receive. The expression node provides a positive 
+    filter that gets combined with all the negative filters to ensure it 
+    receives all its inputs (except those that are genuinely supposed to be 
+    filtered out by nodes below the expression node). </FONT>
+    <LI><FONT face="Times New Roman">This is all implemented with signed 
+    filters, so all these operations are cached, and shouldn't degrade 
+    performance.</FONT> 
+    <LI><FONT face="Times New Roman">Also, added a number of inputs parameter to 
+    crmtComposer::PushCallback - allowing callbacks to specify the number of 
+    child inputs they have (this information is required to correctly deal 
+    callback operations in an optimized composer). Correct child values are 
+    provided by exisitng users of the callback operation (ik and extrapolation 
+    nodes).</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([112225]&nbsp; cranimation)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Default compression on root bone changed 
+    from zero to SMALL_FLOAT.</FONT> 
+    <LI><FONT face="Times New Roman">This will produce the same high quality 
+    compression on the root bone, but will prevent small floating point errors 
+    from causing the selection of (the much more expensive) raw rather than 
+    static compression strategies in the majority of cases where there is no 
+    intended variation.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([112229]&nbsp; cranimation)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Cleanup (plus API change comments about 
+    previous commit). </FONT>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">crAnimation::GetStride [DEPRECATED - use 
+      crClips to store meta data instead] </FONT>
+      <LI><FONT face="Times New Roman">crAnimation::GetStrideLength [DEPRECATED 
+      - use crClips to store meta data instead] </FONT>
+      <LI><FONT face="Times New Roman">crAnimation::GetAverageSpeed [DEPRECATED 
+      - use crClips to store meta data instead] </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([112232]&nbsp; cranimation)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Removed stride parameter from create call 
+    on crAnimation. Old version of call left for now - will deprecate in future 
+    version of Rage. </FONT>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">crAnimation::Create [Prefer new version 
+      without stride parameter, old version remains but will be deprecated in 
+      future]</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([112226]&nbsp; cranimation 
+  crmotiontree)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added static vector3 compression to 
+    animations. Nothing fancy, just stores vector if it doesn't vary over 
+    duration of chunk. </FONT>
+    <LI><FONT face="Times New Roman">This is often used for quaternion, float 
+    and int compression, but vector never had an implementation of this, so in 
+    cases where vectors are static until now they've been decomposed into three 
+    static floats (which is a little bit wasteful). Hasn't been a problem until 
+    now though, but increasing numbers of translation dofs mean that this waste 
+    is becoming significant in some animations.</FONT> 
+    <LI><FONT face="Times New Roman">Animation ANI8 version bumped. New tools, 
+    exporter and game code will need to be built once a project integrates this 
+    change. Completely backwards compatiable with all previous .anim files, no 
+    need to re-export your files (though when you do with a new exporter, they 
+    will start to take advantage of this change). crAnimation::RORC_VERSION 
+    changed - new resources will be required.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([112439]&nbsp; cranimation creature 
+  crskeleton sample_motiontree crclip crextra crmotionfamilies 
+  crmotiontree)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Last part of the API renaming tidy up. 
+    </FONT>
+    <LI><FONT face="Times New Roman">Renamed crAnimFrame* -&gt; crFrame* and 
+    crAnimWeightSet* -&gt; crWeightSet*. </FONT>
+    <LI><FONT face="Times New Roman">This completes the API reorganisation, now 
+    classes are categorized as crAnimXXX, crFrameXXX, crWeightXXX. </FONT>
+    <LI><FONT face="Times New Roman">Tried using #define, but far too many 
+    forward declarations of crAnimFrame to catch, so searched and replaced on 
+    crAnimFrame. #define is left in, as it may be of more use to projects. 
+    </FONT>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">crAnimFrame* [converted to #defines, use 
+      crFrame instead]<BR>crAnimWeightSet [converted to #define, use crWeightSet 
+      instead]</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([112438]&nbsp; cranimation crclip)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Changed names of following classes: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">crAnimDof* -&gt; crFrameDof* </FONT>
+      <LI><FONT face="Times New Roman">crAnimCompressionTolerance* -&gt; 
+      crAnimTolerance* </FONT>
+      <LI><FONT face="Times New Roman">crSimpleAnimPlayer -&gt; crAnimPlayer 
+      </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">Standardizes animation API. Old names are 
+    supported via #defines (in their old header files) for the time being 
+    (though these may function slightly differently, depending on when you 
+    include them). </FONT>
+    <LI><FONT face="Times New Roman">Fixed a couple of compile problems in Rage 
+    caused by this switch (because of forward references of base virtual 
+    function parameters, with old headers being included later). </FONT>
+    <LI><FONT face="Times New Roman">Will migrate Rage over to exclusively use 
+    the new names in the future - but will continue to support the old files and 
+    names until all projects have converted over. </FONT>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">crAnimDof* [now a #define, use 
+      crFrameDof* instead] </FONT>
+      <LI><FONT face="Times New Roman">crAnimCompressionTolerance* [now a 
+      #define, use crAnimTolerance* instead]</FONT> 
+      <LI><FONT face="Times New Roman">crSimpleAnimlayer [now a #define, use 
+      crAnimPlayer instead] </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([112431]&nbsp; cranimation 
+  RageCreature)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Collection of changes to the animation 
+    code, some of which have been local on my computer for a while now: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added smallest three quaternion 
+      compression (disabled at the moment, will enable after further testing. 
+      Hasn't proved a huge gain, only 3-5%, and is expensive at runtime - will 
+      add as a high cost option). </FONT>
+      <LI><FONT face="Times New Roman">Added some intial interface changes to 
+      support secondary animation compression (compacting). Only API changes at 
+      present. </FONT>
+      <LI><FONT face="Times New Roman">Max block size is stored in animation 
+      header rather than calculated - caused RORC_VERSION change.</FONT> 
+      <LI><FONT face="Times New Roman">Added bunch of new files animcache, 
+      animplayer, animtolerance and framedof. All empty at the moment. Anim 
+      cache is for a new block caching system, to allow PPU decompression of 
+      compacted animation blocks. anim player, anim tolerance and frame dof are 
+      going to be new names for simple player, compression tolerance and anim 
+      dof resepectively. Old names (and files) will continue to be supported for 
+      a considerable period of time.</FONT> <BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Particles</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([112221]&nbsp; rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Fix for issue where triggering an effect 
+    event at the end of a parent's timeline would instantly go away. </FONT>
+    <LI><FONT face="Times New Roman">effectEvent-&gt;IsActive() now always 
+    returns false (so parent effect can go away if tuned to do so)</FONT> 
+    <LI><FONT face="Times New Roman">effectEvent-&gt;Stop() now sets the spawned 
+    effect's position via SetPosMatrix34 (removes pointer to the parent effect's 
+    matrix)</FONT> 
+    <LI><FONT face="Times New Roman">In this way triggered effect events will 
+    play out for their tuned duration and the artist can keep the parent around 
+    (controlling the relativitly of spawned effects) if needed.</FONT> 
+  <BR></LI></UL></LI></UL></BODY></HTML>

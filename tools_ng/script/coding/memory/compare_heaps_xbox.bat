@@ -1,0 +1,1 @@
+C:\python27\python X:/gta5/tools/script/coding/memory/compare_heaps.py --storage-details --compare "%1/Game Virtual.txt" "%1/Pool Allocator.txt" / "%2/Game Virtual.txt" "%2/Pool Allocator.txt"

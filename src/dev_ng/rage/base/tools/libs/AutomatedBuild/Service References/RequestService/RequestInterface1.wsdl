@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="HelloWorld">
+        <s:complexType />
+      </s:element>
+      <s:element name="HelloWorldResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="HelloWorldResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetOptimalCutsceneQueue">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="buildName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetOptimalCutsceneQueueResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetOptimalCutsceneQueueResult" type="tns:QueueInfo" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="QueueInfo">
+        <s:attribute name="BuildName" type="s:string" />
+        <s:attribute name="QueueFile" type="s:string" />
+        <s:attribute name="QueueLength" type="s:int" use="required" />
+      </s:complexType>
+      <s:element name="SubmitCutsceneRequests">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="user" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="requests" type="tns:ArrayOfString" />
+            <s:element minOccurs="0" maxOccurs="1" name="description" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfString">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="string" nillable="true" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="SubmitCutsceneRequestsResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="AcquireCutsceneRequests">
+        <s:complexType />
+      </s:element>
+      <s:element name="AcquireCutsceneRequestsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AcquireCutsceneRequestsResult" type="tns:CutsceneBuildRequest" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="CutsceneBuildRequest">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="m_BuildID" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="m_Cutscenes" type="tns:ArrayOfCutsceneRequest" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfCutsceneRequest">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="CutsceneRequest" nillable="true" type="tns:CutsceneRequest" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="CutsceneRequest">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="m_ID" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="m_CutscenePath" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="CommitCutsceneRequestResult">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="requestId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="success" type="s:boolean" />
+            <s:element minOccurs="0" maxOccurs="1" name="htmlFile" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CommitCutsceneRequestResultResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="CommitCutsceneRequestResultResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCutsceneDescription">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="buildId" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCutsceneDescriptionResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetCutsceneDescriptionResult" type="tns:ArrayOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="HelloWorldSoapIn">
+    <wsdl:part name="parameters" element="tns:HelloWorld" />
+  </wsdl:message>
+  <wsdl:message name="HelloWorldSoapOut">
+    <wsdl:part name="parameters" element="tns:HelloWorldResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetOptimalCutsceneQueueSoapIn">
+    <wsdl:part name="parameters" element="tns:GetOptimalCutsceneQueue" />
+  </wsdl:message>
+  <wsdl:message name="GetOptimalCutsceneQueueSoapOut">
+    <wsdl:part name="parameters" element="tns:GetOptimalCutsceneQueueResponse" />
+  </wsdl:message>
+  <wsdl:message name="SubmitCutsceneRequestsSoapIn">
+    <wsdl:part name="parameters" element="tns:SubmitCutsceneRequests" />
+  </wsdl:message>
+  <wsdl:message name="SubmitCutsceneRequestsSoapOut">
+    <wsdl:part name="parameters" element="tns:SubmitCutsceneRequestsResponse" />
+  </wsdl:message>
+  <wsdl:message name="AcquireCutsceneRequestsSoapIn">
+    <wsdl:part name="parameters" element="tns:AcquireCutsceneRequests" />
+  </wsdl:message>
+  <wsdl:message name="AcquireCutsceneRequestsSoapOut">
+    <wsdl:part name="parameters" element="tns:AcquireCutsceneRequestsResponse" />
+  </wsdl:message>
+  <wsdl:message name="CommitCutsceneRequestResultSoapIn">
+    <wsdl:part name="parameters" element="tns:CommitCutsceneRequestResult" />
+  </wsdl:message>
+  <wsdl:message name="CommitCutsceneRequestResultSoapOut">
+    <wsdl:part name="parameters" element="tns:CommitCutsceneRequestResultResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetCutsceneDescriptionSoapIn">
+    <wsdl:part name="parameters" element="tns:GetCutsceneDescription" />
+  </wsdl:message>
+  <wsdl:message name="GetCutsceneDescriptionSoapOut">
+    <wsdl:part name="parameters" element="tns:GetCutsceneDescriptionResponse" />
+  </wsdl:message>
+  <wsdl:portType name="RequestInterfaceSoap">
+    <wsdl:operation name="HelloWorld">
+      <wsdl:input message="tns:HelloWorldSoapIn" />
+      <wsdl:output message="tns:HelloWorldSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetOptimalCutsceneQueue">
+      <wsdl:input message="tns:GetOptimalCutsceneQueueSoapIn" />
+      <wsdl:output message="tns:GetOptimalCutsceneQueueSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SubmitCutsceneRequests">
+      <wsdl:input message="tns:SubmitCutsceneRequestsSoapIn" />
+      <wsdl:output message="tns:SubmitCutsceneRequestsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AcquireCutsceneRequests">
+      <wsdl:input message="tns:AcquireCutsceneRequestsSoapIn" />
+      <wsdl:output message="tns:AcquireCutsceneRequestsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CommitCutsceneRequestResult">
+      <wsdl:input message="tns:CommitCutsceneRequestResultSoapIn" />
+      <wsdl:output message="tns:CommitCutsceneRequestResultSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCutsceneDescription">
+      <wsdl:input message="tns:GetCutsceneDescriptionSoapIn" />
+      <wsdl:output message="tns:GetCutsceneDescriptionSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="RequestInterfaceSoap" type="tns:RequestInterfaceSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="HelloWorld">
+      <soap:operation soapAction="http://tempuri.org/HelloWorld" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetOptimalCutsceneQueue">
+      <soap:operation soapAction="http://tempuri.org/GetOptimalCutsceneQueue" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitCutsceneRequests">
+      <soap:operation soapAction="http://tempuri.org/SubmitCutsceneRequests" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AcquireCutsceneRequests">
+      <soap:operation soapAction="http://tempuri.org/AcquireCutsceneRequests" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CommitCutsceneRequestResult">
+      <soap:operation soapAction="http://tempuri.org/CommitCutsceneRequestResult" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCutsceneDescription">
+      <soap:operation soapAction="http://tempuri.org/GetCutsceneDescription" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="RequestInterfaceSoap12" type="tns:RequestInterfaceSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="HelloWorld">
+      <soap12:operation soapAction="http://tempuri.org/HelloWorld" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetOptimalCutsceneQueue">
+      <soap12:operation soapAction="http://tempuri.org/GetOptimalCutsceneQueue" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitCutsceneRequests">
+      <soap12:operation soapAction="http://tempuri.org/SubmitCutsceneRequests" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AcquireCutsceneRequests">
+      <soap12:operation soapAction="http://tempuri.org/AcquireCutsceneRequests" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CommitCutsceneRequestResult">
+      <soap12:operation soapAction="http://tempuri.org/CommitCutsceneRequestResult" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCutsceneDescription">
+      <soap12:operation soapAction="http://tempuri.org/GetCutsceneDescription" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="RequestInterface">
+    <wsdl:port name="RequestInterfaceSoap" binding="tns:RequestInterfaceSoap">
+      <soap:address location="http://sanb-vm1/RequestInterface.asmx" />
+    </wsdl:port>
+    <wsdl:port name="RequestInterfaceSoap12" binding="tns:RequestInterfaceSoap12">
+      <soap12:address location="http://sanb-vm1/RequestInterface.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

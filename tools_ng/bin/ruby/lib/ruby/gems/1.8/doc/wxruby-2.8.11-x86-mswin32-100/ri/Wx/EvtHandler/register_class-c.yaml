@@ -1,0 +1,12 @@
+--- !ruby/object:RI::MethodDescription 
+aliases: []
+
+block_params: 
+comment: 
+- !ruby/struct:SM::Flow::P 
+  body: Public method to register the mapping of a custom event type <tt>konstant</tt> (which should be a unique integer; one will be created if not supplied) to a custom event class <tt>klass</tt>. If <tt>meth</tt> and <tt>arity</tt> are given, a convenience evt_handler method called <tt>meth</tt> will be created, which accepts <tt>arity</tt> arguments.
+full_name: Wx::EvtHandler::register_class
+is_singleton: true
+name: register_class
+params: ( klass, konstant = nil, meth = nil, arity = nil)
+visibility: public

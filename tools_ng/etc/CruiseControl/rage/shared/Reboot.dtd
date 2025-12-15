@@ -1,0 +1,20 @@
+<project name="$(computerName) System Reboot" queue="$(queueName)" queuePriority="1">
+  <workingDirectory>c:\</workingDirectory>
+  <artifactDirectory>c:\artifacts</artifactDirectory>
+  <category>System</category>
+  <webURL>$(webURLServer)/$(computerName)%20System%20Reboot/$(webURLPage)</webURL>
+  <triggers>
+    <scheduleTrigger time="23:25" buildCondition="ForceBuild" name="Scheduled" />
+  </triggers>
+  <tasks>
+    <exec>
+      <executable>shutdown</executable>
+      <buildArgs>/r /f /c "Finishing building.  Now restarting..."</buildArgs>
+    </exec>
+  </tasks>
+  <publishers>
+    <xmllogger />
+    <statistics/>
+	<artifactcleanup cleanUpMethod="DeleteBuildsOlderThanXDays" cleanUpValue="30" />
+  </publishers>
+</project>

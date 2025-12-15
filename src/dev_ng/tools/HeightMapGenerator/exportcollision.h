@@ -1,0 +1,2 @@
+#include "../NavMeshGenerator/exportcollision.h"
+

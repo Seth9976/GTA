@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping assembly="RSG.Statistics.Domain" namespace="RSG.Statistics.Domain.Entities.GameAssets" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="Mission">
+    <!-- EntityBase Properties -->
+    <id name="Id" generator="native" />
+    <property name="CreatedOn" not-null="true" />
+
+    <!-- GameAssetBase Properties -->
+    <property name="ModifiedOn" not-null="true" />
+    <property name="Name" not-null="true" />
+    <property name="Identifier" not-null="true" index="IdentifierIdx" />
+
+    <!-- Mission Properties -->
+    <property name="Description" not-null="true" />
+    <property name="ScriptName" not-null="true" />
+    <property name="Variant" not-null="true" />
+    <property name="MissionId" not-null="false" />
+    <property name="BugstarId" not-null="false" />
+    <property name="ProjectedAttempts" not-null="true" />
+    <property name="ProjectedAttemptsMin" not-null="true" />
+    <property name="ProjectedAttemptsMax" not-null="true" />
+    <property name="AltIdentifier" not-null="true" index="AltIdentifierIdx" />
+    <many-to-one name="GameType" column="GameTypeId" not-null="true" />
+    <property name="Active" not-null="true" />
+    <property name="InBugstar" not-null="true" />
+
+    <bag name="Checkpoints" inverse="true" cascade="all">
+      <key column="MissionId" />
+      <one-to-many class="MissionCheckpoint" />
+    </bag>
+
+    <many-to-one name="Category" column="CategoryId" not-null="true" />
+    <property name="Index" column="Idx" />
+  </class>
+</hibernate-mapping>

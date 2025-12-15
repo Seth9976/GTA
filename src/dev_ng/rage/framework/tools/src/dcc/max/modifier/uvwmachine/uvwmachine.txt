@@ -1,0 +1,39 @@
+Project uvwmachine
+Template max_configurations.xml
+
+OutputFileName uvwmachine.dlm
+ConfigurationType dll
+
+WarningsAsErrors false
+WarningLevel 3
+
+Define GTA_PC
+
+IncludePath $(RS_TOOLSSRC)\GTA_tools\include
+
+EmbeddedLibAll comctl32.lib acap.lib Amodeler.lib biped.lib bmm.lib composite.lib core.lib crowd.lib CustDlg.lib edmodel.lib expr.lib flt.lib geom.lib geomimp.lib gfx.lib gup.lib IGame.lib imageViewers.lib ManipSys.lib maxnet.lib Maxscrpt.lib maxutil.lib MenuMan.lib menus.lib mesh.lib MNMath.lib Paramblk2.lib particle.lib ParticleFlow.lib physique.lib Poly.lib RenderUtil.lib rtmax.lib SpringSys.lib tessint.lib viewfile.lib zlibdll.lib
+
+Files {
+	Folder "Header Files" { 
+		MeshSelect.h
+		resource.h
+		UVWData.h
+		UVWmachine.h
+		UVWMode.h
+		UVWRestore.h
+		uvwui.h
+	}
+	Folder "Resource Files" {	
+		UVWmachine.rc
+	}
+	Folder "Source Files" {
+		DLLEntry.cpp
+		MeshSelect.cpp
+		UVWData.cpp
+		UVWmachine.cpp
+		UVWmachine.def
+		UVWMode.cpp
+		UVWRestore.cpp
+		uvwui.cpp
+	}	
+}

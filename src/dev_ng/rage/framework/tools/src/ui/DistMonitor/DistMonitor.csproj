@@ -1,0 +1,272 @@
+﻿<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.50727</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{3A1B4BEF-4181-4D1F-B514-D26F04177AAC}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>DistMonitor</RootNamespace>
+    <AssemblyName>DistMonitor</AssemblyName>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <ApplicationIcon>FARM.ICO</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>none</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>
+    </DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <UseVSHostingProcess>false</UseVSHostingProcess>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.XML" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="cController.cs" />
+    <Compile Include="cGameList.cs" />
+    <Compile Include="cMachineFarm.cs" />
+    <Compile Include="cMachineMonitor.cs" />
+    <Compile Include="Scheduler\cScheduledTask.cs" />
+    <Compile Include="Scheduler\cSchedule.cs" />
+    <Compile Include="Scheduler\cScheduledTaskManager.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Scheduler\UI\uiScheduledTaskProperties.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>uiScheduledTaskProperties.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\uiAboutBox.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>uiAboutBox.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\uiFarmLog.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>uiFarmLog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\uiFarmView.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>uiFarmView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\uiGameConfigControl.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>uiGameConfigControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\uiMachineForm.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>uiMachineForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\uiMachineView.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>uiMachineView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\uiMainForm.resx">
+      <DependentUpon>uiMainForm.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\uiOptionsForm.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>uiOptionsForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Scheduler\UI\uiSchedulerConfig.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>uiSchedulerConfig.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\uiPluginListDlg.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>uiPluginListDlg.cs</DependentUpon>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <None Include="app.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Compile Include="Scheduler\UI\uiScheduledTaskListView.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Scheduler\UI\uiScheduledTaskProperties.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Scheduler\UI\uiScheduledTaskProperties.Designer.cs">
+      <DependentUpon>uiScheduledTaskProperties.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\uiAboutBox.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\uiAboutBox.Designer.cs">
+      <DependentUpon>uiAboutBox.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\uiFarmLog.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UI\uiFarmLog.Designer.cs">
+      <DependentUpon>uiFarmLog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\uiFarmView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UI\uiFarmView.Designer.cs">
+      <DependentUpon>uiFarmView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\uiGameConfigControl.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="UI\uiGameConfigControl.Designer.cs">
+      <DependentUpon>uiGameConfigControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\uiMachineForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\uiMachineForm.Designer.cs">
+      <DependentUpon>uiMachineForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\uiMachineView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UI\uiMachineView.Designer.cs">
+      <DependentUpon>uiMachineView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\uiMainForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\uiMainForm.designer.cs">
+      <DependentUpon>uiMainForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\uiOptionsForm.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="UI\uiOptionsForm.Designer.cs">
+      <DependentUpon>uiOptionsForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Scheduler\UI\uiSchedulerConfig.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Scheduler\UI\uiSchedulerConfig.Designer.cs">
+      <DependentUpon>uiSchedulerConfig.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\uiPluginListDlg.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\uiPluginListDlg.Designer.cs">
+      <DependentUpon>uiPluginListDlg.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Data\RSN Games.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="FARM.ICO" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Base\RSG.Base.csproj">
+      <Project>{A35041D3-2E95-4FD2-A78D-B04EE739BECA}</Project>
+      <Name>RSG.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\ui\libs\RSG.Base.Forms\RSG.Base.Forms.csproj">
+      <Project>{395B8AFC-1A07-4471-B03B-7948996BDABE}</Project>
+      <Name>RSG.Base.Forms</Name>
+    </ProjectReference>
+    <ProjectReference Include="Plugins\GameInterface\GameInterface.csproj">
+      <Project>{2F580E3E-3D29-45F3-969A-022DAF0E6354}</Project>
+      <Name>GameInterface</Name>
+    </ProjectReference>
+    <ProjectReference Include="Plugins\MachineInterface\MachineInterface.csproj">
+      <Project>{ACF90C89-BD16-4E99-83FB-47B42CEFA250}</Project>
+      <Name>MachineInterface</Name>
+    </ProjectReference>
+    <ProjectReference Include="Plugins\PS3\PS3.csproj">
+      <Project>{02C4F20A-DD60-4F3A-8AB2-801A4E2C981A}</Project>
+      <Name>PS3</Name>
+    </ProjectReference>
+    <ProjectReference Include="Plugins\ToolInterface\ToolInterface.csproj">
+      <Project>{B23625F5-8D17-4C56-93FB-6EA05A42E573}</Project>
+      <Name>ToolInterface</Name>
+    </ProjectReference>
+    <ProjectReference Include="Plugins\XBox360\XBox360.csproj">
+      <Project>{0BC0D998-A3A1-48EB-8C67-2D15B4166BF7}</Project>
+      <Name>XBox360</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+  <PropertyGroup>
+    <PostBuildEvent>IF NOT EXIST $(TargetDir)\Plugins MKDIR $(TargetDir)\Plugins
+SET DST_DIR=%25RS_TOOLSBIN%25\bin\DistMonitor
+SET CORFLAGS="C:\Program Files\Microsoft Visual Studio 8\SDK\v2.0\Bin\CORFLAGS.exe"
+IF EXIST "C:\Program Files (x86)\Microsoft Visual Studio 8\SDK\v2.0\Bin\CORFLAGS.exe" (
+  SET CORFLAGS="C:\Program Files (x86)\Microsoft Visual Studio 8\SDK\v2.0\Bin\CORFLAGS.exe"
+)
+
+REM
+REM XBox 360 Plugin
+REM
+IF EXIST $(ProjectDir)\Plugins\XBox360\bin\$(ConfigurationName)\XBox360.dll COPY $(ProjectDir)\Plugins\XBox360\bin\$(ConfigurationName)\XBox360.dll $(TargetDir)\Plugins
+IF EXIST $(ProjectDir)\Plugins\XBox360\bin\$(ConfigurationName)\XBox360.pdb COPY $(ProjectDir)\Plugins\XBox360\bin\$(ConfigurationName)\XBox360.pdb $(TargetDir)\Plugins
+IF EXIST $(ProjectDir)\Plugins\XBox360\bin\$(ConfigurationName)\Interop.XDevkit.dll COPY $(ProjectDir)\Plugins\XBox360\bin\$(ConfigurationName)\Interop.XDevkit.dll $(TargetDir)\Plugins
+
+REM
+REM PS3 Plugin
+REM
+IF EXIST $(ProjectDir)\Plugins\PS3\bin\$(ConfigurationName)\PS3.dll COPY $(ProjectDir)\Plugins\PS3\bin\$(ConfigurationName)\PS3.dll $(TargetDir)\Plugins
+IF EXIST $(ProjectDir)\Plugins\PS3\bin\$(ConfigurationName)\PS3.pdb COPY $(ProjectDir)\Plugins\PS3\bin\$(ConfigurationName)\PS3.pdb $(TargetDir)\Plugins
+IF EXIST $(ProjectDir)\Plugins\PS3\bin\$(ConfigurationName)\ps3tmapiInterface.dll COPY $(ProjectDir)\Plugins\PS3\bin\$(ConfigurationName)\ps3tmapiInterface.dll $(TargetDir)\Plugins
+IF EXIST $(ProjectDir)\Plugins\PS3\bin\$(ConfigurationName)\ps3tmapiInterface.pdb COPY $(ProjectDir)\Plugins\PS3\bin\$(ConfigurationName)\ps3tmapiInterface.pdb $(TargetDir)\Plugins
+
+REM
+REM AreaTools Plugin
+REM
+IF EXIST $(ProjectDir)\Plugins\AreaTools\bin\$(ConfigurationName)\AreaTools.dll COPY $(ProjectDir)\Plugins\AreaTools\bin\$(ConfigurationName)\AreaTools.dll $(TargetDir)\Plugins
+IF EXIST $(ProjectDir)\Plugins\AreaTools\bin\$(ConfigurationName)\AreaTools.pdb COPY $(ProjectDir)\Plugins\AreaTools\bin\$(ConfigurationName)\AreaTools.pdb $(TargetDir)\Plugins
+IF EXIST $(ProjectDir)\Plugins\AreaTools\bin\$(ConfigurationName)\Data\AreaTools.xml COPY $(ProjectDir)\Plugins\AreaTools\bin\$(ConfigurationName)\Data\AreaTools.xml $(TargetDir)\Data
+
+
+REM
+IF EXIST $(ProjectDir)\Plugins\AreaTools\bin\$(ConfigurationName)\Data\AreaTools_MailingList.xml COPY $(ProjectDir)\Plugins\AreaTools\bin\$(ConfigurationName)\Data\AreaTools_MailingList.xml $(TargetDir)\Data
+REM
+IF EXIST $(ProjectDir)\Plugins\AreaTools\bin\$(ConfigurationName)\Data\AreaTools_MailingListPublic.xml COPY $(ProjectDir)\Plugins\AreaTools\bin\$(ConfigurationName)\Data\AreaTools_MailingListPublic.xml $(TargetDir)\Data
+REM
+</PostBuildEvent>
+  </PropertyGroup>
+</Project>

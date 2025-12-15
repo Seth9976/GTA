@@ -1,0 +1,54 @@
+﻿<ad:DockableContent x:Class="Rockstar.MoVE.Design.Navigator"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:core="clr-namespace:New.Move.Core;assembly=Move.Core"
+    xmlns:ad="clr-namespace:AvalonDock;assembly=AvalonDock" 
+    Name="NavigatorView"
+    Title="Navigator"
+    Width="100">
+    <ad:DockableContent.Resources>
+        <HierarchicalDataTemplate DataType ="{x:Type core:Motiontree}"
+                                  ItemsSource ="{Binding Path=Children}">
+            <Label Content="{Binding Path=Name}" 
+                   MouseLeftButtonDown="OnLeafMouseLeftButtonDown"
+                   MouseLeftButtonUp="OnLeafMouseLeftButtonUp" 
+                   MouseDoubleClick="OnLeafDoubleClicked"/>
+        </HierarchicalDataTemplate>
+        <HierarchicalDataTemplate DataType ="{x:Type core:StateMachine}"
+                                  ItemsSource ="{Binding Path=Children}">
+            <Label Content="{Binding Path=Name}" 
+                   MouseLeftButtonDown="OnLeafMouseLeftButtonDown"
+                   MouseLeftButtonUp="OnLeafMouseLeftButtonUp" 
+                   MouseDoubleClick="OnLeafDoubleClicked"/>
+        </HierarchicalDataTemplate>
+        <HierarchicalDataTemplate DataType="{x:Type core:LogicParent}"
+                                  ItemsSource="{Binding Path=Children}">
+            <Label Content="{Binding Path=Name}" 
+                   MouseLeftButtonDown="OnLeafMouseLeftButtonDown"
+                   MouseLeftButtonUp="OnLeafMouseLeftButtonUp" 
+                   MouseDoubleClick="OnLeafDoubleClicked"/>
+        </HierarchicalDataTemplate>
+        <DataTemplate DataType="{x:Type core:Logic}">
+            <Label Content="{Binding Path=Name}" 
+                   MouseLeftButtonDown="OnLeafMouseLeftButtonDown"
+                   MouseLeftButtonUp="OnLeafMouseLeftButtonUp" 
+                   MouseDoubleClick="OnLeafDoubleClicked"/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type core:SignalBase}">
+            <Label Content="{Binding Path=Name}" 
+                   MouseLeftButtonDown="OnLeafMouseLeftButtonDown"
+                   MouseLeftButtonUp="OnLeafMouseLeftButtonUp" 
+                   MouseDoubleClick="OnLeafDoubleClicked"/>
+        </DataTemplate>
+    </ad:DockableContent.Resources>
+    <Border BorderThickness="5" CornerRadius="3">
+        <Grid>
+            <TreeView x:Name="TreeView">
+                <TreeViewItem x:Name="RootTreeViewItem" Header="Root"/>
+            </TreeView>
+        </Grid>
+    </Border>
+</ad:DockableContent>

@@ -1,0 +1,118 @@
+﻿<rsg:RsMainWindow x:Class="GameViewportSample.MainWindow"
+                  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                  xmlns:rsg="http://schemas.rockstargames.com/2013/xaml/editor"
+                  xmlns:cmds="clr-namespace:GameViewportSample.Commands"
+                  xmlns:sys="clr-namespace:System;assembly=mscorlib"
+                  xmlns:msinterop="clr-namespace:RSG.Interop.Microsoft.Windows;assembly=RSG.Interop.Microsoft"
+                  Height="350"
+                  Width="525"
+                  ShowStatusText="True"
+                  StatusText="{Binding StatusText}">
+    <rsg:RsMainWindow.Resources>
+        <BitmapImage x:Key="InfoIcon"
+                     UriSource="Resources/info16.png" />
+        <BitmapImage x:Key="BrowseIcon"
+                     UriSource="Resources/browse16.png" />
+
+        <ObjectDataProvider x:Key="VirtualKeys"
+                            MethodName="GetValues"
+                            ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type TypeName="msinterop:VirtualKey" />
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+    </rsg:RsMainWindow.Resources>
+    
+    <Grid DockPanel.Dock="Top"
+          Margin="5">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+            
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        
+        <!-- Game Executable Row -->
+        <TextBlock Text="Game Executable:"
+                   Grid.Row="0"
+                   Grid.Column="0"
+                   VerticalAlignment="Center" />
+            
+        <TextBox Grid.Row="0"
+                 Grid.Column="1"
+                 Margin="3"
+                 Text="{Binding GameExecutable}"/>
+
+        <Button Grid.Row="0"
+                Grid.Column="2"
+                Width="24"
+                Height="24"
+                Padding="0"
+                Command="{x:Static cmds:GameViewportSampleCommands.Browse}">
+            <Button.Content>
+                <rsg:RsThemeImage IconBitmap="{StaticResource BrowseIcon}" />
+            </Button.Content>
+        </Button>
+
+        <!-- Game Commandline Arguments Row -->
+        <TextBlock Text="Game Arguments:"
+                   Grid.Row="1"
+                   Grid.Column="0"
+                   VerticalAlignment="Center" />
+        
+        <TextBox Grid.Row="1"
+                 Grid.Column="1"
+                 Margin="3"
+                 Text="{Binding GameArguments}" />
+        
+        <rsg:RsThemeImage Grid.Row="1"
+                          Grid.Column="2"
+                          IconBitmap="{StaticResource InfoIcon}"
+                          VerticalAlignment="Center"
+                          HorizontalAlignment="Center"
+                          ToolTip="Note that providing -rag or -raguseownwindow will mean that this won't work.  Additionally -setHwndMain will automatically added to the commandline to feed the appropriate HWND in." />
+        
+        <!-- Launch Game Row -->
+        <Button Grid.Row="2"
+                Grid.ColumnSpan="3"
+                Width="150"
+                Margin="3"
+                Content="Launch Game"
+                Command="{x:Static cmds:GameViewportSampleCommands.LaunchGame}" />
+        
+        <!-- Game Viewport Row -->
+        <rsg:RsGameViewportHost Grid.Row="3"
+                                Grid.ColumnSpan="3"
+                                Name="GameViewport"
+                                FillColour="DarkOliveGreen"
+                                Focusable="True" />
+        
+        <!-- Keyboard Input Row -->
+        <TextBlock Text="Send Key:"
+                   Grid.Row="4"
+                   Grid.Column="0"
+                   VerticalAlignment="Center" />
+
+        <StackPanel Orientation="Horizontal"
+                    Grid.Row="4"
+                    Grid.Column="1"
+                    Margin="3">
+            <rsg:RsComboBox ItemsSource="{Binding Source={StaticResource VirtualKeys}}"
+                            SelectedItem="{Binding SelectedKey}"
+                            Width="150" />
+            
+            <Button Content="Send to Game"
+                    Margin="5,0,0,0"
+                    Command="{x:Static cmds:GameViewportSampleCommands.SimulateKeyPress}" />
+        </StackPanel>
+        
+    </Grid>
+</rsg:RsMainWindow>

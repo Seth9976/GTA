@@ -1,0 +1,164 @@
+﻿<rsg:RsWindow x:Class="DialogueStar.DialogueProjectWizard"
+              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:res="clr-namespace:DialogueStar.Resources"
+              xmlns:rsg="http://schemas.rockstargames.com/2013/xaml/editor"
+              Title="Standard Dialogue Project Wizard"
+              Width="725"
+              Height="275"
+              CanMaximiseWindow="False"
+              CanMinimiseWindow="False"
+              ResizeMode="NoResize"
+              ShowInTaskbar="False"
+              WindowStartupLocation="CenterOwner">
+
+    <DockPanel Margin="0,3,0,0">
+        <Grid Margin="0,0,0,0"
+              Background="{rsg:ThemeResource ItemsBackgroundKey}"
+              DockPanel.Dock="Bottom">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="6" />
+            </Grid.RowDefinitions>
+            <UniformGrid Grid.Row="0"
+                         Grid.Column="3"
+                         Margin="0,6,0,0"
+                         HorizontalAlignment="Right"
+                         Columns="2"
+                         Rows="1">
+                <Button Margin="0,0,6,0"
+                        Command="{x:Static rsg:RockstarViewCommands.ConfirmDialog}"
+                        Content="{x:Static res:DialogueProjectWizardResources.OkButtonContent}" />
+                <Button Margin="0,0,6,0"
+                        Command="{x:Static rsg:RockstarViewCommands.CancelDialog}"
+                        Content="{x:Static res:DialogueProjectWizardResources.CancelButtonContent}" />
+            </UniformGrid>
+        </Grid>
+
+        <Grid DockPanel.Dock="Top">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <TextBlock Grid.Row="0"
+                       Margin="12,6,6,25"
+                       HorizontalAlignment="Stretch"
+                       Text="{x:Static res:DialogueProjectWizardResources.Introduction}"
+                       TextWrapping="Wrap" />
+
+            <StackPanel Grid.Row="1"
+                        Grid.Column="0"
+                        Margin="12,0,0,0"
+                        Orientation="Horizontal">
+                <RadioButton Name="UseLocalFileOption"
+                             Content="{x:Static res:DialogueProjectWizardResources.UseLocalFileButtonContent}"
+                             GroupName="Location"
+                             IsChecked="True"
+                             IsThreeState="False" />
+                <RadioButton Name="UpgradeOption"
+                             Margin="20,0,0,0"
+                             Content="{x:Static res:DialogueProjectWizardResources.UpgradeButtonContent}"
+                             GroupName="Location"
+                             IsThreeState="False" />
+            </StackPanel>
+
+            <Grid Grid.Row="2"
+                  Margin="0,25,0,0">
+                <Grid.Style>
+                    <Style TargetType="Grid">
+                        <Setter Property="Visibility"
+                                Value="Collapsed" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding ElementName=UseLocalFileOption,
+                                                           Path=IsChecked}"
+                                         Value="True">
+                                <Setter Property="Visibility"
+                                        Value="Visible" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Grid.Style>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Row="0"
+                           Grid.Column="0"
+                           Margin="12,0,0,0"
+                           VerticalAlignment="Center"
+                           Text="{x:Static res:DialogueProjectWizardResources.ConfigPathLabel}" />
+                <TextBox Name="ConfigFileTextBox"
+                         Grid.Row="0"
+                         Grid.Column="1"
+                         Margin="39,0,0,0"
+                         IsReadOnly="True" />
+                <Button Grid.Row="0"
+                        Grid.Column="2"
+                        Margin="14,0,6,0"
+                        Click="OnBrowseButtonClicked"
+                        Content="{x:Static res:DialogueProjectWizardResources.BrowseButtonContent}" />
+            </Grid>
+
+            <Grid Grid.Row="2"
+                  Margin="0,25,0,0">
+                <Grid.Style>
+                    <Style TargetType="Grid">
+                        <Setter Property="Visibility"
+                                Value="Collapsed" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding ElementName=UpgradeOption,
+                                                           Path=IsChecked}"
+                                         Value="True">
+                                <Setter Property="Visibility"
+                                        Value="Visible" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Grid.Style>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Row="0"
+                           Grid.Column="0"
+                           Margin="12,0,0,0"
+                           VerticalAlignment="Center"
+                           Text="{x:Static res:DialogueProjectWizardResources.OldConfigPathLabel}" />
+                <TextBox Name="OldConfigFileTextBox"
+                         Grid.Row="0"
+                         Grid.Column="1"
+                         Margin="39,0,0,0"
+                         IsReadOnly="True" />
+                <Button Grid.Row="0"
+                        Grid.Column="2"
+                        Margin="14,0,6,0"
+                        Click="OnOldBrowseButtonClicked"
+                        Content="{x:Static res:DialogueProjectWizardResources.BrowseButtonContent}" />
+
+
+                <TextBlock Grid.Row="1"
+                           Grid.Column="0"
+                           Margin="12,10,0,0"
+                           VerticalAlignment="Center"
+                           Text="{x:Static res:DialogueProjectWizardResources.NewConfigPathLabel}" />
+                <TextBox Name="NewConfigFileTextBox"
+                         Grid.Row="1"
+                         Grid.Column="1"
+                         Margin="39,10,0,0"
+                         IsReadOnly="True" />
+            </Grid>
+        </Grid>
+    </DockPanel>
+</rsg:RsWindow>

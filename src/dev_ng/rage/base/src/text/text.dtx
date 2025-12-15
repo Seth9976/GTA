@@ -1,0 +1,179 @@
+
+@@Overview
+* Origin Of Module Name *
+Text stands for "TEXT handling".
+
+* Overview *
+The text module renders strings in the game that are visible to the player.  It handles unicode strings which makes localization a lot easier!
+
+Goals and Requirements of the text library and its accompanying tools:
+
+* Simple tools and methods for clients and subcontractors to create string tables for translation of text used in games.
+* Quality rendering of multiple character sets and versatility for programmers to add effects and other features to text.
+* Tools for artists to generate new characters and fonts should be straightforward and effective.
+* Text rendering software should perform efficiently and make optimal usage of hardware resources of target platforms.
+* Interface for multiple language translation and rendering must be easy for programmers to integrate into existing code, and require minimal additional programming support to add new languages and fonts.
+* The system should make the best use of existing tools and code when possible, rather than reinventing technologies.
+
+*StringTable*
+All visible strings are stored in one more files that we refer to as "stringtables".  The original source file of a stringtable is a .xls, which is 
+editable in Microsoft Excel.  Here's part of an example stringtable loaded in Microsoft Excel:
+
+<IMAGE text_stringtable_ex>
+
+Here's an explanation for each of the columns in a stringtable:
+
+<TABLE>
+Column Name                Description
+--------------------       ----------------------------------------
+identifier                 This is what the game code refers to when displaying the actual string
+font                       The font that we use to display the string	
+language                   The language of the displayed string
+string                     The actual string that gets displayed in the game
+scale x                    The x scale of the displayed string (float)
+scale y                    The y scale of the displayed string (float)
+offset x                   The x offset of the displayed string (integer)
+offset y                   The y offset of the displayed string (integer)
+flags                      is 1 if the string should be added to the stringtable 
+</TABLE>
+
+Here's the list of language codes that the text library supports:
+
+<TABLE>
+Language Code              Language
+--------------------       ----------------------------------------
+en                         English
+es                         Spanish
+fr                         French
+de                         German
+it                         Italian
+pt                         Portugese
+jp                         Japanese
+ch                         Chinese
+ko                         Korean
+no                         Norwegian
+</TABLE>
+
+*Exporting a String Table*
+Exporting a string table is a 3 step process:
+	# modify <c><i>your_string_table</i>.xls</c>.  Save after you are done.
+	# save as <c><i>your_string_table</i>.txt</c>.  This file will be used to create the final .strtbl file.
+	# Run "<c>mkstrtbl.exe <i>your_string_table</i>.txt <i>your_string_table</i>.strtbl</c>".  This will create the file <i>your_string_table</i>.strtbl</c> which is read by the game engine. (<c>mkstrtbl.exe</c> is in the <c>agetools/texttools</c> directory.)
+
+*Simple Example*
+Here's an example of the code using the text module to draw a string on screen:
+
+<CODE>
+	const char *string="This is a test of the emergency broadcast system.  This is only a test.";
+
+	txtStringTex stringTex(string);
+	stringTex.Draw(mX,mY,&cursor);
+
+	txtFontTex* mFont=txtGetFontTex(kDefaultFont);
+	mFont->DrawCursor(float(mX),float(mY),&cursor);
+
+	cursor.SetCursor(mCursorX,mCursorY);
+	mFont->DrawExtents(float(mX),float(mY),A2W(string),1.f,1.f,&cursor);
+</CODE>
+
+@@Fonttool
+	The fonttool can create raster images that are usable by the text module.  Here's a screen shot of the fonttool in action:
+
+<IMAGE text_fonttool_main>
+
+@@Example Usage
+<GROUP Fonttool>
+Here's an example of creating a Japanese font from a string table.
+
+@@Step 1
+<GROUP Example Usage>
+
+Here we describe how to load the stringtable.
+
+* Loading the Stringtable *
+Click on the "Load..." button in the "String Table" section.  You should see a dialog box that looks like this:
+
+<IMAGE text_fonttool_load> 
+
+Select your unicode .txt that you saved from the excel .xls file.  This will load all of the strings contained within the stringtable.
+
+@@Step 2
+<GROUP Example Usage>
+
+Here we describe how to create the image that will hold the font glyphs.
+
+* Creating the Font Image *
+Select the "New..." button in the "Font" group.  This should bring up a dialog box that looks like this:
+
+<IMAGE text_fonttool_newfont> 
+
+Select the font image size that you think will fit all of the characters that will be used in the font.  The "Image Width" can be between 2-800, and 
+the "Image Height" can be between 2-1600.
+
+@@Step 3
+<GROUP Example Usage>
+
+Here we describe how to make the grid for the font glyphs.
+
+
+* Making the Glyph Grid *
+Click on the "Make Grid..." button.  Make sure that "Regenerate Alphabet" is selected.
+Since we're outputting a Japanese font, we obviously don't want to export every single Kanji character so we make sure that 
+"Certain strings in String Table" is checked.  To select those strings, make sure that the combo box lists the font that is used for just those strings:
+
+<IMAGE text_fonttool_makegrid> 
+
+At this point the screen should fill with a yellow and green grid:
+
+<IMAGE text_fonttool_gridresult>
+
+@@Step 4
+<GROUP Example Usage>
+Here we describe how to pick the font to use to generate the raster font.
+
+* Picking the Font *
+Click on the "Pick Font..." button in the "Font" group, and you should see a dialog box like this:
+
+<IMAGE text_fonttool_fontselect>
+
+I've selected "Arial Unicode MS" since I'm doing a Japanese font.
+Click on "Draw All" and you should see your font glyphs appear on screen:
+
+<IMAGE text_fonttool_drawall>
+
+Click on the "Resize All" button in the "Font" group, and you should notice that the boxes around the gylphs will shrink to surround the glyph 
+as close as possible:
+
+
+<IMAGE text_fonttool_resizeall>
+
+
+@@Step 5
+<GROUP Example Usage>
+
+Here we describe how to save and export the raster font.
+
+* Saving and Exporting *
+Click on the "Save..." button in the font group.  This will bring up a dialog box that allows you to select where the .fontproj file should be saved to:
+
+<IMAGE text_fonttool_fontproj> 
+
+Click on the "Export..." button in the font group.  This will bring up a dialog box that allows you to select where the .fonttex and the .tex files should be saved to:
+
+<IMAGE text_fonttool_fonttex> 
+
+Click on the combo box next labeled "Language" and select any language so you can see an example of what the generated strings would look like:
+
+<IMAGE text_fonttool_language> 
+
+@@Components
+Insert component information here.
+
+@@Relationships
+Insert text with inheritance and dependency info for the
+classes in this library.  Ideally, include UML diagrams
+(as a GIF) followed by any additional explanations.
+
+@@Working Examples
+testwhatever.cpp tests whatever.
+

@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping assembly="RSG.Statistics.Domain" namespace="RSG.Statistics.Domain.Entities.GameAssetStats" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="DrawableLodStat">
+    <!-- DomainEntityBase Properties -->
+    <id name="Id" generator="native" />
+    <property name="CreatedOn" not-null="true" />
+
+    <!-- DrawableLodStat Properties -->
+    <many-to-one name="ArchetypeStat" column="ArchetypeStatId" not-null="true" />
+    <property name="Name" not-null="true" />
+    <property name="LodDistance" not-null="true" />
+    <property name="PolygonCount" not-null="true" />
+    <many-to-one name="LodLevel" column="LodLevelId" not-null="true" />
+  </class>
+</hibernate-mapping>

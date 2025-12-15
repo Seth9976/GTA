@@ -1,0 +1,106 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{C27B95AD-27C9-4AE7-9624-023DE536221A}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RSG.AssetBuildMonitor.ViewModel</RootNamespace>
+    <AssemblyName>RSG.AssetBuildMonitor.ViewModel</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AssetBuildHistoryViewModel.cs" />
+    <Compile Include="AssetBuildItemViewModel.cs" />
+    <Compile Include="AssetBuildMonitorViewModelBase.cs" />
+    <Compile Include="HostDocumentItem.cs" />
+    <Compile Include="Icons.cs" />
+    <Compile Include="IDialogServices.cs" />
+    <Compile Include="Project\HostNode.cs" />
+    <Compile Include="Project\ProjectNode.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\libs\RSG.Base\RSG.Base.csproj">
+      <Project>{b7441053-e1c0-47de-b9b1-3b1e8f1f46ee}</Project>
+      <Name>RSG.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\libs\RSG.Configuration\RSG.Configuration.csproj">
+      <Project>{b1b3a5e2-b31a-4801-86f9-561fd0c3f873}</Project>
+      <Name>RSG.Configuration</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\libs\RSG.Interop.Bugstar\RSG.Interop.Bugstar.csproj">
+      <Project>{abef8fcc-bb7e-4498-9fb4-a0e5126e2545}</Project>
+      <Name>RSG.Interop.Bugstar</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Libs\Models\RSG.Project.Model\RSG.Project.Model.csproj">
+      <Project>{bcb786a8-3e71-439f-9820-bc67d35c387b}</Project>
+      <Name>RSG.Project.Model</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Libs\RSG.Pipeline.Services.Engine\RSG.Pipeline.Services.Engine.csproj">
+      <Project>{270dbeea-8b3d-4625-abbd-f8d9cbeddb38}</Project>
+      <Name>RSG.Pipeline.Services.Engine</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Libs\RSG.Services.Configuration\RSG.Services.Configuration.csproj">
+      <Project>{327d8793-55e0-4a47-a6ff-2ea2648a0b8e}</Project>
+      <Name>RSG.Services.Configuration</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RSG.Editor.Controls.Dock\RSG.Editor.Controls.Dock.csproj">
+      <Project>{0a91c0a2-b22c-46d3-975f-ac2a86eab88b}</Project>
+      <Name>RSG.Editor.Controls.Dock</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RSG.Editor\RSG.Editor.csproj">
+      <Project>{98738eba-2919-433a-a584-94f074cd463a}</Project>
+      <Name>RSG.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RSG.Project.ViewModel\RSG.Project.ViewModel.csproj">
+      <Project>{3f88ee60-4926-45d8-8f38-d48e58cb666c}</Project>
+      <Name>RSG.Project.ViewModel</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <Resource Include="Resources\HostNode.png" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

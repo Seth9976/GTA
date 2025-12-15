@@ -1,0 +1,628 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR257 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.2900.3199" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Michael Erickson<BR><B>Sent:</B> Thursday, December 06, 2007 
+4:03 PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> 
+RAGE - WR257 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P><FONT face="Times New Roman">RAGE users,</FONT> </P>
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the WR257 release of RAGE.&nbsp; This 
+list is intended to capture changes that end-users of Rage should be aware of – 
+e.g. changes to API, functionality, module structure, resource versions, 
+command-lines, code semantics, supported external tools, etc.</FONT></P>
+<P><FONT 
+face="Times New Roman">_____________________________________________</FONT> </P>
+<P><B><FONT face=Arial color=#0000ff>Miscellaneous</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([125024]&nbsp; console io 
+  plugins cell gcm include gcm_tool loopback bin Cg cgb lib etc)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">SDK 210 including rockstar hacks merged in. 
+    </FONT>
+    <LI><FONT face="Times New Roman">FIFO in VRAM currently disabled. Don't 
+    think anybody is using it anyway. Verified that GCM Replay still works. 
+    </FONT>
+    <LI><FONT face="Times New Roman">Supports context-free spu thread group, 
+    saving 1300k. Virtual memory is enabled now, saving 3M for savegame memory 
+    container (some stuttering though). </FONT>
+    <LI><FONT face="Times New Roman">Mutlistream libs are actually from the 
+    recent 200.007 release because the 210 version had some debug spew left on 
+    accidentally. </FONT>
+    <LI><FONT face="Times New Roman">Also had to hack the main linker script so 
+    that gnu ld still works properly. Includes libsn version 21 (previous was 
+    20) because that's what North already switched to and I don't want any 
+    regressions. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">([124629]&nbsp; system)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 124627 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 124627 by 
+    etherton@sanw-detherton on 2007/12/01 13:38:21 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Enabled virtual memory on 
+      PS3 build. Requires setting CELL_SDK_VERSION (in 
+      /usr/local/cell/target/common/include/sdk_version.h) to 0x200007 or 
+      greater, and the secret 200.007 flash rom. When it's enabled, there is no 
+      memory container overhead, returning 3M to the streaming virtual heap. 
+      </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>MEMORY_CONTAINER_SIZE is no 
+      longer used. On "legacy" (pre-200.007) code we always reserve 3M for it 
+      from the system budget. Now you configure the memory overhead via 
+      EXTERNAL_HEAP_SIZE (expressed in kilobytes, but currently rounded up to 
+      megabytes before being used, so watch out), which is virtual memory backed 
+      by the same amount of physical memory, except when memory containers are 
+      being used for system utilities. Note that at some point we could 
+      intentionally back the virtual memory with LESS physical memory on beta 
+      builds, but I want to avoid that for now. You also specify 
+      THREAD_STACK_SIZE (in kilobytes) which is the amount of memory we subtract 
+      off of the initial OS remaining before we start suballocating. This should 
+      be a mutiple of 64k </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>When VM is active, 
+      sysMemPhysicalAllocate suballocates the virtual memory heap in a rather 
+      stupid fashion; only 16 blocks are supported, and they must be freed in 
+      reverse order. The memory container manager automatically returns physical 
+      memory to the pool before allocating a container, and takes it back after 
+      freeing the container.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>Also ripped out GCM dynamic 
+      fifo code, it's complicated and unnecessary now.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([124622]&nbsp; system)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 124621 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 124621 by 
+    etherton@sanw-detherton on 2007/12/01 09:58:05 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Reworked startup code so 
+      that system memory allocations done by SPURS are done before we set up our 
+      game heap. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>This means that the only 
+      memory we have to account for now is thread stacks, non-game heaps 
+      (SimpleAllocator's such as those used by audio, networking, and MC4 
+      ambient traffic), and the savegame memory container.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>I'm probably going to make 
+      all non-game heaps backed by virtual memory soon, so that the savegame 
+      memory container becomes "free".</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([125083]&nbsp; 
+  rageBuildTasks)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">BUGS FIXED</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">The warnings and errors of a solution 
+      compile weren't all getting into the log file's Errors summary section 
+      properly. </FONT>
+      <LI><FONT face="Times New Roman">When resolving a .vcproj primary 
+      filename, some variable replacements needed a trailing 
+      Path.DirectorySeparatorChar. </FONT>
+      <LI><FONT face="Times New Roman">The Configuration isn't always the 
+      directory in which to find the output binaries for a .vcproj. Sometimes 
+      it's just the first or the last part. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added MAX8_DIR, MAX9_DIR, RAGE_DIR, and 
+      RAGE_ROOT_FOLDER environment variables to .vcproj primary filename 
+      resolution. </FONT>
+      <LI><FONT face="Times New Roman">If the configuration appears to be for 
+      3dsMax, look for .dlm files to copy.</FONT> 
+      <LI><FONT face="Times New Roman">If the configuration appears to be for 
+      Maya, look for .mll files to copy.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>[124913]&nbsp; 
+  rageBuildTasks)</FONT><B></B> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>CHANGES</FONT></B> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added DeleteOldFolders task 
+      </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Better "disk full" 
+      detection in the MakeZip task. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Cleaned up some more log 
+      messages.</FONT><B> </B>
+      <LI><FONT face="Times New Roman" color=#000000>CopySolutionBinaries should 
+      also look for .pdb files so that we may have debugging information for 
+      .Net applications.</FONT><B> </B></LI></UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>API CHANGES</FONT></B> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added LogNumberThreshhold 
+      property to ArchiveLogs task to control how many logs there must be before 
+      an archive is made. The default is 1000.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([124816]&nbsp; system)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>API 
+    Changes</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added facility for doing 
+      DMA data breakpoints. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Call 
+      sysSetDmaDataBreakpoint() with a local store address and a size, and the 
+      SPU program will break any time a DMA transfer is about to overwrite that 
+      memory. Clear the breakpoint with sysClearDmaDataBreakpoint.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>__DEV only.</FONT> 
+    </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([124761]&nbsp; 
+  rageBuildTasks)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>CHANGES</FONT></B><FONT 
+    face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added MakeZip task </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Added ArchiveLog task 
+      </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Added CopyFolder task (the 
+      built-in Delete and Copy tasks just weren't working for me in my test 
+      MsBuild project).</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>Adjusted some of the 
+      message spew in SyncPerforce.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([125266]&nbsp; 
+  rageBuildTasks)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">BUGS FIXED</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Found and fixed a lot of 
+      cases where the primary output filename was not being discovered. 
+      </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>CHANGES</FONT></B><FONT 
+    face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>In 
+      RageTaskBase.BuildLogFileName(), change all spaces to underscores. 
+      </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([125270]&nbsp; 
+  rageBuildTasks)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>API 
+    CHANGES</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added ContinueOnError 
+      property. Set to true so that Execute() returns true if even errors were 
+      found.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>[125331]&nbsp; grcore 
+  system</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 125329 
+    ====</FONT></B> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Change 125329 by 
+      etherton@sanw-detherton on 2007/12/06 08:52:58 </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>FIFO in VRAM back in again. 
+      Requires latest from /usr/local/cell. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 125330 
+    ====</FONT></B> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Change 125330 by 
+      etherton@sanw-detherton on 2007/12/06 08:54:18 </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Simplified VM interface 
+      slightly, now internally rounds the requested physical size up to the next 
+      multiple of 32M for the virtual size. Allows heap to get larger than 32M 
+      now. </FONT><BR><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tools</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([124302]&nbsp; rageLuaScriptHost) added 
+  rageLuaConfig. makes it simple to get arrays of tables of data from lua 
+  scripts. property entries can be fixed values or function calls that are 
+  evaluated as the config is read. </FONT>
+  <LI><FONT face="Times New Roman">([124319]&nbsp; rageColladaLib) Adding 
+  support for exporter mover animation data, as well as allowing the use of 
+  animation control files.</FONT> 
+  <LI><FONT face="Times New Roman">([124541]&nbsp; ColladaMax Rage) Adding 
+  support for exporting Rage Materials (preset-based) from the COLLADA Max 
+  exporter.</FONT> 
+  <LI><FONT face="Times New Roman">([124394]&nbsp; rageBuildTasks 
+  rageUsefulCSharpToolClasses)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">A lot of additions and clean up to the 
+      Task message logs. </FONT>
+      <LI><FONT face="Times New Roman">SyncPerforce is complete and tested. Set 
+      the ChangesFilename property to optionally write out a log of the changes 
+      (since the last time the file was written), such as 
+      InformationAboutThisBuildOfTools.html. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">BUG FIXES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">In 
+      rageExecuteCommand.GetLogAsHtmlString() and GetLogFilename(), check if the 
+      rageHtmlLog is non-null before accessing it. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Changed BuildSolution.UseDevenv to 
+      CompileWithDevenv for clarity. </FONT>
+      <LI><FONT face="Times New Roman">Added RageTaskBase.ShouldKeepBuildLog() 
+      as a clear way to check if the build log should be kept or deleted (like, 
+      after it is emailed when errors are found).</FONT> 
+      <LI><FONT face="Times New Roman">Changed 
+      ragePerforce.CommonPerforceOptions property to public.</FONT> 
+  </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([125197]&nbsp; ColladaMax 
+  Rage)</FONT> <FONT face="Times New Roman">Adding support for exporting 3ds MAX 
+  RAGE Collision Primitives. </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>([125212]&nbsp; 
+  rageShaderMaya)</FONT> <FONT face="Times New Roman">Added SaveTo and NewMtl 
+  commands</FONT> <BR><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Vector</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([124432]&nbsp; sample_vectormath RageCore 
+  vectormath rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Updated mathops comments. </FONT>
+    <LI><FONT face="Times New Roman">Seems that vrlimi was not being used in the 
+    FastPermute generations.. don't know how I missed this bug in the 
+    generator!! Fixed, and PermuteTwo&lt;&gt;()'s are now 3 instructions at most 
+    on XBox360 (down from 6!). </FONT>
+    <LI><FONT face="Times New Roman">Vectorized a random part of 
+    rmptfx/collisionmap, seemed like it could use it... </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">...which led to the addition of a 
+      3-component GetFromTwo&lt;&gt;() permute func. (&lt;Vec3V,Vec3V&gt; --&gt; 
+      &lt;Vec3V&gt;). "Not caring" about what goes in the w component allows me 
+      to choose the "best w" for certain specializations that translate to nice 
+      1-instruction V4PermuteTwo&lt;&gt;()'s in a lot of cases (see 
+      classfreefuncsv.inl changes). </FONT>
+      <LI><FONT face="Times New Roman">Note that RageCore has changed (just 
+      removed 3 files from vectormath). </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([124321]&nbsp; vectormath triggraphs)</FONT> 
+
+  <UL>
+    <LI><FONT face="Times New Roman">Added CanonicalizeAngle() to supplement the 
+    fast trig functions that require a restricted input. (Yes, running 
+    vectorized CanonicalizeAngle() w/vectorized SinFast() is still faster than 
+    vectorized Sin() alone). </FONT>
+    <LI><FONT face="Times New Roman">Added graph for aforementioned. </FONT>
+    <LI><FONT face="Times New Roman">Added unit test for aforementioned.</FONT> 
+    <LI><FONT face="Times New Roman">Updated readme.</FONT> 
+<BR><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Graphics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([125062]&nbsp; grcore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Automatic gamma conversion for render 
+    targets. </FONT>
+    <LI><FONT face="Times New Roman">Support for resolving MSAAed depth 
+    buffers.</FONT> 
+    <LI><FONT face="Times New Roman">Support for a shared front and back depth 
+    buffer (stored in a memory pool).</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([124707]&nbsp; spatialdata 
+  RageGraphics2)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 124426 
+    ===</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 124426 by 
+    mkrehan@SANW-MKREHAN on 2007/11/29 19:38:33 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added shaft_inline.h and 
+      inlined a few functions. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Not only will this bring 
+      the obvious benefits of inlining, it will also allow the compiler to skip 
+      the sometimes expensive calculation of the return value if it is not used 
+      in the first place. </FONT></LI></UL>
+    <LI><FONT face="Times New Roman" color=#000000>appr/rs </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([124708]&nbsp; 
+  spatialdata)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 124593 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 124593 by 
+    mkrehan@SANW-MKREHAN on 2007/11/30 18:41:30 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Users can enter a substring 
+      that will filter out all elements in the 2D visualization. As per Russ' 
+      suggestion.</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman" color=#000000>appr/rs</FONT> 
+  <BR><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Scripting</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([124564]&nbsp; ragScriptDebugger 
+  ragScriptEditor)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">BUGS FIXED</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">If we could not open/parse the settings 
+      file for the version number, or we could not read the settings from the 
+      file, there's no reason we have to exit the </FONT>
+      <LI><FONT face="Times New Roman">If we don't have a settings file, or we 
+      could not read the settings from the file, there's no reason we can't 
+      still use the SandDock layout information if we have it. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">If save settings file fails, allow the 
+      user to Abort, Retry, or Ignore </FONT>
+      <LI><FONT face="Times New Roman">If save settings file succeeds, verify 
+      its contents, and allow the user to Abort, Retry, or Ignore if the 
+      verification fails.</FONT> 
+      <LI><FONT face="Times New Roman">Updated ScriptEditorControl's load layout 
+      error dialogs to stay in sync with the main application.</FONT> 
+      <BR><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>AI</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([125172]&nbsp; ainav)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 125157 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 125157 by 
+    fredrik@sanw-ffarnstrom on 2007/12/05 10:18:10 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Changed 
+      navNodeStorageBinHeap::FindAllNodesInClosedSet() so that it can return the 
+      nodes in the order that they were added to the storage. Before, it was 
+      using an iterator on its map with a node ID key, so the nodes would be 
+      returned in some fairly pseudo-random order (or sorted by node ID if the 
+      option to use a binary tree was enabled) . Since the indices are assigned 
+      as the nodes get inserted, it initially seemed odd that I even wrote the 
+      code to involve the map, but it turned out that the navNodeIDs for the 
+      nodes are not stored anywhere else. The new implementation still uses the 
+      iterator to populate a temporary array for mapping node index to 
+      navNodeID, and then iterates sequentially by node index and looks up the 
+      navNodeID. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Unfortunately (but not 
+      surprisingly) the new method is a bit slower. Only about 10-20% in most 
+      cases I saw, but still enough to convince me to add a function argument to 
+      select between the two versions. </FONT>
+      <LI><B><FONT face="Times New Roman" color=#000000>API 
+      changes</FONT></B><FONT face="Times New Roman" color=#000000></FONT> 
+      <UL>
+        <LI><FONT face="Times New Roman" color=#000000>Added an optional bool 
+        parameter to navNodeStorage::FindAllNodesInClosedSet(), which if not set 
+        preserves existing behavior. If anyone have a subclass of 
+        navNodeStorage, you may need to modify it to compile (also - please let 
+        me know that you do, as I'm strongly considering collapsing 
+        navNodeStorageBinHeap and navNodeStorage and get rid of the 
+        virtuals).</FONT> <BR><BR></LI></UL></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Resourcing / Paging / Streaming</FONT><FONT 
+face="Times New Roman" color=#0000ff></FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([124620]&nbsp; paging system)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 124524 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 124524 by 
+    etherton@sanw-detherton on 2007/11/30 13:46:32 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added 
+      CHECKPOINT_SYSTEM_MEMORY macro which documents changes to "slop" OS 
+      memory. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Added calls during thread 
+      creation and SPURS setup. (SPURS costs us about 1700k right now). Also 
+      explicitly track the total amount of memory consumed by thread stacks at 
+      present -- it's around a megabyte for MC4.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>Cut the pgStreamer worker 
+      thread stack size in half on PS3, because zlib is done on the SPU so we 
+      don't need as much stack space.</FONT> <BR><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Networking</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([124785]&nbsp; rline 
+  sample_snet)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Added handling of 
+    rlGamespySakeRequests in the event of linkdeath. The requests register 
+    themselves with rlGamespy when Start()-ed, and unregister themselves in 
+    their Finish(). rlGamespy handles checking for timed out requests (like if 
+    for some reason an HTTP request stalls for 30 seconds, which has happened on 
+    staging). Changed the userdata given to request callbacks from a pointer to 
+    the request to an ID, from which the request is looked up from rlGamespy; 
+    this was necessary because Sake provides no mechanism to cancel a request 
+    (even if the cable is pulled). </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Added 
+    rlGamespySakeRequest::Cancel(), to allow cancelling requests. 
+</FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([124866]&nbsp; net)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 124859 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 124859 by 
+    kbaca@KEVINBACA-001 on 2007/12/04 03:53:51 </FONT>
+    <UL>
+      <LI><B><FONT face="Times New Roman" color=#000000>API 
+      CHANGES</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman" color=#000000>netConnectionManager 
+        </FONT>
+        <LI><FONT face="Times New Roman" color=#000000>Update() now returns void 
+        instead of bool. The boolean was pointless. 
+  </FONT></LI></UL></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([124867]&nbsp; rline 
+  snet)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 124862 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 124862 by 
+    kbaca@KEVINBACA-001 on 2007/12/04 04:27:26 </FONT>
+    <UL>
+      <LI><B><FONT face="Times New Roman" color=#000000>API 
+      CHANGES</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman" 
+        color=#000000>rlSession<BR>=========<BR>Removed CREATE_PRIVATE create 
+        flag. This can be achieved by using all private slots. </FONT>
+        <LI><FONT face="Times New Roman" color=#000000>Added CREATE_NO_PRESENCE 
+        create flag. This permanently disables JVP and invites on a session. 
+        This must be used on all but one session when multiple sessions will be 
+        maintained simultaneously, as only one session can have presence 
+        enabled. </FONT>
+        <LI><FONT face="Times New Roman" color=#000000>Added 
+        CREATE_INVITES_DISABLED create flag. This creates a session with invites 
+        disabled. Invites can later be re-enabled. </FONT>
+        <LI><FONT face="Times New Roman" color=#000000>Changed SetJoinEnabled() 
+        to SetJoinable(). </FONT>
+        <LI><FONT face="Times New Roman" color=#000000>SetJoinEnabled() is now 
+        an async function and takes a netStatus parameter. </FONT>
+        <LI><FONT face="Times New Roman" color=#000000>Changed IsJoinEnabled() 
+        to IsJoinable(). </FONT>
+        <LI><FONT face="Times New Roman" color=#000000>Added SetInvitable() - 
+        async function to enable/disable invites. </FONT>
+        <LI><FONT face="Times New Roman" color=#000000>Added IsInvitable() - 
+        returns true if invites are enabled. </FONT>
+        <LI><FONT face="Times New Roman" color=#000000>Removed IsPrivate(). 
+        </FONT>
+        <LI><FONT face="Times New Roman" 
+        color=#000000>snSession<BR>=========<BR>Removed IsPrivate(). </FONT>
+        <LI><FONT face="Times New Roman" color=#000000>Added IsEstablished(). 
+        </FONT>
+        <LI><FONT face="Times New Roman" color=#000000>Added GetOwner().</FONT> 
+        <LI><FONT face="Times New Roman" color=#000000>Added 
+        Set/IsInvitable().</FONT> </LI></UL></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([124698]&nbsp; net)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 124695 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 124695 by 
+    kbaca@KEVINBACA-001 on 2007/12/03 09:22:39 </FONT>
+    <UL>
+      <LI><B><FONT face="Times New Roman" color=#000000>API 
+      CHANGES</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman" 
+        color=#000000>netConnectionManager::Delegate</FONT> 
+        <LI><FONT face="Times New Roman" color=#000000>Added GetChannelId() - 
+        returns id of channel for which the delegate was registered.</FONT> 
+      </LI></UL></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([125122]&nbsp; net 
+  snet)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 125120 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 125120 by 
+    kbaca@KEVINBACA-001 on 2007/12/05 04:12:51 </FONT>
+    <UL>
+      <LI><B><FONT face="Times New Roman" color=#000000>API 
+      CHANGES</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman" 
+        color=#000000>netConnectionManager</FONT> </LI></UL></LI></UL>
+    <LI><FONT face="Times New Roman" color=#000000>Changed GetId() to 
+    GetConnectionId().</FONT> <BR><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([124681]&nbsp; physics)</FONT> 
+
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 124678 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 124678 by 
+    efoss@efoss-north-002 on 2007/12/03 08:49:11</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added user data member, 
+      which is shoved into the W component of a vector. Also renamed the members 
+      that have something in their W to make that more obvious.</FONT> 
+    </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([124673]&nbsp; phbound)</FONT> 
+
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 124668 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 124668 by 
+    efoss@efoss-north-002 on 2007/12/03 08:34:57 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added the ability to 
+      disable support for nested composites for small performance benefit. 
+      </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([124676]&nbsp; phbound) 
+  Support nested composites by default.</FONT> 
+  <LI><FONT face="Times New Roman">([124301]&nbsp; phbullet)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Removed another source of precision loss in 
+    ProcessTriangle() by keeping contact positions in 'offset space' (oriented 
+    in world space but translated to be near the origin). To go along with this 
+    I reduced the tolerance used when determining whether a point is on an edge 
+    since we don't have as much error to account for any more. </FONT>
+    <LI><FONT face="Times New Roman">This has definitely made a significant 
+    improvement in the precision because, when I enable some extra testing code 
+    and make it even more strict, it almost never is failing in GTA any more 
+    (whereas it used to fail there fairly regularly).</FONT> 
+    <LI><FONT face="Times New Roman">Unfortunately normal clamping happens 
+    outside of this function (something I'd like to change) so it won't benefit 
+    from this particular precision reduction and it's not entirely clear whether 
+    it's better to err on the side of too much tolerance or too little tolerance 
+    when it comes to the clamping so I'm leaving that tolerance at the same 
+    value as used for filtering.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([124637]&nbsp; diag 
+  physics)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 124636 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 124636 by 
+    rmack@RMACK2-mc4 on 2007/12/02 16:26:32</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Additional debug logging 
+      for shape tests when used by peds (not enabled all the time because 
+      cameras use shape tests). Moved the cell axis bound initialization from 
+      various ShapeVolume derived classes to the base class because 
+      ShapeCapsule::InitSweptSphere was missing it and it just seemed the right 
+      way to fix it.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([125049]&nbsp; phbound)</FONT> 
+
+  <UL>
+    <LI><FONT face="Times New Roman">Made curved faces on curved geometry bounds 
+    able to have 4 curved edges when POLY_MAX_VERTICES is 3, for vehicle wheels 
+    </FONT>
+    <LI><FONT face="Times New Roman">Changed curved geometry bound's curved edge 
+    indices from integers to polygon indices, which cuts the curved geometry 
+    bound size when POLY_MAX_VERTICES is 4 (GTA) </FONT>
+    <LI><FONT face="Times New Roman">Enabled initialization of curved faces with 
+    3 or 4 vertices when POLY_MAX_VERTICES is 3 or 4</FONT> 
+    <LI><FONT face="Times New Roman">Fixed missed curved face collisions, which 
+    was apparently hidden by the failure of curved faces to use all 4 edges 
+    correctly</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([</FONT><FONT 
+  face="Times New Roman" color=#000000>125309]&nbsp; physics)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 125304 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 125304 by 
+    efoss@efoss-north-002 on 2007/12/06 05:53:05</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>When the overlapping pair 
+      cache fills up, perform a prune operation because chances are good there's 
+      a bunch of pairs not actually overlapping. We tend to toss pairs in there 
+      somewhat cavalierly knowing they'll get cleaned up on the next 
+      frame.</FONT> <BR><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Animation</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([124538]&nbsp; cranimation creature)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added component to support animated normal 
+    maps + new track type.</FONT> 
+    <LI><FONT face="Times New Roman">Component poses/inverse poses/resets etc 
+    correctly, but doesn't yet have any way to communicate current poses to 
+    shader - will need to wait until Tom has render side working, to see what 
+    interface to this will be.</FONT> <BR><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Particles</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([124407]&nbsp; rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Bunch of changes for SPU particle update... 
+    </FONT>
+    <LI><FONT face="Times New Roman">ptxScratchPad::DmaGet now has a new 
+    optional parameter, reuseSpace. Pass 'true' if you intend to load other 
+    objects of the same type into that space in the future. We were getting a 
+    memory overwrite because we were loading a 6 byte (2 byte aligned) structure 
+    which would sometimes require a 16 byte DMA and sometimes require a 32 byte 
+    one. If we did the 16 byte first and then needed to do a 32 later on we'd 
+    overwrite the next thing on the scratch pad. So now if you pass 
+    reuseSpace=true we calculate the max amount of space that objects of that 
+    type and alignment can take and reserve that much on the scratch pad. 
+</FONT>
+    <LI><FONT face="Times New Roman">There are also FindMaxUsage() and Reseve() 
+    functions so you can do the reservation before any DmaGets. </FONT>
+    <LI><FONT face="Times New Roman">Added updating of the new Vortex domains 
+    </FONT>
+    <LI><FONT face="Times New Roman">Made some of the sanity checking messages 
+    more informative (basically made them AssertMsgfs)</FONT> 
+    <LI><FONT face="Times New Roman">Don't update emitters that are either 
+    finished or haven't started yet. PPU code was already checking this but SPU 
+    wasn't.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([125276]&nbsp; sample_rmptfx 
+  rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Upped trail node count in 
+    sample_viewer to (10000)</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>Matrix weight now affects 
+    trails (use the double buffered m_SpawnPos) to hold matrix weight 
+    contributions so trails can stay completly on the render thread</FONT> 
+    <BR></LI></UL></LI></UL></BODY></HTML>

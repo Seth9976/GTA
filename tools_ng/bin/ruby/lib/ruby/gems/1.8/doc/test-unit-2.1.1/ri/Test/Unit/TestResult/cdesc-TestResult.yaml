@@ -1,0 +1,68 @@
+--- !ruby/object:RI::ClassDescription 
+attributes: 
+- !ruby/object:RI::Attribute 
+  comment: 
+  name: assertion_count
+  rw: R
+- !ruby/object:RI::Attribute 
+  comment: 
+  name: faults
+  rw: R
+- !ruby/object:RI::Attribute 
+  comment: 
+  name: pass_count
+  rw: R
+- !ruby/object:RI::Attribute 
+  comment: 
+  name: run_count
+  rw: R
+class_methods: 
+- !ruby/object:RI::MethodSummary 
+  name: new
+comment: 
+- !ruby/struct:SM::Flow::P 
+  body: Collects Test::Unit::Failure and Test::Unit::Error so that they can be displayed to the user. To this end, observers can be added to it, allowing the dynamic updating of, say, a UI.
+constants: 
+- !ruby/object:RI::Constant 
+  comment: 
+  name: CHANGED
+  value: "\"CHANGED\""
+- !ruby/object:RI::Constant 
+  comment: 
+  name: FAULT
+  value: "\"FAULT\""
+full_name: Test::Unit::TestResult
+includes: 
+- !ruby/object:RI::IncludedModule 
+  name: Util::Observable
+- !ruby/object:RI::IncludedModule 
+  name: NullResultContainerInitializer
+- !ruby/object:RI::IncludedModule 
+  name: TestResultFailureSupport
+- !ruby/object:RI::IncludedModule 
+  name: TestResultErrorSupport
+- !ruby/object:RI::IncludedModule 
+  name: TestResultPendingSupport
+- !ruby/object:RI::IncludedModule 
+  name: TestResultOmissionSupport
+- !ruby/object:RI::IncludedModule 
+  name: TestResultNotificationSupport
+instance_methods: 
+- !ruby/object:RI::MethodSummary 
+  name: add_assertion
+- !ruby/object:RI::MethodSummary 
+  name: add_pass
+- !ruby/object:RI::MethodSummary 
+  name: add_run
+- !ruby/object:RI::MethodSummary 
+  name: pass_percentage
+- !ruby/object:RI::MethodSummary 
+  name: passed?
+- !ruby/object:RI::MethodSummary 
+  name: status
+- !ruby/object:RI::MethodSummary 
+  name: summary
+- !ruby/object:RI::MethodSummary 
+  name: to_s
+name: TestResult
+superclass: Object

@@ -1,0 +1,403 @@
+﻿<UserControl x:Class="Workbench.AddIn.MapDebugging.OverlayViews.SpawnPointOverlayView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ctrls="clr-namespace:RSG.Base.Windows.Controls;assembly=RSG.Base.Windows"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:dd="clr-namespace:RSG.Base.Windows.DragDrop;assembly=RSG.Base.Windows"
+             xmlns:local="clr-namespace:Workbench.AddIn.MapDebugging.Overlays"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:scm="clr-namespace:System.ComponentModel;assembly=WindowsBase"
+             d:DesignHeight="1500"
+             d:DesignWidth="300"
+             mc:Ignorable="d">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+    </UserControl.Resources>
+
+    <DockPanel LastChildFill="True">
+        <Border Background="LightGray"
+                DockPanel.Dock="Bottom"
+                Padding="5">
+            <StackPanel Orientation="Vertical">
+                <TextBlock FontWeight="Bold"
+                           Text="Stats" />
+                <Grid Margin="0,5,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0"
+                               Grid.Column="0"
+                               Text="Spawn Point Count:" />
+                    <TextBlock Grid.Row="0"
+                               Grid.Column="1"
+                               Margin="5,0,0,0"
+                               Text="{Binding SpawnPointCount}" />
+
+                    <TextBlock Grid.Row="1"
+                               Grid.Column="0"
+                               Text="Chained Paths Count:" />
+                    <TextBlock Grid.Row="1"
+                               Grid.Column="1"
+                               Margin="5,0,0,0"
+                               Text="{Binding ChainedPathsCount}" />
+                </Grid>
+            </StackPanel>
+        </Border>
+        <ScrollViewer>
+            <DockPanel Margin="5"
+                       LastChildFill="False">
+                <StackPanel HorizontalAlignment="Center"
+                            DockPanel.Dock="Top"
+                            Orientation="Horizontal">
+                    <Button Width="Auto"
+                            Height="23"
+                            Click="UpdateOverlay_Clicked"
+                            Content="Update Overlay"
+                            IsEnabled="{Binding EnableUpdateOverlay}"
+                            Padding="15,0,15,0" />
+                    <Button Width="Auto"
+                            Height="23"
+                            Margin="15,0,0,0"
+                            Click="ExportReport_Clicked"
+                            Content="Export Report"
+                            Padding="15,0,15,0" />
+                    <Button Width="Auto"
+                            Height="23"
+                            Margin="15,0,0,0"
+                            Click="ModelTypeTotals_Click"
+                            Content="Export Model Set Totals"
+                            Padding="15,0,15,0" />
+                </StackPanel>
+                <TextBlock Margin="0,5,0,0"
+                           DockPanel.Dock="Top"
+                           FontWeight="Bold"
+                           Text="Filter by Source:" />
+                <RadioButton Margin="0,5,0,0"
+                             Content="Show all"
+                             DockPanel.Dock="Top"
+                             GroupName="Source"
+                             IsChecked="{Binding ShowAll,
+                                                 Mode=TwoWay}" />
+                <RadioButton Content="Only show map exported points"
+                             DockPanel.Dock="Top"
+                             GroupName="Source"
+                             IsChecked="{Binding ShowExported,
+                                                 Mode=TwoWay}" />
+                <RadioButton Content="Only show metafile data"
+                             DockPanel.Dock="Top"
+                             GroupName="Source"
+                             IsChecked="{Binding ShowMetafile,
+                                                 Mode=TwoWay}" />
+                <RadioButton DockPanel.Dock="Top"
+                             GroupName="Source"
+                             IsChecked="{Binding ShowSpecific,
+                                                 Mode=TwoWay}">
+                    <RadioButton.Content>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock VerticalAlignment="Center"
+                                       Text="Only show from metafile:" />
+                            <ComboBox Width="150"
+                                      Margin="5,0,0,0"
+                                      ItemsSource="{Binding Metafiles}"
+                                      SelectedIndex="0"
+                                      SelectedItem="{Binding SpecificMetafile,
+                                                             Mode=TwoWay}" />
+                        </StackPanel>
+                    </RadioButton.Content>
+                </RadioButton>
+
+                <RadioButton Name="NoFilterCheckBox"
+                             VerticalAlignment="Center"
+                             Content="No Limits"
+                             DockPanel.Dock="Top"
+                             GroupName="FILTER"
+                             IsChecked="{Binding NoFilterBy,
+                                                 Mode=OneWayToSource}" />
+
+                <TextBlock Margin="0,10,0,0"
+                           DockPanel.Dock="Top"
+                           FontWeight="Bold"
+                           Text="Filter by Type:" />
+                <StackPanel Margin="0,5,0,0"
+                            DockPanel.Dock="Top"
+                            Orientation="Vertical">
+
+                    <CheckBox Name="FilterTypeCheckBox"
+                              VerticalAlignment="Center"
+                              Content="Limit to:"
+                              IsChecked="{Binding FilterByType,
+                                                  Mode=OneWayToSource}" />
+                    <ListBox Height="200"
+                             Margin="5,0,0,0"
+                             IsTextSearchEnabled="True"
+                             ItemsSource="{Binding SpawnPointTypes}"
+                             SelectedIndex="0"
+                             SelectionChanged="SpawnPointFilters_SelectionChanged"
+                             SelectionMode="Extended">
+                        <ListBox.Resources>
+                            <DataTemplate DataType="{x:Type local:SpawnPointFilterItem}">
+                                <DockPanel Height="Auto">
+                                    <ctrls:ColorPicker Width="100"
+                                                       Height="16"
+                                                       MinHeight="16"
+                                                       MaxWidth="32"
+                                                       MaxHeight="16"
+                                                       Margin="0,0,5,0"
+                                                       AdvancedMode="false"
+                                                       DockPanel.Dock="Left"
+                                                       SelectedColor="{Binding Colour,
+                                                                               Mode=TwoWay}"
+                                                       SelectedColorChanged="ColorPicker_SelectedColorChanged"
+                                                       ShowStandardColors="True" />
+                                    <TextBlock Margin="0,0,5,0"
+                                               DockPanel.Dock="Left"
+                                               Text="{Binding Name,
+                                                              UpdateSourceTrigger=PropertyChanged,
+                                                              Mode=TwoWay}" />
+                                </DockPanel>
+                            </DataTemplate>
+                        </ListBox.Resources>
+                    </ListBox>
+                </StackPanel>
+
+                <TextBlock Margin="0,10,0,0"
+                           DockPanel.Dock="Top"
+                           FontWeight="Bold"
+                           Text="Filter by Group:" />
+                <StackPanel Height="Auto"
+                            Margin="0,5,0,0"
+                            DockPanel.Dock="Top"
+                            Orientation="Vertical">
+
+                    <CheckBox Name="FilterGroupCheckBox"
+                              VerticalAlignment="Center"
+                              Content="Limit to:"
+                              IsChecked="{Binding FilterByGroup,
+                                                  Mode=OneWayToSource}" />
+                    <ListBox Height="200"
+                             Margin="5,0,0,0"
+                             HorizontalContentAlignment="Left"
+                             IsTextSearchEnabled="True"
+                             ItemsSource="{Binding SpawnPointGroups,
+                                                   Mode=TwoWay}"
+                             SelectedIndex="0"
+                             SelectionChanged="SpawnPointGroups_SelectionChanged"
+                             SelectionMode="Extended">
+                        <ListBox.Resources>
+                            <DataTemplate DataType="{x:Type local:SpawnPointGroupItem}">
+                                <DockPanel Height="Auto">
+                                    <ctrls:ColorPicker Width="100"
+                                                       Height="16"
+                                                       MinHeight="16"
+                                                       MaxWidth="32"
+                                                       MaxHeight="16"
+                                                       Margin="0,0,5,0"
+                                                       AdvancedMode="false"
+                                                       DockPanel.Dock="Left"
+                                                       SelectedColor="{Binding Colour,
+                                                                               Mode=TwoWay}"
+                                                       SelectedColorChanged="ColorPicker_SelectedColorChanged"
+                                                       ShowStandardColors="True" />
+                                    <TextBlock Margin="0,0,5,0"
+                                               DockPanel.Dock="Left"
+                                               Text="{Binding DisplayName}" />
+                                </DockPanel>
+                            </DataTemplate>
+                        </ListBox.Resources>
+                    </ListBox>
+                </StackPanel>
+
+
+                <TextBlock Margin="0,10,0,0"
+                           DockPanel.Dock="Top"
+                           FontWeight="Bold"
+                           Text="Filter by Model Type:" />
+                <StackPanel Margin="0,5,0,0"
+                            DockPanel.Dock="Top"
+                            Orientation="Vertical">
+
+                    <CheckBox Name="FilterModelTypeCheckBox"
+                              VerticalAlignment="Center"
+                              Content="Limit to:"
+                              IsChecked="{Binding FilterByModelType,
+                                                  Mode=OneWayToSource}" />
+                    <ListBox Height="200"
+                             Margin="5,0,0,0"
+                             IsTextSearchEnabled="True"
+                             ItemsSource="{Binding SpawnPointModelTypes}"
+                             SelectedIndex="0"
+                             SelectionChanged="SpawnPointModelTypes_SelectionChanged"
+                             SelectionMode="Extended">
+                        <ListBox.Resources>
+                            <DataTemplate DataType="{x:Type local:SpawnPointFilterItem}">
+                                <DockPanel Height="Auto">
+                                    <ctrls:ColorPicker Width="100"
+                                                       Height="16"
+                                                       MinHeight="16"
+                                                       MaxWidth="32"
+                                                       MaxHeight="16"
+                                                       Margin="0,0,5,0"
+                                                       AdvancedMode="false"
+                                                       DockPanel.Dock="Left"
+                                                       SelectedColor="{Binding Colour,
+                                                                               Mode=TwoWay}"
+                                                       SelectedColorChanged="ColorPicker_SelectedColorChanged"
+                                                       ShowStandardColors="True" />
+                                    <TextBlock Margin="0,0,5,0"
+                                               DockPanel.Dock="Left"
+                                               Text="{Binding Name,
+                                                              UpdateSourceTrigger=PropertyChanged,
+                                                              Mode=TwoWay}" />
+                                </DockPanel>
+                            </DataTemplate>
+                        </ListBox.Resources>
+                    </ListBox>
+                </StackPanel>
+
+
+                <TextBlock Margin="0,5,0,0"
+                           DockPanel.Dock="Top"
+                           FontWeight="Bold"
+                           Text="Additional Filter Options:" />
+                <Grid Margin="0,5,0,0"
+                      DockPanel.Dock="Top">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="130" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <CheckBox Name="FilterShowSpawnPoints"
+                              Grid.Row="0"
+                              VerticalAlignment="Center"
+                              Content="Show Spawn Points"
+                              IsChecked="{Binding ShowSpawnPoints}" />
+                    <CheckBox Name="FilterShowChainedPaths"
+                              Grid.Row="1"
+                              VerticalAlignment="Center"
+                              Content="Show Chained Paths"
+                              IsChecked="{Binding ShowChainedPaths}" />
+                    <Label Grid.Row="2">Spawn Point Size:</Label>
+                    <ctrls:FloatUpDown Grid.Row="2"
+                                       Grid.Column="1"
+                                       Margin="0,0,102,0"
+                                       Increment="1"
+                                       Maximum="100"
+                                       Minimum="0"
+                                       Value="{Binding SpawnPointSize,
+                                                       Mode=TwoWay}" />
+                </Grid>
+
+                <Grid Margin="0,5,0,0"
+                      DockPanel.Dock="Top">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="100" />
+                        <ColumnDefinition Width="153*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <CheckBox Name="FilterStartTimeCheckBox"
+                              Grid.Row="0"
+                              Grid.Column="0"
+                              VerticalAlignment="Center"
+                              Content="Start Time:"
+                              IsChecked="{Binding FilterByStartTime}" />
+                    <ctrls:NumericUpDown Name="numericUpDown1"
+                                         Grid.Row="0"
+                                         Grid.Column="1"
+                                         Margin="0,0,141,0"
+                                         Increment="1"
+                                         Maximum="24"
+                                         Minimum="0"
+                                         Value="{Binding StartTimeFilter,
+                                                         Mode=TwoWay}" />
+                    <CheckBox Name="FilterEndTimeCheckBox"
+                              Grid.Row="1"
+                              Grid.Column="0"
+                              VerticalAlignment="Center"
+                              Content="End Time:"
+                              IsChecked="{Binding FilterByEndTime}" />
+                    <ctrls:NumericUpDown Name="numericUpDown2"
+                                         Grid.Row="1"
+                                         Grid.Column="1"
+                                         Margin="0,0,141,0"
+                                         Increment="1"
+                                         Maximum="24"
+                                         Minimum="0"
+                                         Value="{Binding EndTimeFilter,
+                                                         Mode=TwoWay}" />
+                    <CheckBox Grid.Row="2"
+                              Grid.Column="0"
+                              Grid.ColumnSpan="2"
+                              VerticalAlignment="Center"
+                              Content="Include 24hr Scenarios"
+                              IsChecked="{Binding Include24HourScenerios}">
+                        <CheckBox.Style>
+                            <Style TargetType="CheckBox">
+                                <Setter Property="Visibility"
+                                        Value="Collapsed" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding ElementName=FilterEndTimeCheckBox,
+                                                                   Path=IsChecked}"
+                                                 Value="True">
+                                        <Setter Property="Visibility"
+                                                Value="Visible" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding ElementName=FilterStartTimeCheckBox,
+                                                                   Path=IsChecked}"
+                                                 Value="True">
+                                        <Setter Property="Visibility"
+                                                Value="Visible" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </CheckBox.Style>
+                    </CheckBox>
+                    <CheckBox Grid.Row="3"
+                              Grid.Column="0"
+                              Grid.ColumnSpan="2"
+                              Margin="0,4,0,0"
+                              VerticalAlignment="Center"
+                              Content="Show Exact Time Match Only"
+                              IsChecked="{Binding ShowExactTimeMatch}">
+                        <CheckBox.Style>
+                            <Style TargetType="CheckBox">
+                                <Setter Property="Visibility"
+                                        Value="Collapsed" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding ElementName=FilterEndTimeCheckBox,
+                                                                   Path=IsChecked}"
+                                                 Value="True">
+                                        <Setter Property="Visibility"
+                                                Value="Visible" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding ElementName=FilterStartTimeCheckBox,
+                                                                   Path=IsChecked}"
+                                                 Value="True">
+                                        <Setter Property="Visibility"
+                                                Value="Visible" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </CheckBox.Style>
+                    </CheckBox>
+                </Grid>
+            </DockPanel>
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>

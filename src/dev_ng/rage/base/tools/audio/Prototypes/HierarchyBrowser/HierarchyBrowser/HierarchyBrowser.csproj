@@ -1,0 +1,193 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">x86</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{995AFA1C-2FE6-4554-A634-17143D08D813}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>HierarchyBrowser</RootNamespace>
+    <AssemblyName>HierarchyBrowser</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <TargetFrameworkProfile>Client</TargetFrameworkProfile>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x86' ">
+    <PlatformTarget>x86</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x86' ">
+    <PlatformTarget>x86</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="GraphSharp">
+      <HintPath>libraries\GraphSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="GraphSharp.Controls">
+      <HintPath>libraries\GraphSharp.Controls.dll</HintPath>
+    </Reference>
+    <Reference Include="QuickGraph">
+      <HintPath>libraries\QuickGraph.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="WPFExtensions">
+      <HintPath>libraries\WPFExtensions.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </ApplicationDefinition>
+    <Compile Include="ViewModel\RelayCommand.cs" />
+    <Compile Include="ViewModel\SoundHierarchyEditorViewModel.cs" />
+    <Page Include="MainWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="App.xaml.cs">
+      <DependentUpon>App.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="MainWindow.xaml.cs">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Model\RandomizedSound.cs" />
+    <Compile Include="Model\SimpleSound.cs" />
+    <Compile Include="Model\Sound.cs" />
+    <Compile Include="Model\SoundHierarchy.cs" />
+    <Compile Include="Model\SoundHierarchyLayout.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <AppDesigner Include="Properties\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="icons\soundtypes\AssertSound.ico" />
+    <Resource Include="icons\soundtypes\AutomationSound.ico" />
+    <Resource Include="icons\soundtypes\BaseSound.ico" />
+    <Resource Include="icons\soundtypes\CollapsingStereoSound.ico" />
+    <Resource Include="icons\soundtypes\CompositeSound.ico" />
+    <Resource Include="icons\soundtypes\CrossfadeSound.ico" />
+    <Resource Include="icons\soundtypes\default.ico" />
+    <Resource Include="icons\soundtypes\DirectionalSound.ico" />
+    <Resource Include="icons\soundtypes\DynamicEntitySound.ico" />
+    <Resource Include="icons\soundtypes\EnvelopeSound.ico" />
+    <Resource Include="icons\soundtypes\EnvironmentSound.ico" />
+    <Resource Include="icons\soundtypes\FluctuatorSound.ico" />
+    <Resource Include="icons\soundtypes\footstepssound.ico" />
+    <Resource Include="icons\soundtypes\ForLoopSound.ico" />
+    <Resource Include="icons\soundtypes\GranularSound.ico" />
+    <Resource Include="icons\soundtypes\IfSound.ico" />
+    <Resource Include="icons\soundtypes\KineticSound.ico" />
+    <Resource Include="icons\soundtypes\LogicalAndSound.ico" />
+    <Resource Include="icons\soundtypes\LogicalOrSound.ico" />
+    <Resource Include="icons\soundtypes\LoopingSound.ico" />
+    <Resource Include="icons\soundtypes\mathoperationsound.ico" />
+    <Resource Include="icons\soundtypes\ModularSynthSound.ico" />
+    <Resource Include="icons\soundtypes\MultitrackSound.ico" />
+    <Resource Include="icons\soundtypes\NoteMap.ico" />
+    <Resource Include="icons\soundtypes\OnStopSound.ico" />
+    <Resource Include="icons\soundtypes\ParameterTransformSound.ico" />
+    <Resource Include="icons\soundtypes\PcmSequencerSound.ico" />
+    <Resource Include="icons\soundtypes\PitchStepSound.ico" />
+    <Resource Include="icons\soundtypes\PositionedDirectionalSound.ico" />
+    <Resource Include="icons\soundtypes\RandomizedSound.ico" />
+    <Resource Include="icons\soundtypes\RetriggeredOverlappedSound.ico" />
+    <Resource Include="icons\soundtypes\ScriptedScannerLine.ico" />
+    <Resource Include="icons\soundtypes\ScriptedSound.ico" />
+    <Resource Include="icons\soundtypes\SequencedNoteSound.ico" />
+    <Resource Include="icons\soundtypes\sequentialoverlapsound.ico" />
+    <Resource Include="icons\soundtypes\SequentialSound.ico" />
+    <Resource Include="icons\soundtypes\SequentialStreamingSound.ico" />
+    <Resource Include="icons\soundtypes\SimpleEnvironmentSound.ico" />
+    <Resource Include="icons\soundtypes\simplesound.ico" />
+    <Resource Include="icons\soundtypes\SoundSet.ico" />
+    <Resource Include="icons\soundtypes\SpeechSound.ico" />
+    <Resource Include="icons\soundtypes\StreamingSound.ico" />
+    <Resource Include="icons\soundtypes\SwitchSound.ico" />
+    <Resource Include="icons\soundtypes\TemplateInstance.ico" />
+    <Resource Include="icons\soundtypes\TwinLoopSound.ico" />
+    <Resource Include="icons\soundtypes\VariableAbsSound.ico" />
+    <Resource Include="icons\soundtypes\VariableAddSound.ico" />
+    <Resource Include="icons\soundtypes\VariableBlockSound.ico" />
+    <Resource Include="icons\soundtypes\VariableCeilingSound.ico" />
+    <Resource Include="icons\soundtypes\VariableCurveSound.ico" />
+    <Resource Include="icons\soundtypes\VariableDivideSound.ico" />
+    <Resource Include="icons\soundtypes\VariableFloorSound.ico" />
+    <Resource Include="icons\soundtypes\VariableLinearToDbSound.ico" />
+    <Resource Include="icons\soundtypes\VariableMathSound.ico" />
+    <Resource Include="icons\soundtypes\VariableMaxSound.ico" />
+    <Resource Include="icons\soundtypes\VariableMinSound.ico" />
+    <Resource Include="icons\soundtypes\VariableModulusSound.ico" />
+    <Resource Include="icons\soundtypes\VariableMultiplySound.ico" />
+    <Resource Include="icons\soundtypes\VariablePrintValueSound.ico" />
+    <Resource Include="icons\soundtypes\VariableRandomizeSound.ico" />
+    <Resource Include="icons\soundtypes\VariableRatioToPitchSound.ico" />
+    <Resource Include="icons\soundtypes\VariableSetTimeSound.ico" />
+    <Resource Include="icons\soundtypes\VariableSetValueInRangeSound.ico" />
+    <Resource Include="icons\soundtypes\VariableSetValueSound.ico" />
+    <Resource Include="icons\soundtypes\VariableSignSound.ico" />
+    <Resource Include="icons\soundtypes\VariableSquareRootSound.ico" />
+    <Resource Include="icons\soundtypes\VariableSubtractSound.ico" />
+    <Resource Include="icons\soundtypes\VariableUnaryMathSound.ico" />
+    <Resource Include="icons\soundtypes\WrapperSound.ico" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

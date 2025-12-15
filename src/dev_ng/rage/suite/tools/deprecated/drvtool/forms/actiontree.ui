@@ -1,0 +1,845 @@
+<!DOCTYPE UI><UI version="3.1" stdsetdef="1">
+<class>ActionTree</class>
+<widget class="QMainWindow">
+    <property name="name">
+        <cstring>ActionTree</cstring>
+    </property>
+    <property name="geometry">
+        <rect>
+            <x>0</x>
+            <y>0</y>
+            <width>351</width>
+            <height>569</height>
+        </rect>
+    </property>
+    <property name="caption">
+        <string>Dr. V</string>
+    </property>
+    <property name="icon">
+        <pixmap>DrVIcon.png</pixmap>
+    </property>
+    <grid>
+        <property name="name">
+            <cstring>unnamed</cstring>
+        </property>
+        <widget class="QListView" row="0" column="0">
+            <column>
+                <property name="text">
+                    <string>ActionTree</string>
+                </property>
+                <property name="clickable">
+                    <bool>false</bool>
+                </property>
+                <property name="resizable">
+                    <bool>true</bool>
+                </property>
+            </column>
+            <column>
+                <property name="text">
+                    <string>FileName</string>
+                </property>
+                <property name="clickable">
+                    <bool>false</bool>
+                </property>
+                <property name="resizable">
+                    <bool>true</bool>
+                </property>
+            </column>
+            <column>
+                <property name="text">
+                    <string>Path</string>
+                </property>
+                <property name="clickable">
+                    <bool>false</bool>
+                </property>
+                <property name="resizable">
+                    <bool>true</bool>
+                </property>
+            </column>
+            <property name="name">
+                <cstring>ActionTreeView</cstring>
+            </property>
+            <property name="acceptDrops">
+                <bool>true</bool>
+            </property>
+            <property name="rootIsDecorated">
+                <bool>false</bool>
+            </property>
+            <property name="defaultRenameAction">
+                <enum>Accept</enum>
+            </property>
+        </widget>
+    </grid>
+</widget>
+<menubar>
+    <property name="name">
+        <cstring>menubar</cstring>
+    </property>
+    <item text="&amp;File" name="fileMenu">
+        <action name="fileNewAction"/>
+        <action name="fileOpenAction"/>
+        <action name="fileSaveAction"/>
+        <separator/>
+        <action name="fileExitAction"/>
+    </item>
+    <item text="&amp;Edit" name="editMenu">
+        <separator/>
+        <action name="editCutAction"/>
+        <action name="editCopyAction"/>
+        <action name="editPasteAction"/>
+        <separator/>
+        <action name="editFindAction"/>
+    </item>
+    <item text="&amp;View" name="viewMenu">
+        <action name="viewShowActionNodeView"/>
+        <separator/>
+        <action name="viewShowConditionView"/>
+        <action name="viewShowTracksView"/>
+        <separator/>
+        <action name="viewShowFindQuery"/>
+        <action name="viewShowFindQueryResults"/>
+        <separator/>
+        <action name="viewShowUnitsView"/>
+        <action name="viewShowFilePropertiesView"/>
+        <action name="viewShowSpewView"/>
+        <separator/>
+        <action name="viewShowActionControllerOwnerView"/>
+        <action name="viewShowActionControllerView"/>
+        <separator/>
+        <action name="viewShowMotionTreeView"/>
+        <separator/>
+        <action name="viewStyle"/>
+    </item>
+    <item text="&amp;Tools" name="toolsMenu">
+        <action name="toolsRemoveAllBreakpointsAction"/>
+    </item>
+    <item text="&amp;Help" name="helpMenu">
+        <separator/>
+        <action name="helpAboutAction"/>
+    </item>
+</menubar>
+<toolbars>
+    <toolbar dock="2">
+        <property name="name">
+            <cstring>toolBar</cstring>
+        </property>
+        <property name="label">
+            <string>Tools</string>
+        </property>
+        <action name="fileNewAction"/>
+        <action name="fileOpenAction"/>
+        <action name="fileSaveAction"/>
+    </toolbar>
+</toolbars>
+<actions>
+    <action>
+        <property name="name">
+            <cstring>fileNewAction</cstring>
+        </property>
+        <property name="iconSet">
+            <iconset>filenew.png</iconset>
+        </property>
+        <property name="text">
+            <string>New</string>
+        </property>
+        <property name="menuText">
+            <string>&amp;New</string>
+        </property>
+        <property name="accel">
+            <string>Ctrl+N</string>
+        </property>
+    </action>
+    <action>
+        <property name="name">
+            <cstring>fileOpenAction</cstring>
+        </property>
+        <property name="iconSet">
+            <iconset>fileopen.png</iconset>
+        </property>
+        <property name="text">
+            <string>Open</string>
+        </property>
+        <property name="menuText">
+            <string>&amp;Open...</string>
+        </property>
+        <property name="accel">
+            <string>Ctrl+O</string>
+        </property>
+    </action>
+    <action>
+        <property name="name">
+            <cstring>fileSaveAction</cstring>
+        </property>
+        <property name="on">
+            <bool>false</bool>
+        </property>
+        <property name="iconSet">
+            <iconset>filesave.png</iconset>
+        </property>
+        <property name="text">
+            <string>Save</string>
+        </property>
+        <property name="menuText">
+            <string>&amp;Save</string>
+        </property>
+        <property name="accel">
+            <string>Ctrl+S</string>
+        </property>
+    </action>
+    <action>
+        <property name="name">
+            <cstring>fileSaveAsAction</cstring>
+        </property>
+        <property name="text">
+            <string>Save As</string>
+        </property>
+        <property name="menuText">
+            <string>Save &amp;As...</string>
+        </property>
+        <property name="accel">
+            <string></string>
+        </property>
+    </action>
+    <action>
+        <property name="name">
+            <cstring>filePrintAction</cstring>
+        </property>
+        <property name="iconSet">
+            <iconset></iconset>
+        </property>
+        <property name="text">
+            <string>Print</string>
+        </property>
+        <property name="menuText">
+            <string>&amp;Print...</string>
+        </property>
+        <property name="accel">
+            <string>Ctrl+P</string>
+        </property>
+    </action>
+    <action>
+        <property name="name">
+            <cstring>fileExitAction</cstring>
+        </property>
+        <property name="text">
+            <string>Exit</string>
+        </property>
+        <property name="menuText">
+            <string>E&amp;xit</string>
+        </property>
+        <property name="accel">
+            <string></string>
+        </property>
+    </action>
+    <action>
+        <property name="name">
+            <cstring>editUndoAction</cstring>
+        </property>
+        <property name="iconSet">
+            <iconset></iconset>
+        </property>
+        <property name="text">
+            <string>Undo</string>
+        </property>
+        <property name="menuText">
+            <string>&amp;Undo</string>
+        </property>
+        <property name="accel">
+            <string>Ctrl+Z</string>
+        </property>
+    </action>
+    <action>
+        <property name="name">
+            <cstring>editRedoAction</cstring>
+        </property>
+        <property name="iconSet">
+            <iconset></iconset>
+        </property>
+        <property name="text">
+            <string>Redo</string>
+        </property>
+        <property name="menuText">
+            <string>&amp;Redo</string>
+        </property>
+        <property name="accel">
+            <string>Ctrl+Y</string>
+        </property>
+    </action>
+    <action>
+        <property name="name">
+            <cstring>editCutAction</cstring>
+        </property>
+        <property name="iconSet">
+            <iconset></iconset>
+        </property>
+        <property name="text">
+            <string>Cut</string>
+        </property>
+        <property name="menuText">
+            <string>&amp;Cut</string>
+        </property>
+        <property name="accel">
+            <string>Ctrl+X</string>
+        </property>
+    </action>
+    <action>
+        <property name="name">
+            <cstring>editCopyAction</cstring>
+        </property>
+        <property name="iconSet">
+            <iconset></iconset>
+        </property>
+        <property name="text">
+            <string>Copy</string>
+        </property>
+        <property name="menuText">
+            <string>C&amp;opy</string>
+        </property>
+        <property name="accel">
+            <string>Ctrl+C</string>
+        </property>
+    </action>
+    <action>
+        <property name="name">
+            <cstring>editPasteAction</cstring>
+        </property>
+        <property name="iconSet">
+            <iconset></iconset>
+        </property>
+        <property name="text">
+            <string>Paste</string>
+        </property>
+        <property name="menuText">
+            <string>&amp;Paste</string>
+        </property>
+        <property name="accel">
+            <string>Ctrl+V</string>
+        </property>
+    </action>
+    <action>
+        <property name="name">
+            <cstring>editFindAction</cstring>
+        </property>
+        <property name="iconSet">
+            <iconset></iconset>
+        </property>
+        <property name="text">
+            <string>Find</string>
+        </property>
+        <property name="menuText">
+            <string>&amp;Find...</string>
+        </property>
+        <property name="accel">
+            <string>Ctrl+F</string>
+        </property>
+    </action>
+    <action>
+        <property name="name">
+            <cstring>helpAboutAction</cstring>
+        </property>
+        <property name="text">
+            <string>About</string>
+        </property>
+        <property name="menuText">
+            <string>&amp;About</string>
+        </property>
+        <property name="accel">
+            <string></string>
+        </property>
+    </action>
+    <action>
+        <property name="name">
+            <cstring>viewShowConditionView</cstring>
+        </property>
+        <property name="toggleAction">
+            <bool>true</bool>
+        </property>
+        <property name="text">
+            <string>ConditionView</string>
+        </property>
+    </action>
+    <action>
+        <property name="name">
+            <cstring>viewShowTracksView</cstring>
+        </property>
+        <property name="toggleAction">
+            <bool>true</bool>
+        </property>
+        <property name="on">
+            <bool>false</bool>
+        </property>
+        <property name="text">
+            <string>TracksView</string>
+        </property>
+    </action>
+    <action>
+        <property name="name">
+            <cstring>viewShowTrackTimingView</cstring>
+        </property>
+        <property name="toggleAction">
+            <bool>true</bool>
+        </property>
+        <property name="on">
+            <bool>false</bool>
+        </property>
+        <property name="text">
+            <string>TrackTimingView</string>
+        </property>
+    </action>
+    <action>
+        <property name="name">
+            <cstring>viewShowActionNodeView</cstring>
+        </property>
+        <property name="toggleAction">
+            <bool>true</bool>
+        </property>
+        <property name="enabled">
+            <bool>true</bool>
+        </property>
+        <property name="text">
+            <string>ActionNodeView</string>
+        </property>
+    </action>
+    <action>
+        <property name="name">
+            <cstring>viewShowUnitsView</cstring>
+        </property>
+        <property name="toggleAction">
+            <bool>true</bool>
+        </property>
+        <property name="enabled">
+            <bool>true</bool>
+        </property>
+        <property name="text">
+            <string>Units</string>
+        </property>
+    </action>
+    <action>
+        <property name="name">
+            <cstring>viewShowFindQuery</cstring>
+        </property>
+        <property name="toggleAction">
+            <bool>true</bool>
+        </property>
+        <property name="text">
+            <string>FindQuery</string>
+        </property>
+    </action>
+    <action>
+        <property name="name">
+            <cstring>viewShowFindQueryResults</cstring>
+        </property>
+        <property name="toggleAction">
+            <bool>true</bool>
+        </property>
+        <property name="text">
+            <string>FindQueryResults</string>
+        </property>
+    </action>
+    <actiongroup>
+        <property name="name">
+            <cstring>viewStyle</cstring>
+        </property>
+        <property name="enabled">
+            <bool>true</bool>
+        </property>
+        <property name="text">
+            <string>ViewStyle</string>
+        </property>
+        <property name="usesDropDown">
+            <bool>true</bool>
+        </property>
+        <action>
+            <property name="name">
+                <cstring>SGI</cstring>
+            </property>
+            <property name="toggleAction">
+                <bool>true</bool>
+            </property>
+            <property name="on">
+                <bool>false</bool>
+            </property>
+            <property name="text">
+                <string>SGI</string>
+            </property>
+        </action>
+        <action>
+            <property name="name">
+                <cstring>CDE</cstring>
+            </property>
+            <property name="toggleAction">
+                <bool>true</bool>
+            </property>
+            <property name="text">
+                <string>CDE</string>
+            </property>
+        </action>
+        <action>
+            <property name="name">
+                <cstring>Platinum</cstring>
+            </property>
+            <property name="toggleAction">
+                <bool>true</bool>
+            </property>
+            <property name="text">
+                <string>Platinum</string>
+            </property>
+        </action>
+        <action>
+            <property name="name">
+                <cstring>Windoze</cstring>
+            </property>
+            <property name="toggleAction">
+                <bool>true</bool>
+            </property>
+            <property name="text">
+                <string>Windoze</string>
+            </property>
+        </action>
+    </actiongroup>
+    <action>
+        <property name="name">
+            <cstring>viewShowFilePropertiesView</cstring>
+        </property>
+        <property name="toggleAction">
+            <bool>true</bool>
+        </property>
+        <property name="text">
+            <string>FileProperties</string>
+        </property>
+    </action>
+    <action>
+        <property name="name">
+            <cstring>viewShowSpewView</cstring>
+        </property>
+        <property name="toggleAction">
+            <bool>true</bool>
+        </property>
+        <property name="text">
+            <string>SpewView</string>
+        </property>
+    </action>
+    <action>
+        <property name="name">
+            <cstring>viewShowActionControllerView</cstring>
+        </property>
+        <property name="toggleAction">
+            <bool>true</bool>
+        </property>
+        <property name="text">
+            <string>ActionControllerView</string>
+        </property>
+    </action>
+    <action>
+        <property name="name">
+            <cstring>viewShowActionControllerOwnerView</cstring>
+        </property>
+        <property name="toggleAction">
+            <bool>true</bool>
+        </property>
+        <property name="text">
+            <string>ActionControllerOwner</string>
+        </property>
+    </action>
+    <action>
+        <property name="name">
+            <cstring>viewShowMotionTreeView</cstring>
+        </property>
+        <property name="toggleAction">
+            <bool>true</bool>
+        </property>
+        <property name="text">
+            <string>MotionTree</string>
+        </property>
+    </action>
+    <action>
+        <property name="name">
+            <cstring>toolsRemoveAllBreakpointsAction</cstring>
+        </property>
+        <property name="text">
+            <string>&amp;Remove All Breakpoints</string>
+        </property>
+        <property name="toolTip">
+            <string>Remove All Breakpoints</string>
+        </property>
+    </action>
+</actions>
+<connections>
+    <connection>
+        <sender>ActionTreeView</sender>
+        <signal>selectionChanged(QListViewItem*)</signal>
+        <receiver>ActionTree</receiver>
+        <slot>selectedNode(QListViewItem*)</slot>
+    </connection>
+    <connection>
+        <sender>ActionTreeView</sender>
+        <signal>itemRenamed(QListViewItem*,int)</signal>
+        <receiver>ActionTree</receiver>
+        <slot>nodeRenamed(QListViewItem*,int)</slot>
+    </connection>
+    <connection>
+        <sender>editCopyAction</sender>
+        <signal>activated()</signal>
+        <receiver>ActionTree</receiver>
+        <slot>editCopy()</slot>
+    </connection>
+    <connection>
+        <sender>editCutAction</sender>
+        <signal>activated()</signal>
+        <receiver>ActionTree</receiver>
+        <slot>editCut()</slot>
+    </connection>
+    <connection>
+        <sender>editFindAction</sender>
+        <signal>activated()</signal>
+        <receiver>ActionTree</receiver>
+        <slot>editFind()</slot>
+    </connection>
+    <connection>
+        <sender>editPasteAction</sender>
+        <signal>activated()</signal>
+        <receiver>ActionTree</receiver>
+        <slot>editPaste()</slot>
+    </connection>
+    <connection>
+        <sender>fileExitAction</sender>
+        <signal>activated()</signal>
+        <receiver>ActionTree</receiver>
+        <slot>fileExit()</slot>
+    </connection>
+    <connection>
+        <sender>fileNewAction</sender>
+        <signal>activated()</signal>
+        <receiver>ActionTree</receiver>
+        <slot>fileNew()</slot>
+    </connection>
+    <connection>
+        <sender>fileOpenAction</sender>
+        <signal>activated()</signal>
+        <receiver>ActionTree</receiver>
+        <slot>fileOpen()</slot>
+    </connection>
+    <connection>
+        <sender>fileSaveAction</sender>
+        <signal>activated()</signal>
+        <receiver>ActionTree</receiver>
+        <slot>fileSave()</slot>
+    </connection>
+    <connection>
+        <sender>helpAboutAction</sender>
+        <signal>activated()</signal>
+        <receiver>ActionTree</receiver>
+        <slot>helpAbout()</slot>
+    </connection>
+    <connection>
+        <sender>viewShowActionNodeView</sender>
+        <signal>toggled(bool)</signal>
+        <receiver>ActionTree</receiver>
+        <slot>showActionNode(bool)</slot>
+    </connection>
+    <connection>
+        <sender>viewShowConditionView</sender>
+        <signal>toggled(bool)</signal>
+        <receiver>ActionTree</receiver>
+        <slot>showCondition(bool)</slot>
+    </connection>
+    <connection>
+        <sender>viewShowTracksView</sender>
+        <signal>toggled(bool)</signal>
+        <receiver>ActionTree</receiver>
+        <slot>showTracks(bool)</slot>
+    </connection>
+    <connection>
+        <sender>viewShowTrackTimingView</sender>
+        <signal>toggled(bool)</signal>
+        <receiver>ActionTree</receiver>
+        <slot>showTracksTiming(bool)</slot>
+    </connection>
+    <connection>
+        <sender>viewShowUnitsView</sender>
+        <signal>toggled(bool)</signal>
+        <receiver>ActionTree</receiver>
+        <slot>showUnits(bool)</slot>
+    </connection>
+    <connection>
+        <sender>viewShowFindQuery</sender>
+        <signal>toggled(bool)</signal>
+        <receiver>ActionTree</receiver>
+        <slot>showFindQuery(bool)</slot>
+    </connection>
+    <connection>
+        <sender>viewShowFindQueryResults</sender>
+        <signal>toggled(bool)</signal>
+        <receiver>ActionTree</receiver>
+        <slot>showFindQueryResults(bool)</slot>
+    </connection>
+    <connection>
+        <sender>ActionTreeView</sender>
+        <signal>dropped(QDropEvent*)</signal>
+        <receiver>ActionTree</receiver>
+        <slot>handleDropped(QDropEvent*)</slot>
+    </connection>
+    <connection>
+        <sender>Windoze</sender>
+        <signal>activated()</signal>
+        <receiver>ActionTree</receiver>
+        <slot>SetStyleWinDoze()</slot>
+    </connection>
+    <connection>
+        <sender>CDE</sender>
+        <signal>activated()</signal>
+        <receiver>ActionTree</receiver>
+        <slot>SetStyleCDE()</slot>
+    </connection>
+    <connection>
+        <sender>SGI</sender>
+        <signal>activated()</signal>
+        <receiver>ActionTree</receiver>
+        <slot>SetStyleSGI()</slot>
+    </connection>
+    <connection>
+        <sender>Platinum</sender>
+        <signal>activated()</signal>
+        <receiver>ActionTree</receiver>
+        <slot>SetStylePlatinum()</slot>
+    </connection>
+    <connection>
+        <sender>ActionTreeView</sender>
+        <signal>rightButtonClicked(QListViewItem*,const QPoint&amp;,int)</signal>
+        <receiver>ActionTree</receiver>
+        <slot>rightButtonClicked(QListViewItem*,const QPoint&amp;,int)</slot>
+    </connection>
+    <connection>
+        <sender>viewShowFilePropertiesView</sender>
+        <signal>toggled(bool)</signal>
+        <receiver>ActionTree</receiver>
+        <slot>showFileProperties(bool)</slot>
+    </connection>
+    <connection>
+        <sender>viewShowSpewView</sender>
+        <signal>toggled(bool)</signal>
+        <receiver>ActionTree</receiver>
+        <slot>showSpew(bool)</slot>
+    </connection>
+    <connection>
+        <sender>viewShowActionControllerOwnerView</sender>
+        <signal>toggled(bool)</signal>
+        <receiver>ActionTree</receiver>
+        <slot>showActionControllerOwner(bool)</slot>
+    </connection>
+    <connection>
+        <sender>viewShowActionControllerView</sender>
+        <signal>toggled(bool)</signal>
+        <receiver>ActionTree</receiver>
+        <slot>showActionController(bool)</slot>
+    </connection>
+    <connection>
+        <sender>viewShowMotionTreeView</sender>
+        <signal>toggled(bool)</signal>
+        <receiver>ActionTree</receiver>
+        <slot>showMotionTree(bool)</slot>
+    </connection>
+    <connection>
+        <sender>toolsRemoveAllBreakpointsAction</sender>
+        <signal>activated()</signal>
+        <receiver>ActionTree</receiver>
+        <slot>toolsRemoveAllBreakpoints()</slot>
+    </connection>
+</connections>
+<includes>
+    <include location="global" impldecl="in implementation">qfiledialog.h</include>
+    <include location="local" impldecl="in declaration">conditionView.h</include>
+    <include location="local" impldecl="in declaration">../allActionTree.h</include>
+    <include location="local" impldecl="in declaration">../allWidgets.h</include>
+    <include location="global" impldecl="in declaration">qdragobject.h</include>
+</includes>
+<forwards>
+    <forward>class ActionNodeView</forward>
+    <forward>class TreeNodeView</forward>
+    <forward>class ScrollViewDialog</forward>
+    <forward>class ArchiveFileRecord</forward>
+    <forward>class QProcess</forward>
+</forwards>
+<variables>
+    <variable access="public">QPopupMenu* m_TracksViewPopup;</variable>
+    <variable access="public">QPopupMenu* m_ConditionViewPopup;</variable>
+    <variable access="public">ActionNode* rootActionTree;</variable>
+    <variable access="public">QPopupMenu* m_TreeViewPopup;</variable>
+    <variable access="public">QPopupMenu* m_GeneralPopup;</variable>
+    <variable access="public">TreeNodeView* m_SelectedItem;</variable>
+    <variable access="public">int m_taskViewIndex;</variable>
+    <variable access="public">int m_conditionViewIndex;</variable>
+    <variable>TimeDataMembersView* m_tracksTimingViewNew;</variable>
+    <variable access="public">DataMembersView* m_TracksViewNew;</variable>
+    <variable access="public">DataMembersView* m_ConditionViewNew;</variable>
+    <variable access="public">ViewProperties* m_ViewProperties;</variable>
+</variables>
+<slots>
+    <slot>fileNew()</slot>
+    <slot>fileOpen()</slot>
+    <slot>fileSave()</slot>
+    <slot>fileExit()</slot>
+    <slot>editCut()</slot>
+    <slot>editCopy()</slot>
+    <slot>editPaste()</slot>
+    <slot>editFind()</slot>
+    <slot>helpAbout()</slot>
+    <slot>rightButtonClicked( QListViewItem * item, const QPoint &amp; position, int id )</slot>
+    <slot>clicked( QListViewItem * item, const QPoint &amp;, int )</slot>
+    <slot>newNodeFromSelected()</slot>
+    <slot>newBankFromSelected()</slot>
+    <slot>newFileReferenceBankFromSelected()</slot>
+    <slot>newNode( QListViewItem * parent )</slot>
+    <slot>newNode( TreeNodeView * parent )</slot>
+    <slot>newBank( TreeNodeView * parent )</slot>
+    <slot>newFileReferenceBank( TreeNodeView * parent )</slot>
+    <slot>deleteNodeFromSelection()</slot>
+    <slot>playNodeFromSelected()</slot>
+    <slot>showActionNode( bool on )</slot>
+    <slot>showCondition( bool on )</slot>
+    <slot>showTracks( bool on )</slot>
+    <slot>showTracksTiming( bool on )</slot>
+    <slot>showUnits( bool on )</slot>
+    <slot>showFindQuery( bool on )</slot>
+    <slot>showFindQueryResults( bool on )</slot>
+    <slot>showFileProperties( bool on )</slot>
+    <slot>showSpew( bool on )</slot>
+    <slot>nodeRenamed( QListViewItem * item, int col )</slot>
+    <slot>Update()</slot>
+    <slot>decrementSelectedPriority()</slot>
+    <slot>incrementSelectedPriority()</slot>
+    <slot>changeSelectedPriority( bool increase )</slot>
+    <slot>selectedNode( QListViewItem * item )</slot>
+    <slot returnType="bool">SelectActionNode( ActionNode * actionNode )</slot>
+    <slot>copySelectedNodeFullPath()</slot>
+    <slot>resolveFileReferenceBank()</slot>
+    <slot>renameSelected()</slot>
+    <slot>handleDropped( QDropEvent * e )</slot>
+    <slot>fileOpen( const char * filename )</slot>
+    <slot>fileSaveAs()</slot>
+    <slot>fileSaveAs( QListViewItem * item, const QPoint &amp; position, int id )</slot>
+    <slot>changeFileName( ArchiveFileRecord * fileRecord )</slot>
+    <slot>ActivateAllLayouts()</slot>
+    <slot>SetStyleWinDoze()</slot>
+    <slot>SetStyleSGI()</slot>
+    <slot>SetStyleCDE()</slot>
+    <slot>SetStylePlatinum()</slot>
+    <slot>showActionController( bool on )</slot>
+    <slot>showActionControllerOwner( bool on )</slot>
+    <slot>showMotionTree( bool on )</slot>
+    <slot>toolsRemoveAllBreakpoints()</slot>
+</slots>
+<functions>
+    <function access="private">RemoveBreakpointsFromConditionGroupR(ConditionGroupCondition *pConditionGroup)</function>
+    <function access="private">init()</function>
+    <function access="private">newNodeView( TreeNodeView * parent )</function>
+    <function access="private">activateTreeViewPopUp( QListViewItem * item, const QPoint &amp; position, int id )</function>
+    <function access="private" returnType="bool">close( bool alsoDelete )</function>
+    <function access="private" returnType="QDragObject *">dragObject()</function>
+    <function access="private">SyncWithViewProperies( void )</function>
+    <function access="private">SaveViewProperies( void )</function>
+    <function access="private">RemoveBreakpointsR(ActionNode *pActionNode)</function>
+</functions>
+<pixmapinproject/>
+<layoutdefaults spacing="6" margin="11"/>
+</UI>

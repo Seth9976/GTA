@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!DOCTYPE html 
+     PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+     "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+  <title>Class: Wx::Bitmap</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+  <meta http-equiv="Content-Script-Type" content="text/javascript" />
+  <link rel="stylesheet" href="../.././rdoc-style.css" type="text/css" media="screen" />
+  <script type="text/javascript">
+  // <![CDATA[
+
+  function popupCode( url ) {
+    window.open(url, "Code", "resizable=yes,scrollbars=yes,toolbar=no,status=no,height=150,width=400")
+  }
+
+  function toggleCode( id ) {
+    if ( document.getElementById )
+      elem = document.getElementById( id );
+    else if ( document.all )
+      elem = eval( "document.all." + id );
+    else
+      return false;
+
+    elemStyle = elem.style;
+    
+    if ( elemStyle.display != "block" ) {
+      elemStyle.display = "block"
+    } else {
+      elemStyle.display = "none"
+    }
+
+    return true;
+  }
+  
+  // Make codeblocks hidden by default
+  document.writeln( "<style type=\"text/css\">div.method-source-code { display: none }</style>" )
+  
+  // ]]>
+  </script>
+
+</head>
+<body>
+
+
+
+    <div id="classHeader">
+        <table class="header-table">
+        <tr class="top-aligned-row">
+          <td><strong>Class</strong></td>
+          <td class="class-name-in-header">Wx::Bitmap</td>
+        </tr>
+        <tr class="top-aligned-row">
+            <td><strong>In:</strong></td>
+            <td>
+                <a href="../../files/lib/wx/classes/bitmap_rb.html">
+                lib/wx/classes/bitmap.rb
+                </a>
+        <br />
+            </td>
+        </tr>
+
+        <tr class="top-aligned-row">
+            <td><strong>Parent:</strong></td>
+            <td>
+                <a href="Object.html">
+                Object
+               </a>
+            </td>
+        </tr>
+        </table>
+    </div>
+  <!-- banner header -->
+
+  <div id="bodyContent">
+
+
+
+  <div id="contextContent">
+
+    <div id="description">
+      <p>
+A platform-dependent image that can be drawn on the screen
+</p>
+
+    </div>
+
+
+   </div>
+
+    <div id="method-list">
+      <h3 class="section-bar">Methods</h3>
+
+      <div class="name-list">
+      <a href="#M000106">draw</a>&nbsp;&nbsp;
+      <a href="#M000105">from_image</a>&nbsp;&nbsp;
+      </div>
+    </div>
+
+  </div>
+
+
+    <!-- if includes -->
+
+    <div id="section">
+
+
+    <div id="constants-list">
+      <h3 class="section-bar">Constants</h3>
+
+      <div class="name-list">
+        <table summary="Constants">
+        <tr class="top-aligned-row context-row">
+          <td class="context-item-name">BITMAP_TYPE_GUESS</td>
+          <td>=</td>
+          <td class="context-item-value">{      'bmp'  =&gt; Wx::BITMAP_TYPE_BMP,     'gif'  =&gt; Wx::BITMAP_TYPE_GIF,     'ico'  =&gt; Wx::BITMAP_TYPE_ICO,     'jpeg' =&gt; Wx::BITMAP_TYPE_JPEG,     'jpg'  =&gt; Wx::BITMAP_TYPE_JPEG,     'pbm'  =&gt; Wx::BITMAP_TYPE_PNM,     'pcx'  =&gt; Wx::BITMAP_TYPE_PCX,     'pgm'  =&gt; Wx::BITMAP_TYPE_PNM,     'png'  =&gt; Wx::BITMAP_TYPE_PNG,     'pnm'  =&gt; Wx::BITMAP_TYPE_PNM,     'ppm'  =&gt; Wx::BITMAP_TYPE_PNM,     'tga'  =&gt; Wx::BITMAP_TYPE_TGA,     'tif'  =&gt; Wx::BITMAP_TYPE_TIF,     'tiff' =&gt; Wx::BITMAP_TYPE_TIF,     'xbm'  =&gt; Wx::BITMAP_TYPE_XBM,     'xpm'  =&gt; Wx::BITMAP_TYPE_XPM</td>
+          <td width="3em">&nbsp;</td>
+          <td class="context-item-desc">
+Allow wxRuby to guess the type of an image file from its extension.
+
+</td>
+        </tr>
+        </table>
+      </div>
+    </div>
+
+    <div id="aliases-list">
+      <h3 class="section-bar">External Aliases</h3>
+
+      <div class="name-list">
+                        <table summary="aliases">
+        <tr class="top-aligned-row context-row">
+          <td class="context-item-name">convert_to_image</td>
+          <td>-&gt;</td>
+          <td class="context-item-value">to_image</td>
+        </tr>
+      <tr class="top-aligned-row context-row">
+        <td>&nbsp;</td>
+        <td colspan="2" class="context-item-desc">
+Ruby methods that switch class are conventionally named to_foo
+
+</td>
+      </tr>
+                        </table>
+      </div>
+    </div>
+
+
+      
+
+
+    <!-- if method_list -->
+    <div id="methods">
+      <h3 class="section-bar">Public Class methods</h3>
+
+      <div id="method-M000105" class="method-detail">
+        <a name="M000105"></a>
+
+        <div class="method-heading">
+          <a href="Bitmap.src/M000105.html" target="Code" class="method-signature"
+            onclick="popupCode('Bitmap.src/M000105.html');return false;">
+          <span class="method-name">from_image</span><span class="method-args">(img, depth = -1)</span>
+          </a>
+        </div>
+      
+        <div class="method-description">
+          <p>
+Constructor copying data from an image
+</p>
+        </div>
+      </div>
+
+      <h3 class="section-bar">Public Instance methods</h3>
+
+      <div id="method-M000106" class="method-detail">
+        <a name="M000106"></a>
+
+        <div class="method-heading">
+          <a href="Bitmap.src/M000106.html" target="Code" class="method-signature"
+            onclick="popupCode('Bitmap.src/M000106.html');return false;">
+          <span class="method-name">draw</span><span class="method-args">() {|dc| ...}</span>
+          </a>
+        </div>
+      
+        <div class="method-description">
+          <p>
+Accepts a block, which will be passed a device context which can be used to
+<a href="Bitmap.html#M000106">draw</a> upon the <a
+href="Bitmap.html">Bitmap</a>
+</p>
+        </div>
+      </div>
+
+
+    </div>
+
+
+  </div>
+
+
+<div id="validator-badges">
+  <p><small><a href="http://validator.w3.org/check/referer">[Validate]</a></small></p>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,18 @@
+Project sample_ptxbehaviors
+
+IncludePath $(RAGE_DIR)\suite\src
+IncludePath $(RAGE_DIR)\suite\samples
+
+IncludePath $(RAGE_DIR)\base\src
+
+Files {
+	ptxu_samplebehavior.h
+	ptxu_samplebehavior.cpp
+}
+Custom {
+	ptxu_samplebehavior_load.frag
+	ptxu_samplebehavior.frag
+}
+Parse {
+	ptxu_samplebehavior
+}

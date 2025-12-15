@@ -1,0 +1,215 @@
+﻿<UserControl x:Class="Workbench.AddIn.MapDebugging.OverlayViews.ArchetypeITYPOverlayView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:ctrls="clr-namespace:RSG.Base.Windows.Controls;assembly=RSG.Base.Windows"
+             xmlns:ext="clr-namespace:RSG.Base.Windows.Extensions;assembly=RSG.Base.Windows"
+             xmlns:cnvrts="clr-namespace:RSG.Base.Windows.Converters;assembly=RSG.Base.Windows"
+             xmlns:hlprs="clr-namespace:RSG.Base.Windows.Helpers;assembly=RSG.Base.Windows"
+             xmlns:local="clr-namespace:Workbench.AddIn.MapDebugging.Overlays"
+             mc:Ignorable="d" 
+             d:DesignHeight="600"
+             d:DesignWidth="300">
+
+    <UserControl.Resources>
+        <cnvrts:UIntInterpolationConverter x:Key="interpolationConverter" />
+
+        <Style x:Key="ListViewStyle"
+                   TargetType="ListView">
+            <Setter Property="ItemContainerStyle">
+                <Setter.Value>
+                    <Style TargetType="{x:Type ListViewItem}">
+                        <Setter Property="HorizontalContentAlignment"
+                                    Value="Stretch" />
+
+                    </Style>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="TextBlockStyle"
+                   TargetType="TextBlock">
+            <Setter Property="HorizontalAlignment"
+                        Value="Stretch" />
+            <Setter Property="VerticalAlignment"
+                        Value="Stretch" />
+            <Setter Property="TextAlignment"
+                        Value="Left" />
+            <Setter Property="MinWidth"
+                        Value="100" />
+            <Style.Triggers>
+                <Trigger Property="Text" Value="x">
+                    <Setter Property="TextAlignment"
+                                Value="Center" />
+                    <Setter Property="Background">
+                        <Setter.Value>
+                            <SolidColorBrush>
+                                <SolidColorBrush.Color>
+                                    <Color A="255" B="165" G="165" R="165" />
+                                </SolidColorBrush.Color>
+                            </SolidColorBrush>
+                        </Setter.Value>
+                    </Setter>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <DataTemplate x:Key="IMAPTemplate">
+            <Border Name="Bd"
+                        Background="Transparent"
+                        BorderThickness="0">
+                <TextBlock Style="{StaticResource TextBlockStyle}"
+                               Text="{Binding IMAP.Name}" />
+            </Border>
+        </DataTemplate>
+
+        <DataTemplate x:Key="ITYPTemplate">
+            <Border Name="Bd"
+                        Background="Transparent"
+                        BorderThickness="0">
+                <TextBlock Style="{StaticResource TextBlockStyle}"
+                               Text="{Binding ITYP.Name}" />
+            </Border>
+        </DataTemplate>
+
+        <DataTemplate x:Key="CountTemplate">
+            <Border Name="Bd"
+                        Background="Transparent"
+                        BorderThickness="0">
+                <TextBlock Style="{StaticResource TextBlockStyle}"
+                               Text="{Binding ITYP.ArchetypeCount}" />
+            </Border>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <ScrollViewer>
+        <DockPanel LastChildFill="False" Margin="5">
+            <TextBlock DockPanel.Dock="Top" Text="Resolution:" FontWeight="Bold" />
+            <ctrls:IntegerUpDown DockPanel.Dock="Top" Width="75" Height="24" Minimum="1" Margin="0,5,0,0"
+                                 HorizontalAlignment="Left"
+                                 Value="{Binding Resolution, UpdateSourceTrigger=LostFocus}"
+                                 ext:InputBindingsManager.UpdateBindingOnEnter="ctrls:IntegerUpDown.Value" />
+            <CheckBox DockPanel.Dock="Top" Margin="0,5,0,0" Content="Based off Mouse Click" IsChecked="{Binding MouseClickMode}" />
+            <Button DockPanel.Dock="Top" Margin="0,5,0,0" Width="100" HorizontalAlignment="Left" Command="{Binding RefreshCommand}" Content="Refresh" />
+
+            <TextBlock DockPanel.Dock="Top" Text="Gradient Legend:" FontWeight="Bold" Margin="0,10,0,0" />
+            <Rectangle DockPanel.Dock="Top" Margin="0,5,0,0" Height="20" Fill="{Binding GradientLegend}" />
+            <Grid DockPanel.Dock="Top" Margin="0,5,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0" Text="{Binding LowValue, StringFormat={}{0:##}}" />
+                <TextBlock Grid.Column="2">
+                    <TextBlock.Text>
+                        <MultiBinding Converter="{StaticResource interpolationConverter}" ConverterParameter="0.5"  StringFormat="{}{0:##}">
+                            <Binding Path="LowValue"/>
+                            <Binding Path="HighValue" />
+                        </MultiBinding>
+                    </TextBlock.Text>
+                </TextBlock>
+                <TextBlock Grid.Column="4" Text="{Binding HighValue, StringFormat={}{0:##}}" />
+            </Grid>
+
+            <TextBlock DockPanel.Dock="Top" Text="Render Options:" FontWeight="Bold" Margin="0,10,0,0" />
+            <Grid DockPanel.Dock="Top" Margin="0,5,0,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="30"/>
+                    <RowDefinition Height="30"/>
+                    <RowDefinition Height="30"/>
+                    <RowDefinition Height="30"/>
+                    <RowDefinition Height="30"/>
+                </Grid.RowDefinitions>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="5"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="Opacity:" VerticalAlignment="Center" />
+                <DockPanel Grid.Row="0" Grid.Column="2" LastChildFill="True">
+                    <TextBlock DockPanel.Dock="Right" Grid.Column="2" Text="{Binding ElementName=OpacitySlider, Path=Value, StringFormat='{}{0:0.}%'}" VerticalAlignment="Center" />
+                    <Slider Name="OpacitySlider" Value="{Binding OverlayOpacity}" Minimum="0" Maximum="100" VerticalAlignment="Center" />
+                </DockPanel>
+
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="Low Colour:" VerticalAlignment="Center" />
+                <ctrls:ColorSpectrumSlider Grid.Row="1" Grid.Column="2" HorizontalAlignment="Stretch" StartHue="0.0" EndHue="0.6666" Orientation="Horizontal" SelectedColor="{Binding LowColor}"/>
+
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="Low Limit:" VerticalAlignment="Center" />
+                <ctrls:UnsignedIntegerUpDown Grid.Row="2" Grid.Column="2" Width="75" Height="24" Minimum="0" Value="{Binding LowValue, UpdateSourceTrigger=LostFocus}" ext:InputBindingsManager.UpdateBindingOnEnter="ctrls:UnsignedIntegerUpDown.Value"/>
+
+                <TextBlock Grid.Row="3" Grid.Column="0" Text="High Colour:" VerticalAlignment="Center" />
+                <ctrls:ColorSpectrumSlider Grid.Row="3" Grid.Column="2" HorizontalAlignment="Stretch" StartHue="0.0" EndHue="0.6666" Orientation="Horizontal" SelectedColor="{Binding HighColor}"/>
+
+                <TextBlock Grid.Row="4" Grid.Column="0" Text="High Limit:" VerticalAlignment="Center" />
+                <ctrls:UnsignedIntegerUpDown Grid.Row="4" Grid.Column="2" Width="75" Height="24" Minimum="0" Value="{Binding HighValue, UpdateSourceTrigger=LostFocus}" ext:InputBindingsManager.UpdateBindingOnEnter="ctrls:UnsignedIntegerUpDown.Value" />
+            </Grid>
+
+            <TextBlock DockPanel.Dock="Top" Text="Data Stats:" FontWeight="Bold" Margin="0,10,0,0" />
+            <Grid DockPanel.Dock="Top" Margin="0,5,0,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="25"/>
+                    <RowDefinition Height="25"/>
+                    <RowDefinition Height="25"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="5"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="Min Value:" VerticalAlignment="Center" />
+                <TextBlock Grid.Row="0" Grid.Column="2" Text="{Binding MinValue}" VerticalAlignment="Center" />
+
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="Max Value:" VerticalAlignment="Center" />
+                <TextBlock Grid.Row="1" Grid.Column="2" Text="{Binding MaxValue}" VerticalAlignment="Center" />
+
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="Average Value:" VerticalAlignment="Center" />
+                <TextBlock Grid.Row="2" Grid.Column="2" Text="{Binding AverageValue}" VerticalAlignment="Center" />
+            </Grid>
+
+            <TextBlock DockPanel.Dock="Top" Text="Selection Info:" FontWeight="Bold" Margin="0,10,0,0" />
+            <ListView DockPanel.Dock="Top"
+                      Margin="0,5,0,0"
+                      ClipToBounds="False"
+                      ItemsSource="{Binding SelectionInfos}"
+                      ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                      ScrollViewer.VerticalScrollBarVisibility="Auto"
+                      SelectedItem="{Binding SelectedInfo}"
+                      SelectionMode="Single"
+                      Style="{StaticResource ListViewStyle}"
+                      Height="Auto"
+                      MinHeight="100"
+                      MaxHeight="600"
+                      hlprs:ListViewSorter.CustomListViewSorter="{x:Type local:SelectionInfoComparer}"
+                      x:Name="itypSelectionInfo">
+
+                <ListView.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <VirtualizingStackPanel />
+                    </ItemsPanelTemplate>
+                </ListView.ItemsPanel>
+
+                <ListView.View>
+                    <GridView>
+                        <GridViewColumn Width="Auto"
+                                    CellTemplate="{StaticResource IMAPTemplate}"
+                                    Header="IMAP Name" />
+                        <GridViewColumn Width="Auto"
+                                    CellTemplate="{StaticResource ITYPTemplate}"
+                                    Header="ITYP Name" />
+                        <GridViewColumn Width="Auto"
+                                    CellTemplate="{StaticResource CountTemplate}"
+                                    Header="Archetype Count" />
+                    </GridView>
+                </ListView.View>
+            </ListView>
+        </DockPanel>
+    </ScrollViewer>
+</UserControl>

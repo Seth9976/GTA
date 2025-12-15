@@ -1,0 +1,20 @@
+﻿@model ToolsPortal.ViewModels.BaseViewModel
+
+@{
+    ViewBag.Title = @Model.Title + " :: Projects";
+    ViewBag.ContentTitle = ViewBag.Title;
+    ViewBag.ContentDescription = "Please select a project from the list below in order to proceed";
+}
+
+<div id="projects-net">
+@foreach(var project in @Model.AvailableProjects) {
+    
+    if (@User.IsInRole(@project.BugstarID))
+    {
+    <div class="project-cell">
+        <a href="@Url.Action("Index", "Project/" + @project.RouteName)" title="@project.Name"> 
+            <img alt="@project.Name Logo" src="@Url.Content(@project.LogoPath)" /><br />@project.Name</a>
+    </div>
+    }
+}
+</div>

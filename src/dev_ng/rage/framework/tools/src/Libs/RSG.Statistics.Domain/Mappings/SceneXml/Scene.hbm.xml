@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.2"
+                   assembly="RSG.Statistics.Domain"
+                   namespace="RSG.Statistics.Domain.Entities.SceneXml">
+  <class name="Scene"
+         table="SceneXmlScene">
+    
+    <!-- DomainEntityBase Properties -->
+    <id name="Id"
+        generator="native" />
+    <property name="CreatedOn" />
+
+    <!-- Scene Properties -->
+    <property name="Filename" />
+    <property name="Version" />
+    <property name="Timestamp" />
+    <property name="Username" />
+
+    <bag name="Objects"
+         inverse="true"
+         cascade="all">
+      <key column="ParentSceneId" />
+      <one-to-many class="Object" />
+    </bag>
+
+    <bag name="Materials"
+         inverse="true"
+         cascade="all">
+      <key column="ParentSceneId" />
+      <one-to-many class="Material" />
+    </bag>
+
+    <bag name="AllObjects"
+         inverse="true"
+         cascade="none">
+      <key column="SceneId" />
+      <one-to-many class="Object" />
+    </bag>
+
+    <bag name="AllMaterials"
+         inverse="true"
+         cascade="none">
+      <key column="SceneId" />
+      <one-to-many class="Material" />
+    </bag>
+  </class>
+</hibernate-mapping>

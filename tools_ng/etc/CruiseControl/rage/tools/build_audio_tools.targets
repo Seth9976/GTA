@@ -1,0 +1,99 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!-- ItemGroup -->
+  <ItemGroup>
+  
+	<!-- Audio Tools -->
+    <DefaultSolution Include="base\tools\audio\adatutil\adatutil"/>
+	<DefaultSolution Include="base\tools\audio\AssetValidator\AssetValidator"/>
+	
+    <Solution Include="base\tools\audio\audassetmanager\AssetManager">
+      <config>Beta|Win32</config>
+    </Solution>
+	
+	<Solution Include="base\tools\audio\audcreateproj\audcreateproj">
+      <config>Debug|Any CPU</config>
+    </Solution>
+	
+	<Solution Include="base\tools\audio\audiocommit\audiocommit">
+      <config>Debug|Any CPU</config>
+    </Solution>
+	
+	<Solution Include="base\tools\audio\audmetadatacompiler\mc">
+      <config>Debug|Mixed Platforms</config>
+    </Solution>
+	
+	<Solution Include="base\tools\audio\audpwlgen\audpwlgen">
+      <config>Debug|Any CPU</config>
+    </Solution>
+	
+	<Solution Include="base\tools\audio\audrave\audrave">
+      <config>Debug|Any CPU</config>
+    </Solution>
+	
+	<Solution Include="base\tools\audio\audrave\audraveNoPlugins\audraveNoPlugins">
+      <config>Debug|Any CPU</config>
+    </Solution>
+	
+	<Solution Include="base\tools\audio\audrave\TreeGridView\TreeGridView">
+      <config>Debug|Any CPU</config>
+    </Solution>
+	
+	<Solution Include="base\tools\audio\audspeechbuilder\audspeechbuilder">
+      <config>Beta|Win32</config>
+    </Solution>
+	
+	<Solution Include="base\tools\audio\audvoicecapture\audVC2CSV\audVC2CSV">
+      <config>Beta|Win32</config>
+    </Solution>
+	
+	<Solution Include="base\tools\audio\audwavebuilderimport\audwavebuilderimport">
+      <config>Debug|Any CPU</config>
+    </Solution>
+	
+	<Solution Include="base\tools\audio\audwavreader\WavReader">
+      <config>Debug|Any CPU</config>
+    </Solution>
+	
+	<Solution Include="base\tools\audio\audxmltransform\audxmltransform">
+      <config>Debug|Any CPU</config>
+    </Solution>
+	
+	<Solution Include="base\tools\audio\BankViewer\BankViewer">
+      <config>Beta|Win32</config>
+    </Solution>
+	
+	<Solution Include="base\tools\audio\BatchBuild\BatchBuild">
+      <config>Beta|Win32</config>
+    </Solution>
+	
+	<Solution Include="base\tools\audio\CommitWatcher\CommitWatcher">
+      <config>Beta|Win32</config>
+    </Solution>
+	
+	<Solution Include="base\tools\audio\FieldStripper\FieldStripper">
+      <config>Beta|Win32</config>
+    </Solution>
+
+	
+	<Solution Include="base\tools\audio\Gestures\GestureProxy\GestureProxy">
+      <config>Beta|Win32</config>
+    </Solution>
+	
+	<Solution Include="base\tools\audio\ProjectLoader\ProjectLoader">
+      <config>Beta|Win32</config>
+    </Solution>
+	
+	<Solution Include="base\tools\audio\schemasubmit\schemasubmit">
+      <config>Beta|Win32</config>
+    </Solution>
+	
+	<Solution Include="base\tools\audio\Viseme tool\VisemeTool">
+      <config>Beta|Win32</config>
+    </Solution>
+	
+	<Solution Include="base\tools\audio\WaveSlotInspector\WaveSlotInspector">
+      <config>Beta|Win32</config>
+    </Solution>
+  
+  </ItemGroup>
+</Project>

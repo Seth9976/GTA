@@ -1,0 +1,406 @@
+<MasterSettings>
+<MasterSetting name="WWDEVNG">
+	<email attachments="true" emailonerror="true">
+		<sender name="Master Package Conductor">Builds@rockstarnorth.com</sender>
+		<addrecipient>Builds@rockstarnorth.com</addrecipient>
+		<subject>GTA5 v$(version) WW Master Packages - ERRORS</subject>
+		<body><![CDATA[
+<html>
+<body>
+<font face="calibri" color=#1f497d size="2">
+<p>All master package build processes finished however errors were reported. See attached files for the process outputs.</p><br/>
+</body>
+</html>
+]]></body>
+	</email>
+
+	<email attachments="true">
+		<sender name="Master Package Conductor">Builds@rockstarnorth.com</sender>
+		<addrecipient>kristopher.williams@rockstarnorth.com</addrecipient>
+		<addrecipient>michael.moffat@rockstarnorth.com</addrecipient>
+		<subject>GTA5 v$(version) WW Master Package Build Finished</subject>
+		<body><![CDATA[
+<html>
+<body>
+<font face="calibri" color=#1f497d size="2">
+<p>All master package build processes finished. See attached files for the process outputs.</p><br/>
+</body>
+</html>
+]]></body>
+	</email>
+	<!--
+	<email attachments="false">
+		<sender name="Master Package Reporter">RSGSANRDR3Builds@rockstarsandiego.com</sender>
+		<addrecipient>RSGEDI_QA_BOB@rockstarnorth.com</addrecipient>
+		<addcc>kristopher.williams@rockstarnorth.com</addcc>
+		<addcc>neil.walker@rockstarnorth.com</addcc>
+		<addcc>gemma.mcCord@rockstarnorth.com</addcc>
+		<addcc>ross.mckinstray@rockstarnorth.com</addcc>
+		<addcc>michael.moffat@rockstarnorth.com</addcc>
+		<subject>v$(version) Master Packages Available</subject>
+		<body><![CDATA[
+<font face="calibri" color=#1f497d size="2">
+<p>The master packages for v$(version) are available on the network:</p><br/>
+<a href="N:\RSGEDI\Distribution\RDR\v$(version)">N:\RSGEDI\Distribution\RDR\v$(version)</a>
+]]> </body>
+	</email>-->
+	<masterdef platform="ps4" type="Simultaneous">
+		<compilecommands>
+			<compilecommand type="Sequential">
+				<program>del</program>
+				<args>/f /q $(cwd)\ps4\package\dev_ng\*CUSA00411*.*</args>
+				<outputfilename>Ps4_EU_Cleanup</outputfilename>
+			</compilecommand>
+			<compilecommand type="Sequential">
+				<program>$(cwd)\ps4\package\dev_ng\gta5-orbis\MakeOrbisInstallPack_EU_SubMaster.bat</program>
+				<args>-nopause</args>
+				<outputfilename>Ps4_EU_Master</outputfilename>
+			</compilecommand>
+		</compilecommands>
+		<postcommands>
+			<postcommand type="Sequential">
+				<program>Robocopy.exe</program>
+				<args>"$(cwd)\ps4\package\dev_ng" "N:\RSGEDI\Distribution\QA_Build\gta5\dev_ps4\current\dev_ng" *CUSA00411*.* /R:3</args>
+				<outputfilename>Ps4_EU_COPY</outputfilename>
+				<exitcode>1</exitcode>
+			</postcommand>
+		</postcommands>
+	</masterdef>
+	<masterdef platform="ps4" type="Simultaneous">
+		<compilecommands>
+			<compilecommand type="Sequential">
+				<program>del</program>
+				<args>/f /q $(cwd)\ps4\package\dev_ng\*CUSA00419*.*</args>
+				<outputfilename>Ps4_US_Cleanup</outputfilename>
+			</compilecommand>
+			<compilecommand type="Sequential">
+				<program>$(cwd)\ps4\package\dev_ng\gta5-orbis\MakeOrbisInstallPack_US_SubMaster.bat</program>
+				<args>-nopause</args>
+				<outputfilename>Ps4_US_Master</outputfilename>
+			</compilecommand>
+		</compilecommands>
+		<postcommands>
+			<postcommand type="Sequential">
+				<program>Robocopy.exe</program>
+				<args>"$(cwd)\ps4\package\dev_ng" "N:\RSGEDI\Distribution\QA_Build\gta5\dev_ps4\current\dev_ng" *CUSA00419*.* /R:3</args>
+				<outputfilename>Ps4_US_COPY</outputfilename>
+				<exitcode>1</exitcode>
+			</postcommand>
+		</postcommands>
+	</masterdef>
+	<masterdef platform="xboxone" type="Sequential">
+		<compilecommands>
+			<compilecommand type="Sequential">
+				<program>del</program>
+				<args>/f /s /q $(cwd)\xboxone\package\dev_ng\MSXC</args>
+				<outputfilename>XB1_WW_Cleanup</outputfilename>
+			</compilecommand>
+			<compilecommand type="Sequential">
+				<program>$(cwd)\xboxone\package\dev_ng\gta5-durango\MakeDurangoInstallPack_SubMaster</program>
+				<args>-nopause</args>
+				<outputfilename>XB1_WW_Master</outputfilename>
+			</compilecommand>
+		</compilecommands>
+		<postcommands>
+			<postcommand type="Sequential">
+				<program>Robocopy.exe</program>
+				<args>"$(cwd)\xboxone\package\dev_ng\MSXC" "N:\RSGEDI\Distribution\QA_Build\gta5\dev_xbone\v$(version)-packaged\MSXC" *.* /R:3</args>
+				<outputfilename>Xb1_WW_COPY</outputfilename>
+				<exitcode>1</exitcode>
+			</postcommand>
+		</postcommands>
+	</masterdef>
+</MasterSetting>
+<MasterSetting name="JPNDEVNG">
+	<email attachments="true" emailonerror="true">
+		<sender name="Master Package Conductor">Builds@rockstarnorth.com</sender>
+		<addrecipient>Builds@rockstarnorth.com</addrecipient>
+		<subject>GTA5 v$(version) JPN Master Packages - ERRORS</subject>
+		<body><![CDATA[
+<html>
+<body>
+<font face="calibri" color=#1f497d size="2">
+<p>All master package build processes finished however errors were reported. See attached files for the process outputs.</p><br/>
+</body>
+</html>
+]]></body>
+	</email>
+
+	<email attachments="true">
+		<sender name="Master Package Conductor">Builds@rockstarnorth.com</sender>
+		<addrecipient>kristopher.williams@rockstarnorth.com</addrecipient>
+		<addrecipient>michael.moffat@rockstarnorth.com</addrecipient>
+		<subject>GTA5 v$(version) Master JPN Package Build Finished</subject>
+		<body><![CDATA[
+<html>
+<body>
+<font face="calibri" color=#1f497d size="2">
+<p>All master package build processes finished. See attached files for the process outputs.</p><br/>
+</body>
+</html>
+]]></body>
+	</email>
+	<!--
+	<email attachments="false">
+		<sender name="Master Package Reporter">RSGSANRDR3Builds@rockstarsandiego.com</sender>
+		<addrecipient>RSGEDI_QA_BOB@rockstarnorth.com</addrecipient>
+		<addcc>kristopher.williams@rockstarnorth.com</addcc>
+		<addcc>neil.walker@rockstarnorth.com</addcc>
+		<addcc>gemma.mcCord@rockstarnorth.com</addcc>
+		<addcc>ross.mckinstray@rockstarnorth.com</addcc>
+		<addcc>michael.moffat@rockstarnorth.com</addcc>
+		<subject>v$(version) Master Packages Available</subject>
+		<body><![CDATA[
+<font face="calibri" color=#1f497d size="2">
+<p>The master packages for v$(version) are available on the network:</p><br/>
+<a href="N:\RSGEDI\Distribution\RDR\v$(version)">N:\RSGEDI\Distribution\RDR\v$(version)</a>
+]]> </body>
+	</email>-->
+	<masterdef platform="ps4" type="Simultaneous">
+		<compilecommands>
+			<compilecommand type="Sequential">
+				<program>del</program>
+				<args>/f /q $(cwd)\ps4\package\japanese_ng\*CUSA00880*.*</args>
+				<outputfilename>Ps4_JPN_Cleanup</outputfilename>
+			</compilecommand>
+			<compilecommand type="Sequential">
+				<program>$(cwd)\ps4\package\japanese_ng\gta5-orbis\MakeOrbisInstallPack_JA_SubMaster.bat</program>
+				<args>-nopause</args>
+				<outputfilename>Ps4_JPN_Master</outputfilename>
+			</compilecommand>
+		</compilecommands>
+		<postcommands>
+			<postcommand type="Sequential">
+				<program>Robocopy.exe</program>
+				<args>"$(cwd)\ps4\package\japanese_ng" "N:\RSGEDI\Distribution\QA_Build\gta5\dev_ps4\current_jpn\dev_ng" *CUSA00880*.* /R:3</args>
+				<outputfilename>Ps4_JPN_COPY</outputfilename>
+				<exitcode>1</exitcode>
+			</postcommand>
+		</postcommands>
+	</masterdef>
+	<masterdef platform="xboxone" type="Sequential">
+		<compilecommands>
+			<compilecommand type="Sequential">
+				<program>del</program>
+				<args>/f /s /q $(cwd)\xboxone\package\japanese_ng\MSXC</args>
+				<outputfilename>XB1_JPN_Cleanup</outputfilename>
+			</compilecommand>
+			<compilecommand type="Sequential">
+				<program>$(cwd)\xboxone\package\japanese_ng\gta5-durango\MakeDurangoInstallPack_SubMaster_JA</program>
+				<args>-nopause</args>
+				<outputfilename>XB1_JPN_Master</outputfilename>
+			</compilecommand>
+		</compilecommands>
+		<postcommands>
+			<postcommand type="Sequential">
+				<program>Robocopy.exe</program>
+				<args>"$(cwd)\xboxone\package\japanese_ng\MSXC" "N:\RSGEDI\Distribution\QA_Build\gta5\dev_xbone\v$(version)-packaged-JPN\MSXC" *.* /R:3</args>
+				<outputfilename>Xb1_JPN_COPY</outputfilename>
+				<exitcode>1</exitcode>
+			</postcommand>
+		</postcommands>
+	</masterdef>
+</MasterSetting>
+<MasterSetting name="WWDEVNGLIVE">
+	<email attachments="true" emailonerror="true">
+		<sender name="Master Package Conductor">Builds@rockstarnorth.com</sender>
+		<addrecipient>Builds@rockstarnorth.com</addrecipient>
+		<subject>GTA5 v$(version) WW Master Packages - ERRORS</subject>
+		<body><![CDATA[
+<html>
+<body>
+<font face="calibri" color=#1f497d size="2">
+<p>All master package build processes finished however errors were reported. See attached files for the process outputs.</p><br/>
+</body>
+</html>
+]]></body>
+	</email>
+
+	<email attachments="true">
+		<sender name="Master Package Conductor">Builds@rockstarnorth.com</sender>
+		<addrecipient>kristopher.williams@rockstarnorth.com</addrecipient>
+		<addrecipient>michael.moffat@rockstarnorth.com</addrecipient>
+		<subject>GTA5 v$(version) WW Master Package Build Finished</subject>
+		<body><![CDATA[
+<html>
+<body>
+<font face="calibri" color=#1f497d size="2">
+<p>All master package build processes finished. See attached files for the process outputs.</p><br/>
+</body>
+</html>
+]]></body>
+	</email>
+	<!--
+	<email attachments="false">
+		<sender name="Master Package Reporter">RSGSANRDR3Builds@rockstarsandiego.com</sender>
+		<addrecipient>RSGEDI_QA_BOB@rockstarnorth.com</addrecipient>
+		<addcc>kristopher.williams@rockstarnorth.com</addcc>
+		<addcc>neil.walker@rockstarnorth.com</addcc>
+		<addcc>gemma.mcCord@rockstarnorth.com</addcc>
+		<addcc>ross.mckinstray@rockstarnorth.com</addcc>
+		<addcc>michael.moffat@rockstarnorth.com</addcc>
+		<subject>v$(version) Master Packages Available</subject>
+		<body><![CDATA[
+<font face="calibri" color=#1f497d size="2">
+<p>The master packages for v$(version) are available on the network:</p><br/>
+<a href="N:\RSGEDI\Distribution\RDR\v$(version)">N:\RSGEDI\Distribution\RDR\v$(version)</a>
+]]> </body>
+	</email>-->
+	<masterdef platform="ps4" type="Simultaneous">
+		<compilecommands>
+			<compilecommand type="Sequential">
+				<program>del</program>
+				<args>/f /q $(cwd)\ps4\package\dev_ng_live\*CUSA00411*.*</args>
+				<outputfilename>Ps4_EU_Cleanup</outputfilename>
+			</compilecommand>
+			<compilecommand type="Sequential">
+				<program>$(cwd)\ps4\package\dev_ng_live\gta5-orbis\MakeOrbisInstallPack_EU_SubMaster.bat</program>
+				<args>-nopause</args>
+				<outputfilename>Ps4_EU_Master</outputfilename>
+			</compilecommand>
+		</compilecommands>
+		<postcommands>
+			<postcommand type="Sequential">
+				<program>Robocopy.exe</program>
+				<args>"$(cwd)\ps4\package\dev_ng_live" "N:\RSGEDI\Distribution\QA_Build\gta5\dev_ps4\current\dev_ng_live" *CUSA00411*.* /R:3</args>
+				<outputfilename>Ps4_EU_COPY</outputfilename>
+				<exitcode>1</exitcode>
+			</postcommand>
+		</postcommands>
+	</masterdef>
+	<masterdef platform="ps4" type="Simultaneous">
+		<compilecommands>
+			<compilecommand type="Sequential">
+				<program>del</program>
+				<args>/f /q $(cwd)\ps4\package\dev_ng_live\*CUSA00419*.*</args>
+				<outputfilename>Ps4_US_Cleanup</outputfilename>
+			</compilecommand>
+			<compilecommand type="Sequential">
+				<program>$(cwd)\ps4\package\dev_ng_live\gta5-orbis\MakeOrbisInstallPack_US_SubMaster.bat</program>
+				<args>-nopause</args>
+				<outputfilename>Ps4_US_Master</outputfilename>
+			</compilecommand>
+		</compilecommands>
+		<postcommands>
+			<postcommand type="Sequential">
+				<program>Robocopy.exe</program>
+				<args>"$(cwd)\ps4\package\dev_ng_live" "N:\RSGEDI\Distribution\QA_Build\gta5\dev_ps4\current\dev_ng_live" *CUSA00419*.* /R:3</args>
+				<outputfilename>Ps4_US_COPY</outputfilename>
+				<exitcode>1</exitcode>
+			</postcommand>
+		</postcommands>
+	</masterdef>
+	<masterdef platform="xboxone" type="Sequential">
+		<compilecommands>
+			<compilecommand type="Sequential">
+				<program>del</program>
+				<args>/f /s /q $(cwd)\xboxone\package\dev_ng_live\MSXC</args>
+				<outputfilename>XB1_WW_Cleanup</outputfilename>
+			</compilecommand>
+			<compilecommand type="Sequential">
+				<program>$(cwd)\xboxone\package\dev_ng_live\gta5-durango\MakeDurangoInstallPack_SubMaster</program>
+				<args>-nopause</args>
+				<outputfilename>XB1_WW_Master</outputfilename>
+			</compilecommand>
+		</compilecommands>
+		<postcommands>
+			<postcommand type="Sequential">
+				<program>Robocopy.exe</program>
+				<args>"$(cwd)\xboxone\package\dev_ng_live\MSXC" "N:\RSGEDI\Distribution\QA_Build\gta5\dev_xbone\v$(version)-packaged\MSXC" *.* /R:3</args>
+				<outputfilename>Xb1_WW_COPY</outputfilename>
+				<exitcode>1</exitcode>
+			</postcommand>
+		</postcommands>
+	</masterdef>
+</MasterSetting>
+<MasterSetting name="JPNDEVNGLIVE">
+	<email attachments="true" emailonerror="true">
+		<sender name="Master Package Conductor">Builds@rockstarnorth.com</sender>
+		<addrecipient>Builds@rockstarnorth.com</addrecipient>
+		<subject>GTA5 v$(version) JPN Master Packages - ERRORS</subject>
+		<body><![CDATA[
+<html>
+<body>
+<font face="calibri" color=#1f497d size="2">
+<p>All master package build processes finished however errors were reported. See attached files for the process outputs.</p><br/>
+</body>
+</html>
+]]></body>
+	</email>
+
+	<email attachments="true">
+		<sender name="Master Package Conductor">Builds@rockstarnorth.com</sender>
+		<addrecipient>kristopher.williams@rockstarnorth.com</addrecipient>
+		<addrecipient>michael.moffat@rockstarnorth.com</addrecipient>
+		<subject>GTA5 v$(version) JPN Master Package Build Finished</subject>
+		<body><![CDATA[
+<html>
+<body>
+<font face="calibri" color=#1f497d size="2">
+<p>All master package build processes finished. See attached files for the process outputs.</p><br/>
+</body>
+</html>
+]]></body>
+	</email>
+	<!--
+	<email attachments="false">
+		<sender name="Master Package Reporter">RSGSANRDR3Builds@rockstarsandiego.com</sender>
+		<addrecipient>RSGEDI_QA_BOB@rockstarnorth.com</addrecipient>
+		<addcc>kristopher.williams@rockstarnorth.com</addcc>
+		<addcc>neil.walker@rockstarnorth.com</addcc>
+		<addcc>gemma.mcCord@rockstarnorth.com</addcc>
+		<addcc>ross.mckinstray@rockstarnorth.com</addcc>
+		<addcc>michael.moffat@rockstarnorth.com</addcc>
+		<subject>v$(version) Master Packages Available</subject>
+		<body><![CDATA[
+<font face="calibri" color=#1f497d size="2">
+<p>The master packages for v$(version) are available on the network:</p><br/>
+<a href="N:\RSGEDI\Distribution\RDR\v$(version)">N:\RSGEDI\Distribution\RDR\v$(version)</a>
+]]> </body>
+	</email>-->
+	<masterdef platform="ps4" type="Simultaneous">
+		<compilecommands>
+			<compilecommand type="Sequential">
+				<program>del</program>
+				<args>/f /q $(cwd)\ps4\package\japanese_ng_live\*CUSA00880*.*</args>
+				<outputfilename>Ps4_JPN_Cleanup</outputfilename>
+			</compilecommand>
+			<compilecommand type="Sequential">
+				<program>$(cwd)\ps4\package\japanese_ng_live\gta5-orbis\MakeOrbisInstallPack_JA_SubMaster.bat</program>
+				<args>-nopause</args>
+				<outputfilename>Ps4_JPN_Master</outputfilename>
+			</compilecommand>
+		</compilecommands>
+		<postcommands>
+			<postcommand type="Sequential">
+				<program>Robocopy.exe</program>
+				<args>"$(cwd)\ps4\package\japanese_ng_live" "N:\RSGEDI\Distribution\QA_Build\gta5\dev_ps4\current_jpn\dev_ng_live" *CUSA00880*.* /R:3</args>
+				<outputfilename>Ps4_JPN_COPY</outputfilename>
+				<exitcode>1</exitcode>
+			</postcommand>
+		</postcommands>
+	</masterdef>
+	<masterdef platform="xboxone" type="Sequential">
+		<compilecommands>
+			<compilecommand type="Sequential">
+				<program>del</program>
+				<args>/f /s /q $(cwd)\xboxone\package\japanese_ng_live\MSXC</args>
+				<outputfilename>XB1_JPN_Cleanup</outputfilename>
+			</compilecommand>
+			<compilecommand type="Sequential">
+				<program>$(cwd)\xboxone\package\japanese_ng_live\gta5-durango\MakeDurangoInstallPack_SubMaster_JA</program>
+				<args>-nopause</args>
+				<outputfilename>XB1_JPN_Master</outputfilename>
+			</compilecommand>
+		</compilecommands>
+		<postcommands>
+			<postcommand type="Sequential">
+				<program>Robocopy.exe</program>
+				<args>"$(cwd)\xboxone\package\japanese_ng_live\MSXC" "N:\RSGEDI\Distribution\QA_Build\gta5\dev_xbone\v$(version)-packaged-JPN\MSXC" *.* /R:3</args>
+				<outputfilename>XB1_JPN_COPY</outputfilename>
+				<exitcode>1</exitcode>
+			</postcommand>
+		</postcommands>
+	</masterdef>
+</MasterSetting>
+</MasterSettings>

@@ -1,0 +1,160 @@
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Not truly an API change, but you may have to touch files that assumed grmModelFactory was declared in model.h<br><br>
+</p>
+<!--END_BLOCK:API CHANGES-->
+
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>float phDemoWorld::GetTimeWarp() added.</p>
+<!--END_BLOCK:API CHANGES-->
+
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p><code>grcReceivePackets()</code> returns a boolean specify if the end frame packet has been recieved.</p>
+<!--END_BLOCK:API CHANGES-->
+
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>- made <code>sysIpcCriticalSection::IsLocked()</code> const<br>- made <code>sysNamedPipe::Create()</code> __WIN32PC only instead of __WIN32<br>
+</p>
+<!--END_BLOCK:API CHANGES-->
+
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>- added <code>grcSampleManager::WantsExit()</code></p>
+<!--END_BLOCK:API CHANGES-->
+
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>- added <code>grcImRemotePacket::WriteData(u8* data,int numBytesToWrite)</code></p>
+<!--END_BLOCK:API CHANGES-->
+
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>SimpleDofOp - constructor now requires pointer to skelData, if not supplied  filtering of dofs will not function correctly if skeleton has any index != ID bones.</p>
+<!--END_BLOCK:API CHANGES-->
+
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Minimal, see earlier checkins<br>
+</p>
+<!--END_BLOCK:API CHANGES-->
+
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New pgRscBuilder::FreeResourcePointer called by global operator delete.<br><br>DisableDelete and EnableDelete will be removed soon since they are no longer necessary.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>- made txtStringData members private<br>- made some functions const<br>- txtStringData::Load(),Save() and txtStringTable::Save() take a reference to a string<br>- txtStringTable::eMissingMode enums are all capitalized</p>
+<!--END_BLOCK:API CHANGES-->
+
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>HashBoneID has been renamed ConvertBoneNameToID for consistency<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>- added txtStringTable::SetMissingMode() and ::GetMissingMode()</p>
+<!--END_BLOCK:API CHANGES-->
+
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>crAnimation::CreateFromFrames - new call, creates tracks based on dofs supplied in array of frames.  <br><br>Ensure the number of frames in the array is the same as the number provided to crAnimation::Create (and that you've called Create first).  Also, frames should all have same number/type of dofs.</p>
+<!--END_BLOCK:API CHANGES-->
+
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Additional (optional) parameter to grcTextureFactory::LockRenderTarget()</p>
+<!--END_BLOCK:API CHANGES-->
+
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>- added bkRemotePacket::Write_ptr() and Read_ptr()<br>- made bkBank::AddWidget() public so I can add derived widgets<br>- bkBank::AddWidget() takes a reference instead of a pointer</p>
+<!--END_BLOCK:API CHANGES-->
+
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>grcBatcher::Init and pfDrawManager::Init now take an optional grcBatcher::BufferFullMode argument specifying what overfilled buffer method to use.</p>
+<!--END_BLOCK:API CHANGES-->
+
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Current fragment users (i.e. RDR2) will need to add another parameter to the constructor of fragManager, or they'll use all drawing of fragment objects. See the change in viewfrag.cpp from this commit for an example.</p>
+<!--END_BLOCK:API CHANGES-->
+
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>- added evtInstance::ToString() and to evtInstance's subclasses<br>- added evtType::GetName()<br>- added evtEditorWidget::InitClass()<br>
+</p>
+<!--END_BLOCK:API CHANGES-->
+
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>audControl3d::SetFlag3d() and audControl3d::ClearFlag3d() removed<br>audControl3d::SetDopplerFactor() added<br>audControl3d::SetDefaultDopplerScale() removed<br>audControl3d::SetDefaultDopplerFactor() added<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>- added evtInstance::SetMinT() and ::SetMaxT()<br>- evtEditorWidget::evtEditorWidget() takes a reference to a timeLine as a parameter<br>
+</p>
+<!--END_BLOCK:API CHANGES-->
+
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>audBankEntry::GetLooped() is now audBankEntry::IsLooped()</p>
+<!--END_BLOCK:API CHANGES-->
+
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>grmShader::GetNumPasses() has been changed to require a grmShader::eDrawType -- Since this is a pure virtual, all derived classes have the same API change.<br><br>grmShaderFxMethod::GetNumPasses() has also been changed to take a grmShader::eDrawType.</p>
+<!--END_BLOCK:API CHANGES-->
+
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>- added evtEditorWidget::UpdateEventInstance()<br>- made evtInstance derive publically from datBase<br>- added evtInstance::SetEditorWidget()<br>
+</p>
+<!--END_BLOCK:API CHANGES-->
+
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>phInst::ActivateWhenHit() no longer exists.<br>phInst::PrepareForActivation() is a new function.<br>In most cases, instances of the former in derived classes can simply be changed to the latter.  Any place where this change is made should be checked, however, to ensure that duplicate operations are not performed, as this function is now called WHENEVER a physics instance is activated, whether by the simulator/contact manager or otherwise.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>none until May XEDK release</p>
+<!--END_BLOCK:API CHANGES-->
+
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>SFX_SET_PITCH and STREAM_SET_PITCH commands will now work - see Performance Changes</p>
+<!--END_BLOCK:API CHANGES-->

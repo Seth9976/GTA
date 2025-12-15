@@ -1,0 +1,15 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:wf="clr-namespace:System.Windows.Forms.DataVisualization.Charting;assembly=System.Windows.Forms.DataVisualization"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="d" x:Class="MotionTreeVisualizer.PlotterWindow"
+        Height="400" Width="650" WindowStartupLocation="CenterScreen" Title="Motion Tree Visualizer" Background="{DynamicResource {x:Static SystemColors.ActiveBorderBrushKey}}">
+    <Grid ScrollViewer.HorizontalScrollBarVisibility="Visible">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"></ColumnDefinition>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"></RowDefinition>
+        </Grid.RowDefinitions>
+        <TreeView Grid.Column="1" Grid.Row="2" HorizontalAlignment="Stretch" x:Name="output" Margin="10,10,10,10" VerticalAlignment="Stretch" Background="{DynamicResource {x:Static SystemColors.ActiveBorderBrushKey}}" FontSize="13"/>
+    </Grid>
+</Window>

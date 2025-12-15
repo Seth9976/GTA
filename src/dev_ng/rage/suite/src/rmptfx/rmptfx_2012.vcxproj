@@ -1,0 +1,1846 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Beta|x64">
+      <Configuration>Beta</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Bankrelease|x64">
+      <Configuration>Bankrelease</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Profile|x64">
+      <Configuration>Profile</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Final|x64">
+      <Configuration>Final</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug DX11|x64">
+      <Configuration>Debug DX11</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Beta DX11|x64">
+      <Configuration>Beta DX11</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Bankrelease DX11|x64">
+      <Configuration>Bankrelease DX11</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release DX11|x64">
+      <Configuration>Release DX11</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Profile DX11|x64">
+      <Configuration>Profile DX11</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Final DX11|x64">
+      <Configuration>Final DX11</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="ToolDebug|x64">
+      <Configuration>ToolDebug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="ToolBeta|x64">
+      <Configuration>ToolBeta</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="ToolRelease|x64">
+      <Configuration>ToolRelease</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="RscDebug|x64">
+      <Configuration>RscDebug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="RscBeta|x64">
+      <Configuration>RscBeta</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="RscRelease|x64">
+      <Configuration>RscRelease</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectName>rmptfx</ProjectName>
+    <ProjectGuid>{AF3462B4-8E41-48F3-8A08-8C6D40086FAF}</ProjectGuid>
+    <VCTargetsPath Condition="'$(VCTargetsPath11)' != '' and '$(VSVersion)' == '' and $(VisualStudioVersion) == ''">$(VCTargetsPath11)</VCTargetsPath>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Beta|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Bankrelease|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Profile|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Final|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug DX11|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Beta DX11|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Bankrelease DX11|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release DX11|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Profile DX11|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Final DX11|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='ToolDebug|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='ToolBeta|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='ToolRelease|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='RscDebug|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='RscBeta|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='RscRelease|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="PropertySheets">
+    <Import Label="LocalAppDataPlatform" Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" />
+    <Import Project="rmptfx_2012.props" Condition="exists('rmptfx_2012.props')" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Beta|x64'" Label="PropertySheets">
+    <Import Label="LocalAppDataPlatform" Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" />
+    <Import Project="rmptfx_2012.props" Condition="exists('rmptfx_2012.props')" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Bankrelease|x64'" Label="PropertySheets">
+    <Import Label="LocalAppDataPlatform" Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" />
+    <Import Project="rmptfx_2012.props" Condition="exists('rmptfx_2012.props')" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Profile|x64'" Label="PropertySheets">
+    <Import Label="LocalAppDataPlatform" Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" />
+    <Import Project="rmptfx_2012.props" Condition="exists('rmptfx_2012.props')" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="PropertySheets">
+    <Import Label="LocalAppDataPlatform" Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" />
+    <Import Project="rmptfx_2012.props" Condition="exists('rmptfx_2012.props')" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Final|x64'" Label="PropertySheets">
+    <Import Label="LocalAppDataPlatform" Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" />
+    <Import Project="rmptfx_2012.props" Condition="exists('rmptfx_2012.props')" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Debug DX11|x64'" Label="PropertySheets">
+    <Import Label="LocalAppDataPlatform" Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" />
+    <Import Project="rmptfx_2012.props" Condition="exists('rmptfx_2012.props')" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Beta DX11|x64'" Label="PropertySheets">
+    <Import Label="LocalAppDataPlatform" Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" />
+    <Import Project="rmptfx_2012.props" Condition="exists('rmptfx_2012.props')" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Bankrelease DX11|x64'" Label="PropertySheets">
+    <Import Label="LocalAppDataPlatform" Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" />
+    <Import Project="rmptfx_2012.props" Condition="exists('rmptfx_2012.props')" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Release DX11|x64'" Label="PropertySheets">
+    <Import Label="LocalAppDataPlatform" Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" />
+    <Import Project="rmptfx_2012.props" Condition="exists('rmptfx_2012.props')" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Profile DX11|x64'" Label="PropertySheets">
+    <Import Label="LocalAppDataPlatform" Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" />
+    <Import Project="rmptfx_2012.props" Condition="exists('rmptfx_2012.props')" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Final DX11|x64'" Label="PropertySheets">
+    <Import Label="LocalAppDataPlatform" Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" />
+    <Import Project="rmptfx_2012.props" Condition="exists('rmptfx_2012.props')" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='ToolDebug|x64'" Label="PropertySheets">
+    <Import Label="LocalAppDataPlatform" Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" />
+    <Import Project="rmptfx_2012.props" Condition="exists('rmptfx_2012.props')" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='ToolBeta|x64'" Label="PropertySheets">
+    <Import Label="LocalAppDataPlatform" Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" />
+    <Import Project="rmptfx_2012.props" Condition="exists('rmptfx_2012.props')" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='ToolRelease|x64'" Label="PropertySheets">
+    <Import Label="LocalAppDataPlatform" Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" />
+    <Import Project="rmptfx_2012.props" Condition="exists('rmptfx_2012.props')" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='RscDebug|x64'" Label="PropertySheets">
+    <Import Label="LocalAppDataPlatform" Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" />
+    <Import Project="rmptfx_2012.props" Condition="exists('rmptfx_2012.props')" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='RscBeta|x64'" Label="PropertySheets">
+    <Import Label="LocalAppDataPlatform" Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" />
+    <Import Project="rmptfx_2012.props" Condition="exists('rmptfx_2012.props')" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='RscRelease|x64'" Label="PropertySheets">
+    <Import Label="LocalAppDataPlatform" Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" />
+    <Import Project="rmptfx_2012.props" Condition="exists('rmptfx_2012.props')" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <_ProjectFileVersion>10.0.30319.1</_ProjectFileVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <OutDir>win64_debug_2012/</OutDir>
+    <IntDir>$(OutDir)</IntDir>
+    <IncludePath>$(DXSDK_DIR)/Include;$(IncludePath)</IncludePath>
+    <LibraryPath>$(DXSDK_DIR)/Lib/x64;$(LibraryPath)</LibraryPath>
+    <CustomBuildBeforeTargets>InitializeBuildStatus</CustomBuildBeforeTargets>
+    <TargetName>$(ProjectName)</TargetName>
+    <OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Beta|x64'">
+    <OutDir>win64_beta_2012/</OutDir>
+    <IntDir>$(OutDir)</IntDir>
+    <IncludePath>$(DXSDK_DIR)/Include;$(IncludePath)</IncludePath>
+    <LibraryPath>$(DXSDK_DIR)/Lib/x64;$(LibraryPath)</LibraryPath>
+    <CustomBuildBeforeTargets>InitializeBuildStatus</CustomBuildBeforeTargets>
+    <TargetName>$(ProjectName)</TargetName>
+    <OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Bankrelease|x64'">
+    <OutDir>win64_bankrelease_2012/</OutDir>
+    <IntDir>$(OutDir)</IntDir>
+    <IncludePath>$(DXSDK_DIR)/Include;$(IncludePath)</IncludePath>
+    <LibraryPath>$(DXSDK_DIR)/Lib/x64;$(LibraryPath)</LibraryPath>
+    <CustomBuildBeforeTargets>InitializeBuildStatus</CustomBuildBeforeTargets>
+    <TargetName>$(ProjectName)</TargetName>
+    <OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Profile|x64'">
+    <OutDir>win64_profile_2012/</OutDir>
+    <IntDir>$(OutDir)</IntDir>
+    <IncludePath>$(DXSDK_DIR)/Include;$(IncludePath)</IncludePath>
+    <LibraryPath>$(DXSDK_DIR)/Lib/x64;$(LibraryPath)</LibraryPath>
+    <CustomBuildBeforeTargets>InitializeBuildStatus</CustomBuildBeforeTargets>
+    <TargetName>$(ProjectName)</TargetName>
+    <OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <OutDir>win64_release_2012/</OutDir>
+    <IntDir>$(OutDir)</IntDir>
+    <IncludePath>$(DXSDK_DIR)/Include;$(IncludePath)</IncludePath>
+    <LibraryPath>$(DXSDK_DIR)/Lib/x64;$(LibraryPath)</LibraryPath>
+    <CustomBuildBeforeTargets>InitializeBuildStatus</CustomBuildBeforeTargets>
+    <TargetName>$(ProjectName)</TargetName>
+    <OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Final|x64'">
+    <OutDir>win64_final_2012/</OutDir>
+    <IntDir>$(OutDir)</IntDir>
+    <IncludePath>$(DXSDK_DIR)/Include;$(IncludePath)</IncludePath>
+    <LibraryPath>$(DXSDK_DIR)/Lib/x64;$(LibraryPath)</LibraryPath>
+    <CustomBuildBeforeTargets>InitializeBuildStatus</CustomBuildBeforeTargets>
+    <TargetName>$(ProjectName)</TargetName>
+    <OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug DX11|x64'">
+    <OutDir>win64_debug_dx11_2012/</OutDir>
+    <IntDir>$(OutDir)</IntDir>
+    <IncludePath>$(DXSDK_DIR)/Include;$(IncludePath)</IncludePath>
+    <LibraryPath>$(DXSDK_DIR)/Lib/x64;$(LibraryPath)</LibraryPath>
+    <CustomBuildBeforeTargets>InitializeBuildStatus</CustomBuildBeforeTargets>
+    <TargetName>$(ProjectName)</TargetName>
+    <OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Beta DX11|x64'">
+    <OutDir>win64_beta_dx11_2012/</OutDir>
+    <IntDir>$(OutDir)</IntDir>
+    <IncludePath>$(DXSDK_DIR)/Include;$(IncludePath)</IncludePath>
+    <LibraryPath>$(DXSDK_DIR)/Lib/x64;$(LibraryPath)</LibraryPath>
+    <CustomBuildBeforeTargets>InitializeBuildStatus</CustomBuildBeforeTargets>
+    <TargetName>$(ProjectName)</TargetName>
+    <OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Bankrelease DX11|x64'">
+    <OutDir>win64_bankrelease_dx11_2012/</OutDir>
+    <IntDir>$(OutDir)</IntDir>
+    <IncludePath>$(DXSDK_DIR)/Include;$(IncludePath)</IncludePath>
+    <LibraryPath>$(DXSDK_DIR)/Lib/x64;$(LibraryPath)</LibraryPath>
+    <CustomBuildBeforeTargets>InitializeBuildStatus</CustomBuildBeforeTargets>
+    <TargetName>$(ProjectName)</TargetName>
+    <OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release DX11|x64'">
+    <OutDir>win64_release_dx11_2012/</OutDir>
+    <IntDir>$(OutDir)</IntDir>
+    <IncludePath>$(DXSDK_DIR)/Include;$(IncludePath)</IncludePath>
+    <LibraryPath>$(DXSDK_DIR)/Lib/x64;$(LibraryPath)</LibraryPath>
+    <CustomBuildBeforeTargets>InitializeBuildStatus</CustomBuildBeforeTargets>
+    <TargetName>$(ProjectName)</TargetName>
+    <OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Profile DX11|x64'">
+    <OutDir>win64_profile_dx11_2012/</OutDir>
+    <IntDir>$(OutDir)</IntDir>
+    <IncludePath>$(DXSDK_DIR)/Include;$(IncludePath)</IncludePath>
+    <LibraryPath>$(DXSDK_DIR)/Lib/x64;$(LibraryPath)</LibraryPath>
+    <CustomBuildBeforeTargets>InitializeBuildStatus</CustomBuildBeforeTargets>
+    <TargetName>$(ProjectName)</TargetName>
+    <OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Final DX11|x64'">
+    <OutDir>win64_final_dx11_2012/</OutDir>
+    <IntDir>$(OutDir)</IntDir>
+    <IncludePath>$(DXSDK_DIR)/Include;$(IncludePath)</IncludePath>
+    <LibraryPath>$(DXSDK_DIR)/Lib/x64;$(LibraryPath)</LibraryPath>
+    <CustomBuildBeforeTargets>InitializeBuildStatus</CustomBuildBeforeTargets>
+    <TargetName>$(ProjectName)</TargetName>
+    <OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='ToolDebug|x64'">
+    <OutDir>win64_tooldebug_2012/</OutDir>
+    <IntDir>$(OutDir)</IntDir>
+    <IncludePath>$(DXSDK_DIR)/Include;$(IncludePath)</IncludePath>
+    <LibraryPath>$(DXSDK_DIR)/Lib/x64;$(LibraryPath)</LibraryPath>
+    <CustomBuildBeforeTargets>InitializeBuildStatus</CustomBuildBeforeTargets>
+    <TargetName>$(ProjectName)</TargetName>
+    <OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='ToolBeta|x64'">
+    <OutDir>win64_toolbeta_2012/</OutDir>
+    <IntDir>$(OutDir)</IntDir>
+    <IncludePath>$(DXSDK_DIR)/Include;$(IncludePath)</IncludePath>
+    <LibraryPath>$(DXSDK_DIR)/Lib/x64;$(LibraryPath)</LibraryPath>
+    <CustomBuildBeforeTargets>InitializeBuildStatus</CustomBuildBeforeTargets>
+    <TargetName>$(ProjectName)</TargetName>
+    <OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='ToolRelease|x64'">
+    <OutDir>win64_toolrelease_2012/</OutDir>
+    <IntDir>$(OutDir)</IntDir>
+    <IncludePath>$(DXSDK_DIR)/Include;$(IncludePath)</IncludePath>
+    <LibraryPath>$(DXSDK_DIR)/Lib/x64;$(LibraryPath)</LibraryPath>
+    <CustomBuildBeforeTargets>InitializeBuildStatus</CustomBuildBeforeTargets>
+    <TargetName>$(ProjectName)</TargetName>
+    <OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='RscDebug|x64'">
+    <OutDir>win64_rscdebug_2012/</OutDir>
+    <IntDir>$(OutDir)</IntDir>
+    <IncludePath>$(DXSDK_DIR)/Include;$(IncludePath)</IncludePath>
+    <LibraryPath>$(DXSDK_DIR)/Lib/x64;$(LibraryPath)</LibraryPath>
+    <CustomBuildBeforeTargets>InitializeBuildStatus</CustomBuildBeforeTargets>
+    <TargetName>$(ProjectName)</TargetName>
+    <OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='RscBeta|x64'">
+    <OutDir>win64_rscbeta_2012/</OutDir>
+    <IntDir>$(OutDir)</IntDir>
+    <IncludePath>$(DXSDK_DIR)/Include;$(IncludePath)</IncludePath>
+    <LibraryPath>$(DXSDK_DIR)/Lib/x64;$(LibraryPath)</LibraryPath>
+    <CustomBuildBeforeTargets>InitializeBuildStatus</CustomBuildBeforeTargets>
+    <TargetName>$(ProjectName)</TargetName>
+    <OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='RscRelease|x64'">
+    <OutDir>win64_rscrelease_2012/</OutDir>
+    <IntDir>$(OutDir)</IntDir>
+    <IncludePath>$(DXSDK_DIR)/Include;$(IncludePath)</IncludePath>
+    <LibraryPath>$(DXSDK_DIR)/Lib/x64;$(LibraryPath)</LibraryPath>
+    <CustomBuildBeforeTargets>InitializeBuildStatus</CustomBuildBeforeTargets>
+    <TargetName>$(ProjectName)</TargetName>
+    <OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <PreLinkEvent>
+      <Command>
+      </Command>
+      <Message>
+      </Message>
+    </PreLinkEvent>
+    <Lib>
+      <AdditionalDependencies>%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalOptions>/ignore:4221 %(AdditionalOptions)</AdditionalOptions>
+    </Lib>
+    <ClCompile>
+      <AdditionalOptions>%(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>$(RAGE_DIR)\base\src;$(RAGE_DIR)\stlport\STLport-5.0RC5\stlport;$(RAGE_DIR)\suite\src;$(ProjectDir)\..;$(RAGE_DIR)\naturalmotion\include;$(RAGE_DIR)\naturalmotion\src;$(RAGE_DIR)\script\src;$(RAGE_DIR)\framework\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <DisableSpecificWarnings>
+      </DisableSpecificWarnings>
+      <ExceptionHandling>False</ExceptionHandling>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <ForcedIncludeFiles>$(RAGE_DIR)\base\src\forceinclude\win64_debug.h;%(ForcedIncludefiles)</ForcedIncludeFiles>
+      <FunctionLevelLinking>True</FunctionLevelLinking>
+      <IntrinsicFunctions>True</IntrinsicFunctions>
+      <PreprocessorDefinitions>_LIB;WIN64;_DEBUG;__VS2012;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeTypeInfo>True</RuntimeTypeInfo>
+      <StringPooling>True</StringPooling>
+      <Optimization>Disabled</Optimization>
+      <RunTimeLibrary>MultiThreadedDebug</RunTimeLibrary>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <BufferSecurityCheck>false</BufferSecurityCheck>
+      <CompileAs>default</CompileAs>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ForceConformanceInForLoopScope>true</ForceConformanceInForLoopScope>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile>
+      </PrecompiledHeaderFile>
+      <ProgramDataBaseFileName>$(IntDir)$(TargetName).pdb</ProgramDataBaseFileName>
+      <WarningLevel>Level4</WarningLevel>
+      <TreatWarningAsError>True</TreatWarningAsError>
+    </ClCompile>
+    <ImageXex>
+      <OutputFileName>
+      </OutputFileName>
+      <AdditionalSections>
+      </AdditionalSections>
+      <TitleID>
+      </TitleID>
+    </ImageXex>
+    <PostBuildEvent>
+      <Command>
+      </Command>
+      <Message>
+      </Message>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Beta|x64'">
+    <PreLinkEvent>
+      <Command>
+      </Command>
+      <Message>
+      </Message>
+    </PreLinkEvent>
+    <Lib>
+      <AdditionalDependencies>%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalOptions>/ignore:4221 %(AdditionalOptions)</AdditionalOptions>
+    </Lib>
+    <ClCompile>
+      <AdditionalOptions>%(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>$(RAGE_DIR)\base\src;$(RAGE_DIR)\stlport\STLport-5.0RC5\stlport;$(RAGE_DIR)\suite\src;$(ProjectDir)\..;$(RAGE_DIR)\naturalmotion\include;$(RAGE_DIR)\naturalmotion\src;$(RAGE_DIR)\script\src;$(RAGE_DIR)\framework\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <DisableSpecificWarnings>
+      </DisableSpecificWarnings>
+      <ExceptionHandling>False</ExceptionHandling>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <ForcedIncludeFiles>$(RAGE_DIR)\base\src\forceinclude\win64_beta.h;%(ForcedIncludefiles)</ForcedIncludeFiles>
+      <FunctionLevelLinking>True</FunctionLevelLinking>
+      <IntrinsicFunctions>True</IntrinsicFunctions>
+      <PreprocessorDefinitions>_LIB;WIN64;NDEBUG;__VS2012;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeTypeInfo>True</RuntimeTypeInfo>
+      <StringPooling>True</StringPooling>
+      <Optimization>MaxSpeed</Optimization>
+      <RunTimeLibrary>MultiThreaded</RunTimeLibrary>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <BufferSecurityCheck>false</BufferSecurityCheck>
+      <CompileAs>default</CompileAs>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ForceConformanceInForLoopScope>true</ForceConformanceInForLoopScope>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile>
+      </PrecompiledHeaderFile>
+      <ProgramDataBaseFileName>$(IntDir)$(TargetName).pdb</ProgramDataBaseFileName>
+      <WarningLevel>Level4</WarningLevel>
+      <TreatWarningAsError>True</TreatWarningAsError>
+    </ClCompile>
+    <ImageXex>
+      <OutputFileName>
+      </OutputFileName>
+      <AdditionalSections>
+      </AdditionalSections>
+      <TitleID>
+      </TitleID>
+    </ImageXex>
+    <PostBuildEvent>
+      <Command>
+      </Command>
+      <Message>
+      </Message>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Bankrelease|x64'">
+    <PreLinkEvent>
+      <Command>
+      </Command>
+      <Message>
+      </Message>
+    </PreLinkEvent>
+    <Lib>
+      <AdditionalDependencies>%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalOptions>/ignore:4221 %(AdditionalOptions)</AdditionalOptions>
+    </Lib>
+    <ClCompile>
+      <AdditionalOptions>%(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>$(RAGE_DIR)\base\src;$(RAGE_DIR)\stlport\STLport-5.0RC5\stlport;$(RAGE_DIR)\suite\src;$(ProjectDir)\..;$(RAGE_DIR)\naturalmotion\include;$(RAGE_DIR)\naturalmotion\src;$(RAGE_DIR)\script\src;$(RAGE_DIR)\framework\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <DisableSpecificWarnings>
+      </DisableSpecificWarnings>
+      <ExceptionHandling>False</ExceptionHandling>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <ForcedIncludeFiles>$(RAGE_DIR)\base\src\forceinclude\win64_bankrelease.h;%(ForcedIncludefiles)</ForcedIncludeFiles>
+      <FunctionLevelLinking>True</FunctionLevelLinking>
+      <IntrinsicFunctions>True</IntrinsicFunctions>
+      <PreprocessorDefinitions>_LIB;WIN64;NDEBUG;__VS2012;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeTypeInfo>True</RuntimeTypeInfo>
+      <StringPooling>True</StringPooling>
+      <Optimization>MaxSpeed</Optimization>
+      <RunTimeLibrary>MultiThreaded</RunTimeLibrary>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <BufferSecurityCheck>false</BufferSecurityCheck>
+      <CompileAs>default</CompileAs>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ForceConformanceInForLoopScope>true</ForceConformanceInForLoopScope>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile>
+      </PrecompiledHeaderFile>
+      <ProgramDataBaseFileName>$(IntDir)$(TargetName).pdb</ProgramDataBaseFileName>
+      <WarningLevel>Level4</WarningLevel>
+      <TreatWarningAsError>True</TreatWarningAsError>
+    </ClCompile>
+    <ImageXex>
+      <OutputFileName>
+      </OutputFileName>
+      <AdditionalSections>
+      </AdditionalSections>
+      <TitleID>
+      </TitleID>
+    </ImageXex>
+    <PostBuildEvent>
+      <Command>
+      </Command>
+      <Message>
+      </Message>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Profile|x64'">
+    <PreLinkEvent>
+      <Command>
+      </Command>
+      <Message>
+      </Message>
+    </PreLinkEvent>
+    <Lib>
+      <AdditionalDependencies>%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalOptions>/ignore:4221 %(AdditionalOptions)</AdditionalOptions>
+    </Lib>
+    <ClCompile>
+      <AdditionalOptions>%(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>$(RAGE_DIR)\base\src;$(RAGE_DIR)\stlport\STLport-5.0RC5\stlport;$(RAGE_DIR)\suite\src;$(ProjectDir)\..;$(RAGE_DIR)\naturalmotion\include;$(RAGE_DIR)\naturalmotion\src;$(RAGE_DIR)\script\src;$(RAGE_DIR)\framework\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <DisableSpecificWarnings>
+      </DisableSpecificWarnings>
+      <ExceptionHandling>False</ExceptionHandling>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <ForcedIncludeFiles>$(RAGE_DIR)\base\src\forceinclude\win64_profile.h;%(ForcedIncludefiles)</ForcedIncludeFiles>
+      <FunctionLevelLinking>True</FunctionLevelLinking>
+      <IntrinsicFunctions>True</IntrinsicFunctions>
+      <PreprocessorDefinitions>_LIB;WIN64;NDEBUG;__VS2012;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeTypeInfo>True</RuntimeTypeInfo>
+      <StringPooling>True</StringPooling>
+      <Optimization>MaxSpeed</Optimization>
+      <RunTimeLibrary>MultiThreaded</RunTimeLibrary>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <BufferSecurityCheck>false</BufferSecurityCheck>
+      <CompileAs>default</CompileAs>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ForceConformanceInForLoopScope>true</ForceConformanceInForLoopScope>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile>
+      </PrecompiledHeaderFile>
+      <ProgramDataBaseFileName>$(IntDir)$(TargetName).pdb</ProgramDataBaseFileName>
+      <WarningLevel>Level4</WarningLevel>
+      <TreatWarningAsError>True</TreatWarningAsError>
+    </ClCompile>
+    <ImageXex>
+      <OutputFileName>
+      </OutputFileName>
+      <AdditionalSections>
+      </AdditionalSections>
+      <TitleID>
+      </TitleID>
+    </ImageXex>
+    <PostBuildEvent>
+      <Command>
+      </Command>
+      <Message>
+      </Message>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <PreLinkEvent>
+      <Command>
+      </Command>
+      <Message>
+      </Message>
+    </PreLinkEvent>
+    <Lib>
+      <AdditionalDependencies>%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalOptions>/ignore:4221 %(AdditionalOptions)</AdditionalOptions>
+    </Lib>
+    <ClCompile>
+      <AdditionalOptions>%(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>$(RAGE_DIR)\base\src;$(RAGE_DIR)\stlport\STLport-5.0RC5\stlport;$(RAGE_DIR)\suite\src;$(ProjectDir)\..;$(RAGE_DIR)\naturalmotion\include;$(RAGE_DIR)\naturalmotion\src;$(RAGE_DIR)\script\src;$(RAGE_DIR)\framework\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <DisableSpecificWarnings>
+      </DisableSpecificWarnings>
+      <ExceptionHandling>False</ExceptionHandling>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <ForcedIncludeFiles>$(RAGE_DIR)\base\src\forceinclude\win64_release.h;%(ForcedIncludefiles)</ForcedIncludeFiles>
+      <FunctionLevelLinking>True</FunctionLevelLinking>
+      <IntrinsicFunctions>True</IntrinsicFunctions>
+      <PreprocessorDefinitions>_LIB;WIN64;NDEBUG;__VS2012;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeTypeInfo>True</RuntimeTypeInfo>
+      <StringPooling>True</StringPooling>
+      <Optimization>MaxSpeed</Optimization>
+      <RunTimeLibrary>MultiThreaded</RunTimeLibrary>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <BufferSecurityCheck>false</BufferSecurityCheck>
+      <CompileAs>default</CompileAs>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ForceConformanceInForLoopScope>true</ForceConformanceInForLoopScope>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile>
+      </PrecompiledHeaderFile>
+      <ProgramDataBaseFileName>$(IntDir)$(TargetName).pdb</ProgramDataBaseFileName>
+      <WarningLevel>Level4</WarningLevel>
+      <TreatWarningAsError>True</TreatWarningAsError>
+    </ClCompile>
+    <ImageXex>
+      <OutputFileName>
+      </OutputFileName>
+      <AdditionalSections>
+      </AdditionalSections>
+      <TitleID>
+      </TitleID>
+    </ImageXex>
+    <PostBuildEvent>
+      <Command>
+      </Command>
+      <Message>
+      </Message>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Final|x64'">
+    <PreLinkEvent>
+      <Command>
+      </Command>
+      <Message>
+      </Message>
+    </PreLinkEvent>
+    <Lib>
+      <AdditionalDependencies>%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalOptions>/ignore:4221 %(AdditionalOptions)</AdditionalOptions>
+    </Lib>
+    <ClCompile>
+      <AdditionalOptions>%(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>$(RAGE_DIR)\base\src;$(RAGE_DIR)\stlport\STLport-5.0RC5\stlport;$(RAGE_DIR)\suite\src;$(ProjectDir)\..;$(RAGE_DIR)\naturalmotion\include;$(RAGE_DIR)\naturalmotion\src;$(RAGE_DIR)\script\src;$(RAGE_DIR)\framework\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <DisableSpecificWarnings>
+      </DisableSpecificWarnings>
+      <ExceptionHandling>False</ExceptionHandling>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <ForcedIncludeFiles>$(RAGE_DIR)\base\src\forceinclude\win64_final.h;%(ForcedIncludefiles)</ForcedIncludeFiles>
+      <FunctionLevelLinking>True</FunctionLevelLinking>
+      <IntrinsicFunctions>True</IntrinsicFunctions>
+      <PreprocessorDefinitions>_LIB;WIN64;NDEBUG;__VS2012;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeTypeInfo>True</RuntimeTypeInfo>
+      <StringPooling>True</StringPooling>
+      <Optimization>Full</Optimization>
+      <RunTimeLibrary>MultiThreaded</RunTimeLibrary>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <BufferSecurityCheck>false</BufferSecurityCheck>
+      <CompileAs>default</CompileAs>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ForceConformanceInForLoopScope>true</ForceConformanceInForLoopScope>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile>
+      </PrecompiledHeaderFile>
+      <ProgramDataBaseFileName>$(IntDir)$(TargetName).pdb</ProgramDataBaseFileName>
+      <WarningLevel>Level4</WarningLevel>
+      <TreatWarningAsError>True</TreatWarningAsError>
+    </ClCompile>
+    <ImageXex>
+      <OutputFileName>
+      </OutputFileName>
+      <AdditionalSections>
+      </AdditionalSections>
+      <TitleID>
+      </TitleID>
+    </ImageXex>
+    <PostBuildEvent>
+      <Command>
+      </Command>
+      <Message>
+      </Message>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug DX11|x64'">
+    <PreLinkEvent>
+      <Command>
+      </Command>
+      <Message>
+      </Message>
+    </PreLinkEvent>
+    <Lib>
+      <AdditionalDependencies>%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalOptions>/ignore:4221 %(AdditionalOptions)</AdditionalOptions>
+    </Lib>
+    <ClCompile>
+      <AdditionalOptions>%(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>$(RAGE_DIR)\base\src;$(RAGE_DIR)\stlport\STLport-5.0RC5\stlport;$(RAGE_DIR)\suite\src;$(ProjectDir)\..;$(RAGE_DIR)\naturalmotion\include;$(RAGE_DIR)\naturalmotion\src;$(RAGE_DIR)\script\src;$(RAGE_DIR)\framework\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <DisableSpecificWarnings>
+      </DisableSpecificWarnings>
+      <ExceptionHandling>False</ExceptionHandling>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <ForcedIncludeFiles>$(RAGE_DIR)\base\src\forceinclude\win64_dx11_debug.h;%(ForcedIncludefiles)</ForcedIncludeFiles>
+      <FunctionLevelLinking>True</FunctionLevelLinking>
+      <IntrinsicFunctions>True</IntrinsicFunctions>
+      <PreprocessorDefinitions>_LIB;WIN64;_DEBUG;__VS2012;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeTypeInfo>True</RuntimeTypeInfo>
+      <StringPooling>True</StringPooling>
+      <Optimization>Disabled</Optimization>
+      <RunTimeLibrary>MultiThreadedDebug</RunTimeLibrary>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <BufferSecurityCheck>false</BufferSecurityCheck>
+      <CompileAs>default</CompileAs>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ForceConformanceInForLoopScope>true</ForceConformanceInForLoopScope>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile>
+      </PrecompiledHeaderFile>
+      <ProgramDataBaseFileName>$(IntDir)$(TargetName).pdb</ProgramDataBaseFileName>
+      <WarningLevel>Level4</WarningLevel>
+      <TreatWarningAsError>True</TreatWarningAsError>
+    </ClCompile>
+    <ImageXex>
+      <OutputFileName>
+      </OutputFileName>
+      <AdditionalSections>
+      </AdditionalSections>
+      <TitleID>
+      </TitleID>
+    </ImageXex>
+    <PostBuildEvent>
+      <Command>
+      </Command>
+      <Message>
+      </Message>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Beta DX11|x64'">
+    <PreLinkEvent>
+      <Command>
+      </Command>
+      <Message>
+      </Message>
+    </PreLinkEvent>
+    <Lib>
+      <AdditionalDependencies>%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalOptions>/ignore:4221 %(AdditionalOptions)</AdditionalOptions>
+    </Lib>
+    <ClCompile>
+      <AdditionalOptions>%(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>$(RAGE_DIR)\base\src;$(RAGE_DIR)\stlport\STLport-5.0RC5\stlport;$(RAGE_DIR)\suite\src;$(ProjectDir)\..;$(RAGE_DIR)\naturalmotion\include;$(RAGE_DIR)\naturalmotion\src;$(RAGE_DIR)\script\src;$(RAGE_DIR)\framework\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <DisableSpecificWarnings>
+      </DisableSpecificWarnings>
+      <ExceptionHandling>False</ExceptionHandling>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <ForcedIncludeFiles>$(RAGE_DIR)\base\src\forceinclude\win64_dx11_beta.h;%(ForcedIncludefiles)</ForcedIncludeFiles>
+      <FunctionLevelLinking>True</FunctionLevelLinking>
+      <IntrinsicFunctions>True</IntrinsicFunctions>
+      <PreprocessorDefinitions>_LIB;WIN64;_DEBUG;__VS2012;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeTypeInfo>True</RuntimeTypeInfo>
+      <StringPooling>True</StringPooling>
+      <Optimization>MaxSpeed</Optimization>
+      <RunTimeLibrary>MultiThreaded</RunTimeLibrary>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <BufferSecurityCheck>false</BufferSecurityCheck>
+      <CompileAs>default</CompileAs>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ForceConformanceInForLoopScope>true</ForceConformanceInForLoopScope>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile>
+      </PrecompiledHeaderFile>
+      <ProgramDataBaseFileName>$(IntDir)$(TargetName).pdb</ProgramDataBaseFileName>
+      <WarningLevel>Level4</WarningLevel>
+      <TreatWarningAsError>True</TreatWarningAsError>
+    </ClCompile>
+    <ImageXex>
+      <OutputFileName>
+      </OutputFileName>
+      <AdditionalSections>
+      </AdditionalSections>
+      <TitleID>
+      </TitleID>
+    </ImageXex>
+    <PostBuildEvent>
+      <Command>
+      </Command>
+      <Message>
+      </Message>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Bankrelease DX11|x64'">
+    <PreLinkEvent>
+      <Command>
+      </Command>
+      <Message>
+      </Message>
+    </PreLinkEvent>
+    <Lib>
+      <AdditionalDependencies>%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalOptions>/ignore:4221 %(AdditionalOptions)</AdditionalOptions>
+    </Lib>
+    <ClCompile>
+      <AdditionalOptions>%(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>$(RAGE_DIR)\base\src;$(RAGE_DIR)\stlport\STLport-5.0RC5\stlport;$(RAGE_DIR)\suite\src;$(ProjectDir)\..;$(RAGE_DIR)\naturalmotion\include;$(RAGE_DIR)\naturalmotion\src;$(RAGE_DIR)\script\src;$(RAGE_DIR)\framework\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <DisableSpecificWarnings>
+      </DisableSpecificWarnings>
+      <ExceptionHandling>False</ExceptionHandling>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <ForcedIncludeFiles>$(RAGE_DIR)\base\src\forceinclude\win64_dx11_bankrelease.h;%(ForcedIncludefiles)</ForcedIncludeFiles>
+      <FunctionLevelLinking>True</FunctionLevelLinking>
+      <IntrinsicFunctions>True</IntrinsicFunctions>
+      <PreprocessorDefinitions>_LIB;WIN64;NDEBUG;__VS2012;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeTypeInfo>True</RuntimeTypeInfo>
+      <StringPooling>True</StringPooling>
+      <Optimization>MaxSpeed</Optimization>
+      <RunTimeLibrary>MultiThreaded</RunTimeLibrary>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <BufferSecurityCheck>false</BufferSecurityCheck>
+      <CompileAs>default</CompileAs>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ForceConformanceInForLoopScope>true</ForceConformanceInForLoopScope>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile>
+      </PrecompiledHeaderFile>
+      <ProgramDataBaseFileName>$(IntDir)$(TargetName).pdb</ProgramDataBaseFileName>
+      <WarningLevel>Level4</WarningLevel>
+      <TreatWarningAsError>True</TreatWarningAsError>
+    </ClCompile>
+    <ImageXex>
+      <OutputFileName>
+      </OutputFileName>
+      <AdditionalSections>
+      </AdditionalSections>
+      <TitleID>
+      </TitleID>
+    </ImageXex>
+    <PostBuildEvent>
+      <Command>
+      </Command>
+      <Message>
+      </Message>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release DX11|x64'">
+    <PreLinkEvent>
+      <Command>
+      </Command>
+      <Message>
+      </Message>
+    </PreLinkEvent>
+    <Lib>
+      <AdditionalDependencies>%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalOptions>/ignore:4221 %(AdditionalOptions)</AdditionalOptions>
+    </Lib>
+    <ClCompile>
+      <AdditionalOptions>%(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>$(RAGE_DIR)\base\src;$(RAGE_DIR)\stlport\STLport-5.0RC5\stlport;$(RAGE_DIR)\suite\src;$(ProjectDir)\..;$(RAGE_DIR)\naturalmotion\include;$(RAGE_DIR)\naturalmotion\src;$(RAGE_DIR)\script\src;$(RAGE_DIR)\framework\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <DisableSpecificWarnings>
+      </DisableSpecificWarnings>
+      <ExceptionHandling>False</ExceptionHandling>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <ForcedIncludeFiles>$(RAGE_DIR)\base\src\forceinclude\win64_dx11_release.h;%(ForcedIncludefiles)</ForcedIncludeFiles>
+      <FunctionLevelLinking>True</FunctionLevelLinking>
+      <IntrinsicFunctions>True</IntrinsicFunctions>
+      <PreprocessorDefinitions>_LIB;WIN64;NDEBUG;__VS2012;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeTypeInfo>True</RuntimeTypeInfo>
+      <StringPooling>True</StringPooling>
+      <Optimization>MaxSpeed</Optimization>
+      <RunTimeLibrary>MultiThreaded</RunTimeLibrary>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <BufferSecurityCheck>false</BufferSecurityCheck>
+      <CompileAs>default</CompileAs>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ForceConformanceInForLoopScope>true</ForceConformanceInForLoopScope>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile>
+      </PrecompiledHeaderFile>
+      <ProgramDataBaseFileName>$(IntDir)$(TargetName).pdb</ProgramDataBaseFileName>
+      <WarningLevel>Level4</WarningLevel>
+      <TreatWarningAsError>True</TreatWarningAsError>
+    </ClCompile>
+    <ImageXex>
+      <OutputFileName>
+      </OutputFileName>
+      <AdditionalSections>
+      </AdditionalSections>
+      <TitleID>
+      </TitleID>
+    </ImageXex>
+    <PostBuildEvent>
+      <Command>
+      </Command>
+      <Message>
+      </Message>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Profile DX11|x64'">
+    <PreLinkEvent>
+      <Command>
+      </Command>
+      <Message>
+      </Message>
+    </PreLinkEvent>
+    <Lib>
+      <AdditionalDependencies>%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalOptions>/ignore:4221 %(AdditionalOptions)</AdditionalOptions>
+    </Lib>
+    <ClCompile>
+      <AdditionalOptions>%(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>$(RAGE_DIR)\base\src;$(RAGE_DIR)\stlport\STLport-5.0RC5\stlport;$(RAGE_DIR)\suite\src;$(ProjectDir)\..;$(RAGE_DIR)\naturalmotion\include;$(RAGE_DIR)\naturalmotion\src;$(RAGE_DIR)\script\src;$(RAGE_DIR)\framework\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <DisableSpecificWarnings>
+      </DisableSpecificWarnings>
+      <ExceptionHandling>False</ExceptionHandling>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <ForcedIncludeFiles>$(RAGE_DIR)\base\src\forceinclude\win64_dx11_profile.h;%(ForcedIncludefiles)</ForcedIncludeFiles>
+      <FunctionLevelLinking>True</FunctionLevelLinking>
+      <IntrinsicFunctions>True</IntrinsicFunctions>
+      <PreprocessorDefinitions>_LIB;WIN64;NDEBUG;__VS2012;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeTypeInfo>True</RuntimeTypeInfo>
+      <StringPooling>True</StringPooling>
+      <Optimization>MaxSpeed</Optimization>
+      <RunTimeLibrary>MultiThreaded</RunTimeLibrary>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <BufferSecurityCheck>false</BufferSecurityCheck>
+      <CompileAs>default</CompileAs>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ForceConformanceInForLoopScope>true</ForceConformanceInForLoopScope>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile>
+      </PrecompiledHeaderFile>
+      <ProgramDataBaseFileName>$(IntDir)$(TargetName).pdb</ProgramDataBaseFileName>
+      <WarningLevel>Level4</WarningLevel>
+      <TreatWarningAsError>True</TreatWarningAsError>
+    </ClCompile>
+    <ImageXex>
+      <OutputFileName>
+      </OutputFileName>
+      <AdditionalSections>
+      </AdditionalSections>
+      <TitleID>
+      </TitleID>
+    </ImageXex>
+    <PostBuildEvent>
+      <Command>
+      </Command>
+      <Message>
+      </Message>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Final DX11|x64'">
+    <PreLinkEvent>
+      <Command>
+      </Command>
+      <Message>
+      </Message>
+    </PreLinkEvent>
+    <Lib>
+      <AdditionalDependencies>%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalOptions>/ignore:4221 %(AdditionalOptions)</AdditionalOptions>
+    </Lib>
+    <ClCompile>
+      <AdditionalOptions>%(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>$(RAGE_DIR)\base\src;$(RAGE_DIR)\stlport\STLport-5.0RC5\stlport;$(RAGE_DIR)\suite\src;$(ProjectDir)\..;$(RAGE_DIR)\naturalmotion\include;$(RAGE_DIR)\naturalmotion\src;$(RAGE_DIR)\script\src;$(RAGE_DIR)\framework\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <DisableSpecificWarnings>
+      </DisableSpecificWarnings>
+      <ExceptionHandling>False</ExceptionHandling>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <ForcedIncludeFiles>$(RAGE_DIR)\base\src\forceinclude\win64_dx11_final.h;%(ForcedIncludefiles)</ForcedIncludeFiles>
+      <FunctionLevelLinking>True</FunctionLevelLinking>
+      <IntrinsicFunctions>True</IntrinsicFunctions>
+      <PreprocessorDefinitions>_LIB;WIN64;NDEBUG;__VS2012;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeTypeInfo>True</RuntimeTypeInfo>
+      <StringPooling>True</StringPooling>
+      <Optimization>MaxSpeed</Optimization>
+      <RunTimeLibrary>MultiThreaded</RunTimeLibrary>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <BufferSecurityCheck>false</BufferSecurityCheck>
+      <CompileAs>default</CompileAs>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ForceConformanceInForLoopScope>true</ForceConformanceInForLoopScope>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile>
+      </PrecompiledHeaderFile>
+      <ProgramDataBaseFileName>$(IntDir)$(TargetName).pdb</ProgramDataBaseFileName>
+      <WarningLevel>Level4</WarningLevel>
+      <TreatWarningAsError>True</TreatWarningAsError>
+    </ClCompile>
+    <ImageXex>
+      <OutputFileName>
+      </OutputFileName>
+      <AdditionalSections>
+      </AdditionalSections>
+      <TitleID>
+      </TitleID>
+    </ImageXex>
+    <PostBuildEvent>
+      <Command>
+      </Command>
+      <Message>
+      </Message>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='ToolDebug|x64'">
+    <PreLinkEvent>
+      <Command>
+      </Command>
+      <Message>
+      </Message>
+    </PreLinkEvent>
+    <Lib>
+      <AdditionalDependencies>%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalOptions>/ignore:4221 %(AdditionalOptions)</AdditionalOptions>
+    </Lib>
+    <ClCompile>
+      <AdditionalOptions>%(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>$(RAGE_DIR)\base\src;$(RAGE_DIR)\stlport\STLport-5.0RC5\stlport;$(RAGE_DIR)\suite\src;$(ProjectDir)\..;$(RAGE_DIR)\naturalmotion\include;$(RAGE_DIR)\naturalmotion\src;$(RAGE_DIR)\script\src;$(RAGE_DIR)\framework\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <DisableSpecificWarnings>
+      </DisableSpecificWarnings>
+      <ExceptionHandling>False</ExceptionHandling>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <ForcedIncludeFiles>$(RAGE_DIR)\base\src\forceinclude\win64_tooldebug.h;%(ForcedIncludefiles)</ForcedIncludeFiles>
+      <FunctionLevelLinking>True</FunctionLevelLinking>
+      <IntrinsicFunctions>True</IntrinsicFunctions>
+      <PreprocessorDefinitions>_LIB;WIN64;_DEBUG;__VS2012;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeTypeInfo>True</RuntimeTypeInfo>
+      <StringPooling>True</StringPooling>
+      <Optimization>Disabled</Optimization>
+      <RunTimeLibrary>MultiThreadedDebugDLL</RunTimeLibrary>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <BufferSecurityCheck>false</BufferSecurityCheck>
+      <CompileAs>default</CompileAs>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ForceConformanceInForLoopScope>true</ForceConformanceInForLoopScope>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile>
+      </PrecompiledHeaderFile>
+      <ProgramDataBaseFileName>$(IntDir)$(TargetName).pdb</ProgramDataBaseFileName>
+      <WarningLevel>Level4</WarningLevel>
+      <TreatWarningAsError>True</TreatWarningAsError>
+    </ClCompile>
+    <ImageXex>
+      <OutputFileName>
+      </OutputFileName>
+      <AdditionalSections>
+      </AdditionalSections>
+      <TitleID>
+      </TitleID>
+    </ImageXex>
+    <PostBuildEvent>
+      <Command>
+      </Command>
+      <Message>
+      </Message>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='ToolBeta|x64'">
+    <PreLinkEvent>
+      <Command>
+      </Command>
+      <Message>
+      </Message>
+    </PreLinkEvent>
+    <Lib>
+      <AdditionalDependencies>%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalOptions>/ignore:4221 %(AdditionalOptions)</AdditionalOptions>
+    </Lib>
+    <ClCompile>
+      <AdditionalOptions>%(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>$(RAGE_DIR)\base\src;$(RAGE_DIR)\stlport\STLport-5.0RC5\stlport;$(RAGE_DIR)\suite\src;$(ProjectDir)\..;$(RAGE_DIR)\naturalmotion\include;$(RAGE_DIR)\naturalmotion\src;$(RAGE_DIR)\script\src;$(RAGE_DIR)\framework\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <DisableSpecificWarnings>
+      </DisableSpecificWarnings>
+      <ExceptionHandling>False</ExceptionHandling>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <ForcedIncludeFiles>$(RAGE_DIR)\base\src\forceinclude\win64_toolbeta.h;%(ForcedIncludefiles)</ForcedIncludeFiles>
+      <FunctionLevelLinking>True</FunctionLevelLinking>
+      <IntrinsicFunctions>True</IntrinsicFunctions>
+      <PreprocessorDefinitions>_LIB;WIN64;_DEBUG;__VS2012;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeTypeInfo>True</RuntimeTypeInfo>
+      <StringPooling>True</StringPooling>
+      <Optimization>MaxSpeed</Optimization>
+      <RunTimeLibrary>MultiThreadedDLL</RunTimeLibrary>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <BufferSecurityCheck>false</BufferSecurityCheck>
+      <CompileAs>default</CompileAs>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ForceConformanceInForLoopScope>true</ForceConformanceInForLoopScope>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile>
+      </PrecompiledHeaderFile>
+      <ProgramDataBaseFileName>$(IntDir)$(TargetName).pdb</ProgramDataBaseFileName>
+      <WarningLevel>Level4</WarningLevel>
+      <TreatWarningAsError>True</TreatWarningAsError>
+    </ClCompile>
+    <ImageXex>
+      <OutputFileName>
+      </OutputFileName>
+      <AdditionalSections>
+      </AdditionalSections>
+      <TitleID>
+      </TitleID>
+    </ImageXex>
+    <PostBuildEvent>
+      <Command>
+      </Command>
+      <Message>
+      </Message>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='ToolRelease|x64'">
+    <PreLinkEvent>
+      <Command>
+      </Command>
+      <Message>
+      </Message>
+    </PreLinkEvent>
+    <Lib>
+      <AdditionalDependencies>%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalOptions>/ignore:4221 %(AdditionalOptions)</AdditionalOptions>
+    </Lib>
+    <ClCompile>
+      <AdditionalOptions>%(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>$(RAGE_DIR)\base\src;$(RAGE_DIR)\stlport\STLport-5.0RC5\stlport;$(RAGE_DIR)\suite\src;$(ProjectDir)\..;$(RAGE_DIR)\naturalmotion\include;$(RAGE_DIR)\naturalmotion\src;$(RAGE_DIR)\script\src;$(RAGE_DIR)\framework\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <DisableSpecificWarnings>
+      </DisableSpecificWarnings>
+      <ExceptionHandling>False</ExceptionHandling>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <ForcedIncludeFiles>$(RAGE_DIR)\base\src\forceinclude\win64_toolrelease.h;%(ForcedIncludefiles)</ForcedIncludeFiles>
+      <FunctionLevelLinking>True</FunctionLevelLinking>
+      <IntrinsicFunctions>True</IntrinsicFunctions>
+      <PreprocessorDefinitions>_LIB;WIN64;NDEBUG;__VS2012;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeTypeInfo>True</RuntimeTypeInfo>
+      <StringPooling>True</StringPooling>
+      <Optimization>MaxSpeed</Optimization>
+      <RunTimeLibrary>MultiThreadedDLL</RunTimeLibrary>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <BufferSecurityCheck>false</BufferSecurityCheck>
+      <CompileAs>default</CompileAs>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ForceConformanceInForLoopScope>true</ForceConformanceInForLoopScope>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile>
+      </PrecompiledHeaderFile>
+      <ProgramDataBaseFileName>$(IntDir)$(TargetName).pdb</ProgramDataBaseFileName>
+      <WarningLevel>Level4</WarningLevel>
+      <TreatWarningAsError>True</TreatWarningAsError>
+    </ClCompile>
+    <ImageXex>
+      <OutputFileName>
+      </OutputFileName>
+      <AdditionalSections>
+      </AdditionalSections>
+      <TitleID>
+      </TitleID>
+    </ImageXex>
+    <PostBuildEvent>
+      <Command>
+      </Command>
+      <Message>
+      </Message>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='RscDebug|x64'">
+    <PreLinkEvent>
+      <Command>
+      </Command>
+      <Message>
+      </Message>
+    </PreLinkEvent>
+    <Lib>
+      <AdditionalDependencies>%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalOptions>/ignore:4221 %(AdditionalOptions)</AdditionalOptions>
+    </Lib>
+    <ClCompile>
+      <AdditionalOptions>%(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>$(RAGE_DIR)\base\src;$(RAGE_DIR)\stlport\STLport-5.0RC5\stlport;$(RAGE_DIR)\suite\src;$(ProjectDir)\..;$(RAGE_DIR)\naturalmotion\include;$(RAGE_DIR)\naturalmotion\src;$(RAGE_DIR)\script\src;$(RAGE_DIR)\framework\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <DisableSpecificWarnings>
+      </DisableSpecificWarnings>
+      <ExceptionHandling>False</ExceptionHandling>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <ForcedIncludeFiles>$(RAGE_DIR)\base\src\forceinclude\win64_rscdebug.h;%(ForcedIncludefiles)</ForcedIncludeFiles>
+      <FunctionLevelLinking>True</FunctionLevelLinking>
+      <IntrinsicFunctions>True</IntrinsicFunctions>
+      <PreprocessorDefinitions>_LIB;WIN64;_DEBUG;__VS2012;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeTypeInfo>True</RuntimeTypeInfo>
+      <StringPooling>True</StringPooling>
+      <Optimization>Disabled</Optimization>
+      <RunTimeLibrary>MultiThreadedDebug</RunTimeLibrary>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <BufferSecurityCheck>false</BufferSecurityCheck>
+      <CompileAs>default</CompileAs>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ForceConformanceInForLoopScope>true</ForceConformanceInForLoopScope>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile>
+      </PrecompiledHeaderFile>
+      <ProgramDataBaseFileName>$(IntDir)$(TargetName).pdb</ProgramDataBaseFileName>
+      <WarningLevel>Level4</WarningLevel>
+      <TreatWarningAsError>True</TreatWarningAsError>
+    </ClCompile>
+    <ImageXex>
+      <OutputFileName>
+      </OutputFileName>
+      <AdditionalSections>
+      </AdditionalSections>
+      <TitleID>
+      </TitleID>
+    </ImageXex>
+    <PostBuildEvent>
+      <Command>
+      </Command>
+      <Message>
+      </Message>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='RscBeta|x64'">
+    <PreLinkEvent>
+      <Command>
+      </Command>
+      <Message>
+      </Message>
+    </PreLinkEvent>
+    <Lib>
+      <AdditionalDependencies>%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalOptions>/ignore:4221 %(AdditionalOptions)</AdditionalOptions>
+    </Lib>
+    <ClCompile>
+      <AdditionalOptions>%(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>$(RAGE_DIR)\base\src;$(RAGE_DIR)\stlport\STLport-5.0RC5\stlport;$(RAGE_DIR)\suite\src;$(ProjectDir)\..;$(RAGE_DIR)\naturalmotion\include;$(RAGE_DIR)\naturalmotion\src;$(RAGE_DIR)\script\src;$(RAGE_DIR)\framework\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <DisableSpecificWarnings>
+      </DisableSpecificWarnings>
+      <ExceptionHandling>False</ExceptionHandling>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <ForcedIncludeFiles>$(RAGE_DIR)\base\src\forceinclude\win64_rscbeta.h;%(ForcedIncludefiles)</ForcedIncludeFiles>
+      <FunctionLevelLinking>True</FunctionLevelLinking>
+      <IntrinsicFunctions>True</IntrinsicFunctions>
+      <PreprocessorDefinitions>_LIB;WIN64;_DEBUG;__VS2012;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeTypeInfo>True</RuntimeTypeInfo>
+      <StringPooling>True</StringPooling>
+      <Optimization>MaxSpeed</Optimization>
+      <RunTimeLibrary>MultiThreaded</RunTimeLibrary>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <BufferSecurityCheck>false</BufferSecurityCheck>
+      <CompileAs>default</CompileAs>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ForceConformanceInForLoopScope>true</ForceConformanceInForLoopScope>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile>
+      </PrecompiledHeaderFile>
+      <ProgramDataBaseFileName>$(IntDir)$(TargetName).pdb</ProgramDataBaseFileName>
+      <WarningLevel>Level4</WarningLevel>
+      <TreatWarningAsError>True</TreatWarningAsError>
+    </ClCompile>
+    <ImageXex>
+      <OutputFileName>
+      </OutputFileName>
+      <AdditionalSections>
+      </AdditionalSections>
+      <TitleID>
+      </TitleID>
+    </ImageXex>
+    <PostBuildEvent>
+      <Command>
+      </Command>
+      <Message>
+      </Message>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='RscRelease|x64'">
+    <PreLinkEvent>
+      <Command>
+      </Command>
+      <Message>
+      </Message>
+    </PreLinkEvent>
+    <Lib>
+      <AdditionalDependencies>%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalOptions>/ignore:4221 %(AdditionalOptions)</AdditionalOptions>
+    </Lib>
+    <ClCompile>
+      <AdditionalOptions>%(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>$(RAGE_DIR)\base\src;$(RAGE_DIR)\stlport\STLport-5.0RC5\stlport;$(RAGE_DIR)\suite\src;$(ProjectDir)\..;$(RAGE_DIR)\naturalmotion\include;$(RAGE_DIR)\naturalmotion\src;$(RAGE_DIR)\script\src;$(RAGE_DIR)\framework\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <DisableSpecificWarnings>
+      </DisableSpecificWarnings>
+      <ExceptionHandling>False</ExceptionHandling>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <ForcedIncludeFiles>$(RAGE_DIR)\base\src\forceinclude\win64_rscrelease.h;%(ForcedIncludefiles)</ForcedIncludeFiles>
+      <FunctionLevelLinking>True</FunctionLevelLinking>
+      <IntrinsicFunctions>True</IntrinsicFunctions>
+      <PreprocessorDefinitions>_LIB;WIN64;NDEBUG;__VS2012;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeTypeInfo>True</RuntimeTypeInfo>
+      <StringPooling>True</StringPooling>
+      <Optimization>MaxSpeed</Optimization>
+      <RunTimeLibrary>MultiThreaded</RunTimeLibrary>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <BufferSecurityCheck>false</BufferSecurityCheck>
+      <CompileAs>default</CompileAs>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ForceConformanceInForLoopScope>true</ForceConformanceInForLoopScope>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile>
+      </PrecompiledHeaderFile>
+      <ProgramDataBaseFileName>$(IntDir)$(TargetName).pdb</ProgramDataBaseFileName>
+      <WarningLevel>Level4</WarningLevel>
+      <TreatWarningAsError>True</TreatWarningAsError>
+    </ClCompile>
+    <ImageXex>
+      <OutputFileName>
+      </OutputFileName>
+      <AdditionalSections>
+      </AdditionalSections>
+      <TitleID>
+      </TitleID>
+    </ImageXex>
+    <PostBuildEvent>
+      <Command>
+      </Command>
+      <Message>
+      </Message>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="ptxeffectinst.h" />
+    <ClInclude Include="ptxeffectrule.h" />
+    <ClInclude Include="ptxeffectspawning.h" />
+    <ClInclude Include="ptxemitterinst.h" />
+    <ClInclude Include="ptxemitterrule.h" />
+    <ClInclude Include="ptxparticlerule.h" />
+    <ClInclude Include="ptxpoint.h" />
+    <ClInclude Include="ptxkeyframe.h" />
+    <ClInclude Include="ptxkeyframeprop.h" />
+    <ClInclude Include="ptxkeyframewidget.h" />
+    <ClInclude Include="ptxclipregion.h" />
+    <ClInclude Include="ptxdrawcommon.h" />
+    <ClInclude Include="ptxdraw.h" />
+    <ClInclude Include="ptxdrawlist.h" />
+    <ClInclude Include="ptxshader.h" />
+    <ClInclude Include="ptxshadervar.h" />
+    <ClInclude Include="ptxrendersetup.h" />
+    <ClInclude Include="ptxrenderstate.h" />
+    <ClInclude Include="ptxdomain.h" />
+    <ClInclude Include="ptxconfig.h" />
+    <ClInclude Include="ptxbytebuff.h" />
+    <ClInclude Include="ptxinterface.h" />
+    <ClInclude Include="ptxtcpcomm.h" />
+    <ClInclude Include="ptxspudraw.h" />
+    <ClInclude Include="ptxspudebug.h" />
+    <ClInclude Include="ptxspupositioncallback.h" />
+    <ClInclude Include="ptxspuscratchpad.h" />
+    <ClInclude Include="ptxspuupdate.h" />
+    <ClInclude Include="ptxbiaslink.h" />
+    <ClInclude Include="ptxchannel.h" />
+    <ClInclude Include="ptxcollision.h" />
+    <ClInclude Include="ptxdebug.h" />
+    <ClInclude Include="ptxdrawable.h" />
+    <ClInclude Include="ptxevent.h" />
+    <ClInclude Include="ptxevolution.h" />
+    <ClInclude Include="ptxfxlist.h" />
+    <ClInclude Include="ptxiterators.h" />
+    <ClInclude Include="ptxlist.h" />
+    <ClInclude Include="ptxmanager.h" />
+    <ClInclude Include="ptxmisc.h" />
+    <ClInclude Include="ptxrandomtable.h" />
+    <ClInclude Include="ptxtimeline.h" />
+    <ClInclude Include="ptxd_drawmodel.h" />
+    <ClInclude Include="ptxd_drawsprite.h" />
+    <ClInclude Include="ptxd_drawtrail.h" />
+    <ClInclude Include="ptxu_acceleration.h" />
+    <ClInclude Include="ptxu_attractor.h" />
+    <ClInclude Include="ptxu_age.h" />
+    <ClInclude Include="ptxu_animatetexture.h" />
+    <ClInclude Include="ptxu_collision.h" />
+    <ClInclude Include="ptxu_colour.h" />
+    <ClInclude Include="ptxu_dampening.h" />
+    <ClInclude Include="ptxu_matrixweight.h" />
+    <ClInclude Include="ptxu_noise.h" />
+    <ClInclude Include="ptxu_rotation.h" />
+    <ClInclude Include="ptxu_size.h" />
+    <ClInclude Include="ptxu_velocity.h" />
+    <ClInclude Include="ptxu_wind.h" />
+    <ClInclude Include="ptxbehaviour.h" />
+    <ClInclude Include="ptxbehaviourcommon.h" />
+    <ClInclude Include="ptxbehaviourfrag.h" />
+    <ClInclude Include="ptxbehaviours.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="ptxeffectinst.cpp" />
+    <ClCompile Include="ptxeffectrule.cpp" />
+    <ClCompile Include="ptxeffectspawning.cpp" />
+    <ClCompile Include="ptxemitterinst.cpp" />
+    <ClCompile Include="ptxemitterrule.cpp" />
+    <ClCompile Include="ptxparticlerule.cpp" />
+    <ClCompile Include="ptxkeyframe.cpp" />
+    <ClCompile Include="ptxkeyframeprop.cpp" />
+    <ClCompile Include="ptxkeyframewidget.cpp" />
+    <ClCompile Include="ptxclipregion.cpp" />
+    <ClCompile Include="ptxdraw.cpp" />
+    <ClCompile Include="ptxshader.cpp" />
+    <ClCompile Include="ptxshadervar.cpp" />
+    <ClCompile Include="ptxrendersetup.cpp" />
+    <ClCompile Include="ptxrenderstate.cpp" />
+    <ClCompile Include="ptxdomain.cpp" />
+    <ClCompile Include="ptxbytebuff.cpp" />
+    <ClCompile Include="ptxinterface.cpp" />
+    <ClCompile Include="ptxtcpcomm.cpp" />
+    <ClCompile Include="ptxspudraw.cpp" />
+    <ClCompile Include="ptxspufuncs.cpp" />
+    <ClCompile Include="ptxspupositioncallback.cpp" />
+    <ClCompile Include="ptxspuupdate.cpp" />
+    <ClCompile Include="ptxbiaslink.cpp" />
+    <ClCompile Include="ptxcollision.cpp" />
+    <ClCompile Include="ptxdebug.cpp" />
+    <ClCompile Include="ptxdrawable.cpp" />
+    <ClCompile Include="ptxevent.cpp" />
+    <ClCompile Include="ptxevolution.cpp" />
+    <ClCompile Include="ptxfxlist.cpp" />
+    <ClCompile Include="ptxiterators.cpp" />
+    <ClCompile Include="ptxmanager.cpp" />
+    <ClCompile Include="ptxmisc.cpp" />
+    <ClCompile Include="ptxrandomtable.cpp" />
+    <ClCompile Include="ptxtimeline.cpp" />
+    <ClCompile Include="ptxd_drawmodel.cpp" />
+    <ClCompile Include="ptxd_drawsprite.cpp" />
+    <ClCompile Include="ptxd_drawtrail.cpp" />
+    <ClCompile Include="ptxu_acceleration.cpp" />
+    <ClCompile Include="ptxu_attractor.cpp" />
+    <ClCompile Include="ptxu_age.cpp" />
+    <ClCompile Include="ptxu_animatetexture.cpp" />
+    <ClCompile Include="ptxu_collision.cpp" />
+    <ClCompile Include="ptxu_collision_common.cpp" />
+    <ClCompile Include="ptxu_colour.cpp" />
+    <ClCompile Include="ptxu_dampening.cpp" />
+    <ClCompile Include="ptxu_matrixweight.cpp" />
+    <ClCompile Include="ptxu_noise.cpp" />
+    <ClCompile Include="ptxu_rotation.cpp" />
+    <ClCompile Include="ptxu_size.cpp" />
+    <ClCompile Include="ptxu_velocity.cpp" />
+    <ClCompile Include="ptxu_wind.cpp" />
+    <ClCompile Include="ptxbehaviour.cpp" />
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <CustomBuild Include="ptxu_acceleration.frag">
+      <Command Condition="'$(Platform)'=='PS3'">call $(RS_TOOLSROOT)\script\coding\custom_steps\make_spu_frag_pb %(RootDir)%(Directory) $(IntDir) %(Filename)  "$(ConfigurationName)"</Command>
+      <Outputs Condition="'$(Platform)'=='PS3'">$(IntDir)%(Filename).frag.obj;%(Outputs)</Outputs>
+      <Message Condition="'$(Platform)'=='PS3'">call $(RS_TOOLSROOT)\script\coding\custom_steps\make_spu_frag_pb %(RootDir)%(Directory) $(IntDir) %(Filename)  "$(ConfigurationName)" [Outputs: $(IntDir)%(Filename).frag.obj ]</Message>
+    </CustomBuild>
+    <CustomBuild Include="ptxu_acceleration_load.frag">
+      <Command Condition="'$(Platform)'=='PS3'">call $(RS_TOOLSROOT)\script\coding\custom_steps\make_spu_frag_pb %(RootDir)%(Directory) $(IntDir) %(Filename)  "$(ConfigurationName)"</Command>
+      <Outputs Condition="'$(Platform)'=='PS3'">$(IntDir)%(Filename).frag.obj;%(Outputs)</Outputs>
+      <Message Condition="'$(Platform)'=='PS3'">call $(RS_TOOLSROOT)\script\coding\custom_steps\make_spu_frag_pb %(RootDir)%(Directory) $(IntDir) %(Filename)  "$(ConfigurationName)" [Outputs: $(IntDir)%(Filename).frag.obj ]</Message>
+    </CustomBuild>
+    <CustomBuild Include="ptxu_attractor.frag">
+      <Command Condition="'$(Platform)'=='PS3'">call $(RS_TOOLSROOT)\script\coding\custom_steps\make_spu_frag_pb %(RootDir)%(Directory) $(IntDir) %(Filename)  "$(ConfigurationName)"</Command>
+      <Outputs Condition="'$(Platform)'=='PS3'">$(IntDir)%(Filename).frag.obj;%(Outputs)</Outputs>
+      <Message Condition="'$(Platform)'=='PS3'">call $(RS_TOOLSROOT)\script\coding\custom_steps\make_spu_frag_pb %(RootDir)%(Directory) $(IntDir) %(Filename)  "$(ConfigurationName)" [Outputs: $(IntDir)%(Filename).frag.obj ]</Message>
+    </CustomBuild>
+    <CustomBuild Include="ptxu_attractor_load.frag">
+      <Command Condition="'$(Platform)'=='PS3'">call $(RS_TOOLSROOT)\script\coding\custom_steps\make_spu_frag_pb %(RootDir)%(Directory) $(IntDir) %(Filename)  "$(ConfigurationName)"</Command>
+      <Outputs Condition="'$(Platform)'=='PS3'">$(IntDir)%(Filename).frag.obj;%(Outputs)</Outputs>
+      <Message Condition="'$(Platform)'=='PS3'">call $(RS_TOOLSROOT)\script\coding\custom_steps\make_spu_frag_pb %(RootDir)%(Directory) $(IntDir) %(Filename)  "$(ConfigurationName)" [Outputs: $(IntDir)%(Filename).frag.obj ]</Message>
+    </CustomBuild>
+    <CustomBuild Include="ptxu_age.frag">
+      <Command Condition="'$(Platform)'=='PS3'">call $(RS_TOOLSROOT)\script\coding\custom_steps\make_spu_frag_pb %(RootDir)%(Directory) $(IntDir) %(Filename)  "$(ConfigurationName)"</Command>
+      <Outputs Condition="'$(Platform)'=='PS3'">$(IntDir)%(Filename).frag.obj;%(Outputs)</Outputs>
+      <Message Condition="'$(Platform)'=='PS3'">call $(RS_TOOLSROOT)\script\coding\custom_steps\make_spu_frag_pb %(RootDir)%(Directory) $(IntDir) %(Filename)  "$(ConfigurationName)" [Outputs: $(IntDir)%(Filename).frag.obj ]</Message>
+    </CustomBuild>
+    <CustomBuild Include="ptxu_age_load.frag">
+      <Command Condition="'$(Platform)'=='PS3'">call $(RS_TOOLSROOT)\script\coding\custom_steps\make_spu_frag_pb %(RootDir)%(Directory) $(IntDir) %(Filename)  "$(ConfigurationName)"</Command>
+      <Outputs Condition="'$(Platform)'=='PS3'">$(IntDir)%(Filename).frag.obj;%(Outputs)</Outputs>
+      <Message Condition="'$(Platform)'=='PS3'">call $(RS_TOOLSROOT)\script\coding\custom_steps\make_spu_frag_pb %(RootDir)%(Directory) $(IntDir) %(Filename)  "$(ConfigurationName)" [Outputs: $(IntDir)%(Filename).frag.obj ]</Message>
+    </CustomBuild>
+    <CustomBuild Include="ptxu_animatetexture.frag">
+      <Command Condition="'$(Platform)'=='PS3'">call $(RS_TOOLSROOT)\script\coding\custom_steps\make_spu_frag_pb %(RootDir)%(Directory) $(IntDir) %(Filename)  "$(ConfigurationName)"</Command>
+      <Outputs Condition="'$(Platform)'=='PS3'">$(IntDir)%(Filename).frag.obj;%(Outputs)</Outputs>
+      <Message Condition="'$(Platform)'=='PS3'">call $(RS_TOOLSROOT)\script\coding\custom_steps\make_spu_frag_pb %(RootDir)%(Directory) $(IntDir) %(Filename)  "$(ConfigurationName)" [Outputs: $(IntDir)%(Filename).frag.obj ]</Message>
+    </CustomBuild>
+    <CustomBuild Include="ptxu_animatetexture_load.frag">
+      <Command Condition="'$(Platform)'=='PS3'">call $(RS_TOOLSROOT)\script\coding\custom_steps\make_spu_frag_pb %(RootDir)%(Directory) $(IntDir) %(Filename)  "$(ConfigurationName)"</Command>
+      <Outputs Condition="'$(Platform)'=='PS3'">$(IntDir)%(Filename).frag.obj;%(Outputs)</Outputs>
+      <Message Condition="'$(Platform)'=='PS3'">call $(RS_TOOLSROOT)\script\coding\custom_steps\make_spu_frag_pb %(RootDir)%(Directory) $(IntDir) %(Filename)  "$(ConfigurationName)" [Outputs: $(IntDir)%(Filename).frag.obj ]</Message>
+    </CustomBuild>
+    <CustomBuild Include="ptxu_collision.frag">
+      <Command Condition="'$(Platform)'=='PS3'">call $(RS_TOOLSROOT)\script\coding\custom_steps\make_spu_frag_pb %(RootDir)%(Directory) $(IntDir) %(Filename)  "$(ConfigurationName)"</Command>
+      <Outputs Condition="'$(Platform)'=='PS3'">$(IntDir)%(Filename).frag.obj;%(Outputs)</Outputs>
+      <Message Condition="'$(Platform)'=='PS3'">call $(RS_TOOLSROOT)\script\coding\custom_steps\make_spu_frag_pb %(RootDir)%(Directory) $(IntDir) %(Filename)  "$(ConfigurationName)" [Outputs: $(IntDir)%(Filename).frag.obj ]</Message>
+    </CustomBuild>
+    <CustomBuild Include="ptxu_collision_load.frag">
+      <Command Condition="'$(Platform)'=='PS3'">call $(RS_TOOLSROOT)\script\coding\custom_steps\make_spu_frag_pb %(RootDir)%(Directory) $(IntDir) %(Filename)  "$(ConfigurationName)"</Command>
+      <Outputs Condition="'$(Platform)'=='PS3'">$(IntDir)%(Filename).frag.obj;%(Outputs)</Outputs>
+      <Message Condition="'$(Platform)'=='PS3'">call $(RS_TOOLSROOT)\script\coding\custom_steps\make_spu_frag_pb %(RootDir)%(Directory) $(IntDir) %(Filename)  "$(ConfigurationName)" [Outputs: $(IntDir)%(Filename).frag.obj ]</Message>
+    </CustomBuild>
+    <CustomBuild Include="ptxu_colour.frag">
+      <Command Condition="'$(Platform)'=='PS3'">call $(RS_TOOLSROOT)\script\coding\custom_steps\make_spu_frag_pb %(RootDir)%(Directory) $(IntDir) %(Filename)  "$(ConfigurationName)"</Command>
+      <Outputs Condition="'$(Platform)'=='PS3'">$(IntDir)%(Filename).frag.obj;%(Outputs)</Outputs>
+      <Message Condition="'$(Platform)'=='PS3'">call $(RS_TOOLSROOT)\script\coding\custom_steps\make_spu_frag_pb %(RootDir)%(Directory) $(IntDir) %(Filename)  "$(ConfigurationName)" [Outputs: $(IntDir)%(Filename).frag.obj ]</Message>
+    </CustomBuild>
+    <CustomBuild Include="ptxu_colour_load.frag">
+      <Command Condition="'$(Platform)'=='PS3'">call $(RS_TOOLSROOT)\script\coding\custom_steps\make_spu_frag_pb %(RootDir)%(Directory) $(IntDir) %(Filename)  "$(ConfigurationName)"</Command>
+      <Outputs Condition="'$(Platform)'=='PS3'">$(IntDir)%(Filename).frag.obj;%(Outputs)</Outputs>
+      <Message Condition="'$(Platform)'=='PS3'">call $(RS_TOOLSROOT)\script\coding\custom_steps\make_spu_frag_pb %(RootDir)%(Directory) $(IntDir) %(Filename)  "$(ConfigurationName)" [Outputs: $(IntDir)%(Filename).frag.obj ]</Message>
+    </CustomBuild>
+    <CustomBuild Include="ptxu_dampening.frag">
+      <Command Condition="'$(Platform)'=='PS3'">call $(RS_TOOLSROOT)\script\coding\custom_steps\make_spu_frag_pb %(RootDir)%(Directory) $(IntDir) %(Filename)  "$(ConfigurationName)"</Command>
+      <Outputs Condition="'$(Platform)'=='PS3'">$(IntDir)%(Filename).frag.obj;%(Outputs)</Outputs>
+      <Message Condition="'$(Platform)'=='PS3'">call $(RS_TOOLSROOT)\script\coding\custom_steps\make_spu_frag_pb %(RootDir)%(Directory) $(IntDir) %(Filename)  "$(ConfigurationName)" [Outputs: $(IntDir)%(Filename).frag.obj ]</Message>
+    </CustomBuild>
+    <CustomBuild Include="ptxu_dampening_load.frag">
+      <Command Condition="'$(Platform)'=='PS3'">call $(RS_TOOLSROOT)\script\coding\custom_steps\make_spu_frag_pb %(RootDir)%(Directory) $(IntDir) %(Filename)  "$(ConfigurationName)"</Command>
+      <Outputs Condition="'$(Platform)'=='PS3'">$(IntDir)%(Filename).frag.obj;%(Outputs)</Outputs>
+      <Message Condition="'$(Platform)'=='PS3'">call $(RS_TOOLSROOT)\script\coding\custom_steps\make_spu_frag_pb %(RootDir)%(Directory) $(IntDir) %(Filename)  "$(ConfigurationName)" [Outputs: $(IntDir)%(Filename).frag.obj ]</Message>
+    </CustomBuild>
+    <CustomBuild Include="ptxu_matrixweight.frag">
+      <Command Condition="'$(Platform)'=='PS3'">call $(RS_TOOLSROOT)\script\coding\custom_steps\make_spu_frag_pb %(RootDir)%(Directory) $(IntDir) %(Filename)  "$(ConfigurationName)"</Command>
+      <Outputs Condition="'$(Platform)'=='PS3'">$(IntDir)%(Filename).frag.obj;%(Outputs)</Outputs>
+      <Message Condition="'$(Platform)'=='PS3'">call $(RS_TOOLSROOT)\script\coding\custom_steps\make_spu_frag_pb %(RootDir)%(Directory) $(IntDir) %(Filename)  "$(ConfigurationName)" [Outputs: $(IntDir)%(Filename).frag.obj ]</Message>
+    </CustomBuild>
+    <CustomBuild Include="ptxu_matrixweight_load.frag">
+      <Command Condition="'$(Platform)'=='PS3'">call $(RS_TOOLSROOT)\script\coding\custom_steps\make_spu_frag_pb %(RootDir)%(Directory) $(IntDir) %(Filename)  "$(ConfigurationName)"</Command>
+      <Outputs Condition="'$(Platform)'=='PS3'">$(IntDir)%(Filename).frag.obj;%(Outputs)</Outputs>
+      <Message Condition="'$(Platform)'=='PS3'">call $(RS_TOOLSROOT)\script\coding\custom_steps\make_spu_frag_pb %(RootDir)%(Directory) $(IntDir) %(Filename)  "$(ConfigurationName)" [Outputs: $(IntDir)%(Filename).frag.obj ]</Message>
+    </CustomBuild>
+    <CustomBuild Include="ptxu_noise.frag">
+      <Command Condition="'$(Platform)'=='PS3'">call $(RS_TOOLSROOT)\script\coding\custom_steps\make_spu_frag_pb %(RootDir)%(Directory) $(IntDir) %(Filename)  "$(ConfigurationName)"</Command>
+      <Outputs Condition="'$(Platform)'=='PS3'">$(IntDir)%(Filename).frag.obj;%(Outputs)</Outputs>
+      <Message Condition="'$(Platform)'=='PS3'">call $(RS_TOOLSROOT)\script\coding\custom_steps\make_spu_frag_pb %(RootDir)%(Directory) $(IntDir) %(Filename)  "$(ConfigurationName)" [Outputs: $(IntDir)%(Filename).frag.obj ]</Message>
+    </CustomBuild>
+    <CustomBuild Include="ptxu_noise_load.frag">
+      <Command Condition="'$(Platform)'=='PS3'">call $(RS_TOOLSROOT)\script\coding\custom_steps\make_spu_frag_pb %(RootDir)%(Directory) $(IntDir) %(Filename)  "$(ConfigurationName)"</Command>
+      <Outputs Condition="'$(Platform)'=='PS3'">$(IntDir)%(Filename).frag.obj;%(Outputs)</Outputs>
+      <Message Condition="'$(Platform)'=='PS3'">call $(RS_TOOLSROOT)\script\coding\custom_steps\make_spu_frag_pb %(RootDir)%(Directory) $(IntDir) %(Filename)  "$(ConfigurationName)" [Outputs: $(IntDir)%(Filename).frag.obj ]</Message>
+    </CustomBuild>
+    <CustomBuild Include="ptxu_rotation.frag">
+      <Command Condition="'$(Platform)'=='PS3'">call $(RS_TOOLSROOT)\script\coding\custom_steps\make_spu_frag_pb %(RootDir)%(Directory) $(IntDir) %(Filename)  "$(ConfigurationName)"</Command>
+      <Outputs Condition="'$(Platform)'=='PS3'">$(IntDir)%(Filename).frag.obj;%(Outputs)</Outputs>
+      <Message Condition="'$(Platform)'=='PS3'">call $(RS_TOOLSROOT)\script\coding\custom_steps\make_spu_frag_pb %(RootDir)%(Directory) $(IntDir) %(Filename)  "$(ConfigurationName)" [Outputs: $(IntDir)%(Filename).frag.obj ]</Message>
+    </CustomBuild>
+    <CustomBuild Include="ptxu_rotation_load.frag">
+      <Command Condition="'$(Platform)'=='PS3'">call $(RS_TOOLSROOT)\script\coding\custom_steps\make_spu_frag_pb %(RootDir)%(Directory) $(IntDir) %(Filename)  "$(ConfigurationName)"</Command>
+      <Outputs Condition="'$(Platform)'=='PS3'">$(IntDir)%(Filename).frag.obj;%(Outputs)</Outputs>
+      <Message Condition="'$(Platform)'=='PS3'">call $(RS_TOOLSROOT)\script\coding\custom_steps\make_spu_frag_pb %(RootDir)%(Directory) $(IntDir) %(Filename)  "$(ConfigurationName)" [Outputs: $(IntDir)%(Filename).frag.obj ]</Message>
+    </CustomBuild>
+    <CustomBuild Include="ptxu_size.frag">
+      <Command Condition="'$(Platform)'=='PS3'">call $(RS_TOOLSROOT)\script\coding\custom_steps\make_spu_frag_pb %(RootDir)%(Directory) $(IntDir) %(Filename)  "$(ConfigurationName)"</Command>
+      <Outputs Condition="'$(Platform)'=='PS3'">$(IntDir)%(Filename).frag.obj;%(Outputs)</Outputs>
+      <Message Condition="'$(Platform)'=='PS3'">call $(RS_TOOLSROOT)\script\coding\custom_steps\make_spu_frag_pb %(RootDir)%(Directory) $(IntDir) %(Filename)  "$(ConfigurationName)" [Outputs: $(IntDir)%(Filename).frag.obj ]</Message>
+    </CustomBuild>
+    <CustomBuild Include="ptxu_size_load.frag">
+      <Command Condition="'$(Platform)'=='PS3'">call $(RS_TOOLSROOT)\script\coding\custom_steps\make_spu_frag_pb %(RootDir)%(Directory) $(IntDir) %(Filename)  "$(ConfigurationName)"</Command>
+      <Outputs Condition="'$(Platform)'=='PS3'">$(IntDir)%(Filename).frag.obj;%(Outputs)</Outputs>
+      <Message Condition="'$(Platform)'=='PS3'">call $(RS_TOOLSROOT)\script\coding\custom_steps\make_spu_frag_pb %(RootDir)%(Directory) $(IntDir) %(Filename)  "$(ConfigurationName)" [Outputs: $(IntDir)%(Filename).frag.obj ]</Message>
+    </CustomBuild>
+    <CustomBuild Include="ptxu_velocity.frag">
+      <Command Condition="'$(Platform)'=='PS3'">call $(RS_TOOLSROOT)\script\coding\custom_steps\make_spu_frag_pb %(RootDir)%(Directory) $(IntDir) %(Filename)  "$(ConfigurationName)"</Command>
+      <Outputs Condition="'$(Platform)'=='PS3'">$(IntDir)%(Filename).frag.obj;%(Outputs)</Outputs>
+      <Message Condition="'$(Platform)'=='PS3'">call $(RS_TOOLSROOT)\script\coding\custom_steps\make_spu_frag_pb %(RootDir)%(Directory) $(IntDir) %(Filename)  "$(ConfigurationName)" [Outputs: $(IntDir)%(Filename).frag.obj ]</Message>
+    </CustomBuild>
+    <CustomBuild Include="ptxu_velocity_load.frag">
+      <Command Condition="'$(Platform)'=='PS3'">call $(RS_TOOLSROOT)\script\coding\custom_steps\make_spu_frag_pb %(RootDir)%(Directory) $(IntDir) %(Filename)  "$(ConfigurationName)"</Command>
+      <Outputs Condition="'$(Platform)'=='PS3'">$(IntDir)%(Filename).frag.obj;%(Outputs)</Outputs>
+      <Message Condition="'$(Platform)'=='PS3'">call $(RS_TOOLSROOT)\script\coding\custom_steps\make_spu_frag_pb %(RootDir)%(Directory) $(IntDir) %(Filename)  "$(ConfigurationName)" [Outputs: $(IntDir)%(Filename).frag.obj ]</Message>
+    </CustomBuild>
+    <CustomBuild Include="ptxu_wind.frag">
+      <Command Condition="'$(Platform)'=='PS3'">call $(RS_TOOLSROOT)\script\coding\custom_steps\make_spu_frag_pb %(RootDir)%(Directory) $(IntDir) %(Filename)  "$(ConfigurationName)"</Command>
+      <Outputs Condition="'$(Platform)'=='PS3'">$(IntDir)%(Filename).frag.obj;%(Outputs)</Outputs>
+      <Message Condition="'$(Platform)'=='PS3'">call $(RS_TOOLSROOT)\script\coding\custom_steps\make_spu_frag_pb %(RootDir)%(Directory) $(IntDir) %(Filename)  "$(ConfigurationName)" [Outputs: $(IntDir)%(Filename).frag.obj ]</Message>
+    </CustomBuild>
+    <CustomBuild Include="ptxu_wind_load.frag">
+      <Command Condition="'$(Platform)'=='PS3'">call $(RS_TOOLSROOT)\script\coding\custom_steps\make_spu_frag_pb %(RootDir)%(Directory) $(IntDir) %(Filename)  "$(ConfigurationName)"</Command>
+      <Outputs Condition="'$(Platform)'=='PS3'">$(IntDir)%(Filename).frag.obj;%(Outputs)</Outputs>
+      <Message Condition="'$(Platform)'=='PS3'">call $(RS_TOOLSROOT)\script\coding\custom_steps\make_spu_frag_pb %(RootDir)%(Directory) $(IntDir) %(Filename)  "$(ConfigurationName)" [Outputs: $(IntDir)%(Filename).frag.obj ]</Message>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="ptxspuupdate.job">
+      <Command Condition="'$(Platform)'=='PS3'">call $(RS_TOOLSROOT)\script\coding\custom_steps\make_spurs_job_pb %(RootDir)%(Directory) $(IntDir) %(Filename)  "$(ConfigurationName)"</Command>
+      <Outputs Condition="'$(Platform)'=='PS3'">$(IntDir)%(Filename).job.obj;%(Outputs)</Outputs>
+      <Message Condition="'$(Platform)'=='PS3'">call $(RS_TOOLSROOT)\script\coding\custom_steps\make_spurs_job_pb %(RootDir)%(Directory) $(IntDir) %(Filename)  "$(ConfigurationName)" [Outputs: $(IntDir)%(Filename).job.obj ]</Message>
+    </CustomBuild>
+    <CustomBuild Include="ptxSpuDrawSprite.job">
+      <Command Condition="'$(Platform)'=='PS3'">call $(RS_TOOLSROOT)\script\coding\custom_steps\make_spurs_job_pb %(RootDir)%(Directory) $(IntDir) %(Filename)  "$(ConfigurationName)"</Command>
+      <Outputs Condition="'$(Platform)'=='PS3'">$(IntDir)%(Filename).job.obj;%(Outputs)</Outputs>
+      <Message Condition="'$(Platform)'=='PS3'">call $(RS_TOOLSROOT)\script\coding\custom_steps\make_spurs_job_pb %(RootDir)%(Directory) $(IntDir) %(Filename)  "$(ConfigurationName)" [Outputs: $(IntDir)%(Filename).job.obj ]</Message>
+    </CustomBuild>
+    <CustomBuild Include="ptxSpuDrawTrail.job">
+      <Command Condition="'$(Platform)'=='PS3'">call $(RS_TOOLSROOT)\script\coding\custom_steps\make_spurs_job_pb %(RootDir)%(Directory) $(IntDir) %(Filename)  "$(ConfigurationName)"</Command>
+      <Outputs Condition="'$(Platform)'=='PS3'">$(IntDir)%(Filename).job.obj;%(Outputs)</Outputs>
+      <Message Condition="'$(Platform)'=='PS3'">call $(RS_TOOLSROOT)\script\coding\custom_steps\make_spurs_job_pb %(RootDir)%(Directory) $(IntDir) %(Filename)  "$(ConfigurationName)" [Outputs: $(IntDir)%(Filename).job.obj ]</Message>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup />
+  <ItemGroup />
+  <ItemGroup />
+  <ItemGroup />
+  <ItemGroup>
+    <CustomBuild Include="ptxbehaviour.psc">
+      <Command>pushd %(RootDir)%(Directory) &amp;&amp; $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension) &amp;&amp; popd</Command>
+      <Outputs>%(RootDir)%(Directory)%(Filename)_parser.h;%(Outputs)</Outputs>
+      <AdditionalInputs>$(RS_TOOLSROOT)\bin\coding\python\parCodeGen.zip;%(AdditionalInputs)</AdditionalInputs>
+      <Message>Generating parser code... Command pushd %(RootDir)%(Directory)   $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension)   popd</Message>
+    </CustomBuild>
+    <CustomBuild Include="ptxbiaslink.psc">
+      <Command>pushd %(RootDir)%(Directory) &amp;&amp; $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension) &amp;&amp; popd</Command>
+      <Outputs>%(RootDir)%(Directory)%(Filename)_parser.h;%(Outputs)</Outputs>
+      <AdditionalInputs>$(RS_TOOLSROOT)\bin\coding\python\parCodeGen.zip;%(AdditionalInputs)</AdditionalInputs>
+      <Message>Generating parser code... Command pushd %(RootDir)%(Directory)   $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension)   popd</Message>
+    </CustomBuild>
+    <CustomBuild Include="ptxdomain.psc">
+      <Command>pushd %(RootDir)%(Directory) &amp;&amp; $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension) &amp;&amp; popd</Command>
+      <Outputs>%(RootDir)%(Directory)%(Filename)_parser.h;%(Outputs)</Outputs>
+      <AdditionalInputs>$(RS_TOOLSROOT)\bin\coding\python\parCodeGen.zip;%(AdditionalInputs)</AdditionalInputs>
+      <Message>Generating parser code... Command pushd %(RootDir)%(Directory)   $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension)   popd</Message>
+    </CustomBuild>
+    <CustomBuild Include="ptxdrawable.psc">
+      <Command>pushd %(RootDir)%(Directory) &amp;&amp; $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension) &amp;&amp; popd</Command>
+      <Outputs>%(RootDir)%(Directory)%(Filename)_parser.h;%(Outputs)</Outputs>
+      <AdditionalInputs>$(RS_TOOLSROOT)\bin\coding\python\parCodeGen.zip;%(AdditionalInputs)</AdditionalInputs>
+      <Message>Generating parser code... Command pushd %(RootDir)%(Directory)   $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension)   popd</Message>
+    </CustomBuild>
+    <CustomBuild Include="ptxeffectrule.psc">
+      <Command>pushd %(RootDir)%(Directory) &amp;&amp; $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension) &amp;&amp; popd</Command>
+      <Outputs>%(RootDir)%(Directory)%(Filename)_parser.h;%(Outputs)</Outputs>
+      <AdditionalInputs>$(RS_TOOLSROOT)\bin\coding\python\parCodeGen.zip;%(AdditionalInputs)</AdditionalInputs>
+      <Message>Generating parser code... Command pushd %(RootDir)%(Directory)   $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension)   popd</Message>
+    </CustomBuild>
+    <CustomBuild Include="ptxeffectspawning.psc">
+      <Command>pushd %(RootDir)%(Directory) &amp;&amp; $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension) &amp;&amp; popd</Command>
+      <Outputs>%(RootDir)%(Directory)%(Filename)_parser.h;%(Outputs)</Outputs>
+      <AdditionalInputs>$(RS_TOOLSROOT)\bin\coding\python\parCodeGen.zip;%(AdditionalInputs)</AdditionalInputs>
+      <Message>Generating parser code... Command pushd %(RootDir)%(Directory)   $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension)   popd</Message>
+    </CustomBuild>
+    <CustomBuild Include="ptxemitterrule.psc">
+      <Command>pushd %(RootDir)%(Directory) &amp;&amp; $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension) &amp;&amp; popd</Command>
+      <Outputs>%(RootDir)%(Directory)%(Filename)_parser.h;%(Outputs)</Outputs>
+      <AdditionalInputs>$(RS_TOOLSROOT)\bin\coding\python\parCodeGen.zip;%(AdditionalInputs)</AdditionalInputs>
+      <Message>Generating parser code... Command pushd %(RootDir)%(Directory)   $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension)   popd</Message>
+    </CustomBuild>
+    <CustomBuild Include="ptxevent.psc">
+      <Command>pushd %(RootDir)%(Directory) &amp;&amp; $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension) &amp;&amp; popd</Command>
+      <Outputs>%(RootDir)%(Directory)%(Filename)_parser.h;%(Outputs)</Outputs>
+      <AdditionalInputs>$(RS_TOOLSROOT)\bin\coding\python\parCodeGen.zip;%(AdditionalInputs)</AdditionalInputs>
+      <Message>Generating parser code... Command pushd %(RootDir)%(Directory)   $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension)   popd</Message>
+    </CustomBuild>
+    <CustomBuild Include="ptxevolution.psc">
+      <Command>pushd %(RootDir)%(Directory) &amp;&amp; $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension) &amp;&amp; popd</Command>
+      <Outputs>%(RootDir)%(Directory)%(Filename)_parser.h;%(Outputs)</Outputs>
+      <AdditionalInputs>$(RS_TOOLSROOT)\bin\coding\python\parCodeGen.zip;%(AdditionalInputs)</AdditionalInputs>
+      <Message>Generating parser code... Command pushd %(RootDir)%(Directory)   $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension)   popd</Message>
+    </CustomBuild>
+    <CustomBuild Include="ptxkeyframe.psc">
+      <Command>pushd %(RootDir)%(Directory) &amp;&amp; $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension) &amp;&amp; popd</Command>
+      <Outputs>%(RootDir)%(Directory)%(Filename)_parser.h;%(Outputs)</Outputs>
+      <AdditionalInputs>$(RS_TOOLSROOT)\bin\coding\python\parCodeGen.zip;%(AdditionalInputs)</AdditionalInputs>
+      <Message>Generating parser code... Command pushd %(RootDir)%(Directory)   $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension)   popd</Message>
+    </CustomBuild>
+    <CustomBuild Include="ptxkeyframeprop.psc">
+      <Command>pushd %(RootDir)%(Directory) &amp;&amp; $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension) &amp;&amp; popd</Command>
+      <Outputs>%(RootDir)%(Directory)%(Filename)_parser.h;%(Outputs)</Outputs>
+      <AdditionalInputs>$(RS_TOOLSROOT)\bin\coding\python\parCodeGen.zip;%(AdditionalInputs)</AdditionalInputs>
+      <Message>Generating parser code... Command pushd %(RootDir)%(Directory)   $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension)   popd</Message>
+    </CustomBuild>
+    <CustomBuild Include="ptxparticlerule.psc">
+      <Command>pushd %(RootDir)%(Directory) &amp;&amp; $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension) &amp;&amp; popd</Command>
+      <Outputs>%(RootDir)%(Directory)%(Filename)_parser.h;%(Outputs)</Outputs>
+      <AdditionalInputs>$(RS_TOOLSROOT)\bin\coding\python\parCodeGen.zip;%(AdditionalInputs)</AdditionalInputs>
+      <Message>Generating parser code... Command pushd %(RootDir)%(Directory)   $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension)   popd</Message>
+    </CustomBuild>
+    <CustomBuild Include="ptxrenderstate.psc">
+      <Command>pushd %(RootDir)%(Directory) &amp;&amp; $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension) &amp;&amp; popd</Command>
+      <Outputs>%(RootDir)%(Directory)%(Filename)_parser.h;%(Outputs)</Outputs>
+      <AdditionalInputs>$(RS_TOOLSROOT)\bin\coding\python\parCodeGen.zip;%(AdditionalInputs)</AdditionalInputs>
+      <Message>Generating parser code... Command pushd %(RootDir)%(Directory)   $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension)   popd</Message>
+    </CustomBuild>
+    <CustomBuild Include="ptxshader.psc">
+      <Command>pushd %(RootDir)%(Directory) &amp;&amp; $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension) &amp;&amp; popd</Command>
+      <Outputs>%(RootDir)%(Directory)%(Filename)_parser.h;%(Outputs)</Outputs>
+      <AdditionalInputs>$(RS_TOOLSROOT)\bin\coding\python\parCodeGen.zip;%(AdditionalInputs)</AdditionalInputs>
+      <Message>Generating parser code... Command pushd %(RootDir)%(Directory)   $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension)   popd</Message>
+    </CustomBuild>
+    <CustomBuild Include="ptxshadervar.psc">
+      <Command>pushd %(RootDir)%(Directory) &amp;&amp; $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension) &amp;&amp; popd</Command>
+      <Outputs>%(RootDir)%(Directory)%(Filename)_parser.h;%(Outputs)</Outputs>
+      <AdditionalInputs>$(RS_TOOLSROOT)\bin\coding\python\parCodeGen.zip;%(AdditionalInputs)</AdditionalInputs>
+      <Message>Generating parser code... Command pushd %(RootDir)%(Directory)   $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension)   popd</Message>
+    </CustomBuild>
+    <CustomBuild Include="ptxtimeline.psc">
+      <Command>pushd %(RootDir)%(Directory) &amp;&amp; $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension) &amp;&amp; popd</Command>
+      <Outputs>%(RootDir)%(Directory)%(Filename)_parser.h;%(Outputs)</Outputs>
+      <AdditionalInputs>$(RS_TOOLSROOT)\bin\coding\python\parCodeGen.zip;%(AdditionalInputs)</AdditionalInputs>
+      <Message>Generating parser code... Command pushd %(RootDir)%(Directory)   $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension)   popd</Message>
+    </CustomBuild>
+    <CustomBuild Include="ptxd_drawmodel.psc">
+      <Command>pushd %(RootDir)%(Directory) &amp;&amp; $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension) &amp;&amp; popd</Command>
+      <Outputs>%(RootDir)%(Directory)%(Filename)_parser.h;%(Outputs)</Outputs>
+      <AdditionalInputs>$(RS_TOOLSROOT)\bin\coding\python\parCodeGen.zip;%(AdditionalInputs)</AdditionalInputs>
+      <Message>Generating parser code... Command pushd %(RootDir)%(Directory)   $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension)   popd</Message>
+    </CustomBuild>
+    <CustomBuild Include="ptxd_drawsprite.psc">
+      <Command>pushd %(RootDir)%(Directory) &amp;&amp; $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension) &amp;&amp; popd</Command>
+      <Outputs>%(RootDir)%(Directory)%(Filename)_parser.h;%(Outputs)</Outputs>
+      <AdditionalInputs>$(RS_TOOLSROOT)\bin\coding\python\parCodeGen.zip;%(AdditionalInputs)</AdditionalInputs>
+      <Message>Generating parser code... Command pushd %(RootDir)%(Directory)   $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension)   popd</Message>
+    </CustomBuild>
+    <CustomBuild Include="ptxd_drawtrail.psc">
+      <Command>pushd %(RootDir)%(Directory) &amp;&amp; $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension) &amp;&amp; popd</Command>
+      <Outputs>%(RootDir)%(Directory)%(Filename)_parser.h;%(Outputs)</Outputs>
+      <AdditionalInputs>$(RS_TOOLSROOT)\bin\coding\python\parCodeGen.zip;%(AdditionalInputs)</AdditionalInputs>
+      <Message>Generating parser code... Command pushd %(RootDir)%(Directory)   $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension)   popd</Message>
+    </CustomBuild>
+    <CustomBuild Include="ptxu_acceleration.psc">
+      <Command>pushd %(RootDir)%(Directory) &amp;&amp; $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension) &amp;&amp; popd</Command>
+      <Outputs>%(RootDir)%(Directory)%(Filename)_parser.h;%(Outputs)</Outputs>
+      <AdditionalInputs>$(RS_TOOLSROOT)\bin\coding\python\parCodeGen.zip;%(AdditionalInputs)</AdditionalInputs>
+      <Message>Generating parser code... Command pushd %(RootDir)%(Directory)   $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension)   popd</Message>
+    </CustomBuild>
+    <CustomBuild Include="ptxu_attractor.psc">
+      <Command>pushd %(RootDir)%(Directory) &amp;&amp; $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension) &amp;&amp; popd</Command>
+      <Outputs>%(RootDir)%(Directory)%(Filename)_parser.h;%(Outputs)</Outputs>
+      <AdditionalInputs>$(RS_TOOLSROOT)\bin\coding\python\parCodeGen.zip;%(AdditionalInputs)</AdditionalInputs>
+      <Message>Generating parser code... Command pushd %(RootDir)%(Directory)   $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension)   popd</Message>
+    </CustomBuild>
+    <CustomBuild Include="ptxu_age.psc">
+      <Command>pushd %(RootDir)%(Directory) &amp;&amp; $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension) &amp;&amp; popd</Command>
+      <Outputs>%(RootDir)%(Directory)%(Filename)_parser.h;%(Outputs)</Outputs>
+      <AdditionalInputs>$(RS_TOOLSROOT)\bin\coding\python\parCodeGen.zip;%(AdditionalInputs)</AdditionalInputs>
+      <Message>Generating parser code... Command pushd %(RootDir)%(Directory)   $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension)   popd</Message>
+    </CustomBuild>
+    <CustomBuild Include="ptxu_animatetexture.psc">
+      <Command>pushd %(RootDir)%(Directory) &amp;&amp; $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension) &amp;&amp; popd</Command>
+      <Outputs>%(RootDir)%(Directory)%(Filename)_parser.h;%(Outputs)</Outputs>
+      <AdditionalInputs>$(RS_TOOLSROOT)\bin\coding\python\parCodeGen.zip;%(AdditionalInputs)</AdditionalInputs>
+      <Message>Generating parser code... Command pushd %(RootDir)%(Directory)   $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension)   popd</Message>
+    </CustomBuild>
+    <CustomBuild Include="ptxu_colour.psc">
+      <Command>pushd %(RootDir)%(Directory) &amp;&amp; $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension) &amp;&amp; popd</Command>
+      <Outputs>%(RootDir)%(Directory)%(Filename)_parser.h;%(Outputs)</Outputs>
+      <AdditionalInputs>$(RS_TOOLSROOT)\bin\coding\python\parCodeGen.zip;%(AdditionalInputs)</AdditionalInputs>
+      <Message>Generating parser code... Command pushd %(RootDir)%(Directory)   $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension)   popd</Message>
+    </CustomBuild>
+    <CustomBuild Include="ptxu_collision.psc">
+      <Command>pushd %(RootDir)%(Directory) &amp;&amp; $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension) &amp;&amp; popd</Command>
+      <Outputs>%(RootDir)%(Directory)%(Filename)_parser.h;%(Outputs)</Outputs>
+      <AdditionalInputs>$(RS_TOOLSROOT)\bin\coding\python\parCodeGen.zip;%(AdditionalInputs)</AdditionalInputs>
+      <Message>Generating parser code... Command pushd %(RootDir)%(Directory)   $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension)   popd</Message>
+    </CustomBuild>
+    <CustomBuild Include="ptxu_dampening.psc">
+      <Command>pushd %(RootDir)%(Directory) &amp;&amp; $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension) &amp;&amp; popd</Command>
+      <Outputs>%(RootDir)%(Directory)%(Filename)_parser.h;%(Outputs)</Outputs>
+      <AdditionalInputs>$(RS_TOOLSROOT)\bin\coding\python\parCodeGen.zip;%(AdditionalInputs)</AdditionalInputs>
+      <Message>Generating parser code... Command pushd %(RootDir)%(Directory)   $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension)   popd</Message>
+    </CustomBuild>
+    <CustomBuild Include="ptxu_matrixweight.psc">
+      <Command>pushd %(RootDir)%(Directory) &amp;&amp; $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension) &amp;&amp; popd</Command>
+      <Outputs>%(RootDir)%(Directory)%(Filename)_parser.h;%(Outputs)</Outputs>
+      <AdditionalInputs>$(RS_TOOLSROOT)\bin\coding\python\parCodeGen.zip;%(AdditionalInputs)</AdditionalInputs>
+      <Message>Generating parser code... Command pushd %(RootDir)%(Directory)   $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension)   popd</Message>
+    </CustomBuild>
+    <CustomBuild Include="ptxu_noise.psc">
+      <Command>pushd %(RootDir)%(Directory) &amp;&amp; $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension) &amp;&amp; popd</Command>
+      <Outputs>%(RootDir)%(Directory)%(Filename)_parser.h;%(Outputs)</Outputs>
+      <AdditionalInputs>$(RS_TOOLSROOT)\bin\coding\python\parCodeGen.zip;%(AdditionalInputs)</AdditionalInputs>
+      <Message>Generating parser code... Command pushd %(RootDir)%(Directory)   $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension)   popd</Message>
+    </CustomBuild>
+    <CustomBuild Include="ptxu_rotation.psc">
+      <Command>pushd %(RootDir)%(Directory) &amp;&amp; $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension) &amp;&amp; popd</Command>
+      <Outputs>%(RootDir)%(Directory)%(Filename)_parser.h;%(Outputs)</Outputs>
+      <AdditionalInputs>$(RS_TOOLSROOT)\bin\coding\python\parCodeGen.zip;%(AdditionalInputs)</AdditionalInputs>
+      <Message>Generating parser code... Command pushd %(RootDir)%(Directory)   $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension)   popd</Message>
+    </CustomBuild>
+    <CustomBuild Include="ptxu_size.psc">
+      <Command>pushd %(RootDir)%(Directory) &amp;&amp; $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension) &amp;&amp; popd</Command>
+      <Outputs>%(RootDir)%(Directory)%(Filename)_parser.h;%(Outputs)</Outputs>
+      <AdditionalInputs>$(RS_TOOLSROOT)\bin\coding\python\parCodeGen.zip;%(AdditionalInputs)</AdditionalInputs>
+      <Message>Generating parser code... Command pushd %(RootDir)%(Directory)   $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension)   popd</Message>
+    </CustomBuild>
+    <CustomBuild Include="ptxu_velocity.psc">
+      <Command>pushd %(RootDir)%(Directory) &amp;&amp; $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension) &amp;&amp; popd</Command>
+      <Outputs>%(RootDir)%(Directory)%(Filename)_parser.h;%(Outputs)</Outputs>
+      <AdditionalInputs>$(RS_TOOLSROOT)\bin\coding\python\parCodeGen.zip;%(AdditionalInputs)</AdditionalInputs>
+      <Message>Generating parser code... Command pushd %(RootDir)%(Directory)   $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension)   popd</Message>
+    </CustomBuild>
+    <CustomBuild Include="ptxu_wind.psc">
+      <Command>pushd %(RootDir)%(Directory) &amp;&amp; $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension) &amp;&amp; popd</Command>
+      <Outputs>%(RootDir)%(Directory)%(Filename)_parser.h;%(Outputs)</Outputs>
+      <AdditionalInputs>$(RS_TOOLSROOT)\bin\coding\python\parCodeGen.zip;%(AdditionalInputs)</AdditionalInputs>
+      <Message>Generating parser code... Command pushd %(RootDir)%(Directory)   $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension)   popd</Message>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="rmptfx.dtx" />
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup />
+  <ItemGroup />
+  <ItemGroup />
+  <ItemGroup />
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ItemGroup />
+  <ImportGroup Label="ExtensionTargets" />
+</Project>

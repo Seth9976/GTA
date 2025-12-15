@@ -1,0 +1,225 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="tools\etc\projgen">
+      <UniqueIdentifier>{0AE06369-23A8-83EF-265D-D98989E1C0C3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Animation">
+      <UniqueIdentifier>{57F70806-9D5D-C440-E51E-0EC65580037C}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Frame">
+      <UniqueIdentifier>{1ADBE033-AB77-5451-FCAD-DEB804CDD831}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Weight">
+      <UniqueIdentifier>{822E015B-BD10-C213-265C-26B85592AAA6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Channels">
+      <UniqueIdentifier>{57C36332-8DE5-2864-7EBB-AB550CD47726}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Deprecated">
+      <UniqueIdentifier>{EC044B25-50AE-2908-F545-E608ED5CC420}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="animation_config.h" />
+    <ClInclude Include="vcrwidget.h" />
+    <ClInclude Include="animation.h">
+      <Filter>Animation</Filter>
+    </ClInclude>
+    <ClInclude Include="animcache.h">
+      <Filter>Animation</Filter>
+    </ClInclude>
+    <ClInclude Include="animchannel.h">
+      <Filter>Animation</Filter>
+    </ClInclude>
+    <ClInclude Include="animtrack.h">
+      <Filter>Animation</Filter>
+    </ClInclude>
+    <ClInclude Include="animchunk.h">
+      <Filter>Animation</Filter>
+    </ClInclude>
+    <ClInclude Include="animplayer.h">
+      <Filter>Animation</Filter>
+    </ClInclude>
+    <ClInclude Include="animtolerance.h">
+      <Filter>Animation</Filter>
+    </ClInclude>
+    <ClInclude Include="animdictionary.h">
+      <Filter>Animation</Filter>
+    </ClInclude>
+    <ClInclude Include="animpacker.h">
+      <Filter>Animation</Filter>
+    </ClInclude>
+    <ClInclude Include="animstream.h">
+      <Filter>Animation</Filter>
+    </ClInclude>
+    <ClInclude Include="animiterator.h">
+      <Filter>Animation</Filter>
+    </ClInclude>
+    <ClInclude Include="streamer.h">
+      <Filter>Animation</Filter>
+    </ClInclude>
+    <ClInclude Include="frame.h">
+      <Filter>Frame</Filter>
+    </ClInclude>
+    <ClInclude Include="framedata.h">
+      <Filter>Frame</Filter>
+    </ClInclude>
+    <ClInclude Include="framedof.h">
+      <Filter>Frame</Filter>
+    </ClInclude>
+    <ClInclude Include="framefilters.h">
+      <Filter>Frame</Filter>
+    </ClInclude>
+    <ClInclude Include="frameiterators.h">
+      <Filter>Frame</Filter>
+    </ClInclude>
+    <ClInclude Include="frameinitializers.h">
+      <Filter>Frame</Filter>
+    </ClInclude>
+    <ClInclude Include="frameaccelerator.h">
+      <Filter>Frame</Filter>
+    </ClInclude>
+    <ClInclude Include="framedatafactory.h">
+      <Filter>Frame</Filter>
+    </ClInclude>
+    <ClInclude Include="framebuffers.h">
+      <Filter>Frame</Filter>
+    </ClInclude>
+    <ClInclude Include="commonpool.h">
+      <Filter>Frame</Filter>
+    </ClInclude>
+    <ClInclude Include="weightset.h">
+      <Filter>Weight</Filter>
+    </ClInclude>
+    <ClInclude Include="weightmodifier.h">
+      <Filter>Weight</Filter>
+    </ClInclude>
+    <ClInclude Include="channelbasic.h">
+      <Filter>Channels</Filter>
+    </ClInclude>
+    <ClInclude Include="channelbspline.h">
+      <Filter>Channels</Filter>
+    </ClInclude>
+    <ClInclude Include="channelquantize.h">
+      <Filter>Channels</Filter>
+    </ClInclude>
+    <ClInclude Include="channelrle.h">
+      <Filter>Channels</Filter>
+    </ClInclude>
+    <ClInclude Include="channelsmallestthree.h">
+      <Filter>Channels</Filter>
+    </ClInclude>
+    <ClInclude Include="channelvariablequantize.h">
+      <Filter>Channels</Filter>
+    </ClInclude>
+    <ClInclude Include="channelindirectquantize.h">
+      <Filter>Channels</Filter>
+    </ClInclude>
+    <ClInclude Include="channellinear.h">
+      <Filter>Channels</Filter>
+    </ClInclude>
+    <ClInclude Include="animarchive.h">
+      <Filter>Deprecated</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="vcrwidget.cpp" />
+    <ClCompile Include="animation.cpp">
+      <Filter>Animation</Filter>
+    </ClCompile>
+    <ClCompile Include="animcache.cpp">
+      <Filter>Animation</Filter>
+    </ClCompile>
+    <ClCompile Include="animchannel.cpp">
+      <Filter>Animation</Filter>
+    </ClCompile>
+    <ClCompile Include="animtrack.cpp">
+      <Filter>Animation</Filter>
+    </ClCompile>
+    <ClCompile Include="animchunk.cpp">
+      <Filter>Animation</Filter>
+    </ClCompile>
+    <ClCompile Include="animplayer.cpp">
+      <Filter>Animation</Filter>
+    </ClCompile>
+    <ClCompile Include="animtolerance.cpp">
+      <Filter>Animation</Filter>
+    </ClCompile>
+    <ClCompile Include="animdictionary.cpp">
+      <Filter>Animation</Filter>
+    </ClCompile>
+    <ClCompile Include="animpacker.cpp">
+      <Filter>Animation</Filter>
+    </ClCompile>
+    <ClCompile Include="animstream.cpp">
+      <Filter>Animation</Filter>
+    </ClCompile>
+    <ClCompile Include="animiterator.cpp">
+      <Filter>Animation</Filter>
+    </ClCompile>
+    <ClCompile Include="frame.cpp">
+      <Filter>Frame</Filter>
+    </ClCompile>
+    <ClCompile Include="framedata.cpp">
+      <Filter>Frame</Filter>
+    </ClCompile>
+    <ClCompile Include="framedof.cpp">
+      <Filter>Frame</Filter>
+    </ClCompile>
+    <ClCompile Include="framefilters.cpp">
+      <Filter>Frame</Filter>
+    </ClCompile>
+    <ClCompile Include="frameiterators.cpp">
+      <Filter>Frame</Filter>
+    </ClCompile>
+    <ClCompile Include="frameinitializers.cpp">
+      <Filter>Frame</Filter>
+    </ClCompile>
+    <ClCompile Include="frameaccelerator.cpp">
+      <Filter>Frame</Filter>
+    </ClCompile>
+    <ClCompile Include="framedatafactory.cpp">
+      <Filter>Frame</Filter>
+    </ClCompile>
+    <ClCompile Include="framebuffers.cpp">
+      <Filter>Frame</Filter>
+    </ClCompile>
+    <ClCompile Include="commonpool.cpp">
+      <Filter>Frame</Filter>
+    </ClCompile>
+    <ClCompile Include="weightset.cpp">
+      <Filter>Weight</Filter>
+    </ClCompile>
+    <ClCompile Include="weightmodifier.cpp">
+      <Filter>Weight</Filter>
+    </ClCompile>
+    <ClCompile Include="channelbasic.cpp">
+      <Filter>Channels</Filter>
+    </ClCompile>
+    <ClCompile Include="channelbspline.cpp">
+      <Filter>Channels</Filter>
+    </ClCompile>
+    <ClCompile Include="channelquantize.cpp">
+      <Filter>Channels</Filter>
+    </ClCompile>
+    <ClCompile Include="channelrle.cpp">
+      <Filter>Channels</Filter>
+    </ClCompile>
+    <ClCompile Include="channelsmallestthree.cpp">
+      <Filter>Channels</Filter>
+    </ClCompile>
+    <ClCompile Include="channelvariablequantize.cpp">
+      <Filter>Channels</Filter>
+    </ClCompile>
+    <ClCompile Include="channelindirectquantize.cpp">
+      <Filter>Channels</Filter>
+    </ClCompile>
+    <ClCompile Include="channellinear.cpp">
+      <Filter>Channels</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="cranimation.dtx" />
+  </ItemGroup>
+</Project>

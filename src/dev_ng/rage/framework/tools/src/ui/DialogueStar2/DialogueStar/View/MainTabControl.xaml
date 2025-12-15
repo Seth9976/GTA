@@ -1,0 +1,57 @@
+﻿<UserControl x:Class="DialogueStar.View.MainTabControl"
+             Name="Main_Tab_Control"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:DialogueStar.View"
+             xmlns:root="clr-namespace:DialogueStar"
+             xmlns:model="clr-namespace:RSG.Model.Dialogue;assembly=RSG.Model.Dialogue"
+             mc:Ignorable="d" 
+             d:DesignHeight="500" d:DesignWidth="300"
+             Loaded="UserControl_Loaded">
+    
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="../Themes/DialogueStar.Generic.xaml"/>
+                <ResourceDictionary Source="../Themes/DialogueStar.TabControl.Generic.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    
+    <Grid>
+        <TabControl Name="DialogueTabControl" Grid.Column="0" Grid.Row="2" ItemsSource="{Binding}"
+                    SelectedItem="{Binding Data, Path=SelectedDialogue, Mode=TwoWay}">
+            <TabControl.ContentTemplate>
+                <DataTemplate>
+                    <local:TabContents x:Name="UserContents" DataContext="{Binding}"/>
+                </DataTemplate>
+            </TabControl.ContentTemplate>
+            <TabControl.ItemTemplate>
+                <DataTemplate DataType="{x:Type model:MissionDialogue}">
+                    <StackPanel Orientation="Horizontal" PreviewMouseRightButtonDown="StackPanel_PreviewMouseRightButtonDown">
+                        <TextBlock Name="Text" Text="{Binding Name}" FontWeight="Light" FontSize="10"/>
+                        <TextBlock Name="Dirty" Text="*" FontWeight="Light" FontSize="16" VerticalAlignment="Top" Margin="0,-5,0,0"
+                                   Visibility="{Binding Data, Path=DirtyManager.Dirty, Converter={StaticResource boolToVisibilityConverter}, UpdateSourceTrigger=PropertyChanged}"/>
+                        <StackPanel.ContextMenu>
+                            <ContextMenu>
+                                <MenuItem Header="Save" Click="SaveContext_Click"/>
+                                <MenuItem Header="Close" Click="CloseContext_Click"/>
+                                <MenuItem Header="Close All But This" Click="CloseOthersContext_Click"/>
+                                <Separator/>
+                                <MenuItem Header="Close Menu" Click="CloseMenuContext_Click"/>
+                            </ContextMenu>
+                        </StackPanel.ContextMenu>
+                    </StackPanel>
+                    <DataTemplate.Triggers>
+                        <DataTrigger Binding="{Binding RelativeSource={RelativeSource Mode=FindAncestor,AncestorType={x:Type TabItem}},Path=IsSelected}" Value="True">
+                            <Setter TargetName="Text" Property="FontWeight" Value="Bold"/>
+                        </DataTrigger>
+                    </DataTemplate.Triggers>
+                </DataTemplate>
+            </TabControl.ItemTemplate>
+        </TabControl>
+        
+    </Grid>
+</UserControl>

@@ -1,0 +1,1272 @@
+<?xml version="1.0"?>
+<CPropertyDefs>
+  <properties>
+    <Item>
+      <name>EnablePhysicsDrivenJoint</name>
+      <properties>
+        <Item>
+          <name>DOOR</name>
+          <type>kTypeInt</type>
+        </Item>
+      </properties>
+    </Item>
+    <Item>
+      <name>BlendOutWithDuration</name>
+      <properties>
+        <Item>
+          <name>BlendOutDuration</name>
+          <type>kTypeFloat</type>
+        </Item>
+      </properties>
+    </Item>
+    <Item>
+      <name>ApplyForce</name>
+      <properties>
+        <Item>
+          <name>Force</name>
+          <type>kTypeFloat</type>
+        </Item>
+		<Item>
+          <name>XOffset</name>
+          <type>kTypeFloat</type>
+        </Item>
+		<Item>
+          <name>YOffset</name>
+          <type>kTypeFloat</type>
+        </Item>
+      </properties>
+    </Item>
+	<Item>
+      <name>CameraShake</name>
+      <properties>
+        <Item>
+          <name>CameraShakeRef</name>
+          <type>kTypeHashString</type>
+		</Item>
+	 </properties>
+	</Item>
+	<Item>
+      <name>PadShake</name>
+      <properties>
+        <Item>
+          <name>PadShakeIntensity</name>
+          <type>kTypeFloat</type>
+		</Item>
+	    <Item>
+          <name>PadShakeDurationMS</name>
+          <type>kTypeInt</type>
+		</Item>
+	 </properties>
+	</Item>	
+	<Item>
+      <name>BlockRagdoll</name>
+      <properties>
+        <Item>
+          <name>BlockAll</name>
+          <type>kTypeBool</type>
+        </Item>
+		<Item>
+          <name>BlockFromThisVehicleMoving</name>
+          <type>kTypeBool</type>
+        </Item>
+      </properties>
+    </Item>
+	<Item>
+      <name>FixupToGetInPoint</name>
+      <properties>
+        <Item>
+          <name>GetInPoint</name>
+          <type>kTypeInt</type>
+        </Item>
+      </properties>
+    </Item>
+    <Item>
+      <name>Foot</name>
+      <tagColour value="0xFFFF8426"/>      
+      <properties>
+        <Item>
+          <name>Heel</name>
+          <type>kTypeBool</type>
+          <initial_value>true</initial_value>
+        </Item>
+        <Item>
+          <name>Right</name>
+          <type>kTypeBool</type>
+          <initial_value>false</initial_value>
+        </Item>
+      </properties>
+      <groups>
+        <Item>
+          <name>Left Heel</name>
+          <colour value="0xFF00FF00"/>
+          <values>
+            <Item>
+              <name>Right</name>
+              <value_as_string>false</value_as_string>
+            </Item>
+            <Item>
+              <name>Heel</name>
+              <value_as_string>true</value_as_string>
+            </Item>
+          </values>
+        </Item>
+        <Item>
+          <name>Right Heel</name>
+          <colour value="0xFFFF0000"/>
+          <values>
+            <Item>
+              <name>Right</name>
+              <value_as_string>true</value_as_string>
+            </Item>
+            <Item>
+              <name>Heel</name>
+              <value_as_string>true</value_as_string>
+            </Item>
+          </values>
+        </Item>
+      </groups>
+    </Item>
+    <Item>
+      <name>DistanceMarker</name>
+      <properties>
+        <Item>
+          <name>Distance</name>
+          <type>kTypeFloat</type>
+        </Item>
+      </properties>
+    </Item>
+    <Item>
+      <name>Fire</name>
+      <properties>
+        <Item>
+          <name>Index</name>
+          <type>kTypeInt</type>
+        </Item>
+      </properties>
+    </Item>
+    <Item>
+      <name>Ik</name>
+      <properties>
+        <Item>
+          <name>On</name>
+          <type>kTypeBool</type>
+        </Item>
+        <Item>
+          <name>Right</name>
+          <type>kTypeBool</type>
+        </Item>
+      </properties>
+    </Item>
+	  <Item>
+      <name>ArmsIk</name>
+      <ui_description>Define a period for which arm ik is allowed or blocked</ui_description>  	    
+      <properties>
+        <Item>
+          <name>Allowed;Blocked</name>
+          <type>kTypeBool</type>
+          <initial_value>Allowed</initial_value>
+        </Item>	  
+        <Item>
+          <name>Left</name>
+          <type>kTypeBool</type>
+          <initial_value>true</initial_value>
+        </Item>
+        <Item>
+          <name>Right</name>
+          <type>kTypeBool</type>
+          <initial_value>true</initial_value>
+        </Item>		
+      </properties>
+      <groups>
+        <Item>
+          <name>Both Arms Allowed</name>
+          <colour value="0xFF00FF00"/>
+          <values>
+            <Item>
+              <name>Allowed;Blocked</name>
+              <value_as_string>Allowed</value_as_string>
+            </Item>
+            <Item>
+              <name>Left</name>
+              <value_as_string>true</value_as_string>
+            </Item> 
+            <Item>
+              <name>Right</name>
+              <value_as_string>true</value_as_string>
+            </Item>
+          </values>
+        </Item>
+        <Item>
+          <name>Left Arm Allowed</name>
+          <colour value="0xFF00FF00"/>
+          <values>
+            <Item>
+              <name>Allowed;Blocked</name>
+              <value_as_string>Allowed</value_as_string>
+            </Item>
+            <Item>
+              <name>Left</name>
+              <value_as_string>true</value_as_string>
+            </Item>
+            <Item>
+              <name>Right</name>
+              <value_as_string>false</value_as_string>
+            </Item>
+          </values>
+        </Item>
+        <Item>
+          <name>Right Arm Allowed</name>
+          <colour value="0xFFFF0000"/>
+          <values>
+            <Item>
+              <name>Allowed;Blocked</name>
+              <value_as_string>Allowed</value_as_string>
+            </Item>
+            <Item>
+              <name>Left</name>
+              <value_as_string>false</value_as_string>
+            </Item>
+            <Item>
+              <name>Right</name>
+              <value_as_string>true</value_as_string>
+            </Item>
+          </values>
+        </Item>
+      </groups>      
+    </Item>    
+  <Item>
+      <name>LegsIk</name>
+	  <ui_description>Define a period for which leg ik is allowed</ui_description>  	    	  
+      <properties>
+        <Item>
+          <name>Allowed;Blocked</name>
+          <type>kTypeBool</type>
+          <initial_value>Allowed</initial_value>
+        </Item>        
+      </properties>
+	  <tagColour value="0xFFFF8426"/>
+      <groups>
+		<Item>
+          <name>Allowed</name>
+          <colour value="0xFF00FF00"/>
+          <values>
+            <Item>
+			  	<name>Allowed</name>
+                <value_as_string>true</value_as_string>
+            </Item>
+          </values>
+        </Item>	  
+		<Item>
+          <name>Blocked</name>
+          <colour value="0xFFFF0000"/>
+          <values>
+            <Item>
+			  	<name>Blocked</name>
+                <value_as_string>true</value_as_string>
+            </Item>
+          </values>
+        </Item>	  		
+      </groups>      
+    </Item>
+	<Item>
+      <name>LegsIkOptions</name>
+	  <ui_description>Define some options about leg ik processing</ui_description>  	    	  
+      <properties>
+        <Item>
+          <name>LockFootHeight</name>
+          <type>kTypeBool</type>
+          <initial_value>true</initial_value>
+        </Item>   
+        <Item>
+          <name>Right</name>
+          <type>kTypeBool</type>
+          <initial_value>true</initial_value>
+        </Item>    		
+      </properties>
+	  <tagColour value="0xFFFF8426"/>
+      <groups>
+		<Item>
+          <name>Right foot</name>
+          <colour value="0xFF00FF00"/>
+          <values>
+            <Item>
+			  	<name>Right</name>
+                <value_as_string>true</value_as_string>
+            </Item>
+          </values>
+        </Item>	  
+		<Item>
+          <name>Left Foot</name>
+          <colour value="0xFFFF0000"/>
+          <values>
+            <Item>
+			  	<name>Right</name>
+                <value_as_string>false</value_as_string>
+            </Item>
+          </values>
+        </Item>	  		
+      </groups>      
+    </Item>
+    <Item>
+      <name>LookIk</name>
+      <ui_name>IK Look</ui_name>
+      <ui_description>Define a period for which look ik is allowed and set look ik tuning parameters</ui_description>
+      <properties>
+        <Item>
+          <name>LookIkTurnSpeed</name>
+          <ui_name>Turn Speed</ui_name>
+          <ui_description>Speed to turn the head and body</ui_description>
+          <type>kTypeHashString</type>
+          <initial_value>Normal</initial_value>
+          <favorites>
+            <Item>Slow</Item>
+            <Item>Normal</Item>
+            <Item>Fast</Item>
+          </favorites>
+        </Item>
+        <Item>
+          <name>LookIkBlendInSpeed</name>
+          <ui_name>Blend In</ui_name>
+          <ui_description>Speed to blend in the LookIk</ui_description>
+          <type>kTypeHashString</type>
+          <initial_value>Normal</initial_value>
+          <favorites>
+            <Item>Slowest</Item>
+            <Item>Slow</Item>
+            <Item>Normal</Item>
+            <Item>Fast</Item>
+            <Item>Fastest</Item>
+          </favorites>
+        </Item>
+        <Item>
+          <name>LookIkBlendOutSpeed</name>
+          <ui_name>Blend Out</ui_name>
+          <ui_description>Speed to blend out the LookIk</ui_description>
+          <type>kTypeHashString</type>
+          <initial_value>Normal</initial_value>
+          <favorites>
+            <Item>Slowest</Item>
+            <Item>Slow</Item>
+            <Item>Normal</Item>
+            <Item>Fast</Item>
+            <Item>Fastest</Item>
+          </favorites>
+        </Item>
+        <Item>
+          <name>EyeIkReferenceDirection</name>
+          <ui_name>Eye Reference Direction</ui_name>
+          <ui_description>Direction the eye solver will base any offsets on</ui_description>
+          <type>kTypeHashString</type>
+          <initial_value>Look Target</initial_value>
+          <favorites>
+            <Item>Look Target</Item>
+            <Item>Head Forward</Item>
+            <Item>Facing Direction</Item>
+            <Item>Mover Forward</Item>
+          </favorites>
+        </Item>
+        <Item>
+          <name>HeadIkReferenceDirection</name>
+          <ui_name>Head Reference Direction</ui_name>
+          <ui_description>Direction the head solver will base any offsets on</ui_description>
+          <type>kTypeHashString</type>
+          <initial_value>Facing Direction</initial_value>
+          <favorites>
+            <Item>Look Target</Item>
+            <Item>Facing Direction</Item>
+            <Item>Mover Forward</Item>
+          </favorites>
+        </Item>
+        <Item>
+          <name>NeckIkReferenceDirection</name>
+          <ui_name>Neck Reference Direction</ui_name>
+          <ui_description>Direction the neck solver will base any offsets on</ui_description>
+          <type>kTypeHashString</type>
+          <initial_value>Facing Direction</initial_value>
+          <favorites>
+            <Item>Look Target</Item>
+            <Item>Facing Direction</Item>
+            <Item>Mover Forward</Item>
+          </favorites>
+        </Item>
+        <Item>
+          <name>TorsoIkReferenceDirection</name>
+          <ui_name>Torso Reference Direction</ui_name>
+          <ui_description>Direction the torso solver will base any offsets on</ui_description>
+          <type>kTypeHashString</type>
+          <initial_value>Facing Direction</initial_value>
+          <favorites>
+            <Item>Look Target</Item>
+            <Item>Facing Direction</Item>
+            <Item>Mover Forward</Item>
+          </favorites>
+        </Item>
+        <Item>
+          <name>HeadIkYawDeltaLimit</name>
+          <ui_name>Head Yaw</ui_name>
+          <ui_description>Allowed head yaw range compared to base pose</ui_description>
+          <type>kTypeHashString</type>
+          <initial_value>Wide</initial_value>
+          <favorites>
+            <Item>Disabled</Item>
+            <Item>Narrowest</Item>
+            <Item>Narrow</Item>
+            <Item>Wide</Item>
+            <Item>Widest</Item>
+          </favorites>
+        </Item>
+        <Item>
+          <name>HeadIkPitchDeltaLimit</name>
+          <ui_name>Head Pitch</ui_name>
+          <ui_description>Allowed head pitch difference between pre and post IK</ui_description>
+          <type>kTypeHashString</type>
+          <initial_value>Wide</initial_value>
+          <favorites>
+            <Item>Disabled</Item>
+            <Item>Narrowest</Item>
+            <Item>Narrow</Item>
+            <Item>Wide</Item>
+            <Item>Widest</Item>
+          </favorites>
+        </Item>
+        <Item>
+          <name>HeadIkAttitude</name>
+          <ui_name>Head Attitude</ui_name>
+          <ui_description>Amount of head attitude offset applied</ui_description>
+          <type>kTypeHashString</type>
+          <initial_value>Full</initial_value>
+          <favorites>
+            <Item>Disabled</Item>
+            <Item>Low</Item>
+            <Item>Medium</Item>
+            <Item>Full</Item>
+          </favorites>
+        </Item>
+        <Item>
+          <name>NeckIkYawDeltaLimit</name>
+          <ui_name>Neck Yaw</ui_name>
+          <ui_description>Allowed neck yaw range compared to base pose</ui_description>
+          <type>kTypeHashString</type>
+          <initial_value>Disabled</initial_value>
+          <favorites>
+            <Item>Disabled</Item>
+            <Item>Narrowest</Item>
+            <Item>Narrow</Item>
+            <Item>Wide</Item>
+            <Item>Widest</Item>
+          </favorites>
+        </Item>
+        <Item>
+          <name>NeckIkPitchDeltaLimit</name>
+          <ui_name>Neck Pitch</ui_name>
+          <ui_description>Allowed neck pitch difference between pre and post IK</ui_description>
+          <type>kTypeHashString</type>
+          <initial_value>Disabled</initial_value>
+          <favorites>
+            <Item>Disabled</Item>
+            <Item>Narrowest</Item>
+            <Item>Narrow</Item>
+            <Item>Wide</Item>
+            <Item>Widest</Item>
+          </favorites>
+        </Item>
+        <Item>
+          <name>TorsoIkYawDeltaLimit</name>
+          <ui_name>Torso Yaw</ui_name>
+          <ui_description>Allowed torso yaw difference between pre and post IK</ui_description>
+          <type>kTypeHashString</type>
+          <initial_value>Disabled</initial_value>
+          <favorites>
+            <Item>Disabled</Item>
+            <Item>Narrowest</Item>
+            <Item>Narrow</Item>
+            <Item>Wide</Item>
+            <Item>Widest</Item>
+          </favorites>
+        </Item>
+        <Item>
+          <name>TorsoIkPitchDeltaLimit</name>
+          <ui_name>Torso Pitch</ui_name>
+          <ui_description>Allowed torso pitch difference between pre and post IK</ui_description>
+          <type>kTypeHashString</type>
+          <initial_value>Disabled</initial_value>
+          <favorites>
+            <Item>Disabled</Item>
+            <Item>Narrowest</Item>
+            <Item>Narrow</Item>
+            <Item>Wide</Item>
+            <Item>Widest</Item>
+          </favorites>
+        </Item>
+        <Item>
+          <name>TorsoIkLeftArm</name>
+          <ui_name>Left Arm Compensation</ui_name>
+          <ui_description>Solution on left arm to counter torso rotations</ui_description>
+          <type>kTypeHashString</type>
+          <initial_value>Disabled</initial_value>
+          <favorites>
+            <Item>Disabled</Item>
+            <Item>Low</Item>
+            <Item>Medium</Item>
+            <Item>Full</Item>
+            <Item>IK</Item>
+          </favorites>
+        </Item>
+        <Item>
+          <name>TorsoIkRightArm</name>
+          <ui_name>Right Arm Compensation</ui_name>
+          <ui_description>Solution on right arm to counter torso rotations</ui_description>
+          <type>kTypeHashString</type>
+          <initial_value>Disabled</initial_value>
+          <favorites>
+            <Item>Disabled</Item>
+            <Item>Low</Item>
+            <Item>Medium</Item>
+            <Item>Full</Item>
+            <Item>IK</Item>
+          </favorites>
+        </Item>
+      </properties>
+    </Item>
+    <Item>
+      <name>GestureControl</name>
+      <ui_description>Define a period for which gestures are alowed or blocked</ui_description>
+      <properties>
+        <Item>
+          <name>Allowed;Blocked</name>
+          <type>kTypeBool</type>
+          <initial_value>Allowed</initial_value>
+        </Item>
+	<Item>
+          <name>OverrideDefaultSettings</name>
+          <type>kTypeBool</type>
+          <initial_value>false</initial_value>
+        </Item>      
+        <Item>
+          <name>DefaultRootStablisation</name>
+          <type>kTypeBool</type>
+          <initial_value>true</initial_value>
+        </Item>        
+	<Item>
+          <name>DefaultFilterID</name>
+          <type>kTypeHashString</type>
+          <favorites>
+            <Item>BONEMASK_ALL</Item>
+            <Item>UpperbodyAndIk_filter</Item>
+            <Item>BONEMASK_HEAD_NECK_AND_ARMS</Item>
+            <Item>BONEMASK_HEAD_NECK_AND_R_ARM</Item>
+            <Item>BONEMASK_HEAD_NECK_AND_L_ARM</Item>
+            <Item>BONEMASK_ARMONLY_L</Item>            
+            <Item>BONEMASK_ARMONLY_R</Item>            
+          </favorites>
+          <initial_value>0</initial_value>          
+        </Item>        
+      </properties>
+      <tagColour value="0xFFFF8426"/>
+      <groups>
+        <Item>
+          <name>Allowed</name>
+          <colour value="0xFF00FF00"/>
+          <values>
+            <Item>
+              <name>Allowed</name>
+              <value_as_string>true</value_as_string>
+            </Item>
+          </values>
+        </Item>
+        <Item>
+          <name>Blocked</name>
+          <colour value="0xFFFF0000"/>
+          <values>
+            <Item>
+              <name>Blocked</name>
+              <value_as_string>true</value_as_string>
+            </Item>
+          </values>
+        </Item>
+      </groups>
+    </Item>
+    
+    <Item>
+      <name>LookIkControl</name>
+      <ui_description>Define a period for which look ik is blocked</ui_description>
+      <properties>
+        <Item>
+          <name>Allowed;Blocked</name>
+          <type>kTypeBool</type>
+          <initial_value>Blocked</initial_value>
+        </Item>
+      </properties>
+      <tagColour value="0xFFFF8426"/>
+      <groups>
+        <Item>
+          <name>Allowed</name>
+          <colour value="0xFF00FF00"/>
+          <values>
+            <Item>
+              <name>Allowed</name>
+              <value_as_string>true</value_as_string>
+            </Item>
+          </values>
+        </Item>
+        <Item>
+          <name>Blocked</name>
+          <colour value="0xFFFF0000"/>
+          <values>
+            <Item>
+              <name>Blocked</name>
+              <value_as_string>true</value_as_string>
+            </Item>
+          </values>
+        </Item>
+      </groups>
+    </Item>
+	<Item>
+      <name>Block</name>
+      <properties />
+    </Item>
+	<Item>
+      <name>BlendInUpperBodyAim</name>
+      <properties />
+    </Item>
+    <Item>
+      <name>BlendInBlindFireAim</name>
+      <properties />
+    </Item>
+    <Item>
+      <name>MoverFixup</name>
+      <properties>
+        <Item>
+          <name>Translation</name>
+          <type>kTypeBool</type>
+        </Item>
+        <Item>
+          <name>Rotation</name>
+          <type>kTypeBool</type>
+        </Item>
+        <Item>
+          <name>TransX</name>
+          <type>kTypeBool</type>
+        </Item>
+        <Item>
+          <name>TransY</name>
+          <type>kTypeBool</type>
+        </Item>
+        <Item>
+          <name>TransZ</name>
+          <type>kTypeBool</type>
+        </Item>
+      </properties>
+    </Item>
+    <Item>
+      <name>ObjectVfx</name>
+      <properties>
+        <Item>
+          <name>Register</name>
+          <type>kTypeBool</type>
+        </Item>
+        <Item>
+          <name>Trigger</name>
+          <type>kTypeBool</type>
+        </Item>
+        <Item>
+          <name>VFXName</name>
+          <type>kTypeHashString</type>
+        </Item>
+      </properties>
+    </Item>
+    <Item>
+      <name>Door</name>
+      <properties>
+        <Item>
+          <name>Start</name>
+          <type>kTypeBool</type>
+        </Item>
+      </properties>
+    </Item>
+    <Item>
+      <name>FallExit</name>
+      <properties />
+    </Item>
+    <Item>
+      <name>Object</name>
+      <properties>
+        <Item>
+          <name>Create;Destroy;Release</name>
+          <type>kTypeBool</type>
+          <initial_value>Destroy</initial_value>
+        </Item>
+      </properties>
+    </Item>
+    <Item>
+      <name>AdjustAnimVel</name>
+      <properties>
+        <Item>
+          <name>Start</name>
+          <type>kTypeBool</type>
+        </Item>
+      </properties>
+    </Item>
+    <Item>
+      <name>Interruptible</name>
+      <properties />
+    </Item>
+    <Item>
+      <name>RunInterruptible</name>
+      <properties />
+    </Item>
+	<Item>
+      <name>MeleeHoming</name>
+      <properties />
+    </Item>
+	<Item>
+      <name>MeleeContact</name>
+      <properties />
+    </Item>
+	<Item>
+      <name>MeleeDodge</name>
+      <properties />
+    </Item>
+	<Item>
+      <name>MeleeCombo</name>
+      <properties />
+    </Item>
+	<Item>
+      <name>CriticalFrame</name>
+      <properties />
+    </Item>
+    <Item>
+      <name>ShellEjected</name>
+      <properties />
+    </Item>
+    <Item>
+      <name>Smash</name>
+      <properties />
+    </Item>
+    <Item>
+      <name>CanSwitchToNm</name>
+      <properties />
+    </Item>
+    <Item>
+      <name>MoveEvent</name>
+      <properties>
+        <Item>
+          <name>MoveEvent</name>
+          <type>kTypeHashString</type>
+        </Item>
+         <Item>
+          <name>RelevantWeightThreshold</name>
+          <type>kTypeFloat</type>
+          <initial_value>0.01</initial_value>
+        </Item>				  		
+     </properties>
+    </Item>
+    <Item>
+      <name>Audio</name>
+      <backgroundColour value="0xFFFF0000"/>
+      <properties>
+        <Item>
+          <name>Id</name>
+          <ui_name>Audio ID</ui_name>
+          <ui_description>The audio identifier</ui_description>
+          <type>kTypeHashString</type>
+          <favorites>
+            <Item>SCRIPTED_CONVERSATION_TRIGGER</Item>
+            <Item>LEFT_FOOT_SOFT</Item>
+            <Item>RIGHT_FOOT_SOFT</Item>
+            <Item>LEFT_FOOT_SCUFF</Item>
+            <Item>RIGHT_FOOT_SCUFF</Item>
+            <Item>LEFT_FOOT_WALK</Item>
+            <Item>RIGHT_FOOT_WALK</Item>
+            <Item>LEFT_FOOT_RUN</Item>
+            <Item>RIGHT_FOOT_RUN</Item>
+            <Item>LEFT_FOOT_SPRINT</Item>
+            <Item>RIGHT_FOOT_SPRINT</Item>
+            <Item>LEFT_FOOT_JUMP</Item>
+            <Item>RIGHT_FOOT_JUMP</Item>
+            <Item>BODY_FALL_BODY</Item>
+            <Item>BODY_FALL_LIMB</Item>
+            <Item>BODY_FALL_SCUFF</Item>
+            <Item>BODY_FALL_FOOT</Item>
+            <Item>PAIN_HIGH</Item>
+            <Item>PAIN_LOW</Item>
+            <Item>PAIN_SHOVE</Item>
+          </favorites>	  
+        </Item>
+        <Item>
+          <name>RelevantWeightThreshold</name>
+          <type>kTypeFloat</type>
+          <initial_value>0.01</initial_value>
+        </Item>				  		
+      </properties>
+    </Item>
+    <Item>
+      <name>LoopingAudio</name>
+      <backgroundColour value="0xFFFF0000"/>
+      <properties>
+        <Item>
+          <name>Id</name>
+          <ui_name>Audio ID</ui_name>
+          <ui_description>The audio identifier</ui_description>
+          <type>kTypeHashString</type>
+        </Item>
+        <Item>
+          <name>RelevantWeightThreshold</name>
+          <type>kTypeFloat</type>
+          <initial_value>0.01</initial_value>
+        </Item>		
+        <Item>
+          <name>Start;Stop</name>
+          <type>kTypeBool</type>
+          <initial_value>Start</initial_value>
+        </Item>
+      </properties>
+    </Item>
+    <Item>
+      <name>TagSyncBlendOut</name>
+      <properties />
+    </Item>
+    <Item>
+      <name>MeleeFacialAnim</name>
+      <properties>
+        <Item>
+          <name>Id</name>
+          <type>kTypeHashString</type>
+        </Item>
+      </properties>
+    </Item>
+    <Item>
+      <name>MeleeCollision</name>
+      <properties />
+    </Item>
+    <Item>
+      <name>SwitchToRagdoll</name>
+      <properties />
+    </Item>
+    <Item>
+      <name>Detonation</name>
+      <properties />
+    </Item>
+    <Item>
+      <name>SweepMarker</name>
+      <properties>
+        <Item>
+          <name>SweepMinYaw</name>
+          <type>kTypeFloat</type>
+        </Item>
+        <Item>
+          <name>SweepMaxYaw</name>
+          <type>kTypeFloat</type>
+        </Item>
+        <Item>
+          <name>SweepPitch</name>
+          <type>kTypeFloat</type>
+        </Item>
+      </properties>
+    </Item>
+    <Item>
+      <name>Synchronizer</name>
+      <properties>
+        <Item>
+          <name>ZeroWeight</name>
+          <type>kTypeBool</type>
+          <initial_value>true</initial_value>
+        </Item>
+      </properties>
+    </Item>
+    <Item>
+      <name>StartEngine</name>
+      <properties />
+    </Item>
+    <Item>
+      <name>VisibleToScript</name>
+      <properties>
+        <Item>
+          <name>Event</name>
+          <type>kTypeHashString</type>
+          <favorites>
+            <Item>activate_upperbody</Item>
+            <Item>Alternate_Walk_Finished</Item>
+            <Item>End</Item>
+            <Item>ScriptEvent</Item>
+            <Item>WalkInterruptible</Item>
+          </favorites>
+        </Item>
+      </properties>
+    </Item>
+    <Item>
+      <name>PairedClip</name>
+      <properties>
+        <Item>
+          <name>PairedClipName</name>
+          <type>kTypeHashString</type>
+        </Item>
+        <Item>
+          <name>PairedClipSetName</name>
+          <type>kTypeHashString</type>
+        </Item>
+      </properties>
+    </Item>
+    <Item>
+      <name>Facial</name>
+      <min_frame_length value="0"/>
+      <max_frame_length value="0"/>
+      <properties>
+        <Item>
+          <name>NameId</name>
+          <type>kTypeHashString</type>
+        </Item>
+        <Item>
+          <name>IsClipName;IsClipVariationSetName</name>
+          <type>kTypeBool</type>
+          <initial_value>IsClipName</initial_value>
+        </Item>
+      </properties>
+    </Item>
+    <Item>
+      <name>BlendToVehicleLighting</name>
+      <properties>
+        <Item>
+          <name>IsGettingIntoVehicle</name>
+          <type>kTypeBool</type>
+          <initial_value>true</initial_value>
+        </Item>
+      </properties>
+    </Item>
+    <Item>
+      <name>CutsceneBlendToVehicleLighting</name>
+      <min_frame_length value="0"/>
+      <max_frame_length value="0"/>
+      <properties>
+        <Item>
+          <name>TargetValue</name>
+          <type>kTypeFloat</type>
+          <initial_value>0.0</initial_value>
+        </Item>
+        <Item>
+          <name>BlendTime</name>
+          <type>kTypeFloat</type>
+          <initial_value>0.25</initial_value>
+        </Item>
+      </properties>
+    </Item>
+    <Item>
+      <name>CutsceneEnterExitVehicle</name>
+      <properties>
+        <Item>
+          <name>VehicleSceneHandle</name>
+          <type>kTypeHashString</type>
+        </Item>
+        <Item>
+          <name>SeatIndex</name>
+          <type>kTypeInt</type>
+          <initial_value>0</initial_value>
+        </Item>
+        <Item>
+          <name>BlendIn</name>
+          <type>kTypeFloat</type>
+          <initial_value>0.25</initial_value>
+        </Item>
+        <Item>
+          <name>BlendOut</name>
+          <type>kTypeFloat</type>
+          <initial_value>0.25</initial_value>
+        </Item>
+      </properties>
+    </Item>
+    <Item>
+      <name>BlockCutsceneSkipping</name>
+      <min_frame_length value="0"/>
+      <max_frame_length value="0"/>
+    </Item>
+    <Item>
+      <name>BranchGetup</name>
+      <properties>
+	      <Item>
+          <name>Trigger</name>
+          <type>kTypeHashString</type>
+		      <favorites>
+			      <Item>Always</Item>
+            <Item>Idle</Item>
+			      <Item>IdleTurn</Item>
+            <Item>Walk</Item>
+            <Item>Run</Item>
+            <Item>Aim</Item>
+          </favorites>
+        </Item>
+        <Item>
+          <name>BlendOutItem</name>
+          <type>kTypeHashString</type>
+        </Item>
+      </properties>
+    </Item>
+    <Item>
+      <name>FlashLight</name>
+      <properties>
+        <Item type="ClipTagHashStringAttribute">
+          <name>FlashLightName</name>
+          <type>kTypeHashString</type>
+        </Item>
+        <Item type="ClipTagBoolAttribute">
+          <name>FlashLightOn</name>
+          <type>kTypeBool</type>
+        </Item>
+      </properties>
+    </Item>
+    <Item>
+      <name>FirstPersonCamera</name>
+      <ui_description>Define a period for which animated camera data is allowed or blocked</ui_description>
+      <properties>
+        <Item>
+          <name>Allowed;Blocked</name>
+          <type>kTypeBool</type>
+          <initial_value>Allowed</initial_value>
+        </Item>
+        <Item>
+          <name>BlendInDuration</name>
+          <type>kTypeFloat</type>
+          <initial_value>0.25</initial_value>
+        </Item>
+        <Item>
+          <name>BlendOutDuration</name>
+          <type>kTypeFloat</type>
+          <initial_value>0.25</initial_value>
+        </Item>
+      </properties>
+    </Item>
+    <Item>
+      <name>FirstPersonCameraInput</name>
+      <ui_description>Define whether stick input rotates ped or spring input is enabled</ui_description>
+      <properties>
+        <Item>
+          <name>YawSpringInput</name>
+          <type>kTypeBool</type>
+          <initial_value>true</initial_value>
+        </Item>
+        <Item>
+          <name>PitchSpringInput</name>
+          <type>kTypeBool</type>
+          <initial_value>true</initial_value>
+        </Item>
+      </properties>
+      <groups>
+        <Item>
+          <name>Yaw/Pitch rotates camera/player</name>
+          <colour value="0xFF00FF00"/>
+          <values>
+            <Item>
+              <name>YawSpringInput</name>
+              <value_as_string>false</value_as_string>
+            </Item> 
+            <Item>
+              <name>PitchSpringInput</name>
+              <value_as_string>false</value_as_string>
+            </Item>
+          </values>
+        </Item>
+        <Item>
+          <name>Only Yaw rotates camera/player</name>
+          <colour value="0xFF00FF00"/>
+          <values>
+            <Item>
+              <name>YawSpringInput</name>
+              <value_as_string>false</value_as_string>
+            </Item> 
+            <Item>
+              <name>PitchSpringInput</name>
+              <value_as_string>true</value_as_string>
+            </Item>
+          </values>
+        </Item>
+        <Item>
+          <name>Only Pitch rotates camera/player</name>
+          <colour value="0xFF00FF00"/>
+          <values>
+            <Item>
+              <name>YawSpringInput</name>
+              <value_as_string>true</value_as_string>
+            </Item> 
+            <Item>
+              <name>PitchSpringInput</name>
+              <value_as_string>false</value_as_string>
+            </Item>
+          </values>
+        </Item>
+        <Item>
+          <name>No inputs rotate camera/player</name>
+          <colour value="0xFF00FF00"/>
+          <values>
+            <Item>
+              <name>YawSpringInput</name>
+              <value_as_string>true</value_as_string>
+            </Item> 
+            <Item>
+              <name>PitchSpringInput</name>
+              <value_as_string>true</value_as_string>
+            </Item>
+          </values>
+        </Item>
+      </groups>      
+    </Item>    
+	<Item>
+      <name>MotionBlur</name>
+      <ui_description>Activates motion blur on a bone during this region in the animation</ui_description>
+      <properties>
+        <Item>
+          <name>BoneId</name>
+          <type>kTypeHashString</type>
+		  <favorites>
+			<Item>Skel_L_Hand</Item>
+            <Item>Skel_R_Hand</Item>
+			<Item>Skel_L_Foot</Item>
+            <Item>Skel_R_Foot</Item>
+          </favorites>
+        </Item>
+		<Item>
+          <name>BlendInDuration</name>
+          <type>kTypeFloat</type>
+          <initial_value>0.25</initial_value>
+        </Item>
+        <Item>
+          <name>BlendOutDuration</name>
+          <type>kTypeFloat</type>
+          <initial_value>0.25</initial_value>
+        </Item>
+		<Item>
+          <name>BlurAmount</name>
+          <type>kTypeFloat</type>
+		  <initial_value>1.0</initial_value>
+        </Item>
+		<Item>
+          <name>VelocityBlend</name>
+          <type>kTypeFloat</type>
+          <initial_value>0.9</initial_value>
+        </Item>
+        <Item>
+          <name>Noisiness</name>
+          <type>kTypeFloat</type>
+          <initial_value>1.0</initial_value>
+        </Item>
+		<Item>
+          <name>MaximumVelocity</name>
+          <type>kTypeFloat</type>
+          <initial_value>50.0</initial_value>
+        </Item>
+      </properties>
+      <groups/>    
+    </Item>
+    <Item>
+      <name>SelfieHeadControl</name>
+      <ui_name>Selfie Head Control</ui_name>
+      <ui_description>Define a period to override the default selfie camera head offsets</ui_description>
+      <tagColour value="0xFF400080" />
+      <properties>
+        <Item>
+          <name>BlendIn</name>
+          <ui_name>Blend In</ui_name>
+          <ui_description>Speed to blend in the override</ui_description>
+          <type>kTypeHashString</type>
+          <initial_value>Normal</initial_value>
+          <favorites>
+            <Item>Slowest</Item>
+            <Item>Slow</Item>
+            <Item>Normal</Item>
+            <Item>Fast</Item>
+            <Item>Fastest</Item>
+          </favorites>
+        </Item>
+        <Item>
+          <name>BlendOut</name>
+          <ui_name>Blend Out</ui_name>
+          <ui_description>Speed to blend out the override</ui_description>
+          <type>kTypeHashString</type>
+          <initial_value>Normal</initial_value>
+          <favorites>
+            <Item>Slowest</Item>
+            <Item>Slow</Item>
+            <Item>Normal</Item>
+            <Item>Fast</Item>
+            <Item>Fastest</Item>
+          </favorites>
+        </Item>
+        <Item>
+          <name>Weight</name>
+          <ui_name>Weight</ui_name>
+          <ui_description>Weight</ui_description>
+          <type>kTypeFloat</type>
+          <initial_value>1.0</initial_value>
+        </Item>
+      </properties>
+    </Item>
+    <Item>
+      <name>SelfieLeftArmControl</name>
+      <ui_name>Selfie Left Arm Control</ui_name>
+      <ui_description>Define a period to use left arm IK</ui_description>
+      <tagColour value="0xFF400080" />
+      <properties>
+        <Item>
+          <name>CameraRelativeWeight</name>
+          <ui_name>Camera Relative Weight</ui_name>
+          <ui_description>Camera relative weight for left arm IK</ui_description>
+          <type>kTypeFloat</type>
+          <initial_value>0.0</initial_value>
+        </Item>
+        <Item>
+          <name>JointTargetWeight</name>
+          <ui_name>Joint Target Weight</ui_name>
+          <ui_description>Joint target weight for left arm IK</ui_description>
+          <type>kTypeFloat</type>
+          <initial_value>1.0</initial_value>
+        </Item>
+        <Item>
+          <name>JointTarget</name>
+          <ui_name>Joint Target</ui_name>
+          <ui_description>Joint target</ui_description>
+          <type>kTypeHashString</type>
+          <initial_value>Head</initial_value>
+          <favorites>
+            <Item>Head</Item>
+            <Item>Spine</Item>
+          </favorites>
+        </Item>
+        <Item>
+          <name>BlendIn</name>
+          <ui_name>Blend In</ui_name>
+          <ui_description>Speed to blend in</ui_description>
+          <type>kTypeHashString</type>
+          <initial_value>Normal</initial_value>
+          <favorites>
+            <Item>Slowest</Item>
+            <Item>Slow</Item>
+            <Item>Normal</Item>
+            <Item>Fast</Item>
+            <Item>Fastest</Item>
+          </favorites>
+        </Item>
+        <Item>
+          <name>BlendOut</name>
+          <ui_name>Blend Out</ui_name>
+          <ui_description>Speed to blend out</ui_description>
+          <type>kTypeHashString</type>
+          <initial_value>Normal</initial_value>
+          <favorites>
+            <Item>Slowest</Item>
+            <Item>Slow</Item>
+            <Item>Normal</Item>
+            <Item>Fast</Item>
+            <Item>Fastest</Item>
+          </favorites>
+        </Item>
+      </properties>
+    </Item>    
+	<Item>
+      <name>FirstPersonHelmetCull</name>
+      <properties>
+       <Item>
+          <name>VehicleModelName</name>
+          <type>kTypeHashString</type>
+        </Item>
+	 </properties>
+	</Item>	
+  </properties>
+</CPropertyDefs>

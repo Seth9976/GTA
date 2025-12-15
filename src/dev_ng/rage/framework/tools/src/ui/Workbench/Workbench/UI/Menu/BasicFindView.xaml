@@ -1,0 +1,102 @@
+﻿<layout:ToolWindowBase x:TypeArguments="local:BasicFindViewModel"
+                       x:Class="Workbench.UI.Menu.BasicFindView"
+                       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                       xmlns:layout="clr-namespace:Workbench.AddIn.UI.Layout;assembly=Workbench.AddIn"
+                       xmlns:local="clr-namespace:Workbench.UI.Menu"
+                       Title="Quick Find"
+                       mc:Ignorable="d" 
+                       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+                       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                       d:DesignHeight="265" d:DesignWidth="360">
+
+    <Grid>
+        <StackPanel Background="#F0F0F0" Orientation="Vertical">
+            <TextBlock Text="Find what:" Margin="5,5,0,0"/>
+            <TextBox Name="FindText" HorizontalAlignment="Stretch" Height="23" Margin="5,5,8,0" Text="{Binding FindText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+            <TextBlock Text="Look in:" Margin="5,5,0,0"/>
+            <ComboBox HorizontalAlignment="Stretch" Height="23" Margin="5,5,8,0" SelectedValuePath="Tag"
+                      SelectedValue="{Binding SearchArea, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                
+                <ComboBoxItem Content="{Binding CurrentDocument, UpdateSourceTrigger=PropertyChanged}" Tag="{x:Static local:SearchArea.CurrentDocument}">
+                    <ComboBoxItem.Style>
+                        <Style TargetType="{x:Type ComboBoxItem}">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding ActiveDocument, UpdateSourceTrigger=PropertyChanged}" Value="True">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ComboBoxItem.Style>
+                </ComboBoxItem>
+                
+                <ComboBoxItem Content="{Binding CurrentWindow, UpdateSourceTrigger=PropertyChanged}" Tag="{x:Static local:SearchArea.CurrentWindow}">
+                    <ComboBoxItem.Style>
+                        <Style TargetType="{x:Type ComboBoxItem}">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding ActiveWindow, UpdateSourceTrigger=PropertyChanged}" Value="True">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ComboBoxItem.Style>
+                </ComboBoxItem>
+                
+                <ComboBoxItem Content="All Open Documents" Tag="{x:Static local:SearchArea.AllOpenDocuments}"/>
+                <ComboBoxItem Content="Entire Workbench" Tag="{x:Static local:SearchArea.EntireWorkbench}"/>
+                
+            </ComboBox>
+            <GroupBox Header="Find Options" Height="Auto" Margin="5,5,5,0">
+                <StackPanel Orientation="Vertical" Margin="11,5,0,0">
+                    <CheckBox Content="Match case" Margin="0,6,0,0" IsChecked="{Binding MatchCase, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                    <CheckBox Content="Match whole word" Margin="0,7,0,0" IsChecked="{Binding MatchWholeWord, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                        <CheckBox.Style>
+                            <Style TargetType="{x:Type CheckBox}">
+                                <Setter Property="IsEnabled" Value="True"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding ElementName=UseExpressions, Path=IsChecked}" Value="True">
+                                        <Setter Property="IsEnabled" Value="False"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </CheckBox.Style>
+                    </CheckBox>
+                    <StackPanel Orientation="Horizontal" Margin="0,7,0,0">
+                        <CheckBox Name="UseExpressions" Content="Use Regular Expressions"
+                                  IsChecked="{Binding UseRegularExpressions, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                        <TextBlock Foreground="Red" Text="Error in expression!" Margin="5,0,0,0"
+                                   ToolTip="{Binding ExpressionErrorMessage}">
+                             <TextBlock.Style>
+                                <Style TargetType="{x:Type TextBlock}">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding ExpressionError}" Value="True">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </StackPanel>
+                    <CheckBox Name="UseTags" Margin="0,7,0,0"
+                              IsChecked="{Binding UseTag, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Use Search Tag:"/>
+                            <ComboBox ItemsSource="{Binding Tags}" Margin="5,0,0,0"  SelectedItem="{Binding Tag}" Width="100"/>
+                        </StackPanel>
+                    </CheckBox>
+                </StackPanel>
+            </GroupBox>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Find Next" Width="112" Height="24" HorizontalAlignment="Right" Margin="0,7,5,0"
+                    Command="{Binding FindNextCommand}" CommandParameter="{x:Static local:SearchParameter.FindNext}"/>
+                <Button Content="Find Previous" Width="112" Height="24" HorizontalAlignment="Right" Margin="0,7,5,0"
+                    Command="{Binding FindPreviousCommand}" CommandParameter="{x:Static local:SearchParameter.FindPrevious}"/>
+                <Button Content="Find All" Width="112" Height="24" HorizontalAlignment="Right" Margin="0,7,5,0"
+                    Command="{Binding FindAllCommand}" CommandParameter="{x:Static local:SearchParameter.FindAll}"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</layout:ToolWindowBase>

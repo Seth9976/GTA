@@ -1,0 +1,20 @@
+﻿<rsg:RsWindow x:Class="RSG.Text.View.EditCharacterMappingsWindow"
+              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:rsg="http://schemas.rockstargames.com/2013/xaml/editor"
+              xmlns:local="clr-namespace:RSG.Text.View"
+              WindowStartupLocation="CenterOwner"
+              ResizeMode="CanResizeWithGrip"
+              CanCloseWindowWithButton="False"
+              CanMaximiseWindow="False"
+              CanMinimiseWindow="False"
+              Title="Edit Character Mappings"
+              Width="863"
+              Height="467">
+    <DockPanel>
+        <UniformGrid Rows="1" Columns="1" DockPanel.Dock="Bottom" HorizontalAlignment="Right" Margin="7,7,7,7">
+            <Button Content="Done" Width="Auto" HorizontalAlignment="Right" Margin="0,0,0,0" Command="{x:Static rsg:RockstarViewCommands.ConfirmDialog}"/>
+        </UniformGrid>
+        <local:CharacterMapper x:Name="CharacterMapperControl" DockPanel.Dock="Top"/>
+    </DockPanel>
+</rsg:RsWindow>

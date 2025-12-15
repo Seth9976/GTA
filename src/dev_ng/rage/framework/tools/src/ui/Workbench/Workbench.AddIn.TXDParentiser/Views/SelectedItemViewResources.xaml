@@ -1,0 +1,28 @@
+﻿<ResourceDictionary x:Class="ArbitraryNameToEliminateBogusGenericsError" 
+                    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:Workbench.AddIn.TXDParentiser.Views">
+
+    <!-- =============================================================================== -->
+    <!-- A reference resource to a instance of the main template selector                -->
+    <!-- =============================================================================== -->
+    <local:SelectdItemTemplateSelector x:Key="SelectdItemTemplateSelector"/>
+
+    <!-- =============================================================================== -->
+    <!-- Explains how to render the selected item view when                              -->
+    <!-- nothing is currently selected                                                   -->
+    <!-- =============================================================================== -->
+    <DataTemplate x:Key="SelectedNothingView">
+        <Grid></Grid>
+    </DataTemplate>
+    
+    <!-- =============================================================================== -->
+    <!-- Explains how to render the selected item view when a                            -->
+    <!-- global dictionary is selected                                                   -->
+    <!-- =============================================================================== -->
+    <DataTemplate x:Key="SelectedGlobalDictionaryView">
+        <local:SelectedGlobalDictionaryView></local:SelectedGlobalDictionaryView>
+    </DataTemplate>
+
+</ResourceDictionary>
+

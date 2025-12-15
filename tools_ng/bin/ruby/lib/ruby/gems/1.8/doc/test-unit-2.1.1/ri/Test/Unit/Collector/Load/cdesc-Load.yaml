@@ -1,0 +1,33 @@
+--- !ruby/object:RI::ClassDescription 
+attributes: 
+- !ruby/object:RI::Attribute 
+  comment: 
+  name: base
+  rw: R
+- !ruby/object:RI::Attribute 
+  comment: 
+  name: excludes
+  rw: R
+- !ruby/object:RI::Attribute 
+  comment: 
+  name: patterns
+  rw: R
+class_methods: 
+- !ruby/object:RI::MethodSummary 
+  name: new
+comment: 
+constants: []
+
+full_name: Test::Unit::Collector::Load
+includes: 
+- !ruby/object:RI::IncludedModule 
+  name: Collector
+instance_methods: 
+- !ruby/object:RI::MethodSummary 
+  name: base=
+- !ruby/object:RI::MethodSummary 
+  name: collect
+- !ruby/object:RI::MethodSummary 
+  name: find_test_cases
+name: Load
+superclass: Object

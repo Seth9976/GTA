@@ -1,0 +1,2 @@
+set RAGE_DIR=D:\alienbrainwork\rage\gta_microsoft_patch_e1\rage
+start "" "C:\Program Files\Microsoft Visual Studio 8\Common7\IDE\devenv.exe" "X:\pipedev\src\dev\GTA tools\gxtmaker\gxtmaker_2005\gxtmaker_2005.sln"

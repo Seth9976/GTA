@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!DOCTYPE html 
+     PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+     "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+  <title>File: keyword_ctors.rb</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+  <meta http-equiv="Content-Script-Type" content="text/javascript" />
+  <link rel="stylesheet" href="../../.././rdoc-style.css" type="text/css" media="screen" />
+  <script type="text/javascript">
+  // <![CDATA[
+
+  function popupCode( url ) {
+    window.open(url, "Code", "resizable=yes,scrollbars=yes,toolbar=no,status=no,height=150,width=400")
+  }
+
+  function toggleCode( id ) {
+    if ( document.getElementById )
+      elem = document.getElementById( id );
+    else if ( document.all )
+      elem = eval( "document.all." + id );
+    else
+      return false;
+
+    elemStyle = elem.style;
+    
+    if ( elemStyle.display != "block" ) {
+      elemStyle.display = "block"
+    } else {
+      elemStyle.display = "none"
+    }
+
+    return true;
+  }
+  
+  // Make codeblocks hidden by default
+  document.writeln( "<style type=\"text/css\">div.method-source-code { display: none }</style>" )
+  
+  // ]]>
+  </script>
+
+</head>
+<body>
+
+
+
+  <div id="fileHeader">
+    <h1>keyword_ctors.rb</h1>
+    <table class="header-table">
+    <tr class="top-aligned-row">
+      <td><strong>Path:</strong></td>
+      <td>lib/wx/keyword_ctors.rb
+      </td>
+    </tr>
+    <tr class="top-aligned-row">
+      <td><strong>Last Update:</strong></td>
+      <td>Mon Oct 11 13:12:46 +0100 2010</td>
+    </tr>
+    </table>
+  </div>
+  <!-- banner header -->
+
+  <div id="bodyContent">
+
+
+
+  <div id="contextContent">
+
+    <div id="description">
+      <h1>WxRuby Extensions - Keyword Constructors</h1>
+<p>
+The *Keyword Constructors* extension allows the use of Ruby hash-style
+keyword arguments in constructors of common WxWidgets Windows, Frame,
+Dialog and Control classes.
+</p>
+<h2>Introduction</h2>
+<p>
+Building a GUI in WxWidgets involves lots of calls to <tt>new</tt>, but
+these methods often have long parameter lists. Often the default values for
+many of these parameters are correct. For example, if you&#8216;re using a
+sizer-based layout, you usually don&#8216;t want to specify a size for
+widgets, but you still have to type
+</p>
+<pre>
+ Wx::TreeCtrl.new( parent, -1, Wx::DEFAULT_POSITION, Wx::DEFAULT_SIZE,
+                   Wx::NO_BUTTONS )
+</pre>
+<p>
+just to create a standard TreeCtrl with the &#8216;no buttons&#8217; style.
+If you want to specify the &#8216;NO BUTTONS&#8217; style, you can&#8216;t
+avoid all the typing of DEFAULT_POSITION etc.
+</p>
+<h2>Basic Keyword Constructors</h2>
+<p>
+With keyword_constructors, you could write the above as
+</p>
+<pre>
+ TreeCtrl.new(parent, :style =&gt; Wx::NO_BUTTONS)
+</pre>
+<p>
+And it will assume you want the default id (-1), and the default size and
+position. If you want to specify an explicit size, you can do so:
+</p>
+<pre>
+ TreeCtrl.new(parent, :size =&gt; Wx::Size.new(100, 300))
+</pre>
+<p>
+For brevity, this module also allows you to specify positions and sizes
+using a a two-element array:
+</p>
+<pre>
+ TreeCtrl.new(parent, :size =&gt; [100, 300])
+</pre>
+<p>
+Similarly with position:
+</p>
+<pre>
+ TreeCtrl.new(parent, :pos =&gt; Wx::Point.new(5, 25))
+
+ TreeCtrl.new(parent, :pos =&gt; [5, 25])
+</pre>
+<p>
+You can have multiple keyword arguments:
+</p>
+<pre>
+ TreeCtrl.new(parent, :pos =&gt; [5, 25], :size =&gt; [100, 300] )
+</pre>
+<h2>No ID required</h2>
+<p>
+As with position and size, you usually don&#8216;t want to deal with
+assigning unique ids to every widget and frame you create - it&#8216;s a
+C++ hangover that often seems clunky in Ruby. The *Event Connectors*
+extension allows you to set up event handling without having to use ids,
+and if no :id argument is supplied to a constructor, the default (-1) will
+be passed.
+</p>
+<p>
+There are occasions when a specific ID does need to be used - for example,
+to tell WxWidgets that a button is a &#8216;stock&#8217; item, so that it
+can be displayed using platform-standard text and icon. To do this, simply
+pass an :id argument to the constructor - here, the system&#8216;s standard
+&#8216;preview&#8217; button
+</p>
+<pre>
+ Wx::Button.new(parent, :id =&gt; Wx::ID_PREVIEW)
+</pre>
+<h2>Class-specific arguments</h2>
+<p>
+The arguments :size, :pos and :style are common to many WxWidgets window
+classes. The <tt>new</tt> methods of these classes also have parameters
+that are specific to those classes; for example, the text label on a
+button, or the initial value of a text control.
+</p>
+<pre>
+ Wx::Button.new(parent, :label =&gt; 'press me')
+ Wx::TextCtrl.new(parent, :value =&gt; 'type some text here')
+</pre>
+<p>
+The keyword names of these arguments can be found by looking at the WxRuby
+documentation, in the relevant class&#8216;s <tt>new</tt> method. You can
+also get a string description of the class&#8216;s <tt>new</tt> method
+parameters within Ruby by doing:
+</p>
+<pre>
+ puts Wx::TextCtrl.describe_constructor()
+</pre>
+<p>
+This will print a list of the argument names expected by the class&#8216;s
+<tt>new</tt> method, and the correct type for them.
+</p>
+<h2>Mixing positional and keyword arguments</h2>
+<p>
+To support existing code, and to avoid forcing the use of more verbose
+keyword-style arguments where they&#8216;re not desired, you can mix
+positional and keyword arguments, omitting or including +id+s as desired.
+</p>
+<pre>
+ Wx::Button.new(parent, 'press me', :style =&gt; Wx::BU_RIGHT)
+</pre>
+
+    </div>
+
+
+   </div>
+
+
+  </div>
+
+
+    <!-- if includes -->
+
+    <div id="section">
+
+
+
+
+
+      
+
+
+    <!-- if method_list -->
+
+
+  </div>
+
+
+<div id="validator-badges">
+  <p><small><a href="http://validator.w3.org/check/referer">[Validate]</a></small></p>
+</div>
+
+</body>
+</html>

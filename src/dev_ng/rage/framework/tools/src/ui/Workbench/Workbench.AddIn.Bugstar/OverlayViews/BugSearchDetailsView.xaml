@@ -1,0 +1,88 @@
+﻿<UserControl x:Class="Workbench.AddIn.Bugstar.OverlayViews.BugSearchDetailsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:bugstar="clr-namespace:RSG.Interop.Bugstar;assembly=RSG.Interop.Bugstar"
+             xmlns:bugstar_search="clr-namespace:RSG.Interop.Bugstar.Search;assembly=RSG.Interop.Bugstar"
+             xmlns:v="clr-namespace:Workbench.AddIn.Bugstar.OverlayViews"
+             xmlns:local="clr-namespace:Workbench.AddIn.Bugstar.Overlays"
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="300">
+
+    <UserControl.Resources>
+        <DataTemplate DataType="{x:Type bugstar:Bug}">
+            <v:BugstarBugView />
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto"  Margin="5">
+        <DockPanel LastChildFill="True">
+            <TextBlock Text="Select a search:" FontWeight="Bold" DockPanel.Dock="Top"/>
+            <ComboBox Name="SelectedSearch" Margin="0,2,0,0" ItemsSource="{Binding Searches}" HorizontalAlignment="Stretch" Height="22"
+                          DockPanel.Dock="Top" SelectedItem="{Binding SelectedSearch, Mode=TwoWay}">
+                <ComboBox.Resources>
+                    <DataTemplate DataType="{x:Type bugstar_search:Search}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock FontFamily="Segoe UI Symbol" FontSize="11" Text="{Binding Path=Name, Mode=OneWay, UpdateSourceTrigger=PropertyChanged}" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ComboBox.Resources>
+            </ComboBox>
+
+
+            <TextBlock Text="Bug Type Filters" FontWeight="Bold" DockPanel.Dock="Top" Margin="0,10,0,0"/>
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Top">
+                <TextBlock Text="Category:" Margin="0,5,5,5"/>
+
+                <ListBox DockPanel.Dock="Top" ItemsSource="{Binding CategoryFilters}" BorderThickness="0" Margin="0,0,0,5">
+                    <ListBox.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                    </ListBox.ItemsPanel>
+
+                    <ListBox.Resources>
+                        <DataTemplate DataType="{x:Type local:BugCategoryFilter}">
+                            <CheckBox Content="{Binding Category}" IsChecked="{Binding Enabled}" Margin="5" />
+                        </DataTemplate>
+                    </ListBox.Resources>
+                </ListBox>
+            </StackPanel>
+
+            <TextBlock Text="General Info" FontWeight="Bold" DockPanel.Dock="Top" Margin="0,10,0,0"/>
+
+            <StackPanel DockPanel.Dock="Top" Orientation="Vertical" Margin="0,10,0,0">
+                <CheckBox Content="Show bugs per container" IsChecked="{Binding DrawSections}" />
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Top" Margin="0,5,0,0">
+                <TextBlock Text="Bug Count:" />
+                <TextBlock Text="{Binding FilteredBugList.Count, TargetNullValue=0, FallbackValue=0}" Margin="5,0,0,0"/>
+            </StackPanel>
+
+            <Button Content="Center Map on Bugs" DockPanel.Dock="Top" Margin="0,5,0,0" Width="150" HorizontalAlignment="Left" Command="{Binding CenterMapOnBugsCommand}"/>
+
+            <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button Content="Previous Bug"  Margin="5" Width="80" Command="{Binding PreviousBugCommand}"/>
+                <Button Content="Next Bug"  Margin="5" Width="80" Command="{Binding NextBugCommand}"/>
+            </StackPanel>
+
+
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Top" Margin="0,10,0,0">
+                <TextBlock Text="Selected bug information" FontWeight="Bold" VerticalAlignment="Center"/>
+                <Button Margin="5,0,0,0" ToolTip="Center workbench map on bug" Command="{Binding CenterMapOnSelectedCommand}">
+                    <Button.Content>
+                        <Image Source="..\Resources\map_magnify.png" Width="16"/>
+                    </Button.Content>
+                </Button>
+                <Button Margin="5,0,0,0" ToolTip="Warp to bug in game" Command="{Binding WarpToInGameCommand}">
+                    <Button.Content>
+                        <Image Source="..\Resources\map_go.png" Width="16"/>
+                    </Button.Content>
+                </Button>
+            </StackPanel>
+            <ContentControl Content="{Binding Path=SelectedBug}" />
+        </DockPanel>
+    </ScrollViewer>
+</UserControl>

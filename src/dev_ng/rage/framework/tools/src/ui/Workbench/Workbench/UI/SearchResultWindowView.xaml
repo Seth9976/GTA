@@ -1,0 +1,63 @@
+﻿<layout:ToolWindowBase x:Class="Workbench.UI.SearchResultWindowView"
+                       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                       xmlns:ad="clr-namespace:AvalonDock;assembly=AvalonDock"
+                       xmlns:base="clr-namespace:RSG.Base.Windows.Controls;assembly=RSG.Base.Windows"
+                       xmlns:controls="clr-namespace:RSG.Base.Windows.Controls;assembly=RSG.Base.Windows"
+                       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                       xmlns:dd="clr-namespace:RSG.Base.Windows.DragDrop;assembly=RSG.Base.Windows"
+                       xmlns:layout="clr-namespace:Workbench.AddIn.UI.Layout;assembly=Workbench.AddIn"
+                       xmlns:local="clr-namespace:Workbench.UI"
+                       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                       xmlns:res="clr-namespace:Workbench.Resources"
+                       Name="Search_Results"
+                       Title="Search Results"
+                       d:DesignHeight="300"
+                       d:DesignWidth="300"
+                       x:TypeArguments="local:SearchResultWindowViewModel"
+                       mc:Ignorable="d">
+
+    <ContentControl.Resources>
+        <local:ResultDragHandler x:Key="ResultDragHandler" />
+    </ContentControl.Resources>
+
+    <Grid Background="White">
+        <DockPanel LastChildFill="True">
+            <TextBox AcceptsReturn="True"
+                     BorderBrush="Transparent"
+                     BorderThickness="0"
+                     Cursor="IBeam"
+                     IsReadOnly="True"
+                     IsReadOnlyCaretVisible="True"
+                     Text="{Binding CompleteString,
+                                    UpdateSourceTrigger=PropertyChanged}">
+                <TextBox.Style>
+                    <Style TargetType="TextBox">
+                        <EventSetter Event="MouseDoubleClick"
+                                     Handler="ItemDoubleClicked" />
+                    </Style>
+                </TextBox.Style>
+            </TextBox>
+
+
+            <!--
+                <ListBox ItemsSource="{Binding SearchOutput, UpdateSourceTrigger=PropertyChanged}" BorderBrush="Transparent" BorderThickness="0"
+                dd:DragDrop.IsDragSource="True">
+                <ListBox.ItemContainerStyle>
+                <Style TargetType="{x:Type ListBoxItem}">
+                <EventSetter Event="MouseDoubleClick" Handler="ItemDoubleClicked"/>
+                <Setter Property="Tag" Value="{Binding}"/>
+                <Setter Property="dd:DragDrop.DragHandler" Value="{StaticResource ResultDragHandler}"/>
+                </Style>
+                </ListBox.ItemContainerStyle>
+                <ListBox.ItemTemplate>
+                <DataTemplate>
+                <TextBlock Text="{Binding DisplayText, UpdateSourceTrigger=PropertyChanged}"/>
+                </DataTemplate>
+                </ListBox.ItemTemplate>
+                </ListBox>
+            -->
+        </DockPanel>
+    </Grid>
+
+</layout:ToolWindowBase>

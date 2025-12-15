@@ -1,0 +1,379 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{98738EBA-2919-433A-A584-94F074CD463A}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RSG.Editor</RootNamespace>
+    <AssemblyName>RSG.Editor</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <DocumentationFile>bin\Debug\RSG.Editor.xml</DocumentationFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <CodeAnalysisRuleSet>rules.ruleset</CodeAnalysisRuleSet>
+    <RunCodeAnalysis>false</RunCodeAnalysis>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <DocumentationFile>
+    </DocumentationFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <RunCodeAnalysis>false</RunCodeAnalysis>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.XML" />
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="ButtonActionAsync{T,TSecondary}.cs" />
+    <Compile Include="ButtonActionAsync{T}.cs" />
+    <Compile Include="ButtonAction{T,TSecondary}.cs" />
+    <Compile Include="ButtonAction{T}.cs" />
+    <Compile Include="ComboActionAsync{T,TItem}.cs" />
+    <Compile Include="ComboAction{T,TItem}.cs" />
+    <Compile Include="CommandActionAsync{T,TSecondary}.cs" />
+    <Compile Include="CommandActionAsync{T}.cs" />
+    <Compile Include="CommandAction{T,TSecondary}.cs" />
+    <Compile Include="CommandAction{T}.cs" />
+    <Compile Include="CommandData.cs" />
+    <Compile Include="CommandInstanceCreationArgs.cs" />
+    <Compile Include="DispatcherHelper.cs" />
+    <Compile Include="DynamicMenuCommand.cs" />
+    <Compile Include="DynamicValueSolver{T}.cs" />
+    <Compile Include="FileBackupManager.cs" />
+    <Compile Include="FileWatcherManager.cs" />
+    <Compile Include="FilterActionAsync{T,TFilter}.cs" />
+    <Compile Include="FilterAction{T,TFilter}.cs" />
+    <Compile Include="IApplicationInfoProvider.cs" />
+    <Compile Include="IAsyncCommand.cs" />
+    <Compile Include="IBugstarInfoProvider.cs" />
+    <Compile Include="ICommandAction.cs" />
+    <Compile Include="ICommandWithIcon.cs" />
+    <Compile Include="ICommonDialogService.cs" />
+    <Compile Include="IDynamicMenuItem.cs" />
+    <Compile Include="IMessageBox.cs" />
+    <Compile Include="IMessageBoxService.cs" />
+    <Compile Include="ICommandServiceProvider.cs" />
+    <Compile Include="IPerforceFileMetaData.cs" />
+    <Compile Include="IPerforceFileSpec.cs" />
+    <Compile Include="IPerforceService.cs" />
+    <Compile Include="IProductInfoService.cs" />
+    <Compile Include="ISaveableDocument.cs" />
+    <Compile Include="ISaveable.cs" />
+    <Compile Include="IUserCreatedCommandBarItem.cs" />
+    <Compile Include="Model\DisposableModelBase.cs" />
+    <Compile Include="Model\FieldChange{T}.cs" />
+    <Compile Include="Model\FileLocation.cs" />
+    <Compile Include="Model\IDisposableModel.cs" />
+    <Compile Include="Model\IPropertyValidation.cs" />
+    <Compile Include="Model\IUndoEngineProvider.cs" />
+    <Compile Include="ButtonCommand.cs" />
+    <Compile Include="CanExecuteCommandData.cs" />
+    <Compile Include="CanExecuteCommandData{T}.cs" />
+    <Compile Include="CanExecuteCommandException.cs" />
+    <Compile Include="CanExecuteCommandDelegate.cs" />
+    <Compile Include="CanExecuteCommandDelegate{T}.cs" />
+    <Compile Include="ChildMenu.cs" />
+    <Compile Include="ComboCommand.cs" />
+    <Compile Include="ComboItemsCollection.cs" />
+    <Compile Include="CommandBarItem.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="CommandBarItemViewModel.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="CommandBarItemViewModelCollection.cs" />
+    <Compile Include="CommandDefinition.cs" />
+    <Compile Include="Model\IValidationItem.cs" />
+    <Compile Include="Model\IValidationError.cs" />
+    <Compile Include="Model\IValidationWarning.cs" />
+    <Compile Include="Model\ModelCollectionExtensions.cs" />
+    <Compile Include="Model\PropertyValidationError.cs" />
+    <Compile Include="Model\PropertyValidationWarning.cs" />
+    <Compile Include="Model\SuspendUndoEngine.cs" />
+    <Compile Include="Model\SuspendUndoEngineMode.cs" />
+    <Compile Include="Model\UndoablePropertyChangedBase.cs" />
+    <Compile Include="Model\ValidationError.cs" />
+    <Compile Include="Model\ValidationResult.cs" />
+    <Compile Include="Model\ValidationWarning.cs" />
+    <Compile Include="ModifiedTimeChangedEventArgs.cs" />
+    <Compile Include="MruCommandActionAsync{T}.cs" />
+    <Compile Include="MruCommandAction{T}.cs" />
+    <Compile Include="ParameterResolverDelegate{T}.cs" />
+    <Compile Include="PerforceFileSpec.cs" />
+    <Compile Include="ReadOnlyChangedEventArgs.cs" />
+    <Compile Include="RelayCommandAsync{T}.cs" />
+    <Compile Include="RelayCommand{T}.cs" />
+    <Compile Include="RelayCommand.cs" />
+    <Compile Include="RelayCommandAsync.cs" />
+    <Compile Include="RockstarRoutedCommand.cs" />
+    <Compile Include="SearchAction{T}.cs" />
+    <Compile Include="CommandToolBar.cs" />
+    <Compile Include="DelayPriorityChanges.cs" />
+    <Compile Include="DisposableObject.cs" />
+    <Compile Include="EmptyTask.cs" />
+    <Compile Include="EmptyTask{T}.cs" />
+    <Compile Include="FilterCommand.cs" />
+    <Compile Include="ICommandWithScopes.cs" />
+    <Compile Include="ICommandWithSearchParameters.cs" />
+    <Compile Include="IMultiCommandItem.cs" />
+    <Compile Include="IMultiCommandParameter.cs" />
+    <Compile Include="Model\ReadOnlyModelCollection{T}.cs" />
+    <Compile Include="ModificationField.cs" />
+    <Compile Include="MultiCommandItem.cs" />
+    <Compile Include="CommandInstance.cs" />
+    <Compile Include="CommandItemDisplayType.cs" />
+    <Compile Include="CommandMenu.cs" />
+    <Compile Include="CommonIcons.cs" />
+    <Compile Include="CommandItemDisplayStyle.cs" />
+    <Compile Include="CommandType.cs" />
+    <Compile Include="ICommandWithParameter.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ICommandWithToggle.cs" />
+    <Compile Include="KeyGestureComparer.cs" />
+    <Compile Include="MultiCommand.cs" />
+    <Compile Include="MultiCommandItemDefinition.cs" />
+    <Compile Include="MultiCommandItemInstance.cs" />
+    <Compile Include="MultiCommandItemViewModel.cs" />
+    <Compile Include="MultiCommandParameter{T}.cs" />
+    <Compile Include="MultiCommandSelectionMode.cs" />
+    <Compile Include="Resources\CommandStringTable.cs">
+      <DependentUpon>CommandStringTable.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Resources\ErrorStringTable.cs">
+      <DependentUpon>ErrorStringTable.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Resources\StringTable.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>StringTable.resx</DependentUpon>
+    </Compile>
+    <Compile Include="RockstarCommandBindingUtil.cs" />
+    <Compile Include="RockstarCommandManager.cs" />
+    <Compile Include="ExecuteCommandData.cs" />
+    <Compile Include="ExecuteCommandData{T}.cs" />
+    <Compile Include="ExecuteCommandException.cs" />
+    <Compile Include="ExecuteCommandDelegate.cs" />
+    <Compile Include="ExecuteCommandDelegate{T}.cs" />
+    <Compile Include="SharedCommands\CommandResourceManager.cs" />
+    <Compile Include="SharedCommands\CommandStringCategory.cs" />
+    <Compile Include="SharedCommands\RockstarViewCommands.cs" />
+    <Compile Include="SearchCommand.cs" />
+    <Compile Include="SearchData.cs" />
+    <Compile Include="SearchErrorEventArgs.cs" />
+    <Compile Include="SearchFinishedEventArgs.cs" />
+    <Compile Include="SimpleFunctionDelegate.cs" />
+    <Compile Include="Model\ChangeBase.cs" />
+    <Compile Include="Model\CollectionChange{T}.cs" />
+    <Compile Include="Model\IChange.cs" />
+    <Compile Include="Model\IModel.cs" />
+    <Compile Include="Model\ModelBase.cs" />
+    <Compile Include="Model\ModelCollectionEnumerator{T}.cs" />
+    <Compile Include="Model\ModelCollection{T}.cs" />
+    <Compile Include="Model\PropertyChange{T}.cs" />
+    <Compile Include="Model\RedoException.cs" />
+    <Compile Include="Model\UndoEngine.cs" />
+    <Compile Include="Model\UndoEvent.cs" />
+    <Compile Include="Model\UndoException.cs" />
+    <Compile Include="Model\UndoRedoBatch.cs" />
+    <Compile Include="NotifyPropertyChangedBase.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="RockstarCommandBinding.cs" />
+    <Compile Include="RockstarCommandBinding{T}.cs" />
+    <Compile Include="SharedCommands\RockstarCommands.cs" />
+    <Compile Include="SmartArgumentNullException.cs" />
+    <Compile Include="PerforceFileAction.cs" />
+    <Compile Include="ToggleButtonActionAsync{T}.cs" />
+    <Compile Include="ToggleButtonAction{T}.cs" />
+    <Compile Include="ToggleButtonCommand.cs" />
+    <Compile Include="TopLevelMenu.cs" />
+    <Compile Include="UserCreateCommandMenu.cs" />
+    <Compile Include="UserCreateCommandToolbar.cs" />
+    <Compile Include="UserCreatedCommandInstance.cs" />
+    <Compile Include="ValueChangedEventArgs{T}.cs" />
+    <Compile Include="View\CollectionConverterExtensions.cs" />
+    <Compile Include="View\CollectionConverter{TSource,TTarget}.cs" />
+    <Compile Include="View\FilterDescendantBehaviour.cs" />
+    <Compile Include="View\HierarchicalViewModelBase{T}.cs" />
+    <Compile Include="View\IDisplayItem.cs" />
+    <Compile Include="View\IDisplayItemWithState.cs" />
+    <Compile Include="View\IFilteredItemsSource.cs" />
+    <Compile Include="View\IHieraricalDisplayItem.cs" />
+    <Compile Include="View\IInvokable.cs" />
+    <Compile Include="View\IInvokeController.cs" />
+    <Compile Include="View\InputSource.cs" />
+    <Compile Include="View\IProvidesExpandableState.cs" />
+    <Compile Include="View\IRenameable.cs" />
+    <Compile Include="View\IRenameController.cs" />
+    <Compile Include="View\ISupportsDisposalState.cs" />
+    <Compile Include="View\ISupportsExpansionEvents.cs" />
+    <Compile Include="View\ISupportsExpansionState.cs" />
+    <Compile Include="View\IPrioritisedComparable.cs" />
+    <Compile Include="View\ISupportsRefresh.cs" />
+    <Compile Include="View\ISupportsSelectionEvents.cs" />
+    <Compile Include="View\ISupportsSelectionState.cs" />
+    <Compile Include="View\ISupportsStateInformation.cs" />
+    <Compile Include="View\ITreeDisplayItem.cs" />
+    <Compile Include="View\IValidating.cs" />
+    <Compile Include="View\IViewModel.cs" />
+    <Compile Include="View\IViewModel{T}.cs" />
+    <Compile Include="View\RenameControllerCompletedEventArgs.cs" />
+    <Compile Include="View\RenameControllerCompletedResult.cs" />
+    <Compile Include="View\SortedObservableCollection{T}.cs" />
+    <Compile Include="View\StableEnumerable.cs" />
+    <Compile Include="View\SuspendableObservableCollection{T}.cs" />
+    <Compile Include="View\ThreadedHierarchicalBase.cs" />
+    <Compile Include="View\ThreadedHierarchicalViewModelBase{TModel,TChild}.cs" />
+    <Compile Include="View\ThreadedViewModelCollection{T}.cs" />
+    <Compile Include="View\ValidatingViewModelBase{T}.cs" />
+    <Compile Include="View\ViewModelBase{T}.cs" />
+    <Compile Include="View\IReadOnlyViewModelCollection{T}.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\CommandStringTable.resx" />
+    <EmbeddedResource Include="Resources\ErrorStringTable.resx" />
+    <EmbeddedResource Include="Resources\StringTable.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>StringTable.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\refresh16.png" />
+    <Resource Include="Resources\save16.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\close16.png" />
+    <Resource Include="Resources\copy16.png" />
+    <Resource Include="Resources\cut16.png" />
+    <Resource Include="Resources\delete16.png" />
+    <Resource Include="Resources\help16.png" />
+    <Resource Include="Resources\newFile16.png" />
+    <Resource Include="Resources\openFile16.png" />
+    <Resource Include="Resources\paste16.png" />
+    <Resource Include="Resources\redo16.png" />
+    <Resource Include="Resources\restart16.png" />
+    <Resource Include="Resources\saveAll16.png" />
+    <Resource Include="Resources\selectAll16.png" />
+    <Resource Include="Resources\undo16.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\findInFiles16.png" />
+    <Resource Include="Resources\quickFind16.png" />
+    <Resource Include="Resources\quickReplace16.png" />
+    <Resource Include="Resources\replaceInFiles16.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\error16.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\playstation16.png" />
+    <Resource Include="Resources\windows16.png" />
+    <Resource Include="Resources\xbox16.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\clear16.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\reportBug16.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\resource16.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\blankFile16.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\viewDocument16.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\closedFolder16.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\unknownFile16.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\filter16.png" />
+    <Resource Include="Resources\matchCase16.png" />
+    <Resource Include="Resources\matchWord16.png" />
+    <Resource Include="Resources\regularExpressions16.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\search16.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\findNext16.png" />
+    <Resource Include="Resources\findPrevious16.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\openedFolder16.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\warning16.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\gears16.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\build16.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\libs\RSG.Base\RSG.Base.csproj">
+      <Project>{b7441053-e1c0-47de-b9b1-3b1e8f1f46ee}</Project>
+      <Name>RSG.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\libs\RSG.Configuration\RSG.Configuration.csproj">
+      <Project>{b1b3a5e2-b31a-4801-86f9-561fd0c3f873}</Project>
+      <Name>RSG.Configuration</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\actionAdd16.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\collapse16.png" />
+    <Resource Include="Resources\collapseAll16.png" />
+    <Resource Include="Resources\expand16.png" />
+    <Resource Include="Resources\expandAll16.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\arrowDown16.png" />
+    <Resource Include="Resources\arrowUp16.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\rename16.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\lock16.png" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

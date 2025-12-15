@@ -1,0 +1,104 @@
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>- added sysBootManager::IsDebuggerPresent() - a wrapper for checking if the debugger is attached to the current application.  Currently only works for PC and Xbox 360 (always returns false on Sony products for now), and always returns false on final builds.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added:<br><br><b>static float audControl::GetMinVolume();<br>static void audControl::SetMinVolume(float minVolume);</b></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added Set/GetPolicies().</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>crAnimation::UsesBoneIds() [ADDED]<br>crAnimation::UsesBoneIDs() [DEPRECATED]</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>api changes from current release</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Changed interface for simulated latency and packet drops.<br><br>Removed FakeDrop::m_DropPcnt<br>Added FakeDrop::m_BaselineDropPcnt, m_MaxExtraBurstDropPcnt<br><br>Removed FakeLatency::m_MinLatency, m_MaxLatency<br>Added FakeLatency::m_BaselineLatency, m_MaxExtraBurstLatency</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>netSyncManager::Synchronize() - replaced ring parameter with priority parameter<br><br>netSyncManager::BindMaster() - replaced ring parameter with priority parameter<br><br>Removed netSyncManager::SyncBaseline()<br><br>Removed netSyncObject::NeedsSync()<br><br>Removed netSyncObject::GetDirtyBits(), SetDirtyBits()<br><br>Added netSyncObject::FlushDirtyBits()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>ConstString::operator!= will no longer compile. Instead use !(a == b) to compare string contents or (a.m_String != b.m_String) to compare pointer values.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p><b>audBank::RemoveUser(bool waitToUnload /* = false */);</b></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>The grcEffect interface has been greatly extended; all technique and variable handles will eventually originate from here.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Some virtual functions on the phInst renamed for clarity and consistency. The old ones are marked as deprecated, and have their parameter lists deleted, so hopefully they will trigger compile errors so that everyone will know to switch over to the new ones.<br><br>phInst::DoCollision was renamed to phInst::ShouldFindImpacts<br>phInst::PreImpactCheck is renamed to phInst::ShouldComputeImpacts<br>phInst::PreCalcImpact is renamed to phInst::PreComputeImpacts<br>phInst::PreImpact is renamed to phInst::PreApplyImpacts<br><br>The functions that are named ShouldXXX can return false to abort the collision, while the other are mostly informative.<br><br>New class phImpact::Iterator can iterator over a phImpact.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p><b>audManager::EnableEffect()</b> and <b>audManager::SetEffectParameter()</b> APIs now accept <b>EFFECT_INDEX_MASTERING</b> as a valid effect index argument.<br><br>Added the following new rage::EffectParameters enumerations:<b><br>PARAM_THRESHOLD,<br>PARAM_RATIO,<br>PARAM_ATTACK,<br>PARAM_RELEASE,</b> and<b><br>PARAM_AVERAGE<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>- changed mfMotionClips to return mfMotionClipRAGE* instead of mfMotionClip*<br>- refactored mfRegistrationCurveCalculator functions into calculateViaTimeAlignments(), calculateFromFrameCorrespondences() and calculateTimeAlignmentToMasterClock()<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added rlStatsView::GetTotalRowCount() - returns total number of rows in a leaderboard.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>crAnimation::GetNumInternalFrames() [ADDED]<br>crAnimation::GetTrack() [ADDED]</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Some changes related to resource loading of navHierarchyGridWorldRscChunk and navHierarchyRMWorldRscChunk. This would probably only affect users that inherit from those.<br><br>You can now call navLevelGridWorld::SetStreamingAllowRebuild(false) if you want to force loading from resources and never from source data. If so, you may also need to call navLevel::IsReady() if you want the game to continue to run even if the resource file was missing.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Removed rlSessionFindResults::GetHostInfo()<br>Added rlSessionFindResults::GetHostName()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added netBitBuffer::PeekStr()<br>Added netBitBuffer::PeekStrAtBit()<br>Added netBitBuffer::PeekBuf()<br>Added netBitBuffer::PeekBufAtBit()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Vector3(Vector3Param vecX, Vector3Param vecY, Vector3Param vecZ);<br>void SplatX(Vector3Param in);<br>void SplatY(Vector3Param in);<br>void SplatZ(Vector3Param in);<br>void SplatW(Vector3Param in);<br>void And(Vector3Param and);<br>void Or(Vector3Param or);<br>void Xor(Vector3Param xor);<br>void MergeXY(Vector3Param vY);<br>void MergeXY(Vector3Param vX, Vector3Param vY);<br>void MergeZW(Vector3Param vW);<br>void MergeZW(Vector3Param vZ, Vector3Param vW);</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Vector3 phImpact::Iterator::GetTotalImpulse(float timeStep, const phInst* instance, const Vector3* impetusList, int component) const</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>- factored instance invariant data of mfParameteterizedMotion into mfParameteterizedMotionData<br>- removed mfParameterizedAnimationFactory::createFromFile() - always use create()<br>- removed cloning functionality from mfParameteterizedMotion <br></p>
+<!--END_BLOCK:API CHANGES-->

@@ -1,0 +1,1 @@
+set LIBS=%LIBS% -lsheap -lspurs

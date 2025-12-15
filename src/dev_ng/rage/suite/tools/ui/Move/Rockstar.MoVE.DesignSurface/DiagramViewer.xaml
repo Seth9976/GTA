@@ -1,0 +1,258 @@
+﻿<UserControl x:Class="Rockstar.MoVE.Design.DiagramViewer"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2006" 
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+    mc:Ignorable="d"
+    xmlns:core="clr-namespace:New.Move.Core;assembly=Move.Core"
+    xmlns:local="clr-namespace:Rockstar.MoVE.Design"
+    xmlns:breadcrumb="clr-namespace:Rockstar.MoVE.Design"
+             ClipToBounds="True">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Breadcrumb/Themes/Generic.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <SolidColorBrush x:Key="BackgroundWhenSelectedBrush" Color="#FFD7A700"/>
+            
+            <Style TargetType="{x:Type local:DiagramConnection}">
+                <Style.Resources>
+                    <Style x:Key="AdornerThumbStyle" TargetType="{x:Type Thumb}">
+                        <Setter Property="Width" Value="12"/>
+                        <Setter Property="Height" Value="12"/>
+                        <Setter Property="SnapsToDevicePixels" Value="true"/>
+                        <Setter Property="RenderTransform">
+                            <Setter.Value>
+                                <TranslateTransform X="-6" Y="-6"/>
+                            </Setter.Value>
+                        </Setter>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="{x:Type Thumb}">
+                                    <Rectangle Fill="#AADCDCDC" Stroke="DodgerBlue" StrokeThickness="3" RadiusX="0" RadiusY="0"/>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </Style.Resources>
+                <Setter Property="SnapsToDevicePixels" Value="True"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type local:DiagramConnection}">
+                            <Canvas DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}}">
+                                <Path Name="ConnectionPath"
+                                      StrokeThickness="3"
+                                      Stroke="#80808080"
+                                      StrokeStartLineCap="Round"
+                                      StrokeEndLineCap="Round"
+                                      StrokeLineJoin="Round"
+                                      SnapsToDevicePixels="True"
+                                      Data="{Binding Geometry}" />
+                                <!--
+                                <Canvas.BitmapEffect>
+                                    <DropShadowBitmapEffect Color="Gray" Direction="315" ShadowDepth="10" Softness="0" Opacity="0.1"/>
+                                </Canvas.BitmapEffect>
+                                -->
+                            </Canvas>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsProxy" Value="true">
+                                    <Setter Property="StrokeDashArray" TargetName="ConnectionPath" Value="2,2,0,2"/>
+                                </Trigger>
+                                <DataTrigger Binding="{Binding Path=(local:SelectionBehaviour.IsSelected), RelativeSource={RelativeSource Self}}" Value="true">
+                                    <Setter Property="Stroke" TargetName="ConnectionPath" Value="{StaticResource BackgroundWhenSelectedBrush}"/>
+                                </DataTrigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            
+            <Style TargetType="{x:Type local:DiagramTransition}">
+                <Style.Resources>
+                    <Style x:Key="AdornerThumbStyle" TargetType="{x:Type Thumb}">
+                        <Setter Property="Width" Value="12"/>
+                        <Setter Property="Height" Value="12"/>
+                        <Setter Property="SnapsToDevicePixels" Value="true"/>
+                        <Setter Property="RenderTransform">
+                            <Setter.Value>
+                                <TranslateTransform X="-6" Y="-6"/>
+                            </Setter.Value>
+                        </Setter>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="{x:Type Thumb}">
+                                    <Rectangle Fill="#AADCDCDC" Stroke="DodgerBlue" StrokeThickness="1" RadiusX="0" RadiusY="0"/>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                    <Style x:Key="ArrowGridStyle" TargetType="Grid">
+                        <Setter Property="Width" Value="10"/>
+                        <Setter Property="Height" Value="10"/>
+                    </Style>
+                    <Style x:Key="Arrow" TargetType="Path">
+                        <Setter Property="Fill" Value="{DynamicResource SelectedBackgroundBrush}"/>
+                        <Setter Property="Stretch" Value="Fill"/>
+                        <Setter Property="Data" Value="M0,0 10,5 0,10"/>
+                    </Style>
+                </Style.Resources>
+                <Setter Property="SnapsToDevicePixels" Value="True"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type local:DiagramTransition}">
+                            <Canvas x:Name="PART_Canvas" DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}}">
+                                <!-- Stroke="#80808080" -->
+                                <Path Name="ConnectionPath"
+                                  StrokeThickness="2"
+                                  Stroke="{DynamicResource SelectedBackgroundBrush}"
+                                  StrokeDashArray="{Binding StrokeDashArray}"
+                                  StrokeStartLineCap="Round"
+                                  StrokeEndLineCap="Round"
+                                  StrokeLineJoin="Round"
+                                  SnapsToDevicePixels="True"
+                                  Data="{Binding Geometry}">
+                                </Path>
+                                <Grid Style="{StaticResource ArrowGridStyle}"
+                                  Canvas.Left="{Binding DestPosition.X}"
+                                  Canvas.Top="{Binding DestPosition.Y}" 
+                                  RenderTransformOrigin="0.5,0.5">
+                                  <Path Name="SinkAnchorPath" Style="{StaticResource Arrow}"/>
+                                  <Grid.RenderTransform>
+                                    <TransformGroup>
+                                      <RotateTransform Angle="{Binding DestAngle}"/>
+                                      <TranslateTransform X="-5" Y="-5"/>
+                                    </TransformGroup>
+                                  </Grid.RenderTransform>
+                                </Grid>
+                               
+                                <!--
+                                <Ellipse Fill="Orange" Width="3" Height="3" Canvas.Left="{Binding OffsetStart.X}" Canvas.Top="{Binding OffsetStart.Y}"/>
+                                <Ellipse Fill="Green" Width="3" Height="3" Canvas.Left="{Binding OffsetMid.X}" Canvas.Top="{Binding OffsetMid.Y}"/>
+                                <Ellipse Fill="Red" Width="3" Height="3" Canvas.Left="{Binding OffsetEnd.X}" Canvas.Top="{Binding OffsetEnd.Y}"/>
+                                
+                                <Canvas.BitmapEffect>
+                                    <DropShadowBitmapEffect Color="Gray" Direction="315" ShadowDepth="10" Softness="0" Opacity="0.1"/>
+                                </Canvas.BitmapEffect>
+                                -->
+                            </Canvas>
+                            <ControlTemplate.Triggers>
+                                <DataTrigger Binding="{Binding Path=(local:SelectionBehaviour.IsSelected), RelativeSource={RelativeSource Self}}" Value="true">
+                                    <Setter Property="Stroke" TargetName="ConnectionPath" Value="{StaticResource BackgroundWhenSelectedBrush}"/>
+                                    <Setter Property="Fill" TargetName="SinkAnchorPath" Value="{StaticResource BackgroundWhenSelectedBrush}"/>
+                                </DataTrigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Storyboard x:Key="FadeInAnimation">
+                <DoubleAnimation Storyboard.TargetProperty="Opacity" To="0.9" Duration="0:0:0.5" />
+            </Storyboard>
+            <Storyboard x:Key="FadeOutAnimation">
+                <DoubleAnimation Storyboard.TargetProperty="Opacity" To="0.3" Duration="0:0:0.5" />
+            </Storyboard>
+            <Style x:Key="ScrollViewerStyle" TargetType="{x:Type ScrollViewer}">
+                <Setter Property="HorizontalScrollBarVisibility" Value="Auto" />
+                <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
+            </Style>
+            <Style x:Key="ZoomAreaStyle" TargetType="{x:Type StackPanel}">
+                <Setter Property="Opacity" Value=".3" />
+                <Setter Property="HorizontalAlignment" Value="Right" />
+                <Setter Property="VerticalAlignment" Value="Bottom" />
+                <Setter Property="Margin" Value="15" />
+                <Style.Triggers>
+                    <EventTrigger RoutedEvent="MouseEnter">
+                        <EventTrigger.Actions>
+                            <BeginStoryboard Storyboard="{StaticResource FadeInAnimation}"/>
+                        </EventTrigger.Actions>
+                    </EventTrigger>
+                    <EventTrigger RoutedEvent="MouseLeave">
+                        <EventTrigger.Actions>
+                            <BeginStoryboard Storyboard="{StaticResource FadeOutAnimation}"/>
+                        </EventTrigger.Actions>
+                    </EventTrigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="ZoomSliderStyle" TargetType="{x:Type Slider}">
+                <Setter Property="Width" Value="20" />
+                <Setter Property="Height" Value="70" />
+                <Setter Property="Cursor" Value="Arrow" />
+                <Setter Property="Orientation" Value="Vertical" />
+                <Setter Property="TickPlacement" Value="None" />
+                <Setter Property="SmallChange" Value="0.1" />
+                <Setter Property="LargeChange" Value=".25" />
+                <Setter Property="Maximum" Value="10" />
+                <Setter Property="Minimum" Value=".5" />
+                <Setter Property="IsSnapToTickEnabled" Value="False" />
+            </Style>
+            <Style x:Key="ZoomLabelStyle" TargetType="{x:Type Label}">
+                <Setter Property="HorizontalAlignment" Value="Center" />
+                <Setter Property="Foreground" Value="White" />
+            </Style>
+            <Style x:Key="SliderBorderStyle" TargetType="{x:Type Border}">
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="CornerRadius" Value="10" />
+                <Setter Property="Background" Value="#80000000" />
+                <Setter Property="BorderBrush" Value="#80ffffff" />
+                <Setter Property="Padding" Value="7" />
+            </Style>
+
+            <HierarchicalDataTemplate DataType="{x:Type core:Motiontree}" ItemsSource="{Binding Path=Children}">
+                <!--
+                <HierarchicalDataTemplate.Resources>
+                    <CollectionViewSource x:Key="CollectionView" Source="{Binding Path=Children}" Filter="CollectionView_Filter"/>
+                </HierarchicalDataTemplate.Resources>
+                <HierarchicalDataTemplate.ItemsSource>
+                    <Binding Source="{StaticResource CollectionView}" />
+                </HierarchicalDataTemplate.ItemsSource>
+                -->
+                <TextBlock Foreground="Black" Text="{Binding Path=Name}"/>
+            </HierarchicalDataTemplate>
+
+            <HierarchicalDataTemplate DataType="{x:Type core:StateMachine}" ItemsSource="{Binding Path=Children}">
+                <TextBlock Foreground="Black" Text="{Binding Path=Name}"/>
+            </HierarchicalDataTemplate>
+
+            <HierarchicalDataTemplate DataType="{x:Type core:LogicLeafSM}" ItemsSource="{Binding Path=Children}">
+                <TextBlock Foreground="Black" Text="{Binding Path=Name}"/>
+            </HierarchicalDataTemplate>
+
+            <HierarchicalDataTemplate DataType="{x:Type core:LogicInlineSM}" ItemsSource="{Binding Path=Children}">
+                <TextBlock Foreground="Black" Text="{Binding Path=Name}"/>
+            </HierarchicalDataTemplate>
+
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <DockPanel>
+        <breadcrumb:Breadcrumb DockPanel.Dock="Top" x:Name="Path">
+            <breadcrumb:BreadcrumbItem x:Name="PathRoot">
+                <breadcrumb:BreadcrumbItem.Header>
+                    <TextBlock>Root</TextBlock>
+                </breadcrumb:BreadcrumbItem.Header>
+            </breadcrumb:BreadcrumbItem>
+            <breadcrumb:Breadcrumb.Buttons>
+                <Button Click="BackButton_Click">Up</Button>
+            </breadcrumb:Breadcrumb.Buttons>
+        </breadcrumb:Breadcrumb>
+        <Grid DockPanel.Dock="Top">
+            <Grid.ContextMenu>
+                <ContextMenu x:Name="Menu" x:FieldModifier="public" Opened="Menu_Opened" Closed="Menu_Closed"/>
+            </Grid.ContextMenu>
+            <ScrollViewer x:Name="ScrollViewer" Style="{StaticResource ScrollViewerStyle}">
+                <Grid x:Name="Grid">
+                    <local:Diagram x:Name="Diagram" />
+                </Grid>
+            </ScrollViewer>
+            <StackPanel Style="{StaticResource ZoomAreaStyle}" x:Name="ZoomSliderPanel">
+                <Border Style="{StaticResource SliderBorderStyle}">
+                    <StackPanel>
+                        <Slider Style="{StaticResource ZoomSliderStyle}" x:Name="ZoomSlider" />
+                        <Label Style="{StaticResource ZoomLabelStyle}">Zoom</Label>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+    </DockPanel>
+</UserControl>

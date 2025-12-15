@@ -1,0 +1,22 @@
+﻿<UserControl x:Class="Rave.CurveEditor.Axes.YAxisView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Loaded="OnUserControlLoaded"
+             Unloaded="OnUserControlUnloaded">
+	<UserControl.Resources>
+		<ResourceDictionary>
+			<ResourceDictionary.MergedDictionaries>
+				<ResourceDictionary Source="AxisStyles.xaml"/>
+			</ResourceDictionary.MergedDictionaries>
+		</ResourceDictionary>
+	</UserControl.Resources>
+
+	<Grid>
+		<Line X1="0"
+		      Y1="0"
+		      X2="0"
+		      Y2="{Binding Path=DrawingLength}"
+		      Style="{StaticResource AxisLineStyle}"/>
+		<Canvas x:Name="markings"/>
+	</Grid>
+</UserControl>

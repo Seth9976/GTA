@@ -1,0 +1,1 @@
+<%@ WebService Language="C#" CodeBehind="MatchService.asmx.cs" Class="Rockstar.Rockon.Services.Rline.MatchService" %>

@@ -1,0 +1,509 @@
+﻿<Window x:Class="Rave.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ad="clr-namespace:Xceed.Wpf.AvalonDock;assembly=Xceed.Wpf.AvalonDock"
+        xmlns:avalonDockConverters="clr-namespace:Xceed.Wpf.AvalonDock.Converters;assembly=Xceed.Wpf.AvalonDock"
+        xmlns:avalonDockProperties="clr-namespace:Xceed.Wpf.AvalonDock.Properties;assembly=Xceed.Wpf.AvalonDock"
+        xmlns:controls="clr-namespace:Rave.UIControls;assembly=Rave.UIControls"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:rave="clr-namespace:Rave"
+        xmlns:shell="clr-namespace:Microsoft.Windows.Shell;assembly=Xceed.Wpf.AvalonDock"
+        xmlns:themes="clr-namespace:Xceed.Wpf.AvalonDock.Themes;assembly=Xceed.Wpf.AvalonDock.Themes.Aero"
+        xmlns:themes1="clr-namespace:Xceed.Wpf.AvalonDock.Themes;assembly=Xceed.Wpf.AvalonDock.Themes.VS2013"
+        xmlns:xcad="clr-namespace:Xceed.Wpf.AvalonDock;assembly=Xceed.Wpf.AvalonDock"
+        xmlns:xcad1="http://schemas.xceed.com/wpf/xaml/avalondock"
+        xmlns:controls1="clr-namespace:Xceed.Wpf.AvalonDock.Controls;assembly=Xceed.Wpf.AvalonDock"
+        xmlns:layout="clr-namespace:Xceed.Wpf.AvalonDock.Layout;assembly=Xceed.Wpf.AvalonDock"
+        Title="RAVE"
+        AllowsTransparency="False"
+        Closing="Window_Closing"
+        ContentRendered="Window_ContentRendered"
+        Icon="resources/AppIcon.ico"
+        Style="{DynamicResource MetroWindowStyle}"
+        mc:Ignorable="d">
+    <Window.CommandBindings>
+        <CommandBinding Command="ApplicationCommands.Save" Executed="Save_Executed" />
+        <CommandBinding Command="{x:Static rave:MainWindow.LoadLayout1Command}" Executed="LoadLayout1Command_Executed" />
+        <CommandBinding Command="{x:Static rave:MainWindow.LoadLayout2Command}" Executed="LoadLayout2Command_Executed" />
+        <CommandBinding Command="{x:Static rave:MainWindow.LoadLayout3Command}" Executed="LoadLayout3Command_Executed" />
+        <CommandBinding Command="{x:Static rave:MainWindow.LoadLayout4Command}" Executed="LoadLayout4Command_Executed" />
+        <CommandBinding Command="{x:Static rave:MainWindow.LoadLayout5Command}" Executed="LoadLayout5Command_Executed" />
+        <CommandBinding Command="{x:Static rave:MainWindow.LoadLayout6Command}" Executed="LoadLayout6Command_Executed" />
+        <CommandBinding Command="{x:Static rave:MainWindow.LoadLayout7Command}" Executed="LoadLayout7Command_Executed" />
+        <CommandBinding Command="{x:Static rave:MainWindow.LoadLayout8Command}" Executed="LoadLayout8Command_Executed" />
+        <CommandBinding Command="{x:Static rave:MainWindow.LoadLayout9Command}" Executed="LoadLayout9Command_Executed" />
+        <CommandBinding Command="{x:Static rave:MainWindow.LoadLayout10Command}" Executed="LoadLayout10Command_Executed" />
+        <CommandBinding Command="{x:Static rave:MainWindow.ShowSaveDialogCommand}" Executed="ShowSaveDialog_Executed" />
+    </Window.CommandBindings>
+
+    <Window.Resources>
+        <avalonDockConverters:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+        <avalonDockConverters:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConvertor" />
+
+        <Style x:Key="MetroWindowStyle" TargetType="{x:Type Window}">
+            <Setter Property="Background" Value="{DynamicResource {x:Static SystemColors.ControlBrushKey}}" />
+            <Setter Property="shell:WindowChrome.WindowChrome">
+                <Setter.Value>
+                    <shell:WindowChrome CaptionHeight="28"
+                                        CornerRadius="3,3,3,3"
+                                        GlassFrameThickness="0"
+                                        ResizeBorderThickness="10"
+                                        ShowSystemMenu="False" />
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Window}">
+                        <Border x:Name="MainBorder"
+                                Background="#FFEFEFF2"
+                                BorderThickness="1"
+                                Padding="5">
+                            <Border.Style>
+                                <Style TargetType="Border">
+                                    <Setter Property="Border.BorderBrush" Value="Gray" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Path=IsActive, RelativeSource={RelativeSource TemplatedParent}}" Value="True">
+                                            <Setter Property="Border.BorderBrush" Value="#007ACC" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Border.Style>
+                            <Grid Margin="3">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="28" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+                                <Border x:Name="PART_TITLEBAR"
+                                        Grid.Row="0"
+                                        Height="28"
+                                        Margin="0"
+                                        Background="Transparent"
+                                        BorderThickness="1">
+                                    <DockPanel LastChildFill="False">
+                                        <Image Width="16"
+                                               Height="16"
+                                               MouseDown="RaveIconMouseDown"
+                                               Source="resources/AppIcon.ico"
+                                               Stretch="Uniform"
+                                               shell:WindowChrome.IsHitTestVisibleInChrome="True">
+                                            <Image.Effect>
+                                                <DropShadowEffect BlurRadius="7"
+                                                                  Direction="0"
+                                                                  Opacity="0.975"
+                                                                  ShadowDepth="0"
+                                                                  Color="Black" />
+                                            </Image.Effect>
+                                        </Image>
+                                        <TextBlock Margin="4,0,0,4"
+                                                   VerticalAlignment="Center"
+                                                   FontSize="12"
+                                                   Foreground="Black"
+                                                   Text="{TemplateBinding Title}"
+                                                   TextWrapping="NoWrap" />
+
+                                        <Button x:Name="PART_CLOSE"
+                                                Width="25"
+                                                Height="20"
+                                                Margin="0,-8,0,-8"
+                                                VerticalAlignment="Center"
+                                                Click="PART_CLOSE_Click"
+                                                DockPanel.Dock="Right"
+                                                Style="{DynamicResource MetroWindowButtonStyle}"
+                                                shell:WindowChrome.IsHitTestVisibleInChrome="True">
+                                            <Border Width="20"
+                                                    Height="20"
+                                                    Background="Transparent">
+                                                <Path Width="10"
+                                                      Margin="0,0,0,0"
+                                                      Data="F1M54.0573,47.8776L38.1771,31.9974 54.0547,16.1198C55.7604,14.4141 55.7604,11.6511 54.0573,9.94531 52.3516,8.23962 49.5859,8.23962 47.8802,9.94531L32.0026,25.8229 16.1224,9.94531C14.4167,8.23962 11.6511,8.23962 9.94794,9.94531 8.24219,11.6511 8.24219,14.4141 9.94794,16.1198L25.8255,32 9.94794,47.8776C8.24219,49.5834 8.24219,52.3477 9.94794,54.0534 11.6511,55.7572 14.4167,55.7585 16.1224,54.0534L32.0026,38.1745 47.8802,54.0534C49.5859,55.7585 52.3516,55.7572 54.0573,54.0534 55.7604,52.3477 55.763,49.5834 54.0573,47.8776z"
+                                                      Fill="#FFAAAAAA"
+                                                      Stretch="Uniform" />
+                                            </Border>
+                                        </Button>
+                                        <Button x:Name="PART_MAXIMIZE_RESTORE"
+                                                Width="25"
+                                                Height="20"
+                                                Margin="0,-8,0,-8"
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Center"
+                                                Click="PART_MAXIMIZE_RESTORE_Click"
+                                                DockPanel.Dock="Right"
+                                                Style="{DynamicResource MetroWindowButtonStyle}"
+                                                Visibility="{Binding IsMaximized,
+                                                                     RelativeSource={RelativeSource TemplatedParent},
+                                                                     Converter={StaticResource BoolToVisibilityConverter},
+                                                                     FallbackValue=Collapsed}"
+                                                shell:WindowChrome.IsHitTestVisibleInChrome="True">
+                                            <Border Width="20"
+                                                    Height="20"
+                                                    Background="Transparent"
+                                                    IsHitTestVisible="True"
+                                                    shell:WindowChrome.IsHitTestVisibleInChrome="True">
+                                                <Path Width="10"
+                                                      Margin="0,0,0,0"
+                                                      Data="M4.3685131,23.127279L4.3685131,47.283243 47.117023,47.283243 47.117023,23.127279z M0,10.684L53.755001,10.684 53.755001,51.668001 0,51.668001z M8.5679998,0L58.668022,0 64,0 64,5.6864691 64,45.317999 58.668022,45.317999 58.668022,5.6864691 8.5679998,5.6864691z"
+                                                      Fill="#FFAAAAAA"
+                                                      Stretch="Uniform" />
+                                            </Border>
+                                        </Button>
+                                        <Button x:Name="PART_MAXIMIZE_Max"
+                                                Width="25"
+                                                Height="20"
+                                                Margin="0,-8,0,-8"
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Center"
+                                                Click="PART_MAXIMIZE_RESTORE_Click"
+                                                DockPanel.Dock="Right"
+                                                Style="{DynamicResource MetroWindowButtonStyle}"
+                                                Visibility="{Binding IsMaximized,
+                                                                     RelativeSource={RelativeSource TemplatedParent},
+                                                                     Converter={StaticResource InverseBoolToVisibilityConvertor},
+                                                                     FallbackValue=Collapsed}"
+                                                shell:WindowChrome.IsHitTestVisibleInChrome="True">
+                                            <Border Width="20"
+                                                    Height="20"
+                                                    Background="Transparent"
+                                                    IsHitTestVisible="True"
+                                                    shell:WindowChrome.IsHitTestVisibleInChrome="True">
+                                                <Path Width="10"
+                                                      Margin="0,0,0,0"
+                                                      Data="m 352.49101,524.31346 0,24.15597 42.74851,0 0,-24.15597 z m -4.36851,-12.44328 53.755,0 0,40.984 -53.755,0 z"
+                                                      Fill="#FFAAAAAA"
+                                                      Stretch="Uniform" />
+                                            </Border>
+                                        </Button>
+                                        <Button x:Name="PART_MINIMIZE"
+                                                Width="25"
+                                                Height="20"
+                                                Margin="0,-8,0,-8"
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Center"
+                                                VerticalContentAlignment="Bottom"
+                                                Click="PART_MINIMIZE_Click"
+                                                DockPanel.Dock="Right"
+                                                Style="{DynamicResource MetroWindowButtonStyle}"
+                                                shell:WindowChrome.IsHitTestVisibleInChrome="True">
+                                            <Button.Content>
+                                                <Border Width="20"
+                                                        Height="20"
+                                                        Background="Transparent">
+                                                    <Path Width="10"
+                                                          Height="20"
+                                                          Margin="0,9,0,0"
+                                                          Data="M0,20L53.333,20 53.333,8.888 0,8.888z"
+                                                          Fill="#FFAAAAAA"
+                                                          Stretch="Uniform" />
+                                                </Border>
+                                            </Button.Content>
+                                        </Button>
+                                    </DockPanel>
+                                </Border>
+
+                                <AdornerDecorator Grid.Row="1">
+                                    <ContentPresenter Content="{TemplateBinding Content}"
+                                                      ContentStringFormat="{TemplateBinding ContentStringFormat}"
+                                                      ContentTemplate="{TemplateBinding ContentTemplate}" />
+                                </AdornerDecorator>
+                            </Grid>
+                        </Border>
+
+
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="ResizeMode" Value="CanResizeWithGrip">
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="{x:Type Window}">
+                                <Border Background="{TemplateBinding Background}"
+                                        BorderBrush="{TemplateBinding BorderBrush}"
+                                        BorderThickness="{TemplateBinding BorderThickness}">
+                                    <Grid>
+                                        <AdornerDecorator>
+                                            <ContentPresenter Content="{TemplateBinding Content}"
+                                                              ContentStringFormat="{TemplateBinding ContentStringFormat}"
+                                                              ContentTemplate="{TemplateBinding ContentTemplate}" />
+                                        </AdornerDecorator>
+                                        <ResizeGrip x:Name="WindowResizeGrip"
+                                                    HorizontalAlignment="Right"
+                                                    VerticalAlignment="Bottom"
+                                                    IsTabStop="False"
+                                                    Visibility="Collapsed" />
+                                    </Grid>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <MultiTrigger>
+                                        <MultiTrigger.Conditions>
+                                            <Condition Property="ResizeMode" Value="CanResizeWithGrip" />
+                                            <Condition Property="WindowState" Value="Normal" />
+                                        </MultiTrigger.Conditions>
+                                        <Setter TargetName="WindowResizeGrip" Property="Visibility" Value="Visible" />
+                                    </MultiTrigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="MetroWindowButtonStyle" TargetType="{x:Type Button}">
+            <Setter Property="FocusVisualStyle">
+                <Setter.Value>
+                    <Style>
+                        <Setter Property="Control.Template">
+                            <Setter.Value>
+                                <ControlTemplate>
+                                    <Rectangle Margin="2"
+                                               SnapsToDevicePixels="True"
+                                               Stroke="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"
+                                               StrokeDashArray="1 2"
+                                               StrokeThickness="1" />
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Background" Value="{x:Null}" />
+            <Setter Property="BorderBrush" Value="#FF707070" />
+            <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Padding" Value="1" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                SnapsToDevicePixels="True">
+                            <ContentPresenter x:Name="contentPresenter"
+                                              Margin="{TemplateBinding Padding}"
+                                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                              Content="{TemplateBinding Content}"
+                                              ContentStringFormat="{TemplateBinding ContentStringFormat}"
+                                              ContentTemplate="{TemplateBinding ContentTemplate}"
+                                              Focusable="False"
+                                              RecognizesAccessKey="True"
+                                              SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsDefaulted" Value="True">
+                                <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}" />
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#FFBEE6FD" />
+                                <Setter TargetName="border" Property="BorderBrush" Value="#FF3C7FB1" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#FFC4E5F6" />
+                                <Setter TargetName="border" Property="BorderBrush" Value="#FF2C628B" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="border" Property="Background" Value="#FFF4F4F4" />
+                                <Setter TargetName="border" Property="BorderBrush" Value="#FFADB2B5" />
+                                <Setter TargetName="contentPresenter" Property="TextElement.Foreground" Value="#FF838383" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style BasedOn="{StaticResource {x:Type controls1:AnchorablePaneTitle}}" TargetType="controls1:AnchorablePaneTitle">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate>
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{DynamicResource {x:Static themes:AeroColors.BaseColor5Key}}"
+                                BorderThickness="0,0,0,1"
+                                Padding="0,2,0,1">
+                            <Grid Background="{TemplateBinding Background}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <controls1:DropDownControlArea DropDownContextMenu="{Binding Model.Root.Manager.AnchorableContextMenu, RelativeSource={RelativeSource TemplatedParent}}" DropDownContextMenuDataContext="{Binding Path=LayoutItem, RelativeSource={RelativeSource TemplatedParent}}">
+                                    <ContentPresenter x:Name="Header"
+                                                      Margin="2,0,0,0"
+                                                      Content="{Binding Model,
+                                                                        RelativeSource={RelativeSource TemplatedParent}}"
+                                                      ContentTemplate="{Binding Model.Root.Manager.AnchorableTitleTemplate,
+                                                                                RelativeSource={RelativeSource TemplatedParent}}"
+                                                      ContentTemplateSelector="{Binding Model.Root.Manager.AnchorableTitleTemplateSelector,
+                                                                                        RelativeSource={RelativeSource TemplatedParent}}" />
+                                </controls1:DropDownControlArea>
+
+
+                                <controls1:DropDownButton x:Name="MenuDropDownButton"
+                                                      Grid.Column="1"
+                                                      Width="15"
+                                                      Height="15"
+                                                      VerticalAlignment="Center"
+                                                      DropDownContextMenu="{Binding Model.Root.Manager.AnchorableContextMenu,
+                                                                                    RelativeSource={RelativeSource TemplatedParent}}"
+                                                      DropDownContextMenuDataContext="{Binding Path=LayoutItem,
+                                                                                               RelativeSource={RelativeSource TemplatedParent}}"
+                                                      Focusable="False"
+                                                      Padding="1"
+                                                      Style="{StaticResource {x:Static ToolBar.ToggleButtonStyleKey}}"
+                                                      ToolTip="{x:Static avalonDockProperties:Resources.Anchorable_CxMenu_Hint}">
+                                    <Image x:Name="PART_ImgMenuPin" Source="pack://application:,,,/Xceed.Wpf.AvalonDock.Themes.Aero;component/Images/pinmenu_black.png" />
+                                </controls1:DropDownButton>
+
+                                <Button x:Name="PART_AutoHidePin"
+                                        Grid.Column="2"
+                                        Width="15"
+                                        Height="15"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        Command="{Binding Path=LayoutItem.AutoHideCommand,
+                                                          RelativeSource={RelativeSource TemplatedParent}}"
+                                        Focusable="False"
+                                        Padding="1"
+                                        Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"
+                                        ToolTip="{x:Static avalonDockProperties:Resources.Anchorable_BtnAutoHide_Hint}"
+                                        Visibility="{Binding Path=IsEnabled,
+                                                             RelativeSource={RelativeSource Self},
+                                                             Mode=OneWay,
+                                                             Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <Image x:Name="PART_ImgAutoHidePin" Source="pack://application:,,,/Xceed.Wpf.AvalonDock.Themes.Aero;component/Images/pinautohide_black.png" />
+                                </Button>
+                                <Button x:Name="PART_HidePin"
+                                        Grid.Column="3"
+                                        Width="15"
+                                        Height="15"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        Command="{Binding Path=LayoutItem.HideCommand,
+                                                          RelativeSource={RelativeSource TemplatedParent}}"
+                                        Focusable="False"
+                                        Padding="1"
+                                        Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"
+                                        ToolTip="{x:Static avalonDockProperties:Resources.Anchorable_BtnClose_Hint}"
+                                        Visibility="{Binding Path=IsEnabled,
+                                                             RelativeSource={RelativeSource Self},
+                                                             Mode=OneWay,
+                                                             Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <Image x:Name="PART_ImgHidePin" Source="pack://application:,,,/Xceed.Wpf.AvalonDock.Themes.Aero;component/Images/pinclose_black.png" />
+                                </Button>
+
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <DataTrigger Binding="{Binding Model.IsAutoHidden, RelativeSource={RelativeSource Mode=Self}}" Value="True">
+                                <Setter TargetName="PART_AutoHidePin" Property="LayoutTransform">
+                                    <Setter.Value>
+                                        <RotateTransform Angle="90" />
+                                    </Setter.Value>
+                                </Setter>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding Model.IsActive, RelativeSource={RelativeSource Mode=Self}}" Value="True">
+                                <Setter Property="Background" Value="LightSteelBlue" />
+                            </DataTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid Background="#F6F6F6" DataContext="{Binding}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="28" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="200" />
+        </Grid.ColumnDefinitions>
+
+        <Menu x:Name="mainMenu"
+              Grid.RowSpan="2"
+              Grid.Column="0">
+            <Menu.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                    <GradientStop Offset="0.25" Color="#FFF6F6F6" />
+                    <GradientStop Offset="0.25" Color="#FFEAE8E8" />
+                    <GradientStop Offset="0.8" Color="#FFDCD9D9" />
+                    <GradientStop Offset="1" Color="#FFEFEFF2" />
+                </LinearGradientBrush>
+            </Menu.Background>
+            <MenuItem Header="_File">
+                <MenuItem Click="SaveCheckInProject_Click" Header="Save/Check in Project" />
+                <Separator />
+                <MenuItem Click="mnuReconnect_Click" Header="Reconnect to Asset Manager" />
+                <Separator />
+                <MenuItem Click="mnuFileExit_Click" Header="Exit" />
+            </MenuItem>
+
+            <MenuItem Header="_Edit">
+                <MenuItem Click="mnuEditClipboard_Click" Header="Edit Clipboard Object" />
+                <MenuItem Click="OpenUserPreferences" Header="User Preferences" />
+            </MenuItem>
+            <MenuItem Name="mnuWaveBrowser" Header="_Wave Browser" />
+            <MenuItem x:Name="buildMenu" Header="_Build" />
+            <MenuItem x:Name="metadataMenu" Header="_Metadata" />
+            <MenuItem x:Name="searchMenu" Header="_Search">
+                <MenuItem x:Name="FindObjectsMenu" Header="_Find Objects" />
+                <MenuItem Click="FindWaves_Click" Header="_Find Waves" />
+                <MenuItem Click="FindSpeechWaves_Click" Header="_Find Speech Waves" />
+            </MenuItem>
+            <MenuItem x:Name="reportsMenu" Header="_Reports" />
+            <MenuItem x:Name="windowMenu" Header="_Window">
+                <MenuItem Click="SaveLayout_Click" Header="_Save Layout" />
+                <MenuItem x:Name="loadLayoutMenu" Header="_Load Layout" />
+                <MenuItem x:Name="createBrowserMenu" Header="_Create Browser" />
+                <MenuItem x:Name="showMenu" Header="_Show" />
+            </MenuItem>
+
+            <MenuItem Header="_Help">
+                <MenuItem Click="mnuHelpAbout_Click" Header="About..." />
+            </MenuItem>
+        </Menu>
+
+        <controls:SearchTextBox Name="SearchTextBox"
+                                Grid.RowSpan="2"
+                                Grid.Column="1"
+                                Height="Auto"
+                                VerticalAlignment="Top"
+                                Panel.ZIndex="200"
+                                Background="AliceBlue"
+                                TextChanged="SearchTextBox_TextChanged" />
+
+        <xcad:DockingManager x:Name="dockManager"
+                             Grid.Row="1"
+                             Grid.ColumnSpan="2">
+            <xcad:DockingManager.Theme>
+                <themes1:Vs2013LightTheme />
+            </xcad:DockingManager.Theme>
+            <layout:LayoutRoot>
+                <layout:LayoutPanel Orientation="Vertical">
+                    <layout:LayoutPanel Orientation="Horizontal">
+                        <layout:LayoutAnchorablePane x:Name="LeftPane">
+                            <layout:LayoutAnchorable />
+                        </layout:LayoutAnchorablePane>
+                        <layout:LayoutAnchorablePane x:Name="MiddlePane">
+                            <layout:LayoutAnchorable />
+                        </layout:LayoutAnchorablePane>
+                        <layout:LayoutAnchorablePane x:Name="RightPane">
+                            <layout:LayoutAnchorable />
+                        </layout:LayoutAnchorablePane>
+                    </layout:LayoutPanel>
+                    <layout:LayoutAnchorablePane x:Name="BottomPane">
+                        <layout:LayoutAnchorable />
+                    </layout:LayoutAnchorablePane>
+                </layout:LayoutPanel>
+            </layout:LayoutRoot>
+
+        </xcad:DockingManager>
+    </Grid>
+
+</Window>

@@ -1,0 +1,283 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.50727</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{B9AE9C00-25CF-4A9C-9018-CC7AEEEF403D}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>SanScriptParser</RootNamespace>
+    <AssemblyName>Parser.SanScript</AssemblyName>
+    <StartupObject>
+    </StartupObject>
+    <RunPostBuildEvent>OnOutputUpdated</RunPostBuildEvent>
+    <SccProjectName>
+    </SccProjectName>
+    <SccLocalPath>
+    </SccLocalPath>
+    <SccAuxPath>
+    </SccAuxPath>
+    <SccProvider>
+    </SccProvider>
+    <TargetFrameworkVersion>v4.6.2</TargetFrameworkVersion>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <OldToolsVersion>2.0</OldToolsVersion>
+    <UpgradeBackupLocation />
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+  <ItemGroup>
+    <Compile Include="Ast\ActivateBlockStatement.cs" />
+    <Compile Include="Ast\AdditiveStatement.cs" />
+    <Compile Include="Ast\ArrayAccessExpression.cs" />
+    <Compile Include="Ast\AssignmentStatement.cs" />
+    <Compile Include="Ast\AstNode.cs" />
+    <Compile Include="Ast\AstVisitor.cs" />
+    <Compile Include="Ast\BinaryExpression.cs" />
+    <Compile Include="Ast\BlockStatement.cs" />
+    <Compile Include="Ast\BooleanExpression.cs" />
+    <Compile Include="Ast\BreakLoopStatement.cs" />
+    <Compile Include="Ast\BreakStatement.cs" />
+    <Compile Include="Ast\CallStatement.cs" />
+    <Compile Include="Ast\CaseBlockStatement.cs" />
+    <Compile Include="Ast\CatchExpression.cs" />
+    <Compile Include="Ast\CompilationUnit.cs" />
+    <Compile Include="Ast\ConstDefinitionStatement.cs" />
+    <Compile Include="Ast\CountOfExpression.cs" />
+    <Compile Include="Ast\DeactivateBlockStatement.cs" />
+    <Compile Include="Ast\DefaultExpression.cs" />
+    <Compile Include="Ast\DefaultStateStatement.cs" />
+    <Compile Include="Ast\EmptyStatement.cs" />
+    <Compile Include="Ast\EnumDefinitionBlockStatement.cs" />
+    <Compile Include="Ast\EnumToIntExpression.cs" />
+    <Compile Include="Ast\EventDefinitionBlockStatement.cs" />
+    <Compile Include="Ast\ExitStatement.cs" />
+    <Compile Include="Ast\Expression.cs" />
+    <Compile Include="Ast\FallthruStatement.cs" />
+    <Compile Include="Ast\FloatExpression.cs" />
+    <Compile Include="Ast\ForBlockStatement.cs" />
+    <Compile Include="Ast\ForwardEnumDeclarationStatement.cs" />
+    <Compile Include="Ast\ForwardStructDeclarationStatement.cs" />
+    <Compile Include="Ast\FuncAddrExpression.cs" />
+    <Compile Include="Ast\FuncDefinitionBlockStatement.cs" />
+    <Compile Include="Ast\GlobalsDefinitionBlockStatement.cs" />
+    <Compile Include="Ast\GlobalsStatement.cs" />
+    <Compile Include="Ast\GotoStatement.cs" />
+    <Compile Include="Ast\GotoStateStatement.cs" />
+    <Compile Include="Ast\HashEnumDefinitionBlockStatement.cs" />
+    <Compile Include="Ast\HashExpression.cs" />
+    <Compile Include="Ast\HistoryStatement.cs" />
+    <Compile Include="Ast\Identifier.cs" />
+    <Compile Include="Ast\IdentifierBlockStatement.cs" />
+    <Compile Include="Ast\IdentifierExpression.cs" />
+    <Compile Include="Ast\IdentifierStatement.cs" />
+    <Compile Include="Ast\IfBlockStatement.cs" />
+    <Compile Include="Ast\IntegerExpression.cs" />
+    <Compile Include="Ast\IntToEnumExpression.cs" />
+    <Compile Include="Ast\IntToNativeExpression.cs" />
+    <Compile Include="Ast\LabelDeclarationStatement.cs" />
+    <Compile Include="Ast\MultiLineCommentBlock.cs" />
+    <Compile Include="Ast\NativeEventDeclarationStatement.cs" />
+    <Compile Include="Ast\NativeFuncDeclarationStatement.cs" />
+    <Compile Include="Ast\NativeProcDeclarationStatement.cs" />
+    <Compile Include="Ast\NativeSubroutineDeclarationStatement.cs" />
+    <Compile Include="Ast\NativeToIntExpression.cs" />
+    <Compile Include="Ast\NativeTypeDeclarationStatement.cs" />
+    <Compile Include="Ast\NullExpression.cs" />
+    <Compile Include="Ast\NumberExpression.cs" />
+    <Compile Include="Ast\ParenthesizedExpression.cs" />
+    <Compile Include="Ast\PreprocessorMacroExpression.cs" />
+    <Compile Include="Ast\PreprocessorMacroStatement.cs" />
+    <Compile Include="Ast\ProcDefinitionBlockStatement.cs" />
+    <Compile Include="Ast\PurposeCommentBlock.cs" />
+    <Compile Include="Ast\ReLoopStatement.cs" />
+    <Compile Include="Ast\RepeatBlockStatement.cs" />
+    <Compile Include="Ast\ReturnStatement.cs" />
+    <Compile Include="Ast\SanScriptNodeType.cs" />
+    <Compile Include="Ast\ScriptBlockStatement.cs" />
+    <Compile Include="Ast\SizeOfExpression.cs" />
+    <Compile Include="Ast\StateDefinitionBlockStatement.cs" />
+    <Compile Include="Ast\Statement.cs" />
+    <Compile Include="Ast\StrictEnumDefinitionBlockStatement.cs" />
+    <Compile Include="Ast\StringExpression.cs" />
+    <Compile Include="Ast\StructDefinitionBlockStatement.cs" />
+    <Compile Include="Ast\StructMemberAccessExpression.cs" />
+    <Compile Include="Ast\SubroutineAccessExpression.cs" />
+    <Compile Include="Ast\SubroutineAccessStatement.cs" />
+    <Compile Include="Ast\SubroutineDefinitionBlockStatement.cs" />
+    <Compile Include="Ast\SwitchBlockStatement.cs" />
+    <Compile Include="Ast\ThrowStatement.cs" />
+    <Compile Include="Ast\TimestepExpression.cs" />
+    <Compile Include="Ast\TypedefFuncDeclarationStatement.cs" />
+    <Compile Include="Ast\TypedefProcDeclarationStatement.cs" />
+    <Compile Include="Ast\TypedefSubroutineDeclarationStatement.cs" />
+    <Compile Include="Ast\UsingStatement.cs" />
+    <Compile Include="Ast\VariableArrayDeclarationStatement.cs" />
+    <Compile Include="Ast\VariableDeclarationStatement.cs" />
+    <Compile Include="Ast\VariableExpression.cs" />
+    <Compile Include="Ast\VariableNonArrayDeclarationStatement.cs" />
+    <Compile Include="Ast\VectorExpression.cs" />
+    <Compile Include="Ast\WhileBlockStatement.cs" />
+    <Compile Include="SanScriptIdentifier\SanScriptConstant.cs" />
+    <Compile Include="SanScriptIdentifier\SanScriptEnum.cs" />
+    <Compile Include="SanScriptIdentifier\SanScriptEnumeration.cs" />
+    <Compile Include="SanScriptIdentifier\SanScriptIdentifierCache.cs" />
+    <Compile Include="SanScriptIdentifier\SanScriptIdentifierType.cs" />
+    <Compile Include="ParseCoordinator.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="SanScriptCompilingSettingsControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="SanScriptCompilingSettingsControl.Designer.cs">
+      <DependentUpon>SanScriptCompilingSettingsControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="SanScriptDocumentOutlineUpdater.cs" />
+    <Compile Include="SanScriptEditorSettings.cs" />
+    <Compile Include="SanScriptIdentifier\SanScriptIdentifier.cs" />
+    <Compile Include="SanScriptIdentifier\SanScriptIdentifierFile.cs" />
+    <Compile Include="SanScriptIdentifier\SanScriptIdentifierSerializer.cs" />
+    <Compile Include="SanScriptIdentifier\SanScriptIdentifierSerializerBinder.cs" />
+    <Compile Include="SanScriptIdentifier\SanScriptKeyword.cs" />
+    <Compile Include="SanScriptIdentifier\SanScriptKeywordSubroutine.cs" />
+    <Compile Include="SanScriptIdentifier\SanScriptNativeSubroutine.cs" />
+    <Compile Include="SanScriptIdentifier\SanScriptNativeType.cs" />
+    <Compile Include="SanScriptIdentifier\SanScriptState.cs" />
+    <Compile Include="SanScriptIdentifier\SanScriptStaticVariable.cs" />
+    <Compile Include="SanScriptIdentifier\SanScriptStructMember.cs" />
+    <Compile Include="SanScriptIdentifier\SanScriptStructure.cs" />
+    <Compile Include="SanScriptIdentifier\SanScriptSubroutine.cs" />
+    <Compile Include="SanScriptIdentifier\SanScriptTypedefSubroutine.cs" />
+    <Compile Include="SanScriptIdentifier\SanScriptWordOperator.cs" />
+    <Compile Include="SanScriptLanguageSettingsControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="SanScriptLanguageSettingsControl.Designer.cs">
+      <DependentUpon>SanScriptLanguageSettingsControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="SanScriptLexicalParser.cs" />
+    <Compile Include="SanScriptParserPlugin.cs" />
+    <Compile Include="SanScriptProjectResolver.cs" />
+    <Compile Include="SanScriptRecursiveDescentLexicalParser.cs" />
+    <Compile Include="SanScriptSemanticParser.cs" />
+    <Compile Include="SanScriptSyntaxLanguage.cs" />
+    <Compile Include="SanScriptToken.cs" />
+    <Compile Include="SyntaxEditorExtensions.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="ActiproSoftware.Shared.Net20">
+      <HintPath>..\..\..\..\..\..\..\3rdParty\dev\ui\ActiproSoftware\ActiproSoftware.Shared.Net20.dll</HintPath>
+    </Reference>
+    <Reference Include="ActiproSoftware.SyntaxEditor.Net20">
+      <HintPath>..\..\..\..\..\..\..\3rdParty\dev\ui\ActiproSoftware\ActiproSoftware.SyntaxEditor.Net20.dll</HintPath>
+    </Reference>
+    <Reference Include="ActiproSoftware.WinUICore.Net20">
+      <HintPath>..\..\..\..\..\..\..\3rdParty\dev\ui\ActiproSoftware\ActiproSoftware.WinUICore.Net20.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.XML" />
+  </ItemGroup>
+  <PropertyGroup>
+    <PostBuildEvent>xcopy $(TargetDir). $(SolutionDir)\ui\rag\ragTray\$(OutDir)Plugins /I /Y
+xcopy $(TargetDir). $(SolutionDir)\ui\rag\rag\$(OutDir)Plugins /I /Y</PostBuildEvent>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="ActiproSoftware.SanScript.Grammar.xml">
+      <SubType>Designer</SubType>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\base\tools\libs\RSG.Base\RSG.Base.csproj">
+      <Project>{b7441053-e1c0-47de-b9b1-3b1e8f1f46ee}</Project>
+      <Name>RSG.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\base\tools\libs\RSG.Configuration\RSG.Configuration.csproj">
+      <Project>{b1b3a5e2-b31a-4801-86f9-561fd0c3f873}</Project>
+      <Name>RSG.Configuration</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\base\tools\libs\RSG.Platform\RSG.Platform.csproj">
+      <Project>{275acb60-6c3d-4bf1-a0e0-ea2475e3f2b4}</Project>
+      <Name>RSG.Platform</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\ragScriptEditor2\ragScriptEditorShared\ragScriptEditorShared.csproj">
+      <Project>{04B912B1-93D9-4C6D-A554-2B81F6C86ADD}</Project>
+      <Name>ragScriptEditorShared</Name>
+      <Private>False</Private>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="SanScriptCompilingSettingsControl.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>SanScriptCompilingSettingsControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SanScriptLanguageSettingsControl.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>SanScriptLanguageSettingsControl.cs</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1 Client Profile</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Windows.Installer.3.1">
+      <Visible>False</Visible>
+      <ProductName>Windows Installer 3.1</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+</Project>

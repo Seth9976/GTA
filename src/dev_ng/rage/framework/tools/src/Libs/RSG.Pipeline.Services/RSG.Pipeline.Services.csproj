@@ -1,0 +1,270 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{4AF854CD-9D6A-475A-8FD8-11CFCFEE76BF}</ProjectGuid>
+    <OutputType>library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RSG.Pipeline.Services</RootNamespace>
+    <AssemblyName>RSG.Pipeline.Services</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <TargetFrameworkProfile>
+    </TargetFrameworkProfile>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Management" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Animation\DictionaryItemCollection.cs" />
+    <Compile Include="Animation\DictionaryModManager.cs" />
+    <Compile Include="Animation\DictionaryUnit.cs" />
+    <Compile Include="Animation\DictionaryUnitCollection.cs" />
+    <Compile Include="Animation\DirectoryServices.cs" />
+    <Compile Include="Animation\Group.cs" />
+    <Compile Include="Animation\GroupCollection.cs" />
+    <Compile Include="Animation\GroupFactory.cs" />
+    <Compile Include="Animation\IDictionaryUnit.cs" />
+    <Compile Include="AssetPack\AssetPackDirectory.cs" />
+    <Compile Include="AssetPack\AssetPackFile.cs" />
+    <Compile Include="AssetPack\AssetPackScheduleBuilder.cs" />
+    <Compile Include="AssetPack\AssetPackScheduleFile.cs" />
+    <Compile Include="AssetPack\AssetPackZipArchive.cs" />
+    <Compile Include="AssetProcessor\AssetProcessorConfig.cs" />
+    <Compile Include="AssetProcessor\AssetProcessorHelper.cs" />
+    <Compile Include="AssetProcessor\AssetProcessorTask.cs" />
+    <Compile Include="AssetProcessor\Operation.cs" />
+    <Compile Include="BoundsProcessor\BoundsProcessorConfig.cs" />
+    <Compile Include="BoundsProcessor\BoundsProcessorInput.cs" />
+    <Compile Include="BoundsProcessor\BoundsProcessorOptions.cs" />
+    <Compile Include="BoundsProcessor\BoundsProcessorOutput.cs" />
+    <Compile Include="BoundsProcessor\BoundsProcessorTask.cs" />
+    <Compile Include="Cache.cs" />
+    <Compile Include="CollisionProcessor\CollisionProcessorConfig.cs" />
+    <Compile Include="CollisionProcessor\CollisionProcessorTask.cs" />
+    <Compile Include="CollisionProcessor\Operation.cs" />
+    <Compile Include="Command.cs" />
+    <Compile Include="Email.cs" />
+    <Compile Include="ExceptionDialog.cs" />
+    <Compile Include="InstancePlacement\BoundsEntry.cs" />
+    <Compile Include="InstancePlacement\BoundsPartition.cs" />
+    <Compile Include="InstancePlacement\BoundsProcessing.cs" />
+    <Compile Include="InstancePlacement\InstancePlacementManifest.cs" />
+    <Compile Include="InstancePlacement\InstancePlacementStats.cs" />
+    <Compile Include="InstancePlacement\InstanceTexture.cs" />
+    <Compile Include="InstancePlacement\OptimisedBound.cs" />
+    <Compile Include="InstancePlacement\TextureMetadata.cs" />
+    <Compile Include="Materials\ShaderPreset.cs" />
+    <Compile Include="LogParsing.cs" />
+    <Compile Include="Machine.cs" />
+    <Compile Include="MessageBox.cs" />
+    <Compile Include="Metadata\ArchetypeCollection.cs" />
+    <Compile Include="Metadata\InstancePlacementSerialiserConfig.cs" />
+    <Compile Include="Metadata\Manifest.cs" />
+    <Compile Include="Metadata\MapMetadataSerialiserConfig.cs" />
+    <Compile Include="Metadata\MapMetadataSerialiserDependency.cs" />
+    <Compile Include="Metadata\MapMetadataSerialiserInput.cs" />
+    <Compile Include="Metadata\MapMetadataSerialiserMergeInputGroup.cs" />
+    <Compile Include="Metadata\MapMetadataSerialiserMergeTask.cs" />
+    <Compile Include="Metadata\MapMetadataSerialiserOptions.cs" />
+    <Compile Include="Metadata\MapMetadataSerialiserOutput.cs" />
+    <Compile Include="Metadata\MapMetadataSerialiserTask.cs" />
+    <Compile Include="Metadata\MapMetadataSerialiserTaskBase.cs" />
+    <Compile Include="Platform\Manifest\BoundsAdditions.cs" />
+    <Compile Include="Platform\Manifest\HDTXDAssetBinding.cs" />
+    <Compile Include="Platform\Manifest\IMAPGroupBounds.cs" />
+    <Compile Include="Platform\Manifest\IMAPGroupMapData.cs" />
+    <Compile Include="Platform\Manifest\InteriorBounds.cs" />
+    <Compile Include="Platform\Manifest\MetadataDependency.cs" />
+    <Compile Include="Platform\Manifest\IMAPGroup.cs" />
+    <Compile Include="Platform\Manifest\ManifestFile.cs" />
+    <Compile Include="Platform\Manifest\MapExportAdditions.cs" />
+    <Compile Include="Platform\PlatformPathConversion.cs" />
+    <Compile Include="Platform\PlatformProcessBuilder.cs" />
+    <Compile Include="Platform\Ragebuilder.cs" />
+    <Compile Include="Platform\RagePacket.cs" />
+    <Compile Include="Platform\ResourceStatsLogFile.cs" />
+    <Compile Include="Platform\Rpf.cs" />
+    <Compile Include="Platform\RpfSort.cs" />
+    <Compile Include="Platform\RpfSortComparer.cs" />
+    <Compile Include="Platform\Texture\CachedSpecification.cs" />
+    <Compile Include="Platform\Texture\IResourceTexture.cs" />
+    <Compile Include="Platform\Texture\ISourceTexture.cs" />
+    <Compile Include="Platform\Texture\ISpecification.cs" />
+    <Compile Include="Platform\Texture\ResourceTexture.cs" />
+    <Compile Include="Platform\Texture\SourceTexture.cs" />
+    <Compile Include="Platform\Texture\Specification.cs" />
+    <Compile Include="Platform\Texture\SpecificationFactory.cs" />
+    <Compile Include="ProcessorBase.cs" />
+    <Compile Include="ProcessorBase2.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ProcessResolver.cs" />
+    <Compile Include="ProgressBox.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Compile Include="Rage\ILodDescription.cs" />
+    <Compile Include="Rage\LodDescription.cs" />
+    <Compile Include="Rage\LodHierarchyBuilder.cs" />
+    <Compile Include="Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Materials\Texture.cs" />
+    <Compile Include="XGEFactory.cs" />
+    <Compile Include="XGEUtil.cs" />
+    <Compile Include="Zip.cs" />
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <AppDesigner Include="Properties\" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\..\..\..\..\..\3rdParty\dev\cli\DotNetZip\Zip Partial DLL\Zip Partial DLL.csproj">
+      <Project>{D3B0AD67-44D8-4B3D-BED9-CE1FD6DE2C5A}</Project>
+      <Name>Zip Partial DLL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\..\..\..\3rdParty\dev\cli\DotNetZip\Zlib\ZlibDotNet.csproj">
+      <Project>{9816BA86-9250-4C00-A912-25F07F8677D1}</Project>
+      <Name>ZlibDotNet</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\..\..\..\3rdParty\dev\cli\Mvp.Xml-2.3\Mvp.Xml.csproj">
+      <Project>{18BF6149-933D-4B41-8262-C6762D7A6664}</Project>
+      <Name>Mvp.Xml</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Base.Configuration\RSG.Base.Configuration.csproj">
+      <Project>{7FF0F5E8-A94B-49A4-B659-9E3E5FC34CF7}</Project>
+      <Name>RSG.Base.Configuration</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Base\RSG.Base.csproj">
+      <Project>{B7441053-E1C0-47DE-B9B1-3B1E8F1F46EE}</Project>
+      <Name>RSG.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Bounds\RSG.Bounds.csproj">
+      <Project>{4fffb39c-4961-413a-bdef-6fb635a8de44}</Project>
+      <Name>RSG.Bounds</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Interop.Microsoft\RSG.Interop.Microsoft.csproj">
+      <Project>{d60a927e-ab34-4307-b06f-c075f349ad0d}</Project>
+      <Name>RSG.Interop.Microsoft</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.ManagedRage\RSG.ManagedRage_2010.vcxproj">
+      <Project>{404D5117-34D5-4042-AA44-D085BDB91CBF}</Project>
+      <Name>RSG.ManagedRage %28Visual Studio 2010%29</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Metadata\RSG.Metadata.csproj">
+      <Project>{385C20AD-6D6C-47DD-9584-468D1EAC2858}</Project>
+      <Name>RSG.Metadata</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Platform\RSG.Platform.csproj">
+      <Project>{275ACB60-6C3D-4BF1-A0E0-EA2475E3F2B4}</Project>
+      <Name>RSG.Platform</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Rage\RSG.Rage.csproj">
+      <Project>{8ff44b33-f55d-43b7-80c0-faf08aa65f74}</Project>
+      <Name>RSG.Rage</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.SourceControl.Perforce\RSG.SourceControl.Perforce.csproj">
+      <Project>{85D9F36D-4706-4D3E-9C4B-D7FB4A7A830D}</Project>
+      <Name>RSG.SourceControl.Perforce</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\ui\libs\RSG.Base.Editor\RSG.Base.Editor.csproj">
+      <Project>{BC3CD024-C941-417B-895B-A4AC8679F4E4}</Project>
+      <Name>RSG.Base.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\ui\libs\RSG.Base.Windows\RSG.Base.Windows.csproj">
+      <Project>{4B2601C3-4665-43DC-ACDA-4877A2317B02}</Project>
+      <Name>RSG.Base.Windows</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Models\RSG.Model.Statistics\RSG.Model.Statistics.csproj">
+      <Project>{491A6E0C-19BE-4D29-8357-2E6293020972}</Project>
+      <Name>RSG.Model.Statistics</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Interop.Incredibuild\RSG.Interop.Incredibuild.csproj">
+      <Project>{5DF85F3F-A738-48AE-B429-62DB6A7D66A8}</Project>
+      <Name>RSG.Interop.Incredibuild</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RSG.Pipeline.Content\RSG.Pipeline.Content.csproj">
+      <Project>{28AF7948-04DC-46BD-A276-0CD96EB67BE9}</Project>
+      <Name>RSG.Pipeline.Content</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RSG.Pipeline.Core\RSG.Pipeline.Core.csproj">
+      <Project>{33E5B420-02EA-4A0D-A642-A098A055413D}</Project>
+      <Name>RSG.Pipeline.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RSG.SceneXml\RSG.SceneXml.csproj">
+      <Project>{e4058f19-0739-47bb-baae-fc094c7ec4a9}</Project>
+      <Name>RSG.SceneXml</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PostBuildEvent>
+    </PostBuildEvent>
+  </PropertyGroup>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

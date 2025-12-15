@@ -1,0 +1,448 @@
+3$@@Overview$DTX_SECTION_NOT_FILLED_IN
+3$@@Components$DTX_SECTION_NOT_FILLED_IN
+3$@@Relationships$DTX_SECTION_NOT_FILLED_IN
+3$@@Working Examples$DTX_SECTION_NOT_FILLED_IN
+3$Working$POSSIBLE_STRAY_TOPIC
+1$rage$FUNC_PARAM_NO_DESC
+    2$rage::GeoNormalRoomPortalInstanceLoader::InitRoomPortalGeoLoader@GeoCoreManager &$FUNC_PARAM_NO_DESC
+    2$rage::GeoVisibleNode::GeoVisibleNode@datResource &$FUNC_PARAM_NO_DESC
+    2$rage::GeoVisibleNode::LoadFromGeosTree@const parTreeNode &$FUNC_PARAM_NO_DESC
+    2$rage::rmpBound::GetSphereRadius@void@const$FUNC_PARAM_NO_DESC
+    2$rage::rmpBound::MakeBounds@const Matrix44 &@const Vector3&@float$FUNC_PARAM_NO_DESC
+    2$rage::rmpBound::MakeBounds@const Vector3 &@const Vector3 &@const Matrix34&$FUNC_PARAM_NO_DESC
+    2$rage::rmpBound::MakeBounds@mshMesh &@const Matrix34 &$FUNC_PARAM_NO_DESC
+    2$rage::rmpNode::AddToOctree@rmpOctreeBase &$FUNC_PARAM_NO_DESC
+    2$rage::rmpNode::ClearFlagBit@int$FUNC_PARAM_NO_DESC
+    2$rage::rmpNode::ClearFlagBits@u32$FUNC_PARAM_NO_DESC
+    2$rage::rmpNode::HasFlags@u32@const$FUNC_PARAM_NO_DESC
+    2$rage::rmpNode::IsFlagBitSet@int@const$FUNC_PARAM_NO_DESC
+    2$rage::rmpNode::SetFlagBit@int$FUNC_PARAM_NO_DESC
+    2$rage::rmpNode::SetFlagBits@u32$FUNC_PARAM_NO_DESC
+    2$rage::rmpNode::SetFlags@u32$FUNC_PARAM_NO_DESC
+    2$rage::rmpNode::SetPrimaryRoom@rmpRoom *$FUNC_PARAM_NO_DESC
+    2$rage::rmpNode::ToggleFlagBit@int$FUNC_PARAM_NO_DESC
+    2$rage::rmpNode::WasVisibleWithin@float@const$FUNC_PARAM_NO_DESC
+    2$rage::rmpOctree::AddToDrawListRecursively@rmpOctreeQuery *RESTRICT@bool@void *$FUNC_PARAM_NO_DESC
+    2$rage::rmpOctree::BuildRecursively@int@rmpNode **@float@int@float@int@rmpPortal **$FUNC_PARAM_NO_DESC
+    2$rage::rmpOctree::FindBestFitCell@const spdSphere &$FUNC_PARAM_NO_DESC
+    2$rage::rmpOctree::GetCellIndex@Vector3::Vector3Param@const$FUNC_PARAM_NO_DESC
+    2$rage::rmpOctree::GetChild@int@const$FUNC_PARAM_NO_DESC
+    2$rage::rmpOctree::RecursivelyGetNumCells@void@const$FUNC_PARAM_NO_DESC
+    2$rage::rmpOctree::RecursivelyGetNumObjects@void@const$FUNC_PARAM_NO_DESC
+    2$rage::rmpOctree::UnbuildRecursively@void$FUNC_PARAM_NO_DESC
+    2$rage::rmpOctreeBase::CellContains@const spdSphere &@const$FUNC_PARAM_NO_DESC
+    2$rage::rmpOctreeBase::IsLeaf@void@const$FUNC_PARAM_NO_DESC
+    2$rage::rmpOctreeBase::RecentlyVisible@const int@const$FUNC_PARAM_NO_DESC
+    2$rage::rmpOctreeBase::SetUserData@void *$FUNC_PARAM_NO_DESC
+    2$rage::rmpOctreeBase::WasVisibleLastFrame@void@const$FUNC_PARAM_NO_DESC
+    2$rage::rmpOctreeContainer::AddToDrawList@rmpOctreeQuery *RESTRICT$FUNC_PARAM_NO_DESC
+    2$rage::rmpOctreeContainer::Build@const rmpOctreeNodeList &@float@float@const rmpPortalList *@const Vector3 *@const Vector3 *$FUNC_PARAM_NO_DESC
+    2$rage::rmpOctreeContainer::CheckAllMovables@void@const$FUNC_PARAM_NO_DESC
+    2$rage::rmpOctreeContainer::DrawDebug@Vector3::Vector3Param@const spdShaft &@const$FUNC_PARAM_NO_DESC
+    2$rage::rmpOctreeContainer::FindBestFitCell@const spdSphere &$FUNC_PARAM_NO_DESC
+    2$rage::rmpOctreeContainer::GetRootNode@void$FUNC_PARAM_NO_DESC
+    2$rage::rmpOctreeContainer::GetWithinSphere@rmpOctreeSphereQuery *RESTRICT$FUNC_PARAM_NO_DESC
+    2$rage::rmpOctreeContainer::IsBuilt@void@const$FUNC_PARAM_NO_DESC
+    2$rage::rmpOctreeContainer::RemoveAllMovables@void$FUNC_PARAM_NO_DESC
+    2$rage::rmpOctreeContainer::Unbuild@void$FUNC_PARAM_NO_DESC
+    2$rage::rmpOctreeContainer::UpdateMovableObject@rmpNode &$FUNC_PARAM_NO_DESC
+    2$rage::rmpOctreeContainerBase::AddWidgets@bkBank &$FUNC_PARAM_NO_DESC
+    2$rage::rmpOctreeContainerBase::CheckAllMovables@void@const$FUNC_PARAM_NO_DESC
+    2$rage::rmpOctreeContainerBase::FindBestFitCell@const spdSphere &$FUNC_PARAM_NO_DESC
+    2$rage::rmpOctreeContainerBase::GetWithinSphere@rmpOctreeSphereQuery *RESTRICT$FUNC_PARAM_NO_DESC
+    2$rage::rmpOctreeContainerBase::InsertMovableObject@rmpNode &UNUSED_PARAMmovable$FUNC_PARAM_NO_DESC
+    2$rage::rmpOctreeContainerBase::RemoveMovableObject@rmpNode &UNUSED_PARAMmovable$FUNC_PARAM_NO_DESC
+    2$rage::rmpOctreeContainerBase::UpdateMovableObject@rmpNode &UNUSED_PARAMmovable$FUNC_PARAM_NO_DESC
+    2$rage::rmpOctreeQuery::=@const rmpOctreeQuery &UNUSED_PARAMs$FUNC_PARAM_NO_DESC
+    2$rage::rmpOctreeSphereQuery::=@const rmpOctreeSphereQuery &UNUSED_PARAMs$FUNC_PARAM_NO_DESC
+    2$rage::rmpPortal::AppendBackRoomNodes@atArray<rmpNode*>&$FUNC_PARAM_NO_DESC
+    2$rage::rmpPortal::AppendFrontRoomNodes@atArray<rmpNode*>&$FUNC_PARAM_NO_DESC
+    2$rage::rmpPortal::CanBeSeenThrough@const spdShaft &@const$FUNC_PARAM_NO_DESC
+    2$rage::rmpPortal::LoadData@fiAsciiTokenizer &$FUNC_PARAM_NO_DESC
+    2$rage::rmpPortal::SetBackRoom@rmpRoom *$FUNC_PARAM_NO_DESC
+    2$rage::rmpPortal::SetDebugName@const char *$FUNC_PARAM_NO_DESC
+    2$rage::rmpPortal::SetFrontRoom@rmpRoom *$FUNC_PARAM_NO_DESC
+    2$rage::rmpPortal::ShowDebugInfo@const class spdShaft &@const$FUNC_PARAM_NO_DESC
+    2$rage::rmpRoom::AppendRoomNodes@atArray<rmpNode*>&$FUNC_PARAM_NO_DESC
+    2$rage::rmpRoom::SetDebugName@const char *$FUNC_PARAM_NO_DESC
+    2$rage::rmpRoom::SetDebugName@const char *UNUSED_PARAMname$FUNC_PARAM_NO_DESC
+    2$rage::rmpRoom::SetDebugRscName@const char *$FUNC_PARAM_NO_DESC
+    2$rage::rmpRoom::SetDebugRscName@const char *UNUSED_PARAMname$FUNC_PARAM_NO_DESC
+    2$rage::rmpWorld::AddWidgets@bkBank &$FUNC_PARAM_NO_DESC
+    2$rage::rmpWorld::ComputeOctree@const Vector3 *@const Vector3 *$FUNC_PARAM_NO_DESC
+    2$rage::rmpWorld::InitClass@bool$FUNC_PARAM_NO_DESC
+    2$rage::rmpWorld::InsertFromGEO@GeoRoomPortalInstance &$FUNC_PARAM_NO_DESC
+    2$rage::rmpWorld::InsertMovableObject@rmpNode*$FUNC_PARAM_NO_DESC
+    2$rage::rmpWorld::InsertMovableWorldObject@rmpNode*$FUNC_PARAM_NO_DESC
+    2$rage::rmpWorld::InsertStaticObject@rmpNode*@bool@rmpRoom *$FUNC_PARAM_NO_DESC
+    2$rage::rmpWorld::InsertStaticWorldObject@rmpNode *$FUNC_PARAM_NO_DESC
+    2$rage::rmpWorld::LoadPortalFile@const char *$FUNC_PARAM_NO_DESC
+    2$rage::rmpWorld::LoadRoomFile@const char *$FUNC_PARAM_NO_DESC
+    2$rage::rmpWorld::QueryVisibleNodes@const spdShaft *RESTRICT@atArray<rmpPortal*>&@atArray<rmpPortal*>&@atArray<rmpNode*>&@u32@bool@bool$FUNC_PARAM_NO_DESC
+    2$rage::rmpWorld::QueryVisiblePortals@const spdShaft *RESTRICT@atArray<rmpPortal*>&@atArray<rmpPortal*>&$FUNC_PARAM_NO_DESC
+    2$rage::rmpWorld::RemoveMovableObject@rmpNode*$FUNC_PARAM_NO_DESC
+    2$rage::rmpWorld::RemoveStaticObject@rmpNode*$FUNC_PARAM_NO_DESC
+    2$rage::rmpWorld::ShutdownClass@void$FUNC_PARAM_NO_DESC
+    2$rage::rmpWorld::UpdateMovableObject@rmpNode *$FUNC_PARAM_NO_DESC
+1$rage$FUNC_PARAM_NO_NAME
+    2$rage::GeoNormalRoomPortalInstanceLoader::InitRoomPortalGeoLoader@GeoCoreManager &$FUNC_PARAM_NO_NAME
+    2$rage::GeoVisibleNode::GeoVisibleNode@datResource &$FUNC_PARAM_NO_NAME
+    2$rage::GeoVisibleNode::LoadFromGeosTree@const parTreeNode &$FUNC_PARAM_NO_NAME
+    2$rage::rmpBound::GetSphereRadius@void@const$FUNC_PARAM_NO_NAME
+    2$rage::rmpBound::MakeBounds@const Matrix44 &@const Vector3&@float$FUNC_PARAM_NO_NAME
+    2$rage::rmpBound::MakeBounds@const Vector3 &@const Vector3 &@const Matrix34&$FUNC_PARAM_NO_NAME
+    2$rage::rmpBound::MakeBounds@mshMesh &@const Matrix34 &$FUNC_PARAM_NO_NAME
+    2$rage::rmpNode::AddToOctree@rmpOctreeBase &$FUNC_PARAM_NO_NAME
+    2$rage::rmpNode::ClearFlagBit@int$FUNC_PARAM_NO_NAME
+    2$rage::rmpNode::ClearFlagBits@u32$FUNC_PARAM_NO_NAME
+    2$rage::rmpNode::HasFlags@u32@const$FUNC_PARAM_NO_NAME
+    2$rage::rmpNode::IsFlagBitSet@int@const$FUNC_PARAM_NO_NAME
+    2$rage::rmpNode::SetFlagBit@int$FUNC_PARAM_NO_NAME
+    2$rage::rmpNode::SetFlagBits@u32$FUNC_PARAM_NO_NAME
+    2$rage::rmpNode::SetFlags@u32$FUNC_PARAM_NO_NAME
+    2$rage::rmpNode::SetPrimaryRoom@rmpRoom *$FUNC_PARAM_NO_NAME
+    2$rage::rmpNode::ToggleFlagBit@int$FUNC_PARAM_NO_NAME
+    2$rage::rmpNode::WasVisibleWithin@float@const$FUNC_PARAM_NO_NAME
+    2$rage::rmpOctree::FindBestFitCell@const spdSphere &$FUNC_PARAM_NO_NAME
+    2$rage::rmpOctree::GetCellIndex@Vector3::Vector3Param@const$FUNC_PARAM_NO_NAME
+    2$rage::rmpOctree::GetChild@int@const$FUNC_PARAM_NO_NAME
+    2$rage::rmpOctree::RecursivelyGetNumCells@void@const$FUNC_PARAM_NO_NAME
+    2$rage::rmpOctree::RecursivelyGetNumObjects@void@const$FUNC_PARAM_NO_NAME
+    2$rage::rmpOctree::UnbuildRecursively@void$FUNC_PARAM_NO_NAME
+    2$rage::rmpOctreeBase::CellContains@const spdSphere &@const$FUNC_PARAM_NO_NAME
+    2$rage::rmpOctreeBase::IsLeaf@void@const$FUNC_PARAM_NO_NAME
+    2$rage::rmpOctreeBase::RecentlyVisible@const int@const$FUNC_PARAM_NO_NAME
+    2$rage::rmpOctreeBase::SetUserData@void *$FUNC_PARAM_NO_NAME
+    2$rage::rmpOctreeBase::WasVisibleLastFrame@void@const$FUNC_PARAM_NO_NAME
+    2$rage::rmpOctreeContainer::Build@const rmpOctreeNodeList &@float@float@const rmpPortalList *@const Vector3 *@const Vector3 *$FUNC_PARAM_NO_NAME
+    2$rage::rmpOctreeContainer::CheckAllMovables@void@const$FUNC_PARAM_NO_NAME
+    2$rage::rmpOctreeContainer::DrawDebug@Vector3::Vector3Param@const spdShaft &@const$FUNC_PARAM_NO_NAME
+    2$rage::rmpOctreeContainer::FindBestFitCell@const spdSphere &$FUNC_PARAM_NO_NAME
+    2$rage::rmpOctreeContainer::GetRootNode@void$FUNC_PARAM_NO_NAME
+    2$rage::rmpOctreeContainer::GetWithinSphere@rmpOctreeSphereQuery *RESTRICT$FUNC_PARAM_NO_NAME
+    2$rage::rmpOctreeContainer::IsBuilt@void@const$FUNC_PARAM_NO_NAME
+    2$rage::rmpOctreeContainer::RemoveAllMovables@void$FUNC_PARAM_NO_NAME
+    2$rage::rmpOctreeContainer::Unbuild@void$FUNC_PARAM_NO_NAME
+    2$rage::rmpOctreeContainer::UpdateMovableObject@rmpNode &$FUNC_PARAM_NO_NAME
+    2$rage::rmpOctreeContainerBase::AddWidgets@bkBank &$FUNC_PARAM_NO_NAME
+    2$rage::rmpOctreeContainerBase::CheckAllMovables@void@const$FUNC_PARAM_NO_NAME
+    2$rage::rmpOctreeContainerBase::FindBestFitCell@const spdSphere &$FUNC_PARAM_NO_NAME
+    2$rage::rmpOctreeContainerBase::GetWithinSphere@rmpOctreeSphereQuery *RESTRICT$FUNC_PARAM_NO_NAME
+    2$rage::rmpOctreeContainerBase::InsertMovableObject@rmpNode &UNUSED_PARAMmovable$FUNC_PARAM_NO_NAME
+    2$rage::rmpOctreeContainerBase::RemoveMovableObject@rmpNode &UNUSED_PARAMmovable$FUNC_PARAM_NO_NAME
+    2$rage::rmpOctreeContainerBase::UpdateMovableObject@rmpNode &UNUSED_PARAMmovable$FUNC_PARAM_NO_NAME
+    2$rage::rmpOctreeQuery::=@const rmpOctreeQuery &UNUSED_PARAMs$FUNC_PARAM_NO_NAME
+    2$rage::rmpOctreeSphereQuery::=@const rmpOctreeSphereQuery &UNUSED_PARAMs$FUNC_PARAM_NO_NAME
+    2$rage::rmpPortal::AppendBackRoomNodes@atArray<rmpNode*>&$FUNC_PARAM_NO_NAME
+    2$rage::rmpPortal::AppendFrontRoomNodes@atArray<rmpNode*>&$FUNC_PARAM_NO_NAME
+    2$rage::rmpPortal::CanBeSeenThrough@const spdShaft &@const$FUNC_PARAM_NO_NAME
+    2$rage::rmpPortal::LoadData@fiAsciiTokenizer &$FUNC_PARAM_NO_NAME
+    2$rage::rmpPortal::SetBackRoom@rmpRoom *$FUNC_PARAM_NO_NAME
+    2$rage::rmpPortal::SetDebugName@const char *$FUNC_PARAM_NO_NAME
+    2$rage::rmpPortal::SetFrontRoom@rmpRoom *$FUNC_PARAM_NO_NAME
+    2$rage::rmpPortal::ShowDebugInfo@const class spdShaft &@const$FUNC_PARAM_NO_NAME
+    2$rage::rmpRoom::AppendRoomNodes@atArray<rmpNode*>&$FUNC_PARAM_NO_NAME
+    2$rage::rmpRoom::SetDebugName@const char *$FUNC_PARAM_NO_NAME
+    2$rage::rmpRoom::SetDebugName@const char *UNUSED_PARAMname$FUNC_PARAM_NO_NAME
+    2$rage::rmpRoom::SetDebugRscName@const char *$FUNC_PARAM_NO_NAME
+    2$rage::rmpRoom::SetDebugRscName@const char *UNUSED_PARAMname$FUNC_PARAM_NO_NAME
+    2$rage::rmpWorld::AddWidgets@bkBank &$FUNC_PARAM_NO_NAME
+    2$rage::rmpWorld::ComputeOctree@const Vector3 *@const Vector3 *$FUNC_PARAM_NO_NAME
+    2$rage::rmpWorld::InitClass@bool$FUNC_PARAM_NO_NAME
+    2$rage::rmpWorld::InsertFromGEO@GeoRoomPortalInstance &$FUNC_PARAM_NO_NAME
+    2$rage::rmpWorld::InsertMovableObject@rmpNode*$FUNC_PARAM_NO_NAME
+    2$rage::rmpWorld::InsertMovableWorldObject@rmpNode*$FUNC_PARAM_NO_NAME
+    2$rage::rmpWorld::InsertStaticWorldObject@rmpNode *$FUNC_PARAM_NO_NAME
+    2$rage::rmpWorld::LoadPortalFile@const char *$FUNC_PARAM_NO_NAME
+    2$rage::rmpWorld::LoadRoomFile@const char *$FUNC_PARAM_NO_NAME
+    2$rage::rmpWorld::QueryVisibleNodes@const spdShaft *RESTRICT@atArray<rmpPortal*>&@atArray<rmpPortal*>&@atArray<rmpNode*>&@u32@bool@bool$FUNC_PARAM_NO_NAME
+    2$rage::rmpWorld::QueryVisiblePortals@const spdShaft *RESTRICT@atArray<rmpPortal*>&@atArray<rmpPortal*>&$FUNC_PARAM_NO_NAME
+    2$rage::rmpWorld::RemoveMovableObject@rmpNode*$FUNC_PARAM_NO_NAME
+    2$rage::rmpWorld::RemoveStaticObject@rmpNode*$FUNC_PARAM_NO_NAME
+    2$rage::rmpWorld::ShutdownClass@void$FUNC_PARAM_NO_NAME
+    2$rage::rmpWorld::UpdateMovableObject@rmpNode *$FUNC_PARAM_NO_NAME
+1$rage$FUNC_RETURN_VAL_NO_DESC
+    2$rage::GeoNormalRoomPortalInstanceLoader::InitRoomPortalGeoLoader@GeoCoreManager &$FUNC_RETURN_VAL_NO_DESC
+    2$rage::GeoRoomPortalMeshInstance::Release@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rmpBound::GetSphereRadius@void@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rmpNode::ClearAddMarkers$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rmpNode::GetFlags@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rmpNode::IsFlagBitSet@int@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rmpOctreeContainer::CheckAllMovables@void@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rmpOctreeContainer::UpdateMovableObject@rmpNode &$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rmpOctreeContainerBase::GetWithinSphere@rmpOctreeSphereQuery *RESTRICT$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rmpOctreeContainerBase::InsertMovableObject@rmpNode &UNUSED_PARAMmovable$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rmpOctreeContainerBase::RemoveMovableObject@rmpNode &UNUSED_PARAMmovable$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rmpOctreeContainerBase::UpdateMovableObject@rmpNode &UNUSED_PARAMmovable$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rmpOctreeQuery::=@const rmpOctreeQuery &UNUSED_PARAMs$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rmpOctreeSphereQuery::=@const rmpOctreeSphereQuery &UNUSED_PARAMs$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rmpPortal::AppendBackRoomNodes@atArray<rmpNode*>&$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rmpPortal::Release@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rmpRoom::Release@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rmpWorld::Init$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rmpWorld::InitClass@bool$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rmpWorld::InsertMovableWorldObject@rmpNode*$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rmpWorld::Load@const char *$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rmpWorld::LoadPortalFile@const char *$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rmpWorld::LoadRoomFile@const char *$FUNC_RETURN_VAL_NO_DESC
+    2$rage::rmpWorld::ShutdownClass@void$FUNC_RETURN_VAL_NO_DESC
+1$rage$SYMBOL_NO_DESC
+    2$rage::GeoNormalRoomPortalInstanceLoader::LoadInstance@rage::GeoCoreManager&@const char*@rage::parTreeNode&@GeoTypeLoaderContext *$SYMBOL_NO_DESC
+    2$rage::GeoNormalRoomPortalTypeLoader::LoadType@rage::GeoCoreManager&@const char*@rage::parTreeNode&@GeoTypeLoaderContext *$SYMBOL_NO_DESC
+    2$rage::GeoNormalRoomPortalTypeLoader::sm_PortalTemplateName$SYMBOL_NO_DESC
+    2$rage::GeoRoomPortalInstance::DECLARE_PLACE@GeoRoomPortalInstance$SYMBOL_NO_DESC
+    2$rage::GeoRoomPortalInstance::DeclareStruct@datTypeStruct &$SYMBOL_NO_DESC
+    2$rage::GeoRoomPortalInstance::enum@1::RORC_VERSION$SYMBOL_NO_DESC
+    2$rage::GeoRoomPortalInstance::GeoRoomPortalInstance$SYMBOL_NO_DESC
+    2$rage::GeoRoomPortalInstance::GeoRoomPortalInstance@datResource &$SYMBOL_NO_DESC
+    2$rage::GeoRoomPortalInstance::m_Portals$SYMBOL_NO_DESC
+    2$rage::GeoRoomPortalInstance::m_Rooms$SYMBOL_NO_DESC
+    2$rage::GeoRoomPortalInstanceManager::AddInstance@rage::GeoInstanceBase&$SYMBOL_NO_DESC
+    2$rage::GeoRoomPortalMeshInstance::DECLARE_PLACE@GeoRoomPortalMeshInstance$SYMBOL_NO_DESC
+    2$rage::GeoRoomPortalMeshInstance::DeclareStruct@datTypeStruct &$SYMBOL_NO_DESC
+    2$rage::GeoRoomPortalMeshInstance::enum@1::RORC_VERSION$SYMBOL_NO_DESC
+    2$rage::GeoRoomPortalMeshInstance::GeoRoomPortalMeshInstance$SYMBOL_NO_DESC
+    2$rage::GeoRoomPortalMeshInstance::GeoRoomPortalMeshInstance@datResource &$SYMBOL_NO_DESC
+    2$rage::GeoRoomPortalMeshInstance::m_Pad1$SYMBOL_NO_DESC
+    2$rage::GeoRoomPortalMeshInstance::m_Pad2$SYMBOL_NO_DESC
+    2$rage::GeoRoomPortalMeshInstance::m_Pad3$SYMBOL_NO_DESC
+    2$rage::GeoRoomPortalMeshInstance::m_Type$SYMBOL_NO_DESC
+    2$rage::GeoRoomPortalMeshType::DECLARE_PLACE@GeoRoomPortalMeshType$SYMBOL_NO_DESC
+    2$rage::GeoRoomPortalMeshType::DeclareStruct@datTypeStruct &$SYMBOL_NO_DESC
+    2$rage::GeoRoomPortalMeshType::enum@1::RORC_VERSION$SYMBOL_NO_DESC
+    2$rage::GeoRoomPortalMeshType::GeoRoomPortalMeshType$SYMBOL_NO_DESC
+    2$rage::GeoRoomPortalMeshType::GeoRoomPortalMeshType@datResource &$SYMBOL_NO_DESC
+    2$rage::GeoRoomPortalTempTypeData::GetPortalCount@const$SYMBOL_NO_DESC
+    2$rage::GeoRoomPortalTempTypeData::GetRoomCount@const$SYMBOL_NO_DESC
+    2$rage::GeoRoomPortalType::DECLARE_PLACE@GeoRoomPortalType$SYMBOL_NO_DESC
+    2$rage::GeoRoomPortalType::DeclareStruct@datTypeStruct &$SYMBOL_NO_DESC
+    2$rage::GeoRoomPortalType::GeoRoomPortalType$SYMBOL_NO_DESC
+    2$rage::GeoRoomPortalType::GeoRoomPortalType@datResource &$SYMBOL_NO_DESC
+    2$rage::GeoRoomPortalType::m_Pad1$SYMBOL_NO_DESC
+    2$rage::GeoRoomPortalType::m_Pad2$SYMBOL_NO_DESC
+    2$rage::GeoRoomPortalType::m_Pad3$SYMBOL_NO_DESC
+    2$rage::GeoVisibleNode::DECLARE_PLACE@GeoVisibleNode$SYMBOL_NO_DESC
+    2$rage::GeoVisibleNode::DeclareStruct@datTypeStruct &$SYMBOL_NO_DESC
+    2$rage::GeoVisibleNode::GeoVisibleNode$SYMBOL_NO_DESC
+    2$rage::IMPLEMENT_PLACE@GeoRoomPortalMeshInstance$SYMBOL_NO_DESC
+    2$rage::IMPLEMENT_PLACE@GeoRoomPortalMeshType$SYMBOL_NO_DESC
+    2$rage::IMPLEMENT_PLACE@GeoVisibleNode$SYMBOL_NO_DESC
+    2$rage::IMPLEMENT_PLACE@rmpPortal$SYMBOL_NO_DESC
+    2$rage::IMPLEMENT_PLACE@rmpRoom$SYMBOL_NO_DESC
+    2$rage::rmpBound::~rmpBound$SYMBOL_NO_DESC
+    2$rage::rmpBound::=@const rmpBound &$SYMBOL_NO_DESC
+    2$rage::rmpBound::DeclareStruct@datTypeStruct &$SYMBOL_NO_DESC
+    2$rage::rmpBound::GetBoxCenter@void@const$SYMBOL_NO_DESC
+    2$rage::rmpBound::GetOOBB@const$SYMBOL_NO_DESC
+    2$rage::rmpBound::GetSphere@const$SYMBOL_NO_DESC
+    2$rage::rmpBound::GetSphereCenter@void@const$SYMBOL_NO_DESC
+    2$rage::rmpBound::IsVisibleFromShaft@const spdShaft&@const$SYMBOL_NO_DESC
+    2$rage::rmpBound::LoadData@fiAsciiTokenizer &$SYMBOL_NO_DESC
+    2$rage::rmpBound::rmpBound$SYMBOL_NO_DESC
+    2$rage::rmpBound::rmpBound@class datResource&$SYMBOL_NO_DESC
+    2$rage::rmpBound::rmpBound@const rmpBound &$SYMBOL_NO_DESC
+    2$rage::rmpBound::SaveData@fiAsciiTokenizer &@const$SYMBOL_NO_DESC
+    2$rage::rmpLoader::LoadMatrix@fiAsciiTokenizer &@Matrix34&$SYMBOL_NO_DESC
+    2$rage::rmpLoader::LoadMesh@const char *$SYMBOL_NO_DESC
+    2$rage::rmpLoader::LoadMesh@const char*@const Matrix34&@spdPolygon&$SYMBOL_NO_DESC
+    2$rage::rmpNode::~rmpNode$SYMBOL_NO_DESC
+    2$rage::rmpNode::DeclareStruct@datTypeStruct &$SYMBOL_NO_DESC
+    2$rage::rmpNode::Draw$SYMBOL_NO_DESC
+    2$rage::rmpNode::GetDebugName@const$SYMBOL_NO_DESC
+    2$rage::rmpNode::GetDebugTypeName@const$SYMBOL_NO_DESC
+    2$rage::rmpNode::rmpNode@class datResource&$SYMBOL_NO_DESC
+    2$rage::rmpOctree::~rmpOctree$SYMBOL_NO_DESC
+    2$rage::rmpOctree::AddToDrawList@rmpOctreeQuery *RESTRICT@bool$SYMBOL_NO_DESC
+    2$rage::rmpOctree::CheckAllMovablesRecursively@void@const$SYMBOL_NO_DESC
+    2$rage::rmpOctree::Draw2DCells@float@const Vector3 &@const Vector3 &@int@int@int@const$SYMBOL_NO_DESC
+    2$rage::rmpOctree::DrawCellDebugInfo@const spdShaft &@bool@const$SYMBOL_NO_DESC
+    2$rage::rmpOctree::DumpNodeSizes$SYMBOL_NO_DESC
+    2$rage::rmpOctree::friend class rmpOctreeContainer<ChildrenPerOctree>$SYMBOL_NO_DESC
+    2$rage::rmpOctree::GetChildCount@const$SYMBOL_NO_DESC
+    2$rage::rmpOctree::GetWithinSphereRecursively@rmpOctreeSphereQuery *RESTRICT@bool$SYMBOL_NO_DESC
+    2$rage::rmpOctree::RecurseWithinSphereOutside@rmpOctreeSphereQuery *RESTRICT@rmpOctreeSphereQuery::Proceed$SYMBOL_NO_DESC
+    2$rage::rmpOctree::rmpOctree$SYMBOL_NO_DESC
+    2$rage::rmpOctree::rmpOctree@class datResource&$SYMBOL_NO_DESC
+    2$rage::rmpOctreeBase$SYMBOL_NO_DESC
+    2$rage::rmpOctreeBase::friend class rmpOctreeContainerBase$SYMBOL_NO_DESC
+    2$rage::rmpOctreeBase::GetCellBound@void@const$SYMBOL_NO_DESC
+    2$rage::rmpOctreeBase::GetDynamicObjectList$SYMBOL_NO_DESC
+    2$rage::rmpOctreeBase::GetUnscaledCellBound@void@const$SYMBOL_NO_DESC
+    2$rage::rmpOctreeBase::rmpOctreeBase$SYMBOL_NO_DESC
+    2$rage::rmpOctreeBase::rmpOctreeBase@datResource &$SYMBOL_NO_DESC
+    2$rage::rmpOctreeCellCreateCb$SYMBOL_NO_DESC
+    2$rage::rmpOctreeContainer::~rmpOctreeContainer$SYMBOL_NO_DESC
+    2$rage::rmpOctreeContainer::Draw2DLine@const Vector3 &@const Vector3 &@const Vector3 &@const Vector3 &@float$SYMBOL_NO_DESC
+    2$rage::rmpOctreeContainer::DrawDebugShaft@Vector3::Vector3Param@const spdShaft &@const Color32 &@const$SYMBOL_NO_DESC
+    2$rage::rmpOctreeContainer::GetRootNode@void@const$SYMBOL_NO_DESC
+    2$rage::rmpOctreeContainer::Octree$SYMBOL_NO_DESC
+    2$rage::rmpOctreeContainer::rmpOctreeContainer$SYMBOL_NO_DESC
+    2$rage::rmpOctreeContainer::rmpOctreeContainer@class datResource&$SYMBOL_NO_DESC
+    2$rage::rmpOctreeContainerBase$SYMBOL_NO_DESC
+    2$rage::rmpOctreeContainerBase::AddToDrawList@rmpOctreeQuery *RESTRICT$SYMBOL_NO_DESC
+    2$rage::rmpOctreeContainerBase::BackgroundOpacity2D$SYMBOL_NO_DESC
+    2$rage::rmpOctreeContainerBase::Build@const rmpOctreeNodeList &UNUSED_PARAMTempNodes@float UNUSED_PARAMminCellSize@float UNUSED_PARAMmaxCellSize@const rmpPortalList *UNUSED_PARAMportals@const Vector3 *UNUSED_PARAMminBounds@const Vector3 *UNUSED_PARAMmaxBounds$SYMBOL_NO_DESC
+    2$rage::rmpOctreeContainerBase::CellFrustumChecks$SYMBOL_NO_DESC
+    2$rage::rmpOctreeContainerBase::CellRevisits$SYMBOL_NO_DESC
+    2$rage::rmpOctreeContainerBase::CellVisits$SYMBOL_NO_DESC
+    2$rage::rmpOctreeContainerBase::CreateOctree$SYMBOL_NO_DESC
+    2$rage::rmpOctreeContainerBase::CreateQuadtree$SYMBOL_NO_DESC
+    2$rage::rmpOctreeContainerBase::CreateUserData@rmpOctreeBase *$SYMBOL_NO_DESC
+    2$rage::rmpOctreeContainerBase::Draw2DGrid$SYMBOL_NO_DESC
+    2$rage::rmpOctreeContainerBase::DrawAllCells$SYMBOL_NO_DESC
+    2$rage::rmpOctreeContainerBase::DrawContainedCells$SYMBOL_NO_DESC
+    2$rage::rmpOctreeContainerBase::DrawDebug@Vector3::Vector3Param@const spdShaft &@const$SYMBOL_NO_DESC
+    2$rage::rmpOctreeContainerBase::DrawDebugShaft@Vector3::Vector3Param@const spdShaft &@const Color32 &@const$SYMBOL_NO_DESC
+    2$rage::rmpOctreeContainerBase::DrawFrontToBack$SYMBOL_NO_DESC
+    2$rage::rmpOctreeContainerBase::DrawLeafCells$SYMBOL_NO_DESC
+    2$rage::rmpOctreeContainerBase::DrawLoosely$SYMBOL_NO_DESC
+    2$rage::rmpOctreeContainerBase::DrawNodes$SYMBOL_NO_DESC
+    2$rage::rmpOctreeContainerBase::DrawOccludedCells$SYMBOL_NO_DESC
+    2$rage::rmpOctreeContainerBase::DumpNodeSizes$SYMBOL_NO_DESC
+    2$rage::rmpOctreeContainerBase::GetCellCreateCb$SYMBOL_NO_DESC
+    2$rage::rmpOctreeContainerBase::GetNextIgnoreNode$SYMBOL_NO_DESC
+    2$rage::rmpOctreeContainerBase::GetPrevIgnoreNode$SYMBOL_NO_DESC
+    2$rage::rmpOctreeContainerBase::GetUserDataCreateCb$SYMBOL_NO_DESC
+    2$rage::rmpOctreeContainerBase::IgnoreNode$SYMBOL_NO_DESC
+    2$rage::rmpOctreeContainerBase::IgnoreNodeName$SYMBOL_NO_DESC
+    2$rage::rmpOctreeContainerBase::MaxLayers2D$SYMBOL_NO_DESC
+    2$rage::rmpOctreeContainerBase::MemoryUsed$SYMBOL_NO_DESC
+    2$rage::rmpOctreeContainerBase::NodesChecked$SYMBOL_NO_DESC
+    2$rage::rmpOctreeContainerBase::NodesFrustumChecks$SYMBOL_NO_DESC
+    2$rage::rmpOctreeContainerBase::NumEmptyCells$SYMBOL_NO_DESC
+    2$rage::rmpOctreeContainerBase::NumLeafCells$SYMBOL_NO_DESC
+    2$rage::rmpOctreeContainerBase::NumNonLeafCells$SYMBOL_NO_DESC
+    2$rage::rmpOctreeContainerBase::OctreeVisits$SYMBOL_NO_DESC
+    2$rage::rmpOctreeContainerBase::ResetIgnoreNode$SYMBOL_NO_DESC
+    2$rage::rmpOctreeContainerBase::rmpOctreeContainerBase$SYMBOL_NO_DESC
+    2$rage::rmpOctreeContainerBase::rmpOctreeContainerBase@datResource &$SYMBOL_NO_DESC
+    2$rage::rmpOctreeContainerBase::Scale2D$SYMBOL_NO_DESC
+    2$rage::rmpOctreeContainerBase::SetPortalCulling@bool$SYMBOL_NO_DESC
+    2$rage::rmpOctreeContainerBase::TotalCells$SYMBOL_NO_DESC
+    2$rage::rmpOctreeContainerBase::TotalObjects$SYMBOL_NO_DESC
+    2$rage::rmpOctreeContainerBase::XOffset2D$SYMBOL_NO_DESC
+    2$rage::rmpOctreeContainerBase::YOffset2D$SYMBOL_NO_DESC
+    2$rage::rmpOctreeNodeList$SYMBOL_NO_DESC
+    2$rage::rmpOctreeQuery$SYMBOL_NO_DESC
+    2$rage::rmpOctreeQuery::flagsNeeded$SYMBOL_NO_DESC
+    2$rage::rmpOctreeQuery::gotIgnoreNode$SYMBOL_NO_DESC
+    2$rage::rmpOctreeQuery::prevIgnoreNode$SYMBOL_NO_DESC
+    2$rage::rmpOctreeQuery::result$SYMBOL_NO_DESC
+    2$rage::rmpOctreeQuery::rmpOctreeQuery@const spdShaft *RESTRICT@atArray<rmpNode *> &@u32@atArray<rmpPortal *> *@atArray<rmpPortal *> *@bool$SYMBOL_NO_DESC
+    2$rage::rmpOctreeQuery::shaft$SYMBOL_NO_DESC
+    2$rage::rmpOctreeQuery::updateVisibilityFlags$SYMBOL_NO_DESC
+    2$rage::rmpOctreeQuery::visibleIntPortals$SYMBOL_NO_DESC
+    2$rage::rmpOctreeQuery::visiblePortals$SYMBOL_NO_DESC
+    2$rage::rmpOctreeSphereQuery$SYMBOL_NO_DESC
+    2$rage::rmpOctreeSphereQuery::DefaultInside@rmpOctreeSphereQuery *RESTRICT UNUSED_PARAMquery@rmpNode *UNUSED_PARAMnode@rmpOctreeBase *UNUSED_PARAMoctree$SYMBOL_NO_DESC
+    2$rage::rmpOctreeSphereQuery::DefaultOutside@rmpOctreeSphereQuery *RESTRICT UNUSED_PARAMquery@rmpNode *UNUSED_PARAMnode@rmpOctreeBase *UNUSED_PARAMoctree$SYMBOL_NO_DESC
+    2$rage::rmpOctreeSphereQuery::flagsNeeded$SYMBOL_NO_DESC
+    2$rage::rmpOctreeSphereQuery::insideCellFunctor$SYMBOL_NO_DESC
+    2$rage::rmpOctreeSphereQuery::insideNodeFunctor$SYMBOL_NO_DESC
+    2$rage::rmpOctreeSphereQuery::outsideCellFunctor$SYMBOL_NO_DESC
+    2$rage::rmpOctreeSphereQuery::outsideNodeFunctor$SYMBOL_NO_DESC
+    2$rage::rmpOctreeSphereQuery::Proceed$SYMBOL_NO_DESC
+    2$rage::rmpOctreeSphereQuery::Proceed::Proceed_ALL$SYMBOL_NO_DESC
+    2$rage::rmpOctreeSphereQuery::Proceed::Proceed_CELLS_ONLY$SYMBOL_NO_DESC
+    2$rage::rmpOctreeSphereQuery::Proceed::Proceed_NO$SYMBOL_NO_DESC
+    2$rage::rmpOctreeSphereQuery::rmpOctreeSphereQuery@const spdSphere *RESTRICT@u32$SYMBOL_NO_DESC
+    2$rage::rmpOctreeSphereQuery::sphere$SYMBOL_NO_DESC
+    2$rage::rmpOctreeSphereQuery::userData$SYMBOL_NO_DESC
+    2$rage::rmpOctreeUserDataCreateCb$SYMBOL_NO_DESC
+    2$rage::rmpPortal::~rmpPortal$SYMBOL_NO_DESC
+    2$rage::rmpPortal::=@const rmpPortal &$SYMBOL_NO_DESC
+    2$rage::rmpPortal::DECLARE_PLACE@rmpPortal$SYMBOL_NO_DESC
+    2$rage::rmpPortal::DeclareStruct@datTypeStruct &$SYMBOL_NO_DESC
+    2$rage::rmpPortal::GetBounds@const$SYMBOL_NO_DESC
+    2$rage::rmpPortal::IsPortal@void@const$SYMBOL_NO_DESC
+    2$rage::rmpPortal::IsVisibleFromShaft@const spdShaft&@const$SYMBOL_NO_DESC
+    2$rage::rmpPortal::m_PathName$SYMBOL_NO_DESC
+    2$rage::rmpPortal::rmpPortal$SYMBOL_NO_DESC
+    2$rage::rmpPortal::rmpPortal@class datResource&$SYMBOL_NO_DESC
+    2$rage::rmpPortal::rmpPortal@const rmpPortal &$SYMBOL_NO_DESC
+    2$rage::rmpPortal::SetBounds@const rmpBound&$SYMBOL_NO_DESC
+    2$rage::rmpPortal::SetInterior@bool$SYMBOL_NO_DESC
+    2$rage::rmpPortal::SetMatrix@const Matrix34 &$SYMBOL_NO_DESC
+    2$rage::rmpPortalList$SYMBOL_NO_DESC
+    2$rage::rmpRoom::~rmpRoom$SYMBOL_NO_DESC
+    2$rage::rmpRoom::DECLARE_PLACE@rmpRoom$SYMBOL_NO_DESC
+    2$rage::rmpRoom::DeclareStruct@datTypeStruct &$SYMBOL_NO_DESC
+    2$rage::rmpRoom::enum@1::RORC_VERSION$SYMBOL_NO_DESC
+    2$rage::rmpRoom::GetPolygons$SYMBOL_NO_DESC
+    2$rage::rmpRoom::GetPolygons@const$SYMBOL_NO_DESC
+    2$rage::rmpRoom::InsertStaticObject@rmpNode*$SYMBOL_NO_DESC
+    2$rage::rmpRoom::LoadMesh@const char*@const Matrix34&@const char *$SYMBOL_NO_DESC
+    2$rage::rmpRoom::RemoveStaticObject@rmpNode*$SYMBOL_NO_DESC
+    2$rage::rmpRoom::rmpRoom$SYMBOL_NO_DESC
+    2$rage::rmpRoom::rmpRoom@class datResource &$SYMBOL_NO_DESC
+    2$rage::rmpRoom::SetBounds@const rmpBound&$SYMBOL_NO_DESC
+    2$rage::rmpRoom::SetMatrix@const Matrix34 &$SYMBOL_NO_DESC
+    2$rage::rmpRoomGroup$SYMBOL_NO_DESC
+    2$rage::rmpRoomGroup::~rmpRoomGroup$SYMBOL_NO_DESC
+    2$rage::rmpRoomGroup::AddGroup@rmpRoomGroup &$SYMBOL_NO_DESC
+    2$rage::rmpRoomGroup::AddRoom$SYMBOL_NO_DESC
+    2$rage::rmpRoomGroup::DECLARE_PLACE@rmpRoomGroup$SYMBOL_NO_DESC
+    2$rage::rmpRoomGroup::DeclareStruct@datTypeStruct &$SYMBOL_NO_DESC
+    2$rage::rmpRoomGroup::GetParent@const$SYMBOL_NO_DESC
+    2$rage::rmpRoomGroup::QueryRoomInPoint@Vector3::Vector3Param$SYMBOL_NO_DESC
+    2$rage::rmpRoomGroup::ReserveRooms@int$SYMBOL_NO_DESC
+    2$rage::rmpRoomGroup::rmpRoomGroup$SYMBOL_NO_DESC
+    2$rage::rmpRoomGroup::rmpRoomGroup@datResource &$SYMBOL_NO_DESC
+    2$rage::rmpWorld::~rmpWorld$SYMBOL_NO_DESC
+    2$rage::rmpWorld::AddPortal@rmpPortal*$SYMBOL_NO_DESC
+    2$rage::rmpWorld::AddRoom@rmpRoom*$SYMBOL_NO_DESC
+    2$rage::rmpWorld::DebugDraw@const spdShaft &@const$SYMBOL_NO_DESC
+    2$rage::rmpWorld::DebugDraw@Vector3::Vector3Param@const spdShaft &@const$SYMBOL_NO_DESC
+    2$rage::rmpWorld::GetInstance$SYMBOL_NO_DESC
+    2$rage::rmpWorld::QueryPointIntersectsRoom@Vector3::Vector3Param$SYMBOL_NO_DESC
+    2$rage::rmpWorld::rmpWorld@bool$SYMBOL_NO_DESC
+    2$rage::rmpWorld::Shutdown$SYMBOL_NO_DESC
+    2$rage::rmpWorld::sm_ConnectivityProbeDepth$SYMBOL_NO_DESC
+    2$rage::rmpWorld::sm_ConnectivityProbeGap$SYMBOL_NO_DESC
+    2$rage::rmpWorldEKG$SYMBOL_NO_DESC
+    2$rage::rmpWorldEKG::PF_GROUP@UpdateLoop$SYMBOL_NO_DESC
+    2$rage::rmpWorldEKG::PF_LINK@PortalWorld@UpdateLoop$SYMBOL_NO_DESC
+    2$rage::rmpWorldEKG::PF_TIMER@QPointInRoom@UpdateLoop$SYMBOL_NO_DESC
+    2$rage::rmpWorldEKG::PF_TIMER@QVisibleNodes@UpdateLoop$SYMBOL_NO_DESC
+    2$rage::rmpWorldEKG::PF_TIMER@QVisiblePortals@UpdateLoop$SYMBOL_NO_DESC
+    2$rage::rmpWorldEKG::PF_TIMER@QVNExterior@UpdateLoop$SYMBOL_NO_DESC
+    2$rage::rmpWorldEKG::PF_TIMER@QVNInterior@UpdateLoop$SYMBOL_NO_DESC
+    2$rage::rmpWorldEKG::PF_TIMER@QVNMainRooms@UpdateLoop$SYMBOL_NO_DESC
+    2$rage::rmpWorldEKG::PF_TIMER@QVNOctree@UpdateLoop$SYMBOL_NO_DESC
+    2$rage::rmpWorldEKG::PF_VALUE_INT@ClosedPortals@UpdateLoop$SYMBOL_NO_DESC
+    2$rage::rmpWorldEKG::PF_VALUE_INT@CulledInterior@UpdateLoop$SYMBOL_NO_DESC
+    2$rage::rmpWorldEKG::PF_VALUE_INT@CulledPortals@UpdateLoop$SYMBOL_NO_DESC
+    2$rage::rmpWorldEKG::PF_VALUE_INT@MovableCount@UpdateLoop$SYMBOL_NO_DESC
+    2$rage::rmpWorldEKG::PF_VALUE_INT@StaticNodeCount@UpdateLoop$SYMBOL_NO_DESC
+    2$rage::rmpWorldEKG::PF_VALUE_INT@VisInOctree@UpdateLoop$SYMBOL_NO_DESC
+    2$rage::rmpWorldEKG::PF_VALUE_INT@VisNodesTotal@UpdateLoop$SYMBOL_NO_DESC
+    2$rage::rmpWorldEKG::PF_VALUE_INT@VisPortals@UpdateLoop$SYMBOL_NO_DESC
+    2$rage::rmpWorldEKG::PF_VALUE_INT@VisRooms@UpdateLoop$SYMBOL_NO_DESC
+    2$rage::roomPortalInstanceLoader$SYMBOL_NO_DESC
+    2$rage::roomPortalInstanceManager$SYMBOL_NO_DESC
+    2$rage::roomPortalTypeLoader$SYMBOL_NO_DESC
+1$rmpOctreeEKG$SYMBOL_NO_DESC
+    2$rmpOctreeEKG::PF_GROUP@UpdateLoop$SYMBOL_NO_DESC
+    2$rmpOctreeEKG::PF_LINK@Octree@UpdateLoop$SYMBOL_NO_DESC
+    2$rmpOctreeEKG::PF_TIMER@BestFitCell@UpdateLoop$SYMBOL_NO_DESC
+    2$rmpOctreeEKG::PF_TIMER@CheckAllMovables@UpdateLoop$SYMBOL_NO_DESC
+    2$rmpOctreeEKG::PF_TIMER@ContainsSphere@UpdateLoop$SYMBOL_NO_DESC
+    2$rmpOctreeEKG::PF_TIMER@GetBoundSphere@UpdateLoop$SYMBOL_NO_DESC
+    2$rmpOctreeEKG::PF_TIMER@InsertMovObj@UpdateLoop$SYMBOL_NO_DESC
+    2$rmpOctreeEKG::PF_TIMER@NodeFrustChk@UpdateLoop$SYMBOL_NO_DESC
+    2$rmpOctreeEKG::PF_TIMER@NodeVisTest@UpdateLoop$SYMBOL_NO_DESC
+    2$rmpOctreeEKG::PF_TIMER@RemoveMovObj@UpdateLoop$SYMBOL_NO_DESC
+    2$rmpOctreeEKG::PF_TIMER@ShaftVisTest@UpdateLoop$SYMBOL_NO_DESC
+    2$rmpOctreeEKG::PF_TIMER@Traverse@UpdateLoop$SYMBOL_NO_DESC
+    2$rmpOctreeEKG::PF_TIMER@UpdateMovObj@UpdateLoop$SYMBOL_NO_DESC
+    2$rmpOctreeEKG::PF_VALUE_INT@CellFrustChks@UpdateLoop$SYMBOL_NO_DESC
+    2$rmpOctreeEKG::PF_VALUE_INT@CellsTraversed@UpdateLoop$SYMBOL_NO_DESC
+    2$rmpOctreeEKG::PF_VALUE_INT@NodeFrustChks@UpdateLoop$SYMBOL_NO_DESC
+    2$rmpOctreeEKG::PF_VALUE_INT@NodesChecked@UpdateLoop$SYMBOL_NO_DESC
+3$CONNECTIVITY_SPEW$SYMBOL_NO_DESC
+3$IMPLEMENT_PLACE@rmpRoomGroup$SYMBOL_NO_DESC
+3$PF_STOP_HARDCORE$SYMBOL_NO_DESC
+3$RMPORTAL$SYMBOL_NO_DESC
+3$RMPORTAL_TYPE_OCTREE$SYMBOL_NO_DESC
+3$RMPORTAL_TYPE_QUADTREE$SYMBOL_NO_DESC
+3$SPLIT_ATTEMPTS$SYMBOL_NO_DESC

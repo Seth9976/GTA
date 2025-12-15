@@ -1,0 +1,81 @@
+<tasks xmlns:cb="urn:ccnet.config.builder">
+	<cb:scope logfile="$(log_dir)/$(level)_xbox360_$(ip_log_file).log">
+
+		<exec executable="p4" buildArgs="-p $(gamep4port) -c $(gamep4client) sync $(gamep4root)/build/$(buildbranch)/...$(current_build_label)" abortOnFail="true"/>		
+
+		<exec 	executable="ruby" 	                       
+			buildArgs="$(scripts_dir)\kill_process.rb --process_name=systrayrfs.exe"   
+			description="Killing SysTrayRfs"
+			abortOnFail="true"			
+			buildTimeoutSeconds="60" />
+
+		<exec 	executable="ruby" 	                       
+			buildArgs="$(scripts_dir)\ping.rb --ip_address=$(ip) --retries=10"   
+			description="Pinging devkit"
+			abortOnFail="true"			
+			buildTimeoutSeconds="60"/>
+
+		<exec 	executable="ps3tm.exe"          
+			buildArgs="-t $(ip) -c"   
+			description="Connecting to devkit with Target manager"
+			abortOnFail="true"
+			buildTimeoutSeconds="-1"/>
+
+		<exec 	executable="$(RS_TOOLSBIN)\systrayrfs.exe"          
+			buildArgs="-trusted"   
+			description="Starting up SysTrayRfs"
+			abortOnFail="true"
+			buildTimeoutSeconds="-1"/>
+
+		<exec 	executable="ruby"          
+			buildArgs="$(scripts_dir)\run_process.rb --executable=%RS_TOOLSBIN%\rag\rag.exe"   
+			description="Starting up RAG if required"
+			abortOnFail="true"
+			buildTimeoutSeconds="-1"/>
+
+		<exec 	executable="cmd.exe"          
+			buildArgs="/C mkdir $(log_dir)"   
+			description="Making log_dir"
+			abortOnFail="true"
+			buildTimeoutSeconds="-1"/>
+
+		<exec 	executable="cmd.exe" 
+			buildArgs="/C dir $(drive)\$(game)\build\$(buildbranch)\game_xenon_$(build_config).xex"  
+			description="Checking XEX Exists"
+			abortOnFail="true"/>
+
+		<exec 	executable="cmd.exe"          
+			buildArgs="/C echo _ > $(logfile)"   
+			description="Erase last log"
+			abortOnFail="false"
+			buildTimeoutSeconds="-1"/>		
+
+		<exec 	executable="$(RS_TOOLSBIN)\Devkit\Devkit.exe" 
+			buildArgs="-platform $(platform_short) -workingdir $(drive)\$(game)\build\$(buildbranch)// -exe game_xenon_$(build_config).xex -commandline &quot;-level=$(level) -logfile=$(logfile) $(standard_command_line) $(smoke_command_line)&quot; -duration 2400 -deploydir xE:\$(game) -reboot 0 -ip $(ip)" baseDirectory="$(base_dir)"  
+			description="Smoking Game On Devkit"
+			buildTimeoutSeconds="6000"/>
+
+		<exec 	executable="ruby" 	                       
+			buildArgs="$(post_script_args)"   
+			description="Post script"
+			buildTimeoutSeconds="500"/>
+
+		<exec 	executable="ruby" 	                       
+			buildArgs="$(scripts_dir)\kill_process.rb --process_name=systrayrfs.exe"  
+			description="Killing SysTrayRfs"
+			buildTimeoutSeconds="60"/>
+
+		<exec 	executable="ps3tm.exe"          
+			buildArgs="-t $(ip) -d"   
+			description="Disconnecting to devkit with Target manager"
+			abortOnFail="true"
+			buildTimeoutSeconds="-1"/>
+
+		<exec 	executable="cmd.exe"          
+			buildArgs="/C move /Y $(logfile) $(logfile).lastread"   
+			description="Move last log to prevent stale logs"
+			abortOnFail="false"
+			buildTimeoutSeconds="-1"/>	
+
+	</cb:scope>
+</tasks>

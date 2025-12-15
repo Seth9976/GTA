@@ -1,0 +1,9 @@
+void main (
+    uniform sampler2D   tex,
+
+    float2          tc0 : TEXCOORD0,
+
+    out float4      ocolor : COLOR)
+{
+    ocolor = tex2D (tex, tc0);
+}

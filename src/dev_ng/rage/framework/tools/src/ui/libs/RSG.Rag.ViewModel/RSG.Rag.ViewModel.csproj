@@ -1,0 +1,143 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{44927F6A-AF85-4882-ACEE-CB63C4C8F2E0}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RSG.Rag.ViewModel</RootNamespace>
+    <AssemblyName>RSG.Rag.ViewModel</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <DocumentationFile>bin\Debug\RSG.Rag.ViewModel.XML</DocumentationFile>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="CommonRagIcons.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Widgets\AngleViewModel.cs" />
+    <Compile Include="Widgets\BankManagerViewModel.cs" />
+    <Compile Include="Widgets\BankViewModel.cs" />
+    <Compile Include="Widgets\ButtonViewModel.cs" />
+    <Compile Include="Widgets\ColorViewModel.cs" />
+    <Compile Include="Widgets\ComboInt16ViewModel.cs" />
+    <Compile Include="Widgets\ComboInt32ViewModel.cs" />
+    <Compile Include="Widgets\ComboInt8ViewModel.cs" />
+    <Compile Include="Widgets\ComboUInt16ViewModel.cs" />
+    <Compile Include="Widgets\ComboUInt32ViewModel.cs" />
+    <Compile Include="Widgets\ComboUInt8ViewModel.cs" />
+    <Compile Include="Widgets\ComboViewModel.cs" />
+    <Compile Include="Widgets\DataViewModel.cs" />
+    <Compile Include="Widgets\GroupBaseViewModel.cs" />
+    <Compile Include="Widgets\GroupViewModel.cs" />
+    <Compile Include="Widgets\ImageViewerViewModel.cs" />
+    <Compile Include="Widgets\IWidgetGroupViewModel.cs" />
+    <Compile Include="Widgets\IWidgetViewModel.cs" />
+    <Compile Include="Widgets\SeparatorViewModel.cs" />
+    <Compile Include="Widgets\SliderFloatViewModel.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Widgets\SliderInt16ViewModel.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Widgets\SliderInt32ViewModel.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Widgets\SliderInt8ViewModel.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Widgets\SliderUInt16ViewModel.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Widgets\SliderUInt32ViewModel.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Widgets\SliderUInt8ViewModel.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Widgets\SliderViewModel.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Widgets\TextViewModel.cs" />
+    <Compile Include="Widgets\TitleViewModel.cs" />
+    <Compile Include="Widgets\ToggleBoolViewModel.cs" />
+    <Compile Include="Widgets\ToggleFloatViewModel.cs" />
+    <Compile Include="Widgets\ToggleInt32ViewModel.cs" />
+    <Compile Include="Widgets\ToggleUInt16ViewModel.cs" />
+    <Compile Include="Widgets\ToggleUInt32ViewModel.cs" />
+    <Compile Include="Widgets\ToggleViewModel.cs" />
+    <Compile Include="Widgets\UnknownViewModel.cs" />
+    <Compile Include="Widgets\ToggleUInt8ViewModel.cs" />
+    <Compile Include="Widgets\VectorViewModel.cs" />
+    <Compile Include="Widgets\WidgetViewModel.cs" />
+    <Compile Include="WidgetViewModelFactory.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\libs\RSG.Base\RSG.Base.csproj">
+      <Project>{b7441053-e1c0-47de-b9b1-3b1e8f1f46ee}</Project>
+      <Name>RSG.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RSG.Editor.Controls\RSG.Editor.Controls.csproj">
+      <Project>{46a3d480-2e10-4fe7-9437-dd296cabae1a}</Project>
+      <Name>RSG.Editor.Controls</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RSG.Editor\RSG.Editor.csproj">
+      <Project>{98738eba-2919-433a-a584-94f074cd463a}</Project>
+      <Name>RSG.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Libs\RSG.Rag.Core\RSG.Rag.Core.csproj">
+      <Project>{5002a627-9dd8-4c06-9a96-6f992c3bd830}</Project>
+      <Name>RSG.Rag.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Libs\RSG.Rag.Widgets\RSG.Rag.Widgets.csproj">
+      <Project>{e3e68e99-6647-4b0b-9457-dac0b92501cf}</Project>
+      <Name>RSG.Rag.Widgets</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\bank16.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\group16.png" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

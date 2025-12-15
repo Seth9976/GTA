@@ -1,0 +1,48 @@
+#
+# Solution Definition for the NavMeshGenerator
+#
+Solution NavMeshGenerator {
+	
+	Include %RS_TOOLSROOT%/etc/projgen/gameTools.slntargets
+	Include %RS_TOOLSROOT%/etc/projgen/gameTools.slnrules
+	
+	Projects {
+		
+		#
+		# Id	Unsuffixed Path
+		#
+		
+		NavMeshGenerator 	NavMeshGenerator { 
+
+			Dependencies { 
+	
+				#
+				# Id			Unsuffixed Path (not required if project declared elsewhere)				
+				#
+				suite_lib_psc		..\..\rage\suite\src\suite_lib_psc\suite_lib_psc PSC
+				game_lib_psc		..\..\game\vs_project_lib_psc\game_lib_psc PSC
+				
+				game1_lib 		..\..\game\VS_Project1_lib\game1_lib GameLibs
+				game2_lib 		..\..\game\VS_Project2_lib\game2_lib GameLibs
+				game3_lib 		..\..\game\VS_Project3_lib\game3_lib GameLibs
+				game4_lib 		..\..\game\VS_Project4_lib\game4_lib GameLibs
+				network 		..\..\game\VS_Project_network\network		 GameLibs			
+				RageMisc 		..\..\game\VS_Project\RageMisc\RageMisc Rage
+
+				RageAudio		..\..\rage\base\src\vcproj\RageAudio\RageAudio Rage
+				Include			..\..\rage\base\src\vcproj\RageCore\RageCore.slndeps
+				RageCreature		..\..\rage\base\src\vcproj\RageCreature\RageCreature Rage
+				RageSuiteCreature	..\..\rage\suite\src\vcproj\RageSuiteCreature\RageSuiteCreature Rage
+				Include				..\..\rage\base\src\vcproj\RageGraphics\RageGraphics.slndeps
+				RageNet 		..\..\rage\base\src\vcproj\RageNet\RageNet Rage
+				NaturalMotion		..\..\rage\naturalmotion\vcproj\NaturalMotion\NaturalMotion Rage
+				RagePhysics		..\..\rage\base\src\vcproj\RagePhysics\RagePhysics Rage
+                RageSec         ..\..\rage\base\src\vcproj\RageSec\RageSec Rage
+				RageScript		..\..\rage\script\src\vcproj\RageScript\RageScript Rage
+				Include			..\..\rage\framework\src\vcproj\RageFramework\RageFramework.slndeps
+				fwnavgen			..\..\rage\framework\tools\src\cli\fwnavgen\fwnavgen
+				ScaleformGfx		..\..\rage\scaleform\Src\vcproj\ScaleformGfx\ScaleformGfx Rage
+			}					
+		}
+	}
+}

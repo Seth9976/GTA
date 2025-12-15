@@ -1,0 +1,39 @@
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>api changes from current release</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>rlStatsWriter::Write() and WriteScore() now take a rlGuid& instead of an rlGamer*.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>&gt;       // PURPOSE: Calculate the intersection points between two circles.<br>&gt;       // PARAMS:<br>&gt;       //  x0, y0       - Center of first circle<br>&gt;       //  r0           - Radius of first circle<br>&gt;       //  x1, y1       - Center of second circle<br>&gt;       //  r1           - Radius of second circle<br>&gt;       //  xi1, yi1 - First intersection point<br>&gt;       //  xi2, yi2 - Second intersection point<br>&gt;       // RETURN: true if the circles intersected<br>&gt;       // NOTES:  If the two circles insersect in only one point, then xi1 and yi1 will equal<br>&gt;       //         xi2 and yi2.<br>&gt;       bool IntersectTwoCircles (float x0, float y0, float r0, float x1, float y1, float r1,<br>&gt;                                                         float &xi1, float &yi1, float &xi2, float &yi2);<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added NOTIFY_PROFILE_CHANGED notification to rlGamer.<br>Added rlStatsRow template class (an alias of rlConcreteSchema) to make its usage more apparent.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>All inheritable global variables should live in fixed registers on both PC and Xenon (and eventually PS3).  Eventually all global variables will be inheritable and I'll remove the distinction.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added a variant of atInBinTree::Remove() that takes an iterator.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Matrix34::MakeUpright() with one argument (nearlyOne) now has no arguments - it uses RotateTo's value for nearly one instead.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added a variant of Remove() that takes an Iterator parameter.</p>
+<!--END_BLOCK:API CHANGES-->

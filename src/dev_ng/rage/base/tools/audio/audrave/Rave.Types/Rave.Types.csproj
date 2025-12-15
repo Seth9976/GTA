@@ -1,0 +1,160 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{D13EE9D0-E0D4-4EA7-ADEB-4AEDD16D1B22}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Rave.Types</RootNamespace>
+    <AssemblyName>Rave.Types</AssemblyName>
+    <TargetFrameworkVersion>v4.6.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.Practices.ServiceLocation, Version=1.3.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\CommonServiceLocator.1.3\lib\portable-net4+sl5+netcore45+wpa81+wp8\Microsoft.Practices.ServiceLocation.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Xml" />
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="ObjectBanks\Objects\ObjectBank.cs" />
+    <Compile Include="ObjectBanks\Templates\TemplateBank.cs" />
+    <Compile Include="ObjectBanks\Templates\TemplateDummyBank.cs" />
+    <Compile Include="ObjectBanks\XmlBank.cs" />
+    <Compile Include="ObjectBanks\XmlBankManager.cs" />
+    <Compile Include="Objects\ObjectInstance.cs" />
+    <Compile Include="Objects\Templates\Template.cs" />
+    <Compile Include="Objects\Templates\TemplateInstance.cs" />
+    <Compile Include="Objects\Templates\TemplateProxyObject.cs" />
+    <Compile Include="Objects\TypedObjects\TypedObjectInstance.cs" />
+    <Compile Include="Objects\Validators\BaseValidator.cs" />
+    <Compile Include="Objects\Validators\CategoryValidator.cs" />
+    <Compile Include="Objects\Validators\ObjectCategoryValidator.cs" />
+    <Compile Include="Objects\Validators\ReferenceValidator.cs" />
+    <Compile Include="Objects\Validators\SoundSetValidator.cs" />
+    <Compile Include="Popups\ReferenceFieldSelector.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Popups\ReferenceFieldSelector.Designer.cs">
+      <DependentUpon>ReferenceFieldSelector.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Validation\ValidatorManager.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="TypeUtils.cs" />
+    <Compile Include="VariableList\VariableList.cs" />
+    <Compile Include="VariableList\VariableListGroup.cs" />
+    <Compile Include="VariableList\VariableListItem.cs" />
+    <Compile Include="Waves\WaveManager.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Popups\ReferenceFieldSelector.resx">
+      <DependentUpon>ReferenceFieldSelector.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="TemplateValidation.xslt" />
+    <EmbeddedResource Include="Validation.xslt" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\AssetManager\Rockstar.AssetManager.Infrastructure\Rockstar.AssetManager.Infrastructure.csproj">
+      <Project>{30456D3E-F015-4F00-BF8B-5E2F3FACD9D2}</Project>
+      <Name>Rockstar.AssetManager.Infrastructure</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\AssetManager\Rockstar.AssetManager.Interfaces\Rockstar.AssetManager.Interfaces.csproj">
+      <Project>{A9B7CD6B-F605-4A9D-A6BE-51BE8BDC3F19}</Project>
+      <Name>Rockstar.AssetManager.Interfaces</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\audmetadatacompiler2\MetaDataCompilerLib\MetaDataCompilerLib.csproj">
+      <Project>{D81573CB-581C-4EF5-B4F5-B7976AB05833}</Project>
+      <Name>MetaDataCompilerLib</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\audprojectsettings\AudProjectSettings.csproj">
+      <Project>{9EBA5019-7E53-4781-88F0-13F0EF5E5A8F}</Project>
+      <Name>AudProjectSettings</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\ToolLib\ToolLib.csproj">
+      <Project>{28B79225-4465-4B64-9AD6-0379E90DE74C}</Project>
+      <Name>ToolLib</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\WPFToolLib\WPFToolLib.csproj">
+      <Project>{fc937ab6-1af3-420d-b53a-58c3fb211554}</Project>
+      <Name>WPFToolLib</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Rave.Controls\Rave.Controls.csproj">
+      <Project>{6B05F709-5C31-44E9-B161-6ECC16AB4132}</Project>
+      <Name>Rave.Controls</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Rave.Instance\Rave.Instance.csproj">
+      <Project>{A562EB39-9231-4481-AE84-51EF26891788}</Project>
+      <Name>Rave.Instance</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Rave.Metadata.Infrastructure\Rave.Metadata.Infrastructure.csproj">
+      <Project>{03C0BA18-56F1-4989-A3EA-B66DDB48D62D}</Project>
+      <Name>Rave.Metadata.Infrastructure</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Rave.TypeDefinitions.Infrastructure\Rave.TypeDefinitions.Infrastructure.csproj">
+      <Project>{18793721-B663-41EC-9BBD-22FC3E581FC5}</Project>
+      <Name>Rave.TypeDefinitions.Infrastructure</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Rave.Types.Infrastructure\Rave.Types.Infrastructure.csproj">
+      <Project>{BDA0A3F9-DAC8-49D8-B501-1C41CEC71575}</Project>
+      <Name>Rave.Types.Infrastructure</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Rave.Utils.Infrastructure\Rave.Utils.Infrastructure.csproj">
+      <Project>{F41EC0CC-3CAA-43A0-B6CB-3C52D7913D5E}</Project>
+      <Name>Rave.Utils.Infrastructure</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Rave.Utils\Rave.Utils.csproj">
+      <Project>{80CC2C64-DECB-40E0-A563-B3F0E7C11D1C}</Project>
+      <Name>Rave.Utils</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Rave.WaveBrowser.Infrastructure\Rave.WaveBrowser.Infrastructure.csproj">
+      <Project>{28467CFB-815C-407F-A05F-63B9E4690724}</Project>
+      <Name>Rave.WaveBrowser.Infrastructure</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

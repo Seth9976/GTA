@@ -1,0 +1,267 @@
+// Microsoft Visual C++ generated resource script.
+//
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#include "afxres.h"
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// English (U.S.) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
+#ifdef _WIN32
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+#pragma code_page(1252)
+#endif //_WIN32
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog
+//
+
+IDD_RS_SPRING_TRACK DIALOG  0, 0, 121, 226
+STYLE DS_SETFONT | WS_MINIMIZEBOX | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU | WS_THICKFRAME
+CAPTION "RsSpring Properties"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL         "",IDC_RS_SPRING_ROLLOUT,"RollUpWIndow",WS_GROUP | WS_TABSTOP,3,4,115,220
+END
+
+IDD_DYNAMICS_PANEL DIALOGEX 0, 0, 109, 240
+STYLE DS_SETFONT | WS_CHILD
+FONT 8, "MS Sans Serif", 0, 0, 0x0
+BEGIN
+    CONTROL         "",IDC_RS_SPRING_STRENGTHX,"CustEdit",WS_TABSTOP,61,11,34,10
+    CONTROL         "",IDC_RS_SPRING_STRENGTHX_SPIN,"SpinnerControl",0x0,96,11,7,10
+    CONTROL         "",IDC_RS_SPRING_STRENGTHY,"CustEdit",WS_TABSTOP,61,22,34,10
+    CONTROL         "",IDC_RS_SPRING_STRENGTHY_SPIN,"SpinnerControl",0x0,96,22,7,10
+    CONTROL         "",IDC_RS_SPRING_STRENGTHZ,"CustEdit",WS_TABSTOP,61,33,34,10
+    CONTROL         "",IDC_RS_SPRING_STRENGTHZ_SPIN,"SpinnerControl",0x0,96,33,7,10
+    CONTROL         "",IDC_RS_SPRING_DAMPENINGX,"CustEdit",WS_TABSTOP,61,49,34,10
+    CONTROL         "",IDC_RS_SPRING_DAMPENINGX_SPIN,"SpinnerControl",0x0,96,49,7,10
+    CONTROL         "",IDC_RS_SPRING_DAMPENINGY,"CustEdit",WS_TABSTOP,61,60,34,10
+    CONTROL         "",IDC_RS_SPRING_DAMPENINGY_SPIN,"SpinnerControl",0x0,96,60,7,10
+    CONTROL         "",IDC_RS_SPRING_DAMPENINGZ,"CustEdit",WS_TABSTOP,61,71,34,10
+    CONTROL         "",IDC_RS_SPRING_DAMPENINGZ_SPIN,"SpinnerControl",0x0,96,71,7,10
+    CONTROL         "",IDC_RS_SPRING_LIMITX_MIN,"CustEdit",WS_TABSTOP,11,92,32,10
+    CONTROL         "",IDC_RS_SPRING_LIMITX_SPIN_MIN,"SpinnerControl",0x0,44,92,7,10
+    CONTROL         "",IDC_RS_SPRING_LIMITX_MAX,"CustEdit",WS_TABSTOP,63,92,32,10
+    CONTROL         "",IDC_RS_SPRING_LIMITX_SPIN_MAX,"SpinnerControl",0x0,96,92,7,10
+    CONTROL         "",IDC_RS_SPRING_LIMITY_MIN,"CustEdit",WS_TABSTOP,11,103,32,10
+    CONTROL         "",IDC_RS_SPRING_LIMITY_SPIN_MIN,"SpinnerControl",0x0,44,103,7,10
+    CONTROL         "",IDC_RS_SPRING_LIMITY_MAX,"CustEdit",WS_TABSTOP,63,103,32,10
+    CONTROL         "",IDC_RS_SPRING_LIMITY_SPIN_MAX,"SpinnerControl",0x0,96,103,7,10
+    CONTROL         "",IDC_RS_SPRING_LIMITZ_MIN,"CustEdit",WS_TABSTOP,11,114,32,10
+    CONTROL         "",IDC_RS_SPRING_LIMITZ_SPIN_MIN,"SpinnerControl",0x0,44,114,7,10
+    CONTROL         "",IDC_RS_SPRING_LIMITZ_MAX,"CustEdit",WS_TABSTOP,63,114,32,10
+    CONTROL         "",IDC_RS_SPRING_LIMITZ_SPIN_MAX,"SpinnerControl",0x0,96,114,7,10
+    CONTROL         "",IDC_RS_SPRING_GRAVITYX,"CustEdit",WS_TABSTOP,61,154,34,10
+    CONTROL         "",IDC_RS_SPRING_GRAVITYX_SPIN,"SpinnerControl",0x0,96,154,7,10
+    CONTROL         "",IDC_RS_SPRING_GRAVITYY,"CustEdit",WS_TABSTOP,61,165,34,10
+    CONTROL         "",IDC_RS_SPRING_GRAVITYY_SPIN,"SpinnerControl",0x0,96,165,7,10
+    CONTROL         "",IDC_RS_SPRING_GRAVITYZ,"CustEdit",WS_TABSTOP,61,176,34,10
+    CONTROL         "",IDC_RS_SPRING_GRAVITYZ_SPIN,"SpinnerControl",0x0,96,176,7,10
+    CONTROL         "",IDC_RS_SPRING_GRAVITY_AXISX,"CustEdit",WS_TABSTOP,61,192,34,10
+    CONTROL         "",IDC_RS_SPRING_GRAVITY_AXISX_SPIN,"SpinnerControl",0x0,96,192,7,10
+    CONTROL         "",IDC_RS_SPRING_GRAVITY_AXISY,"CustEdit",WS_TABSTOP,61,203,34,10
+    CONTROL         "",IDC_RS_SPRING_GRAVITY_AXISY_SPIN,"SpinnerControl",0x0,96,203,7,10
+    CONTROL         "",IDC_RS_SPRING_GRAVITY_AXISZ,"CustEdit",WS_TABSTOP,61,214,34,10
+    CONTROL         "",IDC_RS_SPRING_GRAVITY_AXISZ_SPIN,"SpinnerControl",0x0,96,214,7,10
+    LTEXT           "Strength: ",IDC_MASS_TEXT,2,11,43,9
+    LTEXT           "Dampening: ",IDC_MASS_TEXT2,2,48,43,9
+    LTEXT           "Limits",IDC_STATIC,2,80,18,8
+    LTEXT           "X",IDC_DAMP_TEXT5,3,93,8,9
+    LTEXT           "Y",IDC_DAMP_TEXT6,4,105,8,9
+    LTEXT           "Z",IDC_DAMP_TEXT7,3,116,8,9
+    GROUPBOX        "Additional Params",IDC_STATIC,2,128,102,107
+    CONTROL         "Keep XForms on Freeze",IDC_CHCK_PRESRV_XFORMS,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,5,141,92,10
+    LTEXT           "Gravity:",IDC_DAMP_TEXT,6,154,41,9
+    LTEXT           "Gravity axis:",IDC_DAMP_TEXT2,6,192,41,9
+END
+
+IDD_ABOUT_PANEL DIALOGEX 0, 0, 108, 97
+STYLE DS_SETFONT | WS_CHILD
+FONT 8, "MS Sans Serif", 0, 0, 0x0
+BEGIN
+    CTEXT           "RsSpring\n-----------------------------\nA Mass / Spring\n controller used to add secondary dynamics to any object or point ",IDC_STATIC,12,12,85,51
+    CTEXT           "Written By:\nGunnar Droege",IDC_STATIC,15,70,84,17
+    GROUPBOX        "",IDC_STATIC,6,2,95,88
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// DESIGNINFO
+//
+
+#ifdef APSTUDIO_INVOKED
+GUIDELINES DESIGNINFO 
+BEGIN
+    IDD_RS_SPRING_TRACK, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 114
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 199
+    END
+
+    IDD_DYNAMICS_PANEL, DIALOG
+    BEGIN
+        LEFTMARGIN, 2
+        RIGHTMARGIN, 104
+        BOTTOMMARGIN, 235
+    END
+
+    IDD_ABOUT_PANEL, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 101
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 90
+    END
+END
+#endif    // APSTUDIO_INVOKED
+
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE 
+BEGIN
+    "#include ""afxres.h""\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE 
+BEGIN
+    "\r\n"
+    "#include ""veroverrides.h""\r\n"
+    "#include ""maxversion.r""\r\n"
+    "\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// String Table
+//
+
+STRINGTABLE 
+BEGIN
+    IDS_LIBDESCRIPTION      "RsSpring Controller"
+    IDS_POS_STRENGTH        "positional influence"
+    IDS_CLASS_NAME          "RsSpring"
+    IDS_DYN_PARAMS          "RsSpring Dynamics"
+    IDS_RS_SPRING_OBSOLETE  "This parameter is marked as obsolete."
+    IDS_RS_SPRING_GRAVITYX  "gravity x effect"
+    IDS_RS_SPRING_GRAVITYY  "gravity y effect"
+    IDS_RS_SPRING_DAMPENINGX "X axis dampening"
+    IDS_RS_SPRING_DAMPENINGY "Y axis dampening"
+    IDS_RS_SPRING_DAMPENINGZ "Z axis dampening"
+    IDS_POS_LINK            "Linking strength and dampening"
+    IDS_RS_SPRING_LIMITX    "X axis limit"
+    IDS_RS_SPRING_LIMITY    "Y axis limit"
+    IDS_RS_SPRING_LIMITZ    "Z axis limit"
+    IDS_CHCK_PRESRV_XFORMS  "Controllers transform will not be lost when freeze transform macro is being called."
+END
+
+STRINGTABLE 
+BEGIN
+    IDS_RS_SPRING_GRAVITY   "Gravity influence"
+    IDS_RS_SPRING_GRAVITYZ  "gravity z effect"
+    IDS_RS_SPRING_GRAVITY_AXISX "gravity x axis"
+    IDS_RS_SPRING_GRAVITY_AXISY "gravity y axis"
+    IDS_RS_SPRING_GRAVITY_AXISZ "gravity z axis"
+    IDS_ABOUT               "About"
+    IDS_FULL_UNDO           "RsSpring Parameters"
+END
+
+STRINGTABLE 
+BEGIN
+    IDS_UNDO_ADD_SPRING     "Add RsSpring"
+    IDS_UNDO_REMOVE_SPRING  "Remove RsSpring"
+    IDS_UNDO_SPINNER_CHANGE "Jiggle Parameter Change"
+    IDS_OUT_OF_RANGE        "The index value is out of the acceptable range!"
+    IDS_CIRCULAR_DEPENDANCY """Assigning a RsSpring Controller to this object results in a circular dependancy!"""
+END
+
+#endif    // English (U.S.) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+/////////////////////////////////////////////////////////////////////////////
+// English (U.K.) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENG)
+#ifdef _WIN32
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_UK
+#pragma code_page(1252)
+#endif //_WIN32
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog
+//
+
+IDD_ADDITIONAL_PARAMS DIALOGEX 0, 0, 109, 53
+STYLE DS_SETFONT | DS_FIXEDSYS | WS_CHILD
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",IDC_RS_SPRING_LIMITZ_MAX,"CustEdit",WS_TABSTOP,61,11,32,10
+    CONTROL         "",IDC_RS_SPRING_LIMITZ_SPIN_MAX,"SpinnerControl",0x0,95,11,7,10
+    LTEXT           "Gravity: ",IDC_MASS_TEXT,7,12,43,9
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// DESIGNINFO
+//
+
+#ifdef APSTUDIO_INVOKED
+GUIDELINES DESIGNINFO 
+BEGIN
+    IDD_ADDITIONAL_PARAMS, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 102
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 26
+    END
+END
+#endif    // APSTUDIO_INVOKED
+
+#endif    // English (U.K.) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+
+#include "veroverrides.h"
+#include "maxversion.r"
+
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+

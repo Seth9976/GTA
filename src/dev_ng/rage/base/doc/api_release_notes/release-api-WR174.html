@@ -1,0 +1,54 @@
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>api changes from current release</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added a const navMaterialFilter *mtrlFilter argument to navSpace::CullNeighborsOnDirectedSegment2D().<br><br>Renamed navMaterialFilter::AllowShortcutAcrossTransition() to navMaterialFilter::AllowTransition()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>- renamed grmModel::SetGraphicsState to grmModel::SetCommandBufferGraphicsState<br>- CreateCommandBuffers function takes the total # of buckets as a command line option<br>- added new class grmCommandBufferSet, replaces atArray of atArrays that was used to hold command buffers</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>- added new class grmCommandBufferSet, replaces atArray of atArrays that was used to hold command buffers</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>- renamed grmCommandBufferSet to rmcCommandBufferSet</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>grmShaderPresetNONE is a new constant to indicate a missing preset.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New physics command line parameters: numcontactgroups, numcontactspergroup, and numcontacts, for controlling the size of the allowed physics simulation in a few different ways.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added maxResults parameter to snSessionFinder::FindOnlineSession()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>An octree/quadtree should now be instantiated through rmpOctreeContainerBase::CreateOctree or rmpOctreeContainerBase::CreateQuadtree respectively.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Change rlSession::SessionType to rlSession::NetworkMode in preparation for a future modification</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added createRanked parameter to snSession::GuestCreate() and rlSession::GuestCreate()</p>
+<!--END_BLOCK:API CHANGES-->

@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping assembly="RSG.Statistics.Domain" namespace="RSG.Statistics.Domain.Entities.ExportStats" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="MapExportSectionExportSubStat">
+    <!-- DomainEntityBase Properties -->
+    <id name="Id" generator="native" />
+    <property name="CreatedOn" not-null="true" />
+
+    <!-- MapExportSectionExportSubStat Properties -->
+    <many-to-one name="SectionExportStat" column="SectionExportStatId" not-null="true" />
+    <property name="Start" not-null="true" index="StartIdx" />
+    <property name="End" index="EndIdx" />
+    <property name="Success" />
+    <many-to-one name="ExportSubTask" column="ExportSubTaskId" not-null="true" />
+  </class>
+</hibernate-mapping>

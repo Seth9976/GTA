@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Options>
+	<Option name="GameSku" value="SKU_EFIGS"/>
+	
+	<Option name="SkipEntitlementCheck" value="true"/>
+
+	<Option name="CommandlineArgs" value="@commandline.txt"/>
+
+	<Option name="CheckingCertificates" value="false"/>
+
+	<Option name="DownloadMultipleOptionalPatches" value="true"/>
+
+	<Option name="InitialDownloadTimeoutMillis" value="5000"/>
+	<Option name="MaxDownloadTimeoutMillis" value="30000"/>
+
+
+	<Option name="InternalPatchServer" value="ldsw-aboothroyd"/>
+	<Option name="ProductionPatchServer" value="ldsw-aboothroyd"/>
+	<!-- Option name="ProductionPatchServer" value="http://patches.rockstargames.com"/ -->
+
+
+	<Option name="InternalDlcServer" value="ldsw-aboothroyd"/>
+	<Option name="ProductionDlcServer" value="ldsw-aboothroyd"/>
+	<!--Option name="ProductionDlcServer" value="http://patches.rockstargames.com"/ -->
+
+	<Option name="DevWhitelistTestUrl" value="http://patches.rockstargames.com/dev/socialclub/sc_installer_version.xml"/>
+	<Option name="TempFolder" value="Rockstar Games\"/>
+
+	<Option name="DevInstallDirectory" value="."/>
+
+	<Option name="DevInstallFilenameBeta" value="LaunchGTAIV.exe"/>
+	<Option name="DevInstallFilenameBankRelease" value="LaunchGTAIV.exe"/>
+	<Option name="DevInstallFilenameRelease" value="LaunchGTAIV.exe"/>
+
+	<Option name="DevInstallFilenameDefault" value="LaunchGTAIV.exe"/>
+
+	<Option name="DevLauncherName" value="LaunchGTAIV.exe"/>
+
+	<Option name="FinalInstallFilename" value="LaunchGTAIV.exe"/>
+
+	<!-- Bootstrap -->
+	<Option name="BootstrapVersionPathLocal" value="/prelauncher_version.xml"/>
+	<Option name="BootstrapVersionPathDev" value="/dev/gtaiv/prelauncher_version.xml"/>
+	<Option name="BootstrapVersionPathProd" value="/prod/gtaiv/prelauncher_version.xml"/>
+
+	<Option name="BootstrapExeNameWithoutExtension" value="LaunchGTAIV"/>
+
+	<!-- Launcher -->
+	<Option name="LauncherVersionPathLocal" value="/launcher_version.xml"/>
+	<Option name="LauncherVersionPathDev" value="/dev/gtaiv/launcher_version.xml"/>
+	<Option name="LauncherVersionPathProd" value="/prod/gtaiv/launcher_version.xml"/>
+
+	<Option name="LauncherExeNameWithoutExtension" value="GTAIVLauncher"/>
+
+	<!-- Social Club -->
+	<Option name="RGSCVersionPathLocal" value="/sc_installer_version.xml"/>
+	<Option name="RGSCVersionPathDev" value="/dev/socialclub/sc_installer_version_2.xml"/>
+	<Option name="RGSCVersionPathProd" value="/prod/socialclub/sc_installer_version.xml"/>
+
+	<!-- Game -->
+	<Option name="GameVersionPathLocal" value="/gtaiv_version.xml"/>
+	<Option name="GameVersionPathDev" value="/dev/gtaiv/gtaiv_version.xml"/>
+	<Option name="GameVersionPathProd" value="/prod/gtaiv/gtaiv_version.xml"/>
+
+	<Option name="GameInstallPathRegistryKey32" value="SOFTWARE\Rockstar Games\GTAIV"/>
+	<Option name="GameInstallPathRegistryKey64" value="SOFTWARE\Wow6432Node\Rockstar Games\GTAIV"/>
+	<Option name="GameInstallPathRegistryValueName" value="InstallFolder"/>
+
+	<!-- DLC -->
+	<Option name="DLCVersionPathLocal" value="/dlc_version.xml"/>
+	<Option name="DLCVersionPathDev" value="/dev/gtaiv/dlc_version.xml"/>
+	<Option name="DLCVersionPathProd" value="/prod/gtaiv/dlc_version.xml"/>
+
+
+	<!-- Support -->
+	<Option name="SupportURLDefault" value="http://support.rockstargames.com/home"/>
+	<Option name="SupportURLSearch" value="http://support.rockstargames.com/hc/en-us/search?utf8=%E2%9C%93&amp;commit=Search&amp;query="/>
+
+
+	<!-- Folders -->
+	<Option name="AppDataSubfolderCompanyName" value="\Rockstar Games"/>
+	<Option name="AppDataSubfolderProductName" value="\GTA IV"/>
+
+	<Option name="DocumentsSubfolderCompanyName" value="\Rockstar Games"/>
+	<Option name="DocumentsSubfolderProductName" value="\GTA IV"/>
+
+
+	<!-- Title name -->
+	<Option name="TitleName" value="GTA IV"/>
+	<Option name="TitleNameShort" value="GTA IV"/>
+	<Option name="TitleNameLong" value="Grand Theft Auto IV"/>
+  
+
+	<!-- Background image filename -->
+	<Option name="BackgroundImageFilename" value="launcher_background.jpg"/>
+	<Option name="SplashImageFilename" value="launcher_splash.png"/>
+
+	<!-- Loading bar -->
+	<Option name="LoadingBarForegroundR" value="240"/>
+	<Option name="LoadingBarForegroundG" value="162"/>
+	<Option name="LoadingBarForegroundB" value="14"/>
+	<Option name="LoadingBarBackgroundR" value="40"/>
+	<Option name="LoadingBarBackgroundG" value="40"/>
+	<Option name="LoadingBarBackgroundB" value="40"/>
+
+
+	<!-- ROS settings -->
+	<!-- TODO: insert GTAIV ones
+	<Option name="RosScVersion" value="11"/>
+	<Option name="RosTitleVersion" value="11"/>
+	<Option name="RosTitleName" value="gtaiv"/>
+	<Option name="RosTitleDirectory" value="GTAIV"/>
+	<Option name="RosTitleSecrets" value="(base 64-encoded ROS secret)"/> -->
+
+	<Option name="RosScVersion" value="11"/>
+	<Option name="RosTitleVersion" value="11"/>
+	<Option name="RosTitleName" value="gta5"/>
+	<Option name="RosTitleDirectory" value="GTA V"/>
+	<Option name="RosTitleSecrets" value="C4pWJwWIKGUxcHd69eGl2AOwH2zrmzZAoQeHfQFcMelybd32QFw9s10px6k0o75XZeB5YsI9Q9TdeuRgdbvKsxc="/>
+	
+	<!-- IPC settings -->
+	<Option name="IpcPipeName" value="\\.\pipe\GTAIVLauncher_Pipe"/>
+
+
+	<!-- Whitelist entries -->
+	<WhitelistEntry value="ldsw-aboothroyd"/>
+
+
+	<!-- Dependencies -->
+	<Dependency value="KERNEL32.DLL"/>
+	<Dependency value="USER32.DLL"/>
+
+
+</Options>

@@ -1,0 +1,19 @@
+<?xml version='1.0'?>
+<!-- 
+ 	File: %RS_TOOLSCONFIG%/automation/ScriptBuilderTask.xml
+ 	
+	Author: Derek Ward <derek@rockstarnorth.com>
+ 	Date: 25 Mar 2014
+-->
+<Parameters>
+  <Parameter name="Notifications File" type="string" value="$(toolsconfig)/automation/tasks/notifications/ScriptBuilderNotifications.xml" />
+  <Parameter name="Dispatch Scheme File" type="string" value="$(toolsconfig)/automation/tasks/jobdispatch/ScriptBuilderJobDispatch.xml" />
+  <Parameter name="Path Monitoring File" type="string" value="$(toolsconfig)/automation/tasks/ScriptBuilderMonitoring.xml" />
+  <Parameter name="Label File" type="string" value="$(toolsconfig)/automation/tasks/labels/ScriptBuilderLabels.xml" />
+  <Parameter name="Hours to Keep Completed Jobs" type="int" value="24" />  
+  <Parameter name="Hours to Keep Pending Jobs" type="int" value="96" />    
+  <Parameter name="CL Look Back Minutes" type="int" value ="5760" />
+  <Parameter name="Sync Dispatch" type="bool" value ="true" />  
+</Parameters>
+
+	

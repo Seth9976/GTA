@@ -1,0 +1,176 @@
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Code using navFindNClosest::NumValues should change to use navFindNClosest::GetNumValues(), navFindNClosest::Values[i] should change to navFindNClosest::GetValue(i) (or the previously existing operator[]).<br><br>
+</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Code using navFindNClosest.Distances[i] should change to use navFindNClosest.GetDistance(i) or SetDistance(i).</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>bhCombatCoverFinder's constructor now takes two integer parameters. They have default values that will result in the same behavior as before.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added AngleClamp (float angle, float min, float max, float prev, float histAdj);<br>Clamps an angle to one of the limits with a bias value in favor of the limit that the previous frame was at (if any).<br><br>Added IsCloserToAngle(float baseAngle, float angle1, float angle2, float prev, float histAdj) support routine for AngleClamp.<br><br>Added void Quaternion::FromEulers(const Vector3& euler, const char* order) which lets you specify the rotation order as a string.<br><br>Added void Quaternion::TwistSwingDecomp(const Vector3 & twistAxis, Quaternion& twist, Quaternion& swing) const which will decompose a quaternion into a twist and a swing (a rotation about twistAxis and the shortest arc from the result of the twist to the final orientation).<br><br>Added a number of ClampAngle helper routines for the IK solver to use.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>// PURPOSE: Generate the billboard texture for the specified treee<br>	// PARAMS:<br>	//	pTreeData - The tree whos billboard is to be created<br>	//	bForce - Generate a new billboard even if one already exists<br>	// NOTES: This function will not generate a new billboard texture if one already exists unless you<br>	//		specify true for the bForce parameter<br>	void speedTreeRenderer::RenderTreeBillboardTexture(speedTreeData* pTreeData, bool bForce);</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>api changes from current release</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>crSimpleAnimPlayer [ADDED]<br>crAnimation::AddRef [MODIFIED - made const, uses mutable ref count]</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added bkWidget::SetClosed(), bkGroup::SetClosed() virtual functions which recursively close the bank group.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New function scrThread::CancelWait.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added:<br><br>void swfCONTEXT::SetDrawCallback(datCallback &cb)<br>void swfCONTEXT::DoDrawCallback(void* v_data)<br>static swfCONTEXT *GetCurrentContext()<br><br>void swfDRAWINFO::SetCallbackData(int data)<br>const int* swfDRAWINFO::GetCallbackData() const<br>bool IsValidCallbackData() const<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>phIntersection::Set(phIntersection& isect) has been changed to SetWithoutInstance<br><br>phIntersection::Copy has been added, to set the intersection including the instance<br><br>
+</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>If you used navActorCapabilities::GetSinMaxIncline(), use GetCosMaxIncline() instead and think hard about if that gives you what you want.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>While there were plenty of changes inside of bhCombatCoverFinder, both its functionality and its external interface should remain the same as before.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>crAnimDof::CompositeFromTrack [RENAMED to crAnimDof::Composite]<br>crAnimDof::CompositeBlend [ADDED]<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>virtual void update(const float animDeltaTime, const float parameterDeltaTime) = 0;<br><br>virtual void updateMCMNew(const float mcDeltaTime, const float animDeltaTime, const float parameterDeltaTime) = 0;<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>crAnimFrame::Composite() [ADDED]<br>crAnimFrame::CompositeBlend() [ADDED]<br>crAnimFrame::CompositeBlendN() [ADDED - but not fully implemented yet]<br>crAnimFrame::InitCreateRootBoneDofs() [ADDED]</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added iterators and common functions like begin(), end(), insert(), swap(), ... the names are all lowercase as defined by the STL standard.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added:<br>static bool ioDongle::CheckWriteCodeFile()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>	void SetRelativePath(const char *path) { m_RelativeOffset = strlen(path); }<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>    bool CacheFile(const char *src, const char *dst);			</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>	static bool Remount(const fiDevice &newdevice, const fiDevice &olddevice, bool readonly);<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added GrowBitSize() - grows the usable size of the bit buffer.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Init() now returns bool (it can fail).<br>Added Reset() as a synonym of Init()<br>Removed non-default constructors</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Removed rthrowmsg.<br>3rd arg of rthrow, rcheck, rverify is now an action instead of a printf-style expression.  e.g.<br>rcheck( a, catchall, ("Error") )<br>should now be:<br>rcheck( a, catchall, Error( "Error" ) )</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added SetIsReliable()/IsReliable().  SetIsReliable() should not be called by the app.  It exists for the benfit of the connection manager.<br>Added IsBroadcast().  Returns true if the message is a broadcast message.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Removed netNonce class.<br><br>Added netGenerateNonce() function that generates a 64-bit nonce.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>To settle some confusion both variants of OpenConnection() were replaced by methods with more appropriate names.<br><br>RequestConnection() replaces the variant of OpenConnection() that takes a netMessage parameter.<br><br>CreateConnection() replaces the variant of OpenConnection that takes a single netAddress parameter.<br><br>Replaced CanOpenConnection() with CanCreateConnection().</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added safe_cast.  This should be used in place of dynamic_cast as it will would when rtti is not enabled.<br><br>Added verify_cast.  This should be used in place of dynamic cast to assert the validity of the cast.  It will assert if the cast results in a NULL pointer.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added type parameter to RL_NOTIFIER macro.  This is the type of the user parameter passed to notification callbacks.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Debug info file version changed, all scripts need to be recompiled before the debugger will work with them.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added rlSchema::AddField() - adds a field to a generic (non-concrete) schema.<br><br>Renamed rlSchema_T template class to rlConcreteSchema.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Removed hsm_cast - use verify_cast instead.<br><br>hsm_GOTO and hsm_AGOTO now take an explicit reference to the target state, whereas previously they took a reference relative to the enclosing state machine.  IOW m_Mch-&gt; was remove from the macros.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>crSkeletonData::AllocateAndLoad() [ADDED]<br>crSkeletonData::InAuthoredOrientation() [ADDED]<br>crSkeletonData::HowMany() [DEPRECATED]<br>crSkeletonData::FindBone() [DEPRECATED]<br>crSkeletonData::GetSkeletonData() [DEPRECATED]<br>crSkeletonData::Create() [DEPRECATED]</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New function grmModelFactory::FreeDeclarator added; geometry_d3d code uses this now.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>No longer need to use \\ in USING pathnames.<br></p>
+<!--END_BLOCK:API CHANGES-->

@@ -1,0 +1,1 @@
+@cctray.bat admin

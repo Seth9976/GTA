@@ -1,0 +1,1 @@
+echo Native extension will be omitted.

@@ -1,0 +1,1017 @@
+<Objects>
+  <ParameterTransformSound name="KURUMA_THROTTLE_DIP_TEST">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>VEHICLES_ENGINES</Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve>
+    </VolumeCurve>
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable>
+    </VolumeVariable>
+    <PitchVariable>
+    </PitchVariable>
+    <PanVariable>
+    </PanVariable>
+    <PreDelayVariable>
+    </PreDelayVariable>
+    <StartOffsetVariable>
+    </StartOffsetVariable>
+    <FilterCutoffVariable>
+    </FilterCutoffVariable>
+    <HPFCutoffVariable>
+    </HPFCutoffVariable>
+    <VolumeCurveScaleVariable>
+    </VolumeCurveScaleVariable>
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <SoundRef>KURUMA_THROTTLE_DIP_TEST_WRAP</SoundRef>
+    <ParameterTransform>
+      <InputVariable>Sound.PlayTime</InputVariable>
+      <InputRange>
+        <Min>0</Min>
+        <Max>1</Max>
+      </InputRange>
+      <Output>
+        <InputSmoothRate>-1</InputSmoothRate>
+        <Destination>PARAM_DESTINATION_VARIABLE</Destination>
+        <padding0>0</padding0>
+        <padding1>0</padding1>
+        <padding2>0</padding2>
+        <OutputVariable>fakerevs</OutputVariable>
+        <OutputRange>
+          <Min>0</Min>
+          <Max>1</Max>
+        </OutputRange>
+        <TransformPoints>
+          <x>0</x>
+          <y>1</y>
+        </TransformPoints>
+        <TransformPoints>
+          <x>0.3291423995</x>
+          <y>0</y>
+        </TransformPoints>
+        <TransformPoints>
+          <x>0.7675665116</x>
+          <y>0</y>
+        </TransformPoints>
+        <TransformPoints>
+          <x>1</x>
+          <y>1</y>
+        </TransformPoints>
+      </Output>
+      <Output>
+        <InputSmoothRate>-1</InputSmoothRate>
+        <Destination>PARAM_DESTINATION_VARIABLE</Destination>
+        <padding0>0</padding0>
+        <padding1>0</padding1>
+        <padding2>0</padding2>
+        <OutputVariable>fakethrottle</OutputVariable>
+        <OutputRange>
+          <Min>0</Min>
+          <Max>1</Max>
+        </OutputRange>
+        <TransformPoints>
+          <x>0</x>
+          <y>1</y>
+        </TransformPoints>
+        <TransformPoints>
+          <x>0.2258090662</x>
+          <y>0.0626666667</y>
+        </TransformPoints>
+        <TransformPoints>
+          <x>0.5208998919</x>
+          <y>0</y>
+        </TransformPoints>
+        <TransformPoints>
+          <x>0.9124757329</x>
+          <y>0.0926666667</y>
+        </TransformPoints>
+        <TransformPoints>
+          <x>1</x>
+          <y>1</y>
+        </TransformPoints>
+      </Output>
+      <Output>
+        <InputSmoothRate>-1</InputSmoothRate>
+        <Destination>PARAM_DESTINATION_VARIABLE</Destination>
+        <padding0>0</padding0>
+        <padding1>0</padding1>
+        <padding2>0</padding2>
+        <OutputVariable>usefakeengine</OutputVariable>
+        <OutputRange>
+          <Min>0</Min>
+          <Max>1</Max>
+        </OutputRange>
+        <TransformPoints>
+          <x>0</x>
+          <y>0</y>
+        </TransformPoints>
+        <TransformPoints>
+          <x>0.0675665364</x>
+          <y>1</y>
+        </TransformPoints>
+        <TransformPoints>
+          <x>0.9475665092</x>
+          <y>1</y>
+        </TransformPoints>
+        <TransformPoints>
+          <x>1</x>
+          <y>0</y>
+        </TransformPoints>
+      </Output>
+    </ParameterTransform>
+  </ParameterTransformSound>
+  <WrapperSound name="KURUMA_THROTTLE_DIP_TEST_WRAP" folder="KURUMA_THROTTLE_DIP_TEST_COMPONENTS">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>5000</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>
+    </Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve>
+    </VolumeCurve>
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable>
+    </VolumeVariable>
+    <PitchVariable>
+    </PitchVariable>
+    <PanVariable>
+    </PanVariable>
+    <PreDelayVariable>
+    </PreDelayVariable>
+    <StartOffsetVariable>
+    </StartOffsetVariable>
+    <FilterCutoffVariable>
+    </FilterCutoffVariable>
+    <HPFCutoffVariable>
+    </HPFCutoffVariable>
+    <VolumeCurveScaleVariable>
+    </VolumeCurveScaleVariable>
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <LastPlayTime>0</LastPlayTime>
+    <MinRepeatTime>0</MinRepeatTime>
+    <Description>
+    </Description>
+  </WrapperSound>
+  <GranularSound name="KURUMA2_ENGINE_ACCEL_NPC" folder="ENGINES">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>VEHICLES_ENGINES</Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <WaveSlotPtr>0</WaveSlotPtr>
+    <Channel0>
+      <WaveName>ENGINE_ACCEL</WaveName>
+      <BankName>STREAMED_VEHICLES_GRANULAR_NPC\SPORTSCAR_1_EUR_4CYL_NPC</BankName>
+    </Channel0>
+    <Channel1>
+      <WaveName>EXHAUST_ACCEL</WaveName>
+      <BankName>STREAMED_VEHICLES_GRANULAR_NPC\SPORTSCAR_1_EUR_4CYL_NPC</BankName>
+    </Channel1>
+    <Channel2 />
+    <Channel3 />
+    <LoopRandomisationEnabled>yes</LoopRandomisationEnabled>
+    <LoopRandomisationChangeRate>0.01</LoopRandomisationChangeRate>
+    <MaxPitch>69.56000000</MaxPitch>
+    <MinPitch>18.00000000</MinPitch>
+    <LoopRandomisationPitchFraction>0.05</LoopRandomisationPitchFraction>
+    <ChannelSettings0>
+      <OutputBuffer>0</OutputBuffer>
+    </ChannelSettings0>
+    <ChannelSettings1>
+      <OutputBuffer>1</OutputBuffer>
+    </ChannelSettings1>
+    <ChannelSettings2>
+      <OutputBuffer>0</OutputBuffer>
+    </ChannelSettings2>
+    <ChannelSettings3>
+      <OutputBuffer>1</OutputBuffer>
+    </ChannelSettings3>
+    <ChannelSettings4>
+      <OutputBuffer>0</OutputBuffer>
+      <GranularClockIndex>1</GranularClockIndex>
+    </ChannelSettings4>
+    <ChannelSettings5>
+      <OutputBuffer>1</OutputBuffer>
+      <GranularClockIndex>1</GranularClockIndex>
+    </ChannelSettings5>
+    <Channel4>
+      <WaveName>ENGINE_IDLE</WaveName>
+      <BankName>STREAMED_VEHICLES_GRANULAR_NPC\SPORTSCAR_1_EUR_4CYL_NPC</BankName>
+    </Channel4>
+    <Channel5>
+      <WaveName>EXHAUST_IDLE</WaveName>
+      <BankName>STREAMED_VEHICLES_GRANULAR_NPC\SPORTSCAR_1_EUR_4CYL_NPC</BankName>
+    </Channel5>
+    <GranularClock>
+      <MinPitch>18</MinPitch>
+      <MaxPitch>69.56</MaxPitch>
+    </GranularClock>
+    <GranularClock>
+      <MinPitch>8.4</MinPitch>
+      <MaxPitch>8.4</MaxPitch>
+    </GranularClock>
+    <ParentSound>SPORTSCAR_1_EUR_4CYL_ENGINE_ACCEL</ParentSound>
+    <Channel0_Volume>1500</Channel0_Volume>
+    <Channel4_Volume>1500</Channel4_Volume>
+    <Channel5_Volume>1500</Channel5_Volume>
+    <Channel3_Volume>0</Channel3_Volume>
+    <Channel2_Volume>0</Channel2_Volume>
+    <Channel1_Volume>1500</Channel1_Volume>
+  </GranularSound>
+  <GranularSound name="KURUMA_ENGINE_ACCEL_NPC" folder="ENGINES">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>VEHICLES_ENGINES</Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <WaveSlotPtr>0</WaveSlotPtr>
+    <Channel0>
+      <WaveName>ENGINE_ACCEL</WaveName>
+      <BankName>STREAMED_VEHICLES_GRANULAR_NPC\SPORTSCAR_1_EUR_4CYL_NPC</BankName>
+    </Channel0>
+    <Channel1>
+      <WaveName>EXHAUST_ACCEL</WaveName>
+      <BankName>STREAMED_VEHICLES_GRANULAR_NPC\SPORTSCAR_1_EUR_4CYL_NPC</BankName>
+    </Channel1>
+    <Channel2 />
+    <Channel3 />
+    <LoopRandomisationEnabled>yes</LoopRandomisationEnabled>
+    <LoopRandomisationChangeRate>0.01</LoopRandomisationChangeRate>
+    <MaxPitch>69.56000000</MaxPitch>
+    <MinPitch>18.00000000</MinPitch>
+    <LoopRandomisationPitchFraction>0.05</LoopRandomisationPitchFraction>
+    <ChannelSettings0>
+      <OutputBuffer>0</OutputBuffer>
+    </ChannelSettings0>
+    <ChannelSettings1>
+      <OutputBuffer>1</OutputBuffer>
+    </ChannelSettings1>
+    <ChannelSettings2>
+      <OutputBuffer>0</OutputBuffer>
+    </ChannelSettings2>
+    <ChannelSettings3>
+      <OutputBuffer>1</OutputBuffer>
+    </ChannelSettings3>
+    <ChannelSettings4>
+      <OutputBuffer>0</OutputBuffer>
+      <GranularClockIndex>1</GranularClockIndex>
+    </ChannelSettings4>
+    <ChannelSettings5>
+      <OutputBuffer>1</OutputBuffer>
+      <GranularClockIndex>1</GranularClockIndex>
+    </ChannelSettings5>
+    <Channel4>
+      <WaveName>ENGINE_IDLE</WaveName>
+      <BankName>STREAMED_VEHICLES_GRANULAR_NPC\SPORTSCAR_1_EUR_4CYL_NPC</BankName>
+    </Channel4>
+    <Channel5>
+      <WaveName>EXHAUST_IDLE</WaveName>
+      <BankName>STREAMED_VEHICLES_GRANULAR_NPC\SPORTSCAR_1_EUR_4CYL_NPC</BankName>
+    </Channel5>
+    <GranularClock>
+      <MinPitch>18</MinPitch>
+      <MaxPitch>69.56</MaxPitch>
+    </GranularClock>
+    <GranularClock>
+      <MinPitch>8.4</MinPitch>
+      <MaxPitch>8.4</MaxPitch>
+    </GranularClock>
+    <ParentSound>SPORTSCAR_1_EUR_4CYL_ENGINE_ACCEL</ParentSound>
+  </GranularSound>
+  <MultitrackSound name="DUMP_VALVE_KURUMA2" folder="KURUMA_DUMP_VALVE">
+    <Volume>-600</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>VEHICLES_EXTRAS_LOUD</Category>
+    <VolumeCurve />
+    <VolumeCurveScale>30</VolumeCurveScale>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <StopWhenChildStops>no</StopWhenChildStops>
+    <Description />
+    <SoundRef>
+      <SoundId>VEHICLES_ENGINE_RESIDENT_WASTE_GATE_KURUMA2</SoundId>
+    </SoundRef>
+    <SoundRef>
+      <SoundId>VEHICLES_ENGINE_RESIDENT_DUMP_VALVE_KURUMA2</SoundId>
+    </SoundRef>
+  </MultitrackSound>
+  <MultitrackSound name="DUMP_VALVE_KURUMA" folder="KURUMA_DUMP_VALVE">
+    <Volume>500</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>VEHICLES_EXTRAS_LOUD</Category>
+    <VolumeCurve />
+    <VolumeCurveScale>30</VolumeCurveScale>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <StopWhenChildStops>no</StopWhenChildStops>
+    <SoundRef>
+      <SoundId>VEHICLES_ENGINE_RESIDENT_DUMP_VALVE_KURUMA</SoundId>
+      <ReferenceName />
+    </SoundRef>
+    <SoundRef>
+      <SoundId>VEHICLES_ENGINE_RESIDENT_WASTE_GATE_KURUMA</SoundId>
+      <ReferenceName />
+    </SoundRef>
+    <Description />
+  </MultitrackSound>
+  <SimpleSound name="VEHICLES_ENGINE_RESIDENT_DUMP_VALVE_KURUMA" folder="KURUMA_DUMP_VALVE">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>400</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category />
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <WaveSlotPtr>0</WaveSlotPtr>
+    <WaveRef>
+      <WaveName>DUMP_VALVE</WaveName>
+      <BankName>RESIDENT\VEHICLES</BankName>
+    </WaveRef>
+    <LPFCutoff>3000</LPFCutoff>
+  </SimpleSound>
+  <SimpleSound name="VEHICLES_ENGINE_RESIDENT_DUMP_VALVE_KURUMA2" folder="KURUMA_DUMP_VALVE">
+    <Volume>-400</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>-400</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category />
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <WaveSlotPtr>0</WaveSlotPtr>
+    <WaveRef>
+      <WaveName>DUMP_VALVE</WaveName>
+      <BankName>RESIDENT\VEHICLES</BankName>
+    </WaveRef>
+    <LPFCutoff>6000</LPFCutoff>
+  </SimpleSound>
+  <SimpleSound name="VEHICLES_ENGINE_RESIDENT_WASTE_GATE_KURUMA" folder="KURUMA_DUMP_VALVE">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>-800</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>110</preDelay>
+    <preDelayVariance>30</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category />
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <WaveSlotPtr>0</WaveSlotPtr>
+    <WaveRef>
+      <WaveName>WASTE_GATE</WaveName>
+      <BankName>RESIDENT\VEHICLES</BankName>
+    </WaveRef>
+    <HPFCutoff>0</HPFCutoff>
+    <LPFCutoff>3000</LPFCutoff>
+  </SimpleSound>
+  <SimpleSound name="VEHICLES_ENGINE_RESIDENT_WASTE_GATE_KURUMA2" folder="KURUMA_DUMP_VALVE">
+    <Volume>-200</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>-800</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>100</preDelay>
+    <preDelayVariance>25</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category />
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <WaveSlotPtr>0</WaveSlotPtr>
+    <WaveRef>
+      <WaveName>WASTE_GATE</WaveName>
+      <BankName>RESIDENT\VEHICLES</BankName>
+    </WaveRef>
+    <HPFCutoff>0</HPFCutoff>
+    <LPFCutoff>6000</LPFCutoff>
+  </SimpleSound>
+  <GranularSound name="KURUMA2_ENGINE_ACCEL" folder="ENGINES">
+    <Volume>-500</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>VEHICLES_ENGINES</Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <WaveSlotPtr>0</WaveSlotPtr>
+    <Channel0>
+      <WaveName>ENGINE_ACCEL</WaveName>
+      <BankName>STREAMED_VEHICLES_GRANULAR\SPORTSCAR_1_EUR_4CYL</BankName>
+    </Channel0>
+    <Channel1>
+      <WaveName>EXHAUST_ACCEL</WaveName>
+      <BankName>STREAMED_VEHICLES_GRANULAR\SPORTSCAR_1_EUR_4CYL</BankName>
+    </Channel1>
+    <Channel2>
+      <WaveName>ENGINE_DECEL</WaveName>
+      <BankName>STREAMED_VEHICLES_GRANULAR\SPORTSCAR_1_EUR_4CYL</BankName>
+    </Channel2>
+    <Channel3>
+      <WaveName>EXHAUST_DECEL</WaveName>
+      <BankName>STREAMED_VEHICLES_GRANULAR\SPORTSCAR_1_EUR_4CYL</BankName>
+    </Channel3>
+    <LoopRandomisationEnabled>yes</LoopRandomisationEnabled>
+    <LoopRandomisationChangeRate>0.01</LoopRandomisationChangeRate>
+    <LoopRandomisationPitchFraction>0.05</LoopRandomisationPitchFraction>
+    <MinPitch>18</MinPitch>
+    <MaxPitch>69.56</MaxPitch>
+    <ChannelSettings0>
+      <OutputBuffer>0</OutputBuffer>
+    </ChannelSettings0>
+    <ChannelSettings1>
+      <OutputBuffer>1</OutputBuffer>
+    </ChannelSettings1>
+    <ChannelSettings2>
+      <OutputBuffer>0</OutputBuffer>
+    </ChannelSettings2>
+    <ChannelSettings3>
+      <OutputBuffer>1</OutputBuffer>
+    </ChannelSettings3>
+    <ChannelSettings4>
+      <OutputBuffer>0</OutputBuffer>
+      <GranularClockIndex>1</GranularClockIndex>
+    </ChannelSettings4>
+    <ChannelSettings5>
+      <OutputBuffer>1</OutputBuffer>
+      <GranularClockIndex>1</GranularClockIndex>
+    </ChannelSettings5>
+    <Channel4>
+      <WaveName>ENGINE_IDLE</WaveName>
+      <BankName>STREAMED_VEHICLES_GRANULAR\SPORTSCAR_1_EUR_4CYL</BankName>
+    </Channel4>
+    <Channel5>
+      <WaveName>EXHAUST_IDLE</WaveName>
+      <BankName>STREAMED_VEHICLES_GRANULAR\SPORTSCAR_1_EUR_4CYL</BankName>
+    </Channel5>
+    <GranularClock>
+      <MinPitch>13</MinPitch>
+      <MaxPitch>69.56</MaxPitch>
+    </GranularClock>
+    <GranularClock>
+      <MinPitch>8.4</MinPitch>
+      <MaxPitch>8.4</MaxPitch>
+    </GranularClock>
+  </GranularSound>
+  <GranularSound name="KURUMA_ENGINE_ACCEL" folder="ENGINES">
+    <Volume>-500</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>VEHICLES_ENGINES</Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <WaveSlotPtr>0</WaveSlotPtr>
+    <Channel0>
+      <WaveName>ENGINE_ACCEL</WaveName>
+      <BankName>STREAMED_VEHICLES_GRANULAR\SPORTSCAR_1_EUR_4CYL</BankName>
+    </Channel0>
+    <Channel1>
+      <WaveName>EXHAUST_ACCEL</WaveName>
+      <BankName>STREAMED_VEHICLES_GRANULAR\SPORTSCAR_1_EUR_4CYL</BankName>
+    </Channel1>
+    <Channel2>
+      <WaveName>ENGINE_DECEL</WaveName>
+      <BankName>STREAMED_VEHICLES_GRANULAR\SPORTSCAR_1_EUR_4CYL</BankName>
+    </Channel2>
+    <Channel3>
+      <WaveName>EXHAUST_DECEL</WaveName>
+      <BankName>STREAMED_VEHICLES_GRANULAR\SPORTSCAR_1_EUR_4CYL</BankName>
+    </Channel3>
+    <LoopRandomisationEnabled>yes</LoopRandomisationEnabled>
+    <LoopRandomisationChangeRate>0.01</LoopRandomisationChangeRate>
+    <LoopRandomisationPitchFraction>0.05</LoopRandomisationPitchFraction>
+    <MinPitch>18</MinPitch>
+    <MaxPitch>69.56</MaxPitch>
+    <ChannelSettings0>
+      <OutputBuffer>0</OutputBuffer>
+    </ChannelSettings0>
+    <ChannelSettings1>
+      <OutputBuffer>1</OutputBuffer>
+    </ChannelSettings1>
+    <ChannelSettings2>
+      <OutputBuffer>0</OutputBuffer>
+    </ChannelSettings2>
+    <ChannelSettings3>
+      <OutputBuffer>1</OutputBuffer>
+    </ChannelSettings3>
+    <ChannelSettings4>
+      <OutputBuffer>0</OutputBuffer>
+      <GranularClockIndex>1</GranularClockIndex>
+    </ChannelSettings4>
+    <ChannelSettings5>
+      <OutputBuffer>1</OutputBuffer>
+      <GranularClockIndex>1</GranularClockIndex>
+    </ChannelSettings5>
+    <Channel4>
+      <WaveName>ENGINE_IDLE</WaveName>
+      <BankName>STREAMED_VEHICLES_GRANULAR\SPORTSCAR_1_EUR_4CYL</BankName>
+    </Channel4>
+    <Channel5>
+      <WaveName>EXHAUST_IDLE</WaveName>
+      <BankName>STREAMED_VEHICLES_GRANULAR\SPORTSCAR_1_EUR_4CYL</BankName>
+    </Channel5>
+    <GranularClock>
+      <MinPitch>13</MinPitch>
+      <MaxPitch>69.56</MaxPitch>
+    </GranularClock>
+    <GranularClock>
+      <MinPitch>8.4</MinPitch>
+      <MaxPitch>8.4</MaxPitch>
+    </GranularClock>
+  </GranularSound>
+  <EnvironmentSound name="KURUMA2_EXHAUST_ACCEL" folder="ENGINES">
+    <Volume>-500</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>VEHICLES_ENGINES</Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <ChannelId>1</ChannelId>
+  </EnvironmentSound>
+  <EnvironmentSound name="KURUMA_EXHAUST_ACCEL" folder="ENGINES">
+    <Volume>-500</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>VEHICLES_ENGINES</Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <ChannelId>1</ChannelId>
+  </EnvironmentSound>
+  <EnvironmentSound name="KURUMA_EXHAUST_ACCEL_NPC" folder="ENGINES">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>VEHICLES_ENGINES</Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <ChannelId>1</ChannelId>
+  </EnvironmentSound>
+  <EnvironmentSound name="KURUMA2_EXHAUST_ACCEL_NPC" folder="ENGINES">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>VEHICLES_ENGINES</Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <ChannelId>1</ChannelId>
+  </EnvironmentSound>
+</Objects>

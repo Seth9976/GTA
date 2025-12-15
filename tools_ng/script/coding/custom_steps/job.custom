@@ -1,0 +1,12 @@
+SN PS3 SNC BankRelease|Win32
+SN PS3 SNC Debug|Win32
+SN PS3 SNC Beta|Win32
+SN PS3 SNC Release|Win32
+SN PS3 SNC PreRelease|Win32
+SN PS3 SNC Final|Win32
+SN PS3 SNC Profile|Win32
+BEGIN
+				<Tool
+					Name="custombuild"
+					CommandLine="call $(RS_TOOLSROOT)\script\coding\custom_steps\make_spurs_job_pb $(InputDir) $(IntDir) $(InputName) &quot;$(ConfigurationName)&quot;"
+					Outputs="$(IntDir)/$(InputName).job.obj"/>

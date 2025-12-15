@@ -1,0 +1,54 @@
+﻿<rsg:RsMainWindow x:Class="BuildToolV2.CLManualEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:rsg="http://schemas.rockstargames.com/2013/xaml/editor"
+        Title="Changelist Information Update" Height="428" Width="550" ResizeMode="NoResize" WindowStyle="SingleBorderWindow" Topmost="True" WindowStartupLocation="Manual" CanCloseWindowWithButton="True" CanMaximiseWindow="False" CanMinimiseWindow="False" ShowMainMenu="False" ShowStatusBar="False" ShowToolBarTray="False" ShowActivated="False" ShowInTaskbar="False">
+    <Grid>
+        <Canvas Margin="-1,0,1,0">
+
+            <Label Name="CurrentCLLabel" Canvas.Left="95" Canvas.Top="37">Current CL Data</Label>
+            <Label Name="PreviousCLLabel" Canvas.Left="352" Canvas.Top="37" RenderTransformOrigin="0.52,0.5">Previous CL Data</Label>
+
+
+            <TextBox Name ="Current_Source" Height="23" Canvas.Left="111" TextWrapping="Wrap" Canvas.Top="78" Width="120"/>
+            <TextBox Name ="Current_Rage" Height="23" Canvas.Left="111" TextWrapping="Wrap" Canvas.Top="106" Width="120"/>
+            <TextBox Name ="Current_Script" Height="23" Canvas.Left="111" TextWrapping="Wrap" Canvas.Top="134" Width="120"/>
+            <TextBox Name ="Current_Text" Height="23" Canvas.Left="111" TextWrapping="Wrap" Canvas.Top="162" Width="120"/>
+            <TextBox Name ="Current_Data" Height="23" Canvas.Left="111" TextWrapping="Wrap" Canvas.Top="190" Width="120"/>
+            <TextBox Name ="Current_MetaData" Height="23" Canvas.Left="111" TextWrapping="Wrap" Canvas.Top="218" Width="120"/>
+            <TextBox Name ="Current_Export" Height="23" Canvas.Left="111" TextWrapping="Wrap" Canvas.Top="246" Width="120"/>
+            <TextBox Name ="Current_Tools" Height="23" Canvas.Left="111" TextWrapping="Wrap" Canvas.Top="274" Width="120"/>
+            <TextBox Name ="Previous_Source" Height="23" Canvas.Left="369" TextWrapping="Wrap" Canvas.Top="78" Width="120"/>
+            <TextBox Name ="Previous_Rage" Height="23" Canvas.Left="369" TextWrapping="Wrap" Canvas.Top="106" Width="120"/>
+            <TextBox Name ="Previous_Script" Height="23" Canvas.Left="369" TextWrapping="Wrap" Canvas.Top="134" Width="120"/>
+            <TextBox Name ="Previous_Text" Height="23" Canvas.Left="369" TextWrapping="Wrap" Canvas.Top="162" Width="120"/>
+            <TextBox Name ="Previous_Data" Height="23" Canvas.Left="369" TextWrapping="Wrap" Canvas.Top="190" Width="120"/>
+            <TextBox Name ="Previous_MetaData" Height="23" Canvas.Left="369" TextWrapping="Wrap" Canvas.Top="218" Width="120"/>
+            <TextBox Name ="Previous_Export" Height="23" Canvas.Left="369" TextWrapping="Wrap" Canvas.Top="246" Width="120"/>
+            <TextBox Name ="Previous_Tools" Height="23" Canvas.Left="369" TextWrapping="Wrap" Canvas.Top="274" Width="120"/>
+            <Label Content="Source:" Canvas.Left="62" Canvas.Top="75"/>
+            <Label Content="Script:" Canvas.Left="68" Canvas.Top="131"/>
+            <Label Name="Current_Rage_Label" Content="Rage:" Canvas.Left="72" Canvas.Top="103" HorizontalAlignment="Right"/>
+            <Label Content="Text:" Canvas.Left="76" Canvas.Top="159"/>
+            <Label Content="Data:" Canvas.Left="74" Canvas.Top="187"/>
+            <Label Content="MetaData:" Canvas.Left="46" Canvas.Top="215"/>
+            <Label Content="Export:" Canvas.Left="65" Canvas.Top="243"/>
+            <Label Content="Tools:" Canvas.Left="70" Canvas.Top="271"/>
+            <Label Content="Source:" Canvas.Left="320" Canvas.Top="75"/>
+            <Label Content="Script:" Canvas.Left="326" Canvas.Top="131"/>
+            <Label Name="Previous_Rage_Label" Content="Rage:" Canvas.Left="330" Canvas.Top="103" HorizontalAlignment="Right" FontStretch="Condensed"/>
+            <Label Content="Text:" Canvas.Left="334" Canvas.Top="159"/>
+            <Label Content="Data:" Canvas.Left="332" Canvas.Top="187"/>
+            <Label Content="MetaData:" Canvas.Left="304" Canvas.Top="215"/>
+            <Label Content="Export:" Canvas.Left="323" Canvas.Top="243"/>
+            <Label Content="Tools:" Canvas.Left="328" Canvas.Top="271"/>
+            <Border BorderBrush="Gray" BorderThickness="1" Height="314" Canvas.Left="283" Canvas.Top="28" Width="238">
+                <Button x:Name ="Update_Previous_CL" Click="Button_Click_Update_Previous_CL" Content="Overwrite Previous CL's" Canvas.Left="337" Canvas.Top="309" Margin="17,280,20,9"/>
+            </Border>
+            <Border BorderBrush="Gray" BorderThickness="1" Height="314" Canvas.Left="24" Canvas.Top="28" Width="238">
+                <Button x:Name ="Update_Current_CL" Click="Button_Click_Update_Current_CL" Content="Overwrite Current CL's" Canvas.Left="81" Canvas.Top="309" Margin="17,280,20,9"/>
+            </Border>
+        </Canvas>
+    </Grid>
+</rsg:RsMainWindow>
+

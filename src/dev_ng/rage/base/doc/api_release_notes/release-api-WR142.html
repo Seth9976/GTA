@@ -1,0 +1,105 @@
+﻿<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Draw time reported by -frametime now EXCLUDES beginframe and endframe overhead since that usually includes the vblank wait; it now measures exactly between the end of BeginDraw and the start of EndDraw.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>api changes from current release</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Modifed the visiblity of the function WantsToExit in the sample_gcore object grcSampleManager to be public and added an additional function virtual void UpdateStep(); to the same object. These are not the files in samples_physics, rather they are duplicates in samples_net_physics. Not sure if its a good idea to duplicate files, could cause maintaince headaches.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added grmGeometry::GetMatrixPaletteCount()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Made grmShaderFx::GetMethod() public</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>WantsToExit : now public<br>UpdateStep : added, replicates the functionality of UpdateLoop</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>bhCombatCoverContext no longer takes a weapAIParameters pointer as one of its arguments. Instead, the user should call bhCombatCoverContext::SetWeaponParameters() and pass in the minimum and maximum range of the weapon, if there is one. It's likely that there will be more API changes to 'aicover', this was just the minimum change required to get our game to run with 'aicover'.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>ioPad::IsConnected() will return the proper status on Xenon (as long as the pad in question is being updated regularily)</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>added grcDevice::GetHiDef() which can be caledl prior to grcDevice::InitClass() to determine if the console is requesting High Definition video output<br><br>changed grcDevice::GetWideScreen() so it works prior to calls to grcDevice::InitClass()<br><br>grcDevice::InitClass() no longer overrides the screen resolution set via grcDevice::SetSize() prior to calling InitClass() if the xenon is in high def mode.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Please use bhCombatCoverGrid::LoadXml() instead of LoadXML, and SaveXml() instead of SaveXML(). The former names should still work for now, but will probably be removed shortly.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New -startpaused command line option available in all physics-based samples.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>crSkeleton::PartialInverseUpdate() [ADDED x2]<br>crBoneData::InverseTransform()  [ADDED]<br>crAnimation::AllocateAndLoadAniamtion() [ADDED]<br>crAnimation::GetAnimation() [DEPRECATED]</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added netBitBuffer::GetBitSize()<br>Added netMessage::GetBitSize()<br>Added netMessage::GetPayloadBitSize()<br>Move netMessage::SetSize() to protected: section of class decl.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>grmShader::BeginDraw accepts an additional restoreState parameter.<br><br>grmShader::Draw / DrawSkinned accept an additional restoreState parameter.<br>
+</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>crAnimFrame::BlendN [ADDED]</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>navMeshBuilder::Build() now takes an optional pointer to an array of navPathObject pointers, instead of an optional pointer to a navPathObjectManager.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>The recently added bhCombatCoverGrid::LoadXmlMain() is gone again, go through LoadXmlParts() instead.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>- mfIParameterSampler::getParameter() now supports both mfMotionClipRAGE and mfRegisteredPlayback as input<br>- added mfRegisteredPlayback::previousUpdateWasTruncated() to indicate that a call to any update*() hit the end of the RC<br>- removed MotionClips parameter from findUForMotionFrame*()<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>- added get/setTagManager() (if tag support is enabled)</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>- modified angleparametersampelr and apexparramtersampler to also work with single clips</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added fiDevice::GetLocalHandle.</p>
+<!--END_BLOCK:API CHANGES-->

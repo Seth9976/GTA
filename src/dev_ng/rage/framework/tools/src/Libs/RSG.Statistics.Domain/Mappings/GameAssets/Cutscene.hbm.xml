@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping assembly="RSG.Statistics.Domain" namespace="RSG.Statistics.Domain.Entities.GameAssets" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="Cutscene">
+    <!-- EntityBase Properties -->
+    <id name="Id" generator="native" />
+    <property name="CreatedOn" not-null="true" />
+
+    <!-- GameAssetBase Properties -->
+    <property name="ModifiedOn" not-null="true" />
+    <property name="Name" not-null="false" />
+    <property name="Identifier" not-null="true" unique="true" />
+
+    <!-- Cutscene Properties -->
+    <property name="FriendlyName" />
+    <many-to-one name="Mission" column="MissionId" />
+    <property name="Duration" not-null="true" />
+    <property name="HasBranch" />
+  </class>
+</hibernate-mapping>

@@ -1,0 +1,163 @@
+﻿<layout:ToolWindowBase x:TypeArguments="local:MapViewportViewModel"
+                       x:Class="Workbench.AddIn.MapViewport.MapViewportView"
+                       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                       xmlns:layout="clr-namespace:Workbench.AddIn.UI.Layout;assembly=Workbench.AddIn"
+                       xmlns:local="clr-namespace:Workbench.AddIn.MapViewport"
+                       xmlns:converters="clr-namespace:RSG.Base.Windows.Converters;assembly=RSG.Base.Windows"
+                       xmlns:viewport="clr-namespace:RSG.Base.Windows.Controls.WpfViewport2D;assembly=RSG.Base.Windows"
+                       xmlns:viewportModel="clr-namespace:Viewport.AddIn;assembly=MapViewport.AddIn"
+                       xmlns:viewportControls="clr-namespace:RSG.Base.Windows.Controls.WpfViewport2D.Controls;assembly=RSG.Base.Windows"
+                       xmlns:res="clr-namespace:Workbench.AddIn.MapViewport.Resources"
+                       xmlns:common="clr-namespace:RSG.Model.Common;assembly=RSG.Model.Common"
+                       Title="{x:Static res:Strings.MapViewport_Title}"
+                       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+                       mc:Ignorable="d" 
+                       d:DesignHeight="300" d:DesignWidth="600" Icon="{DynamicResource Icon}" LostKeyboardFocus="OnLostKeyboardFocus">
+
+    <ContentControl.Resources>
+        <local:GeometryConverter x:Key="GeometryConverter"/>
+        <converters:BoolToVisibilityConverter x:Key="InvBoolToVisibilityConverter" Collapse="True" InvertVisibility="True" />
+
+        <BitmapImage x:Key="NoMapImage" UriSource="Resources/Images/no_level_image.png"/>
+        <BitmapImage x:Key="Icon" UriSource="Resources/Images/Icon.png"/>
+
+        <BitmapImage x:Key="AvailableLocalMode" UriSource="/Workbench.AddIn.MapViewport;component/Resources/Images/local.png" />
+        <BitmapImage x:Key="AvailableDatabaseMode" UriSource="/Workbench.AddIn.MapViewport;component/Resources/Images/database.png" />
+    </ContentControl.Resources>
+    
+    <Grid Background="White">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        
+        <DockPanel Grid.Row="0" LastChildFill="False">
+            <DockPanel DockPanel.Dock="Top" LastChildFill="True" Height="26" Background="#E5E3DF">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*"/>                        
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="Map:" Margin="5,0,5,0" VerticalAlignment="Center" />
+                    <ComboBox Name="MapName" Grid.Column="1" VerticalAlignment="Center"
+                              ItemsSource="{Binding Maps}"
+                              SelectedItem="{Binding SelectedMap, Mode=TwoWay}">
+                    </ComboBox>                    
+                    <TextBlock Grid.Column="2" Text="Overlay Group:" Margin="5,0,5,0" VerticalAlignment="Center" />
+                    <ComboBox Name="OverlayGroup" Grid.Column="3" VerticalAlignment="Center"
+                              ItemsSource="{Binding OverlayGroups}"
+                              SelectedItem="{Binding SelectedGroup, Mode=TwoWay}">
+                        <ComboBox.Resources>
+                            <DataTemplate DataType="{x:Type viewportModel:ViewportOverlayGroup}">
+                                <TextBlock Text="{Binding Name}"/>
+                            </DataTemplate>
+                        </ComboBox.Resources>
+                    </ComboBox>
+                    <TextBlock Grid.Column="4" Text="Overlay:" Margin="5,0,5,0" VerticalAlignment="Center" />
+                    <ComboBox x:Name="Overlay" Grid.Column="5" VerticalAlignment="Center"
+                              ItemsSource="{Binding SelectedGroup.Overlays, UpdateSourceTrigger=PropertyChanged}"
+                              SelectedItem="{Binding SelectedOverlay, Mode=TwoWay}"
+                              HorizontalContentAlignment="Stretch">
+                        <ComboBox.Resources>
+                            <DataTemplate DataType="{x:Type viewportModel:ViewportOverlay}">
+                                <Grid HorizontalAlignment="Stretch" Height="20">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="20"/>
+                                        <ColumnDefinition Width="20"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock Grid.Column="0" Text="{Binding Name}" VerticalAlignment="Center" />
+                                    <Image Grid.Column="1" Width="16" Height="16" VerticalAlignment="Center" HorizontalAlignment="Center">
+                                        <Image.Style>
+                                            <Style TargetType="{x:Type Image}">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding DataSourceModes[0]}" Value="True">
+                                                        <Setter Property="Source" Value="{StaticResource AvailableLocalMode}"/>
+                                                        <Setter Property="ToolTip" Value="Available in Local Mode" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Image.Style>
+                                    </Image>
+                                    <Image Grid.Column="2" Width="16" Height="16" VerticalAlignment="Center" HorizontalAlignment="Center">
+                                        <Image.Style>
+                                            <Style TargetType="{x:Type Image}">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding DataSourceModes[1]}" Value="True">
+                                                        <Setter Property="Source" Value="{StaticResource AvailableDatabaseMode}"/>
+                                                        <Setter Property="ToolTip" Value="Available in Database Mode" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Image.Style>
+                                    </Image>
+                                </Grid>
+                            </DataTemplate>
+                        </ComboBox.Resources>
+                    </ComboBox>
+                </Grid>
+            </DockPanel>
+        </DockPanel>
+
+        <Grid Grid.Row="1">
+            <viewport:Viewport2D Name="Viewport" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="#E5E3DF"
+                             MaximumZoomFactor="20.0" MinimumZoomFactor="0.1">
+                <viewport:Viewport2D.GeometrySource>
+                    <MultiBinding Mode="OneWay" UpdateSourceTrigger="PropertyChanged" Converter="{StaticResource GeometryConverter}">
+                        <Binding Path="BackgroundImage"/>
+                        <Binding Path="GridGeometry"/>
+                        <Binding ElementName="Overlay" Path="SelectedItem.Geometry"/>
+                    </MultiBinding>
+                </viewport:Viewport2D.GeometrySource>
+
+                <viewport:Viewport2D.ContextMenu>
+                    <ContextMenu local:TrackBehavior.TrackOpenLocation="True">
+                        <MenuItem Header="Warp to Location" Command="{Binding WarpToInGameCommand}"
+                                  CommandParameter="{Binding Path=(local:TrackBehavior.OpenLocation), RelativeSource={RelativeSource AncestorType=ContextMenu}}" />
+                        <MenuItem Header="Save to Image" Command="{Binding SaveOverlayCommand}" />
+                    </ContextMenu>
+                </viewport:Viewport2D.ContextMenu>
+            
+                <viewport:Viewport2D.LeftPanelControls>
+                    <viewportControls:MouseZoomControl ZoomFactorIncrease="1.0" ZoomFactorDecrease="1.0"/>
+                    <viewportControls:MousePanControl/>
+                
+                    <viewportControls:EmbeddedPanControl Margin="10,10,10,0" />
+                    <viewportControls:EmbeddedZoomControl Margin="10,10,10,0" MaximumZoomFactor="20.0" MinimumZoomFactor="0.1" 
+                                                                       ZoomFactorIncrease="1.0" ZoomFactorDecrease="1.0"/>
+
+                    <local:EmbeddedGridControl Margin="10,10,10,0" />
+                
+                    <viewportControls:MouseSelectionControl Loaded="MouseSelectionControl_Loaded" SelectionChanged="MouseSelectionControl_SelectionChanged" ViewportClicked="MouseClickControl_ViewportClicked"/>
+                </viewport:Viewport2D.LeftPanelControls>
+
+                <viewport:Viewport2D.BottomLeftPanelControls>
+                    <viewportControls:MouseLocationControl Background="#E5E3DF" MouseMoved="MouseLocationControl_MouseMoved" />
+                </viewport:Viewport2D.BottomLeftPanelControls>
+
+                <viewport:Viewport2D.BottomRightPanelControls>
+                    <ContentControl Content="{Binding Path=OverlayViewportControl, UpdateSourceTrigger=PropertyChanged}" />
+                </viewport:Viewport2D.BottomRightPanelControls>
+
+                <viewport:Viewport2D.ToolTipControls>
+                    <Popup Child="{Binding ToolTipChild}" MaxWidth="{Binding MaxToolTipWidth}"  MaxHeight="{Binding MaxToolTipHeight}" PlacementTarget="{Binding Viewport}" PlacementRectangle="{Binding ToolTipRect}" IsOpen="{Binding IsToolTipOpen}"/>
+                </viewport:Viewport2D.ToolTipControls>
+            </viewport:Viewport2D>
+
+            <Grid Visibility="{Binding OverlayEnabled, Converter={StaticResource InvBoolToVisibilityConverter}}">
+                <Border HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="DarkGray" Opacity="0.7" />
+                <Border HorizontalAlignment="Center" VerticalAlignment="Center" Background="White" Padding="20" BorderBrush="Orange" BorderThickness="2">
+                    <TextBlock Text="{Binding OverlayMessage}" />
+                </Border>
+            </Grid>
+        </Grid>
+    </Grid>
+    
+</layout:ToolWindowBase>

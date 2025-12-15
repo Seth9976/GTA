@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--perforce-xml-version=1.0-->
+<CustomToolDefList varName="customtooldeflist" >
+ <CustomToolFolder>
+  <Name>Tools Framework</Name>
+  <AddToContext>true</AddToContext>
+  <CustomToolDefList>
+   <CustomToolFolder>
+    <Name>$(uiname)</Name>
+    <CustomToolDefList>
+     <CustomToolDef>
+      <Definition>
+       <Name>Integrate Changelist to Release Branch ($(uiname))</Name>
+       <Command>$(toolsruby)</Command>
+       <Arguments>$(toolslib)\util\perforce\p4_integrate.rb --source_port=$(sc_rage_server) --source_client=$(sc_rage_workspace) --source_user=$(sc_rage_username) --source_path=$(p4_toolsroot_dev)/... --target_port=$(sc_server) --target_client=$(sc_workspace) --target_user=$(sc_username) --target_path=$(p4_toolsroot_rel)/... %S</Arguments>
+      </Definition>
+      <Console>
+       <CloseOnExit>false</CloseOnExit>
+      </Console>
+      <AddToContext>true</AddToContext>
+     </CustomToolDef>
+     <CustomToolDef>
+      <Definition>
+       <Name>Integrate Changelist to Development Branch (RAGE) ($(uiname))</Name>
+       <Command>$(toolsruby)</Command>
+       <Arguments>$(toolslib)\util\perforce\p4_integrate.rb --source_port=$(sc_server) --source_client=$(sc_workspace) --source_user=$(sc_username) --source_path=$(p4_toolsroot_rel)/... --target_port=$(sc_rage_server) --target_client=$(sc_rage_workspace) --target_user=$(sc_rage_username) --target_path=$(p4_toolsroot_dev)/... %S</Arguments>
+      </Definition>
+      <Console>
+       <CloseOnExit>false</CloseOnExit>
+      </Console>
+      <AddToContext>true</AddToContext>
+     </CustomToolDef>
+     <CustomToolDef>
+      <Definition>
+       <Name>Integrate Files to Release Branch ($(uiname))</Name>
+       <Command>$(toolsruby)</Command>
+       <Arguments>$(toolslib)\util\perforce\p4_integrate.rb --source_port=$(sc_rage_server) --source_client=$(sc_rage_workspace) --source_user=$(sc_rage_username) --source_path=$(p4_toolsroot_dev)/... --target_port=$(sc_server) --target_client=$(sc_workspace) --target_user=$(sc_username) --target_path=$(p4_toolsroot_rel)/... %F</Arguments>
+      </Definition>
+      <Console>
+       <CloseOnExit>false</CloseOnExit>
+      </Console>
+      <AddToContext>true</AddToContext>
+     </CustomToolDef>
+     <CustomToolDef>
+      <Definition>
+       <Name>Integrate Files to Development Branch (RAGE) ($(uiname))</Name>
+       <Command>$(toolsruby)</Command>
+       <Arguments>$(toolslib)\util\perforce\p4_integrate.rb --source_port=$(sc_server) --source_client=$(sc_workspace) --source_user=$(sc_username) --source_path=$(p4_toolsroot_rel)/... --target_port=$(sc_rage_server) --target_client=$(sc_rage_workspace) --target_user=$(sc_rage_username) --target_path=$(p4_toolsroot_dev)/... %F</Arguments>
+      </Definition>
+      <Console>
+       <CloseOnExit>false</CloseOnExit>
+      </Console>
+      <AddToContext>true</AddToContext>
+     </CustomToolDef>
+     <CustomToolDef>
+      <Definition>
+       <Name>Diff Files with Release Branch ($(uiname))</Name>
+       <Command>$(toolsruby)</Command>
+       <Arguments>$(toolslib)\util\perforce\p4_diff.rb --source_port=$(sc_rage_server) --source_client=$(sc_rage_workspace) --source_user=$(sc_rage_username) --source_path=$(p4_toolsroot_dev)/... --target_port=$(sc_server) --target_client=$(sc_workspace) --target_user=$(sc_username) --target_path=$(p4_toolsroot_rel)/... --use_gui %F</Arguments>
+      </Definition>
+      <Console>
+       <CloseOnExit>false</CloseOnExit>
+      </Console>
+      <AddToContext>true</AddToContext>
+     </CustomToolDef>
+     <CustomToolDef>
+      <Definition>
+       <Name>Diff Files with Release Branch using GNU diff ($(uiname))</Name>
+       <Command>$(toolsruby)</Command>
+       <Arguments>$(toolslib)\util\perforce\p4_diff.rb --source_port=$(sc_rage_server) --source_client=$(sc_rage_workspace) --source_user=$(sc_rage_username) --source_path=$(p4_toolsroot_dev)/... --target_port=$(sc_server) --target_client=$(sc_workspace) --target_user=$(sc_username) --target_path=$(p4_toolsroot_rel)/... %F</Arguments>
+      </Definition>
+      <Console>
+       <CloseOnExit>false</CloseOnExit>
+      </Console>
+      <AddToContext>true</AddToContext>
+     </CustomToolDef>
+     <CustomToolDef>
+      <Definition>
+       <Name>Diff Files with Development Branch using GNU diff (RAGE) ($(uiname))</Name>
+       <Command>$(toolsruby)</Command>
+       <Arguments>$(toolslib)\util\perforce\p4_diff.rb --source_port=$(sc_server) --source_client=$(sc_workspace) --source_user=$(sc_username) --source_path=$(p4_toolsroot_rel)/... --target_port=$(sc_rage_server) --target_client=$(sc_rage_workspace) --target_user=$(sc_rage_username) --target_path=$(p4_toolsroot_dev)/... %F</Arguments>
+      </Definition>
+      <Console>
+       <CloseOnExit>false</CloseOnExit>
+      </Console>
+      <AddToContext>true</AddToContext>
+     </CustomToolDef>
+     <CustomToolDef>
+      <Definition>
+       <Name>Diff Files with Development Branch (RAGE) ($(uiname))</Name>
+       <Command>$(toolsruby)</Command>
+       <Arguments>$(toolslib)\util\perforce\p4_diff.rb --source_port=$(sc_server) --source_client=$(sc_workspace) --source_user=$(sc_username) --source_path=$(p4_toolsroot_rel)/... --target_port=$(sc_rage_server) --target_client=$(sc_rage_workspace) --target_user=$(sc_rage_username) --target_path=$(p4_toolsroot_dev)/... --use_gui %F</Arguments>
+      </Definition>
+      <Console>
+       <CloseOnExit>false</CloseOnExit>
+      </Console>
+      <AddToContext>true</AddToContext>
+     </CustomToolDef>
+    </CustomToolDefList>
+   </CustomToolFolder>
+  </CustomToolDefList>
+ </CustomToolFolder>
+</CustomToolDefList>

@@ -1,0 +1,1 @@
+#include "../NavMeshGenerator/navmeshgenapp.cpp"

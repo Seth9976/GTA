@@ -1,0 +1,142 @@
+<schema xmlns="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.rockstargames.com/RageParserSchema"
+	xmlns:rps="http://www.rockstargames.com/RageParserSchema">
+
+	<complexType name="par_Structure" abstract="true">
+		<attribute name="v" use="required">
+			<simpleType>
+				<restriction base="string">
+					<pattern value="\d+\.\d+" />
+				</restriction>
+			</simpleType>
+		</attribute>
+		<attribute name="parent">
+			<simpleType>
+				<restriction base="string">
+					<!-- figure out what pattern goes here for pathnames -->
+				</restriction>
+			</simpleType>
+		</attribute>
+	</complexType>
+
+	<complexType name="par_FloatType">
+		<attribute name="value" type="float" use="required" />
+	</complexType>
+	
+	<complexType name="par_PositiveFloatType">
+		<attribute name="value" use="required">
+			<simpleType>
+				<restriction base="float">
+					<minInclusive value="0.0" />
+				</restriction>
+			</simpleType>
+		</attribute>
+	</complexType>
+
+	<complexType name="par_NegativeFloatType">
+		<attribute name="value" use="required">
+			<simpleType>
+				<restriction base="float">
+					<maxInclusive value="0.0" />
+				</restriction>
+			</simpleType>
+		</attribute>
+	</complexType>
+
+	<complexType name="par_AngleType">
+		<attribute name="value" use="required">
+			<simpleType>
+				<restriction base="float">
+					<minInclusive value="0.0" />
+					<maxInclusive value="6.283185307179586476925286766559" />
+				</restriction>
+			</simpleType>
+		</attribute>
+	</complexType>
+	
+	<complexType name="par_ZeroToOneType">
+		<attribute name="value" use="required">
+			<simpleType>
+				<restriction base="float">
+					<minInclusive value="0.0"/>
+					<maxInclusive value="1.0"/>
+				</restriction>
+			</simpleType>
+		</attribute>
+	</complexType>
+
+	<complexType name="par_IntType">
+		<attribute name="value" type="integer" use="required" />
+	</complexType>
+
+	<complexType name="par_PositiveIntType">
+		<attribute name="value" type="nonNegativeInteger" use="required"/>
+	</complexType>
+	
+	<complexType name="par_NegativeIntType">
+		<attribute name="value" type="nonPositiveInteger" use="required"/>
+	</complexType>
+
+	<complexType name="par_BitfieldType">
+		<attribute name="value" use="required">
+			<simpleType>
+				<union>
+					<simpleType>
+						<restriction base="unsignedInt"/>
+					</simpleType>
+					<simpleType>
+						<list itemType="Name"/>
+					</simpleType>
+				</union>
+			</simpleType>
+		</attribute>
+	</complexType>
+
+	<complexType name="par_BoolType">
+		<attribute name="value" type="boolean" use="required" />
+	</complexType>
+
+	<complexType name="par_Vector3Type">
+		<attribute name="x" type="float" use="required" />
+		<attribute name="y" type="float" use="required" />
+		<attribute name="z" type="float" use="required" />
+	</complexType>
+
+	<complexType name="par_Vector4Type">
+		<attribute name="x" type="float" use="required" />
+		<attribute name="y" type="float" use="required" />
+		<attribute name="z" type="float" use="required" />
+		<attribute name="w" type="float" use="required" />
+	</complexType>
+
+	<complexType name="par_StringType">
+		<simpleContent>
+			<extension base="string">
+				<attribute name="content" fixed="text" />
+			</extension>
+		</simpleContent>
+	</complexType>
+
+	<complexType name="par_UTF16Type">
+		<simpleContent>
+			<extension base="string">
+				<attribute name="content" use="required" fixed="utf16" />
+			</extension>
+		</simpleContent>
+	</complexType>
+
+	<complexType name="par_BinaryType">
+		<simpleContent>
+			<extension base="base64Binary">
+				<attribute name="content" use="required" fixed="binary" />
+			</extension>
+		</simpleContent>
+	</complexType>
+
+	<complexType name="par_RawXmlType">
+		<sequence>
+			<any processContents="skip" minOccurs="0" maxOccurs="unbounded" />
+		</sequence>
+		<attribute name="content" use="required" fixed="raw_xml" />
+	</complexType>
+
+</schema>

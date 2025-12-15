@@ -1,0 +1,612 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR230 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.2900.3086" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Michael Erickson<BR><B>Sent:</B> Thursday, May 31, 2007 4:24 
+PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> RAGE 
+- WR230 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P><FONT face="Times New Roman">RAGE users,</FONT> </P>
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the WR230 release of RAGE.&nbsp; 
+</FONT><BR><FONT face="Times New Roman" color=#000000>This list is intended to 
+capture changes that end-users of Rage should be aware of – e.g. changes to 
+</FONT><BR><FONT face="Times New Roman" color=#000000>API, functionality, module 
+structure, resource versions, command-lines, code semantics, supported external 
+tools,</FONT><FONT face="Times New Roman" color=#0000ff></FONT> <FONT 
+face="Times New Roman" color=#000000>etc.&nbsp; </FONT></P>
+<P><FONT 
+face="Times New Roman">_____________________________________________<BR></FONT><BR><B><FONT 
+face=Arial color=#0000ff>Miscellaneous</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([101824]&nbsp; sample_system system)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added a second job chain on PS3. First job 
+    chain will run on the first five SPU's, second chain only runs on the sixth. 
+    Get at the second job chain via the schedulerIndex=1 parameter to 
+    Create.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([101867]&nbsp; file)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/101860?ac=10"><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>101860</FONT></U></B></A><B><U></U></B><U></U><U></U> 
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 101860 by 
+    graeme.williamson@graemewilliamson_rage on 2007/05/28 07:37:25</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Changes for PS3 save game 
+      code</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>Changed BeginGetFileTime to 
+      BeginGetFileTimeAndDisplayName (same for CheckGetFileTime and 
+      EndGetFileTime)</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>PS3 always saves only one 
+      file (called RAGE.SAV) in a directory. The directory name is used to 
+      differentiate between save game slots</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([102040]&nbsp; data system)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added a check for SSTRUCT_BEGIN that starts 
+    the initial byte offset at 4 if the object has a virtual destructor. Allows 
+    you to use SSTRUCT_BEGIN with classes having virtuals. </FONT>
+    <LI><FONT face="Times New Roman">Added SSTRUCT_FIELD_AS(classname, member, 
+    newtype), which lets you treat 'member' as a 'newtype' for resourcing 
+    purposes. Checks at compile time that member is not a pointer type (in which 
+    case use a different SSTRUCT_ macro) and that sizeof(member) == 
+    sizeof(newtype) </FONT>
+    <LI><FONT face="Times New Roman">Added SSTRUCT_SKIP.</FONT> 
+    <LI><FONT face="Times New Roman">Also fixed a bug in SSTRUCT_IGNORE and 
+    added include guards for NELEM</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([101529]&nbsp; system) Added a 
+  PrefetchObject template. Used for prefetching objects that are bigger than the 
+  cache line size.</FONT> 
+  <LI><FONT face="Times New Roman">([101901]&nbsp; grmodel system RageCore 
+  rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added codecheck.h file which contains stuff 
+    to check the code is correct. </FONT>
+    <LI><FONT face="Times New Roman">The main feature is RETURNCHECK() when 
+    placed around a return value it will fire an assert if that return value is 
+    not checked. In non assert builds this check is competely removed.</FONT> 
+    <LI><FONT face="Times New Roman">Used RETURNCHECK on BeginPass in shader as 
+    this can easily cause asset related crashes in game code if not checked, and 
+    in gpuParticle code.</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Vector</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([101592]&nbsp; vector)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API Changes</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added Vector4::Permute (taken from 
+      Vector3) </FONT>
+      <LI><FONT face="Times New Roman">Added Vector4::GetXV(), GetYV(), GetZV(), 
+      and GetWV(). These return the requested component splatted across all 4 
+      fields of the vector. (similar to Splat* but returns the vector instead of 
+      modifying one)</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([101667]&nbsp; vector) Added 0-arg version 
+  of GetVector3 that returns the v3. </FONT><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Graphics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([101956]&nbsp; sample_rmcore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added -perobjectlighting flag which causes 
+    multiple instances to be rendered with alternating light groups, stressing 
+    the fragment program caching. </FONT>
+    <LI><FONT face="Times New Roman">Unfortunatelly SPU shader patching still 
+    works properly here. I'm having a hard time isolating why it craps out on 
+    real projects and the wilderness demo.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([101589]&nbsp; sample_grcore grcore)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added GRCDEVICE.DestroyVertexDeclaration, 
+      BeginVertices, and EndVertices. BeginVertices starts custom immediate-mode 
+      rendering using the currently active vertex declarator (set via 
+      GRCDEVICE.SetVertexDeclaration). You pass it a vertex count and a size, 
+      and it returns a void* which you should cast to an appropriate structure. 
+      Then fill out the structure yourself, and when you're done, call 
+      EndVertices. </FONT>
+      <LI><FONT face="Times New Roman">See documentation for important caveats. 
+      See sample_rmcore for a basic usage example with a stripped-down vertex 
+      type for debug lines.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([101608]&nbsp; grmodel speedtree 
+  wildshaders)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated the speedtree/imposter 
+    improvements from RDR2, now using David's BeginVertices() code so they work 
+    on the PS3 as well. </FONT>
+    <LI><B><FONT face="Times New Roman">NOTE</FONT></B><FONT 
+    face="Times New Roman"> that speedtrees/imposters will not work on PC right 
+    now because a) BeginVertices is currently not supported on the PC and b) the 
+    code uses quads which are not supported on the PC. </FONT>
+    <UL>
+      <LI><B><FONT face="Times New Roman">API CHANGE</FONT></B><FONT 
+      face="Times New Roman"><BR>If you are using grmImposter without 
+      grmImposterShader (like speedtree does), there are a few steps that now 
+      need to be done manually: </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman">- 
+        grmImposterShader::InitVertexDeclaration() needs to be called once 
+        before imposters are used. </FONT>
+        <LI><FONT face="Times New Roman">- 
+        grmImposterShader::SetImposterVertexDeclaration() needs to be called 
+        every time after the billboard shader is bound. </FONT>
+        <LI><FONT face="Times New Roman">Also note that the billboard shaders 
+        (both the wildshader as well as the speedtree billboard shader) changed 
+        their vertex declaration, the DIFFUSE parameter is gone, the alpha value 
+        is now stored in .w of the position. </FONT></LI></UL>
+      <LI><FONT face="Times New Roman">With this new code, speedtree billboards 
+      in RDR2 have been clocked to be 10 times faster than the old code. Here is 
+      a list of things that have changed: </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman">Use of GRCDEVICE.BeginDevice() instead 
+        of grcVertex(). </FONT>
+        <LI><FONT face="Times New Roman">New vertex declaration that puts the 
+        alpha value into pos.w instead of into a separate variable. </FONT>
+        <LI><FONT face="Times New Roman">Imposters use quads instead of 
+        triangles. </FONT>
+        <LI><FONT face="Times New Roman">The imposter code now uses vector math 
+        instead of float math. </FONT>
+        <LI><FONT face="Times New Roman">Constants like UV coordinates are 
+        cached in vector registers and written directly into the ring buffer 
+        from there. </FONT>
+        <LI><FONT face="Times New Roman">Inner loop is unrolled once for better 
+        scheduling.</FONT> <BR></LI></UL></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Networking</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([101953]&nbsp; rline)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">rlWorker<BR>========<BR>Start()/Stop() 
+      are now declared virtual.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([101868]&nbsp; rline)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added the ticketing id to 
+    rlNpTitleId.</FONT> 
+    <LI><FONT face="Times New Roman">We we actually already using the ticketing 
+    id but calling it the communication id. Now we're using the proper 
+    communication id and ticketing id.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([101842]&nbsp; net) Size of message id is 
+  now variable (8 bits or 16 bits). This should save bandwidth in cases where 
+  the values of message ids are less than 256 (which is usually the case). 
+  </FONT>
+  <LI><FONT face="Times New Roman">([101845]&nbsp; net)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Saved two bytes per frame for unreliable 
+    frames, which could be significant given that most frames are (or should be) 
+    unreliable. </FONT>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">netPacket<BR>=========<BR>Reset() renamed 
+      to ResetHeader(). </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman">Size parameter ro ResetHeader() is now 
+        the size of the *payload*, not the size of the entire packet. 
+        </FONT></LI></UL>
+      <LI><FONT face="Times New Roman">netBundle<BR>=========<BR>Reset() renamed 
+      to ResetHeader(). </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman">Size parameter ro ResetHeader() is now 
+        the size of the *payload*, not the size of the entire bundle. 
+        </FONT></LI></UL>
+      <LI><FONT face="Times New Roman">netFrame<BR>========<BR>Reset() renamed 
+      to ResetHeader(). </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman">Size parameter ro ResetHeader() is now 
+        the size of the *payload*, not the size of the entire frame. 
+      </FONT></LI></UL></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([101856]&nbsp; rline sample_snet 
+  snet)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">rlSession and rlSessionFinder now use a 
+    netSocket (instead of a netVSocket) to host/find LAN sessions. And they own 
+    their own socket, so sending/receiving on it won't conflict with other 
+    sockets. </FONT>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT 
+      face="Times New Roman">rlSession<BR>=========<BR>HostCreate()/GuestCreate() 
+      now take a pointer to a netHardware instance and port for hosting LAN 
+      sessions. These replace the netSocket pointer parameter. </FONT>
+      <LI><FONT 
+      face="Times New Roman">rlSessionFinder<BR>===============<BR>Init() now 
+      takes a pointer to a netHardware instance and a port for broadcasting LAN 
+      search requests. </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman">Find() no longer takes port and 
+        netSocket pointer parameters - instead it uses the netHardware instance 
+        passed to Init() to create a private socket. 
+  </FONT></LI></UL></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([101857]&nbsp; sample_snet snet)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"><BR>snSession<BR>=========<BR>Init() now takes a 
+    lanPort parameter that specifies the port on which to listen for search 
+    requests in LAN sessions. Ignored for non-LAN sessions.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([101654]&nbsp; rline sample_snet 
+  snet)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">rlStats::WriteStats() was confusing me 
+    because one of the parameters was a pointer to an empty leaderboard 
+    instance. The purpose of this was to provide information about the LB, such 
+    as column names, leaderboard id, etc. </FONT>
+    <LI><FONT face="Times New Roman">I factored this leaderboard info out of 
+    rlLeaderboard and into a new class called rlLeaderboardInfo. </FONT>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <LI><FONT face="Times New Roman">rlLeaderboard<BR>=============<BR>Factored 
+    out informational functions into rlLeaderboardInfo. </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added GetInfo() - returns a pointer to a 
+      rlLeaderboardInfo instance. </FONT>
+      <LI><FONT face="Times New Roman">m_MaxRows is now private. </FONT>
+      <LI><FONT face="Times New Roman">Added GetMaxRows(). </FONT></LI></UL>
+    <LI><FONT 
+    face="Times New Roman">rlConcreteLeaderboard&lt;&gt;<BR>=======================<BR>m_Rows 
+    is now private. </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added Init() to initialize the rows and 
+      max rows. </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">rlStats<BR>=======<BR>Write() now takes a 
+    pointer to a rlLeaderboardInfo instead of a rlLeaderboard. </FONT>
+    <LI><FONT face="Times New Roman">snSession<BR>=========<BR>WriteStats() now 
+    takes a pointer to a rlLeaderboardInfo instead of a rlLeaderboard.</FONT> 
+    </LI></UL>
+  <LI><FONT face="Times New Roman">([102054]&nbsp; rline)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added lots of comments and some asserts to 
+    verify that leaderboards were properly initialized. </FONT>
+    <UL>
+      <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+      face="Times New Roman"> </FONT>
+      <LI><FONT 
+      face="Times New Roman">rlLeaderboardInfo<BR>=================<BR>Added 
+      GetNumColumns() - returns the number of columns in a leaderboard.</FONT> 
+      </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([102217]&nbsp; rline)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">rlNpTitleId<BR>===========<BR>Removed 
+      GetCommunicationServiceId() - there's no such thing as a communication 
+      service id.</FONT> <BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Audio</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([101859]&nbsp; audwaveslotbuilder) The wave 
+  slot builder now auto-generates an extra slot called 
+  "SCRATCH_HEADER_WAVE_SLOT" that is sized for the largest header of any wave 
+  bank associated with a wave slot. This will be used as scratch space to store 
+  the full header, prior to trimming it down and moving only the elements that 
+  are needed into the appropriate destination wave slot. The runtime code to 
+  achieve this will be committed after thorough testing in GTA4. The tool code 
+  change required to reduce the size of the regular wave slots to avoid the need 
+  to store the entire bank header will be committed at the same time. This 
+  should save a significant amount of wave slot memory in cases where several 
+  wave slots are associated with large banks, consisting of hundreds of waves 
+  each, as is the case with speech.</FONT><B></B> 
+  <LI><FONT face="Times New Roman">([101475]&nbsp; audioengine audiohardware 
+  audiosoundtypes)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/101445?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>101445</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 101445 by 
+    alastair.macgregor@ali-rage on 2007/05/24 04:21:44</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Refactored all compressed 
+      volume code into a game specific audCompressedVolume class, which allows 
+      us to go ahead with the memory/CPU volume based optimisations for GTA 
+      without being hampered by MC4's requirement for volumes above 
+      0dB<BR>Initial stab at 8bit FCL volume support, disabled by default but 
+      toggleable via a widget until we're happy that the loss of precision isn't 
+      detrimental to the sound of the game. This does make it temporarily more 
+      expensive, as there is a 32bit volume stored alongside the 8bit volume, 
+      but I'd expect to remove that in a few days.<BR>Volume clamping to prevent 
+      volumes &gt; 0dB getting through to physical voices (#if'd out for 
+      MC)<BR>Implemented a few small PSN/SPU optimisations in driverutil</FONT> 
+      </LI></UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/101448?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>101448</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 101448 by 
+    alastair.macgregor@ali-rage on 2007/05/24 05:34:43</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>PC build fix</FONT> 
+</LI></UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/101449?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>101449</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 101449 by 
+    alastair.macgregor@ali-rage on 2007/05/24 05:35:53</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>it seems my assumption that 
+      there was an __fsel intrinsic on the SPU was incorrect…</FONT> </LI></UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/101451?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>101451</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 101451 by 
+    alastair.macgregor@ali-rage on 2007/05/24 06:03:11</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>PS3 build error - missing 
+      ULL integer suffix</FONT> </LI></UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/101452?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>101452</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 101452 by 
+    alastair.macgregor@ali-rage on 2007/05/24 06:28:28</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Fail to prepare if a 
+      streaming sound has an invalid bank id</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>Assert on invalid load 
+      requests with invalid bank ids in streamingwaveslot</FONT> </LI></UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/101453?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>101453</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 101453 by 
+    alastair.macgregor@ali-rage on 2007/05/24 07:20:47</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>virtualisation fix - post 
+      submix attenuation was not being factored into virtualisation score which 
+      led to some seriously dodgy things happening</FONT> </LI></UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/101456?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>101456</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 101456 by 
+    alastair.macgregor@ali-rage on 2007/05/24 07:55:12</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>another volume fix - ensure 
+      virtualisation score calculation stays within 64 bit</FONT> 
+  </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([101477]&nbsp; audassetmanager) Added a 
+  Reconnect command to the asset management interface that will enable RAVE 
+  users to manually reconnect to the asset management system should a connection 
+  error occur (such as a Perforce server restart.)</FONT> 
+  <LI><FONT face="Times New Roman">([101636]&nbsp; audioeffecttypes audioengine 
+  audiohardware audiosoundtypes)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/101630?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>101630</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 101630 by 
+    alastair.macgregor@ali-rage on 2007/05/25 02:28:02</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>SPU compile fix</FONT> 
+    </LI></UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/101632?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>101632</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 101632 by 
+    alastair.macgregor@ali-rage on 2007/05/25 05:27:40</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>More SPU compile fixes 
+      (vector3.h was being included without vector3_consts_spu.cpp)</FONT> 
+    </LI></UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/101635?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>101635</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 101635 by 
+    alastair.macgregor@ali-rage on 2007/05/25 06:56:26</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Requested envelopes on the 
+      envelope sound were pretty screwed, now fixed</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>Added a feature that allows 
+      game code to override an envelope sound's child sound at runtime</FONT> 
+      <LI><B><FONT face="Times New Roman" color=#000000>API CHANGES</FONT></B> 
+      <UL>
+        <LI><FONT face="Times New Roman" color=#000000>Made SetRequestedEnvelope 
+        const correct and all parameters 32bit for efficiency</FONT> 
+        <LI><FONT face="Times New Roman" color=#000000>New function void 
+        audEnvelopeSound::SetChildSoundReference(const u32 soundHash) - allows 
+        game code to specify a child sound to use before the envelope sound is 
+        prepared.</FONT> </LI></UL></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([101920]&nbsp; rave 
+  PropertiesEditor)</FONT><FONT face="Times New Roman" color=#000000></FONT> 
+  <FONT face="Times New Roman">Added stop button in PropertiesEditor</FONT> 
+  <LI><FONT face="Times New Roman">([101865]&nbsp; libmetadata 
+  audprojectsettings Rave.Plugins rave UserActions WaveBrowser) Local Build 
+  option no longer supported. Wave Browser menu updated to build all platforms 
+  as well as individual ones. Get Latest option added to Wave browser 
+  menu.</FONT> 
+  <LI><FONT face="Times New Roman">([102220]&nbsp; audwavebuilder)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Fixed a bug in the wave build step that 
+    would erroneously subtract a byte off the reported size of combined metadata 
+    when no custom wave metadata exists. This will have had knock-on 
+    consequences for the sizing of wave slots and could have resulted in buffer 
+    over-runs at runtime. </FONT>
+    <LI><FONT face="Times New Roman">NOTE: I recommend that when updating your 
+    build pipeline with this change, you force a rebuild (using the 'rebuild' 
+    tag in RAVE) of all wave banks that are associated with 'wave' slots, i.e. 
+    that would have individual waves loaded from them. </FONT>
+    <LI><FONT face="Times New Roman">NOTE: There may be more bug fixes to come 
+    as I track down a problem with the GTA wave assets. 
+</FONT><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([101990]&nbsp; phbound phcore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integration of changelist 98475 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added virtual functions for GetFlags and 
+      GetDebugColor to MATERIALMGR that are overridden in MATERIALMGRFLAG that 
+      work with the boundpolyhedron debug code. </FONT>
+      <LI><FONT face="Times New Roman">Changed some parameter types from int to 
+      phMaterialFlags to retain existing type data where possible.</FONT> 
+    </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([101995]&nbsp; phbound phbullet phcore 
+  physics)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">WIP check in for BVH working with SPU shape 
+    tests. There are still some improvements that I'd like to make (such as 
+    switching over to an in-place cull for the BVH, which would brings benefits 
+    to non-SPU shape tests as well) but it now works as well for BVH bounds as 
+    it does for the 'basic' bound types that were already working. </FONT>
+    <LI><FONT face="Times New Roman">Additional notes: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Made btOptimizedBvh::walkStacklessTree() 
+      not take a root node parameter any more. We weren't really using it an 
+      with the subtree culling starting before the node culling it didn't really 
+      have much potential for use any more (without additional work).</FONT> 
+      <LI><FONT face="Times New Roman">I also started getting sphere tests to 
+      work but didn't bother to finish that since it's not my focus right now. 
+      The good news is that it looks like moving along that axis (of supporting 
+      more shape types) isn't going to be nearly as much work as moving along 
+      the axis of supporting more bound types.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([101710]&nbsp; physics)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">PERFORMANCE CHANGE</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <LI><FONT face="Times New Roman">Fixed SPU related LCP solver set-up bug to 
+    do with articulated bodies. Have to do some special fix up if we run out of 
+    SPU memory mid-setup. </FONT>
+    <LI><FONT face="Times New Roman">That appears to be the last of a long 
+    string of bugs....</FONT> 
+    <LI><FONT face="Times New Roman">Turning on LCP TASK-based solver ( SPU ) 
+    for PS3 ( criss fingers, knock wood, etc. )</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([101750]&nbsp; phbound physics)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added controllers to shape tests to use 
+    previously culled polygons and vertices - KeepExistingCullData, 
+    KeepNextCullData and StopUsingOldCullData </FONT>
+    <LI><FONT face="Times New Roman">Changed the numbers of culled polygons and 
+    vertices in the bound culler into arrays, for culling multiple objects 
+    simultaneously </FONT>
+    <LI><FONT face="Times New Roman">Made the bound culler's Reset find whether 
+    the given level index is in existing cull data to prevent culling 
+    again</FONT> 
+    <LI><FONT face="Times New Roman">Removed unneeded level index from the bound 
+    culler's Init, since octree and quadtree bounds call Reset before Init 
+    during shape tests</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([101671]&nbsp; phbound rexMayaRAGE rexRAGE) 
+  RAGE: DEV: putting in support for filtered bound generation. </FONT>
+  <LI><FONT face="Times New Roman">([101516]&nbsp; phbound humanoid humanoid_13) 
+  Added saving and loading of "allowInternalMotion" flag (as specified in 
+  phBoundComposite::Init). Also added the flag to the humanoid bounds.</FONT> 
+  <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Particles</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([101776]&nbsp; sample_rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Cleaned up the test harness stuff in 
+    sample_viewer, and added some local changes that make it a little more 
+    useful... </FONT>
+    <LI><FONT face="Times New Roman">Params for testing: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">-maxeffects=N - cap the max number of 
+      effects in the pool at N </FONT>
+      <LI><FONT face="Times New Roman">-launch=&lt;name&gt; - name of the test 
+      effect to launch </FONT>
+      <LI><FONT face="Times New Roman">-launchcount=N - number of effects to 
+      launch on the first frame </FONT>
+      <LI><FONT face="Times New Roman">-launchperframe=N - launch this many 
+      effects each frame </FONT>
+      <LI><FONT face="Times New Roman">-capture=N - On frame N, do a pix capture 
+      of the Draw() and Update(). Also print out cumulative Draw() and Update() 
+      times from frames 0..N-1 (in microseconds) </FONT>
+      <LI><FONT face="Times New Roman">-fixedframe=F - Use this as the frame 
+      step for RMPTFX (otherwise just use TIME.GetSeconds()) </FONT>
+      <LI><FONT face="Times New Roman">-randseed=N - Seeds g_DrawRand to this 
+      value</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([102127]&nbsp; ParticleEditor rmptfx 
+  exes)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Particle Interface </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">-Last Frame -animation slider now clamps 
+      to max possible value </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">Particle System </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">when creating a new ptxrule, default the 
+      shader technique to "draw" </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([102134]&nbsp; rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Particle System </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Domains: </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman">fixed issue where emitter/velocity 
+        domain keyframes would not show up in the interface the first time you 
+        selected an emitrule </FONT>
+        <LI><FONT face="Times New Roman">set the keyframe ui data right before 
+        sending it to the interface (ensures that it is always there) </FONT>
+        <LI><FONT face="Times New Roman">removed all other places where ui data 
+        was being set</FONT> </LI></UL></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([102042]&nbsp; rmptfx srorc)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Switched RMTPFX over to using the new 
+    safestruct.h macros, for compile time checking that DeclareStructs() and 
+    complete and correct. </FONT>
+    <LI><FONT face="Times New Roman">Some speed optimizations in proplists, and 
+    some more WIP code for ptxKeyframe4 class. </FONT>
+    <LI><B><FONT face="Times New Roman">API Changes</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Removed ptxManager::GetResourceMode and 
+      SetResourceMode, since this duplicates the IsBuildingResource info. 
+      </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">Tool Changes</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Srorc no longer resources individual 
+      effectrule, emitrule, or ptxrule files. If necessary these can be 
+      resourced as .fxlist files containing just one rule file.</FONT> 
+    </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([101863]&nbsp; rmptfx RageSuiteCreature 
+  RageSuiteMisc)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added new version of gpuParticle system. 
+    This one has </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Full PS3 support. </FONT>
+      <LI><FONT face="Times New Roman">Full height map support. </FONT>
+      <LI><FONT face="Times New Roman">Emitter and Render seperation like in 
+      rmptfx. </FONT>
+      <LI><FONT face="Times New Roman">Load / Save support.</FONT> 
+  </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([102211]&nbsp; sample_rmptfx rmptfx) Added 
+  gusts and also selected gust technique by default.</FONT> 
+  <LI><FONT face="Times New Roman">([102208]&nbsp; shaderlib rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added selectable randomize wind gusts. 
+    </FONT>
+    <LI><FONT face="Times New Roman">Also refratored render functions into 
+    header allowing for easier customization.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([102185]&nbsp; sample_rmptfx rmptfx 
+  RageSuiteMisc srorc)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">Particle resources have 
+    changed</FONT></B><FONT face="Times New Roman"> </FONT>
+    <LI><FONT face="Times New Roman">Moved the rmPtfxManager::ResourcedFxList 
+    class into it's own file, ptxfxlist.h and renamed it ptxFxList. </FONT>
+    <LI><FONT face="Times New Roman">A bunch of the code for loading an fxlist 
+    and creating a resource is now in ptxFxList::Load instead of in srorc 
+    (making it much easier to incorporate into game-specific resource builders) 
+    </FONT>
+    <LI><FONT face="Times New Roman">ptxEffectRule now inherits from 
+    atReferenceCounter (instances will be referencing their effect rules, so we 
+    know when it's safe to remove an fxlist 
+object)<BR></FONT></LI></UL></LI></UL></BODY></HTML>

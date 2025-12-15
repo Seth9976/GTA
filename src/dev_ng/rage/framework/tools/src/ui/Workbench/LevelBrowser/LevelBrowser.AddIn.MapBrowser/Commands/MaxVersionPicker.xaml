@@ -1,0 +1,34 @@
+﻿<Window x:Class="LevelBrowser.AddIn.MapBrowser.Commands.MaxVersionPicker"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="3dsmax Version Picker" Height="300" Width="400" WindowStyle="ToolWindow" WindowStartupLocation="CenterOwner">
+    
+    <DockPanel>
+        <TextBlock Margin="5" Text="You currently have more than one version of 3dsmax installed. Please select a version below to use for this operation." 
+                   TextWrapping="Wrap"
+                   DockPanel.Dock="Top"/>
+        <StackPanel Orientation="Horizontal" DockPanel.Dock="Bottom" HorizontalAlignment="Right">
+            <Button Content="Cancel" Height="24" Width="70" Margin="5" Click="OnCancel"/>
+            <Button Content="Confirm" Height="24" Width="70" Margin="5" Click="OnConfirm">
+                <Button.Style>
+                    <Style TargetType="{x:Type Button}">
+                        <Setter Property="IsEnabled" Value="True"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding ElementName=Picker, Path=SelectedIndex}" Value="-1">
+                                <Setter Property="IsEnabled" Value="False"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+            </Button>
+        </StackPanel>
+        <ListBox Name="Picker" 
+                 SelectionMode="Single" 
+                 SelectedItem="{Binding SelectedVersion}" 
+                 DockPanel.Dock="Top" 
+                 Margin="5" 
+                 BorderThickness="1"
+                 ItemsSource="{Binding Versions.Keys}"/>
+    </DockPanel>
+    
+</Window>

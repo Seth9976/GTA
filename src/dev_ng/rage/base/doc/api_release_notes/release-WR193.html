@@ -1,0 +1,652 @@
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>Moved contents of current-release.html over to notes directory.</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>FILES</h5>
+<!--BEGIN_BLOCK:FILES-->
+<p><BR><B>C:\soft\rage</B><BR><BR>
+<B>Modified Files:</B><BR>
+&nbsp&nbsp qa/current-release-ab.html&nbsp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/qa//current-release-ab.html.diff?r1=text&tr1=1.3&r2=text&tr2=1.4&diff_format=h">1.3 -> 1.4</a><BR>
+&nbsp&nbsp qa/current-release-api.html&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/qa//current-release-api.html.diff?r1=text&tr1=1.18&r2=text&tr2=1.19&diff_format=h">1.18 -> 1.19</a><BR>
+&nbsp&nbsp qa/current-release.html&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/qa//current-release.html.diff?r1=text&tr1=1.9101&r2=text&tr2=1.9102&diff_format=h">1.9101 -> 1.9102</a><BR>
+<BR>
+<B>Added Files:</B><BR>
+&nbsp&nbsp qa/notes/release-WR191.html&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp
+&nbsp&nbsp qa/notes/release-ab-WR191.html&nbsp&nbsp&nbsp
+&nbsp&nbsp qa/notes/release-api-WR191.html&nbsp&nbsp
+<BR>
+</p>
+<!--END_BLOCK:FILES-->
+
+<br>
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>Take your foot off the gas if you start to lose control.  This should fix some fishtailing problems at high speed.</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>FILES</h5>
+<!--BEGIN_BLOCK:FILES-->
+<p><BR><B>e:\mc4\rage\suite\src\aiveh</B><BR><BR>
+<B>Modified Files:</B><BR>
+&nbsp&nbsp raceline.cpp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/suite/src/aiveh//raceline.cpp.diff?r1=text&tr1=1.121&r2=text&tr2=1.122&diff_format=h">1.121 -> 1.122</a><BR>
+<BR>
+</p>
+<!--END_BLOCK:FILES-->
+
+<br>
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>api changes from current release</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>FILES</h5>
+<!--BEGIN_BLOCK:FILES-->
+<p><BR><B>C:\soft\rage\qa\notes</B><BR><BR>
+<B>Modified Files:</B><BR>
+&nbsp&nbsp release-api-WR191.html&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/qa/notes//release-api-WR191.html.diff?r1=text&tr1=1.1&r2=text&tr2=1.2&diff_format=h">1.1 -> 1.2</a><BR>
+<BR>
+</p>
+<!--END_BLOCK:FILES-->
+
+<br>
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>Added grc drawmode "drawRects" which is only supported on Xenon.  grcDrawQuads now uses this method, which speeds things up slightly.  From the docs:<br><br>"Each set of three vertices (upper-left corner, upper-right corner, and lower-left corner) defines a screen-aligned quadrilateral. Wherever you would usually use a full-screen quad, such as during a post-processing pass, use the D3DPT_RECTLIST type instead. This primitive type has the advantage that it avoids the performance penalty inherent in the seam that runs down the middle of a quad and so can save a few percent on both fill-rate and pixel shader cost."<br><br>(The "old" GRCDEVICE.BlitRectf function already used this optimization, so in theory we've really just restored previous performance levels)</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>FILES</h5>
+<!--BEGIN_BLOCK:FILES-->
+<p><BR><B>C:\soft\rage\base\src\grcore</B><BR><BR>
+<B>Modified Files:</B><BR>
+&nbsp&nbsp drawmode.h&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/base/src/grcore//drawmode.h.diff?r1=text&tr1=1.2&r2=text&tr2=1.3&diff_format=h">1.2 -> 1.3</a><BR>
+&nbsp&nbsp im_d3d.cpp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/base/src/grcore//im_d3d.cpp.diff?r1=text&tr1=1.43&r2=text&tr2=1.44&diff_format=h">1.43 -> 1.44</a><BR>
+&nbsp&nbsp quads.cpp&nbsp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/base/src/grcore//quads.cpp.diff?r1=text&tr1=1.1&r2=text&tr2=1.2&diff_format=h">1.1 -> 1.2</a><BR>
+<BR>
+</p>
+<!--END_BLOCK:FILES-->
+
+<br>
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>Reinstated previous method of doing preload.list as a custom build step, except it's smart enough to use shaderpath env var now; genprojx now respects SHADERPATH anywhere in a custom build file, not just in the outputs section.  makeshader.bat no longer bootstraps the output directory or copies preload.list because the workspace in devstudio should handle all of that correctly now and always guarantee the preload.list is properly copied even if all shaders were otherwise up-to-date.</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>FILES</h5>
+<!--BEGIN_BLOCK:FILES-->
+<p><BR><B>C:\soft\rage</B><BR><BR>
+<B>Modified Files:</B><BR>
+&nbsp&nbsp base\bin/makeshader.bat&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/base/bin//makeshader.bat.diff?r1=text&tr1=1.74&r2=text&tr2=1.75&diff_format=h">1.74 -> 1.75</a><BR>
+&nbsp&nbsp base\src\shaders/shaders.vcproj&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/base/src/shaders//shaders.vcproj.diff?r1=text&tr1=1.68&r2=text&tr2=1.69&diff_format=h">1.68 -> 1.69</a><BR>
+&nbsp&nbsp base\src\shaders/shaders_2005.vcproj&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/base/src/shaders//shaders_2005.vcproj.diff?r1=text&tr1=1.26&r2=text&tr2=1.27&diff_format=h">1.26 -> 1.27</a><BR>
+&nbsp&nbsp base\src\shaders/shaders_dbr_2005.vcproj&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/base/src/shaders//shaders_dbr_2005.vcproj.diff?r1=text&tr1=1.15&r2=text&tr2=1.16&diff_format=h">1.15 -> 1.16</a><BR>
+&nbsp&nbsp build/genprojx.cpp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/build//genprojx.cpp.diff?r1=text&tr1=1.42&r2=text&tr2=1.43&diff_format=h">1.42 -> 1.43</a><BR>
+&nbsp&nbsp build/genprojx.exe&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/build//genprojx.exe.diff?r1=text&tr1=1.50&r2=text&tr2=1.51&diff_format=h">1.50 -> 1.51</a><BR>
+&nbsp&nbsp build/genslnx.exe&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/build//genslnx.exe.diff?r1=text&tr1=1.38&r2=text&tr2=1.39&diff_format=h">1.38 -> 1.39</a><BR>
+&nbsp&nbsp build/p4bindgen.exe&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/build//p4bindgen.exe.diff?r1=text&tr1=1.10&r2=text&tr2=1.11&diff_format=h">1.10 -> 1.11</a><BR>
+<BR>
+<B>Added Files:</B><BR>
+&nbsp&nbsp build/preload.list.custom&nbsp&nbsp
+<BR>
+</p>
+<!--END_BLOCK:FILES-->
+
+<br>
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>Added an assertion to check that vertex count is &lt; 65k.<br><br>Removed truncation to u16 for primitive count<br><br></p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>FILES</h5>
+<!--BEGIN_BLOCK:FILES-->
+<p><BR><B>C:\ragesoft\rage\base\src\grmodel</B><BR><BR>
+<B>Modified Files:</B><BR>
+&nbsp&nbsp geometry.cpp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/base/src/grmodel//geometry.cpp.diff?r1=text&tr1=1.9&r2=text&tr2=1.10&diff_format=h">1.9 -> 1.10</a><BR>
+<BR>
+</p>
+<!--END_BLOCK:FILES-->
+
+<br>
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>Added more comments for refactoring effort</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>FILES</h5>
+<!--BEGIN_BLOCK:FILES-->
+<p><BR><B>C:\soft\rage\suite\src\crmotionfamilies</B><BR><BR>
+<B>Modified Files:</B><BR>
+&nbsp&nbsp motionclip.h&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/suite/src/crmotionfamilies//motionclip.h.diff?r1=text&tr1=1.9&r2=text&tr2=1.10&diff_format=h">1.9 -> 1.10</a><BR>
+<BR>
+</p>
+<!--END_BLOCK:FILES-->
+
+<br>
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>Added a case for new drawRects draw mode.</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>FILES</h5>
+<!--BEGIN_BLOCK:FILES-->
+<p><BR><B>C:\ragesoft\rage\base\src\grcore</B><BR><BR>
+<B>Modified Files:</B><BR>
+&nbsp&nbsp device_d3d.cpp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/base/src/grcore//device_d3d.cpp.diff?r1=text&tr1=1.335&r2=text&tr2=1.336&diff_format=h">1.335 -> 1.336</a><BR>
+<BR>
+</p>
+<!--END_BLOCK:FILES-->
+
+<br>
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>articulated body optimizations from Sam Buss.  All together the Solver time for articulated body demos were ~15% faster.</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>FILES</h5>
+<!--BEGIN_BLOCK:FILES-->
+<p><BR><B>C:\soft\rage\base\src\physics</B><BR><BR>
+<B>Modified Files:</B><BR>
+&nbsp&nbsp accumulationconstraint.cpp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/base/src/physics//accumulationconstraint.cpp.diff?r1=text&tr1=1.5&r2=text&tr2=1.6&diff_format=h">1.5 -> 1.6</a><BR>
+<BR>
+</p>
+<!--END_BLOCK:FILES-->
+
+<br>
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>articulated body optimizations from Sam Buss.  All together the Solver time for articulated body demos were ~15% faster.</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>FILES</h5>
+<!--BEGIN_BLOCK:FILES-->
+<p><BR><B>C:\soft\rage\base\src\pharticulated</B><BR><BR>
+<B>Modified Files:</B><BR>
+&nbsp&nbsp articulatedbody.cpp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/base/src/pharticulated//articulatedbody.cpp.diff?r1=text&tr1=1.117&r2=text&tr2=1.118&diff_format=h">1.117 -> 1.118</a><BR>
+&nbsp&nbsp articulatedbody.h&nbsp&nbsp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/base/src/pharticulated//articulatedbody.h.diff?r1=text&tr1=1.78&r2=text&tr2=1.79&diff_format=h">1.78 -> 1.79</a><BR>
+&nbsp&nbsp phasespacevector.h&nbsp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/base/src/pharticulated//phasespacevector.h.diff?r1=text&tr1=1.9&r2=text&tr2=1.10&diff_format=h">1.9 -> 1.10</a><BR>
+<BR>
+</p>
+<!--END_BLOCK:FILES-->
+
+<br>
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>Fixed a bug in reading .type files that contained material info (if the mtl info specified a bucket number, parsing would be off by one line)<br></p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>FILES</h5>
+<!--BEGIN_BLOCK:FILES-->
+<p><BR><B>C:\ragesoft\rage\suite\src\demesh</B><BR><BR>
+<B>Modified Files:</B><BR>
+&nbsp&nbsp demesh.cpp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/suite/src/demesh//demesh.cpp.diff?r1=text&tr1=1.81&r2=text&tr2=1.82&diff_format=h">1.81 -> 1.82</a><BR>
+<BR>
+</p>
+<!--END_BLOCK:FILES-->
+
+<br>
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>Fixed a merge problem with CVS.</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>FILES</h5>
+<!--BEGIN_BLOCK:FILES-->
+<p><BR><B>C:\soft\rage\base\tools\rageShaderMaterialViewer</B><BR><BR>
+<B>Modified Files:</B><BR>
+&nbsp&nbsp genRageShaderMaterialSwatch.sln&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/base/tools/rageShaderMaterialViewer//genRageShaderMaterialSwatch.sln.diff?r1=text&tr1=1.3&r2=text&tr2=1.4&diff_format=h">1.3 -> 1.4</a><BR>
+&nbsp&nbsp genRageShaderMaterialSwatch.vcproj&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/base/tools/rageShaderMaterialViewer//genRageShaderMaterialSwatch.vcproj.diff?r1=text&tr1=1.5&r2=text&tr2=1.6&diff_format=h">1.5 -> 1.6</a><BR>
+&nbsp&nbsp genRageShaderMaterialSwatch_2005.sln&nbsp&nbsp&nbsp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/base/tools/rageShaderMaterialViewer//genRageShaderMaterialSwatch_2005.sln.diff?r1=text&tr1=1.6&r2=text&tr2=1.7&diff_format=h">1.6 -> 1.7</a><BR>
+&nbsp&nbsp genRageShaderMaterialSwatch_2005.vcproj&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/base/tools/rageShaderMaterialViewer//genRageShaderMaterialSwatch_2005.vcproj.diff?r1=text&tr1=1.7&r2=text&tr2=1.8&diff_format=h">1.7 -> 1.8</a><BR>
+&nbsp&nbsp rageShaderMaterialViewer.cpp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/base/tools/rageShaderMaterialViewer//rageShaderMaterialViewer.cpp.diff?r1=text&tr1=1.23&r2=text&tr2=1.24&diff_format=h">1.23 -> 1.24</a><BR>
+&nbsp&nbsp rageShaderMaterialViewer.vcproj&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/base/tools/rageShaderMaterialViewer//rageShaderMaterialViewer.vcproj.diff?r1=text&tr1=1.10&r2=text&tr2=1.11&diff_format=h">1.10 -> 1.11</a><BR>
+&nbsp&nbsp rageShaderMaterialViewer_2005.vcproj&nbsp&nbsp&nbsp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/base/tools/rageShaderMaterialViewer//rageShaderMaterialViewer_2005.vcproj.diff?r1=text&tr1=1.16&r2=text&tr2=1.17&diff_format=h">1.16 -> 1.17</a><BR>
+&nbsp&nbsp viewRageShaderMaterial.sln&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/base/tools/rageShaderMaterialViewer//viewRageShaderMaterial.sln.diff?r1=text&tr1=1.5&r2=text&tr2=1.6&diff_format=h">1.5 -> 1.6</a><BR>
+&nbsp&nbsp viewRageShaderMaterial.vcproj&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/base/tools/rageShaderMaterialViewer//viewRageShaderMaterial.vcproj.diff?r1=text&tr1=1.16&r2=text&tr2=1.17&diff_format=h">1.16 -> 1.17</a><BR>
+&nbsp&nbsp viewRageShaderMaterial_2005.sln&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/base/tools/rageShaderMaterialViewer//viewRageShaderMaterial_2005.sln.diff?r1=text&tr1=1.12&r2=text&tr2=1.13&diff_format=h">1.12 -> 1.13</a><BR>
+&nbsp&nbsp viewRageShaderMaterial_2005.vcproj&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/base/tools/rageShaderMaterialViewer//viewRageShaderMaterial_2005.vcproj.diff?r1=text&tr1=1.21&r2=text&tr2=1.22&diff_format=h">1.21 -> 1.22</a><BR>
+<BR>
+</p>
+<!--END_BLOCK:FILES-->
+
+<br>
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>added SetGPRAllocationDefault() and GetGPRAllocationDefault(). so the application can control the default GPR allocation that is restored to when -1 is passed to SetGPRAllocation()</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>added grcGPRAllocation::SetGPRAllocationDefault(int pixelThreads)  and grcGPRAllocation::GetGPRAllocationDefault() </p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>FILES</h5>
+<!--BEGIN_BLOCK:FILES-->
+<p><BR><B>C:\softm\rage\base\src\grcore</B><BR><BR>
+<B>Modified Files:</B><BR>
+&nbsp&nbsp gprallocation.h&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/base/src/grcore//gprallocation.h.diff?r1=text&tr1=1.1&r2=text&tr2=1.2&diff_format=h">1.1 -> 1.2</a><BR>
+<BR>
+</p>
+<!--END_BLOCK:FILES-->
+
+<br>
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>added check in rmPtfxShader::SetShader(), to make sure the shader was valid before trying to register it with the shader controller</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>BUGS FIXED</h5>
+<!--BEGIN_BLOCK:BUGS FIXED-->
+<p>fixed a crash if the shader was not found, but the ShaderController was instantiated.</p>
+<!--END_BLOCK:BUGS FIXED-->
+
+<h5>FILES</h5>
+<!--BEGIN_BLOCK:FILES-->
+<p><BR><B>C:\softm\rage\suite\src\rmptfx</B><BR><BR>
+<B>Modified Files:</B><BR>
+&nbsp&nbsp ptxshader.cpp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/suite/src/rmptfx//ptxshader.cpp.diff?r1=text&tr1=1.25&r2=text&tr2=1.26&diff_format=h">1.25 -> 1.26</a><BR>
+<BR>
+</p>
+<!--END_BLOCK:FILES-->
+
+<br>
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>remove 1dof pushes, they just clutter things and don't work in many situations</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>FILES</h5>
+<!--BEGIN_BLOCK:FILES-->
+<p><BR><B>C:\soft\rage\base</B><BR><BR>
+<B>Modified Files:</B><BR>
+&nbsp&nbsp src/physics/contactmgr.cpp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/base/src/physics//contactmgr.cpp.diff?r1=text&tr1=1.305&r2=text&tr2=1.306&diff_format=h">1.305 -> 1.306</a><BR>
+<BR>
+</p>
+<!--END_BLOCK:FILES-->
+
+<br>
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>Bumped memory limit to 512m<br></p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>FILES</h5>
+<!--BEGIN_BLOCK:FILES-->
+<p><BR><B>C:\ragesoft\rage\suite\tools\demeshtools</B><BR><BR>
+<B>Modified Files:</B><BR>
+&nbsp&nbsp demesh_dice.cpp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/suite/tools/demeshtools//demesh_dice.cpp.diff?r1=text&tr1=1.19&r2=text&tr2=1.20&diff_format=h">1.19 -> 1.20</a><BR>
+<BR>
+</p>
+<!--END_BLOCK:FILES-->
+
+<br>
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>*very* initial documentation for event module<br>(committing before the perforce change)</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>FILES</h5>
+<!--BEGIN_BLOCK:FILES-->
+<p><BR><B>C:\ragesoft\rage\suite\src\event</B><BR><BR>
+<B>Modified Files:</B><BR>
+&nbsp&nbsp set.h&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/suite/src/event//set.h.diff?r1=text&tr1=1.9&r2=text&tr2=1.10&diff_format=h">1.9 -> 1.10</a><BR>
+&nbsp&nbsp timeline.h&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/suite/src/event//timeline.h.diff?r1=text&tr1=1.12&r2=text&tr2=1.13&diff_format=h">1.12 -> 1.13</a><BR>
+<BR>
+</p>
+<!--END_BLOCK:FILES-->
+
+<br>
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>Added more informative asserts</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>FILES</h5>
+<!--BEGIN_BLOCK:FILES-->
+<p><BR><B>C:\ragesoft\rage\rad\tools\GeoEdit</B><BR><BR>
+<B>Modified Files:</B><BR>
+&nbsp&nbsp GeoTypeMembers.cs&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/rad/tools/GeoEdit//GeoTypeMembers.cs.diff?r1=text&tr1=1.36&r2=text&tr2=1.37&diff_format=h">1.36 -> 1.37</a><BR>
+<BR>
+</p>
+<!--END_BLOCK:FILES-->
+
+<br>
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>Added prebuilt copy of resource file lister utility.</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>FILES</h5>
+<!--BEGIN_BLOCK:FILES-->
+<p><BR><B>C:\softSHIT\rage\base\bin</B><BR><BR>
+<B>Added Files:</B><BR>
+&nbsp&nbsp rscls.exe&nbsp&nbsp
+<BR>
+</p>
+<!--END_BLOCK:FILES-->
+
+<br>
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>Init m_DepthBuffer360 to NULL so it doesn't crash.</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>FILES</h5>
+<!--BEGIN_BLOCK:FILES-->
+<p><BR><B>C:\soft\rage\suite\src\rmptfx</B><BR><BR>
+<B>Modified Files:</B><BR>
+&nbsp&nbsp ptxsprite.cpp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/suite/src/rmptfx//ptxsprite.cpp.diff?r1=text&tr1=1.122&r2=text&tr2=1.123&diff_format=h">1.122 -> 1.123</a><BR>
+<BR>
+</p>
+<!--END_BLOCK:FILES-->
+
+<br>
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>Effects are initailized with NULL when reload all so that reloading shaders not in the default path works.</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>FILES</h5>
+<!--BEGIN_BLOCK:FILES-->
+<p><BR><B>C:\soft\rage\base\src\grmodel</B><BR><BR>
+<B>Modified Files:</B><BR>
+&nbsp&nbsp shaderfx.cpp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/base/src/grmodel//shaderfx.cpp.diff?r1=text&tr1=1.217&r2=text&tr2=1.218&diff_format=h">1.217 -> 1.218</a><BR>
+<BR>
+</p>
+<!--END_BLOCK:FILES-->
+
+<br>
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>Modifed so that tube models can take in a technique. This allows tube models to be used to create spot light light shafts.</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>FILES</h5>
+<!--BEGIN_BLOCK:FILES-->
+<p><BR><B>C:\soft\rage\base\src\grmodel</B><BR><BR>
+<B>Modified Files:</B><BR>
+&nbsp&nbsp curvedmodel.cpp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/base/src/grmodel//curvedmodel.cpp.diff?r1=text&tr1=1.7&r2=text&tr2=1.8&diff_format=h">1.7 -> 1.8</a><BR>
+&nbsp&nbsp curvedmodel.h&nbsp&nbsp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/base/src/grmodel//curvedmodel.h.diff?r1=text&tr1=1.7&r2=text&tr2=1.8&diff_format=h">1.7 -> 1.8</a><BR>
+<BR>
+</p>
+<!--END_BLOCK:FILES-->
+
+<br>
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>Modifed so the shutdown doesn't clear the effect path so that it can be used to reload shaders from non default paths.</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>FILES</h5>
+<!--BEGIN_BLOCK:FILES-->
+<p><BR><B>C:\soft\rage\base\src\grcore</B><BR><BR>
+<B>Modified Files:</B><BR>
+&nbsp&nbsp effect_fxl.cpp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/base/src/grcore//effect_fxl.cpp.diff?r1=text&tr1=1.72&r2=text&tr2=1.73&diff_format=h">1.72 -> 1.73</a><BR>
+<BR>
+</p>
+<!--END_BLOCK:FILES-->
+
+<br>
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added Unbind() - synonym for Reset()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>FILES</h5>
+<!--BEGIN_BLOCK:FILES-->
+<p><BR><B>C:\soft\rage\base\src\atl</B><BR><BR>
+<B>Modified Files:</B><BR>
+&nbsp&nbsp delegatetemplate.h&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/base/src/atl//delegatetemplate.h.diff?r1=text&tr1=1.3&r2=text&tr2=1.4&diff_format=h">1.3 -> 1.4</a><BR>
+<BR>
+</p>
+<!--END_BLOCK:FILES-->
+
+<br>
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added a variant of datDecompress that takes the maximum size of the destination buffer.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>FILES</h5>
+<!--BEGIN_BLOCK:FILES-->
+<p><BR><B>C:\soft\rage\base\src\data</B><BR><BR>
+<B>Modified Files:</B><BR>
+&nbsp&nbsp compress.cpp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/base/src/data//compress.cpp.diff?r1=text&tr1=1.7&r2=text&tr2=1.8&diff_format=h">1.7 -> 1.8</a><BR>
+&nbsp&nbsp compress.h&nbsp&nbsp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/base/src/data//compress.h.diff?r1=text&tr1=1.2&r2=text&tr2=1.3&diff_format=h">1.2 -> 1.3</a><BR>
+<BR>
+</p>
+<!--END_BLOCK:FILES-->
+
+<br>
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>Shader which calculates the spot light cone volume in the vertex shader. <br><br>This allows for debugging spotlights and with a simple change of pixel shader for volumetric light shafts.<br><br>The volumetric light shafts are a lot faster than the ati example one in the xdk, as they take only 4 samples per pixel and most of the calculation is done in the vertex shader. This allows for a game to use them on every light if they want one.</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>FILES</h5>
+<!--BEGIN_BLOCK:FILES-->
+<p><BR><B>C:\soft\rage\suite\src\lightshaders</B><BR><BR>
+<B>Modified Files:</B><BR>
+&nbsp&nbsp rage_spotlightfog.fx&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/suite/src/lightshaders//rage_spotlightfog.fx.diff?r1=text&tr1=1.1&r2=text&tr2=1.2&diff_format=h">1.1 -> 1.2</a><BR>
+<BR>
+</p>
+<!--END_BLOCK:FILES-->
+
+<br>
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>Fixed a defect in packet compression</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>FILES</h5>
+<!--BEGIN_BLOCK:FILES-->
+<p><BR><B>C:\soft\rage\base\src\net</B><BR><BR>
+<B>Modified Files:</B><BR>
+&nbsp&nbsp connectionmanager.cpp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/base/src/net//connectionmanager.cpp.diff?r1=text&tr1=1.11&r2=text&tr2=1.12&diff_format=h">1.11 -> 1.12</a><BR>
+&nbsp&nbsp connectionmanager.h&nbsp&nbsp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/base/src/net//connectionmanager.h.diff?r1=text&tr1=1.10&r2=text&tr2=1.11&diff_format=h">1.10 -> 1.11</a><BR>
+<BR>
+</p>
+<!--END_BLOCK:FILES-->
+
+<br>
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added NET_MAX_BYTE_SIZEOF_CONNECTION_RESPONSE_DATA</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>FILES</h5>
+<!--BEGIN_BLOCK:FILES-->
+<p><BR><B>C:\soft\rage\base\src\net</B><BR><BR>
+<B>Modified Files:</B><BR>
+&nbsp&nbsp net.h&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/base/src/net//net.h.diff?r1=text&tr1=1.23&r2=text&tr2=1.24&diff_format=h">1.23 -> 1.24</a><BR>
+<BR>
+</p>
+<!--END_BLOCK:FILES-->
+
+<br>
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>Sample Lighting now uses a separate library of shaders for it's lighting. This makes it easier for game teams to see which shaders are used.<br><br>Also added debug rendering for the spot lights, and fast volumetric light shafts from the spot lights. <br><br>The light shafts use the exact same lighting calculation as the shaders, so that all real time editing of lights effects the light shafts in the same way. For example, if the light changes color so does the light shaft. The light shafts are automaticcaly scaled to a given minmum light value to minimize fill rate. <br><br><br><br></p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>FILES</h5>
+<!--BEGIN_BLOCK:FILES-->
+<p><BR><B>C:\soft\rage\suite\samples\sample_lighting</B><BR><BR>
+<B>Modified Files:</B><BR>
+&nbsp&nbsp animator.h&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/suite/samples/sample_lighting//animator.h.diff?r1=text&tr1=1.1&r2=text&tr2=1.2&diff_format=h">1.1 -> 1.2</a><BR>
+&nbsp&nbsp lightshadercontrollers.h&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/suite/samples/sample_lighting//lightshadercontrollers.h.diff?r1=text&tr1=1.1&r2=text&tr2=1.2&diff_format=h">1.1 -> 1.2</a><BR>
+&nbsp&nbsp makefile.bat&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/suite/samples/sample_lighting//makefile.bat.diff?r1=text&tr1=1.3&r2=text&tr2=1.4&diff_format=h">1.3 -> 1.4</a><BR>
+&nbsp&nbsp sample_lighting.cpp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/suite/samples/sample_lighting//sample_lighting.cpp.diff?r1=text&tr1=1.3&r2=text&tr2=1.4&diff_format=h">1.3 -> 1.4</a><BR>
+&nbsp&nbsp sample_lighting.sln&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/suite/samples/sample_lighting//sample_lighting.sln.diff?r1=text&tr1=1.9&r2=text&tr2=1.10&diff_format=h">1.9 -> 1.10</a><BR>
+&nbsp&nbsp sample_lighting.vcproj&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/suite/samples/sample_lighting//sample_lighting.vcproj.diff?r1=text&tr1=1.12&r2=text&tr2=1.13&diff_format=h">1.12 -> 1.13</a><BR>
+&nbsp&nbsp sample_lighting_2005.sln&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/suite/samples/sample_lighting//sample_lighting_2005.sln.diff?r1=text&tr1=1.11&r2=text&tr2=1.12&diff_format=h">1.11 -> 1.12</a><BR>
+&nbsp&nbsp sample_lighting_2005.vcproj&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/suite/samples/sample_lighting//sample_lighting_2005.vcproj.diff?r1=text&tr1=1.15&r2=text&tr2=1.16&diff_format=h">1.15 -> 1.16</a><BR>
+&nbsp&nbsp sample_lighting_dbr_2005.sln&nbsp&nbsp&nbsp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/suite/samples/sample_lighting//sample_lighting_dbr_2005.sln.diff?r1=text&tr1=1.2&r2=text&tr2=1.3&diff_format=h">1.2 -> 1.3</a><BR>
+&nbsp&nbsp sample_lighting_dbr_2005.vcproj&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/suite/samples/sample_lighting//sample_lighting_dbr_2005.vcproj.diff?r1=text&tr1=1.3&r2=text&tr2=1.4&diff_format=h">1.3 -> 1.4</a><BR>
+&nbsp&nbsp simpleLightManager.h&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/suite/samples/sample_lighting//simpleLightManager.h.diff?r1=text&tr1=1.1&r2=text&tr2=1.2&diff_format=h">1.1 -> 1.2</a><BR>
+<BR>
+</p>
+<!--END_BLOCK:FILES-->
+
+<br>
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>Simple class which generates spotlight debug graphics and volume light shafts.</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>FILES</h5>
+<!--BEGIN_BLOCK:FILES-->
+<p><BR><B>C:\soft\rage\suite\samples\sample_lighting</B><BR><BR>
+<B>Added Files:</B><BR>
+&nbsp&nbsp lightfog.h&nbsp&nbsp
+<BR>
+</p>
+<!--END_BLOCK:FILES-->
+
+<br>
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>Added comments for refactoring effort.</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>FILES</h5>
+<!--BEGIN_BLOCK:FILES-->
+<p><BR><B>C:\soft\rage\suite\src\crmotionfamilies</B><BR><BR>
+<B>Modified Files:</B><BR>
+&nbsp&nbsp motionclips.h&nbsp&nbsp&nbsp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/suite/src/crmotionfamilies//motionclips.h.diff?r1=text&tr1=1.7&r2=text&tr2=1.8&diff_format=h">1.7 -> 1.8</a><BR>
+&nbsp&nbsp motioncliprage.h&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/suite/src/crmotionfamilies//motioncliprage.h.diff?r1=text&tr1=1.7&r2=text&tr2=1.8&diff_format=h">1.7 -> 1.8</a><BR>
+<BR>
+</p>
+<!--END_BLOCK:FILES-->
+
+<br>
+<html>
+<head>
+<style Type="text/css">
+body {
+font-family: tahoma;
+font-size: 10pt;
+}
+address {
+border-top: thin inset gray;
+border-bottom: thin inset gray;
+}
+p {
+margin: 5px; border: 1px solid gray; padding: 10px;
+}
+</style></head><body>
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>RAGE - WR191 API and other changes release notes</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>FILES</h5>
+<!--BEGIN_BLOCK:FILES-->
+<p><BR><B>C:\soft\rage\base\doc\api_release_notes</B><BR><BR>
+<B>Added Files:</B><BR>
+&nbsp&nbsp release-changes-WR191.html&nbsp&nbsp
+<BR>
+</p>
+<!--END_BLOCK:FILES-->
+
+<br>
+<address>
+generated by ragemonkey at 8/28/2006 4:47:37 PM
+</address></body>
+</html>
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>-Occlusion culling support for any sized array of vertices as an input culling primitive. Used to determine if all vertices are occluded by any one of the active occlusion umbras.<br>-Added widget toggle to turn on/off active occluders after.<br>-Don't draw active occluders that are deactivated from the secondary occlusion pass.<br>Tag bumps for mc4</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>FILES</h5>
+<!--BEGIN_BLOCK:FILES-->
+<p><BR><B>C:\soft_mc4\rage\base\src\rmocclude</B><BR><BR>
+<B>Modified Files:</B><BR>
+&nbsp&nbsp occluder.cpp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/base/src/rmocclude//occluder.cpp.diff?r1=text&tr1=1.19&r2=text&tr2=1.20&diff_format=h">1.19 -> 1.20</a><BR>
+&nbsp&nbsp occluder.h&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/base/src/rmocclude//occluder.h.diff?r1=text&tr1=1.22&r2=text&tr2=1.23&diff_format=h">1.22 -> 1.23</a><BR>
+&nbsp&nbsp occluder_debug.cpp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/base/src/rmocclude//occluder_debug.cpp.diff?r1=text&tr1=1.12&r2=text&tr2=1.13&diff_format=h">1.12 -> 1.13</a><BR>
+&nbsp&nbsp occluder_primitive.cpp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/base/src/rmocclude//occluder_primitive.cpp.diff?r1=text&tr1=1.9&r2=text&tr2=1.10&diff_format=h">1.9 -> 1.10</a><BR>
+<BR>
+</p>
+<!--END_BLOCK:FILES-->
+
+<br>
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>fixed the forced shader logic, so if the forced shader is set to inherit the orginal shaders bucket id, it works correctly in CreateCommandBuffer(), Draw() and DrawSkinned()</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>FILES</h5>
+<!--BEGIN_BLOCK:FILES-->
+<p><BR><B>C:\softm\rage\base\src\grmodel</B><BR><BR>
+<B>Modified Files:</B><BR>
+&nbsp&nbsp model.cpp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/base/src/grmodel//model.cpp.diff?r1=text&tr1=1.125&r2=text&tr2=1.126&diff_format=h">1.125 -> 1.126</a><BR>
+<BR>
+</p>
+<!--END_BLOCK:FILES-->
+
+<br>
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>moving water shaders into wild<br></p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>FILES</h5>
+<!--BEGIN_BLOCK:FILES-->
+<p><BR><B>C:\soft\rage\suite\src\wildshaders</B><BR><BR>
+<B>Modified Files:</B><BR>
+&nbsp&nbsp preload.list&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/suite/src/wildshaders//preload.list.diff?r1=text&tr1=1.5&r2=text&tr2=1.6&diff_format=h">1.5 -> 1.6</a><BR>
+&nbsp&nbsp wild_Interface.fxh&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/suite/src/wildshaders//wild_Interface.fxh.diff?r1=text&tr1=1.18&r2=text&tr2=1.19&diff_format=h">1.18 -> 1.19</a><BR>
+&nbsp&nbsp wildshaders.vcproj&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/suite/src/wildshaders//wildshaders.vcproj.diff?r1=text&tr1=1.15&r2=text&tr2=1.16&diff_format=h">1.15 -> 1.16</a><BR>
+&nbsp&nbsp wildshaders_2005.vcproj&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/suite/src/wildshaders//wildshaders_2005.vcproj.diff?r1=text&tr1=1.13&r2=text&tr2=1.14&diff_format=h">1.13 -> 1.14</a><BR>
+&nbsp&nbsp wildshaders_dbr_2005.vcproj&nbsp&nbsp<a href="http://viewcvs.rockstarsd.com/rage/viewcvs.cgi/suite/src/wildshaders//wildshaders_dbr_2005.vcproj.diff?r1=text&tr1=1.7&r2=text&tr2=1.8&diff_format=h">1.7 -> 1.8</a><BR>
+<BR>
+<B>Added Files:</B><BR>
+&nbsp&nbsp rage_verletperturbation.fx&nbsp&nbsp
+&nbsp&nbsp rage_verletsimulation.fx&nbsp&nbsp&nbsp&nbsp
+&nbsp&nbsp rage_verletwater.fx&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp
+&nbsp&nbsp rage_verletwater.fxh&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp
+&nbsp&nbsp rage_water.fx&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp
+&nbsp&nbsp rage_water_calm.fx&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp
+&nbsp&nbsp rage_water_common.fxh&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp
+&nbsp&nbsp rage_water_deep.fx&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp
+&nbsp&nbsp rage_water_surf.fx&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp
+&nbsp&nbsp rage_wave_param.fxh&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp
+<BR>
+</p>
+<!--END_BLOCK:FILES-->
+
+<br>

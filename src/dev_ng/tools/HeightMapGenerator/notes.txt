@@ -1,0 +1,17 @@
+
+Running the exporter:
+---------------------
+
+
+You will need to use the following parameters.
+
+-exportall -exportFolder=X:/tris_heightmap -logfile=c:/hm_log.txt -level=rdr3 -notxddep -nohangdetectthread -noaudiothread -nogameaudio -nobndwarn -nopopups -simplemapdata -aggressivecleanup -nulldriver -art_all=fatal -physics_all=fatal -modelinfo_all=fatal -Audio_NorthAudio_tty=fatal
+
+You should create the folder "x:/tris_heightmap" before export, or no files will be generated.
+For exporting other levels change 'rdr3' as appropriate.
+
+You can also specifiy the exact range of navmeshes to export using -exportsectors x1,y1,x2,y2
+
+You will need to set your working directory to x:\rdr3\build\dev, if not already specified in the sln.
+
+

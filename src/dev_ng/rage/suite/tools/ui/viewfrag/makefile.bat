@@ -1,0 +1,9 @@
+set TESTERS=viewfrag
+set LIBS=%RAGE_CORE_LIBS% %RAGE_GFX_LIBS% %RAGE_PH_LIBS% %RAGE_SAMPLE_LIBS% %RAGE_AUD_LIBS%
+set LIBS=%LIBS% cranimation profile rmptfx
+set LIBS=%LIBS% fragment cloth spatialdata grrope
+set LIBS=%LIBS% event eventtypes 
+set LIBS=%LIBS% phglass breakableglass
+set LIBS=%LIBS% sample_physics sample_fragment
+set XPROJ=%RAGE_DIR%\base\src %RAGE_DIR%\base\samples %RAGE_DIR%\suite\src %RAGE_DIR%\suite\samples
+set XDEFINE=USING_RAGE

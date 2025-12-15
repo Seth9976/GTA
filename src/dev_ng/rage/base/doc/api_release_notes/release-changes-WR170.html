@@ -1,0 +1,595 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR170 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.2900.2802" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Michael Erickson<BR><B>Sent:</B> Thursday, March 23, 2006 
+5:45 PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> 
+RAGE - WR170 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P><FONT face="Times New Roman">RAGE users,</FONT> </P>
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the WR170 release of RAGE.&nbsp; 
+</FONT><BR><FONT face="Times New Roman" color=#000000>This list is intended to 
+capture changes that end-users of Rage should be aware of – e.g. changes to 
+</FONT><BR><FONT face="Times New Roman" color=#000000>API, functionality, module 
+structure, resource versions, command-lines, code semantics, supported external 
+tools, etc.&nbsp; </FONT></P>
+<P><FONT face=Tahoma 
+size=2>_____________________________________________<BR></FONT><BR><B><FONT 
+face=Arial color=#0000ff>Miscellaneous</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>(system)</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>Resurrected (and then basically 
+  rewrote from scratch) the old AGE smallocator code. Our game heap class now 
+  special-cases allocations 64 bytes and smaller and redirects them to special 
+  helper classes which are basically expandable atPools. Instead of 16 bytes of 
+  overhead per allocation, these allocations have 16 bytes of overhead per 256 
+  allocations, which is only half a bit per allocation.</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>This does come at a cost -- 
+  since we don't know the size of an object before we free it, we have to see if 
+  any of the four smallocator objects owns the memory before passing it into the 
+  O(1) common free logic. It's a quick range comparison per chunk per 
+  smallocator, and we currently put 256 entries per chunk to amortize this cost 
+  out. We can raise that number to linearly reduce the extra overhead at some 
+  cost in potential waste.</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>Also keep in mind that the 
+  smallocator memory is not guaranteed to have any particular locality, but our 
+  memory manager never guaranteed that anyway and you actually have a chance of 
+  much better cache utilization if you allocate several small objects at the 
+  same time.</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>Higher-level code will always 
+  do better with special-casing small allocations on its own, but the 
+  smallocator will drastically improve the common case of people ignoring the 
+  problem.</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>There is currently no way to 
+  disable the smallocator (except with –breakonallocid) ; our new diagTracker 
+  class is non-intrusive and should work either way, and the allocator GetSize 
+  and GetSizeWithOverhead functions know about the smallocators. Having said 
+  that, see the comment in sysMemSimpleAllocator::Allocate if you suspect a bug 
+  and want to temporarily disable it.</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>No user-visible changes; but 
+    if you want to disable the smallocator for some reason, see the comment in 
+    simpleallocator.cpp::Allocate.</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>One POTENTIAL visible change 
+    in behavior – objects between 17 and 24 bytes in size may only be 
+    eight-byte-aligned now instead of 16-byte-aligned as before. Objects are 
+    typically rounded up in size to a multiple of their most-strictly-aligned 
+    member, so it should be impossible for any object containing a Vector[34] to 
+    have a size in that range.(Actually, objects eight bytes and smaller are 
+    only eight-byte-aligned now instead of 16-byte-aligned, but I would be 
+    really depressed if that turned out to 
+    matter).<STRIKE></STRIKE></FONT><STRIKE></STRIKE> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>(file)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Reorganized some files; 
+    DeleteDirectory and CopyDirectory are now static functions; CopyDirectory is 
+    now capable of working across devices (ie it should be able to recursively 
+    copy over rfs to a xenon, for example). Fixed some problems in both 
+    functions with incorrect return values which caused problems</FONT> <FONT 
+    face="Times New Roman">when I tried to add better error checking to them. 
+    Added UnmakeDirectory (portable version of Win32 RemoveDirectory) and 
+    CopyFile.</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">fiDevice::DeleteDirectory and 
+      CopyDirectory are now static.</FONT> 
+      <LI><FONT face="Times New Roman">New functions UnmakeDiretory and 
+      CopyFile. The latter is written in totally portable code, capbable of 
+      doing cross-device copies. It uses a 32k transfer buffer.</FONT> 
+    </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(devil) Imported March 2006 versions of 
+  ATI_Compress.</FONT> 
+  <LI><FONT face="Times New Roman">(system)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Changed the signature of operator_new 
+    common function to accept the alignment directly instead of forcing it to 
+    16. Added new overloaded versions of new which accept alignment directly as 
+    well, since this seems to be at least semi-standardized (stole the idea from 
+    Sony headers).</FONT> 
+    <LI><FONT face="Times New Roman">So to allocate a 128-byte-aligned array of 
+    ints, use: int *foo = new(128) int[count];</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Note that these are *defined* in main.h 
+      but I probably still need to standardize their *declaration* somewhere, at 
+      least on non-PS3 platforms.</FONT> 
+      <LI><FONT face="Times New Roman">Also, except on __TOOL builds, and unless 
+      USE_STOCK_ALLOCATOR is defined, we now default to using a SIMPLE_HEAP_SIZE 
+      of 128M and the rage heap. This is because the stock allocator doesn't 
+      respect alignment requires but the rage game heap (finally!) now 
+      does.</FONT> 
+      <LI><FONT face="Times New Roman">Certain memory-intensive applications 
+      will probably NOT want to use the rage heap -- some navmesh-related tools 
+      perform very poorly for some reason.</FONT> </LI></UL>
+    <LI><B><FONT face="Times New Roman">IMPORTANT</FONT></B><FONT 
+    face="Times New Roman">: Except on __TOOL builds, and </FONT><FONT 
+    face="Times New Roman" color=#000000>unless USE_STOCK_ALLOCATOR is defined, 
+    we now default to using a SIMPLE_HEAP_SIZE of 128M and the rage heap. This 
+    is because the stock allocator doesn't respect alignment requires but the 
+    rage game heap (finally!) now does.</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>To clarify, memory 
+      allocated with new(alignValue) can still be reclaimed normally with 
+      operator delete.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>(system)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" 
+    color=#000000>sysMemSimpleAllocator</FONT><B> <FONT face="Times New Roman" 
+    color=#000000>finally</FONT></B><FONT face="Times New Roman" color=#000000> 
+    respects the requested alignment, and is reasonably efficient about it (it 
+    will either grow the previous memory block by 16 bytes to maintain 
+    alignment, or insert a pad free node to maintain alignment). There's some 
+    interesting reading about a really nasty special case which we avoid with 
+    some sneaky alignment</FONT> <FONT face="Times New Roman">of the heap 
+    base.</FONT> 
+    <LI><FONT face="Times New Roman">The intent here is to eliminate the need 
+    for special aligned_new and aligned_delete calls.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(system)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">sysMemAllocator::Allocate and ::Free now 
+    accept an optional heapIndex parameter; this is for use by the new 
+    sysMemMultiAllocator class, which maintains multiple subheaps on the 
+    application's behalf. For performance reasons, we require that you specify 
+    the correct heap when deleting memory as when you allocated it. Other 
+    functions are either routed only to heap zero, or scan all of the heaps as 
+    appropriate.</FONT> 
+    <LI><FONT face="Times New Roman">The intent here is to have heap zero be the 
+    normal game heap, and heap one be the default physical memory heap. This is 
+    a prerequisite for split resources, where the virtual and physical parts of 
+    a resource will either end up in separate memory spaces (PS3 and possibly 
+    Xenon) or the physical part will simply be discarded (PC, saving a lot of 
+    memory otherwise wasted by init-only copies of vertex buffers, index 
+    buffers, and textures).</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(flash) Imported March 2006 version of ATI 
+  Compressinator</FONT> 
+  <LI><FONT face="Times New Roman">(system) New preprocessor symbol 
+  USE_EXTERNAL_ALLOCATOR enables new external heap class and determines number 
+  of nodes allocated at the start of the memory region.</FONT> 
+  <LI><FONT face="Times New Roman">(system)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">New external allocator class passes basic 
+    sanity checks after squashing several bugs and adding a sanity check 
+    function. Performance is worse than the normal rage allocator in 
+    sample_memory, but by 25% instead of an order of magnitude or more, so it's 
+    in the expected range.</FONT> 
+    <LI><FONT face="Times New Roman">Resurrected a separate allocator class 
+    which wraps the heap and supplies it with a real address space so that we 
+    can test it more easily. This class would also be suitable for use as a 
+    resource heap manager.</FONT> 
+    <LI><FONT face="Times New Roman">The underlying external heap is suitable 
+    for managing Xenon physical memory, PS3 video memory, and replacing a lot of 
+    the ad hoc pgRscBuilder heap management code; it respects any alignment you 
+    give it and recycles any resulting gaps appropriately using a best-fit 
+    algorithm.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(system)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Removed "use physical memory" flag from 
+    simpleallocator. On both PC and Xenon, allocate the heap with VirtualAlloc 
+    (using large pages on Xenon). This changes the game heap from physical 
+    memory on xenon to virtual memory, which has the side effect of greatly 
+    speeding up memory deletion because we can skip checking all of the resource 
+    heaps.</FONT> 
+    <LI><FONT face="Times New Roman">If you really want physical memory, use the 
+    alternate constructor that lets you pass your own memory buffer in.</FONT> 
+    <LI><FONT face="Times New Roman">The original intent always was to use 
+    virtuial memory here but at one point large page support (which massively 
+    reduces TLB misses) was only available for physical memory and not virtual 
+    memory. This was fixed a long time ago and should no longer be 
+    relevant.</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Removed IsPhysical function and ctro 
+      parameter.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(profile) Changed pfDrawManager destructor to 
+  assert the object has already been properly shutdown. Since this is usually a 
+  static object with an init phase, it is necessary to make sure Init and 
+  Shutdown are handled by higher-level code instead of trying to shutdown on 
+  destruction.</FONT> 
+  <LI><FONT face="Times New Roman">(system, file, paging)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Removed aligned_new and aligned_delete. 
+    physical_new and physical_delete were simplified to always use the current 
+    allocator's alignment mechanism instead of using portable hacks like 
+    aligned_new and aligned_delete did.</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">aligned_new and aligned_delete are now 
+      gone. Use new(alignment) int (or whatever type you want) to get aligned 
+      memory. Deleting aligned memory can be done with normal delete now.</FONT> 
+      </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(build)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Renamed all PS3 output files from 
+    whatever.elf to whatever_psn_{debug,beta,prerelease,release,final}.ppu.elf 
+    for consistency with other platforms (so we can deploy multiple builds to 
+    the same directory again). The .ppu.elf bit is for consistency with Sony 
+    code, and leaves us room for .spu.elf in the future. Also invoke make_fself 
+    for compatibility with future SDK's.</FONT> 
+    <LI><FONT face="Times New Roman">Requires Sony 081 even moreso now than it 
+    did before.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(system) Added 
+  sysMem{Virtual,Physical}{Allocate,Free} functions which go directly to the 
+  underlying OS; intended for large allocations as used by our game heaps. 
+  Abstracts VirtualAlloc, XPhysicalAlloc, etc.</FONT> 
+  <LI><FONT face="Times New Roman">(flash)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Removed "plugin" functions for texture 
+    creation, deletion, binding, and fixup; instead, depend directly on 
+    grcore/im.h (which is already pretty heavily abstracted; we use grcTexture 
+    without ever fully declaring the class). This was useful back in the AGE 
+    days when we had to integrate with two different graphics libraries, this is 
+    no longer relevant.</FONT> 
+    <LI><FONT face="Times New Roman">More importantly, people (myself included!) 
+    were forgetting to replace the DeleteTexture function, leading to possibly 
+    corrupted linked lists when cleaning up "online" resourced flash movies; 
+    this should no longer be possible.</FONT> 
+    <LI><FONT face="Times New Roman">No longer necessary to declare plugin 
+    functions for textures in the flash player. Note that audio still uses a 
+    plugin for now because historically audio is authored outside of the flash 
+    movie anyway.</FONT> <BR></LI></UL>
+  <P><B><FONT face=Arial color=#0000ff>Tools</FONT></B> </P>
+  <LI><FONT face="Times New Roman">(rageCollada) Added the option of loading the 
+  exported textures if the source is not available.</FONT> 
+  <LI><FONT face="Times New Roman">(rageUsefulCSharpToolClasses) Added the 
+  ability to get the HTML of a log as a string.</FONT> 
+  <LI><FONT face="Times New Roman">(rageShaderMaya, rageShaderViewer) Made the 
+  rage shader tool support mulitple types of lightmaps. Currently supports HDR 
+  lightmaps and Non-HDR lightmaps. There is an enumeration in the 
+  rageShaderMaterialParam class that contains the different types.</FONT> 
+  <LI><FONT face="Times New Roman">(ShellExtensions, rageToolCommandCenter) 
+  Added support for automatically launching entity lists in the 
+  simpleWorldViewer</FONT> 
+  <LI><FONT face="Times New Roman">(rexGeneric, rexMayaToGeneric) Adding a mover 
+  name field into the mover data.</FONT> <BR>
+  <P><B><FONT face=Arial color=#0000ff>Graphics</FONT></B> </P>
+  <LI><FONT face="Times New Roman">(rageShaderMaterial, file)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Add support for the new lightmap types. 
+    There is an enumeration in the rageShaderMaterialParam class. These types 
+    match a given name that the lightmap tool exports.</FONT> 
+    <LI><FONT face="Times New Roman">Added a new function to the device that 
+    copies all the files from one folder to another. I have only done the win32 
+    version someone else would have to do the others if they really want 
+    to.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(speedtree)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Removed wind and leaf rocking from imposter 
+    billboards</FONT> 
+    <LI><FONT face="Times New Roman">Added a tunable alpha ref offset for leaf 
+    billboard alpha</FONT> 
+    <LI><FONT face="Times New Roman">Added a slider to tune background color of 
+    imposter billboard render targets</FONT> 
+    <LI><FONT face="Times New Roman">Render targets are now sized based on the 
+    tree size. The hight value is the size specified by the user and the width 
+    is a relative widht based on the size of the tree.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(rmocclude)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added new bound culling functions that 
+    return a bitfield containing occlusion/frustum culling techniques and plane 
+    clipping status bits.</FONT> 
+    <LI><FONT face="Times New Roman">The new culling functions also take an 
+    optional bitfield parameter that specifies which occlusion techniques to 
+    perform on the input bounding volume. This should more easily facilitate 
+    inclusion/exclusion of present and future culling methods. The option to 
+    set/clear/mask these fields globally through widgets is planned in the near 
+    future.</FONT> 
+    <LI><FONT face="Times New Roman">Created an inline function to convert the 
+    bitfield results of the new culling functions into a simple boolean result 
+    if the caller wants to simply know if the object should be rendered or 
+    not.</FONT> 
+    <LI><FONT face="Times New Roman">psn build fix</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(sample_grcore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added a private viewport for this tester 
+    and optionally reconfigure it for either perspective or ortho mode; also 
+    added the ability to simply render everything, which allows you to verify 
+    that nothing was being incorrectly culled out. (If you want to verify that 
+    nothing was being marked visible when it wasn't, simply count up the number 
+    of spheres on the screen and make sure they match).</FONT> 
+    <LI><FONT face="Times New Roman">The "old style" (2d line-equation-based) 
+    routine is definitely returning too many things being visible (it was hacked 
+    a while ago just to get it close because nothing ever used ortho viewports 
+    until shadows came along).</FONT> 
+    <LI><FONT face="Times New Roman">The "new style" (frustum clip-plane-based) 
+    function appears to work correctly though, so we should transition over to 
+    the new function.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(rmocclude)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Active occlusion volumes now buffer 
+    edge/face/vertex visibility per occluder+view to allow more complex debug 
+    drawing functionality.</FONT> 
+    <LI><FONT face="Times New Roman">Occluder edges that lie outside the view 
+    frustum are now debug drawn in red, these are only visible when you freeze 
+    the pvs view and adjust the camera view to view said hidden edges. 
+    Unclipped/crossing edges are drawn in green.</FONT> 
+    <LI><FONT face="Times New Roman">Occlusion umbra are drawn as translucent 
+    blue volumes, freezing the pvs view and adjusting the camera view from 
+    another viewpoint is the intended method to use this visualization.</FONT> 
+    <LI><FONT face="Times New Roman">Freezing the pvs view now skips updating 
+    the internal frustum data so you can freeze the pvs view and see only 
+    unoccluded objects that lie within the frozen view frustum from any 
+    viewpoint.</FONT> 
+    <LI><FONT face="Times New Roman">An option to allow debug view frustum 
+    culling unioned with the frozen pvs occlusion data+frustum will be 
+    implemented shortly.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(sample_grcore) Help: L1 is no longer 
+  labelled (white) since that's not correct. Start+Select (Start+Back on Xenon) 
+  will cause any graphics sample to exit, making it easier to check shutdown 
+  properly (better than -oneframe, which isn't as exhaustive) when not using 
+  RAG.</FONT> 
+  <LI><FONT face="Times New Roman">(grcore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Some minor cleanup; renamed unfortunately 
+    now-overloaded grcGetTexture to more descriptive grcCreateTexture. Added 
+    grcReleaseTexture and grcFixupTexture convenience functions; all are in im.h 
+    instead of some being in texture.h, because more code uses im.h directly and 
+    this minimizes some extra dependencies.</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Renamed old grcGetTexture overloads to 
+      grcCreateTexture.</FONT> 
+      <LI><FONT face="Times New Roman">Added grcReleaseTexture and 
+      grcFixupTexture.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(shaders)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added '_' in front of DepthSsampler 
+    function argument for PS_ShadowMap_8tap</FONT> 
+    <LI><FONT face="Times New Roman">PS_ShadowMap_8tap uses _RandomSampler 
+    function argument instead of global</FONT> 
+    <LI><FONT face="Times New Roman">Wrapped three shadowmap code with 
+    </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">(grcore) </FONT>
+  <UL>
+    <LI><FONT face="Times New Roman">Experimental code for Kelley for better 
+    command buffer integration; grcEffect::LookupShaderVar now accepts an 
+    optional third parameter which specifies the fixed register address of the 
+    variable. On Xenon (the only platform this has any effect so far), if the 
+    parameter is found, it is flagged for manual update and we return a special 
+    pseudo-handle to higher-level code.</FONT> 
+    <LI><FONT face="Times New Roman">The SetGlobalVar overloads check for 
+    pseudo-handles, and if one is found, we suppress the operation if recording 
+    a command buffer; otherwise we call SetVertex and PixelShaderConstant* 
+    directly to force the value down outside of the effect framework.</FONT> 
+    <LI><FONT face="Times New Roman">This allowed me to simplify the viewport 
+    matrix setup code slightly, although I still keep a fast path in place so 
+    there is no loss of performance (two Set[VP]SC calls is always faster than 
+    ten!).</FONT> 
+    <LI><B><FONT face="Times New Roman">NOTE</FONT></B><FONT 
+    face="Times New Roman"> Only scalar float, scalar Vector4, scalar Matrix44, 
+    and array Matrix44 SetGlobalVar calls support fixed locations so far! 
+    Furthermore, the two matrix versions assume row_major packing in the shader 
+    code. Furthermore, matrices have to be aligned on four-constant boundaries. 
+    Finally, you need to make sure the last "fixed" global in your shader code 
+    ends on a four-constant-register boundary since they're updated in blocks of 
+    four on Xenon, otherwise you'll probably get changes overwritten during 
+    command buffer playback.</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">LookupGlobalVar supports specifying 
+      command-buffer-friendly fixed variable locations, only has an effect on 
+      Xenon. Many restrictions, see commit log for details.</FONT> 
+      <UL>
+        <LI><FONT face="Times New Roman">#if THREESHADOWMAPS || 
+        FOURSHADOWMAPS</FONT> 
+        <LI><FONT face="Times New Roman">#endif // THREESHADOWMAPS || 
+        FOURSHADOWMAPS</FONT> <BR></LI></UL></LI></UL></LI></UL>
+  <P><B><FONT face=Arial color=#0000ff>RAG and Bank</FONT></B> </P>
+  <LI><FONT face="Times New Roman">(ragParticleEditor) Color code all keyframes 
+  based on tuneing over life or over time</FONT> 
+  <LI><FONT face="Times New Roman">(ragPtxTimeLine) Display channel durations of 
+  0 as small red bars</FONT> 
+  <LI><FONT face="Times New Roman">(rag, ragCore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Changed the XPander layout algorithm to use 
+    the windows.forms layout events. </FONT>
+    <LI><FONT face="Times New Roman">Also, made MinimumWidth a property of the 
+    XPanderList, and had XPander get the nesting indent and nesting bottom pad 
+    values from the containing XPanderList.</FONT> 
+    <LI><FONT face="Times New Roman">Added a section to the ragpreferences file 
+    for UI preferences (and added a static accessor to the GlobalPrefs object). 
+    The global prefs object now has a list of name,value pairs for ui settings 
+    similar to the dll preferences. Currently only the XPanderList indent and 
+    bottom pad are stored here. To get the bank layout from Rage 1.3 or earlier 
+    add this to your .ragpreferences file<BR>&lt;UiPrefs&gt;<BR>&lt;Pref 
+    Name="XPanderBottomPad" Value="0"/&gt;<BR>&lt;Pref Name="XPanderIndent" 
+    Value="0"/&gt;<BR>&lt;/UiPrefs&gt;</FONT> 
+    <LI><FONT face="Times New Roman">Reduced the number of times Layout would be 
+    called by adding BeginUpdate() and EndUpdate() for the XPanderList. Opening 
+    and closing widget banks should be more responsive.</FONT> 
+    <LI><FONT face="Times New Roman">Removed the event ha ndlers in XPanderList 
+    for handling child XPander opening and closing. Now opening or closing a 
+    child XPander causes it to change size, which tells the containing XPander 
+    (or XPanderList) to redo its layout.</FONT> 
+    <LI><FONT face="Times New Roman">Had to change how the 
+    XPanderList.SetAutoScroll event was fired. If it were fired from inside 
+    OnLayout() and the handler wanted to change the control's size (to, say, 
+    accomodate for scroll bars) the system would prevent the second layout from 
+    occuring as a way to avoid infinite recursion. So now when the size changes 
+    we set a 1ms timer and when the timer expires we fire the event.</FONT> 
+  </LI></UL>
+  <LI><FONT face="Times New Roman">(bin, ragScriptEditor, ragComponent: Compile 
+  Project)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added Compile Project menu option to 
+    Compiling menu</FONT> 
+    <LI><FONT face="Times New Roman">Enable/Disable Compiling menu options when 
+    appropriate</FONT> 
+    <LI><FONT face="Times New Roman">F7 = Compile Project </FONT>
+    <LI><FONT face="Times New Roman">Ctrl + F7 = Compile Script</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(bin, ragScriptEditor, ragComponent: 
+  Settings)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added Tools -&gt; Settings... Dialog</FONT> 
+
+    <LI><FONT face="Times New Roman">Reload last project</FONT> 
+    <LI><FONT face="Times New Roman">Reload last files</FONT> 
+    <LI><FONT face="Times New Roman">Remember tool bar button visibility</FONT> 
+    <LI><FONT face="Times New Roman">Buttons for clearing recent project and 
+    recent file lists, remove custom buttons, resetting the toolbar.</FONT> 
+    <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Scripting</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(scriptgui) Added optional bool specifying 
+  that you want to display the globals section, which was killing rdr 
+  performance! This defaults to true to maintain previous behavior</FONT> 
+  <LI><FONT face="Times New Roman">(bin, SanScriptParser: better intellisense 
+  member list cancelling)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Attempting to emulate intellisense in Vis 
+    Studio. </FONT>
+    <LI><FONT face="Times New Roman">Now the Member List will disappear whenever 
+    you hit a character that is not:</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Backspace</FONT> 
+      <LI><FONT face="Times New Roman">one of the MemberListTrigger characters 
+      (currently upper and lower case letters)</FONT> 
+      <LI><FONT face="Times New Roman">or a character that can already be found 
+      in the current Member List (like if a function has an underscore and you 
+      type underscore, you won't cancel the intellisense)</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman">Todo:</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">If you backspace to the point of deleting 
+      the character that first launched the Member List, the Member List should 
+      disappear</FONT> 
+      <LI><FONT face="Times New Roman">With the Member List visible, pressing 
+      the left or right arrow key should make the Member List disappear</FONT> 
+      <BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>AI</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(aicover) Added complete suits of get/set 
+  accessors to the previously heavily protected bhCombatCoverLocationTypeCorner 
+  and bhCombatCoverLocationTypePoint classes. Before there was a sneaky #define 
+  that the nav mesh builder (and maybe others...) used to gain write access, but 
+  I don't consider that an acceptable long term solution. For now, I left that 
+  option in there though, so that users aren't forced to switch 
+  immediately.</FONT> 
+  <LI><FONT face="Times New Roman">(ainavigationbuild) Made use of newly added 
+  accessors in the bhCombatCoverLocationTypePoint and 
+  bhCombatCoverLocationTypeCorner instead of using the NAVBUILD_COVER_FRIEND 
+  #define hack. It's still used with a few other class that will need accessors 
+  though.</FONT> 
+  <LI><FONT face="Times New Roman">(ainav) Made navPathAction::Load() and Save() 
+  work with the new m_SpaceOnLeft and m_SpaceOnRight member variables. Existing 
+  data files should still load. Before, I think these member variables would be 
+  uninitialized if you tried to load path data. Note that these data files are 
+  at least at this point only intended for debugging purposes.</FONT> <BR>
+  <P><B><FONT face=Arial color=#0000ff>Audio</FONT></B> </P>
+  <LI><FONT face="Times New Roman">(audiodriver, audioeffecttypes, sample_audio) 
+  Implemented first-pass at controlling the parameters of an effect from game 
+  code.</FONT> 
+  <LI><FONT face="Times New Roman">(audioengine)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">EffectManager now initialises the route 
+    effects - the fixed structure of effect chains beyond source effects. Slight 
+    api change to creating effects from game code, and addition of 
+    GetRouteEffect() to access the route effects from game code.</FONT> 
+    <LI><FONT face="Times New Roman">CreateEffectChain() -&gt; 
+    CreateSourceEffectChain()</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(audioengine) Added relatively simplistic 
+  music, sfx and master volum fader params and API. </FONT>
+  <LI><FONT face="Times New Roman">(audiodriver, sample_audio)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added driver-level implementation of 
+    SetSubmixVolume().</FONT> 
+    <LI><FONT face="Times New Roman">Added test code for music fader volume in 
+    the streaming sample.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(soundtypes, bin, tags, curvetypes, 
+  audbuildmanager)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added rad/bin, containing the latest builds 
+    of all RAGE Audio tools and their dependencies, in readiness for migration 
+    to base/bin.</FONT> 
+    <LI><FONT face="Times New Roman">Added a batch file to automate the 
+    installation and setup of the Audio Build Manager service.</FONT> 
+    <LI><FONT face="Times New Roman">Added a batch file to automatically update 
+    the Audio Build Manager service and it's dependencies to the versions 
+    contained in rad/bin.</FONT> 
+    <LI><FONT face="Times New Roman">Fixed a variety of .Net reference problems 
+    within the audBuildManager solution.</FONT> 
+    <LI><FONT face="Times New Roman">Fixed a compile error with the Perforce 
+    Asset Manager implementation.</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(sample_combined) 
+  FRAG_MAX_NUM_COMPOSITE_BOUNDS =&gt; 
+  phInstBreakable::MAX_NUM_BREAKABLE_COMPONENTS</FONT> 
+  <LI><FONT face="Times New Roman">(sample_combined) 
+  FRAG_MAX_NUM_COMPOSITE_BOUNDS =&gt; 
+  phInstBreakable::MAX_NUM_BREAKABLE_COMPONENTS</FONT> 
+  <LI><FONT face="Times New Roman">(physics) Added articulated rope constraints 
+  to the new lcp solver</FONT> 
+  <LI><FONT face="Times New Roman">(sample_physics)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added InitLights to sample_physics and 
+    changed light positions and directions from the base sample class, and made 
+    them directional instead of point lights, to look better for physics demos 
+    (especially water)</FONT> 
+    <LI><FONT face="Times New Roman">Removed the terrain plane from sample_water 
+    and moved the water down to zero altitude</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(sample_physics)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Rearranged objects in the sample_contacts 
+    pages to be clearly visible from the camera, and reversed the camera long Z 
+    to make the z-gravity world visible</FONT> 
+    <LI><FONT face="Times New Roman">Added optional terrain position to 
+    phDemoWorld::ConstructTerrainPlane</FONT> 
+    <LI><FONT face="Times New Roman">Made demo world's MakeNewDemoWorld use the 
+    terrain position for the terrain plane, and made it use the static demo 
+    object world offset to offset the world extents</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(sample_physics)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Increased the minimum effective mass for 
+    mouse &amp; spring-controlled objects in demo world, so that constrained 
+    colliders don't go crazy from mouse-spring forces in the constrained 
+    directions</FONT> 
+    <LI><FONT face="Times New Roman">Added the source normal vector to inverse 
+    mass matrix calls in demo world's mouse spring grabbing, to work with 
+    constrained colliders</FONT> 
+    <LI><FONT face="Times New Roman">Added constraint-specific comments to 
+    sample_constraint</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(AccLCP)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">AccLCP Solver: Implemented missing 
+    constraint types for articulated bodies.</FONT> 
+    <LI><FONT face="Times New Roman">1dof contact for articulated vs. 
+    rigid</FONT> 
+    <LI><FONT face="Times New Roman">3dof constraint for articulated vs 
+    articulated</FONT> 
+    <LI><FONT face="Times New Roman">Still missing: 1dof contact articulated vs 
+    articulated, which is only used for reduced contacts. This is an 
+    optimization that is currently disabled.</FONT> 
+    <LI><FONT face="Times New Roman">Rope contstraints</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(rageBoundBuilder) added "#if __TOOL" around 
+  otGrid-&gt;AddGeometry(bound)</FONT> 
+  <LI><FONT face="Times New Roman">(angular inertia)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Made phMathInertia::FindGeomAngInertia set 
+    the angular inertia to equal the mass, instead of FLT_MAX, when the bound's 
+    shape indicates significant angular inertia without significant mass and a 
+    not-small mass was given</FONT> 
+    <LI><FONT face="Times New Roman">Changed some phMath functions to take 
+    references instead of required pointers: FindPrincipalAxes, AddInertia, 
+    FindGeomAngInertia, and FindGeomMassAngInertia</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Changed some phMath functions to take 
+      references instead of required pointers: FindPrincipalAxes, AddInertia, 
+      FindGeomAngInertia, and FindGeomMassAngInertia</FONT> 
+  <BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Particles</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added random table to ptxmanager</FONT> 
+    <LI><FONT face="Times New Roman">Initial work on size/min/max bias</FONT> 
+    <LI><FONT face="Times New Roman">More message box info if unable to convert 
+    a file</FONT> 
+    <LI><FONT face="Times New Roman">Moved all the "tune over emit time" from 
+    ptxrules to ptxemitrules</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added Batch Conversion Ability </FONT>
+    <LI><FONT face="Times New Roman">Added menu item to save all effects 
+    currently loaded </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">(rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added Effect Global Zoom Keyframe-able 
+    property represented as a random % scalar.</FONT> 
+    <LI><FONT face="Times New Roman">This value is used to "zoom" the current 
+    effect larger or smaller.</FONT> 
+    <LI><FONT face="Times New Roman">This value scales everything down to the 
+    cullsphere so as to maintain effect integrity.</FONT> 
+</LI></UL></LI></UL></BODY></HTML>

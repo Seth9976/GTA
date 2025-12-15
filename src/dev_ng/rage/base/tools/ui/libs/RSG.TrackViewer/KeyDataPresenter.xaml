@@ -1,0 +1,146 @@
+﻿<UserControl x:Class="RSG.TrackViewer.KeyDataPresenter"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:diagnostics="clr-namespace:System.Diagnostics;assembly=WindowsBase"
+             xmlns:local="clr-namespace:RSG.TrackViewer"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:rsgw="clr-namespace:RSG.Base.Windows.Controls;assembly=RSG.Base.Windows"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             d:DesignHeight="300"
+             d:DesignWidth="300"
+             mc:Ignorable="d">
+
+    <UserControl.Resources>
+        <local:PointConverter x:Key="_PointConverter" />
+        <local:PointConverterDataContainer x:Key="_PointConverterDataContainerX" />
+        <local:PointConverterDataContainer x:Key="_PointConverterDataContainerY" />
+    </UserControl.Resources>
+
+    <Grid Name="keyDataGrid">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+
+        <Label Grid.Row="0"
+               Grid.Column="0"
+               Content="X" />
+        <rsgw:DecimalUpDown Name="XCoord"
+                            Grid.Row="0"
+                            Grid.Column="1"
+                            MinWidth="47"
+                            DecimalPlaces="6"
+                            Increment="0.005"
+                            Maximum="{Binding Path=XMax}"
+                            Minimum="{Binding Path=XMin}">
+            <rsgw:DecimalUpDown.Value>
+                <Binding Converter="{StaticResource _PointConverter}"
+                         ConverterParameter="{StaticResource _PointConverterDataContainerX}"
+                         Mode="TwoWay"
+                         Path="SelectedPoint.X"
+                         UpdateSourceTrigger="PropertyChanged" />
+            </rsgw:DecimalUpDown.Value>
+        </rsgw:DecimalUpDown>
+        <Label Grid.Row="1"
+               Grid.Column="0"
+               Content="Y" />
+        <rsgw:DecimalUpDown Name="YCoord"
+                            Grid.Row="1"
+                            Grid.Column="1"
+                            MinWidth="47"
+                            DecimalPlaces="6"
+                            Increment="0.005"
+                            Maximum="{Binding Path=YMax}"
+                            Minimum="{Binding Path=YMin}">
+            <rsgw:DecimalUpDown.Value>
+                <Binding Converter="{StaticResource _PointConverter}"
+                         ConverterParameter="{StaticResource _PointConverterDataContainerY}"
+                         Mode="TwoWay"
+                         Path="SelectedPoint.Y"
+                         UpdateSourceTrigger="PropertyChanged" />
+            </rsgw:DecimalUpDown.Value>
+        </rsgw:DecimalUpDown>
+
+        <Label Grid.Row="0"
+               Grid.Column="2"
+               Content="X-Max" />
+        <rsgw:DecimalUpDown Name="XMax"
+                            Grid.Row="0"
+                            Grid.Column="3"
+                            MinWidth="47"
+                            Increment="0.005"
+                            Minimum="{Binding ElementName=XMin,
+                                              Path=Value,
+                                              UpdateSourceTrigger=PropertyChanged}">
+            <rsgw:DecimalUpDown.Value>
+                <Binding Mode="TwoWay"
+                         Path="XMax"
+                         UpdateSourceTrigger="PropertyChanged" />
+            </rsgw:DecimalUpDown.Value>
+        </rsgw:DecimalUpDown>
+        <Label Grid.Row="1"
+               Grid.Column="2"
+               Content="X-Min" />
+        <rsgw:DecimalUpDown Name="XMin"
+                            Grid.Row="1"
+                            Grid.Column="3"
+                            MinWidth="47"
+                            Increment="0.005"
+                            Maximum="{Binding ElementName=XMax,
+                                              Path=Value,
+                                              UpdateSourceTrigger=PropertyChanged}">
+            <rsgw:DecimalUpDown.Value>
+                <Binding Mode="TwoWay"
+                         Path="XMin"
+                         UpdateSourceTrigger="PropertyChanged" />
+            </rsgw:DecimalUpDown.Value>
+        </rsgw:DecimalUpDown>
+
+        <Label Grid.Row="0"
+               Grid.Column="4"
+               Content="Y-Max" />
+        <rsgw:DecimalUpDown Name="YMax"
+                            Grid.Row="0"
+                            Grid.Column="5"
+                            MinWidth="47"
+                            Increment="0.005"
+                            Minimum="{Binding ElementName=YMin,
+                                              Path=Value,
+                                              UpdateSourceTrigger=PropertyChanged}">
+            <rsgw:DecimalUpDown.Value>
+                <Binding Mode="TwoWay"
+                         Path="YMax"
+                         UpdateSourceTrigger="PropertyChanged" />
+            </rsgw:DecimalUpDown.Value>
+        </rsgw:DecimalUpDown>
+        <Label Grid.Row="1"
+               Grid.Column="4"
+               Content="Y-Min" />
+        <rsgw:DecimalUpDown Name="YMin"
+                            Grid.Row="1"
+                            Grid.Column="5"
+                            MinWidth="47"
+                            Increment="0.005"
+                            Maximum="{Binding ElementName=YMax,
+                                              Path=Value,
+                                              UpdateSourceTrigger=PropertyChanged}">
+            <rsgw:DecimalUpDown.Value>
+                <Binding Mode="TwoWay"
+                         Path="YMin"
+                         UpdateSourceTrigger="PropertyChanged" />
+            </rsgw:DecimalUpDown.Value>
+        </rsgw:DecimalUpDown>
+
+
+    </Grid>
+
+</UserControl>

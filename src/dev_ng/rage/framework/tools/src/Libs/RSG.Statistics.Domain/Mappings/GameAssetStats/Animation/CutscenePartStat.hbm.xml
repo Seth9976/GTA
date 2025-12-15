@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping assembly="RSG.Statistics.Domain" namespace="RSG.Statistics.Domain.Entities.GameAssetStats.Animation" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="CutscenePartStat">
+    <!-- DomainEntityBase Properties -->
+    <id name="Id" generator="native" />
+    <property name="CreatedOn" not-null="true" />
+
+    <!-- CutscenePartStat Properties -->
+    <many-to-one name="CutsceneStat" column="CutsceneStatId" not-null="true" />
+    <property name="Name" not-null="true" />
+    <property name="CutFile" not-null="true" />
+    <property name="Duration" not-null="true" />
+  </class>
+</hibernate-mapping>

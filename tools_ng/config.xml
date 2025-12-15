@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+	File:: %RS_TOOLSROOT%/config.xml
+	Description:: Root tools configuration data.
+	
+	Author:: David Muir <david.muir@rockstarnorth.com>
+	Date:: 20 January 2010
+-->
+<config version="36" baseLabel="[GTA5]_TOOLS_VERSION_14" label="[GTA5]_TOOLS_VERSION_38">
+	<projects>
+		<project name="gta5" uiname="GTA5" root="x:/gta5" config="$(toolsconfig)/project.xml" />
+		
+		<!-- DLC Test Packs -->
+		<dlc name="testMaps" uiname="GTA5: Map Test DLC" root="x:/gta5_dlc/testPacks/$(name)" config="$(root)/dlc_maps_test.xml" />
+		<dlc name="vehicles" uiname="GTA5: Vehicle Test pack" root="x:/gta5_dlc/testpacks/$(name)" config="$(root)/vehicles.xml" />
+		<dlc name="testAnimation" uiname="GTA5: Animation Test DLC" root="x:/gta5_dlc/testPacks/$(name)" config="$(root)/dlc_animation_test.xml" />
+    
+		<!-- DLC Projects: Maps -->
+		<dlc name="mpApartment" uiname="GTA5: MP Apartment Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/mpApartment.xml" />
+		<dlc name="mpApartment2" uiname="GTA5: MP Apartment Pack 2" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/mpApartment2.xml" />
+		<dlc name="dlc_prologue" uiname="GTA5: Prologue DLC" root="x:/gta5_dlc/$(name)" config="$(root)/dlc_prologue.xml" />
+		<dlc name="dlc_liberty" uiname="GTA5: LibertyV DLC" root="x:/gta5_dlc/$(name)" config="$(root)/dlc_liberty.xml" />
+		<dlc name="mpMapWorking" uiname="GTA5: MP Map Working" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/mpMapWorking.xml" />
+		<dlc name="mpMapTestbed" uiname="GTA5 MP DLC Map Testbed" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/mpMapTestbed.xml" />
+        
+		<!-- DLC Projects: Pre-Order Stuff -->
+		<dlc name="dlc_collectorsedition" uiname="GTA5: Collectors Edition" root="x:/gta5_dlc/preOrder/$(name)" config="$(root)/dlc_collectorsedition.xml"/>
+		<dlc name="dlc_gta_online_pass" uiname="GTA5: Online Pass" root="x:/gta5_dlc/preOrder/$(name)" config="$(root)/dlc_gta_online_pass.xml" />
+		<dlc name="dlc_specialedition" uiname="GTA5: Special Edition" root="x:/gta5_dlc/preOrder/$(name)" config="$(root)/dlc_specialedition.xml"/>
+		<dlc name="dlc_v_atomicblimp" uiname="GTA5: Atomic Blimp" root="x:/gta5_dlc/preOrder/$(name)" config="$(root)/dlc_v_atomicblimp.xml"/>
+		<dlc name="dlc_jpn_bonus" uiname="GTA5: JPN Bonus" root="x:/gta5_dlc/preOrder/$(name)" config="$(root)/dlc_jpn_bonus.xml"/>
+		<dlc name="spPreorder" uiname="GTA5: NextGen Preorder Bonus" root="x:/gta5_dlc/spPacks/$(name)" config="$(root)/SpPreorder.xml" />
+
+		<!-- DLC Projects: Upgrade Bonus Packs -->
+		<dlc name="spUpgrade" uiname="GTA5: NextGen Upgrade Bonuses" root="x:/gta5_dlc/spPacks/$(name)" config="$(root)/$(name).xml" />
+		
+		<!-- DLC Projects: Compatibility Packs -->
+		<dlc name="patchDay1NG" uiname="GTA5 NG: Day 1 Patch Pack" root="x:/gta5_dlc/patchPacks/$(name)" config="$(root)/$(name).xml"/>
+		<dlc name="patchDay2NG" uiname="GTA5 NG: Day 2 Patch Pack" root="x:/gta5_dlc/patchPacks/$(name)" config="$(root)/$(name).xml"/>
+		<dlc name="patchDay2bNG" uiname="GTA5 NG: Day 2b Patch Pack" root="x:/gta5_dlc/patchPacks/$(name)" config="$(root)/$(name).xml"/>
+		<dlc name="patchDay3NG" uiname="GTA5 NG: Day 3 Patch Pack" root="x:/gta5_dlc/patchPacks/$(name)" config="$(root)/$(name).xml"/>
+		<dlc name="patchDay4NG" uiname="GTA5 NG: Day 4 Patch Pack" root="x:/gta5_dlc/patchPacks/$(name)" config="$(root)/$(name).xml"/>
+		<dlc name="patchDay5NG" uiname="GTA5 NG: Day 5 Patch Pack" root="x:/gta5_dlc/patchPacks/$(name)" config="$(root)/$(name).xml"/>
+		<dlc name="patchDay6NG" uiname="GTA5 NG: Day 6 Patch Pack" root="x:/gta5_dlc/patchPacks/$(name)" config="$(root)/$(name).xml"/>
+		<dlc name="patchDay7NG" uiname="GTA5 NG: Day 7 Patch Pack" root="x:/gta5_dlc/patchPacks/$(name)" config="$(root)/$(name).xml"/>
+		<dlc name="patchDay8NG" uiname="GTA5 NG: Day 8 Patch Pack" root="x:/gta5_dlc/patchPacks/$(name)" config="$(root)/$(name).xml"/>
+		<dlc name="patchDay9NG" uiname="GTA5 NG: Day 9 Patch Pack" root="x:/gta5_dlc/patchPacks/$(name)" config="$(root)/$(name).xml"/>
+		<dlc name="patchDay10NG" uiname="GTA5 NG: Day 10 Patch Pack" root="x:/gta5_dlc/patchPacks/$(name)" config="$(root)/$(name).xml"/>
+		<dlc name="patchDay11NG" uiname="GTA5 NG: Day 11 Patch Pack" root="x:/gta5_dlc/patchPacks/$(name)" config="$(root)/$(name).xml"/>
+		<dlc name="patchDay12NG" uiname="GTA5 NG: Day 12 Patch Pack" root="x:/gta5_dlc/patchPacks/$(name)" config="$(root)/$(name).xml"/>
+		<dlc name="patchDay13NG" uiname="GTA5 NG: Day 13 Patch Pack" root="x:/gta5_dlc/patchPacks/$(name)" config="$(root)/$(name).xml"/>
+		<dlc name="patchDay14NG" uiname="GTA5 NG: Day 14 Patch Pack" root="x:/gta5_dlc/patchPacks/$(name)" config="$(root)/$(name).xml"/>
+		<dlc name="patchDay15NG" uiname="GTA5 NG: Day 15 Patch Pack" root="x:/gta5_dlc/patchPacks/$(name)" config="$(root)/$(name).xml"/>
+		<dlc name="patchDay16NG" uiname="GTA5 NG: Day 16 Patch Pack" root="x:/gta5_dlc/patchPacks/$(name)" config="$(root)/$(name).xml"/>
+		<dlc name="patchDay17NG" uiname="GTA5 NG: Day 17 Patch Pack" root="x:/gta5_dlc/patchPacks/$(name)" config="$(root)/$(name).xml"/>
+		<dlc name="patchDay18NG" uiname="GTA5 NG: Day 18 Patch Pack" root="x:/gta5_dlc/patchPacks/$(name)" config="$(root)/$(name).xml"/>
+		<dlc name="patchDay19NG" uiname="GTA5 NG: Day 19 Patch Pack" root="x:/gta5_dlc/patchPacks/$(name)" config="$(root)/$(name).xml"/>
+		<dlc name="patchDay20NG" uiname="GTA5 NG: Day 20 Patch Pack" root="x:/gta5_dlc/patchPacks/$(name)" config="$(root)/$(name).xml"/>
+		<dlc name="patchDay21NG" uiname="GTA5 NG: Day 21 Patch Pack" root="x:/gta5_dlc/patchPacks/$(name)" config="$(root)/$(name).xml"/>
+		<dlc name="patchDay22NG" uiname="GTA5 NG: Day 22 Patch Pack" root="x:/gta5_dlc/patchPacks/$(name)" config="$(root)/$(name).xml"/>
+		<dlc name="patchDay23NG" uiname="GTA5 NG: Day 23 Patch Pack" root="x:/gta5_dlc/patchPacks/$(name)" config="$(root)/$(name).xml"/>
+		<dlc name="patchDay24NG" uiname="GTA5 NG: Day 24 Patch Pack" root="x:/gta5_dlc/patchPacks/$(name)" config="$(root)/$(name).xml"/>
+		<dlc name="patchDay25NG" uiname="GTA5 NG: Day 25 Patch Pack" root="x:/gta5_dlc/patchPacks/$(name)" config="$(root)/$(name).xml"/>
+		<dlc name="patchDay26NG" uiname="GTA5 NG: Day 26 Patch Pack" root="x:/gta5_dlc/patchPacks/$(name)" config="$(root)/$(name).xml"/>
+		<dlc name="patchDay27NG" uiname="GTA5 NG: Day 27 Patch Pack" root="x:/gta5_dlc/patchPacks/$(name)" config="$(root)/$(name).xml"/>
+		<dlc name="patchDayG9ECNG" uiname="GTA5 NG: G9EC Patch Pack" root="x:/gta5_dlc/patchPacks/$(name)" config="$(root)/$(name).xml"/>
+		<dlc name="patchDay27G9ECNG" uiname="GTA5 NG: Day 27 G9EC Patch Pack" root="x:/gta5_dlc/patchPacks/$(name)" config="$(root)/$(name).xml"/>
+		<dlc name="patchDay28NG" uiname="GTA5 NG: Day 28 Patch Pack" root="x:/gta5_dlc/patchPacks/$(name)" config="$(root)/$(name).xml"/>
+		<dlc name="patchDay28G9ECNG" uiname="GTA5 NG: Day 28 G9EC Patch Pack" root="x:/gta5_dlc/patchPacks/$(name)" config="$(root)/$(name).xml"/>
+		
+		<!-- DLC Projects Shelved pack -->
+		<dlc name="patchDayCnCNG" uiname="GTA5 NG: Day CnC Patch Pack" root="x:/gta5_dlc/patchPacks/$(name)" config="$(root)/$(name).xml"/>
+		
+		<!-- DLC Projects: PC High Res Pack -->
+		<dlc name="highResPack" uiname="GTA5 NG: PC High Res Pack" root="x:/gta5_dlc/patchPacks/$(name)" config="$(root)/$(name).xml"/>
+
+		<!-- DLC Projects: Gen 9 Exclusive content Pack -->
+		<dlc name="mpG9EC" uiname="GTA5 NG: Gen 9 Exclusive Content Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/$(name).xml"/>
+		<dlc name="mpSum2_G9EC" uiname="GTA5 NG: MpSum2 Gen 9 Exclusive Content Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/$(name).xml"/>
+		<dlc name="mpChristmas3_G9EC" uiname="GTA5 NG: MpChristmas3 Gen 9 Exclusive Content Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/$(name).xml"/>
+		
+		<!-- DLC Projects: Cash Packs -->
+		<dlc name="mpCashPack01" uiname="GTA5: Cash Pack 01" root="x:/gta5_dlc/cashPacks/$(name)" config="$(root)/mpCashPack01.xml" />
+		<dlc name="mpCashPack02" uiname="GTA5: Cash Pack 02" root="x:/gta5_dlc/cashPacks/$(name)" config="$(root)/mpCashPack02.xml" />
+		<dlc name="mpCashPack03" uiname="GTA5: Cash Pack 03" root="x:/gta5_dlc/cashPacks/$(name)" config="$(root)/mpCashPack03.xml" />
+		<dlc name="mpCashPack04" uiname="GTA5: Cash Pack 04" root="x:/gta5_dlc/cashPacks/$(name)" config="$(root)/mpCashPack04.xml" />
+		<dlc name="mpCashPack05" uiname="GTA5: Cash Pack 05" root="x:/gta5_dlc/cashPacks/$(name)" config="$(root)/mpCashPack05.xml" />
+
+		<!-- DLC Projects: Paid Packs -->
+		<dlc name="mpArmy" uiname="GTA5: MP Army Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/mpArmy.xml" />
+		<dlc name="mpBeach" uiname="GTA5: MP Beach Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/mpBeach.xml" />
+		<dlc name="mpBusiness" uiname="GTA5: MP Business Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/mpBusiness.xml" />
+		<dlc name="mpBusiness2" uiname="GTA5: MP Business Pack Part 2" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/mpBusiness2.xml" />
+		<dlc name="mpChristmas2" uiname="GTA5: Christmas Pack2" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/mpChristmas2.xml" />
+		<dlc name="mpChristmas" uiname="GTA5: Christmas Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/mpChristmas.xml" />
+		<dlc name="mpCNC" uiname="GTA5: MP Cops and Crooks Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/$(name).xml" />
+		<dlc name="mpFixes01" uiname="GTA5: Fix Pack 01" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/mpFixes01.xml" />
+		<dlc name="mpFixes02" uiname="GTA5: Fix Pack 02" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/mpFixes02.xml" />
+		<dlc name="mpHeist" uiname="GTA5: MP Heist Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/mpHeist.xml" />
+		<dlc name="mpHeist2" uiname="GTA5: MP Heist Pack 2" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/mpHeist2.xml" />
+		<dlc name="mpHipster" uiname="GTA5: MP Hipster Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/mpHipster.xml" />
+		<dlc name="mpIndependence" uiname="GTA5: MP Independence Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/mpIndependence.xml" />
+		<dlc name="mpIntelAndSurveillance" uiname="GTA5: MP Intel and Surveillance Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/$(name).xml" />
+		<dlc name="mpJobs" uiname="GTA5: MP Jobs Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/$(name).xml" />
+		<dlc name="mpLowrider" uiname="GTA5: MP Lowrider Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/$(name).xml" />
+		<dlc name="mpLowrider2" uiname="GTA5: MP Lowrider Pack 2" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/$(name).xml" />
+		<dlc name="mpLTS" uiname="GTA5: MP LTS Creator Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/$(name).xml" />
+		<dlc name="mpPromoter" uiname="GTA5: MP Promoter Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/$(name).xml" />
+		<dlc name="mpRelationships" uiname="GTA5: MP Relationships Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/$(name).xml" />
+		<dlc name="mpStunt" uiname="GTA5: MP Stunt Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/$(name).xml" />
+		<dlc name="mpValentines" uiname="GTA5: MP Valentines Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/$(name).xml" />
+		<dlc name="mpSports" uiname="GTA5: MP Sports Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/mpSports.xml" />
+		<dlc name="mpStarterPack" uiname="GTA5: Starter Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/mpStarterPack.xml" />
+		<dlc name="MpStpatricks" uiname="GTA5: MP St Patrick's Day Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/$(name).xml"/>
+		<dlc name="playerFixes01" uiname="GTA5: Player Fix Pack 01" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/playerFixes01.xml" />
+		<dlc name="dlc_anim_test" uiname="GTA5: Animation Test" root="x:/gta5_dlc/$(name)" config="$(root)/dlc_anim_test.xml" />
+		<dlc name="mpPatches" uiname="GTA5: MP Patches" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/mpPatches.xml" />
+		<dlc name="mpPatchesNG" uiname="GTA5: MP Patches NG" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/mpPatchesNG.xml" />
+		<dlc name="mpPilot" uiname="GTA5: MP Pilot School Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/mpPilot.xml" />
+        <dlc name="mpThanks" uiname="GTA5: MP Thanksgiving Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/mpThanks.xml" />
+        <dlc name="mpHalloween" uiname="GTA5: MP Halloween Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/mpHalloween.xml" />
+        <dlc name="mpTEMPLATE" uiname="GTA5 MP DLC Template" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/mpTEMPLATE.xml" />
+        <dlc name="mpLuxe" uiname="GTA5 MP Luxe DLC" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/$(name).xml" />
+        <dlc name="mpLuxe2" uiname="GTA5 MP Luxe2 DLC" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/$(name).xml" />
+		<dlc name="mpReplay" uiname="GTA5 MP Replay DLC" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/$(name).xml" />
+		<dlc name="mpxmas_604490" uiname="GTA5 MP xmas_604490" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/$(name).xml" />
+		<dlc name="mpJanuary2016" uiname="GTA5: MP January 2016 Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/$(name).xml" />
+		<dlc name="mpValentines2" uiname="GTA5: MP Valentines Pack 2" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/$(name).xml" />
+		<dlc name="mpExecutive" uiname="GTA5: MP Executive Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/$(name).xml" />
+		<dlc name="mpImportExport" uiname="GTA5: MP Import Export Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/$(name).xml" />
+		<dlc name="mpBiker" uiname="GTA5: MP Biker Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/$(name).xml" />
+		<dlc name="mpSpecialRaces" uiname="GTA5: MP Special Races Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/$(name).xml" />
+		<dlc name="mpGunrunning" uiname="GTA5: MP Gun Running Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/$(name).xml" />
+		<dlc name="mpAirraces" uiname="GTA5: MP Air Races Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/$(name).xml" />
+		<dlc name="mpSmuggler" uiname="GTA5: MP Smuggler Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/$(name).xml" />
+		<dlc name="mpChristmas2017" uiname="GTA5: MP Christmas2017 Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/$(name).xml" />
+		<dlc name="mpAssault" uiname="GTA5: MP Assault Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/$(name).xml" />
+		<dlc name="mpBattle" uiname="GTA5: MP Battle Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/$(name).xml" />
+		<dlc name="mpChristmas2018" uiname="GTA5: MP Christmas2018 Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/$(name).xml" />
+		<dlc name="mpVinewood" uiname="GTA5: MP Vinewood Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/$(name).xml" />
+		<dlc name="mpHeist3" uiname="GTA5: MP Heist3 Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/$(name).xml" />
+		<dlc name="mpSummer" uiname="GTA5: MP Summer Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/$(name).xml" />
+		<dlc name="mpArc1" uiname="GTA5: MP Arcade Pack 1" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/$(name).xml" />
+		<dlc name="mpHeist4" uiname="GTA5: MP Heist4 Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/$(name).xml" />
+		<dlc name="mpSum" uiname="GTA5: MP Sum Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/$(name).xml" />
+		<dlc name="mpSecurity" uiname="GTA5: MP Security Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/$(name).xml" />
+		<dlc name="mpTuner" uiname="GTA5: MP Tuner Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/$(name).xml" />
+		<dlc name="mpSum2" uiname="GTA5: MP Sum2 Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/$(name).xml" />
+		<dlc name="mpChristmas3" uiname="GTA5: MP Christmas3 Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/$(name).xml" />
+		
+		<!-- DLC Projects: Already released DLC TU patch packs -->
+		<dlc name="mpExecutive_base_mpHeist" uiname="GTA5: MP Executive base mpHeist TU Patch Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/$(name).xml" />
+		<dlc name="mpBiker_base_mpHeist" uiname="GTA5: MP Biker base mpHeist TU Patch Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/$(name).xml" />
+		<dlc name="mpBiker_base_mpLowrider" uiname="GTA5: MP Biker base mpLowrider TU Patch Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/$(name).xml" />
+		<dlc name="mpImportExport_base_mpHeist" uiname="GTA5: MP Import Export base mpHeist TU Patch Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/$(name).xml" />
+		<dlc name="mpSmuggler_base_mpHeist" uiname="GTA5: MP Smuggler base mpHeist TU Patch Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/$(name).xml" />
+		<dlc name="mpBattle_base_mpChristmas2017" uiname="GTA5: MP Battle base mpChristmas2017 TU Patch Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/$(name).xml" />
+		<dlc name="mpVinewood_base_mpHeist" uiname="GTA5: MP Vinewood base mpHeist TU Patch Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/$(name).xml" />
+		<dlc name="mpSecurity_base_mpHeist" uiname="GTA5: MP Security base mpHeist TU Patch Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/$(name).xml" />
+		<dlc name="mpSecurity_base_mpLowrider" uiname="GTA5: MP Security base mpLowrider TU Patch Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/$(name).xml" />
+		<dlc name="mpSecurity_base_mpLuxe" uiname="GTA5: MP Security base mpLuxe TU Patch Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/$(name).xml" />
+		<dlc name="mpSum2_base_mpHeist" uiname="GTA5: MP Summer 2 base mpHeist TU Patch Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/$(name).xml" />
+		<dlc name="mpSyncTu_base_mpIndependence" uiname="GTA5: MP Sync TU base mpIndependence TU Patch Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/$(name).xml" />
+		<dlc name="mpSum2_base_mpBiker" uiname="GTA5: MP Summer 2 base mpHeist TU Patch Pack" root="x:/gta5_dlc/mpPacks/$(name)" config="$(root)/$(name).xml" />
+		
+		<!-- DLC Projects: Singleplayer Packs -->
+		<dlc name="spAssassination" uiname="GTA5: SP Assassination Pack" root="x:/gta5_dlc/spPacks/$(name)" config="$(root)/$(name).xml" />
+		<dlc name="spManhunt" uiname="GTA5: SP Manhunt Pack" root="x:/gta5_dlc/spPacks/$(name)" config="$(root)/$(name).xml" />
+		<dlc name="spNorman" uiname="GTA5: SP Norman Pack" root="x:/gta5_dlc/spPacks/$(name)" config="$(root)/$(name).xml" />
+		<dlc name="dlc_agentTrevor" uiname="GTA5: Agent Trevor" root="x:/gta5_dlc/spPacks/$(name)" config="$(root)/$(name).xml" />
+		<dlc name="dlc_relationship" uiname="GTA5: Relationship Pack" root="x:/gta5_dlc/spPacks/$(name)" config="$(root)/$(name).xml" />
+		<dlc name="spEnterprise" uiname="GTA5: SP Enterprise Pack" root="x:/gta5_dlc/spPacks/$(name)" config="$(root)/$(name).xml" />
+		
+		<!-- DLC Projects: Level Packs -->
+	</projects>
+
+	<!--
+		SCM Defaults
+	-->
+	<scm>
+		<build workspace="" username="" server="rsgperforce:1666" />
+		<rage workspace="" username="" server="rsgperforce:1666" />
+	</scm>
+	
+	<!--
+		Users Configuration Data
+		Rather than have constant data defined in pipeline/config/user.rb
+		we define those constants here.
+	-->
+	<usertypes>
+    <usertype name="none" uiname="None" flags="0x0000" pseudo="true" />
+    <usertype name="artist" uiname="Artist" flags="0x0001" pseudo="true" />
+    <usertype name="designer" uiname="Designer" flags="0x0002" />
+    <usertype name="programmer" uiname="Programmer" flags="0x0004" />
+    <usertype name="tester" uiname="Tester" flags="0x0008" />
+    <usertype name="builder_client" uiname="Builder Client" flags="0x0010" />
+    <usertype name="builder_server" uiname="Builder Server" flags="0x0020" />
+    <usertype name="maps" uiname="Map Artist" flags="0x0101" />
+    <usertype name="props" uiname="Prop Artist" flags="0x0201" />
+    <usertype name="peds" uiname="Character Artist" flags="0x0401" />
+    <usertype name="vehicles" uiname="Vehicle Artist" flags="0x0801" />
+    <usertype name="animator" uiname="Animator" flags="0x1001" />
+    <usertype name="cutscene" uiname="Cutscene" flags="0x2001" />
+    <usertype name="vfx" uiname="VFX Artist" flags="0x4001" />
+    <usertype name="superuser" uiname="Super User" flags="0x8000" pseudo="true" />
+    <usertype name="tools" uiname="Tools" flags="0xFFFF" />
+	</usertypes>
+
+	<!--
+		Studio Configuration Data.
+	-->
+	<studios>
+		<studio name="north" uiname="R* North" subnet="10.11.0.0/16" addomain="rockstar.t2.corp" perforce="rsgperforce:1666" perforcereplica="" perforceweb="" networkdrive="N:\RSGEDI" timezoneoffset="0" domain="rockstarnorth.com" exchangeserver="smtp.rockstar.t2.corp" builderuser="buildernorth" buildername="Builder North" />
+		<studio name="northbarclay" uiname="R* North (Barclay House)" subnet="10.10.0.0/16" addomain="rockstar.t2.corp" perforce="rsgperforce:1666" perforcereplica="" perforceweb="" networkdrive="N:\RSGEDI" timezoneoffset="0" domain="rockstarnorth.com" exchangeserver="smtp.rockstar.t2.corp" builderuser="buildernorth" buildername="Builder North" />
+		<studio name="newyork" uiname="R* New York" subnet="10.1.0.0/16" addomain="rockstar.t2.corp" perforce="rsgnycp4p1:1999" perforceweb="" perforcereplica="" networkdrive="N:\RSGNYC" timezoneoffset="5" domain="rockstarnewyork.com" exchangeserver="smtp-na.rockstar.t2.corp" />
+		<studio name="sandiego" uiname="R* San Diego" subnet="10.0.0.0/16" addomain="rockstar.t2.corp" perforce="rsgperforce:1666" perforcereplica="" perforceweb="" networkdrive="N:\RSGSAN" timezoneoffset="8" domain="rockstarsandiego.com" exchangeserver="smtp-na.rockstar.t2.corp" builderuser="svcrsgsanvmbuilder" buildername="Builder San Diego" />
+		<studio name="newengland" uiname="R* New England" subnet="10.24.16.0/20" addomain="rockstar.t2.corp" perforce="rsgperforce:1666" perforceweb="" perforcereplica="" networkdrive="N:\RSGNWE" timezoneoffset="5" domain="rockstarnewengland.com" exchangeserver="smtp-na.rockstar.t2.corp" />
+		<studio name="toronto" uiname="R* Toronto" subnet="10.2.0.0/16" addomain="rockstar.t2.corp" perforce="rsgperforce:1666" perforceweb="" perforcereplica="" networkdrive="N:\RSGTOR" timezoneoffset="5" domain="rockstartoronto.com" exchangeserver="smtp-na.rockstar.t2.corp" />
+		<studio name="london" uiname="R* London" subnet="10.39.0.0/16" addomain="rockstar.t2.corp" perforce="rsgperforce:1666" perforceweb="" perforcereplica="" networkdrive="N:\RSGLDN" timezoneoffset="0" domain="rockstarlondon.com" exchangeserver="smtp.rockstar.t2.corp" builderuser="svcrsgldnexporter" buildername="Builder London"/>
+		<studio name="lincoln" uiname="R* Lincoln" subnet="10.12.0.0/16" addomain="rockstar.t2.corp" perforce="rsgperforce:1666" perforceweb="" perforcereplica="" networkdrive="N:\RSGLIN" timezoneoffset="0" domain="rockstarlincoln.com" exchangeserver="smtp.rockstar.t2.corp" />
+		<studio name="lincolnJubilee" uiname="R* Lincoln (Jubilee House)" subnet="10.4.0.0/16" addomain="rockstar.t2.corp" perforce="rsgperforce:1666" perforceweb="" perforcereplica="" perforceswarm="rsgedip4r1" networkdrive="N:\RSGLIN" timezoneoffset="0" domain="rockstarlincoln.com" exchangeserver="smtp.rockstar.t2.corp" />
+		<studio name="leeds" uiname="R* Leeds" subnet="10.40.0.0/16" addomain="rockstar.t2.corp" perforce="RSGLDSP4P2:1665" perforceweb="" perforcereplica="" networkdrive="N:\RSGLDS" timezoneoffset="0" domain="rockstarleeds.com" exchangeserver="smtp.rockstar.t2.corp" builderuser="rsgldsprop" buildername="Builder Leeds"/>
+		<studio name="glencove" uiname="R* Glencove" subnet="10.36.0.0/16" addomain="rockstar.t2.corp" perforce="rsglicp4p1:1999" perforceweb="" perforcereplica="" networkdrive="N:\RSGLIC" timezoneoffset="5" domain="" exchangeserver="smtp-na.rockstar.t2.corp" />
+		<studio name="technicolor" uiname="Technicolor" subnet="10.99.172.0/24" addomain="PISDOMAIN" perforce="rsgrdup4p1:1666" perforcereplica="" perforceweb="" networkdrive="N:\TECHNICOLOR" timezoneoffset="8" domain="technicolor.com" exchangeserver="" builderuser="" buildername="" />	
+		<studio name="bethpage" uiname="R* Bethpage" subnet="10.41.0.0/16" addomain="rockstar.t2.corp" perforce="rsgperforce:1666" perforceweb="" perforcereplica="" perforceswarm="rsgedip4r1" networkdrive="N:\RSGLIC" timezoneoffset="5" domain="rockstargames.com" exchangeserver="smtp-na.rockstar.t2.corp" />
+		<studio name="india" uiname="R* India" subnet="10.42.0.0/16" addomain="rockstar.t2.corp" perforce="rsgperforce:1666" perforceweb="" perforcereplica="" perforceswarm="rsgedip4r1" networkdrive="N:\RSGIND" timezoneoffset="8" domain="rockstarindia.com" exchangeserver="smtp.rockstar.t2.corp" />
+		<studio name="meraki-sho" uiname="R* Home Office" subnet="10.127.0.0/16" addomain="rockstar.t2.corp" perforce="rsgperforce:1666" perforceweb="" perforcereplica="" perforceswarm="rsgedip4r1" networkdrive="N:\RSGNYC" timezoneoffset="8" domain="rockstargames.com" exchangeserver="smtp-na.rockstar.t2.corp" />
+	</studios>
+		
+  <!--
+    ** OBSOLETE INSTALLER **
+    Commands and script functions to run during install process.
+  -->
+  <install>
+    <maxinstalls>
+      <max version="11.0" check="false" />
+      <max version="12.0" check="false" />
+      <max version="13.0" check="false" />
+      <max version="14.0" check="true" />
+    </maxinstalls>
+    <runlines>
+      <runline cmd="$(toolsbin)/install/register_shell_extension.bat" canfail="true" runonce="true" version="30" />
+      <runline cmd="$(toolsbin)/install/dxwebsetup.exe" canfail="true" runonce="true" version="15" />
+      <runline cmd="$(toolsroot)/script/coding/autoexp/InstallAutoExpDotDat.bat" canfail="true" always="true" users="0x0004" />
+    </runlines>
+  </install>
+	
+	<!--
+		Logging functionality.
+		The logging email functionality can be used to get automatically informed
+		of any fatal errors logged on any client running the Ruby pipeline.
+	-->
+	<logging stdout="false" level="2" trace="false">
+		<logmails enabled="true" server="smtp.rockstar.t2.corp" port="25" domain="rockstarnorth.com">
+			<logmail name="Tools North" email="tools@rockstarnorth.com" />
+		</logmails>
+	</logging>
+</config>

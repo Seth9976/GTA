@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 
+  RSN Games.xml 
+  Game Information for the Dist Monitor
+    
+  28 August 2007
+  
+  David Muir <david.muir@rockstarnorth.com>
+
+  This file defines a set of games that the Dist Monitor can run.
+-->
+<games>
+  <game name="GTA4" root="X:\gta\build" sectorsize="50.0">
+    <configurations>
+      <!-- 
+        List all configurations this game supports and that we want to run the areatools
+        using.
+      -->
+      <configuration machine="XBox 360" 
+                     root="xE:\gta4_2005" 
+                     name="BankRelease" 
+                     executable="gta4bankrelease_xenon.xex" 
+                     args="-novibration -nosignincheck -noautoload" />
+
+      <configuration machine="XBox 360" 
+                     root="xE:\gta4_2005" 
+                     name="BankRelease (No VSync)" 
+                     executable="gta4bankrelease_xenon.xex" 
+                     args="-novibration -nosignincheck -noautoload" />                     
+      
+      <configuration machine="XBox 360" 
+                     root="xE:\gta4_2005" 
+                     name="Release" 
+                     executable="gta4release_xenon.xex" 
+                     args="-novibration -nosignincheck -noautoload" />
+      
+      <configuration machine="XBox 360" 
+                     root="xE:\gta4_2005" 
+                     name="Release (No VSync)" 
+                     executable="gta4release_xenon.xex" 
+                     args="-novibration -novblank -nosignincheck -noautoload" />
+      
+      <configuration machine="PS3" root="" name="BankRelease" executable="gta_psn_bankrelease.self" args="" />
+      <configuration machine="PS3" root="" name="BankRelease (No VSync)" executable="gta_psn_bankrelease.self" args="-novblank" />
+      <configuration machine="PS3" root="" name="Beta" executable="gta_psn_beta.self" args="" />
+    </configurations>
+  </game> <!-- End of GTA4 Definition -->
+</games>
+<!-- End of RSN Games.xml -->

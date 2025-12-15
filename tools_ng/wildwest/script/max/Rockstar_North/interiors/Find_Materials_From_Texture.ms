@@ -1,0 +1,1 @@
+filein (RsConfigGetWildwestDir() + "script/3dsMax/Maps\Interiors\Find_Materials_From_Texture.ms")

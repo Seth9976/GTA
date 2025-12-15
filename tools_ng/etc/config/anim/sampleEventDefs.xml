@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<rage__cutfEventDefs>
+  <cHeaderFilename>C:\soft\rage\suite\samples\sample_cutscene\sampleEventDefs.h</cHeaderFilename>
+  <cHeaderNamespace>ragesamples</cHeaderNamespace>
+  <eventArgsDefList>
+    <Item type="rage__cutfEventArgsDef">
+      <iEventArgsTypeOffset value="0" />
+      <cName>Generic</cName>
+      <attributeList />
+    </Item>
+    <Item type="rage__cutfEventArgsDef">
+      <iEventArgsTypeOffset value="1" />
+      <cName>UserInputMessage</cName>
+      <attributeList>
+        <Text type="0" />
+      </attributeList>
+    </Item>
+    <Item type="rage__cutfEventArgsDef">
+      <iEventArgsTypeOffset value="2" />
+      <cName>Script</cName>
+      <attributeList>
+        <Name type="0" />
+      </attributeList>
+    </Item>
+  </eventArgsDefList>
+  <eventDefList>
+    <Item type="rage__cutfEventDef">
+      <iEventIdOffset value="0" />
+      <cName>Wait For User Input</cName>
+      <iRank value="256" />
+      <iOppositeEventIdOffset value="-2" />
+      <pEventArgsDef ref="0" />
+    </Item>
+    <Item type="rage__cutfEventDef">
+      <iEventIdOffset value="1" />
+      <cName>Display User Input Message</cName>
+      <iRank value="255" />
+      <iOppositeEventIdOffset value="-2" />
+      <pEventArgsDef ref="1" />
+    </Item>
+    <Item type="rage__cutfEventDef">
+      <iEventIdOffset value="2" />
+      <cName>Start Script</cName>
+      <iRank value="256" />
+      <iOppositeEventIdOffset value="3" />
+      <pEventArgsDef ref="2" />
+    </Item>
+    <Item type="rage__cutfEventDef">
+      <iEventIdOffset value="3" />
+      <cName>Stop Script</cName>
+      <iRank value="255" />
+      <iOppositeEventIdOffset value="2" />
+      <pEventArgsDef ref="2" />
+    </Item>
+  </eventDefList>
+</rage__cutfEventDefs>

@@ -1,0 +1,509 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE></TITLE>
+<META http-equiv=Content-Type content="text/html; charset=us-ascii">
+<META content="MSHTML 6.00.2800.1522" name=GENERATOR></HEAD>
+<BODY><B>Subject:</B> RAGE - WR146 API and other changes release notes<BR><!-- Converted from text/plain format --><FONT face=Arial 
+size=2></FONT><FONT size=2>
+<P><FONT size=3>RAGE users,</FONT></P>
+<P><FONT size=3>Below are notes regarding API and other structural changes that 
+are part of the WR146 release of RAGE. This list is intended to capture changes 
+that end-users of Rage should be aware of &#8211; e.g. changes to API, module 
+structure, resource versions, command-lines, code semantics, supported external 
+tools, etc. These notes are primarily culled from the logs for release WR146 in 
+rage/qa/notes/release-wr146*.html</FONT></P><B>
+<P><FONT color=#0000ff size=3>Miscellaneous </FONT></P>
+<UL></B>
+  <LI><FONT size=3>(system) Now that semaphores work portably on PSN, removed 
+  PSN-specific version of messagequeue class and the PSN-specific abstracted 
+  mutex and condition API's.</FONT> 
+  <LI><FONT size=3>(system) Changes to memory system and thread startup: On 
+  Win32 builds, the current allocator pointer is marked as being thread-local 
+  storage, so each thread (finally!) has its own active memory manager. This 
+  should allow a resource build in one thread to avoid screwing over normal 
+  memory management in a separate thread. To facilitate this, I had to route all 
+  thread creation through a hidden wrapper function that copies data into the 
+  new thread and sets up the current memory manager pointer. This will be easier 
+  to extend in the future if necessary as well. As an added bonus, the thread 
+  function signature is now platform independent, always taking a single void* 
+  and returning void, which avoids some of the headaches we have avoiding 
+  "unreachable code" errors in optimized builds.</FONT> 
+  <UL>
+    <LI><FONT size=3>DECLARE_THREAD_FUNC is now platform-independent.</FONT> 
+    <LI><FONT size=3>THREAD_FUNC_RETURN is no longer necessary or allowed since 
+    threads never return values to their callers now (since it's not possible on 
+    all platforms).</FONT></LI></UL>
+  <LI><FONT size=3>Imported STLPort version 5.0RC5. Need 5.0+ to compile 
+  properly on VS.NET 2003. Includes minor modifications to the headers to get it 
+  compiling under win32 (see RSSD comments). Only tested under win32 at the 
+  moment, not imported into our genproj build system yet. Motion family code 
+  does compile correctly against this (although modifications to resource 
+  construction will be needed before it could be used at runtime).</FONT> 
+  <UL>
+    <LI><FONT size=3>New directory rage/STLport-5.0RC5</FONT></LI></UL>
+  <LI><FONT size=3>Added NON_COPYABLE() macro: "This a macro for declaring a 
+  class as noncopyable. This is useful for subclass or instances where you don't 
+  want to derive from sysNonCopyable, or if you can't compile a class that 
+  complains that the copy constructor can't be defined due to the class 
+  layout."</FONT> 
+  <LI><FONT size=3>Initialize the network stack on PSN once again. This is 
+  incompatible with using the PSGL profiler (which tries to initialize the stack 
+  itself) but the profiler is not nearly as useful as RAG is. Don't forget that 
+  you need a second network cable from the wall to the other jack on the PS3 if 
+  you want to use RAG.</FONT></LI></UL><B>
+<P><FONT size=3><FONT color=#0000ff>Resource versions</FONT> </FONT></P>
+<UL></B>
+  <LI><FONT size=3>Bumped RORC up to 9</FONT></LI></UL><B>
+<P><FONT color=#0000ff size=3>Tester / samples / viewers</FONT></P></B>
+<UL>
+  <LI><FONT size=3>base/samples/sample_cranimation/sample_ikbody - See 
+  Animation</FONT> 
+  <LI><FONT size=3>base/tools/fx2cgtranslator/fx2cg &#8211; See graphics</FONT> 
+  <LI><FONT size=3>Added Vector4 unit tests</FONT> 
+  <LI><FONT size=3>Changing the ortho-cam pan button to the middle mouse button, 
+  and correcting the panning controls for the bottom ortho 
+view.</FONT></LI></UL><B>
+<P><FONT color=#0000ff size=3>Tools</FONT></P>
+<UL></B>
+  <LI><FONT size=3>prttools</FONT> 
+  <UL>
+    <LI><FONT size=3>Works with padded and aligned Vector3 and Vector4s</FONT> 
+    <LI><FONT size=3>now loads from the entity.type instead of a .mesh</FONT> 
+    <LI><FONT size=3>initial versions of progressive radiosity classes (compile 
+    but don't produce correct output yet)</FONT> 
+    <LI><FONT size=3>more refactoring to share code between direct lighting 
+    renderer and progressive radiosity renderer</FONT> 
+    <LI><FONT size=3>more incremental changes to get lightmaps working</FONT> 
+    <LI><FONT size=3>rendering from lexel's point of view is working</FONT> 
+    <LI><FONT size=3>added #define'd protected code that allows me to output 
+    mini-image rendered from the point of view of the lexel</FONT> 
+    <LI><FONT size=3>added uvaUvAtlasHelper::GetGutterSize()</FONT></LI></UL>
+  <LI><FONT size=3>rstmaya: Updated so that during initialization the rstMaya 
+  plugin will look for the configuration tag "PathToDefaultEffect" in the 
+  moduleSettings.xml file in order to properly set the default path for 
+  grcEffect. In the event that either the moduleSettings.xml file cannot be 
+  found, or the "PathToDefaultEffect" tag cannot be found, the effect path will 
+  be built from the RAGE_MODULE_PATH environment variable.</FONT> 
+  <LI><FONT size=3>rexmaxtogeneric: Edge model export added</FONT></LI></UL><B>
+<P><FONT color=#0000ff size=3>ATL </FONT></P>
+<UL></B>
+  <LI><FONT size=3>Added non-branching versions of atBitSet::Set and 
+  atFixedBitSet::Set.</FONT></LI></UL><B>
+<P><FONT color=#0000ff size=3>Vector</FONT></P>
+<UL></B>
+  <LI><FONT size=3>Reworked Vector4 API to more closely resemble the Vector3 
+  API.</FONT> 
+  <LI><FONT size=3>Updated documentation for all Vector4 functions.</FONT> 
+  <LI><FONT size=3>Added default implementation of all Vector4 functions. 
+  Platform specific implementations will be added later as needed.</FONT> 
+  <LI><FONT size=3>Added Vector4 unit tests</FONT> 
+  <LI><FONT size=3>Added Color32::operator+=(const Color32 that)</FONT> 
+  <LI><FONT size=3>Added Color32::Color32(u32 color) constructor. This 
+  constructor is declared as explicit to prevent unintentional conversion by the 
+  user.</FONT></LI></UL><B>
+<P><FONT color=#0000ff size=3>Graphics </FONT></P>
+<UL></B>
+  <LI><FONT size=3>New tool fx2cg = Work in progress; parses .fx files and will 
+  eventually dice them up for Sony Cg compiler. I'd rather do it right up-front 
+  than spend a bunch of time hand-tweaking shaders. Includes rage_im test 
+  case.</FONT> 
+  <LI><FONT size=3>Pulled shader_rework tag onto the head of rage.</FONT> 
+  <UL>
+    <LI><FONT size=3>Too many API changes to list! The grmShaderData parameters 
+    from many grmModel and grmShader and rmcDrawable parameter lists are just 
+    gone now, this is the single biggest user-visible change.<BR>Requires latest 
+    AB assets, including new shaders rage_im.fx and globals.fx (the latter is 
+    only necessary for PC builds).</FONT> 
+    <LI><FONT size=3>grmShaderValue and grmShaderData classes are totally 
+    removed, replaced by a grmShaderVar object which is now in its own file. 
+    Presets are in a state of flux again but are no longer internally just text 
+    so that widgets can work again. RAGE_DRAWBUCKET now works properly again. 
+    </FONT></LI></UL>
+  <LI><FONT size=3>New functions to hook functor callbacks to mesh 
+  loading:</FONT> 
+  <UL>
+    <LI><FONT 
+    size=3>grmModel::SetMeshLoaderHook(atFunctor2&lt;bool,mshMesh&amp;,const 
+    char*&gt; functor)</FONT> 
+    <LI><FONT size=3>grmModel::RemoveMeshLoaderHook()</FONT> 
+    <LI><FONT size=3>These allow you to hook/unhook in a functor that is called 
+    everytime a mesh is loaded - this allows the client to grab a pointer to 
+    that mesh and keep it around by preventing grmModel::Create() from deleting 
+    it </FONT></LI></UL>
+  <LI><FONT size=3>grpostfx: You can load and save widget parameters now in a 
+  XML file. Have fun!</FONT> 
+  <LI><FONT size=3>Removed grmShader::GetInstancedValue, more infrastructure for 
+  getting instanced variable info back into place.</FONT> 
+  <LI><FONT size=3>Added grcEffect::Set[Global]Var(...,const int *value,int 
+  count).</FONT><B> 
+  <LI><FONT color=#0000ff size=3>Effect System</FONT> 
+  <UL></B>
+    <LI><FONT size=3>New to grcore is a wrapper around a platform-dependent 
+    graphic effect system. On PC builds, it wraps ID3DXEffect; on Xenon builds, 
+    it wraps FXLite. It will wrap something appropriate on PS3 when it becomes 
+    available.</FONT> 
+    <LI><FONT size=3>An effect is a collection of parameters and techniques. 
+    Techniques contain zero or more passes. Each pass contains a vertex shader, 
+    a pixel shader, and optional render state.</FONT> 
+    <LI><FONT size=3>At any point in time during the graphics frame there is 
+    always exactly one technique (and effect) active. If higher-level code has 
+    not made any shader active through grmShader::BeginDraw, then the default 
+    effect is active. The default effect lives in $/tune/shaders/lib/rage_im.fx, 
+    although this will be configurable. The default effect has five techniques 
+    defined: draw, drawskinned, unlit_draw, unlit_drawskinned, and drawblit. The 
+    first two are for lit model rendering (when grcState::GetLightingMode() != 
+    grclmNone); the second two are for unlit model rendering. We make a 
+    distinction between skinned and unskinned rendering because skinned 
+    rendering requires four matrix transforms per vertex, increasing the vertex 
+    shader computational load. The drawblit technique is used by 
+    grcDevice::BlitRectf (and indirectly by grmShader::Blit).</FONT> 
+    <LI><FONT size=3>In order to keep the interfaces as consistent as possible, 
+    on PC builds you also need to supply $/tune/shaders/lib/globals.fx, which is 
+    a single effect that declares all global variables used by all effects in 
+    your project. Once the PS3 Cgfx framework becomes available I will revisit 
+    this requirement because I realize it's not ideal. One thing to consider is 
+    making a globals.fxh file that every effect in your project includes, and 
+    have globals.fx include that as well. This also simplifies life if you're 
+    using register semantics to force globals into fixed addresses to improve 
+    performance.</FONT></LI></UL>
+  <LI><FONT size=3>Added grcDevice::ReleaseThreadOwnership and 
+  grcDevice::AcquireThreadOwnership functions. These are currently stubed out on 
+  non Xenon platforms. These will be fleshed out later as needed.</FONT> 
+  <UL>
+    <LI><FONT size=3>// PURPOSE: Release ownership of this device so another 
+    thread can Acquire it<BR>// NOTES: The thread that created the device 
+    initially has ownership of it<BR>grcEntry void 
+    grcDevice::ReleaseThreadOwnership();</FONT> 
+    <LI><FONT size=3>// PURPOSE: Acquire the ownership of this device.<BR>// 
+    NOTES: The previous owner must release ownership before it can be 
+    acquired.<BR>grcEntry void 
+  grcDevice::AcquireThreadOwnership();</FONT></LI></UL></LI></UL><B>
+<P><FONT color=#0000ff size=3>Parser </FONT></P>
+<UL></B>
+  <LI><FONT size=3>The following samples have documentation now:</FONT> 
+  <UL>
+    <LI><FONT size=3>sample_pull</FONT> 
+    <LI><FONT size=3>sample_push</FONT> 
+    <LI><FONT size=3>sample_rtstruct</FONT> 
+    <LI><FONT size=3>sample_struct</FONT> 
+    <LI><FONT size=3>sample_tree</FONT> 
+    <LI><FONT size=3>sample_widgets</FONT> 
+    <LI><FONT size=3>sample_write</FONT></LI></UL>
+  <LI><FONT size=3>Added better error output. Since we don't have file/line 
+  number information once the XML data from the cpp has been parsed into a DOM 
+  tree, when there is an error report which structdef and member caused the 
+  error.</FONT> 
+  <LI><FONT size=3>Also, changed CodeGenError to be non-fatal. There is a new 
+  error function, CodeGenFatalError, that will exit as soon as it prints its 
+  output.</FONT></LI></UL><B>
+<P><FONT color=#0000ff size=3>RAG </FONT></P>
+<UL></B>
+  <LI><FONT size=3>Some refactoring of rag, ragui</FONT> 
+  <UL>
+    <LI><FONT size=3>ControlBase has a lot more functionality now. It provides 
+    the ValueChanged event, that is signalled whenever a controls value changes, 
+    even if the value is a composite value like in the color widget, and an 
+    OnValueChanged function that subclasses can call to signal the event.</FONT> 
+
+    <LI><FONT size=3>The save icon has been moved into a generic Icon property. 
+    There is a method called OnIconChanged that each subclass should override to 
+    actually display the icon. </FONT>
+    <LI><FONT size=3>The AddMouseUp, RemoveMouseUp, AddMouseDown and 
+    RemoveMouseDown functions from ControlColor have been moved to 
+    ControlBase.</FONT> 
+    <LI><FONT size=3>Terminiology has been standardized. All ControBase 
+    subclasses have a Text property that sets the label on the control, and 
+    subclasses with a single value have a Value property for accessing 
+    that.</FONT> 
+    <LI><FONT size=3>Also added ControlToggle, which is a ControlBase dervied 
+    version of a toggle button, and ControlText which is still 
+  WIP.</FONT></LI></UL></LI></UL><B>
+<P><FONT color=#0000ff size=3>Scripting </FONT></P>
+<UL></B>
+  <LI><FONT size=3>By popular demand, you can pass variable-length arrays to 
+  functions. You must declare the parameter with no number, like this:</FONT> 
+  <UL>
+    <LI><FONT size=3>FUNC INT ADDER(INT &amp;input[])</FONT> 
+    <LI><FONT size=3>The type-checking is relaxed (internally it assumes for 
+    range-checking purposes that the array is 32767 elements long) so you can 
+    hose yourself if you go off the end of your array! If you're passing a 
+    multi-dimensional array, only the "last" dimension can be 
+    unsized.</FONT></LI></UL></LI></UL><B>
+<P><FONT size=3><FONT color=#0000ff>Resourcing / Paging / Streaming</FONT> 
+</FONT></P>
+<UL></B>
+  <LI><FONT size=3>Added datResource::SetCurrent accessor for some special 
+  situations where we need to temporarily disable automatic resource 
+  fixups.</FONT> 
+  <LI><FONT size=3>Not an API change in the strictest sense, but you <B>MUST</B> 
+  clean up resourced objects properly during "online" resource builds (delete 
+  the toplevel object between SaveBuild and EndBuild) now or you'll run into 
+  problems on WIN32PC builds.</FONT></LI></UL><B>
+<P><FONT color=#0000ff size=3>Networking </FONT></P>
+<UL></B>
+  <LI><FONT size=3>Changed port parameter of Init to unsigned short so it 
+  matches the size of the port member of various socket data structures.</FONT> 
+  <UL>
+    <LI><FONT size=3>netConnectionManager::Init() - change port parameter to 
+    unsigned short so it matches the decl of the port member of various socket 
+    data structures.</FONT> 
+    <LI><FONT size=3>Added 
+  netConnectionManager::GetDataPort()</FONT></LI></UL></LI></UL><B>
+<P><FONT size=3><FONT color=#0000ff>Audio</FONT> </FONT></P>
+<UL>
+  <LI><FONT size=3>*</FONT></B><FONT size=3>Added support for "global" effects 
+  as opposed to "mastering" effects. Microsoft's notion of a mastering effect 
+  (an effect that is applied across the board to everything at the very output 
+  of the system) is actually fairly useless in practice. A peak/RMS level meter 
+  would be a good candidate, but that's really a dev-only effect. Perhaps some 
+  EQ, but applying it to <I>everything</I> is still a bit iffy. In practice, 
+  what you really want (IMHO) are effects that are applied to everything 
+  <I>except</I> those specific sounds that want to opt out. You could imagine a 
+  case where the player is under water and you want to easily muffle everything 
+  in the world. However you wouldn't want to muffle your HUD sounds or the 
+  underwater sweetener sounds that were designed to already sound like they're 
+  underwater. In the case of Pong, we'd like to be able to optionally apply a 
+  dynamic range compressor the final mix, but we don't want to compress the 
+  music. So...</FONT> 
+  <UL>
+    <LI><FONT size=3>A global effect can now be specified on the first line of 
+    the $\audio\effects.list file with the keyword "GLOBAL_EFFECT". This effect 
+    can be manipulated with the standard audManager effect APIs by specifying 
+    the special effect index: EFFECT_INDEX_GLOBAL. (In addition to our existing 
+    effect names, the word "none" is also respected as a global effect type in 
+    case you don't want one. In such cases, a 6 channel submix voice is still 
+    created, but it's simply pass-through.)</FONT> 
+    <LI><FONT size=3>Increased the XAudio submix stage count to 3 where stage 0 
+    is for individual effects, stage 1 is for listener reverb, and stage 2 is 
+    for optional global effects.</FONT> 
+    <LI><FONT size=3>audControlGroups now specify whether or not sounds in that 
+    group should route through the global effect bus.</FONT> 
+    <LI><FONT size=3>Increased the max channels for the biquad filter effect to 
+    6 so that it can be used as a global effect.</FONT> 
+    <LI><FONT size=3>The code for the static compressor instance that was 
+    previously use d as a genuine XAudio mastering effect is still there, but 
+    the creation of this effect at init time has been #ifdef'd out so as not to 
+    waste memory.</FONT></LI></UL>
+  <LI><FONT size=3>Added Microsoft's peak meter as an XAudio mastering effect. 
+  The static instance is only created in !__FINAL builds.</FONT> 
+  <LI><FONT size=3>Added !__FINAL arrays in the sRageAudStatus structure for 
+  holding peak and RMS levels for each channel each game frame.</FONT> 
+  <LI><FONT size=3>audManager::FormatDebugDisplay() now formats level 
+  indicators. </FONT>
+  <LI><FONT size=3>Increased RAGEAUD_DEBUG_DISP_BUF_SIZE from 512 to 768 to 
+  allow for meter text.</FONT> 
+  <LI><FONT size=3>Added a -quitonclip parameter that will cause the game to 
+  halt if clipping occurs. It will also spew out the cues that were playing at 
+  the time. This spew will occur any time audio clips (hopefully very rarely!) 
+  even if -quitonclip is not specified. </FONT>
+  <LI><FONT size=3>Added a RAGE speaker enum w/ corresponding strings in 
+  rageaudio.cpp.</FONT></LI></UL><B>
+<P><FONT color=#0000ff size=3>Physics </FONT></P>
+<UL></B>
+  <LI><FONT size=3>Change physics level TestObject to use the same optional 
+  argument list as the other physcis level Test methods. Physics level 
+  TestObject used to take only state include flags after the instance and 
+  optional intersection; now it takes an exclude instance, include flags, type 
+  flags and state include flags in the same order as the other Test methods (all 
+  are optional)</FONT> 
+  <LI><FONT size=3>Quite a number of improvements to physics profile 
+  drawing.</FONT> 
+  <UL>
+    <LI><FONT size=3>There is now material drawing via widgets. In the RAGE 
+    pfDraw/Physics/Bounds/BoundMaterialsGroup, turn on either DrawBoundMaterials 
+    or DrawBoundMaterialNames. The colors are randomized per material, but 
+    stable across frames. You can affect the random assignment using the 
+    MaterialColorPalette slider.</FONT> 
+    <LI><FONT size=3>There is now a widget-controllable draw distance, under 
+    RAGE pfDraw/Physics/Bounds/BoundDrawDistance. Not only whole bounds, but 
+    individual octrees and polygons are clipped by the distance. A close draw 
+    distance can help understand the debug draw when there are lots of terrain 
+    polygons.<BR>All the physics profile draw items are now consolidated in one 
+    group Physics, please add new items to pfcore/pfdraw.cpp</FONT></LI></UL>
+  <LI><FONT size=3>Added timewarp to cloth. You need to pass in the timestep 
+  modified by the timewarp and the timewarp scale you used to change the fixed 
+  frame rate.<BR>Newly built lib files, and fixes to samples to use new ART 
+  asset, and expose new behaviors. There are now stumbling behaviors, some 
+  including reaching protectively for a body part such as the head. You will 
+  need the new asset from AB to use these.</FONT> 
+  <LI><FONT size=3>New fragType::SetUserData(u32) and 
+  fragType::GetUserData()</FONT> 
+  <LI><FONT size=3>fragInst::Reset now wraps the calls to 
+  PHLEVEL-&gt;UpdateObjectLocation and ReportMovedBySim with another 
+  if(IsInLevel()) check, parallel to the check that wraps the call to 
+  PHLEVEL-&gt;DeactivateObject.</FONT> 
+  <LI><FONT size=3>Added a new feature requested by Midnight Club, the ability 
+  to specify whether a fragInst should reset itself when its cache entry is 
+  recycled, or just remove itself from the world.</FONT> 
+  <LI><FONT size=3>Added -norevive command line option for 
+  sample_fragment/sample_smallcache, to demonstrate the new feature.</FONT> 
+  <LI><FONT size=3>New function fragInst::SetNoRevive, will cause that fragInst 
+  to disappear when its cache entry is recycled, instead of standing back up 
+  where it was created.</FONT> 
+  <LI><FONT size=3>Made phCollider::UpdateVelocity apply the force and torque to 
+  the impulse and angular impulse, to remove duplicate velocity clamping</FONT> 
+  <LI><FONT size=3>Made phCollider::SetMomentum constrain and clamp the linear 
+  velocity, to be consistent with SetAngMomentum</FONT> 
+  <LI><FONT size=3>Added phCollider::ComputeVelocity, which includes constraints 
+  and clamping, and changed phCollider::CalcAngVelocity to 
+  ComputeAngVelocity</FONT> 
+  <LI><FONT size=3>Add more documentation to phCollider</FONT> 
+  <LI><FONT size=3>vehicles: Added surface 'grip' floating point value.</FONT> 
+  <UL>
+    <LI><FONT size=3>Added Get/SetGrip()</FONT></LI></UL>
+  <LI><FONT size=3>vehicles: Removed surface 'SndFx' and 'Spare' 16 bit 
+  values.</FONT> 
+  <UL>
+    <LI><FONT size=3>Removed Get/SetSndFx()</FONT></LI></UL>
+  <LI><FONT size=3>Moved ComputeAndApplyMuscleTorques from UpdateVelocity 
+  (called during PostColldie) to UpdateVelocityFromImpuse (called from 
+  PreCollide). This allows the LCP solver to compensate for muscle forces when 
+  solving contacts, and prevents foot slipping for the NaturalMotion 
+  character.</FONT> 
+  <LI><FONT size=3>Added another stiffness computation method, which converts 
+  muscle drive speed strength into an equivalent stiffness. This seems to reduce 
+  vibrations in the NM character.</FONT> 
+  <LI><FONT size=3>Split out muscle drive force visualization into angle-related 
+  drive force vs. speed-related drive force. Also tweaked the drawing a little, 
+  and fixed a sign error that caused the joint limit forces to draw in the 
+  opposite direction.</FONT> 
+  <LI><FONT size=3>Changed the contact manager to look at hard limits instead of 
+  soft limits (at present, soft limits are ignored).</FONT> 
+  <LI><FONT size=3>New function FinalizeArticulatedBody should be called after 
+  the last call to AddChild, if using STIFFNESS_NO_DAMPING == 
+0.</FONT></LI></UL><B>
+<P><FONT color=#0000ff size=3>Animation </FONT></P>
+<UL></B>
+  <LI><FONT size=3>Added the ability to specify naming conventions that map base 
+  bone names onto specific bones. This lets you specify how to go from the base 
+  name "spine" to all of the spine bones "spine00", "spine01", etc. Also it lets 
+  you specify how left and right is distinguised in your naming convention, 
+  whether it be Arm_L/Arm_R or LeftArm/RightArm.</FONT> 
+  <LI><FONT size=3>There is now an additional two arguments to the 
+  crIKBodyBoneFinderByName constructor that let you specify the bone naming 
+  conventions.<BR><BR>/*<BR>PURPOSE<BR>A bone finder that works using 
+  names.<BR>NOTES<BR>Set up with list of bones names, will add left/right/l/r 
+  and numbers to find matches.<BR>'#' at the start means what follows is an 
+  index, not a name.<BR>'+' at the end means that last numbered bone with that 
+  name should be returned.<BR><BR>You can also set a custom set of bone format 
+  rules. Bone format rules<BR>specify how and where to place Left/Right and bone 
+  index number when<BR>searching for a bone in the skeleton.<BR><BR>When writing 
+  bone name formats, use the following string substitutions:<BR><BR>%s is the 
+  bone name<BR>%d is the bone index<BR>%D is the bone index with a leading 
+  0<BR>%l is the side, either 'l' or 'r'<BR>%L is the side, either "left" or 
+  "right"<BR><BR>See crIKBodyBoneFinderByName::sm_DefaultBoneFormats for 
+  examples.<BR>*/<BR>crIKB odyBoneFinderByName(const char** boneNames, int 
+  numNames,<BR>const char** boneFormats = sm_DefaultBoneFormats,<BR>int 
+  numFormats = sm_NumDefaultBoneFormats);</FONT> 
+  <LI><FONT size=3>Added support for arbitrary roll and bend axis for the 
+  Gleicher limb solver.</FONT> 
+  <UL>
+    <LI><FONT size=3>// PURPOSE: Sets the axis the roll bones rotate 
+    around.<BR>void crIKSolverGleicherLimb::SetRollAxis(const Vector3&amp; 
+    rollAxis);</FONT> 
+    <LI><FONT size=3>// PURPOSE: Sets the axis the knee or elbow joint bends 
+    around.<BR>void crIKSolverGleicherLimb::SetBendAxis(const Vector3&amp; 
+    bendAxis);</FONT></LI></UL>
+  <LI><FONT size=3>Altered crAnimFrame::BlendN, now supports both serial and 
+  parallel blending of animations. In serial (the existing method), frames are 
+  considered in sequentially. In parallel, frames are all considered at the same 
+  time, each matching Dof at a time. Parallel is faster, and results in fewer 
+  DofOp callbacks; there is only one per Dof, which queries for all the frames' 
+  weights at once. However, parallel requires that all source frames have 
+  identical configurations (the dest frame can be different), serial imposes no 
+  such constraints (allowing for optimizations like partial body frames). Both 
+  methods support optional fixing of weights. With this option, the weights must 
+  add up to &lt;= 1 (any remainder is assigned to the dest frame). Weights are 
+  then adjusted so that altough the operations on the individual dofs are 
+  sequential (even in the parallel case), the net result is as if it was formed 
+  from the source frames represented exactly as they are weigh ted. With weight 
+  fixing off, the weights are used raw as supplied as inputs to the individual 
+  blend operations.</FONT> 
+  <UL>
+    <LI><FONT size=3>crAnimFrame::BlendN() [CHANGED - two new bools added, with 
+    defaults]</FONT> 
+    <LI><FONT size=3>crAnimFrame::DofOpFn() [CHANGED - weight output float&amp; 
+    -&gt; float*]</FONT> 
+    <LI><FONT size=3>crAnimFrame::GetMoverMatrix() [ADDED]</FONT> 
+    <LI><FONT size=3>crAnimFrame::SetMoverMatrix() [ADDED]</FONT> 
+    <LI><FONT size=3>crAnimFrame::GetBoneMatrix() [ADDED]</FONT> 
+    <LI><FONT size=3>crAnimFrame::SetBoneMatrix() [ADDED]</FONT> 
+    <LI><FONT size=3>crAnimFrame::GetBoneMatrix3x3() [ADDED]</FONT> 
+    <LI><FONT size=3>crAnimFrame::SetBoneMatrix3x3() [ADDED]</FONT> 
+    <LI><FONT size=3>crAnimFrame::GetMatrix() [ADDED]</FONT> 
+    <LI><FONT size=3>crAnimFrame::SetMatrix() [ADDED]</FONT></LI></UL>
+  <LI><FONT size=3>Fixed head solver to work with arbitrary axes and to enforce 
+  joint limits.</FONT> 
+  <LI><FONT size=3>Added functions to set the up and forward axis on the head 
+  solver:</FONT> 
+  <UL>
+    <LI><FONT size=3>// PURPOSE: Sets the up axis around which the neck 
+    rotates.<BR>void SetUpAxis(const Vector3&amp; upAxis) { m_UpAxis = upAxis; 
+    }</FONT> 
+    <LI><FONT size=3>// PURPOSE: Set the forward axis which is the direction the 
+    head faces.<BR>void SetFwdAxis(const Vector3&amp; fwdAxis) { m_UpAxis = 
+    fwdAxis; }</FONT></LI></UL>
+  <LI><FONT size=3>Commenting out the old arm and leg solvers to see if anybody 
+  will miss them. Removing the crIKSolverSimpleArm and crIKSolverSimpleLeg 
+  solvers. The IK_SOLVER_TYPE_SIMPLE_ARM and IK_SOLVER_TYPE_SIMPLE_LEG solver 
+  types have been removed as well. If this breaks your code, email 
+  jamiller@rockstarsd.com.</FONT> 
+  <LI><FONT size=3>base\samples\sample_cranimation\sample_ikbody: Renamed ikhead 
+  sample to ikbody now that it incorporates all of the IK solvers into one 
+  sample. Removed redundant ikpickup sample which is now part of ikbody.</FONT> 
+  <LI><FONT size=3>Added an alternative to ApplyLimits that tries to calculate 
+  each of the euler rotations independantly and apply the limit. This seems to 
+  avoid some weirdness with gimble lock when applying the limits.</FONT> 
+  <UL>
+    <LI><FONT size=3>void crBoneData::ApplyLimitsIndependent(Matrix34 
+    &amp;local) const;</FONT></LI></UL>
+  <LI><FONT size=3>more refactoring in mfParameterizedMotion to support 
+  composite PM</FONT> 
+  <UL>
+    <LI><FONT size=3>added check that all child-PMs of a composite PM have the 
+    same properties</FONT> 
+    <LI><FONT size=3>removed obsolete module RegisteredPlaybackBlender</FONT> 
+    <LI><FONT size=3>mfRegisteredPlayback::getCurrentU() is now const</FONT> 
+    <LI><FONT size=3>mfRegisteredPlayback::getRegistrationCurve() is now 
+    const</FONT> 
+    <LI><FONT size=3>added more functions to interface of mfParameterizedMotion 
+    (continueFromAdvanceTime, continueFromMasterClock, setHandleLooping, 
+    isLooping, updateMCMNew, reset, isFinished, timeAlignFrom, hasTagAtU -&gt; 
+    hasTagAtCurrentU, getDeltaMasterClock, getMasterClock, getRemainingPlayTime, 
+    getMaxDuration, getFirstMasterClockFrame, hasLooped, 
+  getPlayback)</FONT></LI></UL>
+  <LI><FONT size=3>Moved functions for specifying the twist, bend, up, and 
+  forward axes from the IK solvers to the corresponding IK parts.</FONT> 
+  <UL>
+    <LI><FONT size=3>void SetUpAxis(const Vector3&amp; upAxis);</FONT> 
+    <LI><FONT size=3>void SetFwdAxis(const Vector3&amp; fwdAxis);</FONT> 
+    <LI><FONT size=3>moved from crIKSolverSimpleHead and crIKSolverSimpleSpine 
+    to crIKHead and crIKSpine.</FONT> 
+    <LI><FONT size=3>void SetRollAxis(const Vector3&amp; rollAxis);</FONT> 
+    <LI><FONT size=3>void SetBendAxis(const Vector3&amp; bendAxis);</FONT> 
+    <LI><FONT size=3>moved from crIKSolverGleicherLimb to crIKLimb.</FONT> 
+    <LI><FONT size=3>Added getters for each of those functions.</FONT></LI></UL>
+  <LI><FONT size=3>Added function for calculating authored orientation version 
+  of a bone's offset on a bonedata class.</FONT> 
+  <UL>
+    <LI><FONT size=3>crBoneData::CalcAuthoredOffset() [ADDED]</FONT></LI></UL>
+  <LI><FONT size=3>First [inefficient] implementation of GetAuthoredGlobalMtx. 
+  Inefficient because of its repeated calls to GetAuthoredMtx which is currently 
+  extremely expensive.</FONT> 
+  <UL>
+    <LI><FONT size=3>crSkeleton::GetAuthoredGlobalMtx() [ADDED 
+  x2]</FONT></LI></UL></LI></UL><B>
+<P><FONT color=#0000ff size=3>Particles </FONT></P>
+<UL>
+  <LI></B><FONT size=3>Removed swptx.guid from CVS, and rewizzed everything. I 
+  think what happened that caused this error to recur was that since I didn't 
+  remove the guid, it crept back into the qa build after the next CVS update 
+  followed by a gatheritems.</FONT> 
+  <LI><FONT size=3>Commented out function "UpdateInstanceInfo"</FONT> 
+  <LI><FONT size=3>Removed unsuported testers</FONT> 
+  <UL>
+    <LI><FONT size=3>sample_testemitter</FONT> 
+    <LI><FONT size=3>sample_testkeyframe</FONT> 
+    <LI><FONT size=3>sample_testpointlist</FONT> 
+    <LI><FONT size=3>sample_testptxrule</FONT> 
+    <LI><FONT size=3>sample_testptxsprite 
+</FONT></LI></UL></LI></UL></FONT><BR></BODY></HTML>

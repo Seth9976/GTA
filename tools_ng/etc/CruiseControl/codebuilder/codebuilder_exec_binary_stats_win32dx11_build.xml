@@ -1,0 +1,9 @@
+<cb:scope xmlns:cb="urn:ccnet.config.builder">
+	
+  <exec
+	executable="cmd.exe"          
+	buildArgs="/C ruby $(scripts_dir)\binary_stats.rb --show_symbol_deltas --1stbinary=$(artifacts_dir)\builds\mapfiles\previous\game_$(platform_type)_$(build_config).map --2ndbinary=$(artifacts_dir)\builds\mapfiles\built\game_win32_$(build_config)_dx11.map"
+	description="Run stats on executable"
+	abortOnFail="false"/> 
+
+</cb:scope>

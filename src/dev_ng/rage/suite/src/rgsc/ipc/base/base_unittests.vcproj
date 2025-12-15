@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="Windows-1252"?>
+<VisualStudioProject Keyword="Win32Proj" Name="base_unittests" ProjectGUID="{27A30967-4BBA-48D1-8522-CDE95F7B1CEC}" ProjectType="Visual C++" RootNamespace="base_unittests" Version="9.00">
+  <Platforms>
+    <Platform Name="Win32"/>
+    <Platform Name="x64"/>
+  </Platforms>
+  <ToolFiles/>
+  <Configurations>
+    <Configuration CharacterSet="1" ConfigurationType="1" IntermediateDirectory="$(OutDir)\obj\$(ProjectName)" Name="Purify|Win32" OutputDirectory="$(SolutionDir)$(ConfigurationName)">
+      <Tool AdditionalIncludeDirectories="..\third_party\wtl\include;..\third_party\icu\public\common;..;..\testing\gmock\include;..\testing\gtest\include;..\third_party\platformsdk_win7\files\Include;..\third_party\directxsdk\files\Include;$(VSInstallDir)\VC\atlmfc\include" AdditionalOptions="/MP /we4389" BufferSecurityCheck="true" DebugInformationFormat="3" DisableSpecificWarnings="4351;4396;4503;4819;4800" EnableFunctionLevelLinking="true" ExceptionHandling="0" InlineFunctionExpansion="2" MinimalRebuild="false" Name="VCCLCompilerTool" Optimization="2" PreprocessorDefinitions="&quot;_WIN32_WINNT=0x0600&quot;;&quot;WINVER=0x0600&quot;;&quot;WIN32&quot;;&quot;_WINDOWS&quot;;&quot;NOMINMAX&quot;;&quot;_CRT_RAND_S&quot;;&quot;CERT_CHAIN_PARA_HAS_EXTRA_FIELDS&quot;;&quot;WIN32_LEAN_AND_MEAN&quot;;&quot;_SECURE_ATL&quot;;&quot;_ATL_NO_OPENGL&quot;;&quot;_HAS_TR1=0&quot;;&quot;_HAS_EXCEPTIONS=0&quot;;&quot;CHROMIUM_BUILD&quot;;&quot;TOOLKIT_VIEWS=1&quot;;&quot;ENABLE_REMOTING=1&quot;;&quot;ENABLE_GPU=1&quot;;&quot;__STD_C&quot;;&quot;_CRT_SECURE_NO_DEPRECATE&quot;;&quot;_SCL_SECURE_NO_DEPRECATE&quot;;&quot;UNIT_TEST&quot;;&quot;__STDC_FORMAT_MACROS&quot;;&quot;NDEBUG&quot;;&quot;NVALGRIND&quot;;&quot;DYNAMIC_ANNOTATIONS_ENABLED=0&quot;" ProgramDataBaseFileName="$(IntDir)\$(ProjectName)\vc80.pdb" RuntimeLibrary="0" RuntimeTypeInfo="false" WarnAsError="true" WarningLevel="3"/>
+      <Tool AdditionalIncludeDirectories="..;$(OutDir)\obj\global_intermediate;..\third_party\wtl\include;..\third_party\icu\public\common;..;..\testing\gmock\include;..\testing\gtest\include;..\third_party\platformsdk_win7\files\Include;..\third_party\directxsdk\files\Include;$(VSInstallDir)\VC\atlmfc\include" Culture="1033" Name="VCResourceCompilerTool" PreprocessorDefinitions="&quot;_WIN32_WINNT=0x0600&quot;;&quot;WINVER=0x0600&quot;;&quot;WIN32&quot;;&quot;_WINDOWS&quot;;&quot;NOMINMAX&quot;;&quot;_CRT_RAND_S&quot;;&quot;CERT_CHAIN_PARA_HAS_EXTRA_FIELDS&quot;;&quot;WIN32_LEAN_AND_MEAN&quot;;&quot;_SECURE_ATL&quot;;&quot;_ATL_NO_OPENGL&quot;;&quot;_HAS_TR1=0&quot;;&quot;_HAS_EXCEPTIONS=0&quot;;&quot;CHROMIUM_BUILD&quot;;&quot;TOOLKIT_VIEWS=1&quot;;&quot;ENABLE_REMOTING=1&quot;;&quot;ENABLE_GPU=1&quot;;&quot;__STD_C&quot;;&quot;_CRT_SECURE_NO_DEPRECATE&quot;;&quot;_SCL_SECURE_NO_DEPRECATE&quot;;&quot;UNIT_TEST&quot;;&quot;__STDC_FORMAT_MACROS&quot;;&quot;NDEBUG&quot;;&quot;NVALGRIND&quot;;&quot;DYNAMIC_ANNOTATIONS_ENABLED=0&quot;"/>
+      <Tool DLLDataFileName="dlldata.c" GenerateStublessProxies="true" HeaderFileName="$(InputName).h" InterfaceIdentifierFileName="$(InputName)_i.c" Name="VCMIDLTool" OutputDirectory="$(IntDir)" ProxyFileName="$(InputName)_p.c" TypeLibraryName="$(InputName).tlb"/>
+      <Tool AdditionalLibraryDirectories="..\third_party\platformsdk_win7\files\Lib;..\third_party\directxsdk\files\Lib\x86" AdditionalOptions="/ignore:4221" Name="VCLibrarianTool"/>
+      <Tool AdditionalDependencies="wininet.lib version.lib msimg32.lib ws2_32.lib usp10.lib psapi.lib dbghelp.lib" AdditionalLibraryDirectories="..\third_party\platformsdk_win7\files\Lib;..\third_party\directxsdk\files\Lib\x86" AdditionalOptions="/safeseh /dynamicbase /ignore:4199 /ignore:4221 /nxcompat" DelayLoadDLLs="dbghelp.dll;dwmapi.dll;uxtheme.dll" FixedBaseAddress="1" GenerateDebugInformation="true" ImportLibrary="$(OutDir)\lib\$(TargetName).lib" LinkIncremental="1" MapFileName="$(OutDir)\$(TargetName).map" Name="VCLinkerTool" OutputFile="$(OutDir)\$(ProjectName).exe" SubSystem="1" TargetMachine="1"/>
+    </Configuration>
+    <Configuration CharacterSet="1" ConfigurationType="1" IntermediateDirectory="$(OutDir)\obj\$(ProjectName)" Name="Purify|x64" OutputDirectory="$(SolutionDir)$(ConfigurationName)">
+      <Tool AdditionalIncludeDirectories="..\third_party\wtl\include;..\third_party\icu\public\common;..;..\testing\gmock\include;..\testing\gtest\include;..\third_party\platformsdk_win7\files\Include;..\third_party\directxsdk\files\Include;$(VSInstallDir)\VC\atlmfc\include" AdditionalOptions="/MP /we4389" BufferSecurityCheck="false" DebugInformationFormat="3" DisableSpecificWarnings="4351;4396;4503;4819;4800" EnableFunctionLevelLinking="true" ExceptionHandling="0" InlineFunctionExpansion="2" MinimalRebuild="false" Name="VCCLCompilerTool" Optimization="0" PreprocessorDefinitions="&quot;_WIN32_WINNT=0x0600&quot;;&quot;WINVER=0x0600&quot;;&quot;WIN32&quot;;&quot;_WINDOWS&quot;;&quot;NOMINMAX&quot;;&quot;_CRT_RAND_S&quot;;&quot;CERT_CHAIN_PARA_HAS_EXTRA_FIELDS&quot;;&quot;WIN32_LEAN_AND_MEAN&quot;;&quot;_SECURE_ATL&quot;;&quot;_ATL_NO_OPENGL&quot;;&quot;_HAS_TR1=0&quot;;&quot;_HAS_EXCEPTIONS=0&quot;;&quot;CHROMIUM_BUILD&quot;;&quot;TOOLKIT_VIEWS=1&quot;;&quot;ENABLE_REMOTING=1&quot;;&quot;ENABLE_GPU=1&quot;;&quot;__STD_C&quot;;&quot;_CRT_SECURE_NO_DEPRECATE&quot;;&quot;_SCL_SECURE_NO_DEPRECATE&quot;;&quot;UNIT_TEST&quot;;&quot;__STDC_FORMAT_MACROS&quot;;&quot;NO_TCMALLOC&quot;;&quot;NDEBUG&quot;;&quot;NVALGRIND&quot;;&quot;DYNAMIC_ANNOTATIONS_ENABLED=0&quot;;&quot;PURIFY&quot;" ProgramDataBaseFileName="$(IntDir)\$(ProjectName)\vc80.pdb" RuntimeLibrary="0" RuntimeTypeInfo="false" WarnAsError="true" WarningLevel="3"/>
+      <Tool AdditionalIncludeDirectories="..;$(OutDir)\obj\global_intermediate;..\third_party\wtl\include;..\third_party\icu\public\common;..;..\testing\gmock\include;..\testing\gtest\include;..\third_party\platformsdk_win7\files\Include;..\third_party\directxsdk\files\Include;$(VSInstallDir)\VC\atlmfc\include" Culture="1033" Name="VCResourceCompilerTool" PreprocessorDefinitions="&quot;_WIN32_WINNT=0x0600&quot;;&quot;WINVER=0x0600&quot;;&quot;WIN32&quot;;&quot;_WINDOWS&quot;;&quot;NOMINMAX&quot;;&quot;_CRT_RAND_S&quot;;&quot;CERT_CHAIN_PARA_HAS_EXTRA_FIELDS&quot;;&quot;WIN32_LEAN_AND_MEAN&quot;;&quot;_SECURE_ATL&quot;;&quot;_ATL_NO_OPENGL&quot;;&quot;_HAS_TR1=0&quot;;&quot;_HAS_EXCEPTIONS=0&quot;;&quot;CHROMIUM_BUILD&quot;;&quot;TOOLKIT_VIEWS=1&quot;;&quot;ENABLE_REMOTING=1&quot;;&quot;ENABLE_GPU=1&quot;;&quot;__STD_C&quot;;&quot;_CRT_SECURE_NO_DEPRECATE&quot;;&quot;_SCL_SECURE_NO_DEPRECATE&quot;;&quot;UNIT_TEST&quot;;&quot;__STDC_FORMAT_MACROS&quot;;&quot;NO_TCMALLOC&quot;;&quot;NDEBUG&quot;;&quot;NVALGRIND&quot;;&quot;DYNAMIC_ANNOTATIONS_ENABLED=0&quot;;&quot;PURIFY&quot;"/>
+      <Tool DLLDataFileName="dlldata.c" GenerateStublessProxies="true" HeaderFileName="$(InputName).h" InterfaceIdentifierFileName="$(InputName)_i.c" Name="VCMIDLTool" OutputDirectory="$(IntDir)" ProxyFileName="$(InputName)_p.c" TypeLibraryName="$(InputName).tlb"/>
+      <Tool AdditionalLibraryDirectories="..\third_party\directxsdk\files\Lib\x86;..\third_party\platformsdk_win7\files\Lib\x64" AdditionalLibraryDirectories_excluded="..\third_party\platformsdk_win7\files\Lib" AdditionalOptions="/ignore:4221" Name="VCLibrarianTool"/>
+      <Tool AdditionalDependencies="wininet.lib version.lib msimg32.lib ws2_32.lib usp10.lib psapi.lib dbghelp.lib" AdditionalLibraryDirectories="..\third_party\directxsdk\files\Lib\x86;..\third_party\platformsdk_win7\files\Lib\x64" AdditionalLibraryDirectories_excluded="..\third_party\platformsdk_win7\files\Lib" AdditionalOptions="/dynamicbase /ignore:4199 /ignore:4221 /nxcompat" DelayLoadDLLs="dbghelp.dll;dwmapi.dll;uxtheme.dll" EnableCOMDATFolding="1" FixedBaseAddress="1" GenerateDebugInformation="true" ImportLibrary="$(OutDir)\lib\$(TargetName).lib" LinkIncremental="1" MapFileName="$(OutDir)\$(TargetName).map" Name="VCLinkerTool" OutputFile="$(OutDir)\$(ProjectName).exe" SubSystem="1" TargetMachine="17"/>
+    </Configuration>
+    <Configuration CharacterSet="1" ConfigurationType="1" IntermediateDirectory="$(OutDir)\obj\$(ProjectName)" Name="Release|Win32" OutputDirectory="$(SolutionDir)$(ConfigurationName)">
+      <Tool AdditionalIncludeDirectories="..\third_party\wtl\include;..\third_party\icu\public\common;..;..\testing\gmock\include;..\testing\gtest\include;..\third_party\platformsdk_win7\files\Include;..\third_party\directxsdk\files\Include;$(VSInstallDir)\VC\atlmfc\include" AdditionalOptions="/MP /we4389" BufferSecurityCheck="true" DebugInformationFormat="3" DisableSpecificWarnings="4351;4396;4503;4819;4800" EnableFunctionLevelLinking="true" ExceptionHandling="0" InlineFunctionExpansion="2" MinimalRebuild="false" Name="VCCLCompilerTool" OmitFramePointers="true" Optimization="2" Optimizations="2" PreprocessorDefinitions="&quot;_WIN32_WINNT=0x0600&quot;;&quot;WINVER=0x0600&quot;;&quot;WIN32&quot;;&quot;_WINDOWS&quot;;&quot;NOMINMAX&quot;;&quot;_CRT_RAND_S&quot;;&quot;CERT_CHAIN_PARA_HAS_EXTRA_FIELDS&quot;;&quot;WIN32_LEAN_AND_MEAN&quot;;&quot;_SECURE_ATL&quot;;&quot;_ATL_NO_OPENGL&quot;;&quot;_HAS_TR1=0&quot;;&quot;_HAS_EXCEPTIONS=0&quot;;&quot;CHROMIUM_BUILD&quot;;&quot;TOOLKIT_VIEWS=1&quot;;&quot;ENABLE_REMOTING=1&quot;;&quot;ENABLE_GPU=1&quot;;&quot;__STD_C&quot;;&quot;_CRT_SECURE_NO_DEPRECATE&quot;;&quot;_SCL_SECURE_NO_DEPRECATE&quot;;&quot;UNIT_TEST&quot;;&quot;__STDC_FORMAT_MACROS&quot;;&quot;NDEBUG&quot;;&quot;NVALGRIND&quot;;&quot;DYNAMIC_ANNOTATIONS_ENABLED=0&quot;" ProgramDataBaseFileName="$(IntDir)\$(ProjectName)\vc80.pdb" RuntimeLibrary="0" RuntimeTypeInfo="false" StringPooling="true" WarnAsError="true" WarningLevel="3"/>
+      <Tool AdditionalIncludeDirectories="..;$(OutDir)\obj\global_intermediate;..\third_party\wtl\include;..\third_party\icu\public\common;..;..\testing\gmock\include;..\testing\gtest\include;..\third_party\platformsdk_win7\files\Include;..\third_party\directxsdk\files\Include;$(VSInstallDir)\VC\atlmfc\include" Culture="1033" Name="VCResourceCompilerTool" PreprocessorDefinitions="&quot;_WIN32_WINNT=0x0600&quot;;&quot;WINVER=0x0600&quot;;&quot;WIN32&quot;;&quot;_WINDOWS&quot;;&quot;NOMINMAX&quot;;&quot;_CRT_RAND_S&quot;;&quot;CERT_CHAIN_PARA_HAS_EXTRA_FIELDS&quot;;&quot;WIN32_LEAN_AND_MEAN&quot;;&quot;_SECURE_ATL&quot;;&quot;_ATL_NO_OPENGL&quot;;&quot;_HAS_TR1=0&quot;;&quot;_HAS_EXCEPTIONS=0&quot;;&quot;CHROMIUM_BUILD&quot;;&quot;TOOLKIT_VIEWS=1&quot;;&quot;ENABLE_REMOTING=1&quot;;&quot;ENABLE_GPU=1&quot;;&quot;__STD_C&quot;;&quot;_CRT_SECURE_NO_DEPRECATE&quot;;&quot;_SCL_SECURE_NO_DEPRECATE&quot;;&quot;UNIT_TEST&quot;;&quot;__STDC_FORMAT_MACROS&quot;;&quot;NDEBUG&quot;;&quot;NVALGRIND&quot;;&quot;DYNAMIC_ANNOTATIONS_ENABLED=0&quot;"/>
+      <Tool DLLDataFileName="dlldata.c" GenerateStublessProxies="true" HeaderFileName="$(InputName).h" InterfaceIdentifierFileName="$(InputName)_i.c" Name="VCMIDLTool" OutputDirectory="$(IntDir)" ProxyFileName="$(InputName)_p.c" TypeLibraryName="$(InputName).tlb"/>
+      <Tool AdditionalLibraryDirectories="..\third_party\platformsdk_win7\files\Lib;..\third_party\directxsdk\files\Lib\x86" AdditionalOptions="/ignore:4221" Name="VCLibrarianTool"/>
+      <Tool AdditionalDependencies="wininet.lib version.lib msimg32.lib ws2_32.lib usp10.lib psapi.lib dbghelp.lib" AdditionalLibraryDirectories="..\third_party\platformsdk_win7\files\Lib;..\third_party\directxsdk\files\Lib\x86" AdditionalOptions="/safeseh /dynamicbase /ignore:4199 /ignore:4221 /nxcompat" DelayLoadDLLs="dbghelp.dll;dwmapi.dll;uxtheme.dll" EnableCOMDATFolding="2" FixedBaseAddress="1" GenerateDebugInformation="true" ImportLibrary="$(OutDir)\lib\$(TargetName).lib" LinkIncremental="1" MapFileName="$(OutDir)\$(TargetName).map" Name="VCLinkerTool" OptimizeForWindows98="1" OptimizeReferences="2" OutputFile="$(OutDir)\$(ProjectName).exe" SubSystem="1" TargetMachine="1"/>
+    </Configuration>
+    <Configuration CharacterSet="1" ConfigurationType="1" IntermediateDirectory="$(OutDir)\obj\$(ProjectName)" Name="Debug|Win32" OutputDirectory="$(SolutionDir)$(ConfigurationName)">
+      <Tool AdditionalIncludeDirectories="..\third_party\wtl\include;..\third_party\icu\public\common;..;..\testing\gmock\include;..\testing\gtest\include;..\third_party\platformsdk_win7\files\Include;..\third_party\directxsdk\files\Include;$(VSInstallDir)\VC\atlmfc\include" AdditionalOptions="/MP /we4389" BasicRuntimeChecks="3" BufferSecurityCheck="true" DebugInformationFormat="3" DisableSpecificWarnings="4351;4396;4503;4819;4800" EnableFunctionLevelLinking="true" ExceptionHandling="0" MinimalRebuild="false" Name="VCCLCompilerTool" Optimization="0" PreprocessorDefinitions="_DEBUG;&quot;_WIN32_WINNT=0x0600&quot;;&quot;WINVER=0x0600&quot;;&quot;WIN32&quot;;&quot;_WINDOWS&quot;;&quot;NOMINMAX&quot;;&quot;_CRT_RAND_S&quot;;&quot;CERT_CHAIN_PARA_HAS_EXTRA_FIELDS&quot;;&quot;WIN32_LEAN_AND_MEAN&quot;;&quot;_SECURE_ATL&quot;;&quot;_ATL_NO_OPENGL&quot;;&quot;_HAS_TR1=0&quot;;&quot;_HAS_EXCEPTIONS=0&quot;;&quot;CHROMIUM_BUILD&quot;;&quot;TOOLKIT_VIEWS=1&quot;;&quot;ENABLE_REMOTING=1&quot;;&quot;ENABLE_GPU=1&quot;;&quot;__STD_C&quot;;&quot;_CRT_SECURE_NO_DEPRECATE&quot;;&quot;_SCL_SECURE_NO_DEPRECATE&quot;;&quot;UNIT_TEST&quot;;&quot;__STDC_FORMAT_MACROS&quot;;&quot;DYNAMIC_ANNOTATIONS_ENABLED=1&quot;" ProgramDataBaseFileName="$(IntDir)\$(ProjectName)\vc80.pdb" RuntimeLibrary="1" RuntimeTypeInfo="false" WarnAsError="true" WarningLevel="3"/>
+      <Tool AdditionalIncludeDirectories="..;$(OutDir)\obj\global_intermediate;..\third_party\wtl\include;..\third_party\icu\public\common;..;..\testing\gmock\include;..\testing\gtest\include;..\third_party\platformsdk_win7\files\Include;..\third_party\directxsdk\files\Include;$(VSInstallDir)\VC\atlmfc\include" Culture="1033" Name="VCResourceCompilerTool" PreprocessorDefinitions="_DEBUG;&quot;_WIN32_WINNT=0x0600&quot;;&quot;WINVER=0x0600&quot;;&quot;WIN32&quot;;&quot;_WINDOWS&quot;;&quot;NOMINMAX&quot;;&quot;_CRT_RAND_S&quot;;&quot;CERT_CHAIN_PARA_HAS_EXTRA_FIELDS&quot;;&quot;WIN32_LEAN_AND_MEAN&quot;;&quot;_SECURE_ATL&quot;;&quot;_ATL_NO_OPENGL&quot;;&quot;_HAS_TR1=0&quot;;&quot;_HAS_EXCEPTIONS=0&quot;;&quot;CHROMIUM_BUILD&quot;;&quot;TOOLKIT_VIEWS=1&quot;;&quot;ENABLE_REMOTING=1&quot;;&quot;ENABLE_GPU=1&quot;;&quot;__STD_C&quot;;&quot;_CRT_SECURE_NO_DEPRECATE&quot;;&quot;_SCL_SECURE_NO_DEPRECATE&quot;;&quot;UNIT_TEST&quot;;&quot;__STDC_FORMAT_MACROS&quot;;&quot;DYNAMIC_ANNOTATIONS_ENABLED=1&quot;"/>
+      <Tool DLLDataFileName="dlldata.c" GenerateStublessProxies="true" HeaderFileName="$(InputName).h" InterfaceIdentifierFileName="$(InputName)_i.c" Name="VCMIDLTool" OutputDirectory="$(IntDir)" ProxyFileName="$(InputName)_p.c" TypeLibraryName="$(InputName).tlb"/>
+      <Tool AdditionalLibraryDirectories="..\third_party\platformsdk_win7\files\Lib;..\third_party\directxsdk\files\Lib\x86" AdditionalOptions="/ignore:4221" Name="VCLibrarianTool"/>
+      <Tool AdditionalDependencies="wininet.lib version.lib msimg32.lib ws2_32.lib usp10.lib psapi.lib dbghelp.lib" AdditionalLibraryDirectories="..\third_party\platformsdk_win7\files\Lib;..\third_party\directxsdk\files\Lib\x86" AdditionalOptions="/safeseh /dynamicbase /ignore:4199 /ignore:4221 /nxcompat" DelayLoadDLLs="dbghelp.dll;dwmapi.dll;uxtheme.dll" FixedBaseAddress="1" GenerateDebugInformation="true" ImportLibrary="$(OutDir)\lib\$(TargetName).lib" LinkIncremental="2" MapFileName="$(OutDir)\$(TargetName).map" Name="VCLinkerTool" OutputFile="$(OutDir)\$(ProjectName).exe" SubSystem="1" TargetMachine="1"/>
+    </Configuration>
+    <Configuration CharacterSet="1" ConfigurationType="1" IntermediateDirectory="$(OutDir)\obj\$(ProjectName)" Name="Release|x64" OutputDirectory="$(SolutionDir)$(ConfigurationName)">
+      <Tool AdditionalIncludeDirectories="..\third_party\wtl\include;..\third_party\icu\public\common;..;..\testing\gmock\include;..\testing\gtest\include;..\third_party\platformsdk_win7\files\Include;..\third_party\directxsdk\files\Include;$(VSInstallDir)\VC\atlmfc\include" AdditionalOptions="/MP /we4389" BufferSecurityCheck="true" DebugInformationFormat="3" DisableSpecificWarnings="4351;4396;4503;4819;4800" EnableFunctionLevelLinking="true" ExceptionHandling="0" InlineFunctionExpansion="2" MinimalRebuild="false" Name="VCCLCompilerTool" Optimization="2" PreprocessorDefinitions="&quot;_WIN32_WINNT=0x0600&quot;;&quot;WINVER=0x0600&quot;;&quot;WIN32&quot;;&quot;_WINDOWS&quot;;&quot;NOMINMAX&quot;;&quot;_CRT_RAND_S&quot;;&quot;CERT_CHAIN_PARA_HAS_EXTRA_FIELDS&quot;;&quot;WIN32_LEAN_AND_MEAN&quot;;&quot;_SECURE_ATL&quot;;&quot;_ATL_NO_OPENGL&quot;;&quot;_HAS_TR1=0&quot;;&quot;_HAS_EXCEPTIONS=0&quot;;&quot;CHROMIUM_BUILD&quot;;&quot;TOOLKIT_VIEWS=1&quot;;&quot;ENABLE_REMOTING=1&quot;;&quot;ENABLE_GPU=1&quot;;&quot;__STD_C&quot;;&quot;_CRT_SECURE_NO_DEPRECATE&quot;;&quot;_SCL_SECURE_NO_DEPRECATE&quot;;&quot;UNIT_TEST&quot;;&quot;__STDC_FORMAT_MACROS&quot;;&quot;NO_TCMALLOC&quot;;&quot;NDEBUG&quot;;&quot;NVALGRIND&quot;;&quot;DYNAMIC_ANNOTATIONS_ENABLED=0&quot;" ProgramDataBaseFileName="$(IntDir)\$(ProjectName)\vc80.pdb" RuntimeLibrary="0" RuntimeTypeInfo="false" WarnAsError="true" WarningLevel="3"/>
+      <Tool AdditionalIncludeDirectories="..;$(OutDir)\obj\global_intermediate;..\third_party\wtl\include;..\third_party\icu\public\common;..;..\testing\gmock\include;..\testing\gtest\include;..\third_party\platformsdk_win7\files\Include;..\third_party\directxsdk\files\Include;$(VSInstallDir)\VC\atlmfc\include" Culture="1033" Name="VCResourceCompilerTool" PreprocessorDefinitions="&quot;_WIN32_WINNT=0x0600&quot;;&quot;WINVER=0x0600&quot;;&quot;WIN32&quot;;&quot;_WINDOWS&quot;;&quot;NOMINMAX&quot;;&quot;_CRT_RAND_S&quot;;&quot;CERT_CHAIN_PARA_HAS_EXTRA_FIELDS&quot;;&quot;WIN32_LEAN_AND_MEAN&quot;;&quot;_SECURE_ATL&quot;;&quot;_ATL_NO_OPENGL&quot;;&quot;_HAS_TR1=0&quot;;&quot;_HAS_EXCEPTIONS=0&quot;;&quot;CHROMIUM_BUILD&quot;;&quot;TOOLKIT_VIEWS=1&quot;;&quot;ENABLE_REMOTING=1&quot;;&quot;ENABLE_GPU=1&quot;;&quot;__STD_C&quot;;&quot;_CRT_SECURE_NO_DEPRECATE&quot;;&quot;_SCL_SECURE_NO_DEPRECATE&quot;;&quot;UNIT_TEST&quot;;&quot;__STDC_FORMAT_MACROS&quot;;&quot;NO_TCMALLOC&quot;;&quot;NDEBUG&quot;;&quot;NVALGRIND&quot;;&quot;DYNAMIC_ANNOTATIONS_ENABLED=0&quot;"/>
+      <Tool DLLDataFileName="dlldata.c" GenerateStublessProxies="true" HeaderFileName="$(InputName).h" InterfaceIdentifierFileName="$(InputName)_i.c" Name="VCMIDLTool" OutputDirectory="$(IntDir)" ProxyFileName="$(InputName)_p.c" TypeLibraryName="$(InputName).tlb"/>
+      <Tool AdditionalLibraryDirectories="..\third_party\directxsdk\files\Lib\x86;..\third_party\platformsdk_win7\files\Lib\x64" AdditionalLibraryDirectories_excluded="..\third_party\platformsdk_win7\files\Lib" AdditionalOptions="/ignore:4221" Name="VCLibrarianTool"/>
+      <Tool AdditionalDependencies="wininet.lib version.lib msimg32.lib ws2_32.lib usp10.lib psapi.lib dbghelp.lib" AdditionalLibraryDirectories="..\third_party\directxsdk\files\Lib\x86;..\third_party\platformsdk_win7\files\Lib\x64" AdditionalLibraryDirectories_excluded="..\third_party\platformsdk_win7\files\Lib" AdditionalOptions="/dynamicbase /ignore:4199 /ignore:4221 /nxcompat" DelayLoadDLLs="dbghelp.dll;dwmapi.dll;uxtheme.dll" FixedBaseAddress="1" GenerateDebugInformation="true" ImportLibrary="$(OutDir)\lib\$(TargetName).lib" LinkIncremental="1" MapFileName="$(OutDir)\$(TargetName).map" Name="VCLinkerTool" OutputFile="$(OutDir)\$(ProjectName).exe" SubSystem="1" TargetMachine="17"/>
+    </Configuration>
+    <Configuration CharacterSet="1" ConfigurationType="1" IntermediateDirectory="$(OutDir)\obj\$(ProjectName)" Name="Debug|x64" OutputDirectory="$(SolutionDir)$(ConfigurationName)">
+      <Tool AdditionalIncludeDirectories="..\third_party\wtl\include;..\third_party\icu\public\common;..;..\testing\gmock\include;..\testing\gtest\include;..\third_party\platformsdk_win7\files\Include;..\third_party\directxsdk\files\Include;$(VSInstallDir)\VC\atlmfc\include" AdditionalOptions="/MP /we4389" BasicRuntimeChecks="3" BufferSecurityCheck="true" DebugInformationFormat="3" DisableSpecificWarnings="4351;4396;4503;4819;4800" EnableFunctionLevelLinking="true" ExceptionHandling="0" MinimalRebuild="false" Name="VCCLCompilerTool" Optimization="0" PreprocessorDefinitions="_DEBUG;&quot;_WIN32_WINNT=0x0600&quot;;&quot;WINVER=0x0600&quot;;&quot;WIN32&quot;;&quot;_WINDOWS&quot;;&quot;NOMINMAX&quot;;&quot;_CRT_RAND_S&quot;;&quot;CERT_CHAIN_PARA_HAS_EXTRA_FIELDS&quot;;&quot;WIN32_LEAN_AND_MEAN&quot;;&quot;_SECURE_ATL&quot;;&quot;_ATL_NO_OPENGL&quot;;&quot;_HAS_TR1=0&quot;;&quot;_HAS_EXCEPTIONS=0&quot;;&quot;CHROMIUM_BUILD&quot;;&quot;TOOLKIT_VIEWS=1&quot;;&quot;ENABLE_REMOTING=1&quot;;&quot;ENABLE_GPU=1&quot;;&quot;__STD_C&quot;;&quot;_CRT_SECURE_NO_DEPRECATE&quot;;&quot;_SCL_SECURE_NO_DEPRECATE&quot;;&quot;UNIT_TEST&quot;;&quot;__STDC_FORMAT_MACROS&quot;;&quot;NO_TCMALLOC&quot;;&quot;DYNAMIC_ANNOTATIONS_ENABLED=1&quot;" ProgramDataBaseFileName="$(IntDir)\$(ProjectName)\vc80.pdb" RuntimeLibrary="1" RuntimeTypeInfo="false" WarnAsError="true" WarningLevel="3"/>
+      <Tool AdditionalIncludeDirectories="..;$(OutDir)\obj\global_intermediate;..\third_party\wtl\include;..\third_party\icu\public\common;..;..\testing\gmock\include;..\testing\gtest\include;..\third_party\platformsdk_win7\files\Include;..\third_party\directxsdk\files\Include;$(VSInstallDir)\VC\atlmfc\include" Culture="1033" Name="VCResourceCompilerTool" PreprocessorDefinitions="_DEBUG;&quot;_WIN32_WINNT=0x0600&quot;;&quot;WINVER=0x0600&quot;;&quot;WIN32&quot;;&quot;_WINDOWS&quot;;&quot;NOMINMAX&quot;;&quot;_CRT_RAND_S&quot;;&quot;CERT_CHAIN_PARA_HAS_EXTRA_FIELDS&quot;;&quot;WIN32_LEAN_AND_MEAN&quot;;&quot;_SECURE_ATL&quot;;&quot;_ATL_NO_OPENGL&quot;;&quot;_HAS_TR1=0&quot;;&quot;_HAS_EXCEPTIONS=0&quot;;&quot;CHROMIUM_BUILD&quot;;&quot;TOOLKIT_VIEWS=1&quot;;&quot;ENABLE_REMOTING=1&quot;;&quot;ENABLE_GPU=1&quot;;&quot;__STD_C&quot;;&quot;_CRT_SECURE_NO_DEPRECATE&quot;;&quot;_SCL_SECURE_NO_DEPRECATE&quot;;&quot;UNIT_TEST&quot;;&quot;__STDC_FORMAT_MACROS&quot;;&quot;NO_TCMALLOC&quot;;&quot;DYNAMIC_ANNOTATIONS_ENABLED=1&quot;"/>
+      <Tool DLLDataFileName="dlldata.c" GenerateStublessProxies="true" HeaderFileName="$(InputName).h" InterfaceIdentifierFileName="$(InputName)_i.c" Name="VCMIDLTool" OutputDirectory="$(IntDir)" ProxyFileName="$(InputName)_p.c" TypeLibraryName="$(InputName).tlb"/>
+      <Tool AdditionalLibraryDirectories="..\third_party\directxsdk\files\Lib\x86;..\third_party\platformsdk_win7\files\Lib\x64" AdditionalLibraryDirectories_excluded="..\third_party\platformsdk_win7\files\Lib" AdditionalOptions="/ignore:4221" Name="VCLibrarianTool"/>
+      <Tool AdditionalDependencies="wininet.lib version.lib msimg32.lib ws2_32.lib usp10.lib psapi.lib dbghelp.lib" AdditionalLibraryDirectories="..\third_party\directxsdk\files\Lib\x86;..\third_party\platformsdk_win7\files\Lib\x64" AdditionalLibraryDirectories_excluded="..\third_party\platformsdk_win7\files\Lib" AdditionalOptions="/dynamicbase /ignore:4199 /ignore:4221 /nxcompat" DelayLoadDLLs="dbghelp.dll;dwmapi.dll;uxtheme.dll" FixedBaseAddress="1" GenerateDebugInformation="true" ImportLibrary="$(OutDir)\lib\$(TargetName).lib" LinkIncremental="2" MapFileName="$(OutDir)\$(TargetName).map" Name="VCLinkerTool" OutputFile="$(OutDir)\$(ProjectName).exe" SubSystem="1" TargetMachine="17"/>
+    </Configuration>
+  </Configurations>
+  <References/>
+  <Files>
+    <File RelativePath="thread_unittest.cc"/>
+    <File RelativePath="pickle_unittest.cc"/>
+    <File RelativePath="tracked_objects_unittest.cc"/>
+    <File RelativePath="message_loop_proxy_impl_unittest.cc"/>
+    <File RelativePath="thread_local_storage_unittest.cc"/>
+    <File RelativePath="trace_event_win_unittest.cc"/>
+    <File RelativePath="observer_list_unittest.cc"/>
+    <File RelativePath="tools_sanity_unittest.cc"/>
+    <File RelativePath="scoped_ptr_unittest.cc"/>
+    <File RelativePath="utf_string_conversions_unittest.cc"/>
+    <File RelativePath="cancellation_flag_unittest.cc"/>
+    <File RelativePath="time_win_unittest.cc"/>
+    <File RelativePath="thread_collision_warner_unittest.cc"/>
+    <File RelativePath="path_service_unittest.cc"/>
+    <File RelativePath="scoped_bstr_win_unittest.cc"/>
+    <File RelativePath="debug_util_unittest.cc"/>
+    <File RelativePath="simple_thread_unittest.cc"/>
+    <File RelativePath="scoped_variant_win_unittest.cc"/>
+    <File RelativePath="timer_unittest.cc"/>
+    <File RelativePath="linked_list_unittest.cc"/>
+    <File RelativePath="time_unittest.cc"/>
+    <File RelativePath="process_util_unittest_mac.h"/>
+    <File RelativePath="base64_unittest.cc"/>
+    <File RelativePath="stack_container_unittest.cc"/>
+    <File RelativePath="stringprintf_unittest.cc"/>
+    <File RelativePath="win_util_unittest.cc"/>
+    <File RelativePath="event_trace_controller_win_unittest.cc"/>
+    <File RelativePath="non_thread_safe_unittest.cc"/>
+    <File RelativePath="file_version_info_unittest.cc"/>
+    <File RelativePath="waitable_event_watcher_unittest.cc"/>
+    <File RelativePath="file_util_unittest.cc"/>
+    <File RelativePath="message_loop_unittest.cc"/>
+    <File RelativePath="sys_string_conversions_unittest.cc"/>
+    <File RelativePath="condition_variable_unittest.cc"/>
+    <File RelativePath="sha2_unittest.cc"/>
+    <File RelativePath="sha1_unittest.cc"/>
+    <File RelativePath="vlog_unittest.cc"/>
+    <File RelativePath="callback_unittest.cc"/>
+    <File RelativePath="string_util_unittest.cc"/>
+    <File RelativePath="event_trace_consumer_win_unittest.cc"/>
+    <File RelativePath="platform_file_unittest.cc"/>
+    <File RelativePath="utf_offset_string_conversions_unittest.cc"/>
+    <File RelativePath="ref_counted_unittest.cc"/>
+    <File RelativePath="thread_checker_unittest.cc"/>
+    <File RelativePath="leak_tracker_unittest.cc"/>
+    <File RelativePath="histogram_unittest.cc"/>
+    <File RelativePath="at_exit_unittest.cc"/>
+    <File RelativePath="string_piece_unittest.cc"/>
+    <File RelativePath="hmac_unittest.cc"/>
+    <File RelativePath="stats_table_unittest.cc"/>
+    <File RelativePath="string_number_conversions_unittest.cc"/>
+    <File RelativePath="registry_unittest.cc"/>
+    <File RelativePath="environment_unittest.cc"/>
+    <File RelativePath="version_unittest.cc"/>
+    <File RelativePath="file_path_unittest.cc"/>
+    <File RelativePath="data_pack_unittest.cc"/>
+    <File RelativePath="values_unittest.cc"/>
+    <File RelativePath="event_trace_provider_win_unittest.cc"/>
+    <File RelativePath="command_line_unittest.cc"/>
+    <File RelativePath="task_queue_unittest.cc"/>
+    <File RelativePath="string_tokenizer_unittest.cc"/>
+    <File RelativePath="base.gyp"/>
+    <File RelativePath="gmock_unittest.cc"/>
+    <File RelativePath="watchdog_unittest.cc"/>
+    <File RelativePath="object_watcher_unittest.cc"/>
+    <File RelativePath="scoped_native_library_unittest.cc"/>
+    <File RelativePath="weak_ptr_unittest.cc"/>
+    <File RelativePath="platform_thread_unittest.cc"/>
+    <File RelativePath="waitable_event_unittest.cc"/>
+    <File RelativePath="scoped_temp_dir_unittest.cc"/>
+    <File RelativePath="id_map_unittest.cc"/>
+    <File RelativePath="field_trial_unittest.cc"/>
+    <File RelativePath="tuple_unittest.cc"/>
+    <File RelativePath="worker_pool_unittest.cc"/>
+    <File RelativePath="atomicops_unittest.cc"/>
+    <File RelativePath="sys_info_unittest.cc"/>
+    <File RelativePath="lock_unittest.cc"/>
+    <File RelativePath="bits_unittest.cc"/>
+    <File RelativePath="string_split_unittest.cc"/>
+    <File RelativePath="thread_local_unittest.cc"/>
+    <File RelativePath="rand_util_unittest.cc"/>
+    <File RelativePath="pr_time_unittest.cc"/>
+    <File RelativePath="shared_memory_unittest.cc"/>
+    <File RelativePath="logging_unittest.cc"/>
+    <File RelativePath="scoped_comptr_win_unittest.cc"/>
+    <File RelativePath="linked_ptr_unittest.cc"/>
+    <File RelativePath="singleton_unittest.cc"/>
+    <File RelativePath="pe_image_unittest.cc"/>
+    <File RelativePath="lazy_instance_unittest.cc"/>
+    <File RelativePath="process_util_unittest.cc"/>
+    <Filter Name="_excluded_files">
+      <File RelativePath="message_pump_glib_unittest.cc">
+        <FileConfiguration ExcludedFromBuild="true" Name="Purify|Win32"/>
+        <FileConfiguration ExcludedFromBuild="true" Name="Purify|x64"/>
+        <FileConfiguration ExcludedFromBuild="true" Name="Release|Win32"/>
+        <FileConfiguration ExcludedFromBuild="true" Name="Debug|Win32"/>
+        <FileConfiguration ExcludedFromBuild="true" Name="Release|x64"/>
+        <FileConfiguration ExcludedFromBuild="true" Name="Debug|x64"/>
+      </File>
+      <File RelativePath="file_descriptor_shuffle_unittest.cc">
+        <FileConfiguration ExcludedFromBuild="true" Name="Purify|Win32"/>
+        <FileConfiguration ExcludedFromBuild="true" Name="Purify|x64"/>
+        <FileConfiguration ExcludedFromBuild="true" Name="Release|Win32"/>
+        <FileConfiguration ExcludedFromBuild="true" Name="Debug|Win32"/>
+        <FileConfiguration ExcludedFromBuild="true" Name="Release|x64"/>
+        <FileConfiguration ExcludedFromBuild="true" Name="Debug|x64"/>
+      </File>
+      <File RelativePath="process_util_unittest_mac.mm">
+        <FileConfiguration ExcludedFromBuild="true" Name="Purify|Win32"/>
+        <FileConfiguration ExcludedFromBuild="true" Name="Purify|x64"/>
+        <FileConfiguration ExcludedFromBuild="true" Name="Release|Win32"/>
+        <FileConfiguration ExcludedFromBuild="true" Name="Debug|Win32"/>
+        <FileConfiguration ExcludedFromBuild="true" Name="Release|x64"/>
+        <FileConfiguration ExcludedFromBuild="true" Name="Debug|x64"/>
+      </File>
+      <File RelativePath="sys_string_conversions_mac_unittest.mm">
+        <FileConfiguration ExcludedFromBuild="true" Name="Purify|Win32"/>
+        <FileConfiguration ExcludedFromBuild="true" Name="Purify|x64"/>
+        <FileConfiguration ExcludedFromBuild="true" Name="Release|Win32"/>
+        <FileConfiguration ExcludedFromBuild="true" Name="Debug|Win32"/>
+        <FileConfiguration ExcludedFromBuild="true" Name="Release|x64"/>
+        <FileConfiguration ExcludedFromBuild="true" Name="Debug|x64"/>
+      </File>
+      <File RelativePath="mac_util_unittest.mm">
+        <FileConfiguration ExcludedFromBuild="true" Name="Purify|Win32"/>
+        <FileConfiguration ExcludedFromBuild="true" Name="Purify|x64"/>
+        <FileConfiguration ExcludedFromBuild="true" Name="Release|Win32"/>
+        <FileConfiguration ExcludedFromBuild="true" Name="Debug|Win32"/>
+        <FileConfiguration ExcludedFromBuild="true" Name="Release|x64"/>
+        <FileConfiguration ExcludedFromBuild="true" Name="Debug|x64"/>
+      </File>
+      <File RelativePath="dir_reader_posix_unittest.cc">
+        <FileConfiguration ExcludedFromBuild="true" Name="Purify|Win32"/>
+        <FileConfiguration ExcludedFromBuild="true" Name="Purify|x64"/>
+        <FileConfiguration ExcludedFromBuild="true" Name="Release|Win32"/>
+        <FileConfiguration ExcludedFromBuild="true" Name="Debug|Win32"/>
+        <FileConfiguration ExcludedFromBuild="true" Name="Release|x64"/>
+        <FileConfiguration ExcludedFromBuild="true" Name="Debug|x64"/>
+      </File>
+    </Filter>
+    <Filter Name="i18n">
+      <File RelativePath="i18n\icu_string_conversions_unittest.cc"/>
+      <File RelativePath="i18n\rtl_unittest.cc"/>
+      <File RelativePath="i18n\char_iterator_unittest.cc"/>
+      <File RelativePath="i18n\word_iterator_unittest.cc"/>
+      <File RelativePath="i18n\file_util_icu_unittest.cc"/>
+    </Filter>
+    <Filter Name="test">
+      <File RelativePath="test\run_all_unittests.cc"/>
+    </Filter>
+    <Filter Name="json">
+      <File RelativePath="json\json_writer_unittest.cc"/>
+      <File RelativePath="json\json_reader_unittest.cc"/>
+      <File RelativePath="json\string_escape_unittest.cc"/>
+    </Filter>
+    <Filter Name="crypto">
+      <File RelativePath="crypto\rsa_private_key_unittest.cc"/>
+      <File RelativePath="crypto\signature_verifier_unittest.cc"/>
+      <File RelativePath="crypto\symmetric_key_unittest.cc"/>
+      <File RelativePath="crypto\encryptor_unittest.cc"/>
+      <File RelativePath="crypto\signature_creator_unittest.cc"/>
+      <Filter Name="_excluded_files">
+        <File RelativePath="crypto\rsa_private_key_nss_unittest.cc">
+          <FileConfiguration ExcludedFromBuild="true" Name="Purify|Win32"/>
+          <FileConfiguration ExcludedFromBuild="true" Name="Purify|x64"/>
+          <FileConfiguration ExcludedFromBuild="true" Name="Release|Win32"/>
+          <FileConfiguration ExcludedFromBuild="true" Name="Debug|Win32"/>
+          <FileConfiguration ExcludedFromBuild="true" Name="Release|x64"/>
+          <FileConfiguration ExcludedFromBuild="true" Name="Debug|x64"/>
+        </File>
+      </Filter>
+    </Filter>
+  </Files>
+  <Globals/>
+</VisualStudioProject>

@@ -1,0 +1,57 @@
+/////////////////////////////////////////////////
+// Substitutions file for upgrading RAGE code
+//
+// This is an input file for the batchsub.py and batchsubtree.bat scripts located in rage/base/tools/
+// It can do a batch search and replace on a source tree, and checking modified files
+// out of perforce as it goes. 
+// 
+// To use the script: 
+//		cd to the root of your source tree
+//		rage\base\tools\batchsubtree.bat <thisfile.txt>
+//
+// Usage:
+// Old       New
+// Will convert any string "Old" to "New" provided that
+// "Old" is _not_ preceeded or succeeded by an identifier character
+// (A-Z, a-z, 0-9, _)
+//
+// In other words:
+// Old      becomes    New
+// Old()               New()
+// OldStuff            OldStuff
+// a+Old               a+New
+// OldOld              OldOld
+// Old Old             New New
+//
+// If you want to delete the Old string, use "***NULL***" as the New string:
+// OBSOLETE_ENUM       ***NULL***
+// (replaces OBSOLETE_ENUM with an empty string)
+//
+// If you need spaces in the Old or New strings, use a "->" to seperate the old and new
+// #include "core/stream.h"        ->      #include "file/stream.h"
+//
+// whitespace in the Old string will match any amount of whitespace in the file that's
+// being modified. So "#include <system>" would match
+// #include <system>
+// #include           <system>
+// #include                                  <system>
+//
+// Also, both "Old" and "New" can be python (and perl, and sed) style
+// regular expressions if you begin the line with *REGEX*
+//
+// So if you want to match exactly one whitespace character you could use the whitespace matching token \s.
+//      *REGEX*      #include\s<system>       ->    #include <system>
+// will match
+//      #include <system>
+// but not
+//      #include                <system>
+//
+// Characters to watch out for: [ ] ( ) ? + * . \
+// These all have special meaning for regular expressions. You may need to backslash escape them to
+// make them work.
+// They will work normally on lines that don't begin with *REGEX*
+
+*REGEX* (?<!([>.]|\w))OuterProduct		->		CompileTimeAssert(0 && "rage vectormath OuterProduct() argument order has changed. Check that the args are correct now or your matrix will be transposed");\n OuterProduct
+
+safe_cast				smart_cast
+

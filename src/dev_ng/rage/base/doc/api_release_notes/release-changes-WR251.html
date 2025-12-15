@@ -1,0 +1,441 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR251 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.2900.3199" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Michael Erickson<BR><B>Sent:</B> Thursday, October 18, 2007 
+4:51 PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> 
+RAGE - WR251 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P><FONT face="Times New Roman">RAGE users,</FONT> </P>
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the WR251 release of RAGE.&nbsp; 
+</FONT><BR><FONT face="Times New Roman" color=#000000>This list is intended to 
+capture changes that end-users of Rage should be aware of – e.g. changes to 
+</FONT><BR><FONT face="Times New Roman" color=#000000>API, functionality, module 
+structure, resource versions, command-lines, code semantics, supported external 
+tools,</FONT><FONT face="Times New Roman" color=#0000ff></FONT> <FONT 
+face="Times New Roman" color=#000000>etc.&nbsp; </FONT></P>
+<P><FONT 
+face="Times New Roman">_____________________________________________</FONT> </P>
+<P><B><FONT face=Arial color=#0000ff>Miscellaneous</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([119074]&nbsp; input)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/119072?ac=10"><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>119072</FONT></U></B></A><B><U></U></B><U></U><U></U> 
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 119072 by 
+    roorda@SANW-JROORDA-mc4soft on 2007/10/11 14:30:41</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added IOMS_PAD_AXIS values 
+      for analog stick inputs</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>IOM_AXIS_LY_UP, // Left 
+      analog stick up, as analog input</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>IOM_AXIS_LY_DOWN, // Left 
+      analog stick down, as analog input</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>IOM_AXIS_LX_LEFT, // Left 
+      analog stick left, as analog input</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>IOM_AXIS_LX_RIGHT, // Left 
+      analog stick right, as analog input</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>IOM_AXIS_RY_UP, // Right 
+      analog stick up, as analog input</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>IOM_AXIS_RY_DOWN, // Right 
+      analog stick down, as analog input</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>IOM_AXIS_RX_LEFT, // Right 
+      analog stick left, as analog input</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>IOM_AXIS_RX_RIGHT, // Right 
+      analog stick right, as analog input</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([119195]&nbsp; rockstar)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#0000ff>Sorry, that was actually 
+    changeset 119196 I was integrating:</FONT> 
+    <LI><FONT face="Times New Roman">Roll-up of several NM changes that took 
+    place during the on-site visit: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Grab behavior spaces hands shoulder-width 
+      apart. </FONT>
+      <LI><FONT face="Times New Roman">Fix for onBehaviourStart() never being 
+      called (this disappeared when the Lua code was ported to c.) </FONT>
+      <LI><FONT face="Times New Roman">Added "GrabNotGrabbing" feedback message 
+      </FONT>
+      <LI><FONT face="Times New Roman">Clamp stiffness values to avoid 
+      assertion. </FONT>
+      <LI><FONT face="Times New Roman">Added linearVelocityTarget for 
+      rollDownStairs</FONT> 
+      <LI><FONT face="Times New Roman">Added effector set macros</FONT> 
+    <BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tools</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([119244]&nbsp; rex rexMayaRAGE)</FONT> <FONT 
+  face="Times New Roman">DEV: bound multi tagging controled by module_setting 
+  (appr TL)</FONT> 
+  <LI><FONT face="Times New Roman">([119315]&nbsp; rageGEODataSet 
+  GeoEdit)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Fixing a couple bugs that were preventing 
+    the -templatedir and -typedir cmd line args from functioning 
+    correctly.</FONT> 
+    <LI><FONT face="Times New Roman">Adding an option to stop showing "duplicate 
+    instance" warnings.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([119100]&nbsp; GeoEdit)</FONT> <FONT 
+  face="Times New Roman">Adding a new search option to find GEO instances of a 
+  particular type.</FONT> 
+  <LI><FONT face="Times New Roman">([119115]&nbsp; FCDocument rageAssetBuild 
+  FColladaSWIG FColladaLua rageDeIndex rageMeshMerge )</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">FColladaSWIG working with FCollada dll. 
+    asset build tasks and conditioners use FCollada dll again. fixes issues with 
+    nodes not created in the mesh merge conditioner being written out 
+    and</FONT><FONT face=Arial color=#000000></FONT> <FONT 
+    face="Times New Roman">FCDocument::GetVisualSceneInstance not working for 
+    any of the conditioners. FCDEAtrribute is now exported in the dll. Seemed 
+    like an ommission that it wasn't.</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>ATL</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([119199]&nbsp; atl grcore math)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Transfer all reports at once for occlusion 
+    queries- thanks Cort. You should now (as well as 360) test the return value 
+    from GRCDEVICE.GetOcclusionQueryData to make sure that the query has been 
+    transferred into main memory. </FONT>
+    <LI><FONT face="Times New Roman">Added platform specific intrinsics 
+    for<BR>_FirstBitIndex - _BitScanReverse, _CountLeadingZeros, 
+    __builtin_clz<BR>_LastBitIndex - _BitScanForward, _CountLeadingZeros, 
+    __builtin_clz<BR>To find the first and last (respectively) set bit in a 
+    given word. </FONT>
+    <LI><FONT face="Times New Roman">Added two member functions to atBitSet and 
+    atFixedBitSet<BR>int GetFirstBitIndex(bool val = true);<BR>int 
+    GetLastBitIndex(bool val = true);</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Very handy for super fast 
+      freelists</FONT> <BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Vector</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([119052]&nbsp; sample_vectormath 
+  vectormath)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added SSE flush-to-zero mode enable. 
+</FONT>
+    <LI><FONT face="Times New Roman">Made a USE_INTRINSICS option, so that you 
+    can use a pure C++ vector implementation if desired. (Also still have 
+    SCALAR_TYPES_ONLY option, so you can disable vectorized types, but still 
+    take advantage of scalar intrinsics.)</FONT> 
+    <LI><FONT face="Times New Roman">Moving platform-specific "scalar" vector 
+    intrinsic optimizations to their own files.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([119240]&nbsp; sample_vectormath 
+  vectormath)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Fixed bug in V3 scalar code </FONT>
+    <LI><FONT face="Times New Roman">Asm function for detecting level of SSE 
+    support added. </FONT>
+    <LI><FONT face="Times New Roman">Adding new "mathops" header, since don't 
+    want to possibily break amath.h for now, or suffer long compilation times 
+    from editing. Supplemented: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">More instructions saved on ppc using 
+      fsel. </FONT>
+      <LI><FONT face="Times New Roman">SP floating point used only. Not doubles 
+      as intermediates. This saves instructions, but have to see if an important 
+      amount of precision lost. </FONT>
+      <LI><FONT face="Times New Roman">Fast hand-coded trig fn's enabled on 
+      xenon.</FONT> 
+      <LI><FONT face="Times New Roman">*Safe() / *Fast() / *FastSafe() versions 
+      of every function added (consistent w/new vector library style). (in some 
+      cases (see invsqrtf()), amath functions should be labeled "safe" since 
+      they are doing extra work.)</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([119727]&nbsp; 
+  sample_vectormath vectormath)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Free functions for the scalar vector 
+    classes (the last big addition).</FONT> 
+    <LI><FONT face="Times New Roman">A ton of changes to the scalar code, 
+    including extracting common math code, conversion of optional *Safe() params 
+    from structs to floats, and addition of missing or more-efficient scalar 
+    function versions.</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Graphics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([119223]&nbsp; geom grcore grmodel)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Partial support for unskinned data with 
+    EDGE. When doing unskinned data: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Don't recompress the vertices after 
+      transforming them </FONT>
+      <LI><FONT face="Times New Roman">Don't allocate output buffer space for 
+      the vertices -- just the (trimmed) indices. </FONT>
+      <LI><FONT face="Times New Roman">Copy the vertex attributes from an input 
+      buffer instead of setting them up ourselves. Note that we have to keep a 
+      temp copy in the driver code because otherwise the slot gets destroyed by 
+      transformed vertices. </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">Right now unskinned data comes out with 
+    positions only (so unless your fragment program is constant color, you may 
+    not see much). The edge-side infrastructure is in place for the extra vertex 
+    information, but it's not being set up yet properly on the PPU side. (It's 
+    also not byte-swapped properly yet either, so resources won't work 
+    yet).<BR>Marked some code in edge_jobs.cpp with FIXME because it was trying 
+    to disable culling or something because it thought it was a shadow pass? 
+    </FONT>
+    <LI><FONT face="Times New Roman">Also fixed a compile error when 
+    SPU_GCM_FIFO is disabled.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([119245]&nbsp; grcore grmodel)</FONT> <FONT 
+  face="Times New Roman">DEV: properly set up the HDR Exp/Ofs params after load 
+  from MTL file (appr DE) </FONT>
+  <LI><FONT face="Times New Roman">([119262]&nbsp; grmodel)</FONT> <FONT 
+  face="Times New Roman">Process all the rest of the vertex data for edge 
+  unskinned -- it's still kept in VRAM. Vastly simplified code, only handles 
+  packed normals, cpv, and texture coordintes. Still to do: handle pointer 
+  fixups properly (since they're not proper pointers), tan/binormal, and 
+  properly free the vram in dtor (need to find a place to shove the pointer). 
+  Byte-swapping (for offline resources) is implemented but untested.</FONT> 
+  <LI><FONT face="Times New Roman">([119693]&nbsp; sample_rmcore) Added support 
+  for loading resourced animations in sample_drawable.<BR></FONT></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>RAG and Bank</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([119089]&nbsp; rag ragCore)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">FEATURES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added logging to Rag. This will help 
+      diagnose problems such as when the game and Rag have trouble connecting 
+      with each other. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">USER INTERFACE CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">To the right-click context menu on the 
+      Notify Icon (in the system tray), added View Log and Previous Logs (opens 
+      to reveal a list of the last 10 logs). </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">MISC</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added some useful output for the log to 
+      the likes of Pipes, Threads, and error dialogs, and others.</FONT> 
+      <LI><FONT face="Times New Roman">Removed ReportErrorDialog. It has never 
+      been used.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([119040]&nbsp; ragTreeList scriptgui)</FONT> 
+
+  <UL>
+    <LI><B><FONT face="Times New Roman">MISC CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Optimized the TreeList Widget using a 
+      dictionary to match GTLTreeNodes and GTLSubItems with their keys. I think 
+      the reason I didn't do this before had something to do with the 
+      ragMemTracker plugin and the brazillion nodes and subitems it has to deal 
+      with. That plugin is using the GTLTreeList a little bit differently now, 
+      so this change is ok. </FONT>
+      <LI><FONT face="Times New Roman">In scrDebugger, only call 
+      Node_t::UpdateList(...) if the corresponding TreeList is open.</FONT><B> 
+      </B></LI></UL>
+    <LI><B><FONT face="Times New Roman">USER INTERFACE CHANGES</FONT></B> 
+    <UL>
+      <LI><FONT face="Times New Roman">Your TreeList Widget Visible now loads 
+      much faster and is much more responsive in high node count situations. For 
+      example, RDR2's script group containing the Global Variables Widget loads 
+      in less than 5 seconds on my machine.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([119528]&nbsp; ragMemTracker 
+  ragAnimCtrlView ragCompressionTest ragConsole ragCore ragDebugUtils 
+  ragParticleEditor ragWidgetPage ...)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">BUGS FIXED</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Certain WidgetPagePlugIns are singletons 
+      and when you are allowed to Dispose of the window when closing it, bad 
+      things happen. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added IDockableView.IsSingleInstance 
+      property. When false, the Options menu is not shown, and neither are the 
+      Dispose and Hide menu options.</FONT> 
+      <LI><FONT face="Times New Roman">Added WidgetPage.IsSingleInstance 
+      property. Returns false. Override in derived classes where needed.</FONT> 
+      <BR><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>AI</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([119665]&nbsp; ainav 
+  ainavtools)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated change #119653 from RDR2 branch: 
+    </FONT>
+    <LI><FONT face="Times New Roman">Moved some code from 
+    navMeshChunkData::Load() into a new member function, for allocating some 
+    arrays. </FONT>
+    <LI><FONT face="Times New Roman">Removed some friend declarations that we 
+    don't need anymore. </FONT>
+    <LI><FONT face="Times New Roman">Stripped out some old disabled code and 
+    made other cosmetic changes. </FONT>
+    <LI><FONT face="Times New Roman">Made navBuildMeshStorer::StoreChunkData() 
+    allocate the navMeshChunkData's combined arrays for the polygons' vertex 
+    indices and local link indices. This prevents memory leaks during nav mesh 
+    building that I think I introduced with the NAV_MESH_COMBINED_ARRAYS option. 
+    </FONT>
+    <LI><B><FONT face="Times New Roman">API changes</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">navBuildMeshStorer is no longer a friend 
+      of navMeshVertex, navMeshChunkData, and navMeshSpanData.</FONT> 
+      <LI><FONT face="Times New Roman">Added AllocateCombinedArrays(), 
+      GetLocalLinkIndicesForAllPolygons(), and GetVertexIndicesForAllPolygons() 
+      to navMeshChunkData.</FONT> <BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Networking</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([119667]&nbsp; rline)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/119666?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>119666</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 119666 by 
+    kbaca@KEVINBACA-001 on 2007/10/17 13:44:36</FONT></U> 
+    <UL>
+      <LI><B><FONT face="Times New Roman" color=#000000>FUNCTIONALITY 
+      CHANGE</FONT></B> 
+      <UL>
+        <LI><FONT face="Times New Roman" color=#000000>It's possible for a new 
+        profile to sign in to an existing profile's slot (gamer index) without 
+        requiring the existing profile to sign out.</FONT> 
+        <LI><FONT face="Times New Roman" color=#000000>Previously we were 
+        synthesizing sign-offline and sign-out events for the old profile, then 
+        dispatching sign-in, sign-online events for the new profile.</FONT> 
+        <LI><FONT face="Times New Roman" color=#000000>Now we skip synthesizing 
+        the sign-offline, sign-out events and simply generate sign-in, 
+        sign-online events for the new profile.</FONT> 
+        <LI><FONT face="Times New Roman" color=#000000>IOW, the old profile 
+        never gets a sign-out event or a sign-offline event.</FONT> 
+        <LI><FONT face="Times New Roman" color=#000000>On sign-in events app 
+        code should check the gamer index of the new profile against the gamer 
+        index of existing profiles and take appropriate action (such as bailing 
+        out of a network game).</FONT> </LI></UL></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([119689]&nbsp; xlsprluploadproxystress) 
+  Added uploadfilesize cmdline param to stress tester, defaults to 2048 bytes. 
+  </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>([119734]&nbsp; 
+  xlsprluploadproxy xlsprluploadproxystress)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added microreportms cmdline param to 
+    xlsprluploadproxy. This is used to give very frequent reports that are 
+    useful during stress testing (like "send me a report for the last minute"), 
+    whereas the normal stats report is once every 24 hours. </FONT>
+    <LI><FONT face="Times New Roman">Fixed a false assert in stress test client 
+    that didn't trigger until things got busy.</FONT> 
+    <LI><FONT face="Times New Roman">Fixed bug introduced into HTML of stats 
+    report.</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([119329]&nbsp; fragment)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Uses the old-school way of figuring out if 
+    something is skinned if a model is not available in 
+    fragType::IsModelSkinned(). This should fix a crash when trying to view 
+    objects in viewfrag via LoadASCII.</FONT> 
+    <LI><FONT face="Times New Roman">Also uses rmcDrawable::IsSkinned() directly 
+    to figure out whether or not the object is skinned.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([119123]&nbsp; physics) Integrate increase 
+  in PHCONTACT_MAX_ARTICULATED from 12 to 128</FONT> 
+  <LI><FONT face="Times New Roman">([119242]&nbsp; fragment)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/119229?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>119229</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 119229 by 
+    mkrehan@SANW-MKREHAN on 2007/10/12 16:06:46</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added 
+      fragType::IsModelSkinned(), which REALLY returns whether or not the 
+      fragType is skinned. fragType::GetSkinned() is a wicked misnomer.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>Also, changed all calls to 
+      grmMatrixSet::Update() to use IsModelSkinned() instead of GetSkinned() so 
+      that unskinned objects don't end up turning into zombies.</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman">appr/ef</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([119395]&nbsp; phbound)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Improved convex hull finding/sorting code. 
+    </FONT>
+    <LI><FONT face="Times New Roman">Consistently check tolerances so Win32 and 
+    Xbox 360 builds give the same results. </FONT>
+    <LI><FONT face="Times New Roman">Realized that there is an added complexity 
+    that comes from extending this algorithm from 2d to 3d - that being that a 
+    new added point can be 'visible' to more than one face when it gets added. 
+    Currently it handles when a newly added vertex is visible to up to two 
+    faces.</FONT> 
+    <LI><FONT face="Times New Roman">I debated whether or not to leave this 
+    convex hull finding functionality enabled as it still has some cases where 
+    it doesn't work correctly, but I realized that the only real danger is that 
+    more vertices will be included on the hull than really should be (which only 
+    means that the performance improvement isn't as great as it could be - 
+    nothing should break) and it's still useful because it does eliminate a lot 
+    of interior points for many bounds that have interior points. So it's still 
+    enabled and should work better in a few more cases than is used to. Just to 
+    be safe I added a #define (SORT_CONVEX_HULL_VERTS_TO_FRONT) at the top of 
+    boundpolyhedron.cpp to control whether or not it gets used.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([119425]&nbsp; vehdyna)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/119415?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>119415</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 119415 by 
+    rschaaf@rschaaf_mcdev on 2007/10/15 17:53:30</FONT></U> 
+    <UL>
+      <LI><B><FONT face="Times New Roman" color=#000000>API Changes</FONT></B> 
+      <UL>
+        <LI><FONT face="Times New Roman" color=#000000>Added 
+        vehAuto::Teleport(), currently just calls vehSim::Teleport but classes 
+        deriving from vehAuto can use it to know when the car is being 
+        teleported.</FONT> </LI></UL></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([119485]&nbsp; fragment) Added 
+  a second rotation constraint to the fragment heirarchy instance, for doors and 
+  gates to have motion limits and constrained hinges</FONT> 
+  <LI><FONT face="Times New Roman">([119603]&nbsp; fragment) Added restoring 
+  torques to fragment cache hinge constraints</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([119710]&nbsp; 
+  phbullet)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated from GTA branch: </FONT>
+    <LI><FONT face="Times New Roman">Change 119707 by jlink@JLINK-sandiego on 
+    2007/10/17 16:15:24 </FONT>
+    <LI><FONT face="Times New Roman">Contact filtering begged me to vectorize 
+    it, so I conceded to its wishes and did so. </FONT>
+    <LI><FONT face="Times New Roman">Normal clamping was also doing a lot of 
+    work that it didn't need to be doing (like performing a bunch of expensive 
+    computations just to rotate a vector zero degrees or performing a bunch of 
+    expensive computations just to set one vector equal to another) so I fixed 
+    that up. Normal clamping could also benefit from a little vectorization and 
+    some further optimization (both noted in TODOs), but I'll leave that for 
+    another day. </FONT>
+    <LI><FONT face="Times New Roman">I didn't perform any profiling but I would 
+    imagine that these two changes could very well yield a measurable 
+    improvement in performance in collision-heavy scenarios because both of 
+    these are things that would be getting done every time any BVH polygon was 
+    involved in a collision (and probably also when found using phShapeObject 
+    shape tests). </FONT>
+    <LI><FONT face="Times New Roman">Fixed up the calls that the normal clamping 
+    makes to LocalIsPointOnSeg to be passing in the squared tolerance rather 
+    than the tolerance, because that's what LocalIsPointOnSeg expects.</FONT> 
+    <LI><FONT face="Times New Roman">One minor behavioral change is that we now 
+    pretend as if the neighboring normal is always pointing at least a little 
+    away from the polygon face normal, to better handle coplanar polygons. Since 
+    we also already had a tolerance on the comparison where that value gets used 
+    anyway this isn't going to make any real difference right now but it might 
+    allow me to lessen the tolerance used in the comparison.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([119696]&nbsp; physics) Added constraint 
+  limit controls with scalar arguments (for hinge joints)</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([119775]&nbsp; 
+  sample_physics)</FONT> <FONT face="Times New Roman">Added a horizontal door 
+  supporting a sphere to sample_constraint, to test pushing gates against limits 
+  for MC </FONT><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Animation</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([119692]&nbsp; rorc) Added support for 
+  generating compact animation in rorc.</FONT> <BR><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Particles</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([119165]&nbsp; rmptfx) Added an atStringMap 
+  to evolutiongroups for fast lookup when trying to find an evolution by 
+  name</FONT> <BR></LI></UL></BODY></HTML>

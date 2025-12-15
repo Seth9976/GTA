@@ -1,0 +1,619 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR274 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.6000.16640" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Michael Erickson<BR><B>Sent:</B> Thursday, May 01, 2008 3:47 
+PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> RAGE 
+- WR274 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P><FONT face="Times New Roman">RAGE users,</FONT> </P>
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the WR274 release of RAGE.&nbsp; This 
+list is intended to capture changes that end-users of Rage should be aware of – 
+e.g. changes to API, functionality, module structure, resource versions, 
+command-lines, code semantics, supported external tools, etc.</FONT></P>
+<P><FONT 
+face="Times New Roman">_____________________________________________</FONT> </P>
+<P><B><FONT face=Arial color=#0000ff>Miscellaneous</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([144337]&nbsp; build)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Replace $(RAGE_DIR) with a 
+    proper relative path to the rage directory based on the RootDirectory 
+    setting when and only when it appears in a CommandLine setting. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>This allows rage megaprojects 
+    to find the properly anchored copies of python and stripobjects.py without 
+    causing mayhem elsewhere. It also still works for projects that still use 
+    genproj. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([144620]&nbsp; profile)</FONT> 
+
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 144610 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 144610 by 
+    rschaaf@rschaaf_mcdev on 2008/04/25 11:41:38 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added a 'custom log' 
+      feature to the profile logger. This lets you specify a file containing the 
+      names of all the timers and values you want to log, regardless of what 
+      page or group they are in. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Use 
+      -customlog=mylogitems.elts (format for the file is in profile.dtx) </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Also added 
+      -logfile=filename.csv, as a way of specifying the initial log file to use. 
+      </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Finally, added 
+      pfProfiler::FindTimer and pfProfiler::FindValue </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 144614 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 144614 by 
+    rschaaf@rschaaf_mcdev on 2008/04/25 11:47:30 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>ConvertCustEltFormat.py 
+      converts from a format like the one below to the xml format we actually 
+      read in.</FONT> 
+      <UL>
+        <LI><FONT face="Times New Roman" color=#000000>t/Page 
+        Name/GroupName/TimerName </FONT>
+        <LI><FONT face="Times New Roman" color=#000000>v/Page 
+        Name/GroupName/ValueName </FONT></LI></UL>
+      <LI><FONT face="Times New Roman" color=#000000>(allowing blank lines and # 
+      delimited comments) </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>LogFileStatistics prints 
+      the min, max, mean and standard deviation of the values in each column of 
+      the log file. Currently doesn't support switching pages while logging. 
+      </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([144606]&nbsp; sample_cutscene 
+  cutfile cutscene rexMBRage)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Implemented Draw Distance 
+    editing in the Cut Scene Run Time. </FONT>
+    <LI><B><FONT face="Times New Roman" color=#000000>USER INTERFACE 
+    CHANGES</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added the Draw Distance 
+      editing widgets to the Run Time. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Added<I> Save Scene 
+      Orientation</I>,<I> Save Scene Range</I>, and<I> Save Draw Distances</I> 
+      buttons. These make the edits permament by adding the changes to the 
+      cutfile in memory and saving out the file to disk. NOTE: I don't yet have 
+      a mechanism in place to ensure that you don't lose your edits once the 
+      scene ends and is unloaded from memory. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Added the</FONT><I> <FONT 
+      face="Times New Roman" color=#000000>Extra Room Name</FONT></I><FONT 
+      face="Times New Roman" color=#000000> and</FONT><I> <FONT 
+      face="Times New Roman" color=#000000>Extra Room Position</FONT></I><FONT 
+      face="Times New Roman" color=#000000> to the Run Time widgets so they can 
+      be edited. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>API 
+    CHANGES</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Removed the 
+      cutfDrawDistanceObject and corresponding 
+      CUTSCENE_DRAW_DISTANCE_OBJECT_TYPE enum. The Draw Distance events really 
+      belong to the camera. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Added the 
+      cutsAnimatedCameraEntity to handle the CUTSCENE_SET_DRAW_DISTANCE_EVENT. 
+      May try to move some of the the Face Zoom stuff into this class's 
+      DispatchEvent, as well. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Added 
+      cutsManager::SaveCutfile() virtual function. Override to implement your 
+      own method of saving the cut file (to an archive, for example). 
+      </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([144479]&nbsp; bin 
+  fx2cgtranslator) Added support for exponential notation without realising that 
+  the current version of DirectX (PC) which most people are running doesn't 
+  support it- PS3/360 does. If we ever move past 2007, this support might be 
+  useful, so that's why I'm still going to submit it. What a waste of time... 
+  </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>([144886]&nbsp; rockstar) 
+  25-Apr-2008 NM dorp.</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([144804]&nbsp; system 
+  RageCore)</FONT> <FONT face="Times New Roman" color=#000000>New sysBarrier 
+  class implements a pthreads style barrier. Note that the PS3 version hasn't 
+  been tested yet and may not work correctly. I'm also going to need to try a 
+  lighter weight syncronization primitive on 360, the semaphore used here is 
+  probably costing me a lot since I have sysBarrier::Waits happening every 
+  couple hundred microseconds.</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([144960]&nbsp; 
+  rageCutsceneSubtitleTool Properties CutScene)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>USER INTERFACE 
+    CHANGES</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added the Output File as an 
+      option so you don't have to overwrite your original cutfile. 
+    </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>BUGS FIXED</FONT></B><FONT 
+    face="Times New Roman" color=#000000></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Hadn't updated the 
+      rageCutsceneSubtitleImporter's command line for recent changes. 
+      </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([144949]&nbsp; 
+  rageCutsceneSubtitleTool)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>USER INTERFACE 
+    CHANGES</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Changed the</FONT><I> <FONT 
+      face="Times New Roman" color=#000000>Scene Name</FONT></I><FONT 
+      face="Times New Roman" color=#000000> combo box into the</FONT><I> <FONT 
+      face="Times New Roman" color=#000000>Cut File</FONT></I><FONT 
+      face="Times New Roman" color=#000000> text box </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Changed the</FONT><I> <FONT 
+      face="Times New Roman" color=#000000>Refresh (Scene Names)</FONT></I><FONT 
+      face="Times New Roman" color=#000000> button into the</FONT><I> <FONT 
+      face="Times New Roman" color=#000000>Browse (Cut File)</FONT></I><FONT 
+      face="Times New Roman" color=#000000> button. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>BUGS FIXED</FONT></B><FONT 
+    face="Times New Roman" color=#000000></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Null reference exception 
+      trying to save the settings on exit.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([145062]&nbsp; cutfile 
+  cutscene RageSuiteCutscene rexMBRage)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>The compression is now 
+    treated separate from the exported animation tracks. BUT BEWARE: The 
+    AnimExportCtrlSpec file can still contain compression information. To get 
+    the best performance from the tool pipeline, that data should be removed. 
+    </FONT>
+    <LI><B><FONT face="Times New Roman" color=#000000>API 
+    CHANGES</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added 
+      cutfModelObject::GetAnimExportCtrlSpecFile and SetAnimExportCtrlSpecFile 
+      functions. This is where GTA's "ASpec.xml" will be stored. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>The 
+      cutfModelObject::GetAnimCompression and SetAnimCompression functions will 
+      now be used to store the name of a text file that contains the command 
+      line arguments for animcompress.exe. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>USER INTERFACE 
+    CHANGES</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Changed the</FONT><I> <FONT 
+      face="Times New Roman" color=#000000>Compression</FONT></I><FONT 
+      face="Times New Roman" color=#000000> text box on the "Edit Model Popup" 
+      to a combo box. Using moduleSettings.xml and the 
+      MotionBuilderAnimCtrlFilePath setting, the combo box will be populated 
+      with files ending in "compress.txt" that live in that directory.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>Added the</FONT><I> <FONT 
+      face="Times New Roman" color=#000000>Anim Spec</FONT></I><FONT 
+      face="Times New Roman" color=#000000> combo box. It will be populated in 
+      the same way as the</FONT><I> <FONT face="Times New Roman" 
+      color=#000000>Compression</FONT></I><FONT face="Times New Roman" 
+      color=#000000> combo box, except the files must end with 
+      "spec.xml".</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([145220]&nbsp; build)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Add -mspurs-job to dependency check compile 
+    on jobs. </FONT>
+    <LI><FONT face="Times New Roman">Add -mspurs-task to both compiles on 
+    tasks.</FONT> 
+    <LI><FONT face="Times New Roman">This lets us check the gcc-defined symbols 
+    #if defined(__SPURS_JOB__) or (__SPURS_TASK__). </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([145283]&nbsp; cutfile 
+  cutftools)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">cutfanmisection</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <LI><FONT face="Times New Roman">The purpose of this tool is to generate the 
+    anim_section.targets file that is used to slice up the scene's animations 
+    for streaming. If the "method" and/or "duration" command line arguments are 
+    specified here, they also need to be specified when running the cutfsection 
+    tool. </FONT>
+    <LI><I><FONT face="Times New Roman">Command Line Arguments:</FONT></I><FONT 
+    face="Times New Roman"> </FONT>
+    <LI><FONT face="Times New Roman">-cutfile = The cut file to create an 
+    MSBuild targets file for. </FONT>
+    <LI><FONT face="Times New Roman">-outDir = The location where the scene's 
+    exported animations live. The MSBuild targets file'anim_section.targets' 
+    will be saved here. The default is the directory under the cut file with the 
+    cut file's name. </FONT>
+    <LI><FONT face="Times New Roman">-method = Override the sectioning method 
+    contained in the cut file: 0=Time Slice, 1=Camera Cuts, 2=Section Splits. 
+    </FONT>
+    <LI><FONT face="Times New Roman">-duration = Overrides the duration (in 
+    seconds) for the Time Slice method of sectioning. </FONT>
+    <LI><B><FONT face="Times New Roman">cutfsection</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <LI><FONT face="Times New Roman">The purpose of this tool is to edit the cut 
+    file down to the specified range. This should only be executed after the 
+    animations have been sectioned and the animation dictionaries built. 
+    Obviously, if the "method" and/or "duration" command line arguments were 
+    specified for the cutfanimsection tool, the same values need to be provided 
+    here. </FONT>
+    <LI><I><FONT face="Times New Roman">Command Line Arguments:</FONT></I><FONT 
+    face="Times New Roman"> </FONT>
+    <LI><FONT face="Times New Roman">-cutfile = The cut file to edit. </FONT>
+    <LI><FONT face="Times New Roman">-method = Override the sectioning method 
+    contained in the cut file: 0=Time Slice, 1=Camera Cuts, 2=Section 
+    Splits.</FONT> 
+    <LI><FONT face="Times New Roman">-duration = Overrides the duration (in 
+    seconds) for the Time Slice method of sectioning.</FONT> 
+  <BR><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tools</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([144895]&nbsp; 
+  rexMBRage)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Implemented some of the Build 
+    Animation Dictionaries and Patch Animation Dictionaries setup functionality. 
+    Those buttons are not yet active on the Cut-Scene Export Window. </FONT>
+    <LI><B><FONT face="Times New Roman" color=#000000>USER INTERFACE 
+    CHANGES</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Renamed the</FONT><I> <FONT 
+      face="Times New Roman" color=#000000>Build AnimDict(s) &amp; 
+      Image</FONT></I><FONT face="Times New Roman" color=#000000> button 
+      to</FONT><I> <FONT face="Times New Roman" color=#000000>Build Anim 
+      Dictionaries</FONT></I><FONT face="Times New Roman" color=#000000>. 
+</FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Renamed the</FONT><I> <FONT 
+      face="Times New Roman" color=#000000>Build AnimDict(s) in 
+      Patch</FONT></I><FONT face="Times New Roman" color=#000000> button 
+      to</FONT><I> <FONT face="Times New Roman" color=#000000>Patch Anim 
+      Dictionaries</FONT></I><FONT face="Times New Roman" color=#000000>. 
+</FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Renamed the</FONT><I> <FONT 
+      face="Times New Roman" color=#000000>Rebuild All AnimDict(s) &amp; 
+      Image</FONT></I><FONT face="Times New Roman" color=#000000> button 
+      to</FONT><I> <FONT face="Times New Roman" color=#000000>Build All Anim 
+      Dictionaries</FONT></I><FONT face="Times New Roman" color=#000000>. 
+</FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Added the</FONT><I> <FONT 
+      face="Times New Roman" color=#000000>Patch All Anim 
+      Dictionaries</FONT></I><FONT face="Times New Roman" color=#000000> button. 
+      </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([144939]&nbsp; 
+  rstMaxMtl)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 144635 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 144635 by 
+    tgram@tgram_rsv_payne on 2008/04/25 13:16:20 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added support for preset 
+      editor in Rage material plugin. </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman" color=#000000>You can now add, remove 
+        and edit presets directly from the material in Max. </FONT>
+        <LI><FONT face="Times New Roman" color=#000000>Selection of preset has 
+        been modified to support the db chooser. </FONT></LI></UL>
+      <LI><FONT face="Times New Roman" color=#000000>Review Elliot</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>This change should be 
+      integrated back in Rage dev (can someone on the R* SD side please 
+      review?)</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([144941]&nbsp; 
+  rstMaxMtl)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 144777 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 144777 by 
+    tgram@tgram_rsv_payne on 2008/04/28 11:56:34 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added support for sizing 
+      the preset window. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Added support for context 
+      menu in the preset window. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Enabled scrolling in the 
+      preset window. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Review: Elliot 
+    </FONT></LI></UL>
+    <LI><FONT face="Times New Roman" color=#000000>(Changes should be integrated 
+    into dev). </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([144841]&nbsp; 
+  rexMBRage)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>CHANGES</FONT></B><FONT 
+    face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Store some data from the 
+      Cut Scene Window in the FBX file, most notably the last cutfile that was 
+      loaded with it. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>USER INTERFACE 
+    CHANGES</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Changed the way cutfiles 
+      are imported and exported. Now use the Open, Save, Save As, and New 
+      buttons. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Prompt the user when they 
+      are about to lose unsaved changes on Open, New, and when a scene file is 
+      opened. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>When opening an FBX File, 
+      also load the last cut file that was used with it. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>TODO</FONT></B><FONT 
+    face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Reset the Cut Scene Export 
+      Window when a new FBX file is created. Whenever I try to add more than the 
+      FBApplication.OnFileOpen callback, it crashes when trying to open a file 
+      (even when that callback has to deal with new files or exiting a file). 
+      The AnimExport Tool doesn't have this problem.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>Prompt the user when they 
+      are about to lose unsaved changes on application exit. See previous 
+      TODO.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([144959]&nbsp; 
+  rageToolBuilderScripts)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 144824 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 144824 by 
+    mkrehan@sanw-mkrehan-alternative2-01 on 2008/04/28 15:08:12 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added VisualObjDump, which 
+      is useful and general enough to be part of the standard RAGE tools 
+      set.</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman" color=#000000>appr/rs/ad</FONT> 
+    <BR><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Graphics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([144794]&nbsp; grcore)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 144622 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 144622 by 
+    etherton@sanw-detherton on 2008/04/25 12:11:33 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Apparently MC4 really needs 
+      dynamic updates of default sampler states to work -- they use it to speed 
+      up environment map rendering and other things. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Well, I guess we can get 
+      the best of both worlds -- increment a 32bit "generation" number every 
+      time somebody calls SetDefaultSamplerState, and check against a cached 
+      copy in the sampler state data structure (which is now one word larger to 
+      accomodate this). </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Should now be NO change in 
+      functionality (relative to before my previous commit), just faster.</FONT> 
+
+      <LI><FONT face="Times New Roman" color=#000000>Had to do this in multiple 
+      steps because of the newly-added file.</FONT> 
+<BR><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Parser</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([145260]&nbsp; parser)</FONT> 
+  <FONT face="Times New Roman">Added parMember::GetNameHash, and compute name 
+  hashes when adding members to a parRTStructure.</FONT> <BR><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>AI</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([145091]&nbsp; aicore 
+  ainavigation)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 143685 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 143685 by 
+    fredrik@sanw-ffarnstrom on 2008/04/21 11:14:03 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Turned 
+      aiGeometry::ShrinkConvexPolygon2d() into a ResizeConvexPolygon2d() 
+      function which can also grow the polygon instead of shrinking. Only 
+      difference to the actual code is that an assert (which was reminding us 
+      that it was operating in an untested part of the parameter space) is 
+      removed, and that the size change parameter is negated. 
+      ShrinkConvexPolygon2d() is now just a wrapper around this (negating the 
+      size change parameter to work like before). </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Made 
+      navObstacleBox::TestPolygon() take the width of the actor into account. 
+      Before, the lack of this meant that polygons that were close neighbors of 
+      polygons with obstacles on them wouldn't see those obstacles during the 
+      subgrid expansion, which could have the effect of navigation around small 
+      dynamic obstacles not working correctly (the subgrid could be connected 
+      through the obstacle). TestPolygon() itself is still a little bit of an 
+      approximation now in that it does a grown-polygon-vs-polygon instead of 
+      disc-on-polygon-vs-polygon kind of test, but because the polygon is the 
+      projection of a box it's unlikely to contain very sharp angles where this 
+      would make a big difference. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Updated some comments 
+      regarding this issue, as it has been known for a while. </FONT>
+      <LI><B><FONT face="Times New Roman" color=#000000>API 
+      changes:</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman" color=#000000>Added 
+        aiGeometry::ShrinkConvexPolygon2d().</FONT> 
+        <LI><FONT face="Times New Roman" 
+        color=#000000>navObstacleBox::TestIsAnyPartOfPolygonInsideBox() and 
+        navObstacleBox::TestPolygon() now take the width of the actor passed in 
+        in the navActorCapabilities object into account. For 
+        TestIsAnyPartOfPolygonInsideBox(), the documentation already stated that 
+        that's what it was doing.</FONT> 
+<BR><BR></LI></UL></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Networking</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([145322]&nbsp; rline)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Changed rlNp::RequestAuthTicket() to 
+    immediately succeed if we have an unexpired ticket that we've previously 
+    retrieved. </FONT>
+    <LI><FONT face="Times New Roman">Changed rlGamespy::Restart() to wait 60 
+    seconds before restarting (previously was 10). Successive restarts grow the 
+    delay additional 60 seconds, up to five minutes. Once the user makes it 
+    online, the restart delay is reset to 60 seconds. </FONT>
+    <LI><FONT face="Times New Roman">Changed rlGamespy::RetryState() to wait 60 
+    seconds before retrying the state (previously was 10). Successive retries 
+    grow the delay additional 60 seconds, up to five minutes. </FONT>
+    <LI><FONT face="Times New Roman">Removed NAT type detection from non-__DEV 
+    builds. If the NN servers are down or overloaded, this would prevent 
+    rlGamespy startup from finishing, and the NAT type is only fetched for debug 
+    interest only (it is not used at all by 
+code).<BR></FONT><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([144419]&nbsp; physics)</FONT> 
+
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Non-SPU shape tests now 
+    support sphere BVH primitives. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>I went back and forth on how 
+    to do this but settled on keeping the functionality in phShapeTest (as 
+    opposed to having to put similar code in each of the shape types) as the 
+    only shape specific thing I need to do is relocate the shape relative to the 
+    bound and this can be accomplished via the shape type's overloaded 
+    SubLocalize() and UnSubLocalize() (note that I don't like repeatedly 
+    transforming the shape in and out of local spaces as this could cause the 
+    shape itself to drift a bit, but this matches what is done for composite 
+    bounds and can be addressed in the future during a shape test performance 
+    pass). </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>I also opted not to follow 
+    the pattern that is used by the polygons of decompressing into a local 
+    buffer and creating a temporary primitive the points into that buffer. I did 
+    that first but realized that it was completely unnecessary for non-polygonal 
+    primitives and is less efficient. The only reason it was done for polygons 
+    is because the phPolygon::TestSegmentDirected/TestSegmentUndirected() 
+    interfaces used to require vertex pointers (as an aside, there are now 
+    versions that don't, so we can avoid it in that case now too). 
+  </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([144814]&nbsp; phcore physics 
+  RagePhysics)</FONT> <FONT face="Times New Roman" color=#000000>A new force 
+  solver based on the architecture of PhysicsEffects. It is activated using 
+  sm_UsePhForceSolver in simulator.cpp. It's only working on 360 for now. 
+  Performance is good, but still not quite as fast as it should be. As I 
+  mentioned in my sysBarrier commit, I think the synchonization overhead is 
+  killing the speed. Nevertheless, it works, demonstrating a large island split 
+  across multiple cores, so I wanted to get it checked in. </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>([144937]&nbsp; physics)</FONT> 
+
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Integrate from: 
+    //rage/RDR2/rage/base/src/physics/... </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>To: 
+    //rage/dev/rage/base/src/physics/... </FONT>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 144868 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 144868 by 
+    ecosky@SANW-ECOSKY01 on 2008/04/28 17:52:07 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added a convenience 
+      function phLevelNew::CanBecomeActive(), which first tests the IsFixed() 
+      for the specified level index, and if it is not fixed, it checks the 
+      phInst's FLAG_NEVER_ACTIVATE. Returns true if the object can potentially 
+      become active given its insertion state and current inst flags.</FONT> 
+      </LI></UL>
+    <LI><FONT face="Times New Roman" color=#000000>Approved by Eugene 
+    </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([144940]&nbsp; physics 
+  RagePhysics)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Several peformance related 
+    changes, mostly multithreading. </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Changed the phForceSolver 
+      from creating its own threads to using the sysTaskManager. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Added UpdateContactsTasks 
+      for 360, refreshing the contacts from multiple threads. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Added switches to turn off 
+      the loose octree and the ReportMovedBySim callbacks for cases that don't 
+      need them (mostly demos).</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>Removed call to 
+      ComputeAndApplyPushes which isn't needed anymore, allowing two loops over 
+      the colliders to collapse into one.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([144982]&nbsp; pheffects 
+  sample_cloth sample_rope cloth fragment)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Added rope initialization to 
+    cloth </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Made cloth able to update 
+    without cloth bridge data </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Added composite bound 
+    creation to cloth, for use by rope </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Added more cloth classes to 
+    the tree in sample_cloth documentation </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Made sample_rope able to 
+    initialize and simulate rope as 1D cloth </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([145090]&nbsp; phcore physics) 
+  Access the collider matrix instead of the instance matrix since the former is 
+  already in the data cache. Changed the interface of 
+  phMathInertia::GetInverseInertiaMatrix to take a Mat33V since that's all it 
+  needs. Changed phArchetype::GetInverseInertiaMatrix to be non-virtual for 
+  speed and so it can be run on SPU. It doesn't really make sense to call that 
+  on non-Phys archetypes anyway. </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>([145060]&nbsp; phcore 
+  physics)</FONT><B></B> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>API CHANGE</FONT></B> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Since there are now a bunch 
+      of places spawning tasks within phSimulator::Update, I consolidated the 
+      control over the number of tasks spawned and the scheduler used to spawn 
+      them into phConfig. </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([145162]&nbsp; physics 
+  RagePhysics)</FONT> <FONT face="Times New Roman">Renamed the SPURS task 
+  forcesolver to forcesolverart, for the fairly silly reason that I want to name 
+  a new task forcesolver. forcesolverart and forcesolverrb will be replaced by 
+  the new solver that is inspired by PhysicsEffects.<BR></FONT><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Animation</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([144429]&nbsp; 
+  crmotiontree)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Added support for manual 
+    kicking in motion tree scheduler. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>By default worker threads 
+    automatically kick. They sleep until work becomes available, at which point 
+    a semaphore wakes them to being processing work. They continue until the 
+    work queue is exhausted, at which point they sleep on the semaphore again. 
+    </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>However, in cases of 
+    infrequently scheduled simple work, they can starve, repeatedly sleeping and 
+    waking on the semaphore - increasing overhead. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>So, a new mode has been added 
+    to the scheduler, manual kick. Here the worker threads will sleep, 
+    irrespective of work accumulating in the queue until the main thread either 
+    explicitly kicks them, or the main thread makes a blocking call on the 
+    scheduler. At this point all threads will be woken, and will process all 
+    outstanding jobs in the queue. </FONT>
+    <LI><B><FONT face="Times New Roman" color=#000000>API 
+    CHANGES</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" 
+      color=#000000>crmtMotionTreeScheduler::crmtMotionTreeScheduler [ADDED 
+      autokick parameter, default true] </FONT>
+      <LI><FONT face="Times New Roman" 
+      color=#000000>crmtMotionTreeScheduler::Init [ADDED autokick parameter, 
+      default true] </FONT>
+      <LI><FONT face="Times New Roman" 
+      color=#000000>crmtMotionTreeScheduler::KickUpdates [NEW] 
+    </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([145087]&nbsp; cranimation 
+  rorc crclip srorc)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Added provisional support for 
+    animation and clip dictionaries to Rage. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>New containment class, 
+    intended to serve as foundation for dictionary based compression of 
+    animations in the future. Animations and clips stored in maps, accessed by 
+    name or key. Clip dictionary internally contains an animation dictionary, 
+    and shares animations common to multiple clips automatically. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Dictionaries currently 
+    created by supplying a animlist or cliplist file, to rorc or srorc 
+    respectively. May be split out into seperate dictionary creation tool in 
+    future, when dictionary level compression added. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Anim loaders and clip loaders 
+    added, to enable user overridable customization of loading process. Added to 
+    clip allocation and loading calls. Will add to other users of 
+    animations/clips in future (ie parameterized motion).</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>Fixed resourcing bugs in clip 
+    classes.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([145048]&nbsp; 
+  animExprScriptParser)</FONT> <FONT face="Times New Roman" color=#000000>Adding 
+  a new grammar definition for scripts used inside MAX's expression controllers 
+  (vs scripted expression controllers and wire expressions). MAX's script syntax 
+  for these types is just different enough that I can't get the two forms to 
+  co-exist in the same grammar definition, so they have been separated.</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([145186]&nbsp; animExprData 
+  animExprScriptParser)</FONT> <FONT face="Times New Roman">Adding support for 
+  trig functions that take input values in degrees. Since MAX only support trig 
+  functions of this form, all of the trig functions in the MAXScript grammars 
+  have now been updated to generate the degree form of the respective unary 
+  function.</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([145209]&nbsp; animExprData 
+  rageMayaAnimExpExport)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Adding a global translate scale factor to 
+    the AeFile definition.</FONT> 
+    <LI><FONT face="Times New Roman">Adding a unit conversion factor on the 
+    driven controller inputs, to handle cases where input values need to be 
+    converted to/from degrees/radians.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([145274]&nbsp; 
+  sample_motiontree)</FONT> <FONT face="Times New Roman">Added profiling path. 
+  Added -verbose option. Fixed Release build bug.</FONT> 
+<BR></LI></UL></BODY></HTML>

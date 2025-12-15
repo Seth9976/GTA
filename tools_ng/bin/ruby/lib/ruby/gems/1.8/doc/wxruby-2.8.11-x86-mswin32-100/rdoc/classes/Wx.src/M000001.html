@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!DOCTYPE html 
+     PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+     "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html>
+<head>
+  <title>args_as_list (Wx)</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+  <link rel="stylesheet" href="../.././rdoc-style.css" type="text/css" media="screen" />
+</head>
+<body class="standalone-code">
+  <pre><span class="ruby-comment cmt"># File lib/wx/helpers.rb, line 11</span>
+  <span class="ruby-keyword kw">def</span> <span class="ruby-keyword kw">self</span>.<span class="ruby-identifier">args_as_list</span>(<span class="ruby-identifier">param_spec</span>, <span class="ruby-operator">*</span><span class="ruby-identifier">mixed_args</span>)
+
+    <span class="ruby-keyword kw">begin</span>
+      <span class="ruby-comment cmt"># get keyword arguments from mixed args if supplied, else empty</span>
+      <span class="ruby-identifier">kwa</span> = <span class="ruby-identifier">mixed_args</span>.<span class="ruby-identifier">last</span>.<span class="ruby-identifier">kind_of?</span>(<span class="ruby-constant">Hash</span>) <span class="ruby-operator">?</span> <span class="ruby-identifier">mixed_args</span>.<span class="ruby-identifier">pop</span> <span class="ruby-operator">:</span> {}
+      <span class="ruby-identifier">out_args</span> = []
+      <span class="ruby-identifier">param_spec</span>.<span class="ruby-identifier">each_with_index</span> <span class="ruby-keyword kw">do</span> <span class="ruby-operator">|</span> <span class="ruby-identifier">param</span>, <span class="ruby-identifier">i</span> <span class="ruby-operator">|</span>
+        <span class="ruby-keyword kw">if</span> <span class="ruby-identifier">arg</span> = <span class="ruby-identifier">mixed_args</span>[<span class="ruby-identifier">i</span>] <span class="ruby-comment cmt"># use the supplied list arg </span>
+          <span class="ruby-identifier">out_args</span> <span class="ruby-operator">&lt;&lt;</span> <span class="ruby-identifier">arg</span>
+        <span class="ruby-keyword kw">elsif</span> <span class="ruby-identifier">kwa</span>.<span class="ruby-identifier">key?</span>(<span class="ruby-identifier">param</span>.<span class="ruby-identifier">name</span>) <span class="ruby-comment cmt"># use the keyword arg</span>
+          <span class="ruby-identifier">out_args</span> <span class="ruby-operator">&lt;&lt;</span> <span class="ruby-identifier">kwa</span>.<span class="ruby-identifier">delete</span>(<span class="ruby-identifier">param</span>.<span class="ruby-identifier">name</span>)
+        <span class="ruby-keyword kw">else</span> <span class="ruby-comment cmt"># use the default argument</span>
+          <span class="ruby-identifier">out_args</span> <span class="ruby-operator">&lt;&lt;</span> <span class="ruby-identifier">param</span>.<span class="ruby-identifier">default</span>
+        <span class="ruby-keyword kw">end</span>
+      <span class="ruby-keyword kw">end</span>
+    <span class="ruby-keyword kw">rescue</span>
+      <span class="ruby-constant">Kernel</span>.<span class="ruby-identifier">raise</span> <span class="ruby-constant">ArgumentError</span>, 
+                 <span class="ruby-node">&quot;Bad arg composition of #{mixed_args.inspect}&quot;</span>
+    <span class="ruby-keyword kw">end</span>
+
+    <span class="ruby-keyword kw">unless</span> <span class="ruby-identifier">kwa</span>.<span class="ruby-identifier">empty?</span>
+      <span class="ruby-constant">Kernel</span>.<span class="ruby-identifier">raise</span> <span class="ruby-constant">ArgumentError</span>, 
+                 <span class="ruby-node">&quot;Unknown keyword argument(s) : #{kwa.keys.inspect}&quot;</span>
+    <span class="ruby-keyword kw">end</span>
+
+    <span class="ruby-identifier">out_args</span>
+  <span class="ruby-keyword kw">end</span></pre>
+</body>
+</html>

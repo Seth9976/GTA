@@ -1,0 +1,31 @@
+using "rage_builtins.sch"
+
+// Test basic dead stripping
+
+PROC DEAD_1()
+	PRINTSTRING("DEAD_1")
+ENDPROC
+
+PROC DEAD_2(INT A)
+	INT B
+	PRINTSTRING("DEAD_2")
+	DEAD_1()
+ENDPROC
+
+PROC DEAD_3
+	PRINTSTRING("DEAD_3")
+	DEAD_2()
+ENDPROC
+
+CONST_INT Blah 0
+
+SCRIPT
+	IF Blah < 33
+		DEAD_2(333)
+	ELSE
+		DEAD_1()
+	ENDIF
+	WHILE FALSE
+		DEAD_3()
+	ENDWHILE
+ENDSCRIPT

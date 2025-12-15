@@ -1,0 +1,26 @@
+set XPROJ=%RAGE_DIR%\base\src %RAGE_DIR%\suite\src %RAGE_DIR%\script\src %RAGE_DIR%\framework\src %RAGE_DIR%\naturalmotion\src %RAGE_DIR%\framework\tools\src\cli
+set XPROJ=%XPROJ% %RAGE_DIR%\stlport\STLport-5.0RC5\src
+set TESTERS=fwnavgenapp
+set FILES=exportcollision.cpp exportcollision.h gameworld.cpp gameworld.h main.cpp materialinterface.h materialinterface.cpp
+
+set FORCE_INCLUDE=
+
+rem ===========================================================================
+rem Rage libraries
+rem ===========================================================================
+set LIBS_AUDIO=%RAGE_DIR%/base/src/vcproj/RageAudio/RageAudio.vcproj
+set LIBS_CORE=%RAGE_DIR%/base/src/vcproj/RageCore/RageCore.vcproj stlport
+set LIBS_CREATURE=%RAGE_DIR%/base/src/vcproj/RageCreature/RageCreature.vcproj 
+set LIBS_CREATURE=%LIBS_CREATURE% %RAGE_DIR%/suite/src/vcproj/RageSuiteCreature/RageSuiteCreature.vcproj 
+set LIBS_GFX=%RAGE_DIR%/base/src/vcproj/RageGraphics/RageGraphics.vcproj 
+set LIBS_NETWORK=%RAGE_DIR%/base/src/vcproj/RageNet/RageNet.vcproj 
+set LIBS_NM=%RAGE_DIR%/naturalmotion/vcproj/NaturalMotion/NaturalMotion.vcproj
+set LIBS_PHYSICS=%RAGE_DIR%/base/src/vcproj/RagePhysics/RagePhysics.vcproj
+set LIBS_SCRIPTING=%RAGE_DIR%/script/src/vcproj/RageScript/RageScript.vcproj
+set LIBS_FRAMEWORK=%RAGE_DIR%/framework/src/vcproj/RageFramework/RageFramework.vcproj
+set LIBS_SCALEFORM=%RAGE_DIR%/scaleform/src/vcproj/ScaleformGfx/ScaleformGfx.vcproj
+set LIBS_SUITE_MISC=%RAGE_DIR%/suite/src/vcproj/RageSuiteMisc/RageSuiteMisc.vcproj
+set LIBS_NAVGEN=%RAGE_DIR%/framework/tools/src/cli/fwnavgen/fwnavgen.vcproj
+set LIBS_RAGE=%LIBS_AUDIO% %LIBS_CORE% %LIBS_CREATURE% %LIBS_GFX% %LIBS_NETWORK% %LIBS_NM% %LIBS_PHYSICS% %LIBS_SCRIPTING% %LIBS_FRAMEWORK% %LIBS_SCALEFORM% %LIBS_SUITE_MISC% %LIBS_NAVGEN%
+
+set LIBS=%LIBS_RAGE% 

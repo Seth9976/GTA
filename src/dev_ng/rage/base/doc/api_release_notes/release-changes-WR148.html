@@ -1,0 +1,369 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE></TITLE>
+<META http-equiv=Content-Type content="text/html; charset=us-ascii">
+<META content="MSHTML 6.00.2800.1522" name=GENERATOR></HEAD>
+<BODY><B>Subject:</B> RAGE - WR148 API and other changes release notes<BR><!-- Converted from text/plain format --><FONT face=Arial 
+size=2></FONT>
+<DIV>RAGE users,</DIV>
+<P>Below are notes regarding API and other structural changes that are part of 
+the WR148 release of RAGE. This list is intended to capture <FONT 
+color=#000080>c</FONT>hanges that end-users of Rage should be aware of &#8211; e.g. 
+changes to API, functionality, module structure, resource versions, 
+command-lines, code semantics, supported external tools, etc.</P><B><FONT 
+face=Arial color=#000080></B></FONT><FONT face=Tahoma size=2>
+<P>_____________________________________________<BR></P></FONT><B><FONT 
+face=Arial color=#000080 size=2></FONT><FONT face=Arial color=#0000ff>
+<P>Miscellaneous </P></B></FONT>
+<UL>
+  <LI>(string) - ConstString::operator== checks for either of the m_Strings 
+  being NULL. Both null returns true, just one retuns false, otherwise we do the 
+  normal comparison. 
+  <LI>(system) - Added sysIpcSetThreadName, which allows the current thread to 
+  set its name as displayed in the debugger thread pane. Main thread now sets 
+  name to "Main Application Thread". Currently only implemented on Xenon for 
+  non-final builds, it is a no-op on all other platforms. 
+  <LI>(system) - Added sysIpcSetThreadName, which allows the current thread to 
+  set its name as displayed in the debugger thread pane. Main thread now sets 
+  name to "[RAGE] Main Application Thread". Currently only implemented on Xenon 
+  and PC for non-final builds, it is a no-op on all other platforms. Prefixed 
+  default <FONT color=#000080>thread output </FONT>name with [RAGE] to make it 
+  easier to spot amongst the zillion default Xenon threads. Obviously you can 
+  override this in higher-level code as you prefer. 
+  <LI>(system) - Added ::rage:: qualifiers to references used in PARAM 
+  macros.</LI></UL><FONT face=Arial color=#0000ff><B>
+<P>Resource versions</P></B></FONT>
+<UL>
+  <LI>Bumped RORC to 12</LI></UL><FONT face=Arial></FONT><B><FONT face=Arial 
+color=#0000ff>
+<P>Tester / samples / vewiers</P></B></FONT>
+<UL>
+  <LI>base\tools\rageNet2003ToNet2005/rageNet2003ToNet2005.sln - See Tools 
+  <LI>rad\tools\GeoEdit\GeoEdit.sln - See Tools 
+  <LI>base\samples\sample_physics\sample_cloth_verlet.sln - See Physics 
+  <LI>soft\rage\speedtree\samples\sample_grspeedtree_rmDraw and 
+  soft\rage\speedtree\samples\grspeedtree_rmDraw - command line options added - 
+  see Graphics 
+  <LI>base\tools\ragKeyframeEditor\ragKeyframeEditor.sln - See RAG 
+  <LI>base\samples\sample_physics\sample_rope - page added - See 
+Physics</LI></UL><FONT face=Arial></FONT><B><FONT face=Arial color=#0000ff>
+<P>Tools </P></B></FONT><FONT color=#000080>
+<UL>
+  <LI>(</FONT>commitEmailComposer) Expanded the clear previous log warning so 
+  that the contents of the new message box looks like this: 
+  <LI>"Are you sure you want to clear the previous log text?<BR>(This will clear 
+  everything from the email, including the "FILES" section.)" 
+  <LI>Added Maya 7.0 support 
+  <UL>
+    <LI>rexMayaToGeneric 
+    <LI>rexMaya 
+    <LI>rexColladaMain 
+    <LI>rexGeneric 
+    <LI>rexMayaRAGE 
+    <LI>rageBoolBlinddataViewer 
+    <LI>rageFloatBlinddataManip 
+    <LI>rageHairManip</LI></UL>
+  <LI>(Control Library) 
+  <LI>Added a dialog box ColorPickerDialog to wrap the ColorPicker.NET widget. 
+  <LI>Added a ColorChanged event and CurrentColor property to both ColorPanel 
+  and ColorPickerDialog 
+  <LI>Added UseSwatches property to ColorPanel, so we can hide the swatch panel 
+  if desired. 
+  <LI>base\tools\rageNet2003ToNet2005/rageNet2003ToNet2005: Trivial tool to 
+  generate VisualStudio2005 projects and solutions that run parallel to the 
+  existing VisualStudio2003 projects and solutions, allowing me to switch 
+  between the two environments painlessly. 
+  <LI>(fx2cgtranslator) 
+  <UL>
+    <LI>Translator now produces valid Cg code for input and appears to actually 
+    succeed except for a problem with anything with the BLENDWEIGHT semantic in 
+    an input structure. 
+    <LI>Reads ucode created by sce-cgc and inserts it into the resulting .cgx 
+    file.</LI></UL>
+  <LI>(rageToolsIntaller) - Made rageToolsIntaller more thread safe by using 
+  .Net Thread Invokes. For more info read <A 
+  href="http://weblogs.asp.net/justin_rogers/articles/126345.aspx"><U><FONT 
+  color=#0000ff>http://weblogs.asp.net/justin_rogers/articles/126345.aspx</U></FONT></A> 
+
+  <LI>rad\tools\GeoEdit\GeoEdit.sln: Initial commit of geo editor prototype 
+  <LI>Added GeoItem, base class for GeoType and GeoTemplate. Added events to 
+  TemplateAlpha and TemplateInherit. 
+  <LI>(prttools) - <FONT color=#000080>M</FONT>ade some of the 
+  uvaUvAtlasHelper::&lt;GetTexel(),SetTexel()&gt; overloads static</LI></UL><FONT 
+face=Arial color=#0000ff><B>
+<P>Graphics </P></B></FONT>
+<UL>
+  <LI>(grcore) Documented file format in one place for clarity 
+  base\src\grcore\effect_ogl.cpp 
+  <LI>(grlspshadowmap) Re-named these files and therefore removed these files. 
+  <LI>Removed Files: base\src\grlspshadowmap\lspshadowmapeffect.cpp &amp; 
+  lspshadowmapeffect.h 
+  <LI>Added Files: base\src\grlspshadowmap\lspshadowmap.cpp 
+  base\src\grlspshadowmap\lspshadowmap.h 
+  <LI>soft\rage\speedtree\samples\sample_grspeedtree_rmDraw and 
+  soft\rage\speedtree\samples\grspeedtree_rmDraw: Command line options 
+  "-flipstfy","-normalizetreepos","-speedtreezeroy" are all enabled for all 
+  builds except __FINAL builds 
+  <LI>(grmodel) - If no args are specified to grmShaderBasic::Load(), then a 
+  base texture is created and assigned to the "none" texture. 
+  <LI>(grmodel) - grmModelGeom::ResetBoundingBox() is defined in _RSC 
+  builds<FONT color=#000080>. And, m</FONT>oved ResetBoundingBox() again so it's 
+  defined for __RSC builds 
+  <LI>(grcore) - grcEffect::GetVarDesc now has a final optional parameter which 
+  will receive the real variable name (the semantic is used everywhere 
+else)</LI></UL><B><FONT face=Arial color=#0000ff>
+<P>Parser </P></B></FONT>
+<UL>
+  <LI>(parsercore) - parStreamOutXml::WriteEscapedCharacter() now saves out all 
+  5 bytes when encoding an '&amp;' character, not 4 (which is enough for the 
+  encoding of '&lt;' and '&gt;').<FONT color=#000080> 
+  <LI>(parsercore) </FONT>The for loops in parStreamOutXml::WriteEscapedString() 
+  and parStreamOutXml::WriteUtf16String() now check against the passed in string 
+  length before checking for a null character. Before, it would read an extra 
+  byte sometimes without using the value, and in some circumstances would crash. 
+  In my case, this happened in a Win32 Beta build with the extra byte being 
+  across a memory page boundary, only when not running through the 
+debugger.</LI></UL><B><FONT face=Arial color=#000080 size=2></FONT><FONT 
+face=Arial color=#0000ff>
+<P>RAG </P></B></FONT>
+<UL dir=ltr style="MARGIN-RIGHT: 0px">
+  <LI>The open state boolean that was kept on the application side and the RAG 
+  side has been replaced with a reference counter. This enables two things: 
+  <UL>
+    <LI>1.<B><I>an optimization that might help out Pong</B></I>. Pong was 
+    reporting a slowdown when connected to RAG. This could've been because when 
+    connected to RAG, the application would always update every single widget 
+    (while the old style widgets would just update the opened groups and their 
+    children.) The reference count allows widgets added to the favorites, find, 
+    or single views to indicate that they are visible and that the bank has to 
+    be updated. Thus, RAG no longer has to update the entire widget tree. 
+    <LI>2. <B><I>This allows me to add bkGroup::AreAnyWidgetsShown()</B></I>. 
+    Jeff Roorda can use this for the vehicle widget banks. B efore, he was using 
+    bkBank::IsShown(), but that wasn't working with RAG and wouldn't be quite 
+    correct because you can separate a widget from a bank. This new function 
+    allows Jeff to see if any widgets are visible, and then he can decide if the 
+    internal values of the application need to be updated</LI></UL><B>
+  <LI>*NOTE*</B> that this commit has files for both the RAG side and the game 
+  side, and if you haven't updated both of these at the same time, you will get 
+  an exception due to communication changes. 
+  <LI>Added bkGroup::AreAnyWidgetsShown(). Jeff Roorda can use this for the 
+  vehicle widget banks. Before, he was using bkBank::IsShown(), but that wasn't 
+  working with RAG and wouldn't be quite correct because you can separate a 
+  widget from a bank. This new function allows Jeff to see if any widgets are 
+  visible, and then he can decide if the internal values of the application need 
+  to be updated. 
+  <LI>(ragUi) - Added ControlSlider.UseTrackbar property, to optionally turn the 
+  trackbar control off. If control gets too narrow (below 230 pixels) trackbar 
+  control disappears and button fills remaining space. This shouldn't happen in 
+  normal rag widget views. 
+  <LI>base\tools\ragKeyframeEditor\ragKeyframeEditor.sln:ragkeyframeEditor 
+  control and test form: 
+  <LI>dynamic checkbox filters 
+  <LI>supports unlimited number of channels 
+  <LI>supports dynamic resizing, arranging and coloring of visual components 
+  <LI>(ragKeyframeEditor) 
+  <LI>Multiple simultaneous curve editing is now supported 
+  <LI>Added structure for handling curves and curve data 
+  <LI>Double click to add points to current curve 
+  <LI>Checkbox makes line active/inactive 
+  <LI>Panels will move points 
+  <LI>Panels will clamp to existing keyframes and allow "cuts" 
+  <LI>Panels turn yellow when selected (can be selected across multiple curves) 
+  <LI>Added ability to multiselect points via shift click or bounding box 
+  <LI>Context menu can add points and delete selected points 
+  <LI>Pressing the "del" key will also delete selected points<FONT face=Arial 
+  color=#0000ff></LI></UL><B>
+<P>Scripting </P></B></FONT>
+<UL>
+  <LI>(scriptcompiler, script) Some significant changes to the virtual machine: 
+  arrays now store their size in a hidden word at the start of the array; array 
+  indexing and range checking is now collapsed into a single opcode for 
+  efficiency (use to be a range check, multiply, and add, now it's a single 
+  opcode). Biggest change was that I had to add the concept of a constructor to 
+  types so that the array size is properly initialized. This should work for 
+  both global/static arrays and local arrays and structures containing arrays, 
+  2D arrays, etc. Debug info output was adjusted to account for the hidden word 
+  as well. 
+  <LI>(scriptcompiler, script) Added (and documented) COUNT_OF operator, which 
+  returns the number of elements in an array; it even works with variable-sized 
+  arrays in user commands so you don't need to pass down a separate count 
+  variable.<FONT color=#000080> Also added to intellisense syntax 
+  highlighting.</LI></UL></FONT><FONT face=Arial color=#0000ff><B>
+<P>AI </P></B></FONT>
+<UL>
+  <LI>(tools/ainavigationbuild) - 
+  <UL>
+    <LI>Added member variables for the AI prop data path name to 
+    navBuildPropBuilder and navBuildPropTypeManager, with the default name set 
+    to preserve existing behavior.</LI></UL>
+  <LI>(aicover) - Add new parser support to the rest of the aicover library 
+  (suite\src\aicover).</LI></UL><FONT face=Arial color=#0000ff><B>
+<P>Networking </P></B></FONT>
+<UL>
+  <LI>Removed duplicate demoworld/demoobject/sample_physics files from 
+  sample_net_physics<BR></LI></UL><B><FONT face=Arial color=#0000ff>
+<P>Audio</FONT><FONT face=Arial> </P></B></FONT>
+<UL>
+  <LI>(audiocommand, audiodriver, audiocontrol)<FONT color=#000080> 
+  <UL>
+    <LI>R</FONT>einstated pitch/frequency functionality for XACT 2 cues whose 
+    sounds are properly connected to an RPC which references either a global or 
+    cue instance "Pitch" variable. These RPCs should have a linear slope from 
+    -12 to +12 and the Pitch variable should have a range of -1200 to +1200. 
+    There is an example in the sample.xap XACT 2 project in the RAGE asset tree. 
+
+    <LI>Reinstated pitching of streams. 
+    <LI>NOTE: Pitch range on Xenon is currently only +/- 1 octave (XACT 
+    limitation)</LI></UL>
+  <LI>(audiocommand, audiodriver) Added support for custom I3DL2 reverb 
+  parameter sets rather than just the 30 standard IAsig presets. 
+  <LI>Added new sRageI3DL2ReverbSettings structure to rageaudio.h. This is our 
+  own copy of the standard I3DL2 listener property set and is identical to the 
+  XAUDIOREVERBI3DL2SETTINGS struct as defined in xauddefs.h. For extra safety, 
+  I've added a CompileTimeAssert() to be sure these two structs are the same 
+  size since they get passed directly to the XAudio reverb effect, but this 
+  should be unnecessary since it's an official standard and hopefully the same 
+  everywhere. 
+  <LI>Added audManager API for setting custom parameter sets:<FONT 
+  color=#000080> 
+  </FONT>audManager::SetReverbI3DL2Params(sRageI3DL2ReverbSettings* 
+  pParams);<FONT face=Arial></LI></UL></FONT><B><FONT face=Arial color=#0000ff>
+<P>Physics </P></B></FONT>
+<UL>
+  <LI>(fragment) 
+  <UL>
+    <LI>Added new event types in the fragment module, which can be triggered by 
+    any event player. They cause continuous events to be stopped (such as 
+    candles), or be damaged (such as glass). 
+    <LI>Added a breaking event player, for triggering events in response to 
+    breaking. Also refactored fragInst::BreakApart so that the larger part of 
+    the two versions can be shared. 
+    <LI>Added health values parameters to the collision events, so we can 
+    trigger off of damage done to fragment parts. 
+    <LI>Fixed some problems with PreApplyImpacts since the new call from the 
+    contact manager put in yesterday. Contacts arising from constraints don't 
+    have an instance, so receivers of the call such as this need to expect 
+    that.</LI></UL>
+  <LI>(fragment) Small refactoring requested by R*North of 
+  fragType::LoadWithTuning that will allow the user to apply data from a tuning 
+  type to resourced data.<FONT color=#000080> </FONT>The idea is really cool: 
+  fragment resources will be built offline, including any tuning data available 
+  at that time, but then later tuning will go into a staging area and applied 
+  every time the type is loaded. The next time offline resources are built, the 
+  tunings files will be moved from the staging area into another folder, where 
+  they will be applied into the resources. This allows us to have the best of 
+  both worlds, on the fly tuning of assets without rebuilding resources, but no 
+  ASCII loads needed in final builds. 
+  <LI>(intersections) Removed phIntersection::VERTEX, phIntersection::EDGE and 
+  phIntersection::POLYGON; use GEOM_VERTEX, GEOM_EDGE and GEOM_POLYGON in 
+  vector/geometry.h instead. 
+  <LI>(contraints) Made the contact manager apply sliding friction to non-fixed 
+  constraints, so that constraints with length can slide again. 
+  <LI>(physics) Added a section Matrices that has some useful info that came 
+  from an email I wrote to Tom at NaturalMotion in base\src\physics\physics.dtx. 
+
+  <LI>(fragment) Added SetTotalUndamagedMassOnly to fragment type, which 
+  attempts to scale all the child angular inertias to maintain the total angular 
+  inertia when the child masses are changed, for use by articulated vehicle 
+  <LI>(sample_rope) 
+  <UL>
+    <LI>Added a page to sample_rope with a meat-locker-style ragdoll hanging 
+    from a box that's constrained to move horizontally 
+    <LI>Added a second ragdoll to the dragging swinging rope page 
+    <LI>base\samples\sample_physics\sample_cloth_verlet: Simple cloth example. A 
+    sheet blowing in the wind.</LI></UL>
+  <LI>(pheffects) Added air resistance function, with optional wind velocity 
+  field in base\src\pheffects\cloth_verlet. 
+  <LI>(fragment) - Refactoring some internal functions. In particular, 
+  fragCacheEntry::ReportTypePagedIn is now called fragCacheEntry::InitInternal. 
+  It has been split up into several functions, so the body of the function 
+  itself now fits on a page 
+  <LI>(fragment) - Added a new profile drawing item for fragment, FragmentNames. 
+  Turn it on to draw the names of the types of all fragment instances, as 
+  on-screen labels. 
+  <LI>base\samples\sample_physics: Added oversample control to physics samples, 
+  use + and - on the numeric keypad to increase and decrease it. 
+  <LI>(fragment, viewfrag) - Added a new way to get notification of parts 
+  breaking off from a fragInst, by registering a functor with the fragment 
+  manager. This prevents people from needing to derive a class from fragInst to 
+  get this information. 
+  <LI>(veh_base) 
+  <UL>
+    <LI>Added Get/SetAttitude() - float 
+    <LI>Modified Get/SetSpecial() - short to int</LI></UL>
+  <LI>(colliders) 
+  <UL>
+    <LI>Added virtual GetTorqueAngVelocity() to phCollider, to go with 
+    GetLocalForceVelocity(), for the contact manager to use the angular velocity 
+    that would result from applied torques when finding angular impulses for 
+    rotational constraints 
+    <LI>Added constrained version of GetTorqueAngVelocity() for constrained 
+    colliders, and articulated version for articulated colliders</LI></UL>
+  <LI>(fragment) - Added a call to phCollider::Init, when setting up an 
+  articulated body, because otherwise it doesn't get done at all. There was an 
+  incorrect comment there stating that Init will be called when the instance is 
+  activated, but that doesn't seem to be the case at the moment. 
+  <LI>(physics) - Implemented GetTotalImpulse for contact-based 
+iterators.</LI></UL><FONT face=Arial></FONT><B><FONT face=Arial color=#0000ff>
+<P>Terrain </P></B></FONT>
+<UL>
+  <LI>(demesh) deVertex::ReduceEdgeSet changes: 
+  <UL>
+    <LI>Use a new flag, deEdge::FLAG_RES_PROCESSED now instead of FLAG_PROCESSED 
+    because the state of the PROCESSED flags is unknown when R.E.S. is called. 
+    <LI>Fixed a bug that showed up when flipping the winding order in a mesh. 
+    The vertex had the right number of basis edges (1) but it was pointing to 
+    the wrong edge. The current basis edge would be marked for deletion but 
+    since the new basis edge wasn't in the edge list the vert would lose all its 
+    edges.</LI></UL><FONT face=Arial></LI></UL></FONT><B><FONT face=Arial 
+color=#0000ff>
+<P>Animation</P></B></FONT>
+<UL>
+  <LI>(crbody) Marked the following (unused) functions DEPRECATED: 
+  <UL>
+    <LI>DEPRECATED float crIKGoal::GetTwist(void) const; 
+    <LI>DEPRECATED void crIKGoal::SetTwist(float f); 
+    <LI>DEPRECATED bool crIKGoal::IsLimp() const; 
+    <LI>DEPRECATED void crIKGoal::SetLimp(bool b);</LI></UL>
+  <LI>(crbody) - Added a crIKBodyQuadruped class which represents the body of a 
+  quadruped in the IK solver. 
+  <LI>(mfcore, mfruntime, mffactory, mftools) 
+  <UL>
+    <LI>Added serialization support to mfInterval 
+    <LI>Added mfMotionClipRAGE::getFrameInterval() 
+    <LI>Added mfMasterClockTag to hold multiple masterclock infos in a .tag file 
+
+    <LI>Added mfTimeAlignmentToMasterClock (stored in a .TAMC file) 
+    <LI>Added mfMasterClockHandler to hold multiple 
+    mfTimeAlignmentToMasterClock's 
+    <LI>Added mrRegistrationCurveCalculator::createTimeAlignmentFiles() to 
+    create .TAMC files<BR>(.TAMC files store the timealignment between the 
+    referenceclip of the RC and a masterclock file) 
+    <LI>mfMasterClockHandler is not yet integrated into mfRegistrationCurveData 
+    <LI>Refactored mfRegistrationCurveData to prepare for move to support 
+    multiple masterclocks 
+    <LI>Added support for comments in .tag files 
+    <LI>Fixed some const-correctness 
+    <LI>Added mfPathInGrid::add(mfPathInGrid&amp; other) 
+    <LI>Added mfPathInGrid::makeSparseLine() 
+    <LI>Refactored mrRegistrationCurveCalculator 
+    <LI>Added forced referenceclip to 
+    mfRegistrationCurveCalculator::calculateFromFrameCorresp ondences() 
+    <LI>USE_RAGE_SPLINES is set to 1 by default now 
+    <LI>Added mfSimpleParameterizedMotion::getData() 
+    <LI>Added 2 new parameters to makeregistrationcurve tool 
+    <UL>
+      <LI>createtamcfiles: to enable the creation of .TAMC files, if the 
+      reference clip has MasterClock tags set 
+      <LI>masterclockfolder: specifies the folder that holds all MasterClock 
+      clips</LI></UL></LI></UL>
+  <LI>(sample_cranimation, sample_crbody) Moving IK samples from 
+  sample_cranimation (base\samples\sample_cranimation) to sample_crbody 
+  (base\samples\sample_crbody). 
+  <LI>(crskeleton, sample_crbody, crbody) Better avoidance of authored space 
+  matrix transforms in IK solvers. 
+  <UL>
+    <LI>Removed void crSkeleton::EnforceJointLimits(const crBoneData* bd); as it 
+    was a duplicate of crBoneData::ApplyLimits()</LI></UL>
+  <LI>(cranimation) - Added crAnimation::SetDuration() - allows you to change 
+  animation length at runtime (this has the effect of changing the internal 
+  frame rate).</LI></UL><FONT face=Arial></FONT><BR></BODY></HTML>

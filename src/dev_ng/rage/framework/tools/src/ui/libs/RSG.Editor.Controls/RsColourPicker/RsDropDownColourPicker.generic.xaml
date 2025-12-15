@@ -1,0 +1,418 @@
+﻿
+<!--
+    <copyright file="RsDropDownColourPicker.generic.xaml" company="Rockstar">
+    Copyright © Rockstar Games 2014. All rights reserved
+    </copyright>
+-->
+
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:chromes="clr-namespace:RSG.Editor.Controls.Chromes"
+                    xmlns:ext="clr-namespace:RSG.Editor.Controls.Extensions"
+                    xmlns:local="clr-namespace:RSG.Editor.Controls">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/RSG.Editor.Controls;component/Geometry.xaml" />
+        <ResourceDictionary Source="/RSG.Editor.Controls;component/ErrorTemplate.xaml" />
+        <ResourceDictionary Source="/RSG.Editor.Controls;component/FocusVisualStyle.xaml" />
+        <ResourceDictionary Source="/RSG.Editor.Controls;component/Converters.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <BitmapImage x:Key="ColourSwatch"
+                 UriSource="/RSG.Editor.Controls;component/Resources/colourSwatch.png" />
+
+    <Style TargetType="{x:Type local:RsDropDownColourPicker}">
+        <Setter Property="FrameworkElement.FocusVisualStyle"
+                Value="{StaticResource ComboBoxFocusVisualStyle}" />
+        <Setter Property="Control.Background"
+                Value="{ext:ThemeResource InputBackgroundKey}" />
+        <Setter Property="Control.BorderBrush"
+                Value="{ext:ThemeResource ContentBorderKey}" />
+        <Setter Property="Control.BorderThickness"
+                Value="1" />
+        <Setter Property="Control.Foreground"
+                Value="{ext:ThemeResource ContentTextKey}" />
+        <Setter Property="UIElement.AllowDrop"
+                Value="True" />
+        <Setter Property="ScrollViewer.PanningMode"
+                Value="VerticalFirst" />
+        <Setter Property="TextBoxBase.SelectionBrush"
+                Value="{ext:ThemeResource InputBorderHoverKey}" />
+        <Setter Property="Stylus.IsFlicksEnabled"
+                Value="False" />
+        <Setter Property="Control.Padding"
+                Value="0,0,0,0" />
+        <Setter Property="Validation.ErrorTemplate"
+                Value="{StaticResource ValidationErrorTemplate}" />
+        <Setter Property="HorizontalContentAlignment"
+                Value="Left" />
+        <Setter Property="VerticalContentAlignment"
+                Value="Center" />
+        <Setter Property="Control.Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type local:RsDropDownColourPicker}">
+                    <Border Name="ContainerBorder"
+                            Background="{TemplateBinding Control.Background}"
+                            BorderBrush="{TemplateBinding Control.BorderBrush}"
+                            BorderThickness="{TemplateBinding Control.BorderThickness}"
+                            Padding="0">
+                        <Grid Name="MainGrid"
+                              SnapsToDevicePixels="True">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="13" />
+                            </Grid.ColumnDefinitions>
+
+                            <Popup Name="PART_Popup"
+                                   Grid.ColumnSpan="2"
+                                   Margin="1"
+                                   AllowsTransparency="True"
+                                   IsOpen="{Binding Path=IsDropDownOpen,
+                                                    RelativeSource={RelativeSource TemplatedParent}}"
+                                   Placement="Bottom"
+                                   PopupAnimation="{DynamicResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}">
+                                <chromes:SystemDropShadowChrome MaxHeight="{TemplateBinding ComboBox.MaxDropDownHeight}"
+                                                                Margin="0,0,5,5"
+                                                                Colour="{ext:ThemeResource PopupShadowKey}"
+                                                                SnapsToDevicePixels="True">
+                                    <Border Name="DropDownBorder"
+                                            Width="Auto"
+                                            MinWidth="{Binding ElementName=ContainerBorder,
+                                                               Path=ActualWidth}"
+                                            Background="{ext:ThemeResource PopupBackgroundKey}"
+                                            BorderBrush="{ext:ThemeResource PopupBorderKey}"
+                                            BorderThickness="1"
+                                            Padding="5">
+
+                                        <Grid RenderOptions.ClearTypeHint="Enabled">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+
+                                            <DockPanel Grid.Column="0"
+                                                       Margin="0,0,20,0">
+
+                                                <local:RsColourPalette x:Name="PART_Palette"
+                                                                       VerticalAlignment="Bottom"
+                                                                       Columns="16"
+                                                                       DockPanel.Dock="Bottom"
+                                                                       Rows="0"
+                                                                       SelectionMode="Single">
+                                                    <local:RsColourPalette.Resources>
+                                                        <Style TargetType="{x:Type local:RsColourPaletteItem}">
+                                                            <Setter Property="Colour"
+                                                                    Value="{Binding Colour}" />
+                                                        </Style>
+                                                    </local:RsColourPalette.Resources>
+                                                </local:RsColourPalette>
+
+                                                <local:RsColourWheel x:Name="PART_Wheel"
+                                                                     Margin="0,0,0,12"
+                                                                     ColourUpdateMode="Realtime" />
+                                            </DockPanel>
+
+                                            <Grid Grid.Column="1"
+                                                  Margin="5,0,0,0"
+                                                  VerticalAlignment="Top">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
+                                                <Grid.RowDefinitions>
+                                                    <RowDefinition Height="Auto" />
+                                                    <RowDefinition Height="Auto" />
+                                                    <RowDefinition Height="Auto" />
+                                                    <RowDefinition Height="Auto" />
+                                                    <RowDefinition Height="Auto" />
+                                                    <RowDefinition Height="Auto" />
+                                                    <RowDefinition Height="Auto" />
+                                                    <RowDefinition Height="Auto" />
+                                                    <RowDefinition Height="*" />
+                                                </Grid.RowDefinitions>
+
+                                                <Border Grid.Row="0"
+                                                        Grid.Column="1"
+                                                        Height="28"
+                                                        Margin="5,0,0,0"
+                                                        HorizontalAlignment="Stretch"
+                                                        BorderBrush="{ext:ThemeResource ContentBorderKey}"
+                                                        BorderThickness="1">
+                                                    <Border.Background>
+                                                        <DrawingBrush TileMode="Tile"
+                                                                      Viewport="0,0,10,10"
+                                                                      ViewportUnits="Absolute">
+                                                            <DrawingBrush.Drawing>
+                                                                <DrawingGroup>
+                                                                    <GeometryDrawing Brush="White">
+                                                                        <GeometryDrawing.Geometry>
+                                                                            <RectangleGeometry Rect="0,0 100,100" />
+                                                                        </GeometryDrawing.Geometry>
+                                                                    </GeometryDrawing>
+                                                                    <GeometryDrawing Brush="LightGray">
+                                                                        <GeometryDrawing.Geometry>
+                                                                            <GeometryGroup>
+                                                                                <RectangleGeometry Rect="0,0 50,50" />
+                                                                                <RectangleGeometry Rect="50,50 50,50" />
+                                                                            </GeometryGroup>
+                                                                        </GeometryDrawing.Geometry>
+                                                                    </GeometryDrawing>
+                                                                </DrawingGroup>
+                                                            </DrawingBrush.Drawing>
+                                                        </DrawingBrush>
+                                                    </Border.Background>
+
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition />
+                                                            <ColumnDefinition />
+                                                        </Grid.ColumnDefinitions>
+
+                                                        <Rectangle Name="PART_LiveUpdateTile"
+                                                                   Grid.Column="0"
+                                                                   HorizontalAlignment="Stretch"
+                                                                   VerticalAlignment="Stretch" />
+
+                                                        <Rectangle Grid.Column="1"
+                                                                   HorizontalAlignment="Stretch"
+                                                                   VerticalAlignment="Stretch"
+                                                                   Fill="{Binding RelativeSource={RelativeSource TemplatedParent},
+                                                                                  Path=CurrentColour,
+                                                                                  Converter={StaticResource ColourToSolidBrushConverter}}" />
+
+                                                    </Grid>
+                                                </Border>
+
+                                                <TextBlock Grid.Row="1"
+                                                           Grid.Column="0"
+                                                           Margin="0,12,0,0"
+                                                           VerticalAlignment="Center"
+                                                           Text="Red:" />
+                                                <TextBlock Grid.Row="2"
+                                                           Grid.Column="0"
+                                                           Margin="0,3,0,0"
+                                                           VerticalAlignment="Center"
+                                                           Text="Green:" />
+                                                <TextBlock Grid.Row="3"
+                                                           Grid.Column="0"
+                                                           Margin="0,3,0,0"
+                                                           VerticalAlignment="Center"
+                                                           Text="Blue:" />
+                                                <TextBlock Grid.Row="4"
+                                                           Grid.Column="0"
+                                                           Margin="0,12,0,0"
+                                                           VerticalAlignment="Center"
+                                                           Visibility="{Binding ElementName=PART_AlphaComponent, Path=Visibility}"
+                                                           Text="Alpha:" />
+                                                <TextBlock Grid.Row="5"
+                                                           Grid.Column="0"
+                                                           Margin="0,12,0,0"
+                                                           VerticalAlignment="Center"
+                                                           Text="Hue:" />
+                                                <TextBlock Grid.Row="6"
+                                                           Grid.Column="0"
+                                                           Margin="0,3,0,0"
+                                                           VerticalAlignment="Center"
+                                                           Text="Sat:" />
+                                                <TextBlock Grid.Row="7"
+                                                           Grid.Column="0"
+                                                           Margin="0,3,0,0"
+                                                           VerticalAlignment="Center"
+                                                           Text="Value:" />
+
+                                                <local:RsRgbaColourSlider x:Name="PART_RedComponent"
+                                                                          Grid.Row="1"
+                                                                          Grid.Column="1"
+                                                                          MinWidth="190"
+                                                                          Margin="5,12,0,0"
+                                                                          VerticalAlignment="Center"
+                                                                          Component="Red" />
+
+                                                <local:RsRgbaColourSlider x:Name="PART_GreenComponent"
+                                                                          Grid.Row="2"
+                                                                          Grid.Column="1"
+                                                                          MinWidth="190"
+                                                                          Margin="5,3,0,0"
+                                                                          VerticalAlignment="Center"
+                                                                          Component="Green" />
+
+                                                <local:RsRgbaColourSlider x:Name="PART_BlueComponent"
+                                                                          Grid.Row="3"
+                                                                          Grid.Column="1"
+                                                                          MinWidth="190"
+                                                                          Margin="5,3,0,0"
+                                                                          VerticalAlignment="Center"
+                                                                          Component="Blue" />
+
+                                                <local:RsRgbaColourSlider x:Name="PART_AlphaComponent"
+                                                                          Grid.Row="4"
+                                                                          Grid.Column="1"
+                                                                          MinWidth="190"
+                                                                          Margin="5,12,0,0"
+                                                                          VerticalAlignment="Center"
+                                                                          Component="Alpha" />
+
+                                                <local:RsHsvColourSlider x:Name="PART_HueComponent"
+                                                                         Grid.Row="5"
+                                                                         Grid.Column="1"
+                                                                         MinWidth="190"
+                                                                         Margin="5,12,0,0"
+                                                                         VerticalAlignment="Center"
+                                                                         Component="Hue" />
+
+                                                <local:RsHsvColourSlider x:Name="PART_SatComponent"
+                                                                         Grid.Row="6"
+                                                                         Grid.Column="1"
+                                                                         MinWidth="190"
+                                                                         Margin="5,3,0,0"
+                                                                         VerticalAlignment="Center"
+                                                                         Component="Saturation" />
+
+                                                <local:RsHsvColourSlider x:Name="PART_ValueComponent"
+                                                                         Grid.Row="7"
+                                                                         Grid.Column="1"
+                                                                         MinWidth="190"
+                                                                         Margin="5,3,0,0"
+                                                                         VerticalAlignment="Center"
+                                                                         Component="Value" />
+                                            </Grid>
+                                        </Grid>
+                                    </Border>
+                                </chromes:SystemDropShadowChrome>
+                            </Popup>
+
+                            <Rectangle HorizontalAlignment="Stretch"
+                                       VerticalAlignment="Stretch">
+                                <Rectangle.Fill>
+                                    <DrawingBrush TileMode="Tile"
+                                                  Viewport="0,0,10,10"
+                                                  ViewportUnits="Absolute">
+                                        <DrawingBrush.Drawing>
+                                            <DrawingGroup>
+                                                <GeometryDrawing Brush="White">
+                                                    <GeometryDrawing.Geometry>
+                                                        <RectangleGeometry Rect="0,0 100,100" />
+                                                    </GeometryDrawing.Geometry>
+                                                </GeometryDrawing>
+                                                <GeometryDrawing Brush="LightGray">
+                                                    <GeometryDrawing.Geometry>
+                                                        <GeometryGroup>
+                                                            <RectangleGeometry Rect="0,0 50,50" />
+                                                            <RectangleGeometry Rect="50,50 50,50" />
+                                                        </GeometryGroup>
+                                                    </GeometryDrawing.Geometry>
+                                                </GeometryDrawing>
+                                            </DrawingGroup>
+                                        </DrawingBrush.Drawing>
+                                    </DrawingBrush>
+                                </Rectangle.Fill>
+                            </Rectangle>
+
+                            <Rectangle HorizontalAlignment="Stretch"
+                                       VerticalAlignment="Stretch"
+                                       Fill="{Binding RelativeSource={RelativeSource TemplatedParent},
+                                                      Path=SelectedColour,
+                                                      Converter={StaticResource ColourToSolidBrushConverter}}" />
+
+                            <ToggleButton Name="ToggleButton"
+                                          Grid.ColumnSpan="2"
+                                          Background="Transparent"
+                                          BorderBrush="{TemplateBinding Control.BorderBrush}"
+                                          BorderThickness="0,0,0,0"
+                                          Focusable="False"
+                                          IsChecked="{Binding Path=IsDropDownOpen,
+                                                              Mode=TwoWay,
+                                                              RelativeSource={RelativeSource TemplatedParent}}"
+                                          Padding="0,0,0,0" />
+
+                            <Border Name="ArrowBorder"
+                                    Grid.Column="2"
+                                    Background="{TemplateBinding Control.Background}"
+                                    BorderBrush="{TemplateBinding Control.BorderBrush}"
+                                    BorderThickness="0"
+                                    IsHitTestVisible="False">
+                                <Path Name="Arrow"
+                                      Margin="0"
+                                      HorizontalAlignment="Center"
+                                      VerticalAlignment="Center"
+                                      Data="{StaticResource DownArrowGeometry}"
+                                      Fill="{ext:ThemeResource ContentGlyphKey}"
+                                      IsHitTestVisible="False" />
+                            </Border>
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="UIElement.IsMouseOver" Value="True">
+                            <Setter Property="Control.BorderBrush"
+                                    Value="{ext:ThemeResource ContentBorderHoverKey}" />
+                            <Setter Property="Control.Background"
+                                    Value="{ext:ThemeResource InputBackgroundHoverKey}" />
+                            <Setter TargetName="ArrowBorder"
+                                    Property="Border.BorderThickness"
+                                    Value="1,0,0,0" />
+                            <Setter TargetName="ArrowBorder"
+                                    Property="Border.BorderBrush"
+                                    Value="{ext:ThemeResource ContentBackgroundPressedKey}" />
+                            <Setter TargetName="ArrowBorder"
+                                    Property="Border.Background"
+                                    Value="{ext:ThemeResource ContentBackgroundHoverKey}" />
+                            <Setter TargetName="Arrow"
+                                    Property="Shape.Fill"
+                                    Value="{ext:ThemeResource ContentGlyphHoverKey}" />
+                        </Trigger>
+                        <Trigger Property="UIElement.IsKeyboardFocusWithin" Value="True">
+                            <Setter TargetName="Arrow"
+                                    Property="Shape.Fill"
+                                    Value="{ext:ThemeResource ContentGlyphHoverKey}" />
+                        </Trigger>
+                        <Trigger Property="IsDropDownOpen" Value="True">
+                            <Setter Property="Control.BorderBrush"
+                                    Value="{ext:ThemeResource ContentBorderPressedKey}" />
+                            <Setter Property="Control.Background"
+                                    Value="{ext:ThemeResource InputBackgroundPressedKey}" />
+                            <Setter TargetName="ArrowBorder"
+                                    Property="Border.BorderThickness"
+                                    Value="1,0,0,0" />
+                            <Setter TargetName="ArrowBorder"
+                                    Property="Border.BorderBrush"
+                                    Value="{ext:ThemeResource ContentBorderPressedKey}" />
+                            <Setter TargetName="ArrowBorder"
+                                    Property="Border.Background"
+                                    Value="{ext:ThemeResource ContentBackgroundPressedKey}" />
+                            <Setter TargetName="Arrow"
+                                    Property="Shape.Fill"
+                                    Value="{ext:ThemeResource ContentGlyphPressedKey}" />
+                        </Trigger>
+                        <Trigger Property="UIElement.IsEnabled" Value="False">
+                            <Setter Property="TextElement.Foreground"
+                                    Value="{ext:ThemeResource ContentTextInactiveKey}" />
+                            <Setter Property="Control.Background"
+                                    Value="{ext:ThemeResource ContentBackgroundInactiveKey}" />
+                            <Setter Property="Control.BorderBrush"
+                                    Value="{ext:ThemeResource ContentBorderInactiveKey}" />
+                            <Setter TargetName="Arrow"
+                                    Property="Shape.Fill"
+                                    Value="{ext:ThemeResource ContentGlyphInactiveKey}" />
+                        </Trigger>
+                        <Trigger Property="IsReadOnly" Value="True">
+                            <Setter Property="Control.Foreground"
+                                    Value="{ext:ThemeResource ContentTextInactiveKey}" />
+                            <Setter TargetName="Arrow"
+                                    Property="Fill"
+                                    Value="{ext:ThemeResource ContentTextInactiveKey}" />
+                            <Setter TargetName="ToggleButton"
+                                    Property="IsEnabled"
+                                    Value="False" />
+                            <Setter TargetName="ArrowBorder"
+                                    Property="Border.BorderThickness"
+                                    Value="0,0,0,0" />
+                            <Setter TargetName="ArrowBorder"
+                                    Property="Border.Background"
+                                    Value="Transparent" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

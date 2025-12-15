@@ -1,0 +1,856 @@
+
+@@Overview
+* Origin Of Module Name *
+CrBody is short for CReature BODY.
+
+* Overview *
+CrBody contains the IK system which provides support for reaching for objects,
+turning the head and spine towards objects, and locking the feet during stride
+to prevent footskate or to adjust for uneven terrain.
+
+@@Components
+Here's a table listing the primary components of this module.
+
+@@Relationships
+Insert text with inheritance and dependency info for the
+classes in this library.  Ideally, include UML diagrams
+(as a GIF) followed by any additional explanations.
+
+##BEGIN COMMAND-LINE-SECTION is automatically generated - do not edit this section!
+##END COMMAND-LINE-SECTION is automatically generated - do not edit this section!
+
+@@Working Examples
+##BEGIN SAMPLES-SECTION is automatically generated - do not edit this section!
+@@IK Body Sample
+<GROUP Working Examples>
+
+This sample shows how to use the IK system to look at and pick up objects.
+The sample is broken into several steps:
+1. Initialize the IK system
+2. Update the IK goals every frame
+3. Execute the solvers
+
+* Initialize the IK system *
+Create the core IK objects
+<CODE>
+
+
+// Create a crIKBodyHumanoid to bind our IK system onto a human skeleton
+m_Body = new crIKBodyHumanoid();
+
+// Initialize the crIKBodyHumanoid using the default R* San Diego bone names
+if(!m_Body->InitByDefaultNames(skelData))
+{
+Quitf("Couldn't initialize skeleton body!");
+}
+
+// Create the crKinematics object which stores our IK solvers and goals
+m_IK = new crKinematics();
+
+// Initialize the crKinematics object with our skeleton definition and body definition
+m_IK->Init(skeleton, *m_Body);
+
+</CODE>
+Create solvers for the head, spine, and arm
+<CODE>
+
+m_IK->CreateSolverForBodyPart(crIKBodyHumanoid::IK_HUMANOID_PART_HEAD,      crIKSolverBase::IK_SOLVER_TYPE_SIMPLE_HEAD);
+m_IK->CreateSolverForBodyPart(crIKBodyHumanoid::IK_HUMANOID_PART_SPINE,     crIKSolverBase::IK_SOLVER_TYPE_SIMPLE_SPINE);
+m_IK->CreateSolverForBodyPart(crIKBodyHumanoid::IK_HUMANOID_PART_ARM_LEFT,  crIKSolverBase::IK_SOLVER_TYPE_GLEICHER_LIMB);
+
+</CODE>
+Set some default values for the sample
+<CODE>
+
+
+// Use some sane default values for the head and spine acceleration and speed
+m_MaxHeadSpeed = 5.0f * PI;
+m_MaxHeadAccel = 30.0f * PI;
+m_MaxSpineSpeed = 5.0f * PI;
+m_MaxSpineAccel = 30.0f * PI;
+
+// Set a good default for the amount of the head turn that should be done with the spine
+m_SpineRatio = 0.25f;
+
+</CODE>
+
+* Update the IK goals every frame *
+Update the head goal
+<CODE>
+
+crIKGoal& headGoal = m_IK->GetGoalForBodyPart(crIKBodyHumanoid::IK_HUMANOID_PART_HEAD);
+
+// Set blend ratio (head is always at 100% in this sample)
+headGoal.SetBlend(m_EnableHead ? 1.f : 0.f);
+
+if (m_EnableHead)
+{
+// Set the look at goal position
+headGoal.SetPrimaryPosition(m_GoalPos);
+
+// Set the max speed and acceleration
+m_Body->GetHead()->SetMaxAngularAcceleration(m_MaxHeadAccel);
+m_Body->GetHead()->SetMaxAngularVelocity(m_MaxHeadSpeed);
+}
+
+// Set whether to enforce the joint limits specified in the skeleton data
+m_IK->GetSolverForBodyPart(crIKBodyHumanoid::IK_HUMANOID_PART_HEAD)->EnforceLimits(m_EnableLimits);
+
+
+</CODE>
+Update the spine goal
+<CODE>
+
+crIKGoal& spineGoal = m_IK->GetGoalForBodyPart(crIKBodyHumanoid::IK_HUMANOID_PART_SPINE);
+
+// Set blend ratio (head is always at max spine ratio in this sample)
+spineGoal.SetBlend(m_EnableSpine ? m_SpineRatio : 0.0f);
+
+if (m_EnableSpine)
+{
+// Set the look at goal position
+spineGoal.SetPrimaryPosition(m_GoalPos);
+
+// Set the max speed and acceleration
+m_Body->GetSpine()->SetMaxAngularAcceleration(m_MaxSpineAccel);
+m_Body->GetSpine()->SetMaxAngularVelocity(m_MaxSpineSpeed);
+}
+
+// Set whether to enforce the joint limits specified in the skeleton data
+m_IK->GetSolverForBodyPart(crIKBodyHumanoid::IK_HUMANOID_PART_SPINE)->EnforceLimits(m_EnableLimits);
+
+
+</CODE>
+Update the arm goal
+<CODE>
+
+crIKGoal& armGoal = m_IK->GetGoalForBodyPart(crIKBodyHumanoid::IK_HUMANOID_PART_ARM_LEFT);
+
+if (m_EnableArm)
+{
+// Calculate the IK solution blend ratio
+
+float ikStart = Lerp(blend, m_StartFrame[idx0], m_StartFrame[idx1]);
+float ikEnd = Lerp(blend, m_EndFrame[idx0], m_EndFrame[idx1]);
+
+float ikBlend = 1.f;
+if((m_AnimTime*30.f) < ikStart)
+{
+ikBlend = BellInOut(0.5f+fabs((m_AnimTime*30.f) - ikStart) / (m_BlendInFrames*2.f));
+}
+else if((m_AnimTime*30.f) > ikEnd)
+{
+ikBlend = BellInOut(0.5f+fabs((m_AnimTime*30.f) - ikEnd) / (m_BlendOutFrames*2.f));
+}
+
+armGoal.SetBlend(ikBlend);
+
+// Set the position to reach for
+armGoal.SetPrimaryPosition(m_GoalPos);
+
+// Set the desired hand orientation
+if (m_EnableHand)
+{
+Quaternion q;
+q.FromEulers(m_GoalRotInDegs * DtoR);
+armGoal.SetOrientation(q);
+}
+else
+{
+armGoal.SetUseOrientation(false);
+}
+}
+else
+{
+armGoal.SetBlend(0.0f);
+}
+
+// Set whether to enforce the joint limits specified in the skeleton data
+m_IK->GetSolverForBodyPart(crIKBodyHumanoid::IK_HUMANOID_PART_ARM_LEFT)->EnforceLimits(m_EnableLimits);
+
+
+</CODE>
+
+
+* Execute the solvers *
+Do it
+<CODE>
+
+
+// Execute all of the IK solvers
+sysTimer timer;
+timer.Reset();
+m_IK->Update(TIME.GetSeconds());
+m_TotalTime += timer.GetMsTime();
+
+if ((++m_Frames % 100) == 0)
+{
+Printf("%f\\n", m_TotalTime / m_Frames);
+}
+}
+
+</CODE>
+
+
+@@IK FootSkate Sample
+<GROUP Working Examples>
+
+This sample shows how to clean up footskate using the IK system.
+It takes a walk cycle, and simulates footskate by introducing a
+deliberate offset into the root translation.  It uses the Gleicher
+IK solver to correct for the right foot sliding as a result.
+The sample is broken into several steps:
+1. Initialize the IK system
+2. Update the IK goals every frame
+3. Execute the solvers
+
+* Initialize the IK system *
+Create the core IK objects
+<CODE>
+
+
+// Create a crIKBodyHumanoid to bind our IK system onto a human skeleton
+m_Body = new crIKBodyHumanoid();
+
+// Initialize the crIKBodyHumanoid using the default R* San Diego bone names
+if(!m_Body->InitByDefaultNames(skelData))
+{
+Quitf("Couldn't initialize skeleton body!");
+}
+
+// Create the crKinematics object which stores our IK solvers and goals
+m_IK = new crKinematics();
+
+// Initialize the crKinematics object with our skeleton definition and body definition
+m_IK->Init(skeleton, *m_Body);
+
+// Create solvers for the right leg
+m_IK->CreateSolverForBodyPart(crIKBodyHumanoid::IK_HUMANOID_PART_LEG_RIGHT, crIKSolverBase::IK_SOLVER_TYPE_GLEICHER_LIMB);
+
+</CODE>
+
+* Update the IK goals every frame *
+Update the stride state machine
+<CODE>
+
+
+if(frame < m_IKStartFrame)
+{
+m_State = STATE_NONE;
+}
+
+switch(m_State)
+{
+case STATE_NONE:
+// When the foot is in the air, we set blending to 0
+goal.SetBlend(0.f);
+if(frame >= m_IKStartFrame)
+{
+m_State = STATE_IK_START;
+goal.SetBalance(0.f);
+}
+break;
+
+case STATE_IK_START:
+// Until the foot hits the ground, the position of the goals is
+// set to the current position of the feet.  At this point it is blending
+// into the proper foot roll and nothing else.
+goal.SetPrimaryPosition(skeleton.GetGlobalMtx(*leg.GetAppendageBone()).d);
+goal.SetSecondaryPosition(skeleton.GetGlobalMtx(*leg.GetAppendageTipBone()).d);
+goal.SetOrientation(qSurface);
+
+// Adjust blending from 0 at the IK start frame to 1 at the heel contact frame
+if(frame >= m_HeelContactFrame)
+{
+m_State = STATE_HEEL_CONTACT;
+goal.SetBlend(1.f);
+}
+else
+{
+goal.SetBlend((frame - m_IKStartFrame) / (m_HeelContactFrame - m_IKStartFrame));
+}
+break;
+
+case STATE_HEEL_CONTACT:
+// Once the heel has contacted the ground the heel goal is fixed at the contact point
+// and the toe goal is set to the same relative position to the heel as is was in the animation
+goal.SetSecondaryPosition(skeleton.GetGlobalMtx(*leg.GetAppendageTipBone()).d - (skeleton.GetGlobalMtx(*leg.GetAppendageBone()).d - goal.GetPrimaryPosition()));
+
+// The balance represents where the weight is distributed on the foot.
+// When walking the foot supports the weight initially on the heel (balance = 0),
+// then the entire foot (balance = 0.5), and finally on the ball of the foot (balance = 1).
+if(frame >= m_ToeContactFrame)
+{
+m_State = STATE_TOE_CONTACT;
+goal.SetBalance(0.5f);
+}
+else
+{
+goal.SetBalance(0.5f * (frame - m_HeelContactFrame) / (m_ToeContactFrame - m_HeelContactFrame));
+}
+break;
+
+case STATE_TOE_CONTACT:
+// The balance represents where the weight is distributed on the foot.
+// When walking the foot supports the weight initially on the heel (balance = 0),
+// then the entire foot (balance = 0.5), and finally on the ball of the foot (balance = 1).
+if(frame >= m_HeelReleaseFrame)
+{
+m_State = STATE_HEEL_RELEASE;
+goal.SetBalance(1.f);
+}
+else
+{
+goal.SetBalance(0.5f + 0.5f * (frame - m_ToeContactFrame) / (m_HeelReleaseFrame - m_ToeContactFrame));
+}
+break;
+
+case STATE_HEEL_RELEASE:
+if(frame >= m_ToeReleaseFrame)
+{
+m_State = STATE_TOE_RELEASE;
+}
+break;
+
+case STATE_TOE_RELEASE:
+// Adjust blending from 1 at the at the heel release frame to 0 at the IK stop frame
+goal.SetBlend(1.f - (frame - m_ToeReleaseFrame) / (m_IKStopFrame - m_ToeReleaseFrame));
+if(frame >= m_IKStopFrame)
+{
+goal.SetBlend(0.f);
+m_State = STATE_IK_STOP;
+}
+break;
+
+case STATE_IK_STOP:
+break;
+
+default:
+m_State = STATE_NONE;
+break;
+}
+
+</CODE>
+
+
+* Execute the solvers *
+Do it
+<CODE>
+
+
+if(m_EnableIK)
+{
+goal.SetUseOrientation(m_AlignRoll);
+
+skeleton.Update();
+
+m_IK->Update();
+
+skeleton.Update();
+}
+
+</CODE>
+
+
+@@IK Horse Sample
+<GROUP Working Examples>
+
+This sample shows how to use the IK system make a horse walk
+over objects and look at stuff.
+The sample is broken into several steps:
+1. Initialize the IK system
+2. Update the IK goals every frame
+3. Execute the solvers
+
+* Initialize the IK system *
+Create the core IK objects
+<CODE>
+
+
+// Create a crIKBodyQuadruped to bind our IK system onto a horse skeleton
+m_Body = new crIKBodyQuadruped();
+
+// Create bone finders for the horse skeleton
+const char* s_HorseArmBoneNames[] = { "spine+", "clavicle", "arm", 0, "elbow", 0, "nail", 0 };
+const char* s_HorseLegBoneNames[] = { "spine", "pelvis", "hip", 0, "knee", 0, "toe", 0 };
+
+crIKBodyBoneFinderByName findSpine(crIKBodyBoneFinderByName::sm_DefaultSpineBoneNames, crIKSpine::IK_SPINE_BONE_NUM);
+crIKBodyBoneFinderByName findHead(crIKBodyBoneFinderByName::sm_DefaultHeadBoneNames, crIKHead::IK_HEAD_BONE_NUM);
+crIKBodyBoneFinderByName findArm(s_HorseArmBoneNames, crIKArm::IK_ARM_BONE_NUM);
+crIKBodyBoneFinderByName findLeg(s_HorseLegBoneNames, crIKLeg::IK_LEG_BONE_NUM);
+
+// Initialize the crIKBodyHumanoid using the default R* North bone names
+atArray<const crIKBodyBoneFinder*> finders;
+finders.Reserve(6);
+finders.Append() = &findSpine;
+finders.Append() = &findHead;
+finders.Append() = &findArm;
+finders.Append() = &findArm;
+finders.Append() = &findLeg;
+finders.Append() = &findLeg;
+
+if(!m_Body->Init(skelData, finders))
+{
+Quitf("Couldn't initialize skeleton body!");
+}
+
+// Create the crKinematics object which stores our IK solvers and goals
+m_IK = new crKinematics();
+
+// Initialize the crKinematics object with our skeleton definition and body definition
+m_IK->Init(skeleton, *m_Body);
+
+</CODE>
+Create solvers for the head, spine, and legs
+<CODE>
+
+m_IK->CreateSolverForBodyPart(crIKBodyQuadruped::IK_QUADRUPED_PART_HEAD, crIKSolverBase::IK_SOLVER_TYPE_SIMPLE_HEAD);
+m_IK->CreateSolverForBodyPart(crIKBodyQuadruped::IK_QUADRUPED_PART_SPINE, crIKSolverBase::IK_SOLVER_TYPE_SIMPLE_SPINE);
+m_IK->CreateSolverForBodyPart(crIKBodyQuadruped::IK_QUADRUPED_PART_LEG_FRONT_RIGHT, crIKSolverBase::IK_SOLVER_TYPE_GLEICHER_LIMB);
+m_IK->CreateSolverForBodyPart(crIKBodyQuadruped::IK_QUADRUPED_PART_LEG_FRONT_LEFT, crIKSolverBase::IK_SOLVER_TYPE_GLEICHER_LIMB);
+m_IK->CreateSolverForBodyPart(crIKBodyQuadruped::IK_QUADRUPED_PART_LEG_BACK_LEFT, crIKSolverBase::IK_SOLVER_TYPE_GLEICHER_LIMB);
+m_IK->CreateSolverForBodyPart(crIKBodyQuadruped::IK_QUADRUPED_PART_LEG_BACK_RIGHT, crIKSolverBase::IK_SOLVER_TYPE_GLEICHER_LIMB);
+
+</CODE>
+Set some default values for the sample
+<CODE>
+
+
+// Use some sane default values for the head and spine acceleration and speed
+m_MaxHeadSpeed = 5.0f * PI;
+m_MaxHeadAccel = 30.0f * PI;
+m_MaxSpineSpeed = 5.0f * PI;
+m_MaxSpineAccel = 30.0f * PI;
+
+// Set a good default for the amount of the head turn that should be done with the spine
+m_SpineRatio = 0.25f;
+
+</CODE>
+
+* Update the IK goals every frame *
+Update the head goal
+<CODE>
+
+crIKGoal& headGoal = m_IK->GetGoalForBodyPart(crIKBodyQuadruped::IK_QUADRUPED_PART_HEAD);
+
+// Set blend ratio (head is always at 100% in this sample)
+headGoal.SetBlend(m_EnableHead ? 1.f : 0.f);
+
+if (m_EnableHead)
+{
+// Set the look at goal position
+headGoal.SetPrimaryPosition(m_GoalPos);
+
+// Set the max speed and acceleration
+m_Body->GetHead()->SetMaxAngularAcceleration(m_MaxHeadAccel);
+m_Body->GetHead()->SetMaxAngularVelocity(m_MaxHeadSpeed);
+}
+
+// Set whether to enforce the joint limits specified in the skeleton data
+m_IK->GetSolverForBodyPart(crIKBodyQuadruped::IK_QUADRUPED_PART_HEAD)->EnforceLimits(m_EnableLimits);
+
+
+</CODE>
+Update the spine goal
+<CODE>
+
+crIKGoal& spineGoal = m_IK->GetGoalForBodyPart(crIKBodyQuadruped::IK_QUADRUPED_PART_SPINE);
+
+// Set blend ratio (head is always at max spine ratio in this sample)
+spineGoal.SetBlend(m_EnableSpine ? m_SpineRatio : 0.0f);
+
+if (m_EnableSpine)
+{
+// Set the look at goal position
+spineGoal.SetPrimaryPosition(m_GoalPos);
+
+// Set the max speed and acceleration
+m_Body->GetSpine()->SetMaxAngularAcceleration(m_MaxSpineAccel);
+m_Body->GetSpine()->SetMaxAngularVelocity(m_MaxSpineSpeed);
+}
+
+// Set whether to enforce the joint limits specified in the skeleton data
+m_IK->GetSolverForBodyPart(crIKBodyQuadruped::IK_QUADRUPED_PART_SPINE)->EnforceLimits(m_EnableLimits);
+
+
+</CODE>
+Update the arm goal
+<CODE>
+
+crIKGoal& armGoal = m_IK->GetGoalForBodyPart(crIKBodyQuadruped::IK_QUADRUPED_PART_LEG_FRONT_RIGHT);
+
+// Set blend ratio (arm is always at max spine ratio in this sample)
+armGoal.SetBlend(m_EnableArm ? 1.0f : 0.0f);
+
+if (m_EnableArm)
+{
+Matrix34 anklePos;
+skeleton.GetAuthoredGlobalMtx(*m_Body->GetLeg(crIKBodyQuadruped::IK_QUADRUPED_LEG_FRONT_RIGHT)->GetAppendageBone(), anklePos);
+anklePos.d.y += 0.25f;
+armGoal.SetPrimaryPosition(anklePos.d);
+m_GoalPos = anklePos.d;
+
+// Set the desired hoof orientation
+if (m_EnableHand)
+{
+Quaternion q;
+q.FromEulers(m_GoalRotInDegs * DtoR);
+armGoal.SetOrientation(q);
+}
+else
+{
+armGoal.SetUseOrientation(false);
+}
+}
+
+// Set whether to enforce the joint limits specified in the skeleton data
+m_IK->GetSolverForBodyPart(crIKBodyQuadruped::IK_QUADRUPED_PART_LEG_FRONT_RIGHT)->EnforceLimits(m_EnableLimits);
+
+
+</CODE>
+
+
+* Execute the solvers *
+Do it
+<CODE>
+
+
+// Execute all of the IK solvers
+m_IK->Update(TIME.GetSeconds());
+}
+
+if (GetPlay())
+{
+m_AnimTime += TIME.GetSeconds()*GetPlaybackRate();
+
+if(m_AnimTime > m_Animations[1]->GetDuration())
+{
+m_AnimTime = 0.f;
+}
+}
+}
+
+void UpdateMouse()
+{
+if((ioMouse::GetButtons() & (ioMouse::MOUSE_LEFT|ioMouse::MOUSE_RIGHT)) == (ioMouse::MOUSE_LEFT|ioMouse::MOUSE_RIGHT))
+{
+Vector3 mouseScreen, mouseFar;
+grcWorldIdentity();
+grcViewport::GetCurrent()->ReverseTransform(
+static_cast<float>(ioMouse::GetX()), static_cast<float>(ioMouse::GetY()),
+mouseScreen, mouseFar);
+
+grcWorldIdentity();
+grcBegin(drawLines,2);
+grcVertex3fv(&mouseScreen[0]);
+grcVertex3fv(&mouseFar[0]);
+grcEnd();
+
+Vector3 direction;
+direction.Subtract(mouseFar, mouseScreen);
+direction.Normalize();
+
+Vector4 plane;
+plane.ComputePlane(m_GoalPos, Vector3(0.f, 0.f, 1.f));
+
+float t;
+if(geomSegments::CollideRayPlane(mouseScreen, direction, plane, &t))
+{
+m_GoalPos = mouseScreen + direction * t;
+}
+}
+}
+
+void DrawClient()
+{
+craSampleManager::DrawClient();
+
+
+if (1)
+{
+Quaternion q;
+q.FromEulers(m_GoalRotInDegs * DtoR);
+DrawIKGoal(Situation(q, m_GoalPos));
+}
+
+UpdateMouse();
+}
+
+void DrawIKGoal(const Situation& goal)
+{
+Matrix34 m;
+goal.ToMatrix34(m);
+grcWorldMtx(m);
+
+float offset = 0.1f;
+
+grcBindTexture(NULL);
+grcState::SetLightingMode(grclmNone);
+grcColor(Color_white);
+
+grcBegin(drawLines, 2);
+grcVertex3f(Vector3(-offset, 0.f, 0.f));
+grcVertex3f(Vector3(offset, 0.f, 0.f));
+grcEnd();
+
+grcBegin(drawLines, 2);
+grcVertex3f(Vector3(0.f, -offset, 0.f));
+grcVertex3f(Vector3(0.f, offset, 0.f));
+grcEnd();
+
+grcBegin(drawLines, 2);
+grcVertex3f(Vector3(0.f, 0.f, -offset));
+grcVertex3f(Vector3(0.f, 0.f, offset));
+grcEnd();
+}
+
+private:
+crAnimation*			m_Animations[NUM_ANIMATIONS];
+crAnimFrame*			m_FrameA;
+crAnimFrame*			m_FrameB;
+float				m_AnimTime;
+
+Vector3 m_GoalPos;
+Vector3 m_GoalRotInDegs;
+
+float m_Height[NUM_ANIMATIONS];
+float m_StartFrame[NUM_ANIMATIONS];
+float m_EndFrame[NUM_ANIMATIONS];
+float m_BlendInFrames;
+float m_BlendOutFrames;
+
+float m_MaxHeadSpeed;
+float m_MaxHeadAccel;
+float m_MaxSpineSpeed;
+float m_MaxSpineAccel;
+
+float m_SpineRatio;
+
+crIKBodyQuadruped* m_Body;
+crKinematics* m_IK;
+bool m_EnableIK;
+bool m_EnableLimits;
+bool m_EnableHead;
+bool m_EnableSpine;
+bool m_EnableArm;
+bool m_EnableHand;
+bool m_EnableLegs;
+};
+
+// main application
+int Main()
+{
+craSampleIKHorse sampleCra;
+sampleCra.Init("sample_cranimation\\\\HorseSkel");
+
+sampleCra.UpdateLoop();
+
+sampleCra.Shutdown();
+
+return 0;
+}
+</CODE>
+
+
+@@IK Body North Sample
+<GROUP Working Examples>
+
+This sample shows how to use the IK system to look at and pick up objects
+using the R* North skeleton.
+The sample is broken into several steps:
+1. Initialize the IK system
+2. Update the IK goals every frame
+3. Execute the solvers
+
+* Initialize the IK system *
+Create the core IK objects
+<CODE>
+
+
+// Create a crIKBodyHumanoid to bind our IK system onto a human skeleton
+m_Body = new crIKBodyHumanoid();
+
+// Create bone finders for the North skeleton
+const char* s_NorthArmBoneNames[] = { "spine+", "clavicle", "upperarm", 0, "forearm", 0, "hand", 0 };
+const char* s_NorthLegBoneNames[] = { "spine", "pelvis", "thigh", 0, "calf", 0, "foot", "toe" };
+
+crIKBodyBoneFinderByName findSpine(crIKBodyBoneFinderByName::sm_DefaultSpineBoneNames, crIKSpine::IK_SPINE_BONE_NUM);
+crIKBodyBoneFinderByName findHead(crIKBodyBoneFinderByName::sm_DefaultHeadBoneNames, crIKHead::IK_HEAD_BONE_NUM);
+crIKBodyBoneFinderByName findArm(s_NorthArmBoneNames, crIKArm::IK_ARM_BONE_NUM);
+crIKBodyBoneFinderByName findLeg(s_NorthLegBoneNames, crIKLeg::IK_LEG_BONE_NUM);
+
+// Initialize the crIKBodyHumanoid using the default R* North bone names
+atArray<const crIKBodyBoneFinder*> finders;
+finders.Reserve(6);
+finders.Append() = &findSpine;
+finders.Append() = &findHead;
+finders.Append() = &findArm;
+finders.Append() = &findArm;
+finders.Append() = &findLeg;
+finders.Append() = &findLeg;
+
+if(!m_Body->Init(skelData, finders))
+{
+Quitf("Couldn't initialize skeleton body!");
+}
+
+// Create the crKinematics object which stores our IK solvers and goals
+m_IK = new crKinematics();
+
+// Initialize the crKinematics object with our skeleton definition and body definition
+m_IK->Init(skeleton, *m_Body);
+
+// Create solvers for the head, spine, and arm
+m_IK->CreateSolverForBodyPart(crIKBodyHumanoid::IK_HUMANOID_PART_HEAD, crIKSolverBase::IK_SOLVER_TYPE_SIMPLE_HEAD);
+m_IK->CreateSolverForBodyPart(crIKBodyHumanoid::IK_HUMANOID_PART_SPINE, crIKSolverBase::IK_SOLVER_TYPE_SIMPLE_SPINE);
+m_IK->CreateSolverForBodyPart(crIKBodyHumanoid::IK_HUMANOID_PART_ARM_RIGHT, crIKSolverBase::IK_SOLVER_TYPE_ITERATIVE_LIMB);
+
+</CODE>
+Fix the axes to work with the North skeleton orientation
+<CODE>
+
+
+// Specify the up and forward axes for the spine
+m_Body->GetSpine()->SetUpAxis(Vector3(1.f,0.f,0.f));
+m_Body->GetSpine()->SetFwdAxis(Vector3(0.f,1.f,0.f));
+
+// Specify the up and forward axes for the head
+m_Body->GetHead()->SetUpAxis(Vector3(1.f,0.f,0.f));
+m_Body->GetHead()->SetFwdAxis(Vector3(0.f,1.f,0.f));
+
+// Specify the bend axis for the arm (the normal to the plane of the upper and lower arm)
+m_Body->GetArm(crIKBodyHumanoid::IK_HUMANOID_LIMB_RIGHT)->SetBendAxis(Vector3(0.f,0.f,1.f));
+
+</CODE>
+Set some default values for the sample
+<CODE>
+
+
+// Use some sane default values for the head and spine acceleration and speed
+m_MaxHeadSpeed = 5.0f * PI;
+m_MaxHeadAccel = 30.0f * PI;
+m_MaxSpineSpeed = 5.0f * PI;
+m_MaxSpineAccel = 30.0f * PI;
+
+// Set a good default for the amount of the head turn that should be done with the spine
+m_SpineRatio = 0.25f;
+
+</CODE>
+
+* Update the IK goals every frame *
+Update the head goal
+<CODE>
+
+crIKGoal& headGoal = m_IK->GetGoalForBodyPart(crIKBodyHumanoid::IK_HUMANOID_PART_HEAD);
+
+// Set blend ratio (head is always at 100% in this sample)
+headGoal.SetBlend(m_EnableHead ? 1.f : 0.f);
+
+if (m_EnableHead)
+{
+// Set the look at goal position
+headGoal.SetPrimaryPosition(m_GoalPos);
+
+// Set the max speed and acceleration
+m_Body->GetHead()->SetMaxAngularAcceleration(m_MaxHeadAccel);
+m_Body->GetHead()->SetMaxAngularVelocity(m_MaxHeadSpeed);
+}
+
+// Set whether to enforce the joint limits specified in the skeleton data
+m_IK->GetSolverForBodyPart(crIKBodyHumanoid::IK_HUMANOID_PART_HEAD)->EnforceLimits(m_EnableLimits);
+
+
+</CODE>
+Update the spine goal
+<CODE>
+
+crIKGoal& spineGoal = m_IK->GetGoalForBodyPart(crIKBodyHumanoid::IK_HUMANOID_PART_SPINE);
+
+// Set blend ratio (head is always at max spine ratio in this sample)
+spineGoal.SetBlend(m_EnableSpine ? m_SpineRatio : 0.0f);
+
+if (m_EnableSpine)
+{
+// Set the look at goal position
+spineGoal.SetPrimaryPosition(m_GoalPos);
+
+// Set the max speed and acceleration
+m_Body->GetSpine()->SetMaxAngularAcceleration(m_MaxSpineAccel);
+m_Body->GetSpine()->SetMaxAngularVelocity(m_MaxSpineSpeed);
+}
+
+// Set whether to enforce the joint limits specified in the skeleton data
+m_IK->GetSolverForBodyPart(crIKBodyHumanoid::IK_HUMANOID_PART_SPINE)->EnforceLimits(m_EnableLimits);
+
+
+</CODE>
+Update the arm goal
+<CODE>
+
+crIKGoal& armGoal = m_IK->GetGoalForBodyPart(crIKBodyHumanoid::IK_HUMANOID_PART_ARM_RIGHT);
+
+if (m_EnableArm)
+{
+// Set the blend ratio
+armGoal.SetBlend(1);
+
+// Set the position to reach for
+armGoal.SetPrimaryPosition(m_GoalPos);
+
+// Set the desired hand orientation
+if (m_EnableHand)
+{
+armGoal.SetUseOrientation(true);
+}
+else
+{
+armGoal.SetUseOrientation(false);
+}
+
+crIKSolverIterativeLimb* solver = dynamic_cast<crIKSolverIterativeLimb*>(m_IK->GetSolverForBodyPart(crIKBodyHumanoid::IK_HUMANOID_PART_ARM_RIGHT));
+if (solver)
+solver->SetMaxIterations(m_NumIter);
+}
+else
+{
+armGoal.SetBlend(0.0f);
+}
+
+// Set whether to enforce the joint limits specified in the skeleton data
+m_IK->GetSolverForBodyPart(crIKBodyHumanoid::IK_HUMANOID_PART_ARM_RIGHT)->EnforceLimits(m_EnableLimits);
+
+
+</CODE>
+
+
+* Execute the solvers *
+Do it
+<CODE>
+
+
+// Execute all of the IK solvers
+#if IKDEBUG
+grcBatcher::SetCurrent(&m_Batcher);
+#endif
+m_IK->Update(TIME.GetSeconds());
+#if IKDEBUG
+grcBatcher::SetCurrent(NULL);
+#endif
+}
+
+</CODE>
+Update procedural roll bones
+<CODE>
+
+UpdateRollBone(skeleton,	Neck,		Neck_Roll,			X_AXIS,		1.0f, false);
+UpdateRollBone(skeleton,	L_Forearm,	L_ForeTwist,		X_AXIS,		1.0f, false);
+UpdateRollBone(skeleton,	R_Forearm,	R_ForeTwist,		X_AXIS,		1.0f, false);
+UpdateRollBone(skeleton,	L_UpperArm,	L_UpperArmRoll,		X_AXIS,		0.5f, true);
+UpdateRollBone(skeleton,	R_UpperArm,	R_UpperArmRoll,		X_AXIS,		0.5f, true);
+
+skeleton.Update();
+
+</CODE>
+
+
+##END SAMPLES-SECTION is automatically generated - do not edit this section!

@@ -1,0 +1,55 @@
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>void Vector3::Lerp(float, Vector3Param)  [ADDED]</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>atl/messagequeue.h and atMessageQueue are now system/messagequeue.h and sysMessageQueue.  ipcSignalSemaEx is removed.  Must call sysMessageQueue::Attach with the thread id of your worker thread before you can submit any requests.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>sysTaskManager::WaitMultiple now has a third parameter which indicates whether you want to wait for all (true) or any (false) tasks to finish.  The old behavior was always "true".<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Attach is now superfluous, but I'm leaving it in for now until I'm sure everything works.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New commands which manipulate the TEXT_LABEL passed in by reference as their first parameter:<br><br>NATIVE PROC CLEAR_TEXT_LABEL(TEXT_LABEL &TL)<br>NATIVE PROC APPEND_STRING(TEXT_LABEL &TL,STRING V)<br>NATIVE PROC APPEND_INT(TEXT_LABEL &TL,INT V)<br>NATIVE PROC APPEND_FLOAT(TEXT_LABEL &TL,FLOAT V)<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>grcTextureFactory::CreateRenderTarget's last parameter is still optional but it changed type.  If you have code that used useFloat=true, you will need to change it to:<br><br>grcTextureFactory::CreateParams params;<br>params.UseFloat = true;<br>m_Target = CreateRenderTarget(....,& params);<br><br>Since it's a virtual function I could not overload it for backward compatibility.  Look, a paragraph symbol: &para; Got that by accident when punching in the sample snippet above.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New functions:<br>	navMeshPolygon::GetVertices2D()<br>	navMeshChunk::GetPosition2D()<br><br>Changed:<br>	navObstacleManager::PolygonHasObstacles(): Vector3-&gt;Vector2<br>	navObstacleManager::UpdateSubgridObstacles(): Vector3-&gt;Vector2<br>	navObstacle::TestPolygon() (virtual function): Vector3-&gt;Vector2<br>	navSpaceSubgridChunk::Init(): Vector3-&gt;Vector2<br>	navSpaceSubgridChunk::RasterizeConvexPolygon(): Vector3-&gt;Vector2<br>	navSpaceSubgridTempPolygonConnection::GetPointA(), GetPointB(): Vector3-&gt;Vector2<br>	navSpaceSubgrid::CreateChunk(): Vector3-&gt;Vector2<br>	navSpaceSubgrid::UpdateChunkObstacles(): Vector3-&gt;Vector2<br>	Various functions and member variables in navSpaceSubgridChunkFindUnconnectedEdges changed from Vector3-&gt;Vector2.<br>	Various functions and member variables in navSpaceSubgridTempPolygonConnection changed from Vector3-&gt;Vector2.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>CreateRenderTarget API changes.<br><br>
+...and here too.</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>* Parameterless RETURN is now gone; use new EXIT command instead<br>* SET command is now optional.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>* SET is required again<br>* REPEAT 10 A ... ENDREPEAT is now REPEAT 10 TO A ... ENDREPEAT</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>* REPEAT syntax is tweaked again.</p>
+<!--END_BLOCK:API CHANGES-->

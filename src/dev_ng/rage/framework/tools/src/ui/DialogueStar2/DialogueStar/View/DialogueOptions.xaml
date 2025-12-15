@@ -1,0 +1,222 @@
+﻿<UserControl x:Class="DialogueStar.View.DialogueOptions"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:DialogueStar.View"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:model="clr-namespace:RSG.Model.Dialogue;assembly=RSG.Model.Dialogue"
+             xmlns:root="clr-namespace:DialogueStar"
+             d:DesignHeight="120"
+             d:DesignWidth="1000"
+             mc:Ignorable="d">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="../Themes/DialogueStar.Generic.xaml" />
+                <ResourceDictionary Source="../Themes/DialogueStar.TabControl.Generic.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Grid>
+        <Border Name="HeadBorder"
+                Background="#DDDDDD"
+                BorderBrush="#BBBBBB"
+                BorderThickness="1,1,1,1"
+                CornerRadius="10">
+            <StackPanel Orientation="Vertical">
+                <StackPanel Height="25"
+                            Margin="0,5,0,0"
+                            Orientation="Horizontal">
+
+                    <Label Name="MissionIDLabel"
+                           Content="Mission ID:"
+                           FontSize="12"
+                           FontWeight="Normal"
+                           ToolTip="EG: ARM1" />
+                    <TextBox Name="MissionIDText"
+                             Width="200"
+                             Margin="5,0,0,0"
+                             VerticalAlignment="Center"
+                             FontSize="12"
+                             FontWeight="Normal"
+                             IsUndoEnabled="False"
+                             MaxLength="5"
+                             Text="{Binding Data,
+                                            Path=MissionId,
+                                            Mode=TwoWay,
+                                            UpdateSourceTrigger=PropertyChanged,
+                                            ValidatesOnExceptions=True}">
+                        <TextBox.Style>
+                            <Style TargetType="{x:Type TextBox}">
+                                <Setter Property="ToolTip"
+                                        Value="EG: ARM1" />
+                                <Style.Triggers>
+                                    <Trigger Property="Validation.HasError" Value="True">
+                                        <Setter Property="ToolTip"
+                                                Value="{Binding RelativeSource={x:Static RelativeSource.Self},
+                                                                Path=(Validation.Errors)[0].ErrorContent}" />
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBox.Style>
+                    </TextBox>
+
+                    <Label Name="SubtitleGroupLabel"
+                           Margin="90,0,0,0"
+                           Content="Subtitle Group ID:"
+                           FontSize="12"
+                           FontWeight="Normal"
+                           ToolTip="EG: ARM1AUD" />
+                    <TextBox Name="SubtitleGroupText"
+                             Width="200"
+                             Margin="5,0,0,0"
+                             VerticalAlignment="Center"
+                             Background="{Binding Data,
+                                                  Path=MissionSubtitleId.Length,
+                                                  Converter={StaticResource SubtitleIDLengthToBrushConverter}}"
+                             FontSize="12"
+                             FontWeight="Normal"
+                             IsUndoEnabled="False"
+                             MaxLength="7"
+                             Text="{Binding Data,
+                                            Path=MissionSubtitleId,
+                                            Mode=TwoWay,
+                                            UpdateSourceTrigger=PropertyChanged}"
+                             ToolTip="EG: ARM1AUD" />
+                    <Label Margin="48,0,0,0"
+                           Content="Is A Ambient File:"
+                           FontSize="12"
+                           FontWeight="Normal"
+                           ToolTip="Set to true to export the dialogue to a separate set of files.">
+                        <Label.Style>
+                            <Style TargetType="Label">
+                                <Setter Property="Visibility"
+                                        Value="Visible" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding ElementName=MissionTypeBox,
+                                                                   Path=SelectedIndex}"
+                                                 Value="1">
+                                        <Setter Property="Visibility"
+                                                Value="Collapsed" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Label.Style>
+                    </Label>
+                    <CheckBox Margin="5,0,0,0"
+                              VerticalAlignment="Center"
+                              IsChecked="{Binding IsAmbient,
+                                                  Mode=TwoWay,
+                                                  UpdateSourceTrigger=PropertyChanged}"
+                              ToolTip="Set to true to get the translation exporter to ignore this file.">
+                        <CheckBox.Style>
+                            <Style TargetType="CheckBox">
+                                <Setter Property="Visibility"
+                                        Value="Visible" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding ElementName=MissionTypeBox,
+                                                                   Path=SelectedIndex}"
+                                                 Value="1">
+                                        <Setter Property="Visibility"
+                                                Value="Collapsed" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </CheckBox.Style>
+                    </CheckBox>
+
+                </StackPanel>
+                <StackPanel Height="25"
+                            Margin="0,10,0,0"
+                            Orientation="Horizontal">
+
+                    <Label Name="MissionNameLabel"
+                           Content="Mission Name:"
+                           FontSize="12"
+                           FontWeight="Normal"
+                           ToolTip="EG: Armenian 1" />
+                    <TextBox Name="MissionNameText"
+                             Width="200"
+                             Margin="5,0,0,0"
+                             VerticalAlignment="Center"
+                             FontSize="12"
+                             FontWeight="Normal"
+                             IsUndoEnabled="False"
+                             Text="{Binding Data,
+                                            Path=MissionName,
+                                            Mode=TwoWay,
+                                            UpdateSourceTrigger=PropertyChanged}"
+                             ToolTip="EG: Armenian 1" />
+
+                    <Label Name="MissionTypeLabel"
+                           Margin="70,0,0,0"
+                           Content="Mission Type:"
+                           FontSize="12"
+                           FontWeight="Normal"
+                           ToolTip="Use Mission for all dialogue other than Random Event dialogue" />
+                    <ComboBox Name="MissionTypeBox"
+                              Width="200"
+                              Margin="5,0,0,0"
+                              FontSize="12"
+                              FontWeight="Normal"
+                              ItemsSource="{Binding Data,
+                                                    Path=Configurations.MissionTypes,
+                                                    Mode=OneWay}"
+                              SelectedIndex="0"
+                              SelectedItem="{Binding Data,
+                                                     Path=MissionType,
+                                                     Mode=TwoWay,
+                                                     UpdateSourceTrigger=PropertyChanged}"
+                              ToolTip="Use Mission for all dialogue other than Random Event dialogue" />
+
+                    <Label Name="MultiplayerLabel"
+                           Margin="70,0,0,0"
+                           Content="Is A MP DLC file:"
+                           FontSize="12"
+                           FontWeight="Normal"
+                           ToolTip="Set to true to export the dialogue to a separate set of files.">
+                        <Label.Style>
+                            <Style TargetType="Label">
+                                <Setter Property="Visibility"
+                                        Value="Visible" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding ElementName=MissionTypeBox,
+                                                                   Path=SelectedIndex}"
+                                                 Value="1">
+                                        <Setter Property="Visibility"
+                                                Value="Collapsed" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Label.Style>
+                    </Label>
+                    <CheckBox Name="MultiplayerBox"
+                              Margin="5,0,0,0"
+                              VerticalAlignment="Center"
+                              IsChecked="{Binding IsMultiplayer,
+                                                  Mode=TwoWay,
+                                                  UpdateSourceTrigger=PropertyChanged}"
+                              ToolTip="Set to true to export the dialogue to a separate set of files.">
+                        <CheckBox.Style>
+                            <Style TargetType="CheckBox">
+                                <Setter Property="Visibility"
+                                        Value="Visible" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding ElementName=MissionTypeBox,
+                                                                   Path=SelectedIndex}"
+                                                 Value="1">
+                                        <Setter Property="Visibility"
+                                                Value="Collapsed" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </CheckBox.Style>
+                    </CheckBox>
+                </StackPanel>
+                <StackPanel Height="10" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

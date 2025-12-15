@@ -1,0 +1,440 @@
+﻿<ad:DockableContent x:Class="Rockstar.MoVE.Components.SignalEditor.SignalEditor"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:core="clr-namespace:New.Move.Core;assembly=Move.Core"
+    xmlns:ad="clr-namespace:AvalonDock;assembly=AvalonDock" 
+    xmlns:rsgw="clr-namespace:RSG.Base.Windows.Controls;assembly=RSG.Base.Windows"
+    Name="SignalView"
+    Title="Control Parameter Editor"
+    Width="100">
+    <ad:DockableContent.Resources>
+        <DataTemplate x:Key="Signal" >
+            <Grid Margin="0,0,0,5" Background="Transparent">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="16"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <Image Width="16" Height="32" Source="{Binding Path=UsedIcon}" ToolTip="Currently not being used" Grid.Column="0"/>
+
+                <TextBlock Grid.Column="1" Text="{Binding Path=Name}"/>
+
+                <TextBlock Grid.Column="2" Text="{Binding Type}" FontStyle="Italic"/>
+
+                <Button Grid.Column="3" Content="Rename" Click="Remame_Click" Height="Auto"/>
+            </Grid>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type core:Signal}">
+            <Grid MouseMove="Grid_MouseMove" AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop" Background="Transparent">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <ContentPresenter Grid.Row="0" ContentTemplate="{StaticResource Signal}"/>
+            </Grid>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type core:RealSignal}">
+            <Grid MouseMove="Grid_MouseMove" AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop" Background="Transparent">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <ContentPresenter Grid.Row="0" Grid.ColumnSpan="2" ContentTemplate="{StaticResource Signal}"/>
+                
+                <Slider Grid.Row="1" MinWidth="100" HorizontalAlignment="Stretch" Maximum="1.0" Minimum="0.0"
+                        Margin="0,4,15,0">
+                    <Slider.Value>
+                        <Binding Path="Value"/>
+                    </Slider.Value>
+                </Slider>
+
+                <rsgw:DecimalUpDown Grid.Row="1" Grid.Column="1" Width="100" HorizontalAlignment="Center" Increment="0.05" Minimum="0.0" Maximum="1.0"
+                                    Value="{Binding Value, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}">
+        
+                </rsgw:DecimalUpDown>
+            </Grid>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type core:BooleanSignal}">
+            <Grid MouseMove="Grid_MouseMove" AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop" Background="Transparent">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <ContentPresenter Grid.Row="0" ContentTemplate="{StaticResource Signal}"/>
+                <CheckBox Grid.Row="1" HorizontalAlignment="Left"
+                          IsChecked="{Binding Value}">
+                </CheckBox>
+            </Grid>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type core:ClipSignal}">
+            <Grid MouseMove="Grid_MouseMove" AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop" Background="Transparent">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <ContentPresenter Grid.Row="0" ContentTemplate="{StaticResource Signal}"/>
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Source:" Width="110" Height="22"
+                                   Margin="0,2,0,5"/>
+                        
+                        <TextBlock Text="{Binding ElementName=SourceBox, Path=SelectedItem.Content, StringFormat={}{0}:}"
+                                   Width="110"
+                                   Height="22"
+                                   Margin="0,0,0,5"/>
+                        
+                        <TextBlock Width="110"
+                                   Height="22">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Text" Value="Clip:"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding ElementName=SourceBox, Path=SelectedIndex}" Value="0">
+                                            <Setter Property="Text" Value="Clip Name:"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1">
+                        <ComboBox Name="SourceBox"
+                                  HorizontalAlignment="Stretch" 
+                                  SelectedIndex="0"
+                                  SelectedValue="{Binding SelectedSource}"
+                                  SelectedValuePath="Content"
+                                  Margin="0,0,0,5"
+                                  Height="22">
+                            <ComboBoxItem Content="Variable Clipset"/>
+                            <ComboBoxItem Content="Absolute Clipset"/>
+                            <ComboBoxItem Content="Clip Dictionary"/>
+                            <ComboBoxItem Content="File Path"/>
+                        </ComboBox>
+
+                        <TextBox HorizontalAlignment="Stretch"
+                                 Height="22"
+                                 Margin="0,0,0,5">
+                            <TextBox.Style>
+                                <Style TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding ElementName=SourceBox, Path=SelectedIndex}" Value="0">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                            <Setter Property="Text" Value="{Binding VariableClipSet, UpdateSourceTrigger=PropertyChanged}"/>
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding ElementName=SourceBox, Path=SelectedIndex}" Value="3">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                            <Setter Property="Text" Value="{Binding ClipFilePath, UpdateSourceTrigger=PropertyChanged}"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBox.Style>
+                        </TextBox>
+
+                        <ComboBox Height="22"
+                                  HorizontalAlignment="Stretch"
+                                  Margin="0,0,0,5">
+                            <ComboBox.Style>
+                                <Style TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Setter Property="ItemsPanel">
+                                        <Setter.Value>
+                                            <ItemsPanelTemplate>
+                                                <VirtualizingStackPanel/>
+                                            </ItemsPanelTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding ElementName=SourceBox, Path=SelectedIndex}" Value="1">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                            <Setter Property="ItemsSource" Value="{Binding AbsoluteClipSets}"/>
+                                            <Setter Property="SelectedItem" Value="{Binding SelectedAbsoluateClipSet}"/>
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding ElementName=SourceBox, Path=SelectedIndex}" Value="2">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                            <Setter Property="ItemsSource" Value="{Binding ClipDictionaries}"/>
+                                            <Setter Property="SelectedItem" Value="{Binding SelectedClipDictionary}"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                                </ComboBox.Style>
+                        </ComboBox>
+
+                        <TextBox HorizontalAlignment="Stretch"
+                                 Height="22">
+                            <TextBox.Style>
+                                <Style TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding ElementName=SourceBox, Path=SelectedIndex}" Value="0">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                            <Setter Property="Text" Value="{Binding VariableClipName, UpdateSourceTrigger=PropertyChanged}"/>
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding ElementName=SourceBox, Path=SelectedIndex}" Value="3">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBox.Style>
+                        </TextBox>
+
+                        <ComboBox Height="22"
+                                  HorizontalAlignment="Stretch">
+                            <ComboBox.Style>
+                                <Style TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding ElementName=SourceBox, Path=SelectedIndex}" Value="1">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                            <Setter Property="ItemsSource" Value="{Binding AbsoluteClips}"/>
+                                            <Setter Property="SelectedItem" Value="{Binding SelectedAbsoluateClip}"/>
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding ElementName=SourceBox, Path=SelectedIndex}" Value="2">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                            <Setter Property="ItemsSource" Value="{Binding DictionaryClips}"/>
+                                            <Setter Property="SelectedItem" Value="{Binding SelectedDictionaryClip}"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </ComboBox.Style>
+                        </ComboBox>
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type core:ExpressionSignal}">
+            <Grid MouseMove="Grid_MouseMove" AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop" Background="Transparent">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <ContentPresenter Grid.Row="0" ContentTemplate="{StaticResource Signal}"/>
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Source:" Width="120" Height="22"
+                                   Margin="0,2,0,5"/>
+
+                        <TextBlock Text="{Binding ElementName=ExpressionSourceBox, Path=SelectedItem.Content, StringFormat={}{0}:}"
+                                   Width="120"
+                                   Height="22"
+                                   Margin="0,0,0,5"/>
+
+                        <TextBlock Width="120"
+                                   Height="22">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Text" Value="Expression:"/>
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding ElementName=ExpressionSourceBox, Path=SelectedIndex}" Value="0">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1">
+                        <ComboBox Name="ExpressionSourceBox"
+                                  HorizontalAlignment="Stretch" 
+                                  SelectedIndex="0"
+                                  SelectedValue="{Binding SelectedSource}"
+                                  SelectedValuePath="Content"
+                                  Margin="0,0,0,5"
+                                  Height="22">
+                            <ComboBoxItem Content="Expression Dictionary"/>
+                            <ComboBoxItem Content="File Path"/>
+                        </ComboBox>
+
+                        <TextBox HorizontalAlignment="Stretch"
+                                 Height="22"
+                                 Margin="0,0,0,5">
+                            <TextBox.Style>
+                                <Style TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding ElementName=ExpressionSourceBox, Path=SelectedIndex}" Value="1">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                            <Setter Property="Text" Value="{Binding FilePath, UpdateSourceTrigger=PropertyChanged}"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBox.Style>
+                        </TextBox>
+
+                        <ComboBox Height="22"
+                                  HorizontalAlignment="Stretch"
+                                  Margin="0,0,0,5">
+                            <ComboBox.Style>
+                                <Style TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Setter Property="ItemsPanel">
+                                        <Setter.Value>
+                                            <ItemsPanelTemplate>
+                                                <VirtualizingStackPanel/>
+                                            </ItemsPanelTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding ElementName=ExpressionSourceBox, Path=SelectedIndex}" Value="0">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                            <Setter Property="ItemsSource" Value="{Binding ExpressionDictionaries}"/>
+                                            <Setter Property="SelectedItem" Value="{Binding SelectedExpressionDictionary}"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </ComboBox.Style>
+                        </ComboBox>
+
+                        <ComboBox Height="22"
+                                  HorizontalAlignment="Stretch"
+                                  Margin="0,0,0,5">
+                            <ComboBox.Style>
+                                <Style TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Setter Property="ItemsPanel">
+                                        <Setter.Value>
+                                            <ItemsPanelTemplate>
+                                                <VirtualizingStackPanel/>
+                                            </ItemsPanelTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding ElementName=ExpressionSourceBox, Path=SelectedIndex}" Value="0">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                            <Setter Property="ItemsSource" Value="{Binding Expressions}"/>
+                                            <Setter Property="SelectedItem" Value="{Binding SelectedExpression}"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </ComboBox.Style>
+                        </ComboBox>
+
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type core:FilterSignal}">
+            <Grid MouseMove="Grid_MouseMove" AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop" Background="Transparent">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <ContentPresenter Grid.Row="0" ContentTemplate="{StaticResource Signal}"/>
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Filter Name:" Width="110" Height="22"
+                                   Margin="0,2,0,5"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1">
+                        <ComboBox Name="SourceBox"
+                                  HorizontalAlignment="Stretch" 
+                                  SelectedIndex="0"
+                                  SelectedValue="{Binding SelectedSource}"
+                                  SelectedValuePath="Content"
+                                  ItemsSource="{Binding FilterNames}"
+                                  SelectedItem="{Binding SelectedFilter, Mode=TwoWay}"
+                                  Margin="0,0,0,5"
+                                  Height="22">
+                        </ComboBox>
+                    </StackPanel>
+
+                </Grid>
+            </Grid>
+        </DataTemplate>
+
+    </ad:DockableContent.Resources>
+
+    
+    <Border 
+        BorderThickness="5" 
+        CornerRadius="3">
+        <DockPanel>
+            <Grid DockPanel.Dock="Top">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <ComboBox Grid.Row="0" x:Name="SelectionComboBox">
+                    <ComboBox.Items>
+                        <ComboBoxItem>Real</ComboBoxItem>
+                        <ComboBoxItem>Animation</ComboBoxItem>
+                        <ComboBoxItem>Clip</ComboBoxItem>
+                        <ComboBoxItem>Expression</ComboBoxItem>
+                        <ComboBoxItem>Filter</ComboBoxItem>
+                        <ComboBoxItem>Frame</ComboBoxItem>
+                        <ComboBoxItem>Parameterized Motion</ComboBoxItem>
+                        <ComboBoxItem>Node</ComboBoxItem>
+                        <ComboBoxItem>Boolean</ComboBoxItem>
+                        <ComboBoxItem>Int</ComboBoxItem>
+                        <ComboBoxItem>HashString</ComboBoxItem>
+                        <ComboBoxItem>Tag</ComboBoxItem>
+                    </ComboBox.Items>
+                </ComboBox> 
+                <TextBox Grid.Row="1" x:Name="NameTextBox" />
+                <Button Grid.Row="2" Content="Add Control Parameter" Click="AddSignal_Click"/>
+            </Grid>
+            <ListBox Grid.Row="3" DockPanel.Dock="Top" x:Name="ListView" SelectionMode="Extended"
+                     HorizontalContentAlignment="Stretch" Background="#333333"
+                     VerticalContentAlignment="Stretch">
+                <ListBox.CommandBindings>
+                    <CommandBinding Command="Delete" Executed="CommandBinding_DeleteExecuted"/>
+                </ListBox.CommandBindings>
+                    
+                <ListBox.ItemContainerStyle>
+                    <Style TargetType="ListBoxItem">
+                        <Setter Property="Padding" Value="5"/>
+                        <Setter Property="Margin" Value="0,1,0,1"/>
+                        <Setter Property="MinHeight" Value="54"/>
+                        <Setter Property="Foreground" Value="White"/>
+                        <Setter Property="Background" Value="#3D3D3D"/>
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                        <Setter Property="VerticalContentAlignment" Value="Stretch"/>
+                    </Style>
+                </ListBox.ItemContainerStyle>
+                    
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <ContentPresenter Content="{TemplateBinding Property=ContentControl.Content}" />
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </DockPanel>
+        
+    </Border>
+</ad:DockableContent>

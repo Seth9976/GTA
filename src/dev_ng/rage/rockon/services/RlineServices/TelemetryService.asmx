@@ -1,0 +1,1 @@
+<%@ WebService Language="C#" CodeBehind="TelemetryService.asmx.cs" Class="Rockstar.Rockon.Services.Rline.TelemetryService" %>

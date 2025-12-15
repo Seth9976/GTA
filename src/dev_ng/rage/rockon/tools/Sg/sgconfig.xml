@@ -1,0 +1,114 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<RockonSg>
+
+  <!-- SG settings -->
+  <ClientConnections maxConcurrent="10000" loginTimeoutSecs="3" inactivityTimeoutSecs="300">
+    <ListenSocket addr="10.0.19.233" port="12121" />
+  </ClientConnections>
+
+  <RelayConnections maxConcurrent="100" inactivityTimeoutSecs="300">
+    <ListenSocket addr="10.0.19.233" port="12122" />
+  </RelayConnections>
+
+  <TelnetConnections maxConcurrent="1" inactivityTimeoutSecs="300">
+    <ListenSocket addr="10.0.19.233" port="12123" />
+  </TelnetConnections>
+  
+  <SendFullErrorInfo>true</SendFullErrorInfo>
+
+  <!-- Specify cipher files you want to load. -->
+  <NpCipher name="UP1004" />
+  
+  <!-- Services you want available to all titles are listed at this scope -->
+  <Service name="MailboxService" uri="http://dev.services.sg.rockon.rockstargames.com/RlineServices/MailboxService.asmx" ns="http://rline.services.rockon.rockstar.com"/>
+  <Service name="TelemetryService" uri="http://dev.services.sg.rockon.rockstargames.com/RlineServices/TelemetryService.asmx" ns="http://rline.services.rockon.rockstar.com"/>
+  <Service name="AccountService" uri="http://dev.services.sg.rockon.rockstargames.com/RlineServices/AccountService.asmx" ns="http://rline.services.rockon.rockstar.com"/>
+  <Service name="MailboxService" uri="http://localhost:1934/MailboxService.asmx" ns="http://rline.services.rockon.rockstar.com"/>
+
+  <!-- 
+  You can disable a previously added Service.  
+  This is more useful at the title level than global, but is valid here as well.
+  -->
+  <DisableService name="AccountService"/>
+
+  <!-- Titles served by this SG.  The desc attribute is just here for readability; only the id attribute is read by the SG. -->
+  <Title id="9990101" desc="RAGE Network Development (360)">
+    <!-- You can add (or override) services at the title level. -->
+    <Service name="RoomService" uri="http://localhost:1934/RoomService.asmx" ns="http://rline.services.rockon.rockstar.com">
+      <!--
+      Method declarations for services.
+      name:     Friendly name of the method.
+                Clients refer to the method by this name.
+      method:   Actual name of the web method.
+      visibility:   Determines whether clients can call the method.
+                    Values are "client", "server", and "any".
+                    Default is "any".
+                    A private method is callable only by the SG.
+      -->
+      <Method name="CreateJoinRoom" method="CreateJoinRoom"/>
+      <Method name="LeaveAllRooms" method="LeaveAllRooms" visibility="server"/>
+    </Service>
+
+    <!--
+    Event declarations for the title.  Event handlers are called in response
+    to certain events that occur on the SG.
+    name:       Event name.
+    handler:    Friendly name of the event handler.
+                A friendly name is <ServiceName>.<MethodName>, where
+                MethodName corresponds to the "name" attribute of a
+                Method declaration.
+    -->
+    <Event name="USER_LOGOUT" handler="RoomService.LeaveAllRooms"/>
+  </Title>
+
+  <Title id="9990102" desc="RAGE Network Development (PS3)">
+    <!-- 
+    PS3 & PSP titles will have one or more NP service IDs.  For instance, you might 
+    have more than one if the game has a service ID for each region, yet wants to 
+    be treated as the same game to Rockon (e.g. they all use the same title ID).
+    During authentication, tickets will be discarded if the service ID doesn't 
+    match any of the service IDs. If no service ID is specified, then no NP
+    clients will be able to login.
+    -->
+    <NpServiceId>UP1004-NPXX00114_00</NpServiceId>
+
+    <!-- You can disable services at the title level. -->
+    <DisableService name="AccountService" />
+    <DisableService name="RoomService" />
+  </Title>
+
+  <Title id="10201" desc="Red Dead Redemption (360)" />
+
+  <Title id="10202" desc="Red Dead Redemption (PS3)">
+    <NpServiceId>UP1004-NPXX00114_00</NpServiceId>
+  </Title>
+
+  <!-- Example of gratuitous overriding of service components and methods on a per-title basis -->
+  <Title id="99999999" desc="BlahBlahBlah">
+    <!-- Example of overriding a global service.  Note that we don’t need to specify the URI and namespace again, but we can to override the global values.  -->
+    <Service name="MailboxService">
+      <!-- A simple redirect within the same service -->
+      <Method name="GetNumRecords" method="MyGetNumRecords"/>
+
+      <!-- An override that redirects to a different service in the same namespace as this one, but keeps the same method name-->
+      <Method name="ReadRecords" uri="http://198.133.210.194/rockon/services/title/4401/MailboxService.asmx"/>
+
+      <!-- An override that redirects to a different service in a different namespace, but keeps the same method name-->
+      <Method name="ReadRecords" uri="http://198.133.210.194/rockon/services/title/4401/MailboxService.asmx" ns="http://4401.title.rline.services.rockon.rockstar.com"/>
+
+      <!-- An override that redirects to a totally different service and method-->
+      <Method name="ReadRecords" method="MyTotallyDifferentReadRecords" uri="http://198.133.210.194/rockon/services/title/4401/MailboxService.asmx" ns="http://4401.title.rline.services.rockon.rockstar.com"/>
+
+      <!-- Disables a method within the service.  This takes precedence over overrides.-->
+      <DisableMethod name="DeleteRecord"/>
+    </Service>
+
+    <!-- Example of adding a service that doesn't exist at global scope -->
+    <Service name="BestInTheWestService" uri="http://198.133.210.194/rockon/services/title/4401/BITWService.asmx" ns="http://4401.title.services.rockon.rockstar.com"/>
+
+    <!-- Example of disabling a global service for a title -->
+    <DisableService name="AccountService"/>
+  </Title>
+
+</RockonSg>
+

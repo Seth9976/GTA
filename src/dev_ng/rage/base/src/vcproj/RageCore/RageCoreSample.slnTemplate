@@ -1,0 +1,17 @@
+#
+# Project Generator Template Solution Definition
+# - Environment driven solution definition that is suitable for samples.
+# - includes typical sample targets. 
+# - includes typical sample solution rules.
+# - contains one project with ragecore dependencies.
+#
+
+Solution Project.Name {
+	Include %RS_TOOLSROOT%\etc\projgen\sample.slnTargets
+	Include %RS_TOOLSROOT%\etc\projgen\sample.slnRules	
+	Projects {
+		Project.Name 	Project.Name { 
+			Include %RAGE_DIR%\base\src\vcproj\ragecore\RageCore.slndeps					
+		}				
+	}
+}

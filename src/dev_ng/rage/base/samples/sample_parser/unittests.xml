@@ -1,0 +1,1761 @@
+<Unittests>
+
+<!-- How this works: There are Group, Subgroup, and Test nodes. Any of these can specify a 'tests' attribute containing a semicolon delimited list of 
+	tests to run or an expect bool attribute which specifys whether any of the tests are expected to fail. If the attributes are set in children they
+	override
+  
+  Group, Subgroup and Test can all have a name attribute that will show up if any test fails, and can be used to run specific tests
+	
+	If a test node has one child, that's the input and output data (i.e. we run the tests and expect the output to be identical to the input, after some round trip it takes)
+	If a test node has two children, the first node is the source data, the second node is the reference data
+	
+	Some tests take extra attributes. See below
+
+	THE TESTS 
+
+		compareXml
+			PURPOSE: compares the input and output XML, makes sure they are identical.
+		
+		xmlToObj
+			PURPOSE:
+				loads the input XML, uses it to create a runtime object, then serializes the runtime object.
+				Compares the serialized object to the output XML
+			ATTRIBUTES:
+				ptrType - if specified, create the object as if it's an instance of the specified type
+				
+		extXmlToObj
+			PURPOSE:
+				loads the input XML, uses it to create a runtime object using EXTERNAL reflection info, 
+				then serializes the runtime object.
+				Compares the serialized object to the output XML
+			ATTRIBUTES:
+				ptrType - if specified, create the object as if it's an instance of the specified type
+				
+        
+    xmlToPso
+      PURPOSE:
+        Load the input XML, use it to create a runtime object. Save the runtime object as a PSO. Then load the PSO file as a runtime object.
+        Finally, serialize the loaded object as XML and compare to the output XML
+        
+    extXmlToPso
+      PURPOSE:
+        Same as xmlToPso, but uses external reflection info
+-->
+ 
+
+<!-- Just test out the test framework first. Make sure we can compare two XMLs to look for differences -->
+<Group name="Compare XML files" tests="compareXml">
+
+
+  <Subgroup name="UT_3270_Double">
+    <Test name="largedouble">
+      <UT_3270_Double>
+        <A value="1.2345E300"/>
+      </UT_3270_Double>
+    </Test>
+  </Subgroup>
+
+  <Subgroup name="matches" expect="true"> <!-- these should all pass, mostly they are testing "identity" comparisons, X==X -->
+		<Test>
+			<X/>
+		</Test><Test>			
+			<X/> 	
+			<X/>
+		</Test><Test>			
+			<X a="1"/>
+		</Test><Test>			
+			<X a="true"/>
+		</Test><Test>			
+			<X a="1.0"/>
+		</Test><Test>
+			<X a="foo"/>
+		</Test><Test>
+			<X a="1" b="2"/>
+			<X b="2" a="1"/>
+		</Test><Test>
+			<X>foo</X>
+		</Test><Test>
+			<X><Y/></X>
+		</Test><Test>
+			<X><Y/><Z/></X>
+		</Test><Test>
+			<X content="int_array">0 1 2 3</X>
+		</Test><Test>
+			<X content="int_array">0 1 2 3</X>
+			<X content="int_array">0      1        2    3</X>
+		</Test><Test>
+			<X content="float_array"> 0.0 1.0 4.0</X>
+		</Test><Test>			
+			<X content="float_array"> 0.0 1.0 4.0</X> 	
+			<X content="float_array">    0.0    1.0      4.0</X> 	
+		</Test>
+	</Subgroup>
+	<Subgroup name="mismatches" expect="false"> <!-- these should all fail -->
+		<Test>
+			<X/>
+			<Y/>
+		</Test><Test>
+			<X a="1"/>
+			<X a="2"/>
+		</Test><Test>
+			<X a="true"/>
+			<X a="false"/>
+		</Test><Test>
+			<X a="true"/>
+			<X/>
+		</Test><Test>
+			<X a="true"/>
+			<X a="1"/>
+		</Test><Test>
+			<X a="1" b="2"/>
+			<X a="1"/>
+		</Test><Test>
+			<X a="1"/>
+			<X a="1.0"/>
+		</Test><Test>
+			<X a="1.0"/>
+			<X a="1.1"/>
+		</Test><Test>
+			<X a="foo"/>
+			<X a="bar"/>
+		</Test><Test>
+			<X>foo</X>
+			<X>   foo  </X>
+		</Test><Test>
+			<X><Y/></X>
+			<X/>
+		</Test><Test>
+			<X><Y/></X>
+			<X><Z/></X>
+		</Test><Test>
+			<X><Y/><Z/></X>
+			<X><Z/><Y/></X>
+		</Test><Test>
+			<X content="int_array">0 1 2 3</X>
+			<X content="int_array">0 1 2</X>
+		</Test><Test>
+			<X content="int_array">0 1 2 3</X>
+			<X content="int_array">0 1 2 4</X>
+		</Test><Test>			
+			<X content="float_array"> 0.0 1.0 4.0</X> 	
+			<X content="float_array"> 0.0 2.0 4.0</X> 	
+		</Test>
+	</Subgroup>
+</Group>
+
+
+<Group name="1xxx Basic Schemas" tests="extXmlToObj;xmlToPso;extXmlToPso">
+	<Subgroup name="1000">
+		<Test name="empty">
+			<UT_1000_Empty/>
+		</Test><Test name="empty via ptr" ptrType="UT_1000_Empty">
+			<UT_1000_Empty/>
+		</Test><Test name="bad src data" expect="false">
+			<UT_1000_NOT_A_REAL_NAME/>
+		</Test><Test name="extra attr">
+			<UT_1000_Empty x="ignored"/>
+			<UT_1000_Empty/>
+		</Test><Test name="extra elt">
+			<UT_1000_Empty><Ignored/></UT_1000_Empty>
+			<UT_1000_Empty/>
+		</Test>
+	</Subgroup>
+
+	<Subgroup name="1010">
+		<Test name="simple class">
+			<UT_1010_EmptySimple/>
+		</Test><Test name="type mismatch" expect="false" ptrType="UT_1000_Empty">
+			<UT_1010_EmptySimple/>
+		</Test>
+	</Subgroup>
+	
+	<Subgroup name="1020">
+		<Test name="renamed">
+			<UT-1020-EmptyNamed/>
+		</Test>
+		<Test name="orig name" expect="false">
+			<UT_1020_EmptyNamed_RealCppName/>
+		</Test>
+	</Subgroup>
+
+	<Subgroup name="1030">
+		<Test name="derived">
+			<UT_1030_Derived/>
+		</Test><Test name="derived via base" ptrType="UT_1030_Base">
+			<UT_1030_Derived/>
+		</Test><Test name="base via derived" ptrType="UT_1030_Derived" expect="false">
+			<UT_1030_Base/>
+		</Test>
+	</Subgroup>
+	
+	<Subgroup name="1035">
+		<Test name="derived">
+			<UT_1035_DerivedSimple/>
+		</Test><Test name="derived via base" ptrType="UT_1035_BaseSimple">
+			<UT_1035_DerivedSimple/>
+		</Test><Test name="base via derived" ptrType="UT_1035_DerivedSimple" expect="false">
+			<UT_1035_BaseSimple/>
+		</Test>
+	</Subgroup>
+
+	<!-- 1037 - no tests, the <structdef> isn't valid --> 
+	
+	<Subgroup name="1040">
+		<Test name="concrete">
+			<UT_1040_Concrete/>
+		</Test><Test name="conc via abstract" ptrType="UT_1040_Abstract">
+			<UT_1040_Concrete/>
+		</Test><Test name="no abstract" expect="false">
+			<UT_1040_Abstract/>
+		</Test>
+	</Subgroup>
+
+	<Subgroup name="1050">
+		<Test name="namespace">
+			<UnitTests__UT_1050_Namespace/>
+		</Test><Test expect="false">
+			<UT_1050_Namespace/>
+		</Test>
+	</Subgroup>
+	
+	<Subgroup name="1060">
+		<Test name="long ns">
+			<UnitTests__LongNs__UT_1060_Namespace/>
+		</Test><Test expect="false">
+			<UnitTests__UT_1060_Namespace/>
+		</Test><Test expect="false">
+			<LongNs__UT_1060_Namespace/>
+		</Test>
+	</Subgroup>
+	
+	<!-- 1070 no tests -->
+	
+	<Subgroup name="1080">
+		<Test>
+			<UT_1080_Member/>
+			<UT_1080_Member><A value="0"/></UT_1080_Member>
+		</Test><Test>
+			<UT_1080_Member><A value="10"/></UT_1080_Member>
+		</Test>
+	</Subgroup>
+
+	<Subgroup name="1090">
+		<Test name="derived">
+			<UT_1090_DerivedNoMember/>
+			<UT_1090_DerivedNoMember><A value="0"/></UT_1090_DerivedNoMember>
+		</Test><Test>
+			<UT_1090_DerivedNoMember><A value="10"/></UT_1090_DerivedNoMember>
+		</Test><Test name="derived via base" ptrType="UT_1090_BaseMember">
+			<UT_1090_DerivedNoMember><A value="10"/></UT_1090_DerivedNoMember>
+		</Test>
+	</Subgroup>
+
+
+	<Subgroup name="1100">
+		<Test name="derived">
+			<UT_1100_DerivedMember/>
+			<UT_1100_DerivedMember><A value="0"/></UT_1100_DerivedMember>
+		</Test><Test>
+			<UT_1100_DerivedMember><A value="10"/></UT_1100_DerivedMember>
+		</Test><Test name="derived via base" ptrType="UT_1030_Base">
+			<UT_1100_DerivedMember><A value="10"/></UT_1100_DerivedMember>
+		</Test>
+	</Subgroup>
+	
+	
+	<Subgroup name="1111">
+		<Test name="derived">
+			<UT_1111_BaseAndDerivedMembers/>
+			<UT_1111_BaseAndDerivedMembers><A value="0"/><B value="false"/></UT_1111_BaseAndDerivedMembers>
+		</Test><Test name="derived full info">
+			<UT_1111_BaseAndDerivedMembers><A value="10"/><B value="true"/></UT_1111_BaseAndDerivedMembers>
+		</Test><Test name="derived via base" ptrType="UT_1090_BaseMember">
+			<UT_1111_BaseAndDerivedMembers><A value="10"/><B value="true"/></UT_1111_BaseAndDerivedMembers>
+		</Test>
+	</Subgroup>
+	
+</Group>
+
+<Group name="3xxx POD types" tests="extXmlToObj;extXmlToPso">
+	<Subgroup name="3000 Bool">
+		<Test>
+			<UT_3000_Bool/>
+			<UT_3000_Bool><A value="false"/></UT_3000_Bool>
+		</Test><Test>
+			<UT_3000_Bool><A value="true"/></UT_3000_Bool>
+		</Test><Test>
+			<UT_3000_Bool><A>true</A></UT_3000_Bool>
+			<UT_3000_Bool><A value="false"/></UT_3000_Bool>
+		</Test><Test>
+			<UT_3000_Bool><A value="7"/></UT_3000_Bool>
+			<UT_3000_Bool><A value="false"/></UT_3000_Bool>
+		</Test>
+	</Subgroup>
+	
+	<Subgroup name="3010 Bool">
+		<Test name="defaults">
+			<UT_3010_Bools/>
+			<UT_3010_Bools>
+				<A value="false"/>
+				<B value="false"/>
+				<C value="false"/>
+				<D value="true"/>
+				<E value="false"/>
+				<F value="false"/>
+				<DataG value="false"/>
+			</UT_3010_Bools>
+		</Test><Test name="explicit">
+			<UT_3010_Bools>
+				<A value="true"/>
+				<B value="false"/>
+				<C value="true"/>
+				<D value="true"/>
+				<E value="false"/>
+				<F value="true"/>
+				<DataG value="false"/>
+			</UT_3010_Bools>
+		</Test><Test name="PSC name">
+			<UT_3010_Bools>
+				<DataG value="true"/>
+			</UT_3010_Bools>
+			<UT_3010_Bools>
+				<A value="false"/>
+				<B value="false"/>
+				<C value="false"/>
+				<D value="true"/>
+				<E value="false"/>
+				<F value="false"/>
+				<DataG value="true"/>
+			</UT_3010_Bools>
+		</Test><Test name="No cpp name" expect="false">
+			<UT_3010_Bools>
+				<G value="true"/>
+			</UT_3010_Bools>
+			<UT_3010_Bools>
+				<A value="false"/>
+				<B value="false"/>
+				<C value="false"/>
+				<D value="true"/>
+				<E value="false"/>
+				<F value="false"/>
+				<DataG value="true"/>
+			</UT_3010_Bools>
+		</Test>
+	</Subgroup>
+	
+	<Subgroup name="3020 BoolV">
+		<Test>
+			<UT_3020_BoolV/>
+			<UT_3020_BoolV><A value="false"/></UT_3020_BoolV>
+		</Test><Test>
+			<UT_3020_BoolV><A value="true"/></UT_3020_BoolV>
+		</Test><Test>
+			<UT_3020_BoolV><A>true</A></UT_3020_BoolV>
+			<UT_3020_BoolV><A value="false"/></UT_3020_BoolV>
+		</Test><Test>
+			<UT_3020_BoolV><A value="7"/></UT_3020_BoolV>
+			<UT_3020_BoolV><A value="false"/></UT_3020_BoolV>
+		</Test>
+	</Subgroup>
+	
+		
+	<Subgroup name="3030 BoolV">
+		<Test name="defaults">
+			<UT_3030_BoolVs/>
+			<UT_3030_BoolVs>
+				<A value="false"/>
+				<B value="false"/>
+				<C value="false"/>
+				<D value="true"/>
+				<E value="false"/>
+				<F value="false"/>
+				<DataG value="false"/>
+			</UT_3030_BoolVs>
+		</Test><Test name="explicit">
+			<UT_3030_BoolVs>
+				<A value="true"/>
+				<B value="false"/>
+				<C value="true"/>
+				<D value="true"/>
+				<E value="false"/>
+				<F value="true"/>
+				<DataG value="false"/>
+			</UT_3030_BoolVs>
+		</Test><Test name="No cpp name" expect="false">
+			<UT_3030_BoolVs>
+				<G value="true"/>
+			</UT_3030_BoolVs>
+			<UT_3030_BoolVs>
+				<A value="false"/>
+				<B value="false"/>
+				<C value="false"/>
+				<D value="true"/>
+				<E value="false"/>
+				<F value="false"/>
+				<DataG value="true"/>
+			</UT_3030_BoolVs>
+		</Test>
+	</Subgroup>
+	
+	
+	<Subgroup name="3040 VecBoolV">
+		<Test>
+			<UT_3040_VecBoolV/>
+			<UT_3040_VecBoolV><A x="false" y="false" z="false" w="false"/></UT_3040_VecBoolV>
+		</Test><Test>
+			<UT_3040_VecBoolV><A x="false" y="true" z="false" w="true"/></UT_3040_VecBoolV>
+		</Test><Test>
+			<UT_3040_VecBoolV><A x="true"/></UT_3040_VecBoolV>
+			<UT_3040_VecBoolV><A x="true" y="false" z="false" w="false"/></UT_3040_VecBoolV>
+		</Test><Test>
+			<UT_3040_VecBoolV><A value="7"/></UT_3040_VecBoolV>
+			<UT_3040_VecBoolV><A x="false" y="false" z="false" w="false"/></UT_3040_VecBoolV>
+		</Test><Test>
+			<UT_3040_VecBoolV><A value="true"/></UT_3040_VecBoolV>
+			<UT_3040_VecBoolV><A x="false" y="false" z="false" w="false"/></UT_3040_VecBoolV>
+		</Test>
+	</Subgroup>
+	
+	<Subgroup name="3050 VecBoolV">
+		<!-- TODO FIX THIS ONE! Init attributes don't work for vecboolv? 
+		<Test name="defaults">
+			<UT_3050_VecBoolVs/>
+			<UT_3050_VecBoolVs>
+				<A x="false" y="false" z="false" w="false"/>
+				<B x="false" y="false" z="false" w="false"/>
+				<C x="false" y="false" z="false" w="false"/>
+				<D x="true" y="true" z="true" w="true"/>
+				<E x="false" y="false" z="false" w="false"/>
+				<F x="false" y="false" z="false" w="false"/>
+				<DataG x="false" y="false" z="false" w="false"/>
+			</UT_3050_VecBoolVs>
+		</Test>
+		-->
+		<Test name="explicit">
+			<UT_3050_VecBoolVs>
+				<A x="true" y="false" z="false" w="false"/>
+				<B x="false" y="true" z="false" w="false"/>
+				<C x="false" y="false" z="true" w="false"/>
+				<D x="true" y="true" z="true" w="true"/>
+				<E x="false" y="false" z="true" w="false"/>
+				<F x="false" y="true" z="false" w="false"/>
+				<DataG x="true" y="false" z="false" w="false"/>
+			</UT_3050_VecBoolVs>
+		</Test><Test name="No cpp name" expect="false">
+			<UT_3050_VecBoolVs>
+				<DataG x="true" y="true" z="false" w="false"/>
+			</UT_3050_VecBoolVs>
+			<UT_3050_VecBoolVs>
+				<A x="false" y="false" z="false" w="false"/>
+				<B x="false" y="false" z="false" w="false"/>
+				<C x="false" y="false" z="false" w="false"/>
+				<D x="true" y="true" z="true" w="true"/>
+				<E x="false" y="false" z="false" w="false"/>
+				<F x="false" y="false" z="false" w="false"/>
+				<DataG x="true" y="true" z="false" w="false"/>
+			</UT_3050_VecBoolVs>
+		</Test>
+	</Subgroup>
+
+	<Subgroup name="306x S8">
+		<Test>
+			<UT_3060_S8/>
+			<UT_3060_S8><A value="0"/></UT_3060_S8>
+		</Test><Test>
+			<UT_3060_S8><A value="10"/></UT_3060_S8>
+		</Test><Test name="hex">
+			<UT_3060_S8><A value="0x20"/></UT_3060_S8>
+			<UT_3060_S8><A value="32"/></UT_3060_S8>
+		</Test><Test name="no octal" expect="false">
+			<UT_3060_S8><A value="020"/></UT_3060_S8>
+			<UT_3060_S8><A value="16"/></UT_3060_S8>
+		</Test><Test name="no octal 2">
+			<UT_3060_S8><A value="020"/></UT_3060_S8>
+			<UT_3060_S8><A value="20"/></UT_3060_S8>
+		</Test><Test>
+			<UT_3060_S8><A value="127"/></UT_3060_S8>
+		</Test><Test>
+			<UT_3060_S8><A value="-128"/></UT_3060_S8>
+		</Test><Test>
+			<UT_3060_S8><A value="255"/></UT_3060_S8>
+			<UT_3060_S8><A value="-1"/></UT_3060_S8>
+		</Test>
+		
+		<Test name="alt name">
+			<UT_3061_S8/>
+			<UT_3061_S8><A value="0"/></UT_3061_S8>
+		</Test>
+	</Subgroup>
+	
+	<Subgroup name="3070 S8s">
+		<Test name="default">
+			<UT_3070_S8s/>
+			<UT_3070_S8s>
+				<A value="12"/>
+				<B value="0"/>
+				<DataC value="-10"/>
+			</UT_3070_S8s>
+		</Test><Test name="explicit, out of order">
+			<UT_3070_S8s>
+				<DataC value="-110"/>
+				<B value="10"/>
+				<A value="9"/>
+			</UT_3070_S8s>
+			<UT_3070_S8s>
+				<A value="9"/>
+				<B value="10"/>
+				<DataC value="-110"/>
+			</UT_3070_S8s>
+		</Test>
+	</Subgroup>
+
+	<Subgroup name="3080 U8">
+		<Test>
+			<UT_3080_U8/>
+			<UT_3080_U8><A value="0"/></UT_3080_U8>
+		</Test><Test>
+			<UT_3080_U8><A value="10"/></UT_3080_U8>
+		</Test><Test name="hex">
+			<UT_3080_U8><A value="0x20"/></UT_3080_U8>
+			<UT_3080_U8><A value="32"/></UT_3080_U8>
+		</Test><Test>
+			<UT_3080_U8><A value="127"/></UT_3080_U8>
+		</Test><Test>
+			<UT_3080_U8><A value="-128"/></UT_3080_U8>
+			<UT_3080_U8><A value="128"/></UT_3080_U8>
+		</Test><Test>
+			<UT_3080_U8><A value="255"/></UT_3080_U8>
+		</Test>
+	</Subgroup>
+	
+	<Subgroup name="3090 U8s">
+		<Test name="default">
+			<UT_3090_U8s/>
+			<UT_3090_U8s>
+				<A value="12"/>
+				<B value="0"/>
+				<DataC value="10"/>
+			</UT_3090_U8s>
+		</Test><Test name="explicit, out of order">
+			<UT_3090_U8s>
+				<DataC value="110"/>
+				<B value="10"/>
+				<A value="9"/>
+			</UT_3090_U8s>
+			<UT_3090_U8s>
+				<A value="9"/>
+				<B value="10"/>
+				<DataC value="110"/>
+			</UT_3090_U8s>
+		</Test>
+	</Subgroup>
+	
+	<Subgroup name="310x S16">
+		<Test>
+			<UT_3100_S16/>
+			<UT_3100_S16><A value="0"/></UT_3100_S16>
+		</Test><Test>
+			<UT_3100_S16><A value="10"/></UT_3100_S16>
+		</Test><Test name="hex">
+			<UT_3100_S16><A value="0x20"/></UT_3100_S16>
+			<UT_3100_S16><A value="32"/></UT_3100_S16>
+		</Test><Test>
+			<UT_3100_S16><A value="10000"/></UT_3100_S16>
+		</Test><Test>
+			<UT_3100_S16><A value="-10000"/></UT_3100_S16>
+		</Test><Test>
+			<UT_3100_S16><A value="65535"/></UT_3100_S16>
+			<UT_3100_S16><A value="-1"/></UT_3100_S16>
+		</Test>
+		
+		<Test name="alt name">
+			<UT_3101_S16/>
+			<UT_3101_S16><A value="0"/></UT_3101_S16>
+		</Test>
+	</Subgroup>
+	
+	<Subgroup name="3110 S16s">
+		<Test name="default">
+			<UT_3110_S16s/>
+			<UT_3110_S16s>
+				<A value="12"/>
+				<B value="-100"/>
+			</UT_3110_S16s>
+		</Test><Test name="explicit">
+			<UT_3110_S16s>
+				<A value="9"/>
+				<B value="10"/>
+			</UT_3110_S16s>
+		</Test>
+	</Subgroup>
+
+	<Subgroup name="3120 U16">
+		<Test>
+			<UT_3120_U16/>
+			<UT_3120_U16><A value="0"/></UT_3120_U16>
+		</Test><Test>
+			<UT_3120_U16><A value="10"/></UT_3120_U16>
+		</Test><Test name="hex">
+			<UT_3120_U16><A value="0x20"/></UT_3120_U16>
+			<UT_3120_U16><A value="32"/></UT_3120_U16>
+		</Test><Test>
+			<UT_3120_U16><A value="10000"/></UT_3120_U16>
+		</Test><Test>
+			<UT_3120_U16><A value="-32768"/></UT_3120_U16>
+			<UT_3120_U16><A value="32768"/></UT_3120_U16>
+		</Test><Test>
+			<UT_3120_U16><A value="65535"/></UT_3120_U16>
+		</Test>
+	</Subgroup>
+	
+	<Subgroup name="3130 U16s">
+		<Test name="default">
+			<UT_3130_U16s/>
+			<UT_3130_U16s>
+				<A value="12"/>
+				<B value="40000"/>
+			</UT_3130_U16s>
+		</Test><Test name="explicit">
+			<UT_3130_U16s>
+				<A value="9"/>
+				<B value="10"/>
+			</UT_3130_U16s>
+		</Test>
+	</Subgroup>
+	
+	<Subgroup name="3140 S32">
+		<Test name="default">
+			<UT_3140_S32/>
+			<UT_3140_S32><A value="0"/></UT_3140_S32>
+		</Test><Test>
+			<UT_3140_S32><A value="10"/></UT_3140_S32>
+		</Test>
+	</Subgroup>
+	
+	<Subgroup name="3160 U32">
+		<Test name="default">
+			<UT_3160_U32/>
+			<UT_3160_U32><A value="0"/></UT_3160_U32>
+		</Test><Test>
+			<UT_3160_U32><A value="10"/></UT_3160_U32>
+		</Test>
+	</Subgroup>
+	
+	<Subgroup name="3180 Sizet">
+		<Test name="default">
+			<UT_3180_Sizet/>
+			<UT_3180_Sizet><A value="0"/></UT_3180_Sizet>
+		</Test><Test>
+			<UT_3180_Sizet><A value="10"/></UT_3180_Sizet>
+		</Test>
+	</Subgroup>
+		
+	<Subgroup name="UT_3200_Ptrdifft">
+		<Test name="default">
+			<UT_3200_Ptrdifft/>
+			<UT_3200_Ptrdifft><A value="0"/></UT_3200_Ptrdifft>
+		</Test><Test>
+			<UT_3200_Ptrdifft><A value="10"/></UT_3200_Ptrdifft>
+		</Test>
+	</Subgroup>
+
+  <Subgroup name="UT_3210_S64">
+    <Test name="default">
+      <UT_3210_S64/>
+      <UT_3210_S64>
+        <A value="0"/>
+      </UT_3210_S64>
+    </Test>
+    <Test>
+      <UT_3210_S64>
+        <A value="10"/>
+      </UT_3210_S64>
+    </Test>
+    <Test>
+      <UT_3210_S64>
+        <A value="-20"/>
+      </UT_3210_S64>
+    </Test>
+    <Test name="max">
+      <UT_3210_S64>
+        <A value="9223372036854775807"/>
+        <!-- 2^63-1 -->
+      </UT_3210_S64>
+    </Test>
+    <Test name="min">
+      <UT_3210_S64>
+        <A value="-9223372036854775808"/>
+        <!-- -2^63 -->
+      </UT_3210_S64>
+    </Test>
+    <Test name="hex">
+      <UT_3210_S64>
+        <A value="0x1234ABCD5678"/>
+      </UT_3210_S64>
+      <UT_3210_S64>
+        <A value="20017429960312"/>
+      </UT_3210_S64>
+    </Test>
+  </Subgroup>
+
+  <Subgroup name="UT_3211_U64">
+    <Test name="default">
+      <UT_3211_U64/>
+      <UT_3211_U64>
+        <A value="0"/>
+      </UT_3211_U64>
+    </Test>
+    <Test>
+      <UT_3211_U64>
+        <A value="10"/>
+      </UT_3211_U64>
+    </Test>
+    <Test name="bigval">
+      <UT_3211_U64>
+        <A value="9223372036854775807"/>
+        <!-- 2^63-1 -->
+      </UT_3211_U64>
+    </Test>
+    <Test name="max">
+      <UT_3211_U64>
+        <A value="18446744073709551615"/>
+      </UT_3211_U64>
+    </Test>
+    <Test name="hex">
+      <UT_3211_U64>
+        <A value="0xFFFFFFFFFFFFFFFF"/>
+      </UT_3211_U64>
+      <UT_3211_U64>
+        <A value="18446744073709551615"/>
+      </UT_3211_U64>
+    </Test>
+  </Subgroup>
+	
+	<Subgroup name="3220 Float16">
+		<Test name="default">
+			<UT_3220_Float16/>
+			<UT_3220_Float16><A value="0.0"/></UT_3220_Float16>
+		</Test><Test>
+			<UT_3220_Float16><A value="10.5"/></UT_3220_Float16>
+		</Test>
+	</Subgroup>
+	
+	<Subgroup name="UT_3240_Float">
+		<Test name="default">
+			<UT_3240_Float/>
+			<UT_3240_Float><A value="0.0"/></UT_3240_Float>
+		</Test><Test>
+			<UT_3240_Float><A value="10.5"/></UT_3240_Float>
+		</Test>
+	</Subgroup>
+	
+	<Subgroup name="UT_3260_ScalarV">
+		<Test name="default">
+			<UT_3260_ScalarV/>
+			<UT_3260_ScalarV><A value="0.0"/></UT_3260_ScalarV>
+		</Test><Test>
+			<UT_3260_ScalarV><A value="10.5"/></UT_3260_ScalarV>
+		</Test>
+	</Subgroup>
+
+  <Subgroup name="UT_3270_Double">
+    <Test name="default">
+      <UT_3270_Double/>
+      <UT_3270_Double>
+        <A value="0.0"/>
+      </UT_3270_Double>
+    </Test>
+    <Test>
+      <UT_3270_Double>
+        <A value="10.4"/>
+      </UT_3270_Double>
+    </Test>
+    <Test name="largeint">
+      <UT_3270_Double>
+        <A value="4503599627370496.0"/>
+      </UT_3270_Double>
+    </Test>
+    <Test name="largedouble">
+      <UT_3270_Double>
+        <A value="1.2345E300"/>
+      </UT_3270_Double>
+    </Test>
+  </Subgroup>
+
+	<Subgroup name="UT_3280_Vector2">
+		<Test name="default">
+			<UT_3280_Vector2/>
+			<UT_3280_Vector2><A x="0.0" y="0.0"/></UT_3280_Vector2>
+		</Test><Test>
+			<UT_3280_Vector2><A x="10.4" y="-134.123"/></UT_3280_Vector2>
+		</Test>
+	</Subgroup>
+
+	<Subgroup name="UT_3281_Vec2V">
+		<Test name="default">
+			<UT_3281_Vec2V/>
+			<UT_3281_Vec2V><A x="0.0" y="0.0"/></UT_3281_Vec2V>
+		</Test><Test>
+			<UT_3281_Vec2V><A x="10.4" y="-134.123"/></UT_3281_Vec2V>
+		</Test>
+	</Subgroup>
+
+
+	<Subgroup name="UT_3300_Vector3">
+		<Test name="default">
+			<UT_3300_Vector3/>
+			<UT_3300_Vector3><A x="0.0" y="0.0" z="0.0"/></UT_3300_Vector3>
+		</Test><Test>
+			<UT_3300_Vector3><A x="10.4" y="-134.123" z="200000.0"/></UT_3300_Vector3>
+		</Test>
+	</Subgroup>
+
+	<Subgroup name="UT_3301_Vec3V">
+		<Test name="default">
+			<UT_3301_Vec3V/>
+			<UT_3301_Vec3V><A x="0.0" y="0.0" z="0.0"/></UT_3301_Vec3V>
+		</Test><Test>
+			<UT_3301_Vec3V><A x="10.4" y="-134.123" z="-9876543.0"/></UT_3301_Vec3V>
+		</Test>
+	</Subgroup>
+	
+
+	<Subgroup name="UT_3320_Vector4">
+		<Test name="default">
+			<UT_3320_Vector4/>
+			<UT_3320_Vector4><A x="0.0" y="0.0" z="0.0" w="0.0"/></UT_3320_Vector4>
+		</Test><Test>
+			<UT_3320_Vector4><A x="10.4" y="-134.123" z="200000.0" w="-10.0E3"/></UT_3320_Vector4>
+		</Test>
+	</Subgroup>
+
+	<Subgroup name="UT_3321_Vec4V">
+		<Test name="default">
+			<UT_3321_Vec4V/>
+			<UT_3321_Vec4V><A x="0.0" y="0.0" z="0.0" w="0.0"/></UT_3321_Vec4V>
+		</Test><Test>
+			<UT_3321_Vec4V><A x="10.4" y="-134.123" z="-9876543.0" w="-10.0E3"/></UT_3321_Vec4V>
+		</Test>
+	</Subgroup>
+	
+	<Subgroup name="UT_3340_Matrix34">
+		<Test name="default">
+			<UT_3340_Matrix34/>
+			<UT_3340_Matrix34><A content="vector3_array">
+			1.0 0.0 0.0
+			0.0 1.0 0.0
+			0.0 0.0 1.0
+			0.0 0.0 0.0</A></UT_3340_Matrix34>
+		</Test><Test>
+			<UT_3340_Matrix34><A content="vector3_array">
+			1.0 0.0 0.0
+			1.0 1.0 0.0
+			2.0 6.0 9.0
+			0.0 7.0 0.0</A></UT_3340_Matrix34>
+		</Test>
+	</Subgroup>
+	
+	<Subgroup name="UT_3341_Mat34V">
+		<Test name="default">
+			<UT_3341_Mat34V/>
+			<UT_3341_Mat34V><A content="matrix34">
+			1.0 0.0 0.0 0.0
+			0.0 1.0 0.0 0.0
+			0.0 0.0 1.0 0.0
+			</A></UT_3341_Mat34V>
+		</Test><Test>
+			<UT_3341_Mat34V><A content="matrix34">
+			1.0 0.0 0.0 0.0
+			1.0 1.0 0.0 7.0
+			2.0 6.0 9.0 0.0</A></UT_3341_Mat34V>
+		</Test>
+	</Subgroup>
+
+		
+	<Subgroup name="UT_3360_Matrix44">
+		<Test name="default">
+			<UT_3360_Matrix44/>
+			<UT_3360_Matrix44><A content="vector4_array">
+			1.0 0.0 0.0 0.0
+			0.0 1.0 0.0 0.0
+			0.0 0.0 1.0 0.0
+			0.0 0.0 0.0 1.0</A></UT_3360_Matrix44>
+		</Test><Test>
+			<UT_3360_Matrix44><A content="vector4_array">
+			1.0 0.0 0.0 -40.0
+			1.0 1.0 0.0 0.0
+			2.0 6.0 9.0 0.0
+			0.0 7.0 0.0 3.0</A></UT_3360_Matrix44>
+		</Test>
+	</Subgroup>
+	
+	<Subgroup name="UT_3361_Mat44V">
+		<Test name="default">
+			<UT_3361_Mat44V/>
+			<UT_3361_Mat44V><A content="matrix44">
+			1.0 0.0 0.0 0.0
+			0.0 1.0 0.0 0.0
+			0.0 0.0 1.0 0.0
+			0.0 0.0 0.0 1.0</A></UT_3361_Mat44V>
+		</Test><Test>
+			<UT_3361_Mat44V><A content="matrix44">
+			1.0 0.0 0.0 -10.0
+			1.0 1.0 0.0 3.2
+			2.0 6.0 9.0 4.1
+			0.0 7.0 0.0 -123.0</A></UT_3361_Mat44V>
+		</Test>
+	</Subgroup>
+
+	<Subgroup name="UT_3380_Mat33V">
+		<Test name="default">
+			<UT_3380_Mat33V/>
+			<UT_3380_Mat33V><A content="matrix33">
+			1.0 0.0 0.0
+			0.0 1.0 0.0
+			0.0 0.0 1.0</A></UT_3380_Mat33V>
+		</Test><Test>
+			<UT_3380_Mat33V><A content="matrix33">
+			1.0 0.0 0.0
+			1.0 1.0 0.0
+			2.0 6.0 9.0</A></UT_3380_Mat33V>
+		</Test>
+	</Subgroup>
+
+  
+</Group>
+
+<Group name="4xxx String types" tests="extXmlToObj;extXmlToPso">
+	<Subgroup name="UT_4000_MemString">
+		<Test name="default">
+			<UT_4000_MemString><A/></UT_4000_MemString>
+		</Test><Test>
+			<UT_4000_MemString><A>a</A></UT_4000_MemString>
+		</Test><Test>
+			<UT_4000_MemString><A>testing</A></UT_4000_MemString>
+			<UT_4000_MemString><A>t</A></UT_4000_MemString>
+		</Test>
+	</Subgroup>
+	
+	<Subgroup name="UT_4001_StringAttributes">
+		<Test name="default">
+			<UT_4001_StringAttributes>
+				<A/>
+				<B/>
+				<C>CCCCCC</C>
+				<D/>
+				<DataE/>
+				<F>This init value is </F>
+			</UT_4001_StringAttributes>
+		</Test>
+		<Test name="explicit">
+			<UT_4001_StringAttributes>
+				<A>this is some</A>
+				<B>text that I'm writing to test out the parser</B>
+				<C>and how it handles </C>
+				<D>reading strings of various lengths</D>
+				<DataE>and various types, including empty</DataE>
+				<F/>
+			</UT_4001_StringAttributes>
+			<UT_4001_StringAttributes>
+				<A>this is some</A>
+				<B>text that I'm writi</B>
+				<C>and how it handles </C>
+				<D>reading strings of </D>
+				<DataE>and various types, </DataE>
+				<F/>
+			</UT_4001_StringAttributes>
+		</Test>
+	</Subgroup>
+
+<!-- TODO MAKE THIS SUBGROUP WORK FOR PSO FILES -->	
+	<Subgroup name="UT_4002_LargeMemString" tests="extXmlToObj">
+		<Test>
+			<UT_4002_LargeMemString>
+			<A><![CDATA[
+			// We can use CDATA sections to put strings in XML, tho this isn't 
+			// that typical. But check it out, unescaped code:
+			void Min(const int& a, const int& b) { return a < b ? a : b; }
+			]]></A>
+			</UT_4002_LargeMemString>
+		</Test>
+		<Test>
+			<UT_4002_LargeMemString>
+			<A>
+			// Normally no CDATA sections, and excaped chars 
+			void Min(const int&amp; a, const int&amp; b) { return a &lt; b ? a : b; }
+			</A>
+			</UT_4002_LargeMemString>
+		</Test>
+		<Test name="unicode">
+			<UT_4002_LargeMemString>
+				<A>ɘʒǽϠθΣαβ偉凋撚</A>
+			</UT_4002_LargeMemString>
+		</Test>
+	</Subgroup>
+
+	<Subgroup name="UT_401x_PtrString">
+		<Test>
+			<UT_4010_PtrString><A/></UT_4010_PtrString>
+		</Test><Test>
+			<UT_4010_PtrString><A>some string data</A></UT_4010_PtrString>
+		</Test><Test>
+			<UT_4011_PtrString/>
+			<UT_4011_PtrString><A/><B>this is an init string</B></UT_4011_PtrString>
+		</Test><Test>
+			<UT_4011_PtrString>
+				<A>some initial string data</A>
+				<B/>
+			</UT_4011_PtrString>
+		</Test>
+	</Subgroup>
+	
+	<Subgroup name="UT_402x_ConstString">
+		<Test>
+			<UT_4020_ConstString><A/></UT_4020_ConstString>
+		</Test><Test>
+			<UT_4020_ConstString><A>some string data</A></UT_4020_ConstString>
+		</Test><Test>
+			<UT_4021_ConstString/>
+			<UT_4021_ConstString><A/><B>this is an init string</B></UT_4021_ConstString>
+		</Test><Test>
+			<UT_4021_ConstString>
+				<A>some initial string data</A>
+				<B/>
+			</UT_4021_ConstString>
+		</Test>
+	</Subgroup>
+	
+	<Subgroup name="UT_403x_atString">
+		<Test>
+			<UT_4030_atString><A/></UT_4030_atString>
+		</Test><Test>
+			<UT_4030_atString><A>some string data</A></UT_4030_atString>
+		</Test><Test>
+			<UT_4031_atString/>
+			<UT_4031_atString><A/><B>this is an init string</B></UT_4031_atString>
+		</Test><Test>
+			<UT_4031_atString>
+				<A>some initial string data</A>
+				<B/>
+			</UT_4031_atString>
+		</Test>
+	</Subgroup>
+	
+	<!-- TODO We should be able to load an ASCII string into a wide field -->
+	<Subgroup name="UT_404x_WidePtrString">
+		<Test>
+			<UT_4040_WidePtrString><A/></UT_4040_WidePtrString>
+		</Test><Test>
+			<UT_4040_WidePtrString><A content="utf16">some string data</A></UT_4040_WidePtrString>
+		</Test><Test>
+			<UT_4040_WidePtrString><A content="utf16">some wide ɘʒǽϠθΣαβ偉凋撚 string data</A></UT_4040_WidePtrString>
+		</Test><Test>
+			<UT_4041_WidePtrString/>
+			<UT_4041_WidePtrString><A/><B content="utf16">this is an init string</B></UT_4041_WidePtrString>
+		</Test><Test>
+			<UT_4041_WidePtrString>
+				<A content="utf16">some initial string data</A>
+				<B/>
+			</UT_4041_WidePtrString>
+		</Test>
+	</Subgroup>
+	
+	<Subgroup name="UT_405x_WideMemString">
+		<Test>
+			<UT_4050_WideMemString><A/></UT_4050_WideMemString>
+		</Test><Test>
+			<UT_4050_WideMemString><A content="utf16">some string data</A></UT_4050_WideMemString>
+			<UT_4050_WideMemString><A content="utf16">s</A></UT_4050_WideMemString>
+		</Test><Test name="truncate?">
+			<UT_4050_WideMemString><A content="utf16">凋some string data</A></UT_4050_WideMemString>
+			<UT_4050_WideMemString><A content="utf16">凋</A></UT_4050_WideMemString>
+		</Test><Test>
+			<UT_4051_WideMemString/>
+			<UT_4051_WideMemString><A/><B content="utf16">this is an init str</B></UT_4051_WideMemString>
+		</Test><Test>
+			<UT_4051_WideMemString>
+				<A content="utf16">some wide ɘʒǽϠθΣαβ偉凋撚 string data</A>
+				<B/>
+			</UT_4051_WideMemString>
+			<UT_4051_WideMemString>
+				<A content="utf16">some wide ɘʒǽϠθΣαβ偉</A>
+				<B/>
+			</UT_4051_WideMemString>
+		</Test>
+	</Subgroup>
+	
+	
+	<Subgroup name="UT_406x_atWideString">
+		<Test>
+			<UT_4060_atWideString><A/></UT_4060_atWideString>
+		</Test><Test>
+			<UT_4060_atWideString><A content="utf16">some string data</A></UT_4060_atWideString>
+		</Test><Test>
+			<UT_4060_atWideString><A content="utf16">some wide ɘʒǽϠθΣαβ偉凋撚 string data</A></UT_4060_atWideString>
+		</Test><Test>
+			<UT_4061_atWideString/>
+			<UT_4061_atWideString><A/><B content="utf16">this is an init string</B></UT_4061_atWideString>
+		</Test><Test>
+			<UT_4061_atWideString>
+				<A content="utf16">some initial string data</A>
+				<B/>
+			</UT_4061_atWideString>
+		</Test>
+	</Subgroup>
+	
+	<Subgroup name="UT_407x_atHashString">
+		<Test>
+			<UT_4070_atHashString/>
+			<UT_4070_atHashString><A/></UT_4070_atHashString>
+		</Test><Test>
+			<UT_4070_atHashString><A>testing testing 123</A></UT_4070_atHashString>
+		</Test><Test name="case insensitive un-hashing">
+			<UT_4070_atHashString><A>TESTING TESTING 123</A></UT_4070_atHashString>
+			<UT_4070_atHashString><A>testing testing 123</A></UT_4070_atHashString>
+		</Test><Test>
+			<UT_4071_atHashString/>
+			<UT_4071_atHashString><A/><B>this is an init string</B></UT_4071_atHashString>
+		</Test><Test>
+			<UT_4071_atHashString><A>abc123</A><B>456def</B></UT_4071_atHashString>
+		</Test><Test>
+			<UT_4071_atHashString><A>ɘʒǽϠθΣαβ偉凋撚</A><B>456def</B></UT_4071_atHashString>
+		</Test>
+	</Subgroup>
+	
+	<Subgroup name="UT_408x_atFinalHashString">
+		<Test>
+			<UT_4080_atFinalHashString/>
+			<UT_4080_atFinalHashString><A/></UT_4080_atFinalHashString>
+		</Test><Test>
+			<UT_4080_atFinalHashString><A>testing testing 123</A></UT_4080_atFinalHashString>
+		</Test><Test name="case insensitive un-hashing">
+			<UT_4080_atFinalHashString><A>TESTING TESTING 123</A></UT_4080_atFinalHashString>
+			<UT_4080_atFinalHashString><A>testing testing 123</A></UT_4080_atFinalHashString>
+		</Test><Test>
+			<UT_4081_atFinalHashString/>
+			<UT_4081_atFinalHashString><A/><B>this is an init string</B></UT_4081_atFinalHashString>
+		</Test><Test>
+			<UT_4081_atFinalHashString><A>abc123</A><B>456def</B></UT_4081_atFinalHashString>
+		</Test><Test>
+			<UT_4081_atFinalHashString><A>ɘʒǽϠθΣαβ偉凋撚</A><B>456def</B></UT_4081_atFinalHashString>
+		</Test>
+	</Subgroup>
+	
+	<Subgroup name="UT_409x_atHashValue">
+		<Test name="no element for output string">
+			<UT_4090_atHashValue/>
+		</Test><Test expect="false">
+			<UT_4090_atHashValue><A>A unique string not used anywhere else</A></UT_4090_atHashValue>
+		</Test><Test name="all these are stripped">
+			<UT_4091_atHashValue><A/><B>this is a special init string with its own hash</B></UT_4091_atHashValue>
+			<UT_4091_atHashValue/>
+		</Test><Test name="more strings that get stripped (see doesn't work)" expect="false">
+			<UT_4091_atHashValue><A>ɘʒǽϠθΣαβ偉凋撚 hashvalue!</A><B>hashvalueStringhere</B></UT_4091_atHashValue>
+		</Test><Test name="more strings that get stripped (this works)">
+			<UT_4091_atHashValue><A>ɘʒǽϠθΣαβ偉凋撚 hashvalue!</A><B>hashvalueStringhere</B></UT_4091_atHashValue>
+			<UT_4091_atHashValue/>
+		</Test>
+	</Subgroup>
+	
+	<Subgroup name="UT_413x_atDiagHashString">
+		<Test>
+      <UT_4130_atDiagHashString/>
+      <UT_4130_atDiagHashString><A/></UT_4130_atDiagHashString>
+		</Test>
+    <Test>
+      <UT_4130_atDiagHashString><A>testing testing 123</A></UT_4130_atDiagHashString>
+		</Test>
+    <Test name="case sensitive un-hashing">
+      <UT_4131_atDiagHashString>
+        <A>TESTING TESTING 123</A>
+        <B>testing testing 123</B>
+      </UT_4131_atDiagHashString>
+      <UT_4131_atDiagHashString>
+        <A>TESTING TESTING 123</A>
+        <B>testing testing 123</B>
+      </UT_4131_atDiagHashString>
+		</Test>
+    <Test>
+      <UT_4131_atDiagHashString/>
+      <UT_4131_atDiagHashString><A/><B>this is an init string</B></UT_4131_atDiagHashString>
+		</Test>
+    <Test>
+      <UT_4131_atDiagHashString><A>abc123</A><B>456def</B></UT_4131_atDiagHashString>
+		</Test>
+    <Test>
+      <UT_4131_atDiagHashString><A>ɘʒǽϠθΣαβ偉凋撚</A><B>456def</B></UT_4131_atDiagHashString>
+		</Test>
+	</Subgroup>
+  
+</Group>
+
+<Group name="5xxx Struct types" tests="extXmlToObj;extXmlToPso">
+	<Subgroup name="UT_5000_EmptyStr">
+		<Test>
+			<UT_5000_EmptyStr><A/></UT_5000_EmptyStr>
+		</Test><Test>
+			<UT_5000_EmptyStr/>
+			<UT_5000_EmptyStr><A/></UT_5000_EmptyStr>
+		</Test>
+	</Subgroup>
+
+	<Subgroup name="UT_5001_EmptyStrAndPod">
+		<Test>
+			<UT_5001_EmptyStrAndPod><A/><B value="10"/></UT_5001_EmptyStrAndPod>
+		</Test><Test>
+			<UT_5001_EmptyStrAndPod/>
+			<UT_5001_EmptyStrAndPod><A/><B value="0"/></UT_5001_EmptyStrAndPod>
+		</Test>
+	</Subgroup>
+
+	<Subgroup name="UT_5002_PodAndEmptyStr">
+		<Test>
+			<UT_5002_PodAndEmptyStr><A value="10"/><B/></UT_5002_PodAndEmptyStr>
+		</Test><Test>
+			<UT_5002_PodAndEmptyStr/>
+			<UT_5002_PodAndEmptyStr><A value="0"/><B/></UT_5002_PodAndEmptyStr>
+		</Test>
+	</Subgroup>
+
+	
+	<Subgroup name="UT_5003_EmptyStrAndEmptyStr">
+		<Test>
+			<UT_5003_EmptyStrAndEmptyStr><A/><B/></UT_5003_EmptyStrAndEmptyStr>
+		</Test><Test>
+			<UT_5003_EmptyStrAndEmptyStr/>
+			<UT_5003_EmptyStrAndEmptyStr><A/><B/></UT_5003_EmptyStrAndEmptyStr>
+		</Test>
+	</Subgroup>
+
+</Group>
+
+  <Group name="6xxx Array tests" tests="extXmlToObj;extXmlToPso">
+    <Subgroup name="UT_6000_PodArray_Bool">
+      <Test>
+        <UT_6000_PodArray_Bool>
+          <A/>
+        </UT_6000_PodArray_Bool>
+      </Test>
+      <Test>
+        <UT_6000_PodArray_Bool>
+          <A>
+            <Item value="true"/>
+            <Item value="false"/>
+          </A>
+        </UT_6000_PodArray_Bool>
+      </Test>
+    </Subgroup>
+
+    <Subgroup name="UT_6010_PodArray_BoolV">
+      <Test>
+        <UT_6010_PodArray_BoolV>
+          <A/>
+        </UT_6010_PodArray_BoolV>
+      </Test>
+      <Test>
+        <UT_6010_PodArray_BoolV>
+          <A>
+            <Item value="true"/>
+            <Item value="false"/>
+          </A>
+        </UT_6010_PodArray_BoolV>
+      </Test>
+    </Subgroup>
+
+    <Subgroup name="UT_6020_PodArray_VecBoolV">
+      <Test>
+        <UT_6020_PodArray_VecBoolV>
+          <A/>
+        </UT_6020_PodArray_VecBoolV>
+      </Test>
+      <Test>
+        <UT_6020_PodArray_VecBoolV>
+          <A>
+            <Item x="true" y="false" z="false" w="true"/>
+            <Item x="true" y="true" z="false" w="true"/>
+            <Item x="true" y="false" z="true" w="false"/>
+          </A>
+        </UT_6020_PodArray_VecBoolV>
+      </Test>
+    </Subgroup>
+
+    <Subgroup name="UT_6030_PodArray_S8">
+      <Test>
+        <UT_6030_PodArray_S8>
+          <A/>
+        </UT_6030_PodArray_S8>
+        <UT_6030_PodArray_S8>
+          <A content="char_array"/>
+        </UT_6030_PodArray_S8>
+      </Test>
+      <Test>
+        <UT_6030_PodArray_S8>
+          <A content="char_array">
+            0
+            1
+            2
+            127
+            -128
+          </A>
+        </UT_6030_PodArray_S8>
+      </Test>
+      <Test>
+        <UT_6030_PodArray_S8>
+          <A>
+            <Item value="0"/>
+            <Item value="100"/>
+          </A>
+        </UT_6030_PodArray_S8>
+        <UT_6030_PodArray_S8>
+          <A content="char_array">
+            0
+            100
+          </A>
+        </UT_6030_PodArray_S8>
+      </Test>
+      <Test>
+        <UT_6030_PodArray_S8>
+          <A content="char_array">
+            254
+            255
+            -128
+            256
+          </A>
+        </UT_6030_PodArray_S8>
+        <UT_6030_PodArray_S8>
+          <A content="char_array">
+            -2
+            -1
+            -128
+            0
+          </A>
+        </UT_6030_PodArray_S8>
+      </Test>
+    </Subgroup>
+
+    <Subgroup name="UT_6040_PodArray_U8">
+      <Test>
+        <UT_6040_PodArray_U8>
+          <A/>
+        </UT_6040_PodArray_U8>
+        <UT_6040_PodArray_U8>
+          <A content="char_array"/>
+        </UT_6040_PodArray_U8>
+      </Test>
+      <Test>
+        <UT_6040_PodArray_U8>
+          <A content="char_array">
+            0
+            1
+            2
+            127
+            255
+          </A>
+        </UT_6040_PodArray_U8>
+      </Test>
+      <Test>
+        <UT_6040_PodArray_U8>
+          <A>
+            <Item value="0"/>
+            <Item value="100"/>
+          </A>
+        </UT_6040_PodArray_U8>
+        <UT_6040_PodArray_U8>
+          <A content="char_array">
+            0
+            100
+          </A>
+        </UT_6040_PodArray_U8>
+      </Test>
+      <Test>
+        <UT_6040_PodArray_U8>
+          <A content="char_array">
+            254
+            255
+            -128
+            256
+          </A>
+        </UT_6040_PodArray_U8>
+        <UT_6040_PodArray_U8>
+          <A content="char_array">
+            254
+            255
+            128
+            0
+          </A>
+        </UT_6040_PodArray_U8>
+      </Test>
+      <Test>
+        <UT_6040_PodArray_U8>
+          <A content="char_array">
+            0x0
+            0x1
+            0x80
+            0xFF
+          </A>
+        </UT_6040_PodArray_U8>
+        <UT_6040_PodArray_U8>
+          <A content="char_array">
+            0
+            1
+            -128
+            -1
+          </A>
+        </UT_6040_PodArray_U8>
+      </Test>
+    </Subgroup>
+    
+    <!-- TODO: Add more tests here -->
+
+    <Subgroup name="UT_6090_PodArray_S64">
+      <Test name="default">
+        <UT_6090_PodArray_S64>
+          <A/>
+        </UT_6090_PodArray_S64>
+        <UT_6090_PodArray_S64>
+          <A content="int64_array"/>
+        </UT_6090_PodArray_S64>
+      </Test>
+      <Test name="stdranges">
+        <UT_6090_PodArray_S64>
+          <A content="int64_array">
+            0
+            1
+            -1
+            9223372036854775807
+            -9223372036854775808
+          </A>
+        </UT_6090_PodArray_S64>
+      </Test>
+      <Test name="item_format">
+        <UT_6090_PodArray_S64>
+          <A>
+            <Item value="0"/>
+            <Item value="100"/>
+          </A>
+        </UT_6090_PodArray_S64>
+        <UT_6090_PodArray_S64>
+          <A content="int64_array">
+            0
+            100
+          </A>
+        </UT_6090_PodArray_S64>
+      </Test>
+      <Test name="out of bounds">
+        <UT_6090_PodArray_S64>
+          <A content="int64_array">
+            18446744073709551614
+            18446744073709551615
+            18446744073709551616
+            18446744073709551617
+          </A>
+        </UT_6090_PodArray_S64>
+        <UT_6090_PodArray_S64>
+          <A content="int64_array">
+            -2
+            -1
+            -1
+            -1
+          </A>
+        </UT_6090_PodArray_S64>
+      </Test>
+      <Test name="hex">
+        <UT_6090_PodArray_S64>
+          <A content="int64_array">
+            0xFFFFFFFFFFFFFFFF
+            0x8000000000000000
+            0x0000000000000001
+          </A>
+        </UT_6090_PodArray_S64>
+        <UT_6090_PodArray_S64>
+          <A content="int64_array">
+            -1
+            -9223372036854775808
+            1
+          </A>
+        </UT_6090_PodArray_S64>
+      </Test>
+    </Subgroup>
+
+
+    <Subgroup name="UT_6100_PodArray_U64">
+      <Test>
+        <UT_6100_PodArray_U64>
+          <A/>
+        </UT_6100_PodArray_U64>
+        <UT_6100_PodArray_U64>
+          <A content="int64_array"/>
+        </UT_6100_PodArray_U64>
+      </Test>
+      <Test>
+        <UT_6100_PodArray_U64>
+          <A content="int64_array">
+            0
+            1
+            9223372036854775807
+            9223372036854775808
+            18446744073709551615
+          </A>
+        </UT_6100_PodArray_U64>
+      </Test>
+      <Test>
+        <UT_6100_PodArray_U64>
+          <A>
+            <Item value="0"/>
+            <Item value="100"/>
+          </A>
+        </UT_6100_PodArray_U64>
+        <UT_6100_PodArray_U64>
+          <A content="int64_array">
+            0
+            100
+          </A>
+        </UT_6100_PodArray_U64>
+      </Test>
+      <Test>
+        <UT_6100_PodArray_U64>
+          <A content="int64_array">
+            -1
+            -9223372036854775808
+          </A>
+        </UT_6100_PodArray_U64>
+        <UT_6100_PodArray_U64>
+          <A content="int64_array">
+            18446744073709551615
+            9223372036854775808
+          </A>
+        </UT_6100_PodArray_U64>
+      </Test>
+      <Test>
+        <UT_6100_PodArray_U64>
+          <A content="int64_array">
+            0xFFFFFFFFFFFFFFFF
+            0x8000000000000000
+            0x0000000000000001
+          </A>
+        </UT_6100_PodArray_U64>
+        <UT_6100_PodArray_U64>
+          <A content="int64_array">
+            18446744073709551615
+            9223372036854775808
+            1
+          </A>
+        </UT_6100_PodArray_U64>
+      </Test>
+    </Subgroup>
+
+    <Subgroup name="UT_6100_PodArray_Double">
+      <Test>
+        <UT_6100_PodArray_Double>
+          <A/>
+        </UT_6100_PodArray_Double>
+        <UT_6100_PodArray_Double>
+          <A content="double_array"/>
+        </UT_6100_PodArray_Double>
+      </Test>
+      <Test>
+        <UT_6100_PodArray_Double>
+          <A content="double_array">
+            0.0
+            1.0
+            -1.0
+            1.0e10
+            2.5e-10
+            9007199254740992
+            -9007199254740992
+            1.7976931348623158e308
+            -1.7976931348623158e+308
+          </A>
+        </UT_6100_PodArray_Double>
+      </Test>
+      <Test>
+        <UT_6100_PodArray_Double>
+          <A>
+            <Item value="0.0"/>
+            <Item value="100.e-30"/>
+          </A>
+        </UT_6100_PodArray_Double>
+        <UT_6100_PodArray_Double>
+          <A content="double_array">
+            0.0
+            1e-28
+          </A>
+        </UT_6100_PodArray_Double>
+      </Test>
+    </Subgroup>
+
+  </Group>
+
+  <Group name="7xxx Map tests"  tests="extXmlToObj;extXmlToPso">
+    <Subgroup name="key_types">
+      <Test>
+        <UT_7000_Map_S8_to_hashstring>
+          <A>
+            <Item key="-128">blue</Item>
+            <Item key="0">red</Item>
+            <Item key="100">green</Item>
+          </A>
+        </UT_7000_Map_S8_to_hashstring>
+      </Test>
+      <Test>
+        <UT_7010_Map_U8_to_hashstring>
+          <A>
+            <Item key="0">red</Item>
+            <Item key="100">green</Item>
+            <Item key="255">blue</Item>
+          </A>
+        </UT_7010_Map_U8_to_hashstring>
+      </Test>
+      <Test>
+        <UT_7020_Map_S16_to_hashstring>
+          <A>
+            <Item key="-1000">green</Item>
+            <Item key="0">red</Item>
+            <Item key="30000">blue</Item>
+          </A>
+        </UT_7020_Map_S16_to_hashstring>
+      </Test>
+      <Test>
+        <UT_7030_Map_U16_to_hashstring>
+          <A>
+            <Item key="0">red</Item>
+            <Item key="0x7000">green</Item>
+            <Item key="50000">blue</Item>
+          </A>
+        </UT_7030_Map_U16_to_hashstring>
+        <UT_7030_Map_U16_to_hashstring>
+          <A>
+            <Item key="0">red</Item>
+            <Item key="28672">green</Item>
+            <Item key="50000">blue</Item>
+          </A>
+        </UT_7030_Map_U16_to_hashstring>
+      </Test>
+      <Test>
+        <UT_7040_Map_S32_to_hashstring>
+          <A>
+            <Item key="0">red</Item>
+            <Item key="0xF0000000">green</Item>
+            <Item key="-1000000000">blue</Item>
+          </A>
+        </UT_7040_Map_S32_to_hashstring>
+        <UT_7040_Map_S32_to_hashstring>
+          <A>
+            <Item key="-1000000000">blue</Item>
+            <Item key="-268435456">green</Item>
+            <Item key="0">red</Item>
+          </A>
+        </UT_7040_Map_S32_to_hashstring>
+      </Test>
+      <Test>
+        <UT_7050_Map_U32_to_hashstring>
+          <A>
+            <Item key="0">red</Item>
+            <Item key="0xF0000000">green</Item>
+            <Item key="3000000000">blue</Item>
+          </A>
+        </UT_7050_Map_U32_to_hashstring>
+        <UT_7050_Map_U32_to_hashstring>
+          <A>
+            <Item key="0">red</Item>
+            <Item key="3000000000">blue</Item>
+            <Item key="4026531840">green</Item>
+          </A>
+        </UT_7050_Map_U32_to_hashstring>
+      </Test>
+      <Test name="key_s64">
+        <UT_7060_Map_S64_to_hashstring>
+          <A>
+            <Item key="0">red</Item>
+            <Item key="-13452098541097">green</Item>
+            <Item key="19561029640856">blue</Item>
+            <Item key="0xFFFF000011112222">blue</Item>
+          </A>
+        </UT_7060_Map_S64_to_hashstring>
+        <UT_7060_Map_S64_to_hashstring>
+          <A>
+            <Item key="-281474690375134">blue</Item>
+            <Item key="-13452098541097">green</Item>
+            <Item key="0">red</Item>
+            <Item key="19561029640856">blue</Item>
+          </A>
+        </UT_7060_Map_S64_to_hashstring>
+      </Test>
+      <Test name="key_u64">
+        <UT_7070_Map_U64_to_hashstring>
+          <A>
+            <Item key="0">red</Item>
+            <Item key="-13452098541097">green</Item>
+            <Item key="19561029640856">blue</Item>
+            <Item key="0xFFFF000011112222">blue</Item>
+          </A>
+        </UT_7070_Map_U64_to_hashstring>
+        <UT_7070_Map_U64_to_hashstring>
+          <A>
+            <Item key="0">red</Item>
+            <Item key="19561029640856">blue</Item>
+            <Item key="18446462599019176482">blue</Item>
+            <Item key="18446730621611010519">green</Item>
+          </A>
+        </UT_7070_Map_U64_to_hashstring>
+      </Test>
+    </Subgroup>
+  </Group>
+
+  <Group name="9xxx Misc tests" tests="extXmlToPso">
+    <Subgroup name="UT_9001_LargePsoStructarrays">
+      <Test>
+        <UT_9001_LargePsoStructarrays>
+          <Array>
+            <Item><Data value="0"/></Item>
+            <Item><Data value="1"/></Item>
+            <Item><Data value="2"/></Item>
+            <Item><Data value="3"/></Item>
+            <Item><Data value="4"/></Item>
+            <Item><Data value="5"/></Item>
+            <Item><Data value="6"/></Item>
+            <Item><Data value="7"/></Item>
+            <Item><Data value="8"/></Item>
+            <Item><Data value="9"/></Item>
+            <Item><Data value="10"/></Item>
+            <Item><Data value="11"/></Item>
+            <Item><Data value="12"/></Item>
+            <Item><Data value="13"/></Item>
+            <Item><Data value="14"/></Item>
+            <Item><Data value="15"/></Item>
+            <Item><Data value="16"/></Item>
+            <Item><Data value="17"/></Item>
+            <Item><Data value="18"/></Item>
+            <Item><Data value="19"/></Item>
+          </Array>
+        </UT_9001_LargePsoStructarrays>
+      </Test>
+    </Subgroup>
+	
+	<Subgroup name="UT_9002_PhysicalAllocs">
+		<Test>
+			<UT_9002_PhysicalAllocs>
+				<Array content="short_array">
+0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+1 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+2 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+3 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+4 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+5 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+6 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+7 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+8 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+9 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+10 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+11 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+12 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+13 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+14 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+15 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+				</Array>
+			</UT_9002_PhysicalAllocs>
+		</Test>
+	</Subgroup>
+  </Group>
+  
+</Unittests>

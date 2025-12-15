@@ -1,0 +1,18 @@
+Index: third_party\WebKit\WebCore\page\SuspendableTimer.h
+===================================================================
+--- third_party\WebKit\WebCore\page\SuspendableTimer.h	(revision 75193)
++++ third_party\WebKit\WebCore\page\SuspendableTimer.h	(working copy)
+@@ -49,9 +49,11 @@
+ 
+     double m_nextFireInterval;
+     double m_repeatInterval;
+-#if !ASSERT_DISABLED
++
++	// R* CHANGE - Fix for Chrome browser crash when calling setTimeout() or setInterval() followed by nested synchronous javascript function calls.
++//#if !ASSERT_DISABLED
+     bool m_suspended;
+-#endif
++//#endif
+ };
+ 
+ } // namespace WebCore

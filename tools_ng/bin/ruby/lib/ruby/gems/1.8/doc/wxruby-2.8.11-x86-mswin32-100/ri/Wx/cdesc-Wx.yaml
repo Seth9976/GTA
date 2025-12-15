@@ -1,0 +1,59 @@
+--- !ruby/object:RI::ClassDescription 
+attributes: []
+
+class_methods: 
+- !ruby/object:RI::MethodSummary 
+  name: args_as_list
+- !ruby/object:RI::MethodSummary 
+  name: define_keyword_ctors
+- !ruby/object:RI::MethodSummary 
+  name: find_const
+comment: 
+- !ruby/struct:SM::Flow::H 
+  level: 1
+  text: WxSugar - Keyword Constructors Classes
+- !ruby/struct:SM::Flow::P 
+  body: This extension defines the keyword parameters for <tt>new</tt> methods for widgets, windows and frames. It's for use with *Keyword Constructors* and is no use on its own - except if you are looking for a bug or want to add a missing class.
+- !ruby/struct:SM::Flow::P 
+  body: For each class, the parameters <b>must</b> be declared in the order that they are supplied to wxRuby. A parameter is specified by a symbol name, and, optionally, a default argument which will of whatever type the wxRuby core library accepts. Because hashes are unordered in Ruby 1.8, if a default argument is specified, this must be the last in a list of parameters.
+- !ruby/struct:SM::Flow::P 
+  body: Some common parameters to constructors such as size, position, title, id and so forth always have a standard default argumnet, which is defined in keyword_ctors. In these cases, it is not necessary to supply the default argument in the definition.
+constants: 
+- !ruby/object:RI::Constant 
+  comment: 
+  name: DF_TEXT
+  value: DataFormat.new( DATA_FORMAT_ID_TEXT )
+- !ruby/object:RI::Constant 
+  comment: 
+  name: DF_BITMAP
+  value: DataFormat.new( DATA_FORMAT_ID_BITMAP )
+- !ruby/object:RI::Constant 
+  comment: 
+  name: DF_METAFILE
+  value: DataFormat.new( DATA_FORMAT_ID_METAFILE )
+- !ruby/object:RI::Constant 
+  comment: 
+  name: DF_FILENAME
+  value: DataFormat.new( DATA_FORMAT_ID_FILENAME )
+- !ruby/object:RI::Constant 
+  comment: 
+  name: DF_UNICODETEXT
+  value: DataFormat.new( DATA_FORMAT_ID_UNICODETEXT )
+- !ruby/object:RI::Constant 
+  comment: 
+  - !ruby/struct:SM::Flow::P 
+    body: A named parameter in a Wx named-arg parameter list
+  name: Parameter
+  value: Struct.new( :name, :default )
+- !ruby/object:RI::Constant 
+  comment: 
+  name: WXRUBY_VERSION
+  value: "'2.8.11'"
+full_name: Wx
+includes: 
+- !ruby/object:RI::IncludedModule 
+  name: Wx::KeywordConstructor
+instance_methods: []
+
+name: Wx
+superclass: 

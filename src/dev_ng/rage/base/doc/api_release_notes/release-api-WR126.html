@@ -1,0 +1,87 @@
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>- made atArray(bool),atArray(datResource&), atArray(atArray&), and atFixedArray(int) constructors explicit</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Gravity should be changed by calling phSimulator::SetGravity() instead of PHSIM-&gt;SetGravity().</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>The user of navBuildCoverVisibilityPointIteratorMesh now has to supply a grid spacing value in the constructor, and some cover-building-related classes moved to new header files.<br><br>
+</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added phInst::DoCollision() for aborting collisions at a very early stage.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Renamed navBuildCoverSettingsGlobal::GetCoverTuning() to GetCoverSettings(), to better match how the files and classes are named, and moved some constants out from the navBuildCoverLocationTypes namespace.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>- <code>awAlllocator::GetCurve(), GetCV(), and GetKnot()</code> return references instead of pointers<br>- renamed <code>awAllocator::CountUsedCurves(),CountUsedCVs(),CountUsedKnots()</code> to <code>GetUsedCurvesCount(),GetUsedCVsCount(), and GetUsedKnotsCount()</code> to be consistent with RAGE coding standards</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>- added <code>rmwCurveManager::GetCurves()</code></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added phInst::PreImpactCheck().<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>ForAll callback type changed from <br><br>	typedef bool (*DictionaryCB)(_T&, void* data);<br><br>to<br><br>	typedef bool (*DictionaryCB)(_T&, u32, void* data);<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added bool grxDevice::GetWideScreen()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>bool IsTitleInControl()<br>SetEnableUserMusic(bool enable)</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>SetPlaylistType(int type)<br>int GetPLaylistType()<br><br>types are defined in player.h:<br>AMP_PLAYLISTTYPE_NONE<br>AMP_PLAYLISTTYPE_TITLE<br>AMP_PLAYLISTTYPE_USER<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>crBoneData::CalcCumulativeJointScaleOrients() replaces crBoneData::CalcCombinedJointOrient()<br><br>crBoneData::GetScaleOrient() added<br><br>crSkeletonData::HasJointScaleOrients() replaces crSkeletonData::HasJointOrients()<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>PERFORMANCE CHANGES</h5>
+<!--BEGIN_BLOCK:PERFORMANCE CHANGES-->
+<p>None, unless you have joint orients and are a user of crBoneData::CalcCumulativeJointScaleOrients(), which now takes around twice as long to evaluate (the results never change though, so you can cache them).</p>
+<!--END_BLOCK:PERFORMANCE CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>- Added QSort function to atArray.  This takes a start, a count of elements to sort and a templated compare function.   This is a wrapper around qsort.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>- Added grcdfGreaterEqual to the grcDepthFunc enum<br>- Added translation for grcdfGreaterEqual to the Direct3D state manager</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added fragInst::PrepareBrokenInst().</p>
+<!--END_BLOCK:API CHANGES-->
+
+<br>

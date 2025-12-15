@@ -1,0 +1,30 @@
+﻿<Window x:Class="Workbench.AddIn.MapBrowser.LoadMapDataProcess"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             Title="Workbench" Height="179" Width="595" WindowStartupLocation="CenterOwner" ResizeMode="NoResize" Background="#F0F0F0" WindowStyle="ToolWindow"
+        Loaded="OnLoaded">
+    
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Refreshing map data ..." Margin="12,13,0,0"/>
+        <TextBlock Name="SectionCount" Grid.Row="1" Margin="12,50,0,0" Visibility="Visible">
+            <TextBlock.Text>
+                <MultiBinding  StringFormat="Loading map section {0} of {1}: {2}">
+                    <Binding Path="CurrentSection" UpdateSourceTrigger="PropertyChanged"/>
+                    <Binding Path="TotalSections" UpdateSourceTrigger="PropertyChanged"/>
+                    <Binding Path="LoadingSection" UpdateSourceTrigger="PropertyChanged"/>
+                </MultiBinding>
+            </TextBlock.Text>
+        </TextBlock>
+        
+        <ProgressBar Name="LoadProgress" Grid.Row="2" Height="15" Margin="12,24,12,0"/>
+    </Grid>
+    
+</Window>

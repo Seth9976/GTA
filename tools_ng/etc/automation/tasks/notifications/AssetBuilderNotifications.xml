@@ -1,0 +1,105 @@
+<?xml version='1.0'?>
+<!-- 
+ 	File: %RS_TOOLSCONFIG%/automation/notifcations/AssetBuilderNotifications.xml
+ 	
+	Author: Luke Openshaw <luke.openshaw@rockstarnorth.com>
+ 	Date: 16 July 2013
+-->
+<recipients>
+	<branches>
+		<branch name="dev">
+			<emailrecipients>
+				<emailrecipient name="Tools" email="*GTA_Tools@rockstarnorth.com" rule="alerts"/>
+				<emailrecipient name="Tools" email="*Tools@rockstarnorth.com" rule="errors"/>
+
+				<emailrecipient name="$owner" email="" rule="errors,warnings,completed"/>
+
+				<emailrecipient name="Simon Churchill" email="simon.churchill@rockstarnorth.com" rule="alerts"/>
+				<emailrecipient name="Simon Churchill" email="simon.churchill@rockstarnorth.com" rule="none">
+					<location path="$(assets)/export/anim/ingame" rule="errors,warnings,completed"/>
+				</emailrecipient>
+
+				<emailrecipient name="Jim Jagger" email="jim.jagger@rockstarnorth.com" rule="none">
+					<location path="$(assets)/export/anim/ingame" rule="errors,warnings,completed"/>
+				</emailrecipient>
+
+				<emailrecipient name="North Map CC" email="*North_Map_CC@rockstarnorth.com" rule="none">
+					<location path="$(assets)/export/levels/gta5" rule="errors"/>
+				</emailrecipient>
+
+				<emailrecipient name="Mike Wilson" email="mike.wilson@rockstarnorth.com" rule="none">
+					<location path="$(assets)/export/anim/cutscene" rule="errors,warnings,completed"/>
+				</emailrecipient>
+
+				<emailrecipient name="Dermot Bailie" email="dermot.bailie@rockstarnorth.com" rule="none">
+					<location path="$(assets)/export/anim/cutscene" rule="errors,warnings,completed"/>
+				</emailrecipient>
+
+				<emailrecipient name="Felipe Busquets" email="felipe.busquets@rockstarnorth.com" rule="none">
+					<location path="$(assets)/export/anim/cutscene" rule="errors,warnings,completed"/>
+				</emailrecipient>
+
+				<emailrecipient name="Geoffrey Fermin" email="geoffrey.fermin@rockstarnorth.com" rule="none">
+					<location path="$(assets)/export/anim/cutscene" rule="errors,warnings,completed"/>
+				</emailrecipient>
+
+				<emailrecipient name="Sean Letts" email="sean.letts@rockstarsandiego.com" rule="none">
+					<location path="$(assets)/export/anim/cutscene" rule="errors,warnings,completed"/>
+				</emailrecipient>		
+			</emailrecipients>
+			<emailredirects>
+				<emailredirect redirectpattern="buildernorth@rockstarnorth.com" name="tools" email="*tools@rockstarnorth.com"></emailredirect>
+			</emailredirects>						
+		</branch>
+		<branch name="dev_ng">	
+			<emailrecipients>		
+				<emailrecipient name="Tools" email="*GTA_Tools@rockstarnorth.com" rule="alerts"/>
+				<emailrecipient name="Tools" email="*Tools@rockstarnorth.com" rule="errors"/>
+				<emailrecipient name="Mike Waltman" email="mike.waltman@rockstartoronto.com" rule="alerts,errors"/>		  	
+				<emailrecipient name="$owner" email="" rule="errors,warnings,completed"/>
+
+				<emailrecipient name="Mike Wilson" email="mike.wilson@rockstarnorth.com" rule="none">
+					<location path="$(assets)/export/anim/cutscene" rule="errors,warnings,completed"/>
+				</emailrecipient>
+
+				<emailrecipient name="Dermot Bailie" email="dermot.bailie@rockstarnorth.com" rule="none">
+					<location path="$(assets)/export/anim/cutscene" rule="errors,warnings,completed"/>
+				</emailrecipient>
+
+				<emailrecipient name="Felipe Busquets" email="felipe.busquets@rockstarnorth.com" rule="none">
+					<location path="$(assets)/export/anim/cutscene" rule="errors,warnings,completed"/>
+				</emailrecipient>
+
+				<emailrecipient name="Geoffrey Fermin" email="geoffrey.fermin@rockstarnorth.com" rule="none">
+					<location path="$(assets)/export/anim/cutscene" rule="errors,warnings,completed"/>
+				</emailrecipient>
+			</emailrecipients>
+			<emailredirects>
+				<emailredirect redirectpattern="buildernorth@rockstarnorth.com" name="tools" email="*tools@rockstarnorth.com"></emailredirect>
+			</emailredirects>						
+
+<!--
+	
+	Example of bug recipients. 
+	Please note that the container element is optional i.e. <bugrecipients> <emailrecipients>
+	- when you introduce a mixture of email recipients and bug recipients feel free to group like this.
+	
+			<bugrecipients>			
+				<bugrecipient 	rule="errors" 
+						owner="andy.butler@rockstarnorth.com" 
+						qa="andy.butler@rockstarnorth.com" 
+						reviewer="" 
+						ccList="derek@rockstarnorth.com,david.muir@rockstarnorth.com,liam.anderson@rockstarnorth.com,florian.derudder@rockstarnorth.com" 
+						component="Tools" 
+						class="A" 
+						priority="3" 
+						tag="auto_assetbuilder"
+						estimatedTime="20"/>
+			</bugrecipients>
+-->
+
+			<!--
+			-->
+		</branch>
+	</branches>
+</recipients>	

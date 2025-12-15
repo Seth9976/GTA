@@ -1,0 +1,35 @@
+Project milomesh
+Template max_configurations.xml
+
+OutputFileName milomesh.dlo
+ConfigurationType dll
+
+WarningsAsErrors false
+WarningLevel 3
+
+Define MILOMESH_EXPORTS;MAX8
+
+EmbeddedLibAll odbc32.lib odbccp32.lib core.lib geom.lib gfx.lib mesh.lib maxutil.lib maxscrpt.lib paramblk2.lib comctl32.lib
+
+Files {
+	Folder "Header Files" { 
+		pack1.h
+		resource.h
+		resourceOverride.h
+		triobjed.h
+		veroverrides.h
+	}
+	Folder "Resource Files" {	
+		milomesh.rc
+		vchamfer.cur
+	}
+	Folder "Source Files" {
+		approxui.cpp
+		pack1.cpp
+		milomesh.def
+		script.cpp
+		triedui.cpp
+		triobjed.cpp
+		triops.cpp
+	}	
+}

@@ -1,0 +1,69 @@
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>pgStreamable::Delete takes an additional parameter that MUST be provided in certain cases.<br><br>pgStreamable::DeleteSafe has been added and is preferred to get rid of an object (if using the queue scheduler).<br><br>If you don't use the queue scheduler or don't trust it, *ALWAYS* place a pgStreamable object before deleting it.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Removed fiDevice/fiStream::GetLocalHandle.  fiDevice::OpenBulk now requires an outboud u64 that should be added back in to any ReadBulk input offsets.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Lots of stuff changed under the hood; most of it is abstracted by higher-level systems, but pgStreamer::Open and ::Read calls will need to be updated accordingly.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added m_DebugSpewEnabled member to channel policies to enable/disable debug spew for a specific channel.  Default is enabled for all channels.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Moved some important enumerations out of packet.h and into net.h.<br>Renamed some NET enumerations to be more consistent.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Renamed some NET* enumerations to be more consistent.<br>Initial implementation of support for out of band sends/receives, i.e. the ability to send/receive outside of an established connection - not yet fully functional.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>added netConnectionManager::SetCompressionEnabled()<br>added netConnectionManager::IsCompressionEnabled()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>No C++-visible changes.  Passing -commpressed or -bestcompression on the command line to any application that generates resources will cause the resource heaps to be compressed after they are created (but before they are written out), saving time and disk space (and generally loading faster as well).</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Now would be a good time to remind people that pgStreamer::Open takes a flag indicating whether the file is a resource or not.  If it is a resource, we read the header, which can cause a slight stall if you did it in your game loop.  Note that I've already fixed all uses of pgStreamer::Open in rage, including both the new and old audio engines.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New tool "rscls" which prints out information on all resource files included on the command line (wildcards are okay).  Typical output:<br><br>T:\rdr2\ASSETS\fragments&gt;c:rscls_2005_win32_release.exe *.xft<br>Pltfm  Version  Virtual Physical %Orig  Name<br>xenon 00000039   103920   895424   50   amb_mc_bankteller01.xft<br>xenon 00000039   115296   728912   45   amb_mc_bartender01.xft<br>xenon 00000039   114336   829712   46   amb_mc_doctor01.xft<br>xenon 00000039   116112   813488   45   amb_mc_genclerk01.xft<br>xenon 00000039   118352   842976   56   amb_mc_gunslngr01.xft<br>xenon 00000039   115296   736288   45   amb_mc_gunsmith001.xft<br>:  :   :<br>:  :   :<br>xenon 00000039   118080  1330992   36   Thug002.xft<br>xenon 00000039   117360  1411280   42   Townfolk000.xft<br>xenon 00000039   118928  1333504   32   Townfolk001.xft<br>xenon 00000039   120272   859952   48   Townfolk002.xft<br>xenon 00000039   118768  1605280   37   usArmy000.xft<br>xenon 00000039   116096   809504   59   vulture000.xft<br>xenon 00000039     4976    43328   20   w_lasso01x.xft<br>xenon 00000039   289344   802832   28   wagon01x.xft<br>xenon 00000039    22352   142128   35   woodCar01x.xft<br><br> 74323032 bytes total compressed<br>209015040 total uncompressed<br>       35% of orig size.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>mshMaterial::AddVertex requires a new Vector4 parameter for the second color per vertex (specular)</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>bool fragType::IsBreakable() const // Return false if all break strengths set to -1</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Use MatrixT&lt;_Type&gt; and VectorT&lt;_Type&gt; found in matrixt.h and vectort.h instead of MatrixMN, MatrixMND, VectorNI, VectorNF, and VectorND. <br><br>Note API changes between these classes.<br><br>For:<br>MatrixMN::SolveLinearGauss(VectorNF &b);<br>MatrixMD::SolveLinearGauss(VectorND &b);<br>gaussj(float **a, int n, float **b, int m);<br>gaussj(MatrixMN &A, MatrixMN &B);<br>SolveLinearSysGaussj(MatrixMN &A, VectorNF &B);<br>Use: <br>GaussJordanElimination in mathext/linearalgebra.h instead.<br><br>For Matrix::DBPrint and Vector::DBPrint methods use MatrixT::Print and VectorT::Print.<br><br>Unlike Vector::Init(size, value) and Vector::Vector(size, value), value does not default to zero in the VectorT versions.  You must supply a default value.<br><br>for Vector::Dot(Matrix& m, int c) and Vector::Dot(short id0, short id1, Matrix& m, int c) use equivalent matrix operations <br>MatrixT::DotCol(VectorT& m, int c) and MatrixT::DotCol(short id0, short id1, VectorT& m, int c)</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added to mayaCurve:<br><br>Vector3 GetCurvePointSlopeAndTangent(float t, float slopeIn, float &slopeOut, Vector3 &tangentOut) const<br>void DrawCurve(Color32 color, int steps) const<br>void DrawControlVertices(Color32 color) const<br>void DrawEditPoints(Color32 color) const<br>void DrawArrow(Color32 color) const<br>void DrawKnotVector(Color32 color, bool drawEditPoints) const</p>
+<!--END_BLOCK:API CHANGES-->

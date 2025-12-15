@@ -1,0 +1,16 @@
+--- !ruby/object:RI::MethodDescription 
+aliases: []
+
+block_params: 
+comment: 
+- !ruby/struct:SM::Flow::P 
+  body: In the standard WxWidgets API, the methods append, prepend, insert (and their variants) require a constant integer id as the identifier of the menu item. This is then used in event handling.
+- !ruby/struct:SM::Flow::P 
+  body: In WxRuby the use of explicit ids can be avoided in most cases, being a most unruby-ish practice. So, by analogy with the general use of Wx::Window classes and event handlers, where the id is implicit in the constructor, and the window can be passed direct to the event handler setup method, the below sets up a similar facility for adding items to Wx::Menu.
+- !ruby/struct:SM::Flow::P 
+  body: For all these methods, the only required argument is the string name of the menu item; a system-default id will be supplied if no explicit one is given. The return value of these methods in all cases is a Wx::MenuItem object, which can be passed directly as the first argument to an evt_menu handler.
+full_name: Wx::Menu::methods_with_optional_ids
+is_singleton: true
+name: methods_with_optional_ids
+params: (*meth_names)
+visibility: public

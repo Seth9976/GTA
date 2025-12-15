@@ -1,0 +1,85 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="tools_ng\etc\projgen">
+      <UniqueIdentifier>{C3FD447F-C90D-6CF0-75B0-C1EC4BCE7A67}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="EKG">
+      <UniqueIdentifier>{D76E8DDF-40DC-3E38-A8A4-086A40FCB3FE}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Trace">
+      <UniqueIdentifier>{DD6D518A-FDAF-B047-15D0-E9E5644C2402}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="stalldetection.h" />
+    <ClInclude Include="telemetry.h" />
+    <ClInclude Include="timebars.h" />
+    <ClInclude Include="tracedump.h" />
+    <ClInclude Include="pfpacket.h" />
+    <ClInclude Include="element.h">
+      <Filter>EKG</Filter>
+    </ClInclude>
+    <ClInclude Include="group.h">
+      <Filter>EKG</Filter>
+    </ClInclude>
+    <ClInclude Include="log.h">
+      <Filter>EKG</Filter>
+    </ClInclude>
+    <ClInclude Include="page.h">
+      <Filter>EKG</Filter>
+    </ClInclude>
+    <ClInclude Include="profiler.h">
+      <Filter>EKG</Filter>
+    </ClInclude>
+    <ClInclude Include="trace.h">
+      <Filter>Trace</Filter>
+    </ClInclude>
+    <ClInclude Include="cputrace.h">
+      <Filter>Trace</Filter>
+    </ClInclude>
+    <ClInclude Include="cellschedulertrace.h">
+      <Filter>Trace</Filter>
+    </ClInclude>
+    <ClInclude Include="cellspurstrace.h">
+      <Filter>Trace</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="stalldetection.cpp" />
+    <ClCompile Include="telemetry.cpp" />
+    <ClCompile Include="timebars.cpp" />
+    <ClCompile Include="tracedump.cpp" />
+    <ClCompile Include="pfpacket.cpp" />
+    <ClCompile Include="element.cpp">
+      <Filter>EKG</Filter>
+    </ClCompile>
+    <ClCompile Include="group.cpp">
+      <Filter>EKG</Filter>
+    </ClCompile>
+    <ClCompile Include="log.cpp">
+      <Filter>EKG</Filter>
+    </ClCompile>
+    <ClCompile Include="page.cpp">
+      <Filter>EKG</Filter>
+    </ClCompile>
+    <ClCompile Include="profiler.cpp">
+      <Filter>EKG</Filter>
+    </ClCompile>
+    <ClCompile Include="trace.cpp">
+      <Filter>Trace</Filter>
+    </ClCompile>
+    <ClCompile Include="cputrace.cpp">
+      <Filter>Trace</Filter>
+    </ClCompile>
+    <ClCompile Include="cellschedulertrace.cpp">
+      <Filter>Trace</Filter>
+    </ClCompile>
+    <ClCompile Include="cellspurstrace.cpp">
+      <Filter>Trace</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="profile.dtx" />
+  </ItemGroup>
+</Project>

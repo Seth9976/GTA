@@ -1,0 +1,324 @@
+// Microsoft Visual C++ generated resource script.
+//
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#include "afxres.h"
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// English (U.S.) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
+#ifdef _WIN32
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+#pragma code_page(1252)
+#endif //_WIN32
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE 
+BEGIN
+    "#include ""afxres.h""\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE 
+BEGIN
+    "\r\n"
+    "\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+#endif    // English (U.S.) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+/////////////////////////////////////////////////////////////////////////////
+// English (U.K.) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENG)
+#ifdef _WIN32
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_UK
+#pragma code_page(1252)
+#endif //_WIN32
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog
+//
+
+IDD_PATROL_NODE_PANEL DIALOGEX 0, 0, 108, 38
+STYLE DS_SETFONT | WS_CHILD | WS_VISIBLE
+FONT 8, "MS Sans Serif", 0, 0, 0x0
+BEGIN
+    CONTROL         "Connect",IDC_CONNECT_BUTTON,"CustButton",WS_TABSTOP,11,13,86,14
+    GROUPBOX        "Operations",IDC_STATIC,7,2,94,31
+END
+
+IDD_PATROL_PATH_DEFAULT_PARAMS_PANEL DIALOGEX 0, 0, 109, 54
+STYLE DS_SETFONT | WS_CHILD | WS_VISIBLE
+FONT 8, "MS Sans Serif", 0, 0, 0x0
+BEGIN
+    GROUPBOX        "Auto Create",IDC_STATIC,7,6,94,39
+    LTEXT           "Min Distance",IDC_STATIC,48,30,42,8
+    CONTROL         "AutoCreate",IDC_CHECK_AUTOCREATE,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,14,17,51,10
+    EDITTEXT        IDC_EDIT_AUTOCREATE,11,28,31,14,ES_AUTOHSCROLL
+END
+
+IDD_PATROL_LINK_PARAMS_PANEL DIALOGEX 0, 0, 109, 47
+STYLE DS_SETFONT | WS_CHILD | WS_SYSMENU
+FONT 8, "MS Sans Serif", 400, 0, 0x0
+BEGIN
+    LTEXT           "Lanes In",IDC_STATIC,9,9,28,8
+    CONTROL         "",IDC_LANESIN_SPIN,"SpinnerControl",0x0,84,7,11,14
+    CONTROL         "Custom2",IDC_LANESIN_EDIT,"",WS_TABSTOP,49,7,29,14
+    LTEXT           "Lanes Out",IDC_STATIC,9,29,34,8
+    CONTROL         "",IDC_LANESOUT_SPIN,"SpinnerControl",0x0,83,26,11,14
+    CONTROL         "",IDC_LANESOUT_EDIT,"CustEdit",WS_TABSTOP,49,26,29,14
+END
+
+IDD_PATROL_LINK_PANEL DIALOGEX 0, 0, 108, 84
+STYLE DS_SETFONT | WS_CHILD | WS_VISIBLE
+FONT 8, "MS Sans Serif", 0, 0, 0x0
+BEGIN
+    CONTROL         "Flip",IDC_FLIP_LINK_BUTTON,"CustButton",WS_TABSTOP,11,18,86,14
+    GROUPBOX        "Operations",IDC_STATIC,7,7,94,70
+    CONTROL         "Merge Nodes",IDC_MERGE_LINK_BUTTON,"CustButton",WS_TABSTOP,11,36,86,14
+    CONTROL         "Insert Node",IDC_LINK_INSERT_NODE_BUTTON,"CustButton",WS_TABSTOP,11,55,86,14
+END
+
+IDD_PATROL_PATH_AUTO_CREATE_PANEL DIALOGEX 0, 0, 109, 303
+STYLE DS_SETFONT | WS_CHILD | WS_VISIBLE
+FONT 8, "MS Sans Serif", 0, 0, 0x0
+BEGIN
+    CTEXT           "Written by Adam Fowler Rockstar Studios 2002",IDC_EXPORT_TEXT_1,13,241,81,16
+    CTEXT           "Version 0.1",IDC_VERSION,29,288,50,8
+    CONTROL         111,IDC_DMAMAN_STATIC,"Static",SS_BITMAP,37,259,32,30
+    GROUPBOX        "Speed",IDC_STATIC,15,93,77,43
+    CONTROL         "Slow",IDC_SLOW_SPEED_RADIO,"Button",BS_AUTORADIOBUTTON,22,104,31,10
+    CONTROL         "Medium",IDC_MEDIUM_SPEED_RADIO,"Button",BS_AUTORADIOBUTTON,22,114,41,10
+    CONTROL         "Fast",IDC_FAST_SPEED_RADIO,"Button",BS_AUTORADIOBUTTON,22,124,29,10
+    GROUPBOX        "Special",IDC_STATIC,15,136,77,27
+    COMBOBOX        IDC_CBO_SPECIAL,18,146,72,50,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    GROUPBOX        "Node Defaults",IDC_STATIC,6,51,95,115
+    GROUPBOX        "Link Defaults",IDC_STATIC,6,170,95,62
+    LTEXT           "Lanes In",IDC_STATIC,55,186,28,8
+    LTEXT           "Lanes Out",IDC_STATIC,55,200,34,8
+    LTEXT           "Width",IDC_STATIC,56,214,20,8
+    CONTROL         "",IDC_EDIT_LINK_LANES_IN,"CustEdit",WS_TABSTOP,14,181,24,12
+    CONTROL         "",IDC_EDIT_LINK_LANES_OUT,"CustEdit",WS_TABSTOP,14,197,24,12
+    CONTROL         "",IDC_EDIT_LINK_WIDTH,"CustEdit",WS_TABSTOP,14,213,24,12
+    CONTROL         "",IDC_SPIN_LINK_LANES_IN,"SpinnerControl",WS_TABSTOP,41,181,9,14
+    CONTROL         "",IDC_SPIN_LINK_LANES_OUT,"SpinnerControl",WS_TABSTOP,41,197,9,14
+    CONTROL         "",IDC_SPIN_LINK_WIDTH,"SpinnerControl",WS_TABSTOP,41,213,9,14
+    GROUPBOX        "Auto Create",IDC_STATIC,7,11,94,39
+    CONTROL         "",IDC_EDIT_AUTOCREATE,"CustEdit",WS_TABSTOP,14,33,24,12
+    CONTROL         "",IDC_SPIN_AUTOCREATE,"SpinnerControl",WS_TABSTOP,42,33,9,14
+    LTEXT           "Min Distance",IDC_STATIC,54,35,42,8
+    CONTROL         "Water Node",IDC_WATER_CHECK,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,18,72,55,10
+    CONTROL         "Roadblock",IDC_ROADBLOCK_CHECK,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,18,83,51,10
+    CONTROL         "Disabled",IDC_DISABLED_CHECK,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,18,62,43,10
+    CONTROL         "AutoCreate",IDC_CHECK_AUTOCREATE,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,14,22,51,10
+END
+
+IDD_AUTO_CREATE_PARAMS_PANEL DIALOGEX 0, 0, 109, 84
+STYLE DS_SETFONT | WS_CHILD | WS_VISIBLE
+FONT 8, "MS Sans Serif", 0, 0, 0x0
+BEGIN
+    GROUPBOX        "Auto Create",IDC_STATIC,7,7,94,43
+    LTEXT           "Min Distance",IDC_STATIC,56,30,42,8
+    CONTROL         "AutoCreate",IDC_CHECK_AUTOCREATE,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,14,17,51,10
+    CONTROL         "",IDC_CREATE_DIST_SPIN,"SpinnerControl",0x0,44,29,11,14
+    CONTROL         "",IDC_CREATE_DIST_EDIT,"CustEdit",WS_TABSTOP,13,29,29,14
+    GROUPBOX        "View",IDC_STATIC,7,54,92,22
+    CONTROL         "Show Different Nodes",IDC_CHECK_VIEW,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,15,63,85,10
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// DESIGNINFO
+//
+
+#ifdef APSTUDIO_INVOKED
+GUIDELINES DESIGNINFO 
+BEGIN
+    IDD_PATROL_NODE_PANEL, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 101
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 31
+    END
+
+    IDD_PATROL_PATH_DEFAULT_PARAMS_PANEL, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 101
+        TOPMARGIN, 11
+        BOTTOMMARGIN, 46
+    END
+
+    IDD_PATROL_LINK_PARAMS_PANEL, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 102
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 40
+    END
+
+    IDD_PATROL_LINK_PANEL, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 101
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 77
+    END
+
+    IDD_PATROL_PATH_AUTO_CREATE_PANEL, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 101
+        TOPMARGIN, 11
+        BOTTOMMARGIN, 295
+    END
+
+    IDD_AUTO_CREATE_PARAMS_PANEL, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 101
+        TOPMARGIN, 11
+        BOTTOMMARGIN, 76
+    END
+END
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Bitmap
+//
+
+IDB_DMAMAN              BITMAP                  "..\\..\\rockstar.bmp"
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Cursor
+//
+
+IDC_CONNECT_CURSOR      CURSOR                  "connect.cur"
+IDC_CONNECT_CURSOR1     CURSOR                  "connect1.cur"
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Version
+//
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 3,4,1,3
+ PRODUCTVERSION 3,0,0,3
+ FILEFLAGSMASK 0x3fL
+#ifdef _DEBUG
+ FILEFLAGS 0x1L
+#else
+ FILEFLAGS 0x0L
+#endif
+ FILEOS 0x40004L
+ FILETYPE 0x1L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "080904b0"
+        BEGIN
+            VALUE "CompanyName", "DMA Design"
+            VALUE "FileDescription", "VehiclePath"
+            VALUE "FileVersion", "3.4.1"
+            VALUE "InternalName", "VehiclePath"
+            VALUE "LegalCopyright", "Copyright © DMA Design 1999"
+            VALUE "OriginalFilename", "VehiclePath_new.dlo"
+            VALUE "ProductName", "3d Studio Max"
+            VALUE "ProductVersion", "3.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x809, 1200
+    END
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// String Table
+//
+
+STRINGTABLE 
+BEGIN
+    IDS_VERSION             "1.0.1"
+    IDS_CLASS_NAME          "PatrolPath"
+    IDS_RADIUS              "Radius"
+    IDS_PARAMS              "Parameters"
+    IDS_OBJLIST             "Object List"
+    IDS_ISVALID             "Is Valid"
+    IDS_CONNECTIONLIST      "Connection List"
+    IDS_DISABLED_NODE       "Disabled"
+    IDS_ROADBLOCK_NODE      "Roadblock"
+    IDS_WATER_NODE          "Water Node"
+    IDS_UNDER_BRIDGE_NODE   "Under Bridge"
+    IDS_CAR_SPEED_NODE      "Car Speed"
+    IDS_SPECIAL_NODE        "Special"
+    IDS_SPECIAL_NONE        "none"
+    IDS_SPECIAL_PARALLEL    "Parallel"
+END
+
+STRINGTABLE 
+BEGIN
+    IDS_SPECIAL_PERPENDICT  "Perpendicular"
+    IDS_SPECIAL_VALET       "Valet"
+    IDS_SPECIAL_NIGHTCLUB   "Nightclub"
+    IDS_SPECIAL_DELIVER     "Deliveries"
+    IDS_SPECIAL_VALET_UN    "Valet Unload"
+    IDS_SPECIAL_CLUB_UN     "Nightclub Unload"
+    IDS_SPECIAL_DRIVE_THRU  "Drive Thru"
+    IDS_SPECIAL_DRIVE_WIND  "Drive Thru Window"
+    IDS_SPECIAL_DELIV_UN    "Deliveries Unload"
+    IDS_LINK_LANES_IN       "Lanes In"
+    IDS_LINK_LANES_OUT      "Lanes Out"
+    IDS_AUTOCREATE          "Autocreate"
+    IDS_AUTOCREATE_MIN_LENGTH "Min Length"
+    IDS_LINK_WIDTH          "Width"
+END
+
+#endif    // English (U.K.) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+
+
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+

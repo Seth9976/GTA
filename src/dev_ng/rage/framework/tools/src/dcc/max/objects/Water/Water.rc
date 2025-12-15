@@ -1,0 +1,268 @@
+// Microsoft Visual C++ generated resource script.
+//
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#include "afxres.h"
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// English (U.S.) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
+#ifdef _WIN32
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+#pragma code_page(1252)
+#endif //_WIN32
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog
+//
+
+IDD_PANEL DIALOGEX 0, 0, 108, 74
+STYLE DS_SETFONT | WS_CHILD | WS_VISIBLE
+FONT 8, "MS Sans Serif", 0, 0, 0x0
+BEGIN
+    CONTROL         "Type",IDC_BUTTSHAPE,"CustButton",WS_TABSTOP,7,7,16,16
+    LTEXT           "Alpha values:",IDC_STATIC,7,25,46,8
+    CONTROL         "",IDC_ALPHASPINNER1,"SpinnerControl",0x0,93,24,7,10
+    CONTROL         "",IDC_ALPHAEDIT1,"CustEdit",WS_TABSTOP,59,24,34,10
+    CONTROL         "",IDC_ALPHASPINNER2,"SpinnerControl",0x0,93,35,7,10
+    CONTROL         "",IDC_ALPHAEDIT2,"CustEdit",WS_TABSTOP,59,35,34,10
+    CONTROL         "",IDC_ALPHASPINNER3,"SpinnerControl",0x0,93,46,7,10
+    CONTROL         "",IDC_ALPHAEDIT3,"CustEdit",WS_TABSTOP,59,46,34,10
+    CONTROL         "",IDC_ALPHASPINNER4,"SpinnerControl",0x0,93,57,7,10
+    CONTROL         "",IDC_ALPHAEDIT4,"CustEdit",WS_TABSTOP,59,57,34,10
+END
+
+IDD_PANEL_RIVER DIALOGEX 0, 0, 108, 30
+STYLE DS_SETFONT | WS_CHILD | WS_VISIBLE
+FONT 8, "MS Sans Serif", 0, 0, 0x0
+BEGIN
+    CONTROL         "Type",IDC_BUTTSHAPE,"CustButton",WS_TABSTOP,7,7,16,16
+END
+
+IDD_PANEL_CALMER DIALOGEX 0, 0, 108, 24
+STYLE DS_SETFONT | WS_CHILD | WS_VISIBLE
+FONT 8, "MS Sans Serif", 0, 0, 0x0
+BEGIN
+    LTEXT           "Calming:",IDC_STATIC,7,7,35,8
+    CONTROL         "",IDC_CALMING,"CustEdit",WS_TABSTOP,59,7,34,10
+    CONTROL         "",IDC_SPIN_CALMING,"SpinnerControl",0x0,93,7,7,10
+END
+
+IDD_PANEL_WAVE DIALOGEX 0, 0, 108, 36
+STYLE DS_SETFONT | WS_CHILD | WS_VISIBLE
+FONT 8, "MS Sans Serif", 0, 0, 0x0
+BEGIN
+    LTEXT           "Amplitude:",IDC_STATIC,7,7,35,8
+    CONTROL         "",IDC_AMPLITUDE,"CustEdit",WS_TABSTOP,59,7,34,10
+    CONTROL         "",IDC_SPIN_AMPLITUDE,"SpinnerControl",0x0,93,7,7,10
+    LTEXT           "Angle:",IDC_STATIC,7,19,41,8
+    CONTROL         "",IDC_WAVE_DIRECTION,"CustEdit",WS_TABSTOP,59,19,34,10
+    CONTROL         "",IDC_SPIN_WAVE_DIRECTION,"SpinnerControl",0x0,93,19,7,10
+END
+
+IDD_PANEL_BASE DIALOGEX 0, 0, 108, 49
+STYLE DS_SETFONT | DS_FIXEDSYS | WS_CHILD
+FONT 8, "MS Shell Dlg", 400, 0, 0x0
+BEGIN
+    CONTROL         "",IDC_LENSPINNER,"SpinnerControl",0x0,93,19,7,10
+    CONTROL         "",IDC_LENGTHEDIT,"CustEdit",WS_TABSTOP,59,19,34,10
+    CONTROL         "",IDC_WIDTHSPINNER,"SpinnerControl",0x0,93,7,7,10
+    RTEXT           "Width:",IDC_STATIC,8,7,24,8
+    CONTROL         "",IDC_SPIN_SNAPGRID,"SpinnerControl",0x0,93,32,7,10
+    RTEXT           "Length:",IDC_STATIC,3,19,31,8
+    CONTROL         "",IDC_WIDTHEDIT,"CustEdit",WS_TABSTOP,59,7,34,10
+    CONTROL         "",IDC_SNAPGRID,"CustEdit",WS_TABSTOP,59,32,34,10
+    RTEXT           "Snap grid:",IDC_STATIC,6,32,35,8
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// DESIGNINFO
+//
+
+#ifdef APSTUDIO_INVOKED
+GUIDELINES DESIGNINFO 
+BEGIN
+    IDD_PANEL, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 100
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 67
+    END
+
+    IDD_PANEL_CALMER, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 101
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 17
+    END
+
+    IDD_PANEL_WAVE, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        TOPMARGIN, 7
+    END
+
+    IDD_PANEL_BASE, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 101
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 42
+    END
+END
+#endif    // APSTUDIO_INVOKED
+
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE 
+BEGIN
+    "#include ""afxres.h""\r\n"
+    "\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Bitmap
+//
+
+IDB_WATER_SHAPES        BITMAP                  "waterShapes.bmp"
+IDB_WATER_SHAPES_A      BITMAP                  "waterShapes_A.bmp"
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// String Table
+//
+
+STRINGTABLE 
+BEGIN
+    IDS_CATEGORY            "Gta Helpers"
+    IDS_WATER_NAME          "GtaWater"
+    IDS_PARAMS              "Parameters"
+    IDS_SPIN                "Spin"
+    IDS_LENGTH              "Length"
+    IDS_WIDTH               "Width"
+    IDS_BUTTSHAPE           "Type"
+    IDS_POINTHEIGHT1        "Point Height 1"
+    IDS_POINTHEIGHT2        "Point Height 2"
+    IDS_POINTHEIGHT3        "Point Height 3"
+    IDS_POINTHEIGHT4        "Point Height 4"
+    IDS_MESHPARAM           "Mesh persistence"
+    IDS_SNAPGRID            "Grid spacing for snapping"
+    IDS_BASE_CLASS_NAME     "WaterBaseHelper"
+END
+
+STRINGTABLE 
+BEGIN
+    IDS_WATER_CALM_NAME     "GtaWaterCalmer"
+    IDS_CALMING             "Calming strength"
+    IDS_EXTENDED_PARAMS     "Extended Parameters"
+    IDS_POINTS              "Mesh vertices"
+    IDS_WATER_WAVE_NAME     "RSWaterWave"
+    IDS_AMPLITUDE           "Amplitude"
+    IDS_WAVE_DIRECTION      "WaveDirection"
+    IDS_RIVER_HELPER_NAME   "RsRiverHelper"
+END
+
+#endif    // English (U.S.) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+/////////////////////////////////////////////////////////////////////////////
+// English (U.K.) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENG)
+#ifdef _WIN32
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_UK
+#pragma code_page(1252)
+#endif //_WIN32
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog
+//
+
+IDD_DIALOG1 DIALOGEX 0, 0, 316, 183
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Dialog"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    DEFPUSHBUTTON   "OK",IDOK,205,162,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,259,162,50,14
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// DESIGNINFO
+//
+
+#ifdef APSTUDIO_INVOKED
+GUIDELINES DESIGNINFO 
+BEGIN
+    IDD_DIALOG1, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 309
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 176
+    END
+END
+#endif    // APSTUDIO_INVOKED
+
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+3 TEXTINCLUDE 
+BEGIN
+    "\r\n"
+    "\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+#endif    // English (U.K.) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+
+
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+

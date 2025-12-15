@@ -1,0 +1,58 @@
+ImageRuntimeVersion: v4.0.30319
+Assembly audiodatamanaged, Version=0.0.*, Culture=Invariant Language (Invariant Country): 
+	hash=SHA1, flags=PublicKey
+Assembly mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089: 
+	hash=None, flags=None
+Assembly System.Core, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089: 
+	hash=None, flags=None
+Assembly System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089: 
+	hash=None, flags=None
+Assembly Microsoft.VisualC, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a: 
+	hash=None, flags=None
+Struct rage.containerLoader: AutoLayout, AnsiClass, Class, Public, SequentialLayout, Sealed, BeforeFieldInit
+  :System.ValueType
+Class rage.audEngineUtilWrapper: AutoLayout, AnsiClass, Class, Public, BeforeFieldInit
+    Void .ctor(): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+  Methods:
+    InitClass(): PrivateScope, Public, Static, HideBySig
+    RoundSample16Bit(Double): PrivateScope, Public, Static, HideBySig
+    DitherAndRoundSample16Bit(Double): PrivateScope, Public, Static, HideBySig
+Class rage.mContainer: AutoLayout, AnsiClass, Class, Public, BeforeFieldInit
+    Void .ctor(System.String): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+  Interfaces:
+    System.IDisposable
+  Fields:
+    Int32 OPTIMISED : Public, Static
+    Int32 NORMAL : Public, Static
+    Int32 STREAMING : Public, Static
+  Methods:
+    GetSize(): PrivateScope, Public, HideBySig
+    GetHeaderSize(): PrivateScope, Public, HideBySig
+    GetNumObjects(): PrivateScope, Public, HideBySig
+    ComputeMetadataSize(): PrivateScope, Public, HideBySig
+    ComputeContiguousObjectSize(UInt32): PrivateScope, Public, HideBySig
+    ComputeObjectDataSize(UInt32): PrivateScope, Public, HideBySig
+    GetObjectNameHash(UInt32): PrivateScope, Public, HideBySig
+    GetNumDataChunksForObject(UInt32): PrivateScope, Public, HideBySig
+    FindObjectId(String): PrivateScope, Public, HideBySig
+    FindDataChunkId(Int32 IsConst, String): PrivateScope, Public, HideBySig
+    GetChunkData(Int32 IsConst, Int32 IsConst, UInt32&, UInt32&, UInt32&): PrivateScope, Public, HideBySig
+    Dispose(): PrivateScope, Public, Final, Virtual, HideBySig
+Class rage.mContainerBuilder: AutoLayout, AnsiClass, Class, Public, BeforeFieldInit
+    Void .ctor(Int32): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+  Interfaces:
+    System.IDisposable
+  Methods:
+    AddObject(UInt32 IsConst): PrivateScope, Public, HideBySig
+    DeleteObject(Int32 IsConst): PrivateScope, Public, HideBySig
+    FindObject(UInt32 IsConst): PrivateScope, Public, HideBySig
+    AddDataChunk(Int32 IsConst, UInt32 IsConst, Byte[], UInt32 IsConst): PrivateScope, Public, HideBySig
+    FindDataChunk(Int32 IsConst, UInt32 IsConst): PrivateScope, Public, HideBySig
+    DeleteDataChunk(Int32 IsConst, Int32 IsConst): PrivateScope, Public, HideBySig
+    PopulateFromPrebuiltContainer(Byte[]): PrivateScope, Public, HideBySig
+    Serialize(String, Boolean(HasFieldMarshal) IsConst): PrivateScope, Public, HideBySig
+    ComputeObjectNameHash(String): PrivateScope, Public, Static, HideBySig
+    ComputeDataTypeHash(String): PrivateScope, Public, Static, HideBySig
+    ComputeHeaderSize(): PrivateScope, Public, HideBySig
+    SetEncryptedData(Boolean(HasFieldMarshal) IsConst): PrivateScope, Public, HideBySig
+    Dispose(): PrivateScope, Public, Final, Virtual, HideBySig

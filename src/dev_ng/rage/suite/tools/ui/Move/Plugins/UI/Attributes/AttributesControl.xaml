@@ -1,0 +1,779 @@
+﻿<UserControl x:Class="Move.UI.AttributesControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2006"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:modifier="clr-namespace:New.Move.Core;assembly=Move.Core"
+    xmlns:core="clr-namespace:New.Move.Core;assembly=Move.Core"
+    xmlns:local="clr-namespace:Move.UI" mc:Ignorable="d" 
+    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <UserControl.Resources>
+        <Style TargetType="{x:Type local:NumericUpDown}">
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type local:NumericUpDown}">
+                        <Grid Margin="3">
+                            <Grid.RowDefinitions>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+
+                            <Border BorderThickness="1" BorderBrush="Gray" Margin="2" 
+                                    Grid.RowSpan="2" VerticalAlignment="Center" 
+                                    HorizontalAlignment="Stretch">
+                                <TextBlock Text="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Value}" 
+                                           Width="60" TextAlignment="Right" Padding="5"/>
+                            </Border>
+
+                            <RepeatButton Command="{x:Static local:NumericUpDown.IncreaseCommand}"  
+                                          Grid.Column="1" Grid.Row="0">Up</RepeatButton>
+
+                            <RepeatButton Command="{x:Static local:NumericUpDown.DecreaseCommand}"
+                                          Grid.Column="1" Grid.Row="1">Down</RepeatButton>
+                        </Grid>
+
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="{x:Type local:PropertyItem_Filename}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type local:PropertyItem_Filename}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="60"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="PART_Label" Grid.Column="0"/>
+                            <TextBox x:Name="PART_Filename" Grid.Column="1" />
+                            <Button x:Name="PART_Button" Grid.Column="2"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="{x:Type local:PropertyItem_Animation}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type local:PropertyItem_Animation}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="60"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="PART_Label" Grid.Column="0"/>
+                            <TextBox x:Name="PART_FilenameTextBox" Grid.Column="1" Visibility="Collapsed"/>
+                            <TextBox x:Name="PART_LookupTextBox" Grid.Column="1" Visibility="Collapsed"/>
+                            <Button x:Name="PART_Button" Grid.Column="2"/>
+                            <Popup x:Name="PART_Popup" PlacementTarget="{Binding ElementName=PART_Button}" PopupAnimation="Fade">
+                                <ListBox x:Name="PART_ListBox" Width="Auto" />
+                            </Popup>
+                            <CheckBox x:Name="PART_Output" Grid.Column="3"/>
+                        </Grid>    
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="Input">
+                                <Trigger.Value>
+                                    <core:PropertyInput>Filename</core:PropertyInput>
+                                </Trigger.Value>
+                                <Setter Property="Visibility" TargetName="PART_FilenameTextBox" Value="Visible"/>
+                            </Trigger>
+                            <Trigger Property="Input">
+                                <Trigger.Value>
+                                    <core:PropertyInput>Dictionary</core:PropertyInput>
+                                </Trigger.Value>
+                                <Setter Property="Visibility" TargetName="PART_LookupTextBox" Value="Visible"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="{x:Type local:PropertyItem_Boolean}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type local:PropertyItem_Boolean}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="60"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="PART_Label" Grid.Column="0"/>
+                            <CheckBox x:Name="PART_CheckBox" Grid.Column="1" Visibility="Collapsed"/>
+                            <Button x:Name="PART_Button" Grid.Column="2"/>
+                            <Popup x:Name="PART_Popup" PlacementTarget="{Binding ElementName=PART_Button}" PopupAnimation="Fade">
+                                <ListBox x:Name="PART_ListBox" Width="Auto" />
+                            </Popup>
+                            <CheckBox x:Name="PART_Output" Grid.Column="3"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="Input">
+                                <Trigger.Value>
+                                    <core:PropertyInput>Value</core:PropertyInput>
+                                </Trigger.Value>
+                                <Setter Property="Visibility" TargetName="PART_CheckBox" Value="Visible"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="{x:Type local:PropertyItem_Clip}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type local:PropertyItem_Clip}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="60"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="PART_Label" Grid.Column="0"/>
+                            <TextBox x:Name="PART_FilenameTextBox" Grid.Column="1" Visibility="Collapsed"/>
+                            <TextBox x:Name="PART_LookupTextBox" Grid.Column="1" Visibility="Collapsed"/>
+                            <Button x:Name="PART_Button" Grid.Column="2"/>
+                            <Popup x:Name="PART_Popup" PlacementTarget="{Binding ElementName=PART_Button}" PopupAnimation="Fade">
+                                <ListBox x:Name="PART_ListBox" Width="Auto" />
+                            </Popup>
+                            <CheckBox x:Name="PART_Output" Grid.Column="3"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="Input">
+                                <Trigger.Value>
+                                    <core:PropertyInput>Filename</core:PropertyInput>
+                                </Trigger.Value>
+                                <Setter Property="Visibility" TargetName="PART_FilenameTextBox" Value="Visible"/>
+                            </Trigger>
+                            <Trigger Property="Input">
+                                <Trigger.Value>
+                                    <core:PropertyInput>Dictionary</core:PropertyInput>
+                                </Trigger.Value>
+                                <Setter Property="Visibility" TargetName="PART_LookupTextBox" Value="Visible"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="{x:Type local:PropertyItem_Expressions}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type local:PropertyItem_Expressions}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="60"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="PART_Label" Grid.Column="0"/>
+                            <TextBox x:Name="PART_FilenameTextBox" Grid.Column="1" Visibility="Collapsed"/>
+                            <TextBox x:Name="PART_LookupTextBox" Grid.Column="1" Visibility="Collapsed"/>
+                            <Button x:Name="PART_Button" Grid.Column="2"/>
+                            <Popup x:Name="PART_Popup" PlacementTarget="{Binding ElementName=PART_Button}" PopupAnimation="Fade">
+                                <ListBox x:Name="PART_ListBox" Width="Auto" />
+                            </Popup>
+                            <CheckBox x:Name="PART_Output" Grid.Column="3"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="Input">
+                                <Trigger.Value>
+                                    <core:PropertyInput>Filename</core:PropertyInput>
+                                </Trigger.Value>
+                                <Setter Property="Visibility" TargetName="PART_FilenameTextBox" Value="Visible"/>
+                            </Trigger>
+                            <Trigger Property="Input">
+                                <Trigger.Value>
+                                    <core:PropertyInput>Dictionary</core:PropertyInput>
+                                </Trigger.Value>
+                                <Setter Property="Visibility" TargetName="PART_LookupTextBox" Value="Visible"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="{x:Type local:PropertyItem_Filter}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type local:PropertyItem_Filter}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="60"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <TextBlock x:Name="PART_Label" Grid.Column="0" Grid.Row="0"/>
+                            <Button x:Name="PART_Button" Grid.Column="1" Grid.Row="0"/>
+                            <Popup x:Name="PART_Popup" PlacementTarget="{Binding ElementName=PART_Button}" PopupAnimation="Fade">
+                                <ListBox x:Name="PART_ListBox" Width="Auto" />
+                            </Popup>
+                            <CheckBox x:Name="PART_Output" Grid.Column="2" Grid.Row="0"/>
+                            <DockPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Visibility="Visible">
+                                <Grid DockPanel.Dock="Top">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="110"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Label Content="Root" Grid.Column="0"/>
+                                    <local:NumericUpDown Name="PART_RootNumericUpDown" DecimalPlaces="1" Change="0.1" Grid.Column="1"/>
+                                </Grid>
+                                <Grid DockPanel.Dock="Top">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="110"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Label Content="Right Foot" Grid.Column="0"/>
+                                    <local:NumericUpDown Name="PART_RightFootNumericUpDown" DecimalPlaces="1" Change="0.1" Grid.Column="1"/>
+                                </Grid>
+                                <Grid DockPanel.Dock="Top">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="110"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Label Content="Left Foot" Grid.Column="0"/>
+                                    <local:NumericUpDown Name="PART_LeftFootNumericUpDown" DecimalPlaces="1" Change="0.1" Grid.Column="1"/>
+                                </Grid>
+                                <Grid DockPanel.Dock="Top">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="110"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Label Content="Right Knee" Grid.Column="0"/>
+                                    <local:NumericUpDown Name="PART_RightKneeNumericUpDown" DecimalPlaces="1" Change="0.1" Grid.Column="1"/>
+                                </Grid>
+                                <Grid DockPanel.Dock="Top">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="110"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Label Content="Left Knee" Grid.Column="0"/>
+                                    <local:NumericUpDown Name="PART_LeftKneeNumericUpDown" DecimalPlaces="1" Change="0.1" Grid.Column="1"/>
+                                </Grid>
+                                <Grid DockPanel.Dock="Top">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="110"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Label Content="Right Hip" Grid.Column="0"/>
+                                    <local:NumericUpDown Name="PART_RightHipNumericUpDown" DecimalPlaces="1" Change="0.1" Grid.Column="1"/>
+                                </Grid>
+                                <Grid DockPanel.Dock="Top">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="110"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Label Content="Left Hip" Grid.Column="0"/>
+                                    <local:NumericUpDown Name="PART_LeftHipNumericUpDown" DecimalPlaces="1" Change="0.1" Grid.Column="1"/>
+                                </Grid>
+                                <Grid DockPanel.Dock="Top">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="110"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Label Content="Pelvis" Grid.Column="0"/>
+                                    <local:NumericUpDown Name="PART_PelvisNumericUpDown" DecimalPlaces="1" Change="0.1" Grid.Column="1"/>
+                                </Grid>
+                                <Grid DockPanel.Dock="Top">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="110"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Label Content="Spine" Grid.Column="0"/>
+                                    <local:NumericUpDown Name="PART_SpineNumericUpDown" DecimalPlaces="1" Change="0.1" Grid.Column="1"/>
+                                </Grid>
+                                <Grid DockPanel.Dock="Top">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="110"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Label Content="Neck" Grid.Column="0"/>
+                                    <local:NumericUpDown Name="PART_NeckNumericUpDown" DecimalPlaces="1" Change="0.1" Grid.Column="1"/>
+                                </Grid>
+                                <Grid DockPanel.Dock="Top">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="110"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Label Content="Head" Grid.Column="0"/>
+                                    <local:NumericUpDown Name="PART_HeadNumericUpDown" DecimalPlaces="1" Change="0.1" Grid.Column="1"/>
+                                </Grid>
+                                <Grid DockPanel.Dock="Top">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="110"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Label Content="Face" Grid.Column="0"/>
+                                    <local:NumericUpDown Name="PART_FaceNumericUpDown" DecimalPlaces="1" Change="0.1" Grid.Column="1"/>
+                                </Grid>
+                                <Grid DockPanel.Dock="Top">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="110"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Label Content="Right Hand" Grid.Column="0"/>
+                                    <local:NumericUpDown Name="PART_RightHandNumericUpDown" DecimalPlaces="1" Change="0.1" Grid.Column="1"/>
+                                </Grid>
+                                <Grid DockPanel.Dock="Top">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="110"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Label Content="Left Hand" Grid.Column="0"/>
+                                    <local:NumericUpDown Name="PART_LeftHandNumericUpDown" DecimalPlaces="1" Change="0.1" Grid.Column="1"/>
+                                </Grid>
+                                <Grid DockPanel.Dock="Top">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="110"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Label Content="Right Elbow" Grid.Column="0"/>
+                                    <local:NumericUpDown Name="PART_RightElbowNumericUpDown" DecimalPlaces="1" Change="0.1" Grid.Column="1"/>
+                                </Grid>
+                                <Grid DockPanel.Dock="Top">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="110"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Label Content="Left Elbow" Grid.Column="0"/>
+                                    <local:NumericUpDown Name="PART_LeftElbowNumericUpDown" DecimalPlaces="1" Change="0.1" Grid.Column="1"/>
+                                </Grid>
+                                <Grid DockPanel.Dock="Top">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="110"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Label Content="Right Shoulder" Grid.Column="0"/>
+                                    <local:NumericUpDown Name="PART_RightShoulderNumericUpDown" DecimalPlaces="1" Change="0.1" Grid.Column="1"/>
+                                </Grid>
+                                <Grid DockPanel.Dock="Top">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="110"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Label Content="Left Shoulder" Grid.Column="0"/>
+                                    <local:NumericUpDown Name="PART_LeftShoulderNumericUpDown" DecimalPlaces="1" Change="0.1" Grid.Column="1"/>
+                                </Grid>
+                                <Grid DockPanel.Dock="Top">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="110"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Label Content="Mover" Grid.Column="0"/>
+                                    <local:NumericUpDown Name="PART_MoverNumericUpDown" DecimalPlaces="1" Change="0.1" Grid.Column="1"/>
+                                </Grid>
+                            </DockPanel>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="{x:Type local:PropertyItem_Frame}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type local:PropertyItem_Frame}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="60"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="PART_Label" Grid.Column="0"/>
+                            <Button x:Name="PART_Button" Grid.Column="1"/>
+                            <Popup x:Name="PART_Popup" PlacementTarget="{Binding ElementName=PART_Button}" PopupAnimation="Fade">
+                                <ListBox x:Name="PART_ListBox" Width="Auto"/>
+                            </Popup>
+                            <CheckBox x:Name="PART_Output" Grid.Column="2"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="{x:Type local:PropertyItem_ParameterizedMotion}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type local:PropertyItem_ParameterizedMotion}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="60"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="PART_Label" Grid.Column="0"/>
+                            <TextBox x:Name="PART_FilenameTextBox" Grid.Column="1" Visibility="Collapsed"/>
+                            <TextBox x:Name="PART_LookupTextBox" Grid.Column="1" Visibility="Collapsed"/>
+                            <Button x:Name="PART_Button" Grid.Column="2"/>
+                            <Popup x:Name="PART_Popup" PlacementTarget="{Binding ElementName=PART_Button}" PopupAnimation="Fade">
+                                <ListBox x:Name="PART_ListBox" Width="Auto" />
+                            </Popup>
+                            <CheckBox x:Name="PART_Output" Grid.Column="3"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="Input">
+                                <Trigger.Value>
+                                    <core:PropertyInput>Filename</core:PropertyInput>
+                                </Trigger.Value>
+                                <Setter Property="Visibility" TargetName="PART_FilenameTextBox" Value="Visible"/>
+                            </Trigger>
+                            <Trigger Property="Input">
+                                <Trigger.Value>
+                                    <core:PropertyInput>Dictionary</core:PropertyInput>
+                                </Trigger.Value>
+                                <Setter Property="Visibility" TargetName="PART_LookupTextBox" Value="Visible"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="{x:Type local:PropertyItem_Real}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type local:PropertyItem_Real}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="60"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="PART_Label" Grid.Column="0"/>
+                            <local:NumericUpDown Grid.Column="1"  x:Name="PART_NumericUpDown" DecimalPlaces="2" Change="0.01" Visibility="Collapsed"/>
+                            <Button x:Name="PART_Button" Grid.Column="2"/>
+                            <Popup x:Name="PART_Popup" PlacementTarget="{Binding ElementName=PART_Button}" PopupAnimation="Fade">
+                                <ListBox x:Name="PART_ListBox" Width="Auto" />
+                            </Popup>
+                            <CheckBox x:Name="PART_Output" Grid.Column="3"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="Input">
+                                <Trigger.Value>
+                                    <core:PropertyInput>Value</core:PropertyInput>
+                                </Trigger.Value>
+                                <Setter Property="Visibility" TargetName="PART_NumericUpDown" Value="Visible"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
+        <Style TargetType="{x:Type local:PropertyCollection}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type local:PropertyCollection}">
+                        <DockPanel>
+                            <Grid DockPanel.Dock="Top">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="60"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock x:Name="PART_Label" Grid.Column="0"/>
+                                <Button x:Name="PART_AddButton" Content="Add" Grid.Column="1"/>
+                            </Grid>
+                            <StackPanel DockPanel.Dock="Top"  x:Name="PART_Properties" Grid.Column="0" Grid.ColumnSpan="2" />
+                        </DockPanel>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
+        <Style TargetType="{x:Type local:PropertyItem_Pair}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type local:PropertyItem_Pair}">
+                        <DockPanel>
+                            <Button x:Name="PART_Remove" DockPanel.Dock="Top" Content="Remove"/>
+                            <StackPanel DockPanel.Dock="Top" x:Name="PART_Properties"/>
+                        </DockPanel>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
+        <Style TargetType="{x:Type local:PropertyItem_SourceTransform}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type local:PropertyItem_SourceTransform}">
+                        <DockPanel>
+                            <Button x:Name="PART_Remove" DockPanel.Dock="Top" Content="Remove"/>
+                            <TextBlock DockPanel.Dock="Top" x:Name="PART_Label"/>
+                        </DockPanel>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
+        <Style TargetType="{x:Type local:EventItem}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type local:EventItem}">
+                        <DockPanel>
+                            <Grid DockPanel.Dock="Top">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="60"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock x:Name="PART_Label" Grid.Column="0"/>
+                                <CheckBox x:Name="PART_Enabled" Grid.Column="1"/>
+                            </Grid>
+                        </DockPanel>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
+        <ObjectDataProvider x:Key="ModifierItems" MethodName="GetValues" ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type TypeName="modifier:Modifier" />
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+        
+        <Style TargetType="{x:Type local:TransitionPropertyItem_Modifier}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type local:TransitionPropertyItem_Modifier}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="60"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="PART_Label" Grid.Column="0"/>
+                            <ComboBox x:Name="PART_ComboBox" Grid.Column="1" ItemsSource="{Binding Source={StaticResource ModifierItems}}"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="{x:Type local:TransitionPropertyItem_Real}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type local:TransitionPropertyItem_Real}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="60"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="PART_Label" Grid.Column="0"/>
+                            <local:NumericUpDown Grid.Column="1"  x:Name="PART_NumericUpDown" DecimalPlaces="2" Change="0.01"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="{x:Type local:TransitionPropertyItem_Boolean}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type local:TransitionPropertyItem_Boolean}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="60"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="PART_Label" Grid.Column="0"/>
+                            <CheckBox Grid.Column="1" x:Name="PART_CheckBox"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
+        <Style TargetType="{x:Type local:ConditionPropertyItem_Real}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type local:ConditionPropertyItem_Real}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="60"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="PART_Label" Grid.Column="0"/>
+                            <local:NumericUpDown Grid.Column="1" x:Name="PART_NumericUpDown" DecimalPlaces="2" Change="0.01" Minimum="-1" Maximum="1"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
+        <Style TargetType="{x:Type local:ConditionPropertyItem_Flag}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type local:ConditionPropertyItem_Flag}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="60"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="PART_Label" Grid.Column="0"/>
+                            <ComboBox x:Name="PART_ComboBox" Grid.Column="1"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
+        <Style TargetType="{x:Type local:ConditionPropertyItem_Request}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type local:ConditionPropertyItem_Request}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="60"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="PART_Label" Grid.Column="0"/>
+                            <ComboBox x:Name="PART_ComboBox" Grid.Column="1"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
+        <Style TargetType="{x:Type local:ConditionPropertyItem_Signal}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type local:ConditionPropertyItem_Signal}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="60"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="PART_Label" Grid.Column="0"/>
+                            <ComboBox x:Name="PART_ComboBox" Grid.Column="1"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
+        <Style TargetType="{x:Type local:ConditionPropertyItem_Event}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type local:ConditionPropertyItem_Event}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="60"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="PART_Label" Grid.Column="0"/>
+                            <ComboBox x:Name="PART_EventCombo" Grid.Column="1"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
+        <Style TargetType="{x:Type local:ConditionPropertyItem_Boolean}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type local:ConditionPropertyItem_Boolean}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="60"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="PART_Label" Grid.Column="0"/>
+                            <CheckBox x:Name="PART_CheckBox" Grid.Column="1" />
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
+        <Style TargetType="{x:Type local:ConditionItem}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type local:ConditionItem}">
+                        <Border Background="#FF595959" BorderThickness="1,1,1,1">
+                            <DockPanel>
+                                <Button x:Name="PART_Remove" Content="Remove"  DockPanel.Dock="Top" />
+                                <Grid DockPanel.Dock="Top">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Label Content="Flag When Passed"/>
+                                    <CheckBox x:Name="PART_FlagWhenPassed" Grid.Column="1"/>
+                                </Grid>
+                                <ComboBox x:Name="PART_Condition"  DockPanel.Dock="Top" />
+                                <StackPanel x:Name="PART_Properties" DockPanel.Dock="Top" />
+                            </DockPanel>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!-- these styles need to be shared properly -->
+        <SolidColorBrush x:Key="DockablePaneHeaderBrush" Color="#FF434343"/>
+    </UserControl.Resources>
+    <Border 
+        BorderBrush="{StaticResource DockablePaneHeaderBrush}"  
+        BorderThickness="5" 
+        Background="{StaticResource DockablePaneHeaderBrush}" 
+        CornerRadius="3">
+        <DockPanel>
+            <Grid DockPanel.Dock="Top">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="95"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Label Content="Name" Grid.Column="0" Grid.Row="0"/>
+                <TextBox x:Name="NameBox" Grid.Column="1" Grid.Row="0" IsEnabled="false"/>
+                <Label Content="Type" Grid.Column="0" Grid.Row="1"/> 
+                <ComboBox x:Name="TypeBox" Grid.Column="1" Grid.Row="1" IsEnabled="false"/>
+            </Grid>            
+            <ScrollViewer DockPanel.Dock="Top"  HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Auto">
+                <DockPanel>
+                    <Expander DockPanel.Dock="Top"  Width="Auto" Height="Auto" IsExpanded="true" Header="Properties">
+                        <StackPanel x:Name="Properties" />
+                    </Expander>
+                    <Expander x:Name="EventExpander"  DockPanel.Dock="Top" Width="Auto" Height="Auto" IsExpanded="False" Header="Events" Visibility="Collapsed">
+                        <StackPanel x:Name="EventPanel" />
+                    </Expander>
+                    <Expander DockPanel.Dock="Top"  x:Name="ConditionsExpander"  Width="Auto" Height="Auto" IsExpanded="true" Header="Conditions" Visibility="Collapsed">
+                        <DockPanel>
+                            <Button DockPanel.Dock="Top"  x:Name="CreateConditionButton" Content="Create Condition" Click="CreateConditionButton_Click"/>
+                            <StackPanel DockPanel.Dock="Top"  x:Name="Conditions"/>
+                        </DockPanel>
+                    </Expander>
+                    <Expander DockPanel.Dock="Top" x:Name="TransitionsExpander" Width="Auto" Height="Auto" IsExpanded="true" Header="Transitions" Visibility="Collapsed">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <ListBox Grid.Column="0" x:Name="TransitionsListBox" DisplayMemberPath="Name" Height="Auto"/>
+                            <DockPanel Grid.Column="1">
+                                <Button DockPanel.Dock="Top" Content="Up" Click="TransitionUp_Click"/>
+                                <Button DockPanel.Dock="Top" Content="Down" Click="TransitionDown_Click"/>
+                            </DockPanel>
+                        </Grid>
+                    </Expander>
+                </DockPanel>
+            </ScrollViewer>         
+        </DockPanel>
+    </Border>
+</UserControl>

@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping assembly="RSG.Statistics.Domain" namespace="RSG.Statistics.Domain.Entities.GameAssetStats" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="EntityStat">
+    <!-- DomainEntityBase Properties -->
+    <id name="Id" generator="native" />
+    <property name="CreatedOn" not-null="true" />
+    
+    <!-- EntityStat Properties -->
+    <many-to-one name="Build" column="BuildId" not-null="true" />
+    <many-to-one name="ArchetypeStat" column="ArchetypeStatId" not-null="true" />
+    <many-to-one name="Entity" column="EntityId" not-null="true" />
+
+    <!-- One of the following must be non-null -->
+    <many-to-one name="MapSectionStat" column="MapSectionStatId" />
+    <many-to-one name="InteriorStat" column="InteriorStatId" />
+    <many-to-one name="RoomStat" column="RoomStatId" />
+
+    <property name="Location" not-null="true">
+      <type name="NHibernate.Spatial.Type.GeometryType, NHibernate.Spatial"/>
+    </property>
+    <property name="BoundingBoxMin">
+      <type name="NHibernate.Spatial.Type.GeometryType, NHibernate.Spatial"/>
+    </property>
+    <property name="BoundingBoxMax">
+      <type name="NHibernate.Spatial.Type.GeometryType, NHibernate.Spatial"/>
+    </property>
+
+    <property name="PriorityLevel" not-null="true" />
+    <property name="IsLowPriority" not-null="true" />
+    <property name="IsReference" not-null="true" />
+    <property name="IsInteriorReference" not-null="true" />
+    <many-to-one name="LodLevel" column="LodLevelId" not-null="true" fetch="join" />
+    <property name="LodDistanceOverride" />
+    
+    <many-to-one name="LodParent" column="LodParentId" />
+    <bag name="LodChildren" inverse="true" cascade="all">
+      <key column="LodParentId" />
+      <one-to-many class="EntityStat" />
+    </bag>
+
+    <property name="ForceBakeCollision" not-null="true" />
+  </class>
+</hibernate-mapping>

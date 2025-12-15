@@ -1,0 +1,50 @@
+<integrationExecutables>
+	<integrationExecutable>
+		<name>mpw_to_heist_rsref_patching_dev_ng</name>
+		<!-- an optional regex, which if matched will have the filenames p4 edited before executable is called -->
+		<edit>.*\.xml</edit>
+		<exec>
+			<path>$(toolsroot)/ironlib/bin/maps/RSG.Integration.SceneXml.PathPatcher.exe</path>
+			<arguments>
+				<argument>
+					<name>from</name>
+					<value project="mpMapWorking" branch="dev_ng">$(root)</value>
+				</argument>
+				<argument>
+					<name>to</name>
+					<value project="mpHeist" branch="dev_ng">$(root)</value>
+				</argument>
+				<argument>
+					<name>files</name>
+					<!-- a folder which integrating files ( in the 'to' args above  )must be under to be passed to executable -->
+					<value project="mpHeist" branch="dev_ng">$(export)/levels/gta5/...</value>
+				</argument>
+			</arguments>
+		</exec>
+	</integrationExecutable>
+	
+	<integrationExecutable>
+		<name>mpw_to_heist_rsref_patching_dev</name>
+		<!-- an optional regex, which if matched will have the filenames p4 edited before executable is called -->
+		<edit>.*\.xml</edit>
+		<exec>
+			<path>$(toolsroot)/ironlib/bin/maps/RSG.Integration.SceneXml.PathPatcher.exe</path>
+			<arguments>
+				<argument>
+					<name>from</name>
+					<value project="mpMapWorking" branch="dev">$(root)</value>
+				</argument>
+				<argument>
+					<name>to</name>
+					<value project="mpHeist" branch="dev">$(root)</value>
+				</argument>
+				<argument>
+					<name>files</name>
+					<!-- a folder which integrating files ( in the 'to' args above  )must be under to be passed to executable -->
+					<value project="mpHeist" branch="dev">$(export)/levels/gta5/...</value>
+				</argument>
+			</arguments>
+		</exec>
+	</integrationExecutable>	
+	
+</integrationExecutables>

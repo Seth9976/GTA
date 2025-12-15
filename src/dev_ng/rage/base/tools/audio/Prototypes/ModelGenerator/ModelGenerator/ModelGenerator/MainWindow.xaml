@@ -1,0 +1,26 @@
+﻿<Window x:Class="ModelGenerator.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="MainWindow" Height="350" Width="525"
+        SizeToContent="Height"
+        DataContext="{Binding Main, Source={StaticResource Locator}}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"></RowDefinition>
+            <RowDefinition Height="Auto"></RowDefinition>
+            <RowDefinition Height="Auto"></RowDefinition>
+
+        </Grid.RowDefinitions>
+        <DockPanel LastChildFill="True" Grid.Row="0" HorizontalAlignment="Stretch">
+
+            <Button  DockPanel.Dock="Right" Width="Auto" Command="{Binding SelectXml}" Content="Select Xml" />
+            <TextBox IsReadOnly="True" Text="{Binding SourceXml}"></TextBox>
+        </DockPanel>
+        <DockPanel LastChildFill="True" Grid.Row="1" HorizontalAlignment="Right" Width="517">
+
+            <Button DockPanel.Dock="Right"  Command="{Binding SelectOutput}" Content="Select Output" />
+            <TextBox  IsReadOnly="True" Text="{Binding Path=outputdir}"></TextBox>
+        </DockPanel>
+        <Button Grid.Row="2" Command="{Binding Path=GenerateModel, UpdateSourceTrigger=LostFocus}" Content="Generate Model" />
+    </Grid>
+</Window>

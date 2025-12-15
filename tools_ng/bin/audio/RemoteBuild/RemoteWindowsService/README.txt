@@ -1,0 +1,1 @@
+The windows service has to be installed from a local drive (D:\drivex, or local copy) via InstallUtil run from the Visual Studio Command prompt

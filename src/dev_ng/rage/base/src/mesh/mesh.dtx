@@ -1,0 +1,38 @@
+
+@@Overview
+* Origin Of Module Name *
+Mesh stands for "MESH framework".
+
+* Overview *
+The mesh library provides a basic framework for manipulating geometric
+data.  It is designed as a portable intermediate representation that can
+be easily linked into the exporter to provide output facilities, and the
+game engine, as input facilities.  The rmcore library can turn a mesh
+object into a renderable model and optionally write it back out to disk
+again in a platform-dependent format.  The mesh library has its own
+basic file format that supports either ascii or binary representations.
+
+The primary component is the mshMesh object, which contains an array
+of mshMaterial objects.  Each mshMaterial has a single material name
+(often stored as an ordinal into an external material list) and a list
+of primitives.  Each mshPrimitive object is a single indexed triangle list
+or indexed triangle strip.  The indices in primitives map into a master
+array of adjuncts per mesh.  Each mshAdjunt contains one position index,
+one normal index, one color per vertex index, and two texture coordinate
+indices.  Positions may also contain matrix bone weights if the mesh
+represents a skinned object.  The mesh library can also compute tangent
+and binormal vectors if necessary.
+
+@@Components
+Here's a table listing the primary components of this module.
+
+@@Relationships
+The rmcore library uses the mshMesh class as a model loader.  Our exporters
+use the mshMesh class as a model serializer.
+
+##BEGIN COMMAND-LINE-SECTION is automatically generated - do not edit this section!
+##END COMMAND-LINE-SECTION is automatically generated - do not edit this section!
+
+@@Working Examples
+##BEGIN SAMPLES-SECTION is automatically generated - do not edit this section!
+##END SAMPLES-SECTION is automatically generated - do not edit this section!

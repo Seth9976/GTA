@@ -1,0 +1,8 @@
+﻿<triggers xmlns:cb="urn:ccnet.config.builder">
+			<trigger type="projectTrigger" serverUri="tcp://$(ragebuilder_build_machine):21234/CruiseManager.rem" project="codebuilder_$(game)_$(branch)_win32_ragebuilder_release">
+				<triggerStatus>Success</triggerStatus>
+	    			<innerTrigger type="intervalTrigger" seconds="30" buildCondition="ForceBuild"/>
+			</trigger>
+</triggers>
+
+

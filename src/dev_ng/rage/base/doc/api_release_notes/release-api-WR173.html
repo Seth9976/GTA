@@ -1,0 +1,59 @@
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>	//<br>	// PURPOSE<br>	//	Sets the predication that should be used while recording the pre-compiled command buffer. <br>	// PARAMS<br>	//	run - If the bitwise AND of the RunPredication parameter (set at record-time) and the <br>	//        bitwise AND of the PredicationSelect parameter of the RunCommandBuffer method <br>	//		  (set at run-time) is zero, rendering and any state is skipped. A value of zero <br>	//		  disables the predication override and resumes the normal behavior.<br>	grcEntry void SetCommandBufferPredication(u32 run);</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>api changes from current release</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Current lighting manager should be retrieved through rmLightingMgr::GetLightingManager() instead of rmwWorld's GetLightingManager().</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>These were added to rmcDrawable:<br><br><code><br>#if COMMAND_BUFFER_SUPPORT<br>	//<br>	// PURPOSE<br>	//	Creates an array of command buffers for the drawable.<br>	// PARAMS<br>	//	skel - if  the drawable is skinned, this is the drawable's skeleton (otherwise this can be NULL.)<br>	//	commandBuffers - The arrays to create the command buffers in.  The outer atArray is the LODs; the <br>	//  inner atArrays are the model lists.<br>	//  graphicsState - sets the graphics state for the command buffers.<br>	// NOTES<br>	//	if graphicsState is NULL, These states are set by default:<br>	//	<CODE><br>	//		grcState::SetDepthFunc(grcdfLessEqual);<br>	//		grcState::SetCullMode(grccmBack);<br>	//	</CODE><br>	//<br>	void CreateCommandBuffers(const crSkeleton* skel,atArray&lt; atArray&lt;grcCommandBuffer*&gt; &gt;& commandBuffers,grmModel::SetGraphicsState graphicsState);<br>	//<br>	// PURPOSE<br>	//	Draws the drawable using command buffers.<br>	// PARAMS<br>	//	mtx - the matrix to place the drawable.<br>	//	lod - which LOD to draw.<br>	//	commandBuffers - the array of command buffers that is used to draw the drawable.  This array<br>	//  must be created by calling CreateCommandBuffers().<br>	//<br>	void Draw(const Matrix34& mtx,int lod,const atArray&lt; atArray&lt;grcCommandBuffer*&gt; &gt;& commandBuffers);<br>	//<br>	// PURPOSE<br>	//	Draws the skinnned drawable using command buffers.<br>	// PARAMS<br>	//	skel - keleton to render skinned object with.<br>	//	lod - which LOD to draw.<br>	//	commandBuffers - the array of command buffers that is used to draw the drawable.  This array<br>	//  must be created by calling CreateCommandBuffers().<br>	//<br>	void DrawSkinned(const crSkeleton &skel,int lod,const atArray&lt; atArray&lt;grcCommandBuffer*&gt; &gt;& commandBuffers);<br>#endif<br></code></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added GRCDEVICE.Set/GetDefaultEffectName, which allows you to override the "embedded:/rage_im" pathname.  Call this before you initialize the graphics pipeline.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added GRPOSTFX.Set/GetDefaultEffectName to override the "embedded:/rage_postfx" filename.  Call before initializing the postfx (it's a static member function).<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added a GetMaterialWeight() function to navMaterialFilter which allows derived classes to specify a per-material weight for distances calculated in the pathfinder.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added navMaterialFilter::AllowShortcutThroughTransition().  Takes two navMaterial points and returns true if you can take a shortcut between them.  Added a checkMaterials parameter to navSpace::TestDirectedSegment() which enables checking the navMaterialFilter when determining whether the actor can move directly along the segment.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>- added virtuals rmcDrawableBase::CreateCommandBuffers(),Draw(),DrawSkinned() (all defined but empty)<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>- had to make some my recently added overloads for rmcDrawableBase::&lt;CreateCommandBuffers(),Draw(),DrawSkinned() abstract, so you'll need to define these functions if you derive from rmcDrawableBase</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>parElement::GetAttributes() now returns an atArray&lt;parAttribute&gt;, not an atArray&lt;parAttribute*&gt;. Other parElement access to the attributes is unchanged.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>void audControl::StopAll(audControlGroup* pExcludeGroup /*= NULL*/);<br>void audControlMgr::Stop(audControlGroup* pExcludeGroup /*=NULL*/);</p>
+<!--END_BLOCK:API CHANGES-->

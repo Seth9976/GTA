@@ -1,0 +1,287 @@
+﻿<UserControl x:Class="Rave.CurveEditor2.CurveEditorView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:axis="clr-namespace:Rave.CurveEditor2.Axes"
+             xmlns:curves="clr-namespace:Rave.CurveEditor2.Curves"
+             Loaded="OnUserControlLoaded"
+             Unloaded="OnUserControlUnloaded">
+	<UserControl.Resources>
+
+		<DataTemplate x:Key="CurveDataTemplate">
+			<curves:CurveView />
+		</DataTemplate>
+		<Style x:Key="AddCurveMenuItemsStyle" TargetType="{x:Type MenuItem}">
+			<Style.Triggers>
+				<DataTrigger Binding="{Binding Path=CanAddCurve}" Value="False">
+					<Setter Property="IsEnabled" Value="False" />
+				</DataTrigger>
+			</Style.Triggers>
+		</Style>
+		<BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+		<Style x:Key="EditorStyle" TargetType="{x:Type ItemsControl}">
+			<Setter Property="ItemsPanel">
+				<Setter.Value>
+					<ItemsPanelTemplate>
+						<Canvas Name="EditorCanvas"
+						        Width="{Binding Path=XAxis.DrawingLength}"
+						        Height="{Binding Path=YAxis.DrawingLength}"
+						        ClipToBounds="True">
+							<Canvas.LayoutTransform>
+								<ScaleTransform CenterX="0.5"
+								                CenterY="0.5"
+								                ScaleX="1"
+								                ScaleY="-1" />
+							</Canvas.LayoutTransform>
+						</Canvas>
+					</ItemsPanelTemplate>
+				</Setter.Value>
+			</Setter>
+			<Setter Property="ItemsSource" Value="{Binding Path=CurveEvaluators}" />
+			<Setter Property="ItemTemplate" Value="{StaticResource CurveDataTemplate}" />
+			<Setter Property="Canvas.Top" Value="0" />
+			<Setter Property="Canvas.Left" Value="0" />
+			<Setter Property="Background" Value="Transparent" />
+			<Setter Property="BorderThickness" Value="0" />
+			<Style.Triggers>
+				<DataTrigger Binding="{Binding Path=IsCheckedOut}" Value="False">
+					<Setter Property="IsEnabled" Value="False" />
+				</DataTrigger>
+			</Style.Triggers>
+		</Style>
+
+		<Style x:Key="CanvasStyle" TargetType="{x:Type Canvas}">
+			<Setter Property="Width" Value="{Binding Path=XAxis.DrawingLength}" />
+			<Setter Property="Height" Value="{Binding Path=YAxis.DrawingLength}" />
+			<Setter Property="HorizontalAlignment" Value="Stretch" />
+			<Setter Property="VerticalAlignment" Value="Stretch" />
+			<Setter Property="Background" Value="AliceBlue" />
+			<Style.Triggers>
+				<DataTrigger Binding="{Binding Path=IsCheckedOut}" Value="False">
+					<Setter Property="Background" Value="LightGray" />
+				</DataTrigger>
+			</Style.Triggers>
+		</Style>
+		<Style x:Key="MetroWindowButtonStyle" TargetType="{x:Type Button}">
+			<Setter Property="FocusVisualStyle">
+				<Setter.Value>
+					<Style>
+						<Setter Property="Control.Template">
+							<Setter.Value>
+								<ControlTemplate>
+									<Rectangle Margin="2"
+									           RadiusX="1"
+									           RadiusY="1"
+									           SnapsToDevicePixels="True"
+									           Stroke="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"
+									           StrokeDashArray="1 2"
+									           StrokeThickness="1" />
+								</ControlTemplate>
+							</Setter.Value>
+						</Setter>
+					</Style>
+				</Setter.Value>
+			</Setter>
+			<Setter Property="Background" Value="{x:Null}" />
+			<Setter Property="BorderBrush" Value="#FF707070" />
+			<Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}" />
+			<Setter Property="BorderThickness" Value="0" />
+			<Setter Property="HorizontalContentAlignment" Value="Center" />
+			<Setter Property="VerticalContentAlignment" Value="Center" />
+			<Setter Property="Padding" Value="1" />
+			<Setter Property="Template">
+				<Setter.Value>
+					<ControlTemplate TargetType="{x:Type Button}">
+						<Border x:Name="border"
+						        Background="{TemplateBinding Background}"
+						        BorderBrush="{TemplateBinding BorderBrush}"
+						        BorderThickness="{TemplateBinding BorderThickness}"
+						        CornerRadius="12"
+						        SnapsToDevicePixels="True">
+							<ContentPresenter x:Name="contentPresenter"
+							                  Margin="{TemplateBinding Padding}"
+							                  HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+							                  VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+							                  Content="{TemplateBinding Content}"
+							                  ContentStringFormat="{TemplateBinding ContentStringFormat}"
+							                  ContentTemplate="{TemplateBinding ContentTemplate}"
+							                  Focusable="False"
+							                  RecognizesAccessKey="True"
+							                  SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+						</Border>
+						<ControlTemplate.Triggers>
+							<Trigger Property="IsDefaulted" Value="True">
+								<Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}" />
+							</Trigger>
+							<Trigger Property="IsMouseOver" Value="True">
+								<Setter TargetName="border" Property="Background" Value="DodgerBlue" />
+								<Setter TargetName="border" Property="BorderBrush" Value="#FF3C7FB1" />
+							</Trigger>
+							<Trigger Property="IsPressed" Value="True">
+								<Setter TargetName="border" Property="Background" Value="DodgerBlue" />
+								<Setter TargetName="border" Property="BorderBrush" Value="#FF2C628B" />
+							</Trigger>
+							<Trigger Property="IsEnabled" Value="False">
+								<Setter TargetName="border" Property="Background" Value="#FFF4F4F4" />
+								<Setter TargetName="border" Property="BorderBrush" Value="#FFADB2B5" />
+								<Setter TargetName="contentPresenter" Property="TextElement.Foreground" Value="#FF838383" />
+							</Trigger>
+						</ControlTemplate.Triggers>
+					</ControlTemplate>
+				</Setter.Value>
+			</Setter>
+		</Style>
+
+		<Style x:Key="YAxisLabelTextBlockStyle" TargetType="{x:Type TextBlock}">
+			<Setter Property="HorizontalAlignment" Value="Left" />
+			<Setter Property="VerticalAlignment" Value="Center" />
+			<Setter Property="TextAlignment" Value="Center" />
+			<Setter Property="Background" Value="Transparent" />
+			<Setter Property="Foreground" Value="Blue" />
+			<Setter Property="FontWeight" Value="Bold" />
+			<Setter Property="Margin" Value="-30,2,2,2" />
+			<Setter Property="Text" Value="{Binding Path=YAxis.Label}" />
+			<Setter Property="Visibility" Value="Visible" />
+			<Style.Triggers>
+				<DataTrigger Binding="{Binding Path=IsCheckedOut}" Value="False">
+					<Setter Property="Visibility" Value="Collapsed" />
+				</DataTrigger>
+			</Style.Triggers>
+		</Style>
+	</UserControl.Resources>
+
+	<Grid SnapsToDevicePixels="True">
+		<Grid.RowDefinitions>
+			<RowDefinition Height="Auto" />
+			<RowDefinition Height="Auto" />
+			<RowDefinition Height="*" />
+		</Grid.RowDefinitions>
+
+		<Grid.ColumnDefinitions>
+			<ColumnDefinition Width="Auto" />
+			<ColumnDefinition Width="*" />
+		</Grid.ColumnDefinitions>
+		<Border Grid.Row="1"
+		        Grid.Column="1"
+		        Margin="4,0,4,4"
+		        HorizontalAlignment="Left"
+		        VerticalAlignment="Bottom"
+		        BorderBrush="DodgerBlue"
+		        BorderThickness="1"
+		        CornerRadius="7">
+			<StackPanel HorizontalAlignment="Right"
+			            Orientation="Vertical"
+			            Visibility="{Binding ShowZoomControls,
+			                                 Converter={StaticResource BooleanToVisibilityConverter}}">
+
+				<Button Width="32"
+				        Height="32"
+				        Margin="5,0,5,0"
+				        Command="{Binding ZoomIn}"
+				        Style="{DynamicResource MetroWindowButtonStyle}"
+				        ToolTip="Zoom In">
+					<Path Width="28.75"
+					      Data="M13,7h-2v4H7v2h4v4h2v-4h4v-2h-4V7z M27.364,24.535l-5.59-5.59C23.171,16.984,24,14.591,24,12c0-6.627-5.373-12-12-12    S0,5.373,0,12s5.373,12,12,12c2.591,0,4.984-0.829,6.945-2.226l5.59,5.59c0.781,0.78,2.048,0.78,2.829,0    C28.145,26.583,28.145,25.316,27.364,24.535z M12,22C6.478,22,2,17.522,2,12S6.478,2,12,2s10,4.478,10,10S17.522,22,12,22z"
+					      Fill="White"
+					      Stretch="Fill"
+					      Stroke="Black" />
+				</Button>
+
+				<Button Width="32"
+				        Height="32"
+				        Margin="5,0,5,0"
+				        Command="{Binding ZoomOut}"
+				        Style="{DynamicResource MetroWindowButtonStyle}"
+				        ToolTip="Zoom Out">
+					<Path Width="28.75"
+					      Data="M27.364,24.535l-5.59-5.59C23.171,16.984,24,14.591,24,12c0-6.627-5.373-12-12-12S0,5.373,0,12s5.373,12,12,12    c2.591,0,4.984-0.829,6.945-2.226l5.59,5.59c0.781,0.78,2.048,0.78,2.829,0C28.145,26.583,28.145,25.316,27.364,24.535z M12,22    C6.478,22,2,17.522,2,12S6.478,2,12,2s10,4.478,10,10S17.522,22,12,22z M7,13h10v-2H7V13z"
+					      Fill="White"
+					      Stretch="Fill"
+					      Stroke="Black" />
+				</Button>
+				<Button Width="32"
+				        Height="32"
+				        Margin="5,0,5,0"
+				        Command="{Binding ResetZoom}"
+				        Style="{DynamicResource MetroWindowButtonStyle}"
+				        ToolTip="Fit To View">
+					<Path Width="28.75"
+					      Data="m -9.6002858,10.785 -5.5900002,-5.59 c 1.397,-1.961 2.226,-4.35400003 2.226,-6.945 0,-6.627 -5.373,-12 -12,-12 -6.627,0 -12,5.373 -12,12 0,6.627 5.373,12 12,12 2.591,0 4.984,-0.829 6.945,-2.226 l 5.59,5.59 c 0.781,0.78 2.048,0.78 2.8290002,0 0.781,-0.781 0.781,-2.048 0,-2.829 z M -24.964286,8.25 c -5.522,0 -10,-4.478 -10,-10 0,-5.522 4.478,-10 10,-10 5.522,0 10,4.478 10,10 0,5.522 -4.478,10 -10,10 z m 4.589616,-12.9391619 -3.167264,2.9175893 3.167264,2.9175887 1.284747,-1.1834719 c 0.178637,-0.16455482 0.380668,-0.2082035 0.624531,-0.1150597 0.231969,0.093143 0.347954,0.2514868 0.347954,0.4848953 l 0,3.6819152 c 0,0.142455 -0.05649,0.265734 -0.169516,0.369836 -0.113012,0.104103 -0.246837,0.156152 -0.401484,0.156152 l -3.996997,0 c -0.249812,0 -0.425275,-0.109579 -0.52639,-0.328743 -0.101108,-0.213681 -0.06196,-0.4061343 0.1249,-0.56708 l 1.28475,-1.183471 -3.167263,-2.9175912 -3.167264,2.9175912 1.284749,1.183471 c 0.184387,0.164371 0.226021,0.353399 0.124901,0.56708 -0.101107,0.219164 -0.276796,0.328743 -0.526389,0.328743 l -3.996996,0 c -0.154647,0 -0.288473,-0.05205 -0.401484,-0.156152 -0.113012,-0.104102 -0.169516,-0.216961 -0.169516,-0.369836 l 0,-3.6819152 c 0,-0.23012 0.118963,-0.3917517 0.356876,-0.4848953 0.231967,-0.093143 0.43717,-0.054791 0.615609,0.1150597 l 1.284747,1.1834719 3.167263,-2.9175887 -3.167263,-2.9175893 -1.284747,1.1834727 c -0.113011,0.1041027 -0.246841,0.1561526 -0.401485,0.1561526 -0.07137,0 -0.14275,-0.013697 -0.214124,-0.041092 -0.237918,-0.093144 -0.356876,-0.2429955 -0.356876,-0.4848955 l 0,-3.6819152 c 0,-0.142456 0.05649,-0.265734 0.169516,-0.3698355 0.113012,-0.1041024 0.246837,-0.1561532 0.401484,-0.1561532 l 3.996996,0 c 0.242079,0 0.425276,0.1095809 0.526389,0.3287427 0.101108,0.2136823 0.05949,0.4027095 -0.124901,0.5670813 l -1.284749,1.183472 3.167264,2.9175901 3.167263,-2.9175901 -1.28475,-1.183472 c -0.184384,-0.1643718 -0.226018,-0.353399 -0.1249,-0.5670813 0.101107,-0.2191618 0.295199,-0.3287427 0.52639,-0.3287427 l 3.996997,0 c 0.154647,0 0.288473,0.052054 0.401484,0.1561532 0.113012,0.1041015 0.169516,0.2261597 0.169516,0.3698355 l 0,3.6819152 c 0,0.2301199 -0.115982,0.3917519 -0.347954,0.4848955 -0.07732,0.027397 -0.15167,0.041092 -0.223046,0.041092 -0.154644,0 -0.288474,-0.05205 -0.401485,-0.1561526 z"
+					      Fill="White"
+					      Stretch="Fill"
+					      Stroke="Black" />
+				</Button>
+			</StackPanel>
+		</Border>
+		<Canvas Grid.Row="1"
+		        Grid.Column="0"
+		        MouseWheel="CanvasMouseWheel"
+		        Style="{StaticResource CanvasStyle}">
+
+			<ItemsControl x:Name="editor"
+			              MouseDoubleClick="OnMouseDoubleClick"
+			              PreviewMouseLeftButtonDown="OnPreviewMouseLeftButtonDown"
+			              PreviewMouseLeftButtonUp="OnPreviewMouseLeftButtonUp"
+			              PreviewMouseMove="OnPreviewMouseMove"
+			              PreviewMouseRightButtonDown="OnPreviewMouseRightButtonDown"
+			              Style="{StaticResource EditorStyle}">
+				<ItemsControl.ContextMenu>
+					<ContextMenu>
+						<MenuItem Click="OnAddClicked"
+						          Header="Add Curve"
+						          Style="{StaticResource AddCurveMenuItemsStyle}">
+							<MenuItem.Icon>
+								<Grid>
+									<Rectangle Width="10"
+									           Height="3"
+									           HorizontalAlignment="Center"
+									           VerticalAlignment="Center"
+									           Fill="Green" />
+									<Rectangle Width="3"
+									           Height="10"
+									           HorizontalAlignment="Center"
+									           VerticalAlignment="Center"
+									           Fill="Green" />
+								</Grid>
+							</MenuItem.Icon>
+						</MenuItem>
+						<MenuItem Click="OnRemoveClicked" Header="Remove Curve">
+							<MenuItem.Icon>
+								<Grid>
+									<Rectangle Width="10"
+									           Height="3"
+									           HorizontalAlignment="Center"
+									           VerticalAlignment="Center"
+									           Fill="Red" />
+								</Grid>
+							</MenuItem.Icon>
+						</MenuItem>
+					</ContextMenu>
+				</ItemsControl.ContextMenu>
+				<ItemsControl.ItemContainerStyle>
+					<Style>
+						<Setter Property="Canvas.ZIndex" Value="0" />
+						<Style.Triggers>
+							<DataTrigger Binding="{Binding Path=Curve.IsSelected}" Value="True">
+								<Setter Property="Canvas.ZIndex" Value="1" />
+							</DataTrigger>
+						</Style.Triggers>
+					</Style>
+				</ItemsControl.ItemContainerStyle>
+			</ItemsControl>
+		</Canvas>
+
+		<axis:XAxisView Grid.Row="1"
+		                Grid.Column="0"
+		                VerticalAlignment="Bottom"
+		                DataContext="{Binding Path=XAxis}" />
+
+		<axis:YAxisView Grid.Row="1"
+		                Grid.Column="0"
+		                HorizontalAlignment="Left"
+		                VerticalAlignment="Center"
+		                DataContext="{Binding Path=YAxis}" />
+		<TextBlock Grid.Row="0"
+		           Grid.Column="0"
+		           Style="{StaticResource YAxisLabelTextBlockStyle}" />
+	</Grid>
+</UserControl>

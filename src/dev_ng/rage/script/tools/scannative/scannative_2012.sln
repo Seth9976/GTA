@@ -1,0 +1,52 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2012
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "scannative_2012", "scannative_2012.vcxproj", "{22CC583F-BEA1-4E46-9376-98AEB8423DCF}"
+	ProjectSection(ProjectDependencies) = postProject
+		{151FE84C-F5AD-44A6-A9B0-F811001DAF1D} = {151FE84C-F5AD-44A6-A9B0-F811001DAF1D}
+		{A332A45A-30D2-4007-96DD-E20799ED8CC6} = {A332A45A-30D2-4007-96DD-E20799ED8CC6}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "RageCore", "..\..\..\base\src\vcproj\RageCore\RageCore_2012.vcxproj", "{A332A45A-30D2-4007-96DD-E20799ED8CC6}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "script_2012_local", "script_2012_local\script_2012_local.vcxproj", "{151FE84C-F5AD-44A6-A9B0-F811001DAF1D}"
+	ProjectSection(ProjectDependencies) = postProject
+		{A332A45A-30D2-4007-96DD-E20799ED8CC6} = {A332A45A-30D2-4007-96DD-E20799ED8CC6}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "rage_lib_psc", "..\..\..\base\src\rage_lib_psc\rage_lib_psc_2012.vcxproj", "{7D56BD54-AC3C-4110-BA47-95731399A802}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		RscBeta|x64 = RscBeta|x64
+		RscDebug|x64 = RscDebug|x64
+		RscRelease|x64 = RscRelease|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{22CC583F-BEA1-4E46-9376-98AEB8423DCF}.RscBeta|x64.ActiveCfg = Release|x64
+		{22CC583F-BEA1-4E46-9376-98AEB8423DCF}.RscDebug|x64.ActiveCfg = Debug|x64
+		{22CC583F-BEA1-4E46-9376-98AEB8423DCF}.RscRelease|x64.ActiveCfg = RscRelease|x64
+		{22CC583F-BEA1-4E46-9376-98AEB8423DCF}.RscRelease|x64.Build.0 = RscRelease|x64
+		{A332A45A-30D2-4007-96DD-E20799ED8CC6}.RscBeta|x64.ActiveCfg = RscBeta|x64
+		{A332A45A-30D2-4007-96DD-E20799ED8CC6}.RscBeta|x64.Build.0 = RscBeta|x64
+		{A332A45A-30D2-4007-96DD-E20799ED8CC6}.RscDebug|x64.ActiveCfg = RscDebug|x64
+		{A332A45A-30D2-4007-96DD-E20799ED8CC6}.RscDebug|x64.Build.0 = RscDebug|x64
+		{A332A45A-30D2-4007-96DD-E20799ED8CC6}.RscRelease|x64.ActiveCfg = RscRelease|x64
+		{A332A45A-30D2-4007-96DD-E20799ED8CC6}.RscRelease|x64.Build.0 = RscRelease|x64
+		{151FE84C-F5AD-44A6-A9B0-F811001DAF1D}.RscBeta|x64.ActiveCfg = Beta|x64
+		{151FE84C-F5AD-44A6-A9B0-F811001DAF1D}.RscBeta|x64.Build.0 = Beta|x64
+		{151FE84C-F5AD-44A6-A9B0-F811001DAF1D}.RscDebug|x64.ActiveCfg = Debug|x64
+		{151FE84C-F5AD-44A6-A9B0-F811001DAF1D}.RscDebug|x64.Build.0 = Debug|x64
+		{151FE84C-F5AD-44A6-A9B0-F811001DAF1D}.RscRelease|x64.ActiveCfg = RscRelease|x64
+		{151FE84C-F5AD-44A6-A9B0-F811001DAF1D}.RscRelease|x64.Build.0 = RscRelease|x64
+		{7D56BD54-AC3C-4110-BA47-95731399A802}.RscBeta|x64.ActiveCfg = Release|x64
+		{7D56BD54-AC3C-4110-BA47-95731399A802}.RscBeta|x64.Build.0 = Release|x64
+		{7D56BD54-AC3C-4110-BA47-95731399A802}.RscDebug|x64.ActiveCfg = Release|x64
+		{7D56BD54-AC3C-4110-BA47-95731399A802}.RscDebug|x64.Build.0 = Release|x64
+		{7D56BD54-AC3C-4110-BA47-95731399A802}.RscRelease|x64.ActiveCfg = Release|x64
+		{7D56BD54-AC3C-4110-BA47-95731399A802}.RscRelease|x64.Build.0 = Release|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

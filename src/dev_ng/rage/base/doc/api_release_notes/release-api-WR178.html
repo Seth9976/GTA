@@ -1,0 +1,105 @@
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>api changes from current release</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>sysMemAllocator::GetAllocator may now be used to retrieve a subheap. If the allocator in question does not have any subheaps, the function returns "this".</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>- Added to crAnimFrame, crAnimDof and its subclasses:<br>void Trash();<br>bool Sanity() const;<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>Reworked sample code for pending API changes.</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Changed sysSpinCriticalSection::Leave() to sysSpinCriticalSection::Exit() to match the api for sysCriticalSection.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>added audSound::GetClientVariable and audSound::SetClientVariable with overloads for supported types.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>Removed an unused parameter from navBuildMeshStorer::StoreChunkInstance(). That function used to save out external connections, but that was changed a long time ago.<br><br>
+Stripped out quite a bit of code from navBuildMeshSaverDirect::SaveChunk(), as it was unnecessary and the result was actually ignored by navBuildMeshStorer::StoreChunkInstance(). Updated for the API change to StoreChunkInstance(). Removed some now unused function parameters.<br><br><br>
+Updated navBuilderMeshRMWorld for API changes, regarding unused parameters.<br><br>
+Updated navBuildExportGrid for some API changes, and removed some unnecessary local variables there.<br></p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>navBuildMeshStorer::StoreChunkInstance() no longer has the array reference parameter called "connections". Just remove it from any calls, it didn't do anything before.<br><br>
+navBuildMeshSaverDirect::SaveChunk() no longer has the "connectionsToRooms" or "connectionsToCells" parameters.<br><br>
+<br>
+</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>navMeshVertex, navMeshChunkData, navMeshSpanData, and navMeshChunk have several new accessors, which allow classes not named navBuildMeshStorer to create and manipulate these objects.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>On PC, if -softwaremixing is specified on the command line the audio engine will utilise the built in software mixing rather than DirectSound.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>Fixing compile errors related to API changes in the postFX module, as well as removing the registration of the "BoundQuadrify" property since it doesn't appear to be defined anywhere.</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>navMeshBuilder::AddBound() was removed. Replace with navMeshBuilder::GetInputMesh()-&gt;AddBound().</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>navMeshWorldBuilder::AddBoundsFromPhysLevel() doesn't exist anymore. If somebody used it somehow (unlikely), let me know and I'll work something out.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>phConstrainedCollider::SetConstrainedCGOffset is now named phConstrainedCollider::SetGravityCGOffset.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Constrained colliders created by the fragment module now respect their Strength w.r.t. breaking off their hinge, just the way articulated joints do. That means that objects which are not meant to break off their hinge (the previous behavior) should have their Strength set to -1.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>SetFixed() and GetFixed() have been removed.  These should be replaced by SetInsertionState(phLevelBase::OBJECTSTATE_FIXED) and GetInsertionState() == OBJECTSTATE_FIXED respectively.<br>These were a fairly recent addition and I believe they were only in use by RDR2.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>navBuildCoverSaveAiCover::GetTemplateFolder() and SetTemplateFolder() no longer exist. If you used them, just remove calls to SetTemplateFolder(), and replace calls to GetTemplateFolder() with whatever you passed in to SetTemplateFolder().<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>All CreateSound functions within audEntity have changed to accept an audOcclusionGroupInterface* instead of an enum. </p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>TestProbeBatch() now takes another parameter, excludeTypeFlags.  It has a default value of TYPE_FLAGS_NONE so all existing code should compile and run fine without any changes.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>navPathAction::ActionGoTo() and navPath::ActionGoTo() now take a navNodeID node parameter for the node the point is contained in.<br><br>navPathAction::ActionGoWithinSpan() and navPath::ActionGoTo() now take two navNodeID node parameters for the nodes on either side of the span.<br><br>Added navSpaceMesh::GetOtherLinkNode that returns the navNodeID for the polygon on the other end of the connection.</p>
+<!--END_BLOCK:API CHANGES-->

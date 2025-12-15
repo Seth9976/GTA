@@ -1,0 +1,34 @@
+--- !ruby/object:RI::ClassDescription 
+attributes: 
+- !ruby/object:RI::Attribute 
+  comment: 
+  name: active
+  rw: RW
+class_methods: 
+- !ruby/object:RI::MethodSummary 
+  name: new
+comment: 
+constants: []
+
+full_name: CharDet::CharSetProber
+includes: []
+
+instance_methods: 
+- !ruby/object:RI::MethodSummary 
+  name: feed
+- !ruby/object:RI::MethodSummary 
+  name: filter_high_bit_only
+- !ruby/object:RI::MethodSummary 
+  name: filter_with_english_letters
+- !ruby/object:RI::MethodSummary 
+  name: filter_without_english_letters
+- !ruby/object:RI::MethodSummary 
+  name: get_charset_name
+- !ruby/object:RI::MethodSummary 
+  name: get_confidence
+- !ruby/object:RI::MethodSummary 
+  name: get_state
+- !ruby/object:RI::MethodSummary 
+  name: reset
+name: CharSetProber
+superclass: Object

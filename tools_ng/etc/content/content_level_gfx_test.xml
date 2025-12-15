@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+    
+  <!-- 
+        GTA5 GFX Test Level; defining the assets and processes for 
+        the gfx_test level.
+    -->
+  <graph id="level:gfx_test" edgedefault="directed">
+    <!-- Assets -->
+    <node id="level:gfx_test:gfx_test:source">
+      <data key="content_type">file</data>
+      <data key="path">$(art)/Models/Testbed/gfx_test/gfx_test.max</data>
+      <data key="max_type">map_container</data>
+      <data key="archetypes">true</data>
+      <data key="entities">true</data>
+      <data key="prefix">tt_</data>
+    </node>
+    <node id="level:gfx_test:gfx_test:export">
+      <data key="content_type">file</data>
+      <data key="path">$(export)/levels/gfx_test/gfx_test.zip</data>
+    </node>
+    <node id="level:gfx_test:gfx_test:scenexml">
+      <data key="content_type">file</data>
+      <data key="path">$(export)/levels/gfx_test/gfx_test.xml</data>
+    </node>
+    <node id="level:gfx_test:gfx_test:processed">
+      <data key="content_type">file</data>
+      <data key="path">$(processed)/levels/gfx_test/gfx_test.zip</data>
+    </node>
+    <node id="level:gfx_test:gfx_test:target">
+      <data key="content_type">file</data>
+      <data key="path">$(target)/levels/gfx_test/gfx_test.rpf</data>
+    </node>
+    <!-- Processes -->
+    <edge source="level:gfx_test:gfx_test:source" target="level:gfx_test:gfx_test:export">
+      <data key="processor">RSG.Pipeline.Processor.Common.Dcc3dsmaxExportProcessor</data>
+      <data key="dcc_export_process">true</data>
+    </edge>
+    <edge source="level:gfx_test:gfx_test:export" target="level:gfx_test:gfx_test:processed">
+      <data key="processor">RSG.Pipeline.Processor.Map.PreProcess</data>
+    </edge>
+    <edge source="level:gfx_test:gfx_test:processed" target="level:gfx_test:gfx_test:target">
+      <data key="processor">RSG.Pipeline.Processor.Platform.Rage</data>
+    </edge>
+  </graph>
+</graphml>

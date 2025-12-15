@@ -1,0 +1,37 @@
+
+@@Overview
+* Origin Of Module Name *
+Insert origin of module name here.
+
+* Overview *
+Insert overview here.
+
+@@Components
+Here's a table listing the primary components of this module.
+
+@@Relationships
+Insert text with inheritance and dependency info for the
+classes in this library.  Ideally, include UML diagrams
+(as a GIF) followed by any additional explanations.
+
+##BEGIN COMMAND-LINE-SECTION is automatically generated - do not edit this section!
+@@Command Line Options
+<TABLE>
+Parameter Name       In File          Description                                                                   
+-------------------  ---------------  ----------------------------------------------------------------------------  
+asio16               device.cpp       Software mixer outputs via 16bit ASIO rather than DirectSound WAVE_FORMAT_EX  
+asio32               device.cpp       Software mixer outputs via 32bit ASIO rather than DirectSound WAVE_FORMAT_EX  
+asiostartchannel     device_asio.cpp  First ASIO output channel ID to use                                           
+audiooutputchannels  driver.cpp       Number of output channels - 2 for stereo, 6 for 5.1                           
+audiorpfdir          rpf.cpp          Specify a directory to use for RPFs                                           
+audiotestslot        waveslot.cpp     Allocates the wave slot called TEST                                           
+noaudiorpfs          rpf.cpp          Do not mount audio RPFs                                                       
+nosoftwaremixing     driver_pc.cpp    Don't use software mixing - use crappy DirectSound Hardware).                 
+nospuaudio           voicemgr.cpp     Disable updates on SPU                                                        
+nowaveslots          waveslot.cpp     Don't allocate any wave slots                                                 
+</TABLE>
+##END COMMAND-LINE-SECTION is automatically generated - do not edit this section!
+
+@@Working Examples
+##BEGIN SAMPLES-SECTION is automatically generated - do not edit this section!
+##END SAMPLES-SECTION is automatically generated - do not edit this section!

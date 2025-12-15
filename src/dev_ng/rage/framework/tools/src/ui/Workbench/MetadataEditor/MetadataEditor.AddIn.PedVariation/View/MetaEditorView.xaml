@@ -1,0 +1,606 @@
+﻿<wblayout:DocumentBase x:Class="MetadataEditor.AddIn.PedVariation.View.MetaEditorView"
+                       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                       xmlns:ctrls="clr-namespace:RSG.Base.Windows.Controls;assembly=RSG.Base.Windows"
+                       xmlns:local="clr-namespace:MetadataEditor.AddIn.PedVariation"
+                       xmlns:localConvert="clr-namespace:MetadataEditor.AddIn.PedVariation.View"
+                       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                       xmlns:metavm="clr-namespace:MetadataEditor.AddIn.PedVariation.ViewModel"
+                       xmlns:wblayout="clr-namespace:Workbench.AddIn.UI.Layout;assembly=Workbench.AddIn"
+                       Title="Meta Editor"
+                       Icon="{DynamicResource Icon}"
+                       x:TypeArguments="metavm:MetaFileViewModel">
+
+    <ContentControl.Resources>
+        <BitmapImage x:Key="Icon"
+                     UriSource="/MetadataEditor.AddIn.MetaEditor;component/Data/EditIcon.png" />
+        <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}"
+                         Color="Transparent" />
+        <SolidColorBrush x:Key="{x:Static SystemColors.ControlBrushKey}"
+                         Color="Transparent" />
+        <SolidColorBrush x:Key="{x:Static SystemColors.HighlightTextBrushKey}"
+                         Color="Black" />
+        <localConvert:HexStringConverter x:Key="HexStringConverter" />
+    </ContentControl.Resources>
+
+    <Grid Background="White">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <!--  <RowDefinition Height="Auto"/>  -->
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <TextBlock Grid.Row="0"
+                   FontSize="18"
+                   Text="&gt; Component Variations" />
+        <ListBox Grid.Row="1"
+                 HorizontalAlignment="Stretch"
+                 BorderThickness="0"
+                 ItemsSource="{Binding ComponentVariations}">
+            <ListBox.ItemContainerStyle>
+                <Style TargetType="{x:Type ListBoxItem}">
+                    <Setter Property="Background"
+                            Value="LightGray" />
+                    <Setter Property="HorizontalContentAlignment"
+                            Value="Stretch" />
+                    <Setter Property="VerticalContentAlignment"
+                            Value="Stretch" />
+                    <Setter Property="SnapsToDevicePixels"
+                            Value="True" />
+                    <Setter Property="FontSize"
+                            Value="11" />
+                    <Setter Property="Padding"
+                            Value="0" />
+                    <EventSetter Event="RequestBringIntoView"
+                                 Handler="listBoxItem_RequestBringIntoView" />
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsOdd}"
+                                     Value="True">
+                            <Setter Property="Background"
+                                    Value="DarkGray" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </ListBox.ItemContainerStyle>
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border Margin="0,-1,0,0"
+                            Background="Transparent"
+                            BorderBrush="Black"
+                            BorderThickness="1"
+                            CornerRadius="0"
+                            SnapsToDevicePixels="True">
+                        <StackPanel Margin="10"
+                                    Orientation="Horizontal">
+                            <StackPanel HorizontalAlignment="Left"
+                                        Orientation="Vertical">
+                                <StackPanel HorizontalAlignment="Left"
+                                            Orientation="Horizontal">
+                                    <Label Width="160"
+                                           HorizontalContentAlignment="Right"
+                                           Content="Component Name/Variation: " />
+                                    <TextBox Width="200"
+                                             IsReadOnly="True"
+                                             Text="{Binding Name,
+                                                            Mode=OneWay}" />
+                                </StackPanel>
+                                <StackPanel Margin="0,5,0,0"
+                                            HorizontalAlignment="Left"
+                                            Orientation="Horizontal">
+                                    <Label Width="160"
+                                           HorizontalContentAlignment="Right"
+                                           Content="Audio ID: " />
+                                    <ComboBox Width="200"
+                                              ItemsSource="{Binding ValidAudioIdentifiers}"
+                                              SelectedItem="{Binding AudioIdentifier,
+                                                                     UpdateSourceTrigger=PropertyChanged}">
+                                        <ComboBox.Resources>
+                                            <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}"
+                                                             Color="#3399FF" />
+                                            <SolidColorBrush x:Key="{x:Static SystemColors.HighlightTextBrushKey}"
+                                                             Color="White" />
+                                        </ComboBox.Resources>
+                                    </ComboBox>
+                                </StackPanel>
+                                <StackPanel Margin="0,5,0,0"
+                                            HorizontalAlignment="Left"
+                                            Orientation="Horizontal">
+                                    <Label Width="160"
+                                           HorizontalContentAlignment="Right"
+                                           Content="Audio ID 2: " />
+                                    <ComboBox Width="200"
+                                              ItemsSource="{Binding ValidAudioIdentifiers}"
+                                              SelectedItem="{Binding SecondAudioIdentifier,
+                                                                     UpdateSourceTrigger=PropertyChanged}">
+                                        <ComboBox.Resources>
+                                            <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}"
+                                                             Color="#3399FF" />
+                                            <SolidColorBrush x:Key="{x:Static SystemColors.HighlightTextBrushKey}"
+                                                             Color="White" />
+                                        </ComboBox.Resources>
+                                    </ComboBox>
+                                </StackPanel>
+
+                                <StackPanel Margin="0,5,0,0"
+                                            HorizontalAlignment="Left"
+                                            Orientation="Horizontal">
+                                    <Label Width="160"
+                                           HorizontalContentAlignment="Right"
+                                           Content="Inclusions" />
+                                    <localConvert:ComboWithCheckboxes Width="200"
+                                                                      HorizontalAlignment="Stretch"
+                                                                      DataContext="{Binding InclusionSet}"
+                                                                      DefaultText=""
+                                                                      ItemsSource="{Binding Values}" />
+                                </StackPanel>
+                                <StackPanel Margin="0,5,0,0"
+                                            HorizontalAlignment="Left"
+                                            Orientation="Horizontal">
+                                    <Label Width="160"
+                                           HorizontalContentAlignment="Right"
+                                           Content="Exclusions" />
+                                    <localConvert:ComboWithCheckboxes Width="200"
+                                                                      HorizontalAlignment="Stretch"
+                                                                      DataContext="{Binding ExclusionSet}"
+                                                                      DefaultText=""
+                                                                      ItemsSource="{Binding Values}" />
+                                </StackPanel>
+                                <StackPanel Margin="0,5,0,0"
+                                            HorizontalAlignment="Left"
+                                            Orientation="Horizontal">
+                                    <Label Width="160"
+                                           HorizontalContentAlignment="Right"
+                                           Content="vfx Components" />
+                                    <localConvert:ComboWithCheckboxes Width="200"
+                                                                      HorizontalAlignment="Stretch"
+                                                                      DataContext="{Binding VfxComponents}"
+                                                                      DefaultText=""
+                                                                      ItemsSource="{Binding Values}" />
+                                </StackPanel>
+
+
+                            </StackPanel>
+
+                            <StackPanel Margin="10,0,0,0"
+                                        HorizontalAlignment="Left"
+                                        Orientation="Vertical">
+                                <StackPanel Margin="10,0,0,0"
+                                            HorizontalAlignment="Left"
+                                            Orientation="Horizontal">
+                                    <Label HorizontalContentAlignment="Right"
+                                           Content="Expressions: " />
+                                    <ListBox Width="Auto"
+                                             Background="Transparent"
+                                             BorderThickness="0"
+                                             ItemsSource="{Binding Expressions}">
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <ctrls:FloatUpDown Width="100"
+                                                                   Margin="0,0,0,2"
+                                                                   DecimalPlaces="3"
+                                                                   Value="{Binding Value}" />
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+                                </StackPanel>
+                                <CheckBox Content="Has Cloth"
+                                          IsChecked="{Binding HasClothFlag,
+                                                              Mode=TwoWay}" />
+                            </StackPanel>
+
+                            <DockPanel MaxWidth="400"
+                                       Margin="15,0,0,0">
+                                <GroupBox Height="Auto"
+                                          MaxWidth="400"
+                                          Header="Old Variation Flags">
+                                    <ListBox MaxWidth="400"
+                                             VerticalAlignment="Top"
+                                             Background="Transparent"
+                                             BorderThickness="0"
+                                             ItemsSource="{Binding Flags}"
+                                             ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <CheckBox Margin="0,10,0,0"
+                                                          IsChecked="{Binding Value}">
+                                                    <TextBlock Width="100"
+                                                               Text="{Binding Name}" />
+                                                </CheckBox>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                        <ListBox.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <WrapPanel IsItemsHost="True" />
+                                            </ItemsPanelTemplate>
+                                        </ListBox.ItemsPanel>
+                                    </ListBox>
+                                </GroupBox>
+                            </DockPanel>
+
+                            <DockPanel MaxWidth="400"
+                                       Margin="15,0,0,0">
+                                <GroupBox Height="Auto"
+                                          MaxWidth="400"
+                                          Header="New Variation Flags">
+                                    <ListBox MaxWidth="400"
+                                             VerticalAlignment="Top"
+                                             Background="Transparent"
+                                             BorderThickness="0"
+                                             ItemsSource="{Binding NewFlags}"
+                                             ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <CheckBox Margin="0,10,0,0"
+                                                          IsChecked="{Binding Value}">
+                                                    <TextBlock Width="100"
+                                                               Text="{Binding Name}" />
+                                                </CheckBox>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                        <ListBox.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <WrapPanel IsItemsHost="True" />
+                                            </ItemsPanelTemplate>
+                                        </ListBox.ItemsPanel>
+                                    </ListBox>
+                                </GroupBox>
+                            </DockPanel>
+
+                            <DockPanel MaxWidth="350"
+                                       Margin="15,0,0,0">
+                                <GroupBox Height="Auto"
+                                          MaxWidth="350"
+                                          Header="Drawable Prop Mask">
+                                    <ListBox MaxWidth="350"
+                                             VerticalAlignment="Top"
+                                             Background="Transparent"
+                                             BorderThickness="0"
+                                             ItemsSource="{Binding PropMasks}"
+                                             ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <CheckBox Margin="0,10,0,0"
+                                                          IsChecked="{Binding Value}">
+                                                    <TextBlock Width="135"
+                                                               Text="{Binding Name}" />
+                                                </CheckBox>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                        <ListBox.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <WrapPanel IsItemsHost="True" />
+                                            </ItemsPanelTemplate>
+                                        </ListBox.ItemsPanel>
+                                    </ListBox>
+                                </GroupBox>
+                            </DockPanel>
+
+                            <DockPanel Margin="10,0,0,0">
+                                <Label HorizontalContentAlignment="Left"
+                                       Content="Textures: "
+                                       DockPanel.Dock="Top" />
+                                <StackPanel DockPanel.Dock="Top">
+                                    <Label Content="           id                        distribution" />
+                                    <ListBox VerticalAlignment="Center"
+                                             Background="Transparent"
+                                             BorderThickness="0"
+                                             ItemsSource="{Binding Textures}">
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Label Content="{Binding TextureIndex}"
+                                                           ContentStringFormat="{}{0}:" />
+                                                    <ComboBox Width="70"
+                                                              Margin="0,0,5,0"
+                                                              SelectedValue="{Binding TextureIdentifier}"
+                                                              SelectedValuePath="Tag">
+                                                        <ComboBox.Resources>
+                                                            <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}"
+                                                                             Color="#3399FF" />
+                                                            <SolidColorBrush x:Key="{x:Static SystemColors.HighlightTextBrushKey}"
+                                                                             Color="White" />
+                                                        </ComboBox.Resources>
+                                                        <ComboBoxItem Content="Universal"
+                                                                      Tag="0" />
+                                                        <ComboBoxItem Content="White"
+                                                                      Tag="1" />
+                                                        <ComboBoxItem Content="Black"
+                                                                      Tag="2" />
+                                                        <ComboBoxItem Content="Chinese"
+                                                                      Tag="3" />
+                                                        <ComboBoxItem Content="Latino"
+                                                                      Tag="4" />
+                                                        <ComboBoxItem Content="Arab"
+                                                                      Tag="5" />
+                                                        <ComboBoxItem Content="Balkan"
+                                                                      Tag="6" />
+                                                        <ComboBoxItem Content="Jamaican"
+                                                                      Tag="7" />
+                                                        <ComboBoxItem Content="Korean"
+                                                                      Tag="8" />
+                                                        <ComboBoxItem Content="Italian"
+                                                                      Tag="9" />
+                                                        <ComboBoxItem Content="Pakistani"
+                                                                      Tag="10" />
+                                                        <ComboBox.Style>
+                                                            <Style TargetType="ComboBox">
+                                                                <Style.Triggers>
+                                                                    <Trigger Property="SelectedItem" Value="{x:Null}">
+                                                                        <Setter Property="BorderBrush"
+                                                                                Value="Red" />
+                                                                    </Trigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </ComboBox.Style>
+                                                    </ComboBox>
+                                                    <ctrls:FloatUpDown Width="120"
+                                                                       Margin="0,0,5,0"
+                                                                       DecimalPlaces="1"
+                                                                       Increment="1.0"
+                                                                       Maximum="100"
+                                                                       Minimum="0"
+                                                                       Value="{Binding Distribution}" />
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+                                </StackPanel>
+                            </DockPanel>
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+        <TextBlock Grid.Row="2"
+                   Width="Auto"
+                   FontSize="18"
+                   Text="&gt; Prop Variations" />
+        <GridSplitter Grid.Row="2"
+                      Width="Auto"
+                      Height="5"
+                      Margin="144,5,0,0"
+                      HorizontalAlignment="Stretch"
+                      VerticalAlignment="Center"
+                      BorderBrush="Gray"
+                      BorderThickness="0,1,0,1"
+                      SnapsToDevicePixels="True" />
+        <ListBox Grid.Row="3"
+                 HorizontalAlignment="Stretch"
+                 BorderThickness="0"
+                 ItemsSource="{Binding PropVariations}">
+            <ListBox.ItemContainerStyle>
+                <Style TargetType="{x:Type ListBoxItem}">
+                    <Setter Property="Background"
+                            Value="LightGray" />
+                    <Setter Property="HorizontalContentAlignment"
+                            Value="Stretch" />
+                    <Setter Property="VerticalContentAlignment"
+                            Value="Stretch" />
+                    <Setter Property="SnapsToDevicePixels"
+                            Value="True" />
+                    <Setter Property="FontSize"
+                            Value="11" />
+                    <Setter Property="Padding"
+                            Value="0" />
+                    <EventSetter Event="RequestBringIntoView"
+                                 Handler="listBoxItem_RequestBringIntoView" />
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsOdd}"
+                                     Value="True">
+                            <Setter Property="Background"
+                                    Value="DarkGray" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </ListBox.ItemContainerStyle>
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border Margin="0,-1,0,0"
+                            Background="Transparent"
+                            BorderBrush="Black"
+                            BorderThickness="1"
+                            CornerRadius="0"
+                            SnapsToDevicePixels="True">
+                        <StackPanel Margin="10"
+                                    Orientation="Horizontal">
+                            <StackPanel HorizontalAlignment="Left"
+                                        Orientation="Vertical">
+                                <StackPanel HorizontalAlignment="Left"
+                                            Orientation="Horizontal">
+                                    <Label Width="160"
+                                           HorizontalContentAlignment="Right"
+                                           Content="Attachment Point/Variation: " />
+                                    <TextBox Width="200"
+                                             IsReadOnly="True"
+                                             Text="{Binding Name,
+                                                            Mode=OneWay}" />
+                                </StackPanel>
+                                <StackPanel Margin="0,5,0,0"
+                                            HorizontalAlignment="Left"
+                                            Orientation="Horizontal">
+                                    <Label Width="160"
+                                           HorizontalContentAlignment="Right"
+                                           Content="Stickyness: " />
+                                    <ctrls:IntegerUpDown Width="200"
+                                                         Maximum="255"
+                                                         Minimum="0"
+                                                         Value="{Binding Stickyness}" />
+                                </StackPanel>
+                            </StackPanel>
+
+                            <StackPanel Margin="10,0,0,0"
+                                        HorizontalAlignment="Left"
+                                        Orientation="Horizontal">
+                                <Label HorizontalContentAlignment="Right"
+                                       Content="Expressions: " />
+                                <ListBox Width="Auto"
+                                         Background="Transparent"
+                                         BorderThickness="0"
+                                         ItemsSource="{Binding Expressions}">
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <ctrls:FloatUpDown Width="100"
+                                                               Margin="0,0,0,2"
+                                                               DecimalPlaces="3"
+                                                               Value="{Binding Value}" />
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                            </StackPanel>
+
+                            <DockPanel MaxWidth="520"
+                                       Margin="15,0,0,0">
+                                <GroupBox Height="Auto"
+                                          MaxWidth="520"
+                                          Header="Old Variation Flags">
+                                    <ListBox MaxWidth="520"
+                                             VerticalAlignment="Top"
+                                             Background="Transparent"
+                                             BorderThickness="0"
+                                             ItemsSource="{Binding Flags}"
+                                             ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <CheckBox Margin="0,10,0,0"
+                                                          IsChecked="{Binding Value}">
+                                                    <TextBlock Width="100"
+                                                               Text="{Binding Name}" />
+                                                </CheckBox>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                        <ListBox.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <WrapPanel IsItemsHost="True" />
+                                            </ItemsPanelTemplate>
+                                        </ListBox.ItemsPanel>
+                                    </ListBox>
+                                </GroupBox>
+                            </DockPanel>
+
+                            <DockPanel MaxWidth="520"
+                                       Margin="15,0,0,0">
+                                <GroupBox Height="Auto"
+                                          MaxWidth="520"
+                                          Header="New Variation Flags">
+                                    <ListBox MaxWidth="520"
+                                             VerticalAlignment="Top"
+                                             Background="Transparent"
+                                             BorderThickness="0"
+                                             ItemsSource="{Binding NewFlags}"
+                                             ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <CheckBox Margin="0,10,0,0"
+                                                          IsChecked="{Binding Value}">
+                                                    <TextBlock Width="100"
+                                                               Text="{Binding Name}" />
+                                                </CheckBox>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                        <ListBox.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <WrapPanel IsItemsHost="True" />
+                                            </ItemsPanelTemplate>
+                                        </ListBox.ItemsPanel>
+                                    </ListBox>
+                                </GroupBox>
+                            </DockPanel>
+
+                            <DockPanel Margin="10,0,0,0">
+                                <Label HorizontalContentAlignment="Left"
+                                       Content="Textures: "
+                                       DockPanel.Dock="Top" />
+                                <StackPanel DockPanel.Dock="Top">
+                                    <Label Content="           id                        distribution                          inclusions                      exclusions" />
+                                    <ListBox VerticalAlignment="Center"
+                                             Background="Transparent"
+                                             BorderThickness="0"
+                                             ItemsSource="{Binding Textures}">
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Label Content="{Binding TextureIndex}"
+                                                           ContentStringFormat="{}{0}:" />
+                                                    <ComboBox Width="70"
+                                                              Margin="0,0,5,0"
+                                                              SelectedValue="{Binding TextureIdentifier}"
+                                                              SelectedValuePath="Tag">
+                                                        <ComboBox.Resources>
+                                                            <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}"
+                                                                             Color="#3399FF" />
+                                                            <SolidColorBrush x:Key="{x:Static SystemColors.HighlightTextBrushKey}"
+                                                                             Color="White" />
+                                                        </ComboBox.Resources>
+                                                        <ComboBoxItem Content="Universal"
+                                                                      Tag="0" />
+                                                        <ComboBoxItem Content="White"
+                                                                      Tag="1" />
+                                                        <ComboBoxItem Content="Black"
+                                                                      Tag="2" />
+                                                        <ComboBoxItem Content="Chinese"
+                                                                      Tag="3" />
+                                                        <ComboBoxItem Content="Latino"
+                                                                      Tag="4" />
+                                                        <ComboBoxItem Content="Arab"
+                                                                      Tag="5" />
+                                                        <ComboBoxItem Content="Balkan"
+                                                                      Tag="6" />
+                                                        <ComboBoxItem Content="Jamaican"
+                                                                      Tag="7" />
+                                                        <ComboBoxItem Content="Korean"
+                                                                      Tag="8" />
+                                                        <ComboBoxItem Content="Italian"
+                                                                      Tag="9" />
+                                                        <ComboBoxItem Content="Pakistani"
+                                                                      Tag="10" />
+                                                        <ComboBox.Style>
+                                                            <Style TargetType="ComboBox">
+                                                                <Style.Triggers>
+                                                                    <Trigger Property="SelectedItem" Value="{x:Null}">
+                                                                        <Setter Property="BorderBrush"
+                                                                                Value="Red" />
+                                                                    </Trigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </ComboBox.Style>
+                                                    </ComboBox>
+                                                    <ctrls:FloatUpDown Width="120"
+                                                                       Margin="0,0,5,0"
+                                                                       DecimalPlaces="1"
+                                                                       Increment="1.0"
+                                                                       Maximum="100"
+                                                                       Minimum="0"
+                                                                       Value="{Binding Distribution}" />
+                                                    <localConvert:ComboWithCheckboxes Width="120"
+                                                                                      Margin="0,0,5,0"
+                                                                                      HorizontalAlignment="Stretch"
+                                                                                      DataContext="{Binding InclusionSet}"
+                                                                                      DefaultText=""
+                                                                                      ItemsSource="{Binding Values}" />
+                                                    <localConvert:ComboWithCheckboxes Width="120"
+                                                                                      HorizontalAlignment="Stretch"
+                                                                                      DataContext="{Binding ExclusionSet}"
+                                                                                      DefaultText=""
+                                                                                      ItemsSource="{Binding Values}" />
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+                                </StackPanel>
+                            </DockPanel>
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <Button Grid.Row="4"
+                Margin="0,5,0,0"
+                Click="EditSeletionSets_Click">
+            Edit Selection Sets
+        </Button>
+
+    </Grid>
+</wblayout:DocumentBase>

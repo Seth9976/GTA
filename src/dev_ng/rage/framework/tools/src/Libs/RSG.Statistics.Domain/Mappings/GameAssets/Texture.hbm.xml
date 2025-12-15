@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping assembly="RSG.Statistics.Domain" namespace="RSG.Statistics.Domain.Entities.GameAssets" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="Texture">
+    <!-- EntityBase Properties -->
+    <id name="Id" generator="native" />
+    <property name="CreatedOn" not-null="true" />
+
+    <!-- GameAssetBase Properties -->
+    <property name="ModifiedOn" not-null="true" />
+    <property name="Name" not-null="false" />
+    <property name="Identifier" not-null="true" unique="true" />
+    
+    <!-- Texture Properties -->
+    <property name="AlphaFilename" not-null="false" />
+    <property name="Filename" not-null="true" />
+    <property name="TextureType" not-null="false" />
+  </class>
+</hibernate-mapping>

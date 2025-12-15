@@ -1,0 +1,899 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR222 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.2900.3059" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Michael Erickson<BR><B>Sent:</B> Thursday, April 05, 2007 
+6:51 PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> 
+RAGE - WR222 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P><FONT face="Times New Roman">RAGE users,</FONT> </P>
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the WR222 release of RAGE.&nbsp; 
+</FONT><BR><FONT face="Times New Roman" color=#000000>This list is intended to 
+capture changes that end-users of Rage should be aware of – e.g. changes to 
+</FONT><BR><FONT face="Times New Roman" color=#000000>API, functionality, module 
+structure, resource versions, command-lines, code semantics, supported external 
+tools,</FONT><FONT face="Times New Roman" color=#0000ff></FONT> <FONT 
+face="Times New Roman" color=#000000>etc.&nbsp; </FONT></P>
+<P><FONT 
+face="Times New Roman">_____________________________________________<BR></FONT><BR><B><FONT 
+face=Arial color=#0000ff>Resource versions</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">Bumped RORC to 54 in 
+  base\src\rmcore\drawable.cpp during weekly build solution tests</FONT> 
+  <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tools</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([94048]&nbsp; rexMaxRage rexMaxToGeneric) 
+  Enabling the option to export bounds as BVH and BVH Grid bounds through REX 
+  MAX. To export as BVH bounds enable the 'ExportAsBvhGeom' boolean property, 
+  and to export BVH Grid bounds enable the 'ExportAsBvhGrid' property.</FONT> 
+  <LI><FONT face="Times New Roman">([95437]&nbsp; rexGeneric rexMayaRAGE 
+  rexMayaToGeneric rexRAGE)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Adding support for three new cutscene event 
+    types: </FONT>
+    <LI><FONT face="Times New Roman">GENERICFLOAT : A generic event that allows 
+    for specifying an additional float value to be associated with the event. 
+    </FONT>
+    <LI><FONT face="Times New Roman">GENERICDURATION : A generic event that 
+    allows for also specifying a duration. </FONT>
+    <LI><FONT face="Times New Roman">GENERICDURATIONFLOAT: A generic event with 
+    an additional floating point value, as well as a duration.</FONT> 
+    <LI><FONT face="Times New Roman">The REX event node attribute used to 
+    specify the float value for the appropriate events needs to be named 
+    "EventFloat".</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Graphics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([94056]&nbsp; sample_rmcore data 
+  grcore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">grcTextureReferences add and remove their 
+    references as DEFRAG clients. One detail I'd missed before -- in addition to 
+    detecting movement of the client variables, we need to detect movement of 
+    the observers themselves. Otherwise everything falls apart. Note that the 
+    observers don't have callbacks, we just update our internal record and 
+    posite than an observer and its client never live in the same memory block 
+    (which would make no sense). </FONT>
+    <LI><FONT face="Times New Roman">Sample_drawable can now defrag the texture 
+    dictionary and the drawable independently of each other and it still works 
+    and exits cleanly! </FONT>
+    <LI><B><FONT face="Times New Roman">IMPORTANT CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">grcTextureFactory::LookupTextureReference 
+      no longer returns a uniqe grcTexture[Dictionary]Reference object. This 
+      eliminates an unnecessary level of indirection (which could be trivially 
+      re-added by the caller if necessary) and is allows the defrag patch 
+      callbacks to work correctly. </FONT>
+      <LI><FONT face="Times New Roman">The implications of this change are not 
+      fully understood, so this change should not yet go in to the 
+      release.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([94277]&nbsp; grcore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">grcSetup code modified to use new 
+    memory-saving code path when possible (ie when saving to dds instead of 
+    jpeg). </FONT>
+    <LI><FONT face="Times New Roman">Should make it possible to write 
+    .dds-format screenshots without ever running out of memory. Note that on 
+    some platforms the operation destroys the framebuffer contents, but they'll 
+    be replaces on the next frame anyway. </FONT>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">New function 
+      grcDevice::CaptureScreenShotToFile captures a screenshot directly to the 
+      specified file in DDS format without the huge memory requirements of an 
+      intermediate image. </FONT>
+      <LI><FONT face="Times New Roman">New function grcImage::SaveDDSHeader 
+      writes a dds header for a 32bit RGBA image and returns the stream 
+      positioned to the bitmap part of the stream.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([93754]&nbsp; rageShaderMaterial 
+  genRageShaderMaterialTemplate rageShaderMaya) Added the ability to view 
+  different vertex colour sets in Maya</FONT> 
+  <LI><FONT face="Times New Roman">([94541]&nbsp; shaderlib wildshaders) Added 
+  function to rage_common.fxh called rageComputeTangentFrame. This function is 
+  taken from an article in ShaderX5 which computes the tangent frame from a 
+  given normal, position and texture coordinate. This is designed to be called 
+  from your fragment shader. The beauty of this, especially on the PS3 is it 
+  removes the need for a tangent in the incoming vertex stream, and also cuts 
+  down on 2 interpolators (tangent and binormal) being passed from the vertex to 
+  the fragment shader. This is not heavily tested, but initial impressions are 
+  good. I need to investigate the cost of using gradient instructions on the PS3 
+  as this is probably going to be the only issue in terms of cost per-pixel for 
+  this function. So far I have added this call to the rage_daylight and 
+  rage_megatexture shaders. Note that I haven't removed the extraneous 
+  interpolators, or looked into removing the tangent stream from the vertex 
+  buffer yet.</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>RAG and Bank</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([94768]&nbsp; rag ragCore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Replaced the pesky Remote object with a 
+    MultipleInstanceProgram class that uses a message-passing interface to 
+    communicate with other already-running instances. </FONT>
+    <LI><B><FONT face="Times New Roman">BUGS FIXED</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">With 1 Rag going, when you exit the Main 
+      Window, the "Couldn't start Remote object" dialog would sometimes come up. 
+      </FONT>
+      <LI><FONT face="Times New Roman">With 2 Rags going, when you exit the Main 
+      Window, the "Couldn't start Remote object" dialog would always come up. 
+      </FONT>
+      <LI><FONT face="Times New Roman">With 2 Rags going, when you exit the Main 
+      Window, the wrong Xenon might be reset. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Turned all of RagTrayIcon's static 
+      variables, functions, and properties into non-static items, except for the 
+      Instance property and underlying storage variable. </FONT>
+      <LI><FONT face="Times New Roman">Removed ragCore's IRemoteApp.cs </FONT>
+      <LI><FONT face="Times New Roman">Removed rag's RemoteAppControl.cs </FONT>
+      <LI><FONT face="Times New Roman">Renamed rag's ProcessKiller.cs to 
+      Program.cs </FONT>
+      <LI><FONT face="Times New Roman">Renamed RagTrayIcon.Main to 
+      RagTrayIcon.Init, changed it's parameters a bit, and removed the 
+      STATThread attribute. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">MISC</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added rageCommonPInvokes project to the 
+      Rag solution.</FONT> 
+      <LI><FONT face="Times New Roman">Added CopyData.cs to the Rag project. 
+      This is the inter-program message-passing API.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([93789]&nbsp; bank diag file qa)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">fiRemoteShowMessageBox now has an 
+      additional final required parameter which is the value to return if the 
+      message box could not (sysTrayRfs isn't running) or should not (-nopopups 
+      is on the cmd line) be shown. You can use this for default behavior, or 
+      even pass in an undefined value here if you want to know if the dialog box 
+      was actually shown or not. Slightly more elegant fix to the bkslider 
+      problem.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([93787]&nbsp; bank) If -nopopups is given on 
+  command line, always just clamp without prompting. Avoids headaches in 
+  automation builds.</FONT> 
+  <LI><FONT face="Times New Roman">([94563]&nbsp; bin bank diag grcore input 
+  profile system ragMemTracker ps3tmapiInterface TestApp tools 
+  ragConsole)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added multi-instance capability to Rag. 
+    </FONT>
+    <LI><I><FONT face="Times New Roman">Normal use:</FONT></I><FONT 
+    face="Times New Roman"> don't do anything different </FONT>
+    <LI><I><FONT face="Times New Roman">Multi-instance use (requires more than 1 
+    network card/IP address):</FONT></I><FONT face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">1) If on PS3 or Xenon, launch instances 
+      of SysTrayRfs (with the appropriate port number), one for each of your 
+      computer's IP addresses, providing that address with -addr on the command 
+      line. </FONT>
+      <LI><FONT face="Times New Roman">2) Launch instances of Rag, one for each 
+      of your computer's IP addresses, providing that address with -addr= on the 
+      command line (Rag needs the equal sign, spaces not allowed). </FONT>
+      <LI><FONT face="Times New Roman">3) Launch instances of your application, 
+      one for each of your computer's IP addresses, providing that address with 
+      -ragAddr on the command line. </FONT>
+      <LI><FONT face="Times New Roman">4) If on PS3, each application's command 
+      line requires -ragPS3TargetAddr with the name of the Target</FONT><I> 
+      <FONT face="Times New Roman">as it appears in the Target 
+      Manger</FONT></I><FONT face="Times New Roman">. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">USER INTERFACE CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added -addr command line parameter to 
+      Rag. Use this to specify which of your computer's network IPs to listen 
+      on. </FONT>
+      <LI><FONT face="Times New Roman">Added -ragAddr command line parameter to 
+      the game. Use this to specify which of your computer's network IPs that 
+      the game should connect with. </FONT>
+      <LI><FONT face="Times New Roman">Added -ragPS3TargetAddr command line 
+      parameter to the game. Use this to specify which PS3 Target Rag should 
+      connect with. Ignored if a non-PS3 build. </FONT>
+      <LI><FONT face="Times New Roman">If -addr is used on Rag, that IP Address 
+      will be shown in the SysTray app's ToolTip and in the Main Window's title 
+      bar. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added</FONT><I> <FONT 
+      face="Times New Roman">bkRemotePacket::GetRagSocketAddress()</FONT></I><FONT 
+      face="Times New Roman"> to return the address specified by -ragAddr. If 
+      not specified, the default is used. </FONT>
+      <LI><FONT face="Times New Roman">Added</FONT><I> <FONT 
+      face="Times New Roman">bkRemotePacket::SetRagSocketAddress(...)</FONT></I><FONT 
+      face="Times New Roman"> to set the value of -ragAddr. </FONT>
+      <LI><FONT face="Times New Roman">Added</FONT><I> <FONT 
+      face="Times New Roman">sysNamedPipe::Open( const char* addr, int port 
+      )</FONT></I><FONT face="Times New Roman"> so you can open a connect on a 
+      specified address and port. </FONT>
+      <LI><FONT face="Times New Roman">Changed</FONT><I> <FONT 
+      face="Times New Roman">ioEventQueue::ConnectPipe(...)</FONT></I><FONT 
+      face="Times New Roman"> to also accept the address to connect to. </FONT>
+      <LI><FONT face="Times New Roman">Changed 
+      RageApplication.GetRagSocketPort(...) to</FONT><I> <FONT 
+      face="Times New Roman">RageApplication.GetRagPipeSocket(...)</FONT></I><FONT 
+      face="Times New Roman"> to return a PipeID object instead of an int (port 
+      number) </FONT>
+      <LI><FONT face="Times New Roman">Changed 
+      PlugInHostData.GetRagSocketPortDelegate to</FONT><I> <FONT 
+      face="Times New Roman">PlugInHostData.GetRagPipeSocketDelegate</FONT></I><FONT 
+      face="Times New Roman"> to match. </FONT>
+      <LI><FONT face="Times New Roman">Added</FONT><I> <FONT 
+      face="Times New Roman">PlugInHostData.m_Platform</FONT></I><FONT 
+      face="Times New Roman"> to provide the Platform string sent by the game. 
+      </FONT>
+      <LI><FONT face="Times New Roman">Added</FONT><I> <FONT 
+      face="Times New Roman">RagTryIcon.Address</FONT></I><FONT 
+      face="Times New Roman"> property to return the string ip address. </FONT>
+      <LI><FONT face="Times New Roman">Added</FONT><I> <FONT 
+      face="Times New Roman">RagTryIcon.IpAddress</FONT></I><FONT 
+      face="Times New Roman"> property to return the IPAddress object. </FONT>
+      <LI><FONT face="Times New Roman">Added new constructors to the PipeID 
+      class so you can pass in an IPAddress object. </FONT>
+      <LI><FONT face="Times New Roman">Added PipeID.Address property </FONT>
+      <LI><FONT face="Times New Roman">Added PipeID.Name set property. There was 
+      a case in the code where we constucted a whole new object just to change 
+      the name. </FONT>
+      <LI><FONT face="Times New Roman">Added Sensor.PS3TargetIpAddress property 
+      for use by the PS3 Sensor. </FONT>
+      <LI><FONT face="Times New Roman">Added PS3Target::Reset() for use by the 
+      PS3 Sensor. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">MISC</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Changed Rag and Rag components that open 
+      a socket connection to use bkRemotePacket::GetRagSocketAddress() in 
+      game-code or the new RageApplication.GetRagePipeSocket() in Rag-code. 
+      </FONT>
+      <LI><FONT face="Times New Roman">Changed NamedPipeSockets class to use the 
+      PipeID.Address property instead of IPAddress.Any. </FONT>
+      <LI><FONT face="Times New Roman">Changed the timed-out checks from 2 to 4 
+      seconds. Changes to the Sensors seemed to need a longer wait time 
+      (especially on the Remote Object). </FONT>
+      <LI><FONT face="Times New Roman">Not perfect, but consider the current 
+      Platform when trying to determine if the ragMemTracker should be enabled 
+      or not. </FONT>
+      <LI><FONT face="Times New Roman">Changed the Sensors to use their APIs to 
+      reset the console instead of trying to call "SysTrayRfs -reset". </FONT>
+      <LI><FONT face="Times New Roman">Changed the Sensors to connect to the 
+      appropriate Console. Xenon uses the IP address of the application to 
+      figure it out, but PS3 needs -ragPS3TargetAddr on the application's 
+      command line. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">BUGS FIXED</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">When displaying a command line on 
+      multiple lines, if an arg contained '-', it would get it's own line. 
+      </FONT>
+      <LI><FONT face="Times New Roman">Forgot to add PS3 Sensor to ragBuild 
+      MSBuild project. </FONT>
+      <LI><FONT face="Times New Roman">Fixed DLL referencing in 
+      ragParticleEditor and PS3 Sensor. Don't reference a DLL from a build 
+      directory because if you clean its solution, it longer exists to be 
+      referenced. Instead, include the project that builds it. Alternatively, 
+      you can include the reference from some stable location like rage/base/bin 
+      or rage/tools/... </FONT>
+      <LI><FONT face="Times New Roman">Fixed managed to unmanaged string 
+      conversion in PS3Target's constructor that takes the ip address.</FONT> 
+      <LI><FONT face="Times New Roman">In SysTrayRfs, when building the ToolTip 
+      string, was possible to overrun the 64-character long buffer. Now using a 
+      128-charater buffer and safecpy/safecat.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([95063]&nbsp; rag ragCore ragEventEditor 
+  ragUi )</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Improved widget error-handling. Widget 
+    RemoteHandler functions should throw an exception to trap problems, rather 
+    than using Debug.Assert(), so that we may catch the error, optionally 
+    disable the widget, and continue. </FONT>
+    <LI><B><FONT face="Times New Roman">USER INTERFACE CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Whenever a problem is encountered trying 
+      to process a bank message, an exception is thrown and caught. The user is 
+      prompted and may optionally disable the widget. Messages may still be 
+      received by a disabled widget, but further exceptions will be silently 
+      ignored. </FONT>
+      <LI><FONT face="Times New Roman">Added</FONT><I> <FONT 
+      face="Times New Roman">Disabled Widgets</FONT></I><FONT 
+      face="Times New Roman"> option to Widgets menu which launches a dialog 
+      allowing you to view all widgets that threw an exception, and choose which 
+      ones to re-enable. </FONT>
+      <LI><FONT face="Times New Roman">Made some cosmetic fixes to a few dialog 
+      boxes. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added</FONT><I> <FONT 
+      face="Times New Roman">BankRemoteBack.DisabledWidgets</FONT></I><FONT 
+      face="Times New Roman"> property. </FONT>
+      <LI><FONT face="Times New Roman">Added</FONT><I> <FONT 
+      face="Times New Roman">Widget.IsDestroyed</FONT></I><FONT 
+      face="Times New Roman"> property. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">MISC</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Changed Debug.Assert into throw in the 
+      widget code.</FONT> <BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Scripting</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([94810]&nbsp; overview_scripteditor 
+  ragScriptEditor ragScriptEditorShared)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">BUGS FIXED</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">When loading a project at startup that 
+      opens no files, a would be opened up. </FONT>
+      <LI><FONT face="Times New Roman">When dragging a file in the Project 
+      Explorer, the folder icon would be shown in the drag. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">USER INTERFACE CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added</FONT><I> <FONT 
+      face="Times New Roman">Sort</FONT></I><FONT face="Times New Roman"> button 
+      to Project Explorer. When enabled, click it to sort the items in your 
+      project alphabetically, folders at the top and files at the bottom. 
+</FONT>
+      <LI><FONT face="Times New Roman">Added</FONT><I> <FONT 
+      face="Times New Roman">Automatic Sorting</FONT></I><FONT 
+      face="Times New Roman"> check box to Settings: Project Tab. When checked, 
+      any files and folders that are moved or added to the Project will be 
+      ordered alphabetically. If the folder to which you are adding the item(s) 
+      is not already sorted, the new item(s) will be added alphabetically from 
+      the top down. In this case, it is possible to have a partially sorted 
+      folder.</FONT> </LI></UL>
+    <LI><B><FONT face="Times New Roman">MISC</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Updated help files.</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman">( [94850] overview_scripteditor 
+    ragScriptEditor ragScriptEditorShared) Improved Document Outline </FONT>
+    <UL>
+      <LI><B><FONT face="Times New Roman">USER INTERFACE CHANGES</FONT></B><FONT 
+      face="Times New Roman"> </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman">Added right-click context menu to 
+        Document Outline TreeView with the following menu items: Collapse All 
+        and Expand All. </FONT>
+        <LI><FONT face="Times New Roman">The Document Outline will now remember 
+        the expanded/collapsed state of each node when switching active 
+        documents, toggling</FONT><I> <FONT face="Times New Roman">Update 
+        Document Outline</FONT></I><FONT face="Times New Roman">, and when 
+        editing. I'm using the full path name of each node, so when edits are 
+        made that change the name of a node, if it or any of its children are 
+        collapsed, they will automatically 
+    expand.<BR></FONT><B></B></LI></UL></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Resouring / Paging / Streaming</FONT><FONT 
+face="Times New Roman" color=#0000ff></FONT> </B>
+<UL>
+  <LI><FONT face="Times New Roman">([93740]&nbsp; paging)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <LI><FONT face="Times New Roman">Added a wrapper class pgBaseWrapper which 
+    contains an arbitrary type but derives from pgBase so that any object can 
+    become defragmentable. Tested on the flash player for basic functionality, 
+    but the flash player is a long way off from actually being 
+    defragmentable.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([94177]&nbsp; data paging system)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Actually free defragmented memory now 
+    instead of memsetting it to crap to catch problems (yes this was 
+    intentional, but now that it's passing basic sanity checks let's get it 
+    right).</FONT> 
+    <LI><FONT face="Times New Roman">Added DEFRAG.CheckFreedMemory, which is 
+    called by the buddy allocator code when memory is about to be freed (in 
+    __DEV builds only at present). This function guarantees that there are no 
+    pointers we care about in the memory range we're about to nuke. If it flags 
+    something, you're probably missing a DEFRAG.RemoveClient call somewhere. For 
+    now I'm intentionally not adding this functionality to either the external 
+    heap or the simple allocator heap because I'm worried it will slow things 
+    down.</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Networking</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([94159]&nbsp; rline)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added stackSize parameter to 
+      rlWorker::Start().</FONT> 
+      <LI><FONT face="Times New Roman">Updated calling code to reflect the 
+      change. Everything in rline currently uses</FONT> 
+      <LI><FONT face="Times New Roman">RL_WORKER_DEFAULT_STACK_SIZE to start 
+      workers. The default stack size is currently 8k.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([94213]&nbsp; rline)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added rlPeerInfo::IsLocal()/IsRemote(). 
+      </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([94236]&nbsp; rline)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <UL>
+      <LI><FONT 
+      face="Times New Roman">rlPresence::GetGamerHandle()/GetGamerName()/IsSignedIn()/IsOnline() 
+      are now public.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([94363]&nbsp; snet)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT 
+      face="Times New Roman">snSession::HostCreate()/GuestCrete()/Join() now 
+      take a void pointer to data and size of data parameters. </FONT>
+      <LI><FONT face="Times New Roman">This data is app-specific initialization 
+      data related to the gamer that is creating/joining the session and will be 
+      replicated to all peers in the session. </FONT>
+      <LI><FONT face="Times New Roman">Examples of what the data would contain 
+      are player color, avatar configuration, preferences, etc.</FONT> 
+      <LI><FONT face="Times New Roman">When the app receives a 
+      SNET_EVENT_ADDED_GAMER event the initialization data will be included in 
+      the event object and can be used to initialize the gamer.</FONT> 
+    </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([94412]&nbsp; sample_snet snet)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <UL>
+      <LI><FONT 
+      face="Times New Roman">snSession::HostCreate()/GuestCreate()/Join() - 
+      swapped order of void* gamer data and unsigned size of gamer data 
+      parameters to more closely match other networking interfaces.</FONT> 
+    </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([94535]&nbsp; snet)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Added snEventSessionDestroyed event - 
+      dispatched upon complete destruction of the session.</FONT> 
+  </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([94575]&nbsp; snet)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Added 
+      snSession::IsOnline()/IsLan()/IsOffline().</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([95184]&nbsp; rline)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added 
+      rlPeerInfo::HasNetwork()/IsOnline(). </FONT>
+      <LI><FONT face="Times New Roman">HasNetwork() returns true if the console 
+      is connected to a network. </FONT>
+      <LI><FONT face="Times New Roman">IsOnline() returns true if the console is 
+      connected to a backend service ala xbox live or gamespy. 
+    </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([95193]&nbsp; snet)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added static member functions 
+      snSession::CanHost()/CanJoin(). </FONT>
+      <LI><FONT face="Times New Roman">CanHost() returns true if the local 
+      console can host a session of the given type (offline, lan, 
+      online).</FONT> 
+      <LI><FONT face="Times New Roman">CanJoin() returns true if the local 
+      console can host a session of the given type (offline, lan, 
+      online).</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([95326]&nbsp; rline)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Removed rlPresence::GetGamerHandle() - it 
+      is replaced by rlGamerHandle::GetLocalGamerHandle(). </FONT>
+      <LI><FONT face="Times New Roman">Added static function 
+      rlGamerHandle::GetLocalGamerHandle(). </FONT>
+      <LI><FONT face="Times New Roman">The __PSN version of 
+      rlGamerHandle::Reset() now takes a offlineName parameter. This is used to 
+      create a 32-bit offline id, the primary purpose of which is to determine 
+      if a gamer handle is valid when the respective gamer is offline. </FONT>
+      <LI><FONT face="Times New Roman">With these changes it is now possible to 
+      host/join LAN and offline sessions when not online, and when a network is 
+      not available. </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([95328]&nbsp; rline)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Removed 
+      rlGamespy::GetOnlineName()/GetGamerHandle() - these are no longer 
+      used.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([95506]&nbsp; rline snet)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API CHANGE</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Changed rlPeerInfo::GetLocalInfo() to 
+      rlPeerInfo::GetLocalPeerInfo() to be more consistent with other APIs, e.g. 
+      rlGamerHandle.</FONT> <BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Audio</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([94724]&nbsp; audioeffecttypes 
+  audiohardware)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">The core RAGE Audio effect types are now 
+    fully implemented for PS3. </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">The reverb effect is vectorised for PS3 
+      (as on Xenon.) </FONT>
+      <LI><FONT face="Times New Roman">The delay effect has some Multistream 
+      window size related artifacts that seem totally illogical. A significant 
+      period of time has been focussed on removing these artifacts, to no avail. 
+      This will be revisited when we receive some Multistream fixes. </FONT>
+      <LI><FONT face="Times New Roman">All PS3 effect implementations will need 
+      to be 2nd-passed when we receive the requested time-domain mixing option 
+      for Multistream. Please note that in the meantime all effect 
+      implementations are running at roughly twice the expected cost, due to the 
+      overlapped time domain windows required by Multistream's frequency-domain 
+      mixing engine. </FONT>
+      <LI><FONT face="Times New Roman">No performance figures have been measured 
+      for the PS3 effects implementations as this will change significantly with 
+      the Multistream fixes. </FONT>
+      <LI><FONT face="Times New Roman">Please note that source effect routing is 
+      not yet implemented correctly and should be considered WIP for the time 
+      being. </FONT>
+      <LI><FONT face="Times New Roman">The delay effect implementations have 
+      been (algorithmically) optimised for all platforms. This has resulted in a 
+      3.7x speed increase on Xenon.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([94741]&nbsp; audioeffecttypes 
+  audiohardware)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Implemented functional effect routing on 
+    PS3 with support for setting output volumes on an effect. This required a 
+    small driver-level interface change across all platfforms: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">audDriver::SetSubmixOutputVolumes (along 
+      with the plaform-specific implementations) is now called 
+      SetEffectOutputVolumes and takes the managed effect as a parameter instead 
+      of the platform-specific submix/bus.</FONT> 
+      <LI><FONT face="Times New Roman">Temporarily disabled source effect chains 
+      and source reverb on PS3 until we get a routing enhancement from 
+      Sony.<BR></FONT><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([93764]&nbsp; phbound phbullet bvh_grid) 
+  Grids of BVH's are now loadable and functioning, on the PPU. If you put "BVH" 
+  in a bound grid file right after MaxZ (or xUp or zUp), the grid cells will be 
+  interpreted as BVH's instead of octrees. The octree loading code now consumes 
+  all tokens between the end of the octree and the next "verts:" line, so the 
+  tokenizer will be in the right place for the next cell of the grid. There were 
+  a couple of fixes for grid cells with no elements.</FONT> 
+  <LI><FONT face="Times New Roman">([93945]&nbsp; phbound phbullet 
+  phspurs)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Changed things so that nodes will always be 
+    16 bytes in size regardless of what POLYS_IN_NODE is set to (although 
+    POLYS_PER_NODE is limited to 15 right now). This change was possible 
+    because, due to polygon reordering, the polygon indices for a given node 
+    were always sequential. Thus, we now just store a starting polygon and a 
+    count, and polygon nodes are the same size regardless of how many polygons 
+    are in them. </FONT>
+    <LI><FONT face="Times New Roman">This involved changes to the BVH building 
+    process because we don't know how to reorder the polygons until we've built 
+    the tree, and the nodes we were using while building the tree are no longer 
+    capable of tracking which polygons they contain when they're not sequential. 
+    To handle this, we now build the tree with the remapped polygon indices and 
+    build polygon remapping separately from, but at the same time as, the tree, 
+    and then handle the actual reordering of polygons afterward when the tree is 
+    fully built. </FONT>
+    <LI><FONT face="Times New Roman">Going along with this, the REORDER_POLYGONS 
+    #define was removed because it is no longer optional, and the polygon 
+    reordering was moved from phBoundBVH to btOptimizedBvh. </FONT>
+    <LI><FONT face="Times New Roman">Removed NON_QUANTIZED_WITH_QUANTIZED option 
+    because it was taking up space and making things look more complicated than 
+    they are. </FONT>
+    <LI><FONT face="Times New Roman">Removed FIND_SUBTREES option as it is now 
+    mandatory. </FONT>
+    <LI><FONT face="Times New Roman">Finally, fixed up some fixes that Eugene 
+    made to allow zero polygon BVH bounds. Before his fixes they would assert 
+    when building and afterward other 'small' BVH bounds (those small enough 
+    that they fit in a single 'subtree') wouldn't work properly.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([94039]&nbsp; phbound rexMayaRAGE rexRAGE 
+  rules) Update to allow for exporting BVH and BVH grid bounds through REX Maya. 
+  To export BVH geometry bounds enable the 'ExportAsBvhGeom' boolean property, 
+  or to export BVH grid bounds enable the 'ExportAsBvhGrid' boolean property in 
+  the necessary rule files.</FONT> 
+  <LI><FONT face="Times New Roman">([94433]&nbsp; physics)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API CHANGE</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">proper implementation ( one that works as 
+      advertised ) of delayed sweep_and_prune adding of objects. Now controled 
+      by an bool at the end of AddObject. </FONT>
+      <LI><FONT face="Times New Roman">Tried deletion, but this gets screwed up 
+      when you mix with delayed adding. Could probably work something out, but 
+      removing is relatively efficient as it is.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([94294]&nbsp; physics)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API ADDITION</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Interface to allow more convinient use of 
+      batch adding objects ( for better 3AXIS_SAP performance ). As requested by 
+      North.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([94974] qa_physics sample_physics phbound 
+  pheffects physics RageAudio RagePhysics)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API CHANGE</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">phLevelBase::Iterator has been moved to 
+      its own file, physics/iterator.h and is now called phIterator. </FONT>
+      <LI><FONT face="Times New Roman">De-virtualized the physics level. We 
+      already have a runtime-polymorphic structure for broadphase determination 
+      (phBroadphase), and using the phLevel did not work out to be the right 
+      place to create the polymorphism. I believe this is because there is too 
+      much stuff being taken care of by the phLevel, and the right thing to do 
+      is gradually shift responsibilites away from it into better-factored 
+      objects. </FONT>
+      <LI><FONT face="Times New Roman">Anyway, I want to be able to use the 
+      phLevel from the SPU, and I get irritating compiler warnings from the SPU 
+      compiler when virtual functions are present. With this commit, 
+      levelbase.cpp compiles without errors on the SPU.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([95387]&nbsp; phbullet)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Made a couple of identical changes to both 
+    the triangle and Minkowksi penetration depth solvers. </FONT>
+    <LI><FONT face="Times New Roman">Most significantly, we now modulate the 
+    depth used during de-penetration before combining it with the depth returned 
+    by GJK post-separation to compensate for the difference between the normal 
+    used for depenetration and the normal returned by GJK. </FONT>
+    <LI><FONT face="Times New Roman">Additionally, we now bail out of the 
+    penetration solver if we find that we're not penetrating (instead of 
+    continuing through the whole process with a negative penetration depth). 
+    This didn't seem to be happening much in my test case (and I didn't notice 
+    any difference either way) but it's the right thing to be doing. </FONT>
+    <LI><FONT face="Times New Roman">These changes mirror changes that were 
+    already present in the SPU versions of the code. </FONT>
+    <LI><FONT face="Times New Roman">I'm not sure how the non-SPU versions 
+    survived so long without these but in a number of my test cases this has 
+    made a big difference (and, in this case, the code I'm fixing is definitely 
+    not WIN32 only).</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([95415]&nbsp; math phbound physics 
+  RagePhysics vector)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">SPU shape tests compile and link. Sphere 
+    and capsule shape tests are not included, only boxes and probes. The bulk of 
+    the changes were just stripping out things that didn't compile on the SPU 
+    and weren't necessary. There were a few other specific types of changes, 
+    such as eliminating static data, and moving function implementations into 
+    header files. </FONT>
+    <LI><FONT face="Times New Roman">Added a new vectorized version of 
+    phLevelNew::phLooseOctreeNode::IsPointWithinNode, since the SPU compiler was 
+    giving me a lame warning with the version that was in there. Several other 
+    places in the same file had functions marked __forceinclude with multiple 
+    return statements. That combination gives the SPU compiler 
+    indigestion.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([95405]&nbsp; sample_physics pharticulated 
+  pheffects physics vector)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">PERFORMANCE CHANGE</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">a slew of small profile guided ( PIX 
+      Guided ) optimizations for ragdolls ( articulated bodies ). At my average 
+      of 3%/day * 3 days = 9% over-all simulator update time performance for 
+      ragdolls lying on a flat plane. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">API CHANGE</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">phImpact has been 
+      deprecated.<BR></FONT></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Animation</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([94440]&nbsp; crskeleton devcam math 
+  pharticulated cammach crextra crmotiontree viewshot)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">We canonicalize (the process of converting 
+    data that has more than one possible representation into a "standard" 
+    canonical representation ie -PI to PI) an angle, we don't canonize (the act 
+    of the Christian church declaring a deceased person to be a saint) it. 
+    </FONT>
+    <LI><FONT face="Times New Roman">Thanks to Ryan Mack, R*SD, for venting his 
+    frustration about this :) </FONT>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">CanonizeAngle[Fast] (REMOVED) </FONT>
+      <LI><FONT face="Times New Roman">CanonicalizeAngle[Fast] (ADDED)</FONT> 
+      </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([94291]&nbsp; cranimation)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Reorganized the memory layout of 
+    crAnimation header. </FONT>
+    <LI><FONT face="Times New Roman">Added space for signatures (not used yet 
+    though). Removed stride vector. </FONT>
+    <LI><FONT face="Times New Roman">Do *not* include in 1.9.0. </FONT>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">crAnimation::GetStride [DEPRECATED - 
+      stubbed out, returns (0, 0,0)] </FONT>
+      <LI><FONT face="Times New Roman">crAnimation::GetStrideLength [DEPRECATED 
+      - stubbed out, returns 0] </FONT>
+      <LI><FONT face="Times New Roman">crAnimation::GetAverageSpeed [DEPRECATED 
+      - stubbed out, returns 0] </FONT><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Particles</FONT></B> 
+<UL>
+  <LI><FONT face=Arial color=#0000ff size=2>(</FONT><FONT 
+  face="Times New Roman">[94128]&nbsp; ptcore shaders rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Head </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added accessor to ptcGetFrames </FONT>
+      <LI><FONT face="Times New Roman">Removed ColorTune variable from 
+      rmptfx_common.fxh (for good this time) </FONT>
+      <LI><FONT face="Times New Roman">Added unlit_draw technique to 
+      rmptfx_default.fx </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">WIP Particle System </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Made this compatible with rage head 1.9.0 
+      </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman">Changed thread priority over to proper 
+        enum </FONT>
+        <LI><FONT face="Times New Roman">DirectionalSprites now use the texture 
+        frames specified in ptcore (removed m_TexFrames) </FONT>
+        <LI><FONT face="Times New Roman">fixes bug where directional sprites 
+        would not respect changes to number of texture frames in an 
+        animation</FONT> </LI></UL></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([94870]&nbsp; shaders rmptfx)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">HEAD</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added unlit_draw technique to 
+      rmptfx_litsprite.fx </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">WIP Particle System</FONT></B> 
+    <UL>
+      <LI><FONT face="Times New Roman">Organizations and optimizations for true 
+      parallel multithreaded update/draw</FONT> 
+      <LI><FONT face="Times New Roman">Also rea-dded previous fixes over the 
+      week which were merged away </FONT>
+      <LI><FONT face="Times New Roman">All functions are passed instance data in 
+      rather than old method of setting before operating </FONT>
+      <LI><FONT face="Times New Roman">m_SpawnPos needed to be buffered </FONT>
+      <LI><FONT face="Times New Roman">Changed culling technique to support 
+      multiple viewports and multithreading </FONT>
+      <LI><FONT face="Times New Roman">ptxElementData no longer stores a pointer 
+      to the event's evolution data </FONT>
+      <LI><FONT face="Times New Roman">removed ptxrule/ptxrule name from 
+      stdemitterdata struct </FONT>
+      <LI><FONT face="Times New Roman">moved spawnondeath into it's own function 
+      within ptxrule </FONT>
+      <LI><FONT face="Times New Roman">removed m_CurEffectInst and 
+      m_CurEmitterinst from ptxEvent </FONT>
+      <LI><FONT face="Times New Roman">Moved pf debug drawing into update 
+</FONT>
+      <LI><FONT face="Times New Roman">Moved interface update into endframe 
+      </FONT>
+      <LI><FONT face="Times New Roman">Timeline no longer detects loops </FONT>
+      <LI><FONT face="Times New Roman">loops are detected inside emitter 
+      instances if start is called and they are still active</FONT> 
+  </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([94074]&nbsp; sample_grcore ParticleEditor 
+  sample_rmptfx rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Head: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added accessor sample_grcore::GetZUp 
+      </FONT>
+      <LI><FONT face="Times New Roman">Added new particle viewer 
+      rmptfx\Sample_Viewer -which is the same as the GTA viewer without GTA 
+      shaders</FONT> 
+      <UL>
+        <LI><FONT face="Times New Roman">this viewer is poised to drop into any 
+        project's specific lighting environment (no rage dependencies)</FONT> 
+        <LI><FONT face="Times New Roman">viewer has Endframe commented out until 
+        head switchover </FONT></LI></UL></LI></UL>
+    <LI><FONT face="Times New Roman">WIP Particle System </FONT>
+    <UL>
+      <LI><B><FONT face="Times New Roman">API CHANGE: RMPTFXMGR:EndFrame() Must 
+      now be called</FONT></B> 
+      <UL>
+        <LI><FONT face="Times New Roman">Integrated multiviewport-multithreading 
+        technology </FONT>
+        <LI><FONT face="Times New Roman">added new buffered pointlist (removed 
+        old pointlist) </FONT>
+        <LI><FONT face="Times New Roman">Merged sprite and model point data 
+        (everyone uses the one pointlist) </FONT>
+        <LI><FONT face="Times New Roman">first pass at speed/memory 
+        optimizations (note that triple buffers add memory overhead) </FONT>
+        <LI><FONT face="Times New Roman">Win32 release build fixes </FONT>
+        <LI><FONT face="Times New Roman">PS3 build fixes </FONT></LI></UL></LI></UL>
+    <LI><FONT face="Times New Roman">Particle Editor </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Fixed up rule columns so they don't shift 
+      when scrollbar disappears/appears</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([94344]&nbsp; rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added ptxDomainObj::DeclareStruct to fix 
+    compile error </FONT>
+    <LI><FONT face="Times New Roman">Default m_ShowEmitterDomain and 
+    m_ShowVelocityDomain back to false !! </FONT>
+    <LI><FONT face="Times New Roman">Emitrules will return duration time of 0.0 
+    if they are oneshots </FONT>
+    <LI><FONT face="Times New Roman">Removed extra ptxrule pointer in 
+    ptxEmitterInst </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">This data is already stored in the event 
+      </FONT>
+      <LI><FONT face="Times New Roman">this data is not necessary in 
+      rmPtfxManager::EventEmitterPtxRuleChangedType </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">Re-Added "m_IsFinished" flag to emitter and 
+    effectinst </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">This flag is necessary to correctly 
+      handle instances being manually stopped </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">Reorganized Emitrule update </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">m_IsActive controls if the emitinstnace 
+      updates and can spawn points </FONT>
+      <LI><FONT face="Times New Roman">m_IsFinished flags if the instance is 
+      done and is no longer updating points </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">Reorganized Timeline update </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">m_IsActive controls if the inst updates 
+      and can trigger events </FONT>
+      <LI><FONT face="Times New Roman">m_IsFinished flags if the instance is 
+      done and is no longer updating events</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([95392]&nbsp; shaders rmptfx 
+  RageSuiteMisc)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Moved the Work in Progress branch of RMPTFX 
+    onto the head. </FONT>
+    <LI><B><FONT face="Times New Roman">New Features</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">New editing interface! Now edit particles 
+      with ParticleInterface.exe instead of the rag plugin. This interface is 
+      faster, more stable, and easier to use. Editing still works in game or in 
+      a viewer app. </FONT>
+      <LI><FONT face="Times New Roman">Reorganized emit and ptx rules, now an 
+      emitter event selects an emit rule and ptx rule to use, instead of the 
+      emit rule selecting which ptx rule it uses. </FONT>
+      <LI><FONT face="Times New Roman">Particle system Update and Draw can be 
+      run in seperate threads, simultaneoulsy. </FONT>
+      <LI><FONT face="Times New Roman">Multiple viewport culling is enabled 
+      </FONT>
+      <LI><FONT face="Times New Roman">Point and model instance lists have been 
+      merged into a single pool </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">Performance Changes</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">New particle shader system uses less 
+      memory, shader template data is only stored once. </FONT>
+      <LI><FONT face="Times New Roman">Keyframes no longer store seperate copies 
+      of their UI data. Now all keyframes for, say, AccelerationMin point to the 
+      same block of UI data. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">API Changes</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">RMPTFXMGR.EndFrame() must be called when 
+      neither RMPTFXMGR.Update() or RMPTFXMGR.Draw() are running. </FONT>
+      <LI><FONT face="Times New Roman">The only way to set Keyframe UI data now 
+      is by building an rmPtfxKeyframeWidgetData object and calling 
+      rmPtfxKeyframe::SetUiData </FONT>
+      <LI><FONT face="Times New Roman">If client code needs to loop over all 
+      effect instances, RMPTFXMGR.GetDrawBucket(...)-&gt;m_ActiveInstances no 
+      longer returns a ptxEffectInstance. It returns an _FXInstData, from which 
+      you get a ptxEffectInst with GetDataConst() </FONT>
+      <LI><FONT face="Times New Roman">And many more changes... see logs for the 
+      WIP branch for more details</FONT> 
+<BR></LI></UL></LI></UL></LI></UL></BODY></HTML>

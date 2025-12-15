@@ -1,0 +1,78 @@
+﻿<rsg:RsMainWindow x:Class="RSG.Editor.Autodesk3dsmax.UniversalLog.UniversalLogWindow"
+              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+              xmlns:rsg="http://schemas.rockstargames.com/2013/xaml/editor"
+              xmlns:po="http://schemas.microsoft.com/winfx/2006/xaml/presentation/options"
+              mc:Ignorable="d" 
+              Title="Universal Log Viewer"
+              SnapsToDevicePixels="True"
+              TextOptions.TextFormattingMode="Display"
+              WindowStartupLocation="CenterOwner"
+              ShowMainMenu="False"
+              ShowStatusText="False"
+              CanMinimiseWindow="{Binding RelativeSource={RelativeSource Self},
+                                          Path=AllowMinimise}">
+
+    <rsg:RsMainWindow.Resources>
+        <rsg:VisibilityToBooleanConverter x:Key="VisibilityToBooleanConverter" />
+        <rsg:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+    </rsg:RsMainWindow.Resources>
+
+    <rsg:UniversalLogControl Name="PrimaryViewer"
+                             Grid.Row="1"
+                             HorizontalAlignment="Stretch"
+                             ItemsSource="{Binding AllMessages}"
+                             SelectedItems="{Binding Path=SelectedItems,
+                                                     Mode=OneWayToSource}">
+        <rsg:UniversalLogControl.InitialSortMember>
+            <rsg:InitialSortMember>Timestamp</rsg:InitialSortMember>
+        </rsg:UniversalLogControl.InitialSortMember>
+    </rsg:UniversalLogControl>
+
+    <rsg:RsMainWindow.StatusContent>
+        <ItemsControl MinHeight="23"
+                      Padding="0,1,0,0">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <DockPanel LastChildFill="false" />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+
+            <rsg:UniversalLogStatusControl DockPanel.Dock="Left" />
+
+            <Button Content="Cancel"
+                    DockPanel.Dock="Right"
+                    Width="120"
+                    IsCancel="True"
+                    Click="OnCancelPressed"
+                    Visibility="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type rsg:RsWindow}},
+                                         Path=ShowCancel,
+                                         Converter={StaticResource BooleanToVisibilityConverter}}"/>
+
+            <rsg:RsCountdownButton Name="CountdownButton"
+                                   Content="Continue"
+                                   Duration="10000"
+                                   DockPanel.Dock="Right"
+                                   Margin="0,0,4,0"
+                                   Width="120"
+                                   Click="OnContinuePressed"
+                                   IsEnabled="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type rsg:RsWindow}},
+                                                       Path=ShowContinue}"
+                                   Visibility="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type rsg:RsWindow}},
+                                                        Path=ShowContinue,
+                                                        Converter={StaticResource BooleanToVisibilityConverter}}"/>
+
+            <CheckBox Content="Countdown"
+                      DockPanel.Dock="Right"
+                      Margin="0,0,8,0"
+                      VerticalAlignment="Center"
+                      IsChecked="{Binding Path=Active,
+                                          ElementName=CountdownButton}"
+                      Visibility="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type rsg:RsWindow}},
+                                           Path=ShowContinue,
+                                           Converter={StaticResource BooleanToVisibilityConverter}}"/>
+        </ItemsControl>
+    </rsg:RsMainWindow.StatusContent>
+</rsg:RsMainWindow>

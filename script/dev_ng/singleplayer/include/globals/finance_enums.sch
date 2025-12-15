@@ -1,0 +1,19 @@
+
+ 
+ 
+ENUM BAWSAQ_TRADERS
+	BS_TR_MIKE,
+	BS_TR_FRANKLIN,
+	BS_TR_TREVOR,
+	
+	BS_TR_TOTAL
+ENDENUM
+
+
+
+
+
+
+
+
+

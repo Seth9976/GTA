@@ -1,0 +1,654 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!DOCTYPE html 
+     PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+     "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+  <title>File: History.txt</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+  <meta http-equiv="Content-Script-Type" content="text/javascript" />
+  <link rel="stylesheet" href=".././rdoc-style.css" type="text/css" media="screen" />
+  <script type="text/javascript">
+  // <![CDATA[
+
+  function popupCode( url ) {
+    window.open(url, "Code", "resizable=yes,scrollbars=yes,toolbar=no,status=no,height=150,width=400")
+  }
+
+  function toggleCode( id ) {
+    if ( document.getElementById )
+      elem = document.getElementById( id );
+    else if ( document.all )
+      elem = eval( "document.all." + id );
+    else
+      return false;
+
+    elemStyle = elem.style;
+    
+    if ( elemStyle.display != "block" ) {
+      elemStyle.display = "block"
+    } else {
+      elemStyle.display = "none"
+    }
+
+    return true;
+  }
+  
+  // Make codeblocks hidden by default
+  document.writeln( "<style type=\"text/css\">div.method-source-code { display: none }</style>" )
+  
+  // ]]>
+  </script>
+
+</head>
+<body>
+
+
+
+  <div id="fileHeader">
+    <h1>History.txt</h1>
+    <table class="header-table">
+    <tr class="top-aligned-row">
+      <td><strong>Path:</strong></td>
+      <td>History.txt
+      </td>
+    </tr>
+    <tr class="top-aligned-row">
+      <td><strong>Last Update:</strong></td>
+      <td>Mon Nov 22 13:56:41 +0000 2010</td>
+    </tr>
+    </table>
+  </div>
+  <!-- banner header -->
+
+  <div id="bodyContent">
+
+
+
+  <div id="contextContent">
+
+    <div id="description">
+      <h3>2.1.1 / 2010-07-29</h3>
+<ul>
+<li>1 bug fix
+
+<ul>
+<li>[test-unit-users-en:00026] re-work tap runner. [Daniel Berger]
+
+</li>
+</ul>
+</li>
+<li>Thanks
+
+<ul>
+<li>Daniel Berger
+
+</li>
+</ul>
+</li>
+</ul>
+<h3>2.1.0 / 2010-07-17</h3>
+<ul>
+<li>1 bug fix
+
+<ul>
+<li>[28267] global config file ignored [Daniel Berger]
+
+</li>
+</ul>
+</li>
+<li>Thanks
+
+<ul>
+<li>Daniel Berger
+
+</li>
+</ul>
+</li>
+</ul>
+<h3>2.0.8 / 2010-06-02</h3>
+<ul>
+<li>5 major enchancements
+
+<ul>
+<li>collect *_test.rb and *-test.rb files as test files.
+
+</li>
+<li>[28181] improve assert_in_delta message. [Suggested by David MARCHALAND]
+
+</li>
+<li>show string encoding in assert_equal failure message if they are different.
+
+</li>
+<li>change default color scheme:
+
+<ul>
+<li>success: green back + white
+
+</li>
+<li>failure: red back + white
+
+</li>
+</ul>
+</li>
+<li>add capture_output.
+
+</li>
+</ul>
+</li>
+<li>2 bug fixes
+
+<ul>
+<li>fix a bug that console runner on verbose mode causes an error for long test
+name (&gt;= 61).
+
+</li>
+<li>[28093] Autorunner ignores all files in a directory named test by default
+[Reported by Florian Frank]
+
+</li>
+</ul>
+</li>
+<li>Thanks
+
+<ul>
+<li>Florian Frank
+
+</li>
+<li>David MARCHALAND
+
+</li>
+</ul>
+</li>
+</ul>
+<h3>2.0.7 / 2010-03-09</h3>
+<ul>
+<li>4 major enhancements
+
+<ul>
+<li>detect redefined test methods.
+
+</li>
+<li>[INTERFACE IMCOMPATIBLE] multiple &#8212;name and &#8212;testcase options
+narrow down targets instead of adding targets.
+
+</li>
+<li>[27764] accept custom test_order for each test case. [Suggested by David
+MARCHALAND]
+
+</li>
+<li>[27790] ignore omitted tests from &#8216;n% passed&#8217; report.
+[Suggested by Daniel Berger]
+
+</li>
+</ul>
+</li>
+<li>2 minor enchancements
+
+<ul>
+<li>[27832] ignore .git directory. [Suggested by Daniel Berger]
+
+</li>
+<li>[27792] require &#8216;fileutils&#8217; and &#8216;tmpdir&#8217; lazily for
+non-priority mode users. [Suggested by David MARCHALAND]
+
+</li>
+</ul>
+</li>
+<li>2 bug fixes
+
+<ul>
+<li>[27892] modify processed arguments array destructively. [Reported by Bob
+Saveland]
+
+</li>
+<li>work without HOME environment variable. [Reported by Champak Ch]
+
+</li>
+</ul>
+</li>
+<li>Thanks
+
+<ul>
+<li>David MARCHALAND
+
+</li>
+<li>Daniel Berger
+
+</li>
+<li>Bob Saveland
+
+</li>
+<li>Champak Ch
+
+</li>
+</ul>
+</li>
+</ul>
+<h3>2.0.6 / 2010-01-09</h3>
+<ul>
+<li>3 major enhancements
+
+<ul>
+<li>[27380] Declarative syntax? [Daniel Berger] support declarative syntax:
+
+<pre>
+  test &quot;test description in natural language&quot; do
+     ...
+  end
+</pre>
+</li>
+<li>support test description:
+
+<pre>
+  description &quot;test description in natural language&quot;
+  def test_my_test
+     ...
+  end
+</pre>
+</li>
+<li>make max diff target string size customizable by
+TEST_UNIT_MAX_DIFF_TARGET_STRING_SIZE environment variable.
+
+</li>
+</ul>
+</li>
+<li>2 bug fixes
+
+<ul>
+<li>[27374] omit_if unexpected behavior [David MARCHALAND]
+
+</li>
+<li>fix a bug that tests in sub directories aren&#8216;t load with
+&#8212;basedir. [Daniel Berger]
+
+</li>
+</ul>
+</li>
+<li>Thanks
+
+<ul>
+<li>David MARCHALAND
+
+</li>
+<li>Daniel Berger
+
+</li>
+</ul>
+</li>
+</ul>
+<h3>2.0.5 / 2009-10-18</h3>
+<ul>
+<li>1 bug fixes
+
+<ul>
+<li>[27314] fix diff may raise an exception. [Erik Hollensbe]
+
+</li>
+</ul>
+</li>
+<li>Thanks
+
+<ul>
+<li>Erik Hollensbe
+
+</li>
+</ul>
+</li>
+</ul>
+<h3>2.0.4 / 2009-10-17</h3>
+<ul>
+<li>4 major enhancements
+
+<ul>
+<li>use ~/.test-unit.yml as global configuration file.
+
+</li>
+<li>add TAP runner. (&#8212;runner tap)
+
+</li>
+<li>support colorized diff: <img
+src="http://test-unit.rubyforge.org/svn/trunk/images/color-diff.png" />
+
+</li>
+<li>add Test::Unit::AutoRunner.default_runner= to specify default test runner.
+
+</li>
+</ul>
+</li>
+<li>4 minor enhancements
+
+<ul>
+<li>improve verbose mode output format. (use indent)
+
+</li>
+<li>support NOT_PASS_THROUGH_EXCEPTIONS.
+
+</li>
+<li>support arguments option in #{runner}_options.
+
+</li>
+<li>TC_ -&gt; Test in sample test case name.
+
+</li>
+</ul>
+</li>
+<li>1 bug fixes
+
+<ul>
+<li>[27195] test-unit-2.0.3 + ruby-1.9.1 cannot properly test DelegateClass
+subclasses [Mike Pomraning]
+
+</li>
+</ul>
+</li>
+<li>Thanks
+
+<ul>
+<li>Mike Pomraning
+
+</li>
+</ul>
+</li>
+</ul>
+<h3>2.0.3 / 2009-07-19</h3>
+<ul>
+<li>6 major enhancements
+
+<ul>
+<li>add assert_predicate.
+
+</li>
+<li>add assert_not_predicate.
+
+</li>
+<li>[24210] assert_kind_of supports an array of classes or modules. [Daniel
+Berger]
+
+</li>
+<li>assert_instance_of supports an array of classes or modules.
+
+</li>
+<li>add &#8212;default-priority option.
+
+</li>
+<li>[26627] add &#8212;order option. [Daniel Berger]
+
+</li>
+</ul>
+</li>
+<li>4 minor enhancements
+
+<ul>
+<li>use yellow foreground + black background for error.
+
+</li>
+<li>don&#8216;t show diff for long string.
+
+</li>
+<li>accept &quot;*term-color&quot; TERM environment as colorizable terminal.
+(e.g. Apple&#8216;s Terminal)
+
+</li>
+<li>[26268] add a workaround for test-spec&#8216;s after_all. [Angelo Lakra]
+
+</li>
+</ul>
+</li>
+<li>1 bug fix
+
+<ul>
+<li>[23586] re-support ruby 1.9.1. [Diego Pettenò]
+
+</li>
+</ul>
+</li>
+<li>Thanks
+
+<ul>
+<li>Diego Pettenò
+
+</li>
+<li>Daniel Berger
+
+</li>
+<li>Angelo Lakra
+
+</li>
+</ul>
+</li>
+</ul>
+<h3>2.0.2 / 2008-12-21</h3>
+<ul>
+<li>2 major enhancements
+
+<ul>
+<li>re-support ruby 1.8.5.
+
+</li>
+<li>improve exception object comparison.
+
+</li>
+</ul>
+</li>
+<li>3 bug fixes
+
+<ul>
+<li>[22723]: collector fails on anonymous classes
+
+</li>
+<li>[22986]: Test names with &#8217;?&#8217; blow up on Windows
+
+</li>
+<li>[22988]: don&#8216;t create .test-result on non-priority mode.
+
+</li>
+</ul>
+</li>
+<li>Thanks
+
+<ul>
+<li>Erik Hollensbe
+
+</li>
+<li>Daniel Berger
+
+</li>
+<li>Bill Lear
+
+</li>
+</ul>
+</li>
+</ul>
+<h3>2.0.1 / 2008-11-09</h3>
+<ul>
+<li>19 major enhancements
+
+<ul>
+<li>support ruby 1.9.1.
+
+</li>
+<li>add run_test method to be extensible.
+
+</li>
+<li>improve priority-mode auto off.
+
+</li>
+<li>improve startup/shutdown RDoc. [Daniel Berger]
+
+</li>
+<li>add assert_compare. [20851] [Designing Patterns]
+
+</li>
+<li>add assert_fail_assertion. [20851] [Designing Patterns]
+
+</li>
+<li>add assert_raise_message. [20851] [Designing Patterns]
+
+</li>
+<li>support folded diff.
+
+</li>
+<li>add assert_raise_kind_of. [Daniel Berger]
+
+</li>
+<li>ingore inherited test for nested test case.
+
+</li>
+<li>add assert_const_defined.
+
+</li>
+<li>add assert_not_const_defined.
+
+</li>
+<li>support assert_raise with an exception object.
+
+</li>
+<li>support assert_raise with no arguments that asserts any exception is
+raised. [22602] [Daniel Berger]
+
+</li>
+<li>support folded dot progress.
+
+</li>
+<li>add &#8212;progress-row-max option.
+
+</li>
+<li>support color scheme customize.
+
+</li>
+<li>support configuration file. (YAML)
+
+</li>
+<li>recognize test-XXX.rb files as test files not only test_XXX.rb
+
+</li>
+</ul>
+</li>
+<li>Thanks
+
+<ul>
+<li>Daniel Berger
+
+</li>
+<li>Designing Patterns
+
+</li>
+</ul>
+</li>
+</ul>
+<h3>2.0.0 / 2008-06-18</h3>
+<ul>
+<li>15 major enhancements
+
+<ul>
+<li>support startup/shutdown. (test case level setup/teardown)
+
+</li>
+<li>support multiple setup/teardown.
+
+</li>
+<li>support pending.
+
+</li>
+<li>support omission.
+
+</li>
+<li>support notification.
+
+</li>
+<li>support colorize.
+
+</li>
+<li>support diff.
+
+</li>
+<li>support test attribute.
+
+</li>
+<li>add assert_boolean.
+
+</li>
+<li>add assert_true.
+
+</li>
+<li>add assert_false.
+
+</li>
+<li>add &#8212;priority-mode option.
+
+</li>
+<li>don&#8216;t use ObjectSpace to collect test cases.
+
+</li>
+<li>make more customizable. (additional options, exception handling and so on)
+
+</li>
+<li>improve Emacs integration.
+
+</li>
+</ul>
+</li>
+<li>4 major changes
+
+<ul>
+<li>remove GTK+1 support.
+
+</li>
+<li>split GTK+ runner as another gem.
+
+</li>
+<li>split FOX runner as another gem.
+
+</li>
+<li>split Tk runner as another gem.
+
+</li>
+</ul>
+</li>
+</ul>
+<h3>1.2.3 / 2008-02-25</h3>
+<ul>
+<li>1 major enhancement
+
+<ul>
+<li>Birthday (as a gem)!
+
+</li>
+</ul>
+</li>
+</ul>
+
+    </div>
+
+
+   </div>
+
+
+  </div>
+
+
+    <!-- if includes -->
+
+    <div id="section">
+
+
+
+
+
+      
+
+
+    <!-- if method_list -->
+
+
+  </div>
+
+
+<div id="validator-badges">
+  <p><small><a href="http://validator.w3.org/check/referer">[Validate]</a></small></p>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,1 @@
+cl -o plugin.tvp plugin.cpp /link /DLL

@@ -1,0 +1,104 @@
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Because of what seems to be a problem with the MS compiler, the callback functions you use must have the same const-ness as what the atFunctor expects. Our current delegates all expect non-const functions. Making one of your callbacks const will result in a compile error.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Because of what seems to be a problem with the MS compiler, the callback functions you use must have the same const-ness as what the atFunctor expects. Our current delegates all expect non-const functions. Making one of your callbacks const will result in a compile error.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added grmModel::SetShaderIndex<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added fiPackfile::Shutdown.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New functions, fragInstNM::SetARTFeedbackInterface and fragNMAssetManager::SetIncomingAnimVelocityScale.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>	// PURPOSE:	Compute the information used by ResetAllGlobalsToDefaults<br>	//			This scans all currently loaded effects, iterating over all constant tables<br>	//			looking for global variable definitions, and copies their default values<br>	//			into a shadow array that is used by ResetAllGlobalsToDefaults.<br>	// NOTES:	This function is expensive.  It should only be called once after all grcEffects<br>	//			are loaded.  g_GLOBALS_SIZE must be correctly configured because only values<br>	//			below this threshold are recorded.<br>	static void ComputeDefaultGlobals();<br><br>	// PURPOSE:	Make all values recorded by the last ComputeDefaultGlobals call current.<br>	static void ResetAllGlobalsToDefaults();<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Removed navBuildSourceObjectSet::FindByChecksum(), as it wasn't used and would have to be extended with bounding sphere center/radius parameters, or be able to return multiple objects.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added audSoundControl::SetRequestedShouldPositionSourceEffect(bool) -<br><br>If true then any voices in this hierarchy will position their source effect submix. Used to route multiple sounds/voices to a single source effect submix with predictable positioning.  E.g. in GTA I route all vehicle engine sounds through two source effect chains (engine + exhaust) with all but the player car full dry and only allow player vehicle sounds to position the source effect, so that I can seemlessly switch effected sounds when the player gets into/out of cars.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>void DrawCapsule(const Vector3& v0, const Vector3& v1, float radius);<br>void DrawCapsule(const Vector3& v0, const Vector3& v1, float radius, Color32 color);<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Global register bindings on PS3 now work like the other platforms.  If you see a Cg error about "unable to bind resource" I think it means you're trying to use a global variable that was missing a register semantic.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>- Optional parameter in speedTreeData::Create, bCreateBounds. Defaults to original behavior. See above.<br>- Optional parameter in speedTreeData::Create, bOfflineCreation. Defaults to original behavior. See above.<br>- Under the hood, the management of tree data has been changed considerably. This will not affect you if you create speedtrees on the fly, but if you use online resource creation, you might be hit by it.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>crBoneData::Set* [ADDED - collection of set operations]<br>crSkeletonData::GetBoneData [ADDED - non-const version]<br>crSkeletonData::Create [ADDED]<br>crSkeletonData::ReInit [ADDED]</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added an optional "userData" parameter to the scheduler API.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>DropConnection() and DropAllConnections() were moved from protected to public.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>spdSphere::GetCenter() now returns a Vector3 instead of a const Vector3&.<br><br>m_Position has been renamed m_PositionAndRadius<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added pgStreamable::Unschedule().</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New function fragInst::SetManualSkeletonUpdate that turns off the automatic update of the skeleton during ReportMovedBySim (the callback from PHSIM-&gt;Update).</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>crAnimFrame::InitCreateBoneAndMoverDofs [MODIFIED - moverId parameter added]<br>crAnimFrame::InitCreateMoverDofs [MODIFIED - moverId parameter added]</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Script magic number bumped, all scripts will need to be recompiled.  <br><br>NEW BEHAVIOR: The first script that uses globals must also define them, so that their actual initial values are available to subsequent scripts.  If there already is a script in your game that is ALWAYS GUARANTEED to be loaded first, simply add the "GLOBALS TRUE" directive to its .sc file (either before or after you include globals.sch, it doesn't matter).  Everything else should just magically work after that.<br><br>If you do not have a script that is always guaranteed to run first, you need to make one.  It can be a dummy script that just does a WAIT over and over, as long as it has the "GLOBALS TRUE" directive in it.  Obviously this ties up a dummy thread though.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Changes the "AuthoredOrientation", and the "UseBoneIDs" properties to be enabled by default.<br><br>For clients not using Authored Orientations or Bone ID's properties will need to be set in the rule files to disable these options.  Adding the following lines to both the animation and skeleton sections of the rule file will turn off these export options:<br><br>AuthoredOrientation,HI_AuthoredOrientation,bool,0<br>UseBoneIDs,HI_UsesBoneIDs,bool,0</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>crKinematics::GetSkeleton() [ADDED]</p>
+<!--END_BLOCK:API CHANGES-->

@@ -1,0 +1,74 @@
+@@ScriptDebuggerWidget
+<group AuthoringWidgetPlugins>
+<title Script Debugger Widget>
+
+Scripts that are run by the Application can be debugged with
+a Script Debugger Widget. This Widget displays a
+striped-down, read-only version of the Script Editor.
+
+Requires \\\\rage\\dev\\rage\\script\\src\\scriptgui
+
+A Script Debugger Bank is created for each running script.  The Editor portion contains most
+\of the functionality that is important to the user. It
+contains a set of ToolStrips and an Editor window that comes
+straight from the Script Editor, albeit in read-only mode.
+Here the user can view the location of the current program
+counter, toggle breakpoints, pause a script, and start it up
+again.
+
+
+
+<image scriptdebugger_editor>
+
+In the box that says "Script Editor:", a right-click context
+menu provides the standard Widget options such as "Hide/Show
+Help Pane" and "Show Widget in its Own View".
+
+
+
+In addition to several useful ToolStrip buttons such as Open,
+Print, Copy, Find, along with Bookmark and Outlining buttons,
+there is a special Debugger ToolStrip.
+
+
+
+<b>Debugger ToolStrip</b>
+  * Toggle Breakpoint (F9)
+  * Toggle Breakpoint (Stops Game) (Ctrl + F9)
+  * Toggle Breakpoint All Threads (Shift + F9)
+  * Toggle Breakpoint All Threads (Stops Game (Ctrl + Shift + F9)
+  * Continue (F5)
+  * Pause (F12)
+  * Step Into (F11)
+  * Step Over (F10)
+  * Step Out (Shift + F11)
+  * Options Dropdown Menu:
+    * Show Line Numbers
+    * Highlight Enums (currently non-functional)
+    * Highlight QuickInfo Popups
+    * Start Automatic Outlining
+    * Start Manual Outlining
+    * Stop Outlining
+    * Change Includes
+
+The Change Includes menu item will launch a dialog where the
+user can view and change the Include File and/or Include
+Path. This is especially useful if the last project the user
+had open in the Script Editor is not the same project that
+the current script is a part of. After changing one of the
+Includes, the current Script Debugger will be refreshed to
+reflect the changes. All other Debuggers will need to be
+refreshed manually by clicking the Refresh Intellisense
+button. Any new Debuggers will assume the current settings.
+
+
+
+<b>Other Features</b>
+  * Breakpoints can also be toggled by clicking the mouse in
+    the left-hand margin of the document.
+  * Ctrl+F will bring up the Find/Replace dialog box (with
+    Replace functionality disabled).
+  * Ctrl+G will bring up the Go To Line dialog box.
+  * Alt+G will attempt to find the definition of a keyword,
+    \or open a USING file.
+

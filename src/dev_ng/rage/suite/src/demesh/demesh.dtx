@@ -1,0 +1,87 @@
+@@Overview
+* Origin Of Module Name *
+demesh stands for "Directed Edge Mesh", and is a module that represents a triangle mesh with topology information.
+
+* Overview *
+The demesh library provides functions for creating demeshes from a variety of mesh data types and for manipulating
+the demeshes using topological information. The topological information lets you quickly perform operations like
+finding all of the triangles that are adjacent to a vertex, or finding adjacent faces. The demesh library also
+contains a class for simplifying demeshes.
+
+* The structure of a deMesh *
+
+At a high level, a deMesh is a connected set of edges and vertices that form a bounded manifold. A manifold is a mesh
+that is essentially 'watertight', with no gaps. But in our case we allow boundary edges so we can work with topological
+discs (e.g. terrain meshes). In our case the restrictions for our bounded manifold are:
+	* Any edge can only have 2 adjacent faces. 
+	* The mesh must be "locally planar" near any vertex. (this restriction can be temporarily relaxed when building meshes)
+	* The mesh must have a consistent winding order. For example a Mobius strip would not be allowed
+
+The most important data structure in the deMesh is the deEdge, a representation of the edge between two faces. The edge
+contains a number of pointers to nearby geometry that allow us to move around the mesh. The reason that this is a 
+'directed' edge mesh is because each deEdge represents a connection from v1 to v2 but not from v2 to v1. These are also
+sometimes referred to as half-edges
+
+(picture goes here)
+
+In the diagram above, the red edge has contains the following pointers:
+	* prev - A pointer to the previous edge around the face
+	* vertex - A pointer to the vertex at the end of the edge
+	* neighbor - If the edge is not on a boundary, this points to the opposite edge between the same two vertices
+	
+With just these pointers we can quickly perform a number of operations:
+	* To find the 'next' edge around a face: prev->prev
+	* To find the next counterclockwise around the outgoing vertex: prev->neighbor
+	* To find the next clockwise around the outgoing vertex: neighbor->prev->prev
+	
+Each vertex needs a pointer to just a single edge. From there we can walk around all the edges (and thus all the faces)
+connected to that vertex. As an optimization, if the vertex is on a boundary there will be one outgoing edge around
+that vertex that has no neighbor (i.e. one that is a boundary edge). We choose this edge as the edge the vertex points
+to so that we can efficiently walk along the boundary of the mesh (vertex->edge->vertex->...->edge->vertex->edge)
+
+* Note that the above description is slightly simplified. We do allow verts to temporarily have multiple outgoing edges (for example
+if you have two triangles that share one vertex) which violates the 'bounded manifold' condition. 
+In this case 'walking along the boundary' isn't really defined. At each vertex rather than storing a single edge
+we actually store an array of 'basis edges', edges from which all the other outgoing edges can be reached.
+Generally this will only happen in the middle of loading and later we make copies of the vertex and put one
+basis edge in each copy. This kind of geometry is discouraged though, since you may not get the results you expect.
+
+
+* Wedges *
+
+At each vertex there may be a number of different faces with a number of different material properties. To represent
+these each vertex has an array of 'wedges' where a wedge represents the material data for an adjacent set of faces
+that share the same material. 
+
+(another picture goes here)
+
+Certain edges are considered 'sharp' edges, for the purposes of mesh reduction and the wedge data is important here.
+In our current mesh reduction algorithm, deSimplify, we preserve the topology of the sharp edges. A sharp edge is one that
+is either a boundary edge or has different wedge data on the faces on either side. This wedge data doesn't need to be
+a material difference either. If the vertex normals for two adjacent faces are sufficently different there will be
+two seperate wedges to hold the different vert attributes, and the edge between the faces will be sharp.
+
+
+@@Components
+	deMesh
+	deEdge
+	deVertex
+	deSimplify
+
+@@Relationships
+Insert text with inheritance and dependency info for the
+classes in this library.  Ideally, include UML diagrams
+(as a GIF) followed by any additional explanations.
+
+##BEGIN COMMAND-LINE-SECTION is automatically generated - do not edit this section!
+@@Command Line Options
+<TABLE>
+Parameter Name  In File     Description                                            
+--------------  ----------  -----------------------------------------------------  
+snapdist        demesh.cpp  Vertices within this distance will be joined together  
+</TABLE>
+##END COMMAND-LINE-SECTION is automatically generated - do not edit this section!
+
+@@Working Examples
+##BEGIN SAMPLES-SECTION is automatically generated - do not edit this section!
+##END SAMPLES-SECTION is automatically generated - do not edit this section!

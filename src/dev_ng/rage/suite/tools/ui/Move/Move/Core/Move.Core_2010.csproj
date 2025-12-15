@@ -1,0 +1,424 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.30729</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{88FB0049-6E2E-4173-96E2-83B52AD63453}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Move.Core</RootNamespace>
+    <AssemblyName>Move.Core</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <OldToolsVersion>3.5</OldToolsVersion>
+    <UpgradeBackupLocation />
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x86'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x86\Debug2\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisIgnoreBuiltInRuleSets>true</CodeAnalysisIgnoreBuiltInRuleSets>
+    <CodeAnalysisIgnoreBuiltInRules>true</CodeAnalysisIgnoreBuiltInRules>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x86'">
+    <OutputPath>bin\x86\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisIgnoreBuiltInRuleSets>true</CodeAnalysisIgnoreBuiltInRuleSets>
+    <CodeAnalysisIgnoreBuiltInRules>true</CodeAnalysisIgnoreBuiltInRules>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="PresentationCore">
+      <RequiredTargetFramework>3.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="PresentationFramework">
+      <RequiredTargetFramework>3.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.Composition, Version=2009.26.8.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\bin\System.ComponentModel.Composition.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Runtime.Serialization.Formatters.Soap" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Xml.Linq">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data.DataSetExtensions">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="WindowsBase">
+      <RequiredTargetFramework>3.0</RequiredTargetFramework>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="CIStringEqualityComparer.cs" />
+    <Compile Include="CIStringSet.cs" />
+    <Compile Include="ClipArchiveReader.cs" />
+    <Compile Include="ClipSetReader.cs" />
+    <Compile Include="Database\ClearableCollection.cs" />
+    <Compile Include="Database\Curve.cs" />
+    <Compile Include="Database\CurveSegment.cs" />
+    <Compile Include="Database\CurveStackItem.cs" />
+    <Compile Include="Database\Database.cs" />
+    <Compile Include="Database\DatabaseIntegrityChecker.cs" />
+    <Compile Include="Database\Events\ConnectionProxyEventArgs.cs" />
+    <Compile Include="Database\Events\DefaultChangedEventArgs.cs" />
+    <Compile Include="Database\Events\EngagedChangedAction.cs" />
+    <Compile Include="Database\Events\EngagedChangedEventArgs.cs" />
+    <Compile Include="Database\Events\SelectionChangedAction.cs" />
+    <Compile Include="Database\Events\SelectionChangedEventArgs.cs" />
+    <Compile Include="Database\Flag.cs" />
+    <Compile Include="Database\IAutomaton.cs" />
+    <Compile Include="Database\IDatabaseIssue.cs" />
+    <Compile Include="Database\IDesc.cs" />
+    <Compile Include="Database\IEngageable.cs" />
+    <Compile Include="Database\IFileAssociatedDesc.cs" />
+    <Compile Include="Database\INode.cs" />
+    <Compile Include="Database\ISelectable.cs" />
+    <Compile Include="Database\LoadFailedException.cs" />
+    <Compile Include="Database\Logical\Anchors\AnchorBase.cs" />
+    <Compile Include="Database\Logical\Anchors\ITransformAnchor.cs" />
+    <Compile Include="Database\Logical\Anchors\ITransformResult.cs" />
+    <Compile Include="Database\Logical\Anchors\LogicalAnchorArray.cs" />
+    <Compile Include="Database\Logical\Anchors\SignalAnchor.cs" />
+    <Compile Include="Database\Logical\Anchors\TransformInputAnchor.cs" />
+    <Compile Include="Database\Logical\Anchors\TransformOutputAnchor.cs" />
+    <Compile Include="Database\Logical\Anchors\TransformPassthroughAnchor.cs" />
+    <Compile Include="Database\Logical\Anchors\TunnelEventAnchor.cs" />
+    <Compile Include="Database\Logical\Anchors\TunnelParameterAnchor.cs" />
+    <Compile Include="Database\Logical\Connection.cs" />
+    <Compile Include="Database\Logical\Anchors\IAnchor.cs" />
+    <Compile Include="Database\Logical\Anchors\IConnectionAnchor.cs" />
+    <Compile Include="Database\Logical\ILogic.cs" />
+    <Compile Include="Database\Logical\ILogicDesc.cs" />
+    <Compile Include="Database\Logical\Input.cs" />
+    <Compile Include="Database\Logical\InputDesc.cs" />
+    <Compile Include="Database\Logical\Logic.cs" />
+    <Compile Include="Database\Logical\LogicalEventProperty.cs" />
+    <Compile Include="Database\Logical\LogicalTunnelEventProperty.cs" />
+    <Compile Include="Database\Logical\LogicInlineSM.cs" />
+    <Compile Include="Database\Logical\LogicInlineSMDesc.cs" />
+    <Compile Include="Database\Logical\LogicLeafSM.cs" />
+    <Compile Include="Database\Logical\LogicLeafSMDesc.cs" />
+    <Compile Include="Database\Logical\LogicParent.cs" />
+    <Compile Include="Database\Logical\Network.cs" />
+    <Compile Include="Database\Logical\NetworkDesc.cs" />
+    <Compile Include="Database\Logical\Output.cs" />
+    <Compile Include="Database\Logical\OutputDesc.cs" />
+    <Compile Include="Database\Logical\Anchors\PassthroughAnchor.cs" />
+    <Compile Include="Database\Logical\Anchors\RealInputAnchor.cs" />
+    <Compile Include="Database\Logical\Anchors\RealOutputAnchor.cs" />
+    <Compile Include="Database\Logical\Reference.cs" />
+    <Compile Include="Database\Logical\Anchors\ResultAnchor.cs" />
+    <Compile Include="Database\Logical\Anchors\SourceAnchor.cs" />
+    <Compile Include="Database\Logical\ReferenceDesc.cs" />
+    <Compile Include="Database\Logical\SignalBase.cs" />
+    <Compile Include="Database\Logical\Signals\Animation.cs" />
+    <Compile Include="Database\Logical\Signals\AnimationDesc.cs" />
+    <Compile Include="Database\Logical\Signals\Boolean.cs" />
+    <Compile Include="Database\Logical\Signals\BooleanDesc.cs" />
+    <Compile Include="Database\Logical\Signals\Clip.cs" />
+    <Compile Include="Database\Logical\Signals\ClipDesc.cs" />
+    <Compile Include="Database\Logical\Signals\Expression.cs" />
+    <Compile Include="Database\Logical\Signals\ExpressionDesc.cs" />
+    <Compile Include="Database\Logical\Signals\Filter.cs" />
+    <Compile Include="Database\Logical\Signals\FilterDesc.cs" />
+    <Compile Include="Database\Logical\Signals\Frame.cs" />
+    <Compile Include="Database\Logical\Signals\FrameDesc.cs" />
+    <Compile Include="Database\Logical\Signals\HashString.cs" />
+    <Compile Include="Database\Logical\Signals\HashStringDesc.cs" />
+    <Compile Include="Database\Logical\Signals\Int.cs" />
+    <Compile Include="Database\Logical\Signals\IntDesc.cs" />
+    <Compile Include="Database\Logical\Signals\NodeSignalParameter.cs" />
+    <Compile Include="Database\Logical\Signals\NodeSignalParameterDesc.cs" />
+    <Compile Include="Database\Logical\Signals\ParameterizedMotion.cs" />
+    <Compile Include="Database\Logical\Signals\ParameterizedMotionDesc.cs" />
+    <Compile Include="Database\Logical\Signals\Real.cs" />
+    <Compile Include="Database\Logical\Signals\RealDesc.cs" />
+    <Compile Include="Database\Logical\Signals\Tag.cs" />
+    <Compile Include="Database\Logical\Signals\TagDesc.cs" />
+    <Compile Include="Database\Logical\TunnelEvent.cs" />
+    <Compile Include="Database\Logical\TunnelEventDesc.cs" />
+    <Compile Include="Database\Logical\TunnelParameter.cs" />
+    <Compile Include="Database\Logical\TunnelParameterDesc.cs" />
+    <Compile Include="Database\LogicEvent.cs" />
+    <Compile Include="Database\Message.cs" />
+    <Compile Include="Database\NameSpaceRedirection.cs" />
+    <Compile Include="Database\DatabaseXmlFactory.cs" />
+    <Compile Include="Database\OrphanedNodeIssue.cs" />
+    <Compile Include="Database\OrphanedTransitionsIssue.cs" />
+    <Compile Include="Database\Properties\Condition\BooleanConditionProperty.cs" />
+    <Compile Include="Database\Properties\Condition\EventConditionProperty.cs" />
+    <Compile Include="Database\Properties\Condition\FlagConditionProperty.cs" />
+    <Compile Include="Database\Properties\Condition\IntConditionProperty.cs" />
+    <Compile Include="Database\Properties\Condition\RealConditionProperty.cs" />
+    <Compile Include="Database\Properties\Condition\RequestConditionProperty.cs" />
+    <Compile Include="Database\Properties\Condition\SignalConditionProperty.cs" />
+    <Compile Include="Database\Properties\Condition\StringConditionProperty.cs" />
+    <Compile Include="Database\Properties\Condition\TagConditionProperty.cs" />
+    <Compile Include="Database\Properties\EventExportAttribute.cs" />
+    <Compile Include="Database\Properties\IConditionProperty.cs" />
+    <Compile Include="Database\Properties\IExternalFileLink.cs" />
+    <Compile Include="Database\Properties\ILogicProperty.cs" />
+    <Compile Include="Database\Properties\ILogicPropertyArray.cs" />
+    <Compile Include="Database\Properties\ILogicPropertyGroup.cs" />
+    <Compile Include="Database\Properties\ILogicPropertyPair.cs" />
+    <Compile Include="Database\Properties\IProperty.cs" />
+    <Compile Include="Database\Properties\ITransitionProperty.cs" />
+    <Compile Include="Database\Properties\Logical\AnimationLogicalProperty.cs" />
+    <Compile Include="Database\Properties\Logical\BooleanLogicalProperty.cs" />
+    <Compile Include="Database\Properties\Logical\ClipLogicalProperty.cs" />
+    <Compile Include="Database\Properties\Logical\ClipPropertyLogicalProperty.cs" />
+    <Compile Include="Database\Properties\Logical\ClipPropertyLogicalPropertyArray.cs" />
+    <Compile Include="Database\Properties\Logical\NamedVariableLogicalProperty.cs" />
+    <Compile Include="Database\Properties\Logical\SourceInfluenceLogicalProperty.cs" />
+    <Compile Include="Database\Properties\Logical\ExpressionsLogicalProperty.cs" />
+    <Compile Include="Database\Properties\Logical\FilenameLogicalProperty.cs" />
+    <Compile Include="Database\Properties\Logical\FilterLogicalProperty.cs" />
+    <Compile Include="Database\Properties\Logical\FilterNLogicalProperty.cs" />
+    <Compile Include="Database\Properties\Logical\FrameLogicalProperty.cs" />
+    <Compile Include="Database\Properties\Logical\LogicalPropertyArray.cs" />
+    <Compile Include="Database\Properties\Logical\LogicalPropertyPair.cs" />
+    <Compile Include="Database\Properties\Logical\ParamerterizedMotionLogicalProperty.cs" />
+    <Compile Include="Database\Properties\Logical\PropertyLogicalPropertyArray.cs" />
+    <Compile Include="Database\Properties\Logical\RealLogicalProperty.cs" />
+    <Compile Include="Database\Properties\Condition\SyncConditionProperty.cs" />
+    <Compile Include="Database\Properties\Logical\RestorableObjectLogicalProperty.cs" />
+    <Compile Include="Database\Properties\Logical\RestorableObjectLogicalPropertyArray.cs" />
+    <Compile Include="Database\Properties\Logical\StringLogicalProperty.cs" />
+    <Compile Include="Database\Properties\Logical\SyncType.cs" />
+    <Compile Include="Database\Properties\Logical\SyncTypeConverter.cs" />
+    <Compile Include="Database\Properties\Logical\TagEventToSignalLogicalProperty.cs" />
+    <Compile Include="Database\Properties\Logical\TagEventToSignalLogicalPropertyArray.cs" />
+    <Compile Include="Database\Properties\NamedFloatVariable.cs" />
+    <Compile Include="Database\Properties\NamedFloatVariableArray.cs" />
+    <Compile Include="Database\Properties\ParameterExportAttribute.cs" />
+    <Compile Include="Database\Properties\Property.cs" />
+    <Compile Include="Database\Properties\Logical\PropertyInput.cs" />
+    <Compile Include="Database\Properties\Modifier.cs" />
+    <Compile Include="Database\Properties\SyncEvent.cs" />
+    <Compile Include="Database\Properties\Transition\BoolTransitionProperty.cs" />
+    <Compile Include="Database\Properties\Transition\ModifierTransitionProperty.cs" />
+    <Compile Include="Database\Properties\Transition\RealSignalOutputProperty.cs" />
+    <Compile Include="Database\Properties\Transition\RealTransitionProperty.cs" />
+    <Compile Include="Database\Properties\WeightFilteredTransform.cs" />
+    <Compile Include="Database\Properties\WeightFilteredTransformArray.cs" />
+    <Compile Include="Database\Reference\AnimationReference.cs" />
+    <Compile Include="Database\Reference\BooleanReference.cs" />
+    <Compile Include="Database\Reference\ClipReference.cs" />
+    <Compile Include="Database\Reference\ExpressionReference.cs" />
+    <Compile Include="Database\Reference\FilterReference.cs" />
+    <Compile Include="Database\Reference\FrameReference.cs" />
+    <Compile Include="Database\Reference\HashStringReference.cs" />
+    <Compile Include="Database\Reference\IntReference.cs" />
+    <Compile Include="Database\Reference\NodeReference.cs" />
+    <Compile Include="Database\Reference\ParameterizedMotionReference.cs" />
+    <Compile Include="Database\Reference\RealReference.cs" />
+    <Compile Include="Database\Reference\DatabaseReference.cs" />
+    <Compile Include="Database\Reference\ReferenceRequest.cs" />
+    <Compile Include="Database\Reference\ReferenceFlag.cs" />
+    <Compile Include="Database\Reference\ReferenceSignal.cs" />
+    <Compile Include="Database\Reference\TagReference.cs" />
+    <Compile Include="Database\Request.cs" />
+    <Compile Include="Database\SaveFailedException.cs" />
+    <Compile Include="Database\Serialization\ConditionCollectionSerializationSurrogate.cs" />
+    <Compile Include="Database\Serialization\ConditionSurrogateSelector.cs" />
+    <Compile Include="Database\Serialization\DatabaseExportFlagExtensions.cs" />
+    <Compile Include="Database\Serialization\DatabaseExportSerializer.cs" />
+    <Compile Include="Database\Serialization\DatabaseReferencesSerializationSurrogate.cs" />
+    <Compile Include="Database\Serialization\DatabaseXMLSerializer.cs" />
+    <Compile Include="Database\Serialization\LogicSurrogateSelector.cs" />
+    <Compile Include="Database\Serialization\NoResetObservableCollectionSerializationSurrogate.cs" />
+    <Compile Include="Database\Serialization\ObservableCollectionSerializationSurrogate.cs" />
+    <Compile Include="Database\Serialization\PargenXmlNode.cs" />
+    <Compile Include="Database\Signal.cs" />
+    <Compile Include="Database\Signals\AnimationSignal.cs" />
+    <Compile Include="Database\Signals\BooleanSignal.cs" />
+    <Compile Include="Database\Signals\ClipSignal.cs" />
+    <Compile Include="Database\Signals\ExpressionSignal.cs" />
+    <Compile Include="Database\Signals\FilterSignal.cs" />
+    <Compile Include="Database\Signals\FrameSignal.cs" />
+    <Compile Include="Database\Signals\HashStringSignal.cs" />
+    <Compile Include="Database\Signals\IntSignal.cs" />
+    <Compile Include="Database\Signals\IReferredFlag.cs" />
+    <Compile Include="Database\Signals\IReferredRequest.cs" />
+    <Compile Include="Database\Signals\IReferredSignal.cs" />
+    <Compile Include="Database\Signals\NodeSignal.cs" />
+    <Compile Include="Database\Signals\ParameterizedMotionSignal.cs" />
+    <Compile Include="Database\Signals\RealSignal.cs" />
+    <Compile Include="Database\Signals\TagSignal.cs" />
+    <Compile Include="Database\TrackStackItem.cs" />
+    <Compile Include="Database\Transitional\Condition.cs" />
+    <Compile Include="Database\Transitional\ConditionBase.cs" />
+    <Compile Include="Database\Transitional\ICondition.cs" />
+    <Compile Include="Database\Transitional\IConditionDesc.cs" />
+    <Compile Include="Database\Transitional\ITransition.cs" />
+    <Compile Include="Database\Transitional\ITransitional.cs" />
+    <Compile Include="Database\Transitional\ITransitionalDesc.cs" />
+    <Compile Include="Database\Transitional\ITransitionalParent.cs" />
+    <Compile Include="Database\Transitional\ITransitionDesc.cs" />
+    <Compile Include="Database\Transitional\MotionTree.cs" />
+    <Compile Include="Database\Transitional\MotionTreeDesc.cs" />
+    <Compile Include="Database\Transitional\StateMachine.cs" />
+    <Compile Include="Database\Transitional\StateMachineDesc.cs" />
+    <Compile Include="Database\Transitional\Transition.cs" />
+    <Compile Include="Database\Transitional\TransitionBase.cs" />
+    <Compile Include="Database\Transitional\TransitionCollection.cs" />
+    <Compile Include="Database\VariableClipSet.cs" />
+    <Compile Include="DragObject.cs" />
+    <Compile Include="ExpressionArchiveReader.cs" />
+    <Compile Include="FilterArchiveReader.cs" />
+    <Compile Include="Resources\StringTable.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>StringTable.resx</DependentUpon>
+    </Compile>
+    <Compile Include="RuntimeDatabase\Interval.cs" />
+    <Compile Include="Networking\Link.cs" />
+    <Compile Include="Networking\Messages.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Networking\Client.cs" />
+    <Compile Include="Layers.cs" />
+    <Compile Include="Plugin.cs" />
+    <Compile Include="PluginServices.cs" />
+    <Compile Include="Restorable\AddCollectionItemsAction.cs" />
+    <Compile Include="Restorable\IActionManager.cs" />
+    <Compile Include="Restorable\INotifyUnregisteredChanged.cs" />
+    <Compile Include="Restorable\IRestorableAction.cs" />
+    <Compile Include="Restorable\MoveCollectionItemsAction.cs" />
+    <Compile Include="Restorable\RemoveCollectionItemsAction.cs" />
+    <Compile Include="Restorable\ReplaceCollectionItemsAction.cs" />
+    <Compile Include="Restorable\RestorableCollection.cs" />
+    <Compile Include="Restorable\RestorableExecuteAction.cs" />
+    <Compile Include="Restorable\RestorableItem.cs" />
+    <Compile Include="Restorable\RestorableItemTemplate.cs" />
+    <Compile Include="Restorable\RestorableObject.cs" />
+    <Compile Include="Restorable\RestorableObjectManager.cs" />
+    <Compile Include="Restorable\RestorableProperty.cs" />
+    <Compile Include="Restorable\RestorablePropertyChangedEventArgs.cs" />
+    <Compile Include="Restorable\RestorablePropertyDescriptor.cs" />
+    <Compile Include="Restorable\RestorableTransaction.cs" />
+    <Compile Include="Restorable\SetPropertyAction.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Restorable\SetRestorablePropertyAction.cs" />
+    <Compile Include="Restorable\UnregisteredChangedEventArgs.cs" />
+    <Compile Include="Restorable\WithoutCollectionChanged.cs" />
+    <Compile Include="Restorable\WithoutUnregisteredChanged.cs" />
+    <Compile Include="Runtime.cs" />
+    <Compile Include="RuntimeDatabase\RuntimeDatabase.cs" />
+    <Compile Include="RuntimeDatabase\StateDag.cs" />
+    <Compile Include="RuntimeDatabase\StateInterval.cs" />
+    <Compile Include="RuntimeDatabase\TransitionInterval.cs" />
+    <Compile Include="Set.cs" />
+    <Compile Include="TriggerTracing.cs" />
+    <Compile Include="Undoable.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\..\..\..\..\..\..\3rdParty\dev\cli\DotNetZip\Zip Partial DLL\Zip Partial DLL.csproj">
+      <Project>{D3B0AD67-44D8-4B3D-BED9-CE1FD6DE2C5A}</Project>
+      <Name>Zip Partial DLL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\libs\RSG.AnimationMetadata\RSG.AnimationMetadata.csproj">
+      <Project>{E6DE3438-D68D-498A-8D70-DEEF57C5A388}</Project>
+      <Name>RSG.AnimationMetadata</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\libs\RSG.Base.ConfigParser\RSG.Base.ConfigParser_2010.vcxproj">
+      <Project>{29AC4660-B27E-4AE1-9970-A6A3D4F7CC37}</Project>
+      <Name>RSG.Base.ConfigParser</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\libs\RSG.Base.Configuration\RSG.Base.Configuration.csproj">
+      <Project>{7ff0f5e8-a94b-49a4-b659-9e3e5fc34cf7}</Project>
+      <Name>RSG.Base.Configuration</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\libs\RSG.Base\RSG.Base.csproj">
+      <Project>{B7441053-E1C0-47DE-B9B1-3B1E8F1F46EE}</Project>
+      <Name>RSG.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\libs\RSG.ManagedRage\RSG.ManagedRage_2010.vcxproj">
+      <Project>{404D5117-34D5-4042-AA44-D085BDB91CBF}</Project>
+      <Name>RSG.ManagedRage</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\ui\libs\RSG.TrackViewer\RSG.TrackViewer.csproj">
+      <Project>{E71DEA1C-7A94-4D9A-9623-E999F81F3F90}</Project>
+      <Name>RSG.TrackViewer</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Rockstar.Move.Services\Rockstar.MoVE.Services_2010.csproj">
+      <Project>{07145923-7C6F-484C-862A-21653661DDA2}</Project>
+      <Name>Rockstar.MoVE.Services_2010</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Utils\Move.Utils_2010.csproj">
+      <Project>{5B4BA0D3-661C-4942-B95F-62BC8EC302E7}</Project>
+      <Name>Move.Utils_2010</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Images\PaletteIcon_InlineState.png" />
+    <EmbeddedResource Include="Images\PaletteIcon_LeafState.png" />
+    <EmbeddedResource Include="Resources\StringTable.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>StringTable.Designer.cs</LastGenOutput>
+      <CustomToolNamespace>New.Move.Core</CustomToolNamespace>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Images\PaletteIcon_MotionTree.png" />
+    <EmbeddedResource Include="Images\PaletteIcon_StateMachine.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Images\NotUsed.png" />
+    <Content Include="Networking\MessageFormats.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Debug\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="ClassDiagram1.cd" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

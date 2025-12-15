@@ -1,0 +1,26 @@
+<tasks xmlns:cb="urn:ccnet.config.builder">	
+	<modificationWriter pendingFilename = "modificationsPending.xml" logDir=".\buildlogs"/>
+
+	<exec 	executable="cmd.exe" 
+		buildArgs='/C echo "[colourise=grey]INFO_MSG: WIKI https://devstar.rockstargames.com/wiki/index.php/Tool_Builder"'  
+		buildTimeoutSeconds="60"/>	
+	
+	<exec 	executable="cmd.exe" 
+		buildArgs='/C echo "[colourise=grey]INFO_MSG: Custom CL Report  http://$(dashboard)/ccnet/custom_reports/toolbuilder_project_state_aggregate.html"'  
+		buildTimeoutSeconds="60"/>	
+
+	<exec 	executable="cmd.exe" 
+		buildArgs='/C echo "[colourise=grey]INFO_MSG: CCTray  %RS_TOOLSROOT%\script\util\CruiseControl\CCTray\cctray_toolsbuilder.bat"'  
+		buildTimeoutSeconds="60"/>	
+
+	<cb:include href="$(sync_tools_file)"/>
+
+	<exec>
+		<executable>cmd.exe</executable>
+		<buildArgs>/C $(RS_TOOLSROOT)\script\util\CruiseControl\ToolBuilder\toolbuilder_make.bat</buildArgs>
+		<abortOnFail>false</abortOnFail>
+		<description>Making toolbuilder config</description>
+	</exec>
+
+
+</tasks>

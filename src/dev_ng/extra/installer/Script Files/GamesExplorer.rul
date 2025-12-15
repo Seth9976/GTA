@@ -1,0 +1,149 @@
+//==============================================================//
+//Creator: Christopher Rakowsky / Rockstar New England          //
+//Date: 9/22/08                                                 //
+//Description: Intergrate MP3 into Vista Games Explorer       // 
+//Addition: Add support for making a Firewall exception			//
+//Modification: Put Add/Remove methods here together (dmorales, R*NE)
+//==============================================================//
+typedef GUID
+begin
+LONG  Data1;
+SHORT Data2;
+SHORT Data3;
+CHAR  Data4(8);
+end;
+
+prototype LONG GameuxInstallHelper.AddToGameExplorerW( WSTRING, WSTRING, NUMBER, GUID POINTER );
+prototype LONG GameuxInstallHelper.RemoveFromGameExplorer( GUID POINTER );
+prototype LONG GameuxInstallHelper.RetrieveGUIDForApplicationW( WSTRING, GUID POINTER );
+prototype LONG GameuxInstallHelper.GenerateGUID( GUID POINTER );
+prototype LONG GameuxInstallHelper.CreateTaskW( NUMBER, GUID POINTER, NUMBER, NUMBER, WSTRING, WSTRING, WSTRING );
+prototype LONG GameuxInstallHelper.RemoveTasks( GUID POINTER );
+prototype LONG GameuxInstallHelper.SetupRichSavedGamesW( WSTRING, WSTRING, WSTRING );
+prototype LONG GameuxInstallHelper.RemoveRichSavedGamesW( WSTRING );
+prototype BOOL FirewallInstallHelper.AddApplicationToExceptionListW( WSTRING, WSTRING );
+prototype BOOL FirewallInstallHelper.RemoveApplicationFromExceptionListW( WSTRING );
+prototype NUMBER GamesExplorerAdd();
+prototype NUMBER GamesExplorerRemove();
+
+function NUMBER GamesExplorerAdd()   
+		
+	WSTRING gdfbin[256];
+	WSTRING path[256];
+	NUMBER scope;	
+	
+	WSTRING strEXE[256];
+	NUMBER supportTask;
+	NUMBER playTask;
+	GUID guid;
+	GUID POINTER pGuid;            
+begin 
+      
+	if !MAINTENANCE then
+	                         
+		path = TARGETDIR;
+		
+		//MessageBox(TARGETDIR, INFORMATION );	
+		 
+		gdfbin = path ^ "MP3GDF.dll"; // TODO: Change this to point to binary containing the GDF 
+		                
+		if ( UseDLL( path ^ "GameuxInstallHelper.dll" ) >= 0 ) then 
+		if ( UseDLL( path ^ "FirewallInstallHelper.dll" ) >= 0 ) then 
+		if ( UseDLL( WINSYSDIR ^ "OLE32.dll" ) >= 0 ) then 
+		
+		//UseDLL( path ^ "FirewallInstallHelper.dll" ); 
+		//UseDLL( path ^ "GameuxInstallHelper.dll" ); 
+		//UseDLL( WINSYSDIR ^ "OLE32.dll" ); 
+
+		//MessageBox("im in the game explorer", INFORMATION );		
+		
+		
+		strEXE = path ^ @ISD_EXECUTABLE;
+		pGuid = &guid;
+		playTask = 0;
+		supportTask = 1;
+		
+		if ALLUSERS == 1 then
+			scope = 3;    //Admin user
+		else
+			scope = 2;    //Standard user
+		endif;
+		  
+		//Generate GUID and add to Game Explorer
+		GameuxInstallHelper.GenerateGUID( pGuid );
+		GameuxInstallHelper.AddToGameExplorerW( gdfbin, path, scope, pGuid );
+		
+		// Play tasks.  You can define up to 6
+		GameuxInstallHelper.CreateTaskW( scope, pGuid, playTask, 0, @ISD_SUPPORT_PLAY, strEXE, "" );
+		GameuxInstallHelper.CreateTaskW( scope, pGuid, playTask, 1, @ISD_SUPPORT_PLAYSAFE, strEXE, @ISD_SAFEMODE );
+		//GameuxInstallHelper.CreateTaskW( scope, pGuid, playTask, 2, @ISD_SUPPORT_BENCHMARK, strEXE, @ISD_BENCHMARK );
+		//GameuxInstallHelper.CreateTaskW( scope, pGuid, playTask, 3, @ISD_SHORTCUT_REVOKE, strEXE, @ISD_REVOKE );
+		
+		// Support tasks.  You can define up to 5
+		GameuxInstallHelper.CreateTaskW( scope, pGuid, supportTask, 0, @ISD_COMPANY_NAME, @ISD_URL, "" );  
+		GameuxInstallHelper.CreateTaskW( scope, pGuid, supportTask, 1, @ISD_SOCIAL_CLUB, @ISD_URL_SOCIAL_CLUB, "" );
+		GameuxInstallHelper.CreateTaskW( scope, pGuid, supportTask, 2, @ISD_SUPPORT_CONTACT, @ISD_URL_SUPPORT, "" );
+		
+		// Setup rich save game support
+		// TODO: change the saved game file extension
+		GameuxInstallHelper.SetupRichSavedGamesW( ".sav", strEXE, "run=%1" );
+				
+		// add to windows firewall exception list
+        FirewallInstallHelper.AddApplicationToExceptionListW( strEXE, IFX_PRODUCT_NAME );
+    	
+		UnUseDLL( path ^ "GameuxInstallHelper.dll" );
+		UnUseDLL( path ^ "FirewallInstallHelper.dll" );
+		UnUseDLL( WINSYSDIR ^ "OLE32.dll" );
+	    
+	    endif;
+	    endif;
+	    endif;
+	
+	endif;
+	
+end;
+
+function NUMBER GamesExplorerRemove()   
+	WSTRING gdfbin[256];
+	WSTRING strEXE[256];
+	WSTRING strEXE2[256];
+	WSTRING path[256];
+	NUMBER scope;
+	NUMBER supportTask;
+	NUMBER playTask;
+	GUID guid;
+	GUID POINTER pGuid;            
+begin 
+      
+	if(REMOVEALLMODE!=0) then                               
+	    
+		path = TARGETDIR;
+		strEXE = path ^ @ISD_EXECUTABLE;    		
+		strEXE2 = path ^ @ISD_EXECUTABLE2;  
+		//Link our DLLs
+		if (UseDLL( path ^ "GameuxInstallHelper.dll" ) >= 0 ) then 
+	    if (UseDLL( path ^ "FirewallInstallHelper.dll" ) >= 0 ) then 
+		if (UseDLL( WINSYSDIR ^ "OLE32.dll" ) >= 0 ) then 
+		
+		gdfbin = path ^ "MP3GDF.dll";  // TODO: Change this to point to binary containing the GDF
+		pGuid = &guid;
+		
+		//Get the GUID based on the GDF then remove it, the tasks, and save games entry
+		GameuxInstallHelper.RetrieveGUIDForApplicationW( gdfbin, pGuid );
+		GameuxInstallHelper.RemoveFromGameExplorer( pGuid );
+		GameuxInstallHelper.RemoveTasks( pGuid );
+		GameuxInstallHelper.RemoveRichSavedGamesW( ".sav" );
+		            
+		//Remove from firewall exception list
+        FirewallInstallHelper.RemoveApplicationFromExceptionListW( strEXE );
+        //FirewallInstallHelper.RemoveApplicationFromExceptionListW( strEXE2 );
+		
+		//Remove DLLs
+		UnUseDLL( path ^ "GameuxInstallHelper.dll" );   		
+		UnUseDLL( path ^ "FirewallInstallHelper.dll" );
+		UnUseDLL( WINSYSDIR ^ "OLE32.dll" );
+		endif;
+		endif;
+		endif;
+	endif;	
+end;   

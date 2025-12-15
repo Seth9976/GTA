@@ -1,0 +1,20 @@
+Project MaxUtil
+Template max_configurations.xml
+
+OutputFileName MaxUtil.lib
+ConfigurationType library
+
+WarningsAsErrors false
+WarningLevel 3
+
+IncludePath $(RAGE_DIR)\base\src
+
+Files {
+	Folder "sources" {
+		IRsExportTexture.h
+		MaxUtil.cpp
+		MaxUtil.h
+		MaxUtil_Mesh.cpp
+		MaxUtil_Mesh.h
+	}	
+}

@@ -1,0 +1,1809 @@
+<?xml version = "1.0"?>
+<!---
+This is read in by "pipeline/export/peds/pedBatchExport.ms" if no file array is specified when calling RsPedBatchExport
+
+Example:
+
+<BatchPed>
+	<ped_files>
+		<file>Story_Characters/CS_AmandaTownley/CS_AmandaTownley.max</file>
+		<file>Story_Characters/CS_Ashley/CS_Ashley.max</file>
+		<file>Ped_Models/A_F_M_BevHills_02/A_F_M_BevHills_02.max</file>
+		<file>Player/Michael/P_Michael.max</file>
+	</ped_files>
+</BatchPed>
+
+
+Note: Usually get the max files by checking for pedtex files to avoid all WIP max files, then just find and replace:
+
+p4 fstat -T "depotFile" //depot/gta5/art/peds/Player/....pedtex >> x:/gta5/players.txt
+p4 fstat -T "depotFile" //depot/gta5/art/peds/Ped_Models/....pedtex >> x:/gta5/componentcharacters.txt
+p4 fstat -T "depotFile" //depot/gta5/art/peds/Story_Characters/....pedtex >> x:/gta5/storycharacters.txt
+
+-->
+
+<BatchPed>
+	<ped_files>
+		<file>Player/Trevor/P_Trevor.max</file>
+		<file>Player/Michael/P_Michael.max</file>
+		<file>Player/Franklin/P_Franklin.max</file>
+		<file>Story_Characters/CS_AmandaTownley/CS_AmandaTownley.max</file>
+
+		<file>Story_Characters/CS_AmandaTownley/IG_AmandaTownley.max</file>
+
+		<file>Story_Characters/CS_Andreas/CS_Andreas.max</file>
+
+		<file>Story_Characters/CS_Andreas/IG_Andreas.max</file>
+
+		<file>Story_Characters/CS_ArmySmith/CS_ArmySmith.max</file>
+
+		<file>Story_Characters/CS_Ashley/CS_Ashley.max</file>
+
+		<file>Story_Characters/CS_Ashley/IG_Ashley.max</file>
+
+		<file>Story_Characters/CS_BallasOG/CS_BallasOG.max</file>
+
+		<file>Story_Characters/CS_BallasOG/CSB_BallasOG.max</file>
+
+		<file>Story_Characters/CS_BallasOG/IG_BallasOG.max</file>
+
+		<file>Story_Characters/CS_BallasOG/Old/CS_BallasOG.max</file>
+
+		<file>Story_Characters/CS_Barry/CS_Barry.max</file>
+
+		<file>Story_Characters/CS_Barry/IG_Barry.max</file>
+
+		<file>Story_Characters/CS_Beverely/CS_Beverely.max</file>
+
+		<file>Story_Characters/CS_Beverly/Beverly export test.max</file>
+
+		<file>Story_Characters/CS_Beverly/CS_Beverly.max</file>
+
+		<file>Story_Characters/CS_Beverly/IG_Beverly.max</file>
+
+		<file>Story_Characters/CS_Brad/CS_Brad.max</file>
+
+		<file>Story_Characters/CS_Brad/IG_Brad.max</file>
+
+		<file>Story_Characters/CS_BradCadaver/CS_BradCadaver.max</file>
+
+		<file>Story_Characters/CS_Brucie/CS_Brucie.max</file>
+
+		<file>Story_Characters/CS_Brucie/IG_Brucie.max</file>
+
+		<file>Story_Characters/CS_Casey/CS_Casey.max</file>
+
+		<file>Story_Characters/CS_Casey/IG_Casey.max</file>
+
+		<file>Story_Characters/CS_ChengSr/CS_ChengSr.max</file>
+
+		<file>Story_Characters/CS_ChengSr/IG_ChengSr.max</file>
+
+		<file>Story_Characters/CS_ChrisFormage/CS_ChrisFormage.max</file>
+
+		<file>Story_Characters/CS_ChrisFormage/IG_ChrisFormage.max</file>
+
+		<file>Story_Characters/CS_Clay/CS_Clay.max</file>
+
+		<file>Story_Characters/CS_Clay/IG_Clay.max</file>
+
+		<file>Story_Characters/CS_ClayPain/CS_ClayPain.max</file>
+
+		<file>Story_Characters/CS_ClayPain/IG_ClayPain.max</file>
+
+		<file>Story_Characters/CS_Cook/CSB_Cook.max</file>
+
+		<file>Story_Characters/CS_Cook/IG_Cook.max</file>
+
+		<file>Story_Characters/CS_Dale/CS_Dale.max</file>
+
+		<file>Story_Characters/CS_Dale/IG_Dale.max</file>
+
+		<file>Story_Characters/CS_DaveNorton/CS_DaveNorton.max</file>
+
+		<file>Story_Characters/CS_DaveNorton/CS_DaveNortonClothTest1.max</file>
+
+		<file>Story_Characters/CS_DaveNorton/IG_DaveNorton.max</file>
+
+		<file>Story_Characters/CS_Debra/CS_Debra.max</file>
+
+		<file>Story_Characters/CS_Denise/CS_Denise.max</file>
+
+		<file>Story_Characters/CS_Denise/IG_Denise.max</file>
+
+		<file>Story_Characters/CS_Devin/CS_Devin.max</file>
+
+		<file>Story_Characters/CS_Devin/IG_Devin.max</file>
+
+		<file>Story_Characters/CS_Dom/CS_Dom.max</file>
+
+		<file>Story_Characters/CS_Dom/IG_Dom.max</file>
+
+		<file>Story_Characters/CS_Dreyfuss/CS_Dreyfuss.max</file>
+
+		<file>Story_Characters/CS_Dreyfuss/IG_Dreyfuss.max</file>
+
+		<file>Story_Characters/CS_DrFriedlander/CS_DrFriedlander.max</file>
+
+		<file>Story_Characters/CS_Fabien/CS_Fabien.max</file>
+
+		<file>Story_Characters/CS_Fabien/IG_Fabien.max</file>
+
+		<file>Story_Characters/CS_FBIsuit_01/CS_FBIsuit_01.max</file>
+
+		<file>Story_Characters/CS_Female_Proxy/CS_Female_Proxy.max</file>
+
+		<file>Story_Characters/CS_Female_Proxy_SkelSpot/CS_Female_Proxy.max</file>
+
+		<file>Story_Characters/CS_Floyd/CS_Floyd.max</file>
+
+		<file>Story_Characters/CS_Floyd/IG_Floyd.max</file>
+
+		<file>Story_Characters/CS_Guadalope/CS_Guadalope.max</file>
+
+		<file>Story_Characters/CS_Hunter/CS_Hunter.max</file>
+
+		<file>Story_Characters/CS_Hunter/IG_Hunter.max</file>
+
+		<file>Story_Characters/CS_Ira/CS_Ira.max</file>
+
+		<file>Story_Characters/CS_Janet/CS_Janet.max</file>
+
+		<file>Story_Characters/CS_Jay_Norris/CS_Jay_Norris.max</file>
+
+		<file>Story_Characters/CS_Jay_Norris/IG_Jay_Norris.max</file>
+
+		<file>Story_Characters/CS_JAY_Norris/Old/CS_JAY_Norris.max</file>
+
+		<file>Story_Characters/CS_JAY_Norris/Old/IG_JAY_Norris.max</file>
+
+		<file>Story_Characters/CS_JAY_Norris/Old/Working/Test-scene.max</file>
+
+		<file>Story_Characters/CS_Jay_Norris/Working/Test-scene.max</file>
+
+		<file>Story_Characters/CS_JewelAss/CS_JewelAss.max</file>
+
+		<file>Story_Characters/CS_JimmyBoston/CS_JimmyBoston.max</file>
+
+		<file>Story_Characters/CS_JimmyBoston/IG_JimmyBoston.max</file>
+
+		<file>Story_Characters/CS_JimmyDiSanto/CS_JimmyDiSanto.max</file>
+
+		<file>Story_Characters/CS_JimmyDiSanto/IG_JimmyDiSanto.max</file>
+
+		<file>Story_Characters/CS_JoeMinuteMan/IG_JoeMinuteMan.max</file>
+
+		<file>Story_Characters/CS_JohnnyKlebitz/CS_JohnnyKlebitz.max</file>
+
+		<file>Story_Characters/CS_JohnnyKlebitz/IG_JohnnyKlebitz.max</file>
+
+		<file>Story_Characters/CS_Josef/CS_Josef.max</file>
+
+		<file>Story_Characters/CS_Josef/IG_Josef.max</file>
+
+		<file>Story_Characters/CS_Josh/CS_Josh.max</file>
+
+		<file>Story_Characters/CS_Josh/IG_Josh.max</file>
+
+		<file>Story_Characters/CS_LamarDavis/CS_LamarDavis.max</file>
+
+		<file>Story_Characters/CS_LamarDavis/CS_LamarDavis02.max</file>
+
+		<file>Story_Characters/CS_LamarDavis/IG_LamarDavis.max</file>
+
+		<file>Story_Characters/CS_Lazlow/CS_Lazlow.max</file>
+
+		<file>Story_Characters/CS_Lazlow/IG_Lazlow.max</file>
+
+		<file>Story_Characters/CS_LemonFem_01/LemonFem_01.max</file>
+
+		<file>Story_Characters/CS_LemonFem_02/LemonFem_02.max</file>
+
+		<file>Story_Characters/CS_LemonMale_01/CS_LemonMale_01.max</file>
+
+		<file>Story_Characters/CS_LesterCrest/CS_LesterCrest.max</file>
+
+		<file>Story_Characters/CS_LesterCrest/IG_LesterCrest.max</file>
+
+		<file>Story_Characters/CS_LifeInvad_01/CS_LifeInvad_01.max</file>
+
+		<file>Story_Characters/CS_LifeInvad_01/IG_LifeInvad_01.max</file>
+
+		<file>Story_Characters/CS_LifeInvad_01/OldVersion_BlackGuy/CS_LifeInvad_01.max</file>
+
+		<file>Story_Characters/CS_LifeInvad_01/OldVersion_BlackGuy/IG_LifeInvad_01.max</file>
+
+		<file>Story_Characters/CS_LifeInvad_02/IG_LifeInvad_02.max</file>
+
+		<file>Story_Characters/CS_Linecook/CS_Linecook.max</file>
+
+		<file>Story_Characters/CS_Magenta/CS_Magenta.max</file>
+
+		<file>Story_Characters/CS_Magenta/IG_Magenta.max</file>
+
+		<file>Story_Characters/CS_Male_Proxy/CS_Male_Proxy.max</file>
+
+		<file>Story_Characters/CS_Male_Proxy_SkelSpot/CS_Male_Proxy.max</file>
+
+		<file>Story_Characters/CS_Manuel/CS_Manuel.max</file>
+
+		<file>Story_Characters/CS_Manuel/IG_Manuel.max</file>
+
+		<file>Story_Characters/CS_Marnie/CS_Marnie.max</file>
+
+		<file>Story_Characters/CS_Marnie/IG_Marnie.max</file>
+
+		<file>Story_Characters/CS_MartinMadrazo/CS_MartinMadrazo BindPose Tesselated.max</file>
+
+		<file>Story_Characters/CS_MartinMadrazo/CS_MartinMadrazo.max</file>
+
+		<file>Story_Characters/CS_MartinMadrazo/OLD Madrazzo/CS_MartinMadrazo BindPose Tesselated.max</file>
+
+		<file>Story_Characters/CS_MartinMadrazo/OLD Madrazzo/CS_MartinMadrazo.max</file>
+
+		<file>Story_Characters/CS_Mary-Ann/CS_Mary-Ann.max</file>
+
+		<file>Story_Characters/CS_Mary-Ann/CS_MaryAnn.max</file>
+
+		<file>Story_Characters/CS_Mary-Ann/IG_Mary-Ann.max</file>
+
+		<file>Story_Characters/CS_Mary-Ann/IG_MaryAnn.max</file>
+
+		<file>Story_Characters/CS_MaryAnn/CS_MaryAnn.max</file>
+
+		<file>Story_Characters/CS_MaryAnn/IG_MaryAnn.max</file>
+
+		<file>Story_Characters/CS_Michelle/CS_Michelle.max</file>
+
+		<file>Story_Characters/CS_Michelle/IG_Michelle.max</file>
+
+		<file>Story_Characters/CS_Milton/CS_Milton.max</file>
+
+		<file>Story_Characters/CS_MovPremF_01/CS_MovPremF_01.max</file>
+
+		<file>Story_Characters/CS_MovPremMale/CS_MovPremMale.max</file>
+
+		<file>Story_Characters/CS_MRK/CS_MRK.max</file>
+
+		<file>Story_Characters/CS_MRK/IG_MrK.max</file>
+
+		<file>Story_Characters/CS_Mrs_A/CS_Mrs_A.max</file>
+
+		<file>Story_Characters/CS_Mrs_B/CS_Mrs_B.max</file>
+
+		<file>Story_Characters/CS_Mrs_B/IG_Mrs_B.max</file>
+
+		<file>Story_Characters/CS_MRS_Thornhill/CS_MRS_Thornhill.max</file>
+
+		<file>Story_Characters/CS_MRS_Thornhill/IG_MRS_Thornhill.max</file>
+
+		<file>Story_Characters/CS_MRSA/CS_Mrs_A.max</file>
+
+		<file>Story_Characters/CS_MRSA/CS_MrsA.max</file>
+
+		<file>Story_Characters/CS_MRSA/IG_MrsA.max</file>
+
+		<file>Story_Characters/CS_MRSB/CS_MRSB.max</file>
+
+		<file>Story_Characters/CS_MRSB/IG_MRSB.max</file>
+
+		<file>Story_Characters/CS_Natalia/CS_Natalia.max</file>
+
+		<file>Story_Characters/CS_Natalia/IG_Natalia.max</file>
+
+		<file>Story_Characters/CS_NervousRon/CS_NervousRon.max</file>
+
+		<file>Story_Characters/CS_NervousRon/IG_NervousRon.max</file>
+
+		<file>Story_Characters/CS_Nigel/CS_Nigel.max</file>
+
+		<file>Story_Characters/CS_Nigel/IG_Nigel.max</file>
+
+		<file>Story_Characters/CS_Old_Man1A/CS_Old_Man1A.max</file>
+
+		<file>Story_Characters/CS_Old_Man1A/IG_Old_Man1A.max</file>
+
+		<file>Story_Characters/CS_Old_Man2/CS_Old_Man2.max</file>
+
+		<file>Story_Characters/CS_Old_Man2/IG_Old_Man2.max</file>
+
+		<file>story_characters/CS_Omega/CS_Omega.max</file>
+
+		<file>story_characters/CS_Omega/ig_Omega.max</file>
+
+		<file>Story_Characters/CS_ONeil/IG_ONeil.max</file>
+
+		<file>story_characters/CS_Ortega/CSB_Ortega.max</file>
+
+		<file>Story_Characters/CS_Ortega/IG_Ortega.max</file>
+
+		<file>Story_Characters/CS_Paper/CS_Paper.max</file>
+
+		<file>Story_Characters/CS_Paper/ig_Paper.max</file>
+
+		<file>Story_Characters/CS_Patricia/CS_Patricia.max</file>
+
+		<file>Story_Characters/CS_Patricia/IG_Patricia.max</file>
+
+		<file>Story_Characters/CS_Pornstar/CS_PornStar.max</file>
+
+		<file>Story_Characters/CS_Priest/CS_Priest.max</file>
+
+		<file>Story_Characters/CS_Priest/CS_Priest_TEST.max</file>
+
+		<file>Story_Characters/CS_Priest/IG_Priest.max</file>
+
+		<file>Story_Characters/CS_ProlSec/CS_ProlSec.max</file>
+
+		<file>Story_Characters/CS_ProSec_02/CS_ProlSec_02.max</file>
+
+		<file>Story_Characters/CS_ProSec_02/IG_ProlSec_02.max</file>
+
+		<file>Story_Characters/CS_RussianDrunk/CS_RussianDrunk.max</file>
+
+		<file>Story_Characters/CS_Sasq/CS_Sasq.max</file>
+
+		<file>Story_Characters/CS_Sasq/IG_Sasq.max</file>
+
+		<file>Story_Characters/CS_SextonDaniels/CS_SextonDaniels.max</file>
+
+		<file>Story_Characters/CS_SiemonYetarian/CS_SiemonYetarian.max</file>
+
+		<file>Story_Characters/CS_SiemonYetarian/IG_SiemonYetarian.max</file>
+
+		<file>Story_Characters/CS_Solomon/CS_Solomon.max</file>
+
+		<file>Story_Characters/CS_SteveHains/CS_SteveHains.max</file>
+
+		<file>Story_Characters/CS_SteveHains/IG_SteveHains.max</file>
+
+		<file>Story_Characters/CS_Stretch/CS_Stretch.max</file>
+
+		<file>Story_Characters/CS_Stretch/IG_Stretch.max</file>
+
+		<file>Story_Characters/CS_Tanisha/CS_Tanisha.max</file>
+
+		<file>Story_Characters/CS_TaoCheng/CS_TaoCheng.max</file>
+
+		<file>Story_Characters/CS_TaoCheng/IG_TaoCheng.max</file>
+
+		<file>Story_Characters/CS_TaosTranslator/CS_TaosTranslator.max</file>
+
+		<file>Story_Characters/CS_TaosTranslator/IG_TaosTranslator.max</file>
+
+		<file>Story_Characters/CS_TennisCoach/CS_TennisCoach.max</file>
+
+		<file>Story_Characters/CS_TennisCoach/IG_TennisCoach.max</file>
+
+		<file>Story_Characters/CS_Terry/CS_Terry.max</file>
+
+		<file>Story_Characters/CS_Terry/IG_Terry.max</file>
+
+		<file>Story_Characters/CS_Tom/CS_Tom.max</file>
+
+		<file>Story_Characters/CS_TomEpsilon/CS_TomEpsilon.max</file>
+
+		<file>Story_Characters/CS_TomEpsilon/IG_TomEpsilon.max</file>
+
+		<file>Story_Characters/CS_TracyDiSanto/CS_TracyDiSanto.max</file>
+
+		<file>Story_Characters/CS_TracyDiSanto/IG_TracyDiSanto.max</file>
+
+		<file>Story_Characters/CS_Wade/CS_Wade.max</file>
+
+		<file>Story_Characters/CS_Wade/IG_Wade.max</file>
+
+		<file>Story_Characters/CS_WadesCousin/CS_WadesCousin.max</file>
+
+		<file>Story_Characters/CS_Zimbor/CS_Zimbor.max</file>
+
+		<file>Story_Characters/CS_Zimbor/IG_Zimbor.max</file>
+
+		<file>Story_Characters/CSB_Anita/CSB_Anita.max</file>
+
+		<file>story_characters/CSB_Bride/CSB_Bride.max</file>
+
+		<file>story_characters/CSB_Bride/Old/CSB_Bride.max</file>
+
+		<file>Story_Characters/CSB_BurgerDrug/CSB_BurgerDrug.max</file>
+
+		<file>story_characters/CSB_Car3guy1/CSB_Car3guy1.max</file>
+
+		<file>story_characters/CSB_Car3guy2/CSB_Car3guy2.max</file>
+
+		<file>story_characters/CSB_Chin_goon/CSB_Chin_goon.max</file>
+
+		<file>story_characters/CSB_Cop/CSB_Cop.max</file>
+
+		<file>story_characters/CSB_Customer/CSB_Customer.max</file>
+
+		<file>story_characters/CSB_Denise_friend/CSB_Denise_friend.max</file>
+
+		<file>story_characters/CSB_FOS_rep/CSB_FOS_rep.max</file>
+
+		<file>story_characters/CSB_Groom/CSB_Groom.max</file>
+
+		<file>Story_Characters/CSB_Groom/IG_Groom.max</file>
+
+		<file>story_characters/CSB_Grove_str_dlr/CSB_Grove_str_dlr.max</file>
+
+		<file>Story_Characters/CSB_Hugh/CSB_Hugh.max</file>
+
+		<file>Story_Characters/CSB_Imran/CSB_Imran.max</file>
+
+		<file>Story_Characters/CSB_JackHowitzer/CSB_JackHowitzer.max</file>
+
+		<file>Story_Characters/CSB_JackHowitzer/Proxy/CSB_JackHowitzer.max</file>
+
+		<file>Story_Characters/CSB_Janitor/CSB_Janitor.max</file>
+
+		<file>story_characters/CSB_MWeather/CSB_MWeather.max</file>
+
+		<file>Story_Characters/CSB_PrologueDriver/CSB_PrologueDriver.max</file>
+
+		<file>Story_Characters/CSB_ProlSec/CS_ProlSec.max</file>
+
+		<file>Story_Characters/CSB_ProlSec/CSB_ProlSec.max</file>
+
+		<file>story_characters/CSB_Ramp_gang/CSB_Ramp_gang.max</file>
+
+		<file>Story_Characters/CSB_Ramp_gang/IG_Ramp_gang.max</file>
+
+		<file>story_characters/CSB_Ramp_hic/CSB_Ramp_hic.max</file>
+
+		<file>story_characters/CSB_Ramp_hipster/CSB_Ramp_hipster.max</file>
+
+		<file>Story_Characters/CSB_Ramp_hipster/IG_Ramp_hipster.max</file>
+
+		<file>story_characters/CSB_Ramp_marine/CSB_Ramp_marine.max</file>
+
+		<file>story_characters/CSB_Ramp_mex/CSB_Ramp_mex.max</file>
+
+		<file>Story_Characters/CSB_Ramp_mex/IG_Ramp_mex.max</file>
+
+		<file>Story_Characters/CSB_RoccoPelosi/CSB_RoccoPelosi.max</file>
+
+		<file>Story_Characters/CSB_RufusBellows/CSB_RufusBellows.max</file>
+
+		<file>story_characters/CSB_Screen_writer/CSB_Screen_writer.max</file>
+
+		<file>story_characters/CSB_Signal_man/CSB_Signal_man.max</file>
+
+		<file>Story_Characters/CSB_TrafficWarden/CSB_TrafficWarden.max</file>
+
+		<file>Story_Characters/CSB_William/CSB_William.max</file>
+		<file>Ped_Models/A_F_M_Beach_01/A_F_M_Beach_01.max</file>
+		
+		<file>Ped_Models/A_F_M_BevHills_01/A_F_M_BevHills_01.max</file>
+		
+		<file>Ped_Models/A_F_M_BevHills_02/A_F_M_BevHills_02.max</file>
+		
+		<file>Ped_Models/A_F_M_Bodybuild_01/A_F_M_Bodybuild_01.max</file>
+		
+		<file>Ped_Models/A_F_M_Bodybuild_01/A_F_M_Bodybuilder_01.max</file>
+		
+		<file>Ped_Models/A_F_M_Bodybuilder_01/A_F_M_Bodybuilder_01.max</file>
+		
+		<file>Ped_Models/A_F_M_Business01/A_F_M_Business01.max</file>
+		
+		<file>Ped_Models/A_F_M_Business01/A_F_M_Business01_Cloth_erik.max</file>
+		
+		<file>Ped_Models/A_F_M_Business_02/A_F_M_Business_02.max</file>
+		
+		<file>Ped_Models/A_F_M_Downtown_01/A_F_M_Downtown_01.max</file>
+		
+		<file>Ped_Models/A_F_M_EastSA_01/A_F_M_EastSA_01.max</file>
+		
+		<file>Ped_Models/A_F_M_EastSA_02/A_F_M_EastSA_02.max</file>
+		
+		<file>Ped_Models/A_F_M_FatBla_01/A_F_M_FatBla_01.max</file>
+		
+		<file>Ped_Models/A_F_M_FatWhite_01/A_F_M_FatWhite_01.max</file>
+		
+		<file>Ped_Models/A_F_M_Ktown_01/A_F_M_Ktown_01.max</file>
+		
+		<file>Ped_Models/A_F_M_Ktown_02/A_F_M_Ktown_02.max</file>
+		
+		<file>Ped_Models/A_F_M_ProlHost_01/A_F_M_ProlHost_01.max</file>
+		
+		<file>Ped_Models/A_F_M_Salton_01/A_F_M_Salton_01.max</file>
+		
+		<file>Ped_Models/A_F_M_SkidRow_01/A_F_M_SkidRow_01.max</file>
+		
+		<file>Ped_Models/A_F_M_SouCent_01/A_F_M_SouCent_01.max</file>
+		
+		<file>Ped_Models/A_F_M_SouCent_02/A_F_M_SouCent_02.max</file>
+		
+		<file>Ped_Models/A_F_M_SouCentMC_01/A_F_M_SouCentMC_01.max</file>
+		
+		<file>Ped_Models/A_F_M_Tourist_01/A_F_M_Tourist_01.max</file>
+		
+		<file>Ped_Models/A_F_M_Tramp_01/A_F_M_Tramp_01.max</file>
+		
+		<file>Ped_Models/A_F_M_TrampBeac_01/A_F_M_TrampBeac_01.max</file>
+		
+		<file>Ped_Models/A_F_O_GenAsian01/A_F_O_GenAsian01.max</file>
+		
+		<file>Ped_Models/A_F_O_GenBlack01/A_F_O_GenBlack01.max</file>
+		
+		<file>Ped_Models/A_F_O_GenLatino01/A_F_O_GenLatino01.max</file>
+		
+		<file>Ped_Models/A_F_O_GenStreet_01/A_F_O_GenStreet_01.max</file>
+		
+		<file>Ped_Models/A_F_O_GenWhite01/A_F_O_GenWhite01.max</file>
+		
+		<file>Ped_Models/A_F_O_Indian_01/A_F_O_Indian_01.max</file>
+		
+		<file>Ped_Models/A_F_O_Ktown_01/A_F_O_Ktown_01.max</file>
+		
+		<file>Ped_Models/A_F_O_Salton_01/A_F_O_Salton_01.max</file>
+		
+		<file>Ped_Models/A_F_O_SouCent_01/A_F_O_SouCent_01.max</file>
+		
+		<file>Ped_Models/A_F_O_SouCent_02/A_F_O_SouCent_02.max</file>
+		
+		<file>Ped_Models/A_F_Y_Beach01/A_F_Y_Beach01.max</file>
+		
+		<file>Ped_Models/A_F_Y_Beach_01/A_F_Y_Beach_01.max</file>
+		
+		<file>Ped_Models/A_F_Y_BevHills_01/A_F_Y_BevHills_01.max</file>
+		
+		<file>Ped_Models/A_F_Y_BevHills_02/A_F_Y_BevHills_02.max</file>
+		
+		<file>Ped_Models/A_F_Y_BevHills_03/A_F_Y_BevHills_03.max</file>
+		
+		<file>Ped_Models/A_F_Y_BevHills_04/A_F_Y_BevHills_04.max</file>
+		
+		<file>Ped_Models/A_F_Y_Business_01/A_F_Y_Business_01.max</file>
+		
+		<file>Ped_Models/A_F_Y_Business_02/A_F_Y_Business_02.max</file>
+		
+		<file>Ped_Models/A_F_Y_Business_03/A_F_Y_Business_03.max</file>
+		
+		<file>Ped_Models/A_F_Y_Business_04/A_F_Y_Business_04.max</file>
+		
+		<file>Ped_Models/A_F_Y_EastSA_01/A_F_Y_EastSA_01.max</file>
+		
+		<file>Ped_Models/A_F_Y_EastSA_02/A_F_Y_EastSA_02.max</file>
+		
+		<file>Ped_Models/A_F_Y_EastSA_03/A_F_Y_EastSA_03.max</file>
+		
+		<file>Ped_Models/A_F_Y_Epsilon_01/A_F_Y_Epsilon_01.max</file>
+		
+		<file>Ped_Models/A_F_Y_Fitness_01/A_F_Y_Fitness_01.max</file>
+		
+		<file>Ped_Models/A_F_Y_fitness_02/A_F_Y_fitness_02.max</file>
+		
+		<file>Ped_Models/A_F_Y_GenAsian01/A_F_Y_GenAsian01.max</file>
+		
+		<file>Ped_Models/A_F_Y_GenBlack01/A_F_Y_GenBlack01.max</file>
+		
+		<file>Ped_Models/A_F_Y_Genhot_01/A_F_Y_Genhot_01.max</file>
+		
+		<file>Ped_Models/A_F_Y_GenLatino01/A_F_Y_GenLatino01.max</file>
+		
+		<file>Ped_Models/A_F_Y_GenLatino01/parts/F_Y_Hotchick_02/F_Y_Hotchick_02.max</file>
+		
+		<file>Ped_Models/A_F_Y_GenWhite01/A_F_Y_GenWhite01.max</file>
+		
+		<file>Ped_Models/A_F_Y_Golfer_01/A_F_Y_Golfer_01.max</file>
+		
+		<file>Ped_Models/A_F_Y_Hiker_01/A_F_Y_Hiker_01.max</file>
+		
+		<file>Ped_Models/A_F_Y_Hippie_01/A_F_Y_Hippie_01.max</file>
+		
+		<file>Ped_Models/A_F_Y_Hipster_01/A_F_Y_Hipster_01.max</file>
+		
+		<file>Ped_Models/A_F_Y_Hipster_01/A_F_Y_SilverHip_01.max</file>
+		
+		<file>Ped_Models/A_F_Y_Hipster_02/A_F_Y_Hipster_02.max</file>
+		
+		<file>Ped_Models/A_F_Y_Hipster_03/A_F_Y_Hipster_03.max</file>
+		
+		<file>Ped_Models/A_F_Y_Hipster_04/A_F_Y_Hipster_04.max</file>
+		
+		<file>Ped_Models/A_F_Y_Hipster_04/A_F_Y_Hipster_04_clothtest.max</file>
+		
+		<file>Ped_Models/A_F_Y_indian_01/A_F_Y_indian_01.max</file>
+		
+		<file>Ped_Models/A_F_Y_Runner_01/A_F_Y_Runner_01.max</file>
+		
+		<file>Ped_Models/A_F_Y_RurMeth_01/A_F_Y_RurMeth_01.max</file>
+		
+		<file>Ped_Models/A_F_Y_SCDressy_01/A_F_Y_SCDressy_01.max</file>
+		
+		<file>Ped_Models/A_F_Y_SCDressy_01/A_F_Y_SCDressy_02.max</file>
+		
+		<file>Ped_Models/A_F_Y_SCDressy_02/A_F_Y_SCDressy_02.max</file>
+		
+		<file>Ped_Models/A_F_Y_SCentral_02/A_F_Y_SCentral_02-test.max</file>
+		
+		<file>Ped_Models/A_F_Y_SCentral_02/A_F_Y_SCentral_02.max</file>
+		
+		<file>Ped_Models/A_F_Y_ShopAssHi_01/A_F_Y_ShopAssHi_01.max</file>
+		
+		<file>Ped_Models/A_F_Y_ShopAssLo_01/A_F_Y_ShopAssLo_01.max</file>
+		
+		<file>Ped_Models/A_F_Y_SilverHip_01/A_F_Y_SilverHip_01.max</file>
+		
+		<file>Ped_Models/A_F_Y_Skater_01/A_F_Y_Skater_01.max</file>
+		
+		<file>Ped_Models/A_F_Y_SouCent_01/A_F_Y_SouCent_01.max</file>
+		
+		<file>Ped_Models/A_F_Y_SouCent_02/A_F_Y_SCentral_02-test.max</file>
+		
+		<file>Ped_Models/A_F_Y_SouCent_02/A_F_Y_SCentral_02.max</file>
+		
+		<file>Ped_Models/A_F_Y_SouCent_02/A_F_Y_SouCent_02.max</file>
+		
+		<file>Ped_Models/A_F_Y_SouCent_02/working/A_F_Y_SCentral_02-test.max</file>
+		
+		<file>Ped_Models/A_F_Y_SouCent_02/working/A_F_Y_SCentral_02.max</file>
+		
+		<file>Ped_Models/A_F_Y_SouCent_03/A_F_Y_SouCent_03.max</file>
+		
+		<file>Ped_Models/A_F_Y_Tennis_01/A_F_Y_Tennis_01.max</file>
+		
+		<file>Ped_Models/A_F_Y_Topless_01/A_F_Y_Topless_01.max</file>
+		
+		<file>Ped_Models/A_F_Y_Tourist_01/A_F_Y_Tourist_01.max</file>
+		
+		<file>Ped_Models/A_F_Y_Tourist_02/A_F_Y_Tourist_02.max</file>
+		
+		<file>Ped_Models/A_F_Y_Tourist_02/A_F_Y_Tourist_02_magdemo.max</file>
+		
+		<file>Ped_Models/A_F_Y_Vinewood_01/A_F_Y_Vinewood_01.max</file>
+		
+		<file>Ped_Models/A_F_Y_Vinewood_02/A_F_Y_Vinewood_02.max</file>
+		
+		<file>Ped_Models/A_F_Y_Vinewood_03/A_F_Y_Vinewood_03.max</file>
+		
+		<file>Ped_Models/A_F_Y_Vinewood_04/A_F_Y_Vinewood_04.max</file>
+		
+		<file>Ped_Models/A_F_Y_Yoga_01/A_F_Y_Yoga_01.max</file>
+		
+		<file>Ped_Models/A_M_M_AfriAmer_01/A_M_M_AfriAmer_01.max</file>
+		
+		<file>Ped_Models/A_M_M_Beach_01/A_M_M_Beach_01.max</file>
+		
+		<file>Ped_Models/A_M_M_Beach_02/A_M_M_Beach_02.max</file>
+		
+		<file>Ped_Models/A_M_M_BevHills_01/A_M_M_BevHills_01.max</file>
+		
+		<file>Ped_Models/A_M_M_BevHills_02/A_M_M_BevHills_02.max</file>
+		
+		<file>Ped_Models/A_M_M_Business01/A_M_M_Business01.max</file>
+		
+		<file>Ped_Models/A_M_M_Business_01/A_M_M_Business_01.max</file>
+		
+		<file>Ped_Models/A_M_M_EastSA_01/A_M_M_EastSA_01.max</file>
+		
+		<file>Ped_Models/A_M_M_EastSA_02/A_M_M_EastSA_02.max</file>
+		
+		<file>Ped_Models/A_M_M_Farmer_01/A_M_M_Farmer_01.max</file>
+		
+		<file>Ped_Models/A_M_M_FatLatin_01/A_M_M_FatLatin_01.max</file>
+		
+		<file>Ped_Models/A_M_M_GenBum_01/A_M_M_GenBum_01.max</file>
+		
+		<file>Ped_Models/A_M_M_Genfat_01/A_M_M_Genfat_01.max</file>
+		
+		<file>Ped_Models/A_M_M_Genfat_02/A_M_M_Genfat_02.max</file>
+		
+		<file>Ped_Models/A_M_M_Golfer_01/A_M_M_Golfer_01.max</file>
+		
+		<file>Ped_Models/A_M_M_HasJew_01/A_M_M_Hasjew_01.max</file>
+		
+		<file>Ped_Models/A_M_M_HillBilly_01/A_M_M_HillBilly_01.max</file>
+		
+		<file>Ped_Models/A_M_M_HillBilly_02/A_M_M_HillBilly_02.max</file>
+		
+		<file>Ped_Models/A_M_M_Indian_01/A_M_M_Indian_01.max</file>
+		
+		<file>Ped_Models/A_M_M_Indian_01/A_M_M_Indian_01_exportTest.max</file>
+		
+		<file>Ped_Models/A_M_M_Ktown_01/A_M_M_Ktown_01.max</file>
+		
+		<file>Ped_Models/A_M_M_Malibu_01/A_M_M_Malibu_01.max</file>
+		
+		<file>Ped_Models/A_M_M_Marston_01/A_M_M_Marston_01.max</file>
+		
+		<file>Ped_Models/A_M_M_MexCntry_01/A_M_M_MexCntry_01.max</file>
+		
+		<file>Ped_Models/A_M_M_MexLabor_01/A_M_M_MexLabor_01.max</file>
+		
+		<file>Ped_Models/A_M_M_OG_Boss_01/A_M_M_OG_Boss_01.max</file>
+		
+		<file>Ped_Models/A_M_M_Paparazzi_01/A_M_M_Paparazzi_01.max</file>
+		
+		<file>Ped_Models/A_M_M_Polynesian_01/A_M_M_Polynesian_01.max</file>
+		
+		<file>Ped_Models/A_M_M_ProlHost_01/A_M_M_ProlHost_01.max</file>
+		
+		<file>Ped_Models/A_M_M_RurMeth_01/A_M_M_RurMeth_01.max</file>
+		
+		<file>Ped_Models/A_M_M_Salton_01/A_M_M_Salton_01.max</file>
+		
+		<file>Ped_Models/A_M_M_Salton_02/A_M_M_Salton_02.max</file>
+		
+		<file>Ped_Models/A_M_M_Salton_03/A_M_M_Salton_03.max</file>
+		
+		<file>Ped_Models/A_M_M_Sasq_01/A_M_M_Sasq_01.max</file>
+		
+		<file>Ped_Models/A_M_M_Skater_01/A_M_M_Skater_01.max</file>
+		
+		<file>Ped_Models/A_M_M_Skidrow_01/A_M_M_Skidrow_01.max</file>
+		
+		<file>Ped_Models/A_M_M_SoCenLat_01/A_M_M_SoCenLat_01.max</file>
+		
+		<file>Ped_Models/A_M_M_SouCent_01/A_M_M_SouCent_01.max</file>
+		
+		<file>Ped_Models/A_M_M_SouCent_02/A_M_M_SouCent_02.max</file>
+		
+		<file>Ped_Models/A_M_M_SouCent_03/A_M_M_SouCent_03.max</file>
+		
+		<file>Ped_Models/A_M_M_SouCent_04/A_M_M_SouCent_04.max</file>
+		
+		<file>Ped_Models/A_M_M_StLat_02/A_M_M_StLat_02.max</file>
+		
+		<file>Ped_Models/A_M_M_Tennis_01/A_M_M_Tennis_01.max</file>
+		
+		<file>Ped_Models/A_M_M_Tourist_01/A_M_M_Tourist_01.max</file>
+		
+		<file>Ped_Models/A_M_M_Tramp_01/A_M_M_Tramp_01.max</file>
+		
+		<file>Ped_Models/A_M_M_Tramp_01/A_M_M_Tramp_01_256.max</file>
+		
+		<file>Ped_Models/A_M_M_TrampBeac_01/A_M_M_TrampBeac_01.max</file>
+		
+		<file>Ped_Models/A_M_M_TranVest_01/A_M_M_TranVest_01.max</file>
+		
+		<file>Ped_Models/A_M_M_TranVest_02/A_M_M_TranVest_02.max</file>
+		
+		<file>Ped_Models/A_M_O_Acult_01/A_M_O_Acult_01.max</file>
+		
+		<file>Ped_Models/A_M_O_ACult_02/A_M_O_ACult_02.max</file>
+		
+		<file>Ped_Models/A_M_O_Beach_01/A_M_O_Beach_01.max</file>
+		
+		<file>Ped_Models/A_M_O_GenAsian01/A_M_O_GenAsian01.max</file>
+		
+		<file>Ped_Models/A_M_O_GenBlack01/A_M_O_GenBlack01.max</file>
+		
+		<file>Ped_Models/A_M_O_GenLatino01/A_M_O_GenLatino01.max</file>
+		
+		<file>Ped_Models/A_M_O_GenStreet_01/A_M_O_GenStreet_01.max</file>
+		
+		<file>Ped_Models/A_M_O_GenWhite01/A_M_O_GenWhite01.max</file>
+		
+		<file>Ped_Models/A_M_O_Ktown_01/A_M_O_Ktown_01.max</file>
+		
+		<file>Ped_Models/A_M_O_Salton_01/A_M_O_Salton_01.max</file>
+		
+		<file>Ped_Models/A_M_O_SHunt_01/A_M_O_SHunt_01.max</file>
+		
+		<file>Ped_Models/A_M_O_SouCent_01/A_M_O_SouCent_01.max</file>
+		
+		<file>Ped_Models/A_M_O_SouCent_02/A_M_O_SouCent_02.max</file>
+		
+		<file>Ped_Models/A_M_O_SouCent_03/A_M_O_SouCent_03.max</file>
+		
+		<file>Ped_Models/A_M_O_Tramp_01/A_M_O_Tramp_01.max</file>
+		
+		<file>Ped_Models/A_M_Y_ACult_01/A_M_Y_ACult_01.max</file>
+		
+		<file>Ped_Models/A_M_Y_ACult_02/A_M_Y_ACult_02.max</file>
+		
+		<file>Ped_Models/A_M_Y_Beach01/A_M_Y_Beach01.max</file>
+		
+		<file>Ped_Models/A_M_Y_Beach02/A_M_Y_Beach02.max</file>
+		
+		<file>Ped_Models/A_M_Y_Beach_01/A_M_Y_Beach_01.max</file>
+		
+		<file>Ped_Models/A_M_Y_Beach_02/A_M_Y_Beach02.max</file>
+		
+		<file>Ped_Models/A_M_Y_Beach_02/A_M_Y_Beach_02.max</file>
+		
+		<file>Ped_Models/A_M_Y_Beach_03/A_M_Y_Beach_03.max</file>
+		
+		<file>Ped_Models/A_M_Y_BeachVesp_01/A_M_Y_BeachVesp_01.max</file>
+		
+		<file>Ped_Models/A_M_Y_BeachVesp_02/A_M_Y_BeachVesp_02.max</file>
+		
+		<file>Ped_Models/A_M_Y_BevHills_01/A_M_Y_BevHills_01.max</file>
+		
+		<file>Ped_Models/A_M_Y_BevHills_02/A_M_Y_BevHills_02.max</file>
+		
+		<file>Ped_Models/A_M_Y_BreakDance_01/A_M_Y_BreakDance_01.max</file>
+		
+		<file>Ped_Models/A_M_Y_BusiCas_01/A_M_Y_BusiCas_01.max</file>
+		
+		<file>Ped_Models/A_M_Y_Business_01/A_M_Y_Business_01.max</file>
+		
+		<file>Ped_Models/A_M_Y_Business_02/A_M_Y_Business_02.max</file>
+		
+		<file>Ped_Models/A_M_Y_Business_03/A_M_Y_Business_03.max</file>
+		
+		<file>Ped_Models/A_M_Y_Cyclist_01/A_M_Y_Cyclist_01-TEST.max</file>
+		
+		<file>Ped_Models/A_M_Y_Cyclist_01/A_M_Y_Cyclist_01.max</file>
+		
+		<file>Ped_Models/A_M_Y_Downtown_01/A_M_Y_Downtown_01.max</file>
+		
+		<file>Ped_Models/A_M_Y_EastSA_01/A_M_Y_EastSA_01.max</file>
+		
+		<file>Ped_Models/A_M_Y_EastSA_02/A_M_Y_EastSA_02.max</file>
+		
+		<file>Ped_Models/A_M_Y_Epsilon_01/A_M_Y_Epsilon_01.max</file>
+		
+		<file>Ped_Models/A_M_Y_Epsilon_02/A_M_Y_Epsilon_02.max</file>
+		
+		<file>Ped_Models/A_M_Y_Gay_01/A_M_Y_Gay_01.max</file>
+		
+		<file>Ped_Models/A_M_Y_Gay_02/A_M_Y_Gay_02.max</file>
+		
+		<file>Ped_Models/A_M_Y_GenAsian01/A_M_Y_GenAsian01.max</file>
+		
+		<file>Ped_Models/A_M_Y_GenBlack01/A_M_Y_GenBlack01.max</file>
+		
+		<file>Ped_Models/A_M_Y_GenBlack01/parts/M_Y_Uptown_01/M_Y_Uptown_01.max</file>
+		
+		<file>Ped_Models/A_M_Y_GenLatino01/A_M_Y_GenLatino01.max</file>
+		
+		<file>Ped_Models/A_M_Y_GenLatino01/parts/M_Y_Domdrug_01/M_Y_Domdrug_01.max</file>
+		
+		<file>Ped_Models/A_M_Y_GenLatino01/parts/M_Y_Domguy_01/M_Y_Domguy_01.max</file>
+		
+		<file>Ped_Models/A_M_Y_GenStreet_01/A_M_Y_Genstreet_01.max</file>
+		
+		<file>Ped_Models/A_M_Y_GenStreet_02/A_M_Y_Genstreet_02.max</file>
+		
+		<file>Ped_Models/A_M_Y_GenWhite01/A_M_Y_GenWhite01.max</file>
+		
+		<file>Ped_Models/A_M_Y_Golfer_01/A_M_Y_Golfer_01.max</file>
+		
+		<file>Ped_Models/A_M_Y_HasJew_01/A_M_Y_Hasjew_01.max</file>
+		
+		<file>Ped_Models/A_M_Y_Hiker_01/A_M_Y_Hiker_01.max</file>
+		
+		<file>Ped_Models/A_M_Y_Hippy_01/A_M_Y_Hippy_01.max</file>
+		
+		<file>Ped_Models/A_M_Y_Hipster_01/A_M_Y_Hipster_01.max</file>
+		
+		<file>Ped_Models/A_M_Y_Hipster_02/A_M_Y_Hipster_02.max</file>
+		
+		<file>Ped_Models/A_M_Y_Hipster_02/A_M_Y_Hipster_02AplhaTEST.max</file>
+		
+		<file>Ped_Models/A_M_Y_Hipster_03/A_M_Y_Hipster_03.max</file>
+		
+		<file>Ped_Models/A_M_Y_indian_01/A_M_Y_indian_01.max</file>
+		
+		<file>Ped_Models/A_M_Y_Jetski_01/A_M_Y_Jetski_01.max</file>
+		
+		<file>Ped_Models/A_M_Y_Ktown_01/A_M_Y_Ktown_01.max</file>
+		
+		<file>Ped_Models/A_M_Y_KTown_02/A_M_Y_Ktown_02.max</file>
+		
+		<file>Ped_Models/A_M_Y_Latino_01/A_M_Y_Latino_01.max</file>
+		
+		<file>Ped_Models/A_M_Y_MethHead_01/A_M_Y_MethHead_01.max</file>
+		
+		<file>Ped_Models/A_M_Y_MexThug_01/A_M_Y_MexThug_01.max</file>
+		
+		<file>Ped_Models/A_M_Y_MotoX_01/A_M_Y_MotoX_01.max</file>
+		
+		<file>Ped_Models/A_M_Y_MotoX_02/A_M_Y_MotoX_02.max</file>
+		
+		<file>Ped_Models/A_M_Y_MusclBeac_01/A_M_Y_MusclBeac_01-test.max</file>
+		
+		<file>Ped_Models/A_M_Y_MusclBeac_01/A_M_Y_MusclBeac_01.max</file>
+		
+		<file>Ped_Models/A_M_Y_MusclBeac_02/A_M_Y_MusclBeac_02.max</file>
+		
+		<file>Ped_Models/A_M_Y_Polynesian_01/A_M_Y_Polynesian_01.max</file>
+		
+		<file>Ped_Models/A_M_Y_RoadCyc_01/A_M_Y_RoadCyc_01.max</file>
+		
+		<file>Ped_Models/A_M_Y_Runner_01/A_M_Y_Runner_01.max</file>
+		
+		<file>Ped_Models/A_M_Y_Runner_02/A_M_Y_Runner_02.max</file>
+		
+		<file>Ped_Models/A_M_Y_Salton_01/A_M_Y_Salton_01.max</file>
+		
+		<file>Ped_Models/A_M_Y_Skater_01/A_M_Y_Skater_01.max</file>
+		
+		<file>Ped_Models/A_M_Y_Skater_02/A_M_Y_Skater_02.max</file>
+		
+		<file>Ped_Models/A_M_Y_SouCent_01/A_M_Y_SouCent_01.max</file>
+		
+		<file>Ped_Models/A_M_Y_SouCent_02/A_M_Y_SouCent_02.max</file>
+		
+		<file>Ped_Models/A_M_Y_SouCent_03/A_M_Y_SouCent_03.max</file>
+		
+		<file>Ped_Models/A_M_Y_SouCent_04/A_M_Y_SouCent_04.max</file>
+		
+		<file>Ped_Models/A_M_Y_StBla_01/A_M_Y_StBla_01.max</file>
+		
+		<file>Ped_Models/A_M_Y_StBla_02/A_M_Y_StBla_02.max</file>
+		
+		<file>Ped_Models/A_M_Y_StLat_01/A_M_Y_StLat_01.max</file>
+		
+		<file>Ped_Models/A_M_Y_StrPunk_01/A_M_Y_StrPunk_01.max</file>
+		
+		<file>Ped_Models/A_M_Y_StWhi_01/A_M_Y_StWhi_01.max</file>
+		
+		<file>Ped_Models/A_M_Y_StWhi_02/A_M_Y_StWhi_02.max</file>
+		
+		<file>Ped_Models/A_M_Y_Sunbathe_01/A_M_Y_Sunbathe_01.max</file>
+		
+		<file>Ped_Models/A_M_Y_Surfer_01/A_M_Y_Surfer_01.max</file>
+		
+		<file>Ped_Models/A_M_Y_VinDouche_01/A_M_Y_VinDouche_01.max</file>
+		
+		<file>Ped_Models/A_M_Y_Vinewood_01/A_M_Y_Vinewood_01.max</file>
+		
+		<file>Ped_Models/A_M_Y_Vinewood_02/A_M_Y_Vinewood_02.max</file>
+		
+		<file>Ped_Models/A_M_Y_Vinewood_03/A_M_Y_Vinewood_03.max</file>
+		
+		<file>Ped_Models/A_M_Y_Vinewood_04/A_M_Y_Vinewood_04.max</file>
+		
+		<file>Ped_Models/A_M_Y_Yoga_01/A_M_Y_Yoga_01.max</file>
+		
+		<file>Ped_Models/G_F_Y_ballas_01/G_F_Y_ballas_01.max</file>
+		
+		<file>Ped_Models/G_F_Y_Families_01/G_F_Y_Families_01.max</file>
+		
+		<file>Ped_Models/G_F_Y_Lost_01/G_F_Y_Lost_01.max</file>
+		
+		<file>Ped_Models/G_F_Y_Vagos_01/G_F_Y_Vagos_01.max</file>
+		
+		<file>Ped_Models/G_M_M_ArmBoss_01/G_M_M_ArmBoss_01.max</file>
+		
+		<file>Ped_Models/G_M_M_ArmGoon_01/G_M_M_ArmGoon_01.max</file>
+		
+		<file>Ped_Models/G_M_M_ArmLieut_01/G_M_M_ArmLieut_01.max</file>
+		
+		<file>Ped_Models/G_M_M_Ballistic_01/G_M_M_Ballistic_01.max</file>
+		
+		<file>Ped_Models/G_M_M_ChemWork_01/G_M_M_ChemWork_01.max</file>
+		
+		<file>Ped_Models/G_M_M_ChiBoss_01/G_M_M_ChiBoss_01.max</file>
+		
+		<file>Ped_Models/G_M_M_ChiCold_01/G_M_M_ChiCold_01.max</file>
+		
+		<file>Ped_Models/G_M_M_ChiGoon_01/G_M_M_ChiGoon_01.max</file>
+		
+		<file>Ped_Models/G_M_M_ChiGoon_02/G_M_M_ChiGoon_02.max</file>
+		
+		<file>Ped_Models/G_M_M_KorBoss_01/G_M_M_KorBoss_01.max</file>
+		
+		<file>Ped_Models/G_M_M_MexBoss_01/G_M_M_MexBoss_01.max</file>
+		
+		<file>Ped_Models/G_M_M_MexBoss_02/G_M_M_MexBoss_02.max</file>
+		
+		<file>Ped_Models/G_M_Y_ArmGoon_02/G_M_Y_ArmGoon_02.max</file>
+		
+		<file>Ped_Models/G_M_Y_Army_01/G_M_Y_Army_01.max</file>
+		
+		<file>Ped_Models/G_M_Y_Asian01/G_M_Y_Asian01.max</file>
+		
+		<file>Ped_Models/G_M_Y_Azteca_01/G_M_Y_Azteca_01.max</file>
+		
+		<file>Ped_Models/G_M_Y_BallaEast_01/G_M_Y_BallaEast_01.max</file>
+		
+		<file>Ped_Models/G_M_Y_BallaOrig_01/G_M_Y_BallaOrig_01.max</file>
+		
+		<file>Ped_Models/G_M_Y_BallaSout_01/G_M_Y_BallaSout_01.max</file>
+		
+		<file>Ped_Models/G_M_Y_Black01/G_M_Y_Black01.max</file>
+		
+		<file>Ped_Models/G_M_Y_FamCA_01/G_M_Y_FamCA_01.max</file>
+		
+		<file>Ped_Models/G_M_Y_FamDNF_01/G_M_Y_FamDNF_01.max</file>
+		
+		<file>Ped_Models/G_M_Y_FamFor_01/G_M_Y_Famfor_01.max</file>
+		
+		<file>Ped_Models/G_M_Y_HazMat_01/G_M_Y_HazMat.max</file>
+		
+		<file>Ped_Models/G_M_Y_Korean_01/G_M_Y_Korean_01.max</file>
+		
+		<file>Ped_Models/G_M_Y_korean_02/G_M_Y_korean_02.max</file>
+		
+		<file>Ped_Models/G_M_Y_KorLieut_01/G_M_Y_KorLieut_01.max</file>
+		
+		<file>Ped_Models/G_M_Y_Latino01/G_M_Y_Latino01.max</file>
+		
+		<file>Ped_Models/G_M_Y_Lost_01/G_M_Y_Lost_01.max</file>
+		
+		<file>Ped_Models/G_M_Y_Lost_01/Old/G_M_Y_Lost_01.max</file>
+		
+		<file>Ped_Models/G_M_Y_Lost_02/G_M_Y_Lost_02.max</file>
+		
+		<file>Ped_Models/G_M_Y_Lost_02/Old/G_M_Y_Lost_02.max</file>
+		
+		<file>Ped_Models/G_M_Y_Lost_03/G_M_Y_Lost_03.max</file>
+		
+		<file>Ped_Models/G_M_Y_MexGoon_01/G_M_Y_Mexgoon_01.max</file>
+		
+		<file>Ped_Models/G_M_Y_MexGoon_02/G_M_Y_MexGoon_02.max</file>
+		
+		<file>Ped_Models/G_M_Y_Mexgoon_03/G_M_Y_Mexgoon_03.max</file>
+		
+		<file>Ped_Models/G_M_Y_PoloGoon_01/G_M_Y_PoloGoon_01.max</file>
+		
+		<file>Ped_Models/G_M_Y_PoloGoon_02/G_M_Y_PoloGoon_02.max</file>
+		
+		<file>Ped_Models/G_M_Y_SalvaBoss_01/G_M_Y_SalvaBoss_01.max</file>
+		
+		<file>Ped_Models/G_M_Y_SalvaGoon_01/G_M_Y_SalvaGoon_01.max</file>
+		
+		<file>Ped_Models/G_M_Y_SalvaGoon_02/G_M_Y_SalvaGoon_02.max</file>
+		
+		<file>Ped_Models/G_M_Y_SalvaGoon_03/G_M_Y_SalvaGoon_03.max</file>
+		
+		<file>Ped_Models/G_M_Y_StrPunk_01/A_M_Y_StrPunk_01.max</file>
+		
+		<file>Ped_Models/G_M_Y_StrPunk_01/G_M_Y_StrPunk_01.max</file>
+		
+		<file>Ped_Models/G_M_Y_StrPunk_01/G_M_Y_StrPunk_01_256.max</file>
+		
+		<file>Ped_Models/G_M_Y_StrPunk_02/G_M_Y_StrPunk_02.max</file>
+		
+		<file>Ped_Models/G_M_Y_White01/G_M_Y_White01.max</file>
+		
+		<file>Ped_Models/HC_Driver/HC_Driver.max</file>
+		
+		<file>Ped_Models/HC_Gunman/HC_Gunman.max</file>
+		
+		<file>Ped_Models/HC_Hacker/HC_Hacker.max</file>
+		
+		<file>Ped_Models/IG_Lazlow/IG_Lazlow.max</file>
+		
+		<file>Ped_Models/MP_F_BankCashier_01/MP_F_BankCashier_01.max</file>
+		
+		<file>Ped_Models/MP_F_BikerChick_01/MP_F_BikerChick_01.max</file>
+		
+		<file>Ped_Models/MP_F_Cop_01/MP_F_Cop_01.max</file>
+		
+		<file>Ped_Models/MP_F_Cop_01/MP_G_F_Cop_01.max</file>
+		
+		<file>Ped_Models/MP_F_DeadHooker/MP_F_DeadHooker.max</file>
+		
+		<file>Ped_Models/MP_F_Freemode_01/MP_F_Freemode_01.max</file>
+		
+		<file>Ped_Models/MP_F_Misty/MP_F_Misty_01.max</file>
+		
+		<file>Ped_Models/MP_F_StripperLite/MP_F_StripperLite.max</file>
+		
+		<file>Ped_Models/MP_G_BossFamily_01/MP_G_BossFamily_01.max</file>
+		
+		<file>Ped_Models/MP_G_BossLost_01/MP_G_BossLost_01.max</file>
+		
+		<file>Ped_Models/MP_G_BossLost_01/Old/MP_G_BossLost_01/MP_G_BossLost_01.max</file>
+		
+		<file>Ped_Models/MP_G_BossVagos_01/MP_G_BossVagos_01.max</file>
+		
+		<file>Ped_Models/MP_G_F_Biker_01/MP_G_F_Biker_01.max</file>
+		
+		<file>Ped_Models/MP_G_F_Biker_01/MP_G_F_Mexican_01.max</file>
+		
+		<file>Ped_Models/MP_G_F_Cop_01/MP_G_F_Cop_01.max</file>
+		
+		<file>Ped_Models/MP_G_F_Mexican_01/MP_G_F_Mexican_01.max</file>
+		
+		<file>Ped_Models/MP_G_F_Vagos_01/MP_G_F_Mexican_01.max</file>
+		
+		<file>Ped_Models/MP_G_F_Vagos_01/MP_G_F_Vagos_01.max</file>
+		
+		<file>Ped_Models/MP_G_M_Biker_01/MP_G_M_Biker_01.max</file>
+		
+		<file>Ped_Models/MP_G_M_Biker_01/MP_G_M_Biker_01_morphed.max</file>
+		
+		<file>Ped_Models/MP_G_M_Biker_01/old_proxy/MP_G_M_Biker_01.max</file>
+		
+		<file>Ped_Models/MP_G_M_Black_01/MP_G_M_Black_01.max</file>
+		
+		<file>Ped_Models/MP_G_M_Chinese_01/MP_G_M_Chinese_01.max</file>
+		
+		<file>Ped_Models/MP_G_M_Mexican_01/MP_G_M_Mexican_01.max</file>
+		
+		<file>Ped_Models/MP_G_M_Pros_01/MP_G_M_Pros_01.max</file>
+		
+		<file>Ped_Models/MP_G_M_Vagos_01/MP_G_M_Mexican_01.max</file>
+		
+		<file>Ped_Models/MP_G_M_Vagos_01/MP_G_M_Vagos_01.max</file>
+		
+		<file>Ped_Models/MP_HeadTargets/MP_HeadTargets.max</file>
+		
+		<file>Ped_Models/MP_M_AirCtrl/MP_M_AirCtrl.max</file>
+		
+		<file>Ped_Models/MP_M_Carsales_01/MP_M_Carsales_01.max</file>
+		
+		<file>Ped_Models/MP_M_Chauffeur/MP_M_Chauffeur.max</file>
+		
+		<file>Ped_Models/MP_M_Claude_01/MP_M_Claude_01.max</file>
+		
+		<file>Ped_Models/MP_M_Cop_01/MP_M_Cop_01.max</file>
+		
+		<file>Ped_Models/MP_M_CopTrain_01/MP_M_CopTrain_01.max</file>
+		
+		<file>Ped_Models/MP_M_CoreyParker/MP_M_CoreyParker.max</file>
+		
+		<file>Ped_Models/MP_M_DeadBiker_01/MP_M_DeadBiker_01.max</file>
+		
+		<file>Ped_Models/MP_M_DirtyFib_01/MP_M_DirtyFib_01.max</file>
+		
+		<file>Ped_Models/MP_M_EdgarMitch_01/MP_M_EdgarMitch_01.max</file>
+		
+		<file>Ped_Models/MP_M_ExArmy_01/MP_M_ExArmy_01.max</file>
+		
+		<file>Ped_Models/MP_M_Exbiker_01/MP_M_Exbiker_01.max</file>
+		
+		<file>Ped_Models/MP_M_Exbiker_01/U_M_O_Exbiker_01.max</file>
+		
+		<file>Ped_Models/MP_M_FamDD_01/MP_M_FamDD_01.max</file>
+		
+		<file>Ped_Models/MP_M_FIBSec_01/MP_M_FIBSec_01.max</file>
+		
+		<file>Ped_Models/MP_M_FredMendez/MP_M_FredMendez.max</file>
+		
+		<file>Ped_Models/MP_M_Freemode_01/MP_M_Freemode_01.max</file>
+		
+		<file>Ped_Models/MP_M_GenWit_01/MP_M_GenWit_01.max</file>
+		
+		<file>Ped_Models/MP_M_LostLeiu/MP_M_LostLeiu.max</file>
+		
+		<file>Ped_Models/MP_M_LostLieut_01/MP_M_LostLeiu.max</file>
+		
+		<file>Ped_Models/MP_M_LostLieut_01/MP_M_LostLieut_01.max</file>
+		
+		<file>Ped_Models/MP_M_LostMech/MP_M_LostMech.max</file>
+		
+		<file>Ped_Models/MP_M_LostPres_01/MP_M_LostPres_01.max</file>
+		
+		<file>Ped_Models/MP_M_LostPres_01/U_M_Y_LostPres_01.max</file>
+		
+		<file>Ped_Models/MP_M_LostPresAlt/MP_M_LostPresAlt.max</file>
+		
+		<file>Ped_Models/MP_M_LostPresCity/MP_M_LostPresCity.max</file>
+		
+		<file>Ped_Models/MP_M_LostTut_01/MP_M_LostTut_01.max</file>
+		
+		<file>Ped_Models/MP_M_ShopKeep_01/MP_M_ShopKeep_01.max</file>
+		
+		<file>Ped_Models/MP_M_VagLieut_01/MP_M_VagLieut_01.max</file>
+		
+		<file>Ped_Models/MP_M_VagosLieu/MP_M_VagosLieu.max</file>
+		
+		<file>Ped_Models/MP_M_VagosThug_01/MP_M_VagosThug_01.max</file>
+		
+		<file>Ped_Models/MP_M_VIP/MP_M_VIP.max</file>
+		
+		<file>Ped_Models/MP_PrisonGuard_01/MP_PrisonGuard_01.max</file>
+		
+		<file>Ped_Models/P_AnimTest/P_AnimTest.max</file>
+		
+		<file>Ped_Models/P_M_One/P_M_One.max</file>
+		
+		<file>Ped_Models/P_M_Two/P_M_Two.max</file>
+		
+		<file>Ped_Models/P_M_Zero/P_M_Zero SUIT ONLY.max</file>
+		
+		<file>Ped_Models/P_M_Zero/P_M_Zero.max</file>
+		
+		<file>Ped_Models/P_M_Zero/P_M_ZeroERIK.max</file>
+		
+		<file>Ped_Models/P_M_Zero/P_M_ZeroERIK2.max</file>
+		
+		<file>Ped_Models/P_M_Zero/SingleMeshMan.max</file>
+		
+		<file>Ped_Models/Player_MemTest_01/Player_MemTest_01.max</file>
+		
+		<file>Ped_Models/Player_MemTest_02/Player_MemTest_02.max</file>
+		
+		<file>Ped_Models/Player_MemTest_03/Player_MemTest_03.max</file>
+		
+		<file>Ped_Models/Player_TechTest/player_techtest.max</file>
+		
+		<file>Ped_Models/S_F_M_Fembarber/S_F_M_Fembarber.max</file>
+		
+		<file>Ped_Models/S_F_M_FIBOffice_01/S_F_M_FIBOffice_01.max</file>
+		
+		<file>Ped_Models/S_F_M_Maid_01/S_F_M_MAID_01.max</file>
+		
+		<file>Ped_Models/S_F_M_Maid_01/S_F_M_MAID_02.max</file>
+		
+		<file>Ped_Models/S_F_M_Maid_02/S_F_M_MAID_02.max</file>
+		
+		<file>Ped_Models/S_F_M_Snowcop_02/S_F_M_Snowcop_02.max</file>
+		
+		<file>Ped_Models/S_F_M_Sweatshop_01/S_F_M_Sweatshop_01.max</file>
+		
+		<file>Ped_Models/S_F_O_Maid_01/S_F_O_Maid_01.max</file>
+		
+		<file>Ped_Models/S_F_Y_AirHostess_01/S_F_Y_Airhostess_01.max</file>
+		
+		<file>Ped_Models/S_F_Y_Bartender_01/S_F_Y_Bartender_01.max</file>
+		
+		<file>Ped_Models/S_F_Y_Baywatch_01/S_F_Y_Baywatch_01.max</file>
+		
+		<file>Ped_Models/S_F_Y_Cop_01/S_F_Y_Cop_01.max</file>
+		
+		<file>Ped_Models/S_F_Y_Doctor_01/S_F_Y_Doctor_01.max</file>
+		
+		<file>Ped_Models/S_F_Y_Factory_01/S_F_Y_Factory_01.max</file>
+		
+		<file>Ped_Models/S_F_Y_Hooker_01/S_F_Y_Hooker_01.max</file>
+		
+		<file>Ped_Models/S_F_Y_Hooker_02/S_F_Y_Hooker_02.max</file>
+		
+		<file>Ped_Models/S_F_Y_Hooker_03/S_F_Y_Hooker_03.max</file>
+		
+		<file>Ped_Models/S_F_Y_Migrant_01/S_F_Y_Migrant_01.max</file>
+		
+		<file>Ped_Models/S_F_Y_Migrant_01/S_F_Y_Migrant_01_nocloth.max</file>
+		
+		<file>Ped_Models/S_F_Y_Nurse01/S_F_Y_Nurse01.max</file>
+		
+		<file>Ped_Models/S_F_Y_Parkranger_01/S_F_Y_Parkranger_01.max</file>
+		
+		<file>Ped_Models/S_F_Y_Ranger_01/S_F_Y_Parkranger_01.max</file>
+		
+		<file>Ped_Models/S_F_Y_Ranger_01/S_F_Y_Ranger_01.max</file>
+		
+		<file>Ped_Models/S_F_Y_Scrubs_01/S_F_Y_Scrubs_01.max</file>
+		
+		<file>Ped_Models/S_F_Y_Sheriff_01/S_F_Y_Sheriff_01.max</file>
+		
+		<file>Ped_Models/S_F_Y_Snowcop_01/S_F_Y_Snowcop_01.max</file>
+		
+		<file>Ped_Models/S_F_Y_Stripper_01/S_F_Y_Stripper_01-brig.max</file>
+		
+		<file>Ped_Models/S_F_Y_Stripper_01/S_F_Y_Stripper_01.max</file>
+		
+		<file>Ped_Models/S_F_Y_Stripper_01/working/OLD_STRIPPER_FILE/S_F_Y_Stripper_01/S_F_Y_Stripper_01.max</file>
+		
+		<file>Ped_Models/S_F_Y_Stripper_02/S_F_Y_Stripper_02.max</file>
+		
+		<file>Ped_Models/S_F_Y_Stripper_02/S_F_Y_Stripper_02_BRIG.max</file>
+		
+		<file>Ped_Models/S_F_Y_StripperLite/S_F_Y_StripperLite.max</file>
+		
+		<file>Ped_Models/S_F_Y_Sweatshop_01/S_F_Y_Sweatshop_01.max</file>
+		
+		<file>Ped_Models/S_M_M_AmmuCountry/S_M_M_AmmuCountry.max</file>
+		
+		<file>Ped_Models/S_M_M_Armoured_01/MP_S_M_Armoured_01.max</file>
+		
+		<file>Ped_Models/S_M_M_Armoured_01/S_M_M_Armoured_01.max</file>
+		
+		<file>Ped_Models/S_M_M_Armoured_02/S_M_M_Armoured_02.max</file>
+		
+		<file>Ped_Models/S_M_M_Autoshop_01/S_M_M_Autoshop_01.max</file>
+		
+		<file>Ped_Models/S_M_M_AutoShop_02/S_M_M_AutoShop_02.max</file>
+		
+		<file>Ped_Models/S_M_M_Bouncer_01/S_M_M_Bouncer_01.max</file>
+		
+		<file>Ped_Models/S_M_M_ChemSec_01/Old_Proxy/S_M_M_ChemSec_01.max</file>
+		
+		<file>Ped_Models/S_M_M_ChemSec_01/S_M_M_ChemSec_01.max</file>
+		
+		<file>Ped_Models/S_M_M_ChemSec_01/U_M_M_ChemSec_01.max</file>
+		
+		<file>Ped_Models/S_M_M_CIASec_01/S_M_M_CIASec_01.max</file>
+		
+		<file>Ped_Models/S_M_M_CntryBar_01/S_M_M_CntryBar_01.max</file>
+		
+		<file>Ped_Models/S_M_M_Courier_01/S_M_M_Courier_01.max</file>
+		
+		<file>Ped_Models/S_M_M_Delivery01/parts/M_Y_PIndus_01/M_Y_PIndus_01.max</file>
+		
+		<file>Ped_Models/S_M_M_Delivery01/S_M_M_Delivery01.max</file>
+		
+		<file>Ped_Models/S_M_M_DockWork_01/S_M_M_DockWork_01.max</file>
+		
+		<file>Ped_Models/S_M_M_DockWork_01/S_M_M_DockWork_03.max</file>
+		
+		<file>Ped_Models/S_M_M_DockWork_02/S_M_M_DockWork_02.max</file>
+		
+		<file>Ped_Models/S_M_M_DockWork_03/S_M_M_DockWork_03.max</file>
+		
+		<file>Ped_Models/S_M_M_Doctor_01/S_M_M_Doctor_01.max</file>
+		
+		<file>Ped_Models/S_M_M_FIBOffice_01/S_M_M_FIBOffice_01.max</file>
+		
+		<file>Ped_Models/S_M_M_FIBOffice_02/S_M_M_FIBOffice_02.max</file>
+		
+		<file>Ped_Models/S_M_M_Gaffer_01/S_M_M_Gaffer_01.max</file>
+		
+		<file>Ped_Models/S_M_M_Gardener01/S_M_M_Gardener01.max</file>
+		
+		<file>Ped_Models/S_M_M_Gardener_01/S_M_M_Gardener_01.max</file>
+		
+		<file>Ped_Models/S_M_M_GenDel_01/S_M_M_GenDel_01.max</file>
+		
+		<file>Ped_Models/S_M_M_HairDress_01/S_M_M_HairDress_01.max</file>
+		
+		<file>Ped_Models/S_M_M_HighSec_01/S_M_M_HighSec_01.max</file>
+		
+		<file>Ped_Models/S_M_M_HighSec_02/S_M_M_HighSec_02.max</file>
+		
+		<file>Ped_Models/S_M_M_Janitor/S_M_M_Janitor.max</file>
+		
+		<file>Ped_Models/S_M_M_LatHandy_01/S_M_M_LatHandy_01.max</file>
+		
+		<file>Ped_Models/S_M_M_LifeInvad_01/S_M_M_LifeInvad_01.max</file>
+		
+		<file>Ped_Models/S_M_M_Linecook/S_M_M_Linecook.max</file>
+		
+		<file>Ped_Models/S_M_M_LSMetro_01/S_M_M_LSMetro_01.max</file>
+		
+		<file>Ped_Models/S_M_M_Mariachi_01/S_M_M_Mariachi_01.max</file>
+		
+		<file>Ped_Models/S_M_M_Marine_01/S_M_M_Marine_01.max</file>
+		
+		<file>Ped_Models/S_M_M_Marine_02/S_M_M_Marine_02.max</file>
+		
+		<file>Ped_Models/S_M_M_Migrant_01/S_M_M_Migrant_01.max</file>
+		
+		<file>Ped_Models/S_M_M_Migrant_01/S_M_M_Migrant_01_256.max</file>
+		
+		<file>Ped_Models/S_M_M_MovAlien_01/S_M_M_MovAlien_01.max</file>
+		
+		<file>Ped_Models/S_M_M_MovSpace_01/S_M_M_MovSpace_01.max</file>
+		
+		<file>Ped_Models/S_M_M_MP_VIP/S_M_M_MP_VIP.max</file>
+		
+		<file>Ped_Models/S_M_M_Paramedic_01/S_M_M_Paramedic_01.max</file>
+		
+		<file>Ped_Models/S_M_M_Pilot_01/S_M_M_Pilot_01.max</file>
+		
+		<file>Ped_Models/S_M_M_Pilot_02/S_M_M_Pilot_02.max</file>
+		
+		<file>Ped_Models/S_M_M_postal_01/S_M_M_Postal_01.max</file>
+		
+		<file>Ped_Models/S_M_M_Postal_02/S_M_M_Postal_02.max</file>
+		
+		<file>Ped_Models/S_M_M_PrisGuard_01/S_M_M_PrisGuard_01.max</file>
+		
+		<file>Ped_Models/S_M_M_ProlSec_01/S_M_M_ProlSec_01.max</file>
+		
+		<file>Ped_Models/S_M_M_SCBarber/S_M_M_SCBarber.max</file>
+		
+		<file>Ped_Models/S_M_M_Scientist_01/S_M_M_Scientist_01.max</file>
+		
+		<file>Ped_Models/S_M_M_Security_01/S_M_M_Security_01.max</file>
+		
+		<file>Ped_Models/S_M_M_Snowcop_01/S_M_M_Snowcop_01.max</file>
+		
+		<file>Ped_Models/S_M_M_StrPerf_01/proxy/S_M_M_StrPerf_01.max</file>
+		
+		<file>Ped_Models/S_M_M_StrPerf_01/S_M_M_StrPerf_01.max</file>
+		
+		<file>Ped_Models/S_M_M_StrPreach_01/S_M_M_StrPreach_01.max</file>
+		
+		<file>Ped_Models/S_M_M_StrVend_01/S_M_M_StrVend_01.max</file>
+		
+		<file>Ped_Models/S_M_M_Taxidriver01/S_M_M_Taxidriver01.max</file>
+		
+		<file>Ped_Models/S_M_M_Trucker_01/S_M_M_Trucker_01.max</file>
+		
+		<file>Ped_Models/S_M_M_UPS_01/S_M_M_UPS_01.max</file>
+		
+		<file>Ped_Models/S_M_M_UPS_02/S_M_M_UPS_02.max</file>
+		
+		<file>Ped_Models/S_M_O_Busker_01/S_M_O_Busker_01.max</file>
+		
+		<file>Ped_Models/S_M_O_Snowcop_01/S_M_O_Snowcop_01.max</file>
+		
+		<file>Ped_Models/S_M_Y_Airworker/S_M_Y_Airworker.max</file>
+		
+		<file>Ped_Models/S_M_Y_AmmuCity_01/S_M_Y_AmmuCity_01.max</file>
+		
+		<file>Ped_Models/S_M_Y_ArmyMech_01/S_M_Y_ArmyMech_01.max</file>
+		
+		<file>Ped_Models/S_M_Y_Autopsy_01/S_M_Y_Autopsy_01.max</file>
+		
+		<file>Ped_Models/S_M_Y_Barman_01/S_M_Y_Barman_01.max</file>
+		
+		<file>Ped_Models/S_M_Y_BayWatch_01/S_M_Y_Baywatch_01.max</file>
+		
+		<file>Ped_Models/S_M_Y_BlackOps_01/S_M_Y_BlackOps_01.max</file>
+		
+		<file>Ped_Models/S_M_Y_BlackOps_02/S_M_Y_BlackOps_02.max</file>
+		
+		<file>Ped_Models/S_M_Y_BlackOps_02/S_M_Y_BlackOps_02_test.max</file>
+		
+		<file>Ped_Models/S_M_Y_BUSBOY_01/S_M_Y_Busboy_01.max</file>
+		
+		<file>Ped_Models/S_M_Y_Chef_01/S_M_Y_Chef_01.max</file>
+		
+		<file>Ped_Models/S_M_Y_Cia_01/S_M_Y_Cia_01.max</file>
+		
+		<file>Ped_Models/S_M_Y_Cia_01/U_M_Y_Cia_01.max</file>
+		
+		<file>Ped_Models/S_M_Y_Clown_01/S_M_Y_Clown_01.max</file>
+		
+		<file>Ped_Models/S_M_Y_Construct_01/S_M_Y_Construct_01.max</file>
+		
+		<file>Ped_Models/S_M_Y_Construct_02/S_M_Y_Construct_02.max</file>
+		
+		<file>Ped_Models/S_M_Y_Cop/S_M_Y_Cop.max</file>
+		
+		<file>Ped_Models/S_M_Y_Cop_01/S_M_Y_Cop_01.max</file>
+		
+		<file>Ped_Models/S_M_Y_CopCountry_01/S_M_Y_CopCountry_01.max</file>
+		
+		<file>Ped_Models/S_M_Y_CopCountry_1/S_M_Y_CopCountry_01.max</file>
+		
+		<file>Ped_Models/S_M_Y_CopCountry_1/S_M_Y_CopCountry_1.max</file>
+		
+		<file>Ped_Models/S_M_Y_CopTrooper_01/S_M_Y_CopTrooper_01.max</file>
+		
+		<file>Ped_Models/S_M_Y_CopTrooper_1/S_M_Y_CopTrooper_01.max</file>
+		
+		<file>Ped_Models/S_M_Y_CopTrooper_1/S_M_Y_CopTrooper_1.max</file>
+		
+		<file>Ped_Models/S_M_Y_Dealer_01/S_M_Y_Dealer_01.max</file>
+		
+		<file>Ped_Models/S_M_Y_DockWork_01/S_M_Y_DockWork_01.max</file>
+		
+		<file>Ped_Models/S_M_Y_Doorman_01/S_M_Y_Doorman_01.max</file>
+		
+		<file>Ped_Models/S_M_Y_Factory_01/S_M_Y_Factory_01.max</file>
+		
+		<file>Ped_Models/S_M_Y_FIBAgent_01/S_M_Y_FIBAgent_01.max</file>
+		
+		<file>Ped_Models/S_M_Y_Fireman/S_M_Y_fireman.max</file>
+		
+		<file>Ped_Models/S_M_Y_Fireman_01/S_M_Y_Fireman_01-old skel.max</file>
+		
+		<file>Ped_Models/S_M_Y_Fireman_01/S_M_Y_Fireman_01.max</file>
+		
+		<file>Ped_Models/S_M_Y_Garbage/S_M_Y_Garbage.max</file>
+		
+		<file>Ped_Models/S_M_Y_Grip_01/S_M_Y_Grip_01.max</file>
+		
+		<file>Ped_Models/S_M_Y_Hazmat_01/S_M_Y_Hazmat_01.max</file>
+		
+		<file>Ped_Models/S_M_Y_Hazmat_02/S_M_Y_Hazmat_02.max</file>
+		
+		<file>Ped_Models/S_M_Y_HwayCop_01/S_M_Y_HwayCop_01.max</file>
+		
+		<file>Ped_Models/S_M_Y_Marine_01/S_M_Y_Marine_01.max</file>
+		
+		<file>Ped_Models/S_M_Y_Marine_02/S_M_Y_Marine_02.max</file>
+		
+		<file>Ped_Models/S_M_Y_Marine_03/S_M_Y_Marine_03.max</file>
+		
+		<file>Ped_Models/S_M_Y_Mime/S_M_Y_Mime.max</file>
+		
+		<file>Ped_Models/S_M_Y_PestCont_01/S_M_Y_PestCont_01.max</file>
+		
+		<file>Ped_Models/S_M_Y_Pilot_01/S_M_Y_Pilot_01.max</file>
+		
+		<file>Ped_Models/S_M_Y_PMedic01/S_M_Y_PMedic01.max</file>
+		
+		<file>Ped_Models/S_M_Y_PrisMuscl_01/S_M_Y_PrisMuscl_01.max</file>
+		
+		<file>Ped_Models/S_M_Y_Prisoner_01/S_M_Y_Prisoner_01.max</file>
+		
+		<file>Ped_Models/S_M_Y_Ranger_01/S_M_Y_Ranger_01.max</file>
+		
+		<file>Ped_Models/S_M_Y_Robber_01/S_M_Y_Robber_01.max</file>
+		
+		<file>Ped_Models/S_M_Y_Sanitation01/S_M_Y_Sanitation01.max</file>
+		
+		<file>Ped_Models/S_M_Y_Scrubs_01/S_M_Y_Scrubs_01.max</file>
+		
+		<file>Ped_Models/S_M_Y_Sheriff_01/S_M_Y_Sheriff_01.max</file>
+		
+		<file>Ped_Models/S_M_Y_SnowFBI_01/S_M_Y_SnowFBI_01.max</file>
+		
+		<file>Ped_Models/S_M_Y_StrVend_01/S_M_Y_StrVend_01.max</file>
+		
+		<file>Ped_Models/S_M_Y_SubConst_01/S_M_Y_SubConst_01.max</file>
+		
+		<file>Ped_Models/S_M_Y_Swat_01/S_M_Y_Swat_01.max</file>
+		
+		<file>Ped_Models/S_M_Y_USCG_01/S_M_Y_USCG_01.max</file>
+		
+		<file>Ped_Models/S_M_Y_Valet_01/S_M_Y_Valet_01.max</file>
+		
+		<file>Ped_Models/S_M_Y_Waiter_01/S_M_Y_Waiter_01.max</file>
+		
+		<file>Ped_Models/S_M_Y_WinClean_01/S_M_Y_WinClean_01.max</file>
+		
+		<file>Ped_Models/S_M_Y_XMech_01/S_M_Y_XMech_01.max</file>
+		
+		<file>Ped_Models/S_M_Y_XMech_02/S_M_Y_XMech_02.max</file>
+		
+		<file>Ped_Models/SUPERLOD/SLOD_bird.max</file>
+		
+		<file>Ped_Models/SUPERLOD/SLOD_human.max</file>
+		
+		<file>Ped_Models/SUPERLOD/SLOD_human_streamlined.max</file>
+		
+		<file>Ped_Models/SUPERLOD/SLOD_large_quadped.max</file>
+		
+		<file>Ped_Models/SUPERLOD/SLOD_small_quadped.max</file>
+		
+		<file>Ped_Models/SUPERLOD/SUPERLOD.max</file>
+		
+		<file>Ped_Models/U_C_Chimp/U_C_Chimp.max</file>
+		
+		<file>Ped_Models/U_C_Rhesus/U_C_Rhesus.max</file>
+		
+		<file>Ped_Models/U_F_M_Corpse_01/U_F_M_corpse_01.max</file>
+		
+		<file>Ped_Models/U_F_M_FIBOffice_01/U_F_M_FIBOffice_01.max</file>
+		
+		<file>Ped_Models/U_F_M_Miranda/U_F_M_Miranda.max</file>
+		
+		<file>Ped_Models/U_F_M_ProMourn_01/U_F_M_ProMourn_01.max</file>
+		
+		<file>Ped_Models/U_F_O_MovieStar/U_F_O_MovieStar.max</file>
+		
+		<file>Ped_Models/U_F_O_ProlHost_01/U_F_O_ProlHost_01.max</file>
+		
+		<file>Ped_Models/U_F_Y_ArmyDistract/U_F_Y_ArmyDistract.max</file>
+		
+		<file>Ped_Models/U_F_Y_BikerChic/U_F_Y_BikerChic.max</file>
+		
+		<file>Ped_Models/U_F_Y_COMJane/U_F_Y_COMjane.max</file>
+		
+		<file>Ped_Models/U_F_Y_Corpse_01/U_F_Y_corpse_01.max</file>
+		
+		<file>Ped_Models/U_F_Y_Corpse_02/U_F_Y_Corpse_02.max</file>
+		
+		<file>Ped_Models/U_F_Y_HotPosh_01/U_F_Y_HotPosh_01.max</file>
+		
+		<file>Ped_Models/U_F_Y_JewelAss_01/U_F_Y_JewelAss_01.max</file>
+		
+		<file>Ped_Models/U_F_Y_MDaughter/U_F_Y_MDaughter.max</file>
+		
+		<file>Ped_Models/U_F_Y_Mistress/U_F_Y_Mistress.max</file>
+		
+		<file>Ped_Models/U_F_Y_PoppyMich/U_F_Y_PoppyMich.max</file>
+		
+		<file>Ped_Models/U_F_Y_PoppyMich/U_M_Y_PoppyMich01.max</file>
+		
+		<file>Ped_Models/U_F_Y_Princess/U_F_Y_Princess.max</file>
+		
+		<file>Ped_Models/U_F_Y_Spyactress/U_F_Y_Spyactress.max</file>
+		
+		<file>Ped_Models/U_M_M_AlDiNapoli/U_M_M_AlDiNapoli.max</file>
+		
+		<file>Ped_Models/U_M_M_BankMan/U_M_M_BankMan.max</file>
+		
+		<file>Ped_Models/U_M_M_BikeHire_01/U_M_M_BikeHire_01.max</file>
+		
+		<file>Ped_Models/U_M_M_ChemSec_01/U_M_M_ChemSec_01.max</file>
+		
+		<file>Ped_Models/U_M_M_Crewsuits_01/U_M_M_Crewsuits_01.max</file>
+		
+		<file>Ped_Models/U_M_M_FIBArchitect/U_M_M_FIBArchitect.max</file>
+		
+		<file>Ped_Models/U_M_M_FIBOffice_01/U_M_M_FIBOffice_01.max</file>
+		
+		<file>Ped_Models/U_M_M_Filmdirector/U_M_M_Filmdirector.max</file>
+		
+		<file>Ped_Models/U_M_M_GlenStank_01/U_M_M_GlenStank_01 ET.max</file>
+		
+		<file>Ped_Models/U_M_M_GlenStank_01/U_M_M_GlenStank_01.max</file>
+		
+		<file>Ped_Models/U_M_M_Griff_01/U_M_M_Griff_01.max</file>
+		
+		<file>Ped_Models/U_M_M_HiredGun_01/U_M_M_HiredGun_01.max</file>
+		
+		<file>Ped_Models/U_M_M_Jesus_01/U_M_M_Jesus_01.max</file>
+		
+		<file>Ped_Models/U_M_M_JewelSec_01/U_M_M_JewelSec_01.max</file>
+		
+		<file>Ped_Models/U_M_M_JewelThief/U_M_M_JewelThief.max</file>
+		
+		<file>Ped_Models/U_M_M_MrsAHusb_01/U_M_M_MrsAHusb_01.max</file>
+		
+		<file>Ped_Models/U_M_M_PartyTarget/U_M_M_PartyTarget.max</file>
+		
+		<file>Ped_Models/U_M_M_ProlSec_01/U_M_M_ProlSec_01.max</file>
+		
+		<file>Ped_Models/U_M_M_ProMourn_01/U_M_M_ProMourn_01.max</file>
+		
+		<file>Ped_Models/U_M_M_RivalPap/U_M_M_RivalPap.max</file>
+		
+		<file>Ped_Models/U_M_M_RobbieNails/U_M_M_RobbieNails.max</file>
+		
+		<file>Ped_Models/U_M_M_Spyactor/U_M_M_Spyactor.max</file>
+		
+		<file>Ped_Models/U_M_M_Spyvillain/U_M_M_Spyvillain.max</file>
+		
+		<file>Ped_Models/U_M_M_WillyFist/U_M_M_WillyFist.max</file>
+		
+		<file>Ped_Models/U_M_O_Exbiker_01/U_M_O_Exbiker_01.max</file>
+		
+		<file>Ped_Models/U_M_O_FinGuru_01/U_M_O_FinGuru_01.max</file>
+		
+		<file>Ped_Models/U_M_Y_ArchGayLover/U_M_Y_ArchGayLover.max</file>
+		
+		<file>Ped_Models/U_M_Y_BabyD/U_M_Y_BabyD.max</file>
+		
+		<file>Ped_Models/U_M_Y_Baygor/U_M_Y_Baygor.max</file>
+		
+		<file>Ped_Models/U_M_Y_BioHeli_01/U_M_Y_BioHeli_01.max</file>
+		
+		<file>Ped_Models/U_M_Y_Brad/U_M_Y_Brad.max</file>
+		
+		<file>Ped_Models/U_M_Y_Brucie/U_M_Y_Brucie.max</file>
+		
+		<file>Ped_Models/U_M_Y_Burgerdrug_01/U_M_Y_Burgerdrug_01.max</file>
+		
+		<file>Ped_Models/U_M_Y_Cia_01/U_M_Y_Cia_01.max</file>
+		
+		<file>Ped_Models/U_M_Y_FIBMugger_01/U_M_Y_FIBMugger_01.max</file>
+		
+		<file>Ped_Models/U_M_Y_GunVend_01/U_M_Y_GunVend_01.max</file>
+		
+		<file>Ped_Models/U_M_Y_Hippie_01/U_M_Y_Hippie_01.max</file>
+		
+		<file>Ped_Models/U_M_Y_ImpoRage/U_M_Y_ImpoRage.max</file>
+		
+		<file>Ped_Models/U_M_Y_LostPres_01/U_M_Y_LostPres_01.max</file>
+		
+		<file>Ped_Models/U_M_Y_Mani/U_M_Y_Mani.max</file>
+		
+		<file>Ped_Models/U_M_Y_MilitaryBum/U_M_Y_MilitaryBum.max</file>
+		
+		<file>Ped_Models/U_M_Y_MPPros_01/U_M_Y_MPPros_13.max</file>
+		
+		<file>Ped_Models/U_M_Y_MSon/U_M_Y_MSon.max</file>
+		
+		<file>Ped_Models/U_M_Y_Mugger_01/U_M_Y_Mugger_01.max</file>
+		
+		<file>Ped_Models/U_M_Y_Paparazzi/U_M_Y_Paparazzi.max</file>
+		
+		<file>Ped_Models/U_M_Y_Party_01/U_M_Y_Party.max</file>
+		
+		<file>Ped_Models/U_M_Y_Party_01/U_M_Y_Party_01.max</file>
+		
+		<file>Ped_Models/U_M_Y_Pogo_01/U_M_Y_Pogo_01.max</file>
+		
+		<file>Ped_Models/U_M_Y_PoppyMich/U_M_Y_PoppyMich01.max</file>
+		
+		<file>Ped_Models/U_M_Y_Prisoner_01/U_M_Y_Prisoner_01.max</file>
+		
+		<file>Ped_Models/U_M_Y_ProlDriver_01/U_M_Y_Proldriver_01.max</file>
+		
+		<file>Ped_Models/U_M_Y_RSRanger/U_M_Y_RSRanger_01.max</file>
+		
+		<file>Ped_Models/U_M_Y_SBike/U_M_Y_SBike.max</file>
+		
+		<file>Ped_Models/U_M_Y_StagGrm_01/U_M_Y_StagGrm_01.max</file>
+		
+		<file>Ped_Models/U_M_Y_Tattoo_01/U_M_Y_Tattoo_01.max</file>
+		
+		<file>Ped_Models/U_M_Y_Zombie_01/U_M_Y_Zombie_01.max</file>
+		
+		<file>Ped_Models/Z_C_C_BevHills_02/Z_C_C_BevHills_02.max</file>
+		
+		<file>Ped_Models/Z_C_C_Doctor_01/Z_C_C_Doctor_01.max</file>
+		
+		<file>Ped_Models/Z_C_C_Factory_01/Z_C_C_Factory_01.max</file>
+		
+		<file>Ped_Models/Z_C_C_OG_Boss_01/Z_C_C_OG_Boss_01.max</file>
+		
+		<file>Ped_Models/Z_C_C_SalvaGoon_01/Z_C_C_SalvaGoon_01.max</file>
+		
+		<file>Ped_Models/Z_C_C_SkidRow_01/Z_C_C_SkidRow_01.max</file>
+		
+		<file>Ped_Models/Z_F_Y_MatchTest/Z_F_Y_MatchTest.max</file>
+		
+		<file>Ped_Models/Z_PreviewPed/Z_PreviewPed.max</file>
+		
+		<file>Ped_Models/Z_PreviewPed/Z_PrevoewPed.max</file>
+		
+		<file>Ped_Models/Z_Z_16CompTest/Z_Z_16CompTest.max</file>
+		
+		<file>Ped_Models/Z_Z_4HeadTest/Z_Z_4HeadTest.max</file>
+		
+		<file>Ped_Models/Z_Z_BentNormals/Z_Z_BentNormals.max</file>
+		
+		<file>Ped_Models/Z_Z_DetailTest/Z_Z_DetailTest.max</file>
+		
+		<file>Ped_Models/Z_Z_FatTest/player_techtest.max</file>
+		
+		<file>Ped_Models/Z_Z_Female_clothtest/cs_female_clothtest.max</file>
+		
+		<file>Ped_Models/Z_Z_Female_clothtest/Z_Z_Female_clothtest.max</file>
+		
+		<file>Ped_Models/Z_Z_Female_clothtest/Z_Z_Female_clothtest2.max</file>
+		
+		<file>Ped_Models/Z_Z_Female_clothtest/Z_Z_Female_clothtest_Hartest.max</file>
+		
+		<file>Ped_Models/Z_Z_Femalehairtest/ZZ_Femalehairtest.max</file>
+		
+		<file>Ped_Models/Z_Z_Fred/Z_Z_Fred.max</file>
+		
+		<file>Ped_Models/Z_Z_Gang_memtest/Z_Z_Gang_memtest.max</file>
+		
+		<file>Ped_Models/Z_Z_Gang_memtest_3/Z_Z_Gang_memtest_3.max</file>
+		
+		<file>Ped_Models/Z_Z_Gang_memtest_4/Z_Z_Gang_memtest_4.max</file>
+		
+		<file>Ped_Models/Z_Z_Gang_memtest_4HI/Z_Z_Gang_memtest_4HI.max</file>
+		
+		<file>Ped_Models/Z_Z_Gang_memtest_4LO/Z_Z_Gang_memtest_4LO.max</file>
+		
+		<file>Ped_Models/Z_Z_Gang_memtest_S/Z_Z_Gang_memtest_S.max</file>
+		
+		<file>Ped_Models/Z_Z_GTAVHeadTest2/Z_Z_GTAVHeadTest2.max</file>
+		
+		<file>Ped_Models/Z_Z_GTAVHeadTestv10/Z_Z_GTAVHeadTestv10.max</file>
+		
+		<file>Ped_Models/Z_Z_hairscale_test/Z_Z_hairscale_test.max</file>
+		
+		<file>Ped_Models/Z_Z_Hairtest/P_M_Zero.max</file>
+		
+		<file>Ped_Models/Z_Z_Hairtest/Z_Z_HairCosttest.max</file>
+		
+		<file>Ped_Models/Z_Z_Hairtest/Z_Z_Hairtest.max</file>
+		
+		<file>Ped_Models/Z_Z_HeadLookatTest/A_F_Y_Beach_01.max</file>
+		
+		<file>Ped_Models/Z_Z_Heelstest/Z_Z_Heelstest.max</file>
+		
+		<file>Ped_Models/Z_Z_IKTestPed/Z_Z_IKTestPed.max</file>
+		
+		<file>Ped_Models/z_z_lookatTest/Z_Z_lookatTest.max</file>
+		
+		<file>Ped_Models/z_z_lookatTest/Z_Z_lookatTest_1.max</file>
+		
+		<file>Ped_Models/z_z_lookatTest/Z_Z_lookatTest_2.max</file>
+		
+		<file>Ped_Models/z_z_lookatTest/Z_Z_lookatTest_3.max</file>
+		
+		<file>Ped_Models/Z_Z_Malehairtest/Z_Z_Malehairtest.max</file>
+		
+		<file>Ped_Models/Z_Z_MaxHair_01/Z_Z_MaxHair_01.max</file>
+		
+		<file>Ped_Models/Z_Z_MaxHair_02/Z_Z_MaxHair_02.max</file>
+		
+		<file>Ped_Models/Z_Z_MaxPayne/MaxPayne_BonesRenamed.max</file>
+		
+		<file>Ped_Models/Z_Z_MetaTest/Z_Z_MetaTest.max</file>
+		
+		<file>Ped_Models/Z_Z_Mip256/Z_Z_Mip256.max</file>
+		
+		<file>Ped_Models/Z_Z_Mip512/Z_Z_Mip512.max</file>
+		
+		<file>Ped_Models/Z_Z_MPHeadBlend/Z_Z_TestFace.max</file>
+		
+		<file>Ped_Models/Z_Z_MultiBeard/Z_Z_MultiBeard.max</file>
+		
+		<file>Ped_Models/Z_Z_MultiHeadExport_A/Z_Z_MultiHeadExport_A.max</file>
+		
+		<file>Ped_Models/Z_Z_MultiHeadExport_B/Z_Z_MultiHeadExport_B.max</file>
+		
+		<file>Ped_Models/Z_Z_PassFur/Z_Z_PassFur.max</file>
+		
+		<file>Ped_Models/Z_Z_Pipeline/Z_Z_Pipeline.max</file>
+		
+		<file>Ped_Models/Z_Z_RuntimeScale/Z_Z_RuntimeScale.max</file>
+		
+		<file>Ped_Models/Z_Z_Skirttest/Z_Z_Skirttest.max</file>
+		
+		<file>Ped_Models/Z_Z_spectest/Z_Z_testspec.max</file>
+		
+		<file>Ped_Models/Z_Z_TestFace/Z_Z_TestFace.max</file>
+		
+		<file>Ped_Models/Z_Z_TextureTest/Z_Z_TextureTest.max</file>
+		
+		<file>Ped_Models/Z_Z_Tubbs/Z_Z_Tubbs.max</file>
+		
+		<file>Ped_Models/Z_Z_Wilma/Z_Z_Wilma.max</file>
+		
+		<file>Ped_Models/Z_Z_Xbox32Test/Z_Z_Xbox32Test.max</file>
+	</ped_files>
+</BatchPed>

@@ -1,0 +1,22 @@
+<tasks xmlns:cb="urn:ccnet.config.builder">
+	<cb:scope msg_prefix = "[colourise=black]INFO_MSG:"
+			  msg_timeout = "60"
+			  stats_file = "$(RS_ASSETS)\cruisecontrol_builds\codetester\$(build_to_test)\stats.xml"
+			  mods_file = "$(RS_ASSETS)\cruisecontrol_builds\codetester\$(build_to_test)\modifications.xml">
+		
+		<exec executable="cmd.exe" buildArgs='/C echo "$(msg_prefix) *** SYNCING MODIFICATIONS ***"' buildTimeoutSeconds="$(msg_timeout)"/>
+		<exec executable="p4" buildArgs="-p $(gamep4port) -c $(gamep4client) sync $(mods_file)" abortOnFail="true" buildTimeoutSeconds="300"/>  
+		
+		<exec executable="cmd.exe" buildArgs='/C echo "$(msg_prefix) *** POPULATE DB ***"' buildTimeoutSeconds="$(msg_timeout)"/>
+		<exec executable="$(RS_TOOLSBIN)\Statistics\RSG.Statistics.PopulateCaptureStats.exe" 
+			buildArgs="--level $(level) --buildconfig $(build_config) --mods $(mods_file) --file $(stats_file)" baseDirectory="$(base_dir)\$(game)"  
+			description="Populating stats.xml into db"
+			buildTimeoutSeconds="1200"/>
+	
+		<exec executable="cmd.exe" buildArgs='/C echo "$(msg_prefix) *** EMAIL SUBMITTER LIST ***"' buildTimeoutSeconds="$(msg_timeout)"/>
+		<exec executable="$(RS_TOOLSBIN)\ReportGenerator\ReportGenerator.exe" 
+			buildArgs="--level $(level) --reports $(report_name) --nopopups --outputdir C: --skiplevelload" baseDirectory="$(base_dir)\$(game)"  
+			description="Sending email to modifications list"
+			buildTimeoutSeconds="600"/>
+	</cb:scope>
+</tasks>

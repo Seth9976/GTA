@@ -1,0 +1,10 @@
+set ARCHIVE=
+set FILES=
+set ANIM_SAMPLE_LIBS=sample_rmcore %RAGE_SAMPLE_GRCORE_LIBS% sample_cranimation
+set LIBS=%RAGE_AUD_LIBS% %RAGE_CORE_LIBS% event eventtypes %RAGE_PH_LIBS%
+set LIBS=%LIBS% rmptfx
+set XPROJ=%RAGE_DIR%\base\src %RAGE_DIR%\base\samples %RAGE_DIR%\suite\src %RAGE_DIR%\suite\samples %RAGE_DIR%\migrate\src
+set TESTERS=sample_basic sample_anim
+set LIBS_sample_basic=%LIBS% %RAGE_GFX_LIBS%
+set LIBS_sample_anim=%LIBS% %ANIM_SAMPLE_LIBS% %RAGE_CR_LIBS% %RAGE_SUITE_CR_LIBS% %RAGE_GFX_LIBS%
+set LIBS_sample_animsound=%LIBS_sample_anim% %RAGE_OLD_AUD_LIBS% 

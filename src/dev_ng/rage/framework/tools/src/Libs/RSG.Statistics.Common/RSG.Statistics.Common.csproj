@@ -1,0 +1,467 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{35AE14CC-A3D8-4596-A3E6-CC647ABD885A}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RSG.Statistics.Common</RootNamespace>
+    <AssemblyName>RSG.Statistics.Common</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <NoWarn>
+    </NoWarn>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release-Max|AnyCPU'">
+    <OutputPath>..\..\..\..\..\..\..\..\tools_ng\dcc\current\max2012\plugins\x64\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisIgnoreBuiltInRuleSets>true</CodeAnalysisIgnoreBuiltInRuleSets>
+    <CodeAnalysisIgnoreBuiltInRules>true</CodeAnalysisIgnoreBuiltInRules>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug-Max|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>..\..\..\..\..\..\..\..\tools_ng\dcc\current\max2012\plugins\x64\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisIgnoreBuiltInRuleSets>true</CodeAnalysisIgnoreBuiltInRuleSets>
+    <CodeAnalysisIgnoreBuiltInRules>true</CodeAnalysisIgnoreBuiltInRules>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.ServiceModel.Web" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Async\IAsyncCommandResult.cs" />
+    <Compile Include="BuildConfig.cs" />
+    <Compile Include="Config\IStatisticsConfig.cs" />
+    <Compile Include="Config\IStatsServer.cs" />
+    <Compile Include="Config\IVerticaServer.cs" />
+    <Compile Include="Config\StatisticsConfig.cs" />
+    <Compile Include="Async\AsyncCommandResult.cs" />
+    <Compile Include="Config\StatsServer.cs" />
+    <Compile Include="Config\VerticaServer.cs" />
+    <Compile Include="DateTimeGroupMode.cs" />
+    <Compile Include="DeathmatchSubType.cs" />
+    <Compile Include="DeathmatchVehicleType.cs" />
+    <Compile Include="Dto\Enums\BuildConfigDto.cs" />
+    <Compile Include="Dto\Enums\EnumDto.cs" />
+    <Compile Include="Dto\Enums\FileTypeDto.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Dto\Enums\GameTypeDto.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Dto\Enums\LodLevelDto.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Dto\Enums\MapDrawableLodLevelDto.cs" />
+    <Compile Include="Dto\Enums\PlatformDto.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Dto\Enums\SectionExportSubTaskDto.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Dto\Enums\SpawnPointAvailableModeDto.cs" />
+    <Compile Include="Dto\ExportStats\ComparativeExportStatDto.cs" />
+    <Compile Include="Dto\ExportStats\ComparativeExportStatDtos.cs" />
+    <Compile Include="Dto\ExportStats\ExportUserDtos.cs" />
+    <Compile Include="Dto\ExportStats\ImageBuildStatDto.cs" />
+    <Compile Include="Dto\ExportStats\MapCheckStatDto.cs" />
+    <Compile Include="Dto\ExportStats\MapExportSubStatDto.cs" />
+    <Compile Include="Dto\ExportStats\MapExportStatDto.cs" />
+    <Compile Include="Dto\ExportStats\MapNetworkExportStatDto.cs" />
+    <Compile Include="Dto\ExportStats\SectionExportStatDto.cs" />
+    <Compile Include="Dto\ExportStats\SectionExportSubStatDto.cs" />
+    <Compile Include="Dto\ExportStats\WeeklyExportStatDto.cs" />
+    <Compile Include="Dto\ExportStats\WeeklyExportStatDtos.cs" />
+    <Compile Include="Dto\ExportStats\WeeklySectionExportStatDto.cs" />
+    <Compile Include="Dto\GameAssetStats\MapSectionAggregateStatDto.cs" />
+    <Compile Include="Dto\GameAssetStats\ArchetypeStatDto.cs" />
+    <Compile Include="Dto\GameAssetStats\BasicArchetypeStatDto.cs" />
+    <Compile Include="Dto\GameAssetStats\BasicEntityStatDto.cs" />
+    <Compile Include="Dto\GameAssetStats\BasicRoomStatDto.cs" />
+    <Compile Include="Dto\GameAssetStats\Bundles\ArchetypeStatBundle.cs" />
+    <Compile Include="Dto\GameAssetStats\Bundles\ArchetypeStatBundles.cs" />
+    <Compile Include="Dto\GameAssetStats\Bundles\CollisionPolyStatDto.cs" />
+    <Compile Include="Dto\GameAssetStats\Bundles\DrawableArchetypeStatBundle.cs" />
+    <Compile Include="Dto\GameAssetStats\Bundles\EntityStatBundle.cs" />
+    <Compile Include="Dto\GameAssetStats\Bundles\EntityStatBundles.cs" />
+    <Compile Include="Dto\GameAssetStats\Bundles\FragmentArchetypeStatBundle.cs" />
+    <Compile Include="Dto\GameAssetStats\Bundles\InteriorArchetypeStatBundle.cs" />
+    <Compile Include="Dto\GameAssetStats\Bundles\MapAreaStatBundleDto.cs" />
+    <Compile Include="Dto\GameAssetStats\Bundles\DrawableLodStatDto.cs" />
+    <Compile Include="Dto\GameAssetStats\Bundles\MapSectionAttributeStatDto.cs" />
+    <Compile Include="Dto\GameAssetStats\CarGenStatDtos.cs" />
+    <Compile Include="Dto\GameAssetStats\DrawableArchetypeStatDto.cs" />
+    <Compile Include="Dto\GameAssetStats\EntityStatDto.cs" />
+    <Compile Include="Dto\GameAssetStats\FragmentArchetypeStatDto.cs" />
+    <Compile Include="Dto\GameAssetStats\InteriorArchetypeStatDto.cs" />
+    <Compile Include="Dto\GameAssetStats\LevelStatDto.cs" />
+    <Compile Include="Dto\GameAssetStats\MapSectionStatDto.cs" />
+    <Compile Include="Dto\GameAssetStats\PortalStatDto.cs" />
+    <Compile Include="Dto\GameAssetStats\Bundles\RoomStatBundle.cs" />
+    <Compile Include="Dto\GameAssetStats\Bundles\SimpleArchetypeStatBundle.cs" />
+    <Compile Include="Dto\GameAssetStats\RoomStatDto.cs" />
+    <Compile Include="Dto\GameAssetStats\ShaderStatDto.cs" />
+    <Compile Include="Dto\GameAssetStats\SpawnPointStatDto.cs" />
+    <Compile Include="Dto\GameAssetStats\Bundles\StatedAnimArchetypeStatBundle.cs" />
+    <Compile Include="Dto\GameAssetStats\Bundles\TxdExportStatDto.cs" />
+    <Compile Include="Dto\GameAssetStats\CarGenStatDto.cs" />
+    <Compile Include="Dto\GameAssetStats\Bundles\MapSectionStatBundleDto.cs" />
+    <Compile Include="Dto\GameAssetStats\MapSectionMemoryStatDto.cs" />
+    <Compile Include="Dto\GameAssetStats\MapSectionPlatformStatDto.cs" />
+    <Compile Include="Dto\GameAssetStats\MemoryStatDto.cs" />
+    <Compile Include="Dto\GameAssetStats\SpawnPointStatDtos.cs" />
+    <Compile Include="Dto\GameAssetStats\StatedAnimArchetypeStatDto.cs" />
+    <Compile Include="Dto\GameAssetStats\StreamableStatFetchDto.cs" />
+    <Compile Include="Dto\GameAssetStats\TextureStatDto.cs" />
+    <Compile Include="Dto\GameAssetStats\WantedLevelStatDto.cs" />
+    <Compile Include="Dto\GameAssets\ArchetypeDto.cs" />
+    <Compile Include="Dto\GameAssets\ArchetypeDtos.cs" />
+    <Compile Include="Dto\GameAssets\BuildDto.cs" />
+    <Compile Include="Dto\DtoBase.cs" />
+    <Compile Include="Dto\EntityDtoBase.cs" />
+    <Compile Include="Dto\GameAssets\BuildDtos.cs" />
+    <Compile Include="Dto\GameAssets\Bundles\CharacterPlatformStatBundleDto.cs" />
+    <Compile Include="Dto\GameAssets\Bundles\CharacterStatBundleDto.cs" />
+    <Compile Include="Dto\GameAssets\Bundles\GameAssetPlatformStatBundleDtoBase.cs" />
+    <Compile Include="Dto\GameAssets\Bundles\GameAssetStatBundleDtoBase.cs" />
+    <Compile Include="Dto\GameAssets\Bundles\LevelStatBundleDto.cs" />
+    <Compile Include="Dto\GameAssets\Bundles\MapHierarchyBundleDto.cs" />
+    <Compile Include="Dto\GameAssets\Bundles\ShaderBundleDto.cs" />
+    <Compile Include="Dto\GameAssets\Bundles\ShaderStatBundleDto.cs" />
+    <Compile Include="Dto\GameAssets\Bundles\TextureBundleDto.cs" />
+    <Compile Include="Dto\GameAssets\Bundles\TextureStatBundleDto.cs" />
+    <Compile Include="Dto\GameAssets\Bundles\VehiclePlatformStatBundleDto.cs" />
+    <Compile Include="Dto\GameAssets\Bundles\VehicleStatBundleDto.cs" />
+    <Compile Include="Dto\GameAssets\Bundles\WeaponPlatformStatBundleDto.cs" />
+    <Compile Include="Dto\GameAssets\Bundles\WeaponStatBundleDto.cs" />
+    <Compile Include="Dto\GameAssets\CharacterDto.cs" />
+    <Compile Include="Dto\GameAssets\CharacterDtos.cs" />
+    <Compile Include="Dto\GameAssets\CutsceneDto.cs" />
+    <Compile Include="Dto\GameAssets\CutsceneDtos.cs" />
+    <Compile Include="Dto\GameAssets\EntityDto.cs" />
+    <Compile Include="Dto\GameAssets\EntityDtos.cs" />
+    <Compile Include="Dto\GameAssets\GameAssetDtoBase.cs" />
+    <Compile Include="Dto\GameAssets\GameAssetPlatformStatDtoBase.cs" />
+    <Compile Include="Dto\GameAssets\GameAssetStatDtoBase.cs" />
+    <Compile Include="Dto\GameAssets\LevelDto.cs" />
+    <Compile Include="Dto\GameAssets\LevelDtos.cs" />
+    <Compile Include="Dto\GameAssets\MapAreaDto.cs" />
+    <Compile Include="Dto\GameAssets\MapAreaDtos.cs" />
+    <Compile Include="Dto\GameAssets\MapSectionDto.cs" />
+    <Compile Include="Dto\GameAssets\MapSectionDtos.cs" />
+    <Compile Include="Dto\GameAssets\MissionDto.cs" />
+    <Compile Include="Dto\GameAssets\MissionDtos.cs" />
+    <Compile Include="Dto\GameAssets\RoomDto.cs" />
+    <Compile Include="Dto\GameAssets\RoomDtos.cs" />
+    <Compile Include="Dto\GameAssets\RadioStationDto.cs" />
+    <Compile Include="Dto\GameAssets\RadioStationDtos.cs" />
+    <Compile Include="Dto\GameAssets\ShaderDto.cs" />
+    <Compile Include="Dto\GameAssets\ShaderStatDto.cs" />
+    <Compile Include="Dto\GameAssets\TextureDto.cs" />
+    <Compile Include="Dto\GameAssets\TextureStatDto.cs" />
+    <Compile Include="Dto\GameAssets\VehiclePlatformStatDto.cs" />
+    <Compile Include="Dto\GameAssets\WeaponDto.cs" />
+    <Compile Include="Dto\GameAssets\WeaponDtos.cs" />
+    <Compile Include="Dto\IDto.cs" />
+    <Compile Include="Dto\GameAssets\VehicleDto.cs" />
+    <Compile Include="Dto\GameAssets\VehicleDtos.cs" />
+    <Compile Include="Dto\GameAssets\VehicleStatDto.cs" />
+    <Compile Include="Dto\IDtos.cs" />
+    <Compile Include="Dto\NameHashDto.cs" />
+    <Compile Include="Dto\NameHashDtos.cs" />
+    <Compile Include="Dto\ProfileStats\AggregatedProfileStatValue.cs" />
+    <Compile Include="Dto\ProfileStats\PerUserProfileStatValues.cs" />
+    <Compile Include="Dto\ProfileStats\ProfileStatDefinitionDto.cs" />
+    <Compile Include="Dto\ProfileStats\ProfileStatDto.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Dto\ProfileStats\ProfileStatHistoricalDto.cs" />
+    <Compile Include="Dto\ProfileStats\ProfileStatValue.cs" />
+    <Compile Include="Dto\Reports\ReportParameter.cs" />
+    <Compile Include="Dto\Reports\ReportParameterOption.cs" />
+    <Compile Include="Dto\Reports\ReportPreset.cs" />
+    <Compile Include="Dto\Reports\ReportPresetParameter.cs" />
+    <Compile Include="Dto\SceneXml\Attribute.cs" />
+    <Compile Include="Dto\SceneXml\Parameter.cs" />
+    <Compile Include="Dto\SceneXml\Scene.cs" />
+    <Compile Include="Dto\SceneXml\Material.cs" />
+    <Compile Include="Dto\SceneXml\Object.cs" />
+    <Compile Include="Dto\SceneXml\Texture.cs" />
+    <Compile Include="Dto\SceneXml\TexturePair.cs" />
+    <Compile Include="Dto\SceneXml\TextureUsage.cs" />
+    <Compile Include="GameType.cs" />
+    <Compile Include="Attributes\JsonValuePropertyAttribute.cs" />
+    <Compile Include="FreemodeMissionCategory.cs" />
+    <Compile Include="JobResult.cs" />
+    <Compile Include="MatchType.cs" />
+    <Compile Include="MissionSubType.cs" />
+    <Compile Include="Model\GameAssets\CashPack.cs" />
+    <Compile Include="Model\GameAssets\FriendlyGameAsset.cs" />
+    <Compile Include="Model\GameAssets\GameAsset.cs" />
+    <Compile Include="Model\GameAssets\HistoricalSectionAssetStats.cs" />
+    <Compile Include="Model\GameAssets\MiniGameVariant.cs" />
+    <Compile Include="Model\GameAssets\Rank.cs" />
+    <Compile Include="Model\GameAssets\Shop.cs" />
+    <Compile Include="Model\GameAssets\ShopItem.cs" />
+    <Compile Include="Model\GameAssets\Unlock.cs" />
+    <Compile Include="Model\GameAssets\Vehicle.cs" />
+    <Compile Include="Model\GameAssets\Weapon.cs" />
+    <Compile Include="Model\KeyValueStat.cs" />
+    <Compile Include="Model\Leaderboard\MiniGameMedalStat.cs" />
+    <Compile Include="Model\Leaderboard\PerUserMiniGameMedalStats.cs" />
+    <Compile Include="Model\MapExport\DailySummary.cs" />
+    <Compile Include="Model\MapExport\ExportDetails.cs" />
+    <Compile Include="Model\MapExport\ExportDetailsSubStep.cs" />
+    <Compile Include="Model\MapExport\HistoricalExportStat.cs" />
+    <Compile Include="Model\MapExport\HistoricalStats.cs" />
+    <Compile Include="Model\MapExport\SectionAge.cs" />
+    <Compile Include="Model\MapExport\SectionSummary.cs" />
+    <Compile Include="Model\MapExport\UserSummary.cs" />
+    <Compile Include="Model\Playthrough\CheckpointAttemptStat.cs" />
+    <Compile Include="Model\Playthrough\CheckpointAttemptSubmission.cs" />
+    <Compile Include="Model\Playthrough\CommentSubmission.cs" />
+    <Compile Include="Model\Playthrough\MissionAttemptStat.cs" />
+    <Compile Include="Model\Playthrough\MissionAttemptStatCategory.cs" />
+    <Compile Include="Model\Playthrough\MissionAttemptSubmission.cs" />
+    <Compile Include="Model\Playthrough\MissionRatingStat.cs" />
+    <Compile Include="Model\Playthrough\PerUserMissionRatingStats.cs" />
+    <Compile Include="Model\Playthrough\PlaythroughCheckpointAttempt.cs" />
+    <Compile Include="Model\Playthrough\PlaythroughMissionAttempt.cs" />
+    <Compile Include="Model\Playthrough\PlaythroughUser.cs" />
+    <Compile Include="Model\Playthrough\SessionSubmission.cs" />
+    <Compile Include="Model\ResourceStats\ResourceStatData.cs" />
+    <Compile Include="Model\ResourceStats\ResourceStatReportResult.cs" />
+    <Compile Include="Model\Playthrough\PlaythroughComment.cs" />
+    <Compile Include="Model\Playthrough\UserSessionBreakdown.cs" />
+    <Compile Include="Model\Playthrough\UserSessionSummary.cs" />
+    <Compile Include="Model\SocialClub\ActorGroup.cs" />
+    <Compile Include="Model\SocialClub\ActorGroupHierarchy.cs" />
+    <Compile Include="Model\SocialClub\Country.cs" />
+    <Compile Include="Model\SocialClub\FreemodeMission.cs" />
+    <Compile Include="Model\SocialClub\Actor.cs" />
+    <Compile Include="Model\SocialClub\User.cs" />
+    <Compile Include="Model\Telemetry\AverageBetStat.cs" />
+    <Compile Include="Model\Telemetry\CashPurchaseData.cs" />
+    <Compile Include="Model\Telemetry\CharacterSkillStats.cs" />
+    <Compile Include="Model\Telemetry\CheatStat.cs" />
+    <Compile Include="Model\Telemetry\CutsceneMissionStat.cs" />
+    <Compile Include="Model\Telemetry\CutsceneViewStat.cs" />
+    <Compile Include="Model\Telemetry\Debug\ClipUsageStat.cs" />
+    <Compile Include="Model\Telemetry\Debug\CutsceneLightStat.cs" />
+    <Compile Include="Model\Telemetry\Online\MissionParticipantStat.cs" />
+    <Compile Include="Model\Telemetry\Online\MissionParticipantStats.cs" />
+    <Compile Include="Model\Telemetry\Online\PerRankStat.cs" />
+    <Compile Include="Model\Telemetry\Online\WeatherStat.cs" />
+    <Compile Include="Model\Telemetry\Performance\BasicFpsPerformanceStat.cs" />
+    <Compile Include="Model\Telemetry\TransactionStat.cs" />
+    <Compile Include="Model\Telemetry\FreemodeAmbientMissionSummary.cs" />
+    <Compile Include="Model\Telemetry\FreemodeMatchTypeBreakdown.cs" />
+    <Compile Include="Model\Telemetry\FreemodeMatchTypeBreakdownItem.cs" />
+    <Compile Include="Model\Telemetry\FreemodeMatchStatBase.cs" />
+    <Compile Include="Model\Telemetry\FreemodeMatchTypeStat.cs" />
+    <Compile Include="Model\Telemetry\FreemodeMatchVariantSummary.cs" />
+    <Compile Include="Model\Telemetry\FreemodeMiniGameStat.cs" />
+    <Compile Include="Model\Telemetry\FreemodeRaceSummary.cs" />
+    <Compile Include="Model\Telemetry\FreemodeUGCMatchBase.cs" />
+    <Compile Include="Model\Telemetry\FriendActivityStat.cs" />
+    <Compile Include="Model\Telemetry\HistoricalBettingStats.cs" />
+    <Compile Include="Model\Telemetry\HistoricalCashPurchaseStats.cs" />
+    <Compile Include="Model\Telemetry\HistoricalConcurrentUserStats.cs" />
+    <Compile Include="Model\Telemetry\HistoricalInviteStats.cs" />
+    <Compile Include="Model\Telemetry\HistoricalTransactionStats.cs" />
+    <Compile Include="Model\Telemetry\HourlyCashStat.cs" />
+    <Compile Include="Model\Telemetry\HourlyCashStatDetail.cs" />
+    <Compile Include="Model\Telemetry\KillDeathStat.cs" />
+    <Compile Include="Model\Telemetry\MatchStat.cs" />
+    <Compile Include="Model\Telemetry\MediaStat.cs" />
+    <Compile Include="Model\Telemetry\MissionAttemptStat.cs" />
+    <Compile Include="Model\Telemetry\MissionCashStat.cs" />
+    <Compile Include="Model\Telemetry\MultiplayerGameMode.cs" />
+    <Compile Include="Model\Telemetry\Performance\CutscenePerformance.cs" />
+    <Compile Include="Model\Telemetry\Performance\CutscenePerformanceDetails.cs" />
+    <Compile Include="Model\Telemetry\Performance\FpsPerformanceDrawListInfoStat.cs" />
+    <Compile Include="Model\Telemetry\Performance\FpsPerformanceStat.cs" />
+    <Compile Include="Model\Telemetry\Performance\MemoryPoolStat.cs" />
+    <Compile Include="Model\Telemetry\Performance\MemoryShortfallStat.cs" />
+    <Compile Include="Model\Telemetry\Performance\MemorySkeletonStat.cs" />
+    <Compile Include="Model\Telemetry\Performance\MemoryStoreStat.cs" />
+    <Compile Include="Model\Telemetry\Performance\MemoryUsageStat.cs" />
+    <Compile Include="Model\Telemetry\Performance\MissionCheckpointPerformance.cs" />
+    <Compile Include="Model\Telemetry\Performance\MissionPerformance.cs" />
+    <Compile Include="Model\Telemetry\Performance\PerformanceDetails.cs" />
+    <Compile Include="Model\Telemetry\Performance\PhysicsShapeTestStat.cs" />
+    <Compile Include="Model\Telemetry\PerMissionCharacterCashStats.cs" />
+    <Compile Include="Model\Telemetry\PerMissionCharacterSkillStats.cs" />
+    <Compile Include="Model\Telemetry\PerMissionDeathStat.cs" />
+    <Compile Include="Model\Telemetry\PerUser\PerUserCheatStats.cs" />
+    <Compile Include="Model\Telemetry\PerUser\PerUserClothesChangeStat.cs" />
+    <Compile Include="Model\Telemetry\PerUser\PerUserFriendActivityStats.cs" />
+    <Compile Include="Model\Telemetry\PerUser\PerUserHourlyCashStat.cs" />
+    <Compile Include="Model\Telemetry\PerUser\PerUserMissionAttemptStats.cs" />
+    <Compile Include="Model\Telemetry\PerUser\PerUserMissionCashStats.cs" />
+    <Compile Include="Model\Telemetry\PerUser\PerUserPropChangeStat.cs" />
+    <Compile Include="Model\Telemetry\PerUser\PerUserStat.cs" />
+    <Compile Include="Model\Telemetry\PerUser\PerUserWantedLevelStats.cs" />
+    <Compile Include="Model\Telemetry\PerUser\PerUserWebsiteVisitStats.cs" />
+    <Compile Include="Model\Telemetry\PlayerInjuryData.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Model\Telemetry\ShopItemStat.cs" />
+    <Compile Include="Model\Telemetry\ShopStoreStat.cs" />
+    <Compile Include="Model\Telemetry\StatBase.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Model\Telemetry\TopRankedGamer.cs" />
+    <Compile Include="Model\Telemetry\TutorialData.cs" />
+    <Compile Include="Model\Telemetry\VehicleCategoryUsageStat.cs" />
+    <Compile Include="Model\Telemetry\VehicleUsageStat.cs" />
+    <Compile Include="Model\Telemetry\WantedLevelStat.cs" />
+    <Compile Include="Model\Telemetry\WeaponModPurchaseStat.cs" />
+    <Compile Include="Model\UGC\BasicMissionMetadata.cs" />
+    <Compile Include="Model\UGC\MissionContentSummary.cs" />
+    <Compile Include="Model\UGC\MissionTypeStat.cs" />
+    <Compile Include="Model\UGC\MissionDetails.cs" />
+    <Compile Include="Model\VerticaData\Clan.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Model\VerticaData\Gamer.cs" />
+    <Compile Include="Model\VerticaData\GamerGroup.cs" />
+    <Compile Include="Model\VerticaData\UGCMission.cs" />
+    <Compile Include="Model\VerticaData\UserGroup.cs" />
+    <Compile Include="RaceSubType.cs" />
+    <Compile Include="RaceType.cs" />
+    <Compile Include="Report\IStatsReport.cs" />
+    <Compile Include="Report\StatsReportCollection.cs" />
+    <Compile Include="SectionExportSubTask.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ServiceCallback\IMessageCallback.cs" />
+    <Compile Include="ServiceContract\IArchetypeService.cs" />
+    <Compile Include="ServiceContract\ICaptureService.cs" />
+    <Compile Include="ServiceContract\IEntityService.cs" />
+    <Compile Include="ServiceContract\IEnumService.cs" />
+    <Compile Include="ServiceContract\IGameAssetService.cs" />
+    <Compile Include="ServiceContract\IMapAreaService.cs" />
+    <Compile Include="ServiceContract\IMapExportStatService.cs" />
+    <Compile Include="ServiceContract\IMapSectionService.cs" />
+    <Compile Include="ServiceContract\IPlaythroughService.cs" />
+    <Compile Include="ServiceContract\IBuildService.cs" />
+    <Compile Include="ServiceContract\ICharacterService.cs" />
+    <Compile Include="ServiceContract\ICutsceneService.cs" />
+    <Compile Include="ServiceContract\IGameAssetServiceBase.cs" />
+    <Compile Include="ServiceContract\ILevelService.cs" />
+    <Compile Include="ServiceContract\IMissionService.cs" />
+    <Compile Include="ServiceContract\IProfileStatService.cs" />
+    <Compile Include="ServiceContract\IQueryAsyncService.cs" />
+    <Compile Include="ServiceContract\IReportService.cs" />
+    <Compile Include="ServiceContract\IResourceStatService.cs" />
+    <Compile Include="ServiceContract\IRoomService.cs" />
+    <Compile Include="ServiceContract\ISceneXmlQueryService.cs" />
+    <Compile Include="ServiceContract\ISceneXmlManipulationService.cs" />
+    <Compile Include="ServiceContract\ISocialClubService.cs" />
+    <Compile Include="ServiceContract\IVehicleService.cs" />
+    <Compile Include="ServiceContract\IVerticaDataService.cs" />
+    <Compile Include="ServiceContract\IWeaponService.cs" />
+    <Compile Include="ShopPurchaseType.cs" />
+    <Compile Include="ShopType.cs" />
+    <Compile Include="SpendCategory.cs" />
+    <Compile Include="TimeOfDay.cs" />
+    <Compile Include="UnlockType.cs" />
+    <Compile Include="VehicleClass.cs" />
+    <Compile Include="WeatherType.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Config\StatisticsBehaviours.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Config\StatisticsBindings.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <SubType>Designer</SubType>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Base.Configuration\RSG.Base.Configuration.csproj">
+      <Project>{7FF0F5E8-A94B-49A4-B659-9E3E5FC34CF7}</Project>
+      <Name>RSG.Base.Configuration</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Base\RSG.Base.csproj">
+      <Project>{B7441053-E1C0-47DE-B9B1-3B1E8F1F46EE}</Project>
+      <Name>RSG.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.ManagedRage\RSG.ManagedRage_2010.vcxproj">
+      <Project>{404D5117-34D5-4042-AA44-D085BDB91CBF}</Project>
+      <Name>RSG.ManagedRage %28Visual Studio 2010%29</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Platform\RSG.Platform.csproj">
+      <Project>{275ACB60-6C3D-4BF1-A0E0-EA2475E3F2B4}</Project>
+      <Name>RSG.Platform</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.ROS\RSG.ROS.csproj">
+      <Project>{e1821c90-d309-46bf-9d71-5f574a5b5d16}</Project>
+      <Name>RSG.ROS</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\ui\libs\RSG.Base.Editor\RSG.Base.Editor.csproj">
+      <Project>{bc3cd024-c941-417b-895b-a4ac8679f4e4}</Project>
+      <Name>RSG.Base.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Models\RSG.Model.Common\RSG.Model.Common.csproj">
+      <Project>{655A3C0A-4114-4490-84F0-63DB23932A25}</Project>
+      <Name>RSG.Model.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Models\RSG.Model.Statistics\RSG.Model.Statistics.csproj">
+      <Project>{491A6E0C-19BE-4D29-8357-2E6293020972}</Project>
+      <Name>RSG.Model.Statistics</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RSG.SceneXml\RSG.SceneXml.csproj">
+      <Project>{e4058f19-0739-47bb-baae-fc094c7ec4a9}</Project>
+      <Name>RSG.SceneXml</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

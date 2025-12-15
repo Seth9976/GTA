@@ -1,0 +1,5 @@
+Tool
+Name="custombuild"
+Description="Generating parser code..."
+CommandLine="pushd $(InputDir)&#x0D;&#x0A;$(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe $(InputFileName)&#x0D;&#x0A;popd"
+Outputs="$(InputName)_parser.h $(InputName).h %(InputName).cpp"

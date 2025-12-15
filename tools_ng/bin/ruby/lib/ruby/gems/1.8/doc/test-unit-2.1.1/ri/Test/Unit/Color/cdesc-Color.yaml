@@ -1,0 +1,39 @@
+--- !ruby/object:RI::ClassDescription 
+attributes: 
+- !ruby/object:RI::Attribute 
+  comment: 
+  name: name
+  rw: R
+class_methods: 
+- !ruby/object:RI::MethodSummary 
+  name: new
+comment: 
+constants: 
+- !ruby/object:RI::Constant 
+  comment: 
+  name: NAMES
+  value: "[\"black\", \"red\", \"green\", \"yellow\",                \"blue\", \"magenta\", \"cyan\", \"white\"]"
+full_name: Test::Unit::Color
+includes: []
+
+instance_methods: 
+- !ruby/object:RI::MethodSummary 
+  name: +
+- !ruby/object:RI::MethodSummary 
+  name: ==
+- !ruby/object:RI::MethodSummary 
+  name: bold?
+- !ruby/object:RI::MethodSummary 
+  name: escape_sequence
+- !ruby/object:RI::MethodSummary 
+  name: foreground?
+- !ruby/object:RI::MethodSummary 
+  name: intensity?
+- !ruby/object:RI::MethodSummary 
+  name: italic?
+- !ruby/object:RI::MethodSummary 
+  name: sequence
+- !ruby/object:RI::MethodSummary 
+  name: underline?
+name: Color
+superclass: Object

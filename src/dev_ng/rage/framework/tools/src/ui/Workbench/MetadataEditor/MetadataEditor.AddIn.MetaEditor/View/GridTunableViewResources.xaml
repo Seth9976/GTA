@@ -1,0 +1,301 @@
+﻿<ResourceDictionary x:Class="RandomlyNameClassToFixBug"
+                    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:vm="clr-namespace:MetadataEditor.AddIn.MetaEditor.GridViewModel">
+
+    <Style x:Key="ExpanderButtonStyle" TargetType="ToggleButton">
+        <Setter Property="Control.Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type ToggleButton}">
+                    <Border Padding="{TemplateBinding Control.Padding}">
+                        <Grid Background="#00FFFFFF" SnapsToDevicePixels="False">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="19" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <Ellipse Stroke="#FFA9A9A9" Name="circle" 
+                                     Width="19" Height="19" 
+                                     HorizontalAlignment="Center" VerticalAlignment="Center" />
+
+                            <Path Data="M1,1.5L4.5,5 8,1.5" Stroke="#FF666666" 
+                                  StrokeThickness="2" Name="arrow" 
+                                  HorizontalAlignment="Center" VerticalAlignment="Center" 
+                                  SnapsToDevicePixels="False" >
+                                <Path.LayoutTransform>
+                                    <TransformGroup>
+                                        <TransformGroup.Children>
+                                            <RotateTransform Angle="-90" />
+                                        </TransformGroup.Children>
+                                    </TransformGroup>
+                                </Path.LayoutTransform>
+                            </Path>
+                            
+                            <ContentPresenter RecognizesAccessKey="True" 
+                                              Content="{TemplateBinding ContentControl.Content}" 
+                                              ContentTemplate="{TemplateBinding ContentControl.ContentTemplate}" 
+                                              ContentStringFormat="{TemplateBinding ContentControl.ContentStringFormat}" 
+                                              Margin="4,0,0,0"
+                                              HorizontalAlignment="Left" VerticalAlignment="Center" 
+                                              SnapsToDevicePixels="True" 
+                                              Grid.Column="1" />
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="ToggleButton.IsChecked" Value="True">
+                            <Setter Property="LayoutTransform" TargetName="arrow">
+                                <Setter.Value>
+                                    <TransformGroup>
+                                        <TransformGroup.Children>
+                                            <RotateTransform Angle="0" />
+                                        </TransformGroup.Children>
+                                    </TransformGroup>
+                                </Setter.Value>
+                            </Setter>
+                        </Trigger>
+                        <Trigger Property="ToggleButton.IsChecked" Value="False">
+                        </Trigger>
+                        <Trigger Property="UIElement.IsMouseOver" Value="True">
+                            <Setter Property="Shape.Stroke" TargetName="circle" Value="#FF3C7FB1"/>
+                            <Setter Property="Shape.Stroke" TargetName="arrow" Value="#FF222222"/>
+                        </Trigger>
+                        <Trigger Property="ButtonBase.IsPressed" Value="True">
+                            <Setter Property="Shape.Stroke" TargetName="circle" Value="#FF526C7B"/>
+                            <Setter Property="Shape.StrokeThickness" TargetName="circle" Value="1.5"/>
+                            <Setter Property="Shape.Stroke" TargetName="arrow" Value="#FF003366"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="ExpanderButtonStyleEmpty" TargetType="ToggleButton">
+        <Setter Property="Control.Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type ToggleButton}">
+                    <Border Padding="{TemplateBinding Control.Padding}">
+                        <Grid Background="#00FFFFFF" SnapsToDevicePixels="False">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="0" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <ContentPresenter RecognizesAccessKey="True" 
+                                              Content="{TemplateBinding ContentControl.Content}" 
+                                              ContentTemplate="{TemplateBinding ContentControl.ContentTemplate}" 
+                                              ContentStringFormat="{TemplateBinding ContentControl.ContentStringFormat}" 
+                                              Margin="4,0,0,0"
+                                              HorizontalAlignment="Left" VerticalAlignment="Center" 
+                                              SnapsToDevicePixels="True" 
+                                              Grid.Column="1" />
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="{x:Type vm:Expander}">
+        <Setter Property="TextElement.Foreground">
+            <Setter.Value>
+                <DynamicResource ResourceKey="{x:Static SystemColors.ControlTextBrushKey}" />
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="Panel.Background" Value="#00FFFFFF"/>
+        <Setter Property="Control.HorizontalAlignment" Value="Stretch"/>
+        <Setter Property="Control.HorizontalContentAlignment" Value="Stretch"/>
+        <Setter Property="Control.VerticalContentAlignment" Value="Stretch"/>
+        <Setter Property="Border.BorderBrush" Value="#00FFFFFF"/>
+        <Setter Property="ExpandDirection" Value="Right"/>
+        <Setter Property="Control.Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type vm:Expander}">
+                    <Border BorderThickness="{TemplateBinding Border.BorderThickness}"
+                            CornerRadius="0,0,0,0" Margin="0" Padding="0"
+                            BorderBrush="{TemplateBinding Border.BorderBrush}"
+                            Background="{TemplateBinding Panel.Background}"
+                            SnapsToDevicePixels="True" HorizontalAlignment="Stretch">
+                        <Grid HorizontalAlignment="Stretch">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" SharedSizeGroup="ShareSize1"/>
+                                <ColumnDefinition Width="1" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <ToggleButton IsChecked="{Binding Path=IsExpanded,Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" 
+                                          Content="{TemplateBinding HeaderedContentControl.Header}" 
+                                          ContentTemplate="{TemplateBinding HeaderedContentControl.HeaderTemplate}" 
+                                          Foreground="{TemplateBinding TextElement.Foreground}" 
+                                          FontFamily="{TemplateBinding TextElement.FontFamily}" 
+                                          FontSize="{TemplateBinding TextElement.FontSize}" 
+                                          FontStretch="{TemplateBinding TextElement.FontStretch}" 
+                                          FontStyle="{TemplateBinding TextElement.FontStyle}" 
+                                          FontWeight="{TemplateBinding TextElement.FontWeight}" 
+                                          VerticalAlignment="Top"
+                                          HorizontalContentAlignment="{TemplateBinding Control.HorizontalContentAlignment}" 
+                                          VerticalContentAlignment="{TemplateBinding Control.VerticalContentAlignment}" 
+                                          Padding="0" 
+                                          Name="HeaderSite" 
+                                          Margin="2,2,4,3">
+                            </ToggleButton>
+
+                            <ContentPresenter Content="{TemplateBinding HeaderedContentControl.Header}" 
+                                              ContentTemplate="{TemplateBinding HeaderedContentControl.HeaderTemplate}" 
+                                              VerticalAlignment="Top"
+                                              Name="ContentPresenterSite" 
+                                              Margin="2,2,4,3"
+                                              Visibility="Collapsed">
+                            </ContentPresenter>
+
+                            <Rectangle Grid.Column="1" Fill="{TemplateBinding BorderBrush}"
+                                       VerticalAlignment="Stretch" HorizontalAlignment="Stretch"
+                                       Visibility="Collapsed" Name="Splitter"/>
+
+                            <Grid Grid.IsSharedSizeScope="True" Grid.Column="2" HorizontalAlignment="Stretch">
+                                <ContentPresenter
+                                              Content="{TemplateBinding ContentControl.Content}" 
+                                              ContentTemplate="{TemplateBinding ContentControl.ContentTemplate}"
+                                              ContentStringFormat="{TemplateBinding ContentControl.ContentStringFormat}"
+                                              Name="ExpandSite" 
+                                              Margin="0"
+                                              HorizontalAlignment="Stretch"
+                                              VerticalAlignment="{TemplateBinding Control.VerticalContentAlignment}"
+                                              Visibility="Collapsed" Focusable="False"  />
+                            </Grid>
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="Expander.IsExpanded" Value="True">
+                            <Setter Property="UIElement.Visibility" TargetName="ExpandSite" Value="Visible"/>
+                            <Setter Property="UIElement.Visibility" TargetName="Splitter" Value="Visible"/>
+                            <Setter Property="MinWidth" TargetName="ExpandSite" Value="100"/>
+                        </Trigger>
+                        <Trigger Property="CanToggle" Value="False">
+                            <Setter TargetName="HeaderSite" Property="Style" Value="{StaticResource ExpanderButtonStyleEmpty}"/>
+                            <Setter TargetName="HeaderSite" Property="Visibility" Value="Collapsed"/>
+                            <Setter TargetName="ContentPresenterSite" Property="Visibility" Value="Visible"/>
+                        </Trigger>
+                        <Trigger Property="CanToggle" Value="True">
+                            <Setter TargetName="HeaderSite" Property="Style" Value="{StaticResource ExpanderButtonStyle}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+
+
+    <Style x:Key="ListBoxItemStyle" TargetType="{x:Type ListBoxItem}">
+        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        <Setter Property="Width" Value="Auto"/>
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="BorderThickness" Value="0,0,0,1"/>
+        <Setter Property="BorderBrush" Value="#C8C8C8"/>
+        <Setter Property="Margin" Value="0,0,0,0"/>
+        <Setter Property="Padding" Value="0,0,0,0"/>
+        <Setter Property="MinHeight" Value="25"/>
+        <Setter Property="Control.Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                    <Border BorderThickness="{TemplateBinding Border.BorderThickness}" 
+                            Padding="{TemplateBinding Control.Padding}" 
+                            BorderBrush="{TemplateBinding Border.BorderBrush}" 
+                            Background="{TemplateBinding Panel.Background}" 
+                            Name="Bd" 
+                            HorizontalAlignment="Stretch"
+                            CornerRadius="0"
+                            SnapsToDevicePixels="True">
+                        <!--<Grid HorizontalAlignment="Stretch">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition SharedSizeGroup="col2"/>
+                            </Grid.ColumnDefinitions>-->
+                            <ContentPresenter Content="{TemplateBinding ContentControl.Content}" 
+                                              ContentTemplate="{TemplateBinding ContentControl.ContentTemplate}" 
+                                              ContentStringFormat="{TemplateBinding ContentControl.ContentStringFormat}" 
+                                              HorizontalAlignment="Stretch" 
+                                              VerticalAlignment="{TemplateBinding Control.VerticalContentAlignment}" 
+                                              SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" />
+                        <!--</Grid>-->
+                    </Border>
+                    <!--<ControlTemplate.Triggers>
+                        <Trigger Property="Selector.IsSelected" Value="True">
+                            <Setter Property="Background" TargetName="bd">
+                                <Setter.Value>
+                                    <DynamicResource ResourceKey="{x:Static SystemColors.HighlightBrushKey}" />
+                                </Setter.Value>
+                            </Setter>
+                            <Setter Property="TextElement.Foreground">
+                                <Setter.Value>
+                                    <DynamicResource ResourceKey="{x:Static SystemColors.HighlightTextBrushKey}" />
+                                </Setter.Value>
+                            </Setter>
+                        </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="Selector.IsSelected" Value="True">
+                                </Condition>
+                                <Condition Property="Selector.IsSelectionActive" Value="False">
+                                </Condition>
+                            </MultiTrigger.Conditions>
+                            <Setter Property="Panel.Background" TargetName="Bd">
+                                <Setter.Value>
+                                    <DynamicResource ResourceKey="{x:Static SystemColors.ControlBrushKey}" />
+                                </Setter.Value>
+                            </Setter>
+                            <Setter Property="TextElement.Foreground">
+                                <Setter.Value>
+                                    <DynamicResource ResourceKey="{x:Static SystemColors.ControlTextBrushKey}" />
+                                </Setter.Value>
+                            </Setter>
+                        </MultiTrigger>
+                        <Trigger Property="UIElement.IsEnabled" Value="False">
+                            <Setter Property="TextElement.Foreground">
+                                <Setter.Value>
+                                    <DynamicResource ResourceKey="{x:Static SystemColors.GrayTextBrushKey}" />
+                                </Setter.Value>
+                            </Setter>
+                        </Trigger>
+                    </ControlTemplate.Triggers>-->
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="ListBoxStyle" TargetType="{x:Type ListBox}">
+        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+        <Setter Property="SnapsToDevicePixels" Value="True"/>
+        <Setter Property="ScrollViewer.CanContentScroll" Value="False"/>
+        <Setter Property="Padding" Value="0,-1,0,-2"/>
+        <Setter Property="Margin" Value="0,0,0,-1"/>
+        <Setter Property="Grid.IsSharedSizeScope" Value="True"/>
+        <Setter Property="ItemContainerStyle" Value="{StaticResource ListBoxItemStyle}"/>
+        <Setter Property="ItemsPanel">
+            <Setter.Value>
+                <ItemsPanelTemplate>
+                    <VirtualizingStackPanel/>
+                </ItemsPanelTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Control.Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type ListBox}">
+                    <Border BorderThickness="{TemplateBinding Border.BorderThickness}" 
+                            Padding="{TemplateBinding Control.Padding}"
+                            BorderBrush="{TemplateBinding Border.BorderBrush}" 
+                            Background="{TemplateBinding Panel.Background}" 
+                            Name="Bd" CornerRadius="0"
+                            SnapsToDevicePixels="True"
+                            HorizontalAlignment="Stretch">
+                        <ItemsPresenter SnapsToDevicePixels="True" HorizontalAlignment="Stretch" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    
+</ResourceDictionary>

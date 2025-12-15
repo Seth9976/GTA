@@ -1,0 +1,64 @@
+<?xml version='1.0'?>
+<tasks>
+	<task name="SceneXml" machine="rsgedicom1">
+		<branchname>dev_ng</branchname>
+		<prebuildcommands/>
+		<mainbuildcommands>
+			<command>
+				<name>SceneXml</name>
+				<process>$(toolsbin)/Statistics/RSG.Statistics.Console.exe</process>
+				<args> --command "sync-scenexml $(changelist_files)" --server dev</args>
+				<errorregex>.*error|.*fatal error.*</errorregex>
+				<warningregex>.*warning</warningregex>
+			</command>
+		</mainbuildcommands>
+		<publishing>
+			<targetdirectory></targetdirectory>
+			<publishdirectory>$(assets)\automation\scenexml\$(publish_context)</publishdirectory>
+		</publishing>
+		<postbuildcommands />
+		<emailrecipients>
+			<emailrecipient>
+				<name>liam.anderson</name>
+				<email>liam.anderson@rockstarnorth.com</email>
+				<rules>
+					<rule>completed</rule>
+					<rule>errors</rule>
+					<rule>alerts</rule>
+				</rules>
+			</emailrecipient>
+			<!--<emailrecipient>
+				<name>derek.ward</name>
+				<email>derek.ward@rockstarnorth.com</email>
+				<rules>
+					<rule>completed</rule>
+					<rule>errors</rule>
+					<rule>alerts</rule>
+				</rules>
+			</emailrecipient>	-->		
+			<!--<emailrecipient>
+				<name>Steven.Messinger</name>
+				<email>graeme.williamson@rockstarnorth.com</email>
+				<rules>completed,errors,alerts</rules>
+			</emailrecipient>
+			<emailrecipient>
+				<name>keith.mcleman</name>
+				<email>keith.mcleman@rockstarnorth.com</email>
+				<rules>completed,errors,alerts</rules>
+			</emailrecipient>
+			<emailrecipient>
+				<name>ablaine</name>
+				<email>ablaine@rockstarsandiego.com</email>
+				<rules>completed,errors,alerts</rules>
+			</emailrecipient>
+			<emailrecipient>
+				<name>Steven.Messinger</name>
+				<email>Steven.Messinger@rockstarsandiego.com</email>
+				<rules>completed,errors,alerts</rules>
+			</emailrecipient>-->
+		</emailrecipients>
+		<monitoringpaths>
+			<monitoringpath>$(export)/levels/....xml</monitoringpath>
+		</monitoringpaths>
+	</task>
+</tasks>

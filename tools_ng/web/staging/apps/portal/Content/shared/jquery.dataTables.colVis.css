@@ -1,0 +1,114 @@
+
+/* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+ * ColVis styles
+ */
+.ColVis {
+}
+
+ul.ColVis_collection li {
+    font-family: "Chalet-LondonSixty";
+    font-size: 12px;
+    line-height: 18px;
+
+    text-transform: uppercase;
+	background-color: #e6e6e6;
+	color: #222222;
+	border: 1px solid #e6e6e6;
+	border-radius: 2px;
+	padding: 2px 5px;
+	margin: 0;
+    margin-right: 5px;
+    
+	position: relative;
+	cursor: pointer;
+    float: left;
+}
+
+ul.ColVis_collection li:hover {
+    background-color: #F9F9FC;
+}
+
+button.ColVis_Button:active {
+	outline: none;
+}
+
+div.ColVis_collectionBackground {
+	position: fixed;
+	top: 0;
+	left: 0;
+	height: 100%;
+	width: 100%;
+	background-color: black;
+	z-index: 1100;
+}
+
+ul.ColVis_collection {
+	max-width: 50%;
+    max-height: 60%;
+	padding: 8px 8px 4px 8px;
+	margin: 0;
+	border: 1px solid rgba( 0, 0, 0, 0.4 );
+
+	background-color: rgba( 130, 136, 144, 0.3 ); /* #828890 */
+	overflow-x: hidden;
+    overflow-y: auto;
+	z-index: 2002;
+
+    border-radius: 2px;
+    box-shadow: 3px 3px 5px rgba(0, 0, 0, 0.3);
+}
+
+ul.ColVis_collection li {
+	position: relative;
+	height: auto;
+	left: 0;
+	right: 0;
+	padding: 0.5em;
+
+	display: block;
+	float: none;
+	margin-bottom: 4px;
+	
+	box-shadow: 1px 1px 3px #999;
+}
+
+ul.ColVis_collection li {
+	text-align: left;
+}
+
+ul.ColVis_collection li.ColVis_Button:hover {
+	border: 1px solid #999;
+	background-color: #f0f0f0;
+}
+
+ul.ColVis_collection li span {
+	display: inline-block;
+	padding-left: 0.5em;
+	cursor: pointer;
+}
+
+
+ul.ColVis_collection li.ColVis_Special {
+	border-color: #555;
+	background: rgb(237,237,237); /* Old browsers */
+}
+
+ul.ColVis_collection li.ColVis_Special:hover {
+	background: #e2e2e2; /* Old browsers */
+}
+
+span.ColVis_radio {
+	display: inline-block;
+	width: 20px;
+}
+
+div.ColVis_catcher {
+	position: absolute;
+	z-index: 1101;
+}
+
+.disabled {
+	color: #999;
+}
+
+

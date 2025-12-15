@@ -1,0 +1,15 @@
+void main (
+    uniform float4      cmul,
+    uniform float4      cadd,
+
+    float4          color : COLOR,
+    float4          factor : TEXCOORD4,
+
+    out float4      ocolor : COLOR)
+{
+    float4 c = cmul * color + cadd;
+    c.a = c.a * factor.r;
+    ocolor = lerp (float4(1,1,1,1), c, c.a);
+}
+    
+    

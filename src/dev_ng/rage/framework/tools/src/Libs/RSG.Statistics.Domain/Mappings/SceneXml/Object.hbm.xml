@@ -1,0 +1,87 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.2"
+                   assembly="RSG.Statistics.Domain"
+                   namespace="RSG.Statistics.Domain.Entities.SceneXml">
+  <class name="Object"
+         table="SceneXmlObject">
+
+    <!-- DomainEntityBase Properties -->
+    <id name="Id"
+        generator="native" />
+    <property name="CreatedOn" />
+
+    <!-- Object Properties -->
+    <property name="Guid" />
+    <property name="Name" />
+    <property name="Class" />
+    <property name="SuperClass" />
+    <property name="AttributeClass" />
+    <many-to-one name="ParentObject"
+                 column="ParentObjectId" />
+    <many-to-one name="ParentScene"
+                 column="ParentSceneId" />
+    <many-to-one name="Material"
+                 column="MaterialId" />
+    <property name="PolyCount" />
+    
+    <bag name="Children"
+         inverse="true"
+         cascade="all">
+      <key column="ParentObjectId" />
+      <one-to-many class="Object" />
+    </bag>
+
+    <bag name="Attributes"
+         inverse="true"
+         cascade="all">
+      <key column="ObjectId" />
+      <one-to-many class="Attribute" />
+    </bag>
+
+    <bag name="Parameters"
+         inverse="true"
+         cascade="all">
+      <key column="ObjectId" />
+      <one-to-many class="Parameter" />
+    </bag>
+
+    <many-to-one name="Scene"
+                 column="SceneId" />
+
+    <property name="ObjectTranslationX" />
+    <property name="ObjectTranslationY" />
+    <property name="ObjectTranslationZ" />
+    <property name="ObjectRotationX" />
+    <property name="ObjectRotationY" />
+    <property name="ObjectRotationZ" />
+    <property name="ObjectRotationW" />
+    <property name="ObjectScaleX" />
+    <property name="ObjectScaleY" />
+    <property name="ObjectScaleZ" />
+
+    <property name="NodeTranslationX" />
+    <property name="NodeTranslationY" />
+    <property name="NodeTranslationZ" />
+    <property name="NodeRotationX" />
+    <property name="NodeRotationY" />
+    <property name="NodeRotationZ" />
+    <property name="NodeRotationW" />
+    <property name="NodeScaleX" />
+    <property name="NodeScaleY" />
+    <property name="NodeScaleZ" />
+
+    <property name="LocalBoundingBoxMinX" />
+    <property name="LocalBoundingBoxMinY" />
+    <property name="LocalBoundingBoxMinZ" />
+    <property name="LocalBoundingBoxMaxX" />
+    <property name="LocalBoundingBoxMaxY" />
+    <property name="LocalBoundingBoxMaxZ" />
+
+    <property name="WorldBoundingBoxMinX" />
+    <property name="WorldBoundingBoxMinY" />
+    <property name="WorldBoundingBoxMinZ" />
+    <property name="WorldBoundingBoxMaxX" />
+    <property name="WorldBoundingBoxMaxY" />
+    <property name="WorldBoundingBoxMaxZ" />
+  </class>
+</hibernate-mapping>

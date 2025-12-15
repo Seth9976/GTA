@@ -1,0 +1,110 @@
+﻿<UserControl x:Class="Rave.PiecewiseLinearCurveEditor.PiecewiseLinearCurveEditorView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Unloaded="UserControl_Unloaded"
+             Loaded="UserControl_Loaded">
+	<UserControl.Resources>
+		<Style x:Key="TextBoxStyle"
+		       TargetType="{x:Type TextBox}">
+			<Setter Property="Margin"
+			        Value="5"/>
+			<Setter Property="MinWidth"
+			        Value="50"/>
+		</Style>
+
+		<Style x:Key="ButtonStyle"
+		       TargetType="{x:Type Button}">
+			<Setter Property="Margin"
+			        Value="5"/>
+			<Setter Property="MinWidth"
+			        Value="50"/>
+		</Style>
+
+		<Style x:Key="ScrollViewerStyle"
+		       TargetType="{x:Type ScrollViewer}">
+			<Setter Property="HorizontalScrollBarVisibility"
+			        Value="Auto"/>
+			<Setter Property="VerticalScrollBarVisibility"
+			        Value="Auto"/>
+			<Setter Property="HorizontalContentAlignment"
+			        Value="Left"/>
+			<Setter Property="VerticalContentAlignment"
+			        Value="Top"/>
+			<Setter Property="Margin"
+			        Value="10"/>
+		</Style>
+	</UserControl.Resources>
+
+	<ScrollViewer Style="{StaticResource ScrollViewerStyle}">
+		<Grid HorizontalAlignment="Stretch"
+		      VerticalAlignment="Stretch">
+			<Grid.RowDefinitions>
+				<RowDefinition Height="*"/>
+				<RowDefinition Height="10"/>
+				<RowDefinition Height="Auto"/>
+				<RowDefinition Height="Auto"/>
+			</Grid.RowDefinitions>
+			<Grid.ColumnDefinitions>
+				<ColumnDefinition Width="Auto"/>
+				<ColumnDefinition Width="Auto"/>
+				<ColumnDefinition Width="*"/>
+			</Grid.ColumnDefinitions>
+            
+            <Grid Grid.Row="0"
+                  Grid.Column="0"
+                  Grid.ColumnSpan="3"
+                  x:Name="root"
+                  HorizontalAlignment="Stretch"
+                  VerticalAlignment="Stretch"/>
+
+			<StackPanel Grid.Row="2"
+			            Grid.Column="0"
+			            Orientation="Horizontal"
+			            Margin="5">
+				<TextBlock Margin="5">X-Axis Length:</TextBlock>
+				<TextBox x:Name="xAxisLength"
+				         Style="{StaticResource TextBoxStyle}"
+				         Text="{Binding Path=MaxX, Mode=OneWay}"
+				         TextChanged="OnTextChanged">
+				</TextBox>
+				<Button Style="{StaticResource ButtonStyle}"
+				        Click="OnClickSetX">
+					Set
+				</Button>
+			</StackPanel>
+
+			<StackPanel Grid.Row="3"
+			            Grid.Column="0"
+			            Orientation="Horizontal"
+			            Margin="5">
+				<TextBlock Margin="5">Y-Axis Length:</TextBlock>
+				<TextBox x:Name="yAxisLength"
+				         Style="{StaticResource TextBoxStyle}"
+				         Text="{Binding Path=MaxY, Mode=OneWay}"
+				         TextChanged="OnTextChanged">
+				</TextBox>
+				<Button Style="{StaticResource ButtonStyle}"
+				        Click="OnClickSetY">
+					Set
+				</Button>
+			</StackPanel>
+
+			<StackPanel Grid.Row="2"
+			            Grid.RowSpan="2"
+			            Grid.Column="1"
+			            Orientation="Horizontal"
+			            HorizontalAlignment="Center"
+			            VerticalAlignment="Center"
+			            Margin="5">
+				<TextBlock Margin="5">Zoom:</TextBlock>
+				<Slider x:Name="zoom"
+				        Minimum="250"
+				        Maximum="500"
+				        LargeChange="10"
+				        SmallChange="5"
+				        Width="100"
+				        ValueChanged="SizeSliderChanged"/>
+			</StackPanel>
+		</Grid>
+	</ScrollViewer>
+</UserControl>

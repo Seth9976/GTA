@@ -1,0 +1,13 @@
+--- !ruby/object:RI::MethodDescription 
+aliases: 
+- !ruby/object:RI::AliasName 
+  name: breakpoint
+block_params: 
+comment: 
+- !ruby/struct:SM::Flow::P 
+  body: If a block is given (and the debugger hasn't been started, we run the block under the debugger. Alas, when a block is given, we can't support running the startup script or support the steps option. FIXME.
+full_name: Kernel#debugger
+is_singleton: false
+name: debugger
+params: (steps = 1, &block)
+visibility: public

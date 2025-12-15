@@ -1,0 +1,209 @@
+﻿<UserControl x:Class="VisualizerApp.Visualizers.Categories.CategoryDataView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:TreeGrid="clr-namespace:VisualizerApp.TreeGrid"
+             xmlns:Categories="clr-namespace:VisualizerApp.Visualizers.Categories">
+	<UserControl.Resources>
+		<ResourceDictionary>
+			<ResourceDictionary.MergedDictionaries>
+				<ResourceDictionary Source="../../Resources/AnimatedTextBoxBackgroundRez.xaml"/>
+                <ResourceDictionary Source="../../Resources/TextBoxRez.xaml"/>
+				<ResourceDictionary Source="../../Resources/TreeGridViewRez.xaml"/>
+			</ResourceDictionary.MergedDictionaries>
+
+			<Style x:Key="ButtonStyle"
+			       TargetType="{x:Type Button}">
+				<Style.Triggers>
+					<DataTrigger Binding="{Binding Path=Data.Count}"
+					             Value="0">
+						<Setter Property="Visibility"
+						        Value="Hidden"/>
+					</DataTrigger>
+				</Style.Triggers>
+				<Setter Property="Focusable"
+				        Value="False"/>
+				<Setter Property="HorizontalContentAlignment"
+				        Value="Center"/>
+				<Setter Property="VerticalContentAlignment"
+				        Value="Center"/>
+				<Setter Property="Width"
+				        Value="25"/>
+				<Setter Property="Height"
+				        Value="25"/>
+			</Style>
+
+			<TreeGrid:TreeLevelToIndentConverter x:Key="TreeLevelToIndentConverter"
+			                                     Margin="1,0,5,0"/>
+
+			<Style x:Key="CategoryTreeGridStyle"
+			       BasedOn="{StaticResource TreeGridStyle}"
+			       TargetType="{x:Type TreeGrid:TreeGrid}">
+				<Style.Triggers>
+					<DataTrigger Binding="{Binding Path=Data.Count}"
+					             Value="0">
+						<Setter Property="Visibility"
+						        Value="Hidden"/>
+					</DataTrigger>
+				</Style.Triggers>
+			</Style>
+		</ResourceDictionary>
+	</UserControl.Resources>
+
+	<Grid HorizontalAlignment="Stretch"
+	      VerticalAlignment="Stretch">
+
+		<Grid.RowDefinitions>
+			<RowDefinition Height="Auto"/>
+			<RowDefinition Height="*"/>
+		</Grid.RowDefinitions>
+
+		<Grid.ColumnDefinitions>
+			<ColumnDefinition Width="Auto"/>
+			<ColumnDefinition Width="Auto"/>
+			<ColumnDefinition Width="*"/>
+		</Grid.ColumnDefinitions>
+
+		<Button Grid.Row="0"
+		        Grid.Column="0"
+		        ToolTip="Expand the tree"
+		        Style="{StaticResource ButtonStyle}"
+		        Click="OnTreeExpanded">
+			<Grid>
+				<Rectangle Width="15"
+				           Height="5"
+				           Fill="Green"
+				           HorizontalAlignment="Center"
+				           VerticalAlignment="Center"/>
+				<Rectangle Width="5"
+				           Height="15"
+				           Fill="Green"
+				           HorizontalAlignment="Center"
+				           VerticalAlignment="Center"/>
+			</Grid>
+		</Button>
+
+		<Button Grid.Row="0"
+		        Grid.Column="1"
+		        ToolTip="Collapse the tree"
+		        Style="{StaticResource ButtonStyle}"
+		        Click="OnTreeCollapsed">
+			<Rectangle Width="15"
+			           Height="5"
+			           Fill="Red"/>
+		</Button>
+
+		<TreeGrid:TreeGrid Grid.Row="1"
+		                   Grid.Column="0"
+		                   Grid.ColumnSpan="3"
+		                   x:Name="treeGridView"
+                           VirtualizingStackPanel.IsVirtualizing="True"
+		                   Style="{StaticResource CategoryTreeGridStyle}"
+		                   ItemsSource="{Binding Path=Data, Mode=OneWay}">
+			<TreeGrid:TreeGrid.Resources>
+				<HierarchicalDataTemplate DataType="{x:Type Categories:CategoryTreeGridItemViewModel}"
+				                          ItemsSource="{Binding Children}"/>
+				<DataTemplate x:Key="nameDataTemplate">
+					<DockPanel>
+						<ToggleButton x:Name="Expander"
+						              Style="{StaticResource ExpandCollapseToggleStyle}"
+						              Margin="{Binding Path=Level,Converter={StaticResource TreeLevelToIndentConverter},RelativeSource={RelativeSource AncestorType={x:Type TreeGrid:TreeGridItem}}}"
+						              IsChecked="{Binding Path=IsExpanded, Mode=TwoWay, RelativeSource={RelativeSource AncestorType={x:Type TreeGrid:TreeGridItem}}}"
+						              ClickMode="Press"/>
+						<TextBlock Text="{Binding Path=Data.Name}"/>
+					</DockPanel>
+					<DataTemplate.Triggers>
+						<DataTrigger Binding="{Binding Path=HasItems,RelativeSource={RelativeSource AncestorType={x:Type TreeGrid:TreeGridItem}}}"
+						             Value="false">
+							<Setter TargetName="Expander"
+							        Property="Visibility"
+							        Value="Hidden"/>
+						</DataTrigger>
+					</DataTemplate.Triggers>
+				</DataTemplate>
+				<DataTemplate x:Key="volumeDataTemplate">
+					<TextBox Text="{Binding Path=Data.Volume, Mode=OneWay}"
+					         TextChanged="OnVolumeTextChanged"
+					         Style="{StaticResource TextBoxStyle}"/>
+				</DataTemplate>
+				<DataTemplate x:Key="envFilterDampingDataTemplate">
+					<TextBox Text="{Binding Path=Data.EnvironmentalFilterDamping, Mode=OneWay}"
+					         TextChanged="OnEnvironmentalFilterDampingTextChanged"
+					         Style="{StaticResource TextBoxStyle}"/>
+				</DataTemplate>
+				<DataTemplate x:Key="occlusionDampingDataTemplate">
+					<TextBox Text="{Binding Path=Data.OcclusionDamping, Mode=OneWay}"
+					         TextChanged="OnOcclusionDampingTextChanged"
+					         Style="{StaticResource TextBoxStyle}">
+					</TextBox>
+				</DataTemplate>
+				<DataTemplate x:Key="srcReverbDampingDataTemplate">
+					<TextBox Text="{Binding Path=Data.SourceReverbDamping, Mode=OneWay}"
+					         TextChanged="OnSourceReverbDampingTextChanged"
+					         Style="{StaticResource TextBoxStyle}">
+					</TextBox>
+				</DataTemplate>
+				<DataTemplate x:Key="distReverbDampingDataTemplate">
+					<TextBox Text="{Binding Path=Data.DistanceReverbDamping, Mode=OneWay}"
+					         TextChanged="OnDistanceReverbDampingTextChanged"
+					         Style="{StaticResource TextBoxStyle}">
+					</TextBox>
+				</DataTemplate>
+				<DataTemplate x:Key="distRollOffScaleDataTemplate">
+					<TextBox Text="{Binding Path=Data.DistanceRollOffScale, Mode=OneWay}"
+					         TextChanged="OnDistanceRollOffScaleTextChanged"
+					         Style="{StaticResource TextBoxStyle}">
+					</TextBox>
+				</DataTemplate>
+				<DataTemplate x:Key="envLoudnessDataTemplate">
+					<TextBox Text="{Binding Path=Data.EnvironmentalLoudness, Mode=OneWay}"
+					         TextChanged="OnEnvironmentalLoudnessTextChanged"
+					         Style="{StaticResource TextBoxStyle}">
+					</TextBox>
+				</DataTemplate>
+				<DataTemplate x:Key="pitchDataTemplate">
+					<TextBox Text="{Binding Path=Data.Pitch, Mode=OneWay}"
+					         TextChanged="OnPitchTextChanged"
+					         Style="{StaticResource TextBoxStyle}">
+					</TextBox>
+				</DataTemplate>
+				<DataTemplate x:Key="lpfCutoffDataTemplate">
+					<TextBox Text="{Binding Path=Data.LpfCutoff, Mode=OneWay}"
+					         TextChanged="OnLpfCutoffTextChanged"
+					         Style="{StaticResource TextBoxStyle}">
+					</TextBox>
+				</DataTemplate>
+				<DataTemplate x:Key="hpfCutoffDataTemplate">
+					<TextBox Text="{Binding Path=Data.HpfCutoff, Mode=OneWay}"
+					         TextChanged="OnHpfCutoffTextChanged"
+					         Style="{StaticResource TextBoxStyle}">
+					</TextBox>
+				</DataTemplate>
+			</TreeGrid:TreeGrid.Resources>
+			<TreeGrid:TreeGrid.Columns>
+				<GridViewColumn Header="Name"
+				                Width="275"
+				                CellTemplate="{StaticResource nameDataTemplate}"/>
+				<GridViewColumn Header="Volume"
+				                CellTemplate="{StaticResource volumeDataTemplate}"/>
+				<GridViewColumn Header="Env. Filter Damping"
+				                CellTemplate="{StaticResource envFilterDampingDataTemplate}"/>
+				<GridViewColumn Header="Occlusion Damping"
+				                CellTemplate="{StaticResource occlusionDampingDataTemplate}"/>
+				<GridViewColumn Header="Src. Reverb Damping"
+				                CellTemplate="{StaticResource srcReverbDampingDataTemplate}"/>
+				<GridViewColumn Header="Dist. Reverb Damping"
+				                CellTemplate="{StaticResource distReverbDampingDataTemplate}"/>
+				<GridViewColumn Header="Dist. RollOff Scale"
+				                CellTemplate="{StaticResource distRollOffScaleDataTemplate}"/>
+				<GridViewColumn Header="Env. Loudness"
+				                CellTemplate="{StaticResource envLoudnessDataTemplate}"/>
+				<GridViewColumn Header="Pitch"
+				                CellTemplate="{StaticResource pitchDataTemplate}"/>
+				<GridViewColumn Header="LPF Cutoff"
+				                CellTemplate="{StaticResource lpfCutoffDataTemplate}"/>
+				<GridViewColumn Header="HPF Cutoff"
+				                CellTemplate="{StaticResource hpfCutoffDataTemplate}"/>
+			</TreeGrid:TreeGrid.Columns>
+		</TreeGrid:TreeGrid>
+	</Grid>
+</UserControl>

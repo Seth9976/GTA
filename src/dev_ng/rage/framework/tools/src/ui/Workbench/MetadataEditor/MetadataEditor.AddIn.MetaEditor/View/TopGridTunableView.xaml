@@ -1,0 +1,28 @@
+﻿<UserControl x:Class="MetadataEditor.AddIn.MetaEditor.View.TopGridTunableView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:vm="clr-namespace:MetadataEditor.AddIn.MetaEditor.GridViewModel"
+             xmlns:local="clr-namespace:MetadataEditor.AddIn.MetaEditor.View"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="300">
+
+    <UserControl.Resources>
+        <ResourceDictionary Source="GridTunableViewResources.xaml" />
+    </UserControl.Resources>
+
+    <vm:Expander Header="{Binding Name}"
+                 BorderBrush="#C8C8C8" 
+                 BorderThickness="0,0,0,0" HorizontalContentAlignment="Stretch" 
+                 CanToggle="{Binding CanToggle, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                 IsExpanded="{Binding IsExpanded, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+        <vm:Expander.Content>
+            <ListBox ItemsSource="{Binding Children}"
+                     Style="{StaticResource ListBoxStyle}" HorizontalAlignment="Stretch"
+                     HorizontalContentAlignment="Stretch">
+            </ListBox>
+        </vm:Expander.Content>
+    </vm:Expander>
+    
+</UserControl>

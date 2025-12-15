@@ -1,0 +1,61 @@
+--- !ruby/object:RI::ClassDescription 
+attributes: 
+- !ruby/object:RI::Attribute 
+  comment: 
+  name: current
+  rw: R
+- !ruby/object:RI::Attribute 
+  comment: 
+  name: start_time
+  rw: RW
+- !ruby/object:RI::Attribute 
+  comment: 
+  name: title
+  rw: R
+- !ruby/object:RI::Attribute 
+  comment: 
+  name: total
+  rw: R
+class_methods: 
+- !ruby/object:RI::MethodSummary 
+  name: new
+comment: 
+- !ruby/struct:SM::Flow::P 
+  body: Ruby/ProgressBar - a text progress bar library
+- !ruby/struct:SM::Flow::P 
+  body: Copyright (C) 2001-2005 Satoru Takabayashi &lt;satoru@namazu.org&gt;
+- !ruby/struct:SM::Flow::VERB 
+  body: "    All rights reserved.\n    This is free software with ABSOLUTELY NO WARRANTY.\n"
+- !ruby/struct:SM::Flow::P 
+  body: You can redistribute it and/or modify it under the terms of Ruby's license.
+constants: 
+- !ruby/object:RI::Constant 
+  comment: 
+  name: VERSION
+  value: "\"0.9\""
+full_name: ProgressBar
+includes: []
+
+instance_methods: 
+- !ruby/object:RI::MethodSummary 
+  name: clear
+- !ruby/object:RI::MethodSummary 
+  name: file_transfer_mode
+- !ruby/object:RI::MethodSummary 
+  name: finish
+- !ruby/object:RI::MethodSummary 
+  name: finished?
+- !ruby/object:RI::MethodSummary 
+  name: format=
+- !ruby/object:RI::MethodSummary 
+  name: format_arguments=
+- !ruby/object:RI::MethodSummary 
+  name: halt
+- !ruby/object:RI::MethodSummary 
+  name: inc
+- !ruby/object:RI::MethodSummary 
+  name: inspect
+- !ruby/object:RI::MethodSummary 
+  name: set
+name: ProgressBar
+superclass: Object

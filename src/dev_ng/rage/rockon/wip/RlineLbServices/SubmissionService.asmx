@@ -1,0 +1,1 @@
+<%@ WebService Language="C#" CodeBehind="SubmissionService.asmx.cs" Class="Rockstar.Rockon.Services.Rline.SubmissionService" %>

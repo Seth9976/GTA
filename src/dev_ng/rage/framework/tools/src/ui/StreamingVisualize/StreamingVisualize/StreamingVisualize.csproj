@@ -1,0 +1,471 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">x86</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{E75893B4-8E59-46EF-9A8C-98B66A0B613A}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>StreamingVisualize</RootNamespace>
+    <AssemblyName>StreamingVisualize</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <TargetFrameworkProfile>Client</TargetFrameworkProfile>
+    <FileAlignment>512</FileAlignment>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x86' ">
+    <PlatformTarget>x86</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x86' ">
+    <PlatformTarget>x86</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <DebugType>full</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisIgnoreBuiltInRuleSets>false</CodeAnalysisIgnoreBuiltInRuleSets>
+    <CodeAnalysisIgnoreBuiltInRules>false</CodeAnalysisIgnoreBuiltInRules>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|AnyCPU'">
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisIgnoreBuiltInRuleSets>false</CodeAnalysisIgnoreBuiltInRuleSets>
+    <CodeAnalysisIgnoreBuiltInRules>false</CodeAnalysisIgnoreBuiltInRules>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x64\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisIgnoreBuiltInRuleSets>false</CodeAnalysisIgnoreBuiltInRuleSets>
+    <CodeAnalysisIgnoreBuiltInRules>false</CodeAnalysisIgnoreBuiltInRules>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <OutputPath>..\..\..\..\..\..\..\..\..\tools\bin\StreamingVisualize\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisIgnoreBuiltInRuleSets>false</CodeAnalysisIgnoreBuiltInRuleSets>
+    <CodeAnalysisIgnoreBuiltInRules>false</CodeAnalysisIgnoreBuiltInRules>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>Resources\AppIcon.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Communication.cs" />
+    <Compile Include="Controller\IViewController.cs" />
+    <Compile Include="Controller\MainController.cs" />
+    <Compile Include="Controller\Playback.cs" />
+    <Compile Include="Controller\ViewHistory.cs" />
+    <Compile Include="Model\Analysis.cs" />
+    <Compile Include="Model\Box.cs" />
+    <Compile Include="Model\Box16.cs" />
+    <Compile Include="Model\BoxSearch.cs" />
+    <Compile Include="Model\Cullbox.cs" />
+    <Compile Include="Model\Filter.cs" />
+    <Compile Include="Model\LodType.cs" />
+    <Compile Include="Model\MapData.cs" />
+    <Compile Include="Model\NamedFlags.cs" />
+    <Compile Include="Model\NeededList.cs" />
+    <Compile Include="Model\StreamDevice.cs" />
+    <Compile Include="Model\StringPool.cs" />
+    <Compile Include="Model\Vector16.cs" />
+    <Compile Include="Model\VisFlagsDef.cs" />
+    <Compile Include="View\AboutBox.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\AboutBox.Designer.cs">
+      <DependentUpon>AboutBox.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\AnalysisView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="View\AnalysisView.Designer.cs">
+      <DependentUpon>AnalysisView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\Components\BackgroundMap.cs" />
+    <Compile Include="View\Components\ContextMenuHelper.cs" />
+    <Compile Include="View\Components\StreamableDependencyControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="View\Components\StreamableDependencyControl.Designer.cs">
+      <DependentUpon>StreamableDependencyControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\Components\StreamableLabel.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="View\Components\StreamableLabel.Designer.cs">
+      <DependentUpon>StreamableLabel.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\Components\ViewLayoutManager.cs" />
+    <Compile Include="Model\ConcurrentList.cs" />
+    <Compile Include="Model\DeviceStreamingState.cs" />
+    <Compile Include="Model\Entity.cs" />
+    <Compile Include="Model\EntityType.cs" />
+    <Compile Include="Model\FailedAlloc.cs" />
+    <Compile Include="Model\IFrameState.cs" />
+    <Compile Include="Model\IReferenced.cs" />
+    <Compile Include="Model\IVersionedSerializable.cs" />
+    <Compile Include="Model\Keyframe.cs" />
+    <Compile Include="Model\ListHelper.cs" />
+    <Compile Include="Model\PerFrameState.cs" />
+    <Compile Include="Model\StreamingVolume.cs" />
+    <Compile Include="Model\Vector.cs" />
+    <Compile Include="Model\VersionedReader.cs" />
+    <Compile Include="Model\VersionedWriter.cs" />
+    <Compile Include="View\Components\SimpleTooltip.cs" />
+    <Compile Include="View\Components\ViewContextMenu.cs" />
+    <Compile Include="View\Components\ViewDefinition.cs" />
+    <Compile Include="View\DependentsView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="View\DependentsView.Designer.cs">
+      <DependentUpon>DependentsView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\DeviceFrameState.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="View\DeviceFrameState.Designer.cs">
+      <DependentUpon>DeviceFrameState.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\DeviceView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="View\DeviceView.Designer.cs">
+      <DependentUpon>DeviceView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\DiscLayoutView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="View\DiscLayoutView.Designer.cs">
+      <DependentUpon>DiscLayoutView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\EntityHistoryView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="View\EntityHistoryView.Designer.cs">
+      <DependentUpon>EntityHistoryView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\EntityView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="View\EntityView.Designer.cs">
+      <DependentUpon>EntityView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\FilterDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\FilterDialog.Designer.cs">
+      <DependentUpon>FilterDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\FindStreamable.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\FindStreamable.Designer.cs">
+      <DependentUpon>FindStreamable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\FlexibleClient.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\FlexibleClient.Designer.cs">
+      <DependentUpon>FlexibleClient.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\FrameOverview.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="View\FrameOverview.Designer.cs">
+      <DependentUpon>FrameOverview.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\GoToFrame.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\GoToFrame.Designer.cs">
+      <DependentUpon>GoToFrame.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\MainFrame.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\MainFrame.Designer.cs">
+      <DependentUpon>MainFrame.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Listener.cs" />
+    <Compile Include="Model\Device.cs" />
+    <Compile Include="Model\DeviceEvent.cs" />
+    <Compile Include="Model\Frame.cs" />
+    <Compile Include="Model\Module.cs" />
+    <Compile Include="Model\Request.cs" />
+    <Compile Include="Model\RscEvent.cs" />
+    <Compile Include="Model\Scene.cs" />
+    <Compile Include="Model\StatusChange.cs" />
+    <Compile Include="Model\Streamable.cs" />
+    <Compile Include="Model\Unrequest.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="View\FrameView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="View\FrameView.Designer.cs">
+      <DependentUpon>FrameView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\MemoryView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="View\MemoryView.Designer.cs">
+      <DependentUpon>MemoryView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\PlaybackView.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\PlaybackView.Designer.cs">
+      <DependentUpon>PlaybackView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\ProgressView.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\ProgressView.Designer.cs">
+      <DependentUpon>ProgressView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\ResourceView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="View\ResourceView.Designer.cs">
+      <DependentUpon>ResourceView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\RscListView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="View\RscListView.Designer.cs">
+      <DependentUpon>RscListView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\SceneStreamerView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="View\SceneStreamerView.Designer.cs">
+      <DependentUpon>SceneStreamerView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\StatsView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="View\StatsView.Designer.cs">
+      <DependentUpon>StatsView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\StreamingTimeline.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="View\StreamingTimeline.Designer.cs">
+      <DependentUpon>StreamingTimeline.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\SVView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="View\UpdateThrottler.cs" />
+    <EmbeddedResource Include="View\AboutBox.resx">
+      <DependentUpon>AboutBox.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\AnalysisView.resx">
+      <DependentUpon>AnalysisView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\Components\StreamableDependencyControl.resx">
+      <DependentUpon>StreamableDependencyControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\Components\StreamableLabel.resx">
+      <DependentUpon>StreamableLabel.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\DependentsView.resx">
+      <DependentUpon>DependentsView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\DeviceFrameState.resx">
+      <DependentUpon>DeviceFrameState.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\DeviceView.resx">
+      <DependentUpon>DeviceView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\DiscLayoutView.resx">
+      <DependentUpon>DiscLayoutView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\EntityHistoryView.resx">
+      <DependentUpon>EntityHistoryView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\EntityView.resx">
+      <DependentUpon>EntityView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\FilterDialog.resx">
+      <DependentUpon>FilterDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\FindStreamable.resx">
+      <DependentUpon>FindStreamable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\FlexibleClient.resx">
+      <DependentUpon>FlexibleClient.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\FrameOverview.resx">
+      <DependentUpon>FrameOverview.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\GoToFrame.resx">
+      <DependentUpon>GoToFrame.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\MainFrame.resx">
+      <DependentUpon>MainFrame.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <EmbeddedResource Include="View\FrameView.resx">
+      <DependentUpon>FrameView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\MemoryView.resx">
+      <DependentUpon>MemoryView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\PlaybackView.resx">
+      <DependentUpon>PlaybackView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\ProgressView.resx">
+      <DependentUpon>ProgressView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\ResourceView.resx">
+      <DependentUpon>ResourceView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\RscListView.resx">
+      <DependentUpon>RscListView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\SceneStreamerView.resx">
+      <DependentUpon>SceneStreamerView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\StatsView.resx">
+      <DependentUpon>StatsView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\StreamingTimeline.resx">
+      <DependentUpon>StreamingTimeline.cs</DependentUpon>
+    </EmbeddedResource>
+    <None Include="app.config" />
+    <None Include="Properties\DataSources\StreamingVisualize.Model.Analysis+BadLod.datasource" />
+    <None Include="Properties\DataSources\StreamingVisualize.Model.Analysis+Churn.datasource" />
+    <None Include="Properties\DataSources\StreamingVisualize.Model.Analysis+UnusedArchetypes.datasource" />
+    <None Include="Properties\DataSources\StreamingVisualize.Model.BoxSearch.datasource" />
+    <None Include="Properties\DataSources\StreamingVisualize.Model.DeviceEvent.datasource" />
+    <None Include="Properties\DataSources\StreamingVisualize.Model.DeviceStreamingState+StreamableEntry.datasource" />
+    <None Include="Properties\DataSources\StreamingVisualize.Model.DeviceStreamingState.datasource" />
+    <None Include="Properties\DataSources\StreamingVisualize.Model.FailedAlloc.datasource" />
+    <None Include="Properties\DataSources\StreamingVisualize.Model.Request.datasource" />
+    <None Include="Properties\DataSources\StreamingVisualize.Model.RscEvent.datasource" />
+    <None Include="Properties\DataSources\StreamingVisualize.Model.Streamable.datasource" />
+    <None Include="Properties\DataSources\StreamingVisualize.Model.Unrequest.datasource" />
+    <None Include="Properties\DataSources\StreamingVisualize.View.EntityHistoryView+EntityHistoryItem.datasource" />
+    <None Include="Properties\DataSources\StreamingVisualize.View.SceneStreamerView+StreamerEntry.datasource" />
+    <None Include="Properties\DataSources\StreamingVisualize.View.StatsView+StreamableEntry.datasource" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include=".NETFramework,Version=v4.0,Profile=Client">
+      <Visible>False</Visible>
+      <ProductName>Microsoft .NET Framework 4 Client Profile %28x86 and x64%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1 Client Profile</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Windows.Installer.3.1">
+      <Visible>False</Visible>
+      <ProductName>Windows Installer 3.1</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Live-cd.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="View\Converters\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\AppIcon.bmp" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\AppIcon.ico" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

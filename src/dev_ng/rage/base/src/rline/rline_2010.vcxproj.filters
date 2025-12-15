@@ -1,0 +1,699 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="tools_ng\etc\projgen">
+      <UniqueIdentifier>{C3FD447F-C90D-6CF0-75B0-C1EC4BCE7A67}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="communitystats">
+      <UniqueIdentifier>{70C14563-CFD3-ACCB-2BEB-7D9FCFD36289}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="entitlement">
+      <UniqueIdentifier>{1ED68BDE-7583-4963-13CF-4648A119D24E}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="facebook">
+      <UniqueIdentifier>{05A054F2-41DD-1BFF-301C-5B430076E1FB}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="http">
+      <UniqueIdentifier>{F2501BDB-060B-08C0-10DD-E1C11514A691}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="livestream">
+      <UniqueIdentifier>{97C4E34C-1622-A467-2D1F-742742756EED}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="np">
+      <UniqueIdentifier>{B200404E-DEB5-977A-9535-1EABA87A8FD5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="pc">
+      <UniqueIdentifier>{CFD949B5-2AB0-10EF-643D-3D122A152DA7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="profilestats">
+      <UniqueIdentifier>{0B20C799-2CA5-A2F9-CF53-DF9853D20D97}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ros">
+      <UniqueIdentifier>{57670FF1-6715-71FC-3A94-2763210DD707}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="socialclub">
+      <UniqueIdentifier>{E1D44FAD-3B90-B967-322F-1FD1D6B9B979}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ugc">
+      <UniqueIdentifier>{47118038-26DD-36E4-55AB-8C17CE26B762}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="unlocks">
+      <UniqueIdentifier>{5B74765A-8B13-2CE5-2516-1423EF1791BC}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="cloud">
+      <UniqueIdentifier>{14D60B6B-FA57-DD04-B7E4-296138F28ED0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="clan">
+      <UniqueIdentifier>{0463ED93-FDB6-740F-5AE4-833EC81FCE00}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="presence">
+      <UniqueIdentifier>{0827D500-86C4-6F50-42A2-95E569406270}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="savemigration">
+      <UniqueIdentifier>{4433DE36-2E2A-5C59-FE50-73975AF233B4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="scachievements">
+      <UniqueIdentifier>{BAD28922-EAE3-6807-3F58-6B5FE98B7AC6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="scfriends">
+      <UniqueIdentifier>{16253613-CB6D-A4B2-E163-7A1C9F710401}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="scmatchmaking">
+      <UniqueIdentifier>{F1C1748F-5D21-8342-9075-29220D47122E}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="scpresence">
+      <UniqueIdentifier>{7941E85D-3C70-B00B-AE88-EC4F640D5322}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="inbox">
+      <UniqueIdentifier>{60398F22-732C-A88B-DD6C-E3D06920F14D}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="xbl">
+      <UniqueIdentifier>{C5B4E9A2-63AB-3D91-AEEE-E6E6C0964919}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="durango\private">
+      <UniqueIdentifier>{6F2F8BC0-3100-AD5A-F17C-D92FFA529E66}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="durango">
+      <UniqueIdentifier>{90B1399A-7AD4-F4F4-5BA3-4C8ED775F811}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="rl.h" />
+    <ClInclude Include="rlachievement.h" />
+    <ClInclude Include="rldiag.h" />
+    <ClInclude Include="rlfriendevents.h" />
+    <ClInclude Include="rlfriendsmanager.h" />
+    <ClInclude Include="rlfriendmanagertasks.h" />
+    <ClInclude Include="rlfriendsreader.h" />
+    <ClInclude Include="rlfriend.h" />
+    <ClInclude Include="rlgamerinfo.h" />
+    <ClInclude Include="rlmatch.h" />
+    <ClInclude Include="rlmatchingattributes.h" />
+    <ClInclude Include="rlnotifier.h" />
+    <ClInclude Include="rlpeeraddress.h" />
+    <ClInclude Include="rlpeerinfo.h" />
+    <ClInclude Include="rlpresence.h" />
+    <ClInclude Include="rlprivileges.h" />
+    <ClInclude Include="rlqos.h" />
+    <ClInclude Include="rlschema.h" />
+    <ClInclude Include="rlsession.h" />
+    <ClInclude Include="rlsessionconfig.h" />
+    <ClInclude Include="rlsessionmanager.h" />
+    <ClInclude Include="rlsessionfinder.h" />
+    <ClInclude Include="rlsessioninfo.h" />
+    <ClInclude Include="rlstats.h" />
+    <ClInclude Include="rlsystemui.h" />
+    <ClInclude Include="rltask.h" />
+    <ClInclude Include="rltelemetry.h" />
+    <ClInclude Include="rltitleid.h" />
+    <ClInclude Include="rltitlestorage.h" />
+    <ClInclude Include="rlworker.h" />
+    <ClInclude Include="communitystats\rlcommunitystats.h">
+      <Filter>communitystats</Filter>
+    </ClInclude>
+    <ClInclude Include="communitystats\rlcommunitystatstasks.h">
+      <Filter>communitystats</Filter>
+    </ClInclude>
+    <ClInclude Include="communitystats\rlcommunitystatscommon.h">
+      <Filter>communitystats</Filter>
+    </ClInclude>
+    <ClInclude Include="entitlement\rlrosentitlement.h">
+      <Filter>entitlement</Filter>
+    </ClInclude>
+    <ClInclude Include="entitlement\rlrosentitlementtask.h">
+      <Filter>entitlement</Filter>
+    </ClInclude>
+    <ClInclude Include="facebook\rlfacebook.h">
+      <Filter>facebook</Filter>
+    </ClInclude>
+    <ClInclude Include="facebook\rlfacebookcommon.h">
+      <Filter>facebook</Filter>
+    </ClInclude>
+    <ClInclude Include="rlhttptask.h">
+      <Filter>http</Filter>
+    </ClInclude>
+    <ClInclude Include="livestream\rllivestream.h">
+      <Filter>livestream</Filter>
+    </ClInclude>
+    <ClInclude Include="livestream\rllivestreamevents.h">
+      <Filter>livestream</Filter>
+    </ClInclude>
+    <ClInclude Include="livestream\rllivestreamwhitelist.h">
+      <Filter>livestream</Filter>
+    </ClInclude>
+    <ClInclude Include="livestream\rltwitch.h">
+      <Filter>livestream</Filter>
+    </ClInclude>
+    <ClInclude Include="rlnp.h">
+      <Filter>np</Filter>
+    </ClInclude>
+    <ClInclude Include="rlnpauth.h">
+      <Filter>np</Filter>
+    </ClInclude>
+    <ClInclude Include="rlnpactivityfeed.h">
+      <Filter>np</Filter>
+    </ClInclude>
+    <ClInclude Include="rlnpbasic.h">
+      <Filter>np</Filter>
+    </ClInclude>
+    <ClInclude Include="rlnpcommon.h">
+      <Filter>np</Filter>
+    </ClInclude>
+    <ClInclude Include="rlnpcommondialog.h">
+      <Filter>np</Filter>
+    </ClInclude>
+    <ClInclude Include="rlnpfacebook.h">
+      <Filter>np</Filter>
+    </ClInclude>
+    <ClInclude Include="rlnpfaulttolerance.h">
+      <Filter>np</Filter>
+    </ClInclude>
+    <ClInclude Include="rlnpingamemessagemgr.h">
+      <Filter>np</Filter>
+    </ClInclude>
+    <ClInclude Include="rlnplookup.h">
+      <Filter>np</Filter>
+    </ClInclude>
+    <ClInclude Include="rlnpparty.h">
+      <Filter>np</Filter>
+    </ClInclude>
+    <ClInclude Include="rlnptitleid.h">
+      <Filter>np</Filter>
+    </ClInclude>
+    <ClInclude Include="rlnptitleuserstorage.h">
+      <Filter>np</Filter>
+    </ClInclude>
+    <ClInclude Include="rlnptrophy.h">
+      <Filter>np</Filter>
+    </ClInclude>
+    <ClInclude Include="rlnpwebapi.h">
+      <Filter>np</Filter>
+    </ClInclude>
+    <ClInclude Include="rlnpwebapiworkitem.h">
+      <Filter>np</Filter>
+    </ClInclude>
+    <ClInclude Include="rlpc.h">
+      <Filter>pc</Filter>
+    </ClInclude>
+    <ClInclude Include="rlpcpipe.h">
+      <Filter>pc</Filter>
+    </ClInclude>
+    <ClInclude Include="profilestats\rlprofilestats.h">
+      <Filter>profilestats</Filter>
+    </ClInclude>
+    <ClInclude Include="profilestats\rlprofilestatsclient.h">
+      <Filter>profilestats</Filter>
+    </ClInclude>
+    <ClInclude Include="profilestats\rlprofilestatscommon.h">
+      <Filter>profilestats</Filter>
+    </ClInclude>
+    <ClInclude Include="profilestats\rlprofilestatstasks.h">
+      <Filter>profilestats</Filter>
+    </ClInclude>
+    <ClInclude Include="ros\rlros.h">
+      <Filter>ros</Filter>
+    </ClInclude>
+    <ClInclude Include="ros\rlrosclient.h">
+      <Filter>ros</Filter>
+    </ClInclude>
+    <ClInclude Include="ros\rlroscommon.h">
+      <Filter>ros</Filter>
+    </ClInclude>
+    <ClInclude Include="ros\rlroscredtasks.h">
+      <Filter>ros</Filter>
+    </ClInclude>
+    <ClInclude Include="ros\rlroshttptask.h">
+      <Filter>ros</Filter>
+    </ClInclude>
+    <ClInclude Include="ros\rlrostitleid.h">
+      <Filter>ros</Filter>
+    </ClInclude>
+    <ClInclude Include="ros\rlrosserviceaccesstokenstore.h">
+      <Filter>ros</Filter>
+    </ClInclude>
+    <ClInclude Include="socialclub\rlsocialclub.h">
+      <Filter>socialclub</Filter>
+    </ClInclude>
+    <ClInclude Include="socialclub\rlsocialclubcommon.h">
+      <Filter>socialclub</Filter>
+    </ClInclude>
+    <ClInclude Include="socialclub\rlsocialclubtask.h">
+      <Filter>socialclub</Filter>
+    </ClInclude>
+    <ClInclude Include="ugc\rlugc.h">
+      <Filter>ugc</Filter>
+    </ClInclude>
+    <ClInclude Include="ugc\rlugccommon.h">
+      <Filter>ugc</Filter>
+    </ClInclude>
+    <ClInclude Include="ugc\rlugctask.h">
+      <Filter>ugc</Filter>
+    </ClInclude>
+    <ClInclude Include="unlocks\rlunlocks.h">
+      <Filter>unlocks</Filter>
+    </ClInclude>
+    <ClInclude Include="unlocks\rlunlocksclient.h">
+      <Filter>unlocks</Filter>
+    </ClInclude>
+    <ClInclude Include="unlocks\rlunlockscommon.h">
+      <Filter>unlocks</Filter>
+    </ClInclude>
+    <ClInclude Include="unlocks\rlunlockstasks.h">
+      <Filter>unlocks</Filter>
+    </ClInclude>
+    <ClInclude Include="cloud\rlcloud.h">
+      <Filter>cloud</Filter>
+    </ClInclude>
+    <ClInclude Include="clan\rlclan.h">
+      <Filter>clan</Filter>
+    </ClInclude>
+    <ClInclude Include="clan\rlclanclient.h">
+      <Filter>clan</Filter>
+    </ClInclude>
+    <ClInclude Include="clan\rlclancommon.h">
+      <Filter>clan</Filter>
+    </ClInclude>
+    <ClInclude Include="clan\rlclantasks.h">
+      <Filter>clan</Filter>
+    </ClInclude>
+    <ClInclude Include="presence\rlpresencequery.h">
+      <Filter>presence</Filter>
+    </ClInclude>
+    <ClInclude Include="savemigration\rlsavemigration.h">
+      <Filter>savemigration</Filter>
+    </ClInclude>
+    <ClInclude Include="savemigration\rlsavemigrationtasks.h">
+      <Filter>savemigration</Filter>
+    </ClInclude>
+    <ClInclude Include="scachievements\rlscachievements.h">
+      <Filter>scachievements</Filter>
+    </ClInclude>
+    <ClInclude Include="scachievements\rlscachievementstasks.h">
+      <Filter>scachievements</Filter>
+    </ClInclude>
+    <ClInclude Include="scfriends\rlscfriends.h">
+      <Filter>scfriends</Filter>
+    </ClInclude>
+    <ClInclude Include="scfriends\rlscfriendstasks.h">
+      <Filter>scfriends</Filter>
+    </ClInclude>
+    <ClInclude Include="scmatchmaking\rlscmatchmaking.h">
+      <Filter>scmatchmaking</Filter>
+    </ClInclude>
+    <ClInclude Include="scmatchmaking\rlscmatchmakingtasks.h">
+      <Filter>scmatchmaking</Filter>
+    </ClInclude>
+    <ClInclude Include="scpresence\rlscpresence.h">
+      <Filter>scpresence</Filter>
+    </ClInclude>
+    <ClInclude Include="scpresence\rlscpresencemessage.h">
+      <Filter>scpresence</Filter>
+    </ClInclude>
+    <ClInclude Include="scpresence\rlscpresencetasks.h">
+      <Filter>scpresence</Filter>
+    </ClInclude>
+    <ClInclude Include="inbox\rlinbox.h">
+      <Filter>inbox</Filter>
+    </ClInclude>
+    <ClInclude Include="rlxbl.h">
+      <Filter>xbl</Filter>
+    </ClInclude>
+    <ClInclude Include="rlxlsp.h">
+      <Filter>xbl</Filter>
+    </ClInclude>
+    <ClInclude Include="rlxhttp.h">
+      <Filter>xbl</Filter>
+    </ClInclude>
+    <ClInclude Include="durango\rlxbl_interface.h">
+      <Filter>durango</Filter>
+    </ClInclude>
+    <ClInclude Include="durango\rlxblachievements_interface.h">
+      <Filter>durango</Filter>
+    </ClInclude>
+    <ClInclude Include="durango\rlxblcommerce_interface.h">
+      <Filter>durango</Filter>
+    </ClInclude>
+    <ClInclude Include="durango\rlxblparty_interface.h">
+      <Filter>durango</Filter>
+    </ClInclude>
+    <ClInclude Include="durango\rlxblplayers_interface.h">
+      <Filter>durango</Filter>
+    </ClInclude>
+    <ClInclude Include="durango\rlxblpresence_interface.h">
+      <Filter>durango</Filter>
+    </ClInclude>
+    <ClInclude Include="durango\rlxblprivileges_interface.h">
+      <Filter>durango</Filter>
+    </ClInclude>
+    <ClInclude Include="durango\rlxblrealtimeactivity_interface.h">
+      <Filter>durango</Filter>
+    </ClInclude>
+    <ClInclude Include="durango\rlxblsessions_interface.h">
+      <Filter>durango</Filter>
+    </ClInclude>
+    <ClInclude Include="durango\rlxblsystemui_interface.h">
+      <Filter>durango</Filter>
+    </ClInclude>
+    <ClInclude Include="durango\rlxbltitleid_interface.h">
+      <Filter>durango</Filter>
+    </ClInclude>
+    <ClInclude Include="durango\rlxbluserstatistics_interface.h">
+      <Filter>durango</Filter>
+    </ClInclude>
+    <ClInclude Include="durango\rlxblprivacysettings_interface.h">
+      <Filter>durango</Filter>
+    </ClInclude>
+    <ClInclude Include="durango\private\rlxblhttptask.h">
+      <Filter>durango\private</Filter>
+    </ClInclude>
+    <ClInclude Include="durango\private\rlxblachievements.h">
+      <Filter>durango\private</Filter>
+    </ClInclude>
+    <ClInclude Include="durango\private\rlxblcommerce.h">
+      <Filter>durango\private</Filter>
+    </ClInclude>
+    <ClInclude Include="durango\private\rlxblcommon.h">
+      <Filter>durango\private</Filter>
+    </ClInclude>
+    <ClInclude Include="durango\private\rlxblinternal.h">
+      <Filter>durango\private</Filter>
+    </ClInclude>
+    <ClInclude Include="durango\private\rlxblparty.h">
+      <Filter>durango\private</Filter>
+    </ClInclude>
+    <ClInclude Include="durango\private\rlxblplayers.h">
+      <Filter>durango\private</Filter>
+    </ClInclude>
+    <ClInclude Include="durango\private\rlxblpresence.h">
+      <Filter>durango\private</Filter>
+    </ClInclude>
+    <ClInclude Include="durango\private\rlxblprivileges.h">
+      <Filter>durango\private</Filter>
+    </ClInclude>
+    <ClInclude Include="durango\private\rlxblrealtimeactivity.h">
+      <Filter>durango\private</Filter>
+    </ClInclude>
+    <ClInclude Include="durango\private\rlxblsessions.h">
+      <Filter>durango\private</Filter>
+    </ClInclude>
+    <ClInclude Include="durango\private\rlxblsystemui.h">
+      <Filter>durango\private</Filter>
+    </ClInclude>
+    <ClInclude Include="durango\private\rlxbluserstatistics.h">
+      <Filter>durango\private</Filter>
+    </ClInclude>
+    <ClInclude Include="durango\private\rlxblprivacysettings.h">
+      <Filter>durango\private</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="rl.cpp" />
+    <ClCompile Include="rlachievement.cpp" />
+    <ClCompile Include="rlfriendevents.cpp" />
+    <ClCompile Include="rlfriendsmanager.cpp" />
+    <ClCompile Include="rlfriendmanagertasks.cpp" />
+    <ClCompile Include="rlfriendsreader.cpp" />
+    <ClCompile Include="rlfriend.cpp" />
+    <ClCompile Include="rlgamerinfo.cpp" />
+    <ClCompile Include="rlmatch.cpp" />
+    <ClCompile Include="rlmatchingattributes.cpp" />
+    <ClCompile Include="rlpeeraddress.cpp" />
+    <ClCompile Include="rlpeerinfo.cpp" />
+    <ClCompile Include="rlpresence.cpp" />
+    <ClCompile Include="rlprivileges.cpp" />
+    <ClCompile Include="rlqos.cpp" />
+    <ClCompile Include="rlschema.cpp" />
+    <ClCompile Include="rlsession.cpp" />
+    <ClCompile Include="rlsessionconfig.cpp" />
+    <ClCompile Include="rlsessionmanager.cpp" />
+    <ClCompile Include="rlsessionfinder.cpp" />
+    <ClCompile Include="rlsessioninfo.cpp" />
+    <ClCompile Include="rlstats.cpp" />
+    <ClCompile Include="rlsystemui.cpp" />
+    <ClCompile Include="rltask.cpp" />
+    <ClCompile Include="rltelemetry.cpp" />
+    <ClCompile Include="rltitlestorage.cpp" />
+    <ClCompile Include="rlworker.cpp" />
+    <ClCompile Include="communitystats\rlcommunitystats.cpp">
+      <Filter>communitystats</Filter>
+    </ClCompile>
+    <ClCompile Include="communitystats\rlcommunitystatstasks.cpp">
+      <Filter>communitystats</Filter>
+    </ClCompile>
+    <ClCompile Include="communitystats\rlcommunitystatscommon.cpp">
+      <Filter>communitystats</Filter>
+    </ClCompile>
+    <ClCompile Include="entitlement\rlrosentitlement.cpp">
+      <Filter>entitlement</Filter>
+    </ClCompile>
+    <ClCompile Include="entitlement\rlrosentitlementtask.cpp">
+      <Filter>entitlement</Filter>
+    </ClCompile>
+    <ClCompile Include="facebook\rlfacebook.cpp">
+      <Filter>facebook</Filter>
+    </ClCompile>
+    <ClCompile Include="rlhttptask.cpp">
+      <Filter>http</Filter>
+    </ClCompile>
+    <ClCompile Include="livestream\rllivestream.cpp">
+      <Filter>livestream</Filter>
+    </ClCompile>
+    <ClCompile Include="livestream\rllivestreamevents.cpp">
+      <Filter>livestream</Filter>
+    </ClCompile>
+    <ClCompile Include="livestream\rllivestreamwhitelist.cpp">
+      <Filter>livestream</Filter>
+    </ClCompile>
+    <ClCompile Include="livestream\rltwitch.cpp">
+      <Filter>livestream</Filter>
+    </ClCompile>
+    <ClCompile Include="rlnp.cpp">
+      <Filter>np</Filter>
+    </ClCompile>
+    <ClCompile Include="rlnpauth.cpp">
+      <Filter>np</Filter>
+    </ClCompile>
+    <ClCompile Include="rlnpactivityfeed.cpp">
+      <Filter>np</Filter>
+    </ClCompile>
+    <ClCompile Include="rlnpbasic.cpp">
+      <Filter>np</Filter>
+    </ClCompile>
+    <ClCompile Include="rlnpcommon.cpp">
+      <Filter>np</Filter>
+    </ClCompile>
+    <ClCompile Include="rlnpcommondialog.cpp">
+      <Filter>np</Filter>
+    </ClCompile>
+    <ClCompile Include="rlnpfacebook.cpp">
+      <Filter>np</Filter>
+    </ClCompile>
+    <ClCompile Include="rlnpfaulttolerance.cpp">
+      <Filter>np</Filter>
+    </ClCompile>
+    <ClCompile Include="rlnpingamemessagemgr.cpp">
+      <Filter>np</Filter>
+    </ClCompile>
+    <ClCompile Include="rlnplookup.cpp">
+      <Filter>np</Filter>
+    </ClCompile>
+    <ClCompile Include="rlnpparty.cpp">
+      <Filter>np</Filter>
+    </ClCompile>
+    <ClCompile Include="rlnptitleid.cpp">
+      <Filter>np</Filter>
+    </ClCompile>
+    <ClCompile Include="rlnptitleuserstorage.cpp">
+      <Filter>np</Filter>
+    </ClCompile>
+    <ClCompile Include="rlnptrophy.cpp">
+      <Filter>np</Filter>
+    </ClCompile>
+    <ClCompile Include="rlnpwebapi.cpp">
+      <Filter>np</Filter>
+    </ClCompile>
+    <ClCompile Include="rlnpwebapiworkitem.cpp">
+      <Filter>np</Filter>
+    </ClCompile>
+    <ClCompile Include="rlpc.cpp">
+      <Filter>pc</Filter>
+    </ClCompile>
+    <ClCompile Include="rlpcpipe.cpp">
+      <Filter>pc</Filter>
+    </ClCompile>
+    <ClCompile Include="profilestats\rlprofilestats.cpp">
+      <Filter>profilestats</Filter>
+    </ClCompile>
+    <ClCompile Include="profilestats\rlprofilestatsclient.cpp">
+      <Filter>profilestats</Filter>
+    </ClCompile>
+    <ClCompile Include="profilestats\rlprofilestatscommon.cpp">
+      <Filter>profilestats</Filter>
+    </ClCompile>
+    <ClCompile Include="profilestats\rlprofilestatstasks.cpp">
+      <Filter>profilestats</Filter>
+    </ClCompile>
+    <ClCompile Include="ros\rlros.cpp">
+      <Filter>ros</Filter>
+    </ClCompile>
+    <ClCompile Include="ros\rlrosclient.cpp">
+      <Filter>ros</Filter>
+    </ClCompile>
+    <ClCompile Include="ros\rlroscommon.cpp">
+      <Filter>ros</Filter>
+    </ClCompile>
+    <ClCompile Include="ros\rlroscredtasks.cpp">
+      <Filter>ros</Filter>
+    </ClCompile>
+    <ClCompile Include="ros\rlroshttptask.cpp">
+      <Filter>ros</Filter>
+    </ClCompile>
+    <ClCompile Include="ros\rlrostitleid.cpp">
+      <Filter>ros</Filter>
+    </ClCompile>
+    <ClCompile Include="ros\rlrosserviceaccesstokenstore.cpp">
+      <Filter>ros</Filter>
+    </ClCompile>
+    <ClCompile Include="socialclub\rlsocialclub.cpp">
+      <Filter>socialclub</Filter>
+    </ClCompile>
+    <ClCompile Include="socialclub\rlsocialclubcommon.cpp">
+      <Filter>socialclub</Filter>
+    </ClCompile>
+    <ClCompile Include="socialclub\rlsocialclubtask.cpp">
+      <Filter>socialclub</Filter>
+    </ClCompile>
+    <ClCompile Include="ugc\rlugc.cpp">
+      <Filter>ugc</Filter>
+    </ClCompile>
+    <ClCompile Include="ugc\rlugccommon.cpp">
+      <Filter>ugc</Filter>
+    </ClCompile>
+    <ClCompile Include="ugc\rlugctask.cpp">
+      <Filter>ugc</Filter>
+    </ClCompile>
+    <ClCompile Include="unlocks\rlunlocks.cpp">
+      <Filter>unlocks</Filter>
+    </ClCompile>
+    <ClCompile Include="unlocks\rlunlocksclient.cpp">
+      <Filter>unlocks</Filter>
+    </ClCompile>
+    <ClCompile Include="unlocks\rlunlockscommon.cpp">
+      <Filter>unlocks</Filter>
+    </ClCompile>
+    <ClCompile Include="unlocks\rlunlockstasks.cpp">
+      <Filter>unlocks</Filter>
+    </ClCompile>
+    <ClCompile Include="cloud\rlcloud.cpp">
+      <Filter>cloud</Filter>
+    </ClCompile>
+    <ClCompile Include="clan\rlclan.cpp">
+      <Filter>clan</Filter>
+    </ClCompile>
+    <ClCompile Include="clan\rlclanclient.cpp">
+      <Filter>clan</Filter>
+    </ClCompile>
+    <ClCompile Include="clan\rlclancommon.cpp">
+      <Filter>clan</Filter>
+    </ClCompile>
+    <ClCompile Include="clan\rlclantasks.cpp">
+      <Filter>clan</Filter>
+    </ClCompile>
+    <ClCompile Include="presence\rlpresencequery.cpp">
+      <Filter>presence</Filter>
+    </ClCompile>
+    <ClCompile Include="savemigration\rlsavemigration.cpp">
+      <Filter>savemigration</Filter>
+    </ClCompile>
+    <ClCompile Include="savemigration\rlsavemigrationtasks.cpp">
+      <Filter>savemigration</Filter>
+    </ClCompile>
+    <ClCompile Include="scachievements\rlscachievements.cpp">
+      <Filter>scachievements</Filter>
+    </ClCompile>
+    <ClCompile Include="scachievements\rlscachievementstasks.cpp">
+      <Filter>scachievements</Filter>
+    </ClCompile>
+    <ClCompile Include="scfriends\rlscfriends.cpp">
+      <Filter>scfriends</Filter>
+    </ClCompile>
+    <ClCompile Include="scfriends\rlscfriendstasks.cpp">
+      <Filter>scfriends</Filter>
+    </ClCompile>
+    <ClCompile Include="scmatchmaking\rlscmatchmaking.cpp">
+      <Filter>scmatchmaking</Filter>
+    </ClCompile>
+    <ClCompile Include="scmatchmaking\rlscmatchmakingtasks.cpp">
+      <Filter>scmatchmaking</Filter>
+    </ClCompile>
+    <ClCompile Include="scpresence\rlscpresence.cpp">
+      <Filter>scpresence</Filter>
+    </ClCompile>
+    <ClCompile Include="scpresence\rlscpresencemessage.cpp">
+      <Filter>scpresence</Filter>
+    </ClCompile>
+    <ClCompile Include="scpresence\rlscpresencetasks.cpp">
+      <Filter>scpresence</Filter>
+    </ClCompile>
+    <ClCompile Include="inbox\rlinbox.cpp">
+      <Filter>inbox</Filter>
+    </ClCompile>
+    <ClCompile Include="rlxbl.cpp">
+      <Filter>xbl</Filter>
+    </ClCompile>
+    <ClCompile Include="rlxlsp.cpp">
+      <Filter>xbl</Filter>
+    </ClCompile>
+    <ClCompile Include="rlxhttp.cpp">
+      <Filter>xbl</Filter>
+    </ClCompile>
+    <ClCompile Include="durango\private\rlxblhttptask.cpp">
+      <Filter>durango\private</Filter>
+    </ClCompile>
+    <ClCompile Include="durango\private\rlxbl_interface.cpp">
+      <Filter>durango\private</Filter>
+    </ClCompile>
+    <ClCompile Include="durango\private\rlxblachievements.cpp">
+      <Filter>durango\private</Filter>
+    </ClCompile>
+    <ClCompile Include="durango\private\rlxblcommerce.cpp">
+      <Filter>durango\private</Filter>
+    </ClCompile>
+    <ClCompile Include="durango\private\rlxblcommon.cpp">
+      <Filter>durango\private</Filter>
+    </ClCompile>
+    <ClCompile Include="durango\private\rlxblinternal.cpp">
+      <Filter>durango\private</Filter>
+    </ClCompile>
+    <ClCompile Include="durango\private\rlxblparty.cpp">
+      <Filter>durango\private</Filter>
+    </ClCompile>
+    <ClCompile Include="durango\private\rlxblplayers.cpp">
+      <Filter>durango\private</Filter>
+    </ClCompile>
+    <ClCompile Include="durango\private\rlxblpresence.cpp">
+      <Filter>durango\private</Filter>
+    </ClCompile>
+    <ClCompile Include="durango\private\rlxblprivileges.cpp">
+      <Filter>durango\private</Filter>
+    </ClCompile>
+    <ClCompile Include="durango\private\rlxblrealtimeactivity.cpp">
+      <Filter>durango\private</Filter>
+    </ClCompile>
+    <ClCompile Include="durango\private\rlxblsessions.cpp">
+      <Filter>durango\private</Filter>
+    </ClCompile>
+    <ClCompile Include="durango\private\rlxblsystemui.cpp">
+      <Filter>durango\private</Filter>
+    </ClCompile>
+    <ClCompile Include="durango\private\rlxbltitleid.cpp">
+      <Filter>durango\private</Filter>
+    </ClCompile>
+    <ClCompile Include="durango\private\rlxbluserstatistics.cpp">
+      <Filter>durango\private</Filter>
+    </ClCompile>
+    <ClCompile Include="durango\private\rlxblprivacysettings.cpp">
+      <Filter>durango\private</Filter>
+    </ClCompile>
+  </ItemGroup>
+</Project>

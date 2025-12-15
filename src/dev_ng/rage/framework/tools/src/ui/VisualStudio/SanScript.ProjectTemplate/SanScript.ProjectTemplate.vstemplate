@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<VSTemplate Version="3.0.0" Type="Project" xmlns="http://schemas.microsoft.com/developer/vstemplate/2005">
+    <TemplateData>
+        <Name>Script Project</Name>
+        <Description>A project for creating a collection of Rockstar script object files (.sco) from a collection of script files (.sc).</Description>
+        <Icon>__TemplateIcon.ico</Icon>
+        <ProjectType>SanScript</ProjectType>
+        <SortOrder>50</SortOrder>
+        <TemplateID>19bbe10e-5f47-4904-8697-0779805c8652</TemplateID>
+        <NumberOfParentCategoriesToRollUp>1</NumberOfParentCategoriesToRollUp>
+        <CreateNewFolder>true</CreateNewFolder>
+        <DefaultName>Script</DefaultName>
+        <ProvideDefaultName>true</ProvideDefaultName>
+        <PromptForSaveOnCreation>false</PromptForSaveOnCreation>
+        <EnableEditOfLocationField>true</EnableEditOfLocationField>
+        <EnableLocationBrowseButton>true</EnableLocationBrowseButton>
+    </TemplateData>
+    <TemplateContent>
+        <Project File="ProjectTemplate.ssproj" ReplaceParameters="true">
+            <ProjectItem ReplaceParameters="true" OpenInEditor="true">Script1.sc</ProjectItem>
+        </Project>
+    </TemplateContent>
+</VSTemplate>

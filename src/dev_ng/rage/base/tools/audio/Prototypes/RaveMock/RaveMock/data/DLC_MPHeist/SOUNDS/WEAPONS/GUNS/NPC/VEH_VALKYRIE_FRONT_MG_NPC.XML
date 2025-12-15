@@ -1,0 +1,500 @@
+<Objects>
+  <WrapperSound name="VEH_VALKYRIE_FRONT_MG_NPC_MASTER">
+    <Volume>-600</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>-200</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>GUNS_SVK_NPC</Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>20</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve>
+    </VolumeCurve>
+    <VolumeCurveScale>500</VolumeCurveScale>
+    <VolumeCurvePlateau>20</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable>
+    </VolumeVariable>
+    <PitchVariable>
+    </PitchVariable>
+    <PanVariable>
+    </PanVariable>
+    <PreDelayVariable>
+    </PreDelayVariable>
+    <StartOffsetVariable>
+    </StartOffsetVariable>
+    <FilterCutoffVariable>
+    </FilterCutoffVariable>
+    <HPFCutoffVariable>
+    </HPFCutoffVariable>
+    <VolumeCurveScaleVariable>
+    </VolumeCurveScaleVariable>
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <LastPlayTime>0</LastPlayTime>
+    <MinRepeatTime>0</MinRepeatTime>
+    <Description>
+    </Description>
+    <SoundRef>VEH_VALKYRIE_FRONT_MG_NPC_FIRE_MULTI</SoundRef>
+    <DistanceAttenuation>yes</DistanceAttenuation>
+  </WrapperSound>
+  <EnvelopeSound name="VEH_VALKYRIE_FRONT_MG_NPC_FIRE_MT_ENV" folder="VEH_VALKYRIE_FRONT_MG_NPC_CMPNTS">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>700</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category />
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <Envelope>
+      <Attack>0</Attack>
+      <AttackVariance>0</AttackVariance>
+      <Decay>0</Decay>
+      <DecayVariance>0</DecayVariance>
+      <Sustain>100</Sustain>
+      <SustainVariance>0</SustainVariance>
+      <Hold>20</Hold>
+      <HoldVariance>0</HoldVariance>
+      <Release>30</Release>
+      <ReleaseVariance>0</ReleaseVariance>
+      <AttackCurve>LINEAR_RISE</AttackCurve>
+      <DecayCurve>LINEAR_FALL</DecayCurve>
+      <ReleaseCurve>EQUAL_POWER_FALL</ReleaseCurve>
+    </Envelope>
+    <AttackVariable />
+    <DecayVariable />
+    <SustainVariable />
+    <HoldVariable />
+    <ReleaseVariable />
+    <Mode>kEnvelopeSoundVolume</Mode>
+    <padding0>0</padding0>
+    <padding1>0</padding1>
+    <OutputVariable />
+    <OutputRange>
+      <min>-100.0</min>
+      <max>0.0</max>
+    </OutputRange>
+    <ShouldStopChildren>yes</ShouldStopChildren>
+    <ShouldCascadeRelease>no</ShouldCascadeRelease>
+    <SoundRef>VEH_VALKYRIE_FRONT_MG_NPC_FIRE_MT_ENV_MT</SoundRef>
+  </EnvelopeSound>
+  <MultitrackSound name="VEH_VALKYRIE_FRONT_MG_NPC_FIRE_MT_ENV_MT" folder="VEH_VALKYRIE_FRONT_MG_NPC_CMPNTS">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category />
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <StopWhenChildStops>no</StopWhenChildStops>
+    <SoundRef>
+      <SoundId>SPL_MINI_30ms_PLAYER_RDM</SoundId>
+    </SoundRef>
+  </MultitrackSound>
+  <MultitrackSound name="VEH_VALKYRIE_FRONT_MG_NPC_FIRE_MT_MT" folder="VEH_VALKYRIE_FRONT_MG_NPC_CMPNTS">
+    <Volume overrideParent="no">200</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>
+    </Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <HPFCutoffVariable />
+    <VolumeCurveScaleVariable />
+    <StopWhenChildStops>no</StopWhenChildStops>
+    <SyncChildren>no</SyncChildren>
+    <SoundRef>
+      <SoundId>SPL_MINI_60ms_PLAYER_MLT_ENV_SA</SoundId>
+    </SoundRef>
+    <SoundRef>
+      <SoundId>VEH_VALKYRIE_FRONT_MG_NPC_FIRE_MT_ENV</SoundId>
+    </SoundRef>
+    <SoundRef>
+      <SoundId>VEH_VALKYRIE_SPL_MINI_SHOT</SoundId>
+    </SoundRef>
+  </MultitrackSound>
+  <MultitrackSound name="VEH_VALKYRIE_FRONT_MG_NPC_FIRE_MULTI" folder="VEH_VALKYRIE_FRONT_MG_NPC_CMPNTS">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category />
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <HPFCutoffVariable />
+    <VolumeCurveScaleVariable />
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <StopWhenChildStops>no</StopWhenChildStops>
+    <SyncChildren>no</SyncChildren>
+    <SoundRef>
+      <SoundId>VEH_VALKYRIE_FRONT_MG_NPC_FIRE_MT_MT_B</SoundId>
+    </SoundRef>
+    <SoundRef>
+      <SoundId>VEH_VALKYRIE_FRONT_MG_NPC_FIRE_MT_MT</SoundId>
+    </SoundRef>
+  </MultitrackSound>
+  <SimpleSound name="VEH_VALKYRIE_SPL_MINI_SHOT" folder="VEH_VALKYRIE_FRONT_MG_NPC_CMPNTS">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category />
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <WaveSlotPtr>0</WaveSlotPtr>
+    <WaveRef>
+      <WaveName>SNPR_M82_SHOT_A_L</WaveName>
+      <BankName>RESIDENT\WEAPONS</BankName>
+    </WaveRef>
+  </SimpleSound>
+  <MultitrackSound name="VEH_VALKYRIE_FRONT_MG_NPC_FIRE_MT_MT_B" folder="VEH_VALKYRIE_FRONT_MG_NPC_CMPNTS">
+    <Volume overrideParent="no">0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch overrideParent="no">0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay overrideParent="no">75</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset overrideParent="no">0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category />
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>50</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <HPFCutoffVariable />
+    <VolumeCurveScaleVariable />
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <StopWhenChildStops>no</StopWhenChildStops>
+    <SyncChildren>no</SyncChildren>
+    <SoundRef>
+      <SoundId>LOWS_GRENADE_EXPLOSION_L_SA_ENV</SoundId>
+    </SoundRef>
+    <SoundRef>
+      <SoundId>MAIN_GRENADE_EXPLOSION_2_L_SA_ENV</SoundId>
+    </SoundRef>
+    <SoundRef>
+      <SoundId>VEH_VALKYRIE_EXPLOSIONS_SUB_SYNTH_SA_ENV</SoundId>
+    </SoundRef>
+    <Description>
+    </Description>
+  </MultitrackSound>
+  <EnvelopeSound name="VEH_VALKYRIE_EXPLOSIONS_SUB_SYNTH_SA_ENV" folder="VEH_VALKYRIE_FRONT_MG_NPC_CMPNTS">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category />
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <HPFCutoffVariable />
+    <VolumeCurveScaleVariable />
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <Envelope>
+      <Attack>0</Attack>
+      <AttackVariance>0</AttackVariance>
+      <Decay>0</Decay>
+      <DecayVariance>0</DecayVariance>
+      <Sustain>100</Sustain>
+      <SustainVariance>0</SustainVariance>
+      <Hold>100</Hold>
+      <HoldVariance>0</HoldVariance>
+      <Release>500</Release>
+      <ReleaseVariance>0</ReleaseVariance>
+      <AttackCurve>LINEAR_RISE</AttackCurve>
+      <DecayCurve>LINEAR_FALL</DecayCurve>
+      <ReleaseCurve>DEFAULT_RELEASE_CURVE</ReleaseCurve>
+    </Envelope>
+    <AttackVariable />
+    <DecayVariable />
+    <SustainVariable />
+    <HoldVariable />
+    <ReleaseVariable />
+    <Mode>kEnvelopeSoundVolume</Mode>
+    <padding0>0</padding0>
+    <padding1>0</padding1>
+    <OutputVariable />
+    <OutputRange>
+      <min>-100.0</min>
+      <max>0.0</max>
+    </OutputRange>
+    <ShouldStopChildren>yes</ShouldStopChildren>
+    <ShouldCascadeRelease>no</ShouldCascadeRelease>
+    <SoundRef>VEH_VALKYIRE_SUB_SYNTH_SA</SoundRef>
+  </EnvelopeSound>
+  <ModularSynthSound name="VEH_VALKYIRE_SUB_SYNTH_SA" folder="VEH_VALKYRIE_FRONT_MG_NPC_CMPNTS">
+    <Volume overrideParent="no">0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>100</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category />
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve>
+    </VolumeCurve>
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <ReleaseThroughSynth>no</ReleaseThroughSynth>
+    <SynthDef>SUB</SynthDef>
+    <Preset>SUB_PRESET_02_LONG</Preset>
+    <Description>
+    </Description>
+    <PlayBackTimeLimit>3</PlayBackTimeLimit>
+  </ModularSynthSound>
+</Objects>

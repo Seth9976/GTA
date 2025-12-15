@@ -1,0 +1,702 @@
+
+@@Overview
+The HelpGeneratorUI and HelpGenerator are simple interfaces
+for the complex process of generating help files that
+accompany source code. The Help Generator UI provides just
+that, a User interface for specifying the various parameters
+required to build the help files, with the option to save a
+settings file that can be used by the commandline-driven
+HelpGenerator.
+
+
+
+The HelpGenerator executables allow you to build 6 types of
+help files: Html Help (.chm), Help 2 (for Visual Studio
+integration), Html, Windows Help (.rtf), PDF, and Xml. It
+also allows you to install and uninstall Help 2 files, and
+collect QA information about undocumented or incorrectly
+documented code.
+
+
+
+The process of generating the help files for a single source
+directory includes the following:
+  * Parsing the source directory for PARAM, FPARAM, and
+    REQ_PARAM to create the Command Line Parameters topic.
+  * Parsing the source directory's corresponding samples
+    directory for specially-formatted comments to provide
+    step-by-step information about how to use the project code to
+    create the Working Samples sub-topics.
+  * Disabling topics that Doc-O-Matic doesn't normally
+    disable, namely macro header #defines.
+  * Adding and/or checking out resulting files from source
+    control.
+
+The process of installing or uninstalling Help 2 files
+include:
+  * Generating installation files that instruct the Visual
+    Studio help system where and how to display the help files
+  * Performing the actual installation or uninstall.
+
+The process of extracting QA Warnings includes the same steps
+to create the help, except no target help files are actually
+generated, only the documentation warnings are found.
+
+@@HelpGeneratorUI
+<title Help Generator UI>
+
+@@Menus
+<GROUP HelpGeneratorUI>
+
+@@File Menu
+<GROUP Menus>
+The File menu contains all of the standard items, plus
+additional options
+
+<table>
+Menu Item   \Description
+----------  ----------------------------------------------------
+New         Close the current project, if any, and start fresh.
+Open        Open a project file
+Save        Save the current project
+Save As     Save the current project with a specific filename
+Print       Print the settings file
+Print       View a preview of the printable settings file
+ Preview     
+Recent      Contains a list of menu items representing the last
+ Files       project files loaded
+Exit        Close the program
+</table>
+
+@@Tools Menu
+<GROUP Menus>
+<table>
+Menu Item          \Description
+-----------------  ----------------------------------------
+Reload Last File   When checked, the last project that was
+ at Startup         loaded during the last session will be
+                    reloaded on the next session
+Clear Recent       Clears the File Menu Recent Files' list
+ Files              
+</table>
+
+@@Help Menu
+<GROUP Menus>
+<table>
+Menu Item   \Description
+----------  -------------------------------------------------
+Contents    Opens this help file
+About       Displays a dialog containing version information
+</table>
+
+@@MainWindowArea
+<GROUP HelpGeneratorUI>
+<TITLE Main Window Area>
+
+@@Template Files
+<GROUP MainWindowArea>
+Rather than creating and saving a Doc-o-Matic project file or
+topic file for each library, template are used in order to maintain
+consistency and allow for global changes to be made easily.
+
+<table>
+Item          \Description
+------------  ---------------------------------------------------
+Dtx File*     The template file to use when no dtx file is found
+               in a source directory.
+Dox File*     The template file to use when no dox file is found
+               in a source directory.
+Overview      The template file to use when no dox file is found
+ Dox File^     in an overview directory.
+Unified Dox   The template dox file to use when unifying the the
+ \File+        libraries into a single help file.
+</table>
+
+\* = Required to generate non-unified help files, and extract
+QA Warnings.
+
+^ = Required to output overview help files.
+
+\+ = Required to generate unified help files.
+
+
+
+See <link Output> for additional requirements.
+
+@@Help 2 Installation Info
+<GROUP MainWindowArea>
+This settings group contains all of the options involved in
+installing Help 2 files for use within Visual Studio.
+
+<table>
+Item           \Description
+-------------  -----------------------------------------------------
+Registration   The name and path of the utility that performs the
+ Executable*    actual registration of Help 2 files. It is typically
+                named "H2Reg.exe".
+Tree           A unique name for the documentation group. Cannot
+ Namespace*     contain spaces. Rage uses "rockstar.rage".
+Hxa Link       Rage uses "RockstarHelp".
+ Group          
+Company        Information about the company that produced the
+ Filter*        source code. Rage uses
+                * Description: "Rockstar SD"
+                * Attribute Name: "rockstar"
+                * Attribute Value: "sd"
+Project        Information about the project that produced the
+ Filter*        source code. Rage uses
+                * Description: "Rockstar - RAGE"
+                * Attribute Name: "rockstarproject"
+                * Attribute Value: "rage"
+</table>
+
+\* = Required to install or uninstall Help 2 files.
+
+
+
+See <link Output> for additional requirements.
+
+See <link Help 2 Registration> for Dox formatting
+requirements.
+
+@@Source Control
+<GROUP MainWindowArea>
+When Source Control is enabled, output files will be checked
+out for edit, or will be added if they don't already exist.
+
+<table>
+Item               \Description
+-----------------  -------------------------------------
+Enable Source   
+ Control         
+Provider           * Perforce
+                    * Alienbrain
+Server/Port        Name of the Alienbrain server or
+                    Perforce port
+Project/Workspace  Name of the Alienbrain project or
+                    Perforce workspace
+Login/Username     Login name for the Alienbrain project
+                    or Perforce username
+</table>
+
+@@Input
+<GROUP MainWindowArea>
+Select the source libraries for which to generate help.
+
+Pay special attention to Source Directories: If a directory
+in the path contains a vcproj file or is an overview
+directory, we'll generate help for that. If a directory is
+the doc directory, we'll generate help for all overview
+directories, regardless of whether "Output Overview Help
+Flies" is checked. If a directory is the "src" directory or
+is the directory containing "src', we'll generate help for
+every subfolder of "src" that contains a .vcproj file.
+
+<table>
+Item           \Description
+-------------  ----------------------------------------------------
+Source         A list of semi-colon-separated paths which indicate
+ Directories*   which directory or directories to perform the
+                \operations on. 
+Source         A list of semi-colon-separated partial directory
+ Directory      names which indicate which subdirectories of the
+ Trees          Source Directories should be searched.
+</table>
+
+\* = Required to generate help files, install, uninstall, and
+extract QA warnings.
+
+
+
+See <link Directory Structure> for more information.
+
+* Example 1: Everything in script and suite: *
+Source Directories: c:\\soft\\rage\\script;c:\\soft\\rage\\suite
+
+Source Directory Trees: src
+
+* Example 2: Everything in script: *
+Source Directories c:\\soft\\rage\\script\\src
+
+Source Directory Trees:
+
+* Example 3: Just scriptgui: *
+Source Directories c:\\soft\\rage\\script\\src\\scriptgui
+
+Source Directory Trees:
+
+@@Output
+<GROUP MainWindowArea>
+Select the help types that you wish to generate help for in
+the Formats sub-group.
+
+<table>
+Item          \Description
+------------  -----------------------------------------------------
+Html Help     A single, self-contained help file.
+ (chm)*        
+Help 2*^      A set of files that can be installed to work with
+               Visual Studio
+Html*         A plethora of files suitable for using within a web
+               browser. Note: due to file-naming conventions, these
+               cannot be added to Perforce at this time.
+Windows       A single file that can be opened in Word.
+ Help (rtf)*   
+PDF*          A single file that can be opened in Adobe Acrobat
+               Reader.
+Xml*          A single file.
+</table>
+
+^ = Required to install or uninstall Help 2 files.
+
+
+
+\* = One of these must be selected in order to generate help
+
+files.
+
+
+
+This rest of this settings group contains the final bits of
+information needed to generate help files, install,
+uninstall, or extract QA warnings.
+
+<table>
+Item          \Description
+------------  ------------------------------------------------------
+Override      When checked, the default behavior of saving the
+ \Output       final help files in a "doc" directory relative to
+ Directory     each library is overridden. Instead, all libraries
+               from all source trees go to the specified destination
+               folder.
+Unify Help    When this is checked, a set of help files is created
+ Files         for all libraries in each source tree. If Override
+               \Output Directory is checked, one master set of help
+               files is created for all libraries in all source
+               trees.
+\Output       When checked, the doc/overivew_* directories will be
+ Overview      searched and output if found.
+ Help Files    
+QA Warnings   This executable takes in the output from each
+ Executable    Doc-o-Matic build and generates a QA report that can
+               be viewed with another Rage utility called QA Doctor
+               (docqagui.exe).
+</table>
+
+Also pay attention to Output Overview Help Files. We'll only
+\output the overivew directories if we have the location of a
+"doc" directory. If you have /base/doc/overview_blah and
+/script/doc/overview_wimp, and Source Directories contains
+/base/src/atl, only /base/doc/overview_blah will be built
+along with /base/src/atl. We have no knowledge of
+/script/doc/overview_wimp because it is not in base.
+
+
+
+The following items are required to generate non-unified help
+files:
+  * Dtx Template File
+  * Dox Template File
+  * One or more of the Output Formats (Html Help, Help 2,
+    etc.)
+  * One or more Source Directories
+
+When Output Overview Help Files is checked, Overivew Dox
+Template File is required.
+
+
+
+The following itmes are required to generated unified help:
+  * Dtx Template File
+  * Unified Dox Template File
+  * One or more of the Output Formats (Html Help, Help 2,
+    etc.)
+  * One or more Source Directories
+
+The following items are required to install or uninstall help
+files:
+  * Help 2 Output Format
+  * Registration Executable
+  * Tree Namespace
+  * All items in the Company Filter section
+  * All items in the Project Filter section
+  * One or more Source Directories (they identify the
+    location of the "doc" folder that contains the Help 2 files)
+
+The following items are required to extract QA warnings:
+  * Everything required to install or uninstall
+  * Dtx Template File
+  * Dox Template File
+  * Extract QA Warnings Executable
+
+@@Build
+<GROUP MainWindowArea>
+<table>
+Item             \Description
+---------------  ------------------------------------------------
+Verbose Level    Ranging from 1 to 3, higher is more verbose.
+Rebuild          Rebuilds all source directories
+Halt On Error    Stops the build on the first error found.
+Keep             Does not remove intermediate files or reverts
+ Intermediate     any files checked out of source control
+ Files            
+Show When        Upon completion of a Generate, Build, or
+ Finished         Install, the corresponding Help file will be
+                  \opened, if possible.
+Generate Help    This button builds the help files.
+ Files            
+Install Help     This button installs the Help 2 files.
+ Files            
+Uninstall Help   This button uninstalls the Help 2 files.
+ Files            
+Extract QA       This button performs a check of all
+ Warnings         documentation looking for undocumented code and
+                  incorrect document formatting.
+</table>
+
+\* = Required to generate, install, and uninstall help files.
+
+@@HelpGeneratorCommandLineUtility
+<title Help Generator Command Line Utility>
+
+Once you have a settings file saved, you can use the Help
+Generator command line utility.
+
+<table>
+Argument      Parameter(s)   \Description                                    Required
+------------  -------------  ----------------------------------------------  ---------
+\             filename       The settings file                               Yes
+\-sourceDir   path(s),       Override the Source Directories in the          No
+               separated      settings file. Useful for updating just one     
+               by             source directory when your settings file was    
+               semi-colons    created with your entire source tree in mind.   
+\-overview    true|false     Override the Output Overview Help Files         No
+                              \option in the settings file. Useful for        
+                              conducting a one-off build.                     
+\-build                      Build the help files                            No
+\-rebuild                    Rebuild the help files                          No
+\-install                    Install the Help 2 files                        No
+\-uninstall                  Uninstall the Help 2 files                      No
+\-qa                         Extracts QA Warnings                            No
+\-logfile     [log           Write all output messages to a logfile. The     No
+               filename]      default is "helplog.txt" in the same            
+                              directory as the settings file.                 
+</table>
+
+@@Conventions
+<title Directory\, File\, and Commenting Conventions>
+
+The following sections contain information regarding the
+various conventions that Help Generator expects. Deviating
+from the conventions may produce undesirable results.
+
+@@Dtx Template File
+<GROUP Conventions>
+Somewhere, should contain the following:
+<code>
+\##BEGIN COMMAND-LINE-SECTION
+\##END COMMAND-LINE-SECTION
+</code>
+
+The generator will place in this space the page containing
+all of the PARAMs defined by a given source directory.
+
+
+
+Somewhere, should also contain the following:
+<code>
+\@@Working Samples
+\##BEGIN SAMPLES-SECTION
+\##END SAMPLES-SECTION
+</code>
+
+The generator will place the sample(s) associated with this
+module here, under the "Working Samples" topic heading.
+
+* Rage's Dtx Template *
+<code>
+\@@Overview
+\* Origin Of Module Name *
+Insert origin of module name here.
+
+\* Overview *
+Insert overview here.
+
+\@@Components
+Here's a table listing the primary components of this module.
+
+\@@Relationships
+Insert text with inheritance and dependency info for the
+classes in this library. Ideally, include UML diagrams
+(as a GIF) followed by any additional explanations.
+
+\##BEGIN COMMAND-LINE-SECTION is automatically generated - do not edit this section!
+\##END COMMAND-LINE-SECTION is automatically generated - do not edit this section!
+
+\@@Working Examples
+\##BEGIN SAMPLES-SECTION is automatically generated - do not edit this section!
+\##END SAMPLES-SECTION is automatically generated - do not edit this section!
+
+</code>
+
+@@Dox Template File
+<GROUP Conventions>
+Use $$ARCHIVE$$ when ever the source directory name (aka
+module) should be used.
+
+
+
+The best configuration to create is the Help 2 configuration
+(typically Configuration 3). Using this, it is a simple
+matter to modify the dox file to export Html Help and Html.
+
+* From Rage's Dox Template *
+<code>
+
+...
+
+Title=$$ARCHIVE$$ Documentation
+
+...
+
+[Source Files]
+Count=2
+File0=$$ARCHIVE$$.dtx
+File1=$$ARCHIVE$$_2005.vcproj
+
+...
+
+</code>
+
+To export Windows Help (.rtf), PDF or Xml, you must add those
+configurations to your template dox file. Html, Help 2 and
+Html Help can be used interchangeably, so if desired, only
+\one of those need exist in your dox file.
+
+
+
+See <link Help 2 Registration> for additional Macros required
+for Help 2.
+
+@@Overview Dox Template File
+<GROUP Conventions>
+Again, use $$ARCHVIE$$ to represent the source directory.
+Unlike the regular <link Dox Template File>, you will
+probably not have a .vcproj source file.
+
+@@Unified Dox Template File
+<GROUP Conventions>
+In this case $$ARHIVE$$ only represents the title of the help
+documentation that appears at the top of the window and in
+windows task manager. The value of $$ARCHIVE$$ is set in the
+text box next to the <link Output> option "Unify Help Files".
+
+@@Directory Structure
+<GROUP Conventions>
+* Directory Layout *
+A specific relationship between a source directory and the
+\output directory "doc" is expected. This relationship is not
+applicable when the <link Output> option "Override Output
+Directory" is selected, with one exception noted below:
+col_hierarchy.txt.
+
+
+
+For example, if we have the following directories:
+<code>
+c:\\soft\\rage\\base\\src\\atl
+c:\\soft\\rage\\base\\src\\parser
+</code>
+we expect the doc directory to be
+<code>
+c:\\soft\\rage\\base\\doc
+</code>
+
+Under doc, a folder will be created for each help type (chm,
+html, help2, etc.) and that's where the resulting files will
+be stored.
+
+
+
+Any overview help should be in
+<code>
+c:\\soft\\rage\\base\\doc\\overview_*
+</code>
+
+Additionally, a file named "col_hierarchy.txt" may be written
+and saved in the doc folder. This file describes the Table of
+Contents hierarchy of a Unified Help file and/or Help 2
+Registration. Example:
+<code>
+TITLE Script
+    MODULE script
+    MODULE scriptgui
+ENDTITLE
+
+TITLE Miscellaneous
+    MODULE scr_grcore
+ENDTITLE
+</code>
+TITLEs are TOC nodes, while MODULES correspond to source code
+directories.
+
+
+
+Any samples directories should be in
+<code>
+c:\\soft\\rage\\base\\samples
+</code>
+
+If c:\\soft\\rage\\base\\src\\atl has a sample folder, it
+should be named
+<code>
+c:\\soft\\rage\\base\\samples\\sample_atl
+</code>
+
+* Specifying Source Directories in the Help Generator UI *
+The Source Directories and Source Directory Trees options in
+the <link Input> options group should be coordinated.
+
+
+
+If Source Directories is
+<code>
+c:\\soft\\rage\\base
+</code>
+then Source Directory Trees should be
+<code>
+src
+</code>
+in order to generate help for everything under the
+c:\\soft\\rage\\base\\src directory.
+
+
+
+If Source Directories is
+<code>
+c:\\soft\\rage\\base\\src
+</code>
+and Source Directory Trees is
+<code>
+src
+</code>
+we will look through both c:\\soft\\rage\\base\\src and
+c:\\soft\\rage\\base\\src\\src. Set these options with care.
+
+@@Sample File Comments
+<GROUP Conventions>
+Only cpp files that begin with "sample_" are searched. We
+look for a Title, a Purpose, and one or more steps. The code
+belonging to each step is added to the help. Steps can either
+flow one right into the other (with code and comments in
+between), or can be prematurely stopped with a stop keyword. In
+addition, Steps can contain Sub-steps which further describe
+what each block of code is doing.
+
+
+
+For each keyword, there can be any number of spaces in
+between the two comment slashes and the first non-white-space
+character, as long as they both appear on the same line.
+
+* Title *
+Should be placed before the Purpose. There can be only one,
+and it can be only one line long. Used as the name of the
+Help Topic.
+<code>
+// TITLE: sample_tree - Reading data with the parser - "Tree" style
+</code>
+
+* Purpose *
+Should be placed before any Steps. There can be only one, but
+it can be multiple lines long. Used as the description of the
+\sample at the top of the Topic page.
+<code>
+// PURPOSE:
+//        This sample shows how to build a parTree structure from
+//        a data file, and how to get data from the parTree. This is
+//        somewhat similar to reading XML data using a DOM reader.
+</code>
+
+* Step *
+Any number of these can be placed after the Title and
+\Purpose. Each one can have multiple lines, as long as there
+isn't a double-dash following the two comment slashes (see
+Sub-step). An numbered list of steps appear below the
+\description near the top of the Topic file, and the Step
+text is repeated in the code detail sections below that.
+<code>
+// STEP #1.  Initialize the parser.
+//
+</code>
+
+* Sub-step *
+Must be placed after a Step and before the next Step or a
+Stop. Can be multiple lines, as long as there isn't a
+double-dash following the two comment slashes. Sub-steps only
+appear in the Step details of the Topic file.
+<code>
+// -- tree-\>GetRoot() gets the root parTreeNode. Each parTreeNode has an element, and each one could have
+// child nodes or raw data, but not both.
+</code>
+
+* Stop *
+Can be placed after a Step or it's Sub-steps. Useful for
+keeping code or comments out of the Topic file in between
+Steps.
+<code>
+// -STOP
+</code>
+
+@@Help 2 Registration
+<GROUP Conventions>
+Use any of the following "environment variables" to represent
+the given setting. Remember, each variable should be
+surrounded by '$$' in the template file.
+
+<table>
+"Environment"                 Project Setting Name
+ Variable                      
+----------------------------  ---------------------------------------------
+TREE_NAMESPACE                Tree Namespace.
+TOPIC_ID                      Unique TopicID assigned by the Help
+                               Generator
+COMPANY_DESC                  Company Filter Description. Used by Help 2's
+                               TOC Filter.
+PROJECT_DESC                  Project Filter Description Used by Help 2's
+                               TOC Filter.
+HXA_ATTRIBUTE_COMPANY_NAME    Company Filter Attribute Name. Used by Help
+                               2's Full Text Search Engine.
+HXA_ATTRIBUTE_COMPANY_VALUE   Company Filter Attribute Value. Used by Help
+                               2's Full Text Search Engine.
+HXA_ATTRIBUTE_PROJECT_NAME    Project Filter Attribute Name. Used by Help
+                               2's Full Text Search Engine.
+HXA_ATTRIBUTE_PROJECT_VALUE   Project Filter Attribute Value. Used by Help
+                               2's Full Text Search Engine.
+HXA_LINK_GROUP                Hxa Link Group
+</table>
+
+For example, add this to the Help 2 Setting's Build Options
+\-\> HTML File Header -\> Insert Custom \<HEAD\> code:
+<code>
+\<xml\>
+    \<MSHelp:Attr Name="Information Type" Value="Orientation"/\>
+    \<MSHelp:Attr Name="Information Type" Value="Reference"/\>
+    \<MSHelp:Attr Name="DocSet" Value="$$COMPANY_DESC$$"/\>
+    \<MSHelp:Attr Name="DocSet" Value="$$PROJECT_DESC$$"/\>
+    \<MSHelp:Attr Name="TargetOS" Value="Windows"/\>
+    \<MSHelp:Attr Name="Locale" Value="kbEnglish"/\>
+    \<MSHelp:Attr Name="$$HXA_ATTRIBUTE_COMPANY_NAME$$" Value="$$HXA_ATTRIBUTE_COMPANY_VALUE$$"/\>
+    \<MSHelp:Attr Name="$$HXA_ATTRIBUTE_PROJECT_NAME$$" Value="$$HXA_ATTRIBUTE_PROJECT_VALUE$$"/\>
+    \<MSHelp:Attr Name="LinkGroup" Value="$$HXA_LINK_GROUP$$"/\>
+\</xml\>
+</code>
+
+Also, in the Help 2 Setting's Help 2 -\> Options:
+<code>
+Namespace: $$TREE_NAMESPACE$$
+Collection: $$TREE_NAMESPACE$$
+Id: $$TOPIC_ID$$
+</code>
+
+See <link Help 2 Installation Info>.

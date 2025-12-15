@@ -1,0 +1,16 @@
+--- !ruby/object:RI::MethodDescription 
+aliases: []
+
+block_params: ""
+comment: 
+- !ruby/struct:SM::Flow::P 
+  body: Marks the test or part of the test is pending.
+- !ruby/struct:SM::Flow::P 
+  body: "Example:"
+- !ruby/struct:SM::Flow::VERB 
+  body: "  def test_pending\n    pend\n    # Not reached here\n  end\n\n  def test_pending_with_here\n    pend do\n      # Ran here\n      # Fails if the block doesn't raise any error.\n      # Because it means the block is passed unexpectedly.\n    end\n    # Reached here\n  end\n"
+full_name: Test::Unit::TestCasePendingSupport#pend
+is_singleton: false
+name: pend
+params: (message=nil, &block) {|| ...}
+visibility: public

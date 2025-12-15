@@ -1,0 +1,100 @@
+<Project DefaultTargets = "CreateSampleExes"	 xmlns="http://schemas.microsoft.com/developer/msbuild/2003" >
+
+  <PropertyGroup>
+    <!--- Set srorc as property could have a which group to select debug / release versions -->
+    <basePath>$(RAGE_ROOT_FOLDER)</basePath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!--                                 Compile Test Samples                       -->
+    <BuildInfo Include="Crap">
+      <SlnFile>$(basePath)\base\tools\rageTextureConverter\ragetextureconvert_2005.sln"</SlnFile>
+      <BuildConfig>"Release|Tool"</BuildConfig>
+      <ResultingBinary>rage\base\tools\rageTextureConverter\win32_toolrelease\ragetextureconvert_win32_toolrelease.exe</ResultingBinary>
+    </BuildInfo>
+
+    <DataFileCompareTestInfo Include="arm_signBoardLodge01a">
+      <CommandLineToRun>$(basePath)\base\tools\rageTextureConverter\win32_toolrelease\ragetextureconvert_win32_toolrelease.exe –nopopups -f DXT1 -srgbgamma -in $(MSBuildProjectDirectory)\source\arm_signBoardLodge01a.tif -out=$(TEMP)\arm_signBoardLodge01a.dds</CommandLineToRun>
+      <ExpectedResultImageFile>$(MSBuildProjectDirectory)\control\arm_signBoardLodge01a.dds</ExpectedResultImageFile>
+      <ActualResultImageFile>$(TEMP)\arm_signBoardLodge01a.dds</ActualResultImageFile>
+    </DataFileCompareTestInfo>
+
+    <DataFileCompareTestInfo Include="blackgrad_8b_hdr">
+      <CommandLineToRun>$(basePath)\base\tools\rageTextureConverter\win32_toolrelease\ragetextureconvert_win32_toolrelease.exe –nopopups -f DXT1 -hdrc -srgbgamma -in $(MSBuildProjectDirectory)\source\blackgrad_8b_hdr.tif -out=$(TEMP)\blackgrad_8b_hdr.dds</CommandLineToRun>
+      <ExpectedResultImageFile>$(MSBuildProjectDirectory)\control\blackgrad_8b_hdr.dds</ExpectedResultImageFile>
+      <ActualResultImageFile>$(TEMP)\blackgrad_8b_hdr.dds</ActualResultImageFile>
+    </DataFileCompareTestInfo>
+
+    <DataFileCompareTestInfo Include="blackgrad_16b">
+      <CommandLineToRun>$(basePath)\base\tools\rageTextureConverter\win32_toolrelease\ragetextureconvert_win32_toolrelease.exe –nopopups -f DXT1 -hdrc -srgbgamma -in $(MSBuildProjectDirectory)\source\blackgrad_16b.tif -out=$(TEMP)\blackgrad_16b.dds</CommandLineToRun>
+      <ExpectedResultImageFile>$(MSBuildProjectDirectory)\control\blackgrad_16b.dds</ExpectedResultImageFile>
+      <ActualResultImageFile>$(TEMP)\blackgrad_16b.dds</ActualResultImageFile>
+    </DataFileCompareTestInfo>
+
+    <DataFileCompareTestInfo Include="Player002_D">
+      <CommandLineToRun>$(basePath)\base\tools\rageTextureConverter\win32_toolrelease\ragetextureconvert_win32_toolrelease.exe –nopopups -f DXT5 -srgbgamma -in $(MSBuildProjectDirectory)\source\Player002_D.tif -out=$(TEMP)\Player002_D.dds</CommandLineToRun>
+      <ExpectedResultImageFile>$(MSBuildProjectDirectory)\control\Player002_D.dds</ExpectedResultImageFile>
+      <ActualResultImageFile>$(TEMP)\Player002_D.dds</ActualResultImageFile>
+    </DataFileCompareTestInfo>
+
+    <DataFileCompareTestInfo Include="wt_wood01">
+      <CommandLineToRun>$(basePath)\base\tools\rageTextureConverter\win32_toolrelease\ragetextureconvert_win32_toolrelease.exe –nopopups -f DXT5 -srgbgamma -in $(MSBuildProjectDirectory)\source\wt_wood01.tif -out=$(TEMP)\wt_wood01.dds</CommandLineToRun>
+      <ExpectedResultImageFile>$(MSBuildProjectDirectory)\control\wt_wood01.dds</ExpectedResultImageFile>
+      <ActualResultImageFile>$(TEMP)\wt_wood01.dds</ActualResultImageFile>
+    </DataFileCompareTestInfo>
+
+    <DataFileCompareTestInfo Include="wt_wood01_n">
+      <CommandLineToRun>$(basePath)\base\tools\rageTextureConverter\win32_toolrelease\ragetextureconvert_win32_toolrelease.exe –nopopups -f COMP_NRM_DXT5 -in $(MSBuildProjectDirectory)\source\wt_wood01_n.tif -out=$(TEMP)\wt_wood01_n.dds</CommandLineToRun>
+      <ExpectedResultImageFile>$(MSBuildProjectDirectory)\control\wt_wood01_n.dds</ExpectedResultImageFile>
+      <ActualResultImageFile>$(TEMP)\wt_wood01_n.dds</ActualResultImageFile>
+    </DataFileCompareTestInfo>
+
+	 <DataFileCompareTestInfo Include="wt_wood01_n">
+      <CommandLineToRun>$(basePath)\base\tools\rageTextureConverter\win32_toolrelease\ragetextureconvert_win32_toolrelease.exe –nopopups -f COMP_NRM_DXT5 -mipsharp -in $(MSBuildProjectDirectory)\source\wt_wood01_n.tif -out=$(TEMP)\wt_wood01_n_sharp.dds</CommandLineToRun>
+      <ExpectedResultImageFile>$(MSBuildProjectDirectory)\control\wt_wood01_n_sharp.dds</ExpectedResultImageFile>
+      <ActualResultImageFile>$(TEMP)\wt_wood01_n_sharp.dds</ActualResultImageFile>
+    </DataFileCompareTestInfo>
+
+    <DataFileCompareTestInfo Include="brick_mip0">
+      <CommandLineToRun>$(basePath)\base\tools\rageTextureConverter\win32_toolrelease\ragetextureconvert_win32_toolrelease.exe –nopopups -f DXT1 -mips $(MSBuildProjectDirectory)\source\brick_mip0.tif,$(MSBuildProjectDirectory)\source\brick_mip1.tif,$(MSBuildProjectDirectory)\source\brick_mip2.tif,$(MSBuildProjectDirectory)\source\brick_mip3.tif -out=$(TEMP)\brick_mip0.dds</CommandLineToRun>
+      <ExpectedResultImageFile>$(MSBuildProjectDirectory)\control\brick_mip0.dds</ExpectedResultImageFile>
+      <ActualResultImageFile>$(TEMP)\brick_mip0.dds</ActualResultImageFile>
+    </DataFileCompareTestInfo>
+
+    <DataFileCompareTestInfo Include="wallCubeMap_pX">
+      <CommandLineToRun>$(basePath)\base\tools\rageTextureConverter\win32_toolrelease\ragetextureconvert_win32_toolrelease.exe –nopopups -f DXT1 -cubefaces $(MSBuildProjectDirectory)\source\wallCubeMap_pX.tif,$(MSBuildProjectDirectory)\source\wallCubeMap_nX.tif,$(MSBuildProjectDirectory)\source\wallCubeMap_pY.tif,$(MSBuildProjectDirectory)\source\wallCubeMap_nY.tif,$(MSBuildProjectDirectory)\source\wallCubeMap_pZ.tif,$(MSBuildProjectDirectory)\source\wallCubeMap_nZ.tif -out=$(TEMP)\wallCubeMap_pX.dds</CommandLineToRun>
+      <ExpectedResultImageFile>$(MSBuildProjectDirectory)\control\wallCubeMap_pX.dds</ExpectedResultImageFile>
+      <ActualResultImageFile>$(TEMP)\wallCubeMap_pX.dds</ActualResultImageFile>
+    </DataFileCompareTestInfo>
+
+	<DataFileCompareTestInfo Include="det_sw_stuccoWall01a">
+	  <CommandLineToRun>$(basePath)\base\tools\rageTextureConverter\win32_toolrelease\ragetextureconvert_win32_toolrelease.exe –nopopups -f DXT5 -srgbgamma -in $(MSBuildProjectDirectory)\source\det_sw_stuccoWall01a.tif -inalpha $(MSBuildProjectDirectory)\source\AlphaMap.tif -out=$(TEMP)\det_sw_stuccoWall01a.dds</CommandLineToRun>
+	  <ExpectedResultImageFile>$(MSBuildProjectDirectory)\control\det_sw_stuccoWall01a.dds</ExpectedResultImageFile>
+	  <ActualResultImageFile>$(TEMP)\det_sw_stuccoWall01a.dds</ActualResultImageFile>
+	</DataFileCompareTestInfo>
+
+	<DataFileCompareTestInfo Include="l_sha_sign_clothing_h01b_lit">
+		<CommandLineToRun>$(basePath)\base\tools\rageTextureConverter\win32_toolrelease\ragetextureconvert_win32_toolrelease.exe –nopopups -f DXT5 -srgbgamma -in $(MSBuildProjectDirectory)\source\l_sha_sign_clothing_h01b_lit.tif -out -out=$(TEMP)\l_sha_sign_clothing_h01b_lit.dds</CommandLineToRun>
+		<ExpectedResultImageFile>$(MSBuildProjectDirectory)\control\l_sha_sign_clothing_h01b_lit.dds</ExpectedResultImageFile>
+		<ActualResultImageFile>$(TEMP)\l_sha_sign_clothing_h01b_lit.dds</ActualResultImageFile>
+	</DataFileCompareTestInfo>
+
+	<DataFileCompareTestInfo Include="l_do_bn_win_05">
+		<CommandLineToRun>$(basePath)\base\tools\rageTextureConverter\win32_toolrelease\ragetextureconvert_win32_toolrelease.exe -nopopups -f DXT1 -srgbgamma -in=$(MSBuildProjectDirectory)\source\l_do_bn_win_05.tif -out=$(TEMP)\l_do_bn_win_05.dds</CommandLineToRun>
+		<ExpectedResultImageFile>$(MSBuildProjectDirectory)\control\l_do_bn_win_05.dds</ExpectedResultImageFile>
+		<ActualResultImageFile>$(TEMP)\l_do_bn_win_05.dds</ActualResultImageFile>
+	</DataFileCompareTestInfo>
+
+    <InstallationInfo Include="Crap">
+      <Source>rage\base\tools\rageTextureConverter\win32_toolrelease\ragetextureconvert_win32_toolrelease.exe</Source>
+      <Destination>rage\tools\base\exes\rageTextureConvert.exe</Destination>
+    </InstallationInfo>
+  </ItemGroup>
+
+  <Target Name="TestEveryThing" DependsOnTargets="BuildSolution; DataFileCompareTest">
+  </Target>
+
+  <Import Project="$(basePath)/qa/AutomatedTests/AutomatedTests.targets" />
+
+</Project>
+

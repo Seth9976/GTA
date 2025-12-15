@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xp>
+	<!-- Data extracted from //depot/gta5/script/dev/multiplayer/include/public/Net_XP_func.sch -->
+	<types>
+		<type name="XPTYPE_AWARDS" friendly_name="Awards" />
+		<type name="XPTYPE_SOCIALCLUB" friendly_name="Social Club" />
+		<type name="XPTYPE_CREW" friendly_name="Crew" />
+		<type name="XPTYPE_SKIP_INGAME" friendly_name="Skip In-Game" />
+		<type name="XPTYPE_SKIP_DEBUG" friendly_name="Skip Debug" />
+		<type name="XPTYPE_WANTED_LEVEL" friendly_name="Wanted Level" />
+		<type name="XPTYPE_ACTION" friendly_name="Action" />
+		<type name="XPTYPE_COMPLETE" friendly_name="Complete" />
+		<type name="XPTYPE_COLLECT" friendly_name="Collect" />
+		<type name="XPTYPE_SKILL" friendly_name="Skill" />
+		<type name="XPTYPE_PLAYLIST" friendly_name="Playlist" />
+	</types>
+	
+	<categories>
+		<category name="XPCATEGORY_BRONZE_AWARD" friendly_name="Bronze" />
+		<category name="XPCATEGORY_SILVER_AWARD" friendly_name="Silver" />
+		<category name="XPCATEGORY_GOLD_AWARD" friendly_name="Gold" />
+		<category name="XPCATEGORY_PLATINUM_AWARD" friendly_name="Platinum" />
+		
+		<category name="XPCATEGORY_SOCIALCLUB_JOINED_CREW" friendly_name="Joined Crew" />
+		<category name="XPCATEGORY_SOCIALCLUB_MISSION_LIKES" friendly_name="Mission Likes" />
+		<category name="XPCATEGORY_SOCIALCLUB_PLAYED_A_FRIENDS_MISSION" friendly_name="Played a Friends Mission" />
+		<category name="XPCATEGORY_SOCIALCLUB_PLAYED_OWN_CONTENT_AGAINST_OTHERS" friendly_name="Played Own Content Against Others" />
+		<category name="XPCATEGORY_SOCIALCLUB_ACCEPTED_MISSION_INVITATION" friendly_name="Accepted Mission Invitation" />
+		<category name="XPCATEGORY_SOCIALCLUB_MISSION_VERIFIED" friendly_name="Mission Verified" />
+		<category name="XPCATEGORY_SOCIALCLUB_XP_INBOX" friendly_name="XP Inbox" />
+		
+		<category name="XPCATEGORY_VEHICLE_CRUISE_WITH_BUDDY" friendly_name="Vehicle - Cruise with Buddy" />
+		<category name="XPCATEGORY_VEHICLE_DESTROYED_W_PLAYER_INSIDE" friendly_name="Vehicle - Destroyed with Player Inside" />
+		
+		<category name="XPCATEGORY_SKIP_INGAME_END_TUTORIAL" friendly_name="Skip In-Game End Tutorial" />
+		
+		<category name="XPCATEGORY_SKIP_DEBUG_ONDEMO" friendly_name="Skip Debug On Demo" />
+		
+		<category name="XPCATEGORY_WANTED_LEVEL_LOST" friendly_name="Wanted Level Lost" />
+		<category name="XPCATEGORY_WANTED_LEVEL_KEPT_1MIN" friendly_name="Wanted Level Kept 1 min" />
+		
+		<category name="XPCATEGORY_ACTION_HEADSHOTS" friendly_name="Headshots" />
+		<category name="XPCATEGORY_ACTION_KILLS" friendly_name="Kills" />
+		<category name="XPCATEGORY_ACTION_ASSISTED_KILLS" friendly_name="Assisted Kills" />
+		<category name="XPCATEGORY_ACTION_SOLD_DRUGS" friendly_name="Sold Drugs" />
+		<category name="XPCATEGORY_ACTION_STOPPED_MUGGER" friendly_name="Stopped Mugger" />
+		<category name="XPCATEGORY_ACTION_HIDEOUT_KILLS" friendly_name="Hideout Kills" />
+		<category name="XPCATEGORY_ACTION_SURVIVAL_KILLS" friendly_name="Survival Kills" />
+		
+		<category name="XPCATEGORY_COMPLETE_BOUNTY_HUNT_EXECUTED" friendly_name="Bounty Hunt Executed" />
+		<category name="XPCATEGORY_COMPLETE_BOUNTY_HUNT_ESCAPED" friendly_name="Bounty Hunt Escaped" />
+		<category name="XPCATEGORY_COMPLETE_DARTS_WIN" friendly_name="Darts Win" />
+		<category name="XPCATEGORY_COMPLETE_A_GOLF_HOLE" friendly_name="A Golf Hole" />
+		<category name="XPCATEGORY_COMPLETE_A_TENNIS_GAME" friendly_name="A Tennis Game" />
+		<category name="XPCATEGORY_COMPLETE_ROBBED_SECURITY_VAN" friendly_name="Robbed Security Van" />
+		<category name="XPCATEGORY_COMPLETE_HOLD_UP" friendly_name="Hold Up" />
+		<category name="XPCATEGORY_COMPLETE_IMPORT_EXPORT_BOARD" friendly_name="Import Export Board" />
+		<category name="XPCATEGORY_COMPLETE_IMPORT_EXPORT_DELIVERY" friendly_name="Import Export Delivery" />
+		<category name="XPCATEGORY_COMPLETE_FIRST_RACE_COMPLETE" friendly_name="First Race Complete" />
+		<category name="XPCATEGORY_COMPLETE_RACE_TAKING_PART" friendly_name="Race Taking Part" />
+		<category name="XPCATEGORY_COMPLETE_DAILY_RACEDMMISSDONE" friendly_name="Race Deathmatch Mission Done" />
+		<category name="XPCATEGORY_COMPLETE_TEN_ROCKSTAR_JOBS" friendly_name="10 Rockstar Jobs" />
+		<category name="XPCATEGORY_COMPLETE_TEN_OTHER_USER_JOBS" friendly_name="10 User Jobs" />
+		<category name="XPCATEGORY_COMPLETE_DM" friendly_name="Deathmatch" />
+		
+		<category name="XPCATEGORY_COMPLETE_HIDEOUT_CLEARED" friendly_name="Hideout Cleared" />
+		<category name="XPCATEGORY_COMPLETE_DM_IN_TOP_THREE" friendly_name="Deatmatch in Top 3" />
+		<category name="XPCATEGORY_COMPLETE_SURVIVAL_TAKEN_PART" friendly_name="Survival Taken Part" />
+		<category name="XPCATEGORY_COMPLETE_SURVIVAL_WAVE" friendly_name="Survival Wave" />
+		<category name="XPCATEGORY_COMPLETE_MISSION_DELIVERED_VEHICLE" friendly_name="Mission Delivered Vehicle" />
+		<category name="XPCATEGORY_COMPLETE_MISSION_DELIVERED_OBJ" friendly_name="Mission Delivered Object" />
+		<category name="XPCATEGORY_COMPLETE_MISSION_DELIVERED_PED" friendly_name="Mission Delivered Ped" />
+		<category name="XPCATEGORY_COMPLETE_MISSION_TIMETRAIL_TEAM_FINISHED_FIRST" friendly_name="Mission Team Time Trial (1st)" />
+		<category name="XPCATEGORY_COMPLETE_MISSION_TIMETRAIL_SINGLE_TEAM" friendly_name="Mission Time Trial Single Team" />
+		<category name="XPCATEGORY_COMPLETE_MISSION_ALLVS1_COMPLETE" friendly_name="Mission All vs 1" />
+		<category name="XPCATEGORY_COMPLETE_MISSION_PASS" friendly_name="Mission Pass" />
+		<category name="XPCATEGORY_COMPLETE_MISSION_FAIL" friendly_name="Mission Fail" />
+		<category name="XPCATEGORY_COMPLETE_PLAYED_5_MISSIONS_TODAY" friendly_name="Played 5 Missions Today" />
+		<category name="XPCATEGORY_COMPLETE_ARM_WRESTING" friendly_name="Arm Wrestling" />
+		<category name="XPCATEGORY_COMPLETE_SHOOTING_RANGE" friendly_name="Shooting Range" />
+		<category name="XPCATEGORY_COMPLETE_GOLF_WON" friendly_name="Golf Win" />
+		<category name="XPCATEGORY_COMPLETE_RACE_TO_POINT_WON" friendly_name="Race to Point Win" />
+		<category name="XPCATEGORY_COMPLETE_PLAYLIST_WON" friendly_name="Playlist Won" />
+		
+		<category name="XPCATEGORY_COLLECT_RESPAWN_PICKUP" friendly_name="Respawn Pickup" />
+		<category name="XPCATEGORY_COLLECT_CRATE_DROP" friendly_name="Crate Drop" />
+		
+		<category name="XPCATEGORY_SKILL_DARTS_BULLSEYE" friendly_name="Darts Bullseye" />
+		<category name="XPCATEGORY_SKILL_TENNIS_RALLY" friendly_name="Tennis Rally" />
+		<category name="XPCATEGORY_SKILL_DESTROYED_CRATE_DROP_PLANE" friendly_name="Destroyed Crate Drop Plane" />
+		
+		<category name="XPCATEGORY_SKILL_RACE_OVERTAKE_5" friendly_name="Race Overtake 5" />
+		<category name="XPCATEGORY_SKILL_RACE_OVERTAKE_10" friendly_name="Race Overtake 10" />
+		<category name="XPCATEGORY_SKILL_RACE_OVERTAKE_15" friendly_name="Race Overtake 15" />
+		<category name="XPCATEGORY_SKILL_RACE_FIRST_WHOLE_LAP" friendly_name="Race First Whole Lap" />
+		<category name="XPCATEGORY_SKILL_RACE_GOT_IN_FIRST_PLACE" friendly_name="Race Got in First Place" />
+		<category name="XPCATEGORY_SKILL_RACE_SLIP_5SEC" friendly_name="Race Slipstream 5 secs" />
+		<category name="XPCATEGORY_SKILL_RACE_SLIP_10SEC" friendly_name="Race Slipstream 10 secs" />
+		<category name="XPCATEGORY_SKILL_RACE_SLIP_15SEC" friendly_name="Race Slipstream 15 secs" />
+		<category name="XPCATEGORY_SKILL_RACE_CLEAN_LAP" friendly_name="Race Clean Lap" />
+		<category name="XPCATEGORY_SKILL_RACE_FASTEST_LAP" friendly_name="Race Fastest Lap" />
+		<category name="XPCATEGORY_SKILL_RACE_WORLD" friendly_name="Race World" />
+		<category name="XPCATEGORY_SKILL_RACE_PERSONAL_BEST" friendly_name="Race Personal Best" />
+		<category name="XPCATEGORY_SKILL_RACE_UNDER_BRIDGE" friendly_name="Race Under Bridge" />
+		<category name="XPCATEGORY_SKILL_RACE_FIRST_WON" friendly_name="Race First Won" />
+		<category name="XPCATEGORY_SKILL_RACE_POSITION_XP" friendly_name="Race Position XP" />
+		<category name="XPCATEGORY_SKILL_RACE_DAILY_WIN" friendly_name="Race Daily Win" />
+		
+		<category name="XPCATEGORY_SKILL_MISSION_DAILY_WIN" friendly_name="Mission Daily Win" />
+		
+		<category name="XPCATEGORY_SKILL_DM_DAILY_WIN" friendly_name="Deathmatch Daily Win" />
+		<category name="XPCATEGORY_SKILL_DM_OBJ_VEH_KILL" friendly_name="Deathmatch Objective - Vehicle Kill" />
+		<category name="XPCATEGORY_SKILL_DM_OBJ_DRIVEBY" friendly_name="Deathmatch Objective - Driveby" />
+		<category name="XPCATEGORY_SKILL_DM_OBJ_TWO_TEN" friendly_name="Deathmatch Objective - Two Ten" />
+		<category name="XPCATEGORY_SKILL_DM_OBJ_30_SECS" friendly_name="Deatmhmatch Objective - 30 secs" />
+		<category name="XPCATEGORY_SKILL_DM_OBJ_LOW_HEALTH" friendly_name="Deathmatch Objective - Low Health" />
+		<category name="XPCATEGORY_SKILL_DM_OBJ_HEADSHOTS" friendly_name="Deathmatch Objective - Headshots" />
+		<category name="XPCATEGORY_SKILL_DM_OBJ_MELEE" friendly_name="Deathmatch Objective - Melee" />
+		<category name="XPCATEGORY_SKILL_DM_OBJ_HEALTH" friendly_name="Deathmatch Objective - Health" />
+		<category name="XPCATEGORY_SKILL_DM_OBJ_RATIO" friendly_name="Deathmatch Objective - Ratio" />
+		<category name="XPCATEGORY_SKILL_DM_OBJ_PISTOL" friendly_name="Deathmatch Objective - Pistol" />
+		<category name="XPCATEGORY_SKILL_DM_OBJ_PODIUM" friendly_name="Deathmatch Objective - Podium" />
+		
+		<category name="XPCATEGORY_SKILL_VEH_OBJ_STREAK" friendly_name="Vehicle Objective - Streak" />
+		<category name="XPCATEGORY_SKILL_VEH_OBJ_TWO_TEN_SECS" friendly_name="Vehicle Objective - Two Ten Secs" />
+		<category name="XPCATEGORY_SKILL_VEH_OBJ_FIRST_30_SECS" friendly_name="Vehicle Objective - First 30 Secs" />
+		<category name="XPCATEGORY_SKILL_VEH_OBJ_ON_FIRE_KILL" friendly_name="Vehicle Objective - On Fire Kill" />
+		<category name="XPCATEGORY_SKILL_VEH_OBJ_DEATH_STRK_MRE_KILL" friendly_name="Vehicle Objective - Death Streak MRE Kill" />
+		<category name="XPCATEGORY_SKILL_VEH_OBJ_POSTHUMOUS" friendly_name="Vehicle Objective - Post Humous" />
+		<category name="XPCATEGORY_SKILL_VEH_OBJ_MORE_KILLS_DEATHS" friendly_name="Vehicle Objective - Mode Kills than Deaths" />
+		<category name="XPCATEGORY_SKILL_VEH_OBJ_GET_FIRST_KILL" friendly_name="Vehicle Objective - Got First Kill" />
+		<category name="XPCATEGORY_SKILL_VEH_OBJ_POWER_PLAYER" friendly_name="Vehicle Objective - Power Player" />
+		<category name="XPCATEGORY_SKILL_VEH_OBJ_PODIUM" friendly_name="Vehicle Objective - Podium" />
+		
+		<category name="XPCATEGORY_COMPLETED_SHOWER" friendly_name="Shower" />
+		<category name="XPCATEGORY_COMPLETED_UNIQUE_STUNT_JUMP" friendly_name="Stunt Jump" />
+	</categories>
+</xp>

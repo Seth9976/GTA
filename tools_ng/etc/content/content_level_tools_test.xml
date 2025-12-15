@@ -1,0 +1,143 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+    
+  <!-- 
+        GTA5 Tools Test Level; defining the assets and processes for 
+        the tools_test level.
+    -->
+  <graph id="level:tools_test" edgedefault="directed">
+    <!-- Assets -->
+    <node id="level:tools_test:tools_test:source">
+      <data key="content_type">file</data>
+      <data key="path">$(art)/Models/tools_test/tools_test.max</data>
+      <data key="max_type">map_container</data>
+      <data key="archetypes">true</data>
+      <data key="entities">true</data>
+    </node>
+	<node id="level:tools_test:tools_test_props:source">
+      <data key="content_type">file</data>
+      <data key="path">$(art)/Models/tools_test/tools_test_props.max</data>
+      <data key="max_type">props</data>
+      <data key="archetypes">true</data>
+      <data key="entities">false</data>
+      <data key="prefix">ttp_</data>
+    </node>
+	<node id="level:tools_test:tools_test_interior:source">
+      <data key="content_type">file</data>
+      <data key="path">$(art)/Models/tools_test/tools_test_interior.max</data>
+      <data key="max_type">interior</data>
+      <data key="archetypes">true</data>
+      <data key="entities">false</data>
+      <data key="prefix">tti_</data>
+    </node>
+
+    <node id="level:tools_test:tools_test:export">
+      <data key="content_type">file</data>
+      <data key="path">$(export)/levels/tools_test/tools_test.zip</data>
+    </node>
+    <node id="level:tools_test:tools_test:scenexml">
+      <data key="content_type">file</data>
+      <data key="path">$(export)/levels/tools_test/tools_test.xml</data>
+    </node>
+    <node id="level:tools_test:tools_test:processed">
+      <data key="content_type">file</data>
+      <data key="path">$(processed)/levels/tools_test/tools_test.zip</data>
+    </node>
+    <node id="level:tools_test:tools_test:target">
+      <data key="content_type">file</data>
+      <data key="path">$(target)/levels/tools_test/tools_test.rpf</data>
+    </node>
+	
+    <node id="level:tools_test:tools_test_props:export">
+      <data key="content_type">file</data>
+      <data key="path">$(export)/levels/tools_test/tools_test_props.zip</data>
+    </node>
+    <node id="level:tools_test:tools_test_props:scenexml">
+      <data key="content_type">file</data>
+      <data key="path">$(export)/levels/tools_test/tools_test_props.xml</data>
+    </node>
+    <node id="level:tools_test:tools_test_props:processed">
+      <data key="content_type">file</data>
+      <data key="path">$(processed)/levels/tools_test/tools_test_props.zip</data>
+    </node>
+    <node id="level:tools_test:tools_test_props:target">
+      <data key="content_type">file</data>
+      <data key="path">$(target)/levels/tools_test/tools_test_props.rpf</data>
+    </node>	
+
+    <node id="level:tools_test:tools_test_interior:export">
+      <data key="content_type">file</data>
+      <data key="path">$(export)/levels/tools_test/tools_test_interior.zip</data>
+    </node>
+    <node id="level:tools_test:tools_test_interior:scenexml">
+      <data key="content_type">file</data>
+      <data key="path">$(export)/levels/tools_test/tools_test_interior.xml</data>
+    </node>
+    <node id="level:tools_test:tools_test_interior:processed">
+      <data key="content_type">file</data>
+      <data key="path">$(processed)/levels/tools_test/tools_test_interior.zip</data>
+    </node>
+    <node id="level:tools_test:tools_test_interior:target">
+      <data key="content_type">file</data>
+      <data key="path">$(target)/levels/tools_test/tools_test_interior.rpf</data>
+    </node>	
+	
+    <!-- Processes -->
+    <edge source="level:tools_test:tools_test:source" target="level:tools_test:tools_test:export">
+      <data key="processor">RSG.Pipeline.Processor.Common.Dcc3dsmaxExportProcessor</data>
+      <data key="dcc_export_process">true</data>
+    </edge>
+    <edge source="level:tools_test:tools_test:source" target="level:tools_test:tools_test:scenexml">
+      <data key="processor">RSG.Pipeline.Processor.Common.Dcc3dsmaxExportProcessor</data>
+      <data key="dcc_export_process">true</data>
+    </edge>    
+    <edge source="level:tools_test:tools_test:export" target="level:tools_test:tools_test:processed">
+      <data key="processor">RSG.Pipeline.Processor.Map.PreProcess</data>
+    </edge>
+    <edge source="level:tools_test:tools_test:scenexml" target="level:tools_test:tools_test:processed">
+      <data key="processor">RSG.Pipeline.Processor.Map.PreProcess</data>
+    </edge>
+    <edge source="level:tools_test:tools_test:processed" target="level:tools_test:tools_test:target">
+      <data key="processor">RSG.Pipeline.Processor.Platform.Rage</data>
+    </edge>
+		
+    <edge source="level:tools_test:tools_test_props:source" target="level:tools_test:tools_test_props:export">
+      <data key="processor">RSG.Pipeline.Processor.Common.Dcc3dsmaxExportProcessor</data>
+      <data key="dcc_export_process">true</data>
+    </edge>
+    <edge source="level:tools_test:tools_test_props:source" target="level:tools_test:tools_test_props:scenexml">
+      <data key="processor">RSG.Pipeline.Processor.Common.Dcc3dsmaxExportProcessor</data>
+      <data key="dcc_export_process">true</data>
+    </edge>
+    <edge source="level:tools_test:tools_test_props:export" target="level:tools_test:tools_test_props:processed">
+      <data key="processor">RSG.Pipeline.Processor.Map.PreProcess</data>
+    </edge>
+    <edge source="level:tools_test:tools_test_props:scenexml" target="level:tools_test:tools_test_props:processed">
+      <data key="processor">RSG.Pipeline.Processor.Map.PreProcess</data>
+    </edge>
+    <edge source="level:tools_test:tools_test_props:processed" target="level:tools_test:tools_test_props:target">
+      <data key="processor">RSG.Pipeline.Processor.Platform.Rage</data>
+    </edge>
+	
+    <edge source="level:tools_test:tools_test_interior:source" target="level:tools_test:tools_test_interior:export">
+      <data key="processor">RSG.Pipeline.Processor.Common.Dcc3dsmaxExportProcessor</data>
+      <data key="dcc_export_process">true</data>
+    </edge>
+    <edge source="level:tools_test:tools_test_interior:source" target="level:tools_test:tools_test_interior:scenexml">
+      <data key="processor">RSG.Pipeline.Processor.Common.Dcc3dsmaxExportProcessor</data>
+      <data key="dcc_export_process">true</data>
+    </edge>
+    <edge source="level:tools_test:tools_test_interior:export" target="level:tools_test:tools_test_interior:processed">
+      <data key="processor">RSG.Pipeline.Processor.Map.PreProcess</data>
+    </edge>
+    <edge source="level:tools_test:tools_test_interior:scenexml" target="level:tools_test:tools_test_interior:processed">
+      <data key="processor">RSG.Pipeline.Processor.Map.PreProcess</data>
+    </edge>
+    <edge source="level:tools_test:tools_test_interior:processed" target="level:tools_test:tools_test_interior:target">
+      <data key="processor">RSG.Pipeline.Processor.Platform.Rage</data>
+    </edge>
+
+  </graph>
+</graphml>

@@ -1,0 +1,145 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<client>
+  <endpoint name="ResourceStatClient"
+            address="net.tcp://127.0.0.1:9000/StatisticsService/ResourceStats.svc"
+            binding="netTcpBinding"
+            bindingConfiguration="defaultNetTcpBinding"
+            contract="RSG.Statistics.Common.ServiceContract.IResourceStatService"/>
+
+  <!-- Common Assets -->
+  <endpoint name="BuildClient"
+            address="net.tcp://127.0.0.1:9000/StatisticsService/Builds.svc"
+            binding="netTcpBinding"
+            bindingConfiguration="defaultNetTcpBinding"
+            contract="RSG.Statistics.Common.ServiceContract.IBuildService"/>
+
+  <endpoint name="LevelClient"
+            address="net.tcp://127.0.0.1:9000/StatisticsService/Levels.svc"
+            binding="netTcpBinding"
+            bindingConfiguration="defaultNetTcpBinding"
+            contract="RSG.Statistics.Common.ServiceContract.ILevelService"/>
+
+  <endpoint name="MissionClient"
+            address="net.tcp://127.0.0.1:9000/StatisticsService/Missions.svc"
+            binding="netTcpBinding"
+            bindingConfiguration="defaultNetTcpBinding"
+            contract="RSG.Statistics.Common.ServiceContract.IMissionService"/>
+
+  <!-- Enums -->
+  <endpoint name="EnumClient"
+            address="net.tcp://127.0.0.1:9000/StatisticsService/Enums.svc"
+            binding="netTcpBinding"
+            bindingConfiguration="defaultNetTcpBinding"
+            contract="RSG.Statistics.Common.ServiceContract.IEnumService"/>
+
+  <!-- Game Assets -->
+  <endpoint name="CharacterClient"
+            address="net.tcp://127.0.0.1:9000/StatisticsService/Characters.svc"
+            binding="netTcpBinding"
+            bindingConfiguration="defaultNetTcpBinding"
+            contract="RSG.Statistics.Common.ServiceContract.ICharacterService"/>
+
+  <endpoint name="CutsceneClient"
+            address="net.tcp://127.0.0.1:9000/StatisticsService/Cutscenes.svc"
+            binding="netTcpBinding"
+            bindingConfiguration="defaultNetTcpBinding"
+            contract="RSG.Statistics.Common.ServiceContract.ICutsceneService"/>
+
+  <endpoint name="VehicleClient"
+            address="net.tcp://127.0.0.1:9000/StatisticsService/Vehicles.svc"
+            binding="netTcpBinding"
+            bindingConfiguration="defaultNetTcpBinding"
+            contract="RSG.Statistics.Common.ServiceContract.IVehicleService"/>
+
+  <endpoint name="WeaponClient"
+            address="net.tcp://127.0.0.1:9000/StatisticsService/Weapons.svc"
+            binding="netTcpBinding"
+            bindingConfiguration="defaultNetTcpBinding"
+            contract="RSG.Statistics.Common.ServiceContract.IWeaponService"/>
+
+  <endpoint name="MapAreaClient"
+            address="net.tcp://127.0.0.1:9000/StatisticsService/MapAreas.svc"
+            binding="netTcpBinding"
+            bindingConfiguration="defaultNetTcpBinding"
+            contract="RSG.Statistics.Common.ServiceContract.IMapAreaService"/>
+
+  <endpoint name="MapSectionClient"
+            address="net.tcp://127.0.0.1:9000/StatisticsService/MapSections.svc"
+            binding="netTcpBinding"
+            bindingConfiguration="defaultNetTcpBinding"
+            contract="RSG.Statistics.Common.ServiceContract.IMapSectionService"/>
+
+  <endpoint name="ArchetypeClient"
+            address="net.tcp://127.0.0.1:9000/StatisticsService/Archetypes.svc"
+            binding="netTcpBinding"
+            bindingConfiguration="defaultNetTcpBinding"
+            contract="RSG.Statistics.Common.ServiceContract.IArchetypeService"/>
+
+  <endpoint name="RoomClient"
+            address="net.tcp://127.0.0.1:9000/StatisticsService/Rooms.svc"
+            binding="netTcpBinding"
+            bindingConfiguration="defaultNetTcpBinding"
+            contract="RSG.Statistics.Common.ServiceContract.IRoomService"/>
+
+  <endpoint name="EntityClient"
+            address="net.tcp://127.0.0.1:9000/StatisticsService/Entities.svc"
+            binding="netTcpBinding"
+            bindingConfiguration="defaultNetTcpBinding"
+            contract="RSG.Statistics.Common.ServiceContract.IEntityService"/>
+
+  <!-- Profile stat -->
+  <endpoint name="MapExportStatClient"
+            address="net.tcp://127.0.0.1:9000/StatisticsService/MapExportStats.svc"
+            binding="netTcpBinding"
+            bindingConfiguration="defaultNetTcpBinding"
+            contract="RSG.Statistics.Common.ServiceContract.IMapExportStatService"/>
+
+  <!-- Capture Stats -->
+  <endpoint name="CaptureClient"
+            address="net.tcp://127.0.0.1:9000/StatisticsService/CaptureStats.svc"
+            binding="netTcpBinding"
+            bindingConfiguration="defaultNetTcpBinding"
+            contract="RSG.Statistics.Common.ServiceContract.ICaptureService"/>
+
+  <!-- Reports -->
+  <endpoint name="ReportClient"
+            address="net.tcp://127.0.0.1:9000/StatisticsService/Reports.svc"
+            binding="netTcpBinding"
+            bindingConfiguration="defaultNetTcpBinding"
+            contract="RSG.Statistics.Common.ServiceContract.IReportService"/>
+
+  <!-- Game Assets -->
+  <endpoint name="GameAssetClient"
+            address="net.tcp://127.0.0.1:9000/StatisticsService/GameAssets.svc"
+            binding="netTcpBinding"
+            bindingConfiguration="defaultNetTcpBinding"
+            contract="RSG.Statistics.Common.ServiceContract.IGameAssetService"/>
+
+  <!-- Playthroughs -->
+  <endpoint name="PlaythroughClient"
+            address="net.tcp://127.0.0.1:9000/StatisticsService/Playthroughs.svc"
+            binding="netTcpBinding"
+            bindingConfiguration="defaultNetTcpBinding"
+            contract="RSG.Statistics.Common.ServiceContract.IPlaythroughService"/>
+
+  <!-- Social Club -->
+  <endpoint name="SocialClubClient"
+            address="net.tcp://127.0.0.1:9000/StatisticsService/SocialClub.svc"
+            binding="netTcpBinding"
+            bindingConfiguration="defaultNetTcpBinding"
+            contract="RSG.Statistics.Common.ServiceContract.ISocialClubService"/>
+
+  <!-- Vertica Data Service -->
+  <endpoint name="VerticaDataClient"
+            address="net.tcp://127.0.0.1:9000/StatisticsService/VerticaData.svc"
+            binding="netTcpBinding"
+            bindingConfiguration="defaultNetTcpBinding"
+            contract="RSG.Statistics.Common.ServiceContract.IVerticaDataService"/>
+
+  <!-- Profile Stat Service -->
+  <endpoint name="ProfileStatClient"
+            address="net.tcp://127.0.0.1:9000/StatisticsService/ProfileStats.svc"
+            binding="netTcpBinding"
+            bindingConfiguration="defaultNetTcpBinding"
+            contract="RSG.Statistics.Common.ServiceContract.IProfileStatService"/>
+</client>

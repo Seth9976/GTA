@@ -1,0 +1,1256 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<GradingConfiguration xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <DataRootPath>$(assets)\anim\grading\</DataRootPath>
+  <RenderWidth value="320" />
+  <RenderHeight value="180" />
+  <FailureMailingList>
+    <Item>ross.george@rockstarlondon.com</Item>
+  </FailureMailingList>
+  <SuccessMailingList>
+    <Item>ross.george@rockstarlondon.com</Item>
+    <Item>mark.harrison-ball@rockstargames.com</Item>
+    <Item>dermot.bailie@rockstarnorth.com</Item>
+    <Item>felipe.busquets@rockstarnorth.com</Item>
+  </SuccessMailingList>
+  <EntityTypes>
+    <Item>
+      <Name>Small Quadruped</Name>
+      <CutType>rage__cutfPedModelObject</CutType>
+      <Pattern>Alligator|beaver|boar|cougar|coyote|cat|dog|pig|piglet|possum|panther|rabbit|raccoon|rat|sheep|Skunk|toad|wolf</Pattern>
+      <Parts>
+        <Item>
+          <Name>Head</Name>
+          <Pattern>_Neck|_Head|_Ear|_Jow|_Jaw</Pattern>
+          <IsFace value="False" />
+          <Complexity value="10" />
+          <DistanceScalers />
+          <MovementScalers>
+            <Item>
+              <Name>Low</Name>
+              <Movement value="0" />
+              <Value value="0.5" />
+            </Item>
+            <Item>
+              <Name>Normal</Name>
+              <Movement value="1" />
+              <Value value="0.75" />
+            </Item>
+            <Item>
+              <Name>High</Name>
+              <Movement value="7" />
+              <Value value="1" />
+            </Item>
+          </MovementScalers>
+          <FillScalers>
+            <Item>
+              <Name>Low</Name>
+              <Fill value="0" />
+              <Value value="0.5" />
+            </Item>
+            <Item>
+              <Name>Medium</Name>
+              <Fill value="0.02" />
+              <Value value="0.75" />
+            </Item>
+            <Item>
+              <Name>High</Name>
+              <Fill value="0.04" />
+              <Value value="1" />
+            </Item>
+          </FillScalers>
+        </Item>
+        <Item>
+          <Name>Tail</Name>
+          <Pattern>_Tail</Pattern>
+          <IsFace value="False" />
+          <Complexity value="10" />
+          <DistanceScalers />
+          <MovementScalers>
+            <Item>
+              <Name>Low</Name>
+              <Movement value="0" />
+              <Value value="0.5" />
+            </Item>
+            <Item>
+              <Name>Normal</Name>
+              <Movement value="3" />
+              <Value value="0.75" />
+            </Item>
+            <Item>
+              <Name>High</Name>
+              <Movement value="7" />
+              <Value value="1" />
+            </Item>
+          </MovementScalers>
+          <FillScalers>
+            <Item>
+              <Name>Low</Name>
+              <Fill value="0" />
+              <Value value="0.5" />
+            </Item>
+            <Item>
+              <Name>Medium</Name>
+              <Fill value="0.008" />
+              <Value value="0.75" />
+            </Item>
+            <Item>
+              <Name>High</Name>
+              <Fill value="0.04" />
+              <Value value="1" />
+            </Item>
+          </FillScalers>
+        </Item>
+        <Item>
+          <Name>Front Right Leg</Name>
+          <Pattern>R_Clavicle|R_UpperArm|R_Forearm|R_Hand|R_Finger</Pattern>
+          <IsFace value="False" />
+          <Complexity value="100" />
+          <DistanceScalers />
+          <MovementScalers>
+            <Item>
+              <Name>Low</Name>
+              <Movement value="0" />
+              <Value value="0.5" />
+            </Item>
+            <Item>
+              <Name>Normal</Name>
+              <Movement value="4" />
+              <Value value="0.75" />
+            </Item>
+            <Item>
+              <Name>High</Name>
+              <Movement value="20" />
+              <Value value="1" />
+            </Item>
+          </MovementScalers>
+          <FillScalers>
+            <Item>
+              <Name>Low</Name>
+              <Fill value="0" />
+              <Value value="0.5" />
+            </Item>
+            <Item>
+              <Name>Medium</Name>
+              <Fill value="0.01" />
+              <Value value="0.75" />
+            </Item>
+            <Item>
+              <Name>High</Name>
+              <Fill value="0.022" />
+              <Value value="1" />
+            </Item>
+          </FillScalers>
+        </Item>
+        <Item>
+          <Name>Front Left Leg</Name>
+          <Pattern>L_Clavicle|L_UpperArm|L_Forearm|L_Hand|L_Finger</Pattern>
+          <IsFace value="False" />
+          <Complexity value="100" />
+          <DistanceScalers />
+          <MovementScalers>
+            <Item>
+              <Name>Low</Name>
+              <Movement value="0" />
+              <Value value="0.5" />
+            </Item>
+            <Item>
+              <Name>Normal</Name>
+              <Movement value="4" />
+              <Value value="0.75" />
+            </Item>
+            <Item>
+              <Name>High</Name>
+              <Movement value="20" />
+              <Value value="1" />
+            </Item>
+          </MovementScalers>
+          <FillScalers>
+            <Item>
+              <Name>Low</Name>
+              <Fill value="0" />
+              <Value value="0.5" />
+            </Item>
+            <Item>
+              <Name>Medium</Name>
+              <Fill value="0.01" />
+              <Value value="0.75" />
+            </Item>
+            <Item>
+              <Name>High</Name>
+              <Fill value="0.022" />
+              <Value value="1" />
+            </Item>
+          </FillScalers>
+        </Item>
+        <Item>
+          <Name>Rear Right Leg</Name>
+          <Pattern>R_Thigh|R_Calf|R_Foot|R_Toe</Pattern>
+          <IsFace value="False" />
+          <Complexity value="100" />
+          <DistanceScalers />
+          <MovementScalers>
+            <Item>
+              <Name>Low</Name>
+              <Movement value="0" />
+              <Value value="0.5" />
+            </Item>
+            <Item>
+              <Name>Normal</Name>
+              <Movement value="4" />
+              <Value value="0.75" />
+            </Item>
+            <Item>
+              <Name>High</Name>
+              <Movement value="20" />
+              <Value value="1" />
+            </Item>
+          </MovementScalers>
+          <FillScalers>
+            <Item>
+              <Name>Low</Name>
+              <Fill value="0" />
+              <Value value="0.5" />
+            </Item>
+            <Item>
+              <Name>Medium</Name>
+              <Fill value="0.01" />
+              <Value value="0.75" />
+            </Item>
+            <Item>
+              <Name>High</Name>
+              <Fill value="0.022" />
+              <Value value="1" />
+            </Item>
+          </FillScalers>
+        </Item>
+        <Item>
+          <Name>Rear left Leg</Name>
+          <Pattern>L_Thigh|L_Calf|L_Foot|L_Toe</Pattern>
+          <IsFace value="False" />
+          <Complexity value="100" />
+          <DistanceScalers />
+          <MovementScalers>
+            <Item>
+              <Name>Low</Name>
+              <Movement value="0" />
+              <Value value="0.5" />
+            </Item>
+            <Item>
+              <Name>Normal</Name>
+              <Movement value="4" />
+              <Value value="0.75" />
+            </Item>
+            <Item>
+              <Name>High</Name>
+              <Movement value="20" />
+              <Value value="1" />
+            </Item>
+          </MovementScalers>
+          <FillScalers>
+            <Item>
+              <Name>Low</Name>
+              <Fill value="0" />
+              <Value value="0.5" />
+            </Item>
+            <Item>
+              <Name>Medium</Name>
+              <Fill value="0.01" />
+              <Value value="0.75" />
+            </Item>
+            <Item>
+              <Name>High</Name>
+              <Fill value="0.022" />
+              <Value value="1" />
+            </Item>
+          </FillScalers>
+        </Item>
+        <Item>
+          <Name>Body</Name>
+          <Pattern>.</Pattern>
+          <IsFace value="False" />
+          <Complexity value="10" />
+          <DistanceScalers />
+          <MovementScalers>
+            <Item>
+              <Name>Low</Name>
+              <Movement value="0" />
+              <Value value="0.5" />
+            </Item>
+            <Item>
+              <Name>Normal</Name>
+              <Movement value="1" />
+              <Value value="0.75" />
+            </Item>
+            <Item>
+              <Name>High</Name>
+              <Movement value="8" />
+              <Value value="1" />
+            </Item>
+          </MovementScalers>
+          <FillScalers>
+            <Item>
+              <Name>Low</Name>
+              <Fill value="0" />
+              <Value value="0.5" />
+            </Item>
+            <Item>
+              <Name>Medium</Name>
+              <Fill value="0.02" />
+              <Value value="0.75" />
+            </Item>
+            <Item>
+              <Name>High</Name>
+              <Fill value="0.04" />
+              <Value value="1" />
+            </Item>
+          </FillScalers>
+        </Item>
+      </Parts>
+    </Item>
+    <Item>
+      <Name>Bird</Name>
+      <CutType>rage__cutfPedModelObject</CutType>
+      <Pattern>bat|bluejay|cardinal|chicken|crow|duck|eagle|hawk|heron|pelican|parrot|pheasant|pigeon|raven|rooster|seagull|songbird|turkey|vulture</Pattern>
+      <Parts>
+        <Item>
+          <Name>Wings</Name>
+          <Pattern>Skel.*Clavicle|UpperArm|Hand|Forearm</Pattern>
+          <IsFace value="False" />
+          <Complexity value="0" />
+          <DistanceScalers />
+          <MovementScalers>
+            <Item>
+              <Name>Low</Name>
+              <Movement value="0" />
+              <Value value="0.5" />
+            </Item>
+            <Item>
+              <Name>Normal</Name>
+              <Movement value="0" />
+              <Value value="0.75" />
+            </Item>
+            <Item>
+              <Name>High</Name>
+              <Movement value="0" />
+              <Value value="1" />
+            </Item>
+          </MovementScalers>
+          <FillScalers>
+            <Item>
+              <Name>Low</Name>
+              <Fill value="0" />
+              <Value value="0.5" />
+            </Item>
+            <Item>
+              <Name>Medium</Name>
+              <Fill value="0" />
+              <Value value="0.75" />
+            </Item>
+            <Item>
+              <Name>High</Name>
+              <Fill value="0" />
+              <Value value="1" />
+            </Item>
+          </FillScalers>
+        </Item>
+        <Item>
+          <Name>Body</Name>
+          <Pattern>.</Pattern>
+          <IsFace value="False" />
+          <Complexity value="0" />
+          <DistanceScalers />
+          <MovementScalers>
+            <Item>
+              <Name>Low</Name>
+              <Movement value="0" />
+              <Value value="0.5" />
+            </Item>
+            <Item>
+              <Name>Normal</Name>
+              <Movement value="0" />
+              <Value value="0.75" />
+            </Item>
+            <Item>
+              <Name>High</Name>
+              <Movement value="0" />
+              <Value value="1" />
+            </Item>
+          </MovementScalers>
+          <FillScalers>
+            <Item>
+              <Name>Low</Name>
+              <Fill value="0" />
+              <Value value="0.5" />
+            </Item>
+            <Item>
+              <Name>Medium</Name>
+              <Fill value="0" />
+              <Value value="0.75" />
+            </Item>
+            <Item>
+              <Name>High</Name>
+              <Fill value="0" />
+              <Value value="1" />
+            </Item>
+          </FillScalers>
+        </Item>
+      </Parts>
+    </Item>
+    <Item>
+      <Name>Large Quadruped</Name>
+      <CutType>rage__cutfPedModelObject</CutType>
+      <Pattern>buck|bull|deer|donkey|horse|cow|pronghorn</Pattern>
+      <Parts>
+        <Item>
+          <Name>Head</Name>
+          <Pattern>_Neck|_Head|_Ear|_Jow|_Jaw</Pattern>
+          <IsFace value="False" />
+          <Complexity value="10" />
+          <DistanceScalers />
+          <MovementScalers>
+            <Item>
+              <Name>Low</Name>
+              <Movement value="0" />
+              <Value value="0.5" />
+            </Item>
+            <Item>
+              <Name>Normal</Name>
+              <Movement value="1" />
+              <Value value="0.75" />
+            </Item>
+            <Item>
+              <Name>High</Name>
+              <Movement value="7" />
+              <Value value="1" />
+            </Item>
+          </MovementScalers>
+          <FillScalers>
+            <Item>
+              <Name>Low</Name>
+              <Fill value="0" />
+              <Value value="0.5" />
+            </Item>
+            <Item>
+              <Name>Medium</Name>
+              <Fill value="0.1" />
+              <Value value="0.75" />
+            </Item>
+            <Item>
+              <Name>High</Name>
+              <Fill value="0.2" />
+              <Value value="1" />
+            </Item>
+          </FillScalers>
+        </Item>
+        <Item>
+          <Name>Tail</Name>
+          <Pattern>_Tail</Pattern>
+          <IsFace value="False" />
+          <Complexity value="10" />
+          <DistanceScalers />
+          <MovementScalers>
+            <Item>
+              <Name>Low</Name>
+              <Movement value="0" />
+              <Value value="0.5" />
+            </Item>
+            <Item>
+              <Name>Normal</Name>
+              <Movement value="3" />
+              <Value value="0.75" />
+            </Item>
+            <Item>
+              <Name>High</Name>
+              <Movement value="7" />
+              <Value value="1" />
+            </Item>
+          </MovementScalers>
+          <FillScalers>
+            <Item>
+              <Name>Low</Name>
+              <Fill value="0" />
+              <Value value="0.5" />
+            </Item>
+            <Item>
+              <Name>Medium</Name>
+              <Fill value="0.0007" />
+              <Value value="0.75" />
+            </Item>
+            <Item>
+              <Name>High</Name>
+              <Fill value="0.001" />
+              <Value value="1" />
+            </Item>
+          </FillScalers>
+        </Item>
+        <Item>
+          <Name>Front Right Leg</Name>
+          <Pattern>R_Clavicle|R_UpperArm|R_Forearm|R_Hand|R_Finger</Pattern>
+          <IsFace value="False" />
+          <Complexity value="100" />
+          <DistanceScalers />
+          <MovementScalers>
+            <Item>
+              <Name>Low</Name>
+              <Movement value="0" />
+              <Value value="0.5" />
+            </Item>
+            <Item>
+              <Name>Normal</Name>
+              <Movement value="4" />
+              <Value value="0.75" />
+            </Item>
+            <Item>
+              <Name>High</Name>
+              <Movement value="20" />
+              <Value value="1" />
+            </Item>
+          </MovementScalers>
+          <FillScalers>
+            <Item>
+              <Name>Low</Name>
+              <Fill value="0" />
+              <Value value="0.5" />
+            </Item>
+            <Item>
+              <Name>Medium</Name>
+              <Fill value="0.02" />
+              <Value value="0.75" />
+            </Item>
+            <Item>
+              <Name>High</Name>
+              <Fill value="0.05" />
+              <Value value="1" />
+            </Item>
+          </FillScalers>
+        </Item>
+        <Item>
+          <Name>Front Left Leg</Name>
+          <Pattern>L_Clavicle|L_UpperArm|L_Forearm|L_Hand|L_Finger</Pattern>
+          <IsFace value="False" />
+          <Complexity value="100" />
+          <DistanceScalers />
+          <MovementScalers>
+            <Item>
+              <Name>Low</Name>
+              <Movement value="0" />
+              <Value value="0.5" />
+            </Item>
+            <Item>
+              <Name>Normal</Name>
+              <Movement value="4" />
+              <Value value="0.75" />
+            </Item>
+            <Item>
+              <Name>High</Name>
+              <Movement value="20" />
+              <Value value="1" />
+            </Item>
+          </MovementScalers>
+          <FillScalers>
+            <Item>
+              <Name>Low</Name>
+              <Fill value="0" />
+              <Value value="0.5" />
+            </Item>
+            <Item>
+              <Name>Medium</Name>
+              <Fill value="0.02" />
+              <Value value="0.75" />
+            </Item>
+            <Item>
+              <Name>High</Name>
+              <Fill value="0.05" />
+              <Value value="1" />
+            </Item>
+          </FillScalers>
+        </Item>
+        <Item>
+          <Name>Rear Right Leg</Name>
+          <Pattern>R_Thigh|R_Calf|R_Foot|R_Toe</Pattern>
+          <IsFace value="False" />
+          <Complexity value="100" />
+          <DistanceScalers />
+          <MovementScalers>
+            <Item>
+              <Name>Low</Name>
+              <Movement value="0" />
+              <Value value="0.5" />
+            </Item>
+            <Item>
+              <Name>Normal</Name>
+              <Movement value="4" />
+              <Value value="0.75" />
+            </Item>
+            <Item>
+              <Name>High</Name>
+              <Movement value="20" />
+              <Value value="1" />
+            </Item>
+          </MovementScalers>
+          <FillScalers>
+            <Item>
+              <Name>Low</Name>
+              <Fill value="0" />
+              <Value value="0.5" />
+            </Item>
+            <Item>
+              <Name>Medium</Name>
+              <Fill value="0.02" />
+              <Value value="0.75" />
+            </Item>
+            <Item>
+              <Name>High</Name>
+              <Fill value="0.05" />
+              <Value value="1" />
+            </Item>
+          </FillScalers>
+        </Item>
+        <Item>
+          <Name>Rear left Leg</Name>
+          <Pattern>L_Thigh|L_Calf|L_Foot|L_Toe</Pattern>
+          <IsFace value="False" />
+          <Complexity value="100" />
+          <DistanceScalers />
+          <MovementScalers>
+            <Item>
+              <Name>Low</Name>
+              <Movement value="0" />
+              <Value value="0.5" />
+            </Item>
+            <Item>
+              <Name>Normal</Name>
+              <Movement value="4" />
+              <Value value="0.75" />
+            </Item>
+            <Item>
+              <Name>High</Name>
+              <Movement value="20" />
+              <Value value="1" />
+            </Item>
+          </MovementScalers>
+          <FillScalers>
+            <Item>
+              <Name>Low</Name>
+              <Fill value="0" />
+              <Value value="0.5" />
+            </Item>
+            <Item>
+              <Name>Medium</Name>
+              <Fill value="0.02" />
+              <Value value="0.75" />
+            </Item>
+            <Item>
+              <Name>High</Name>
+              <Fill value="0.05" />
+              <Value value="1" />
+            </Item>
+          </FillScalers>
+        </Item>
+        <Item>
+          <Name>Body</Name>
+          <Pattern>.</Pattern>
+          <IsFace value="False" />
+          <Complexity value="10" />
+          <DistanceScalers />
+          <MovementScalers>
+            <Item>
+              <Name>Low</Name>
+              <Movement value="0" />
+              <Value value="0.5" />
+            </Item>
+            <Item>
+              <Name>Normal</Name>
+              <Movement value="1" />
+              <Value value="0.75" />
+            </Item>
+            <Item>
+              <Name>High</Name>
+              <Movement value="8" />
+              <Value value="1" />
+            </Item>
+          </MovementScalers>
+          <FillScalers>
+            <Item>
+              <Name>Low</Name>
+              <Fill value="0" />
+              <Value value="0.5" />
+            </Item>
+            <Item>
+              <Name>Medium</Name>
+              <Fill value="0.06" />
+              <Value value="0.75" />
+            </Item>
+            <Item>
+              <Name>High</Name>
+              <Fill value="0.11" />
+              <Value value="1" />
+            </Item>
+          </FillScalers>
+        </Item>
+      </Parts>
+    </Item>
+    <Item>
+      <Name>Human</Name>
+      <CutType>rage__cutfPedModelObject</CutType>
+      <Pattern>.</Pattern>
+      <Parts>
+        <Item>
+          <Name>Face</Name>
+          <Pattern>Facial.*Tongue|Facial.*Cheek|Facial.*Nasolabial|Facial.*Lip|Facial.*Jaw|Facial.*Nose|Facial.*Chin|Facial.*Nostril|Facial.*Forehead|Facial.*Temple|Facial.*Eye|Facial.*Masseter</Pattern>
+          <IsFace value="False" />
+          <Complexity value="0" />
+          <DistanceScalers />
+          <MovementScalers>
+            <Item>
+              <Name>Low</Name>
+              <Movement value="0" />
+              <Value value="0" />
+            </Item>
+            <Item>
+              <Name>Normal</Name>
+              <Movement value="0" />
+              <Value value="0" />
+            </Item>
+            <Item>
+              <Name>High</Name>
+              <Movement value="0" />
+              <Value value="0" />
+            </Item>
+          </MovementScalers>
+          <FillScalers>
+            <Item>
+              <Name>Low</Name>
+              <Fill value="0" />
+              <Value value="0" />
+            </Item>
+            <Item>
+              <Name>Medium</Name>
+              <Fill value="0" />
+              <Value value="0" />
+            </Item>
+            <Item>
+              <Name>High</Name>
+              <Fill value="0" />
+              <Value value="0" />
+            </Item>
+          </FillScalers>
+        </Item>
+        <Item>
+          <Name>Head</Name>
+          <Pattern>Skel.*Head|Facial.*Skull|Facial.*Ear</Pattern>
+          <IsFace value="False" />
+          <Complexity value="1" />
+          <DistanceScalers />
+          <MovementScalers>
+            <Item>
+              <Name>Low</Name>
+              <Movement value="0" />
+              <Value value="0.5" />
+            </Item>
+            <Item>
+              <Name>Normal</Name>
+              <Movement value="1" />
+              <Value value="1" />
+            </Item>
+            <Item>
+              <Name>High</Name>
+              <Movement value="2" />
+              <Value value="2" />
+            </Item>
+          </MovementScalers>
+          <FillScalers>
+            <Item>
+              <Name>Low</Name>
+              <Fill value="0" />
+              <Value value="0.5" />
+            </Item>
+            <Item>
+              <Name>Medium</Name>
+              <Fill value="0.01" />
+              <Value value="1" />
+            </Item>
+            <Item>
+              <Name>High</Name>
+              <Fill value="0.05" />
+              <Value value="2" />
+            </Item>
+          </FillScalers>
+        </Item>
+        <Item>
+          <Name>Right Arm</Name>
+          <Pattern>R_.*Arm|R_Clavicle|R_Elbow|R_Cuff|R_Wrist</Pattern>
+          <IsFace value="False" />
+          <Complexity value="1.4" />
+          <DistanceScalers />
+          <MovementScalers>
+            <Item>
+              <Name>Low</Name>
+              <Movement value="0" />
+              <Value value="1" />
+            </Item>
+            <Item>
+              <Name>Normal</Name>
+              <Movement value="2.5" />
+              <Value value="5" />
+            </Item>
+            <Item>
+              <Name>High</Name>
+              <Movement value="9" />
+              <Value value="10" />
+            </Item>
+          </MovementScalers>
+          <FillScalers>
+            <Item>
+              <Name>Low</Name>
+              <Fill value="0" />
+              <Value value="0.5" />
+            </Item>
+            <Item>
+              <Name>Medium</Name>
+              <Fill value="0.02" />
+              <Value value="0.75" />
+            </Item>
+            <Item>
+              <Name>High</Name>
+              <Fill value="0.05" />
+              <Value value="1" />
+            </Item>
+          </FillScalers>
+        </Item>
+        <Item>
+          <Name>Right Hand</Name>
+          <Pattern>R_Hand|R_Finger</Pattern>
+          <IsFace value="False" />
+          <Complexity value="3" />
+          <DistanceScalers />
+          <MovementScalers>
+            <Item>
+              <Name>Low</Name>
+              <Movement value="0" />
+              <Value value="1" />
+            </Item>
+            <Item>
+              <Name>Normal</Name>
+              <Movement value="2" />
+              <Value value="5" />
+            </Item>
+            <Item>
+              <Name>High</Name>
+              <Movement value="7" />
+              <Value value="10" />
+            </Item>
+          </MovementScalers>
+          <FillScalers>
+            <Item>
+              <Name>Low</Name>
+              <Fill value="0" />
+              <Value value="0.5" />
+            </Item>
+            <Item>
+              <Name>Medium</Name>
+              <Fill value="0.002" />
+              <Value value="1" />
+            </Item>
+            <Item>
+              <Name>High</Name>
+              <Fill value="0.1" />
+              <Value value="2" />
+            </Item>
+          </FillScalers>
+        </Item>
+        <Item>
+          <Name>Right Leg</Name>
+          <Pattern>R_Thigh|R_Bum|R_Calf|R_Knee|R_Leg|R_Foot|R_Toe|R_PantHem</Pattern>
+          <IsFace value="False" />
+          <Complexity value="1" />
+          <DistanceScalers />
+          <MovementScalers>
+            <Item>
+              <Name>Low</Name>
+              <Movement value="0" />
+              <Value value="1" />
+            </Item>
+            <Item>
+              <Name>Normal</Name>
+              <Movement value="0.3" />
+              <Value value="5" />
+            </Item>
+            <Item>
+              <Name>High</Name>
+              <Movement value="12" />
+              <Value value="10" />
+            </Item>
+          </MovementScalers>
+          <FillScalers>
+            <Item>
+              <Name>Low</Name>
+              <Fill value="0" />
+              <Value value="0.5" />
+            </Item>
+            <Item>
+              <Name>Medium</Name>
+              <Fill value="0.01" />
+              <Value value="0.75" />
+            </Item>
+            <Item>
+              <Name>High</Name>
+              <Fill value="0.1" />
+              <Value value="1" />
+            </Item>
+          </FillScalers>
+        </Item>
+        <Item>
+          <Name>Left Arm</Name>
+          <Pattern>L_.*Arm|L_Clavicle|L_Elbow|L_Cuff|L_Wrist</Pattern>
+          <IsFace value="False" />
+          <Complexity value="1.4" />
+          <DistanceScalers />
+          <MovementScalers>
+            <Item>
+              <Name>Low</Name>
+              <Movement value="0" />
+              <Value value="1" />
+            </Item>
+            <Item>
+              <Name>Normal</Name>
+              <Movement value="2.5" />
+              <Value value="5" />
+            </Item>
+            <Item>
+              <Name>High</Name>
+              <Movement value="9" />
+              <Value value="10" />
+            </Item>
+          </MovementScalers>
+          <FillScalers>
+            <Item>
+              <Name>Low</Name>
+              <Fill value="0" />
+              <Value value="0.5" />
+            </Item>
+            <Item>
+              <Name>Medium</Name>
+              <Fill value="0.02" />
+              <Value value="0.75" />
+            </Item>
+            <Item>
+              <Name>High</Name>
+              <Fill value="0.05" />
+              <Value value="1" />
+            </Item>
+          </FillScalers>
+        </Item>
+        <Item>
+          <Name>Left Hand</Name>
+          <Pattern>L_Hand|L_Finger</Pattern>
+          <IsFace value="False" />
+          <Complexity value="3" />
+          <DistanceScalers />
+          <MovementScalers>
+            <Item>
+              <Name>Low</Name>
+              <Movement value="0" />
+              <Value value="1" />
+            </Item>
+            <Item>
+              <Name>Normal</Name>
+              <Movement value="2" />
+              <Value value="5" />
+            </Item>
+            <Item>
+              <Name>High</Name>
+              <Movement value="7" />
+              <Value value="10" />
+            </Item>
+          </MovementScalers>
+          <FillScalers>
+            <Item>
+              <Name>Low</Name>
+              <Fill value="0" />
+              <Value value="0.5" />
+            </Item>
+            <Item>
+              <Name>Medium</Name>
+              <Fill value="0.002" />
+              <Value value="1" />
+            </Item>
+            <Item>
+              <Name>High</Name>
+              <Fill value="0.1" />
+              <Value value="2" />
+            </Item>
+          </FillScalers>
+        </Item>
+        <Item>
+          <Name>Left Leg</Name>
+          <Pattern>L_Thigh|L_Bum|L_Calf|L_Knee|L_Leg|L_Foot|L_Toe|L_PantHem</Pattern>
+          <IsFace value="False" />
+          <Complexity value="1" />
+          <DistanceScalers />
+          <MovementScalers>
+            <Item>
+              <Name>Low</Name>
+              <Movement value="0" />
+              <Value value="1" />
+            </Item>
+            <Item>
+              <Name>Normal</Name>
+              <Movement value="0.3" />
+              <Value value="5" />
+            </Item>
+            <Item>
+              <Name>High</Name>
+              <Movement value="12" />
+              <Value value="10" />
+            </Item>
+          </MovementScalers>
+          <FillScalers>
+            <Item>
+              <Name>Low</Name>
+              <Fill value="0" />
+              <Value value="0.5" />
+            </Item>
+            <Item>
+              <Name>Medium</Name>
+              <Fill value="0.01" />
+              <Value value="0.75" />
+            </Item>
+            <Item>
+              <Name>High</Name>
+              <Fill value="0.1" />
+              <Value value="1" />
+            </Item>
+          </FillScalers>
+        </Item>
+        <Item>
+          <Name>Body</Name>
+          <Pattern>.</Pattern>
+          <IsFace value="False" />
+          <Complexity value="1.4" />
+          <DistanceScalers />
+          <MovementScalers>
+            <Item>
+              <Name>Low</Name>
+              <Movement value="0" />
+              <Value value="1" />
+            </Item>
+            <Item>
+              <Name>Normal</Name>
+              <Movement value="0.7" />
+              <Value value="5" />
+            </Item>
+            <Item>
+              <Name>High</Name>
+              <Movement value="1.5" />
+              <Value value="10" />
+            </Item>
+          </MovementScalers>
+          <FillScalers>
+            <Item>
+              <Name>Low</Name>
+              <Fill value="0" />
+              <Value value="0.5" />
+            </Item>
+            <Item>
+              <Name>Medium</Name>
+              <Fill value="0.004" />
+              <Value value="0.75" />
+            </Item>
+            <Item>
+              <Name>High</Name>
+              <Fill value="0.08" />
+              <Value value="1" />
+            </Item>
+          </FillScalers>
+        </Item>
+      </Parts>
+    </Item>
+    <Item>
+      <Name>Prop</Name>
+      <CutType>rage__cutfPropModelObject</CutType>
+      <Pattern>.</Pattern>
+      <Parts>
+        <Item>
+          <Name>Main</Name>
+          <Pattern>.</Pattern>
+          <IsFace value="False" />
+          <Complexity value="25" />
+          <DistanceScalers />
+          <MovementScalers>
+            <Item>
+              <Name>None</Name>
+              <Movement value="0" />
+              <Value value="0" />
+            </Item>
+            <Item>
+              <Name>Low</Name>
+              <Movement value="0.01" />
+              <Value value="0.75" />
+            </Item>
+            <Item>
+              <Name>Normal</Name>
+              <Movement value="2" />
+              <Value value="1" />
+            </Item>
+          </MovementScalers>
+          <FillScalers>
+            <Item>
+              <Name>Low</Name>
+              <Fill value="0" />
+              <Value value="0.5" />
+            </Item>
+            <Item>
+              <Name>Medium</Name>
+              <Fill value="0.0035" />
+              <Value value="0.75" />
+            </Item>
+            <Item>
+              <Name>High</Name>
+              <Fill value="0.01" />
+              <Value value="1" />
+            </Item>
+          </FillScalers>
+        </Item>
+      </Parts>
+    </Item>
+    <Item>
+      <Name>Weapon</Name>
+      <CutType>rage__cutfWeaponModelObject</CutType>
+      <Pattern>.</Pattern>
+      <Parts>
+        <Item>
+          <Name>Main</Name>
+          <Pattern>.</Pattern>
+          <IsFace value="False" />
+          <Complexity value="25" />
+          <DistanceScalers />
+          <MovementScalers>
+            <Item>
+              <Name>None</Name>
+              <Movement value="0" />
+              <Value value="0" />
+            </Item>
+            <Item>
+              <Name>Low</Name>
+              <Movement value="0.01" />
+              <Value value="0.75" />
+            </Item>
+            <Item>
+              <Name>Normal</Name>
+              <Movement value="2" />
+              <Value value="1" />
+            </Item>
+          </MovementScalers>
+          <FillScalers>
+            <Item>
+              <Name>Low</Name>
+              <Fill value="0" />
+              <Value value="0.5" />
+            </Item>
+            <Item>
+              <Name>Medium</Name>
+              <Fill value="0.0035" />
+              <Value value="0.75" />
+            </Item>
+            <Item>
+              <Name>High</Name>
+              <Fill value="0.01" />
+              <Value value="1" />
+            </Item>
+          </FillScalers>
+        </Item>
+      </Parts>
+    </Item>
+    <Item>
+      <Name>Vehicle</Name>
+      <CutType>rage__cutfVehicleModelObject</CutType>
+      <Pattern>.</Pattern>
+      <BoneExclusionPattern>WINDOW|WINDSCREEN</BoneExclusionPattern>
+      <Parts>
+        <Item>
+          <Name>Wheels</Name>
+          <Pattern>Wheel</Pattern>
+          <IsFace value="False" />
+          <Complexity value="1" />
+          <DistanceScalers />
+          <MovementScalers>
+            <Item>
+              <Name>None</Name>
+              <Movement value="0" />
+              <Value value="1" />
+            </Item>
+            <Item>
+              <Name>Low</Name>
+              <Movement value="0.1" />
+              <Value value="1" />
+            </Item>
+            <Item>
+              <Name>Normal</Name>
+              <Movement value="2" />
+              <Value value="1" />
+            </Item>
+          </MovementScalers>
+          <FillScalers>
+            <Item>
+              <Name>Low</Name>
+              <Fill value="0" />
+              <Value value="0.5" />
+            </Item>
+            <Item>
+              <Name>Medium</Name>
+              <Fill value="0.02" />
+              <Value value="0.75" />
+            </Item>
+            <Item>
+              <Name>High</Name>
+              <Fill value="0.05" />
+              <Value value="1" />
+            </Item>
+          </FillScalers>
+        </Item>
+        <Item>
+          <Name>Chassis</Name>
+          <Pattern>.</Pattern>
+          <IsFace value="False" />
+          <Complexity value="1" />
+          <DistanceScalers />
+          <MovementScalers>
+            <Item>
+              <Name>None</Name>
+              <Movement value="0" />
+              <Value value="1" />
+            </Item>
+            <Item>
+              <Name>Low</Name>
+              <Movement value="0.1" />
+              <Value value="1" />
+            </Item>
+            <Item>
+              <Name>Normal</Name>
+              <Movement value="2" />
+              <Value value="1" />
+            </Item>
+          </MovementScalers>
+          <FillScalers>
+            <Item>
+              <Name>Low</Name>
+              <Fill value="0" />
+              <Value value="0" />
+            </Item>
+            <Item>
+              <Name>Medium</Name>
+              <Fill value="4" />
+              <Value value="1" />
+            </Item>
+            <Item>
+              <Name>High</Name>
+              <Fill value="10" />
+              <Value value="2" />
+            </Item>
+          </FillScalers>
+        </Item>
+      </Parts>
+    </Item>
+  </EntityTypes>
+</GradingConfiguration>

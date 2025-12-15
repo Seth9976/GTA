@@ -1,0 +1,28 @@
+USING "rage_builtins.sch"
+
+PROC TEST_THROW(INT STATE)
+	WHILE TRUE
+		THROW (STATE + 1)
+	ENDWHILE
+ENDPROC
+
+SCRIPT
+	INT STATE = CATCH
+	SWITCH STATE
+		CASE 0
+			PRINTSTRING("catch zero\n")
+			BREAK
+		CASE 1
+			PRINTSTRING("catch one\n")
+			BREAK
+		CASE 2
+			PRINTSTRING("catch two\n")
+			BREAK
+		DEFAULT
+			PRINTSTRING("something else\n")
+	ENDSWITCH
+
+	IF (STATE <> 3)
+		TEST_THROW(STATE)
+	ENDIF
+ENDSCRIPT

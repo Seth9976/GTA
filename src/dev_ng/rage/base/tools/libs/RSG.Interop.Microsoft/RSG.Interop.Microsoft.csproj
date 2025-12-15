@@ -1,0 +1,231 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{D60A927E-AB34-4307-B06F-C075F349AD0D}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RSG.Interop.Microsoft</RootNamespace>
+    <AssemblyName>RSG.Interop.Microsoft</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <DocumentationFile>bin\Debug\RSG.Interop.Microsoft.xml</DocumentationFile>
+    <CodeAnalysisRuleSet>rules.ruleset</CodeAnalysisRuleSet>
+    <WarningLevel>4</WarningLevel>
+    <WarningsNotAsErrors>0612;0618</WarningsNotAsErrors>
+    <TreatWarningsAsErrors>True</TreatWarningsAsErrors>
+    <ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>None</ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <DocumentationFile>bin\Release\RSG.Interop.Microsoft.xml</DocumentationFile>
+    <WarningLevel>4</WarningLevel>
+    <WarningsNotAsErrors>0612;0618</WarningsNotAsErrors>
+    <TreatWarningsAsErrors>True</TreatWarningsAsErrors>
+    <ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>None</ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.DirectoryServices" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="ActiveDirectory.cs" />
+    <Compile Include="FileAssociation.cs" />
+    <Compile Include="FileAssociationException.cs" />
+    <Compile Include="InternetExplorer.cs" />
+    <Compile Include="InternetExplorerVersion.cs" />
+    <Compile Include="NativeResourceReader.cs" />
+    <Compile Include="Office\COMEventProvider.cs" />
+    <Compile Include="Office\COMEventsAttribute.cs" />
+    <Compile Include="Office\COMEventSink.cs" />
+    <Compile Include="Office\COMProgIdAttribute.cs" />
+    <Compile Include="Office\COMWrapper.cs" />
+    <Compile Include="Office\Excel\AutoFilterOperator.cs" />
+    <Compile Include="Office\Excel\ExcelApplication.cs" />
+    <Compile Include="Office\Excel\ExcelApplicationCreator.cs" />
+    <Compile Include="Office\Excel\ExcelWorkbook.cs" />
+    <Compile Include="Office\Excel\ExcelWorkbooks.cs" />
+    <Compile Include="Office\Excel\ExcelWorksheet.cs" />
+    <Compile Include="Office\Excel\IApplication.cs" />
+    <Compile Include="Office\Excel\IRange.cs" />
+    <Compile Include="Office\Excel\IWorksheets.cs" />
+    <Compile Include="Office\Excel\IWorkbook.cs" />
+    <Compile Include="Office\Excel\IWorkbooks.cs" />
+    <Compile Include="Office\Excel\IWorksheet.cs" />
+    <Compile Include="Office\Excel\ExcelWorksheets.cs" />
+    <Compile Include="Office\Lync\LyncApplication.cs" />
+    <Compile Include="Office\Lync\LyncVersion.cs" />
+    <Compile Include="Office\Outlook\IApplication.cs" />
+    <Compile Include="Office\Outlook\IAttachment.cs" />
+    <Compile Include="Office\Outlook\IAttachments.cs" />
+    <Compile Include="Office\Outlook\ICollection.cs" />
+    <Compile Include="Office\Outlook\ICommon.cs" />
+    <Compile Include="Office\Outlook\IItem.cs" />
+    <Compile Include="Office\Outlook\IMailItem.cs" />
+    <Compile Include="Office\Outlook\IRecipient.cs" />
+    <Compile Include="Office\Outlook\IRecipients.cs" />
+    <Compile Include="Office\Outlook\OlAttachmentType.cs" />
+    <Compile Include="Office\Outlook\OlBodyFormat.cs" />
+    <Compile Include="Office\Outlook\OlInspectorClose.cs" />
+    <Compile Include="Office\Outlook\OlItemType.cs" />
+    <Compile Include="Office\Outlook\OlObjectClass.cs" />
+    <Compile Include="Office\Outlook\OutlookApplication.cs" />
+    <Compile Include="Office\Word\BuiltInStyle.cs" />
+    <Compile Include="Office\Word\IFont.cs" />
+    <Compile Include="Office\Word\IParagraph.cs" />
+    <Compile Include="Office\Word\IParagraphs.cs" />
+    <Compile Include="Office\Word\NewDocumentType.cs" />
+    <Compile Include="Office\Word\Alignment.cs" />
+    <Compile Include="Office\Word\WordApplication.cs" />
+    <Compile Include="Office\Word\IApplication.cs" />
+    <Compile Include="Office\Word\IBookmark.cs" />
+    <Compile Include="Office\Word\IBookmarks.cs" />
+    <Compile Include="Office\Word\IDocument.cs" />
+    <Compile Include="Office\Word\IDocuments.cs" />
+    <Compile Include="Office\Word\IRange.cs" />
+    <Compile Include="Office\Word\PredefinedBookmarks.cs" />
+    <Compile Include="Office\Word\WordApplicationCreator.cs" />
+    <Compile Include="Office\Word\WordBookmark.cs" />
+    <Compile Include="Office\Word\WordBookmarks.cs" />
+    <Compile Include="Office\Word\WordDocument.cs" />
+    <Compile Include="Office\Word\WordDocuments.cs" />
+    <Compile Include="Office\Word\Range.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="VisualStudio.cs" />
+    <Compile Include="VisualStudioVersion.cs" />
+    <Compile Include="WindowsExplorer.cs" />
+    <Compile Include="Windows\APPBARDATA.cs" />
+    <Compile Include="Windows\BITMAPINFO.cs" />
+    <Compile Include="Windows\BITMAPINFOHEADER.cs" />
+    <Compile Include="Windows\BLENDFUNCTION.cs" />
+    <Compile Include="Windows\ClassStyles.cs" />
+    <Compile Include="Windows\DragDropState.cs" />
+    <Compile Include="Windows\FileAttributes.cs" />
+    <Compile Include="Windows\FILEDESCRIPTOR.cs" />
+    <Compile Include="Windows\FileDescriptorFlags.cs" />
+    <Compile Include="Windows\FILEGROUPDESCRIPTOR.cs" />
+    <Compile Include="Windows\FileTypeAttributeFlags.cs" />
+    <Compile Include="Windows\IDropSource.cs" />
+    <Compile Include="Windows\LoadLibraryFlag.cs" />
+    <Compile Include="Windows\MapVirtualKeyMapTypes.cs" />
+    <Compile Include="Windows\NotifyIconBalloonFlags.cs" />
+    <Compile Include="Windows\NOTIFYICONDATA.cs" />
+    <Compile Include="Windows\NotifyIconFlags.cs" />
+    <Compile Include="Windows\NOTIFYICONIDENTIFIER.cs" />
+    <Compile Include="Windows\NotifyIconMessage.cs" />
+    <Compile Include="Windows\NotifyIconState.cs" />
+    <Compile Include="Windows\NotifyIconVersion.cs" />
+    <Compile Include="Windows\Ole32.cs" />
+    <Compile Include="Windows\PAINTSTRUCT.cs" />
+    <Compile Include="Windows\RegistryHelper.cs" />
+    <Compile Include="Windows\ResourceType.cs" />
+    <Compile Include="Windows\RM_SHUTDOWN_TYPE.cs" />
+    <Compile Include="Windows\RM_REBOOT_REASON.cs" />
+    <Compile Include="Windows\RM_FILTER_TRIGGER.cs" />
+    <Compile Include="Windows\RM_FILTER_ACTION.cs" />
+    <Compile Include="Windows\RM_APP_TYPE.cs" />
+    <Compile Include="Windows\DeviceCapability.cs" />
+    <Compile Include="Windows\DeviceCreationFlags.cs" />
+    <Compile Include="Windows\ClassIDGuid.cs" />
+    <Compile Include="Windows\FileDialogPlacementFlag.cs" />
+    <Compile Include="Windows\FileOpenDialogRCW.cs" />
+    <Compile Include="Windows\FILTERSPEC.cs" />
+    <Compile Include="Windows\FileOpenDialogOptionFlags.cs" />
+    <Compile Include="Windows\HRESULT.cs" />
+    <Compile Include="Windows\IFileDialog.cs" />
+    <Compile Include="Windows\IFileDialogEvents.cs" />
+    <Compile Include="Windows\IFileOpenDialog.cs" />
+    <Compile Include="Windows\IModalWindow.cs" />
+    <Compile Include="Windows\INativeFileOpenDialog.cs" />
+    <Compile Include="Windows\InterfaceIDGuid.cs" />
+    <Compile Include="Windows\IShellItem.cs" />
+    <Compile Include="Windows\IShellItemArray.cs" />
+    <Compile Include="Windows\MINMAXINFO.cs" />
+    <Compile Include="Windows\PROPERTYKEY.cs" />
+    <Compile Include="Windows\RestartManagerSession.cs" />
+    <Compile Include="Windows\RM_APP_STATUS.cs" />
+    <Compile Include="Windows\RM_FILTER_INFO.cs" />
+    <Compile Include="Windows\RM_PROCESS_INFO.cs" />
+    <Compile Include="Windows\RM_UNIQUE_PROCESS.cs" />
+    <Compile Include="Windows\Rstrtmgr.cs" />
+    <Compile Include="Windows\ScreenCapture.cs" />
+    <Compile Include="Windows\ShellItemAttributesCombineFlag.cs" />
+    <Compile Include="Windows\GetDisplayNameFlag.cs" />
+    <Compile Include="Windows\EnumMonitorsDelegate.cs" />
+    <Compile Include="Windows\EnumWindowsProcDelegate.cs" />
+    <Compile Include="Windows\Gdi32.cs" />
+    <Compile Include="Windows\GetMonitorFlag.cs" />
+    <Compile Include="Windows\GetWindowFlag.cs" />
+    <Compile Include="Windows\MessageTimeoutFlag.cs" />
+    <Compile Include="Windows\NcHitTestResult.cs" />
+    <Compile Include="Windows\HwndWrapper.cs" />
+    <Compile Include="Windows\Kernel32.cs" />
+    <Compile Include="Windows\MONITORINFO.cs" />
+    <Compile Include="Windows\POINT.cs" />
+    <Compile Include="Windows\RECT.cs" />
+    <Compile Include="Windows\SendMessageTimeoutFlags.cs" />
+    <Compile Include="Windows\Shlwapi.cs" />
+    <Compile Include="Windows\SystemCommandType.cs" />
+    <Compile Include="Windows\SystemParameterInfoAction.cs" />
+    <Compile Include="Windows\TernaryRasterOperations.cs" />
+    <Compile Include="Windows\TrayInfo.cs" />
+    <Compile Include="Windows\Win32ErrorCode.cs" />
+    <Compile Include="Windows\Win32Errors.cs" />
+    <Compile Include="Windows\WindowHandle.cs" />
+    <Compile Include="Windows\WINDOWINFO.cs" />
+    <Compile Include="Windows\WindowShowState.cs" />
+    <Compile Include="Windows\SIZE.cs" />
+    <Compile Include="Windows\SystemMetric.cs" />
+    <Compile Include="Windows\TrackPopupMenuFlags.cs" />
+    <Compile Include="Windows\UpdateLayeredWindowFlag.cs" />
+    <Compile Include="Windows\VirtualKey.cs" />
+    <Compile Include="Windows\WindowPosFlags.cs" />
+    <Compile Include="Windows\Shell32.cs" />
+    <Compile Include="Windows\User32.cs" />
+    <Compile Include="Windows\WindowExStyles.cs" />
+    <Compile Include="Windows\WindowLongFlag.cs" />
+    <Compile Include="Windows\WindowMessage.cs" />
+    <Compile Include="Windows\WINDOWPOS.cs" />
+    <Compile Include="Windows\WindowStyles.cs" />
+    <Compile Include="Windows\WNDCLASS.cs" />
+    <Compile Include="Windows\WINDOWPLACEMENT.cs" />
+    <Compile Include="Windows\WndProcDelegate.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Office\OfficeInteropReadme.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\RSG.Base\RSG.Base.csproj">
+      <Project>{b7441053-e1c0-47de-b9b1-3b1e8f1f46ee}</Project>
+      <Name>RSG.Base</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

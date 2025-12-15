@@ -1,0 +1,98 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Tracker">
+      <UniqueIdentifier>{AD42BF84-2724-AC54-626A-7B11AA3447F9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="REST">
+      <UniqueIdentifier>{AFFF7EDA-42A8-BA90-FD2A-E072DA172FEC}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="art_channel.h" />
+    <ClInclude Include="channel.h" />
+    <ClInclude Include="debuglog.h" />
+    <ClInclude Include="email.h" />
+    <ClInclude Include="xmllog.h" />
+    <ClInclude Include="memstats.h" />
+    <ClInclude Include="output.h" />
+    <ClInclude Include="pedantic.h" />
+    <ClInclude Include="trap.h" />
+    <ClInclude Include="hexdump.h" />
+    <ClInclude Include="stats.h" />
+    <ClInclude Include="seh.h" />
+    <ClInclude Include="tracker.h">
+      <Filter>Tracker</Filter>
+    </ClInclude>
+    <ClInclude Include="tracker_file.h">
+      <Filter>Tracker</Filter>
+    </ClInclude>
+    <ClInclude Include="tracker_local.h">
+      <Filter>Tracker</Filter>
+    </ClInclude>
+    <ClInclude Include="tracker_remote.h">
+      <Filter>Tracker</Filter>
+    </ClInclude>
+    <ClInclude Include="tracker_remote2.h">
+      <Filter>Tracker</Filter>
+    </ClInclude>
+    <ClInclude Include="tracker_local_stacktrace.h">
+      <Filter>Tracker</Filter>
+    </ClInclude>
+    <ClInclude Include="mongoose.h">
+      <Filter>REST</Filter>
+    </ClInclude>
+    <ClInclude Include="restcommand.h">
+      <Filter>REST</Filter>
+    </ClInclude>
+    <ClInclude Include="restconsole.h">
+      <Filter>REST</Filter>
+    </ClInclude>
+    <ClInclude Include="restservice.h">
+      <Filter>REST</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="channel.cpp" />
+    <ClCompile Include="debuglog.cpp" />
+    <ClCompile Include="email.cpp" />
+    <ClCompile Include="xmllog.cpp" />
+    <ClCompile Include="memstats.cpp" />
+    <ClCompile Include="output.cpp" />
+    <ClCompile Include="pedantic.cpp" />
+    <ClCompile Include="assert.cpp" />
+    <ClCompile Include="tracker.cpp">
+      <Filter>Tracker</Filter>
+    </ClCompile>
+    <ClCompile Include="tracker_file.cpp">
+      <Filter>Tracker</Filter>
+    </ClCompile>
+    <ClCompile Include="tracker_local.cpp">
+      <Filter>Tracker</Filter>
+    </ClCompile>
+    <ClCompile Include="tracker_remote.cpp">
+      <Filter>Tracker</Filter>
+    </ClCompile>
+    <ClCompile Include="tracker_remote2.cpp">
+      <Filter>Tracker</Filter>
+    </ClCompile>
+    <ClCompile Include="tracker_local_stacktrace.cpp">
+      <Filter>Tracker</Filter>
+    </ClCompile>
+    <ClCompile Include="mongoose.cpp">
+      <Filter>REST</Filter>
+    </ClCompile>
+    <ClCompile Include="restcommand.cpp">
+      <Filter>REST</Filter>
+    </ClCompile>
+    <ClCompile Include="restconsole.cpp">
+      <Filter>REST</Filter>
+    </ClCompile>
+    <ClCompile Include="restservice.cpp">
+      <Filter>REST</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="diag.dtx" />
+  </ItemGroup>
+</Project>

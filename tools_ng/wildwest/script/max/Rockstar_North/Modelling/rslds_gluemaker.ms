@@ -1,0 +1,1 @@
+filein (RsConfigGetWildwestDir() +  "script/3dsMax/Maps/rslds_gluemaker.ms")

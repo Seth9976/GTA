@@ -1,0 +1,49 @@
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>api changes from current release</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New function grmShader::LookupShaderVar.<br>New funcsions grmShader::SetShaderVar(grmShaderVar*,...).</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>pfEkg::SetAutoSort(bool) - Default is true</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Deprecated following functions:<br><br>crSkeleton::UpdateNoVu0<br>crSkeleton::GetBonesAllocated<br>crSkeleton::GetAuthoredMtx<br>crSkeleton::GetOffset - use GetBoneOffsets()<br>crSkeleton::FindGlobalMtx<br>crSkeleton::InAuthoredOrientation - use crSkeletonData<br>crSkeleton::GetParentIndex - parent indices moved to crSkeletonData<br><br>+ all crBoneData* functions have been deprecated, all crSkeleton functions that need a bone specified are now standardized on bone index and bone data references.<br><br>Stubbed out following functions:<br><br>crSkeleton::GetOtherGlobalMtx - double buffering is changing<br>crSkeleton::UpdateRemapped<br>crSkeleton::TransformBoneByParent - use partial update<br><br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>- mfMotionClipFactory::setGlobalHierarchy() requires a boolean to allow or disallow heap changes.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added ASSET.Set/Get/ClearAttributes functions.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added FILE_ATTRIBUTE_INVALID definition.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added following calls to crSkeleton to support buffer ring:<br>Matrix34* GetUpdateBuffer();<br>const Matrix34* GetUpdateBuffer() const;<br>void SwapUpdateBuffer();<br>int GetUpdateBufferIndex() const;<br>void SetUpdateBufferIndex(int idx);<br>Matrix34* GetRenderBuffer();<br>const Matrix34* GetRenderBuffer() const;<br>void SwapRenderBuffer();<br>int GetRenderBufferIndex() const;<br>void SetRenderBufferIndex(int idx);<br>Matrix34* GetBuffer(int idx);<br>const Matrix34* GetBuffer(int idx) const;<br>int GetNumBuffers() const;<br>void ResetBufferIndices();<br>Matrix34* Attach();<br>const Matrix34* Attach() const;<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added GetTail() and GetHead()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added pgStreamer::GetLastRequest(pgStreamerRequest& request)</p>
+<!--END_BLOCK:API CHANGES-->

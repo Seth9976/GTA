@@ -1,0 +1,102 @@
+﻿<layout:DocumentBase
+    x:Class="Workbench.AddIn.Bugstar.Reports.BugstarGraphView"
+    x:TypeArguments="local:BugstarGraphViewModel"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+    xmlns:local="clr-namespace:Workbench.AddIn.Bugstar.Reports"
+    xmlns:toolkit="http://schemas.microsoft.com/wpf/2008/toolkit"
+    xmlns:charting="clr-namespace:System.Windows.Controls.DataVisualization.Charting;assembly=System.Windows.Controls.DataVisualization.Toolkit"
+    xmlns:layout="clr-namespace:Workbench.AddIn.UI.Layout;assembly=Workbench.AddIn"
+    mc:Ignorable="d" 
+    d:DesignHeight="301" d:DesignWidth="421">
+
+    <ContentControl.Resources>
+        <DataTemplate x:Key="pieGraphTemplate">
+            <charting:Chart Width="Auto" Height="Auto">
+                <charting:Chart.Title>
+                    <TextBlock>
+                        <TextBlock.Text>
+                            <MultiBinding StringFormat="{}{0} - {1}">
+                                <Binding Path="Graph.Name" />
+                                <Binding Path="Graph.Description" />
+                            </MultiBinding>
+                        </TextBlock.Text>
+                    </TextBlock>
+                </charting:Chart.Title>
+                
+                <charting:Chart.Series>
+                    <charting:PieSeries ItemsSource="{Binding GraphData}"
+                        DependentValuePath="Value"
+                        IndependentValuePath="Key"
+                        Title="{Binding Path=Graph.GroupedField}" IsSelectionEnabled="True" />
+                </charting:Chart.Series>
+            </charting:Chart>
+        </DataTemplate>
+
+        <DataTemplate x:Key="barGraphTemplate">
+            <charting:Chart Width="Auto" Height="Auto">
+                <charting:Chart.Title>
+                    <TextBlock>
+                        <TextBlock.Text>
+                            <MultiBinding StringFormat="{}{0} - {1}">
+                                <Binding Path="Graph.Name" />
+                                <Binding Path="Graph.Description" />
+                            </MultiBinding>
+                        </TextBlock.Text>
+                    </TextBlock>
+                </charting:Chart.Title>
+
+                <charting:Chart.Axes>
+                    <charting:LinearAxis Orientation="X" Title="{Binding Path=Graph.XAxisTitle}" Minimum="0" />
+                    <charting:CategoryAxis Orientation="Y" Title="{Binding Path=Graph.YAxisTitle}" />
+                </charting:Chart.Axes>
+
+                <charting:Chart.Series>
+                    <charting:BarSeries ItemsSource="{Binding GraphData}"
+                        DependentValuePath="Value"
+                        IndependentValuePath="Key"
+                        Title="{Binding Path=Graph.GroupedField}" IsSelectionEnabled="True" />
+                </charting:Chart.Series>
+            </charting:Chart>
+        </DataTemplate>
+
+        <DataTemplate x:Key="columnGraphTemplate">
+            <charting:Chart Width="Auto" Height="Auto">
+                <charting:Chart.Title>
+                    <TextBlock>
+                        <TextBlock.Text>
+                            <MultiBinding StringFormat="{}{0} - {1}">
+                                <Binding Path="Graph.Name" />
+                                <Binding Path="Graph.Description" />
+                            </MultiBinding>
+                        </TextBlock.Text>
+                    </TextBlock>
+                </charting:Chart.Title>
+
+                <charting:Chart.Axes>
+                    <charting:CategoryAxis Orientation="X" Title="{Binding Path=Graph.XAxisTitle}" />
+                    <charting:LinearAxis Orientation="Y" Title="{Binding Path=Graph.YAxisTitle}" Minimum="0" />
+                </charting:Chart.Axes>
+
+                <charting:Chart.Series>
+                    <charting:ColumnSeries ItemsSource="{Binding Path=GraphData}"
+                        DependentValuePath="Value"
+                        IndependentValuePath="Key"
+                        Title="{Binding Path=Graph.GroupedField}" IsSelectionEnabled="True" />
+                </charting:Chart.Series>
+            </charting:Chart>
+        </DataTemplate>
+        
+        <local:GraphTemplateSelector 
+            PieGraphTemplate="{StaticResource pieGraphTemplate}"
+            BarGraphTemplate="{StaticResource barGraphTemplate}"
+            ColumnGraphTemplate="{StaticResource columnGraphTemplate}"
+            x:Key="graphTemplateSelector" />
+    </ContentControl.Resources>
+
+    <DockPanel LastChildFill="True">
+        <ContentControl Content="{Binding}" ContentTemplateSelector="{StaticResource graphTemplateSelector}" />
+    </DockPanel>
+</layout:DocumentBase>

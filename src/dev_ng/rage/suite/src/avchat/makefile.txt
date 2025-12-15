@@ -1,0 +1,118 @@
+Project avchat
+
+IncludePath $(RAGE_DIR)\base\src
+IncludePath speex\include
+IncludePath speex\libspeex
+IncludePath speex\win32
+
+# One of these must be disabled depending on the USE_SPEEX and USE_LIBVOICE
+# settings in voicechat.h
+# EmbeddedLibPsn $(SCE_PS3_ROOT)\target\ppu\lib\libmic_stub.a	# USE_SPEEX
+EmbeddedLibPsn $(SCE_PS3_ROOT)\target\ppu\lib\libvoice_stub.a	# USE_LIBVOICE
+
+Define HAVE_CONFIG_H=__XENON
+Define OVERRIDE_SPEEX_ERROR=1
+Define OVERRIDE_SPEEX_WARNING=1
+Define OVERRIDE_SPEEX_WARNING_INT=1
+
+Files {
+    ChatIntegrationLayer_durango.winrt.cpp
+    ChatIntegrationLayer_durango.winrt.h
+    textchat.cpp
+    textchat.h
+    voicechat.cpp
+    voicechat.h
+    voicechat_durango.winrt.cpp
+    voicechat_durango.h
+    voicechattypes.h
+    Folder voice {
+		voice\rv.cpp
+		voice\rv.h
+		voice\rvCodec.cpp
+		voice\rvCodec.h
+		voice\rvDebug.h
+		voice\rvDirectSound.cpp
+		voice\rvDirectSound.h
+		voice\rvFrame.cpp
+		voice\rvFrame.h
+		voice\rvHardwareDevice.cpp
+		voice\rvHardwareDevice.h
+		voice\rvMemory.cpp
+		voice\rvMemory.h
+		voice\rvSource.cpp
+		voice\rvSource.h
+		voice\rvSpeex.cpp
+		voice\rvSpeex.h
+		voice\rvUtil.cpp
+		voice\rvUtil.h
+    }
+    Folder speex {
+        speex\libspeex\bits.c
+        speex\libspeex\cb_search.c
+        speex\libspeex\cb_search.h
+        speex\libspeex\exc_10_16_table.c
+        speex\libspeex\exc_10_32_table.c
+        speex\libspeex\exc_20_32_table.c
+        speex\libspeex\exc_5_256_table.c
+        speex\libspeex\exc_5_64_table.c
+        speex\libspeex\exc_8_128_table.c
+        speex\libspeex\fftwrap.c
+        speex\libspeex\fftwrap.h
+        speex\libspeex\filters.c
+        speex\libspeex\filters.h
+        speex\libspeex\gain_table.c
+        speex\libspeex\gain_table_lbr.c
+        speex\libspeex\hexc_10_32_table.c
+        speex\libspeex\hexc_table.c
+        speex\libspeex\high_lsp_tables.c
+        speex\libspeex\jitter.c
+        speex\libspeex\kiss_fft.c
+        speex\libspeex\kiss_fft.h
+        speex\libspeex\kiss_fftr.c
+        speex\libspeex\kiss_fftr.h
+        speex\libspeex\lpc.c
+        speex\libspeex\lpc.h
+        speex\libspeex\lsp.c
+        speex\libspeex\lsp.h
+        speex\libspeex\lsp_tables_nb.c
+        speex\libspeex\ltp.c
+        speex\libspeex\ltp.h
+        speex\libspeex\math_approx.c
+        speex\libspeex\math_approx.h
+        speex\libspeex\mdf.c
+        speex\libspeex\misc.c
+        speex\libspeex\misc.h
+        speex\libspeex\modes.c
+        speex\libspeex\modes.h
+        speex\libspeex\nb_celp.c
+        speex\libspeex\nb_celp.h
+        speex\libspeex\preprocess.c
+        speex\libspeex\pseudofloat.h
+        speex\libspeex\quant_lsp.c
+        speex\libspeex\quant_lsp.h
+        speex\libspeex\sb_celp.c
+        speex\libspeex\sb_celp.h
+        speex\libspeex\smallft.c
+        speex\libspeex\smallft.h
+        speex\libspeex\speex.c
+        speex\libspeex\speex_callbacks.c
+        speex\libspeex\speex_header.c
+        speex\libspeex\stack_alloc.h
+        speex\libspeex\stereo.c
+        speex\libspeex\vbr.c
+        speex\libspeex\vbr.h
+        speex\libspeex\vq.c
+        speex\libspeex\vq.h
+        speex\libspeex\window.c
+        speex\libspeex\_kiss_fft_guts.h
+        speex\include\speex\speex.h
+        speex\include\speex\speex_bits.h
+        speex\include\speex\speex_callbacks.h
+        speex\include\speex\speex_echo.h
+        speex\include\speex\speex_header.h
+        speex\include\speex\speex_jitter.h
+        speex\include\speex\speex_preprocess.h
+        speex\include\speex\speex_stereo.h
+        speex\include\speex\speex_types.h
+    }
+}

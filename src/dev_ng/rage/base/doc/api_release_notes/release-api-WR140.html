@@ -1,0 +1,369 @@
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>grcState::SetDepthTest is now manipulating a separate state, so watch out for code that was previously assuming that it was putting the depth function back to a known state instead.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added grcImage::Set/GetRgbeConversionFlag.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Use -displaycaps to show display capabilities that used to be shown every time the graphics pipeline was started up.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p><b>static void audManager::LoadBank(int bankNum, BankTypes type, int bufferSize, const char *bankName, bool requestHDDCache);<br><br>audBank* audBankMgr::LoadBank(const char *name, const bool shouldDelayLoading = false, const bool shouldCacheOnHDD = false);<br><br>audBank* audBankMgr::LoadBankAlias(const char *aliasName, const char *assetName, const bool shouldDelayLoading = false, const bool shouldCacheOnHDD = false);<br><br>bool audBank::LoadBank(const char* bankName, const char* assetName, const bool shouldDelayLoad = false, const bool shouldCacheOnHDD = false);<br><br>bool audBank::AddUser(const bool shouldWaitToLoad = false, bool shouldCacheOnHDD = false);</b></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>api changes from current release (WR138) <br>moved last week's to correct location (WR137)</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Master program version bumped again due to OP_LEAVE semantics changing.<br><br><b>VMAG and VDIST builtins now accept their VECTOR inputs by value instead of by reference!  VADD and VSUB are now gone, since there is no use for them now that A + B will work.</b><br><br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added netMessage::GetDefinedMessageCount()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added netConnectionManager::GetUpstreamBandwidth()<br>Added netConnectionManager::GetDownstreamBandwidth()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>#includes of system/timemgr.h were removed from some physics files, so files that include these may need to add #include "system/timemgr.h"<br><br>float timeStep was added as an argument to several physics accessors: GetImpulse(), GetTotalAngImpulse(), GetForce(), GetTorque(), and GetAngImpulse()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Changed FRAGMGR-&gt;TimeSlice(void) to FRAGMGR-&gt;Update(float timeStep).</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Removed evtPlayer::AddWidgets (call evtTimeline::AddWidgets instead now).<br>Added second parameter to evtPlayer::SetTimeline, bool controlsPlayhead. This should be true for either one or zero evtPlayers in any application.<br>Added const to evtInstance references in evtType::Start, Stop, and Update virtual functions, as well as the evtTimeline accessors.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>added <b><code>void qaBug::SetComments(const char*,...)</code></b><br><br>added optional char* "comments" parameter to <b><code>qaBugstarInterface::CreateBug()</code></b></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Samples, tools, and projects that use the spdGrid2D class might have to add the 'parser' and 'parsercore' modules to their makefiles, if not already there.<br><br>
+</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added audAssetManager::RenameAsset()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Removed netConnectionManager::GetUpstreamBandwidth()<br>Removed netConnectionManager:GetDownstreamBandwidth()<br>Added netConnectionManager::SetStatsCollector()<br>Added netConnectionManager::GetStatsCollector()<br>Changed netMessage::GetMessageTypeCount() to GetDefinedMessageCount().</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>grmVertexConfigurator::SetPackTexCoors, and AreTexCoordsPacked.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added rlSessionFindResults::GetGamerHostname().</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Removed rlSessionFindResults::GetGamerHostName()<br>Added rlSessionFindResults::GetHostInfo()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Nothing visible, as long as you use the wrappers.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>BEFORE:<br>swfCONTEXT::Update(float dt)<br><br>AFTER<br>swfCONTEXT::Update(float dt, bool oneFrameOnly=false)</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Changed signature and protection level:<br><code><br>	virtual void RenderTriangles(ID3DXMesh& mesh);<br></code><br>new functions:<br><code><br>	int GetTexWidth() const;<br>	int GetTexHeight() const;<br>	void CreateRenderTarget();<br>	void CopyRenderTarget();<br>	bool SaveTexture(const char* fileName,grcImage::Format <br>outputFormat);<br></code></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>rlStatsReader::Reset() is now public.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added grmModelGeom::ResetBoundingBox<br>.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Made Reset() methods publicly callable.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>deVertex::GetVertSnapDist and SetVertSnapDist have been moved to deWedge<br><br>deWedge members have been made protected, accessors and setters have been added.<br><br>deMesh::AddVertex and deMesh::FindOrAddVertex now take a deWedge instead of a Vector3 to identify the vertex to add or find. Likewise deMesh::FaceInfo has an array of 3 deWedges instead of 3 Vector3s.<br><br>Changed deEdge::m_Wedge from a deWedge* to an int index into the start vert's wedge array.<br><br>The deMesh::CutWithPlane() that builds a seperate left and right mesh has been removed. You can do basically the same thing with the deMesh::CutWithPlane that does an in-place cut followed by a deMesh::Partition, and that method is faster.<br><br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>No external API changes, but the semantics of static script variables have changed from per-script to per-instance.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>rmwStreamedNodeArray::GetBoundsNodes() returns a pointer instead of a reference. The pointer may be NULL.<br><br>
+</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added const reference return values to the various atFunctor::Reset functions, so they could be called on temporaries in an expression.<br><br>Expanded the atFunctor::NullFunctor interface to include functors that take arguments.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added an atFunctor parameter to phLevelBase::ProfileDraw that is supposed to take an instance pointer and set the drawing color.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added:<b><br><br>static bool audControlGroup::GetDriverHandlesCategories(void)<br><br>float audControlGroup::GetDirectVolume(void) const<br>float audControlGroup::GetEffectVolume(void) const<br><br>void audControl::SetEffectVolume(const float volume)<br>virtual float audControl::CalcEffect() const<br>virtual float audControl::CalcTotalSendVolume() const<br><br>void audVoiceSfx::SetEffectVolume(audBankEntry*, const float)<br>void audVoiceStream::SetEffectVolume(audBankEntry*, const float)<br></b><br>Changed:<br><br>GetVolume(), SetVolume(), GetReverb(), and SetReverb() are now:<br><b>float  audControlGroup::GetMasterVolume(void) const<br>void  audControlGroup::SetMasterVolume(const float volume)<br>float audControlGroup::GetReverbVolume(void) const<br>void audControlGroup::SetReverbVolume(const float reverb) </b><br><br>virtual float audControlGroup::CalcVolume() const is now<br><b>virtual float audControlGroup::CalcMasterVolume() const</b><br><br>audControl::SetReverb() is now<br><b>void audControl::SetReverbVolume(const float reverb)</b><br><br>audControl::CalcTotalVolume() is now<br><b>virtual float CalcTotalDirectVolume() const</b><br><br>All "play by entry" style calls from audVoice down to the driver now take an initial effect level as well.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added pgDictionary::ComputeHash<br><br>
+<br>
+<b>NEW MODULES</b>: sample_world and world.  <b>world</b> will be a simpler world management system which will be cleanly layered on top of spatialdata, rmdraw, rmocclude, and the rest of the existing rage codebase<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>- added void atArray::CopyFrom(_T* ptrArray,int count) for copying from a C style array<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>aGuid::aGuid(aActor*) can no longer be used implicitly.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>new - template&lt;int N&gt; datSerialize & operator&lt;&lt; (datSerialize& archive, VectorN&lt;N&gt;& v)<br>new - template&lt;int N&gt; int VectorN&lt;N&gt;::GetDimension() const<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added - virtual void cvCurve::Serialize(datSerialize&);<br>Added - virtual void cvCurveNurbs::Serialize(datSerialize&);<br>Removed - bool cvCurve::operator==(const cvCurve&)<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added - constructor mfAlignments(const VectorN&lt;&gt; &)<br><br>New class VectorNWM<br>  VectorNWM()<br>  VectorNWM(const float * f)<br>  VectorNWM(const VectorNWM&lt;N&gt; &v)<br>  VectorNWM(const VectorN&lt;N&gt; &v)<br>  VectorNWM operator+ (const VectorNWM& v) const<br>  VectorNWM operator- (const VectorNWM& v) const<br>  VectorNWM operator* (float f) const<br>  void operator+= (const VectorNWM & v)<br>  void operator/= (float f)<br>  operator const float* () const<br>  operator float* ()<br><br>New class - cvCurveNurbsWM<br>  cvCurveNurbsWM()<br>  cvCurveNurbsWM(int numControlPoints, _Vector* controlPoints, int degree, bool looping, bool open)<br>  _Vector GetPosition(float u)<br>  int GetNumCtrlPoints() const<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>MountAs function added<br>OpendDirect function added</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added static PrinterFn* diagOutput::SetPrinterFn(PrinterFn* printer);<br>Added static PrinterFn* diagOuput::GetPrinterDefaultFn();</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Changed bool g_EnableInitNan to int g_DisableInitNan; <b>HOWEVER</b> there should be no reason to modify this variable outside of rage code any longer, and it should only be tested in Vector3 and a few other spots.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>added atString::EndsWith(),::StartsWith() methods (very similar to .net's String.EndsWith(), .StartsWith() functions):<br><code><br><br>	//<br>	// PURPOSE<br>	//	Determines whether the end of this instance matches the specified string.<br>	// PARAMS<br>	//	str - the string to compare against<br>	// RETURNS<br>	//	true if the end of this instance matches value; otherwise, false.  This function is case sensitive.<br>	//<br>	bool EndsWith(const char* str) const <br><br>	//<br>	// PURPOSE<br>	//	Determines whether the beginning of this instance matches the specified string.<br>	// PARAMS<br>	//	str - the string to compare against<br>	// RETURNS<br>	//	true if the beginning of this instance matches value; otherwise, false.  This function is case sensitive.<br>	//<br>	bool StartsWith(const char* str) const <br></code></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added DLListSimple::Contains() - returns true if the parameter is contained in the list.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added atPool() constructor that takes a pointer to caller-owned memory.<br>Added atPool::Reset() that takes a pointer to caller-owned memory.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>api changes from current release</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added Matrix44::Transpose(const Matrix44&);<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>u64 GetFileSize(const char *filename) const; <br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>R16G16 and R16G16F render target formats are now available.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>phIntersection now requires accessors for pretected members, instead of allowing direct access with public members. This required a lot of changes in Rage, so there are likely changes required in projects, with compile errors to point them out.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>phIntersection::GetMaterialId() now returns the material index number in the material manager, for use in place of phInst::GetMaterialFromIsect(), which isn't reliable enough because it depends on continued existence of the instance</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>crAnimDof::TestTrackAndId() [ADDEDx2]<br>crAnimDof::GetId() [ADDED]<br>crAnimDof::SetId() [ADDED]<br><br>crAnimDof::TestTrackAndBone() [DEPRECATEDx2]<br>crAnimDof::GetBone() [DEPRECATED]<br>crAnimDof::SetBone() [DEPRECATED]<br><br>crAnimTrack::TestTrackAndId() [ADDEDx2]<br>crAnimTrack::GetId() [ADDED]<br><br>crAnimTrack::TestTrackAndBone() [DEPRECATEDx2]<br>crAnimTrack::GetBone() [DEPRECATED]</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>IsOrientArticulatedColliderMatrix()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added:<b><br>virtual float CalcDirectVolume() const;<br>virtual float CalcReverbVolume() const;<br>virtual float CalcEffectVolume() const;</b></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>audControl::SetEffect(int effectIndex, bool shouldTrackSourcePosition = false);</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added parTreeNode::CreateStdLeaf functions, which will create and return a leaf node (containing a float, int, bool, string or vector) in our standard format. parMemberSimple::BuildTreeNode and parMemberString::BuildTreeNode now use these function instead of directly constructing a parTreeNode.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>The virtual navMeshChunk::Load() function now takes an extra parameter, so subclasses of navMeshChunk will have to be adjusted accordingly.<br><br>Various internal load functions take additional parameters. I made these optional, except for one that's on a virtual function (don't like that mix).<br><br>
+</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added: <br>void  grcDevice::SaveBackBuffer(grcRenderTarget * colorTarget, grcRenderTarget* depthTarget=NULL, grcResolveFlags * clearParams=NULL)</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Various changes to functions in navSpaceWorldChunk, probably only used internally by navSpaceWorld.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>The fragment module now requires the event module (which for now also requires the cammach module).<br><br>New class evtSet, which is like an evtTimeline with no notion of time (a container of evtInstance's).</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>pgRscBuilder::AllocateMemory takes second parameter (default false) which can be true if it is okay to fail the allocation.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>phContactMgr::AttachObject*() now take an additional parameter, bool addInitialSeparation, that defaults to true (the previous behavior).</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p><b>RAGE NO LONGER SUPPORTS XENON SDK VERSIONS PRIOR TO 1838</b></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>added "extraPixels" parameter to grcDevice::BeginTiledRendering(). defaults to 0</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>added static void SetVertexMultiBufferCount(int count) to grmGeometry.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>added void grcDevice::SetLetterBox(bool enable);<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>added void grmShader::SetDrawBucket<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>scrThread::GetProgramCounter no longer returns the program name as well because better info is available in the debug info.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added pgAssetBase::Evict<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New sample, naturalmotion\samples\sample_combined\sample_saloon, with the NaturalMotion character in the saloon environment.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New module - rage/suite/src/aicover.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>netConnectionManager::Init() - Overridden to take voice and data sockets.<br>netConnectionManager::Init() - Overridden to take voice and data ports.<br>Changed GetSocket() to GetDataSocket().<br>Added GetVoiceSocket()<br>Added QueueOutgoingVoice()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>IsVoice() - returns true if the packet contains voice<br>CanPackVoice() - returns true if the voice data can be packed into the packet.<br>PackVoice() - packs voice into the packet</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p><b>YOU WILL NEED TO RECOMPILE EXISTING SCRIPTS</b> before the debugger will work properly.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>None yet, but stop using deprecated and legacy crAnimFrame and crAnimation functions!</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>The .navlog file format has changed, but old versions are still read in correctly (for now).</p>
+<!--END_BLOCK:API CHANGES-->

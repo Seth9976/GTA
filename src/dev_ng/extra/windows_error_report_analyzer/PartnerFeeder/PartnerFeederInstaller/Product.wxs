@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi"     
+     xmlns:util="http://schemas.microsoft.com/wix/UtilExtension">
+
+
+    <!--
+    *****************************************************************************
+    Installation options:
+
+    INSTALLLOCATION: custom directory to install files to.
+
+    Example:
+    msiexec /i PHIBInstaller.msi INSTALLLOCATION=C:\ProcessingHarness
+                                 CABFOLDERPATH=c:\cabs
+    *****************************************************************************
+    -->
+    <?define PRODUCTNAME = "Partner Feeder"?>
+    
+    <Product Id="941be85c-f66d-4a27-8b26-0715773f224e" 
+             Name="Partner Feeder" 
+             Language="1033" 
+             Version="1.0.0.0" 
+             Manufacturer="Microsoft Corporation" 
+             UpgradeCode="1d2ba0ac-d085-49e2-8b1c-ad33f7eb699c">
+		<Package Description="Partner Feeder"
+                 InstallerVersion="200" 
+                 Compressed="yes"
+                 InstallScope="perMachine"
+                 Platform="x64"/>
+
+		<Media Id="1" Cabinet="PartnerFeeder.cab" EmbedCab="yes" />
+        
+        <Property Id="CABFOLDERPATH" Secure="yes"/>
+
+        <Directory Id="TARGETDIR" Name="SourceDir">
+			<Directory Id="ProgramFiles64Folder">
+				<Directory Id="INSTALLLOCATION" Name="$(var.PRODUCTNAME)">
+                    <Directory Id="PARTS" Name="Parts"/>
+				</Directory>
+			</Directory>
+		</Directory>
+
+        <DirectoryRef Id="INSTALLLOCATION">
+            <Component Id="CMP_PartnerFeederEXE"
+                       Win64="yes"
+                       Guid="{DAE65158-281D-46CC-958F-3D2DC1F742FE}">
+                <File Id="FILE_PartnerFeederEXE"
+                      Source="..\PartnerFeeder\bin\Microsoft.Telemetry.MetadataService.PartnerFeeder.exe"
+                      KeyPath="yes"/>
+            </Component>
+
+            <Component Id="CMP_PartnerFeederCONFIG"
+                       Win64="yes"
+                       Guid="{F517B5AF-C32A-4A83-903F-9A3959BB3CB7}">
+                <File Id="FILE_PartnerFeederCONFIG"
+                      Source="..\PartnerFeeder\bin\Microsoft.Telemetry.MetadataService.PartnerFeeder.exe.config"
+                      KeyPath="yes"/>
+            </Component>
+
+            <Component Id="CMP_PartnerFeederLIB"
+                       Win64="yes"
+                       Guid="{040045E3-94D5-4338-9AAD-1F08B449C484}">
+                <File Id="FILE_PartnerFeederLIB"
+                      Source="..\PartnerFeeder\bin\Microsoft.Telemetry.MetadataService.FeederLibrary.dll"
+                      KeyPath="yes"/>
+            </Component>
+
+            <Component Id="CMP_UpdateConfig"
+                       Win64="yes"
+                       KeyPath="yes"
+                       Guid="{2FC95FD5-6413-4A4E-8141-1E420BF4DAE4}">
+                <util:XmlFile Id="UpdateCabFolderPathPath"
+                              Action="setValue"
+                              ElementPath="/configuration/appSettings/add[\[]@key='CabDownloadFolder'[\]]/@value"
+                              File="[#FILE_PartnerFeederCONFIG]"
+                              Value="[CABFOLDERPATH]"/>
+            </Component>
+        </DirectoryRef>
+
+        <DirectoryRef Id="PARTS">
+            <Component Id="CMP_EnvironmentConfigurationDLL"
+                       Win64="yes"
+                       Guid="{294D9641-FD03-4987-B403-2A8E9D811653}">
+                <File Id="FILE_EnvironmentConfigurationDLL"
+                      Source="..\PartnerFeeder\bin\Parts\Microsoft.Telemetry.MetadataService.EnvironmentConfiguration.dll"
+                      KeyPath="yes"/>
+            </Component>
+
+            <Component Id="CMP_PartnerPortalLoginDLL"
+                       Win64="yes"
+                       Guid="{6278AAD7-D8CA-40FF-B3F2-6D8F41FFA091}">
+                <File Id="FILE_PartnerPortalLoginDLL"
+                      Source="..\PartnerFeeder\bin\Parts\Microsoft.Telemetry.MetadataService.PartnerPortalLogin.dll"
+                      KeyPath="yes"/>
+            </Component>
+
+            <Component Id="CMP_ReportMetadataDLL"
+                       Win64="yes"
+                       Guid="{C625504D-79CF-40DC-904E-12E304319AB3}">
+                <File Id="FILE_ReportMetadataDLL"
+                      Source="..\PartnerFeeder\bin\Parts\Microsoft.Telemetry.MetadataService.ReportMetadata.dll"
+                      KeyPath="yes"/>
+            </Component>
+
+            <Component Id="CMP_LiveIDClientDLL"
+                       Win64="yes"
+                       Guid="{61994962-4FBE-4FEE-9938-448436ABEB32}">
+                <File Id="FILE_LiveIDClientDLL"
+                      Source="..\PartnerFeeder\bin\Parts\Microsoft.Whos.Shared.Client.LiveID.dll"
+                      KeyPath="yes"/>
+            </Component>
+        </DirectoryRef>
+        
+		<Feature Id="PartnerFeederFeature" 
+                 Title="Install Partner Feeder"
+                 Level="1">
+			<ComponentRef Id="CMP_PartnerFeederEXE" />
+            <ComponentRef Id="CMP_PartnerFeederCONFIG" />
+            <ComponentRef Id="CMP_PartnerFeederLIB" />
+            <ComponentRef Id="CMP_UpdateConfig" />
+
+            <ComponentRef Id="CMP_EnvironmentConfigurationDLL" />
+            <ComponentRef Id="CMP_PartnerPortalLoginDLL" />
+            <ComponentRef Id="CMP_ReportMetadataDLL" />
+            <ComponentRef Id="CMP_LiveIDClientDLL" />
+        </Feature>
+	</Product>
+</Wix>

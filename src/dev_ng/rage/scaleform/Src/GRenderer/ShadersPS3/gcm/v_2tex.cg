@@ -1,0 +1,28 @@
+void main (
+    uniform float4x4 mvp,
+
+    uniform float4 texgenx0,
+    uniform float4 texgeny0,
+    uniform float4 texgenx1,
+    uniform float4 texgeny1,
+
+    float4 ipos : POSITION,
+    float4 icolor : COLOR,
+    float4 ifactor,
+
+    out float4 pos : POSITION,
+    out float4 color : COLOR,
+    out float4 factor : TEXCOORD4,
+    out float2 tc0 : TEXCOORD0,
+    out float2 tc1 : TEXCOORD1)
+{
+    pos = mul (mvp, ipos);
+    color = icolor.abgr;
+    factor = ifactor;
+    tc0.x = dot (texgenx0, ipos);
+    tc0.y = dot (texgeny0, ipos);
+    tc1.x = dot (texgenx1, ipos);
+    tc1.y = dot (texgeny1, ipos);
+}
+    
+    

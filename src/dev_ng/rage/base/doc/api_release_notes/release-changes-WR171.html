@@ -1,0 +1,669 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR171 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.2900.2802" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Michael Erickson<BR><B>Sent:</B> Thursday, March 30, 2006 
+6:36 PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> 
+RAGE - WR171 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P><FONT face="Times New Roman">RAGE users,</FONT> </P>
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the WR171 release of RAGE.&nbsp; 
+</FONT><BR><FONT face="Times New Roman" color=#000000>This list is intended to 
+capture changes that end-users of Rage should be aware of – e.g. changes to 
+</FONT><BR><FONT face="Times New Roman" color=#000000>API, functionality, module 
+structure, resource versions, command-lines, code semantics, supported external 
+tools, etc.&nbsp; </FONT></P>
+<P><FONT face=Tahoma 
+size=2>_____________________________________________<BR></FONT><BR><B><FONT 
+face=Arial color=#0000ff>Miscellaneous</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(bank)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Combos of type bkCombo_s16 are actually 
+    registered to bkRemotePacket so that messages from RAG are processed. Fixes 
+    a bug that Fredrick reported.</FONT> 
+    <LI><FONT face="Times New Roman">Added bkManager::SendMemoryString() 
+    (doesn't do anything yet)</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(system, paging, data)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Changed master resource version number, all 
+    resources will need to be regenerated. Resource heaps are now generated on 
+    the heap without a datResourceHeader at the beginning; this affects the 
+    meaning of the TotalSize field and a bunch of the math in the resource 
+    loading and pgStreamable code. It also means that any resource in memory no 
+    longer has a datResourceHeader hidden at the front of it. It means that 
+    uncompressed resources now require an extra copy after being loaded, but 
+    it's free for compressed resources (which are obviously the better way to go 
+    anyway).</FONT> 
+    <LI><FONT face="Times New Roman">The reason for removing the header is so 
+    that when we delete the toplevel object in the resource, it exactly matches 
+    a known memory manager address.</FONT> 
+    <LI><FONT face="Times New Roman">Removed annoying memory leak header that 
+    showed up when we switched to using the rage heap by default.</FONT> 
+    <LI><FONT face="Times New Roman">All platforms now create a multi allocator 
+    by default instead of a simple allocator. The multi allocator contains a 
+    simple allocator for the game heap, and an external allocator for the 
+    physical heap. Resources are now loaded into our physical heap instead of 
+    allocating memory from the OS for each one individually. This also 
+    eliminates the clunky memory tracking we had to do so that attempting to 
+    delete an object that was resourced would work correctly.</FONT> 
+    <LI><FONT face="Times New Roman">In particular, deleting objects should be 
+    substantially faster now, because we no longer have to check every pointer 
+    against every known externally managed resource heap. Instead, we do a quick 
+    check against our two heaps. The external heap now safely ignores pointers 
+    that don't match known toplevel memory addresses, and has an optimization 
+    where it tracks the "loosest" allocation seen and uses that as a way to very 
+    quickly eliminate the vast majority of pointers that would have been 
+    internal to a loaded resource heap. Barring that, it searches through a hash 
+    of all known pointers in the heap, which should still be pretty quick. When 
+    the toplevel obje ct in the resource heap is deleted, the memory will be 
+    reclaimed.</FONT> 
+    <LI><FONT face="Times New Roman">External allocators can now optionally 
+    track memory leaks. -breakonalloc functionality changed so that it's global 
+    to all heaps (like heap locking is now). We now dump memory leaks when 
+    shutting down resource heaps as well. Note that -breakonalloc is broken for 
+    the stockallocator at present.</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Bumped master resource number, all 
+      resources need to be regenerated.</FONT> 
+      <LI><FONT face="Times New Roman">Removed optional heapIndex parameter from 
+      sysMemAllocator::Free.</FONT> 
+      <LI><FONT face="Times New Roman">We can now detect leaks when building 
+      resource heaps.</FONT> 
+      <LI><FONT face="Times New Roman">Deleting objects, particularly complex 
+      ones on resource heaps, should be much faster than before.</FONT> 
+    </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(system, paging, data)&nbsp; 
+  pgRscBuilder::AllocateMemory had its okToFail parameter removed; any 
+  allocation can now fail and should be handled by higher-level code.</FONT> 
+  <LI><FONT face="Times New Roman">(system)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">New feature; -breakonaddr command line 
+    option breaks in the debugger when operator new was about to return that 
+    particular address. Useful to track down the origin of a pointer that was 
+    printed out by value somewhere without its allocation id (or possibly for 
+    smallocator items, which don't have an allocation id).</FONT> 
+    <LI><FONT face="Times New Roman">Also made -breakonalloc and -breakonaddr 
+    functionality disappear in __FINAL builds. Note that they are both done in 
+    operator_new inside main.h now instead of inside every single memory manager 
+    subclass.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(system) sysMemAllocator::EndLayer now 
+  returns number of leaks found, if available.</FONT> 
+  <LI><FONT face="Times New Roman">(actiontree) Changed to support MP specificly 
+  added 2nd pass evaluation for conditons which only execute during remote 
+  transitions. Also they execute from target-&gt;root and if any of the 
+  conditions fail the transition also fails.</FONT> 
+  <LI><FONT face="Times New Roman">(stlport) Added __RAGE_STD_EXCEPTIONS define 
+  to optionally enable standard exceptions on a per module basis.</FONT> 
+  <LI><FONT face="Times New Roman">(sample_file) sfiFileListLoader::LoadTree() 
+  will fail gracefully instead of dererencing a null pointer if it fails to load 
+  the .xml file</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Resource versions</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>Bumped RORC to 30</FONT> <FONT 
+  face="Times New Roman" color=#000000>in base\src\rmcore\drawable.cpp during 
+  weekly build solution tests.</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tester / samples / vewiers</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(ragTdViewer) Added a column for memory 
+  size</FONT> 
+  <LI><FONT face="Times New Roman">(sample_simpleworld) Initialize some pointers 
+  in SimpleWorldEntityMgr::SimpleWorldEntityMgr() - this prevents an exception 
+  that would be thrown in RAG (the bank code was trying to add items to a list 
+  with a pointer value of 0xcdcdcdcd since the list pointer on the application 
+  side was not initialized to NULL). This fixes an exception in RAG, but I'm not 
+  sure this will cause correct behavior since it's trying to add stuff to a list 
+  before that list was even created. I'll leave this to Todd to figure out the 
+  correct behavior. :)</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tools</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(rageMayaGEODataSet) Adding support for 
+  forwarding error, warning, and info messages from the GEOData set object back 
+  to Maya.</FONT> 
+  <LI><FONT face="Times New Roman">(rexmayatogeneric, rexrage, rexRAGE)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added support for multiple movers.</FONT> 
+    <LI><FONT face="Times New Roman">Behavour of exporter is unchanged unless 
+    the following property is added to the rule file in the Animation 
+    section:</FONT> 
+    <LI><FONT 
+    face="Times New Roman">AllowMultipleMovers,HI_AllowMultipleMovers,bool,1</FONT> 
+
+    <LI><FONT face="Times New Roman">With this property multiple movers can be 
+    selected and tagged to the Mover property. </FONT>
+    <LI><FONT face="Times New Roman">Without the property a single mover is 
+    always assigned mover id 0. With the multi mover property enabled any 
+    selected movers will be assigned ids in a similar fashon to the way bone ids 
+    are assigned:</FONT> 
+    <LI><FONT face="Times New Roman">* The mover node's name will be 
+    hashed<BR>(using crAnimTrack::ConvertMoverNameToID)</FONT> 
+    <LI><FONT face="Times New Roman">* Unless an attribute on the mover is 
+    present, called moverID (note the case). </FONT>
+    <LI><FONT face="Times New Roman">* If this attribute is present, and 
+    non-empty, and not equal to '.' then the contents of this attribute will be 
+    hashed instead. </FONT>
+    <LI><FONT face="Times New Roman">* Unless this attribute starts with a '#' 
+    then what follows that will be converted into an integer and used instead of 
+    a hash of the string.<BR>&lt; br&gt;Phew, everyone got that :)</FONT> 
+    <LI><FONT face="Times New Roman">Multiple movers now supported.</FONT> 
+  </LI></UL>
+  <LI><FONT face="Times New Roman">(rageUsefulCSharpToolClasses) Added the 
+  option to leave the log lieing around</FONT> 
+  <LI><FONT face="Times New Roman">(rageUsefulCSharpToolClasses) Added the 
+  option to leave the log.</FONT> 
+  <LI><FONT face="Times New Roman">(crtools)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added support for dumping the values 
+    contained within an animation file (using the -values flag). </FONT>
+    <LI><FONT face="Times New Roman">Also added a -eulers flag for displaying 
+    rotations in a friendlier format.</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Vector</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(vector)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added safe inverses for orthonormal 
+    matrices - Matrix34::CoordinateInverseSafe, which verifies orthonormality 
+    and orthonormalizes if necessary before calling Transpose3x4()</FONT> 
+    <LI><FONT face="Times New Roman">Added Matrix34::NormalizeSafe(), which 
+    works with zero-length and parallel vectors to make a matrix 
+    orthonormal</FONT> 
+    <LI><FONT face="Times New Roman">Added Matrix34::IsClose, which calls 
+    IsClose on all the matrix's vectors</FONT> 
+    <LI><FONT face="Times New Roman">Changed Matrix34::Normalize() to normalize 
+    the c-vector first instead of last, allowing removal of one vector 
+    normalization</FONT> 
+    <LI><FONT face="Times New Roman">Added an orthonormalization test section to 
+    testm34</FONT> 
+    <LI><FONT face="Times New Roman">Added an optional error limit to 
+    Vector3::NormalizeSafe()</FONT> 
+    <LI><FONT face="Times New Roman">Matrix34::CoordinateInverseSafe() can be 
+    used in place of Inverse() for matrices that should be orthonormal 
+    (coordinate matrices) but may not be. Matrix34::Inverse() is for general 
+    (non-orthonormal) matrices and is slower.</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Graphics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(grcore) Added grcImage::HasAlpha which 
+  determines if the supplied image has an alpha channel; it considers any DXT3, 
+  DXT5, or A8 image to have alpha (it's not smart enough to really scan a DXT3 
+  or DXT5 image, but our pipeline only creates DXT5's in the first place if it 
+  found alpha in the source image). If the image type is A8R8G8B8, it will scan 
+  the top miplevel looking for non-opaque alpha.</FONT> 
+  <LI><FONT face="Times New Roman">Added grcImage::HasAlpha.</FONT> 
+  <LI><FONT face="Times New Roman">(grcore) - added 
+  grcState::SetGlobalsInherited() - Specifies that lighting globals are 
+  inherited; for use with command buffers. Will also execute global variables 
+  lookups, and it will assert if the global variables have already been set, so 
+  make sure you call this function before SetLightingGroup().</FONT> 
+  <LI><FONT face="Times New Roman">(grcore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">At the end of every frame:</FONT> 
+    <LI><FONT face="Times New Roman">Clear out all samplers on Xenon, not just 
+    the first one, to avoid errors when deleting objects in more complex 
+    scenes.</FONT> 
+    <LI><FONT face="Times New Roman">Clear all four stream sources, not just the 
+    first two, on all platforms, since I know some projects are using more than 
+    two now.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(grcore) Whenever we lookup an inherited 
+  global variable, permanently record it in a bitmask of inherited gpu 
+  constants. BeginCommandBuffer now marks for inheritance exactly what is 
+  expected, so isSkinned is now respected, along with all currently known 
+  inherited global effect variables. In addition to marking these for 
+  inheritance, we use the GpuOwn... API (well, a customized version of it 
+  anyway) to flag any of these constants if we accidentally record something 
+  over them. This should help track down some problems RDR2 is having with 
+  certain objects not recording properly.</FONT> 
+  <LI><FONT face="Times New Roman">(rageLightMapper)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added the ability to specify width and 
+    height options for light maps.</FONT> 
+    <LI><FONT face="Times New Roman">Added the ability to specify number of 
+    lightmaps to generate.</FONT> 
+    <LI><FONT face="Times New Roman">Added the ability to force soft 
+    edges.</FONT> 
+    <LI><FONT face="Times New Roman">Reworked the logging to be faster.</FONT> 
+    </LI></UL>
+  <LI><FONT face="Times New Roman">(rmocclude)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Changed OccludedBoundInfo from a struct to 
+    a class to support various bound representations 
+    (vertex/sphere/aabox/capsule). rmPvsCullStatusBits returned by the new 
+    culling functions are stored to assist in debugging.</FONT> 
+    <LI><FONT face="Times New Roman">Made a number of previously private,per 
+    instance member variables static that dealt with 'global' configuration or 
+    debugging functionality.</FONT> 
+    <LI><FONT face="Times New Roman">Added more widgets to control debug 
+    visualizations.</FONT> 
+    <LI><FONT face="Times New Roman">rmOcclude now depends on classes present in 
+    grcore/viewport.h and grcore/font.h</FONT> 
+    <LI><FONT face="Times New Roman">pvsViewer class now supports an 
+    active/frozen pvs view and a render view. All accessors relating to a view 
+    type's matrices/etc requires you specify the view type as a parameter 
+    (rmPvsViewType)</FONT> 
+    <LI><FONT face="Times New Roman">New enumerated types:</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">-rmPvsViewType - enumerates various view 
+      types when querying a pvsViewerID object for various transformation 
+      matrices.</FONT> 
+      <LI><FONT face="Times New Roman">'pvs' and 'render' view types tend to be 
+      the same except in __DEV builds when the user may freeze the 'pvs' view 
+      and wi sh to freely relocate the camera to observe culling/occlusion 
+      behavior from a different angle.</FONT> 
+      <LI><FONT face="Times New Roman">-rmPvsBoundType - used when buffering 
+      occlusion query results to a preallocated storage area in memory.</FONT> 
+      </LI></UL>
+    <LI><FONT face="Times New Roman">Removed the Following 
+    functions:<BR>--------------------------------<BR>rmOccluderSystem::ViewMode()<BR>rmOccluderSystem::DeactivateAllViews()<BR>bool 
+    rmOccluderSystem::IsFrameInProgress (void)<BR>void 
+    rmOccluderSystem::OccludersEnabled (bool bEnable )<BR>bool 
+    rmOccluderSystem::AreOccludersEnabled (void)<BR>bool 
+    rmOccluderSystem::IsAABoxOccluded (const Vector4 *pv4Min, const Vector4 
+    *pv4Max, const Matrix34 *pMtxLocalToWorld, const bool bFrustumTest=true, 
+    const bool bUseEE=true);<BR><BR>Vector3&amp; 
+    rmOccluderSystem::GetViewDirection (const int viewerID)<BR>const Matrix34* 
+    rmOccluderSystem::GetViewRenderCamMatrix (const int viewerID)</FONT> 
+    <LI><FONT face="Times New Roman">Other New/Refactored 
+    Functions:<BR>--------------<BR>// now requires a viewport object which is 
+    copied internally.<BR>void SetRenderView ( const pvsViewerID id, const 
+    grcViewport* vp, const Vector3 &amp;renderpos, const Vector3 
+    &amp;viewDirection, const Matrix34 *pCameraMatrix );<BR><BR>// 
+    enables/Disables buffering of occlusion results to a retained mode style 
+    buffering system.<BR>void SetMode_OccludedVolumesBuffered( const bool 
+    bMode)<BR>bool OccludedVolumesBuffered_GetMode( void )<BR><BR>// 
+    functionality to support a global override color when buffering occlusion 
+    bound results internally.<BR>void SetMode_OccludedVolumeGlobalColor( bool 
+    mode )<BR>bool GetMode_OccludedVolumeGlobalColor( void )<BR>void 
+    SetOccludedVolumeDebugColor( Color32 pkdColor )<BR>Color32 
+    GetOccludedVolumeDebugColor(void)<BR><BR>// Used to support animated debug 
+    visualizations.<BR>static void SetDebugAnimTimeDelta( float frame_dt 
+    )<BR>static float GetDebugAnimTimeDelta( void )</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(sample_grcore) </FONT>
+  <UL>
+    <LI><FONT face="Times New Roman">Added the ability to draw three grid axes 
+    instead of one to the grcore sample manager. I needed this to help me judge 
+    the height of an object, and thought someone else might want it for that 
+    reason also. A widget to control it appears at the end of the RAGE - Gfx 
+    widgets.</FONT> 
+    <LI><FONT face="Times New Roman">I also renamed the variable m_bUseZUp to 
+    m_UseZUp to conform to the RAGE coding guidelines.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(rageLightManager)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added batch support so lightmaps can be 
+    monkeyed.</FONT> 
+    <LI><FONT face="Times New Roman">Also optimised the logging.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(sample_file, sample_grcore, 
+  sample_rmcore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Updating the sample framwork to make better 
+    use of the module settings files for retrieving initialization options that 
+    may or may not be specified on the command line.</FONT> 
+    <LI><FONT face="Times New Roman">The main area of change is in the way the 
+    shader system is initialized. The appropriate shader paths are now setup as 
+    follows.</FONT> 
+    <LI><FONT face="Times New Roman">(1) If the '-shaderpath' argument is 
+    specified on the command line, this will be used to setup the default shader 
+    lib and shader db paths, appending "tune/shaders/lib", and "tune/shaders/db" 
+    respectively. This is the same behavior that was previously implemented. 
+    </FONT>
+    <LI><FONT face="Times New Roman">(2) If the '-shaderpath' option is not 
+    specified, the module settings files will be checked (if they exist) for the 
+    following tags.<BR>(a) 'PathToCompiledShaders' , to indicate the shader lib 
+    path. If this tag cannot be found the shader lib path will default to the 
+    asset path with 'tune/shaders/lib' appended to it.<BR>(b) 
+    'PathToShaderDatabase', to indicate the shader db path. If this tag can not 
+    be found it is assumed that shader presets are not being used, and none will 
+    be pre loaded.</FONT> 
+    <LI><FONT face="Times New Roman">In both (1) and (2) above, if the 
+    '-shaderlib' or '-shaderdb' cmd line arguments have been specified the 
+    supplied paths will override any of the above options, which preserves the 
+    current behavior for backward compatability.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(rmocclude)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Removed/Refactored code that was dependent 
+    on 'static rmOccluderSystem * sm_gCurrOccluderSysInstanceActive;' to make 
+    rmOcclude multi core processor friendly.</FONT> 
+    <LI><FONT face="Times New Roman">Changed:<BR>void 
+    rmOccluderSystem::EnableDrawAllOccluders (bool mode)<BR>to:<BR>void 
+    rmOccluderSystem::EnableDrawAllOccluders (const pvsViewerID id, const bool 
+    mode)</FONT> 
+    <LI><FONT face="Times New Roman">To support viewer specific control of 
+    occlusion debug rendering which is stored in the pvs viewer objects.</FONT> 
+    <LI><FONT face="Times New Roman">Added the new enumerant type 
+    'rmPvsMatrixType' used as a parameter for setting/getting matrices related 
+    to a pvs view specified by the enumerant ' rmPvsViewType'</FONT> 
+    <LI><B><FONT face="Times New Roman">New functions to set/get 
+    matrices:</FONT></B> 
+    <UL>
+      <LI><FONT face="Times New Roman">void PvsViewer::SetMatrix( const 
+      rmPvsViewType eViewtype, const rmPvsMatrixType eMatrixType, const Matrix44 
+      *pMatrix );<BR><BR>const Matrix44 &amp; PvsViewer::GetMatrix( const 
+      rmPvsViewType eViewtype, const rmPvsMatrixType eMatrixType );</FONT> 
+    </LI></UL>
+    <LI><B><FONT face="Times New Roman">Removed the following 
+    functions:</FONT></B> 
+    <UL>
+      <LI><FONT face="Times New Roman">bool rmO ccluderSystem::IsAABoxOccluded( 
+      const pvsViewerID id,<BR>const Vector4 *pv4Min,<BR>const Vector4 
+      *pv4Max,<BR>const Matrix34 *pMtxLocalToWorld,// if null, we assume 
+      identity xform.<BR>const bool bFrustumTest=true);<BR><BR>bool 
+      rmOccluderSystem::IsSphereOccluded( const pvsViewerID id,<BR>const Vector3 
+      ¢er,<BR>const float radius,<BR>const bool bFrustumTest=true );</FONT> 
+    </LI></UL>
+    <LI><B><FONT face="Times New Roman">The aforementioned removed functions are 
+    replaced by the folowing functions:</FONT></B> 
+    <UL>
+      <LI><FONT face="Times New Roman">rmPvsCullStatusBits 
+      rmOccluderSystem::TestSphereVisibility( const pvsViewerID id,<BR>const 
+      Vector4 &amp;Sphere,<BR>const rmPvsCullModeBits 
+      cmBits);<BR><BR>rmPvsCullStatusBits 
+      rmOccluderSystem::TestSphereVisibility( const pvsViewerID id,<BR>const 
+      Vector3 &amp;CenterA,<BR>const float radius,<BR>const rmPvsCullModeBits 
+      cmBits = pvscm_EnabledCulling_mask);&lt; br&gt;<BR>rmPvsCullStatusBits 
+      rmOccluderSystem::TestAABoxVisibility( const pvsViewerID id,<BR>const 
+      Vector4 *pv4Min,<BR>const Vector4 *pv4Max,<BR>const Matrix34 
+      *pMtxLocalToWorld,// if null, we assume identity xform.<BR>const 
+      rmPvsCullModeBits cmBits = pvscm_EnabledCulling_mask);</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman">Updated sample_Occlude based on API 
+    changes.</FONT><B></B> </LI></UL>
+  <LI><FONT face="Times New Roman">(rmcore)</FONT><B><FONT 
+  face="Times New Roman"></FONT></B> <FONT 
+  face="Times New Roman">rmcDrawableBase::Draw now takes a const pointer to the 
+  atBitSet for enabled bones. Everything outside RAGE that derives and 
+  implements this function should be adjusted.</FONT> 
+  <LI><FONT face="Times New Roman">(rmworld)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added parameter to draw buckets to allow 
+    rendering only selected meshes of a drawable (this is for rmcDrawable 
+    objects only - it involves the meshes within a lod group, which is NOT the 
+    same as the "enabled" parameter in rmcDrawable::Draw).</FONT> 
+    <LI><FONT face="Times New Roman">Added a constructor to initialize 
+    rmwDrawBucketParams to avoid the cost of first having the default 
+    constructor initialize it and then Set overwrite each value.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(grcore) Command buffers enabled on __WIN32PC 
+  builds. Vertex and pixel shader constant recording is disabled at the moment 
+  because I need to get inheritance working on PC like it does on Xenon. Even 
+  without that it seems to work pretty well.</FONT> 
+  <LI><FONT face="Times New Roman">(rmportal)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated into the new rmportal 
+    octree.</FONT> 
+    <LI><FONT face="Times New Roman">Implemented WasVisibleWithin.</FONT> 
+    <LI><FONT face="Times New Roman">The bounding sphere and position can be 
+    accessed through non-virtual functions for better performance.</FONT> 
+    <LI><FONT face="Times New Roman">Keeps track of which node has been added 
+    during the current frame to prevent a node from being added (and drawn) 
+    twice.</FONT> 
+    <LI><FONT face="Times New Roman">A node has a "primary room", which is the 
+    room whose volume encloses the node's center.</FONT> 
+    <LI><FONT face="Times New Roman">Added a debug name.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(rmportal)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Keeps track of which room has been added 
+    during the current frame to prevent a room from being added (and drawn) 
+    twice.</FONT> 
+    <LI><FONT face="Times New Roman">Added a debug name.</FONT> 
+    <LI><FONT face="Times New Roman">Implements REX' "members" output to 
+    associate sub-meshes of a drawable with rooms.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(rmportal)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added the concept of "interior" and 
+    "exterior" portals; interior portals have two adjacent rooms, exterior 
+    portal have one.</FONT> 
+    <LI><FONT face="Times New Roman">Made several functions 
+    const-correct.</FONT> 
+    <LI><FONT face="Times New Roman">Added a debug name.</FONT> 
+    <LI><FONT face="Times New Roman">Uses bit-fields for more compact 
+    storage.</FONT> 
+    <LI><FONT face="Times New Roman">Added debugging/profiling 
+    statistics.</FONT> 
+    <LI><FONT face="Times New Roman">Rooms won't be added twice in one 
+    frame.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(rmportal)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated the new rmportal octree (or 
+    quadtree).</FONT> 
+    <LI><FONT face="Times New Roman">Makes a distinction between static and 
+    movable objects now.</FONT> 
+    <LI><FONT face="Times New Roman">Static objects are used to partition the 
+    octree, static objects can only be in one room.</FONT> 
+    <LI><FONT face="Times New Roman">Dynamic objects can be moved at random and 
+    can be in more than one room.</FONT> 
+    <LI><FONT face="Times New Roman">Added lots of debugging/profiling 
+    statistics.</FONT> 
+    <LI><FONT face="Times New Roman">Added debugging widget with several 
+    functions.</FONT> 
+    <LI><FONT face="Times New Roman">Implemented a crude "visibility index" 
+    which culls portals depending on their size, distance, and angle to 
+    camera.</FONT> 
+    <LI><FONT face="Times New Roman">Several bug-fixes to make the system 
+    work.</FONT> 
+    <LI><FONT face="Times New Roman">More helpful error messages.</FONT> 
+</LI></UL>
+  <LI><FONT face="Times New Roman">(wildshaders, shaders, grcore, grpostfx, 
+  speedtree)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added alphatomask to speed tree ( 
+    selectable )</FONT> 
+    <LI><FONT face="Times New Roman">Fixed speedtrees so shadowed ( selectable 
+    )</FONT> 
+    <LI><FONT face="Times New Roman">Allowed black and white map to work with 
+    multiple screen res.</FONT> 
+    <LI><FONT face="Times New Roman">Added night lighting to grass.</FONT> 
+    <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Parser</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(parser)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Fixed a potential memory overwrite when 
+    reading and writing with parRTStructure. parRTStructure held an array of 
+    parMemberStruct::Data objects, which were typically the biggest 
+    parMember*::Data objects, and then we cast these to the appropriate actual 
+    parMember*::Data type. Now that parMemberVector::Data is the largest type 
+    there was a problem when adding vectors to the rtstructure (we could 
+    overwrite the end of their parMember*::Data).</FONT> 
+    <LI><FONT face="Times New Roman">So now, parRTStructure has array of a union 
+    type that is large enough to contain any parMember*::Data.</FONT> 
+    <LI><FONT face="Times New Roman">Next, since adding members to 
+    parRTStructure causes allocations anyways, instead of putting some fairly 
+    large arrays on the stack you can specify the size of the buffers the 
+    rtstructure uses in its constructor. And since you can't remove members from 
+    the rtstructure, instead of allocating NxM bytes for string names, we just 
+    allocate a single buffer and fill it from the beginning.</FONT> 
+    <LI><FONT face="Times New Roman">Finally, added parMember*::Data::Init() 
+    functions to zero out all the member data.</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">parRTStructure c'tor takes two new 
+      arguments: maxMembers and nameBufferLength. maxMembers is the number of 
+      members you can add, and nameBufferLength is the total length of all the 
+      names for those members.</FONT> 
+      <LI><FONT face="Times New Roman">Default values are 32 members and a 1024 
+      byte name buffer (down from 128 members and an 8k name buffer)</FONT> 
+      <BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Scripting</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(bin, script_editor, ragScriptEditor, 
+  ragComponent, chm: compiler settings)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added Settings -&gt; Compiling tab.</FONT> 
+    <LI><FONT face="Times New Roman">Updated script_editor.chm with new 
+    information</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(script_editor, ragComponent, 
+  ragScriptEditor, bin, chm: Big Commit!)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Overhaul of the recently implemented Editor 
+    Settings system. (Don't worry, it's all backwards compatible.)</FONT> 
+    <LI><FONT face="Times New Roman">Added Settings: Language Tab to view/edit 
+    the settings from SanScript.Options.xml and the like (editable in admin mode 
+    only).</FONT> 
+    <LI><FONT face="Times New Roman">Implemented Default Settings (stored in 
+    SanScript.Options.xml).</FONT> 
+    <LI><FONT face="Times New Roman">Updated docs. Did some re-organizing and 
+    cleaning.</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>AI</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(ainavigation)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added navQueryDirectedSegment and 
+    navLevelHierarchical::HandleDirectedSegment, which simply wraps the existing 
+    TestDirectedSegment call as a navigation query. Note that it doesn't attempt 
+    to allow splitting the process over multiple frames; after one update call 
+    to the query handler, the query should be finished.</FONT> 
+    <LI><FONT face="Times New Roman">Also added a navQueryDirectedSegment test 
+    to the old navDebugTester (which already had a non-query-based test for 
+    TestDirectedSegment; now it has both). I didn't update its test for the 
+    existing queries, but I did set up the new test of navQueryDirectedSegment 
+    to use the same submit/receive interface that our AI behaviors use. (I hope 
+    that's the newer of the two co-existing query paradigms!) </FONT>
+    <LI><FONT face="Times New Roman">Verified visually that the tester works and 
+    draws correct-looking results for path obstruction in our AI test 
+    level.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(ainavigation)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Removed FreeResourcePointer calls, the 
+    function no longer exists. In this particular case (a byte-swapped heap) 
+    EndBuild won't complain and will reclaim the memory for us.</FONT> 
+    <LI><FONT face="Times New Roman">pgRscBuilder::FreeResourcePointer is gone 
+    and there's no reason to call it any longer; either delete the memory 
+    normally (if not byte swapping) or don't delete it at all (if byte swapping; 
+    EndBuild will clean up for us in that case).</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(ainavigation)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Implemented 
+    navSpaceSubgrid::CullSphereChunk(), which has existed as a stub for a long 
+    time without an implementation. The current version is relatively well 
+    tested (incl. on a few slopes in different directions) and documented. There 
+    are some further optimizations that could be done.</FONT> 
+    <LI><FONT face="Times New Roman">Implemented an override of 
+    navSpaceSubgrid::Draw(), rather than letting navSpace::Draw() be used. It 
+    still calls navSpace::Draw(), except for if a new debug visualization option 
+    is used. If so, it calls CullSphereChunk() on each chunk, with a sphere set 
+    up through widgets as input parameter, and draws only those nodes that are 
+    within the sphere. This enables you to interactively test the functionality 
+    of CullSphereChunk().</FONT> 
+    <LI><FONT face="Times New Roman">Made a change to 
+    navSpaceSubgridChunk::FindCell(), to perform the subtraction of the offset 
+    after converting to integers, rather than converting the offsets to floats 
+    first and do a float subtraction, in the hope of a slight performance 
+    improvement (I didn't t ry to measure it though).</FONT> 
+    <LI><FONT face="Times New Roman">Implemented 
+    navSpaceMeshSubgrid::CullSphereChild() by calling the now working 
+    navSpaceSubgrid::CullSphereChunk() function, replacing its previous contents 
+    which consisted of nothing but a comment saying "Don't commit!!!".</FONT> 
+    <LI><FONT face="Times New Roman">Fixed a !__PFDRAW compile error in 
+    'debugtester.cpp'.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(ainav ainavigation) Added a function 
+  navSpaceSubgridChunk::RasterizeConnections(), and called it from 
+  navSpaceSubgridChunk::Init(). This makes sure that the cells that would be 
+  connected up by SetupConnections() are enabled, even if they happen to be on 
+  or slightly outside of the edges of the polygon (unless there are obstacles in 
+  the way, that is). I'm not totally happy with the way it's done since some of 
+  the same math is done both by RasterizeConnections() and SetupConnections(), 
+  but I figure it's best to start with something that works reliably before 
+  worrying too much about optimal performance.</FONT> 
+  <LI><FONT face="Times New Roman">(ainav, ainavigation, sample_ai) Add a 
+  command line parameter to enable corner rounding and added some mutators to 
+  set the flag in the pathposprocessor.</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Resouring / Paging / Streaming</FONT><FONT 
+face="Times New Roman" color=#0000ff></FONT> </B>
+<UL>
+  <LI><FONT face="Times New Roman">(paging) Use interlocked increment and 
+  decrement in some book-keeping for the streamer code to avoid a race condition 
+  when the streamer isn't on the same cpu as the requesting thread. Slightly 
+  cleaner version of a fix I sent to Pong.</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Networking</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(xlast2c)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added skill leaderboards.</FONT> 
+    <LI><FONT face="Times New Roman">Simplified and refactored.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(rline)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added rlStatsRecord - used for writing 
+    stats to leaderboards.</FONT> 
+    <LI><FONT face="Times New Roman">Changed leaderboardId variables from int to 
+    unsigned.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(net)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added netMessage::SetWritePos()</FONT> 
+    <LI><FONT face="Times New Roman">Added netMessage::MoveWritePos()</FONT> 
+    <LI><FONT face="Times New Roman">Added netMessage:GetWritePos()</FONT> 
+    <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Audio</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(audiosoundtypes, audioengine)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">First pass at adding Pausing functionality. 
+    Not fully tested yet.</FONT> 
+    <LI><FONT face="Times New Roman">Categories changed to include an Unpausable 
+    value. Sounds hierarchies are unpausable if their top level sound is in an 
+    unpausable catagory.</FONT> 
+    <LI><FONT face="Times New Roman">SetVariableValue() on SoundManager 
+    fixed</FONT> 
+    <LI><FONT face="Times New Roman">Added Pause() and UnPause() to the 
+    SoundManager - will likely wrap that in AudioEngine.</FONT> 
+<BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(physics)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Made the simulator's DeleteObject() delete 
+    the same object from the contact manager</FONT> 
+    <LI><FONT face="Times New Roman">Added DeleteObject() to the contact 
+    manager, which loops through the contacts used on the previous frame to 
+    remove the given instance</FONT> 
+    <LI><FONT face="Times New Roman">Added RemoveInstance() for contacts to set 
+    an instance pointer to NULL</FONT> 
+    <LI><FONT face="Times New Roman">Made the contact manager's 
+    ConvertImpactToContact() and InsertDerivedContact() work with NULL instance 
+    A in contacts</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(fragment)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Refactored fragCacheEntry::InitArticulated 
+    into five functions, each of which actually fits on two or three screens or 
+    so.</FONT> 
+    <LI><FONT face="Times New Roman">The only other change is the removal of a 
+    minor problem I found while refactoring. I removed a call to 
+    AddChildMassAndAngInertia from the code that is now in InitArticulatedRoot. 
+    It seemed to be adding in the mass and angular inertia of the first 
+    articulated part into the mass and angular inertia of the root link.</FONT> 
+    </LI></UL>
+  <LI><FONT face="Times New Roman">(viewfragnm) m_bUseZUp =&gt; m_UseZUp</FONT> 
+  <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Animation</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(cranimation)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added 
+    crAnimTrack::ConvertMoverNameToID().</FONT> 
+    <LI><FONT face="Times New Roman">crAnimTrack::ConvertMoverNameToID() 
+    [ADDED]</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(crskeleton, crbody) Move the 
+  CalcAuthoredOffset() function from crBoneData to crSkeletonData and properly 
+  handle authored skeletons with joint-orients left over in the .skel 
+  file.</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Particles</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(ragParticleEditor)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added event data screen for effect 
+    triggers</FONT> 
+    <LI><FONT face="Times New Roman">Fixed a long-standing bug in 
+    navSpaceMesh::GetExternalLinkData(), used (only, probably) by 
+    navMeshPolygonSubgrid::CreateChildren(). It would probably be a good idea to 
+    make that one use navSpaceMeshNeighborIterator instead, to reduce code 
+    duplication and the risk of something like this happening again.</FONT> 
+    <LI><FONT face="Times New Roman">Made 
+    navMeshPolygonSubgrid::CreateChildren() update the bounding box used for 
+    computing the grid chunk extents based on the connections. Without this, 
+    there was a risk that if the connection wasn't exactly on a polygon edge 
+    (because of vertex quantization, rounding, mesh simplification) the grid 
+    chunk wouldn't be large enough.</FONT> 
+    <LI><FONT face="Times New Roman">Made some changes to how the extents of a 
+    subgrid chunk were computed. Before, they were really strict and excluded 
+    boundary cases, now there is a small tolerance. The polygon/connection 
+    rasterization should be able to sort it out, if made a little bit larger 
+    than what's strictly necessary only a small amount of memory is temporarily 
+    wasted but if it's too small connections may be missing.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(rmptfx) added ability to specify orientation 
+  for effect events</FONT> 
+  <LI><FONT face="Times New Roman">(ragParticleeditor) interface for specifying 
+  orientation on effect triggers</FONT> </LI></UL></BODY></HTML>

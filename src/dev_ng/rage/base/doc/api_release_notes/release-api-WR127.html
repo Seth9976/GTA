@@ -1,0 +1,59 @@
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>crSkeleton::PartialUpdate() - new partial skeleton update calls<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>float GetInternalScale()<br>void SetInternalScale(float scale)<br>Color32 GetInternalColor()<br>void SetInternalColor(Color32 color)<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>audManager::SetCategoryVolume() now accepts a volume from 0.0f to FLT_MAX.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added void grcTextureReference::SetReference(grcTexture *ref)<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>- added new enums to grcTextureFilter:<br><br>	grctfAnisotropic2x,		// anisotropic 2x (currently only supported on PC)<br>	grctfAnisotropic4x,		// anisotropic 4x (currently only supported on PC)<br>	grctfAnisotropic8x,		// anisotropic 8x (currently only supported on PC)<br>	grctfAnisotropic16x		// anisotropic 16x (currently only supported on PC)<br><br>- added grcTextureFactory::GetMaxAnisotropy(), which specifies the maximum level of anisotropy</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>audControlMgr::Start() now takes an optional sysMemAllocator*<br>audManager::StartDriver() now takes an optional sysMemAllocator*<br>xact2System::Start() now takes an optional sysMemAllocator*</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added sysStack::SetEnableMinidumps(bool enable), to enable minidumping</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>navMeshWorldBuilder's constructor has an extra argument to indicate whether you want to include fragments or not.<br><br>navBuildWorldFactory's constructor requires you to specify if you want to load fragments or not.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Augmented sysTimeManager API by adding float GetPrevElapsedTime()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>netSession is now called netConnection.<br>netSessionManager is now called netConnectionManager.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Removed netSocket::CanBind().</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>float crAnimPlayer::GetBlendGoal() const	;  [ADDED]<br>float crAnimPlayer::GetBlendRate() const;  [ADDED]<br>virtual crAnimPlayer::float GetBlendUpdateAmount() const;  [ADDED]<br>virtual crAnimPlayer::float GetPhaseUpdateAmount() const;  [ADDED]<br></p>
+<!--END_BLOCK:API CHANGES-->

@@ -1,0 +1,42 @@
+<tasks xmlns:cb="urn:ccnet.config.builder">
+	<cb:scope msg_prefix = "[colourise=black]INFO_MSG:"
+			  msg_timeout = "60">
+			  
+		<exec executable="cmd.exe" buildArgs='/C echo "$(msg_prefix) *** SYNC BUILD LABEL P4 ***"' buildTimeoutSeconds="$(msg_timeout)"/>
+		<exec 	executable="cmd.exe" 	                       
+			buildArgs="/C $(RS_TOOLSROOT)/script/stats/gamestats_sync_data.bat"
+			description="Running gamestats_sync_data.bat"
+			abortOnFail="true"			
+			buildTimeoutSeconds="14400" />
+		
+		<exec executable="cmd.exe" buildArgs='/C echo "$(msg_prefix) *** SYNC TOOLS ***"' buildTimeoutSeconds="$(msg_timeout)"/>
+		<exec executable="ruby" 
+			  buildArgs="$(RS_TOOLSROOT)\lib\util\perforce\p4_sync.rb $(toolp4root)/...#head"
+			  description="Syncing Tools"
+			  abortOnFail="false"			
+			  buildTimeoutSeconds="3600" />
+				
+		<exec executable="cmd.exe" buildArgs='/C echo "$(msg_prefix) *** DELETING PROCESSED CUTSCENE DATA ***"' buildTimeoutSeconds="$(msg_timeout)"/>
+		<exec executable="cmd.exe" 	                       
+			  buildArgs="/C rmdir /S /Q $(RS_PROCESSED)\anim\cutscene"
+			  description="Deleting processed cutscene data."
+			  abortOnFail="false"			
+			  buildTimeoutSeconds="300" />
+		
+		<exec executable="cmd.exe" buildArgs='/C echo "$(msg_prefix) *** CONVERTING ALL CUTSCENES ***"' buildTimeoutSeconds="$(msg_timeout)"/>
+		<exec executable="cmd.exe" 	                       
+			  buildArgs="/C $(RS_TOOLSROOT)\script\util\anim\cutscene\process_anims.bat --nopopups"
+			  description="Building all cutscenes."
+			  abortOnFail="true"			
+			  buildTimeoutSeconds="7200" />
+			
+		<exec executable="cmd.exe" buildArgs='/C echo "$(msg_prefix) *** POPULATING ASSET STATS ***"' buildTimeoutSeconds="$(msg_timeout)"/>
+		<exec executable="cmd.exe" 	                       
+			  buildArgs="/C $(RS_TOOLSROOT)\script\stats\gamestats_populate_assetstats.bat"
+			  description="Running gamestats_populate_assetstats.bat"
+			  abortOnFail="true"			
+			  buildTimeoutSeconds="86400" />
+			
+	</cb:scope>
+</tasks>
+

@@ -1,0 +1,140 @@
+﻿<layout:ToolWindowBase x:TypeArguments="viewmodel:WidgetEditorWindowViewModel"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:base="clr-namespace:RSG.Base.Windows.Controls;assembly=RSG.Base.Windows"
+    xmlns:local="clr-namespace:Workbench.AddIn.WidgetEditor.UI"
+    xmlns:viewmodel="clr-namespace:Workbench.AddIn.WidgetEditor.ViewModel"
+    xmlns:layout="clr-namespace:Workbench.AddIn.UI.Layout;assembly=Workbench.AddIn"
+    xmlns:controls="clr-namespace:RSG.Base.Windows.Controls;assembly=RSG.Base.Windows"
+    xmlns:model="clr-namespace:RSG.Model.LiveEditing;assembly=RSG.Model.LiveEditing"
+    xmlns:ragCore="clr-namespace:ragCore;assembly=ragCore"
+    xmlns:ragWidgets="clr-namespace:ragWidgets;assembly=ragWidgets"
+    xmlns:ad="clr-namespace:AvalonDock;assembly=AvalonDock"
+    xmlns:res="clr-namespace:Workbench.AddIn.WidgetEditor.Resources"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib"
+
+    
+    Title="{x:Static res:Strings.Title}"
+    x:Class="Workbench.AddIn.WidgetEditor.UI.WidgetEditorWindowView"
+    mc:Ignorable="d"
+    d:DesignHeight="300" d:DesignWidth="300">
+
+    <StackPanel ScrollViewer.VerticalScrollBarVisibility="Auto">
+        <TextBlock >
+            <TextBlock.Text>
+                <MultiBinding StringFormat="Widgets loaded: {0}">
+                    <Binding Path="Widgets.Count"/>
+                </MultiBinding>
+            </TextBlock.Text>
+        </TextBlock>
+
+        <!-- Progress/status  -->
+        <StackPanel>
+            <TextBlock >
+                <TextBlock.Text>
+                    <MultiBinding StringFormat="Status: {0}">
+                        <Binding Path="Status"/>
+                    </MultiBinding>
+                </TextBlock.Text>
+            </TextBlock>
+            
+            <ProgressBar IsIndeterminate="True" Height="10" />
+            
+            <StackPanel.Style>
+                <Style TargetType="{x:Type StackPanel}">
+                    <Setter Property="Visibility" Value="Visible" />
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding Path=Status}" Value="{x:Static sys:String.Empty}">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Setter Property="Height" Value="0"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </StackPanel.Style>
+        </StackPanel>
+        
+        <TreeView 
+            DockPanel.Dock="Top"
+            x:Name="WidgetRESTTree" 
+            ItemsSource="{Binding Path=Banks}" 
+            VerticalAlignment="Stretch" 
+            VerticalContentAlignment="Stretch"
+            MinHeight="200"     
+            
+            >
+
+            <TreeView.Resources>
+                <HierarchicalDataTemplate DataType="{x:Type viewmodel:WidgetViewModel}" ItemsSource="{Binding Children}">
+                    <StackPanel>
+                        <TextBlock Text="{Binding Path=Model.Title}" >
+                            <TextBlock.Style>
+                                <Style TargetType="{x:Type TextBlock}">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Path=Type}">
+                                            <DataTrigger.Value>
+                                                <viewmodel:WidgetType>Bank</viewmodel:WidgetType>
+                                            </DataTrigger.Value>
+                                            <Setter Property="FontWeight" Value="Bold"/>
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding Path=Type}">
+                                            <DataTrigger.Value>
+                                                <viewmodel:WidgetType>Group</viewmodel:WidgetType>
+                                            </DataTrigger.Value>
+                                            <Setter Property="Foreground" Value="Green"/>
+                                        </DataTrigger>
+                                        
+                                        <DataTrigger Binding="{Binding Path=IsModified}" Value="true">
+                                            <!-- <Setter Property="Background" Value="Orange"/>-->
+                                                <Setter Property="Background">
+                                                    <Setter.Value>
+                                                        <LinearGradientBrush MappingMode="Absolute" StartPoint="0,0" EndPoint="50,0"> 
+                                                            <GradientStop Color="Orange" Offset="0"/>
+                                                            <GradientStop Color="White" Offset="1"/>
+                                                        </LinearGradientBrush>
+                                                    </Setter.Value>
+                                                </Setter>
+
+                                        </DataTrigger>
+                                        
+                                        
+                                    </Style.Triggers>
+                                </Style>
+ 
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </StackPanel>
+                </HierarchicalDataTemplate>
+            </TreeView.Resources>
+
+            <TreeView.ItemContainerStyle>
+                <Style TargetType="{x:Type TreeViewItem}">
+                    <Setter Property="IsExpanded" Value="True" />
+                </Style>
+            </TreeView.ItemContainerStyle>
+        </TreeView>
+
+
+
+        <Label Content="{Binding Path=Working}"></Label>
+        <ProgressBar 
+            IsIndeterminate="True"
+            
+            Visibility="Visible"
+            >
+
+            <ProgressBar.Resources>
+                <Style TargetType="{x:Type ProgressBar}">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding Path=Working}" Value="True">
+                            <Setter Property="Visibility" Value="Visible" />
+                            <Setter Property="Height" Value="20" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </ProgressBar.Resources>
+        </ProgressBar>
+
+    </StackPanel>
+</layout:ToolWindowBase>

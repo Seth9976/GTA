@@ -1,0 +1,1 @@
+@bin\syringe X:\\Chiliad\\bin\\redHerring.dll -autoGTA

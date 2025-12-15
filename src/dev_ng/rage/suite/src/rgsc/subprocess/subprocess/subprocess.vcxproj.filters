@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="ipc">
+      <UniqueIdentifier>{2e132fa4-0b98-4af1-afa4-84c959985c63}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\rgsc_ui\ipc.cpp">
+      <Filter>ipc</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\rgsc_ui\rgsc_messages.cc">
+      <Filter>ipc</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\rgsc_ui\rgsc_messages_params.cc">
+      <Filter>ipc</Filter>
+    </ClCompile>
+    <ClCompile Include="resourceinterceptor.cpp" />
+    <ClCompile Include="subprocess.cpp" />
+    <ClCompile Include="window.cpp" />
+    <ClCompile Include="client_renderer.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\rgsc_ui\ipc.h">
+      <Filter>ipc</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\rgsc_ui\rgsc_messages.h">
+      <Filter>ipc</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\rgsc_ui\rgsc_messages_internal.h">
+      <Filter>ipc</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\rgsc_ui\rgsc_messages_params.h">
+      <Filter>ipc</Filter>
+    </ClInclude>
+    <ClInclude Include="resource2.h" />
+    <ClInclude Include="resourceinterceptor.h" />
+    <ClInclude Include="subprocess.h" />
+    <ClInclude Include="..\..\rgsc_ui\types.h" />
+    <ClInclude Include="window.h" />
+    <ClInclude Include="client_renderer.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="rockstar.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="subprocess.rc" />
+  </ItemGroup>
+</Project>

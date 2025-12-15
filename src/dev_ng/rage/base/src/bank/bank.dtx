@@ -1,0 +1,458 @@
+
+@@Overview
+
+* Origin Of Module Name *
+Bank stands for "a BANK of widgets". One of the dictionary definitions of "bank" is "a place where something is held available".
+The "bank" in this context describes a collection of widgets.
+
+
+* Overview *
+The bank library provides a suite of in-game data visualization and
+editing tools.  These so-called "widgets" work on all supported platforms,
+and will either render to a window on the PC, or to the television on
+a console platform.  There is a subset of the library that runs only on
+Windows PCs as well.
+
+The bank manager is responsible for displaying values of the
+currently active banks. A bank is an array of widgets. Some
+widgets are grouping objects that can selectively display or
+hide their children. Most other widgets visualize their data;
+all sensible scalar types are supported. Boolean values and
+bitmasks are displayed as checkboxes; scalar values are
+displayed as sliders. Enumerants are displayed as combo
+boxes, and text is displayed as an edit control where
+possible.
+
+You can also attach a callback to any widget that will be
+automatically invoked whenever a value has been edited by the
+user. This is useful for recomputing intermediate values (for
+\example, whenever the designer tweaks the horsepower of an
+engine, you may need to recompute the maximum vehicle speed).
+
+One unusual feature worth mentioning -- every widget has the notion
+of a memo, which is tooltip text associated with the widget that will
+show up if you hover the mouse over the control.  For sliders, the
+memo also supports a basic form of unit scaling; if the memo begins
+with 'x' it is taken as a multiplicative factor and the value displayed
+is multplied by this value before higher-level code ever sees it.
+There are built-in conversion factors for degrees (input is in radians), 
+mph (input is in meters/second), and kph (also in meters/second)
+
+@@Components
+Here's a table listing the primary components of this module.
+
+@@Relationships
+Bank itself depends on basic vector data types only so that
+it can natively display them (easier to add a vector as a
+single slider instead of manually adding every field
+yourself); otherwise, most other non-trivial classes
+themselves depend on bank for widget support.
+
+##BEGIN COMMAND-LINE-SECTION is automatically generated - do not edit this section!
+@@Command Line Options
+<TABLE>
+Parameter Name      In File     Description                                                                                                           
+------------------  ----------  --------------------------------------------------------------------------------------------------------------------  
+bankpipename        packet.cpp  alternate name of bank pipe                                                                                           
+bankx               bkmgr.cpp   X position of bank widgets                                                                                            
+banky               bkmgr.cpp   Y position of bank widgets                                                                                            
+noPrintCommandLine  packet.cpp  suppresses the command line TTY message                                                                               
+ragPS3TargetAddr    packet.cpp  Instruct Rag which PS3 Target to communicate with.  Use the name of your Target as it appears in the Target Manager.  
+socketbaseport      packet.cpp  the base socket port for RAG viewers                                                                                  
+waitforpipe         packet.cpp  keep trying to connect to the pipe                                                                                    
+</TABLE>
+##END COMMAND-LINE-SECTION is automatically generated - do not edit this section!
+
+@@Working Examples
+##BEGIN SAMPLES-SECTION is automatically generated - do not edit this section!
+@@Widgets Sample
+<GROUP Working Examples>
+
+This tester shows all the bank widgets in action.
+The sample is broken into several steps:
+1. Create a bank to show the bank widgets in action.
+2. Create a group to show the text widgets in action.
+3. Create a group to show the button widget in action.
+4. Create a group to show the toggle widgets in action.
+5. Create a group to show the slider widgets in action.
+6. Create a group to show the combo widgets in action.
+7. Create a group to show the data widgets in action
+8. Create a group to show the Custom Output Windows in action.
+9. Create a group to show the vector widgets in action
+10. Create a group to show the matrix widgets in action
+
+* Create a bank to show the bank widgets in action. *
+create the bank.
+<CODE>
+
+bkBank& bank=BANKMGR.CreateBank("Test Widgets");
+{
+</CODE>
+
+
+* Create a group to show the text widgets in action. *
+signify that we're starting a group.  All Add() widget functions will be under this group.
+<CODE>
+
+bank.PushGroup("Text Widgets");
+{
+</CODE>
+add the static title widget.  A static title widget cannot be edited by the user.
+<CODE>
+
+bank.AddTitle("Static Title");
+
+</CODE>
+add the text widget.  This widget can be edited by the user.
+<CODE>
+
+bank.AddText("Text",text,sizeof(text),false,datCallback(CFA1(HelloCB),(char*)"text"));
+}
+bank.PopGroup();
+</CODE>
+signify we're done adding widgets to this group.
+<CODE>
+
+
+</CODE>
+
+
+* Create a group to show the button widget in action. *
+When this button is pressed, you should see the message "Red Alert!" output to the console window:
+<CODE>
+
+bank.AddButton("Button",datCallback(CFA1(HelloCB),(char*)"pushbutton"),"Red Alert!");
+
+</CODE>
+When this button is pressed, you should see the bank visually mover over:
+<CODE>
+
+bank.AddButton("Nudge",datCallback(CFA1(NudgeCB),&bank));
+}
+bank.PopGroup();
+</CODE>
+
+* Create a group to show the toggle widgets in action. *
+this widget shows the boolean toggle in action:
+<CODE>
+
+bank.AddToggle("Bool toggle",&ta,datCallback(CFA1(HelloCB),(char*)"bool toggle"));
+
+</CODE>
+this widget shows the bitmask toggle in action.  Notice that tb is used twice, but
+the bitmask is different:
+<CODE>
+
+bank.AddToggle("Bit toggle",&tb,0x0001,datCallback(CFA1(HelloCB),(char*)"bit toggle 1"));
+bank.AddToggle("Bit toggle",&tb,0x0002,datCallback(CFA1(HelloCB),(char*)"bit toggle 2"));
+
+</CODE>
+These widgets showing the atl bitsets templates working with the toggle widgets:
+<CODE>
+
+
+bs.Reset();
+fbs.Reset();
+
+bank.AddToggle("BitSet toggle",&bs,40,datCallback(CFA1(HelloCB),(char*)"bitset toggle"));
+bank.AddToggle("FixedBitSet toggle",&fbs,23,datCallback(CFA1(HelloCB),(char*)"fixed bitset toggle"));
+}
+bank.PopGroup();
+</CODE>
+
+* Create a group to show the slider widgets in action. *
+These widgets show the color widget in action.
+<CODE>
+
+color1.Set(1.0f,0.0f,0.0f,0.5f);
+
+color2.Set(0.0f,0.0f,1.0f,0.0f);
+
+bank.AddColor("Color1",&color1,0.2f,datCallback(CFA1(HelloCB),(char*)"int slider"));
+bank.AddColor("Color2",&color2,0.2f,datCallback(CFA1(HelloCB),(char*)"int slider"));
+
+</CODE>
+These widgets show the slider widgets for integer values:
+<CODE>
+
+
+bank.AddSlider("Int Slider",&sa,-10,10,1,datCallback(CFA1(HelloCB),(char*)"int slider"));
+bank.AddSlider("u8 Slider",&sb,0,255,1,datCallback(CFA1(HelloCB),(char*)"u8 slider"));
+
+</CODE>
+This widget shows the slider widgets for adjusting floating point values:
+<CODE>
+
+bank.AddSlider("Float Slider",&sc,-1,1,0.01f,datCallback(CFA1(HelloCB),(char*)"float slider"),"x16");
+
+</CODE>
+Here's another float widget, but this one demonstrates that how do to read-only sliders.  To make
+a read only slider, set the step value to 0:
+<CODE>
+
+bank.AddSlider("Read-only Float Slider",&sc,-1,1,step,datCallback(CFA1(HelloCB),(char*)"read-only float slider (should never see this)"));
+}
+bank.PopGroup();
+</CODE>
+
+* Create a group to show the combo widgets in action. *
+These widgets show the combo widgets in action.
+<CODE>
+
+bkCombo *pCombo1 = bank.AddCombo("u8 Combo",&ca,3,strings,1,datCallback(CFA1(HelloCB),(char*)"u8 combo"));
+bkCombo *pCombo2 = bank.AddCombo("int Combo",&cb,3,strings,1,datCallback(CFA1(HelloCB),(char*)"int combo"));
+
+</CODE>
+These widgets demonstrate how to replace the items in the combo box.
+<CODE>
+
+bank.AddButton( "Replace u8 Combo Item", datCallback(CFA1(ReplaceComboItemCB),pCombo1), "Changes the first string in the u8 combo list" );
+bank.AddButton( "Replace int Combo Items", datCallback(CFA1(ReplaceComboItemsCB),pCombo2), "Changes the strings in the int combo list as well as the callback" );
+}
+bank.PopGroup();
+</CODE>
+
+* Create a group to show the data widgets in action *
+
+* Create a group to show the Custom Output Windows in action. *
+Create a new output window called CUSTOM with blue text.  Since this window is being created before
+the first frame of the game, it's positioning and docking information will be saved in the Rag layout.
+<CODE>
+
+BANKMGR.CreateOutputWindow( "CUSTOM", "NamedColor:Blue" );
+
+</CODE>
+When this button is pressed, you should see some text displayed in a new output window that was created, called "CUSTOM".
+<CODE>
+
+bank.AddButton( "Print To Output Window 'CUSTOM'", datCallback(CFA1(PrintToCustomOutputWindowCB),(char*)"CUSTOM") );
+
+</CODE>
+When this button is pressed, a new output window called "USER" will be created with green text.  Since this window
+won't be created until after the first frame of the game, it's positioning and docking information will not be
+saved in the Rag layout.
+<CODE>
+
+bank.AddButton( "Create Output Window 'USER'", datCallback(CFA(CreateOutputWindowUser)) );
+
+</CODE>
+When this button is pressed after output window USER has been created, you should see some text displayed there.
+<CODE>
+
+bank.AddButton( "Print To Output Window 'USER'", datCallback(CFA1(PrintToCustomOutputWindowCB),(char*)"USER") );
+}
+bank.PopGroup();
+</CODE>
+
+* Create a group to show the vector widgets in action *
+For comparison, here is an "old style" way to add a vector using slider widgets.  The advantage to this method
+is you can add each component separately to your Favorite's view.  The disadvantage is the amount of
+screen space it occupies, and the lack of vector-specific manipulation that the Vector Widget provides.
+<CODE>
+
+bank.AddSlider( "Vector4 Slider", &vec4, -LARGE_FLOAT, LARGE_FLOAT, 1.0f, datCallback(CFA1(HelloCB),(char*)"Vector4 slider") );
+}
+bank.PopGroup();
+</CODE>
+
+* Create a group to show the matrix widgets in action *
+For comparison, here is an way to add a matrix using vector widgets.  The advantage to this method
+is you can add each row of the matrix separately to your Favorite's view, and manipulate each row with the vector operations.
+The disadvantage is none of the matrix operations are available.
+<CODE>
+
+bank.AddVector( "Matrix44 Vector", &mtx44, -LARGE_FLOAT, LARGE_FLOAT, 1.0f, datCallback(CFA1(HelloCB),(char*)"Matrix44 vector") );
+}
+bank.PopGroup();
+}
+
+</CODE>
+This bank will only get created when the user presses the button to show that bank.
+<CODE>
+
+BANKMGR.RegisterBank("Static On-Demand Bank",datCallback(CFA1(MakeExtraBankCB),0,true));
+
+</CODE>
+This example shows how to create an on-demand bank via a class member function.
+<CODE>
+
+bkSampleBank extraBank;
+BANKMGR.RegisterBank("Class On-Demand Bank",datCallback(MFA1(bkSampleBank::AddWidgets),&extraBank,0,true));
+
+// STEP #11 Create a group and a Tree List (Watch Window example)
+bkBank *pTreeListBank = &BANKMGR.CreateBank( "TreeList Bank" );
+{
+int itemKey = 1;
+
+g_WatchWindowTreeList = pTreeListBank->AddTreeList( "Sample Watch Window" );
+
+bkTreeList::UpdateItemFuncType functor;
+functor.Reset<TreeListTest,&TreeListTest::UpdateTreeListItem>(&g_treeListTest);
+g_WatchWindowTreeList->SetUpdateItemFunc( functor );
+
+</CODE>
+add column headers
+<CODE>
+
+g_WatchWindowTreeList->AddReadOnlyColumn( "Name" );
+g_WatchWindowTreeList->AddTextBoxColumn( "Value", bkTreeList::EditConditionDoubleClick );
+g_WatchWindowTreeList->AddReadOnlyColumn( "Type" );
+
+</CODE>
+add node for native float
+<CODE>
+
+g_WatchWindowTreeList->AddNode( "Float Node", TreeListTest::EGFloatNode, bkTreeList::NodeDataTypeNative );
+g_WatchWindowTreeList->AddReadOnlyItem( itemKey++, "m_float", TreeListTest::EGFloatNode );
+g_WatchWindowTreeList->AddTextBoxItem( (int)&g_treeListTest.m_float, g_treeListTest.m_float, TreeListTest::EGFloatNode );
+g_WatchWindowTreeList->AddReadOnlyItem( itemKey++, "FLOAT", TreeListTest::EGFloatNode );
+
+</CODE>
+add node for native int
+<CODE>
+
+g_WatchWindowTreeList->AddNode( "Int Node", TreeListTest::EGIntNode, bkTreeList::NodeDataTypeNative );
+g_WatchWindowTreeList->AddReadOnlyItem( itemKey++, "m_int", TreeListTest::EGIntNode );
+g_WatchWindowTreeList->AddTextBoxItem( (int)&g_treeListTest.m_int, g_treeListTest.m_int, TreeListTest::EGIntNode );
+g_WatchWindowTreeList->AddReadOnlyItem( itemKey++, "INT", TreeListTest::EGIntNode );
+
+</CODE>
+add node for native string
+<CODE>
+
+g_WatchWindowTreeList->AddNode( "String Node", TreeListTest::EGStringNode, bkTreeList::NodeDataTypeNative );
+g_WatchWindowTreeList->AddReadOnlyItem( itemKey++, "m_string", TreeListTest::EGStringNode );
+g_WatchWindowTreeList->AddTextBoxItem( (int)&g_treeListTest.m_string, g_treeListTest.m_string, TreeListTest::EGStringNode );
+g_WatchWindowTreeList->AddReadOnlyItem( itemKey++, "STRING", TreeListTest::EGStringNode );
+
+</CODE>
+add node for native bool
+<CODE>
+
+g_WatchWindowTreeList->AddNode( "Bool Node", TreeListTest::EGBoolNode, bkTreeList::NodeDataTypeNative );
+g_WatchWindowTreeList->AddReadOnlyItem( itemKey++, "m_bool", TreeListTest::EGBoolNode );
+g_WatchWindowTreeList->AddTextBoxItem( (int)&g_treeListTest.m_bool, g_treeListTest.m_bool, TreeListTest::EGBoolNode );
+g_WatchWindowTreeList->AddReadOnlyItem( itemKey++, "BOOL", TreeListTest::EGBoolNode );
+
+</CODE>
+add node for native vector
+<CODE>
+
+g_WatchWindowTreeList->AddNode( "String Node", TreeListTest::EGVectorNode, bkTreeList::NodeDataTypeNative );
+g_WatchWindowTreeList->AddReadOnlyItem( itemKey++, "m_vector", TreeListTest::EGVectorNode );
+g_WatchWindowTreeList->AddTextBoxItem( (int)&g_treeListTest.m_vector, g_treeListTest.m_vector, TreeListTest::EGVectorNode );
+g_WatchWindowTreeList->AddReadOnlyItem( itemKey++, "VECTOR", TreeListTest::EGVectorNode );
+
+</CODE>
+add node for struct
+<CODE>
+
+g_WatchWindowTreeList->AddNode( "MyStruct Node", TreeListTest::EGMyStructNode, bkTreeList::NodeDataTypeStruct, -1, false );
+g_WatchWindowTreeList->AddReadOnlyItem( itemKey++, "m_myStruct", TreeListTest::EGMyStructNode );
+g_WatchWindowTreeList->AddTextBoxItem( itemKey++, "", TreeListTest::EGMyStructNode, true );
+g_WatchWindowTreeList->AddReadOnlyItem( itemKey++, "MyStruct", TreeListTest::EGMyStructNode );
+{
+g_WatchWindowTreeList->AddNode( "MyFloat Node", TreeListTest::EMyFloatNode, bkTreeList::NodeDataTypeNative, TreeListTest::EGMyStructNode );
+g_WatchWindowTreeList->AddReadOnlyItem( itemKey++, "m_myFloat", TreeListTest::EMyFloatNode );
+g_WatchWindowTreeList->AddTextBoxItem( (int)&g_treeListTest.m_myStruct.m_myFloat, g_treeListTest.m_myStruct.m_myFloat, TreeListTest::EMyFloatNode, false, true );
+g_WatchWindowTreeList->AddReadOnlyItem( itemKey++, "FLOAT", TreeListTest::EMyFloatNode );
+
+g_WatchWindowTreeList->AddNode( "MyInt Node", TreeListTest::EMyIntNode, bkTreeList::NodeDataTypeNative, TreeListTest::EGMyStructNode );
+g_WatchWindowTreeList->AddReadOnlyItem( itemKey++, "m_myInt", TreeListTest::EMyIntNode );
+g_WatchWindowTreeList->AddTextBoxItem( (int)&g_treeListTest.m_myStruct.m_myInt, g_treeListTest.m_myStruct.m_myInt, TreeListTest::EMyIntNode, false, true );
+g_WatchWindowTreeList->AddReadOnlyItem( itemKey++, "INT", TreeListTest::EMyIntNode );
+
+g_WatchWindowTreeList->AddNode( "MyString Node", TreeListTest::EMyStringNode, bkTreeList::NodeDataTypeNative, TreeListTest::EGMyStructNode );
+g_WatchWindowTreeList->AddReadOnlyItem( itemKey++, "m_myString", TreeListTest::EMyStringNode );
+g_WatchWindowTreeList->AddTextBoxItem( (int)&g_treeListTest.m_myStruct.m_myString, g_treeListTest.m_myStruct.m_myString, TreeListTest::EMyStringNode, false, true );
+g_WatchWindowTreeList->AddReadOnlyItem( itemKey++, "STRING", TreeListTest::EMyStringNode );
+
+</CODE>
+an alternate way to display/edit a vector.  only the "Value" column of the children will be editable
+<CODE>
+
+g_WatchWindowTreeList->AddNode( "MyVector Node", TreeListTest::EMyVectorNode, bkTreeList::NodeDataTypeVector, TreeListTest::EGMyStructNode, false );
+g_WatchWindowTreeList->AddReadOnlyItem( itemKey++, "m_myVector", TreeListTest::EMyVectorNode );
+g_WatchWindowTreeList->AddTextBoxItem( itemKey++, "", TreeListTest::EMyVectorNode, true, true );
+g_WatchWindowTreeList->AddReadOnlyItem( itemKey++, "VECTOR", TreeListTest::EMyVectorNode );
+{
+g_WatchWindowTreeList->AddNode( "X Node", TreeListTest::EMyVectorXNode, bkTreeList::NodeDataTypeNative, TreeListTest::EMyVectorNode );
+g_WatchWindowTreeList->AddReadOnlyItem( itemKey++, "x", TreeListTest::EMyVectorXNode );
+g_WatchWindowTreeList->AddTextBoxItem( (int)&g_treeListTest.m_myStruct.m_myVector.x, g_treeListTest.m_myStruct.m_myVector.x, TreeListTest::EMyVectorXNode, false, true );
+g_WatchWindowTreeList->AddReadOnlyItem( itemKey++, "FLOAT", TreeListTest::EMyVectorXNode );
+
+g_WatchWindowTreeList->AddNode( "Y Node", TreeListTest::EMyVectorYNode, bkTreeList::NodeDataTypeNative, TreeListTest::EMyVectorNode );
+g_WatchWindowTreeList->AddReadOnlyItem( itemKey++, "y", TreeListTest::EMyVectorYNode );
+g_WatchWindowTreeList->AddTextBoxItem( (int)&g_treeListTest.m_myStruct.m_myVector.y, g_treeListTest.m_myStruct.m_myVector.y, TreeListTest::EMyVectorYNode, false, true );
+g_WatchWindowTreeList->AddReadOnlyItem( itemKey++, "FLOAT", TreeListTest::EMyVectorYNode );
+
+g_WatchWindowTreeList->AddNode( "Z Node", TreeListTest::EMyVectorZNode, bkTreeList::NodeDataTypeNative, TreeListTest::EMyVectorNode );
+g_WatchWindowTreeList->AddReadOnlyItem( itemKey++, "z", TreeListTest::EMyVectorZNode );
+g_WatchWindowTreeList->AddTextBoxItem( (int)&g_treeListTest.m_myStruct.m_myVector.z, g_treeListTest.m_myStruct.m_myVector.z, TreeListTest::EMyVectorZNode, false, true );
+g_WatchWindowTreeList->AddReadOnlyItem( itemKey++, "FLOAT", TreeListTest::EMyVectorZNode );
+}
+}
+
+g_ControlTestTreeList = pTreeListBank->AddTreeList( "Mixed Control Example" );
+{
+bkTreeList::UpdateItemFuncType updateFunc;
+updateFunc.Reset<TreeListTest,&TreeListTest::UpdateTreeListItem>(&g_treeListTest);
+g_ControlTestTreeList->SetUpdateItemFunc( updateFunc );
+
+bkTreeList::ItemCheckedFuncType checkedFunc;
+checkedFunc.Reset<TreeListTest,&TreeListTest::TreeListItemChecked>(&g_treeListTest);
+g_ControlTestTreeList->SetItemCheckedFunc( checkedFunc );
+
+bkTreeList::SpecialFuncType buttonFunc;
+buttonFunc.Reset<TreeListTest,&TreeListTest::TreeListButtonClicked>(&g_treeListTest);
+g_ControlTestTreeList->SetItemButtonFunc( buttonFunc );
+
+</CODE>
+add column headers
+<CODE>
+
+g_ControlTestTreeList->AddReadOnlyColumn( "Check Box", bkTreeList::CheckBoxStyleTwoState, bkTreeList::CheckBoxAlignRight );
+g_ControlTestTreeList->AddDateTimePickerColumn( "DateTime Picker" );
+g_ControlTestTreeList->AddComboBoxColumn( "Combo Box", bkTreeList::EditConditionSingleClick );
+g_ControlTestTreeList->AddColumnTemplateColumn( "Column Template (numeric)", bkTreeList::ItemControlTypeNumericUpDown, bkTreeList::EditConditionAlwaysVisible );
+g_ControlTestTreeList->AddInPlaceTemplateColumn( "InPlace Template", bkTreeList::EditConditionAlwaysVisible );
+
+static char *comboBoxItems1[3] =
+{
+"item1", "item2", "item3"
+};
+
+g_ControlTestTreeList->AddNode( "Node0", 0, bkTreeList::NodeDataTypeNative );
+g_ControlTestTreeList->AddTextBoxItem( itemKey++, "With Check Box", 0, false, false, (int)&g_treeListTest.m_node0CheckBox, (bkTreeList::CheckBoxState)g_treeListTest.m_node0CheckBox );
+g_ControlTestTreeList->AddDateTimePickerItem( (int)&g_treeListTest.m_node0Date, g_treeListTest.m_node0Date, 0, bkTreeList::DateTimeFormatShort, "1/1/2006", "12/31/2006" );
+g_ControlTestTreeList->AddComboBoxItem( (int)&g_treeListTest.m_node0ComboBoxStr, g_treeListTest.m_node0ComboBoxStr, 0, 3, comboBoxItems1 );
+g_ControlTestTreeList->AddNumericItem( (int)&g_treeListTest.m_node0NumericValue, g_treeListTest.m_node0NumericValue, 0, 0.0f, 50.0f, 0.1f );
+g_ControlTestTreeList->AddButtonItem( (int)&g_treeListTest.m_node0ButtonValue, "Test Button", 0 );
+
+g_ControlTestTreeList->AddNode( "Node1 (empty)", 1, bkTreeList::NodeDataTypeNative );
+
+g_ControlTestTreeList->AddNode( "Node2", 2, bkTreeList::NodeDataTypeNative );
+g_ControlTestTreeList->AddTextBoxItem( itemKey++, "Without Check Box", 2 );
+g_ControlTestTreeList->AddDateTimePickerItem( (int)&g_treeListTest.m_node2Time, g_treeListTest.m_node2Time, 2, bkTreeList::DateTimeFormatTime, "9:00:00 AM", "1:00:00 PM" );
+g_ControlTestTreeList->AddComboBoxItem( (int)&g_treeListTest.m_node2ComboBoxStr, g_treeListTest.m_node2ComboBoxStr, 2, 3, comboBoxItems1 );
+g_ControlTestTreeList->AddNumericItem( (int)&g_treeListTest.m_node2NumericValue, g_treeListTest.m_node2NumericValue, 2, 0, 20 );
+g_ControlTestTreeList->AddProgressBarItem( (int)&g_treeListTest.m_node2ProgressBarValue, g_treeListTest.m_node2ProgressBarValue, 2 );
+
+g_ControlTestTreeList->AddNode( "Node3", 3, bkTreeList::NodeDataTypeNative, 2 );
+g_ControlTestTreeList->AddTextBoxItem( itemKey++, "Check Box", 3, false, false, (int)&g_treeListTest.m_node3CheckBox, (bkTreeList::CheckBoxState)g_treeListTest.m_node3CheckBox );
+g_ControlTestTreeList->AddReadOnlyItem( itemKey++, "", 3 );
+g_ControlTestTreeList->AddReadOnlyItem( itemKey++, "", 3 );
+g_ControlTestTreeList->AddReadOnlyItem( itemKey++, "", 3 );
+g_ControlTestTreeList->AddSliderItem( (int)&g_treeListTest.m_node3SliderValue, g_treeListTest.m_node3SliderValue, 3, 10.0f, 60.0f );
+}
+
+pTreeListBank->PushGroup( "test group" );
+{
+pTreeListBank->AddText( "blah", "blah", 8, true );
+}
+pTreeListBank->PopGroup();
+}
+</CODE>
+
+
+##END SAMPLES-SECTION is automatically generated - do not edit this section!

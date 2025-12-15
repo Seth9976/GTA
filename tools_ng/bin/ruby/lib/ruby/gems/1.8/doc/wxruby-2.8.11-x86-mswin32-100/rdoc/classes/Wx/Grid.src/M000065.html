@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!DOCTYPE html 
+     PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+     "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html>
+<head>
+  <title>delete_rows (Wx::Grid)</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+  <link rel="stylesheet" href="../../.././rdoc-style.css" type="text/css" media="screen" />
+</head>
+<body class="standalone-code">
+  <pre><span class="ruby-comment cmt"># File lib/wx/classes/grid.rb, line 126</span>
+  <span class="ruby-keyword kw">def</span> <span class="ruby-identifier">delete_rows</span>(<span class="ruby-identifier">pos</span> = <span class="ruby-value">0</span>, <span class="ruby-identifier">num</span> = <span class="ruby-value">1</span>, <span class="ruby-identifier">update_labels</span> = <span class="ruby-keyword kw">true</span>)
+    <span class="ruby-identifier">__delete_rows</span>(<span class="ruby-identifier">pos</span>, <span class="ruby-identifier">num</span>, <span class="ruby-identifier">update_labels</span>)
+    <span class="ruby-identifier">__row_editors</span>.<span class="ruby-identifier">slice!</span>(<span class="ruby-identifier">pos</span>, <span class="ruby-identifier">num</span>)
+    <span class="ruby-identifier">__row_renderers</span>.<span class="ruby-identifier">slice!</span>(<span class="ruby-identifier">pos</span>, <span class="ruby-identifier">num</span>)
+    <span class="ruby-identifier">__cell_editors</span>.<span class="ruby-identifier">slice!</span>(<span class="ruby-identifier">pos</span>, <span class="ruby-identifier">num</span>)
+    <span class="ruby-identifier">__cell_renderers</span>.<span class="ruby-identifier">slice!</span>(<span class="ruby-identifier">pos</span>, <span class="ruby-identifier">num</span>)
+  <span class="ruby-keyword kw">end</span></pre>
+</body>
+</html>

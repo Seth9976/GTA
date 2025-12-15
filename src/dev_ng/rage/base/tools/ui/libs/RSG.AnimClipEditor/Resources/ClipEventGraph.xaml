@@ -1,0 +1,372 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:conv="clr-namespace:RSG.AnimClipEditor.Converters"
+                    xmlns:core="clr-namespace:RSG.AnimClipEditor"
+                    xmlns:ctrl="clr-namespace:RSG.AnimClipEditor.Controls"
+                    xmlns:local="clr-namespace:RSG.AnimClipEditor.View"
+                    xmlns:util="clr-namespace:RSG.AnimClipEditor.Util">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="TagChrome.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <conv:PhaseToPixelConverter x:Key="PhaseToPixelConverter" />
+    <conv:PhaseToPixelMultiConverter x:Key="PhaseToPixelMultiConverter" />
+    <conv:BlendToPathDataConverter x:Key="BlendToPathDataConverter" />
+    <conv:BlendInToCanvasConverter x:Key="BlendInToCanvasConverter" />
+    <conv:BlendOutToCanvasConverter x:Key="BlendOutToCanvasConverter" />
+    <BooleanToVisibilityConverter x:Key="VisibilityOfBool" />
+
+    <Style TargetType="ctrl:TagItem">
+        <Setter Property="BitmapEffect">
+            <Setter.Value>
+                <DropShadowBitmapEffect Direction="320"
+                                        Opacity="0.5"
+                                        ShadowDepth="25"
+                                        Softness="1"
+                                        Color="Black" />
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <ControlTemplate x:Key="MoveThumbTemplate"
+                     TargetType="{x:Type ctrl:MoveThumb}">
+        <Grid>
+            <Rectangle Fill="{TemplateBinding Background}" />
+        </Grid>
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="MoveThumbRaisedTemplate"
+                     TargetType="Thumb">
+        <Grid>
+            <Ellipse Fill="{TemplateBinding Background}"
+                     Focusable="False"
+                     Stroke="White"
+                     StrokeThickness="1" />
+        </Grid>
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="ResizeDecoratorTemplate"
+                     TargetType="Control">
+        <Grid>
+            <ctrl:ResizeThumb Width="4"
+                              Margin="-1 0 0 0"
+                              HorizontalAlignment="Left"
+                              VerticalAlignment="Stretch"
+                              Background="Transparent"
+                              Cursor="SizeWE"
+                              SnapsToDevicePixels="True" />
+            <ctrl:ResizeThumb Width="4"
+                              Margin="0 0 -1 0"
+                              HorizontalAlignment="Right"
+                              VerticalAlignment="Stretch"
+                              Background="Transparent"
+                              Cursor="SizeWE"
+                              SnapsToDevicePixels="True" />
+        </Grid>
+    </ControlTemplate>
+
+
+    <ControlTemplate x:Key="TagItemControlTemplate"
+                     TargetType="{x:Type ctrl:TagItem}">
+        <Grid Background="{TemplateBinding Background}"
+              SnapsToDevicePixels="True">
+            <ctrl:MoveThumb x:Name="PART_MoveThumb"
+                            Background="Black"
+                            Cursor="SizeAll"
+                            SnapsToDevicePixels="True"
+                            Template="{StaticResource MoveThumbTemplate}" />
+            <Control SnapsToDevicePixels="True"
+                     Template="{StaticResource ResizeDecoratorTemplate}" />
+            <ContentPresenter x:Name="PART_ContentPresenter"
+                              Margin="{TemplateBinding Padding}"
+                              Content="{TemplateBinding ContentControl.Content}"
+                              SnapsToDevicePixels="True" />
+
+            <Canvas Name="BlendTrack"
+                    Margin="0,0,0,1"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    Background="Transparent"
+                    ClipToBounds="False"
+                    Visibility="Collapsed">
+                <Path Stroke="Red"
+                      StrokeThickness="2">
+                    <Path.Data>
+                        <MultiBinding Converter="{StaticResource BlendToPathDataConverter}">
+                            <Binding ElementName="BlendTrack"
+                                     Path="ActualWidth" />
+                            <Binding ElementName="BlendTrack"
+                                     Path="ActualHeight" />
+                            <Binding Path="BlendIn" />
+                            <Binding Path="BlendOut" />
+                        </MultiBinding>
+                    </Path.Data>
+                </Path>
+
+                <ctrl:BlendInMoveThumb Canvas.Top="-3"
+                                       Width="7"
+                                       Height="7"
+                                       Background="Red"
+                                       Cursor="SizeWE"
+                                       Template="{StaticResource MoveThumbRaisedTemplate}">
+                    <Canvas.Left>
+                        <MultiBinding Converter="{StaticResource BlendInToCanvasConverter}">
+                            <Binding ElementName="BlendTrack"
+                                     Path="ActualWidth" />
+                            <Binding Path="BlendIn" />
+                        </MultiBinding>
+                    </Canvas.Left>
+                </ctrl:BlendInMoveThumb>
+
+                <ctrl:BlendOutMoveThumb Canvas.Top="-3"
+                                        Width="7"
+                                        Height="7"
+                                        Background="Red"
+                                        Cursor="SizeWE"
+                                        Template="{StaticResource MoveThumbRaisedTemplate}">
+                    <Canvas.Left>
+                        <MultiBinding Converter="{StaticResource BlendOutToCanvasConverter}">
+                            <Binding ElementName="BlendTrack"
+                                     Path="ActualWidth" />
+                            <Binding Path="BlendOut" />
+                        </MultiBinding>
+                    </Canvas.Left>
+                </ctrl:BlendOutMoveThumb>
+            </Canvas>
+        </Grid>
+        <ControlTemplate.Triggers>
+            <DataTrigger Binding="{Binding IsDurationTag}"
+                         Value="True">
+                <Setter TargetName="BlendTrack"
+                        Property="Visibility"
+                        Value="Visible" />
+            </DataTrigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <DataTemplate x:Key="TagItemDataTemplate">
+        <Grid Focusable="False"
+              SnapsToDevicePixels="True"
+              ToolTip="{Binding Description}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <ctrl:MoveThumb x:Name="PART_MoveThumb"
+                            Grid.Row="1"
+                            Grid.Column="0"
+                            Width="10"
+                            Height="10"
+                            HorizontalAlignment="Left"
+                            Background="{Binding Background,
+                                                 UpdateSourceTrigger=PropertyChanged}"
+                            Cursor="SizeAll"
+                            Focusable="False"
+                            Template="{StaticResource MoveThumbRaisedTemplate}"
+                            Visibility="{Binding Path=IsVisible,
+                                                 Converter={StaticResource VisibilityOfBool}}" />
+
+            <Label Name="IdentifyLabel"
+                   Grid.Row="0"
+                   Grid.RowSpan="3"
+                   Grid.Column="1"
+                   Margin="4, -3, 0, 0"
+                   VerticalAlignment="Top"
+                   Content="{Binding PositionNumber,
+                                     UpdateSourceTrigger=PropertyChanged}" />
+
+            <Ellipse Name="SelectionHalo"
+                     Grid.Row="0"
+                     Width="10"
+                     Height="7"
+                     Margin="0,-4,0,-4"
+                     HorizontalAlignment="Left"
+                     Fill="Transparent"
+                     Stroke="White"
+                     StrokeThickness="1"
+                     Visibility="Collapsed" />
+
+            <ctrl:TagItem x:Name="PART_TagItem"
+                          Grid.Row="2"
+                          Grid.Column="0"
+                          Canvas.Left="{TemplateBinding Canvas.Left}"
+                          Canvas.Top="{TemplateBinding Canvas.Top}"
+                          Width="{Binding WidthInPixels,
+                                          Mode=OneWay}"
+                          Background="{Binding Background,
+                                               UpdateSourceTrigger=PropertyChanged}"
+                          SnapsToDevicePixels="True"
+                          Template="{StaticResource TagItemControlTemplate}"
+                          Visibility="{Binding Path=IsVisible,
+                                               Converter={StaticResource VisibilityOfBool}}">
+                <TextBlock x:Name="PART_TagItemText"
+                           Background="{Binding Background,
+                                                UpdateSourceTrigger=PropertyChanged}"
+                           Foreground="White"
+                           IsHitTestVisible="false"
+                           TextAlignment="Center">
+                    <TextBlock.Style>
+                        <Style TargetType="{x:Type TextBlock}">
+                            <Setter Property="Text"
+                                    Value="{Binding LengthInFrames,
+                                                    Mode=OneWay}" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Clip.ShowDurationInMilliseconds}"
+                                             Value="True">
+                                    <Setter Property="Text"
+                                            Value="{Binding LengthInMilliseconds,
+                                                            Mode=OneWay}" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+
+                <util:DataPiping.DataPipes>
+                    <util:DataPipeCollection>
+                        <util:DataPipe Source="{Binding RelativeSource={RelativeSource AncestorType={x:Type Canvas}},
+                                                        Path=ActualWidth}"
+                                       Target="{Binding Path=GlobalWidthInPixels,
+                                                        Mode=OneWayToSource}" />
+                    </util:DataPipeCollection>
+                </util:DataPiping.DataPipes>
+            </ctrl:TagItem>
+        </Grid>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding IsSelected}"
+                         Value="True">
+                <Setter TargetName="SelectionHalo"
+                        Property="Visibility"
+                        Value="Visible" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding IsPositionOccupied}"
+                         Value="True">
+                <Setter TargetName="IdentifyLabel"
+                        Property="Visibility"
+                        Value="Collapsed" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Clip.IdentifyTags}"
+                         Value="False">
+                <Setter TargetName="IdentifyLabel"
+                        Property="Visibility"
+                        Value="Collapsed" />
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <ControlTemplate x:Key="ClipEventTemplate"
+                     TargetType="{x:Type local:TagTab}">
+        <Border x:Name="PART_Header"
+                Width="{Binding ClipViewModel.FullTrackWidthInPixels}"
+                Height="{TemplateBinding Height}"
+                MinWidth="110"
+                Margin="{Binding ClipViewModel.FrameScrollOffsetInPixels}"
+                HorizontalAlignment="Left"
+                Background="{TemplateBinding Background}"
+                ClipToBounds="False"
+                CornerRadius="14,14,14,14"
+                DockPanel.Dock="Top"
+                Padding="0">
+            <!--
+                <Border.Style>
+                <Style TargetType="Border">
+                <Setter Property="CornerRadius"
+                Value="14,14,14,14" />
+                <Style.Triggers>
+                <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                <Condition Binding="{Binding FirstVisibleFrameIsZero}" Value="True" />
+                <Condition Binding="{Binding LastVisibleFrameIsMaximum}" Value="False" />
+                </MultiDataTrigger.Conditions>
+                <Setter Property="CornerRadius"
+                Value="14,0,0,14" />
+                </MultiDataTrigger>
+                <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                <Condition Binding="{Binding FirstVisibleFrameIsZero}" Value="False" />
+                <Condition Binding="{Binding LastVisibleFrameIsMaximum}" Value="True" />
+                </MultiDataTrigger.Conditions>
+                <Setter Property="CornerRadius"
+                Value="0,14,14,0" />
+                </MultiDataTrigger>
+                <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                <Condition Binding="{Binding FirstVisibleFrameIsZero}" Value="True" />
+                <Condition Binding="{Binding LastVisibleFrameIsMaximum}" Value="True" />
+                </MultiDataTrigger.Conditions>
+                <Setter Property="CornerRadius"
+                Value="14,14,14,14" />
+                </MultiDataTrigger>
+                <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                <Condition Binding="{Binding FirstVisibleFrameIsZero}" Value="False" />
+                <Condition Binding="{Binding LastVisibleFrameIsMaximum}" Value="False" />
+                </MultiDataTrigger.Conditions>
+                <Setter Property="CornerRadius"
+                Value="0,0,0,0" />
+                </MultiDataTrigger>
+                </Style.Triggers>
+                </Style>
+                </Border.Style>
+            -->
+            <ItemsControl Name="EventItemsControl"
+                          ItemTemplate="{StaticResource TagItemDataTemplate}"
+                          ItemsSource="{Binding Path=Tags}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <ctrl:EventCanvas x:Name="PART_EventCanvas"
+                                          Width="{TemplateBinding Width}"
+                                          Height="{TemplateBinding Height}" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+
+                <ItemsControl.ItemContainerStyle>
+                    <Style>
+                        <Setter Property="Canvas.Top"
+                                Value="10" />
+                        <Setter Property="Canvas.ZIndex"
+                                Value="1" />
+                        <Setter Property="Canvas.Left">
+                            <Setter.Value>
+                                <MultiBinding Converter="{StaticResource PhaseToPixelMultiConverter}">
+                                    <Binding Mode="OneWay"
+                                             Path="Start" />
+                                    <Binding Mode="OneWay"
+                                             Path="Clip.FirstVisibleFrame"
+                                             UpdateSourceTrigger="PropertyChanged" />
+                                    <Binding ElementName="PART_Header"
+                                             Mode="OneWay"
+                                             Path="ActualWidth" />
+                                    <Binding />
+                                </MultiBinding>
+                            </Setter.Value>
+                        </Setter>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsSelected,
+                                                           UpdateSourceTrigger=PropertyChanged}"
+                                         Value="True">
+                                <Setter Property="Canvas.ZIndex"
+                                        Value="2" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding IsPositionOccupied,
+                                                           UpdateSourceTrigger=PropertyChanged}"
+                                         Value="True">
+                                <Setter Property="Canvas.Top"
+                                        Value="5" />
+                                <Setter Property="Canvas.ZIndex"
+                                        Value="0" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ItemsControl.ItemContainerStyle>
+            </ItemsControl>
+        </Border>
+    </ControlTemplate>
+</ResourceDictionary>

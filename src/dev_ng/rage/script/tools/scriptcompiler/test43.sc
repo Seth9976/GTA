@@ -1,0 +1,22 @@
+USING "rage_builtins.sch"
+
+ENUM FLAGS
+	BIT0 = 1,
+	BIT1 = 2,
+	BIT2 = 4
+ENDENUM
+
+SCRIPT
+	INT A = 1, B = 2, C = 3
+	PRINTINT(A | B)
+	PRINTSTRING(" = 3\n")
+	PRINTINT(A ^ C)
+	PRINTSTRING(" = 2\n")
+	A &= C
+	PRINTINT(A)
+	PRINTSTRING(" = 1\n")
+
+	FLAGS D = BIT0 + BIT1 + BIT2
+	PRINTINT(ENUM_TO_INT(D))
+	PRINTSTRING(" = 7\n")
+ENDSCRIPT

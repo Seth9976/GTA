@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup />
+  <ItemGroup>
+    <ClInclude Include="element.h" />
+    <ClInclude Include="attribute.h" />
+    <ClInclude Include="utils.h" />
+    <ClInclude Include="versioninfo.h" />
+    <ClInclude Include="settings.h" />
+    <ClInclude Include="streamxml.h" />
+    <ClInclude Include="streamrbf.h" />
+    <ClInclude Include="streamhtml.h" />
+    <ClInclude Include="stream.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="parelement.cpp" />
+    <ClCompile Include="attribute.cpp" />
+    <ClCompile Include="utils.cpp" />
+    <ClCompile Include="versioninfo.cpp" />
+    <ClCompile Include="settings.cpp" />
+    <ClCompile Include="streamxml.cpp" />
+    <ClCompile Include="streamrbf.cpp" />
+    <ClCompile Include="streamhtml.cpp" />
+    <ClCompile Include="parstream.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="attribute.psc" />
+  </ItemGroup>
+</Project>

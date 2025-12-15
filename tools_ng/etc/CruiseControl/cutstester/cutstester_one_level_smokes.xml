@@ -1,0 +1,3 @@
+<cb:scope xmlns:cb="urn:ccnet.config.builder">
+	<cb:scope smoke="cuts" range="$(cs)_$(ce)" smoke_command_line="-output -cutmetricsStart=$(cs) -cutmetricsEnd=$(ce) -runscript=cutscenemetrics -smoketest=codebuilder_stats" duration="$(smoke_duration)">	<cb:include href="$(base_file)"/></cb:scope>
+</cb:scope>

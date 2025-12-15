@@ -1,0 +1,9 @@
+﻿<UserControl x:Class="Rave.FluctuatorEditor.FluctuatorViewer.Curves.CurveView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+	<Canvas>
+		<Path StrokeThickness="{Binding Path=CurveThickness}"
+		      Data="{Binding Path=CurveGeometry}"
+		      Stroke="{Binding Path=Curve.Color}"/>
+	</Canvas>
+</UserControl>

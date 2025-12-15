@@ -1,0 +1,32 @@
+﻿<Grid Name="Root" Width="Auto" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+        xmlns:system="clr-namespace:System;assembly=mscorlib"
+        SnapsToDevicePixels="True" Background="{DynamicResource BackgroundBrush}"
+        DataContext="{Binding}"
+      >
+    <Grid.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="X:\gta5\tools_ng\wildwest\script\3dsMax\UI\Resources\Base.xaml"></ResourceDictionary>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Grid.Resources>
+    <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"></RowDefinition>
+        <RowDefinition Height="Auto"></RowDefinition>
+        <RowDefinition Height="Auto"></RowDefinition>
+    </Grid.RowDefinitions>
+    <Grid.ColumnDefinitions>
+        <ColumnDefinition></ColumnDefinition>
+        <ColumnDefinition></ColumnDefinition>
+    </Grid.ColumnDefinitions>
+    <RadioButton GroupName="RB_ChanMan" Grid.Row="0" Grid.Column="0" Foreground="White" Name="GeometryRB" IsChecked="{Binding Path=ChanManMode}" Margin="4">Geometry</RadioButton>
+    <RadioButton GroupName="RB_ChanMan" Grid.Row="0" Grid.Column="1" Foreground="White" Name="CollisionRB" IsChecked="{Binding Path=ChanManMode}" Margin="4">Collision</RadioButton>
+    <Button Grid.Row="1" Grid.Column="0" Content="Add Channel" Name="AddChannel" />
+    <Button Grid.Row="1" Grid.Column="1" Content="Delete Channel" Name="DeleteChannel"/>
+    <ListBox Grid.Row="2" Grid.ColumnSpan="2" Background="LightGray">
+        <ListBoxItem>Item 1</ListBoxItem>
+        <ListBoxItem>Item 2</ListBoxItem>
+        <ListBoxItem>Item 3</ListBoxItem>
+    </ListBox>
+</Grid>

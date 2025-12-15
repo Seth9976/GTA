@@ -1,0 +1,119 @@
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added 128-bit texture format for the PC and Xenon: grctfA32B32G32R32F </p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>phConstraint::SendToSleep() and Awaken() can now be called to deactivate and reactivate constraints that are in the contact manager's list of active constraints (sleeping constraints stay in the active list but do not update)</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>api changes from current release</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>- added gstSpeedTreeData::SetRenderTargetBillboards()<br>- added gstSpeedTreeInst::SetRotationDifference() <br>- added gstSpeedTreeInst::ComputeLods()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Map returns index of the slot just used.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New function grcSetRenderState; wraps grcState::Set... functions (returns previous value of state for easy restore) and will work properly in the batcher.<br><br>&lt;b<br>&gt;Note that in order to reduce dependencies,</b> debug render code should include only grcore/im.h, not grcore/state.h.  Use grcSetRenderState instead of the various grcState::Set... functions.  Use grcBindTexture(NULL) instead of grcState::SetTexture(0, grcTexture::None);</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Nothing visible, but now state changes should be properly recorded when using the batcher.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added GOTO functionality to scripting language.  Danger!  I will be happy to add a "-nogoto" flag to the compiler if projects want to ban its use.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added version of netConnectionManager::OpenConnection() that takes a single param (the address of the peer).  Using this version immediately puts the connection in the CONNECTED state and doesn't send an opening connect message.<br><br>Added version of netConnectionManager::SetPolicies() that sets the policies for a single connection.<br><br>Added netOpenMessage.  This message is dispatched to all message handlers when a new connection is opened.  This message is only dispatched locally - it is never transmitted across the network.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>All requests for session config are now requests to connect to the host (this is simply a name change with semantic changes to come).<br><br>Changed NetMsg prefix of all net messages to sn (to jibe with the prefix on the session manager classes).<br><br>Enclosed decl of net messages in rage namespace.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>crAnimFrame::DestroyAllDofs() [ADDED]</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added a PostARTMessage to the fragInstNM, this will be the pathway for behaviors to be triggred on NM characters. To get the definition of ART::MessageParams, #include "fragmentnm/messageparams.h", because otherwise getting the defines and includes all straight will be difficult to say the least.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Removed ExitToLca()<br>Removed Enter()<br><br>These 2 functions are now implemented inside BeginTransition() and EndTransition()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>If the path passed to WidgetGroup.FindWidgetsFromPath starts with a \, it will use \ as its path component delimiter instead of /</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>hsmEventQueue::QueueEvent() is now QueueFifo()<br>Added hsmEventQueue::QueueLifo()<br>Removed hsmState::GetEventName()<br>Added hsmContext::GetEventName()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added hsmState::PostEvent() - queues an event in FIFO order to the internal event queue.  This is provided so states can queue events to themselves.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>scrThread::Reset now accepts NULL handle to reset using currently attached program.<br><br>scrThread::GetProgram returns the handle of the currently attached program.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Code that included 'ainav/mesh.h' might need to explicitly include 'ainav/meshiter.h' now.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added:<b><br>audManager::AllocateMemorySlot(</b>int slotNumber, int sizeInBytes<b>);<br>audManager::FreeMemorySlot(</b>int slotNumber<b>);</b><br><br>Modified:<b><br>bool audBank::AddUser(</b>const bool shouldWaitToLoad = false, bool shouldCacheOnHDD = false, <i>int slotIndex = -1</i><b>);<br><br>bool audBank::LoadBank(</b>const char* bankName, const char* assetName, const bool shouldDelayLoad = false, const bool shouldCacheOnHDD = false,<i> int slotIndex = -1</i><b>);</b></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>- added a template parameter (called "_Base") to atDNode and atDList.  The default value is "atDNodeEmptyClass", which is a class that has no members or functions.  This means that, by default, atDNode no longer contains a vtableptr by default.  If you need a virtual destructor, set _Base to be a class that has a virtual destructor (like datBase.)</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>CreateContactMgr() no longer exists and needs no replacement.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added IOMS_DIGITALBUTTON_AXIS mode, similar to newly added IOMS_KEYBOARD_AXIS mode.  It accepts two button indices shifted and OR'd together.  The button indices are a new enumerant in ioPad -- basically BUTTON_INDEX = log2(BUTTON).<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p><b> * * *  I M P O R T A N T   * * *<br></b><br>If you are running a recent (&gt;1838) Xenon SDK, you MUST make changes similar to the following in your copy of rage_skin.fxh:<br><code><br>#if __XENON<br>shared const float4x3 gBoneMtx[48] : WorldMatrixArray : register(vs,c20);<br>#else<br>shared const float4x3 gBoneMtx[48] : WorldMatrixArray;<br>#endif<br></code><br>You may also need to adopt the NO_SKINNING convention I added to the shaders if you run into problems with running out of constant registers.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>hsmEventQueue::QueueFifo() now returns true on success.<br>hsmEventQueue::QueueLifo() now returns true on success.<br><br>hsm_GOTO macro now takes a single param - the state to goto.<br><br>Added hsm_AGOTO to replace the old hsm_GOTO<br><br>Added hsmContext::End() to be symmetric with hsmContext::Start()</p>
+<!--END_BLOCK:API CHANGES-->

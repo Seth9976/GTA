@@ -1,0 +1,106 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.50727</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{4DC5CFF7-809A-428A-95C2-3B059A2A9789}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RageBuildTasks</RootNamespace>
+    <AssemblyName>Rage.Build.Tasks</AssemblyName>
+    <StartupObject>
+    </StartupObject>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <OldToolsVersion>2.0</OldToolsVersion>
+    <UpgradeBackupLocation />
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Interop.XDevkit, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\framework\tools\bin\Interop.XDevkit.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Build.Framework" />
+    <Reference Include="Microsoft.Build.Utilities" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\shared\CommonAssemblyInfo.cs">
+      <Link>CommonAssemblyInfo.cs</Link>
+    </Compile>
+    <Compile Include="AddToPerforce.cs" />
+    <Compile Include="ArchiveLogs.cs" />
+    <Compile Include="BuildEmailsConfigFile.cs" />
+    <Compile Include="BuildSolution.cs" />
+    <Compile Include="CheckOutFile.cs" />
+    <Compile Include="CleanDebugFiles.cs" />
+    <Compile Include="ConsoleExecPS3.cs" />
+    <Compile Include="ConsoleExecXenon.cs" />
+    <Compile Include="CopyFolder.cs" />
+    <Compile Include="CopySolutionBinaries.cs" />
+    <Compile Include="CreateChangelist.cs" />
+    <Compile Include="CreateChangesFile.cs" />
+    <Compile Include="DeleteFromPerforce.cs" />
+    <Compile Include="DeleteOldFolders.cs" />
+    <Compile Include="ExecuteCommand.cs" />
+    <Compile Include="GeneralInfo.cs" />
+    <Compile Include="IncrediBuildAddCommand.cs" />
+    <Compile Include="IncrediBuildDoIt.cs" />
+    <Compile Include="IncrediBuildInit.cs" />
+    <Compile Include="InstallSyntaxEditor.cs" />
+    <Compile Include="MakeZip.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="RagePerforceTaskBase.cs" />
+    <Compile Include="RageTaskBase.cs" />
+    <Compile Include="ReturnTask.cs" />
+    <Compile Include="RevertChangelist.cs" />
+    <Compile Include="SetupEnvironment.cs" />
+    <Compile Include="SubmitPerforce.cs" />
+    <Compile Include="VisualStudioProjectParser.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ps3tmapiInterface\ps3tmapiInterface.vcxproj">
+      <Project>{1ED41EF1-6F31-443B-B478-BA3AACFFBB31}</Project>
+      <Name>ps3tmapiInterface</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RSG.Base\RSG.Base.csproj">
+      <Project>{B7441053-E1C0-47DE-B9B1-3B1E8F1F46EE}</Project>
+      <Name>RSG.Base</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+  <PropertyGroup>
+    <PostBuildEvent>
+    </PostBuildEvent>
+  </PropertyGroup>
+</Project>

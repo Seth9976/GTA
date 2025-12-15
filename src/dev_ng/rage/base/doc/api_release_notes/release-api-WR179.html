@@ -1,0 +1,90 @@
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>The API of the navBuildIncremental changed a lot, so game-level incremental mesh builders will need to be adapted. I'll probably still make some more changes to it first though.<br><br>
+</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Code that #included "ainavigationbuild/sourcermworld.h" may need to #include "ainavigationbuild/sourceobjectfrag.h" instead (or in addition), if it uses navBuildSourceObjectFragInst.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Numerous functions in crAnimation, crAnimFrame, crAnimDof and crAnimTrack deprecated.  <br><br>Anything with a CR???_DEPRECATED prefix will now generate a warning on compilation.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Numerous functions in crBone, crBoneData, crSkeleton and crSkeletonData deprecated.  <br><br>Anything with a CR???_DEPRECATED prefix will now generate a warning on compilation.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>sysMemAllocator::GetAllocator may now be used to retrieve a subheap. If the allocator in question does not have any subheaps, the function returns "this".</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>- Added to crAnimFrame, crAnimDof and its subclasses:<br>void Trash();<br>bool Sanity() const;<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Changed sysSpinCriticalSection::Leave() to sysSpinCriticalSection::Exit() to match the api for sysCriticalSection.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>added audSound::GetClientVariable and audSound::SetClientVariable with overloads for supported types.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>On PC, if -softwaremixing is specified on the command line the audio engine will utilise the built in software mixing rather than DirectSound.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>navMeshBuilder::AddBound() was removed. Replace with navMeshBuilder::GetInputMesh()-&gt;AddBound().</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>navMeshWorldBuilder::AddBoundsFromPhysLevel() doesn't exist anymore. If somebody used it somehow (unlikely), let me know and I'll work something out.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>crFrameFilter::Callback [REMOVED - use FilterDof instead]</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>CreateAndPlaySound() and CreateAndPlaySound_Persistent() now take a (defaulted to NULL) Vector3* immediately after audTracker*.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>crAnimFrame::CompositeBlendN [MODIFIED - parameters have changed]<br>crAnimFrame::BlendN [MODIFIED - parameters have changed]<br><br>crFrameFilter::FilterDofs [ADDED]</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>- Use fragType::Load&lt;fragTypeSubclass&gt;() to load your own subclass of fragType.<br>- To subclass, overload the virtual methods in fragType and fragTune.  You will have to make your own atSingleton of your subclass of fragTune.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added SetRequestedSourceEffectWetMix() and GetRequestedSourceEffectWetMix() to audSoundControl.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New Begin/Continue/EndSharedSampler macros; they are different from the previous ones because they declare "shared" internally, and require a new parameter for the register address.  </p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>sysIpcCreateSema now takes an int, not a bool, to specify the initial state of the semaphore.<br></p>
+<!--END_BLOCK:API CHANGES-->

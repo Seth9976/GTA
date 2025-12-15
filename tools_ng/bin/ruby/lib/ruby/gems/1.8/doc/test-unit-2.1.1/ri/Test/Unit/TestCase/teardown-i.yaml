@@ -1,0 +1,33 @@
+--- !ruby/object:RI::MethodDescription 
+aliases: []
+
+block_params: 
+comment: 
+- !ruby/struct:SM::Flow::P 
+  body: Called after every test method runs. Can be used to tear down fixture information.
+- !ruby/struct:SM::Flow::P 
+  body: "You can add additional teardown tasks by the following code:"
+- !ruby/struct:SM::Flow::VERB 
+  body: "  class TestMyClass &lt; Test::Unit::TestCase\n    def teardown\n      ...\n    end\n\n    teardown\n    def my_teardown1\n      ...\n    end\n\n    teardown\n    def my_teardown2\n      ...\n    end\n\n    def test_my_class\n      ...\n    end\n  end\n"
+- !ruby/struct:SM::Flow::P 
+  body: "Here is a call order:"
+- !ruby/object:SM::Flow::LIST 
+  contents: 
+  - !ruby/struct:SM::Flow::LI 
+    label: "*"
+    body: test_my_class
+  - !ruby/struct:SM::Flow::LI 
+    label: "*"
+    body: my_teardown2
+  - !ruby/struct:SM::Flow::LI 
+    label: "*"
+    body: my_teardown1
+  - !ruby/struct:SM::Flow::LI 
+    label: "*"
+    body: teardown
+  type: :BULLET
+full_name: Test::Unit::TestCase#teardown
+is_singleton: false
+name: teardown
+params: ()
+visibility: public

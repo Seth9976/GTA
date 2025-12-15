@@ -1,0 +1,239 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{29E6A1C6-857C-4D03-AE65-FBC3232ABD5F}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RSG.Pipeline.Automation.Common</RootNamespace>
+    <AssemblyName>RSG.Pipeline.Automation.Common</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <WarningsNotAsError>618</WarningsNotAsError>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <WarningsNotAsError>618</WarningsNotAsError>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <WarningsNotAsError>618</WarningsNotAsError>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.DirectoryServices.AccountManagement" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.ServiceModel.Web" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Batch\ProjectBatcher.cs" />
+    <Compile Include="Batch\ProjectBatchKey.cs" />
+    <Compile Include="Capability.cs" />
+    <Compile Include="CapabilityType.cs" />
+    <Compile Include="Client\WorkerState.cs" />
+    <Compile Include="Client\WorkerStatus.cs" />
+    <Compile Include="ConfigSync.cs" />
+    <Compile Include="Export\ExportProcess.cs" />
+    <Compile Include="Export\ExportState.cs" />
+    <Compile Include="Export\UserExportRequestEventArgs.cs" />
+    <Compile Include="JobDispatch\DispatchGroup.cs" />
+    <Compile Include="JobDispatch\Item.cs" />
+    <Compile Include="JobDispatch\DispatchScheme.cs" />
+    <Compile Include="JobFactories\CodeBuilder2JobFactory.cs" />
+    <Compile Include="Jobs\AssetBuilderJob.cs" />
+    <Compile Include="Jobs\AssetBuilderJobResult.cs" />
+    <Compile Include="Jobs\BaseSmoketestJob.cs" />
+    <Compile Include="Jobs\CodeBuilder2Job.cs" />
+    <Compile Include="Jobs\CodeBuilderJob.cs" />
+    <Compile Include="Jobs\CommandRunnerJob.cs" />
+    <Compile Include="Jobs\CutSceneRPFBuilderJob.cs" />
+    <Compile Include="Jobs\FrameCaptureJob.cs" />
+    <Compile Include="Jobs\IJob.cs" />
+    <Compile Include="Jobs\IJobProcessor.cs" />
+    <Compile Include="Jobs\IJobResult.cs" />
+    <Compile Include="Jobs\IntegratorJob.cs" />
+    <Compile Include="Jobs\IntegratorJobResult.cs" />
+    <Compile Include="Jobs\ISmokeTestCompletedMessage.cs" />
+    <Compile Include="Jobs\ISubmittedChangelist.cs" />
+    <Compile Include="Jobs\Job.cs" />
+    <Compile Include="Jobs\JobData\CommandRunnerJobInfo.cs" />
+    <Compile Include="Jobs\JobExtensions.cs" />
+    <Compile Include="Jobs\JobFactory.cs" />
+    <Compile Include="Jobs\JobPriority.cs" />
+    <Compile Include="Jobs\JobResult.cs" />
+    <Compile Include="Jobs\JobResultFactory.cs" />
+    <Compile Include="Jobs\JobState.cs" />
+    <Compile Include="Jobs\JobSubmissionState.cs" />
+    <Compile Include="Jobs\MapExportJob.cs" />
+    <Compile Include="Jobs\MapExportJobFactory.cs" />
+    <Compile Include="Jobs\ScriptBuilderJob.cs" />
+    <Compile Include="Jobs\SmokeTestMetricsJob.cs" />
+    <Compile Include="Jobs\SmokeTestMonitorOutputJob.cs" />
+    <Compile Include="Jobs\SubmittedChangelistJobResult.cs" />
+    <Compile Include="Labels\TaskLabel.cs" />
+    <Compile Include="Notifications\Alerts\AlertNotificationBase.cs" />
+    <Compile Include="Notifications\Alerts\ExceptionAlertNotification.cs" />
+    <Compile Include="Notifications\Alerts\GeneralAlertNotification.cs" />
+    <Compile Include="Notifications\Alerts\ShutdownAlertNotification.cs" />
+    <Compile Include="Notifications\Alerts\StartupAlertNotification.cs" />
+    <Compile Include="Notifications\BugNotification.cs" />
+    <Compile Include="Notifications\IBugNotification.cs" />
+    <Compile Include="Notifications\EmailNotificationBase.cs" />
+    <Compile Include="Notifications\EmailRedirect.cs" />
+    <Compile Include="Notifications\JobPostNotification.cs" />
+    <Compile Include="Notifications\JobPreNotification.cs" />
+    <Compile Include="ProcessManager.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ServiceModelExtensions\CorsEnabledAttribute.cs" />
+    <Compile Include="Services\IAutomationAdminService.cs" />
+    <Compile Include="Services\IAutomationService.cs" />
+    <Compile Include="Services\IAutomationWorkerAdminService.cs" />
+    <Compile Include="Services\IAutomationWorkerService.cs" />
+    <Compile Include="Services\IFileTransferService.cs" />
+    <Compile Include="Export\UserExportRequest.cs" />
+    <Compile Include="Services\Messages\JobOp.cs" />
+    <Compile Include="Services\Messages\JobResponse.cs" />
+    <Compile Include="Services\Messages\RemoteFile.cs" />
+    <Compile Include="Services\Messages\RemoteFileAvailability.cs" />
+    <Compile Include="Services\Messages\RemoteFileAvailability2.cs" />
+    <Compile Include="Services\Messages\RemoteFileAvailabilityRequest.cs" />
+    <Compile Include="Services\Messages\RemoteFileInfo.cs" />
+    <Compile Include="Services\Messages\RemoteFileRequest.cs" />
+    <Compile Include="Services\Messages\ShutdownType.cs" />
+    <Compile Include="Services\Messages\TransferResponse.cs" />
+    <Compile Include="Bug\BugRecipient.cs" />
+    <Compile Include="Bug\BugRule.cs" />
+    <Compile Include="SmokeTesterAnalysisType.cs" />
+    <Compile Include="Tasks\IDispatchSchemeTask.cs" />
+    <Compile Include="Tasks\IIntegratorTask.cs" />
+    <Compile Include="Tasks\IJobManagedTask.cs" />
+    <Compile Include="Tasks\IMonitoringTask.cs" />
+    <Compile Include="Notifications\IEmailRecipient.cs" />
+    <Compile Include="Tasks\IntegratorTaskStatus.cs" />
+    <Compile Include="Tasks\ITask.cs" />
+    <Compile Include="Tasks\ITimedTask.cs" />
+    <Compile Include="Tasks\MonitoringLocation.cs" />
+    <Compile Include="Tasks\MonitoringTaskBase.cs" />
+    <Compile Include="Tasks\MonitoringTaskStatus.cs" />
+    <Compile Include="Notifications\NotificationRecipient.cs" />
+    <Compile Include="Notifications\NotificationRule.cs" />
+    <Compile Include="Tasks\TaskBase.cs" />
+    <Compile Include="Tasks\TaskPriority.cs" />
+    <Compile Include="Tasks\TaskState.cs" />
+    <Compile Include="Tasks\TaskStatus.cs" />
+    <Compile Include="Tasks\TimedTaskBase.cs" />
+    <Compile Include="Tasks\TimedTaskSchedule.cs" />
+    <Compile Include="Tasks\TimedTaskStatus.cs" />
+    <Compile Include="BuildToken\BuildToken.cs" />
+    <Compile Include="BuildToken\BuildTokenHelper.cs" />
+    <Compile Include="Triggers\ChangelistTrigger.cs" />
+    <Compile Include="Triggers\FilesTrigger.cs" />
+    <Compile Include="Triggers\IChangelistTrigger.cs" />
+    <Compile Include="Triggers\ICommandStringTrigger.cs" />
+    <Compile Include="Triggers\IFilesTrigger.cs" />
+    <Compile Include="Triggers\IHasDescription.cs" />
+    <Compile Include="Triggers\IHasUsername.cs" />
+    <Compile Include="Triggers\IMultiTrigger.cs" />
+    <Compile Include="Triggers\IHasCommand.cs" />
+    <Compile Include="Triggers\ITrigger.cs" />
+    <Compile Include="Triggers\IUserRequestTrigger.cs" />
+    <Compile Include="Triggers\MultiTrigger.cs" />
+    <Compile Include="Triggers\TimedTrigger.cs" />
+    <Compile Include="Triggers\Trigger.cs" />
+    <Compile Include="Triggers\TriggerFactory.cs" />
+    <Compile Include="Triggers\TriggerHelper.cs" />
+    <Compile Include="Triggers\UserRequestTrigger.cs" />
+    <Compile Include="Bug\IBugRecipient.cs" />
+    <Compile Include="Utils\CommonFuncs.cs" />
+    <Compile Include="Notifications\JobNotificationBase.cs" />
+    <Compile Include="Notifications\IEmailNotification.cs" />
+    <Compile Include="Utils\SettingsXml.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\..\..\..\..\..\3rdparty\dev\cli\P4.Net\src\P4API\P4API.csproj">
+      <Project>{4706B526-42F0-420E-9CF2-B0AB775C8E47}</Project>
+      <Name>P4API</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Base.Configuration\RSG.Base.Configuration.csproj">
+      <Project>{7FF0F5E8-A94B-49A4-B659-9E3E5FC34CF7}</Project>
+      <Name>RSG.Base.Configuration</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Base\RSG.Base.csproj">
+      <Project>{B7441053-E1C0-47DE-B9B1-3B1E8F1F46EE}</Project>
+      <Name>RSG.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Interop.Bugstar\RSG.Interop.Bugstar.csproj">
+      <Project>{abef8fcc-bb7e-4498-9fb4-a0e5126e2545}</Project>
+      <Name>RSG.Interop.Bugstar</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Platform\RSG.Platform.csproj">
+      <Project>{275acb60-6c3d-4bf1-a0e0-ea2475e3f2b4}</Project>
+      <Name>RSG.Platform</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.SourceControl.Perforce\RSG.SourceControl.Perforce.csproj">
+      <Project>{85D9F36D-4706-4D3E-9C4B-D7FB4A7A830D}</Project>
+      <Name>RSG.SourceControl.Perforce</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\ui\libs\RSG.Base.Editor\RSG.Base.Editor.csproj">
+      <Project>{bc3cd024-c941-417b-895b-a4ac8679f4e4}</Project>
+      <Name>RSG.Base.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Interop.Incredibuild\RSG.Interop.Incredibuild.csproj">
+      <Project>{5df85f3f-a738-48ae-b429-62db6a7d66a8}</Project>
+      <Name>RSG.Interop.Incredibuild</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RSG.Pipeline.Content\RSG.Pipeline.Content.csproj">
+      <Project>{28af7948-04dc-46bd-a276-0cd96eb67be9}</Project>
+      <Name>RSG.Pipeline.Content</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RSG.Pipeline.Core\RSG.Pipeline.Core.csproj">
+      <Project>{33E5B420-02EA-4A0D-A642-A098A055413D}</Project>
+      <Name>RSG.Pipeline.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RSG.Pipeline.Services\RSG.Pipeline.Services.csproj">
+      <Project>{4AF854CD-9D6A-475A-8FD8-11CFCFEE76BF}</Project>
+      <Name>RSG.Pipeline.Services</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RSG.SceneXml\RSG.SceneXml.csproj">
+      <Project>{E4058F19-0739-47BB-BAAE-FC094C7EC4A9}</Project>
+      <Name>RSG.SceneXml</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RSG.Statistics.Common\RSG.Statistics.Common.csproj">
+      <Project>{35ae14cc-a3d8-4596-a3e6-cc647abd885a}</Project>
+      <Name>RSG.Statistics.Common</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PostBuildEvent>CALL $(RS_TOOLSROOT)\wildwest\script\dos\CopyMaxAssemblies.bat $(SolutionName) $(TargetPath) x64 $(MAX_DEPLOY) $(TargetFileName)</PostBuildEvent>
+  </PropertyGroup>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

@@ -1,0 +1,36 @@
+﻿<tasks xmlns:cb="urn:ccnet.config.builder">	
+	<cb:scope
+		script_tools_folder	="$(drive_alias)\$(game)\script\$(scriptbranch)\"
+		script_compiler		  ="$(RS_TOOLSBIN)\RageScriptEditor\ragScriptCompiler.exe"
+		build_timeout		    ="0">
+
+		<modificationWriter pendingFilename = "modificationsPending.xml" logDir=".\buildlogs" postScript="$(RS_TOOLSROOT)\script\util\cruisecontrol\post_log_project_state.bat" postArgs="$(projectname_dev)" />
+
+		<exec>
+			<executable>ruby</executable>
+			<buildArgs>$(RS_TOOLSROOT)\lib\util\perforce\p4_sync.rb $(toolp4root)/...#head</buildArgs>
+			<abortOnFail>false</abortOnFail>
+			<description>Syncing tools</description>
+		</exec>
+
+		<exec 	executable="cmd.exe" 
+			buildArgs="/C dir $(project_file)"  
+			description="Checking project Exists"
+			abortOnFail="true"/>
+
+		<exec>
+			<executable>$(script_compiler)</executable>
+			<buildArgs>$(project_file) -clean -config="$(build_config)"</buildArgs>
+			<buildTimeoutSeconds>$(build_timeout)</buildTimeoutSeconds>
+			<abortOnFail>false</abortOnFail>
+			<description>Compiling Script</description>
+			<environment>
+				<variable>
+					<name>RAGE_DIR</name>
+					<value>$(rage_dir)</value>
+				</variable>
+			</environment>
+		</exec>	
+
+	</cb:scope>
+</tasks>

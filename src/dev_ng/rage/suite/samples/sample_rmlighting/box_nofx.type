@@ -1,0 +1,21 @@
+Version: 103
+ShadingGroup {
+  ShadingGroup {
+	Count 1
+	Shaders 2 {
+	  default.shadert 1 __test_tgt
+	  default.shadert 1 floor.tex
+	}
+  }
+}
+LodGroup {
+	mesh {
+		high box.mesh 9999
+		med none 0
+		low none 0
+		vlow none 0
+		radius 20
+	}
+}
+skel none
+edge none

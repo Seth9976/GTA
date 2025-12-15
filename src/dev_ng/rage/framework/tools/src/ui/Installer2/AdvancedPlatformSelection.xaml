@@ -1,0 +1,144 @@
+﻿<rsg:RsWindow x:Class="Installer.AdvancedPlatformSelection"
+              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:rsg="http://schemas.rockstargames.com/2013/xaml/editor"
+              Title="Advanced Platform Selection"
+              Width="570"
+              Height="185"
+              CanCloseWindowWithButton="True"
+              CanMaximiseWindow="False"
+              CanMinimiseWindow="False"
+              DontDelayGlow="True"
+              SizeToContent="WidthAndHeight"
+              SnapsToDevicePixels="True"
+              UseLayoutRounding="True"
+              WindowStartupLocation="CenterOwner">
+
+    <rsg:RsWindow.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+    </rsg:RsWindow.Resources>
+
+
+    <Grid Margin="0,5,0,0"
+          Grid.IsSharedSizeScope="True">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <DockPanel Name="HeaderRow"
+                   Grid.Row="0"
+                   Width="Auto"
+                   Margin="8,0,8,0"
+                   HorizontalAlignment="Left"
+                   LastChildFill="False">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"
+                                      SharedSizeGroup="BranchNameColumn" />
+                </Grid.ColumnDefinitions>
+            </Grid>
+            <ItemsControl BorderBrush="{rsg:ThemeResource ItemsBorderKey}"
+                          BorderThickness="0,0,1,0"
+                          ItemsSource="{Binding SelectedProject.TargetHeaders}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"
+                                                  SharedSizeGroup="TargetNameColumn" />
+                            </Grid.ColumnDefinitions>
+                            <Border BorderBrush="{rsg:ThemeResource ItemsBorderKey}"
+                                    BorderThickness="1,1,0,0"
+                                    Padding="5,5,20,5">
+                                <TextBlock Text="{Binding Name}" />
+                            </Border>
+                        </Grid>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </DockPanel>
+
+        <ItemsControl Grid.Row="1"
+                      Margin="8,0,8,0"
+                      HorizontalAlignment="Left"
+                      BorderBrush="{rsg:ThemeResource ItemsBorderKey}"
+                      BorderThickness="0,0,1,1"
+                      ItemsSource="{Binding SelectedProject.Branches}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <StackPanel />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <DockPanel LastChildFill="False">
+                        <Grid DockPanel.Dock="Left">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"
+                                                  MaxWidth="100"
+                                                  SharedSizeGroup="BranchNameColumn" />
+                            </Grid.ColumnDefinitions>
+                            <Border BorderBrush="{rsg:ThemeResource ItemsBorderKey}"
+                                    BorderThickness="1,1,0,0">
+                                <TextBlock Margin="5,0,20,0"
+                                           VerticalAlignment="Center"
+                                           Text="{Binding Key}" />
+                            </Border>
+                        </Grid>
+
+                        <ItemsControl ItemsSource="{Binding Targets}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <StackPanel Orientation="Horizontal" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"
+                                                              SharedSizeGroup="TargetNameColumn" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <Border BorderBrush="{rsg:ThemeResource ItemsBorderKey}"
+                                                BorderThickness="1,1,0,0"
+                                                Padding="0,5,0,5">
+                                            <Grid>
+                                                <CheckBox HorizontalAlignment="Center"
+                                                          VerticalAlignment="Center"
+                                                          IsChecked="{Binding IsEnabled}"
+                                                          Visibility="{Binding NotReadOnly,
+                                                                               Converter={StaticResource BooleanToVisibilityConverter}}" />
+
+                                                <TextBlock HorizontalAlignment="Center"
+                                                           VerticalAlignment="Center"
+                                                           Text="N/A"
+                                                           Visibility="{Binding IsReadOnly,
+                                                                                Converter={StaticResource BooleanToVisibilityConverter}}" />
+
+                                            </Grid>
+                                        </Border>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </DockPanel>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <Button Grid.Row="2"
+                Margin="0,8,8,8"
+                HorizontalAlignment="Right"
+                IsDefault="True"
+                Click="Button_Click"
+                Content="OK" />
+    </Grid>
+</rsg:RsWindow>

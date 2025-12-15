@@ -1,0 +1,702 @@
+
+@@Overview
+* Origin Of Module Name *
+Rmcore stands for "Retained Mode CORE".
+
+* Overview *
+The rmcore module is generally used as a high level interface to rage's model rendering functionality.  It provides the concept of an rmcDrawable, which can be thought of as a "renderable entity".  This entity facilitates many of the features often need by game code for a renderable object.  There are facilities available to assist in determining LOD (Level of Detail), rendering at a specified LOD, frustum culling, rendering of standard models, rendering of skinned models, and rendering of hierarchical non-skinned models (i.e. a segmented robot).
+
+No state data is stored within an rmcDrawable entity.  This was done so that a drawable can instanced -- everything needed to render a particular instance of a drawable is passed in at the various Draw() methods.  A drawable does contain a set of "Local" shader variables, which may some people may interpret as state data.  However, the Local variable group of a drawable can be easily instanced in higher level code, and every draw call of a renderable takes a pointer to a set of Local variables.
+
+Also provided in the rmcore module is a parser for loading in data relating to a renderable entity.  An entity is generally represented within a single .type file.  This .type file contains information such as the models to load for each LOD, the shaders to use, and the culling information available for the entity.  The rmcTypeFileParser class represents an extensible type file loader.  It allows for other higher level code to append additional assets to be associated with any given entity.  An example of this would be adding a set of bound files to use, a list of available animations to load, edge models required for shadow volumes, etc.  This is all handled by registering key tags and callbacks to make as each section is hit.  As RAGE standardizes on a standard parsing solution, this format will probably change.  However, the concept of one centralized, expandable entity loading solution will probably remain.
+
+
+@@Components
+Here's a table listing the primary components of this module.
+
+@@Relationships
+Insert text with inheritance and dependency info for the
+classes in this library.  Ideally, include UML diagrams
+(as a GIF) followed by any additional explanations.
+
+##BEGIN COMMAND-LINE-SECTION is automatically generated - do not edit this section!
+##END COMMAND-LINE-SECTION is automatically generated - do not edit this section!
+
+@@Working Examples
+##BEGIN SAMPLES-SECTION is automatically generated - do not edit this section!
+@@Drawable Sample
+<GROUP Working Examples>
+
+This sample shows how to load and draw a skinned character.
+The sample is broken into several steps:
+1. Allocate and load our drawable instance.
+2. Initialize our skeleton.
+3. Render our character.
+
+* Allocate and load our drawable instance. *
+The first thing we do is allocate our <c>rmcDrawable</c> instance.
+<CODE>
+
+m_Drawable = NULL;
+m_TexDict = NULL;
+const char *rscName = "resourceTest";
+m_DefragCounter = 0;
+
+const char *drwExt = "#dr";
+const char *tdExt = "#td";
+if (PARAM_rscLoad.Get() && PARAM_rscBuild.Get())
+Quitf("Cannot have both -rscLoad and -rscBuild on the command line at the same time");
+
+if (PARAM_rscLoad.Get()) {
+PARAM_rscLoad.GetParameter(rscName);
+Displayf("Loading resource heap from '%s'",rscName);
+pgRscBuilder::LoadDefragmentable(m_TexDict,rscName,tdExt,grcTexture::RORC_VERSION);
+if (m_TexDict) {
+DEFRAG.AddClient(this,m_TexDict);
+if (PARAM_testdefrag.Get()) {
+pgRscBuilder::TestDefrag(m_TexDict);
+pgRscBuilder::TestDefrag(m_TexDict);
+}
+pgDictionary<grcTexture>::SetCurrent(m_TexDict);
+}
+
+pgRscBuilder::LoadDefragmentable(m_Drawable,rscName,drwExt,rmcDrawable::RORC_VERSION);
+
+if (m_TexDict)
+pgDictionary<grcTexture>::SetCurrent(NULL);
+
+if (!m_Drawable)
+Quitf("Resource file %s file not found",rscName);
+DEFRAG.AddClient(this,m_Drawable);
+if (PARAM_testdefrag.Get()) {
+pgRscBuilder::TestDefrag(m_TexDict);
+// Do it twice so we can assume it will work N times :-)
+pgRscBuilder::TestDefrag(m_Drawable);
+pgRscBuilder::TestDefrag(m_Drawable);
+// And then keep doing it periodically forever even while it's in use.
+m_DefragCounter = 100;
+}
+}
+else {
+m_Drawable = new rmcDrawable();
+
+</CODE>
+Now we load the drawable.
+<CODE>
+
+if( !m_Drawable->Load(GetFileName(0)) )
+Quitf( "Couldn't load file '%s%s'!", ASSET.GetPath(), GetFileName(0) );
+// m_Drawable->Optimize();
+}
+
+</CODE>
+
+
+* Initialize our skeleton. *
+The drawable will have already loaded the skeleton data if it
+was specified in the .type file, but we still have to create a skeleton
+instance.
+<CODE>
+
+int numBones = 64;
+crSkeletonData *skeldata = m_Drawable->GetSkeletonData();
+if (skeldata)
+{
+numBones = skeldata->GetNumBones();
+m_Skeleton = new crSkeleton(numBones);
+
+m_Skeleton->Init(*skeldata,NULL);
+
+</CODE>
+In case we want to play animations on the skeleton, load an animation file
+<CODE>
+
+if ( PARAM_anim.Get() )
+{
+const char *filename = "";
+PARAM_anim.Get(filename);
+m_Anim = crAnimation::AllocateAndLoad(filename);
+}
+else {
+m_Anim = 0;
+}
+}
+else {
+m_Skeleton = 0;
+m_Anim = 0;
+}
+</CODE>
+If we want an animation, update it here
+Note : We don't want to update the animation if vertex normals are being drawn, so the animation resumes from the
+frame when the draw normalss button was pressed.
+<CODE>
+
+if ( m_UpdateAnim )
+{
+m_FrameTimer += TIME.GetSeconds() * m_PlaybackRate;
+}
+if ( m_Anim )
+{
+crAnimFrame frameBuf;
+frameBuf.InitCreateBoneAndMoverDofs(m_Skeleton->GetSkeletonData(), false);
+m_Anim->CompositeFrame(fmodf(m_Anim->Convert30FrameToTime(m_FrameTimer), m_Anim->GetDuration()), frameBuf);
+frameBuf.Pose(*m_Skeleton);
+}
+
+m_Center.Identity();
+
+</CODE>
+If we want to update orientation, do it here
+<CODE>
+
+if ( m_AutoDolly ) {
+m_RotateTimer += TIME.GetSeconds();
+}
+m_Center.RotateLocalY( Wrap(m_RotateTimer * m_RotateRate, 0.f, 2.f * PI) );
+
+</CODE>
+If we want to update position, do it here
+<CODE>
+
+if ( m_AutoSlide ) {
+m_SlideTimer += TIME.GetSeconds();
+}
+m_Center.d.x = m_Drawable->GetLodGroup().GetCullRadius() * 2.0f * sinf(m_SlideTimer * m_SlideRate.x);
+m_Center.d.z = m_Drawable->GetLodGroup().GetCullRadius() * 2.0f * -sinf(m_SlideTimer * m_SlideRate.z);
+m_Center.d.y = m_Drawable->GetLodGroup().GetCullRadius() * sinf(m_SlideTimer * m_SlideRate.y);
+
+if (PARAM_center.Get()) {
+m_Center.d = -m_Drawable->GetLodGroup().GetCullSphere();
+}
+
+
+m_Center.d += m_Fudge;
+
+</CODE>
+If we have a skeleton, inform it of it's new position & update all child bones
+<CODE>
+
+if ( m_Skeleton ) {
+m_Skeleton->SetParentMtx(&m_Center);
+m_Skeleton->Update();
+}
+}
+
+void InitCamera()
+{
+m_OrthoCam.InitViews();
+InitSampleCamera(m_Fudge + Vector3(0.f, 2.5f, -5.f), m_Fudge);
+}
+void DrawClient()
+{
+grcEffectGlobalVar debugShader = grcEffect::LookupGlobalVar("debugShader", false);
+if (debugShader)
+grcEffect::SetGlobalVar(debugShader,m_DebugShader);
+
+#if __PFDRAW
+if(m_Skeleton)
+m_Skeleton->ProfileDraw(0.05f);
+if(m_Drawable)
+m_Drawable->ProfileDraw(m_Skeleton, &m_Center);
+
+const Matrix34 & cameraMtx = GetCamMgr().GetWorldMtx();
+GetRageProfileDraw().SendDrawCameraForServer(cameraMtx);
+GetRageProfileDraw().Render();
+#endif
+
+m_DrawableDraw = 0.0f;
+m_TotalRenderInstances = m_NumRenderInstancesX * m_NumRenderInstancesY * m_NumRenderInstancesZ;
+
+if (m_BlitTest)
+{
+// Render using the first technique defined in the file.
+PUSH_DEFAULT_SCREEN();
+typedef bool grcDepthTest;
+grcState_PUSH(DepthTest,false);
+grmShader &anyShader = m_Drawable->GetShaderGroup().GetShader(0);
+for (int passes=0; passes<m_BlitTest; passes++) {
+if (anyShader.BeginDraw(grmShader::RMC_DRAW,true)) {
+anyShader.Bind(0);
+grcBegin(drawTriStrip,4);
+grcColor4f(1,1,1,1);
+grcNormal3f(0,1,0);
+grcTexCoord2f(0,0);
+grcVertex2i(0,0);
+grcTexCoord2f(0,1);
+grcVertex2i(0,GRCDEVICE.GetHeight());
+grcTexCoord2f(1,0);
+grcVertex2i(GRCDEVICE.GetWidth(),0);
+grcTexCoord2f(1,1);
+grcVertex2i(GRCDEVICE.GetWidth(),GRCDEVICE.GetHeight());
+grcEnd();
+anyShader.UnBind();
+anyShader.EndDraw();
+}
+}
+grcState_POP(DepthTest);
+POP_DEFAULT_SCREEN();
+}
+else
+{
+grcLightGroup group1 = m_Lights, group2 = m_Lights;
+group1.SetColor(0, 1,0,0);
+group2.SetColor(0, 0,1,0);
+
+for (int x=0;x<m_NumRenderInstancesX;x++)
+{
+for (int y=0;y<m_NumRenderInstancesY;y++)
+{
+for (int z=0;z<m_NumRenderInstancesZ;z++)
+{
+if (m_PerObjectLighting)
+grcState::SetLightingGroup((x+y+z)&1? group2 : group1);
+Vector3 pos(x*m_RenderDistance.x,y*m_RenderDistance.y,z*m_RenderDistance.z);
+
+// setup position of drawable:
+if (m_NumRenderInstancesX>1 || m_NumRenderInstancesY>1 || m_NumRenderInstancesZ>1)
+{
+if (m_Drawable->GetSkeletonData())
+{
+for (int i=0;i<m_Skeleton->GetBoneCount();i++)
+{
+m_Skeleton->GetGlobalMtx(i).d+=pos;
+}
+}
+m_Center.d+=pos;
+}
+
+</CODE>
+
+
+* Render our character. *
+First we do a visibility check versus the view frustum.  If it
+is visible, the level of detail is returned in <c>lod</c>.
+<CODE>
+
+if (m_Drawable->IsVisible(m_Center,*grcViewport::GetCurrent(),lod)) {
+
+</CODE>
+Here we set the texture LOD based on the character's distance
+from the viewer.
+<CODE>
+
+float zDist = GetCamMgr().GetWorldMtx().d.Mag();
+grcTextureFactory::GetInstance().SetTextureLod(zDist);
+
+
+if (!m_DrawUsingCommandBuffers)
+{
+</CODE>
+Draw the character.
+<CODE>
+
+sysTimer drawableDraw;
+for (int bucket=0; bucket<NUM_BUCKETS; bucket++)
+if (GetBucketEnable(bucket) && (m_Drawable->GetBucketMask(lod) & (1 << bucket)))
+{
+// bool bDrawSkinned = m_Drawable->GetLodGroup().GetLodModel0(lod).GetSkinFlag();
+
+if (m_Drawable->GetSkeletonData() /* && bDrawSkinned*/)
+m_Drawable->DrawSkinned(*m_Skeleton,bucket,lod);
+else
+m_Drawable->Draw(m_Center,bucket,lod);
+}
+m_DrawableDraw += drawableDraw.GetMsTime();
+</CODE>
+
+
+@@Level Sample Sample
+<GROUP Working Examples>
+
+This sample shows how to load and draw a simple level
+
+
+@@RDR2 Level Sample Sample
+<GROUP Working Examples>
+
+This sample shows how to load and draw a simple level
+
+
+@@Rendertarget Sample
+<GROUP Working Examples>
+
+This sample how to create and use rendertargets.
+The sample is broken into several steps:
+1. Create any rendertargets you need.
+2. Register your custom rendertargets with the texture dictionary.
+3. Load any models that use that render target.
+4. Unlock the rendertarget
+5. Render everything that needs that particular render target
+
+* Create any rendertargets you need. *
+We want to reuse this rendertarget as a texture, so we are specifying a unique
+name that does not exist on disk.
+<CODE>
+
+m_RenderTgtImage = grcTextureFactory::GetInstance().CreateRenderTarget("__test_tgt",
+grcrtPermanent, 256, 256, 32);
+
+// Create a depth buffer -- Currently, a custom depth buffer is ONLY required due to
+//	current API.  This will soon be optional if you would rather use the default depth buffer
+m_RenderTgtDepth = grcTextureFactory::GetInstance().CreateRenderTarget("__test_depth",
+grcrtDepthBuffer, 256, 256, 32);
+
+</CODE>
+
+
+* Register your custom rendertargets with the texture dictionary. *
+Any further requests to load a texture with a filename matching what you pass in, will
+automatically receive a pointer to the rendertarget.
+<CODE>
+
+
+</CODE>
+For this sample, we're only going to register our simple render target image
+<CODE>
+
+grcTextureFactory::GetInstance().RegisterTextureReference(m_RenderTgtImage->GetName(), m_RenderTgtImage);
+
+</CODE>
+
+
+* Load any models that use that render target. *
+If loading from a .type file that contains texture file
+names, any texture filenames matching the custom name you registered will automatically
+link to the custom rendertarget.
+<CODE>
+
+
+</CODE>
+This model is used to render into our rendertarget
+<CODE>
+
+m_DrawableA = new rmcDrawable();
+if( !m_DrawableA->Load(GetFileName(0)) )
+Quitf( "Couldn't load file '%s%s'!", ASSET.GetPath(), GetFileName(0) );
+
+</CODE>
+This model knows about the rendertarget due to the fact that one of the
+textures it tries to laod is called "__test_tgt".
+<CODE>
+
+m_DrawableB = new rmcDrawable();
+if( !m_DrawableB->Load(GetFileName(1)) )
+Quitf( "Couldn't load file '%s%s'!", ASSET.GetPath(), GetFileName(1) );
+</CODE>
+We're currently using our custom depth target; we also support depth-only
+rendering, but only on Xenon; in that case, mask all color writes.
+<CODE>
+
+if (m_DepthOnly)
+grcState::SetColorWrite(grccwNone);
+grcTextureFactory::GetInstance().LockRenderTarget(0, m_DepthOnly? NULL : m_RenderTgtImage, m_RenderTgtDepth);
+
+// Step #5. Render whatever you need into the rendertarget
+</CODE>
+We're going to make sure the target is cleared first
+Do not clear color target if we're doing depth-only rendering.
+<CODE>
+
+GRCDEVICE.Clear(!m_DepthOnly,Color32(50,50,50),true,1.0f,0);
+
+// Force a better nearclip so we can see the depth render target
+grcViewport::GetCurrent()->SetNearClip(1.0f);
+
+</CODE>
+We're using a custom camera for our rendertarget, so we need to store the current camera's settings
+<CODE>
+
+Matrix34 mtx(M34_IDENTITY);
+mtx.d.y = 1.f;
+mtx.d.z = 1.5f;
+mtx.RotateFullY(TIME.GetElapsedTime() * 0.4f);	// Spin camera
+Matrix34 oldCam(grcViewport::GetCurrent()->GetCameraMtx());
+grcViewport::GetCurrent()->SetCameraMtx(mtx);
+
+</CODE>
+Render our model A into the render target.  See sample_drawable for more info on how
+to render a drawable
+<CODE>
+
+Matrix34 center;
+center.Identity();
+u8 lod;
+if (m_DrawableA->IsVisible(center,*grcViewport::GetCurrent(),lod)) {
+float zDist = GetCamMgr().GetWorldMtx().d.Mag();
+grcTextureFactory::GetInstance().SetTextureLod(zDist);
+for (int bucket=0; bucket<NUM_BUCKETS; bucket++) {
+if (GetBucketEnable(bucket)) {
+if (m_DrawableA->GetSkeletonData()) {
+m_DrawableA->DrawSkinned(*m_SkeletonA,bucket,lod);
+}
+else {
+m_DrawableA->Draw(center,bucket,lod);
+}
+}
+}
+}
+
+</CODE>
+
+
+* Unlock the rendertarget *
+This also makes the rendertarget ready for use in a model
+<CODE>
+
+grcTextureFactory::GetInstance().UnlockRenderTarget(0);
+
+</CODE>
+If doing depth-only, turn color write back on again now that we have a valid color target.
+Note that the animation on the cube will freeze when doing depth-only rendering because
+the color target is no longer getting updated.
+<CODE>
+
+if (m_DepthOnly)
+grcState::SetColorWrite(grccwRGBA);
+
+</CODE>
+Restore any cameras previously screwed with
+<CODE>
+
+grcViewport::GetCurrent()->SetCameraMtx(oldCam);
+
+</CODE>
+
+
+* Render everything that needs that particular render target *
+Here, we'll render model B, since it is assumed that model B will use
+the modified render target as a texture.  Again, nothing new here -- this code
+is the same as sample_drawable
+<CODE>
+
+if (m_DrawableB->IsVisible(center,*grcViewport::GetCurrent(),lod)) {
+float zDist = GetCamMgr().GetWorldMtx().d.Mag();
+grcTextureFactory::GetInstance().SetTextureLod(zDist);
+for (int bucket=0; bucket<NUM_BUCKETS; bucket++) {
+if (GetBucketEnable(bucket)) {
+if (m_DrawableB->GetSkeletonData()) {
+m_DrawableB->DrawSkinned(*m_SkeletonB,bucket,lod);
+}
+else {
+m_DrawableB->Draw(center,bucket,lod);
+}
+}
+}
+}
+</CODE>
+
+
+@@Resource Sample
+<GROUP Working Examples>
+
+This sample demonstrates how to create resourced models and load and render
+them asynchronously.
+The sample is broken into several steps:
+1. Build a resource heap.
+2. Set up the streaming information.
+3. page in our drawable.
+4. see if our drawable has paged in.
+5. draw our drawable to the screen.
+6. page out our drawable.
+
+* Build a resource heap. *
+Begin a heap, specifying the largest we ever expect this object
+to be up-front.
+<CODE>
+
+pgRscBuilder::BeginBuild(pass?true:false,4 * 1024 * 1024);
+
+</CODE>
+Always make sure your toplevel object is the first thing you allocate
+after beginning the build
+<CODE>
+
+SampleDrawable *sd = new SampleDrawable(meshName);
+
+</CODE>
+Save the build out to disc, but only on the second pass.
+DeclareStruct is responsible for performing byte swapping and pointer rebasing.
+<CODE>
+
+if (pass == 1) {
+datTypeStruct s;
+sd->DeclareStruct(s);
+pgRscBuilder::SaveBuild(meshName, "#dr", VERSION);
+}
+else {
+</CODE>
+Remove the original object (this also now frees the heap memory if it was a toplevel pointer)
+<CODE>
+
+delete sd;
+}
+
+</CODE>
+Shut down the build
+<CODE>
+
+pgRscBuilder::EndBuild(sd);
+}
+
+Displayf("Streaming from '%s'",meshName);
+
+</CODE>
+
+* Set up the streaming information. *
+By now we're guaranteed to have a valid resource heap.
+Set up the streaming information.  Opening a streamable file is synchronous
+on some configurations so do it ahead of time.
+<CODE>
+
+AssertVerify(pgRscBuilder::OpenStream(meshName,"#dr",VERSION,m_Info));
+
+</CODE>
+The model is not currently loaded.
+<CODE>
+
+m_Drawable = NULL;
+
+</CODE>
+
+* page in our drawable. *
+Verify we don't already have it (for clarity).
+<CODE>
+
+Assert(!m_Drawable);
+
+</CODE>
+Schedule the streaming operation (will return immediately).
+<CODE>
+
+AssertVerify(pgRscBuilder::ContinueStream(m_Info,m_Map));
+
+</CODE>
+
+* see if our drawable has paged in. *
+Here we check to see if the operation is complete.
+<CODE>
+
+bool blockUntilComplete = false;
+bool closeHandleWhenDone = false;
+return pgRscBuilder::EndStream(m_Drawable, m_Info, m_Map, blockUntilComplete, closeHandleWhenDone, "sample resource");
+
+</CODE>
+
+* draw our drawable to the screen. *
+Verify that the model is in fact available
+<CODE>
+
+Assert(m_Drawable);
+
+</CODE>
+Tell the drawable to render itself
+<CODE>
+
+m_Drawable->Draw();
+
+</CODE>
+
+* page out our drawable. *
+Mark the model as unavailable.
+<CODE>
+
+m_Drawable = NULL;
+
+</CODE>
+
+
+@@Shader Performance Sample Sample
+<GROUP Working Examples>
+
+
+@@ShaderVariables Sample
+<GROUP Working Examples>
+
+This sample shows how to utilize the shader variables, in particular, local variables.
+In this example, we have a model with two textures - an undamaged face and a damaged
+face.  A simple shader exists that blends between the two textures based on the amount
+of damage applied.  The default assets are old ps2 assets, and the damaged texture is
+programmer art, so don't judge the visuals based on beauty :)
+The sample is broken into several steps:
+1. Load our drawable as usual
+2. Lookup the shader variables we care about
+3. Store the value to use in the variable
+4. Render our character as usual
+
+* Load our drawable as usual *
+See the sample_drawable example for details
+<CODE>
+
+
+</CODE>
+
+* Lookup the shader variables we care about *
+In this example, we are only looking for a variable named "damage",
+and this variable is local to the shader.
+<CODE>
+
+m_DamageId = m_Drawable->GetShaderGroup().LookupVar("Damage");
+</CODE>
+
+* Store the value to use in the variable *
+
+* Render our character as usual *
+See the sample_drawable example for details
+<CODE>
+
+
+</CODE>
+
+
+@@SwapTexDict Sample
+<GROUP Working Examples>
+
+This sample shows how to swap between different texture dictionaries on a drawable.
+The sample is broken into several steps:
+1. Load our drawable as usual
+2. Load the alternative texture dictionaries.
+3. Render our character as usual
+
+* Load our drawable as usual *
+See the sample_drawable example for details
+One thing we do differently here is turn on automatic texture dictionary
+generation so that we have something to swap with!
+<CODE>
+
+grmShaderGroup::SetAutoTexDict(true);
+
+</CODE>
+
+* Load the alternative texture dictionaries. *
+
+* Render our character as usual *
+See the sample_drawable example for details
+<CODE>
+
+
+</CODE>
+
+
+@@Vertex / Index Buffer Sample Sample
+<GROUP Working Examples>
+
+This sample shows how to draw primitives using vertex and index buffers.
+The sample is broken into several steps:
+1. Set up a vertex format.
+2. Create a vertex buffer and fill it with some interesting data
+3. Create an index buffer and fill it with data as well.
+4. Get a shader to render the geometry with
+5. Render!
+
+* Set up a vertex format. *
+
+* Create a vertex buffer and fill it with some interesting data *
+
+* Create an index buffer and fill it with data as well. *
+
+* Get a shader to render the geometry with *
+
+* Render! *
+
+
+##END SAMPLES-SECTION is automatically generated - do not edit this section!

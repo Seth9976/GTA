@@ -1,0 +1,75 @@
+	<div id="big-header">
+		<fieldset id="platforms-field" class="cash-betting">
+			<legend title="Filter by selected Platforms">Platforms</legend>
+			<select id="platforms" multiple="multiple"></select>
+		</fieldset>
+		
+		<fieldset id="gamers-betting-field" class="cash-betting-tab">
+			<legend>
+			<ul class="tab-legend">
+				<li>
+					<a href="#gamertags-tab" title="Filter by selected Gamer Tag">
+						Gamer Tags:
+					</a>
+				</li>
+				<li>
+					<a href="#gamertag-groups-tab" title="Filter by selected GamerTag Groups">
+						Gamer Tag Groups:
+					</a>
+				</li>
+			</ul>
+			</legend>
+			
+			<div id="gamertags-tab">
+				<input name="gamertags" id="gamertags" class="token-input" />
+			</div>
+			<div id="gamertag-groups-tab">
+				<input name="gamertag-groups" id="gamertag-groups" class="token-input"/>
+			</div>
+		</fieldset>
+		
+		<fieldset id="missions-field" class="cash-betting-tab">
+			<legend title="Filter by specified Missions">Missions: </legend>
+			<input type="text" name="mission" id="missions" class="token-input single-input" />
+		</fieldset>	
+				
+		<fieldset id="date-grouping-field" class="cash-betting">
+			<legend title="Selected Result Date Grouping">Grouping</legend>
+			<select id="date-grouping" class="single"></select>
+		</fieldset>		
+				
+		<fieldset  id="dates-field" class="cash-betting">
+			<legend title="Filter by specified Date range"><span>Dates:</span></legend>
+			
+			<div class="clear">
+				<label for="date-from">From: </label>
+				<input type="text" name="date-from" id="date-from" class="datetime" />
+			</div>
+			
+			<div class="clear">
+				<label for="date-to">To: </label>
+				<input type="text" name="date-to" id="date-to" class="datetime" />
+			</div>
+				
+			<br />
+						
+			<div>
+				<input id="utc-force" type="checkbox" value="">
+				<label for="utc-force" title="Check to treat input as UTC">UTC Input</label>
+			<div>
+				
+		</fieldset>
+			
+		<div id="filter-field">
+		
+			<br />
+			
+			<input id="filter-force" type="checkbox" value="">
+			<label for="filter-force" title="Check to force recaching of the report">Force</label>
+
+			<br />
+				
+			<input type="button" name="filter" id="filter" value="Filter" title="Click to filter by the current selection" />
+		</div>	
+		
+	</div>

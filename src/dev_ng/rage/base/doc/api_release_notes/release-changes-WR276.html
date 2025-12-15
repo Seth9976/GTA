@@ -1,0 +1,1636 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML xmlns:o = "urn:schemas-microsoft-com:office:office"><HEAD><TITLE></TITLE>
+<META http-equiv=Content-Type content="text/html; charset=us-ascii">
+<META content="MSHTML 6.00.6000.16640" name=GENERATOR></HEAD>
+<BODY><B>Subject:</B> RAGE - WR276 API and other changes release notes.rtf<BR><!-- Converted from text/plain format --><FONT face=Arial 
+size=2></FONT>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none">RAGE 
+users,</P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none"><SPAN 
+style="COLOR: black"><o:p>&nbsp;</o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none"><SPAN 
+style="COLOR: black">Below are notes regarding API and other structural changes 
+that are part of the WR276 release of RAGE.<SPAN 
+style="mso-spacerun: yes">&nbsp; </SPAN>This list is intended to capture changes 
+that end-users of Rage should be aware of &#8211; e.g. changes to API, functionality, 
+module structure, resource versions, command-lines, code semantics, supported 
+external tools, etc.<o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none"><B><SPAN 
+style="COLOR: black"><o:p>&nbsp;</o:p></SPAN></B></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none">_____________________________________________<SPAN 
+style="COLOR: blue"><o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none"><SPAN 
+style="COLOR: blue"><o:p>&nbsp;</o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none"><B><SPAN 
+style="COLOR: blue; FONT-FAMILY: Arial">Miscellaneous</SPAN></B><SPAN 
+style="COLOR: black"><o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">([146334]<SPAN 
+style="mso-spacerun: yes">&nbsp; </SPAN>diag system build)<o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Significant cleanup and 
+consolidation of sysStack class - should now behave consistently on all three 
+platforms. Removed a bunch of "one-off" functions that were redundant and/or 
+only called from one place. Documentation cleaned up. <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">On all platforms, a special buld 
+step runs compressmap to generate a .cmpmap file right after linking (and before 
+console deployment on 360 -- it's deployed to the console on all non-final 
+builds now). This means that all symbol parsing is done offline. I also 
+standardized on Ryan's win32 demangling code because it seems to work better 
+than the crazy microsoft ones. <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">All platforms open the symbol 
+file at startup and resolve symbols via file access; this is slower (and 
+probably sucks if you're trying to log stack backtraces thousands of times) but 
+is guaranteed to never fail due to running out of memory. I'll probably improve 
+this on PC and PS3, which have extra memory available. Now it's also possible to 
+capture a stack trace on one platform, write it out somehow, and resolve it on 
+another other platform. <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">In order to have functional 
+exception handling on PS3, make "Enable lv2 exception handler" is checked in the 
+Load Options pane of PS3TM.. </SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN>([146664]<SPAN style="mso-spacerun: yes">&nbsp; 
+</SPAN>rockstar) 09-May-2008 NM drop. Wiki: 
+https://rsgsanwiki.rockstar.t2.corp/index.php?title=NaturalMotion/TechnicalInformation/APIRevHist/05/09/2008 
+<SPAN style="COLOR: black"><o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">([146651]<SPAN 
+style="mso-spacerun: yes">&nbsp; </SPAN>include libs) Adding Python 2.4.1 
+includes and libs which are required to build Python extensions for 
+MotionBuilder 7.5, and Python 2.4.3 includes and libs which are required to 
+build Python extensions for MotionBuilder 7.5 EXT2 <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">([146365]<SPAN 
+style="mso-spacerun: yes">&nbsp; </SPAN>rageToolBuilderScripts cutftools 
+CutScene)<o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><B><SPAN 
+style="COLOR: black">cutfanimcompress</SPAN></B><SPAN style="COLOR: black"> 
+<o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">The purpose of this tool is to 
+create the anim_compress.targets file that is used to compress the animations. 
+If the "method" and/or "duration" command line arguments are specified for 
+cutfanimsection, they also need to be specified when running this tool. 
+<o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Command Line Arguments: 
+<o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 76pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">-cutfile = The cut file to 
+create the animlist(s), cliplist(s), and MSBuild targets for. 
+<o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 76pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">-outDir = The location where the 
+scene's exported animations live. The animlist, cliplist, and MSBuild targets 
+file 'anim_compress.targets' will be saved here. The default is the directory 
+under the cut file with the cut file's name. <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 76pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">-method = Override the 
+sectioning method contained in the cut file: 0=Time Slice, 1=Camera Cuts, 
+2=Section Splits. <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 76pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">-duration = Overrides the 
+duration (in seconds) for the Time Slice method of sectioning. 
+<o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol; mso-bidi-font-weight: bold"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">([146813]<SPAN 
+style="mso-spacerun: yes">&nbsp; </SPAN>rageBuildTasks) Added an option to 
+output to a text file <B><o:p></o:p></B></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">([146938]<SPAN 
+style="mso-spacerun: yes">&nbsp; </SPAN>xlast2c)</SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN>Writes out a _trophies file containing the trophy enumerant 
+ID's. </P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN>Also, I figured out the basic workflow: </P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN>Starting with an empty trophy pack, Add/Delete trophies and 
+set the trophy count to the correct number (see the _trophies.h file) </P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN>Import Default Lanauge.sfm. Then add the other languages 
+and import them. </P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN>Even though I correctly specify the NP Comm ID in the .sfm 
+files, you still have to set it manually in General Setting </P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN>Icons TBD. <SPAN 
+style="COLOR: black"><o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">([146947]<SPAN 
+style="mso-spacerun: yes">&nbsp; </SPAN>system xlast2c)</SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN>Figure out the source image pathnames for each achievement 
+image, and then load that image and resize to 240x240 into appropriately-named 
+TROP###.PNG file. <SPAN style="COLOR: black"><o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN>Gotta admit, you can do a lot of pretty cool things "out of 
+the box" with C#. <SPAN style="COLOR: black"><o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">([147111]<SPAN 
+style="mso-spacerun: yes">&nbsp; </SPAN>cranimation creature RageCreature 
+cutfile cutftools rexMBRage)<o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><B><SPAN style="COLOR: black">NEW FEATURES</SPAN></B><SPAN 
+style="COLOR: black"> <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Added light animation export to 
+rexMBRage. <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">To play it, create a crCreature 
+with 1 bone for your light, and add a crCreatureComponentLight. Retrieve the 
+values every frame and feed them into your light system manually. 
+<o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Each light animation is 
+explicitly typed (dir, point, or spot), but this cannot be determined until the 
+creature is posed (or inverse posed) or is set to the identity. If one needs to 
+know beforehand, create an animation clip and add a light type property. 
+<o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><B><SPAN style="COLOR: black">BUGS FIXED</SPAN></B><SPAN 
+style="COLOR: black"> <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Ensure no cut scene animation 
+filenames have spaces. Replace with underscores. <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Exported properties no longer 
+require keys. Will use the current or default value instead. 
+<o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><B><SPAN style="COLOR: black">API CHANGES</SPAN></B><SPAN 
+style="COLOR: black"> <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Added the light type to the 
+cutfLightObject, in case light systems need to know what type of light it is 
+before the animations are even loaded. <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Added some new animation track 
+types: color, light intensity, light fall off, and light cone angle. 
+<o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Use the 
+crCreatureComponentLight::ConfigureLight( grcLightGroup::grcLightSource ) or its 
+individual accessors to retrieve the light data. Other convenience functions may 
+be added later. <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><B><SPAN style="COLOR: black">USER INTERFACE 
+CHANGES</SPAN></B><SPAN style="COLOR: black"> <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">The Edit Cutscene Object dialog 
+for lights now displays the light type. <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">It is recommended that users add 
+the custom property "Fall Off" to their point and spot lights, but it is not 
+required. The user is warned on export if it is not found. 
+<o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">([147137]<SPAN 
+style="mso-spacerun: yes">&nbsp; </SPAN>bin)<o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Added autoexp.dat with 
+definitions for RAGE VMath classes. To install it double-click 
+InstallAutoExpDotDat.bat, which will copy the autoexp.dat file from this folder 
+into your C:\Program Files\Microsoft Visual Studio 8\Common7\Packages\Debugger 
+folder. I'm entirely open to better ideas for installing. <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">The purpose is to display better 
+information in VS debugger watch windows and tool tips for VMath objects. E.g., 
+Vec3Vs are displayed as { x y z } and VecBoolVs are displayed as quadruplets of 
+"true" (== 0xffffffff), "false" (== 0x0), or ??? (anything else). You can still 
+click the + button to expand the variable view and see or edit individual 
+components just as before. <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">([147132]<SPAN 
+style="mso-spacerun: yes">&nbsp; </SPAN>xlast2c)<o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">The trophy set description is 
+taken from the XLAST string A_TrophySet_DESC. <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">The platinum trophy name is 
+taken from the XLAST string A_Platinum_NAME, and its description from 
+A_Platinum_DESC. <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">(Added suitable entries for MC4, 
+will need localization!) <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">I'm assuming that XLAST safely 
+ignores unreferenced localized strings. <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">([147176]<SPAN 
+style="mso-spacerun: yes">&nbsp; </SPAN>CutScene)<o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><B><SPAN style="COLOR: black">CHANGES</SPAN></B><SPAN 
+style="COLOR: black"> <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Added "CleanIntermediateFiles" 
+target. Cleans everything but the anim dicts, clip dicts, original anims, and 
+original clips. <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><B><SPAN style="COLOR: black">BUGS FIXED</SPAN></B><SPAN 
+style="COLOR: black"> <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">"CleanSection" should have been 
+"CleanSections" <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">([147173]<SPAN 
+style="mso-spacerun: yes">&nbsp; </SPAN>sample_grcore 
+sample_cutscene)<o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Added animated lights to 
+sample_cutscene <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><B><SPAN style="COLOR: black">API CHANGES</SPAN></B><SPAN 
+style="COLOR: black"> <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Added 
+grcSampleManager::UpdateLight( int idx ) and changed its UpdateLights() function 
+to use it. <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Overrode UpdateLights() in 
+SampleCutscene <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Added 
+SampleCutceneAnimatedLightEntity class <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Created SampleAnimCreature, a 
+base class for animating simple creatures. <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">SampleAnimCamera is now derived 
+from SampleAnimCreature <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Implemented SampleAnimLight, 
+which is derived from SampleAnimCreature <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">([147256]<SPAN 
+style="mso-spacerun: yes">&nbsp; </SPAN>text)</SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN>integration from MC4 </P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN>added memory analysis for string tables </P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN>added ability for the string table to be loaded as UTF8 
+strings. We now do not have to allocate memory for a UTF8 and TCHAR table. </P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN>removed UTF8 conversion table. This probably saves us at 
+worst case 200k + a bunch of possible fragmentation problems <SPAN 
+style="COLOR: black"><o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN>added new cmd line -stringspew. String table output will 
+only be available with this. <SPAN style="COLOR: black"><o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">([147249]<SPAN 
+style="mso-spacerun: yes">&nbsp; </SPAN>overview_rexMBRage cutscene cutftools 
+rexMBRage)</SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><B>BUGS FIXED</B> </P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN>Append "-%d" instead of "_%d" to the sectioned anim 
+filenames. Ending with "_%d" (where '%d' is a number) is an illegal name for cut 
+scene objects. It is reserved for use by the Animation Section Builder. </P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><B>USER INTERFACE CHANGES</B> <SPAN 
+style="COLOR: black"><o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN>If the user tries to add an object with an illegal name, 
+the user will be prompted and the object will not be added to the spreadsheet. 
+<SPAN style="COLOR: black"><o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none"><SPAN 
+style="FONT-SIZE: 10pt; COLOR: blue; FONT-FAMILY: Arial"><o:p>&nbsp;</o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none"><SPAN 
+style="FONT-SIZE: 10pt; COLOR: blue; FONT-FAMILY: Arial"><o:p>&nbsp;</o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none"><B><SPAN 
+style="COLOR: blue; FONT-FAMILY: Arial">Tools</SPAN></B><SPAN 
+style="COLOR: black"><o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">([146366]<SPAN 
+style="mso-spacerun: yes">&nbsp; </SPAN>rexMBRage)<o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Adding UI buttons for 
+enabling/disabling export of all takes. <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Update to store animation markup 
+data in an external XML file instead of embedding it directly in the FBX. 
+<o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">([146964]<SPAN 
+style="mso-spacerun: yes">&nbsp; </SPAN>rageMouse Properties 
+rageToolBuilderScripts) </SPAN>A crazy tool that moves the mouse to a random 
+position every n seconds <SPAN style="COLOR: black"><o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">([147196]<SPAN 
+style="mso-spacerun: yes">&nbsp; </SPAN>rexMayaRAGE 
+rexMayaToGeneric)<o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><B><SPAN style="COLOR: black">==== INTEGRATED 133825 
+====</SPAN></B><SPAN style="COLOR: black"><o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Change 133825 by 
+krose@SANW-KROSE-soft on 2008/02/15 16:33:12 <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Added a new REX option to allow 
+tranforms above the skeleton to be taken into account when exporting anims 
+<o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">([147164]<SPAN 
+style="mso-spacerun: yes">&nbsp; </SPAN>rageExecuteCommand 
+rageUsefulCSharpToolClasses) Added the ability to log before a command is 
+executed <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none"><SPAN 
+style="FONT-SIZE: 10pt; COLOR: blue; FONT-FAMILY: Arial"><o:p>&nbsp;</o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none"><SPAN 
+style="FONT-SIZE: 10pt; COLOR: blue; FONT-FAMILY: Arial"><o:p>&nbsp;</o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none"><B><SPAN 
+style="COLOR: blue; FONT-FAMILY: Arial">Graphics</SPAN></B><SPAN 
+style="COLOR: black"><o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">([147215]<SPAN 
+style="mso-spacerun: yes">&nbsp; </SPAN>grcore)<o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><B><SPAN style="COLOR: black">==== INTEGRATED 147201 
+====</SPAN></B><SPAN style="COLOR: black"><o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Change 147201 by 
+tjohnstone@sanw-tjohnstone on 2008/05/14 13:39:14 <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Added ability to enable/disable 
+gamma correction for textures and render targets (setting functionality is 
+currently stubbed out on 360). <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">grcTexture::IsGammaEnabled() 
+<BR>grcRenderTarget::IsGammaEnabled() <BR>grcTexture::SetGammaEnabled() 
+<BR>grcRenderTarget::SetGammaEnabled() <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Disable gamma correction for 
+front buffer. We don't need it and it fixed a warning about the Bink shader not 
+outputting halves. <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Added the same BeginVertices 
+asserts that we have on PS3 to the 360 for consistency. <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><B><SPAN style="COLOR: black">==== INTEGRATED 147202 
+====</SPAN></B><SPAN style="COLOR: black"><o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Change 147202 by 
+tjohnstone@sanw-tjohnstone on 2008/05/14 13:42:39 <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Non-assert build fix - 
+sm_CurrentEffect doesn't exist <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">([147232]<SPAN 
+style="mso-spacerun: yes">&nbsp; </SPAN>grcore)<o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><B><SPAN style="COLOR: black">==== INTEGRATED 147228 
+====</SPAN></B><SPAN style="COLOR: black"><o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Change 147228 by 
+tjohnstone@sanw-tjohnstone on 2008/05/14 14:36:03 <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Added ability to enable/disable 
+gamma correction on 360 (no longer stubbed out) <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN>([<SPAN style="COLOR: black">147055]<SPAN 
+style="mso-spacerun: yes">&nbsp; </SPAN>grcore)<o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">A couple of vertex decl changes 
++ <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><B><SPAN style="COLOR: black">==== INTEGRATED 143846 
+====</SPAN></B><SPAN style="COLOR: black"><o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Change 143846 by 
+rkerr@sanw-rkerr on 2008/04/21 21:00:14 <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Added ability for command 
+buffers to work with predicated tiling. <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">([147247]<SPAN 
+style="mso-spacerun: yes">&nbsp; </SPAN>grcore)<o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><B><SPAN style="COLOR: black">==== INTEGRATED 147243 
+====</SPAN></B><SPAN style="COLOR: black"><o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Change 147243 by 
+tjohnstone@sanw-tjohnstone on 2008/05/14 15:21:47 <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Cleaner solution for 
+enabling/disabling gamma correction on PS3. <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">From the PS3 docs- 
+<o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">"The conversion process is 
+applied to each of the specified RGB component. The conversion cannot be applied 
+to the A (alpha) component. <BR>Moreover, when CELL_GCM_TEXTURE_GAMMA_A is 
+specified, conversion is ignored and the value is output as is." 
+<o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">(So set the alpha bit when we 
+want to disable gamma correction) <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 5pt 0in; mso-layout-grid-align: none; mso-pagination: none"><SPAN 
+style="FONT-SIZE: 10pt; COLOR: blue; FONT-FAMILY: Arial"><o:p>&nbsp;</o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none"><B><SPAN 
+style="COLOR: blue; FONT-FAMILY: Arial">RAG and Bank</SPAN></B><SPAN 
+style="COLOR: black"><o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">([146773]<SPAN 
+style="mso-spacerun: yes">&nbsp; </SPAN>bank)<o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><B><SPAN style="COLOR: black">==== INTEGRATED 146760 
+====</SPAN></B><SPAN style="COLOR: black"><o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Change 146760 by 
+laubach@SANW-TLAUBACH on 2008/05/12 12:26:29 <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">added -ragConnectTimeout=n 
+parameter (default is still infinity) <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">([146802]<SPAN 
+style="mso-spacerun: yes">&nbsp; </SPAN>rag ragCore 
+ragWidgetPage)<o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Missed a couple things that need 
+to be updated when the user changes the User Preferences<o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Directory (namely the current 
+loaded layout and the current loaded favorites views) <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><B><SPAN style="COLOR: black">API CHANGES</SPAN></B><SPAN 
+style="COLOR: black"> <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Added UserPrefDirChanged 
+function to ragCore.IDockabableView. <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Added OnUserPrefDirChanged 
+function to DockableViewManager class. <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Implemented UserPrefDirChanged 
+in WidgetViewBase and WidgetPage classes. <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Overrode UserPrefDirChanged in 
+FavoritesView class. <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">([146739]<SPAN 
+style="mso-spacerun: yes">&nbsp; </SPAN>rag)<o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><B><SPAN style="COLOR: black">BUGS FIXED</SPAN></B><SPAN 
+style="COLOR: black"> <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Check if a layout file exists 
+before trying to load it from File menu. This way you don't needlessly lose your 
+current layout. <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Even after changing your User 
+Preferences Directory, certain items would try to save to the previous location 
+when closing Rag. <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><B><SPAN style="COLOR: black">CHANGES</SPAN></B><SPAN 
+style="COLOR: black"> <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">The new default User Preferences 
+Directory is "c:\Documents and Settings\&lt;username&gt;\My Documents\rag" for 
+easy access. NOTE: If you have already set your user pref dir manually, you'll 
+have to change it again manually if you want to use the default. 
+<o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">([146332]<SPAN 
+style="mso-spacerun: yes">&nbsp; 
+</SPAN>ragScriptEditorShared)<o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><B><SPAN style="COLOR: black">USER INTERFACE 
+CHANGES</SPAN></B><SPAN style="COLOR: black"> <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Added a few helpful items to the 
+document view's right-click context menu: Insert Code Snippet, Go To Definition, 
+and Outlining. <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">([147313]<SPAN 
+style="mso-spacerun: yes">&nbsp; </SPAN>rag)</SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><B>USER INTERFACE CHANGES</B> <SPAN 
+style="COLOR: black"><o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN>In the Favorites View, the user can now right-click on any 
+widget and select "Show in &lt;BankViewName&gt;" to automatically navigate to 
+that widget in the bank view. <SPAN style="COLOR: black"><o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none"><SPAN 
+style="FONT-SIZE: 10pt; COLOR: blue; FONT-FAMILY: Arial"><o:p>&nbsp;</o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none"><SPAN 
+style="FONT-SIZE: 10pt; COLOR: blue; FONT-FAMILY: Arial"><o:p>&nbsp;</o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none"><SPAN 
+style="FONT-SIZE: 10pt; COLOR: blue; FONT-FAMILY: Arial"><o:p>&nbsp;</o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none"><B><SPAN 
+style="COLOR: blue; FONT-FAMILY: Arial">Scripting</SPAN></B><SPAN 
+style="COLOR: black"><o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">([146516]<SPAN 
+style="mso-spacerun: yes">&nbsp; </SPAN>script 
+scriptcompiler)<o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">New feature of script compiler 
+-- compressed scripts. Couple of reasons for this -- GTA4 doesn't use rpf's for 
+most things, which means that scripts are not compressed. Even more important, 
+though, is that scripts are encrypted PRIOR to compression in rpf's, which 
+trashes compression ratios. So they're compressed before encryption internally 
+now. <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">The hope is that doing 
+compression this way will save enough space in a patch (360 might have to keep 
+them on a memory card!) that we won't have to pursue a more complicated solution 
+using binary diffs. However, even binary diffs are typically compressed so we 
+already have some infrastructure for that. <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">(We now depend on zlib 
+externally, but that's no big deal because we already did before) 
+<o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Old scripts should still load 
+properly (as long as they were still encrypted). Scripts that are too small to 
+compress should still use the old format as well. <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">([147027]<SPAN 
+style="mso-spacerun: yes">&nbsp; </SPAN>scripts) </SPAN>Adding support for 
+specifying a user defined log file path. <SPAN 
+style="COLOR: black"><o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none"><SPAN 
+style="FONT-SIZE: 10pt; COLOR: blue; FONT-FAMILY: Arial"><o:p>&nbsp;</o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none"><o:p>&nbsp;</o:p></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none"><B><SPAN 
+style="COLOR: blue; FONT-FAMILY: Arial">Networking</SPAN></B><SPAN 
+style="COLOR: black"><o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">([146700]<SPAN 
+style="mso-spacerun: yes">&nbsp; </SPAN>net)<o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><B><SPAN style="COLOR: black">==== INTEGRATED 146696 
+====</SPAN></B><SPAN style="COLOR: black"><o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Change 146696 by 
+kbaca@KEVINBACA-001 on 2008/05/12 05:33:20 <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><B><SPAN style="COLOR: black">API CHANGES</SPAN></B><SPAN 
+style="COLOR: black"> <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 76pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">netHardware <BR>=========== 
+<BR>Added GetNatType(). <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN>([146704]<SPAN style="mso-spacerun: yes">&nbsp; 
+</SPAN>net<SPAN style="COLOR: black">)<o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><B><SPAN style="COLOR: black">==== INTEGRATED 146701 
+====</SPAN></B><SPAN style="COLOR: black"><o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Change 146701 by 
+kbaca@KEVINBACA-001 on 2008/05/12 06:13:23 <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><B><SPAN style="COLOR: black">API CHANGES</SPAN></B><SPAN 
+style="COLOR: black"> <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 76pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">netPeerComplainer 
+<o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Init() now takes the peer id of 
+the local peer. The local peer id is included in all complaint messages sent to 
+the server. </SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Added AddPeer(), RemovePeer(), 
+HavePeer(). In order to complain about a peer it is now required that the peer 
+has been added </SPAN>to the peer complainer. IOW, it's invalid to complain 
+about an unknown peer. </P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN>On the server all complaints from/for unknown peers will be 
+ignored. </P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN>BootDelegate signature has been changed. The callback now 
+takes an array of BootCandidate and the number of boot candidates. Each 
+BootCandidate includes the peer id and the number of complaints that peer 
+received. The candidate with the most complaints appears at the start of the 
+array. <SPAN style="COLOR: black"><o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN>The idea here is that the candidate with the most 
+complaints should be kicked. If all candidates have the same number of 
+complaints, the game should implement additional heuristics, such as kick the 
+peer with the strictest NAT, or kick the most recently added peer. <SPAN 
+style="COLOR: black"><o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">([147284]<SPAN 
+style="mso-spacerun: yes">&nbsp; </SPAN>net system)<o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><B><SPAN style="COLOR: black">==== INTEGRATED 147279 
+====</SPAN></B><SPAN style="COLOR: black"><o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Change 147279 by 
+etherton@sanw-detherton on 2008/05/14 16:43:55 <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">sysMemSimpleAllocator now has a 
+required heapid (see the new HEAP_ enumerant in the class). This lets us make 
+sure the initial allocation id doesn't overlap other heaps, and is more likely 
+to produce stable id's even when multithreading. <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Nothing can help stable id's 
+when multiple threads are allocating from the same heap, of course. 
+<o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 76pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">(Oh yeah, forgot to mention in 
+the original email -- externalheap's allocation id's start above the highest 
+possible simpleallocator id, so there's no chance of overlap there any longer) 
+<o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">([147332]<SPAN 
+style="mso-spacerun: yes">&nbsp; </SPAN>snet)</SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><B>API CHANGES</B> <SPAN 
+style="COLOR: black"><o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">snEventJoinFailed now includes a 
+m_ResponseCode member. It's value is one of the snJoinResponseCode enumeration 
+defined in snet.h and it details why the join failed. <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><B><SPAN style="COLOR: black">==== INTEGRATED 147133 
+====</SPAN></B><SPAN style="COLOR: black"><o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Change 147133 by 
+kbaca@KEVINBACA-001 on 2008/05/14 09:14:21 <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">When denying join requests 
+include the reason for the denial in the join response, and make sure the app is 
+notified of the reason. <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">([147279]<SPAN 
+style="mso-spacerun: yes">&nbsp; </SPAN>system net)</SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN>sysMemSimpleAllocator now has a required heapid (see the 
+new HEAP_ enumerant in the class). This lets us make sure the initial allocation 
+id doesn't overlap other heaps, and is more likely to produce stable id's even 
+when multithreading. \<SPAN style="COLOR: black"><o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN>Nothing can help stable id's when multiple threads are 
+allocating from the same heap, of course. <SPAN 
+style="COLOR: black"><o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">([147083]<SPAN 
+style="mso-spacerun: yes">&nbsp; </SPAN>xlsprluploadproxy) Added parameters to 
+control sleep ms and inactivity timeout to RMR server <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none"><SPAN 
+style="FONT-SIZE: 10pt; COLOR: blue; FONT-FAMILY: Arial"><o:p>&nbsp;</o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none"><SPAN 
+style="FONT-SIZE: 10pt; COLOR: blue; FONT-FAMILY: Arial"><o:p>&nbsp;</o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none"><B><SPAN 
+style="COLOR: blue; FONT-FAMILY: Arial">Physics</SPAN></B><SPAN 
+style="COLOR: black"><o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">([146591]<SPAN 
+style="mso-spacerun: yes">&nbsp; </SPAN>pheffects)<o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Added bounding box control to 
+cloth bounding volume computations, when CLOTH_ROPE is on <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Made cloth update its physics 
+level location when CLOTH_ROPE is on <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">([146424]<SPAN 
+style="mso-spacerun: yes">&nbsp; </SPAN>physics) Implemented pushes (aka split 
+impulses) within the phForceSolver. <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">([146856]<SPAN 
+style="mso-spacerun: yes">&nbsp; </SPAN>physics) </SPAN>Added another force 
+solver constraint function table, to handle pushes. This allows the inner loop 
+of both push and non-push versions of the constraint function to be simplified 
+and therefore slightly faster. The downside is a bit more space in the ELF, 
+which we could eliminate by having separate push and non-push ELFs if we need 
+the room later. <SPAN style="COLOR: black"><o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol; mso-bidi-font-weight: bold"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">([146940]<SPAN 
+style="mso-spacerun: yes">&nbsp; </SPAN>pheffects) </SPAN>Added rope wrapping 
+for sphere collisions <B><SPAN style="COLOR: black"><o:p></o:p></SPAN></B></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">([146872]<SPAN 
+style="mso-spacerun: yes">&nbsp; </SPAN>fragment)</SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Integrate from: 
+//rage/RDR2/rage/suite/src/fragment/... To: 
+//rage/dev/rage/suite/src/fragment/... <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><B><SPAN style="COLOR: black">==== INTEGRATED 146864 
+====</SPAN></B><SPAN style="COLOR: black"><o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Change 146864 by 
+ecosky@SANW-ECOSKY01 on 2008/05/12 16:23:05 <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">In fragTuneStruct::AddWidgets, 
+call RefreshTypeList(), which will prevent a crash if a soft reset occurs while 
+tuning a frag type. <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Approved by jlink 
+<o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">([147223]<SPAN 
+style="mso-spacerun: yes">&nbsp; </SPAN>sample_physics 
+physics)<o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Added a rotation version of 
+AttachObjects to the contact manager <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Changed the required instance 
+pointer argument in AttachObjects to a reference <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Documented all the AttachObjects 
+methods <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">(old versions of all the 
+AttachObjects remain, to be deprecated later) <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">([147233]<SPAN 
+style="mso-spacerun: yes">&nbsp; </SPAN>phbullet pheffects 
+physics)<o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><B><SPAN style="COLOR: black">API CHANGE</SPAN></B><SPAN 
+style="COLOR: black"><o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Converted phContact interface to 
+use VMath. <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">([147180]<SPAN 
+style="mso-spacerun: yes">&nbsp; </SPAN>sample_physics 
+physics)<o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Added a rotation version of 
+AttachObjectToWorld to the contact manager <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Changed the required instance 
+pointer argument in AttachObjectToWorld to a reference <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Removed the irrelevant 
+add-initial-separation from attachment methods that only take one position 
+<o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Documented all the 
+AttachObjectToWorld methods <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">(old versions of all the 
+AttachObjectToWorlds remain, to be deprecated later) <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none"><SPAN 
+style="COLOR: black"><o:p>&nbsp;</o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none"><SPAN 
+style="COLOR: black"><o:p>&nbsp;</o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none"><B><SPAN 
+style="COLOR: blue; FONT-FAMILY: Arial">Animation</SPAN></B><SPAN 
+style="COLOR: black"><o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 19pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">([147161]<SPAN 
+style="mso-spacerun: yes">&nbsp; </SPAN>crextra)<o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">Added enable/disable option to 
+crExpressionPlayer. Allows bypass of expression processing on per instance 
+basis. <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 38pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><B><SPAN style="COLOR: black">API CHANGES</SPAN></B><SPAN 
+style="COLOR: black"> <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">crExpressionPlayer::SetEnabled 
+[ADDED] <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none; mso-list: l0 level1 lfo1"><SPAN 
+style="COLOR: black; FONT-FAMILY: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol"><SPAN 
+style="mso-list: Ignore">&middot;<SPAN 
+style="FONT: 7pt 'Times New Roman'">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</SPAN></SPAN></SPAN><SPAN style="COLOR: black">crExpressionPlayer::IsEnabled 
+[ADDED] <o:p></o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 57pt; TEXT-INDENT: -19pt; mso-layout-grid-align: none"><SPAN 
+style="FONT-SIZE: 10pt; COLOR: blue; FONT-FAMILY: Arial"><o:p>&nbsp;</o:p></SPAN></P>
+<P class=MsoNormal 
+style="MARGIN: 0in 0in 0pt 1.25in; TEXT-INDENT: -1.25in; mso-layout-grid-align: none; mso-pagination: none; tab-stops: 1.25in"><SPAN 
+style="FONT-SIZE: 10pt; COLOR: black; FONT-FAMILY: Arial"><o:p>&nbsp;</o:p></SPAN></P><BR></BODY></HTML>

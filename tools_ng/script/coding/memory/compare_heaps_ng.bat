@@ -1,0 +1,1 @@
+C:\python27\python X:/gta5/tools_ng/script/coding/memory/compare_heaps.py --buckets --storage-details --compare "%1/Game Virtual.txt" "%1/Replay Allocator.txt" "%1/Frag Cache.txt" / "%2/Game Virtual.txt" "%2/Replay Allocator.txt" "%2/Frag Cache.txt"

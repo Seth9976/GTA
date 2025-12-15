@@ -1,0 +1,51 @@
+Project RexMBRage
+Template motionbuilder_configurations.xml
+
+Define _USRDLL
+Define USER_OBJECT_EXPORTS
+ModuleDefinitionFile rexMBRage.def
+
+IncludePath $(RAGE_DIR)\base\src
+IncludePath $(RAGE_DIR)\suite\src
+IncludePath $(RAGE_DIR)\base\tools\dcc\libs
+IncludePath $(RAGE_DIR)\suite\tools\dcc\libs
+IncludePath $(RAGE_DIR)\base\tools\libs
+IncludePath $(RAGE_DIR)\suite\tools\libs
+IncludePath $(RAGE_DIR)\suite\tools\dcc\motionbuilder
+IncludePath $(RAGE_DIR)\framework\tools\src\dcc\libs
+IncludePath $(RAGE_DIR)\framework\src
+IncludePath BOOST
+IncludePath LIBXML
+
+ConfigurationType dll
+
+
+ForceInclude ForceInclude.h
+
+Files {
+        additionalmodelpopup.cpp
+  	additionalmodelpopup.h
+	AddPopup.cpp
+	AddPopup.h
+	AnimExportTool.cpp
+	AnimExportTool.h
+	AnimExportToolCmgr.cpp
+	AnimExportToolCmgr.h
+	CustomAttributeMgr.h
+	CutsceneExportTool.cpp
+	CutsceneExportTool.h
+	EditPopup.cpp
+	EditPopup.h
+	EffectsTool.cpp
+	EffectsTool.h
+	Entry.cpp
+	EventPopup.cpp
+	EventPopup.h
+	Shared.h
+	RemoteConsoleInterface.cpp
+	RemoteConsoleInterface.h
+	PartPopup.h
+	PartPopup.cpp
+	ConcatTool.h
+	ConcatTool.cpp
+}

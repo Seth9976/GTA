@@ -1,0 +1,103 @@
+
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>navMeshLocalPolygonLink::GetOrderedVertices() has two additional output arguments.<br><br>
+navMeshChunkData::GetInternalLinkVertices(), a simple pass-through function, was removed. You can use navMeshChunkData::GetLocalLink().GetOrderedVertices() instead.<br>navMeshChunk::GetLocallyLinkedPolygon() was removed.<br>navMeshChunk::GetLinkVertices(), which was essentially a pass-through function but wasn't inlined and would probably add some overhead, was removed. Again navMeshLocalPolygonLink::GetOrderedVertices() is the function to use.<br><br>
+Removed navSpaceMesh::GetConnectedPolygonInChunk(), use GetChunk().GetConnectedPolygon() directly instead.<br>Removed navSpaceMesh::GetLocallyLinkedPolygon(). Use navMeshLocalPolygonLink::GetOrderedVertices().<br><br>
+</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>navSpaceSubgrid::navSpaceSubgrid(int,int,float,const navObstacleManager*) is deprecated, use navSpaceSubgrid(const navSpaceSubgridConfig&, const navObstacleManager*) instead. In this commit the old version is still there but it might be removed soon.<br><br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>scrThread::GetLocal, GetStatic, and GetGlobal now return pointers instead of references.  These are only used by the script debugger.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Some functions in navMeshChunkSubgrid, navSpaceMeshSubgrid, navSpaceSubgridChunk changed return values/types: void functions now return true/false to indicate success/failure, and int functions may return a negaitve number to indicate failure. These functions are primarily for internal use.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>-shadermodel now specifies a directory name instead of a constant; use win32_20 to verify that 2.0 shaders still work.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>bool XAPFile::FixupGuids(XAPFile* bankXap, CStdioFile& tempFile);<br><br>void XACTGlobalSettings::AddGuid(CString& guidString);<br>int XACTGlobalSettings::GetNumGuids(void) const;<br>CString XACTGlobalSettings::GetGuid(int index) const;</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New parameter to sysIpcCreateThread(), int cpu, which defaults to 0.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Removed netMessageWriter and netMessageReader.<br><br>netRpc now depends on base/src/rpc module</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New function grcDevice::ClearCachedState<br><br>
+</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>QueueOutgoing() has additional seqNum parameter.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>aiPointHash::CullBox() uses a different bounding box representation than before in its arguments.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Arguments to navHierarchyGridWorldRscChunk::CreateSpaces() changed.<br><br>The old version of navHierarchyGridWorldRscChunk::Init() is deprecated, use the new version which takes a navSpaceSubgridConfig reference instead.<br><br>
+</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p><br>PARAM(blockuntilidle,"[grcore] Do a BlockUntilIdle after the Swap to avoid unexpected CPU stalls");<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Removed second port parameter from netSocket::Bind() and netConnectionManager::Init().</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Code that included 'ainav/pathpostprocessor.h' might have to include 'ainav/space.h'.<br><br>
+Code that included 'ainav/space.h' might need to explicitly include 'ainav/parameters.h' now.<br><br>
+</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>navQuery::GetSearchParameters() returns a navSpaceParameters& instead of a navQuerySearchParameters. The only attribute that was in navQuerySearchParameters exists in navSpaceParameters with the same name, so user code that didn't explicitly reference that class should be compatible.<br><br>Use navSpaceParameters instead of navQuerySearchParameters.<br><br><br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>You should use RAGE_DRAWBUCKET macro in drawbucket.fxh to change your current drawbucket assignment from now on.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>void audControl::SetSpeakerRouting()<br>void audVoiceSfx::PlayByEntry()<br>void audVoiceStream::PlayByEntry()<br>void audSfx::Play()<br>void audStream::Play()<br>void xact2Sound::Play()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>class sysNonCopyable [ADDED]</p>
+<!--END_BLOCK:API CHANGES-->

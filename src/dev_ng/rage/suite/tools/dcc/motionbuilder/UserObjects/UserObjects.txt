@@ -1,0 +1,34 @@
+Project UserObjects
+Template motionbuilder_configurations.xml
+
+Define _USRDLL
+Define USER_OBJECT_EXPORTS
+
+IncludePath $(RAGE_DIR)\base\src
+IncludePath $(RAGE_DIR)\suite\src
+IncludePath $(RAGE_DIR)\suite\tools\dcc\motionbuilder
+IncludePath $(RAGE_DIR)\base\tools\dcc\libs
+IncludePath $(RAGE_DIR)\suite\tools\dcc\libs
+
+ForceInclude ForceInclude.h
+
+ConfigurationType dll
+
+Parse {
+	AnimMarkup
+}
+
+Files {
+	AnimExportToolPData.cpp
+	AnimExportToolPData.h
+	AnimMarkup.cpp
+	AnimMarkup.h
+	CutsceneExportToolPData.cpp
+	CutsceneExportToolPData.h
+	DllMain.cpp
+	DllMain.h
+	OpenRealitySDK.h
+	Utility.cpp
+	Utility.h
+
+}

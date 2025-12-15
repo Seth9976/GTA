@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="tools_ng\etc\projgen">
+      <UniqueIdentifier>{C3FD447F-C90D-6CF0-75B0-C1EC4BCE7A67}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="drawable.h" />
+    <ClInclude Include="lodgroup.h" />
+    <ClInclude Include="typefileparser.h" />
+    <ClInclude Include="instance.h" />
+    <ClInclude Include="commandbufferset.h" />
+    <ClInclude Include="drawablespu.h" />
+    <ClInclude Include="spuevents.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="drawable.cpp" />
+    <ClCompile Include="lodgroup.cpp" />
+    <ClCompile Include="typefileparser.cpp" />
+    <ClCompile Include="instance.cpp" />
+    <ClCompile Include="commandbufferset.cpp" />
+    <ClCompile Include="drawablespu.cpp" />
+    <ClCompile Include="rsxstallhandler.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="drawablespu.job" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="rmcore.dtx" />
+  </ItemGroup>
+</Project>

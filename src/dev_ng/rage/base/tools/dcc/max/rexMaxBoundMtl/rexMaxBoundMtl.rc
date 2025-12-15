@@ -1,0 +1,143 @@
+// Microsoft Visual C++ generated resource script.
+//
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#include "afxres.h"
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// English (U.S.) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
+#ifdef _WIN32
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+#pragma code_page(1252)
+#endif //_WIN32
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE 
+BEGIN
+    "#include ""afxres.h""\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE 
+BEGIN
+    "\r\n"
+    "\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+#endif    // English (U.S.) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+/////////////////////////////////////////////////////////////////////////////
+// English (U.K.) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENG)
+#ifdef _WIN32
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_UK
+#pragma code_page(1252)
+#endif //_WIN32
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog
+//
+
+IDD_DLG_MATBNDEDIT DIALOGEX 0, 0, 218, 228
+STYLE DS_SETFONT | DS_FIXEDSYS | WS_CHILD
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    COMBOBOX        IDC_CBO_NAME,72,6,138,263,CBS_DROPDOWN | CBS_SORT | CBS_DISABLENOSCROLL | WS_VSCROLL | WS_TABSTOP
+    RTEXT           "Material Name:",IDC_STATIC,6,6,60,8
+    COMBOBOX        IDC_CBO_PROCEDURAL,72,24,138,384,CBS_DROPDOWN | CBS_SORT | CBS_DISABLENOSCROLL | WS_VSCROLL | WS_TABSTOP
+    RTEXT           "Procedural Type:",IDC_STATIC,6,24,60,8
+    CONTROL         "Stairs",IDC_CHK_STAIRS,"Button",BS_AUTOCHECKBOX | BS_LEFT | WS_TABSTOP,18,60,78,10
+    CONTROL         "Non Climable",IDC_CHK_NONCLIMABLE,"Button",BS_AUTOCHECKBOX | BS_LEFT | WS_TABSTOP,18,73,78,10
+    CONTROL         "See Through",IDC_CHK_SEETHROUGH,"Button",BS_AUTOCHECKBOX | BS_LEFT | WS_TABSTOP,18,84,78,10
+    CONTROL         "Shoot Through",IDC_CHK_SHOOTTHROUGH,"Button",BS_AUTOCHECKBOX | BS_LEFT | WS_TABSTOP,18,97,78,10
+    CONTROL         "Doesnt Provide Cover",IDC_CHK_WET,"Button",BS_AUTOCHECKBOX | BS_LEFT | WS_TABSTOP,120,60,91,10
+    CONTROL         "Path",IDC_CHK_SPARE1,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,120,73,72,10
+    CONTROL         "Non Camera Collidable",IDC_CHK_SPARE2,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,120,84,91,10
+    CONTROL         "Shoot Through FX",IDC_CHK_SHOOT_THROUGH_FX,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,120,97,72,10
+    CONTROL         "Custom1",IDC_SPN_PEDMULTIPLIER,"SpinnerControl",WS_TABSTOP,132,42,12,11
+    LTEXT           "Ped Multiplier:",IDC_STATIC,12,42,55,8,0,WS_EX_RIGHT
+    CONTROL         "Custom2",IDC_EDT_PEDMULTIPLIER,"CustEdit",WS_TABSTOP,72,42,60,11
+    RTEXT           "Milo Room:",IDC_STATIC,7,177,54,8
+    CONTROL         "none",IDC_BTN_MILOROOM,"CustButton",WS_TABSTOP,67,177,114,14
+    CONTROL         "R",IDC_BTN_RESET,"CustButton",WS_TABSTOP,187,177,13,14
+    CONTROL         "No Navmesh",IDC_CHK_NONAVMESH,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,120,111,56,10
+    CONTROL         "No Decal",IDC_CHK_NODECAL,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,18,110,44,10
+    CONTROL         "No Ragdoll",IDC_CHK_NORAGDOLL,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,18,123,50,10
+    CONTROL         "Proc Cull Immune",IDC_CHK_PROCCULLIMMUNE,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,120,124,71,10
+    CONTROL         "No Particle Effects",IDC_CHK_NOPTFX,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,18,137,75,10
+    CONTROL         "Too Steep For Peds",IDC_CHK_TOO_STEEP,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,120,138,79,10
+    CONTROL         "No Network Spawn",IDC_CHK_NONETSPAWN,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,18,151,77,10
+	CONTROL         "Non Camera Collidable Allow Clipping",IDC_CHK_NONCAMERACOLLIDABLEALLOWCLIPPING,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,18,164,180,10
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// DESIGNINFO
+//
+
+#ifdef APSTUDIO_INVOKED
+GUIDELINES DESIGNINFO 
+BEGIN
+    IDD_DLG_MATBNDEDIT, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 211
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 208
+    END
+END
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// String Table
+//
+
+STRINGTABLE 
+BEGIN
+    IDS_INTERN_REF_PICK_MODE "Pick an object to reference"
+END
+
+#endif    // English (U.K.) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+
+
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+

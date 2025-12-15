@@ -1,0 +1,34 @@
+Project AutosaveUtility
+Template motionbuilder_configurations.xml
+
+IncludePath STLPORT
+IncludePath ..
+IncludePath $(RAGE_DIR)\base\src
+IncludePath $(RAGE_DIR)\suite\src
+IncludePath $(RAGE_DIR)\stlport\STLport-5.0RC5\src
+IncludePath $(RAGE_DIR)\stlport\STLport-5.0RC5\stlport
+IncludePath $(RAGE_DIR)\base\tools\dcc\libs
+IncludePath $(RAGE_DIR)\suite\tools\dcc\libs
+IncludePath $(RAGE_DIR)\base\tools\libs
+IncludePath $(RAGE_DIR)\suite\tools\libs
+IncludePath BOOST
+IncludePath LIBXML
+
+Define _USRDLL
+Define USER_OBJECT_EXPORTS
+
+ConfigurationType dll
+
+ForceInclude forceinclude.h
+
+Files {
+	AutosaveMgr.cpp
+	AutosaveMgr.h
+	AutosaveUtility.cpp
+	AutosaveUtility.h
+	entry.cpp
+}
+
+Parse {
+	AutosaveUtility
+}

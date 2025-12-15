@@ -1,0 +1,88 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup />
+  <ItemGroup>
+    <ClInclude Include="cmdbuffer.h" />
+    <ClInclude Include="connection.h" />
+    <ClInclude Include="decoder.h" />
+    <ClInclude Include="decodemgr.h" />
+    <ClInclude Include="decoder_xma.h" />
+    <ClInclude Include="decoder_adpcm.h" />
+    <ClInclude Include="decoder_pcm.h" />
+    <ClInclude Include="decoder_spu.h" />
+    <ClInclude Include="device.h" />
+    <ClInclude Include="device_360.h" />
+    <ClInclude Include="device_pc.h" />
+    <ClInclude Include="device_ps3.h" />
+    <ClInclude Include="device_asio.h" />
+    <ClInclude Include="dspeffect.h" />
+    <ClInclude Include="streamplayer.h" />
+    <ClInclude Include="framebuffercache.h" />
+    <ClInclude Include="framebufferpool.h" />
+    <ClInclude Include="grainplayer.h" />
+    <ClInclude Include="granularmix.h" />
+    <ClInclude Include="granularsubmix.h" />
+    <ClInclude Include="grainplayerjob.h" />
+    <ClInclude Include="grainplayerjobdeps.h" />
+    <ClInclude Include="lffreelist.h" />
+    <ClInclude Include="midi.h" />
+    <ClInclude Include="mixer.h" />
+    <ClInclude Include="mixervoice.h" />
+    <ClInclude Include="mp3util.h" />
+    <ClInclude Include="pcmsource.h" />
+    <ClInclude Include="pcmsource_interface.h" />
+    <ClInclude Include="pcmsourcejob.h" />
+    <ClInclude Include="ringbuffer.h" />
+    <ClInclude Include="sourcesubmix.h" />
+    <ClInclude Include="src_linear.h" />
+    <ClInclude Include="submix.h" />
+    <ClInclude Include="submixcache.h" />
+    <ClInclude Include="submixjob.h" />
+    <ClInclude Include="syncsource.h" />
+    <ClInclude Include="voicemixjob.h" />
+    <ClInclude Include="vramhelper.h" />
+    <ClInclude Include="waveplayer.h" />
+    <ClInclude Include="waveplayerjob.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="cmdbuffer.cpp" />
+    <ClCompile Include="connection.cpp" />
+    <ClCompile Include="decodemgr.cpp" />
+    <ClCompile Include="decoder_xma.cpp" />
+    <ClCompile Include="decoder_adpcm.cpp" />
+    <ClCompile Include="decoder_pcm.cpp" />
+    <ClCompile Include="decoder_spu.cpp" />
+    <ClCompile Include="device.cpp" />
+    <ClCompile Include="device_360.cpp" />
+    <ClCompile Include="device_pc.cpp" />
+    <ClCompile Include="device_ps3.cpp" />
+    <ClCompile Include="device_asio.cpp" />
+    <ClCompile Include="dspeffect.cpp" />
+    <ClCompile Include="streamplayer.cpp" />
+    <ClCompile Include="framebuffercache.cpp" />
+    <ClCompile Include="framebufferpool.cpp" />
+    <ClCompile Include="grainplayer.cpp" />
+    <ClCompile Include="granularmix.cpp" />
+    <ClCompile Include="granularsubmix.cpp" />
+    <ClCompile Include="grainplayerjob.cpp" />
+    <ClCompile Include="midi.cpp" />
+    <ClCompile Include="mixervoice.cpp" />
+    <ClCompile Include="pcmsource.cpp" />
+    <ClCompile Include="pcmsource_interface.cpp" />
+    <ClCompile Include="ringbuffer.cpp" />
+    <ClCompile Include="sourcesubmix.cpp" />
+    <ClCompile Include="src_linear.cpp" />
+    <ClCompile Include="submix.cpp" />
+    <ClCompile Include="submixcache.cpp" />
+    <ClCompile Include="submixjob.cpp" />
+    <ClCompile Include="syncsource.cpp" />
+    <ClCompile Include="voicemixjob.cpp" />
+    <ClCompile Include="vramhelper.cpp" />
+    <ClCompile Include="waveplayer.cpp" />
+    <ClCompile Include="waveplayerjob.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="mixing_vmath.inl" />
+    <ClInclude Include="voicefilter_vmath.inl" />
+  </ItemGroup>
+</Project>

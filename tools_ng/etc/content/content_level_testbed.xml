@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+    
+  <!-- 
+        GTA5 testbed Level; defining the assets and processes for 
+        the testbed level.
+    -->
+  <graph id="level:testbed" edgedefault="directed">
+    <!-- Assets -->
+    <node id="level:testbed:testbed:source">
+      <data key="content_type">file</data>
+      <data key="path">$(art)/Models/testbed/testbed.max</data>
+      <data key="max_type">map_container</data>
+      <data key="archetypes">true</data>
+      <data key="entities">true</data>
+      <data key="prefix">tt_</data>
+    </node>
+    <node id="level:testbed:testbed:export">
+      <data key="content_type">file</data>
+      <data key="path">$(export)/levels/testbed/testbed.zip</data>
+    </node>
+    <node id="level:testbed:testbed:scenexml">
+      <data key="content_type">file</data>
+      <data key="path">$(export)/levels/testbed/testbed.xml</data>
+    </node>
+    <node id="level:testbed:testbed:processed">
+      <data key="content_type">file</data>
+      <data key="path">$(processed)/levels/testbed/testbed.zip</data>
+    </node>
+    <node id="level:testbed:testbed:target">
+      <data key="content_type">file</data>
+      <data key="path">$(target)/levels/testbed/testbed.rpf</data>
+    </node>
+    
+    <node id="level:testbed:testbed2:source">
+	    <data key="content_type">file</data>
+	    <data key="path">$(art)/Models/testbed/testbed2.max</data>
+	    <data key="max_type">map_container</data>
+	    <data key="archetypes">true</data>
+	    <data key="entities">true</data>
+	    <data key="prefix">tt_</data>
+	  </node>
+	  <node id="level:testbed:testbed2:export">
+		  <data key="content_type">file</data>
+		  <data key="path">$(export)/levels/testbed/testbed2.zip</data>
+	  </node>
+	  <node id="level:testbed:testbed2:scenexml">
+		  <data key="content_type">file</data>
+		  <data key="path">$(export)/levels/testbed/testbed2.xml</data>
+	  </node>
+	  <node id="level:testbed:testbed2:processed">
+		  <data key="content_type">file</data>
+		  <data key="path">$(processed)/levels/testbed/testbed2.zip</data>
+	  </node>
+	  <node id="level:testbed:testbed2:target">
+		  <data key="content_type">file</data>
+		  <data key="path">$(target)/levels/testbed/testbed2.rpf</data>
+    </node>
+    
+    <node id="level:testbed:testbed3:source">
+      <data key="content_type">file</data>
+      <data key="path">$(art)/Models/testbed/testbed3.max</data>
+      <data key="max_type">map_container</data>
+      <data key="archetypes">true</data>
+      <data key="entities">true</data>
+      <data key="prefix">tt_</data>
+    </node>
+    <node id="level:testbed:testbed3:export">
+      <data key="content_type">file</data>
+      <data key="path">$(export)/levels/testbed/testbed3.zip</data>
+    </node>
+    <node id="level:testbed:testbed3:scenexml">
+      <data key="content_type">file</data>
+      <data key="path">$(export)/levels/testbed/testbed3.xml</data>
+    </node>
+    <node id="level:testbed:testbed3:processed">
+      <data key="content_type">file</data>
+      <data key="path">$(processed)/levels/testbed/testbed3.zip</data>
+    </node>
+    <node id="level:testbed:testbed3:target">
+      <data key="content_type">file</data>
+      <data key="path">$(target)/levels/testbed/testbed3.rpf</data>
+    </node>
+    
+    <node id="level:testbed:props_01:source">
+      <data key="content_type">file</data>
+      <data key="path">$(art)/Models/testbed/props/testbed_prop01.max</data>
+      <data key="max_type">props</data>
+      <data key="archetypes">true</data>
+      <data key="entities">true</data>
+      <data key="prefix">tt_</data>
+    </node>
+    <node id="level:testbed:props_01:export">
+      <data key="content_type">file</data>
+      <data key="path">$(export)/levels/testbed/props/testbed_prop01.zip</data>
+    </node>
+    <node id="level:testbed:props_01:scenexml">
+      <data key="content_type">file</data>
+      <data key="path">$(export)/levels/testbed/props/testbed_prop01.xml</data>
+    </node>
+    <node id="level:testbed:props_01:target">
+      <data key="content_type">file</data>
+      <data key="path">$(target)/levels/testbed/props/testbed_prop01.rpf</data>
+    </node>
+    <node id="level:testbed:props_02:source">
+      <data key="content_type">file</data>
+      <data key="path">$(art)/Models/testbed/props/testbed_prop02.max</data>
+      <data key="max_type">props</data>
+      <data key="archetypes">true</data>
+      <data key="entities">true</data>
+      <data key="prefix">tt_</data>
+    </node>
+    <node id="level:testbed:props_02:export">
+      <data key="content_type">file</data>
+      <data key="path">$(export)/levels/testbed/props/testbed_prop02.zip</data>
+    </node>
+    <node id="level:testbed:props_02:scenexml">
+      <data key="content_type">file</data>
+      <data key="path">$(export)/levels/testbed/props/testbed_prop02.xml</data>
+    </node>
+    <node id="level:testbed:props_02:target">
+      <data key="content_type">file</data>
+      <data key="path">$(target)/levels/testbed/props/testbed_prop02.rpf</data>
+    </node>
+    
+    <!-- Processes -->
+    <!-- Testbed -->
+    <edge source="level:testbed:testbed:source" target="level:testbed:testbed:export">
+      <data key="processor">RSG.Pipeline.Processor.Common.Dcc3dsmaxExportProcessor</data>
+      <data key="dcc_export_process">true</data>
+    </edge>
+    <edge source="level:testbed:testbed:export" target="level:testbed:testbed:processed">
+      <data key="processor">RSG.Pipeline.Processor.Map.PreProcess</data>
+    </edge>
+    <edge source="level:testbed:testbed:processed" target="level:testbed:testbed:target">
+      <data key="processor">RSG.Pipeline.Processor.Platform.Rage</data>
+    </edge>
+    
+    <!-- Testbed2 -->
+    <edge source="level:testbed:testbed2:source" target="level:testbed:testbed2:export">
+      <data key="processor">RSG.Pipeline.Processor.Common.Dcc3dsmaxExportProcessor</data>
+      <data key="dcc_export_process">true</data>
+    </edge>
+    <edge source="level:testbed:testbed2:export" target="level:testbed:testbed2:processed">
+      <data key="processor">RSG.Pipeline.Processor.Map.PreProcess</data>
+    </edge>
+    <edge source="level:testbed:testbed2:processed" target="level:testbed:testbed2:target">
+      <data key="processor">RSG.Pipeline.Processor.Platform.Rage</data>
+    </edge>
+    
+    <!-- Testbed3 -->
+    <edge source="level:testbed:testbed3:source" target="level:testbed:testbed3:export">
+      <data key="processor">RSG.Pipeline.Processor.Common.Dcc3dsmaxExportProcessor</data>
+      <data key="dcc_export_process">true</data>
+    </edge>
+    <edge source="level:testbed:testbed3:export" target="level:testbed:testbed3:processed">
+      <data key="processor">RSG.Pipeline.Processor.Map.PreProcess</data>
+    </edge>
+    <edge source="level:testbed:testbed3:processed" target="level:testbed:testbed3:target">
+      <data key="processor">RSG.Pipeline.Processor.Platform.Rage</data>
+    </edge>
+    
+    
+    <edge source="level:testbed:props_01:source" target="level:testbed:props_01:export">
+      <data key="processor">RSG.Pipeline.Processor.Common.Dcc3dsmaxExportProcessor</data>
+      <data key="dcc_export_process">true</data>
+    </edge>
+    <edge source="level:testbed:props_01:export" target="level:testbed:props_01:target">
+      <data key="processor">RSG.Pipeline.Processor.Platform.Rage</data>
+    </edge>
+    <edge source="level:testbed:props_02:source" target="level:testbed:props_02:export">
+      <data key="processor">RSG.Pipeline.Processor.Common.Dcc3dsmaxExportProcessor</data>
+      <data key="dcc_export_process">true</data>
+    </edge>
+    <edge source="level:testbed:props_02:export" target="level:testbed:props_02:target">
+      <data key="processor">RSG.Pipeline.Processor.Platform.Rage</data>
+    </edge>
+  </graph>
+</graphml>

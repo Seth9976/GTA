@@ -1,0 +1,350 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE></TITLE>
+<META http-equiv=Content-Type content="text/html; charset=us-ascii">
+<META content="MSHTML 6.00.6000.16640" name=GENERATOR></HEAD>
+<BODY><B>Subject:</B> RAGE - WR277 API and other changes release notes<BR><!-- Converted from text/plain format --><FONT face=Arial 
+size=2></FONT><FONT face=Arial size=2></FONT>
+<DIR>
+<P>RAGE users,</P>
+<P>Below are notes regarding API and other structural changes that are part of 
+the WR277 release of RAGE. This list is intended to capture changes that 
+end-users of Rage should be aware of &#8211; e.g. changes to API, functionality, 
+module structure, resource versions, command-lines, code semantics, supported 
+external tools, etc.</P><B></B>
+<P>_____________________________________________</P><FONT 
+color=#0000ff></FONT><B><FONT face=Arial color=#0000ff>
+<P>Miscellaneous</P></B></FONT><FONT face="Times New Roman">
+<P>([147599] rockstar) 16-May-2008 NM drop </P>
+<P>([147603] naturalmotion) Assets for the 18-May-2008 NM drop. Wiki: </FONT><A 
+href="https://rsgsanwiki.rockstar.t2.corp/index.php?title=NaturalMotion/TechnicalInformation/APIRevHist/05/16/2008"><U><FONT 
+face="Times New Roman" 
+color=#0000ff>https://rsgsanwiki.rockstar.t2.corp/index.php?title=NaturalMotion/TechnicalInformation/APIRevHist/05/16/2008</U></FONT></A><FONT 
+face="Times New Roman"> </P>
+<P>([147568] system)</P>
+<DIR><B>
+<P>==== INTEGRATED 147561 ====</P></B>
+<P>Change 147561 by etherton@sanw-detherton on 2008/05/16 13:28:00 </P>
+<DIR>
+<P>Include final usable memory size. Use printf so it intentionally shows up 
+even in final builds. </P></DIR><B>
+<P>==== INTEGRATED 147565 ====</P></B>
+<P>Change 147565 by etherton@sanw-detherton on 2008/05/16 13:54:02 </P>
+<DIR>
+<P>Sony documented how to officially replace malloc with your own code on PS3, 
+which is useful because if you ever invoke their malloc it allocates large 
+blocks from the OS a megabyte at a time. </P>
+<P>Which sucks if you needed a couple of hundred bytes, like Replay does because 
+it uses a DECI3 function which uses pthreads. </P>
+<P>So if GCM_REPLAY support is compiled in, redirect malloc/free to new/delete. 
+Otherwise, just Quitf out. </P></DIR></DIR>
+<P>([147808] cutfile cutftools rexMBRage base config)</P>
+<DIR>
+<P>Particle Effect Animations </P><B>
+<P>CHANGES</B> </P>
+<DIR>
+<P>The MotionBuilderEvoParamFilePath item in moduleSettings.xml has been 
+removed. We read the .effectrrule directly to determine its Evolution 
+Parameters. </P>
+<P>The MotionBuilderFxListFilePath item in moduleSettings.xml has been removed. 
+We need MotionBuilderRmptfxPath instead which, if it is layed out in the 
+standard way, will contain the <I>fxlists</I> and <I>effectrules</I> subfolders 
+which we will be looking at. </P>
+<P>Particle animations are now exported as a .anim (holds the transformation and 
+evo param data) and a .clip (holds the init parameters). </P></DIR><B>
+<P>USER INTERFACE CHANGES</B> </P>
+<DIR>
+<P>Redesigned the Rex Rage Effects Window a bit: Shows the path to your rmptfx 
+folder. Choose an fxlist file to load (one that contains a "## CUTSCENES ##" 
+section), then a particle out of that to create. </P>
+<P>Particles are created with Evolution Parameters as animatable tracks on the 
+proxy object, and are prefixed with "fx_". </P>
+<P>Particles are created with Init Parameters as non-animatable tracks on the 
+proxy object, and are prefixed with "fxinit_". </P>
+<P>The <I>Visiblity</I> animatable property on all exported animations (ped, 
+prop, vehicle, light, camera, and particle effect), when it contains keys, will 
+be used to determine times of the set and clear anim events. Otherwise, the anim 
+will always go from the scene's start to its end. For Particle Effects, 
+<I>Visibility</I> replaces the <I>Active</I> and <I>Trigger</I> properties. In 
+all cases, the full, uninterrupted animation will be exported. Only the run-time 
+will use the start/end times. </P></DIR><B>
+<P>API CHANGES</B> </P>
+<DIR>
+<P>Added the cutfAnimatedParticleEffectObject to differentiate between the old 
+cutfParticleEffectObject which is not animated and will no longer be exported. 
+TODO: implement an upgrade path from cutfParticleEffectObject to 
+cutfAnimatedParticleEffectObject. </P>
+<P>Added rexMBUtility::GetEvoParamNames(). Loads an .effectrule file and 
+populates a list with the names of the Evolution Parameters it contains. 
+</P></DIR></DIR>
+<P>([148046] creature RageCreature sample_cutscene sample_simpleworld 
+cutscene)</P>
+<DIR>
+<P>Implemented particle effect animation playback and cut scene classes for it 
+</P><B>
+<P>API CHANGES</B> </P>
+<DIR>
+<P>Implemented crCreatureComponentParticleEffect </P>
+<P>Implemented cutsAnimatedParticleEffectEntity </P>
+<P>Added playback rate to the cutsUpdateEventArgs (BANK_ONLY). The particle 
+system needs to know the playback rate as there is no functionality for 
+lock-stepping its update. </P>
+<P>Added crCreature and RvAnimMgr to SimpleWorldRmptfxEmitter for animation 
+playback capability. </P></DIR></DIR>
+<P>([148162] sample_cutscene cutscene subtitles)</P>
+<DIR>
+<P>Subtitles </P><B>
+<P>API CHANGES</B> </P>
+<DIR>
+<P>Added SampleCutsceneSubtitleEntity </P>
+<P>Added functions to SampleCutscene to load and display subtitles at the bottom 
+of the screen </P>
+<P>Renamed audioentity.h &amp;.cpp to miscentity.h &amp; .cpp </FONT><FONT 
+face=Arial color=#0000ff size=2></P>
+<P>&nbsp;</P></DIR></DIR></FONT><B><FONT face=Arial color=#0000ff>
+<P>Tools</P></B></FONT><FONT face="Times New Roman">
+<P>([147347] rexMBRage) Implemented the BuildAnimDictionary function </P>
+<DIR><B>
+<P>USER INTERFACE CHANGES</B> </P>
+<DIR>
+<P>Enabled the Build Anim Dictionary buttons. Right now, clicking one of those 
+buttons will always export the animations before building the dictionaries. 
+</P></FONT><FONT face=Arial color=#0000ff size=2>
+<P>&nbsp;</P></DIR></DIR></FONT><B><FONT face=Arial color=#0000ff>
+<P>ATL</P></B></FONT><FONT face="Times New Roman">
+<P>([147366] atl)</P>
+<DIR>
+<P>Integrate from: //rage/rdr2/rage/base/src/atl/... To: 
+//rage/dev/rage/base/src/atl/... </P><B>
+<P>==== INTEGRATED 143656 ====</P></B>
+<P>Change 143656 by ecosky@SANW-ECOSKY01 on 2008/04/21 09:09:47 </P>
+<DIR>
+<P>These changes are mostly related to null termination consistency and 
+potential array bounds issues in the atFixedString class. </P><B>
+<P>API CHANGES: </P>
+<DIR></B>
+<P>char&amp; ::operator[] was allowing access to array index[m_Length], where 
+m_Length *could* be == _TSize, which would be outside the legal range and would 
+trash that byte. However, this was used in RDR2 to gain access to the internal 
+buffer for widgets, despite the string potentially being a non-null-terminated 
+string filled with garbage because the default constructor didn't null terminate 
+itself. For cases where atFixedString was used in this manner, substitute 
+"&amp;mystring[0]" with "mystring.GetInternalBuffer()" because the operator[] 
+now asserts when the array is accessed beyond it's current length. </P>
+<P>::Clear() has been removed, as it is now identical to Reset(). It didn't 
+really clear anything anyway, it just zeroed the first byte and set length to 
+zero. Reset() previously just set the length to zero, and given the fact that 
+code out there was accessing the internal buffer this is misleading because 
+calling Reset() wouldn't actually change anything for code that only knows about 
+the internal buffer. </P></DIR>
+<P>Other changes: </P>
+<DIR>
+<P>::atFixedString() now sets the first character in the buffer to zero. </P>
+<P>::atFixedString(const char*) was null terminating only if it was passed a non 
+null pointer. </P>
+<P>Added char* GetInternalBuffer() because some code requires access to the raw 
+char* array (ie. Widgets in RDR2). Hopefully this will be rarely used, but it 
+had to be added for cases where the char* for the raw buffer was previously 
+accessed via &amp;obj[0]. </P>
+<P>Added int GetInternalBufferSize() which returns the length of the internal 
+buffer, for those cases where the app simply must deal with the raw buffer and 
+needs to know how big it is and it's not convenient to retrieve the templated 
+size for some reason. </P>
+<P>Added SetLengthUnsafe(int) which will set the current buffer length after 
+asserting on the length to ensure it is within the internal buffer size. Note 
+that this does not write a null character, and it does not scan the string to 
+ensure a null character doesn't appear earlier in the array, which is why it is 
+called "unsafe". I just wanted to make it obvious that this doesn't extend the 
+string or on the other hand make assumptions about what the app has done with 
+the internal buffer. </P>
+<P>::Reset() now sets the first character to zero. </P></DIR></DIR>
+<P>Approved by Russ a while ago, finally got around to integrating it. 
+</P></FONT><FONT face=Arial color=#0000ff size=2>
+<P>&nbsp;</P></DIR></FONT><B><FONT face=Arial color=#0000ff>
+<P>Vector</P></B></FONT><FONT face="Times New Roman">
+<P>([147425] data vectormath)</P>
+<DIR><B>
+<P>==== INTEGRATED 147408 ====</P></B>
+<P>Change 147408 by wpfeil@wpfeil_newveclib_1 on 2008/05/15 15:46:11 </P>
+<DIR>
+<P>Ok, redefined the datSwapper() funcs to work correctly for the vector types. 
+This will allow us to use simple STRUCT_FIELD()'s in calsses that need Vector_4V 
+as members. </P>
+<P>Will also bring these Vector_4V typedefs that struct.h depends on, into the 
+forceinclude headers so that the 'data' module doesn't depend on 'vectormath'. I 
+realized the dependency I introduced by originally adding these datSwapper() 
+funcs was not going to be satisfying from a design point of view until the 
+Vector_4V types became true, low-level intrinsic types residing in the same 
+location as f32, s32, u32, etc... but I'll send out an e-mail asking for 
+opinions. </P></DIR><B>
+<P>==== INTEGRATED 147422 ====</P></B>
+<P>Change 147422 by wpfeil@wpfeil_newveclib_1 on 2008/05/15 16:33:38 </P>
+<DIR>
+<P>datSwapper(Vector_4V&amp;) moved into vectormath/vectortypes.h (from 
+data/struct.h). Keeps 'data' from depending on 'vectormath'. </P></DIR></DIR>
+<P>([148011] vectormath)</P>
+<DIR><B>
+<P>==== INTEGRATED 148010 ====</P></B>
+<P>Change 148010 by wpfeil@wpfeil_newveclib_1 on 2008/05/20 20:20:51 </P>
+<DIR>
+<P>Vectorized "is finite" checks: IsFiniteV() (i.e. not NaN/Inf) and 
+IsNotNanV(). </P>
+<P>Used IsNotNanV() in V3AddNet(). </P>
+<P>Updated and re-enabled some vec4v unit tests, since they seem to compile now 
+on ps3 without strange warnings. </P>
+<P>Added V4VConstant&lt;V_FLT_MIN&gt;(). </P></FONT><FONT face=Arial 
+color=#0000ff size=2>
+<P>&nbsp;</P>
+<P>&nbsp;</P></DIR></DIR></FONT><B><FONT face=Arial color=#0000ff>
+<P>Graphics</P></B></FONT><FONT face="Times New Roman">
+<P>([147546] grcore system)</P>
+<DIR><B>
+<P>==== INTEGRATED 147538 ====</P></B>
+<P>Change 147538 by etherton@sanw-detherton on 2008/05/16 12:46:52 </P>
+<DIR>
+<P>Disabled TWEAKGAMMA for now to save the prx overhead. </P>
+<P>Make sure Replay doesn't crash if it's compiled in but can't run because 
+we're in Console memory footprint mode. It was also stealing memory it shouldn't 
+have been stealing becaue it was initialized before some other subsystems had 
+allocated their private heaps, so allow for larger slop there. </P></DIR><B>
+<P>==== INTEGRATED 147539 ====</P></B>
+<P>Change 147539 by etherton@sanw-detherton on 2008/05/16 12:48:02 </P>
+<DIR>
+<P>Disable the client RFS thread to save its stack space. </P>
+<P>If exceptions are enabled, steal 64k from the main thread stack so that the 
+overall memory footprint doesn't change. </P></DIR><B>
+<P>==== INTEGRATED 147541 ====</P></B>
+<P>Change 147541 by etherton@sanw-detherton on 2008/05/16 12:51:51 </P>
+<DIR>
+<P>Since we no longer use virtual memory, round external heap size to nearest 
+64k, not nearest megabyte. </P>
+<P>Stupid typo in a #if check was reserving 3M at all times (which was mostly 
+hidden by GCM replay stealing it right back later on when it was enabled). 
+Figures, -Werror is missing in the args for toplevel testers. </P>
+<P>Since we allocate our main memory block with 1M granularity, steal any extra 
+memory we didn't specifically reserve in order to make the OS footprint stable, 
+rather than having certain builds fall over unexpectedly due to variations in 
+program size, etc. Should figure out something to use this memory for 
+eventually, although it won't be accessible to the GPU. </P></DIR></DIR>
+<P>([148077] grcore)</P>
+<DIR>
+<P>PS3 2x MSAA resolve changes- </P>
+<P>2 tap now just averages 2 samples instead of trying to be tricky and figure 
+out edges. </P>
+<P>Accuview also uses the 2 sample positions for a Quincunx and a Quincunx Alt. 
+lookup, then averages. </P></DIR>
+<P>([147904] shaderlib shaders)</P>
+<DIR>
+<P>Moved all shader includes into shaderlib </P>
+<P>Removed grass, water and speedtree shaders since they live in their 
+respective module directories </P>
+<P>Removed old atmospheric scattering and billboad shaders </P>
+<P>Added all existing shaders to the 'shaders' project and got them to compile- 
+don't worry I'm going to start culling them one-by-one <BR></P></FONT><FONT 
+face=Arial color=#0000ff size=2></DIR></FONT><B><FONT face=Arial color=#0000ff>
+<P>RAG and Bank</P></B></FONT><FONT face="Times New Roman">
+<P>([147516] rag ragCore)</P>
+<DIR><B>
+<P>USER INTERFACE CHANGES</B> </P>
+<DIR>
+<P>Added ability to show/hide banks. Right-click on a bank and select "Hide 
+Bank" to hide it. Right-click anywhere on the TreeView and click "Show 
+&lt;BankName&gt;" to show it again. </P></DIR></DIR>
+<P>([148025] rag)</P>
+<DIR><B>
+<P>USER INTERFACE CHANGES</B> </P>
+<DIR>
+<P>Render window resolution options now act as a means of setting the aspect 
+ratio. </P></DIR></DIR>
+<P>([148103] rag ragCore)</P>
+<DIR><B>
+<P>USER INTERFACE CHANGES</B> </P>
+<DIR>
+<P>In addition to widget groups, the user can now add a widget bank to a 
+favorites view by right-clicking on it in a bank tree view.</P></DIR><B>
+<P>BUGS FIXED</B> </P>
+<DIR>
+<P>After adding a group to a favorites view, right-clicking on one of the 
+group's widgets and selecting "Remove" will not only fail to remove the widget, 
+but repeated attempts at removing the widget will eventually crash RAG. 
+</P></FONT><FONT face=Arial color=#0000ff size=2>
+<P>&nbsp;</P></DIR></DIR></FONT><B><FONT face=Arial color=#0000ff>
+<P>AI</P></B></FONT><FONT face="Times New Roman">
+<P>([147963] ainavigationbuild ainavtools)</P>
+<DIR><B>
+<P>==== INTEGRATED 147788 ====</P></B>
+<P>Change 147788 by fredrik@sanw-ffarnstrom on 2008/05/19 17:07:39 </P>
+<DIR>
+<P>Added some virtual functions to allow game-specific versions of the nav mesh 
+builder to override some more prop-related functionality. </P>
+<P>Added a parameter to some functions for creating navBuildMesh objects from 
+navVolumes, so that you can pass in the partition to use for the polygons that 
+are created. This parameter has a default value of 0 which preserves existing 
+behavior. </P>
+<P>Modified navBuildMesh::AddBound() so that if the phBound object being added 
+is a box, capsule, or sphere, the AI material being used is derived from the 
+physics material as returned by phBound::GetMaterialId(). Before, these used 
+partition 0, which I suspect was not guaranteed to have flags 0. </P><B>
+<P>API changes</B> </P>
+<DIR>
+<P>Added a parameter to navBuildMeshPrimitives::AddMeshVolume(), 
+CreateMeshBox(), and CreateMeshPrimitive(), which has a default value to make 
+them behave like before. </P></FONT><FONT face=Arial color=#0000ff 
+size=2></FONT><FONT face="Times New Roman">
+<P>&nbsp;</P></DIR></DIR></DIR></FONT><B><FONT face=Arial color=#0000ff>
+<P>Networking</P></B></FONT><FONT face="Times New Roman">
+<P>([147637] diag system xlsprluploadproxy)</P>
+<DIR>
+<P>Added sysStack::SetMinidumpDirectory() to __WIN32PC builds. This allows 
+specifying the directory to output the .dmp file. This is useful for servers, 
+where a subdirectory is created per program run, allowing the associated 
+logfiles and .dmp to be placed together. </P>
+<P>Updated the RMR server to accomodate the change. </P></FONT><FONT face=Arial 
+color=#0000ff size=2>
+<P>&nbsp;</P></DIR></FONT><B><FONT face=Arial color=#0000ff>
+<P>Physics</P></B></FONT><FONT face="Times New Roman">
+<P>([147693] phbound pheffects)</P>
+<DIR>
+<P>Added world space vertex construction, destruction and copying to box bounds 
+</P>
+<P>Moved world space static boolean from geometry to bound polyhedron, for use 
+by boxes </P>
+<P>Made cloth collide with box bounds </P></DIR>
+<P>([147628] pheffects)</P>
+<DIR>
+<P>Changed cloth collision detection on geometry to be able to work with box 
+bounds </P>
+<P>Separated cloth geometry collisions from terrain collisions </P>
+<P>Added cloth rope wrapping around geometry bounds </P></DIR>
+<P>([147501] phspurs physics) phForceSolver now supports composite bounds. </P>
+<P>([148042] physics) Added functions for solving sliding rotation constraints 
+to the new force solver (not implemented for sliding, they're copied from fixed 
+rotation constraints for now) </P></FONT><FONT face=Arial color=#0000ff 
+size=2></FONT>
+<P>&nbsp;</P><B><FONT face=Arial color=#0000ff>
+<P>Animation</P></B></FONT><FONT face="Times New Roman">
+<P>([147697] rageMayaAnimExpExport) Adding support for handling expression nodes 
+in Maya that contain multiple script expressions. </P>
+<P>([147511] exprtools)</P>
+<DIR>
+<P>Added dumpexpressions tool. </P>
+<P>Dumps out contents of .expr files: </P>
+<DIR>
+<P>-expr &lt;exprfilename, required&gt; </P>
+<P>-verbose &lt;verbose output level [0...4], default 2&gt; </P></FONT><FONT 
+face=Arial color=#0000ff size=2>
+<P>&nbsp;</P></DIR></DIR></FONT><B><FONT face=Arial color=#0000ff>
+<P>Particles</P></B></FONT><FONT face="Times New Roman">
+<P>([147729] rmptfx)</P>
+<DIR>
+<P>Turned on the interface </P>
+<P>Cleaned up some hooks into the new test class </P>
+<DIR>
+<P>by using existing manager functions we can ensure that ptxRuleBehaviors are 
+created in the expected way (as sprites and models are) and get full benifit of 
+rmptfxmgr error checking </P></DIR>
+<P>now ptxrulebehaviors hook into the point list in the correct way (rather then 
+hacking them in the constructor) </P>
+<P>ptxevent.cpp - Create a new ptxbehavior via the manager's existing call to 
+CreateNewPtxRule <BR>Changed CreateNewPtxrule to support ptxrulebehaviors 
+</P></FONT><FONT face=Arial color=#0000ff 
+size=2></DIR></DIR></FONT><BR></BODY></HTML>

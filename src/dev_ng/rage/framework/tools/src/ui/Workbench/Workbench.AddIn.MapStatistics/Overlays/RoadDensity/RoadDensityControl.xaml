@@ -1,0 +1,44 @@
+﻿<UserControl x:Class="Workbench.AddIn.MapStatistics.Overlays.RoadDensity.RoadDensityControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:local="clr-namespace:Workbench.AddIn.MapStatistics.Overlays.RoadDensity"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="300">
+    
+    <DockPanel LastChildFill="True">
+
+        <Button Content="Update Map" DockPanel.Dock="Bottom" Click="Button_Click" />
+
+        <CheckBox Content="Show Assisted Movement Routes" IsChecked="{Binding ViewModel.ShowAssistedMovementRoutes}" DockPanel.Dock="Bottom" Margin="8,8,8,8" />
+        <CheckBox Content="Show Pedestrian Crossings" IsChecked="{Binding ViewModel.ShowPedestrianCrossings}" DockPanel.Dock="Bottom" Margin="8,8,8,8" />
+        
+        <ItemsControl ItemsSource="{Binding ViewModel.Items}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                <Grid>
+                    
+                    <Grid.Resources>
+                        <local:DensityColourConverter x:Key="ColourConverter" />
+                    </Grid.Resources>
+                    
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="28" />
+                        <ColumnDefinition />
+                    </Grid.ColumnDefinitions>
+
+                    <Border BorderBrush="Black" BorderThickness="1" Grid.Column="0" Margin="2,2,2,2" MinHeight="24" MinWidth="24">
+                        <Rectangle Fill="{Binding Colour}" />
+                    </Border>
+
+                    <TextBlock Text="{Binding Value}" Grid.Column="0" VerticalAlignment="Center" HorizontalAlignment="Center" Foreground="{Binding Value, Converter={StaticResource ColourConverter}}" />
+
+                    <CheckBox VerticalAlignment="Center" Margin="2,0,0,0" Grid.Column="1" IsChecked="{Binding IsChecked}" Content="{Binding Caption}" />
+                </Grid>
+            </DataTemplate>
+        </ItemsControl.ItemTemplate>
+    </ItemsControl>
+
+    </DockPanel>        
+</UserControl>

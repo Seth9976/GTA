@@ -1,0 +1,114 @@
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Corrected the name/usage of PreComputeImpacts(), PreApplyImpacts()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>float rageComputeDepth(float4 point)<br><br>Takes a post transformed (clip-space) point and returns a fully transformed depth value in the range of 0 to 1 regardless of the platform.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>phInst::GetMaterialFromIsect(isect) is gone; any uses should be replaced by isect.GetMaterialId() on the intersection argument </p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>api changes from current release</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Multisampled render targets work on PC.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Pairs of calls to navPathObjectLinks::AddIncoming() and navPathObjectLinks::AddOutgoing() should be changed to calls to navPathObjectLinks::Add(). Typically this would affect code overriding navPathObject::FindLinks().<br><br>Code that directly or indirectly included 'ainav/pathobject.h' may now have to include 'parser/manager.h' and/or 'atl/slist.h' manually.<br><br>The meaning of the parameters of navPathObjectLinkCache's constructor changed somewhat.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>WriteBuf() now returns the number of bytes written.<br>WriteBits() now returns the number of bits written.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Adding -zup command line flag.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>DisableImpact() was added to the impact iterator, for derived instances to disable impacts in collisions</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added atBinaryMap::SafeInsert and atHashedMap::SafeInsert, which will return false in __DEV builds if the key is already in the map<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added operator==()<br>Added NET_ADDR_FOR_PRINTF macro that generates the var args that can be used to match up the printf format: "%d.%d.%d.%d:%d", which corresponds to the 4 octet ip address plus port number.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Changed netDropMessage to netNotifyDropMessage<br>Changed netOpenMessage to netNotifyOpenMessage<br>Changed netCloseMessage to netNotifyCloseMessage<br>Changed netKillMessage to netNotifyKillMessage</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added RebindAddress().  This method changes the destination IP address to which all subsequent messages will be sent.  This is used for session migration purposes.  Under Xbox Live, when migrating a session to a new host, the sesssion's security attributes change, requiring a regeneration of each peer's IP address.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added RebindAddress().  This method changes the destination IP address for the given given connection.  This is used for session migration purposes.  Under Xbox Live, when migrating a session to a new host, the sesssion's security attributes change, requiring a regeneration of each peer's IP address.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>_init_CurveEngine should be called now at the same time as _init_HSM, as new behaviors could be using the curve plugin now.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p> // PURPOSE: Create a quaternion that represents the rotation between two vectors about the given axis.<br>// PARAMS<br>//   from - The starting vector<br> //   to - The ending vector<br>//   axis - The axis of rotation<br>// SEE ALSO: FromRotation,FromEulers,FromVectors<br>&gt;       void FromVectors(const Vector3& from, const Vector3& to, const Vector3& axis);<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added operator!=()<br>Added operator&lt;() - used for sorting and inserting into maps/trees</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added operator!=()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>The config parameter of HostCreate() has been replaced by parameters for  session type, number of public/private slots, schema, and flags.<br><br>Added sessionType parameter to GuestCreate()<br><br>The config parameter of OfflineCreate() has been replaced with parameters for schema and flags.<br><br>Removed CloneAsHost() and CloneAsGuest()<br><br>Added Migrate()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Memory for an rlSchema instance is now completely self contained within the rlSchema class.  It is no longer necessary to allocate memory for an rlSchema instance.<br><br>Added rlSchema_T template.  This is used to construct generic schemas from concrete schemas.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added deMesh::ScaleMesh</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>removed rlSessionDescriptor::GetSuid()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added parameters blindData and sizeofBlindData to snSessionManager::Join()</p>
+<!--END_BLOCK:API CHANGES-->

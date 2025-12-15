@@ -1,0 +1,71 @@
+﻿<Window x:Class="DLCTextBuilder.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+		xmlns:vm="clr-namespace:DLCTextBuilder.ViewModel"
+		xmlns:global="clr-namespace:DLCTextBuilder.Helpers"
+		xmlns:dlcTextBuilder="clr-namespace:DLCTextBuilder"
+        ResizeMode="NoResize"
+		Title="DLC Text Builder" Height="480" Width="500" Background="#FF555555"
+		Icon="/DLCTextBuilder;component/Assets/rsgldn.ico" 
+		FontFamily="Segoe UI" Foreground="#FFDDDDDD"
+		Loaded="Window_Loaded" Closing="Window_Closed">
+    <Window.Resources>
+        <global:CLogEntries x:Key="logEntries"/>
+        <CollectionViewSource x:Key="cvsEntries" Source="{StaticResource logEntries}" />
+        <CollectionViewSource x:Key="cvsEntriesError" Source="{StaticResource logEntries}"/>
+    </Window.Resources>
+        <DockPanel LastChildFill="True" >
+            <Grid DockPanel.Dock="Top">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="3*"></ColumnDefinition>
+                    <ColumnDefinition Width="2*"></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+            <DockPanel>
+                <Label Content="Project"  Margin="0"  Height="Auto" Width="Auto" Foreground="#FFDDDDDD" DockPanel.Dock="Left"/>
+                <ComboBox Height="auto" HorizontalAlignment="Stretch" Margin="5" DisplayMemberPath="FriendlyName" DockPanel.Dock="Right"
+                          VerticalAlignment="Top" Width="Auto" 
+                          ItemsSource="{Binding DLCEntries}" SelectedItem="{Binding SelectedProject}" Style="{StaticResource BlackComboBox}">
+                </ComboBox>
+
+            </DockPanel>
+            <DockPanel Grid.Column="1">
+                <Label Content="Branch"  Margin="0"  Height="Auto" Width="Auto" Foreground="#FFDDDDDD" DockPanel.Dock="Left"/>
+                <ComboBox Height="auto" HorizontalAlignment="Stretch" Margin="5" DisplayMemberPath="Name" DockPanel.Dock="Right"
+                          VerticalAlignment="Top" Width="Auto" 
+                          ItemsSource="{Binding Branches}" SelectedItem="{Binding SelectedBranch}" Style="{StaticResource BlackComboBox}">
+                </ComboBox>
+            </DockPanel>
+            </Grid>
+            <DockPanel DockPanel.Dock="Bottom">
+                <DockPanel DockPanel.Dock="Top">
+                    <Button Content="Build Text" Margin="5" Height="25" HorizontalAlignment="Stretch"  Style="{StaticResource BlackButtonStyle}" Grid.ColumnSpan="1" Click="ui_buildAll_Click" />
+                </DockPanel>
+                <DockPanel DockPanel.Dock="Bottom" LastChildFill="True">
+                    <Button Content="{Binding StatusText}" Margin="5" Height="25" HorizontalAlignment="Stretch"   Style="{StaticResource BlackButtonStyle}" Click="ui_showLogs_Click" IsEnabled="{Binding HasErrors}"/>
+                </DockPanel>
+            </DockPanel>
+            <DockPanel DockPanel.Dock="Top">
+                <StackPanel DockPanel.Dock="Left">
+                    <ComboBox Height="auto" HorizontalAlignment="Left" Margin="5,5,0,0" Grid.Column="0" Grid.Row="4"
+                              VerticalAlignment="Top" Width="10" 
+                              ItemsSource="{Binding Languages}" Style="{StaticResource BlackComboBox}" SelectedItem="{Binding SelectedLanguage}" ToolTip="Select language to build">
+                    </ComboBox>
+                    <CheckBox Margin="5"  Content="All Languages" IsChecked="{Binding AllLanguages}" Foreground="#FFDDDDDD"   Grid.ColumnSpan="2" ToolTip="Build all languages, this will override the language selection"/>
+                    <CheckBox Margin="5"  Content="Exclude debug (__rel)" IsChecked="{Binding ExcludeDebug}" Foreground="#FFDDDDDD" Grid.ColumnSpan="2" ToolTip="Exclude debug files when building"/>
+                    <CheckBox Margin="5"  Content="Exclude debug (__rel)" IsChecked="{Binding OpenExplorer}" Foreground="#FFDDDDDD" Grid.ColumnSpan="2" ToolTip="Open target RPF folders on successful build"/>
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Right">
+                    <ListBox SelectionMode="Extended"  Height="300"  HorizontalAlignment="Stretch" Margin="5" VerticalAlignment="Top"
+                             ItemsSource="{Binding TextEntries}" 
+                             Background="#FF666666" Foreground="#FFDDDDDD" ToolTip="CTRL+Click to select multiple files to build, selection will get packed into the RPF if Selected Only is ticked">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Name}"></TextBlock>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+
+                </StackPanel>
+            </DockPanel>
+        </DockPanel>
+</Window>

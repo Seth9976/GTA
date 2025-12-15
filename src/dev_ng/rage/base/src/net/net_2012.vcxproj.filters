@@ -1,0 +1,116 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="tools_ng\etc\projgen">
+      <UniqueIdentifier>{C3FD447F-C90D-6CF0-75B0-C1EC4BCE7A67}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="durango">
+      <UniqueIdentifier>{4018A385-99D4-C526-3D7D-55C0926F2697}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="bandwidth.h" />
+    <ClInclude Include="connection.h" />
+    <ClInclude Include="connectionmanager.h" />
+    <ClInclude Include="crypto.h" />
+    <ClInclude Include="event.h" />
+    <ClInclude Include="http.h" />
+    <ClInclude Include="httpinterceptor.h" />
+    <ClInclude Include="resolver.h" />
+    <ClInclude Include="lag.h" />
+    <ClInclude Include="message.h" />
+    <ClInclude Include="net.h" />
+    <ClInclude Include="netaddress.h" />
+    <ClInclude Include="netdiag.h" />
+    <ClInclude Include="nethardware.h" />
+    <ClInclude Include="netnonce.h" />
+    <ClInclude Include="netsequence.h" />
+    <ClInclude Include="netsocket.h" />
+    <ClInclude Include="packet.h" />
+    <ClInclude Include="peeraddress.h" />
+    <ClInclude Include="peercomplainer.h" />
+    <ClInclude Include="policies.h" />
+    <ClInclude Include="relay.h" />
+    <ClInclude Include="rttp.h" />
+    <ClInclude Include="status.h" />
+    <ClInclude Include="stream.h" />
+    <ClInclude Include="task.h" />
+    <ClInclude Include="tcp.h" />
+    <ClInclude Include="time.h" />
+    <ClInclude Include="timesync.h" />
+    <ClInclude Include="tunneler.h" />
+    <ClInclude Include="tunneler_ice.h" />
+    <ClInclude Include="transaction.h" />
+    <ClInclude Include="vsocket.h" />
+    <ClInclude Include="durango\xblhttp.h">
+      <Filter>durango</Filter>
+    </ClInclude>
+    <ClInclude Include="durango\xblnet.h">
+      <Filter>durango</Filter>
+    </ClInclude>
+    <ClInclude Include="durango\xblstatus.h">
+      <Filter>durango</Filter>
+    </ClInclude>
+    <ClInclude Include="durango\xbltask.h">
+      <Filter>durango</Filter>
+    </ClInclude>
+    <ClInclude Include="durango\xbltunneler.h">
+      <Filter>durango</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="bandwidth.cpp" />
+    <ClCompile Include="connection.cpp" />
+    <ClCompile Include="connectionmanager.cpp" />
+    <ClCompile Include="crypto.cpp" />
+    <ClCompile Include="event.cpp" />
+    <ClCompile Include="http.cpp" />
+    <ClCompile Include="httpinterceptor.cpp" />
+    <ClCompile Include="resolver.cpp" />
+    <ClCompile Include="lag.cpp" />
+    <ClCompile Include="message.cpp" />
+    <ClCompile Include="net.cpp" />
+    <ClCompile Include="netaddress.cpp" />
+    <ClCompile Include="netdiag.cpp" />
+    <ClCompile Include="nethardware.cpp" />
+    <ClCompile Include="nethardware_orbis.cpp" />
+    <ClCompile Include="nethardware_pc.cpp" />
+    <ClCompile Include="nethardware_ps3.cpp" />
+    <ClCompile Include="nethardware_xbox.cpp" />
+    <ClCompile Include="netnonce.cpp" />
+    <ClCompile Include="netsocket.cpp" />
+    <ClCompile Include="netsocket_orbis.cpp" />
+    <ClCompile Include="netsocket_pc.cpp" />
+    <ClCompile Include="netsocket_ps3.cpp" />
+    <ClCompile Include="netsocket_xbox.cpp" />
+    <ClCompile Include="packet.cpp" />
+    <ClCompile Include="peeraddress.cpp" />
+    <ClCompile Include="peercomplainer.cpp" />
+    <ClCompile Include="relay.cpp" />
+    <ClCompile Include="rttp.cpp" />
+    <ClCompile Include="stream.cpp" />
+    <ClCompile Include="task.cpp" />
+    <ClCompile Include="tcp.cpp" />
+    <ClCompile Include="time.cpp" />
+    <ClCompile Include="timesync.cpp" />
+    <ClCompile Include="tunneler.cpp" />
+    <ClCompile Include="tunneler_ice.cpp" />
+    <ClCompile Include="transaction.cpp" />
+    <ClCompile Include="vsocket.cpp" />
+    <ClCompile Include="durango\xblhttp.cpp">
+      <Filter>durango</Filter>
+    </ClCompile>
+    <ClCompile Include="durango\xblnet.cpp">
+      <Filter>durango</Filter>
+    </ClCompile>
+    <ClCompile Include="durango\xblstatus.cpp">
+      <Filter>durango</Filter>
+    </ClCompile>
+    <ClCompile Include="durango\xbltask.cpp">
+      <Filter>durango</Filter>
+    </ClCompile>
+    <ClCompile Include="durango\xbltunneler.cpp">
+      <Filter>durango</Filter>
+    </ClCompile>
+  </ItemGroup>
+</Project>

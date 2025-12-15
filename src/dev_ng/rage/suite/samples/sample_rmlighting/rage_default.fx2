@@ -1,0 +1,320 @@
+string description = "Default per pixel lit fx shader used by rmcore";
+
+//------------------------------------
+texture diffuseTexture;
+string XFile = "SkullOcc.x";                // model
+int    BCLR  = 0xff202080;                  // background
+
+#include "rage_common.fxh"
+#include "rage_skin.fxh"
+
+
+float4 specularColor : SpecularColor
+<
+    string UIWidget = "slider";
+    float UIMin = 0.0;
+    float UIMax = 200.0;
+    float UIStep = .01;
+    string UIName = "specular color";
+> = { 0.2, 0.2, 0.2, 30.0 };
+
+float3 materialDiffuse : MaterialDiffuse
+<
+    string UIWidget = "slider";
+    float UIMin = 0.0;
+    float UIMax = 200.0;
+    float UIStep = .01;
+    string UIName = "diffuse color";
+> = { 1.0, 1.0, 1.0 };
+
+//------------------------------------
+
+struct vertexOutput {
+    float4 pos		        : POSITION;
+    float2 texCoord         : TEXCOORD0;
+	float4 lightDistDir0	: TEXCOORD1;
+	float4 lightDistDir1	: TEXCOORD2;
+	float4 lightDistDir2	: TEXCOORD3;
+	float3 worldPos			: TEXCOORD4;
+	float3 worldEyePos		: TEXCOORD5;
+	float3 worldNormal		: TEXCOORD6;
+	float3 color0			: COLOR0;
+};
+
+struct vertexOutputUnlit {
+    float4 pos		        : POSITION;
+    float2 texCoord         : TEXCOORD0;
+	float3 color0			: COLOR0;
+};
+
+//------------------------------------
+
+// ******************************
+//	DRAW METHODS
+// ******************************
+vertexOutput VS_Transform(rageVertexInput IN)
+{
+    vertexOutput OUT;
+	// Transform position by bone matrix
+	float3 pos = mul(float4(IN.pos,1), gWorld);
+	OUT.worldPos = pos;
+
+	float3 N = normalize(mul(float4(IN.normal, 1), gWorldInverseTranspose));
+
+	OUT.worldNormal = N;
+
+	// Compute the eye vector
+	float3 worldEyePos = gViewInverse[3].xyz;
+	OUT.worldEyePos = worldEyePos;	
+	
+	// Compute the light info, store the distance to light in w component
+	rageLightOutput lightData = rageComputeLightData(pos);
+	OUT.lightDistDir0 = lightData.lightPosDir[0];
+	OUT.lightDistDir1 = lightData.lightPosDir[1];
+	OUT.lightDistDir2 = lightData.lightPosDir[2];
+	
+    // Write out final position & texture coords
+    OUT.pos =  mul(float4(pos,1), gWorldViewProj);
+    OUT.texCoord = IN.texCoord0;
+    OUT.color0 = float3(0.0,0.0,0.0);
+    return OUT;
+}
+
+vertexOutputUnlit VS_TransformUnlit(rageVertexInput IN)
+{
+    vertexOutputUnlit OUT;
+    // Write out final position & texture coords
+    OUT.pos =  mul(float4(IN.pos,1), gWorldViewProj);
+    OUT.texCoord = IN.texCoord0;
+    OUT.color0 = float3(1.0,1.0,1.0);
+    return OUT;
+}
+
+// ******************************
+//	DRAWCPV METHODS
+// ******************************
+vertexOutput VS_TransformCpv(rageVertexInput IN)
+{
+    vertexOutput OUT;
+	// Transform position by bone matrix
+	float3 pos = mul(float4(IN.pos,1), gWorld);
+	OUT.worldPos = pos;
+
+	float3 N = normalize(mul(float4(IN.normal, 1), gWorldInverseTranspose));
+
+	OUT.worldNormal = N;
+
+	// Compute the eye vector
+	float3 worldEyePos = gViewInverse[3].xyz;
+	OUT.worldEyePos = worldEyePos;	
+	
+	// Compute the light info, store the distance to light in w component
+	rageLightOutput lightData = rageComputeLightData(pos);
+	OUT.lightDistDir0 = lightData.lightPosDir[0];
+	OUT.lightDistDir1 = lightData.lightPosDir[1];
+	OUT.lightDistDir2 = lightData.lightPosDir[2];
+	
+    // Write out final position & texture coords
+    OUT.pos =  mul(float4(pos,1), gWorldViewProj);
+    OUT.texCoord = IN.texCoord0;
+    OUT.color0 = IN.diffuse;
+    return OUT;
+}
+
+vertexOutputUnlit VS_TransformCpvUnlit(rageVertexInput IN)
+{
+    vertexOutputUnlit OUT;
+    // Write out final position & texture coords
+    OUT.pos =  mul(float4(IN.pos,1), gWorldViewProj);
+    OUT.texCoord = IN.texCoord0;
+    OUT.color0 = IN.diffuse;
+    return OUT;
+}
+
+
+// ******************************
+//	DRAWSKINNED METHODS
+// ******************************
+vertexOutput VS_TransformSkin(rageSkinVertexInput IN) 
+{
+    vertexOutput OUT;
+	int4 IndexVector = D3DCOLORtoUBYTE4(IN.blendindices);
+	float4x3 boneMtx = ComputeSkinMtx( IndexVector, IN.weight );
+	// Transform position by bone matrix
+	float3 pos = mul(float4(IN.pos,1), boneMtx);
+	OUT.worldPos = pos;
+
+//    float3 pos =
+//        mul(float4(IN.pos,1), gBoneMtx[IndexVector.z]) * IN.weight.x +
+//        mul(float4(IN.pos,1), gBoneMtx[IndexVector.y]) * IN.weight.y +
+//        mul(float4(IN.pos,1), gBoneMtx[IndexVector.x]) * (1- IN.weight.x - IN.weight.y);
+	
+	// Transform normal by bone matrix
+	//	NOTE: This is not exactly right -- should really be using inverse transpose
+	boneMtx[3] = float3(0.0, 0.0, 0.0);
+	float3 N = normalize(mul(float4(IN.normal, 1), boneMtx));
+
+	OUT.worldNormal = N;
+
+	// Compute the eye vector
+	float3 worldEyePos = gViewInverse[3].xyz;
+	OUT.worldEyePos = worldEyePos;	
+	
+	// Compute the light info, store the distance to light in w component
+	rageLightOutput lightData = rageComputeLightData(pos);
+	OUT.lightDistDir0 = lightData.lightPosDir[0];
+	OUT.lightDistDir1 = lightData.lightPosDir[1];
+	OUT.lightDistDir2 = lightData.lightPosDir[2];
+	
+    // Write out final position & texture coords
+    OUT.pos =  mul(float4(pos,1), gWorldViewProj);
+    OUT.texCoord = IN.texCoord0;
+    OUT.color0 = float3(0.0,0.0,0.0);
+    return OUT;
+}
+
+vertexOutputUnlit VS_TransformSkinUnlit(rageSkinVertexInput IN) 
+{
+    vertexOutputUnlit OUT;
+	int4 IndexVector = D3DCOLORtoUBYTE4(IN.blendindices);
+	float4x3 boneMtx = ComputeSkinMtx( IndexVector, IN.weight );
+	// Transform position by bone matrix
+	float3 pos = mul(float4(IN.pos,1), boneMtx);
+
+//    float3 pos =
+//        mul(float4(IN.pos,1), gBoneMtx[IndexVector.z]) * IN.weight.x +
+//        mul(float4(IN.pos,1), gBoneMtx[IndexVector.y]) * IN.weight.y +
+//        mul(float4(IN.pos,1), gBoneMtx[IndexVector.x]) * (1- IN.weight.x - IN.weight.y);
+	
+    // Write out final position & texture coords
+    OUT.pos =  mul(float4(pos,1), gWorldViewProj);
+    OUT.texCoord = IN.texCoord0;
+    OUT.color0 = float3(1.0,1.0,1.0);
+    return OUT;
+}
+
+
+//------------------------------------
+sampler TextureSampler = sampler_state 
+{
+    // NOTE: Shouldn't the wrapping status be controlled via the texture itself?
+    texture = <diffuseTexture>;
+    AddressU  = WRAP;        
+    AddressV  = WRAP;
+    AddressW  = WRAP;
+    MIPFILTER = LINEAR;
+    MINFILTER = LINEAR;
+    MAGFILTER = LINEAR;
+};
+
+
+/* ====== PIXEL SHADERS =========== */
+//-----------------------------------
+float4 PS_Textured( vertexOutput IN): COLOR
+{
+    // Compute the shared stuff first
+    float3 N = normalize(IN.worldNormal);
+    float3 E = normalize(IN.worldEyePos - IN.worldPos);
+    
+    // Now, compute light contribution(s)
+    float3 L = IN.lightDistDir0.xyz;
+    float3 H = normalize(L + E);
+    float4 light0 = rageGetLitFactors(dot(N,L), dot(N,H), specularColor.w);
+
+    L = IN.lightDistDir1.xyz;
+    H = normalize(L + E);
+    float4 light1 = rageGetLitFactors(dot(N,L), dot(N,H), specularColor.w);
+
+    L = IN.lightDistDir2.xyz;
+    H = normalize(L + E);
+    float4 light2 = rageGetLitFactors(dot(N,L), dot(N,H), specularColor.w);
+
+	// Compute specular color
+	float3 specular = (gLightColor[0].rgb * light0.z) + (light1.z * gLightColor[1].rgb) +
+				 (light2.z * gLightColor[2].rgb);
+    specular *= specularColor;
+    
+    // Compute diffuse color
+    float3 color = (gLightColor[0].rgb * light0.y);
+    color += (light1.y * gLightColor[1].rgb);
+    color += (light2.y * gLightColor[2].rgb);
+    color += gLightAmbient;
+	color += IN.color0;
+	
+	// NOTE: I'm intentially not saturating the color here so that I can solicit feedback
+	//	about conditions where a lot of bright light is added to the scene (yields a pseudo
+	//	bloom effect without blurring)
+	
+	color *= materialDiffuse;
+    
+    // Sum it all up
+    return (float4(color,1.0) * tex2D(TextureSampler, IN.texCoord.xy)) + float4(specular,0.);
+}
+
+float4 PS_TexturedUnlit( vertexOutputUnlit IN ) : COLOR
+{
+	float3 color = IN.color0;
+	color *= materialDiffuse;
+    
+    // Sum it all up
+    return (float4(color,1.0) * tex2D(TextureSampler, IN.texCoord.xy));
+}
+
+//-----------------------------------
+
+// ===============================
+// Lit (default) techniques
+// ===============================
+technique draw
+{
+    pass p0 
+    {        
+        VertexShader = compile vs_2_0 VS_Transform();
+        PixelShader  = compile ps_2_0 PS_Textured();
+    }
+}
+technique drawcpv
+{
+    pass p0 
+    {        
+        VertexShader = compile vs_2_0 VS_TransformCpv();
+        PixelShader  = compile ps_2_0 PS_Textured();
+    }
+}
+technique drawskinned
+{
+    pass p0 
+    {        
+        VertexShader = compile vs_2_0 VS_TransformSkin();
+        PixelShader  = compile ps_2_0 PS_Textured();
+    }
+}
+
+// ===============================
+// Unlit techniques
+// ===============================
+technique unlit_draw
+{
+    pass p0 
+    {        
+        VertexShader = compile vs_2_0 VS_TransformUnlit();
+        PixelShader  = compile ps_2_0 PS_TexturedUnlit();
+    }
+}
+technique unlit_drawcpv
+{
+    pass p0 
+    {        
+        VertexShader = compile vs_2_0 VS_TransformCpvUnlit();
+        PixelShader  = compile ps_2_0 PS_TexturedUnlit();
+    }
+}
+technique unlit_drawskinned
+{
+    pass p0 
+    {        
+        VertexShader = compile vs_2_0 VS_TransformSkinUnlit();
+        PixelShader  = compile ps_2_0 PS_TexturedUnlit();
+    }
+}
+

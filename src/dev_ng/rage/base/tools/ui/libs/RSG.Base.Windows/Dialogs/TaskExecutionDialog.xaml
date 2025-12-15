@@ -1,0 +1,152 @@
+﻿<Window x:Class="RSG.Base.Windows.Dialogs.TaskExecutionDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:RSG.Base.Windows.Dialogs"
+        xmlns:ext="clr-namespace:RSG.Base.Windows.Extensions"
+        xmlns:converters="clr-namespace:RSG.Base.Windows.Converters"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        Title="{Binding Title}" WindowStartupLocation="CenterOwner"
+        ext:WindowExtension.AttachedDialogResult="{Binding DialogState}" Loaded="Window_Loaded"
+        mc:Ignorable="d" d:DesignHeight="200" d:DesignWidth="430" SizeToContent="WidthAndHeight" ResizeMode="NoResize">
+
+    <Window.Resources>
+        <!-- Converters -->
+        <converters:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" Collapse="True"/>
+        <converters:BoolToVisibilityConverter x:Key="InvBoolToVisibilityConverter" Collapse="True" InvertVisibility="True" />
+        <local:TaskStatusToTaskbarStatusConverter x:Key="StatusConverter" />
+        <local:TaskStatusToImageConverter x:Key="StatusToImageConverter" />
+        <local:DoubleToPercentageConverter x:Key="PercentConverter" />
+        
+        <!-- Task View -->
+        <DataTemplate DataType="{x:Type local:TaskViewModel}">
+            <Grid Margin="5">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Orientation="Horizontal">
+                    <Image Source="{Binding Status, Converter={StaticResource StatusToImageConverter}}" Width="16" Height="16" />
+                    <TextBlock Text="{Binding Name}" Margin="5,0,0,0" VerticalAlignment="Center" />
+                </StackPanel>
+                
+                <TextBlock Grid.Row="1" Margin="10,5,0,0" Text="{Binding CurrentAction, StringFormat='{}Currently: {0}'}">
+                    <TextBlock.Style>
+                        <Style TargetType="{x:Type TextBlock}">
+                            <!-- Only show this if we have a non-null status message and we aren't showing the detailed view -->
+                            <Setter Property="Visibility" Value="Visible" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding CurrentAction}" Value="{x:Null}">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+
+                <Grid Grid.Row="2" Margin="10,5,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <ProgressBar Grid.Column="0" Height="22" Minimum="0" Maximum="1" Value="{Binding Progress}" IsIndeterminate="{Binding IsIndeterminate}" />
+                    <TextBlock Grid.Column="1" Width="50" Margin="10,0,0,0" VerticalAlignment="Center">
+                        <TextBlock.Style>
+                            <Style TargetType="{x:Type TextBlock}">
+                                <Setter Property="Text" Value="{Binding Progress, StringFormat='{}{0:0.}%', Converter={StaticResource PercentConverter}}" />
+                                <Setter Property="Visibility" Value="Visible" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsIndeterminate}" Value="True">
+                                        <Setter Property="Text" Value="" />
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </Grid>
+            </Grid>
+        </DataTemplate>
+        
+        <!-- Hierarchical Composite Task View -->
+        <HierarchicalDataTemplate DataType="{x:Type local:CompositeTaskViewModel}">
+            <DockPanel LastChildFill="False" Margin="5">
+                <Grid DockPanel.Dock="Top">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Status image (pending, complete, executing, faulted, etc...) -->
+                    <Image Grid.Column="0" Source="{Binding Status, Converter={StaticResource StatusToImageConverter}}" Width="16" Height="16" />
+                    
+                    <TextBlock Grid.Column="1" Text="{Binding Name}" VerticalAlignment="Center" />
+                    
+                    <ToggleButton Grid.Column="3" IsChecked="{Binding ShowDetailedView}">
+                        <ToggleButton.Style>
+                            <Style TargetType="{x:Type ToggleButton}">
+                                <!-- Set the text of the button based on whether its ticked or not -->
+                                <Setter Property="Content" Value="More Details" />
+                                <Style.Triggers>
+                                    <Trigger Property="IsChecked" Value="True">
+                                        <Setter Property="Content" Value="Less Details" />
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </ToggleButton.Style>
+                    </ToggleButton>
+                </Grid>
+
+                <TextBlock DockPanel.Dock="Top" Text="{Binding CurrentAction, StringFormat='{}Status: {0}'}" Margin="10,5,0,0">
+                    <TextBlock.Style>
+                        <Style TargetType="{x:Type TextBlock}">
+                            <!-- Only show this if we have a non-null status message and we aren't showing the detailed view -->
+                            <Setter Property="Visibility" Value="Visible" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding CurrentAction}" Value="{x:Null}">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding ShowDetailedView}" Value="True">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+
+                <Grid DockPanel.Dock="Top" HorizontalAlignment="Stretch" Margin="10,5,0,0" Visibility="{Binding ShowDetailedView, Converter={StaticResource InvBoolToVisibilityConverter}}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <ProgressBar Grid.Column="0" Height="22" Value="{Binding Progress}" Minimum="0" Maximum="1" />
+                    <TextBlock Grid.Column="1" Text="{Binding Progress, StringFormat='{}{0:0.}%', Converter={StaticResource PercentConverter}}" Width="50" Margin="10,0,0,0" VerticalAlignment="Center" />
+                </Grid>
+
+                <ItemsControl DockPanel.Dock="Top" ItemsSource="{Binding SubTasks}" Margin="0,5,0,0"
+                         HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                         Visibility="{Binding ShowDetailedView, Converter={StaticResource BoolToVisibilityConverter}}" />
+            </DockPanel>
+        </HierarchicalDataTemplate>
+    </Window.Resources>
+
+    <Window.TaskbarItemInfo>
+        <TaskbarItemInfo ProgressState="{Binding TaskVM.Status, Converter={StaticResource StatusConverter}}" ProgressValue="{Binding TaskVM.Progress}" />
+    </Window.TaskbarItemInfo>
+
+    <DockPanel LastChildFill="False" Width="400" MaxHeight="400">
+        <ScrollViewer DockPanel.Dock="Top" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <ContentControl DockPanel.Dock="Top" Content="{Binding TaskVM}" />
+        </ScrollViewer>
+        
+        <DockPanel DockPanel.Dock="Bottom" Background="#EFEFEF" LastChildFill="False">
+            <Button DockPanel.Dock="Right" Width="75" Margin="10" Content="Cancel" Command="{Binding CancelCommand}"/>
+        </DockPanel>
+    </DockPanel>
+</Window>

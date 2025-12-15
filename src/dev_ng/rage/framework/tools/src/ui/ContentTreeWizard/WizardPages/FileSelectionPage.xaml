@@ -1,0 +1,166 @@
+﻿<rsg:WizardPage x:Class="ContentTreeWizard.WizardPages.FileSelectionPage"
+                xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+                xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                xmlns:rsg="http://schemas.rockstargames.com/2013/xaml/editor"
+                xmlns:res="clr-namespace:ContentTreeWizard.Resources"
+                xmlns:local="clr-namespace:ContentTreeWizard"
+                mc:Ignorable="d" 
+                d:DesignHeight="300"
+                d:DesignWidth="300"
+                Header="{Binding Source={x:Static res:StringTable.FileSelectionPage_Header}}">
+    
+    <rsg:WizardPage.Resources>
+        <ObjectDataProvider x:Key="ContainerTypeValues"
+                            MethodName="GetValues"
+                            ObjectType="{x:Type local:SceneType}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type TypeName="local:SceneType"/>
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+        
+        <rsg:EnumValueToDisplayNameConverter x:Key="EnumToDisplayNameConverter" />
+        <rsg:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+
+        <BitmapImage x:Key="AddFileIcon"
+                     UriSource="../Resources/addFile16.png" />
+
+        <BitmapImage x:Key="RemoveSelectedIcon"
+                     UriSource="../Resources/removeSelected16.png" />
+
+        <BitmapImage x:Key="AlreadyExistsIcon"
+                     UriSource="../Resources/alreadyExists16.png" />
+
+        <BitmapImage x:Key="NotRootedIcon"
+                     UriSource="../Resources/notRooted16.png" />
+    </rsg:WizardPage.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0"
+                   Text="{Binding Source={x:Static res:StringTable.FileSelectionPage_Text}}"
+                   TextWrapping="Wrap"/>
+
+        <DataGrid Name="FilesDataGrid"
+                  ItemsSource="{Binding Files}"
+                  Margin="0,10,0,0"
+                  Grid.Row="1"
+                  AutoGenerateColumns="False"
+                  BorderThickness="0"
+                  CanUserReorderColumns="False"
+                  CanUserResizeRows="False"
+                  GridLinesVisibility="None"
+                  HeadersVisibility="Column"
+                  SelectionMode="Extended"
+                  SelectionUnit="FullRow"
+                  AllowDrop="True"
+                  DragOver="TextureDataGrid_DragOver"
+                  Drop="TextureDataGrid_Drop">
+
+            <DataGrid.Columns>
+                <DataGridTemplateColumn Width="*"
+                                        Header="Max Filepath"
+                                        IsReadOnly="True"
+                                        SortMemberPath="Filepath"
+                                        SortDirection="Ascending">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal">
+                                <rsg:RsThemeImage Width="16"
+                                                  Height="16"
+                                                  VerticalAlignment="Center"
+                                                  IconBitmap="{StaticResource NotRootedIcon}"
+                                                  Visibility="{Binding Path=NotRootedUnderArt,
+                                                                       Converter={StaticResource BooleanToVisibilityConverter}}"
+                                                  Tag="{Binding Path=DataContext.SelectedBranch.Branch.Art,
+                                                                RelativeSource={RelativeSource Mode=FindAncestor,
+                                                                                               AncestorType={x:Type DataGrid}}}">
+                                    <rsg:RsThemeImage.ToolTip>
+                                        <ToolTip Content="{Binding Path=PlacementTarget.Tag,
+                                                                   RelativeSource={RelativeSource Self}}"
+                                                 ContentStringFormat="{x:Static res:StringTable.FileSelectionPage_FileNotRootedUnderArt}" />
+                                    </rsg:RsThemeImage.ToolTip>
+                                </rsg:RsThemeImage>
+
+                                <rsg:RsThemeImage Width="16"
+                                                  Height="16"
+                                                  VerticalAlignment="Center"
+                                                  IconBitmap="{StaticResource AlreadyExistsIcon}"
+                                                  ToolTip="{Binding Source={x:Static res:StringTable.FileSelectionPage_FileAlreadyInContentTree}}"
+                                                  Visibility="{Binding Path=ExistsInContentTree,
+                                                                       Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                                
+                                <TextBlock Text="{Binding Filepath}"
+                                           VerticalAlignment="Center"
+                                           Margin="5,0,0,0" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <rsg:RsDataGridComboBoxColumn Width="150"
+                                              ItemsSource="{Binding Source={StaticResource ContainerTypeValues}}"
+                                              SelectedItemBinding="{Binding Path=SceneType,
+                                                                            UpdateSourceTrigger=PropertyChanged}"
+                                              Header="Container Type"
+                                              SortMemberPath="SceneType">
+                    <rsg:RsDataGridComboBoxColumn.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Converter={StaticResource EnumToDisplayNameConverter}}"
+                                       ToolTip=""/>
+                        </DataTemplate>
+                    </rsg:RsDataGridComboBoxColumn.ItemTemplate>
+                </rsg:RsDataGridComboBoxColumn>
+                
+                <rsg:RsDataGridTextColumn Width="150"
+                                          Binding="{Binding Path=Prefix,
+                                                            UpdateSourceTrigger=PropertyChanged,
+                                                            Mode=TwoWay}"
+                                          Header="Prefix"
+                                          IsReadOnly="False"
+                                          SortMemberPath="Prefix" />
+            </DataGrid.Columns>
+        </DataGrid>
+        
+        <Grid Grid.Row="2"
+              Margin="0,5,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="5" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Button Command="{Binding AddFileCommand}"
+                    Grid.Column="0">
+                <StackPanel Orientation="Horizontal"
+                            VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Source={x:Static res:StringTable.FileSelectionPage_AddFileButton}}"
+                               VerticalAlignment="Center" />
+
+                    <rsg:RsThemeImage IconBitmap="{StaticResource AddFileIcon}"
+                                      Margin="5,0,0,0"/>
+                </StackPanel>
+            </Button>
+
+            <Button Command="{Binding RemoveFileCommand}"
+                    CommandParameter="{Binding Path=SelectedItems,
+                                               ElementName=FilesDataGrid}"
+                    Grid.Column="2">
+                <StackPanel Orientation="Horizontal"
+                            VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Source={x:Static res:StringTable.FileSelectionPage_RemoveSelectedButton}}"
+                               VerticalAlignment="Center" />
+
+                    <rsg:RsThemeImage IconBitmap="{StaticResource RemoveSelectedIcon}"
+                                      Margin="5,0,0,0"/>
+                </StackPanel>
+            </Button>
+        </Grid>
+    </Grid>
+</rsg:WizardPage>

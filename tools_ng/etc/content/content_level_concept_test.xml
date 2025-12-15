@@ -1,0 +1,108 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+    
+  <!-- 
+        GTA5 Tools Test Level; defining the assets and processes for 
+        the concept_test level.
+    -->
+  <graph id="level:concept_test" edgedefault="directed">
+    <!-- Assets -->
+    <node id="level:concept_test:ct_02:source">
+      <data key="content_type">file</data>
+      <data key="path">$(art)/Models/concept_test/ct_02.max</data>
+      <data key="max_type">map_container</data>
+      <data key="archetypes">true</data>
+      <data key="entities">true</data>
+	  <data key="prefix">ct_02</data>
+    </node>
+	
+	<node id="level:concept_test:ct_01:source">
+      <data key="content_type">file</data>
+      <data key="path">$(art)/Models/concept_test/ct_01.max</data>
+      <data key="max_type">map_container</data>
+      <data key="archetypes">true</data>
+      <data key="entities">true</data>
+	  <data key="prefix">ct_01</data>
+    </node>
+
+	
+	<!-- EXPORT -->
+    <node id="level:concept_test:ct_02:export">
+      <data key="content_type">file</data>
+      <data key="path">$(export)/levels/concept_test/ct_02.zip</data>
+    </node>
+    <node id="level:concept_test:ct_02:scenexml">
+      <data key="content_type">file</data>
+      <data key="path">$(export)/levels/concept_test/ct_02.xml</data>
+    </node>
+    <node id="level:concept_test:ct_02:processed">
+      <data key="content_type">file</data>
+      <data key="path">$(processed)/levels/concept_test/ct_02.zip</data>
+    </node>
+    <node id="level:concept_test:ct_02:target">
+      <data key="content_type">file</data>
+      <data key="path">$(target)/levels/concept_test/ct_02.rpf</data>
+    </node>
+	
+	
+	<node id="level:concept_test:ct_01:export">
+      <data key="content_type">file</data>
+      <data key="path">$(export)/levels/concept_test/ct_01.zip</data>
+    </node>
+    <node id="level:concept_test:ct_01:scenexml">
+      <data key="content_type">file</data>
+      <data key="path">$(export)/levels/concept_test/ct_01.xml</data>
+    </node>
+    <node id="level:concept_test:ct_01:processed">
+      <data key="content_type">file</data>
+      <data key="path">$(processed)/levels/concept_test/ct_01.zip</data>
+    </node>
+    <node id="level:concept_test:ct_01:target">
+      <data key="content_type">file</data>
+      <data key="path">$(target)/levels/concept_test/ct_01.rpf</data>
+    </node>
+	
+	
+    <!-- Processes -->
+    <edge source="level:concept_test:ct_02:source" target="level:concept_test:ct_02:export">
+      <data key="processor">RSG.Pipeline.Processor.Common.Dcc3dsmaxExportProcessor</data>
+      <data key="dcc_export_process">true</data>
+    </edge>
+    <edge source="level:concept_test:ct_02:source" target="level:concept_test:ct_02:scenexml">
+      <data key="processor">RSG.Pipeline.Processor.Common.Dcc3dsmaxExportProcessor</data>
+      <data key="dcc_export_process">true</data>
+    </edge>    
+    <edge source="level:concept_test:ct_02:export" target="level:concept_test:ct_02:processed">
+      <data key="processor">RSG.Pipeline.Processor.Map.PreProcess</data>
+    </edge>
+    <edge source="level:concept_test:ct_02:scenexml" target="level:concept_test:ct_02:processed">
+      <data key="processor">RSG.Pipeline.Processor.Map.PreProcess</data>
+    </edge>
+    <edge source="level:concept_test:ct_02:processed" target="level:concept_test:ct_02:target">
+      <data key="processor">RSG.Pipeline.Processor.Platform.Rage</data>
+    </edge>
+		
+		
+		
+	<edge source="level:concept_test:ct_01:source" target="level:concept_test:ct_01:export">
+      <data key="processor">RSG.Pipeline.Processor.Common.Dcc3dsmaxExportProcessor</data>
+      <data key="dcc_export_process">true</data>
+    </edge>
+    <edge source="level:concept_test:ct_01:source" target="level:concept_test:ct_01:scenexml">
+      <data key="processor">RSG.Pipeline.Processor.Common.Dcc3dsmaxExportProcessor</data>
+      <data key="dcc_export_process">true</data>
+    </edge>    
+    <edge source="level:concept_test:ct_01:export" target="level:concept_test:ct_01:processed">
+      <data key="processor">RSG.Pipeline.Processor.Map.PreProcess</data>
+    </edge>
+    <edge source="level:concept_test:ct_01:scenexml" target="level:concept_test:ct_01:processed">
+      <data key="processor">RSG.Pipeline.Processor.Map.PreProcess</data>
+    </edge>
+    <edge source="level:concept_test:ct_01:processed" target="level:concept_test:ct_01:target">
+      <data key="processor">RSG.Pipeline.Processor.Platform.Rage</data>
+    </edge>
+
+  </graph>
+</graphml>

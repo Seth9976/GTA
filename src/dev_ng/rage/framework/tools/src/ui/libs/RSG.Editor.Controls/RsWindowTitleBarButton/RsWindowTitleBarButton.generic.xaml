@@ -1,0 +1,108 @@
+﻿
+<!--
+    <copyright file="RsWindowTitleBarButton.generic.xaml" company="Rockstar">
+    Copyright © Rockstar Games 2013. All rights reserved
+    </copyright>
+-->
+
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:ext="clr-namespace:RSG.Editor.Controls.Extensions"
+                    xmlns:local="clr-namespace:RSG.Editor.Controls">
+
+    <!--
+        Default style for the type :-
+        x:Type={RSG.Editor.Controls.RsWindowTitleBarButton}
+    -->
+    <Style TargetType="{x:Type local:RsWindowTitleBarButton}">
+        <Setter Property="Background"
+                Value="{ext:ThemeResource WindowBackgroundKey}" />
+        <Setter Property="BorderBrush"
+                Value="{ext:ThemeResource WindowBackgroundKey}" />
+        <Setter Property="BorderThickness"
+                Value="1,0,1,1" />
+        <Setter Property="TextElement.Foreground"
+                Value="{ext:ThemeResource NonClientGlyphKey}" />
+        <Setter Property="local:RsGlyphButton.HoverBackground"
+                Value="{ext:ThemeResource NonClientButtonBackgroundHoverKey}" />
+        <Setter Property="local:RsGlyphButton.HoverBorderBrush"
+                Value="{ext:ThemeResource NonClientButtonBackgroundHoverKey}" />
+        <Setter Property="local:RsGlyphButton.HoverBorderThickness"
+                Value="1,0,1,1" />
+        <Setter Property="local:RsGlyphButton.HoverForeground"
+                Value="{ext:ThemeResource NonClientGlyphHoverKey}" />
+        <Setter Property="local:RsGlyphButton.PressedBackground"
+                Value="{ext:ThemeResource NonClientButtonBackgroundPressedKey}" />
+        <Setter Property="local:RsGlyphButton.PressedBorderBrush"
+                Value="{ext:ThemeResource NonClientButtonBackgroundPressedKey}" />
+        <Setter Property="local:RsGlyphButton.PressedBorderThickness"
+                Value="1,0,1,1" />
+        <Setter Property="local:RsGlyphButton.PressedForeground"
+                Value="{ext:ThemeResource NonClientGlyphPressedKey}" />
+        <Setter Property="Focusable"
+                Value="False"/>
+        <Setter Property="Control.Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type local:RsGlyphButton}">
+                    <Border Name="Bd"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            Padding="{TemplateBinding Padding}">
+                        <Path Name="Path"
+                              HorizontalAlignment="Stretch"
+                              VerticalAlignment="Stretch"
+                              Data="{TemplateBinding Glyph}"
+                              Fill="{Binding Path=(TextElement.Foreground),
+                                             RelativeSource={RelativeSource Self}}"
+                              Stretch="Uniform" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd"
+                                    Property="Background"
+                                    Value="{Binding RelativeSource={RelativeSource TemplatedParent},
+                                                    Path=HoverBackground}" />
+                            <Setter TargetName="Bd"
+                                    Property="BorderBrush"
+                                    Value="{Binding RelativeSource={RelativeSource TemplatedParent},
+                                                    Path=HoverBorderBrush}" />
+                            <Setter TargetName="Bd"
+                                    Property="BorderThickness"
+                                    Value="{Binding RelativeSource={RelativeSource TemplatedParent},
+                                                    Path=HoverBorderThickness}" />
+                            <Setter TargetName="Path"
+                                    Property="Fill"
+                                    Value="{Binding RelativeSource={RelativeSource TemplatedParent},
+                                                    Path=HoverForeground}" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Bd"
+                                    Property="Background"
+                                    Value="{Binding RelativeSource={RelativeSource TemplatedParent},
+                                                    Path=PressedBackground}" />
+                            <Setter TargetName="Bd"
+                                    Property="BorderBrush"
+                                    Value="{Binding RelativeSource={RelativeSource TemplatedParent},
+                                                    Path=PressedBorderBrush}" />
+                            <Setter TargetName="Bd"
+                                    Property="BorderThickness"
+                                    Value="{Binding RelativeSource={RelativeSource TemplatedParent},
+                                                    Path=PressedBorderThickness}" />
+                            <Setter TargetName="Path"
+                                    Property="Fill"
+                                    Value="{Binding RelativeSource={RelativeSource TemplatedParent},
+                                                    Path=PressedForeground}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Foreground"
+                        Value="{ext:ThemeResource NonClientGlyphInactiveKey}" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+</ResourceDictionary>

@@ -1,0 +1,54 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClInclude Include="config.h" />
+    <ClInclude Include="exportcollision.h" />
+    <ClInclude Include="exportcollisionvehicles.h" />
+    <ClInclude Include="materialinterface.h" />
+    <ClInclude Include="navmeshgenapp.h" />
+    <ClInclude Include="heightmapgenerator.h" />
+    <ClInclude Include="..\NavMeshGenerator\navmeshgenapp.h">
+      <Filter>nav</Filter>
+    </ClInclude>
+    <ClInclude Include="..\NavMeshGenerator\materialinterface.h">
+      <Filter>nav</Filter>
+    </ClInclude>
+    <ClInclude Include="..\NavMeshGenerator\exportcollision.h">
+      <Filter>nav</Filter>
+    </ClInclude>
+    <ClInclude Include="..\NavMeshGenerator\config.h">
+      <Filter>nav</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="config.cpp" />
+    <ClCompile Include="exportcollision.cpp" />
+    <ClCompile Include="exportcollisionvehicles.cpp" />
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="materialinterface.cpp" />
+    <ClCompile Include="navmeshgenapp.cpp" />
+    <ClCompile Include="heightmapgenerator.cpp" />
+    <ClCompile Include="..\NavMeshGenerator\navmeshgenapp.cpp">
+      <Filter>nav</Filter>
+    </ClCompile>
+    <ClCompile Include="..\NavMeshGenerator\materialinterface.cpp">
+      <Filter>nav</Filter>
+    </ClCompile>
+    <ClCompile Include="..\NavMeshGenerator\exportcollision.cpp">
+      <Filter>nav</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="config.psc" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="nav">
+      <UniqueIdentifier>{720d1daf-50e0-48d3-a5e4-0c5352971c07}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\NavMeshGenerator\config.psc">
+      <Filter>nav</Filter>
+    </None>
+  </ItemGroup>
+</Project>

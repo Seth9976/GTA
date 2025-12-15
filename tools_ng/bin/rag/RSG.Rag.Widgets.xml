@@ -1,0 +1,2037 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>RSG.Rag.Widgets</name>
+    </assembly>
+    <members>
+        <member name="T:RSG.Rag.Widgets.BankManager">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.BankManager._inProxy">
+            <summary>
+            Flag determining whether we are part of the proxy or not.
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.BankManager._timingInformation">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.BankManager.#ctor(System.UInt32,RSG.Rag.Core.IWidgetResolver,RSG.Rag.Core.IPacketDispatcher)">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.BankManager.Name">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.BankManager.TimingInformation">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.BankManager.AddChild(RSG.Rag.Core.IWidget)">
+            <summary>
+            Adds a child to this widget.
+            </summary>
+            <param name="widget"></param>
+        </member>
+        <member name="M:RSG.Rag.Widgets.BankManager.RemoveChild(RSG.Rag.Core.IWidget)">
+            <summary>
+            Removes a child from this group.
+            </summary>
+            <param name="widget"></param>
+        </member>
+        <member name="M:RSG.Rag.Widgets.BankManager.AddOpenReference">
+            <summary>
+            Adds a reference to the fact that this group is in active use.
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.BankManager.RemoveOpenReference">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.BankManager.ProcessCreateMessage(RSG.Rag.Core.RemotePacketEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+            <returns></returns>
+        </member>
+        <member name="M:RSG.Rag.Widgets.BankManager.ProcessMessageCore(RSG.Rag.Core.RemotePacketEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:RSG.Rag.Widgets.BankManager.ProcessOpenFileMessage(RSG.Rag.Core.RemotePacketEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:RSG.Rag.Widgets.BankManager.ProcessInitCompleteMessage(RSG.Rag.Core.RemotePacketEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:RSG.Rag.Widgets.BankManager.ProcessTimingInformationMessage(RSG.Rag.Core.RemotePacketEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:RSG.Rag.Widgets.BankManager.ProcessPingResponseMessage(RSG.Rag.Core.RemotePacketEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:RSG.Rag.Widgets.BankManager.ProcessClipboardCopyMessage(RSG.Rag.Core.RemotePacketEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:RSG.Rag.Widgets.BankManager.ProcessClipboardClearMessage(RSG.Rag.Core.RemotePacketEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:RSG.Rag.Widgets.BankManager.ProcessCreateOutputWindowMessage(RSG.Rag.Core.RemotePacketEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:RSG.Rag.Widgets.BankManager.ProcessSubChannelInformationMessage(RSG.Rag.Core.RemotePacketEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="T:RSG.Rag.Widgets.Widget">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.Widget.INVALID_ID">
+            <summary>
+            Invalid widget id.
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.Widget._id">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.Widget._name">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.Widget._tooltip">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.Widget._fillColor">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.Widget._readOnly">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.Widget._parent">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.Widget._processingMessage">
+            <summary>
+            Flag indicating whether the widget is currently processing a remote message.
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.Widget._widgetResolver">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.Widget._dispatcher">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.Widget._widgetGuidLookup">
+            <summary>
+            WidgetGuid lookup.
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.Widget.#ctor(System.UInt32,RSG.Rag.Core.IWidgetResolver,RSG.Rag.Core.IPacketDispatcher)">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.Widget.Guid">
+            <summary>
+            Guid for this widget.
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.Widget.Id">
+            <summary>
+            Unique identifier for this widget as set by the game.
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.Widget.Name">
+            <summary>
+            Name of the widget.
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.Widget.Parent">
+            <summary>
+            Parent of this widget.
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.Widget.Path">
+            <summary>
+            Full path to this widget.
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.Widget.Tooltip">
+            <summary>
+            Tooltip for this widget.
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.Widget.FillColor">
+            <summary>
+            Color to use for the widget's background.
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.Widget.ReadOnly">
+            <summary>
+            Flag indicating whether this widget is read-only.
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.Widget.ProcessingMessage">
+            <summary>
+            Flag indicating whether we are currently processing an remote message.
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.Widget.WidgetResolver">
+            <summary>
+            Reference to the object responsible for converting widget id's into widgets.
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.Widget.Dispatcher">
+            <summary>
+            Reference to the object that is responsible for dispatching messages.
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.Widget.ProcessCreateMessage(RSG.Rag.Core.RemotePacketEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:RSG.Rag.Widgets.Widget.ProcessMessage(RSG.Rag.Core.RemotePacketEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:RSG.Rag.Widgets.Widget.ProcessMessageCore(RSG.Rag.Core.RemotePacketEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:RSG.Rag.Widgets.Widget.Destroy">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.Widget.ProcessFillColorMessage(RSG.Rag.Core.RemotePacketEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:RSG.Rag.Widgets.Widget.ProcessReadOnlyMessage(RSG.Rag.Core.RemotePacketEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:RSG.Rag.Widgets.Widget.SerializeColor(System.Windows.Media.Color)">
+            <summary>
+            
+            </summary>
+            <param name="color"></param>
+            <returns></returns>
+        </member>
+        <member name="M:RSG.Rag.Widgets.Widget.DeserializeColor(System.String)">
+            <summary>
+            
+            </summary>
+            <param name="color"></param>
+            <returns></returns>
+        </member>
+        <member name="T:RSG.Rag.Widgets.WidgetAngle">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:RSG.Rag.Widgets.WidgetAngle.AngleType">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetAngle.AngleType.Degree">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetAngle.AngleType.Fraction">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetAngle.AngleType.Radian">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetAngle.AngleType.Vector2">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetAngle._angleType">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetAngle._value">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetAngle._originalValue">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetAngle._minValue">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetAngle._maxValue">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetAngle.#ctor(System.UInt32,RSG.Rag.Core.IWidgetResolver,RSG.Rag.Core.IPacketDispatcher)">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetAngle.Type">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetAngle.Value">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetAngle.OriginalValue">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetAngle.MinValue">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetAngle.MaxValue">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetAngle.ProcessMessageCore(RSG.Rag.Core.RemotePacketEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetAngle.ProcessCreateMessage(RSG.Rag.Core.RemotePacketEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetAngle.ProcessChangedMessage(RSG.Rag.Core.RemotePacketEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetAngle.SendChangedMessage">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:RSG.Rag.Widgets.WidgetBank">
+            <summary>
+            This class represents a Bank, which is a top-level collection of Widgets.
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetBank.#ctor(System.UInt32,RSG.Rag.Core.IWidgetResolver,RSG.Rag.Core.IPacketDispatcher)">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:RSG.Rag.Widgets.WidgetButton">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetButton.#ctor(System.UInt32,RSG.Rag.Core.IWidgetResolver,RSG.Rag.Core.IPacketDispatcher)">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetButton.Activate">
+            <summary>
+            Called to press the button.
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetButton.ProcessMessageCore(RSG.Rag.Core.RemotePacketEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="T:RSG.Rag.Widgets.WidgetColor">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:RSG.Rag.Widgets.WidgetColor.ColorType">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetColor.ColorType.Vector3">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetColor.ColorType.Vector4">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetColor.ColorType.Color32">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetColor._type">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetColor._red">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetColor._green">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetColor._blue">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetColor._alpha">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetColor._defaultRed">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetColor._defaultGreen">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetColor._defaultBlue">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetColor._defaultAlpha">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetColor.#ctor(System.UInt32,RSG.Rag.Core.IWidgetResolver,RSG.Rag.Core.IPacketDispatcher)">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetColor.Type">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetColor.Red">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetColor.Green">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetColor.Blue">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetColor.Alpha">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetColor.DefaultRed">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetColor.DefaultGreen">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetColor.DefaultBlue">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetColor.DefaultAlpha">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetColor.ProcessMessageCore(RSG.Rag.Core.RemotePacketEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetColor.ProcessCreateMessage(RSG.Rag.Core.RemotePacketEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetColor.ProcessChangedMessage(RSG.Rag.Core.RemotePacketEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetColor.SendChangedMessage">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:RSG.Rag.Widgets.ItemChangedEventArgs">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.ItemChangedEventArgs.#ctor(System.Int32,System.String)">
+            <summary>
+            
+            </summary>
+            <param name="index"></param>
+            <param name="value"></param>
+        </member>
+        <member name="P:RSG.Rag.Widgets.ItemChangedEventArgs.Index">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.ItemChangedEventArgs.Value">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:RSG.Rag.Widgets.ItemChangedEventHandler">
+            <summary>
+            
+            </summary>
+            <param name="sender"></param>
+            <param name="e"></param>
+        </member>
+        <member name="T:RSG.Rag.Widgets.WidgetCombo`1">
+            <summary>
+            
+            </summary>
+            <typeparam name="T"></typeparam>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetCombo`1._selectedItem">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetCombo`1._defaultItem">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetCombo`1._offset">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetCombo`1._items">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetCombo`1.#ctor(System.UInt32,RSG.Rag.Core.IWidgetResolver,RSG.Rag.Core.IPacketDispatcher)">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="E:RSG.Rag.Widgets.WidgetCombo`1.ItemChanged">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetCombo`1.SelectedItem">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetCombo`1.DefaultItem">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetCombo`1.Offset">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetCombo`1.Items">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetCombo`1.ProcessMessageCore(RSG.Rag.Core.RemotePacketEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetCombo`1.ProcessCreateMessage(RSG.Rag.Core.RemotePacketEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetCombo`1.ProcessChangedMessage(RSG.Rag.Core.RemotePacketEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetCombo`1.ProcessSetItemValueMessage(RSG.Rag.Core.RemotePacketEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetCombo`1.ProcessUpdateAllMessage(RSG.Rag.Core.RemotePacketEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetCombo`1.ReadValue(RSG.Rag.Core.RemotePacket)">
+            <summary>
+            
+            </summary>
+            <param name="packet"></param>
+            <returns></returns>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetCombo`1.SendChangedMessage">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetCombo`1.WriteValue(RSG.Rag.Core.RemotePacketBuilder,`0)">
+            <summary>
+            Method for writing a value to the remote packet builder.
+            </summary>
+            <param name="builder">Reference to the remote packet builder.</param>
+            <param name="value">Value to write.</param>
+        </member>
+        <member name="T:RSG.Rag.Widgets.WidgetComboInt16">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetComboInt16.#ctor(System.UInt32,RSG.Rag.Core.IWidgetResolver,RSG.Rag.Core.IPacketDispatcher)">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetComboInt16.ReadValue(RSG.Rag.Core.RemotePacket)">
+            <summary>
+            
+            </summary>
+            <param name="packet"></param>
+            <returns></returns>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetComboInt16.WriteValue(RSG.Rag.Core.RemotePacketBuilder,System.Int16)">
+            <summary>
+            Method for writing a value to the remote packet builder.
+            </summary>
+            <param name="builder">Reference to the remote packet builder.</param>
+            <param name="value">Value to write.</param>
+        </member>
+        <member name="T:RSG.Rag.Widgets.WidgetComboInt32">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetComboInt32.#ctor(System.UInt32,RSG.Rag.Core.IWidgetResolver,RSG.Rag.Core.IPacketDispatcher)">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetComboInt32.ReadValue(RSG.Rag.Core.RemotePacket)">
+            <summary>
+            
+            </summary>
+            <param name="packet"></param>
+            <returns></returns>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetComboInt32.WriteValue(RSG.Rag.Core.RemotePacketBuilder,System.Int32)">
+            <summary>
+            Method for writing a value to the remote packet builder.
+            </summary>
+            <param name="builder">Reference to the remote packet builder.</param>
+            <param name="value">Value to write.</param>
+        </member>
+        <member name="T:RSG.Rag.Widgets.WidgetComboInt8">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetComboInt8.#ctor(System.UInt32,RSG.Rag.Core.IWidgetResolver,RSG.Rag.Core.IPacketDispatcher)">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetComboInt8.ReadValue(RSG.Rag.Core.RemotePacket)">
+            <summary>
+            
+            </summary>
+            <param name="packet"></param>
+            <returns></returns>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetComboInt8.WriteValue(RSG.Rag.Core.RemotePacketBuilder,System.SByte)">
+            <summary>
+            Method for writing a value to the remote packet builder.
+            </summary>
+            <param name="builder">Reference to the remote packet builder.</param>
+            <param name="value">Value to write.</param>
+        </member>
+        <member name="T:RSG.Rag.Widgets.WidgetComboUInt32">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetComboUInt32.#ctor(System.UInt32,RSG.Rag.Core.IWidgetResolver,RSG.Rag.Core.IPacketDispatcher)">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetComboUInt32.ReadValue(RSG.Rag.Core.RemotePacket)">
+            <summary>
+            
+            </summary>
+            <param name="packet"></param>
+            <returns></returns>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetComboUInt32.WriteValue(RSG.Rag.Core.RemotePacketBuilder,System.UInt32)">
+            <summary>
+            Method for writing a value to the remote packet builder.
+            </summary>
+            <param name="builder">Reference to the remote packet builder.</param>
+            <param name="value">Value to write.</param>
+        </member>
+        <member name="T:RSG.Rag.Widgets.WidgetComboUInt16">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetComboUInt16.#ctor(System.UInt32,RSG.Rag.Core.IWidgetResolver,RSG.Rag.Core.IPacketDispatcher)">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetComboUInt16.ReadValue(RSG.Rag.Core.RemotePacket)">
+            <summary>
+            
+            </summary>
+            <param name="packet"></param>
+            <returns></returns>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetComboUInt16.WriteValue(RSG.Rag.Core.RemotePacketBuilder,System.UInt16)">
+            <summary>
+            Method for writing a value to the remote packet builder.
+            </summary>
+            <param name="builder">Reference to the remote packet builder.</param>
+            <param name="value">Value to write.</param>
+        </member>
+        <member name="T:RSG.Rag.Widgets.WidgetComboUInt8">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetComboUInt8.#ctor(System.UInt32,RSG.Rag.Core.IWidgetResolver,RSG.Rag.Core.IPacketDispatcher)">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetComboUInt8.ReadValue(RSG.Rag.Core.RemotePacket)">
+            <summary>
+            
+            </summary>
+            <param name="packet"></param>
+            <returns></returns>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetComboUInt8.WriteValue(RSG.Rag.Core.RemotePacketBuilder,System.Byte)">
+            <summary>
+            Method for writing a value to the remote packet builder.
+            </summary>
+            <param name="builder">Reference to the remote packet builder.</param>
+            <param name="value">Value to write.</param>
+        </member>
+        <member name="T:RSG.Rag.Widgets.WidgetData">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetData._data">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetData._maxBufferSize">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetData._changeBuffer">
+            <summary>
+            Temporary buffer used for receiving the chunked widget data.
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetData._showDataView">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetData.#ctor(System.UInt32,RSG.Rag.Core.IWidgetResolver,RSG.Rag.Core.IPacketDispatcher)">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetData.Data">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetData.MaxBufferSize">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetData.ShowDataView">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetData.ProcessMessageCore(RSG.Rag.Core.RemotePacketEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetData.ProcessCreateMessage(RSG.Rag.Core.RemotePacketEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetData.ProcessChangedMessage(RSG.Rag.Core.RemotePacketEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetData.SendChangedMessage">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:RSG.Rag.Widgets.WidgetFactory">
+            <summary>
+            Used for creating widgets based on their widget guid.
+            This class self registers widget types by reflecting over all loaded
+            assemblies that have a name starting with RSG.Rag.Widgets looking for
+            types that implement the IWidget interface and have a WidgetGuid attribute.
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetFactory.WIDGET_FACTORY_CTX">
+            <summary>
+            Log context.
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetFactory._log">
+            <summary>
+            Log object.
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetFactory._widgetTypes">
+            <summary>
+            Registered widget types that we know can be handled.
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetFactory.#ctor(RSG.Base.Logging.ILog)">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetFactory.CreateWidget(RSG.Rag.Core.WidgetGuid,System.UInt32,RSG.Rag.Core.IWidgetResolver,RSG.Rag.Core.IPacketDispatcher)">
+            <summary>
+            Creates a new instance of a widget based on it's guid.
+            </summary>
+            <param name="guid">Widget guid for the type of widget we wish to create.</param>
+            <param name="widgetId">Unique id for the widget.</param>
+            <param name="resolver">Widget resolver.</param>
+            <param name="dispatcher">Packet dispatcher.</param>
+            <returns></returns>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetFactory.IsRegistered(RSG.Rag.Core.WidgetGuid)">
+            <summary>
+            Returns whether the passed in guid is known by the factory.
+            </summary>
+            <param name="guid"></param>
+            <returns>True if the particular guid is registered, otherwise false.</returns>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetFactory.RegisterWidgetTypesInAssembly(System.Reflection.Assembly)">
+            <summary>
+            Used to register all widget types that are present in a particular assembly.
+            </summary>
+            <param name="assembly">Assembly to reflect over.</param>
+        </member>
+        <member name="T:RSG.Rag.Widgets.WidgetGroup">
+            <summary>
+            Group widget.
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetGroup.#ctor(System.UInt32,RSG.Rag.Core.IWidgetResolver,RSG.Rag.Core.IPacketDispatcher)">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:RSG.Rag.Widgets.WidgetGroupBase">
+            <summary>
+            Base class for groups of widgets.
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetGroupBase._children">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetGroupBase._readOnlyChildren">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetGroupBase._openCount">
+            <summary>
+            How many things are actively showing/using widgets within this group.
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetGroupBase.#ctor(System.UInt32,RSG.Rag.Core.IWidgetResolver,RSG.Rag.Core.IPacketDispatcher)">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetGroupBase.Children">
+            <summary>
+            Child widgets that this group contains.
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetGroupBase.OpenCount">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetGroupBase.AddChild(RSG.Rag.Core.IWidget)">
+            <summary>
+            Adds a child to this widget.
+            </summary>
+            <param name="widget"></param>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetGroupBase.RemoveChild(RSG.Rag.Core.IWidget)">
+            <summary>
+            Removes a child from this group.
+            </summary>
+            <param name="widget"></param>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetGroupBase.AddOpenReference">
+            <summary>
+            Adds a reference to the fact that this group is in active use.
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetGroupBase.RemoveOpenReference">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetGroupBase.ProcessMessageCore(RSG.Rag.Core.RemotePacketEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetGroupBase.ProcessCreateMessage(RSG.Rag.Core.RemotePacketEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetGroupBase.Destroy">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetGroupBase.SendChangedMessage">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:RSG.Rag.Widgets.WidgetImageViewer">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetImageViewer._filename">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetImageViewer.#ctor(System.UInt32,RSG.Rag.Core.IWidgetResolver,RSG.Rag.Core.IPacketDispatcher)">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetImageViewer.Filename">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetImageViewer.ProcessMessageCore(RSG.Rag.Core.RemotePacketEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetImageViewer.ProcessChangedMessage(RSG.Rag.Core.RemotePacketEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetImageViewer.SendChangedMessage">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:RSG.Rag.Widgets.WidgetMatrix">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetMatrix._value">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetMatrix._originalValue">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetMatrix._minValue">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetMatrix._maxValue">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetMatrix._step">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetMatrix.#ctor(System.UInt32,RSG.Rag.Core.IWidgetResolver,RSG.Rag.Core.IPacketDispatcher)">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetMatrix.NumRows">
+            <summary>
+            Number of rows this matrix contains.
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetMatrix.NumColumns">
+            <summary>
+            Number of columns this matrix contains.
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetMatrix.Value">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetMatrix.OriginalValue">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetMatrix.MinValue">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetMatrix.MaxValue">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetMatrix.Step">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetMatrix.ProcessMessageCore(RSG.Rag.Core.RemotePacketEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetMatrix.ProcessCreateMessage(RSG.Rag.Core.RemotePacketEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetMatrix.ProcessChangedMessage(RSG.Rag.Core.RemotePacketEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetMatrix.SendChangedMessage">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:RSG.Rag.Widgets.WidgetMatrix33">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetMatrix33.#ctor(System.UInt32,RSG.Rag.Core.IWidgetResolver,RSG.Rag.Core.IPacketDispatcher)">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetMatrix33.NumRows">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetMatrix33.NumColumns">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:RSG.Rag.Widgets.WidgetMatrix34">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetMatrix34.#ctor(System.UInt32,RSG.Rag.Core.IWidgetResolver,RSG.Rag.Core.IPacketDispatcher)">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetMatrix34.NumRows">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetMatrix34.NumColumns">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:RSG.Rag.Widgets.WidgetMatrix44">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetMatrix44.#ctor(System.UInt32,RSG.Rag.Core.IWidgetResolver,RSG.Rag.Core.IPacketDispatcher)">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetMatrix44.NumRows">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetMatrix44.NumColumns">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:RSG.Rag.Widgets.WidgetSeparator">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetSeparator.#ctor(System.UInt32,RSG.Rag.Core.IWidgetResolver,RSG.Rag.Core.IPacketDispatcher)">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetSeparator.Name">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:RSG.Rag.Widgets.WidgetSlider`1">
+            <summary>
+            Base class for slider based widgets.
+            </summary>
+            <typeparam name="T"></typeparam>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetSlider`1._value">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetSlider`1._originalValue">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetSlider`1._minValue">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetSlider`1._maxValue">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetSlider`1._step">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetSlider`1._exponential">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetSlider`1.#ctor(System.UInt32,RSG.Rag.Core.IWidgetResolver,RSG.Rag.Core.IPacketDispatcher)">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetSlider`1.Value">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetSlider`1.OriginalValue">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetSlider`1.MinValue">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetSlider`1.MaxValue">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetSlider`1.Step">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetSlider`1.Exponential">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetSlider`1.ProcessMessageCore(RSG.Rag.Core.RemotePacketEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetSlider`1.ProcessCreateMessage(RSG.Rag.Core.RemotePacketEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetSlider`1.ProcessChangedMessage(RSG.Rag.Core.RemotePacketEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetSlider`1.ProcessLimitsMessage(RSG.Rag.Core.RemotePacketEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetSlider`1.ProcessStepMessage(RSG.Rag.Core.RemotePacketEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetSlider`1.ReadValue(RSG.Rag.Core.RemotePacket)">
+            <summary>
+            Abstract method for reading the correct type of value from the packet.
+            </summary>
+            <param name="packet"></param>
+            <returns></returns>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetSlider`1.SendChangedMessage">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetSlider`1.WriteValue(RSG.Rag.Core.RemotePacketBuilder,`0)">
+            <summary>
+            Method for writing a value to the remote packet builder.
+            </summary>
+            <param name="builder">Reference to the remote packet builder.</param>
+            <param name="value">Value to write.</param>
+        </member>
+        <member name="T:RSG.Rag.Widgets.WidgetSliderFloat">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetSliderFloat.#ctor(System.UInt32,RSG.Rag.Core.IWidgetResolver,RSG.Rag.Core.IPacketDispatcher)">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetSliderFloat.ReadValue(RSG.Rag.Core.RemotePacket)">
+            <summary>
+            
+            </summary>
+            <param name="packet"></param>
+            <returns></returns>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetSliderFloat.WriteValue(RSG.Rag.Core.RemotePacketBuilder,System.Single)">
+            <summary>
+            Method for writing a value to the remote packet builder.
+            </summary>
+            <param name="builder">Reference to the remote packet builder.</param>
+            <param name="value">Value to write.</param>
+        </member>
+        <member name="T:RSG.Rag.Widgets.WidgetSliderInt16">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetSliderInt16.#ctor(System.UInt32,RSG.Rag.Core.IWidgetResolver,RSG.Rag.Core.IPacketDispatcher)">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetSliderInt16.ReadValue(RSG.Rag.Core.RemotePacket)">
+            <summary>
+            
+            </summary>
+            <param name="packet"></param>
+            <returns></returns>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetSliderInt16.WriteValue(RSG.Rag.Core.RemotePacketBuilder,System.Int16)">
+            <summary>
+            Method for writing a value to the remote packet builder.
+            </summary>
+            <param name="builder">Reference to the remote packet builder.</param>
+            <param name="value">Value to write.</param>
+        </member>
+        <member name="T:RSG.Rag.Widgets.WidgetSliderInt32">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetSliderInt32.#ctor(System.UInt32,RSG.Rag.Core.IWidgetResolver,RSG.Rag.Core.IPacketDispatcher)">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetSliderInt32.ReadValue(RSG.Rag.Core.RemotePacket)">
+            <summary>
+            
+            </summary>
+            <param name="packet"></param>
+            <returns></returns>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetSliderInt32.WriteValue(RSG.Rag.Core.RemotePacketBuilder,System.Int32)">
+            <summary>
+            Method for writing a value to the remote packet builder.
+            </summary>
+            <param name="builder">Reference to the remote packet builder.</param>
+            <param name="value">Value to write.</param>
+        </member>
+        <member name="T:RSG.Rag.Widgets.WidgetSliderInt8">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetSliderInt8.#ctor(System.UInt32,RSG.Rag.Core.IWidgetResolver,RSG.Rag.Core.IPacketDispatcher)">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetSliderInt8.ReadValue(RSG.Rag.Core.RemotePacket)">
+            <summary>
+            
+            </summary>
+            <param name="packet"></param>
+            <returns></returns>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetSliderInt8.WriteValue(RSG.Rag.Core.RemotePacketBuilder,System.SByte)">
+            <summary>
+            Method for writing a value to the remote packet builder.
+            </summary>
+            <param name="builder">Reference to the remote packet builder.</param>
+            <param name="value">Value to write.</param>
+        </member>
+        <member name="T:RSG.Rag.Widgets.WidgetSliderUInt16">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetSliderUInt16.#ctor(System.UInt32,RSG.Rag.Core.IWidgetResolver,RSG.Rag.Core.IPacketDispatcher)">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetSliderUInt16.ReadValue(RSG.Rag.Core.RemotePacket)">
+            <summary>
+            
+            </summary>
+            <param name="packet"></param>
+            <returns></returns>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetSliderUInt16.WriteValue(RSG.Rag.Core.RemotePacketBuilder,System.UInt16)">
+            <summary>
+            Method for writing a value to the remote packet builder.
+            </summary>
+            <param name="builder">Reference to the remote packet builder.</param>
+            <param name="value">Value to write.</param>
+        </member>
+        <member name="T:RSG.Rag.Widgets.WidgetSliderUInt32">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetSliderUInt32.#ctor(System.UInt32,RSG.Rag.Core.IWidgetResolver,RSG.Rag.Core.IPacketDispatcher)">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetSliderUInt32.ReadValue(RSG.Rag.Core.RemotePacket)">
+            <summary>
+            
+            </summary>
+            <param name="packet"></param>
+            <returns></returns>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetSliderUInt32.WriteValue(RSG.Rag.Core.RemotePacketBuilder,System.UInt32)">
+            <summary>
+            Method for writing a value to the remote packet builder.
+            </summary>
+            <param name="builder">Reference to the remote packet builder.</param>
+            <param name="value">Value to write.</param>
+        </member>
+        <member name="T:RSG.Rag.Widgets.WidgetSliderUInt8">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetSliderUInt8.#ctor(System.UInt32,RSG.Rag.Core.IWidgetResolver,RSG.Rag.Core.IPacketDispatcher)">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetSliderUInt8.ReadValue(RSG.Rag.Core.RemotePacket)">
+            <summary>
+            
+            </summary>
+            <param name="packet"></param>
+            <returns></returns>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetSliderUInt8.WriteValue(RSG.Rag.Core.RemotePacketBuilder,System.Byte)">
+            <summary>
+            Method for writing a value to the remote packet builder.
+            </summary>
+            <param name="builder">Reference to the remote packet builder.</param>
+            <param name="value">Value to write.</param>
+        </member>
+        <member name="T:RSG.Rag.Widgets.WidgetText">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:RSG.Rag.Widgets.WidgetText.TextDataType">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetText.TextDataType.Bool">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetText.TextDataType.Float">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetText.TextDataType.Integer">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetText.TextDataType.String">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetText._type">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetText._text">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetText._originalText">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetText._originalStringSet">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetText._partialText">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetText._maxStringLength">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetText.#ctor(System.UInt32,RSG.Rag.Core.IWidgetResolver,RSG.Rag.Core.IPacketDispatcher)">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetText.Type">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetText.Text">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetText.OriginalText">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetText.MaxLength">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetText.ProcessMessageCore(RSG.Rag.Core.RemotePacketEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetText.ProcessCreateMessage(RSG.Rag.Core.RemotePacketEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetText.ProcessChangedMessage(RSG.Rag.Core.RemotePacketEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetText.SendChangedMessage">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:RSG.Rag.Widgets.WidgetTitle">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetTitle.#ctor(System.UInt32,RSG.Rag.Core.IWidgetResolver,RSG.Rag.Core.IPacketDispatcher)">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:RSG.Rag.Widgets.WidgetToggle`1">
+            <summary>
+            Base class for toggle related widgets.
+            </summary>
+            <typeparam name="T"></typeparam>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetToggle`1._toggled">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetToggle`1._originalValue">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetToggle`1._mask">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetToggle`1.#ctor(System.UInt32,RSG.Rag.Core.IWidgetResolver,RSG.Rag.Core.IPacketDispatcher)">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetToggle`1.Toggled">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetToggle`1.OriginalValue">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetToggle`1.ProcessMessageCore(RSG.Rag.Core.RemotePacketEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetToggle`1.ProcessCreateMessage(RSG.Rag.Core.RemotePacketEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetToggle`1.ProcessChangedMessage(RSG.Rag.Core.RemotePacketEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetToggle`1.ReadMask(RSG.Rag.Core.RemotePacket)">
+            <summary>
+            
+            </summary>
+            <param name="packet"></param>
+            <returns></returns>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetToggle`1.SendChangedMessage">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:RSG.Rag.Widgets.WidgetToggleBitSet">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetToggleBitSet.#ctor(System.UInt32,RSG.Rag.Core.IWidgetResolver,RSG.Rag.Core.IPacketDispatcher)">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetToggleBitSet.ReadMask(RSG.Rag.Core.RemotePacket)">
+            <summary>
+            
+            </summary>
+            <param name="packet"></param>
+            <returns></returns>
+        </member>
+        <member name="T:RSG.Rag.Widgets.WidgetToggleBool">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetToggleBool.#ctor(System.UInt32,RSG.Rag.Core.IWidgetResolver,RSG.Rag.Core.IPacketDispatcher)">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetToggleBool.ReadMask(RSG.Rag.Core.RemotePacket)">
+            <summary>
+            
+            </summary>
+            <param name="packet"></param>
+            <returns></returns>
+        </member>
+        <member name="T:RSG.Rag.Widgets.WidgetToggleFixedBitSet">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetToggleFixedBitSet.#ctor(System.UInt32,RSG.Rag.Core.IWidgetResolver,RSG.Rag.Core.IPacketDispatcher)">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetToggleFixedBitSet.ReadMask(RSG.Rag.Core.RemotePacket)">
+            <summary>
+            
+            </summary>
+            <param name="packet"></param>
+            <returns></returns>
+        </member>
+        <member name="T:RSG.Rag.Widgets.WidgetToggleFloat">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetToggleFloat.#ctor(System.UInt32,RSG.Rag.Core.IWidgetResolver,RSG.Rag.Core.IPacketDispatcher)">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetToggleFloat.ReadMask(RSG.Rag.Core.RemotePacket)">
+            <summary>
+            
+            </summary>
+            <param name="packet"></param>
+            <returns></returns>
+        </member>
+        <member name="T:RSG.Rag.Widgets.WidgetToggleInt32">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetToggleInt32.#ctor(System.UInt32,RSG.Rag.Core.IWidgetResolver,RSG.Rag.Core.IPacketDispatcher)">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetToggleInt32.ReadMask(RSG.Rag.Core.RemotePacket)">
+            <summary>
+            
+            </summary>
+            <param name="packet"></param>
+            <returns></returns>
+        </member>
+        <member name="T:RSG.Rag.Widgets.WidgetToggleUInt16">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetToggleUInt16.#ctor(System.UInt32,RSG.Rag.Core.IWidgetResolver,RSG.Rag.Core.IPacketDispatcher)">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetToggleUInt16.ReadMask(RSG.Rag.Core.RemotePacket)">
+            <summary>
+            
+            </summary>
+            <param name="packet"></param>
+            <returns></returns>
+        </member>
+        <member name="T:RSG.Rag.Widgets.WidgetToggleUInt32">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetToggleUInt32.#ctor(System.UInt32,RSG.Rag.Core.IWidgetResolver,RSG.Rag.Core.IPacketDispatcher)">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetToggleUInt32.ReadMask(RSG.Rag.Core.RemotePacket)">
+            <summary>
+            
+            </summary>
+            <param name="packet"></param>
+            <returns></returns>
+        </member>
+        <member name="T:RSG.Rag.Widgets.WidgetToggleUInt8">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetToggleUInt8.#ctor(System.UInt32,RSG.Rag.Core.IWidgetResolver,RSG.Rag.Core.IPacketDispatcher)">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetToggleUInt8.ReadMask(RSG.Rag.Core.RemotePacket)">
+            <summary>
+            
+            </summary>
+            <param name="packet"></param>
+            <returns></returns>
+        </member>
+        <member name="T:RSG.Rag.Widgets.WidgetUnknown">
+            <summary>
+            Widget class that acts as a sink for incoming messages for widgets that
+            RAG doesn't know about.
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetUnknown._underlyingGuid">
+            <summary>
+            The widget guid that this unknown is being a surrogate for.
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetUnknown.#ctor(System.UInt32,RSG.Rag.Core.IWidgetResolver,RSG.Rag.Core.IPacketDispatcher,RSG.Rag.Core.WidgetGuid)">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetUnknown.Guid">
+            <summary>
+            Guid for this widget.
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetUnknown.ProcessMessageCore(RSG.Rag.Core.RemotePacketEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetUnknown.ProcessCreateMessage(RSG.Rag.Core.RemotePacketEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="T:RSG.Rag.Widgets.WidgetVector">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetVector._value">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetVector._originalValue">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetVector._minimum">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetVector._maximum">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:RSG.Rag.Widgets.WidgetVector._step">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetVector.#ctor(System.UInt32,RSG.Rag.Core.IWidgetResolver,RSG.Rag.Core.IPacketDispatcher)">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetVector.NumComponents">
+            <summary>
+            Number of components this vector widget has.
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetVector.Value">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetVector.OriginalValue">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetVector.Minimum">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetVector.Maximum">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetVector.Step">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetVector.ProcessMessageCore(RSG.Rag.Core.RemotePacketEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetVector.ProcessCreateMessage(RSG.Rag.Core.RemotePacketEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetVector.ProcessChangedMessage(RSG.Rag.Core.RemotePacketEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetVector.SendChangedMessage">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:RSG.Rag.Widgets.WidgetVector2">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetVector2.#ctor(System.UInt32,RSG.Rag.Core.IWidgetResolver,RSG.Rag.Core.IPacketDispatcher)">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetVector2.NumComponents">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:RSG.Rag.Widgets.WidgetVector3">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetVector3.#ctor(System.UInt32,RSG.Rag.Core.IWidgetResolver,RSG.Rag.Core.IPacketDispatcher)">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetVector3.NumComponents">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:RSG.Rag.Widgets.WidgetVector4">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:RSG.Rag.Widgets.WidgetVector4.#ctor(System.UInt32,RSG.Rag.Core.IWidgetResolver,RSG.Rag.Core.IPacketDispatcher)">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:RSG.Rag.Widgets.WidgetVector4.NumComponents">
+            <summary>
+            
+            </summary>
+        </member>
+    </members>
+</doc>

@@ -1,0 +1,259 @@
+
+@@Overview
+* Origin Of Module Name *
+Profile stands for "PROFILE".
+
+* Overview *
+The profile module provides functionality designed to make analyzing and debugging
+your applications easier.  Currently the module consists of two main systems: a system
+for debug drawing and a system for creating and tracking timers and variable trackers.
+
+Timers and Tracking Variables:
+This system is designed to make it easy to add timers to Rage or user applications and
+control, display, or log those timers.  It is also useful for tracking non-timer values
+using the same mechanisms.  Timers (pfTimer) and values (pfValue) are grouped together
+into pfGroup objects, which in turn can belong to one or more collections of groups, 
+or pages (pfPage).  All of these in turn are controlled by the manager, pfProfiler.
+The profiler is capable of sending this data to onscreen textual display (through the
+pfStatsManager), or onscreen graphical chart display (through the pfEKGMgr), or
+to a file log (through the pfLogMgr).
+
+The current example of usage for this system is in Rage/base/src/profile/testprofile.sln.
+Use Start+Dpad Left and Right to change EKG views.
+
+Debug Drawing:
+This is a functional, but still growing, system to help with control and batching
+of debug drawing information.  The main reason for this system to exist is to
+provide the ability to execute debug-drawing by code outside of the draw loop.
+Additionally the system provides an easy way to control what is drawn and 
+ultimately should provide remote drawing capabilities.
+
+The primary unit of drawing is an pfItem.  All drawing to an item is turned on/off
+or batched as a unit.  Items belong to groups, pfSubGroup and 
+pfGroup.  Subgroups belong to groups, and groups belong to the manager, pfDrawManager.
+
+The current example of usage for this system is in Rage/base/src/profile/testdraw.sln.
+
+
+pfDrawItem
+
+@@CustomLog
+Custom Log files are used to specify a set of pfTimers and pfValues to use when creating a log, this lets
+you log data from a number of systems. The format is fairly simple:
+
+<pre>
+<Log>
+  <Item>
+    <Page>Props</Page>
+    <Group>StaticProps</Group>
+    <Value>NumDrawn</Value>
+  </Item>
+  <Item>
+    <Page>Props</Page>
+    <Group>StaticProps</Group>
+    <Timer>DrawTime</Timers>
+  </Item>
+</Log>
+</pre>
+
+@@Components
+Here's a table listing the primary components of this module.
+
+@@Relationships
+Insert text with inheritance and dependency info for the
+classes in this library.  Ideally, include UML diagrams
+(as a GIF) followed by any additional explanations.
+
+##BEGIN COMMAND-LINE-SECTION is automatically generated - do not edit this section!
+@@Command Line Options
+<TABLE>
+Parameter Name     In File          Description                                                      
+-----------------  ---------------  ---------------------------------------------------------------  
+drawclient         testdraw.cpp     sets up profile drawing as a client to the 'immediatemode' pipe  
+noprofile          profiler.cpp     Disable profiler module                                          
+notunerannotation  profiler.cpp     Disable Tuner annotation                                         
+pfdrawon           drawmanager.cpp  Enable top-level profile draw group                              
+</TABLE>
+##END COMMAND-LINE-SECTION is automatically generated - do not edit this section!
+
+@@Working Examples
+##BEGIN SAMPLES-SECTION is automatically generated - do not edit this section!
+@@Profile Drawing Sample
+<GROUP Working Examples>
+
+This sample shows how to use the profile drawing library.
+The sample is broken into several steps:
+1. Create pages, groups and values that you'd like to display.
+2. Update input.
+3. Specify that the frame has begun.
+4. Start our timers.
+5. Increment our counters.
+6. Set our test value.
+7. Stop our frame timer.
+8. End the frame for the profiler.
+9. Draw the profiling information.
+10. Update our profiler manager.
+
+* Create pages, groups and values that you'd like to display. *
+The following code declares the first visible page.  Since
+these macros are declaring instances of objects, they should be
+global data or exist in a class that will live throughout the lifetime
+of the game.
+<CODE>
+
+PF_PAGE(TestPage1,"Profiler Test - page 1");
+</CODE>
+We create a group and link that group to the first page.
+<CODE>
+
+PF_GROUP(TestGroup1);
+PF_LINK(TestPage1,TestGroup1);
+</CODE>
+We add a timer that displays the frame time in that group.
+<CODE>
+
+PF_TIMER(FrameTime,TestGroup1);
+
+</CODE>
+This is the declaration of second visible page.  It is
+similar to the first page, except it adds a float value instead
+of a timer.
+<CODE>
+
+PF_PAGE(TestPage2,"Profiler Test - page 2");
+PF_GROUP(TestGroup2);
+PF_LINK(TestPage2,TestGroup2);
+PF_VALUE_FLOAT(TestValue,TestGroup2);
+
+</CODE>
+This is the declaration of third (and last) visible page.  It
+declares 5 counters.
+<CODE>
+
+PF_PAGE(TestPage3,"Profiler Test - page 3");
+PF_GROUP(TestGroup3);
+PF_LINK(TestPage3,TestGroup3);
+PF_COUNTER(Counter0,TestGroup3);
+PF_COUNTER(Counter1,TestGroup3);
+PF_COUNTER(Counter2,TestGroup3);
+PF_COUNTER(Counter3,TestGroup3);
+PF_COUNTER(Counter4,TestGroup3);
+</CODE>
+Here we bring up the first page of the profiler.
+The profiler should have already been initialized
+by the grcSampleManager from which we are derived.
+<CODE>
+
+pfEKGMgr::NextPage();
+</CODE>
+
+* Update input. *
+This function process input from the controller
+and input from the keyboard under windows.  See
+the documentation on the rage::pfProfiler class
+to see what the controls are for the profile drawing.
+<CODE>
+
+GetRageProfiler().UpdateInput();
+
+</CODE>
+
+
+* Specify that the frame has begun. *
+This function clears out timers and counters.
+<CODE>
+
+GetRageProfiler().BeginFrame();
+
+</CODE>
+
+
+* Start our timers. *
+Start the timer that keeps track of the time to render
+this frame.
+<CODE>
+
+PF_START(FrameTime);
+
+</CODE>
+
+* Increment our counters. *
+For example purposes, we just randomly increment one of our
+5 counters over 1000 iterations.
+<CODE>
+
+const int RUN_SIZE = 1000;
+const int NUM_BINS = 5;
+CompileTimeAssert(NUM_BINS==5);
+for (int i=0; i<RUN_SIZE; i++)
+{
+int bin = sRandSource.GetRanged(0,(NUM_BINS-1)*(NUM_BINS-1));
+bin = (int)sqrtf((float)bin);
+switch (bin)
+{
+case 0:
+PF_INCREMENT(Counter0);
+break;
+case 1:
+PF_INCREMENT(Counter1);
+break;
+case 2:
+PF_INCREMENT(Counter2);
+break;
+case 3:
+PF_INCREMENT(Counter3);
+break;
+case 4:
+PF_INCREMENT(Counter4);
+break;
+}
+}
+
+</CODE>
+
+
+* Set our test value. *
+Here we just set our <c>TestValue</c> stat to a random value each frame.
+<CODE>
+
+float value = sRandSource.GetRanged(2.0f,3.0f);
+PF_SET(TestValue,value);
+
+</CODE>
+
+
+* Stop our frame timer. *
+We stop our running timer.
+<CODE>
+
+PF_STOP(FrameTime);
+</CODE>
+
+* End the frame for the profiler. *
+Signify that we've reached the end of our update frame.
+<CODE>
+
+GetRageProfiler().EndFrame();
+</CODE>
+
+* Draw the profiling information. *
+Now that we've collected all of our profiling information,
+we can now draw it:
+<CODE>
+
+GetRageProfiler().Draw();
+
+</CODE>
+
+
+* Update our profiler manager. *
+Now we update the information in the profiler manager.
+One thing this call does is to output to the log file for
+the profiler.
+<CODE>
+
+GetRageProfiler().Update();
+</CODE>
+
+
+##END SAMPLES-SECTION is automatically generated - do not edit this section!

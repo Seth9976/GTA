@@ -1,0 +1,133 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
+using System.Windows.Shapes;
+
+using New.Move.Core;
+
+namespace Move.UI
+{
+    public partial class DiagramAnchorExpressionSource : DiagramAnchor, IExpressionAnchor
+    {
+        public static readonly DependencyProperty InputProperty =
+            DependencyProperty.Register("Input", typeof(PropertyInput), typeof(DiagramAnchorExpressionSource));
+
+        public static readonly DependencyProperty ResultEnabledProperty =
+            DependencyProperty.Register("ResultEnabled", typeof(bool), typeof(DiagramAnchorExpressionSource));
+
+        internal PropertyInput Input
+        {
+            get { return (PropertyInput)GetValue(InputProperty); }
+            set { SetValue(InputProperty, value); }
+        }
+
+        internal bool ResultEnabled
+        {
+            get { return (bool)GetValue(ResultEnabledProperty); }
+            set { SetValue(ResultEnabledProperty, value); }
+        }
+
+        public DiagramAnchorExpressionSource(string name, Property property) : base(name, property)
+        {
+            InitializeComponent();
+        }
+
+        protected override void OnInitialized(EventArgs e)
+        {
+            base.OnInitialized(e);
+
+            SetBinding(DiagramAnchorExpressionSource.InputProperty, 
+                new Binding("Input") { Source = Anchor });
+
+            SetBinding(DiagramAnchorExpressionSource.ResultEnabledProperty,
+                new Binding("OutputEnabled") { Source = Anchor });
+        }
+
+        public override Point? Sender
+        {
+            get
+            {
+                return new Point?(ResultPoint.TranslatePoint(new Point(0, 0), GetDiagram(this)));
+            }
+        }
+
+        public override Point? Receiver
+        {
+            get 
+            { 
+                return new Point?(SourcePoint.TranslatePoint(new Point(0, 0), GetDiagram(this))); 
+            }
+        }
+
+        protected override void OnMouseDown(MouseButtonEventArgs e)
+        {
+            DiagramCanvas diagram = GetDiagram(this);
+            if (diagram != null)
+            {
+                Point position = ResultPoint.TranslatePoint(new Point(0, 0), diagram);
+                Start = new Point?(position);
+                e.Handled = true;
+            }
+
+            base.OnMouseDown(e);
+        }
+
+        protected override void OnMouseMove(MouseEventArgs e)
+        {
+            if (e.LeftButton != MouseButtonState.Pressed)
+            {
+                Start = null;
+            }
+
+            if (Start.HasValue)
+            {
+                DiagramCanvas diagram = GetDiagram(this);
+                if (diagram != null)
+                {
+                    AdornerLayer layer = AdornerLayer.GetAdornerLayer(diagram);
+                    if (layer != null)
+                    {
+                        DiagramAdorner adorner = new DiagramAdorner(diagram, Start.Value, this);
+                        if (adorner != null)
+                        {
+                            layer.Add(adorner);
+                            e.Handled = true;
+                        }
+                    }
+                }
+            }
+
+            base.OnMouseMove(e);
+        }
+
+        public override IDiagramAnchor HitTest(Point point)
+        {
+            DiagramCanvas diagram = GetDiagram(this);
+            if (diagram != null)
+            {
+                DependencyObject hitObj = diagram.InputHitTest(point) as DependencyObject;
+                while (hitObj != null && hitObj.GetType() != typeof(Diagram) && hitObj != this)
+                {
+                    if (hitObj is DiagramAnchorExpressionSource ||
+                            (hitObj is DiagramTunnelParameter && (hitObj as DiagramTunnelParameter).Parameter == Parameter.Expressions) || hitObj is IExpressionAnchor)
+                    {
+                        return hitObj as IDiagramAnchor;
+                    }
+
+                    hitObj = VisualTreeHelper.GetParent(hitObj);
+                }
+            }
+
+            return null;
+        }
+    }
+}

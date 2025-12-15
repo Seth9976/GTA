@@ -1,0 +1,1 @@
+see: rage/contrib/doc/RageFlashUI.txt for documentation about this library

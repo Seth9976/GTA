@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SetupPrereq>
+	<conditions>
+		<condition Type="2" Comparison="32" Path="HKEY_LOCAL_MACHINE\Software\Microsoft\Active Setup\Installed Components\{6BF52A52-394A-11d3-B153-00C04F79FAA6}" FileName="IsInstalled" ReturnValue="1"></condition>
+	</conditions>
+	<files>
+		<file LocalFile="X:\gta5\tools_ng\bin\install\wmp11-windowsxp-x64-enu.exe" CheckSum="8BC7F3CD5F20FD04A607360BBEDA46CF" FileSize="0,27926896"></file>
+	</files>
+	<execute file="wmp11-windowsxp-x64-enu.exe" cmdline="/q:A /c:&quot;setup_wm.exe /Q /R:N&quot;" cmdlinesilent="/q:A /c:&quot;setup_wm.exe /Q /R:N&quot;" requiresmsiengine="1"></execute>
+	<properties Id="{3AACE26B-44B8-402A-81E0-638677C8339E}"></properties>
+</SetupPrereq>

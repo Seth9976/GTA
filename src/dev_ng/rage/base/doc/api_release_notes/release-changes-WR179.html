@@ -1,0 +1,425 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR179 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.2900.2873" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Michael Erickson<BR><B>Sent:</B> Thursday, June 01, 2006 5:51 
+PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> RAGE 
+- WR179 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P><FONT face="Times New Roman">RAGE users,</FONT> </P>
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the WR179 release of RAGE.&nbsp; 
+</FONT><BR><FONT face="Times New Roman" color=#000000>This list is intended to 
+capture changes that end-users of Rage should be aware of – e.g. changes to 
+</FONT><BR><FONT face="Times New Roman" color=#000000>API, functionality, module 
+structure, resource versions, command-lines, code semantics, supported 
+external</FONT><FONT face=Arial color=#0000ff size=2></FONT> <FONT 
+face="Times New Roman" color=#000000>tools, etc.&nbsp; </FONT></P>
+<P><FONT face=Tahoma 
+size=2>_____________________________________________<BR></FONT><BR><B><FONT 
+face=Arial color=#0000ff>Miscellaneous</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(system)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Instead of printing out a wimpy error 
+    message and then shutting up, the memory system will now assert like a man 
+    when it runs out of memory pointers. This is a serious error and should be 
+    noted.</FONT> 
+    <LI><FONT face="Times New Roman">The assert is done using AssertMsgf rather 
+    than Quitf so it is possible to ignore the assert and continue. Most systems 
+    (including paging, which mostly uses this allocator) are robust enough to 
+    gracefully handle running out of memory.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(artlua, rockstar, art, nmmath, viewfragnm) 
+  Latest code drop from NaturalMotion, requires new assets. Both Fred and the 
+  cowboy are up to date in AB with this commit.</FONT> 
+  <LI><FONT face="Times New Roman">(system) Write timestamp out with any SPU 
+  output</FONT> 
+  <LI><FONT face="Times New Roman">(system) Implemented GetSize functionality 
+  for external heaps, which I somehow completely forgot about. Should allow 
+  memory tracking to operate correctly again with pgStreamable objects. Thanks 
+  to Michael Krehan for pointing out the problem.</FONT> 
+  <LI><FONT face="Times New Roman">(bin)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Helper script which takes one or more 
+    filenames (which all must be in the current directory) and updates then to 
+    the REL-1-4-BRANCH, does a join against the head, commits then, and then 
+    reverts them back to the head.</FONT> 
+    <LI><FONT face="Times New Roman">Useful for committing a fix currently on 
+    the HEAD over to the 14 branch.</FONT> 
+    <LI><FONT face="Times New Roman">Use this with care (menu option in cec, not 
+    the html links ), obviously. Check the diff's inside commitEmailComposer to 
+    make sure it's behaving like you expect.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(diag) Suggestion from Duong: Print out the 
+  assertion text to the console even if the assertion is ignored, to help 
+  post-mortem analysis. We also indicate whether the user chose to ignore that 
+  assertion once (in which case the message may show up again), or for the rest 
+  of the run (in which case we'll never see the message again).</FONT> 
+  <LI><FONT face="Times New Roman">(file) Added an optional boolean argument to 
+  the GetInt(), GetFloat() ect... When this argument is set the true it disables 
+  the assert and quitf. Sometimes you don't want to crash the system just 
+  because you did not parse something correctly. This could have been 
+  implemented with a IsInt() and IsFloat() function but why bother.</FONT> 
+  <LI><FONT face="Times New Roman">(system)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Stripped out some dead platform code. 
+    Consolidated __PSN and __POSIX code paths for semaphores. Since posix 
+    semaphores allow for arbitrary count values, sysIpcCreateSema now accepts an 
+    integer (but existing bool values should still promote painlessly). Only 
+    Win32 has a "maximum count" value, so we internally hard-code it to 
+    32767.</FONT> 
+    <LI><FONT face="Times New Roman">The intent here is to allow shared queue 
+    logic to be simplified so that the number of items in the queue can be kept 
+    in a semaphore to allow us to easily block on an empty queue.</FONT> 
+    <LI><FONT face="Times New Roman">sysIpcCreateSema now takes an int, not a 
+    bool, to specify the initial state of the semaphore.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(build) Initial commit of build system 
+  templates for 3DS MAX global utility plugins.</FONT> 
+  <LI><FONT face="Times New Roman">(system) If running under 084 or later, use 
+  the new SYS_PROCESS_PARAM macro to specify the initial stack size (and 
+  priority) instead of having to fire off a separate thread just to get a bigger 
+  stack.</FONT> 
+  <LI><FONT face="Times New Roman">(system)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Allow cellSpursMain to be at either 0x0 or 
+    0x10, because under 084 the linker automatically allocates a GUID at offset 
+    0 (it's actually a bunch of constant loads, so it's executable code).</FONT> 
+
+    <LI><FONT face="Times New Roman">Fixes problem building spurs jobs under 
+    084.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(system) Added MAY_ALIAS macro 
+  definition</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tester / samples / vewiers</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(ragParticleEditor) Added scale slider and 
+  freeze scale button to interface</FONT><B></B> 
+  <LI><FONT face="Times New Roman">(sample_skydome) Added keyframed skydome 
+  settings interface and an example of how you can perform a simple lerp with 
+  the results.</FONT><B></B> 
+  <LI><FONT face="Times New Roman">(sample_atmoscatt)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Improved image based lighting support for 
+    skydome</FONT> 
+    <LI><FONT face="Times New Roman">Modified grass shader so works in 
+    sample.</FONT> 
+    <LI><FONT face="Times New Roman">Added support for fast directional lighting 
+    with precomputed halfangle vector for fast specular calculation.</FONT> 
+    <LI><FONT face="Times New Roman">Added example shader which shows image 
+    based lighting in conjunction with the skydome. Calculates correct diffuse, 
+    specular and reflection terms.</FONT> 
+    <LI><FONT face="Times New Roman">ALso added moon to skydome with 16 
+    different phases. The moon casts a light at night, and fades in and out 
+    correctly.</FONT> 
+    <LI><FONT face="Times New Roman">And modified sample atmoscatt so it 
+    displays an object with the daylight shader so that it shows IBL with the 
+    skydome. </FONT>
+    <LI><FONT face="Times New Roman">( note you will have to update 
+    alienbrain\rage\assets\sample_atmoscatt\ for most of this to work.)</FONT> 
+    </LI></UL>
+  <LI><FONT face="Times New Roman">(SyntaxEditorSample, SanScriptParser, 
+  scripts)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Sample project that demonstrates the memory 
+    leak in ActiproSoftware's Syntax Editor.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(sample_skydome)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Skydome:</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Added east and west azimuth 
+      colors.</FONT> 
+      <LI><FONT face="Times New Roman">Mapped skydome to camera position so 
+      doesn't matter how far you move.</FONT> 
+      <LI><FONT face="Times New Roman">Added galaxy offset which allows the 
+      stars to move in the sky.</FONT> 
+      <LI><FONT face="Times New Roman">Added new keyframe controls to rdr style 
+      ui.</FONT> 
+      <LI><FONT face="Times New Roman">Added city lighting to procedural 
+      control.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(sample_simpleworld, scriptgui, script, 
+  sample_scr_grcore, sample_aiworld)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Created a managed and an unmanaged mode for 
+    the Script Debugger to improve its appearance and functionality.</FONT> 
+    <LI><FONT face="Times New Roman">Updated code samples</FONT> 
+    <LI><FONT face="Times New Roman">Updated scriptgui documentation</FONT> 
+    <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tools</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(tools/ainavigationbuild) Made significant 
+  changes to the navBuildGraph, so that it now has three member variables for 
+  storing paths, instead of two. Before, it had one "Read" and one "Write" path, 
+  but the one called "Read" was really also the one where the final output was 
+  stored, while the "Write" path was used as a temporary directory. Now, there 
+  is one path called "Input", which is where incremental data is read from (if 
+  making an incremental update) and one called "Output", which is where the 
+  output data is stored. These may or may not be different. The third path, 
+  "Temp", is used as a temporary output directory, and only after the build is 
+  successful do the files get moved to the output directory. Use of the 
+  temporary directory is optional. The defaults for all this is to work just 
+  like before, though I still have to make some interface changes. I also 
+  renamed several (internal) functions, to make it more clear how they use the 
+  paths.</FONT> 
+  <LI><FONT face="Times New Roman">(tools/ainavigationbuild) Added two 
+  accessors.</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Major changes to the navBuildIncremental 
+    class. It can now be configured in a number of ways, through accessors, and 
+    is capable of building both incremental multi-file data, or of doing 
+    basically anything that the old 'buildmeshworldapp' did. Thus, its a bit 
+    misnamed, and I will most likely rename it once I've stripped out a bunch of 
+    old code and cleared up the namespace a bit.</FONT> 
+    <LI><FONT face="Times New Roman">Added a new top level application, for 
+    incremental nav mesh building. In terms of functionality it is very similar 
+    to the tool we've had for a while in our game. The code basically just 
+    creates a navBuildIncremental object, parses some command line parameters 
+    and configures and uses the navBuildIncremental object.</FONT> 
+    <LI><FONT face="Times New Roman">The API of the navBuildIncremental changed 
+    a lot, so game-level incremental mesh builders will need to be adapted. I'll 
+    probably still make some more changes to it first 
+  though.<BR></FONT></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Vector</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(vector) Changed Matrix34::IsOrthonormal to 
+  use Justin's suggestion and check for zero axis dot products instead of doing 
+  crosses with more multiplies</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Graphics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(rmportal)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added some documentation, mostly for 
+    rmpNode.</FONT> 
+    <LI><FONT face="Times New Roman">Checks for existence of the room/portal 
+    files before opening them to avoid drowning the RDR2 team with an output 
+    spew at load-time.</FONT> 
+    <LI><FONT face="Times New Roman">Revived support for loading resourced 
+    room/portal files - it had been temporarily disabled while some teams were 
+    migrating to the updated pgRscBuilder versions.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(shadercontrollers)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added lighting effect for stormy 
+    weather.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(grcore) Implemented overloaded version of 
+  ClearRect which gives more control over which channels are cleared, and also 
+  allows stencil clear. Also implemented ClearRect under PS3 GCM.</FONT> 
+  <LI><FONT face="Times New Roman">(shaderlib, grcore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">New Begin/Continue/EndSharedSampler macros; 
+    they are different from the previous ones because they declare "shared" 
+    internally, and require a new parameter for the register address. These 
+    macros are necessary because on PC, we need to attach the semantic to the 
+    sampler, not the texture, so that lookups function correctly. Strictly 
+    speaking, the register could have been left as part of the semantic, but I 
+    wanted to make the distinction clear.</FONT> 
+    <LI><FONT face="Times New Roman">Since we can't declare a sampler shared on 
+    PC, the runtime code no longer requires samplers to be marked shared (only 
+    the texture can be marked shared).</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(grshadowmaps)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Several changes for cascaded shadow 
+    maps:</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">improved performance or quality by using 
+      4xMSAA</FONT> 
+      <LI><FONT face="Times New Roman">added predicated tiling to the shadow 
+      collector class</FONT> 
+      <LI><FONT face="Times New Roman">changed default values for cube shadow 
+      maps</FONT> <BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>RAG and Bank</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(bin, ragScriptEditor, ragComponent)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Compiling Settings: Include Path and 
+    Include File can now include paths with spaces</FONT> 
+    <LI><FONT face="Times New Roman">Filenames can now include paths with 
+    spaces</FONT> 
+    <LI><FONT face="Times New Roman">Still 1 restriction: the path to the script 
+    compiler must not contain spaces.</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Scripting</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(bin, script_editor, SanScriptParser, chm, 
+  ragComponent)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added user-definable Intellisense keywords 
+    via the Parser Options File (SanScript.Options.xml for rdr). See "Help -&gt; 
+    Help Contents -&gt; Parser Plugin DLL" for format specifications.</FONT> 
+    <BR><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>AI</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(ainavigationbuild) </FONT>
+  <UL>
+    <LI><FONT face="Times New Roman">Moved the &lt;structdef&gt; for 
+    navBuildSource to 'ainavigationbuild/source.cpp'.</FONT> 
+    <LI><FONT face="Times New Roman">Moved the navBuildSourceObjectFragInst 
+    class into its own files, 'sourceobjectfrag.*'.</FONT> 
+    <LI><FONT face="Times New Roman">Made a few changes to match new locations 
+    of classes.</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Code that #included 
+      "ainavigationbuild/sourcermworld.h" may need to #include 
+      "ainavigationbuild/sourceobjectfrag.h" instead (or in addition), if it 
+      uses navBuildSourceObjectFragInst.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(ainav)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added network support for path 
+    seraizlaion.</FONT> 
+    <LI><FONT face="Times New Roman">Added support for partial path seraizlaion 
+    as well.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(aiveh, vehbase) Shrink lookahead for 
+  raceline calc. Fix bug in raceline accessors. Add some bank sliders to watch 
+  vehInput values.</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(vehdyna)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Allocating and engine/transmission is now 
+    optional.</FONT> 
+    <LI><FONT face="Times New Roman">Drivetrain type DT_NONE now connects the 
+    first pair of wheels to one drivetrain, and all subsequent wheels to another 
+    drivetrain. The wheels of the front and rear axles may now rotate 
+    independent of one another.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(physics level)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Made all the physics level test methods 
+    except for TestProbeBatch (Point, Probe, Edge, Sphere, SweptSphere, Capsule 
+    and Object) able to take a list of intersections and fill in all 
+    intersecting objects in no particular order, instead of only filling the 
+    best intersection</FONT> 
+    <LI><FONT face="Times New Roman">Default behavior is the same as before 
+    (only the best intersection is used).</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(phbound)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Changed a SameSign+logic in box bounds to 
+    use Selectf instead</FONT> 
+    <LI><FONT face="Times New Roman">Added roundoff error protection to capsule 
+    bounds, to fix an assert failure Kenji found</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(fragment)</FONT> 
+  <LI><FONT face="Times New Roman">Made fragType and fragTune 
+  subclassable.</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Use 
+    fragType::Load&lt;fragTypeSubclass&gt;() to load your own subclass of 
+    fragType.</FONT> 
+    <LI><FONT face="Times New Roman">To subclass, overload the virtual methods 
+    in fragType and fragTune. You will have to make your own atSingleton of your 
+    subclass of fragTune.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(physics level)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Changed the return value to be the number 
+    of objects hit when an intersection list is given, instead of a boolean, for 
+    TestPoint, TestSphere, TestCapsule, TestProbe, TestEdge and TestObject 
+    (default case with one intersection is 1 or 0 instead of true or 
+    false)</FONT> 
+    <LI><FONT face="Times New Roman">Made TestEdge with an intersection list 
+    ignore missed intersections for hit objects that have only one 
+    intersection</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Animation</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(cranimation)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Deprecated old animation function calls. 
+    </FONT>
+    <LI><FONT face="Times New Roman">These calls have been commented as 
+    deprecated for over 12 months in most cases - now the DEPRECATED keyword has 
+    been added to generate warnings on compilation.</FONT> 
+    <LI><FONT face="Times New Roman">All deprecated functions are typically 
+    implemented in terms of non-deprecated calls. If you get warnings please 
+    look at the function in question to see how to implement the new 
+    equivalent.</FONT> 
+    <LI><FONT face="Times New Roman">Deprecated calls will be completely removed 
+    in a future release of rage (probably in 1.6).</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Numerous functions in crAnimation, 
+      crAnimFrame, crAnimDof and crAnimTrack deprecated.</FONT> 
+      <LI><FONT face="Times New Roman">Anything with a CR???_DEPRECATED prefix 
+      will now generate a warning on compilation.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(crskeleton)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Deprecated old animation function calls. 
+    </FONT>
+    <LI><FONT face="Times New Roman">These calls have been commented as 
+    deprecated for over 12 months in most cases - now the DEPRECATED keyword has 
+    been added to generate warnings on compilation.</FONT> 
+    <LI><FONT face="Times New Roman">All deprecated functions are typically 
+    implemented in terms of non-deprecated calls. If you get warnings please 
+    look at the function in question to see how to implement the new 
+    equivalent.</FONT> 
+    <LI><FONT face="Times New Roman">Deprecated calls will be completely removed 
+    in a future release of rage (probably in 1.6).</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Numerous functions in crBone, crBoneData, 
+      crSkeleton and crSkeletonData deprecated. </FONT>
+      <LI><FONT face="Times New Roman">Anything with a CR???_DEPRECATED prefix 
+      will now generate a warning on compilation.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(rage-commit:: bin, script_editor, 
+  ragScriptEditor, ragComponent, chm)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">When no project is loaded, F7 will compile 
+    all open files. Otherwise, the behavior is the same as before.</FONT> 
+  </LI></UL>
+  <LI><FONT face="Times New Roman">(cranimation)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Changed the way frame filter Callback() 
+    works, use FilterDof() instead.</FONT> 
+    <LI><FONT face="Times New Roman">FilterDof no longer supports frame index 
+    based filtering, or returning parallel blend weights. Both these functions 
+    will be covered using the new FilterDofs call instead.</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">crFrameFilter::Callback [REMOVED - use 
+      FilterDof instead]</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(sample_crbody, sample_charactercloth, 
+  sample_event, sample_motionfamilies, sample_vehicle)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Fix for the stream of no less than 42 build 
+    errors that has been issuing forth from the monkey since there was no one 
+    here to fix them over the weekend.</FONT> 
+    <LI><FONT face="Times New Roman">crAnimation::GetAnimation -&gt; 
+    crAnimation::AllocateAndLoadAnimation</FONT> 
+    <LI><FONT face="Times New Roman">Handy tip: there is a feature in Visual 
+    Studio called Find in Files, it can search through c:\soft\rage in less than 
+    a minute to help locate symbols that are being changed in APIs. It's 
+    accessible by clicking on the folder with binoculars icon in the Standard 
+    tool bar.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(cranimation)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">New versions of CompositeBlendN and BlendN 
+    functions on crAnimFrame.</FONT> 
+    <LI><FONT face="Times New Roman">Please note: this commit changes both the 
+    interface and the functionality of the N-way operations.</FONT> 
+    <LI><FONT face="Times New Roman">Further testing, tidying, commenting and 
+    optimization still needed. Hopefully will make a followup commit soon, also 
+    sample_blendN will be committed to demonstrate how to use these 
+    calls.</FONT> 
+    <LI><FONT face="Times New Roman">Aside from CompositeBlendN now being 
+    properly implemented, the main changes to both N-way operations are:</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">parameters no longer use atArrays.</FONT> 
+
+      <LI><FONT face="Times New Roman">serial/parallel distinction removed, 
+      everything is (kind of) parallel now.</FONT> 
+      <LI><FONT face="Times New Roman">fully support skipped and filtered dofs 
+      now. Mixes of partial frames/anims, different filtered dofs and modified 
+      weights will all blend correctly now.</FONT> 
+      <LI><FONT face="Times New Roman">filtering fully supported on all 
+      operations.</FONT> 
+      <LI><FONT face="Times New Roman">two types of filtering, destination 
+      filtering and source filtering.</FONT> 
+      <LI><FONT face="Times New Roman">source filtering provides an array of 
+      filters (different inputs can be filtered using different fil ters, or 
+      some can be filtered, and some not).</FONT> 
+      <LI><FONT face="Times New Roman">destination filtering provides old common 
+      filter for all inputs.</FONT> 
+      <LI><FONT face="Times New Roman">destination filter also provides 
+      mechanism for performing post search and filter weight correction via 
+      FilterDofs() call - useful for things like R*North priority weight 
+      system.</FONT> 
+      <LI><FONT face="Times New Roman">clear operation on composite calls now 
+      works in all paths.</FONT> 
+      <LI><FONT face="Times New Roman">Phew!</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman">crAnimFrame::CompositeBlendN [MODIFIED - 
+    parameters have changed]</FONT> 
+    <LI><FONT face="Times New Roman">crAnimFrame::BlendN [MODIFIED - parameters 
+    have changed]</FONT> 
+    <LI><FONT face="Times New Roman">crFrameFilter::FilterDofs [ADDED]</FONT> 
+    <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Particles</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(rmptfx) Added Scale slder and Freeze scale 
+  button -used to permanatly scale an effect</FONT> </LI></UL></BODY></HTML>

@@ -1,0 +1,1 @@
+filein (RsConfigGetWildwestDir() + "script/3dsMax/General_tools/TextureReporter/TextureReporter.ms")

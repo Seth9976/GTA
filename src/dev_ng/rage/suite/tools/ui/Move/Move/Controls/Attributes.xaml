@@ -1,0 +1,770 @@
+﻿<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:Rage.Move"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib"
+    xmlns:dg="clr-namespace:Rage.Move.Core.Dg;assembly=Move.Core"
+    xmlns:props="clr-namespace:Rage.Move.Core.Dg.Properties;assembly=Move.Core"
+    mc:Ignorable="d" x:Class="Rage.Move.Attributes"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+    MinWidth="250">
+    <UserControl.Resources>
+        <ControlTemplate x:Key="FilterItemTemplate" TargetType="local:FilterItem">
+            <ControlTemplate.Resources>
+                <Style TargetType="{x:Type Button}">
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="{x:Type Button}">
+                                <Grid>
+                                    <Ellipse Fill="{TemplateBinding Control.Background}"/>
+                                    <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center" Content="{TemplateBinding Button.Content}"/>
+                                </Grid>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </ControlTemplate.Resources>
+            <Grid>
+                <Button x:Name="PART_Button" Width="30" Height="30"/>
+                <Slider x:Name="PART_Slider" Orientation="Vertical" HorizontalAlignment="Right" Height="80" Minimum="0.0" Maximum="1.0"/>
+            </Grid>
+        </ControlTemplate>
+        
+        <ControlTemplate x:Key="BoolAttributeItemTemplate" TargetType="local:BoolAttributeItem">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="70" />
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="PART_Label" Grid.Column="0" Text="{Binding Label}"/>
+                <CheckBox x:Name="PART_Value" Grid.Column="1"/>
+            </Grid>
+        </ControlTemplate>
+        
+        <ObjectDataProvider x:Key="AnimationSourceItems"
+                                    MethodName="GetValues"
+                                    ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type TypeName="props:AnimationDataType" />
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+        
+        <ControlTemplate x:Key="PropertyItem_Animation_Template" TargetType="local:PropertyItem_Animation">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="70"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="PART_Label" Grid.Column="0" Text="{Binding Label}"/>
+                <TextBox x:Name="PART_Value" Grid.Column="1" VerticalAlignment="Stretch"/>
+                <Button x:Name="Selection" Grid.Column="2" Content="{Binding Source}" />
+                <Popup x:Name="Popup1"
+                     PlacementTarget="{Binding ElementName=Selection}"
+                     PopupAnimation="Fade">
+                    <ListBox x:Name="Type" Width="100" 
+                             ItemsSource="{Binding Source={StaticResource AnimationSourceItems}}" />
+                </Popup>
+            </Grid>
+        </ControlTemplate>
+        
+        <ObjectDataProvider x:Key="BooleanSourceItems"
+                                    MethodName="GetValues"
+                                    ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type TypeName="props:BooleanDataType" />
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+        
+        <ControlTemplate x:Key="PropertyItem_Boolean_Template" TargetType="local:PropertyItem_Boolean">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="70" />
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="PART_Label" Grid.Column="0" Text="{Binding Label}"/>
+                <CheckBox x:Name="PART_Value" Grid.Column="1"/>
+                <Button x:Name="Selection" Grid.Column="2" Content="{Binding Source}" />
+                <Popup x:Name="Popup1"
+                     PlacementTarget="{Binding ElementName=Selection}"
+                     PopupAnimation="Fade">
+                    <ListBox x:Name="Type" Width="100" 
+                             ItemsSource="{Binding Source={StaticResource BooleanSourceItems}}" />
+                </Popup>
+            </Grid>
+            <!--
+            <ControlTemplate.Triggers>
+                <Trigger Property="Source">
+                    <Trigger.Value>
+                        <props:BooleanDataType>Boolean</props:BooleanDataType>
+                    </Trigger.Value>
+                    <Setter Property="Visibility" TargetName="PART_Value" Value="Visible"/>
+                </Trigger>
+                <Trigger Property="Source">
+                    <Trigger.Value>
+                        <props:BooleanDataType>Signal</props:BooleanDataType>
+                    </Trigger.Value>
+                    <Setter Property="Visibility" TargetName="PART_Value" Value="Collapsed"/>
+                </Trigger>
+            </ControlTemplate.Triggers>
+            -->
+        </ControlTemplate>
+
+        <!--
+        <ObjectDataProvider x:Key="ClipSourceItems"
+                                    MethodName="GetValues"
+                                    ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type TypeName="props:ClipDataType" />
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+        -->
+        
+        <ControlTemplate x:Key="PropertyItem_Clip_Template" TargetType="local:PropertyItem_Clip">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="70"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="PART_Label" Grid.Column="0" Text="{Binding Label}"/>
+                <TextBox x:Name="PART_Value" Grid.Column="1" VerticalAlignment="Stretch"/>
+                <Button x:Name="Selection" Grid.Column="2" Content="{Binding Source}" />
+                <Popup x:Name="Popup1"
+                     PlacementTarget="{Binding ElementName=Selection}"
+                     PopupAnimation="Fade">
+                    <ListBox x:Name="Type" Width="100" 
+                             ItemsSource="{Binding Source={StaticResource ClipSourceItems}}" />
+                </Popup>
+            </Grid>
+            <!--
+            <ControlTemplate.Triggers>
+                <Trigger Property="Source">
+                    <Trigger.Value>
+                        <props:ClipDataType>Filename</props:ClipDataType>
+                    </Trigger.Value>
+                    <Setter Property="Visibility" TargetName="PART_Value" Value="Visible"/>
+                </Trigger>
+                <Trigger Property="Source">
+                    <Trigger.Value>
+                        <props:ClipDataType>Signal</props:ClipDataType>
+                    </Trigger.Value>
+                    <Setter Property="Visibility" TargetName="PART_Value" Value="Collapsed"/>
+                </Trigger>
+            </ControlTemplate.Triggers>
+            -->
+        </ControlTemplate>
+
+        <ControlTemplate x:Key="ControlSignalAttributeItemTemplate" TargetType="local:ControlSignalAttributeItem">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="70"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="PART_Label" Grid.Column="0" Text="{Binding Label}"/>
+                <ComboBox x:Name="PART_Value" Grid.Column="1"/>
+            </Grid>
+        </ControlTemplate>
+        
+        <ControlTemplate x:Key="MessageAttributeItemTemplate" TargetType="local:MessageAttributeItem">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="70"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="PART_Label" Grid.Column="0" Text="{Binding Label}"/>
+                <ComboBox x:Name="PART_Value" Grid.Column="1"/>
+            </Grid>
+        </ControlTemplate>
+        
+        <ControlTemplate x:Key="IntAttributeItemTemplate" TargetType="local:IntAttributeItem">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="70"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="PART_Label" Grid.Column="0" Text="{Binding Label}"/>
+                <TextBox x:Name="PART_Value" Grid.Column="1" Width="45"/>
+            </Grid>
+        </ControlTemplate>
+<!--
+        <ObjectDataProvider x:Key="ExpressionsSourceItems"
+                                    MethodName="GetValues"
+                                    ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type TypeName="props:ExpressionsDataType" />
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+-->
+        <ControlTemplate x:Key="PropertyItem_Expressions_Template" TargetType="local:PropertyItem_Expressions">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="70"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="PART_Label" Grid.Column="0" Text="{Binding Label}"/>
+                <TextBox x:Name="PART_Value" Grid.Column="1" VerticalAlignment="Stretch"/>
+                <Button x:Name="Selection" Grid.Column="2" Content="{Binding Source}" />
+                <Popup x:Name="Popup1"
+                     PlacementTarget="{Binding ElementName=Selection}"
+                     PopupAnimation="Fade">
+                    <ListBox x:Name="Type" Width="100" 
+                             ItemsSource="{Binding Source={StaticResource ExpressionsSourceItems}}" />
+                </Popup>
+            </Grid>
+            <!--
+            <ControlTemplate.Triggers>
+                <Trigger Property="Source">
+                    <Trigger.Value>
+                        <props:ExpressionsDataType>Filename</props:ExpressionsDataType>
+                    </Trigger.Value>
+                    <Setter Property="Visibility" TargetName="PART_Value" Value="Visible"/>
+                </Trigger>
+                <Trigger Property="Source">
+                    <Trigger.Value>
+                        <props:ExpressionsDataType>Signal</props:ExpressionsDataType>
+                    </Trigger.Value>
+                    <Setter Property="Visibility" TargetName="PART_Value" Value="Collapsed"/>
+                </Trigger>
+            </ControlTemplate.Triggers>
+            -->
+        </ControlTemplate>
+<!--
+        <ObjectDataProvider x:Key="FilterSourceItems"
+                                    MethodName="GetValues"
+                                    ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type TypeName="props:FilterDataType" />
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+-->
+        
+        <ControlTemplate x:Key="PropertyItem_Filter_Template" TargetType="local:PropertyItem_Filter">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="70"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="PART_Label" Grid.Column="0" Text="{Binding Label}"/>
+                <Button x:Name="Selection" Grid.Column="2" Content="{Binding Source}" />
+                <Popup x:Name="Popup1"
+                     PlacementTarget="{Binding ElementName=Selection}"
+                     PopupAnimation="Fade">
+                    <ListBox x:Name="Type" Width="100" 
+                             ItemsSource="{Binding Source={StaticResource FilterSourceItems}}" />
+                </Popup>
+            </Grid>
+            <ControlTemplate.Triggers>
+                
+            </ControlTemplate.Triggers>
+        </ControlTemplate>
+<!--
+        <ObjectDataProvider x:Key="FrameSourceItems"
+                                    MethodName="GetValues"
+                                    ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type TypeName="props:FrameDataType" />
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+-->
+
+        <ControlTemplate x:Key="PropertyItem_Frame_Template" TargetType="local:PropertyItem_Frame">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="70"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="PART_Label" Grid.Column="0" Text="{Binding Label}"/>
+                <Button x:Name="Selection" Grid.Column="2" Content="{Binding Source}" />
+                <Popup x:Name="Popup1"
+                     PlacementTarget="{Binding ElementName=Selection}"
+                     PopupAnimation="Fade">
+                    <ListBox x:Name="Type" Width="100" 
+                             ItemsSource="{Binding Source={StaticResource FrameSourceItems}}" />
+                </Popup>
+            </Grid>
+            <ControlTemplate.Triggers>
+
+            </ControlTemplate.Triggers>
+        </ControlTemplate>
+
+        <ControlTemplate x:Key="FilterAttributeItemTemplate" TargetType="local:FilterAttributeItem">
+            <Grid>
+               <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <TextBlock x:Name="PART_Label" Grid.Row="0" Text="{Binding Label}"/>
+                <Border  x:Name="PART_Value" Grid.Row="1" Width="200" Height="250">
+                    <Canvas>
+                        <!--
+                        <local:FilterItem x:Name="PART_Root" Canvas.Top="60" Canvas.Left="85"  ToolTip="Root" Template="{DynamicResource FilterItemTemplate}"/>
+                        <local:FilterItem x:Name="PART_LeftFoot" Canvas.Top="170" Canvas.Left="45" ToolTip="Left Shoulder" Template="{DynamicResource FilterItemTemplate}"/>
+                        <local:FilterItem x:Name="PART_RightFoot" Canvas.Top="170" Canvas.Left="125" ToolTip="Right Foot" Template="{DynamicResource FilterItemTemplate}"/>
+                        <local:FilterItem x:Name="PART_LeftKnee" Canvas.Top="125" Canvas.Left="55" ToolTip="Left Knee" Template="{DynamicResource FilterItemTemplate}"/>
+                        <local:FilterItem x:Name="PART_RightKnee" Canvas.Top="125" Canvas.Left="115" ToolTip="Right Knee" Template="{DynamicResource FilterItemTemplate}"/>
+                        <local:FilterItem x:Name="PART_LeftHip" Canvas.Top="90" Canvas.Left="55" ToolTip="Left Hip" Template="{DynamicResource FilterItemTemplate}"/>
+                        <local:FilterItem x:Name="PART_RightHip" Canvas.Top="90" Canvas.Left="115" ToolTip="Right Hip" Template="{DynamicResource FilterItemTemplate}"/>
+                        <local:FilterItem x:Name="PART_Pelvis" Canvas.Top="90" Canvas.Left="85" ToolTip="Pelvis" Template="{DynamicResource FilterItemTemplate}"/>
+                        <local:FilterItem x:Name="PART_Spine" Canvas.Top="30" Canvas.Left="85" ToolTip="Spine" Template="{DynamicResource FilterItemTemplate}"/>
+                        <local:FilterItem x:Name="PART_Neck" Canvas.Top="10" Canvas.Left="85" ToolTip="Neck" Template="{DynamicResource FilterItemTemplate}"/>
+                        <local:FilterItem x:Name="PART_Head" Canvas.Top="-20" Canvas.Left="85" ToolTip="Head" Template="{DynamicResource FilterItemTemplate}"/>
+                        <local:FilterItem x:Name="PART_Face" Canvas.Top="-20" Canvas.Left="145" ToolTip="Face" Template="{DynamicResource FilterItemTemplate}"/>
+                        <local:FilterItem x:Name="PART_LeftHand" Canvas.Top="60" Canvas.Left="35" ToolTip="Left Hand" Template="{DynamicResource FilterItemTemplate}"/>
+                        <local:FilterItem x:Name="PART_RightHand" Canvas.Top="60" Canvas.Left="135" ToolTip="Right Hand" Template="{DynamicResource FilterItemTemplate}"/>
+                        <local:FilterItem x:Name="PART_LeftElbow" Canvas.Top="30" Canvas.Left="45" ToolTip="Left Elbow" Template="{DynamicResource FilterItemTemplate}"/>
+                        <local:FilterItem x:Name="PART_RightElbow" Canvas.Top="30" Canvas.Left="125" ToolTip="Right Elbow" Template="{DynamicResource FilterItemTemplate}"/>
+                        <local:FilterItem x:Name="PART_LeftShoulder" Canvas.Top="5" Canvas.Left="55" ToolTip="Left Shoulder" Template="{DynamicResource FilterItemTemplate}"/>
+                        <local:FilterItem x:Name="PART_RightShoulder" Canvas.Top="5" Canvas.Left="115" ToolTip="Right Shoulder" Template="{DynamicResource FilterItemTemplate}"/>
+                        <local:FilterItem x:Name="PART_Mover" Canvas.Top="190" Canvas.Left="85" ToolTip="Mover" Template="{DynamicResource FilterItemTemplate}"/>
+                        -->
+                    </Canvas>
+                </Border>
+            </Grid>
+        </ControlTemplate>
+        
+        <ControlTemplate x:Key="FloatAttributeItemTemplate" TargetType="local:FloatAttributeItem">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="70"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="PART_Label" Grid.Column="0" Text="{Binding Label}"/>
+                <TextBox x:Name="PART_Value" Grid.Column="1" Width="45"/>
+            </Grid>
+        </ControlTemplate>
+<!--
+        <ObjectDataProvider x:Key="ParameterizedMotionSourceItems"
+                                    MethodName="GetValues"
+                                    ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type TypeName="props:ParameterizedMotionDataType" />
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+-->
+        <ControlTemplate x:Key="PropertyItem_ParameterizedMotion_Template" TargetType="local:PropertyItem_ParameterizedMotion">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="70"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="PART_Label" Grid.Column="0" Text="{Binding Label}"/>
+                <TextBox x:Name="PART_Value" Grid.Column="1" VerticalAlignment="Stretch"/>
+                <Button x:Name="Selection" Grid.Column="2" Content="{Binding Source}" />
+                <Popup x:Name="Popup1"
+                     PlacementTarget="{Binding ElementName=Selection}"
+                     PopupAnimation="Fade">
+                    <ListBox x:Name="Type" Width="100" 
+                             ItemsSource="{Binding Source={StaticResource ParameterizedMotionSourceItems}}" />
+                </Popup>
+            </Grid>
+            <!--
+            <ControlTemplate.Triggers>
+                <Trigger Property="Source">
+                    <Trigger.Value>
+                        <props:ParameterizedMotionDataType>Filename</props:ParameterizedMotionDataType>
+                    </Trigger.Value>
+                    <Setter Property="Visibility" TargetName="PART_Value" Value="Visible"/>
+                </Trigger>
+                <Trigger Property="Source">
+                    <Trigger.Value>
+                        <props:ParameterizedMotionDataType>Signal</props:ParameterizedMotionDataType>
+                    </Trigger.Value>
+                    <Setter Property="Visibility" TargetName="PART_Value" Value="Collapsed"/>
+                </Trigger>
+            </ControlTemplate.Triggers>
+            -->
+        </ControlTemplate>
+
+        <!--
+        <ObjectDataProvider x:Key="RealSourceItems"
+                                    MethodName="GetValues"
+                                    ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type TypeName="props:RealDataType" />
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+        -->
+        
+        <ControlTemplate x:Key="PropertyItem_Real_Template" TargetType="local:PropertyItem_Real">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="70"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="PART_Label" Grid.Column="0" Text="{Binding Label}"/>
+                <TextBox x:Name="PART_Value" Grid.Column="1" Width="45"/>
+                <Button x:Name="Selection" Grid.Column="2" Content="{Binding Source}" />
+                <Popup x:Name="Popup1"
+                     PlacementTarget="{Binding ElementName=Selection}"
+                     PopupAnimation="Fade">
+                   <ListBox x:Name="Type" Width="100" 
+                             ItemsSource="{Binding Source={StaticResource RealSourceItems}}" />
+                </Popup>
+            </Grid>
+            <!--
+            <ControlTemplate.Triggers>
+                <Trigger Property="Source">
+                    <Trigger.Value>
+                        <props:RealDataType>Real</props:RealDataType>
+                    </Trigger.Value>
+                    <Setter Property="Visibility" TargetName="PART_Value" Value="Visible"/>
+                </Trigger>
+                <Trigger Property="Source">
+                    <Trigger.Value>
+                        <props:RealDataType>Signal</props:RealDataType>
+                    </Trigger.Value>
+                    <Setter Property="Visibility" TargetName="PART_Value" Value="Collapsed"/>
+                </Trigger>
+            </ControlTemplate.Triggers>
+            -->
+        </ControlTemplate>
+
+        <ControlTemplate x:Key="PropertyItem_RealArrayItem_Template" TargetType="local:PropertyItem_RealArrayItem">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="70"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="PART_Label" Grid.Column="0" Text="{Binding Label}"/>
+                <TextBox x:Name="PART_Value" Grid.Column="1" Width="45"/>
+                <Button x:Name="Selection" Grid.Column="2" Content="{Binding Source}" />
+                <Popup x:Name="Popup1"
+                     PlacementTarget="{Binding ElementName=Selection}"
+                     PopupAnimation="Fade">
+                    <ListBox x:Name="Type" Width="100" 
+                             ItemsSource="{Binding Source={StaticResource RealSourceItems}}" />
+                </Popup>
+                <Button x:Name="PART_RemoveButton" Grid.Column="3" Content="Remove" />
+            </Grid>
+            <!--
+            <ControlTemplate.Triggers>
+                <Trigger Property="Source">
+                    <Trigger.Value>
+                        <props:RealDataType>Real</props:RealDataType>
+                    </Trigger.Value>
+                    <Setter Property="Visibility" TargetName="PART_Value" Value="Visible"/>
+                </Trigger>
+                <Trigger Property="Source">
+                    <Trigger.Value>
+                        <props:RealDataType>Signal</props:RealDataType>
+                    </Trigger.Value>
+                    <Setter Property="Visibility" TargetName="PART_Value" Value="Collapsed"/>
+                </Trigger>
+            </ControlTemplate.Triggers>
+            -->
+        </ControlTemplate>
+
+        <ControlTemplate x:Key="PropertyItem_SourceArrayItem_Template" TargetType="local:PropertyItem_SourceArrayItem">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="70"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="PART_Label" Grid.Column="0" Text="{Binding Label}"/>
+                <Button x:Name="PART_RemoveButton" Grid.Column="3" Content="Remove" />
+            </Grid>
+        </ControlTemplate>
+        
+        <ControlTemplate x:Key="PropertyItem_RealArray_Template" TargetType="local:PropertyItem_RealArray">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="70"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <TextBlock x:Name="PART_Label" Grid.Column="0" Grid.Row="0"  Text="{Binding Label}"/>
+                <Button x:Name="PART_CreateButton" Grid.Column="2" Grid.Row="0"  Margin="5,30,5,5" Content="Create" HorizontalAlignment="Right"/>
+                <StackPanel x:Name="PART_Children" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3"/>
+            </Grid>
+        </ControlTemplate>
+
+<!--
+        <ObjectDataProvider x:Key="WeightSourceItems"
+                                    MethodName="GetValues"
+                                    ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type TypeName="props:WeightDataType" />
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+
+        <ControlTemplate x:Key="PropertyItem_WeightArrayItem_Template" TargetType="local:PropertyItem_WeightArrayItem">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="70"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="PART_Label" Grid.Column="0" Text="{Binding Label}"/>
+                <TextBox x:Name="PART_Value" Grid.Column="1" Width="45"/>
+                <Button x:Name="Selection" Grid.Column="2" Content="{Binding Source}" />
+                <Popup x:Name="Popup1"
+                     PlacementTarget="{Binding ElementName=Selection}"
+                     PopupAnimation="Fade">
+                    <ListBox x:Name="Type" Width="100" 
+                             ItemsSource="{Binding Source={StaticResource WeightSourceItems}}" />
+                </Popup>
+                <Button x:Name="PART_RemoveButton" Grid.Column="3" Content="Remove" />
+            </Grid>
+            <ControlTemplate.Triggers>
+                <Trigger Property="Source">
+                    <Trigger.Value>
+                        <props:WeightDataType>Weight</props:WeightDataType>
+                    </Trigger.Value>
+                    <Setter Property="Visibility" TargetName="PART_Value" Value="Visible"/>
+                </Trigger>
+                <Trigger Property="Source">
+                    <Trigger.Value>
+                        <props:WeightDataType>Signal</props:WeightDataType>
+                    </Trigger.Value>
+                    <Setter Property="Visibility" TargetName="PART_Value" Value="Collapsed"/>
+                </Trigger>
+            </ControlTemplate.Triggers>
+        </ControlTemplate>
+-->
+        <ControlTemplate x:Key="PropertyItem_WeightArray_Template" TargetType="local:PropertyItem_WeightArray">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="70"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <TextBlock x:Name="PART_Label" Grid.Column="0" Grid.Row="0"  Text="{Binding Label}"/>
+                <Button x:Name="PART_CreateButton" Grid.Column="2" Grid.Row="0"  Margin="5,30,5,5" Content="Create" HorizontalAlignment="Right"/>
+                <StackPanel x:Name="PART_Children" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3"/>
+            </Grid>
+        </ControlTemplate>
+
+        <ControlTemplate x:Key="PropertyItem_SourceArray_Template" TargetType="local:PropertyItem_SourceArray">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="70"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <TextBlock x:Name="PART_Label" Grid.Column="0" Grid.Row="0"  Text="{Binding Label}"/>
+                <Button x:Name="PART_CreateButton" Grid.Column="2" Grid.Row="0"  Margin="5,30,5,5" Content="Create" HorizontalAlignment="Right"/>
+                <StackPanel x:Name="PART_Children" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3"/>
+            </Grid>
+        </ControlTemplate>
+
+        <DataTemplate DataType="{x:Type dg:Modifier}" >
+            <TextBlock Text="{Binding}" x:Name="PART_Text"/>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding}" Value="Linear">
+                    <Setter TargetName="PART_Text" Property="Text" Value="Linear Blend"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding}" Value="EaseInOut">
+                    <Setter TargetName="PART_Text" Property="Text" Value="Ease-In-Ease-Out Blend"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding}" Value="EaseOut">
+                    <Setter TargetName="PART_Text" Property="Text" Value="Ease-Out Blend"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding}" Value="EaseIn">
+                    <Setter TargetName="PART_Text" Property="Text" Value="Ease-In Blend"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding}" Value="Step">
+                    <Setter TargetName="PART_Text" Property="Text" Value="Step Blend"/>
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+        
+        <ControlTemplate x:Key="ModifierAttributeItemTemplate" TargetType="local:ModifierAttributeItem">
+            <ControlTemplate.Resources>
+                <ObjectDataProvider x:Key="PossibleValues" MethodName="GetValues" ObjectType="{x:Type sys:Enum}">
+                    <ObjectDataProvider.MethodParameters>
+                        <x:Type TypeName="dg:Modifier"/>
+                    </ObjectDataProvider.MethodParameters>
+                </ObjectDataProvider>
+            </ControlTemplate.Resources>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="70"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="PART_Label" Grid.Column="0" Text="{Binding Label}"/>
+                <ComboBox x:Name="PART_Value" Grid.Column="1" ItemsSource="{Binding Source={StaticResource PossibleValues}}"/>
+            </Grid>
+        </ControlTemplate>
+        
+        <ControlTemplate x:Key="RequestAttributeItemTemplate" TargetType="local:RequestAttributeItem">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="70"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="PART_Label" Grid.Column="0" Text="{Binding Label}"/>
+                <ComboBox x:Name="PART_Value" Grid.Column="1"/>
+            </Grid>    
+        </ControlTemplate>
+
+        <ControlTemplate x:Key="FlagAttributeItemTemplate" TargetType="local:FlagAttributeItem">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="70"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="PART_Label" Grid.Column="0" Text="{Binding Label}"/>
+                <ComboBox x:Name="PART_Value" Grid.Column="1"/>
+            </Grid>
+        </ControlTemplate>
+
+        <ControlTemplate x:Key="SignalAttributeItemTemplate" TargetType="local:SignalAttributeItem">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="70"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="PART_Label" Grid.Column="0" Text="{Binding Label}"/>
+                <ComboBox x:Name="PART_Value" Grid.Column="1"/>
+            </Grid>
+        </ControlTemplate>
+        
+        <ControlTemplate x:Key="StringAttributeItemTemplate" TargetType="local:StringAttributeItem">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="70"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="PART_Label" Grid.Column="0" Text="{Binding Label}"/>
+                <TextBox x:Name="PART_Value" Grid.Column="1" VerticalAlignment="Stretch"/>
+            </Grid>
+        </ControlTemplate>
+        
+        <ControlTemplate x:Key="MessageItemTemplate" TargetType="local:MessageItem">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="70"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="PART_Label" Grid.Column="0" Text="{Binding Label}"/>
+                <CheckBox x:Name="PART_Value" Grid.Column="1"/>
+            </Grid>
+        </ControlTemplate>
+        
+        <ControlTemplate x:Key="ConditionItemTemplate" TargetType="local:ConditionItem">
+            <Grid>
+                <Border Width="Auto" Height="Auto" Background="Black" CornerRadius="5,5,5,5" Margin="0,0,0,0">
+                    <Expander Background="{x:Null}" BorderBrush="{x:Null}" Foreground="#FFFFFFFF" Width="Auto" Height="Auto" IsExpanded="True" Header="{Binding Label}">
+                        <StackPanel x:Name="PART_Properties"/>
+                    </Expander>
+                </Border>
+            </Grid>
+        </ControlTemplate>
+        
+        <ControlTemplate x:Key="SignalControlItemTemplate" TargetType="local:SignalControlItem">
+            <Grid Height="26" Margin="5,2,5,2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="130"/>
+                    <ColumnDefinition Width="40"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="PART_Label" Grid.Column="0" Text="{Binding Label}"/>
+                <TextBox x:Name="PART_Value" Grid.Column="1" Margin="5,0,5,0" Text="{Binding Value}"/>
+                <Slider x:Name="PART_Slider" Grid.Column="2" Orientation="Horizontal" Minimum="{Binding Min}" Maximum="{Binding Max}" Value="{Binding Value}"/>
+            </Grid>
+        </ControlTemplate>
+        
+        <ControlTemplate x:Key="SwitchControlItemTemplate" TargetType="local:SwitchControlItem">
+            <Grid Height="26" Margin="5,2,5,2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="170"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="PART_Label" Grid.Column="0" Text="{Binding Label}"/>
+                <CheckBox x:Name="PART_Value" Grid.Column="1"  IsChecked="{Binding Value}"/>
+            </Grid>
+        </ControlTemplate>
+        
+        <ControlTemplate x:Key="RequestItemTemplate" TargetType="local:RequestItem">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="170"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <!--<TextBlock x:Name="PART_Label" Grid.Column="0" Text="{Binding Label}"/>-->
+                <Button x:Name="PART_Request" Grid.Column="0" Content="{Binding Label}"/>
+            </Grid>
+        </ControlTemplate>
+        
+    </UserControl.Resources>
+	<DockPanel Width="Auto" Height="Auto" LastChildFill="False" Background="#FF333333">
+		<Border Width="Auto" Height="Auto" DockPanel.Dock="Top" Background="#FF595959" CornerRadius="5,5,5,5" Margin="0,0,0,1.5" x:Name="DetailsBorder">
+			<Grid Width="Auto" Height="Auto">
+				<Label RenderTransformOrigin="-0.495,0.5" d:LayoutOverrides="VerticalAlignment" FontSize="12" Cursor="None" HorizontalAlignment="Right" Margin="0,4,175,0" VerticalAlignment="Top" Width="42.05" Height="24" Content="Name"/>
+				<Label RenderTransformOrigin="-0.575,0.417" FontSize="12" HorizontalAlignment="Right" Margin="0,24,175,0" VerticalAlignment="Top" Height="28" Content="Type"/>
+				<Label x:Name="PART_Type" FontSize="12" HorizontalAlignment="Left" Margin="79,24,0,0" VerticalAlignment="Top" Height="24" Content="&lt;Type Name&gt;"/>
+				<Border OpacityMask="#FF1A1A1A" RenderTransformOrigin="0.496,0.375" d:LayoutOverrides="VerticalAlignment" Margin="79,4,8,0" VerticalAlignment="Top" Height="24" Panel.ZIndex="0" Background="#FF333333" BorderBrush="#FF1A1A1A" BorderThickness="1,1,1,1" CornerRadius="5,5,5,5">
+					<TextBox x:Name="PART_Name" OpacityMask="#FF333333" RenderTransformOrigin="0.477,0.45" Background="#FF333333" BorderBrush="{x:Null}" FontFamily="Calibri" FontSize="12" Foreground="#FFFEFEFE" Width="Auto" Height="Auto" Text="&lt;No Name&gt;" TextWrapping="Wrap"/>
+				</Border>
+			</Grid>
+		</Border>
+		<ScrollViewer Height="Auto" DockPanel.Dock="Top">
+			<DockPanel Height="Auto" LastChildFill="False">
+				<Border x:Name="PropertiesBorder" Width="Auto" Height="Auto" Background="#FF595959" CornerRadius="5,5,5,5" DockPanel.Dock="Top" BorderThickness="0,1.5,0,1.5">
+					<Expander Background="{x:Null}" BorderBrush="{x:Null}" Foreground="#FFFFFFFF" Width="Auto" Height="Auto" IsExpanded="False" Header="Properties">
+                        <StackPanel x:Name="Properties"/>
+                    </Expander>
+				</Border>
+                <Border x:Name="MessagesBorder" Width="Auto" Height="Auto" Background="#FF595959" CornerRadius="5,5,5,5" DockPanel.Dock="Top" BorderThickness="0,1.5,0,1.5">
+                    <Expander Background="{x:Null}" BorderBrush="{x:Null}" Foreground="#FFFFFFFF" Width="Auto" Height="Auto" IsExpanded="False" Header="Messages">
+                        <StackPanel x:Name="Messages"/>
+                    </Expander>
+                </Border>
+				<Border x:Name="ConditionsBorder" Width="Auto" Height="Auto" Background="#FF595959" CornerRadius="5,5,5,5" DockPanel.Dock="Top" BorderThickness="0,1.5,0,1.5">
+					<Expander Background="{x:Null}" BorderBrush="{x:Null}" Foreground="#FFFFFFFF" Header="Conditions">
+						<Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <!--
+                            <Button x:Name="PART_CreateCondition" Grid.Row="0" HorizontalAlignment="Right" Content="Create Condition" Width="Auto" Command="{x:Static local:MainWindow.ShowConditionSelect}"/>
+                            -->
+                            <StackPanel x:Name="Conditions" Grid.Row="1"/>
+                        </Grid>
+                    </Expander>
+				</Border>
+				<Border x:Name="WeightsBorder" Width="Auto" Height="Auto" Background="#FF595959" CornerRadius="5,5,5,5" DockPanel.Dock="Top" BorderThickness="0,1.5,0,1.5">
+					<Expander Background="{x:Null}" BorderBrush="{x:Null}" Foreground="#FFFFFFFF" Header="Weights">
+						<Grid/>
+					</Expander>
+				</Border>
+				<Border x:Name="ControlBorder" Width="Auto" Height="Auto" Background="#FF595959" CornerRadius="5,5,5,5" DockPanel.Dock="Top" BorderThickness="0,1.5,0,1.5">
+					<Expander Background="{x:Null}" BorderBrush="{x:Null}" Foreground="#FFFFFFFF" Header="Control">
+                        <StackPanel x:Name="Controls" />
+                    </Expander>
+				</Border>
+				<Border x:Name="RequestsBorder" Width="Auto" Height="Auto" Background="#FF595959" CornerRadius="5,5,5,5" DockPanel.Dock="Top" BorderThickness="0,1.5,0,1.5">
+					<Expander Background="{x:Null}" BorderBrush="{x:Null}" Foreground="#FFFFFFFF" Header="Requests">
+                        <StackPanel x:Name="Requests" />
+                    </Expander>
+				</Border>
+			</DockPanel>
+		</ScrollViewer>
+	</DockPanel>
+</UserControl>

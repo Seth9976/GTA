@@ -1,0 +1,282 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{0E78CB88-5A8B-46C0-A645-72FFB057CEF5}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RSG.Statistics.Server</RootNamespace>
+    <AssemblyName>RSG.Statistics.Server</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.ServiceModel.Web" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Context\GlobalContext.cs" />
+    <Compile Include="Context\IGlobalContext.cs" />
+    <Compile Include="AutoMapperConfiguration.cs" />
+    <Compile Include="DomainEntityToDtoMappingProfile.cs" />
+    <Compile Include="DtoToDomainEntityMappingProfile.cs" />
+    <Compile Include="Extensions\IRepositoryLocator.cs" />
+    <Compile Include="Extensions\BinaryFileCache.cs" />
+    <Compile Include="Extensions\ReportCache.cs" />
+    <Compile Include="Extensions\ServerReportParameterInfo.cs" />
+    <Compile Include="Report\GameAssets\HistoricalMapSectionAssetBreakdown.cs" />
+    <Compile Include="Report\GameAssets\PerBuildCutsceneReport.cs" />
+    <Compile Include="Report\IUGCMissionReport.cs" />
+    <Compile Include="Report\MapExport\DailySummary.cs" />
+    <Compile Include="Report\MapExport\ExportsBySection.cs" />
+    <Compile Include="Report\MapExport\ExportsByUser.cs" />
+    <Compile Include="Report\MapExport\HistoricalExports.cs" />
+    <Compile Include="Report\MapExport\MapExportReportBase.cs" />
+    <Compile Include="Report\MapExport\MapNetworkExportReport.cs" />
+    <Compile Include="Report\MapExport\SectionAge.cs" />
+    <Compile Include="Report\PerBuildReportBase.cs" />
+    <Compile Include="Report\Playthrough\PlaythroughCommentsReport.cs" />
+    <Compile Include="Report\Playthrough\PlaythroughMissionAttempts.cs" />
+    <Compile Include="Report\Playthrough\PerUserMissionRatingsReport.cs" />
+    <Compile Include="Report\Playthrough\PlaythroughReportBase.cs" />
+    <Compile Include="Report\Playthrough\PlaythroughSessionBreakdown.cs" />
+    <Compile Include="Report\Playthrough\PlaythroughSummary.cs" />
+    <Compile Include="Report\ProfileStats\VerticaCombinedDiffReport.cs" />
+    <Compile Include="Report\ProfileStats\VerticaCombinedProfileStats.cs" />
+    <Compile Include="Report\ProfileStats\VerticaDividedDiffReport.cs" />
+    <Compile Include="Report\ProfileStats\VerticaDividedProfileStats.cs" />
+    <Compile Include="Report\ProfileStats\VerticaPerUserProfileStatReport.cs" />
+    <Compile Include="Report\ProfileStats\VerticaProfileStatReportBase.cs" />
+    <Compile Include="Report\ReportParameterAttribute.cs" />
+    <Compile Include="Report\ResourceStats\NewResourceStatDetailsReport.cs" />
+    <Compile Include="Report\ResourceStats\NewResourceStatReport.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Report\ResourceStats\ResourceStatReport.cs" />
+    <Compile Include="Report\StatsDBReportContext.cs" />
+    <Compile Include="Report\StatsReportBase.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Report\Telemetry\Media\VerticaCutscenesWatchedReport.cs" />
+    <Compile Include="Report\Telemetry\Media\VerticaMovieReport.cs" />
+    <Compile Include="Report\Telemetry\Media\VerticaRadioStationListenerReport.cs" />
+    <Compile Include="Report\Telemetry\Media\VerticaTVShowReport.cs" />
+    <Compile Include="Report\Telemetry\Media\VerticaWebsiteVisitsReport.cs" />
+    <Compile Include="Report\Telemetry\Online\VerticaConcurrentUsersReport.cs" />
+    <Compile Include="Report\Telemetry\PerUser\VerticaPerUserCashReport.cs" />
+    <Compile Include="Report\Telemetry\PerUser\VerticaPerUserClothChangesReport.cs" />
+    <Compile Include="Report\Telemetry\PerUser\VerticaPerUserFriendActivitiesReport.cs" />
+    <Compile Include="Report\Telemetry\PerUser\VerticaPerUserMissionAttemptReport.cs" />
+    <Compile Include="Report\Telemetry\PerUser\VerticaPerUserMissionCashReport.cs" />
+    <Compile Include="Report\Telemetry\PerUser\VerticaPerUserPropChangesReport.cs" />
+    <Compile Include="Report\Telemetry\PerUser\VerticaPerUserSPCheatReport.cs" />
+    <Compile Include="Report\Telemetry\PerUser\VerticaPerUserTelemetryReportBase.cs" />
+    <Compile Include="Report\Telemetry\PerUser\VerticaPerUserWantedLevelReport.cs" />
+    <Compile Include="Report\Telemetry\PerUser\VerticaPerUserWebsiteVisitsReport.cs" />
+    <Compile Include="Report\Telemetry\VerticaCashPurchaseReport.cs" />
+    <Compile Include="Report\Telemetry\VerticaCharacterCashReport.cs" />
+    <Compile Include="Report\Telemetry\VerticaCharacterSkillsReport.cs" />
+    <Compile Include="Report\Telemetry\VerticaKillDeathReport.cs" />
+    <Compile Include="Report\Telemetry\VerticaMissionAttemptReport.cs" />
+    <Compile Include="Report\Telemetry\VerticaMissionDeathsReport.cs" />
+    <Compile Include="Report\Telemetry\VerticaOnlineGamerCountReport.cs" />
+    <Compile Include="Report\Telemetry\VerticaOnlineGamersReport.cs" />
+    <Compile Include="Report\Telemetry\VerticaShopPurchasesReport.cs" />
+    <Compile Include="Report\Telemetry\VerticaSPCheaterReport.cs" />
+    <Compile Include="Report\Telemetry\VerticaTelemetryReportBase.cs" />
+    <Compile Include="Report\Telemetry\VerticaVehicleDistanceDrivenReport.cs" />
+    <Compile Include="Report\Telemetry\VerticaWantedLevelReport.cs" />
+    <Compile Include="Report\Telemetry\VerticaWeaponModPurchaseReport.cs" />
+    <Compile Include="Report\UGC\MissionContentDetailsReport.cs" />
+    <Compile Include="Report\UGC\MissionContentReport.cs" />
+    <Compile Include="Report\UGC\MissionContentReportBase.cs" />
+    <Compile Include="Report\VerticaPerUserReportBase.cs" />
+    <Compile Include="Report\VerticaReportBase.cs" />
+    <Compile Include="Repository\ClipDictionaryStatRepository.cs" />
+    <Compile Include="Repository\CutsceneStatRepository.cs" />
+    <Compile Include="Repository\EnumRepository.cs" />
+    <Compile Include="Repository\GameAssetRepository.cs" />
+    <Compile Include="Repository\GameAssetStatRepository.cs" />
+    <Compile Include="Repository\IClipDictionaryStatRepository.cs" />
+    <Compile Include="Repository\ICutsceneStatRepository.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Repository\IEnumRepository.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Repository\IGameAssetRepository.cs" />
+    <Compile Include="Repository\IGameAssetStatRepository.cs" />
+    <Compile Include="Repository\IMissionRepository.cs" />
+    <Compile Include="Repository\MissionRepository.cs" />
+    <Compile Include="ServerBootStrapper.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Repository\IRepository.cs" />
+    <Compile Include="Repository\IRepositoryLocator.cs" />
+    <Compile Include="Repository\Repository.cs" />
+    <Compile Include="Repository\RepositoryLocator.cs" />
+    <Compile Include="Services\ArchetypeService.cs" />
+    <Compile Include="Services\BuildService.cs" />
+    <Compile Include="Services\CaptureService.cs" />
+    <Compile Include="Services\CharacterService.cs" />
+    <Compile Include="Services\EntityService.cs" />
+    <Compile Include="Services\EnumService.cs" />
+    <Compile Include="Services\GameAssetService.cs" />
+    <Compile Include="Services\MapAreaService.cs" />
+    <Compile Include="Services\MapExportStatService.cs" />
+    <Compile Include="Services\MapSectionService.cs" />
+    <Compile Include="Services\PlaythroughService.cs" />
+    <Compile Include="Services\CutsceneService.cs" />
+    <Compile Include="Services\GameAssetServiceBase.cs" />
+    <Compile Include="Services\LevelService.cs" />
+    <Compile Include="Services\MissionService.cs" />
+    <Compile Include="Services\ProfileStatService.cs" />
+    <Compile Include="Services\ReportService.cs" />
+    <Compile Include="Services\ResourceStatService.cs" />
+    <Compile Include="Services\RoomService.cs" />
+    <Compile Include="Services\SceneXmlService.cs" />
+    <Compile Include="Services\ServiceBase.cs" />
+    <Compile Include="Services\SocialClubService.cs" />
+    <Compile Include="Services\VehicleService.cs" />
+    <Compile Include="Services\VerticaDataService.cs" />
+    <Compile Include="Services\WeaponService.cs" />
+    <Compile Include="TransManager\ITransManagerFactory.cs" />
+    <Compile Include="TransManager\ITransManager.cs" />
+    <Compile Include="TransManager\TransManager.cs" />
+    <Compile Include="TransManager\TransManagerFactory.cs" />
+    <Compile Include="Report\Util\Validation.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\..\..\..\..\..\3rdParty\dev\libs\AutoMapper-2.0.0\src\AutoMapper\AutoMapper.csproj">
+      <Project>{DDF551F9-B27D-4283-BFA0-E7068E05967D}</Project>
+      <Name>AutoMapper</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\..\..\..\3rdParty\dev\libs\geoapi-1.2\GeoAPI\GeoAPI.csproj">
+      <Project>{FFB69466-79DE-466A-ADA7-5C47C5C5CA3A}</Project>
+      <Name>GeoAPI</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\..\..\..\3rdParty\dev\libs\nettopologysuite-1.8\NetTopologySuite\NetTopologySuite.csproj">
+      <Project>{5770DAA9-84E5-4770-AF43-F6B815894368}</Project>
+      <Name>NetTopologySuite</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\..\..\..\3rdParty\dev\libs\nhibernate-nhibernate-core-61d471d\src\Iesi.Collections\Iesi.Collections.csproj">
+      <Project>{4c251e3e-6ea1-4a51-bbcb-f9c42ae55344}</Project>
+      <Name>Iesi.Collections</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\..\..\..\3rdParty\dev\libs\nhibernate-nhibernate-core-61d471d\src\NHibernate\NHibernate.csproj">
+      <Project>{5909BFE7-93CF-4E5F-BE22-6293368AF01D}</Project>
+      <Name>NHibernate</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\..\..\..\3rdParty\dev\libs\nhibernate.spatial-2.1.2\src\NHibernate.Spatial\NHibernate.Spatial.vs2010.csproj">
+      <Project>{50868B60-AC38-47E1-BD09-B4A4AA06B6F2}</Project>
+      <Name>NHibernate.Spatial.vs2010</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Base.Configuration\RSG.Base.Configuration.csproj">
+      <Project>{7FF0F5E8-A94B-49A4-B659-9E3E5FC34CF7}</Project>
+      <Name>RSG.Base.Configuration</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Base\RSG.Base.csproj">
+      <Project>{B7441053-E1C0-47DE-B9B1-3B1E8F1F46EE}</Project>
+      <Name>RSG.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.ManagedRage\RSG.ManagedRage_2010.vcxproj">
+      <Project>{404D5117-34D5-4042-AA44-D085BDB91CBF}</Project>
+      <Name>RSG.ManagedRage %28Visual Studio 2010%29</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Platform\RSG.Platform.csproj">
+      <Project>{275ACB60-6C3D-4BF1-A0E0-EA2475E3F2B4}</Project>
+      <Name>RSG.Platform</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.ROS\RSG.ROS.csproj">
+      <Project>{e1821c90-d309-46bf-9d71-5f574a5b5d16}</Project>
+      <Name>RSG.ROS</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\ui\libs\RSG.Base.Editor\RSG.Base.Editor.csproj">
+      <Project>{bc3cd024-c941-417b-895b-a4ac8679f4e4}</Project>
+      <Name>RSG.Base.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Models\RSG.Model.Animation\RSG.Model.Animation.csproj">
+      <Project>{2cbd43d5-0b17-418c-b9c0-65c8dca4e8c6}</Project>
+      <Name>RSG.Model.Animation</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Models\RSG.Model.Common\RSG.Model.Common.csproj">
+      <Project>{655A3C0A-4114-4490-84F0-63DB23932A25}</Project>
+      <Name>RSG.Model.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Models\RSG.Model.Statistics\RSG.Model.Statistics.csproj">
+      <Project>{491A6E0C-19BE-4D29-8357-2E6293020972}</Project>
+      <Name>RSG.Model.Statistics</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RSG.SceneXml\RSG.SceneXml.csproj">
+      <Project>{e4058f19-0739-47bb-baae-fc094c7ec4a9}</Project>
+      <Name>RSG.SceneXml</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RSG.Services.Common\RSG.Services.Common.csproj">
+      <Project>{1d1d79d6-82b8-4cba-96c0-d2a0185908b4}</Project>
+      <Name>RSG.Services.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RSG.Statistics.Client.Vertica\RSG.Statistics.Client.Vertica.csproj">
+      <Project>{d6bbd7e6-fdaf-4763-8e99-da8f4b814069}</Project>
+      <Name>RSG.Statistics.Client.Vertica</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RSG.Statistics.Common.Vertica\RSG.Statistics.Common.Vertica.csproj">
+      <Project>{134641cf-7a65-46fd-91f3-8b423aa4e757}</Project>
+      <Name>RSG.Statistics.Common.Vertica</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RSG.Statistics.Common\RSG.Statistics.Common.csproj">
+      <Project>{35AE14CC-A3D8-4596-A3E6-CC647ABD885A}</Project>
+      <Name>RSG.Statistics.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RSG.Statistics.Domain\RSG.Statistics.Domain.csproj">
+      <Project>{4676B7A2-D5A1-42A8-B346-742301442B45}</Project>
+      <Name>RSG.Statistics.Domain</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Config\StatisticsServices.xml">
+      <SubType>Designer</SubType>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

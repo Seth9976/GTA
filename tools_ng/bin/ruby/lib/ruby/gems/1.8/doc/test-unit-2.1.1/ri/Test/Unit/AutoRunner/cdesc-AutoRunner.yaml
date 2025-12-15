@@ -1,0 +1,103 @@
+--- !ruby/object:RI::ClassDescription 
+attributes: 
+- !ruby/object:RI::Attribute 
+  comment: 
+  name: base
+  rw: RW
+- !ruby/object:RI::Attribute 
+  comment: 
+  name: collector
+  rw: W
+- !ruby/object:RI::Attribute 
+  comment: 
+  name: color_scheme
+  rw: RW
+- !ruby/object:RI::Attribute 
+  comment: 
+  name: exclude
+  rw: RW
+- !ruby/object:RI::Attribute 
+  comment: 
+  name: filters
+  rw: RW
+- !ruby/object:RI::Attribute 
+  comment: 
+  name: listeners
+  rw: RW
+- !ruby/object:RI::Attribute 
+  comment: 
+  name: pattern
+  rw: RW
+- !ruby/object:RI::Attribute 
+  comment: 
+  name: runner
+  rw: W
+- !ruby/object:RI::Attribute 
+  comment: 
+  name: runner_options
+  rw: R
+- !ruby/object:RI::Attribute 
+  comment: 
+  name: suite
+  rw: R
+- !ruby/object:RI::Attribute 
+  comment: 
+  name: to_run
+  rw: RW
+- !ruby/object:RI::Attribute 
+  comment: 
+  name: workdir
+  rw: RW
+class_methods: 
+- !ruby/object:RI::MethodSummary 
+  name: collector
+- !ruby/object:RI::MethodSummary 
+  name: default_runner
+- !ruby/object:RI::MethodSummary 
+  name: default_runner=
+- !ruby/object:RI::MethodSummary 
+  name: new
+- !ruby/object:RI::MethodSummary 
+  name: register_collector
+- !ruby/object:RI::MethodSummary 
+  name: register_color_scheme
+- !ruby/object:RI::MethodSummary 
+  name: register_runner
+- !ruby/object:RI::MethodSummary 
+  name: run
+- !ruby/object:RI::MethodSummary 
+  name: runner
+- !ruby/object:RI::MethodSummary 
+  name: setup_option
+- !ruby/object:RI::MethodSummary 
+  name: standalone?
+comment: 
+constants: 
+- !ruby/object:RI::Constant 
+  comment: 
+  name: RUNNERS
+  value: "{}"
+- !ruby/object:RI::Constant 
+  comment: 
+  name: COLLECTORS
+  value: "{}"
+- !ruby/object:RI::Constant 
+  comment: 
+  name: ADDITIONAL_OPTIONS
+  value: "[]"
+full_name: Test::Unit::AutoRunner
+includes: []
+
+instance_methods: 
+- !ruby/object:RI::MethodSummary 
+  name: keyword_display
+- !ruby/object:RI::MethodSummary 
+  name: load_config
+- !ruby/object:RI::MethodSummary 
+  name: options
+- !ruby/object:RI::MethodSummary 
+  name: process_args
+- !ruby/object:RI::MethodSummary 
+  name: run
+name: AutoRunner
+superclass: Object

@@ -1,0 +1,55 @@
+﻿<local:DiagramAnchor x:Class="Move.UI.DiagramAnchorEvent"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:Move.UI"
+>
+    <local:DiagramAnchor.Resources>
+        <Style TargetType="{x:Type local:DiagramAnchorEvent}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type local:DiagramAnchorEvent}">
+                        <Grid x:Name="Grid" Visibility="Collapsed">
+                            <ContentPresenter />
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="Enabled" Value="True">
+                                <Setter Property="Visibility" TargetName="Grid" Value="Visible"/>
+                            </Trigger>                        
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="ResultWidgetStyle" TargetType="{x:Type Ellipse}">
+            <Setter Property="Width" Value="3"/>
+            <Setter Property="Height" Value="3"/>
+            <Setter Property="Fill" Value="{DynamicResource RealMarkerBrush}"/>
+            <Setter Property="Margin" Value="0,0,5,0"/>
+            <Setter Property="HorizontalAlignment" Value="Right"/>
+        </Style>
+        <Style x:Key="ResultGrappleStyle" TargetType="{x:Type Ellipse}">
+            <Setter Property="Width" Value="3"/>
+            <Setter Property="Height" Value="3"/>
+            <Setter Property="Fill" Value="{DynamicResource GrappleBrush}"/>
+            <Setter Property="Margin" Value="0,0,-3,0"/>
+            <Setter Property="HorizontalAlignment" Value="Right"/>
+        </Style>
+        <Style x:Key="ResultPointStyle" TargetType="{x:Type Ellipse}">
+            <Setter Property="Width" Value="1"/>
+            <Setter Property="Height" Value="1"/>
+            <Setter Property="Fill" Value="{DynamicResource GrappleBrush}"/>
+            <Setter Property="Margin" Value="0,0.5,-3,0"/>
+            <Setter Property="HorizontalAlignment" Value="Right"/>
+        </Style>
+        <Style x:Key="TextBlockStyle" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource HeaderStyle}">
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+            <Setter Property="Margin" Value="15,0,0,0"/>
+        </Style>
+    </local:DiagramAnchor.Resources>
+    <Grid>
+        <TextBlock Text="{Binding Path=Label, FallbackValue=Label}" Style="{StaticResource TextBlockStyle}"/>
+        <Ellipse x:Name="ResultWidget" Style="{StaticResource ResultWidgetStyle}"/>
+        <Ellipse x:Name="ResultGrapple" Style="{StaticResource ResultGrappleStyle}"/>
+        <Ellipse x:Name="ResultPoint" Style="{StaticResource ResultPointStyle}"/>
+    </Grid>
+</local:DiagramAnchor>

@@ -1,0 +1,591 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR272 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.6000.16640" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Michael Erickson<BR><B>Sent:</B> Thursday, April 17, 2008 
+5:23 PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> 
+RAGE - WR272 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P><FONT face="Times New Roman">RAGE users,</FONT> </P>
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the WR272 release of RAGE.&nbsp; This 
+list is intended to capture changes that end-users of Rage should be aware of – 
+e.g. changes to API, functionality, module structure, resource versions, 
+command-lines, code semantics, supported external tools, etc.</FONT></P>
+<P><FONT 
+face="Times New Roman">_____________________________________________</FONT> </P>
+<P><B><FONT face=Arial color=#0000ff>Miscellaneous</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([142364]&nbsp; audioengine 
+  audiohardware diag file forceinclude grcore grmodel net paging system 
+  build)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 142361 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 142361 by 
+    etherton@sanw-detherton on 2008/04/11 10:20:21 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Fatal read errors now set 
+      g_HadFatalError flag, which is checked by several low-level rage file 
+      routines. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Quitf now does something in 
+      all builds, even Final -- it chains to Terminate, which on PS3 does proper 
+      exit processing as long as it's called from the main thread. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Several threaded functions 
+      now check HadFatalError and intentionally sleep forever, to avoid crashes 
+      on shutdown due to the network stack going down before the network threads 
+      terminate. This is far from ideal, but is probably better than trying to 
+      handle exit paths from just about anywhere in the game safely. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>User-requested termination 
+      should work now on PS3 as well (try without a debugger running for best 
+      results). Note that currently if you abort during initial load, it won't 
+      take effect until the city appears. This could be improved by checking 
+      s_Setup-&gt;WantExit() and calling namespace rage { void Terminate(); } in 
+      a few key places within MC4. When I attempted to simulate a fatal read 
+      error it caused more problems than it solved. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Ejecting the disc should 
+      abort the game cleanly at any time now though.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([142471]&nbsp; rockstar) 
+  11-Apr-2008 NM drop</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([142631]&nbsp; 
+  naturalmotion)</FONT> <FONT face="Times New Roman">Updated docs for the 
+  11-Apr-2008 NM drop.</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([142262]&nbsp; HelpGenerator 
+  bin)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>CHANGES</FONT></B><FONT 
+    face="Times New Roman" color=#000000></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added -sourceControl to 
+      commandline. give it true or false to enable or disable source control. 
+      </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([142791]&nbsp; flash)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>WIP script that finds 
+    duplicate textures that come out of resourcing a set of flash movies. 
+</FONT>
+    <LI><FONT face="Times New Roman" color=#000000>output will be a .txt file 
+    that lists all the shared textures and an XML file per movie that contains 
+    the mapping from the original texture name to the name in the shared texture 
+    dictionary. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Will also be extended so 
+    streamed movies can use the shared texture dict w/o adding textures to it. 
+    </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([142851]&nbsp; flash) Handles 
+  "overlay" swf files now too (files that get streamed in and out while main set 
+  is still active). Not sure how to handle local duplicate textures w/i the 
+  overlay files yet... </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>([142839]&nbsp; system)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Integrate from: 
+    //rage/rdr2/rage/base/src/system/...&nbsp; To: 
+    //rage/dev/rage/base/src/system/... </FONT>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 142712 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 142712 by 
+    ecosky@SANW-ECOSKY01 on 2008/04/14 16:02:18 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added some methods for 
+      walking parameter lists &amp; accessing parameter data: </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman" color=#000000>Static method for 
+        retrieving the head of the static parameter list. </FONT>
+        <LI><FONT face="Times New Roman" color=#000000>Instance method for 
+        retrieving the next parameter associated with a given parameter object. 
+        </FONT>
+        <LI><FONT face="Times New Roman" color=#000000>Instance method for 
+        getting the parameter name. </FONT></LI></UL></LI></UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 142818 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 142818 by 
+    ecosky@SANW-ECOSKY01 on 2008/04/15 09:49:56 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>__FINAL build fix.</FONT> 
+      </LI></UL>
+    <LI><FONT face="Times New Roman" color=#000000>Approved by Eugene 
+    </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([142993]&nbsp; 
+  rageGTABuilder)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Still had some hard-coded 
+    email addresses in there. Allow override with<I> 
+    -buildErrorsEmailAddress</I> </FONT>
+    <LI><B><FONT face="Times New Roman" color=#000000>API 
+    CHANGES</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added 
+      strProblemsEmailAddress to many function calls to replace usage of 
+      EMAIL_PROBLEMS_TO constant. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>USER INTERFACE 
+    CHANGES</FONT></B><FONT face="Times New Roman" color=#000000></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>When using</FONT><I> <FONT 
+      face="Times New Roman" 
+      color=#000000>-buildErrorsEmailAddress</FONT></I><FONT 
+      face="Times New Roman" color=#000000> on the command, not only will it 
+      change the EMAIL_BUILD_ERRORS_TO, it will also change the 
+      EMAIL_PROBLEMS_TO. </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([143053]&nbsp; diag)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>RAGE API 
+    CHANGE:</FONT></B> <FONT face="Times New Roman" color=#000000>The 
+    PreAssertHandler() callback now has parameters to pass in filename, line 
+    number, assert message, and the expression that failed. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Code that sets this pointer 
+    will need to be changed accordingly. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Approved by Eugene 
+    </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([143054]&nbsp; system)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Integrate from: 
+    //rage/rdr2/rage/base/src/system/... To: //rage/dev/rage/base/src/system/... 
+    </FONT>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 143040 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 143040 by 
+    ecosky@SANW-ECOSKY01 on 2008/04/16 11:27:44 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added a PreExceptionDisplay 
+      and PostExceptionDisplay function pointers which, when non-null, will be 
+      called immediately before and after an unhandled exception callstack is 
+      displayed, allowing the app to perform additional diagnostic functions 
+      when exceptions occur. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Added a 
+      IsPrintingStackTrace() so that these new Pre/PostExceptionDisplay 
+      callbacks can distinguish between a true exception and a stack traces 
+      triggered intentionally via calls to PrintStackTrace().</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman" color=#000000>Approved by Dave Etherton 
+    </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([143004]&nbsp; 
+  rockstar)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 143002 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 143002 by 
+    charles@SANW-CEUBANKS on 2008/04/16 09:46:01 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>NM mini-drop for the 
+      fallToKnees shot variant.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>This fixes the bug that was 
+      causing the character to prematurely relax due to the collision with the 
+      weapon he's dropping. </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([143115]&nbsp; cammach)</FONT> 
+
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 143105 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 143105 by 
+    jgierach@SANW-JGIERACH on 2008/04/16 15:09:25</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>added new operator called 
+      Blend. This enables the camera script to blend between a new value and a 
+      previous cached value, where the chaced value is updated by the blend. 
+      </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([143189]&nbsp; flash 
+  rorc)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Script + rorc changes so that 
+    we can now find and share textures among flash movies. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Script will resource a list 
+    of swfs to generate textures, checks MD5 hashes to find common textures, put 
+    them into a shared_textures directory, builds map files mapping original to 
+    new texture names, and re-resources swfs. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>bunch of stuff still 
+    hardcoded, will be changing soon... </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([143197]&nbsp; flash)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>No more hard coded 
+    paths.</FONT> 
+    <LI><FONT face="Courier New" color=#000000 size=2>Usage: [pc|ps3|xenon] 
+    resident.txt overlay.txt</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>Where the two text files list 
+    absolute path names to the always-resident flash movies and the movies that 
+    load in while the always-resident ones are also loaded. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>The script also uses some 
+    environment variables: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>FLASH_SHARED_DIR: directory 
+      to put shared textures (basically a temp dir) </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>FLASH_RESOURCE_DIR: 
+      directory where resources go</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>FLASH_RORC_CMD: Path to 
+      rorc.exe</FONT> <BR><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tester / samples / vewiers</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([142178]&nbsp; sample_physics) 
+  Added a page to sample_constraint with a ragdoll constrained to rotate 
+  with</FONT> <FONT face="Times New Roman">a rotating box to match the 
+  constraint axes </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>([142819]&nbsp; 
+  sample_motiontree) Add drawable widgets </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>([142827]&nbsp; 
+  sample_motiontree) Add material widgets to group called "Materials" </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>([142833]&nbsp; 
+  sample_motiontree) Added widgets to view and control animation 
+  playback.</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([142748]&nbsp; sample_physics) 
+  Added new sample_bench to use for some some physics benchmarks.</FONT> 
+  <BR><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tools</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([142381]&nbsp; 
+  rexMBRage)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>USER INTERFACE 
+    CHANGES</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Moved the</FONT><I> <FONT 
+      face="Times New Roman" color=#000000>Edit Scene Attributes</FONT></I><FONT 
+      face="Times New Roman" color=#000000> button to just below</FONT><I> <FONT 
+      face="Times New Roman" color=#000000>Scene Name</FONT></I><FONT 
+      face="Times New Roman" color=#000000>. Renamed it to "Edit Scene 
+      Properties". </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Removed the Scene Offset, 
+      Rotation, Extra Room and Position. You can now edit those on the popup 
+      that appears when you click</FONT><I> <FONT face="Times New Roman" 
+      color=#000000>Edit Scene Attributes</FONT></I><FONT face="Times New Roman" 
+      color=#000000>. The reason for this is that these properties are something 
+      that you will typically edit in game. Plus it makes the window a little 
+      less cluttered. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Reordered the Sectioning 
+      Methods enum and made "Time Slice" the default. I envision that as being 
+      the most used. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Added a Help button to each 
+      export window and important popups. NOTE: The way the help is launched is 
+      a bit of a hack. You will need to close the DOS command window manually to 
+      continue working with Motion Builder while the help file is open. 
+      </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>BUGS FIXED</FONT></B><FONT 
+    face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>On the Add Models Popup, 
+      because we have to add from the root bone, we are unable to determine the 
+      type of object to create. Now look at the root's parent nodes to make a 
+      best guess.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>Clicking some of the 
+      spreadsheet buttons would cause a crash when the Scene Name combo box is 
+      blank.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([142506]&nbsp; 
+  rageMayaAnimExpExport)</FONT> <FONT face="Times New Roman">Adding support for 
+  exporting expression driven animated normal maps.</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([142509]&nbsp; animExprData 
+  rageMayaAnimExpExport)</FONT> <FONT face="Times New Roman">Adding support for 
+  expression driven animated normal maps.</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([142734]&nbsp; 
+  rageExecuteCommand rageUsefulCSharpToolClasses)</FONT> <FONT 
+  face="Times New Roman">Added timeout support</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([143000]&nbsp; 
+  rageRegistrySetter exes)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>New broadcast method for 
+    environment variable changes.</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>Added "-skipBroadCast" flag 
+    where it was missing in the environment setup batch files. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([143187]&nbsp; animExprData 
+  rageMaxAnimExprExport)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Set default look at offset to 
+    VECTOR4_IDENTITY (it was VECTOR4_ZERO).</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>Changed look at offset 
+    calculation to be in local space.</FONT> <BR><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Scripting</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([142264]&nbsp; 
+  rageToolBuilderScripts) Build the help files that accompany our tools </FONT>
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>CHANGES</FONT></B><FONT 
+    face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Created HelpItem xml node 
+      specification in build_tools.targets and added a list of help documents to 
+      build. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Added HelpGenerator to list 
+      of tools to build and copy. They copy to a different directory than tools, 
+      but we should still be using an up-to-date version to build the help 
+      documents with. Also, set contrinueOnError to true for the same 
+      reason.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>Created</FONT><I> <FONT 
+      face="Times New Roman" color=#000000>GenerateHelp</FONT></I><FONT 
+      face="Times New Roman" color=#000000> Target in build_tools.proj. Added it 
+      to the</FONT><I> <FONT face="Times New Roman" 
+      color=#000000>Deploy</FONT></I><FONT face="Times New Roman" color=#000000> 
+      Target. </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([142831]&nbsp; rageBuildTasks 
+  rageToolBuilderScripts sampleBuilder)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>BUGS FIXED</FONT></B><FONT 
+    face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>ConfigurationType 4, a 
+      magical number in the .vcproj file, stands for a ".lib" file type 
+      </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>API 
+    CHANGES</FONT></B><FONT face="Times New Roman" color=#000000></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added 
+      CopySolutionBinaries.BuildContinuedOnError property so we know (or can 
+      make a better guess) when to spew a warning or an error. If that is true, 
+      we should spew a warning if we can't find the file(s) to copy because it 
+      is likely that the solution/project didn't compile. Otherwise, spew an 
+      error.</FONT> <BR><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>AI</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([142147]&nbsp; ainavtools) 
+  </FONT>
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 141942 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 141942 by 
+    fredrik@sanw-ffarnstrom on 2008/04/08 22:12:51</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Made a change that allows 
+      the nav mesh builder to cut polygons by a plane even if only one of the 
+      two halves is a valid polygon. In that case, the other half is just cut 
+      off and removed. This can happen for extremely narrow polygons, where the 
+      vertices along the cut may be close enough to be quantized together. The 
+      change appears to fix a trinity of nasty navigations where the source 
+      geometry was fine. Two of the cases were connections through walls, and 
+      the third was a missing connection onto a ramp. It still remains to be 
+      seen if there are other cases where the change may make things worse, but 
+      over all I think subjectively that the result looks cleaner after the 
+      change than before.</FONT> <BR><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Networking</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>( [143167]&nbsp; 
+  xlsprluploadproxy)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Integrated Norad into 
+    rlUpload proxy.</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>Changed global and rline 
+    allocation to go through single large allocator.</FONT> 
+<BR><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([142455]&nbsp; physics) 
+  phAccumulationBodys are now kept in a single array in the contact manager, 
+  using the active object array map. This avoids the need for each contact group 
+  to build its own map, an expensive proposition (either in space or time) for 
+  larger groups. The SPUs now stream the bodies through local store, which means 
+  we don't need to use SPU memory to hold all the bodies for a particular 
+  contact group, so larger contact groups can now be processed on the 
+  SPUs.</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([142263]&nbsp; physics)</FONT> 
+
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Adding a buoyancy factor to 
+    phArchetypePhys to allow objects to be more or less buoyant than you would 
+    expect just from looking at their bound and mass. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>A good example of where this 
+    would be necessary would be a cage whose bound is a box. The cage would 
+    likely be very light yet have a significant volume and hence would float 
+    very high without having this value to tune.</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>Another example of a possible 
+    use for this would be to reduce the buoyancy of an object as it takes 
+    damamge so that it begins to and ultimately sinks (yarr).</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([142403]&nbsp; 
+  fragment)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Added buoyancy factor to 
+    fragType.</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>Bumped fragment resource 
+    version. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([142359]&nbsp; pharticulated 
+  physics)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 142358 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 142358 by 
+    charles@SANW-CEUBANKS on 2008/04/11 09:57:47 </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>(NOTE: code change by Eugene 
+    and Justin on my computer. -CE) </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Only update last 
+      articulated matrices from simulator, after contact manager update. Also, 
+      don't update current matrices either during FinishPushesWithImpulses, so 
+      that we have the correct last radius to give to the level.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>Previously, we were 
+      changing the radius from the solver threads, which were not able to inform 
+      the level of radius changes because they are multithreaded. We were also 
+      previously updating last matrices twice, which would mean we weren't 
+      getting good swept collisions for articulated bodies. 
+  </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([142150]&nbsp; 
+  fragment)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 142126 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 142126 by 
+    mkrehan@sanw-mkrehan-alternative01 on 2008/04/10 08:28:04 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added an assert that will 
+      always pop up whenever the attempt to save a tune file failed (typically 
+      indicating that it is not checked out in Alienbrain). </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Also used a slightly more 
+      elegant solution to create the tune filename (no longer appends the 
+      extension to the filename, that's done automatically by ASSET.Create). 
+      </FONT></LI></UL>
+    <LI><FONT face="Times New Roman" color=#000000>appr/ef</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([142526]&nbsp; physics)</FONT> 
+
+  <UL>
+    <LI><FONT face="Times New Roman">Added ComputeLinearJacobian to 3D 
+    accumulation constraints, for removing code duplication between the derived 
+    versions</FONT> 
+    <LI><FONT face="Times New Roman">Added GetProjectedVelocity to non-contact 
+    constraints, with a separate version for rotation constraints 
+</FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([142633]&nbsp; physics)</FONT> 
+
+  <UL>
+    <LI><FONT face="Times New Roman">Added ComputeAngularJacobian for 
+    accumulation constraints, to simplify and remove code duplication </FONT>
+    <LI><FONT face="Times New Roman">Added precomputation to 3D non-contact 
+    constraints, to separate rotation from translation constraints</FONT> 
+    <LI><FONT face="Times New Roman">Made 3D constraints, articulated 
+    constraints and articulated contacts use linear and angular Jacobian 
+    functions</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([142732]&nbsp; physics)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added Clear() functionality to the physics 
+    level. Use this to quickly reset the level back to an empty state.</FONT> 
+    <LI><FONT face="Times New Roman">Note that, as far as the level is 
+    concerned, this would be equivalent to actually removing all of the 
+    instances, but it DOES NOT make any attempt to inform the instances that 
+    they have been removed. Currently it should possible to account for this by 
+    calling SetLevelIndex(phInst::INVALID_INDEX) on each instance and 
+    fragInst::Remove() on each fragInst (make sure to call SetLevelIndex() 
+    before Remove() or you'll lose the advantage). </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([142954]&nbsp; fraggeo 
+  fragment)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 142865 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 142865 by 
+    tshepherd@SANW-TSHEPHERD1 on 2008/04/15 13:07:14 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added flags to the fragment 
+      type and the fragment instance that override activation and breakable 
+      status'. These flags have default tunable values and can then be updated 
+      on a per instance basis. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 142908 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 142908 by 
+    tshepherd@SANW-TSHEPHERD1 on 2008/04/15 15:40:54 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Changed code to defer to 
+      the type data flags if no user overrides are specified - this means that 
+      the instance will "react" to tuning at the type level. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Moved breakable flag check 
+      from IsBreakable() (which can prevent an object breaking away from the 
+      world) to FindBreakStrength() which can prevent an object breaking apart. 
+      </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([142956]&nbsp; 
+  fragment)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 142913 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 142913 by 
+    tshepherd@SANW-TSHEPHERD1 on 2008/04/15 15:55:02</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added widgets to tune new 
+      values - activation and breaking disabling work in the 
+      sample_simpleworld!</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>( [143173]&nbsp; phbullet) 
+  Colliding with capsule primitives in BVHs now works (non-SPU). </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>([143193]&nbsp; 
+  fragment)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Integrate from: 
+    //rage/RDR2/rage/suite/src/fragment/... To: 
+    //rage/dev/rage/suite/src/fragment/... </FONT>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 143128 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 143128 by 
+    ecosky@SANW-ECOSKY01 on 2008/04/16 16:10:21 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>FragType now sets up the 
+      buoyancy tune data before resourcing itself. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Removed a couple of 
+      buoyancy related asserts that are no longer necessary. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>This fixes the problem 
+      where frags were not having buoyancy tuning values making it all the way 
+      into the game.</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman" color=#000000>Approved by Justin</FONT> 
+    <BR><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Animation</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([142454]&nbsp; 
+  crmotiontree)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Started work to add 
+    representation of skeleton data on SPU.</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>Required to process object 
+    space expressions. Currently finding signature and packing SPU skeleton data 
+    structure on PPU. Need to transfer to SPU next, and make use of 
+    there...</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([142495]&nbsp; crmotiontree) 
+  Added support for time elapsing on expressions in composer calls.</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([142317]&nbsp; crextra 
+  exprtools)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Added support for converting 
+    look at controllers (not quite complete yet).</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>Added extra accessors to look 
+    at expression operation. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([142305]&nbsp; animExprData 
+  rageMaxAnimExprExport)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Added enums for each negative 
+    axis.</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>Added a type property to the 
+    blend controller.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([142223]&nbsp; exprtools) 
+  Added support for new properties on driven controllers, and support new 
+  componentless strings in bonetransformcomponent. </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>([142382]&nbsp; crextra 
+  exprtools) Added support for converting flipped axes in lookat controller, 
+  vectorized blend controllers, rotation order and translate scaling of object 
+  space gets (all untested).</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([142718]&nbsp; 
+  exprtools)</FONT> <FONT face="Times New Roman">Added support for animated 
+  normal map expressions.&nbsp;</FONT><FONT face="Times New Roman" 
+  color=#000000> </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>([142864]&nbsp; animExprData 
+  rageMaxAnimExprExport) Added offset calculatation to look at constraint 
+  export. </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>([142774]&nbsp; 
+  sample_motiontree)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Improvements to 
+    sample_mt_creature: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Supports capturing of 
+      output frame, and widgets to view these values. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Optional loading of 
+      expressions. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Optional loading of 
+      animation (use -anim not -anim0 now).</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman" color=#000000>Plus continues to supports 
+    animated normal maps, blend shapes, filtering of normals/blendshapes/bones, 
+    optional overriding of input dofs etc. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([143190]&nbsp; 
+  crmotiontree)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Added support for skeleton 
+    data on the SPU. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>New SPU data structure, 
+    stores bone id &lt;-&gt; index mapping, bone index parents, and default 
+    translate and rotate values (as vectors and quaternions). </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>This is necessary to support 
+    object space operations on the SPU. But has other potential benefits (like 
+    SPU finalize / global matrix calculation, and even SPU IK calculation) in 
+    the future. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Calculated and cached on 
+    skeleton signature basis. Currently stored in optimized task composer (as 
+    with frame data). This needs to be moved to optimized task composer data 
+    (along with the frame data) and cached in a small buffer recently used 
+    buffer to reduce the per tree overhead.<BR></FONT><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Particles</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([143077]&nbsp; ptcore 
+  rmptfx)</FONT> <FONT face="Times New Roman">Use GCM measure functions for 
+  calculating fifo segment sizes</FONT> <BR></LI></UL></BODY></HTML>

@@ -1,0 +1,88 @@
+<cb:scope 	xmlns:cb="urn:ccnet.config.builder"
+		unit_test="$(game_include_dir)\$(function)\$(function)_test_ruby_unit_test.xml">
+
+	<cb:scope tools_folder	    ="lib\pipeline\test\util">
+		<cb:scope test_name ="string_test">			<cb:include href="$(unit_test)"/></cb:scope>		
+		<cb:scope test_name ="debug_test">			<cb:include href="$(unit_test)"/></cb:scope>		
+		<cb:scope test_name ="email_test">			<cb:include href="$(unit_test)"/></cb:scope>		
+		<cb:scope test_name ="environment_test">		<cb:include href="$(unit_test)"/></cb:scope>		
+		<cb:scope test_name ="md5_test">			<cb:include href="$(unit_test)"/></cb:scope>		
+	</cb:scope>	
+
+	<cb:scope tools_folder	    ="lib\pipeline\test\config">
+		<cb:scope test_name ="anim_trk_test">			<cb:include href="$(unit_test)"/></cb:scope>		
+		<cb:scope test_name ="content_test">			<cb:include href="$(unit_test)"/></cb:scope>		
+		<cb:scope test_name ="levels_test">			<cb:include href="$(unit_test)"/></cb:scope>		
+		<cb:scope test_name ="new_content_test">		<cb:include href="$(unit_test)"/></cb:scope>		
+		<cb:scope test_name ="project_test">			<cb:include href="$(unit_test)"/></cb:scope>		
+		<cb:scope test_name ="projects_test">			<cb:include href="$(unit_test)"/></cb:scope>		
+		<cb:scope test_name ="user_test">			<cb:include href="$(unit_test)"/></cb:scope>		
+	</cb:scope>	
+
+	<cb:scope tools_folder	    ="lib\pipeline\test\content">
+		<cb:scope test_name ="content_platform_test">		<cb:include href="$(unit_test)"/></cb:scope>		
+		<cb:scope test_name ="content_test">			<cb:include href="$(unit_test)"/></cb:scope>		
+		<cb:scope test_name ="content_vehicles_test">		<cb:include href="$(unit_test)"/></cb:scope>		
+		<cb:scope test_name ="content_weapons_test">		<cb:include href="$(unit_test)"/></cb:scope>		
+	</cb:scope>	
+
+	<cb:scope tools_folder	    ="lib\pipeline\test\export\util">
+		<cb:scope test_name ="geometry_test">			<cb:include href="$(unit_test)"/></cb:scope>		
+	</cb:scope>	
+
+	<cb:scope tools_folder	    ="lib\pipeline\test\export">
+		<cb:scope test_name ="attr_data_store_test">		<cb:include href="$(unit_test)"/></cb:scope>		
+		<cb:scope test_name ="collada_test">			<cb:include href="$(unit_test)"/></cb:scope>		
+		<cb:scope test_name ="drawable_dictionary_test">	<cb:include href="$(unit_test)"/></cb:scope>		
+		<cb:scope test_name ="drawable_test">			<cb:include href="$(unit_test)"/></cb:scope>		
+		<cb:scope test_name ="static_collision_test">		<cb:include href="$(unit_test)"/></cb:scope>		
+	</cb:scope>	
+
+	<cb:scope tools_folder	    ="lib\pipeline\test\game">
+		<cb:scope test_name ="defaultidefile_test">		<cb:include href="$(unit_test)"/></cb:scope>		
+		<cb:scope test_name ="gamedataloader_test">		<cb:include href="$(unit_test)"/></cb:scope>		
+		<cb:scope test_name ="iplfile_test">			<cb:include href="$(unit_test)"/></cb:scope>		
+		<cb:scope test_name ="mapidefile_test">			<cb:include href="$(unit_test)"/></cb:scope>		
+		<cb:scope test_name ="pedidefile_test">			<cb:include href="$(unit_test)"/></cb:scope>		
+		<cb:scope test_name ="vehicleidefile_test">		<cb:include href="$(unit_test)"/></cb:scope>		
+	</cb:scope>	
+
+	<cb:scope tools_folder	    ="lib\pipeline\test\log">
+		<cb:scope test_name ="log_test">			<cb:include href="$(unit_test)"/></cb:scope>		
+		<cb:scope test_name ="logxml_test">			<cb:include href="$(unit_test)"/></cb:scope>		
+	</cb:scope>	
+
+	<cb:scope tools_folder	    ="lib\pipeline\test\math">	
+		<cb:scope test_name ="bbox_test">			<cb:include href="$(unit_test)"/></cb:scope>		
+		<cb:scope test_name ="bsphere_test">			<cb:include href="$(unit_test)"/></cb:scope>		
+		<cb:scope test_name ="quat_test">			<cb:include href="$(unit_test)"/></cb:scope>		
+		<cb:scope test_name ="vector_test">			<cb:include href="$(unit_test)"/></cb:scope>		
+	</cb:scope>	
+
+	<cb:scope tools_folder	    ="lib\pipeline\test\os">
+		<cb:scope test_name ="capturestdout_test">		<cb:include href="$(unit_test)"/></cb:scope>		
+		<cb:scope test_name ="getopt_test">			<cb:include href="$(unit_test)"/></cb:scope>		
+		<cb:scope test_name ="path_test">			<cb:include href="$(unit_test)"/></cb:scope>		
+		<cb:scope test_name ="start_test">			<cb:include href="$(unit_test)"/></cb:scope>		
+	</cb:scope>	
+
+	<cb:scope tools_folder	    ="lib\pipeline\test\projectutil">
+		<cb:scope test_name ="data_hash_test">			<cb:include href="$(unit_test)"/></cb:scope>		
+		<cb:scope test_name ="misc_test">			<cb:include href="$(unit_test)"/></cb:scope>		
+	</cb:scope>	
+
+	<cb:scope tools_folder	    ="lib\pipeline\test\resourcing">
+		<cb:scope test_name ="image_test">			<cb:include href="$(unit_test)"/></cb:scope>		
+	</cb:scope>	
+
+	<cb:scope tools_folder	    ="lib\pipeline\test\scm">
+	<!--	<cb:scope test_name ="alienbrain_test">			<cb:include href="$(unit_test)"/></cb:scope>		-->
+	<!--	<cb:scope test_name ="changelistprocessor_test">	<cb:include href="$(unit_test)"/></cb:scope>		-->
+	<!--	<cb:scope test_name ="connection_test">			<cb:include href="$(unit_test)"/></cb:scope>		-->
+	<!--	<cb:scope test_name ="monitor_test">			<cb:include href="$(unit_test)"/></cb:scope>		-->
+	<!--	<cb:scope test_name ="monitorlabel_test">		<cb:include href="$(unit_test)"/></cb:scope>		-->
+	<!--	<cb:scope test_name ="p4ruby_test">			<cb:include href="$(unit_test)"/></cb:scope>		-->
+	<!--	<cb:scope test_name ="perforce_helper_test">		<cb:include href="$(unit_test)"/></cb:scope>		-->
+	<!--	<cb:scope test_name ="perforce_test">			<cb:include href="$(unit_test)"/></cb:scope>		-->
+	</cb:scope>	
+</cb:scope>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<BuildSet FormatVersion="1">
+  <Environments>
+    <Environment Name="Default">
+      <Tools>
+        <Tool Name="RunLocalOnly" Path="$(ExeDir)stresstester.exe" AllowRemote="false" GroupPrefix="Running locally..." Params="$(CommonParams)"/>
+        <Tool Name="RunAnywhere" Path="$(ExeDir)stresstester.exe" AllowRemote="true" GroupPrefix="Running locally and remotely..." Params="$(CommonParams)"/>
+      </Tools>
+      <Variables>
+        <Variable Name="ExeDir" Value="C:\soft\rage\rockon\tools\stresstester\stresstester\bin\debug\" />
+        <Variable Name="CommonParams" Value="-class MailboxTests -method TestReadRecords -numclients 1 -numiter 100" />
+      </Variables>
+    </Environment>
+  </Environments>
+  <Project Env="Default" Name="RockOnStressTester" WorkingDir="C:\">
+    <TaskGroup Name="RunAll">
+      <!--<Task Name="ForceLocal" Tool="RunLocalOnly" Params="$(inherited:params)" />-->
+      <TaskGroup Name="RunAnywhere" Tool="RunAnywhere" >
+        <Task Params="$(inherited:params)" />
+        <Task Params="$(inherited:params)" />
+        <Task Params="$(inherited:params)" />
+        <Task Params="$(inherited:params)" />
+        <Task Params="$(inherited:params)" />
+        <Task Params="$(inherited:params)" />
+        <Task Params="$(inherited:params)" />
+        <Task Params="$(inherited:params)" />
+        <Task Params="$(inherited:params)" />
+        <Task Params="$(inherited:params)" />
+        <Task Params="$(inherited:params)" />
+        <Task Params="$(inherited:params)" />
+        <Task Params="$(inherited:params)" />
+        <Task Params="$(inherited:params)" />
+        <Task Params="$(inherited:params)" />
+        <Task Params="$(inherited:params)" />
+        <Task Params="$(inherited:params)" />
+        <Task Params="$(inherited:params)" />
+        <Task Params="$(inherited:params)" />
+      </TaskGroup> 
+    </TaskGroup>
+  </Project>
+</BuildSet>

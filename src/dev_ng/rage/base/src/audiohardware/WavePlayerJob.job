@@ -1,0 +1,19 @@
+
+#define SYS_DMA_VALIDATION 0
+
+#define ENTRYPOINT waveplayerjob 
+#include "../../../../rage/base/src/system/cellsyncmutex.cpp"
+#include "../../../../rage/base/src/system/task_spu.h"
+
+#define AUD_PCMGENERATOR_JOB 1
+
+#include "system/performancetimer.cpp"
+
+#include "decoder_spu.cpp"
+#include "streamplayer.cpp"
+#include "src_linear.cpp"
+#include "syncsource.cpp"
+#include "waveplayer.cpp"
+#include "vramhelper.cpp"
+
+#include "waveplayerjob.cpp"

@@ -1,0 +1,92 @@
+<!DOCTYPE UI><UI version="3.1" stdsetdef="1">
+<class>conditionView</class>
+<widget class="QDialog">
+    <property name="name">
+        <cstring>conditionView</cstring>
+    </property>
+    <property name="geometry">
+        <rect>
+            <x>0</x>
+            <y>0</y>
+            <width>445</width>
+            <height>373</height>
+        </rect>
+    </property>
+    <property name="caption">
+        <string>ConditionView</string>
+    </property>
+    <property name="icon">
+        <pixmap>DrVIcon.png</pixmap>
+    </property>
+    <widget class="QScrollBar">
+        <property name="name">
+            <cstring>scrollBar1</cstring>
+        </property>
+        <property name="geometry">
+            <rect>
+                <x>380</x>
+                <y>10</y>
+                <width>16</width>
+                <height>330</height>
+            </rect>
+        </property>
+        <property name="sizePolicy">
+            <sizepolicy>
+                <hsizetype>0</hsizetype>
+                <vsizetype>5</vsizetype>
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+            </sizepolicy>
+        </property>
+        <property name="orientation">
+            <enum>Vertical</enum>
+        </property>
+    </widget>
+    <widget class="QLayoutWidget">
+        <property name="name">
+            <cstring>conditionViewLayout</cstring>
+        </property>
+        <property name="geometry">
+            <rect>
+                <x>10</x>
+                <y>0</y>
+                <width>330</width>
+                <height>30</height>
+            </rect>
+        </property>
+        <vbox>
+            <property name="name">
+                <cstring>unnamed</cstring>
+            </property>
+            <property name="margin">
+                <number>0</number>
+            </property>
+            <property name="spacing">
+                <number>0</number>
+            </property>
+        </vbox>
+    </widget>
+</widget>
+<connections>
+    <connection>
+        <sender>scrollBar1</sender>
+        <signal>valueChanged(int)</signal>
+        <receiver>conditionView</receiver>
+        <slot>scroll(int)</slot>
+    </connection>
+</connections>
+<includes>
+    <include location="local" impldecl="in implementation">conditionview.ui.h</include>
+</includes>
+<slots>
+    <slot>scroll( int value )</slot>
+    <slot>addWidget( QWidget * widget )</slot>
+</slots>
+<functions>
+    <function returnType="QWidget *">getAttachParent()</function>
+    <function returnType="QVBoxLayout *">Layout()</function>
+    <function>clear()</function>
+</functions>
+<pixmapinproject/>
+<layoutdefaults spacing="6" margin="11"/>
+</UI>

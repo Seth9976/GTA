@@ -1,0 +1,58 @@
+HKCR
+{
+	NoRemove CLSID
+	{
+		ForceRemove '%CLSID%' = s '%DESCRIPTION%'
+		{
+			InprocServer32 = s '%MODULE%'
+			{
+				val ThreadingModel = s 'Apartment'
+			}
+            val InfoTip = s 'Rockstar Games RPF FS'
+            DefaultIcon = s '%MODULE%,0'
+			ForceRemove 'Implemented Categories'
+			{
+				ForceRemove '{00021490-0000-0000-C000-000000000046}' = s 'Browsable Shell Extension'
+			}
+			ForceRemove ShellFolder
+			{
+				val Attributes = d %ATTRIBUTES%
+				val PinToNameSpaceTree = s ''
+			}
+			ForceRemove ShellEx
+		}
+	}
+	NoRemove .rpf
+	{
+		val ContentType = s 'application/rpf'
+		val PerceivedType = s 'application'
+	}
+	NoRemove RockstarGames.Packfile.Generic
+	{
+		ForceRemove CLSID = s '%CLSID%'
+		ForceRemove ShellEx
+	}
+}
+
+HKLM
+{
+	NoRemove Software
+	{
+		NoRemove Microsoft
+		{
+			NoRemove Windows
+			{
+				NoRemove CurrentVersion
+				{
+					NoRemove 'Shell Extensions'
+					{
+						NoRemove Approved
+						{
+							ForceRemove val %CLSID% = s '%DESCRIPTION%'
+						}
+					}
+				}
+			}
+		}
+	}
+}

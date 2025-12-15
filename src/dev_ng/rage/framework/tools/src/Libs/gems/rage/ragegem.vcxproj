@@ -1,0 +1,205 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{6FDDD787-0E7C-4D7E-922A-44B19BFBF547}</ProjectGuid>
+    <RootNamespace>ragegem</RootNamespace>
+    <Keyword>Win32Proj</Keyword>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <_ProjectFileVersion>10.0.30319.1</_ProjectFileVersion>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(ProjectDir)</OutDir>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</LinkIncremental>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(ProjectDir)</OutDir>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</LinkIncremental>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">.so</TargetExt>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">.so</TargetExt>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">rage</TargetName>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">rage</TargetName>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <PreBuildEvent>
+      <Message>Create SWIG Ruby interface...</Message>
+      <Command>%40ECHO OFF
+
+ECHO SWIG Ruby Gem interface creation...
+%40%SWIG% -c++ -ruby -o swig_interface.cpp $(ProjectDir)\gem\rage.i
+</Command>
+    </PreBuildEvent>
+    <ClCompile>
+      <Optimization>Disabled</Optimization>
+      <AdditionalIncludeDirectories>$(RAGE_DIR)/framework/tools/src/dcc/libs/RsULog;$(RAGE_DIR)\base\tools\3rdparty\libxml2-2.7.6\include;$(RAGE_DIR)\base\tools\3rdparty\zlib-1.2.3;$(RS_TOOLSSRC)/cli/ragebuilder;$(RS_TOOLSSRC)/GTA_tools/include/;$(RS_TOOLSSRC)/GTA_Tools/libcore/;$(RS_TOOLSSRC)/GTA_Tools/;$(RS_TOOLSSRC)/GTA_Tools/cdimage/cdimage/;$(RS_TOOLSSRC)/Middleware/lua/include/;$(RUBYINCL);$(RAGE_DIR)/base/src/;$(RAGE_DIR)/suite/src/;$(RAGE_DIR)/base/tools/;X:\gta5\src\dev\game;X:\gta5\src\dev\game\frontend;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;_USRDLL;GTA_PC;HTML_RESOURCE;RUBYRAGE;RAGEGEM_EXPORTS;RAGEBUILDER;RUBYRAGE_DLL_EXPORTS;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <MinimalRebuild>true</MinimalRebuild>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <DebugInformationFormat>EditAndContinue</DebugInformationFormat>
+      <ForcedIncludeFiles>$(ProjectDir)/ragegem.h;$(RAGE_DIR)\base\src\forceinclude\win32_rscdebug.h;basetypes.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>$(XEDK)\lib\win32\vs2008\xcompress.lib;$(RUBYLINKLIB);%(AdditionalDependencies)</AdditionalDependencies>
+      <OutputFile>$(ProjectDir)rage.so</OutputFile>
+      <AdditionalLibraryDirectories>$(RUBYPATH)\lib;$(RAGE_DIR)\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <IgnoreSpecificDefaultLibraries>LIBCMT;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <SubSystem>Windows</SubSystem>
+      <TargetMachine>MachineX86</TargetMachine>
+    </Link>
+    <PostBuildEvent>
+      <Message>Create and Install Ruby Gem...</Message>
+      <Command>%40ECHO OFF
+
+ECHO Ruby Gem Build...
+%40gem.bat build $(ProjectDir)\gem\rage.gemspec
+</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <PreBuildEvent>
+      <Message>Create SWIG Ruby interface...</Message>
+      <Command>@ECHO OFF
+
+ECHO SWIG Ruby Gem interface creation...
+%SWIG% -c++ -ruby -o swig_interface.cpp $(ProjectDir)\gem\rage.i
+</Command>
+    </PreBuildEvent>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(RAGE_DIR)\base\tools\3rdparty\libxml2-2.7.6\include;$(RAGE_DIR)\3rdParty\boost_1_43_0;$(RAGE_DIR)\base\tools\3rdparty\zlib-1.2.3;$(RAGE_DIR)\base\tools\libs;$(RAGE_DIR)/framework/tools/src/dcc/libs/RsULog;$(RS_TOOLSSRC)/cli/ragebuilder;$(RS_TOOLSSRC)/GTA_tools/include/;$(RS_TOOLSSRC)/GTA_Tools/libcore/;$(RS_TOOLSSRC)/GTA_Tools/;$(RS_TOOLSSRC)/GTA_Tools/cdimage/cdimage/;$(RS_TOOLSSRC)/Middleware/lua/include/;$(RUBYINCL);$(RAGE_DIR)/base/src/;$(RAGE_DIR)/suite/src/;$(RAGE_DIR)/base/tools/;X:\gta5\src\dev\game;X:\gta5\src\dev\game\frontend;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;_USRDLL;GTA_PC;HTML_RESOURCE;RUBYRAGE;RAGEGEM_EXPORTS;RAGEBUILDER;RUBYRAGE_DLL_EXPORTS;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ExceptionHandling>
+      </ExceptionHandling>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ForcedIncludeFiles>$(ProjectDir)/ragegem.h;$(RAGE_DIR)\base\src\forceinclude\win32_rscrelease.h;basetypes.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>$(XEDK)\lib\win32\vs2008\xcompress.lib;$(RUBYLINKLIB);%(AdditionalDependencies)</AdditionalDependencies>
+      <OutputFile>$(ProjectDir)rage.so</OutputFile>
+      <AdditionalLibraryDirectories>$(RUBYPATH)\lib;$(RAGE_DIR)\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <IgnoreSpecificDefaultLibraries>LIBCMT;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <SubSystem>Windows</SubSystem>
+      <OptimizeReferences>true</OptimizeReferences>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <TargetMachine>MachineX86</TargetMachine>
+    </Link>
+    <PostBuildEvent>
+      <Message>Create and Install Ruby Gem...</Message>
+      <Command>%40ECHO OFF
+
+ECHO Ruby Gem Build...
+%40gem.bat build $(ProjectDir)\gem\rage.gemspec
+</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <None Include="gem\rage.gemspec" />
+    <None Include="gem\rage.i" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\..\cli\ragebuilder\scriptzip.h" />
+    <ClInclude Include="gem\include\scriptzip.h" />
+    <ClInclude Include="gem_scriptzip.h" />
+    <ClInclude Include="gem\include\scriptgeneral.h" />
+    <ClInclude Include="gem\include\scriptpack.h" />
+    <ClInclude Include="..\..\..\cli\ragebuilder\basetypes.h" />
+    <ClInclude Include="..\..\..\cli\ragebuilder\log.h" />
+    <ClInclude Include="..\..\..\cli\ragebuilder\ragebuilder.h" />
+    <ClInclude Include="..\..\..\cli\ragebuilder\image.h" />
+    <ClInclude Include="..\..\..\cli\ragebuilder\imagedevice.h" />
+    <ClInclude Include="..\..\..\cli\ragebuilder\imagedevicev3.h" />
+    <ClInclude Include="..\..\..\cli\ragebuilder\IRpfBuilder.h" />
+    <ClInclude Include="..\..\..\cli\ragebuilder\pack.h" />
+    <ClInclude Include="..\..\..\cli\ragebuilder\packfile_old.h" />
+    <ClInclude Include="..\..\..\cli\ragebuilder\packmount.h" />
+    <ClInclude Include="..\..\..\cli\ragebuilder\Rpf7Builder.h" />
+    <ClInclude Include="..\..\..\cli\ragebuilder\scriptgeneral.h" />
+    <ClInclude Include="..\..\..\cli\ragebuilder\scriptpack.h" />
+    <ClInclude Include="..\..\..\cli\ragebuilder\ragefstream.h" />
+    <ClInclude Include="..\..\..\cli\ragebuilder\utils.h" />
+    <ClInclude Include="..\..\..\cli\ragebuilder\zipfile.h" />
+    <ClInclude Include="ragegem_mainpage.h" />
+    <ClInclude Include="ragegem.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\..\cli\ragebuilder\log.cpp" />
+    <ClCompile Include="..\..\..\cli\ragebuilder\pack.cpp" />
+    <ClCompile Include="..\..\..\cli\ragebuilder\packfile_old.cpp" />
+    <ClCompile Include="..\..\..\cli\ragebuilder\packmount.cpp" />
+    <ClCompile Include="..\..\..\cli\ragebuilder\Rpf7Builder.cpp" />
+    <ClCompile Include="..\..\..\cli\ragebuilder\scriptgeneral.cpp" />
+    <ClCompile Include="..\..\..\cli\ragebuilder\scriptpack.cpp" />
+    <ClCompile Include="..\..\..\cli\ragebuilder\ragefstream.cpp" />
+    <ClCompile Include="..\..\..\cli\ragebuilder\scriptzip.cpp" />
+    <ClCompile Include="..\..\..\cli\ragebuilder\utils.cpp" />
+    <ClCompile Include="..\..\..\cli\ragebuilder\zipfile.cpp" />
+    <ClCompile Include="ragegem.cpp" />
+    <ClCompile Include="swig_interface.cpp">
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">__GNUC__=0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Windows.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">__GNUC__=0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Windows.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\..\..\base\src\vcproj\RageCore\RageCore_rubyrage_2010.vcxproj">
+      <Project>{a332a45a-30d2-4007-96dd-e20799ed8cc6}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\3rdParty\libxml2-2.7.6\vcproj\libxml2_2010.vcxproj">
+      <Project>{8e3fd5be-fb96-46a7-ad64-d6738e904b65}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\3rdParty\zlib-1.2.3\projects\visualc6\zlib_2010.vcxproj">
+      <Project>{3aac3e90-1515-4ca2-b062-0e3139bb1dbf}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\libs\configParser\configParser_2010.vcxproj">
+      <Project>{119acaa4-3912-4333-9ee8-df84a546ae79}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\libs\configUtil\configUtil_2010.vcxproj">
+      <Project>{3e9acd38-de7a-4729-831c-2f25f14ea7c0}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\stlport\STLport-5.0RC5\src\stlport_2010.vcxproj">
+      <Project>{6e977019-6d57-46b9-bd12-82998cb4975f}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\GTA_tools\libcore\libcore_2010.vcxproj">
+      <Project>{04e8cdac-a6c1-4ef6-bb7e-fa26ded75549}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

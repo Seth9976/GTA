@@ -1,0 +1,16 @@
+#
+# PG3 sample definition for multiple samples at this directory level.
+#
+
+Solution parsertools {
+    Include %RS_TOOLSROOT%\etc\projgen\sample.slnTargets
+    Include %RS_TOOLSROOT%\etc\projgen\sample.slnRules
+	Projects {
+        #
+        # Id            Unsuffixed Path
+        #
+		parsertool	parsertool {
+			Include %RAGE_DIR%\base\src\vcproj\ragecore\ragecore.slndeps
+		}
+	}
+}

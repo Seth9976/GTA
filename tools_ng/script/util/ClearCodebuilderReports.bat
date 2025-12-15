@@ -1,0 +1,15 @@
+
+erase N:\RSGEDI\Builders\CruiseControl\live\codebuilder_gta5_dev_xbox360_unity_2010_build_beta\history.xml
+erase N:\RSGEDI\Builders\CruiseControl\live\codebuilder_gta5_dev_xbox360_unity_2010_build_bankrelease\history.xml
+erase N:\RSGEDI\Builders\CruiseControl\live\codebuilder_gta5_dev_ps3_unity_build_beta\history.xml
+erase N:\RSGEDI\Builders\CruiseControl\live\codebuilder_gta5_dev_ps3_unity_build_bankrelease\history.xml
+erase N:\RSGEDI\Builders\CruiseControl\live\codebuilder_gta5_dev_ps3_unity_build_release\history.xml
+erase N:\RSGEDI\Builders\CruiseControl\live\codebuilder_gta5_dev_ps3_unity_build_final\history.xml
+erase N:\RSGEDI\Builders\CruiseControl\live\codebuilder_gta5_dev_win32DX11_unity_build_beta\history.xml
+erase N:\RSGEDI\Builders\CruiseControl\live\codebuilder_gta5_dev_x64_unity_build_beta\history.xml
+erase N:\RSGEDI\Builders\CruiseControl\live\codebuilder_gta5_dev_ps3_build_beta\history.xml
+erase N:\RSGEDI\Builders\CruiseControl\live\codebuilder_gta5_dev_ng_orbis_unity_2012_build_beta\history.xml
+erase N:\RSGEDI\Builders\CruiseControl\live\codebuilder_gta5_dev_ng_durango_unity_2012_build_beta\history.xml
+erase N:\RSGEDI\Builders\CruiseControl\live\codebuilder_gta5_dev_ng_x64_unity_2012_build_beta\history.xml
+
+ 

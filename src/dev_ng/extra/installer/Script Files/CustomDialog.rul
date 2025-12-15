@@ -1,0 +1,1462 @@
+//
+// Christopher Rakowsky, R*NE
+// Nick Robey, R*Leeds
+//
+#define BUTTON_NEXT   1
+#define BUTTON_BACK   12
+#define BUTTON_CANC   9   
+#define BUTTON_NEW	  22
+#define BUTTON_SECOND 23
+#define BUTTON_OK	  81
+#define BLOCKTEST	199
+#define MYHYPERLINK	189
+#define BUTTON_CLOSE 99
+#define BUTTON_MINIMIZE 199
+#define LICENSEBOX 200
+#define SPACEMESSAGE 1299
+#define SHORTCUTOPTION 1400
+#define SD_TEXTBOXCHANGED 1403
+#define ROOT_REG_PATH			"Software\\" ^ IFX_COMPANY_NAME
+#define INSTALL_NUM_APPS_NAME	"Installed Applications"
+#define STEAM_REG_PATH			""
+
+
+// Files installed - For use when uninstalling Digital version
+#define SHORTCUT		"Grand Theft Auto V.lnk"
+#define EXEA			"GTA5.exe"
+#define EXEB			"PlayGTAV.exe"
+#define EXEC			"GTAVLauncher.exe"
+#define FolderA			"Update"
+#define FolderB			"x64"	
+#define FolderC			"dlcPacks"
+#define FileA			"avutil-ttv-51.dll"
+#define FileB			"bink2w64.dll"
+#define FileC			"binkw64.dll"
+#define FileD			"commandline.txt"
+#define FileE			"d3dcompiler_46.dll"
+#define FileF			"d3dcsx_46.dll"
+#define FileG			"d3dcsxd_46.dll"
+#define FileH			"entitlementutil.dll"
+#define FileI			"GFSDK_ShadowLib.win64.dll"
+#define FileJ			"GFSDK_TXAA.win64.dll"
+#define FileK			"libmfxsw64.dll"
+#define FileL			"libmp3lame-ttv.dll"
+#define FileM			"steam_api64.dll"
+#define FileN			"swresample-ttv-0.dll"
+#define FileO			"telemetry64.dll"
+#define FileP			"telemetry64c.dll"
+#define FileQ			"tmserverlib64.dll"
+#define FileR			"twitchsdk_32_Debug.dll"
+#define FileS			"twitchsdk_32_release.dll"
+#define FileT			"twitchsdk_64_debug.dll"
+#define FileU			"twitchsdk_64_release.dll"
+#define FileV			"version.txt"
+#define FileW			"GFSDK_TXAA_AlphaResolve.win64.dll"
+#define FileX			"GPUPerfAPIDX11-x64.dll"
+#define FileY			"NvPmApi.Core.win64.dll"
+#define FileZ			"debug.log"
+			
+
+
+number TotalRockstarApps;
+
+BOOL ShortcutOptionTicked;
+      
+prototype NUMBER DLG_MessageBox(STRING);
+
+
+//=========================
+// Custom Welcome Screen
+//=========================            
+function NUMBER DLG_MessageBox(strMessage)  
+BOOL bDone;
+number nControl, hControl, nResult, nlines;
+STRING szScreen;
+begin   
+
+szScreen = "SdMessageBox";
+
+EzDefineDialog(szScreen, ISUSER, szScreen, 0);
+
+while(!bDone)
+nControl = WaitOnDialog(szScreen);
+
+switch(nControl)
+
+	case BUTTON_NEXT:
+		bDone = TRUE;
+	case BUTTON_BACK:
+		bDone = TRUE;
+	case 2:
+	    OnCanceling();
+	case BUTTON_CANC:
+		OnCanceling();
+	case BUTTON_CLOSE:
+		MessageBox("Test", INFORMATION);
+	case BUTTON_NEW:
+		LaunchApp("rundll32.exe", "url.dll,FileProtocolHandler http://socialclub.rockstargames.com");
+endswitch;
+
+endwhile;
+
+EndDialog("SdTemp");
+ReleaseDialog("SdTemp");
+return nControl;
+end;      
+      
+//=========================
+//Prototype our custom dialog interfaces
+//=========================
+
+prototype NUMBER DLG_SocialClub(); 
+     
+//=========================
+//Our Social Club dialog, links to Social Club and LIVE account linking   
+//see DLG_GFWL() for extended comments
+//=========================            
+function NUMBER DLG_SocialClub()  
+BOOL bDone, test;
+number nControl, hControl;
+begin   
+                          
+EzDefineDialog("SdSocialClub", ISUSER, "SdSocialClub", 0);                
+
+while(!bDone)
+nControl = WaitOnDialog("SdSocialClub");
+switch(nControl)
+
+	case BUTTON_NEXT:
+		bDone = TRUE;
+	case BUTTON_BACK:
+		bDone = TRUE;
+	case 2:
+	    OnCanceling();
+	case BUTTON_CANC:
+		OnCanceling();
+	case BUTTON_CLOSE:
+		MessageBox("Test", INFORMATION);
+	case BUTTON_NEW:
+		LaunchApp("rundll32.exe", "url.dll,FileProtocolHandler http://socialclub.rockstargames.com");
+		
+endswitch;
+endwhile;
+
+EndDialog("SdSocialClub");
+ReleaseDialog("SdSocialClub");
+return nControl;
+end;
+
+
+//=========================
+//Custom Welcome Screen
+//=========================
+
+prototype NUMBER DLG_WelcomeCustom();
+
+//=========================
+// Custom Welcome Screen
+//=========================            
+function NUMBER DLG_WelcomeCustom()  
+BOOL bDone;
+number nControl, hControl, nResult, nlines;
+HWND hFont1, hFont2, hFont3;
+HWND hwndDlg, hwndItem;
+STRING szScreen;
+NUMBER hwndStatus;
+begin   
+
+szScreen = "SdCusWelcome";
+
+hFont1 = GetFont("Arial", 11, STYLE_BOLD);
+hFont2 = GetFont("Arial", 9, STYLE_NORMAL);
+hFont3 = GetFont("Arial", 10, STYLE_NORMAL);
+
+EzDefineDialog(szScreen, ISUSER, szScreen, 0);
+
+// Set the controls and init
+while(!bDone)
+nControl = WaitOnDialog(szScreen);
+switch(nControl)
+	case DLG_INIT:
+		CtrlSetFont(szScreen, hFont1, 110);
+		CtrlSetFont(szScreen, hFont2, 100);
+		CtrlSetFont(szScreen, hFont2, 101);
+		CtrlSetFont(szScreen, hFont2, 102);
+		CtrlSetFont(szScreen, hFont2, 103);
+		CtrlSetFont(szScreen, hFont2, 104);
+		CtrlSetFont(szScreen, hFont2, 105);
+		CtrlSetFont(szScreen, hFont2, 106);
+		CtrlSetFont(szScreen, hFont2, 107);
+		CtrlSetFont(szScreen, hFont2, 108);
+		CtrlSetFont(szScreen, hFont2, 109);
+		CtrlSetFont(szScreen, hFont2, 200);
+		CtrlSetFont(szScreen, hFont2, 201);
+		CtrlSetFont(szScreen, hFont2, 202);
+		CtrlSetFont(szScreen, hFont2, 203);
+		CtrlSetFont(szScreen, hFont3, BUTTON_NEXT);
+		CtrlSetFont(szScreen, hFont3, BUTTON_CANC);
+		hwndDlg = CmdGetHwndDlg(szScreen);
+		SetWindowText(hwndDlg, @ID_WINDOWHEADERTITLE);
+		
+	case BUTTON_NEXT:
+		bDone = TRUE;
+	case BUTTON_BACK: 
+		bDone = TRUE;
+	case 2:
+	    OnCanceling();
+	case BUTTON_CLOSE:
+		OnCanceling();
+	case BUTTON_MINIMIZE:
+		hwndDlg = CmdGetHwndDlg(szScreen);
+		ShowWindow(hwndDlg, SW_MINIMIZE);
+		//ShowWindow(hwndDlg, WS_BORDER);
+		//OnCanceling();
+		//DLG_FinishScreen("Test", "moo", "moomoo", "Yep", "yep", FALSE, FALSE);
+	case BUTTON_CANC:
+		OnCanceling();
+endswitch;
+endwhile;
+
+EndDialog(szScreen);
+ReleaseDialog(szScreen);
+return nControl;
+end;
+
+
+    
+//=========================
+//Custom License Screen
+//=========================
+
+prototype NUMBER DLG_LicenseCustom(LIST, STRING); 
+        
+function NUMBER DLG_LicenseCustom(licenseList, szLicenseFile)  
+BOOL bDone;
+number nControl, hControl, nResult, nlines;
+HWND hFont1, hFont2, hFont3;
+STRING szScreen;
+HWND hwndDlg, hwndItem;
+begin   
+                     
+szScreen = "SdCusLicense";                     
+                          
+EzDefineDialog(szScreen, ISUSER, szScreen, 0);
+
+hFont1 = GetFont("Arial", 11, STYLE_BOLD);
+hFont2 = GetFont("Arial", 9, STYLE_NORMAL);
+hFont3 = GetFont("Arial", 10, STYLE_NORMAL);
+
+// Set the controls and init
+while(!bDone)
+nControl = WaitOnDialog(szScreen);
+switch(nControl)
+	case DLG_INIT:
+	// Load in the license text
+		CtrlSetMLEText(szScreen, LICENSEBOX, licenseList);
+		CtrlSetFont(szScreen, hFont1, 110);
+		CtrlSetFont(szScreen, hFont2, 100);
+		CtrlSetFont(szScreen, hFont3, BUTTON_NEXT);
+		CtrlSetFont(szScreen, hFont3, BUTTON_CANC);
+		hwndDlg = CmdGetHwndDlg(szScreen);
+		SetWindowText(hwndDlg, @ID_WINDOWHEADERTITLE);
+	case BUTTON_NEXT:
+		bDone = TRUE;
+	case BUTTON_BACK:
+		bDone = TRUE;
+	case 2:
+	    OnCanceling();
+	case BUTTON_CANC:
+		OnCanceling();
+	case BUTTON_CLOSE:
+		OnCanceling();
+	case BUTTON_MINIMIZE:
+		hwndDlg = CmdGetHwndDlg(szScreen);
+		ShowWindow(hwndDlg, SW_MINIMIZE);
+	case SD_PBUT_PRINT:
+        PrintFile( szLicenseFile );
+endswitch;
+endwhile;
+
+EndDialog(szScreen);
+ReleaseDialog(szScreen);
+return nControl;
+// Destroy the list
+ListDestroy(licenseList);
+end;
+
+
+//=========================
+//Prototype our custom dialog interfaces
+//=========================
+
+prototype NUMBER DLG_Error(); 
+     
+//=========================
+//Our Social Club dialog, links to Social Club and LIVE account linking   
+//see DLG_GFWL() for extended comments
+//=========================            
+function NUMBER DLG_Error()  
+BOOL bDone;
+number nControl;
+HWND hwndDlg;
+STRING szUrl, szScreen;
+begin   
+
+szScreen = "SdCusAdmin";
+//szScreen = "SdErrorInstallExtra";
+
+szUrl = "[html]<style type=\"text/css\">html, body { padding:0; margin:0; background-color:ButtonFace;}  * {font-size: 8pt; font-family: \"MS Sans Serif\";}</style>" + 
+"<a href=\"http://support.rockstargames.com/\">http://support.rockstargames.com/</a>";
+EzDefineDialog(szScreen, ISUSER, szScreen, 0);                                   
+
+while(!bDone)
+nControl = WaitOnDialog(szScreen);
+
+
+CtrlSetText(szScreen, 250, @ID_ADMIN_ERROR); 
+CtrlSetText(szScreen, 251, @ID_ADMIN_ERROR_LINK);  
+
+
+
+switch(nControl)
+	case DLG_INIT:
+		hwndDlg = CmdGetHwndDlg(szScreen);
+		SetWindowText(hwndDlg, @ID_WINDOWHEADERTITLE);
+	case BUTTON_NEXT:
+		bDone = TRUE;
+	case BUTTON_OK:
+		bDone = TRUE;
+	case 2:
+	    OnCanceling();
+	case BUTTON_CANC:
+		OnCanceling();
+	case BUTTON_CLOSE:
+		OnCanceling();
+	case 252:
+		OnAbort();
+		abort;
+	case BUTTON_MINIMIZE:
+		hwndDlg = CmdGetHwndDlg(szScreen);
+		ShowWindow(hwndDlg, SW_MINIMIZE);
+	case MYHYPERLINK:
+		LaunchApp("rundll32.exe", "url.dll,FileProtocolHandler http://support.rockstargames.com/hc/articles/203458663");
+		//CtrlGetUrlForLinkClicked("SdErrorInstallExtra", MYHYPERLINK, szUrl);
+endswitch;
+endwhile;
+
+EndDialog(szScreen);
+ReleaseDialog(szScreen);
+return nControl;
+end;
+
+
+prototype SetReadStatus();
+//---------------------------------------------------------------------------
+// SetReadStatus()
+// if any file has a read only status, remove it so we can
+// remove the file correctly (only needed for update files and digital version
+//---------------------------------------------------------------------------
+function SetReadStatus()
+NUMBER nReturn, nvResult;
+STRING szResult, svResult;
+
+begin
+
+nReturn = FindAllFiles(TARGETDIR, "*.*", szResult, RESET);
+while(nReturn = 0)
+	GetFileInfo(szResult, FILE_ATTRIBUTE, nvResult, svResult);
+	if (nvResult & FILE_ATTR_READONLY) then
+		SetFileInfo(szResult, FILE_ATTRIBUTE, FILE_ATTR_NORMAL, "");
+	endif;
+	nReturn = FindAllFiles(TARGETDIR, "*.*", szResult, CONTINUE);
+endwhile;
+
+end;
+
+prototype NUMBER DLG_UninstallMessage(BOOL); 
+     
+//=========================
+//Our Social Club dialog, links to Social Club and LIVE account linking   
+//see DLG_GFWL() for extended comments
+//=========================            
+function NUMBER DLG_UninstallMessage(bDigital)  
+BOOL bDone;
+number nControl;
+HWND hwndDlg;
+STRING szUrl, szScreen;
+BOOL bFilePresent, bInt;
+string szRPFFiles;
+string szExePath, szUpdateFolder;
+string szCommandLines;
+number nRegType, nValue, nvSize, nvRegSize, nResult;
+string szValue, szRegValue;
+begin   
+
+//szScreen = "SdCusUninstallMess";
+szScreen = "SdCusUninstallMess";
+
+EzDefineDialog(szScreen, ISUSER, szScreen, 0);                                   
+
+while(!bDone)
+
+if (bInt == TRUE) then
+	// Set read status to non-readonly. 
+	SetReadStatus();
+
+	szRPFFiles = "*.rpf";
+	szExePath = TARGETDIR ^ EXEA;
+	szUpdateFolder = TARGETDIR ^ FolderA;
+	szCommandLines = CMDLINE;
+
+	CtrlSetText(szScreen, 1001, "TESTTEST");
+	Delay(2);
+	CtrlSetText(szScreen, 1001, "Test1234");
+	Delay(2);
+	// Remove GTA5.exe/ Update folder and DLC folder
+
+	DeleteFile(TARGETDIR ^ EXEA);
+
+	DeleteFile(TARGETDIR ^ EXEB);
+
+	DeleteFile(TARGETDIR ^ EXEC);
+	DeleteDir(TARGETDIR ^ FolderA, ALLCONTENTS);
+
+	// If we've installed the digital version, 
+	// manually delete all the files stored in the build data
+	if (bDigital == TRUE) then
+		Delay(5);
+		//MessageBox(szCommandLines, INFORMATION);
+		// Delete update folder
+		SdShowMsg (@ID_UNINSTALL_ERROR + FolderB, TRUE);
+		DeleteDir(TARGETDIR ^ FolderB, ALLCONTENTS);
+		// Delete file types
+		SdShowMsg (@ID_UNINSTALL_ERROR + "x64.rpf", TRUE);
+		DeleteFile(szRPFFiles);
+		SdShowMsg (@ID_UNINSTALL_ERROR + FileA, TRUE);
+		DeleteFile(TARGETDIR ^ FileA);
+		SdShowMsg (@ID_UNINSTALL_ERROR + FileB, TRUE);
+		DeleteFile(TARGETDIR ^ FileB);
+		SdShowMsg (@ID_UNINSTALL_ERROR + FileC, TRUE);
+		DeleteFile(TARGETDIR ^ FileC);
+		SdShowMsg (@ID_UNINSTALL_ERROR + FileD, TRUE);
+		DeleteFile(TARGETDIR ^ FileD);
+		SdShowMsg (@ID_UNINSTALL_ERROR + FileE, TRUE);
+		DeleteFile(TARGETDIR ^ FileE);
+		SdShowMsg (@ID_UNINSTALL_ERROR + FileF, TRUE);
+		DeleteFile(TARGETDIR ^ FileF);
+		SdShowMsg (@ID_UNINSTALL_ERROR + FileG, TRUE);
+		DeleteFile(TARGETDIR ^ FileG);
+		SdShowMsg (@ID_UNINSTALL_ERROR + FileH, TRUE);
+		DeleteFile(TARGETDIR ^ FileH);
+		SdShowMsg (@ID_UNINSTALL_ERROR + FileI, TRUE);
+		DeleteFile(TARGETDIR ^ FileI);
+		SdShowMsg (@ID_UNINSTALL_ERROR + FileJ, TRUE);
+		DeleteFile(TARGETDIR ^ FileJ);
+		SdShowMsg (@ID_UNINSTALL_ERROR + FileK, TRUE);
+		DeleteFile(TARGETDIR ^ FileK);
+		SdShowMsg (@ID_UNINSTALL_ERROR + FileL, TRUE);
+		DeleteFile(TARGETDIR ^ FileL);
+		SdShowMsg (@ID_UNINSTALL_ERROR + FileM, TRUE);
+		DeleteFile(TARGETDIR ^ FileM);
+		SdShowMsg (@ID_UNINSTALL_ERROR + FileN, TRUE);
+		DeleteFile(TARGETDIR ^ FileN);
+		SdShowMsg (@ID_UNINSTALL_ERROR + FileO, TRUE);
+		DeleteFile(TARGETDIR ^ FileO);
+		SdShowMsg (@ID_UNINSTALL_ERROR + FileP, TRUE);
+		DeleteFile(TARGETDIR ^ FileP);
+		SdShowMsg (@ID_UNINSTALL_ERROR + FileQ, TRUE);
+		DeleteFile(TARGETDIR ^ FileQ);
+		SdShowMsg (@ID_UNINSTALL_ERROR + FileR, TRUE);
+		DeleteFile(TARGETDIR ^ FileR);
+		SdShowMsg (@ID_UNINSTALL_ERROR + FileS, TRUE);
+		DeleteFile(TARGETDIR ^ FileS);
+		SdShowMsg (@ID_UNINSTALL_ERROR + FileT, TRUE);
+		DeleteFile(TARGETDIR ^ FileT);
+		SdShowMsg (@ID_UNINSTALL_ERROR + FileU, TRUE);
+		DeleteFile(TARGETDIR ^ FileU);
+		SdShowMsg (@ID_UNINSTALL_ERROR + FileV, TRUE);
+		DeleteFile(TARGETDIR ^ FileV);
+		SdShowMsg (@ID_UNINSTALL_ERROR + FileW, TRUE);
+		DeleteFile(TARGETDIR ^ FileW);
+		SdShowMsg (@ID_UNINSTALL_ERROR + FileX, TRUE);
+		DeleteFile(TARGETDIR ^ FileX);
+		SdShowMsg (@ID_UNINSTALL_ERROR + FileY, TRUE);
+		DeleteFile(TARGETDIR ^ FileY);
+		SdShowMsg (@ID_UNINSTALL_ERROR + FileZ, TRUE);
+		DeleteFile(TARGETDIR ^ FileZ);
+		SdShowMsg ("", FALSE);
+	endif;
+	bDone = TRUE;
+endif;
+
+nControl = WaitOnDialog(szScreen);
+
+switch(nControl)
+	case DLG_INIT:
+		hwndDlg = CmdGetHwndDlg(szScreen);
+		SetWindowText(hwndDlg, @ID_WINDOWHEADERTITLE);
+		bInt = TRUE;
+	case BUTTON_NEXT:
+		bDone = TRUE;
+	case BUTTON_OK:
+		bDone = TRUE;
+	case 2:
+	    OnCanceling();
+	case BUTTON_CANC:
+		OnCanceling();
+	case BUTTON_CLOSE:
+		OnCanceling();
+	case 252:
+		OnAbort();
+		abort;
+	case BUTTON_MINIMIZE:
+		hwndDlg = CmdGetHwndDlg(szScreen);
+		ShowWindow(hwndDlg, SW_MINIMIZE);
+endswitch;
+endwhile;
+
+EndDialog(szScreen);
+ReleaseDialog(szScreen);
+return nControl;
+end;
+
+
+
+//=========================
+// Custom Feature SCREEN
+//=========================
+prototype DLG_FeatureDialog(STRING, STRING, STRING, STRING); 
+
+function  DLG_FeatureDialog(szTitle, szMsg, svDir, szComponents)
+    string  szDlg, szFreeSpace, szReqSpace, szTemp, szSpaceFree, szSpaceNeeded, sFeature, sFeatureEX, szTargetPath, szInstallDir;
+    number  nId, nTemp, nComponentView, nSdDialog, nTotalReqSize, nNeeded, nTotal, nFeature, nlines, i, nResult, nvSize;
+	number nFreeSpace;    
+    HWND    hwndDlg, hwndListBox;
+    BOOL    bDone, bChange;
+	LIST	fList;
+	HWND hFont1, hFont2, hFont3, hFont4;
+	HWND hwndItem;
+	string szUrl;
+begin
+
+	
+	ShortcutOptionTicked = TRUE;
+    szDlg     = "SdCusFeature";//SD_DLG_COMPONENTDIALOG;
+    nSdDialog = SD_NDLG_COMPONENTDIALOG;
+
+	szUrl = "[html]<style type=\"text/css\">html, body { padding:0; margin:0; background-color:ButtonFace;}  * {font-size: 8pt; font-family: \"MS Sans Serif\";}</style>" +
+	"<a href=\"http://support.rockstargames.com/\">http://support.rockstargames.com/</a>";
+	//CtrlSetText(szDlg, 1403, "[html]<style type=\"text/css\">html, body { padding:0; margin:0; background-color:ButtonFace;}  * {font-size: 8pt; font-family: \"MS Sans Serif\";}</style>" +
+	//"<a href=\"http://support.rockstargames.com/\">http://support.rockstargames.com/</a>"); 
+
+
+    // record data produced by this dialog
+    if(MODE=SILENTMODE) then
+        SdMakeName( szAppKey, szDlg, szTitle, nSdComponentDialog );
+        SilentReadData( szAppKey, "Result", DATA_NUMBER, szTemp, nId );
+        if((nId != BACK) && (nId != CANCEL)) then
+            SilentReadData( szAppKey, "Component", DATA_COMPONENT, szComponents, nTemp );
+            SilentReadData( szAppKey, "szDir", DATA_STRING, svDir, nTemp );
+        endif;
+        return nId;
+    endif;
+
+    StrTrim(svDir);
+
+    // ensure general initialization is complete
+    if(!bSdInit) then
+        SdInit();
+    endif;
+
+    if(EzDefineDialog( szDlg, ISUSER, szDlg, SD_NDLG_COMPONENTDIALOG ) = DLG_ERR) then
+        return -1;
+    endif;
+    
+    CtrlSetText(szDlg, 1403, "HELP PLEASE");
+
+    
+	hFont1 = GetFont("Arial", 11, STYLE_BOLD);
+	hFont2 = GetFont("Arial", 9, STYLE_NORMAL);
+	hFont3 = GetFont("Arial", 10, STYLE_NORMAL);
+	hFont4 = GetFont("Arial", 10, STYLE_ITALIC);
+
+
+    // Loop in dialog until the user selects a standard button
+    bDone = FALSE;
+
+    while (!bDone)
+
+        nId = WaitOnDialog( szDlg );
+
+        switch (nId)
+
+        case DLG_INIT:
+
+
+			CtrlSetFont(szDlg, hFont1, 110);
+			CtrlSetFont(szDlg, hFont2, 100);
+			CtrlSetFont(szDlg, hFont4, SPACEMESSAGE);
+			CtrlSetFont(szDlg, hFont2, 715);
+			CtrlSetFont(szDlg, hFont2, 1400);
+			CtrlSetFont(szDlg, hFont3, BUTTON_NEXT);
+			CtrlSetFont(szDlg, hFont3, BUTTON_CANC);
+			hwndDlg = CmdGetHwndDlg(szDlg);
+			SetWindowText(hwndDlg, @ID_WINDOWHEADERTITLE);
+			
+
+		
+            if( szMsg != "" ) then
+                SdSetStatic( szDlg, SD_COMPONENT_MSG, szMsg );
+            endif;
+
+            CtrlSetText( szDlg, 0x80000000 | SD_STA_DESTDIR, svDir );
+
+            hwndDlg = CmdGetHwndDlg( szDlg );
+            SdGeneralInit( szDlg, hwndDlg, STYLE_NORMAL, szSdProduct );
+
+            SdSetDlgTitle(szDlg, hwndDlg, szTitle);
+
+            nComponentView =  SdCreateComponentView( hwndDlg, SD_LISTBOX, szComponents, svDir );
+            if(!nComponentView) then
+                SdError( -1, "SdCusFeature" );
+                nId = -1;
+                bDone = TRUE;
+            endif;
+
+            ComponentViewRefresh( nComponentView, 0 );
+
+            hwndListBox = CtrlGetDlgItem("",  hwndDlg, SD_LISTBOX );
+            SetFocus( hwndListBox );
+            
+			szSpaceNeeded = "60";
+			nNeeded = GetDiskSpaceEx(svDir, GBYTES);
+			nFreeSpace = nNeeded;
+			nNeeded = NumToStr(szSpaceFree, nNeeded);
+			
+			if (SELECTED_LANGUAGE == 2052) then
+				CtrlSetText("SdCusFeature", SPACEMESSAGE, @ID_FEATURE_REQUIRE_GB + szSpaceNeeded + @ID_FEATURE_REQUIREENDGB + " " + @ID_FEATURE_FREE_GB + szSpaceFree + @ID_FEATURE_FREEENDGB);
+			else
+				CtrlSetText("SdCusFeature", SPACEMESSAGE, szSpaceNeeded + " " + @ID_FEATURE_REQUIRE_GB + szSpaceFree + " " + @ID_FEATURE_FREE_GB);
+			endif;
+			
+			CtrlSetText("SdCusFeature", 1403, svDir);
+			nResult = CtrlSetState(szDlg, 1400, BUTTON_CHECKED);
+			
+			szTargetPath = TARGETDIR;
+		    szInstallDir = TARGETDISK;
+		    
+
+        case SD_PBUT_CHANGEDIR:
+
+			//FileBrowseDlg(svDirLoc,512,"All Files(*.*)*.txt","Select File", "C:\\", FALSE,ListCreate(STRINGLIST),FALSE);
+            SelectDirNoLog( "", "", svDir, TRUE );	
+			//SelectDirEx("", "", "", "", BIF_EDITBOX, svDir);
+            CtrlSetText( szDlg, 0x80000000 | SD_STA_DESTDIR, svDir );
+            CtrlSetText("SdCusFeature", 1403, svDir);
+			szSpaceNeeded = "60";
+			nNeeded = GetDiskSpaceEx(svDir, GBYTES);
+			nFreeSpace = nNeeded;
+			nNeeded = NumToStr(szSpaceFree, nNeeded);
+			
+			//MessageBox(SELECTED_LANGUAGE, INFORMATION);
+			if (SELECTED_LANGUAGE == 2052) then
+				CtrlSetText("SdCusFeature", SPACEMESSAGE, @ID_FEATURE_REQUIRE_GB + szSpaceNeeded + @ID_FEATURE_REQUIREENDGB + " " + @ID_FEATURE_FREE_GB + szSpaceFree + @ID_FEATURE_FREEENDGB);
+			else
+				CtrlSetText("SdCusFeature", SPACEMESSAGE, szSpaceNeeded + " " + @ID_FEATURE_REQUIRE_GB + szSpaceFree + " " + @ID_FEATURE_FREE_GB);
+			endif;
+			
+			// Set the target directory to the dir selected by the user.
+			TARGETDIR = svDir;
+			//TARGETDISK = svDir;
+			
+		    szTargetPath = TARGETDIR;
+		    szInstallDir = TARGETDISK;
+
+			
+			ComponentGetTotalCost(MEDIA, svDir, nTotalReqSize);
+			if (nTotalReqSize >= 0) then 
+				DiskSizeToStr(nTotalReqSize, szReqSpace);
+				SetWindowText(GetDlgItem(hwndDlg, SD_SPACEREQ), szReqSpace);
+            endif;
+            
+            CtrlGetText( szDlg, SD_SPACEREQ, szReqSpace );
+            ComponentViewSetInfo( nComponentView, COMPONENT_VIEW_TARGETLOCATION, 0,  svDir );
+            ComponentViewRefresh( nComponentView, 0 );
+        
+        case SD_TEXTBOXCHANGED:
+        
+			CtrlGetText("SdCusFeature", 1403, svDir);
+			CtrlSetText( szDlg, 0x80000000 | SD_STA_DESTDIR, svDir );
+
+			szSpaceNeeded = "60";
+			nNeeded = GetDiskSpaceEx(svDir, GBYTES);
+			nFreeSpace = nNeeded;
+			nNeeded = NumToStr(szSpaceFree, nNeeded);
+			
+			if (SELECTED_LANGUAGE == 2052) then
+				CtrlSetText("SdCusFeature", SPACEMESSAGE, @ID_FEATURE_REQUIRE_GB + szSpaceNeeded + @ID_FEATURE_REQUIREENDGB + " " + @ID_FEATURE_FREE_GB + szSpaceFree + @ID_FEATURE_FREEENDGB);
+			else
+				CtrlSetText("SdCusFeature", SPACEMESSAGE, szSpaceNeeded + " " + @ID_FEATURE_REQUIRE_GB + szSpaceFree + " " + @ID_FEATURE_FREE_GB);
+			endif;	
+			
+			// Set the target directory to the dir selected by the user.
+			TARGETDIR = svDir;
+			//TARGETDISK = svDir;
+			
+		    szTargetPath = TARGETDIR;
+		    szInstallDir = TARGETDISK;
+
+			
+			ComponentGetTotalCost(MEDIA, svDir, nTotalReqSize);
+			if (nTotalReqSize >= 0) then 
+				DiskSizeToStr(nTotalReqSize, szReqSpace);
+				SetWindowText(GetDlgItem(hwndDlg, SD_SPACEREQ), szReqSpace);
+            endif;
+            
+            CtrlGetText( szDlg, SD_SPACEREQ, szReqSpace );
+            ComponentViewSetInfo( nComponentView, COMPONENT_VIEW_TARGETLOCATION, 0,  svDir );
+            ComponentViewRefresh( nComponentView, 0 );
+
+        case SD_PBUT_DISKSPACE:
+
+            CtrlGetText( szDlg, SD_SPACEAVI, szFreeSpace );
+            CtrlGetText( szDlg, SD_SPACEREQ, szReqSpace );
+            SdDiskSpace( svDir, szFreeSpace, szReqSpace, bChange );
+
+            if( bChange = TRUE ) then
+                CtrlSetText( szDlg, 0x80000000 | SD_STA_DESTDIR, svDir );
+                CtrlSetText( szDlg, SD_SPACEAVI, szFreeSpace );
+                CtrlGetText( szDlg, SD_SPACEREQ, szReqSpace );
+
+                ComponentViewSetInfo( nComponentView, COMPONENT_VIEW_TARGETLOCATION, 0,  svDir );
+                ComponentViewRefresh( nComponentView, 0 );
+
+            endif;
+
+        case SD_PBUT_OK:
+
+			szSpaceNeeded = "60";
+			nNeeded = GetDiskSpaceEx(svDir, GBYTES);
+			nFreeSpace = nNeeded;
+			
+            if( StrCompare(svDir, "") && !SdComponentDlgCheckSpace( szComponents, szDlg, svDir ) ) then
+                MessageBox( szSdStr_NotEnoughSpace, WARNING );
+            elseif (nFreeSpace < 60) then
+				MessageBox( szSdStr_NotEnoughSpace, WARNING );
+			else
+                nId   = OK;
+                bDone = TRUE;
+            endif;
+            
+		case SHORTCUTOPTION:
+		
+			if(CtrlGetState( szDlg, SHORTCUTOPTION) = BUTTON_CHECKED) then
+                ShortcutOptionTicked = TRUE;
+            else    
+				ShortcutOptionTicked = FALSE;
+            endif;
+	
+        case BACK:
+
+            nId    = BACK;
+            bDone  = TRUE;
+
+        case DLG_CLOSE:
+
+            SdCloseDlg( hwndDlg, nId, bDone );
+
+		case BUTTON_CANC:
+			OnCanceling();
+			
+		case BUTTON_CLOSE:
+			OnCanceling();
+			
+		case BUTTON_MINIMIZE:
+			hwndDlg = CmdGetHwndDlg(szDlg);
+			ShowWindow(hwndDlg, SW_MINIMIZE);
+
+		
+        default:
+			
+
+
+
+            // check standard handling
+            if(SdIsStdButton( nId ) && SdDoStdButton( nId )) then
+                bDone = TRUE;
+            endif;
+
+        endswitch;
+
+    endwhile;
+
+    EndDialog( szDlg );
+    ReleaseDialog( szDlg );
+    ComponentViewDestroy( nComponentView );
+    SdUnInit();
+
+    // record data produced by this dialog
+    if(MODE=RECORDMODE) then
+        SdMakeName( szAppKey, szDlg, szTitle, nSdComponentDialog );
+        SilentWriteData( szAppKey, "szDir", DATA_STRING, svDir, nTemp );
+        SilentWriteData( szAppKey, "Component", DATA_COMPONENT, szComponents, nTemp );
+        SilentWriteData( szAppKey, "Result", DATA_NUMBER, "", nId );
+    endif;
+
+    return nId;
+
+end;
+
+
+//=========================
+// Custom Finish Screen
+//=========================
+prototype DLG_FinishScreen(STRING, STRING, STRING, BOOL); 
+
+// Category Dialog Source
+// Event SdFinish
+// SdFinish -----------------------------------------------------------------
+function  DLG_FinishScreen( szTitle, szMsg, szMsg2, bUninstall)
+    string  szDlg, szTemp;
+    number  nId, list, nSdDialog;
+    BOOL    bDone;
+    HWND    hwndDlg, hwndRbut, hwndFbut;
+    HWND hFont1, hFont2, hFont3;
+    number nRegType, nValue, nvSize, nvRegSize, nNumberOfPrograms;
+	string szValue, szRegValue;
+begin
+
+    szDlg     = "SdCusFinish";
+    nSdDialog = SD_NDLG_FINISH;
+    
+	hFont1 = GetFont("Arial", 11, STYLE_BOLD);
+	hFont2 = GetFont("Arial", 9, STYLE_NORMAL);
+	hFont3 = GetFont("Arial", 10, STYLE_NORMAL);
+
+    // record data produced by this dialog
+    if(MODE=SILENTMODE) then
+        SdMakeName( szAppKey, szDlg, szTitle, nSdFinish );
+        SilentReadData( szAppKey, "Result", DATA_NUMBER, szTemp, nId );
+        return nId;
+    endif;
+
+    // ensure general initialization is complete
+    if(!bSdInit) then
+        SdInit();
+    endif;
+
+    if(EzDefineDialog( szDlg, ISUSER, szDlg, 0) = DLG_ERR) then
+        return -1;
+    endif;
+
+    // Loop in dialog until the user selects a standard button
+    Disable( BACKBUTTON );
+    Disable( CANCELBUTTON );
+    bDone = FALSE;
+
+    while (!bDone)
+
+        nId = WaitOnDialog( szDlg );
+
+        switch (nId)
+     
+        case DLG_INIT:
+
+
+			CtrlSetFont(szDlg, hFont1, 1022);
+			CtrlSetFont(szDlg, hFont2, 1023);
+			CtrlSetFont(szDlg, hFont2, 1024);
+			
+			
+            hwndDlg = CmdGetHwndDlg( szDlg );
+
+
+            if(szMsg != "") then
+                SdSetStatic( szDlg, 1022, szMsg );
+            endif;
+
+            if(szMsg2 != "") then
+                SdSetStatic( szDlg, 1023, szMsg2 );
+            endif;
+
+            // general initialization
+            SdGeneralInit( szDlg, hwndDlg, 0, szSdProduct );
+
+            hwndDlg = CmdGetHwndDlg(szDlg);
+			SetWindowText(hwndDlg, @ID_WINDOWHEADERTITLE);
+
+        case SD_PBUT_CONTINUE:     // Finish button
+
+            nId   = NEXT;
+            bDone = TRUE;
+			
+			// Check if we need to uninstall the social club
+			/*if (bUninstall = TRUE) then
+			nRegType = REGDB_STRING;	
+			RegDBSetDefaultRoot(HKEY_LOCAL_MACHINE);
+
+				if ( RegDBKeyExist (ROOT_REG_PATH)) then 
+					RegDBGetKeyValueEx(ROOT_REG_PATH, INSTALL_NUM_APPS_NAME, nRegType, szRegValue, nvSize);
+					StrToNum(nNumberOfPrograms, szRegValue);
+					// If we dont' have any programs installed. 
+					// check if steam versions of R* games installed.
+					if (nNumberOfPrograms <= 0) then
+					endif;
+				endif;
+			endif;*/
+
+        case BACK:
+
+            nId = BACK; // should be disabled
+
+        case DLG_ERR:
+
+            SdError( -1, szDlg );
+            nId   = -1;
+            bDone = TRUE;
+
+		case BUTTON_CANC:
+			OnCanceling();
+			
+		case BUTTON_CLOSE:
+			
+			bDone = TRUE;
+			
+		case BUTTON_MINIMIZE:
+			hwndDlg = CmdGetHwndDlg(szDlg);
+			ShowWindow(hwndDlg, SW_MINIMIZE);
+
+        default:
+
+            // check standard handling
+            if(SdIsStdButton( nId ) && SdDoStdButton( nId )) then
+                bDone = TRUE;
+            endif;
+
+        endswitch;
+
+    endwhile;
+
+    // Cleanup Dialog
+    EndDialog( szDlg );
+    ReleaseDialog( szDlg );
+    SdUnInit();
+    Enable( BACKBUTTON );
+    Enable( CANCELBUTTON );
+
+    // record data produced by this dialog
+    if(MODE=RECORDMODE) then
+        SdMakeName( szAppKey, szDlg, szTitle, nSdFinish );
+        SilentWriteData( szAppKey, "Result", DATA_NUMBER, "", nId );
+    endif;
+
+    return nId;
+
+end;
+
+// Custom on cancel feature. 
+// stops finished screen appearing. 
+function OnCanceling()
+begin
+
+SetDialogTitle(DLG_ASK_YESNO, @ID_CANCELSETUPPOPUPHEADER);
+
+if (YES = AskYesNo(@ID_CANCELSETUPPOPUP, YES)) then 
+	OnAbort();
+	abort;
+endif;
+end;
+
+
+prototype DLG_CusWelcomeMaint(STRING, STRING, NUMBER); 
+
+// Category Dialog Source
+// Event SdWelcomeMaint
+// SdWelcomeMaint -----------------------------------------------------------
+function  DLG_CusWelcomeMaint(szTitle, szMsg, nType)
+    string  szDlg, szTemp, szType;
+    number  nId, nTemp, nSdDialog;
+    HWND    hwndDlg;
+    BOOL    bDone;
+    HWND hFont1, hFont2, hFont3;
+begin
+
+    szDlg     = "SdCustMaint";
+    nSdDialog = 0;//;
+
+
+hFont1 = GetFont("Arial", 11, STYLE_BOLD);
+hFont2 = GetFont("Arial", 9, STYLE_NORMAL);
+hFont3 = GetFont("Arial", 10, STYLE_NORMAL);
+
+    // record data produced by this dialog
+    if(MODE=SILENTMODE) then
+        SdMakeName( szAppKey, szDlg, szTitle, nSdWelcomeMaint );
+        SilentReadData( szAppKey, "Result", DATA_NUMBER, szTemp, nId );
+        return nId;
+    endif;
+
+    // ensure general initialization is complete
+    if(!bSdInit) then
+        SdInit();
+    endif;
+
+    if(EzDefineDialog( szDlg, ISUSER, szDlg, 0 ) = DLG_ERR) then
+        return -1;
+    endif;
+
+    // Loop in dialog until the user selects a standard button
+    bDone = FALSE;
+
+    while (!bDone)
+
+        nId = WaitOnDialog( szDlg );
+
+        switch (nId)
+
+        case DLG_INIT:
+
+
+			CtrlSetFont(szDlg, hFont1, 39);
+			CtrlSetFont(szDlg, hFont2, 302);
+			CtrlSetFont(szDlg, hFont2, 303);
+			CtrlSetFont(szDlg, hFont2, 37);
+			CtrlSetFont(szDlg, hFont2, 38);
+
+            if( szMsg != "" ) then
+                SdSetStatic( szDlg, SD_STA_MSG, szMsg );
+            endif;
+
+            hwndDlg = CmdGetHwndDlg( szDlg );
+            SdGeneralInit( szDlg, hwndDlg, 0, szSdProduct );
+
+            SdSetDlgTitle(szDlg, hwndDlg, szTitle);
+			
+            CtrlSetState(szDlg, nType, BUTTON_CHECKED);
+            SetFocus(CtrlGetDlgItem("", CmdGetHwndDlg(SD_DLG_WELCOMEMAINT), nType));
+            
+            CtrlSetFont(szDlg, hFont3, BUTTON_NEXT);
+			CtrlSetFont(szDlg, hFont3, BUTTON_CANC);
+			hwndDlg = CmdGetHwndDlg(szDlg);
+			SetWindowText(hwndDlg, @ID_WINDOWHEADERTITLE);
+        case DLG_ERR:
+
+            SdError( -1, "SdCusMaint" );
+            nId   = -1;
+            bDone = TRUE;
+
+        case DLG_CLOSE:
+
+            SdCloseDlg( hwndDlg, nId, bDone );
+
+        case BACK:
+
+            nId   = BACK;
+            bDone = TRUE;
+
+        case SD_PBUT_CONTINUE:
+
+            /*if( BUTTON_CHECKED = CtrlGetState( szDlg, SD_RADIO_REPAIR ) ) then
+                nId = REPAIR;
+            else*/
+            if( BUTTON_CHECKED = CtrlGetState( szDlg, SD_RADIO_REPAIR ) ) then
+                nId = REPAIR;
+            elseif( BUTTON_CHECKED = CtrlGetState( szDlg, SD_RADIO_REMOVEALL ) ) then
+                nId = REMOVEALL;
+            endif;
+
+            bDone = TRUE;
+            
+		case BUTTON_CANC:
+			OnCanceling();
+			
+		case BUTTON_CLOSE:
+			OnCanceling();
+			
+		case BUTTON_MINIMIZE:
+			hwndDlg = CmdGetHwndDlg(szDlg);
+			ShowWindow(hwndDlg, SW_MINIMIZE);
+
+        default:
+
+            // check standard handling
+            if(SdIsStdButton( nId ) && SdDoStdButton( nId )) then
+                bDone = TRUE;
+            elseif( nId >= 101 && nId <= 199 ) then
+                bDone = TRUE;
+            endif;
+
+        endswitch;
+
+    endwhile;
+
+    // Cleanup Dialog
+    EndDialog( szDlg );
+    ReleaseDialog( szDlg );
+    SdUnInit();
+
+    // record data produced by this dialog
+    if(MODE=RECORDMODE) then
+        SdMakeName( szAppKey, szDlg, szTitle, nSdWelcomeMaint );
+        SilentWriteData( szAppKey, "Result", DATA_NUMBER, "", nId );
+    endif;
+
+    return nId;
+
+end;
+
+
+prototype DLG_SdLicense2Ex(STRING, STRING, STRING, STRING, BOOL, BOOL);
+
+// Category Dialog Source
+// Event SdLicense2Ex
+// SdLicense2Ex -----------------------------------------------------------
+function  DLG_SdLicense2Ex( szTitle, szOpt1, szOpt2, szLicenseFile, bLicenseAccepted, bRtf )
+    string  szDlg, szTemp, szFinalFile;
+    number  nId, list, nValue1, nValue2, nSdDialog;
+    HWND    hwndDlg, hwndNext, hEdit;
+    BOOL    bDone;
+    HWND hFont1, hFont2, hFont3;
+begin
+
+hFont1 = GetFont("Arial", 11, STYLE_BOLD);
+hFont2 = GetFont("Arial", 9, STYLE_NORMAL);
+hFont3 = GetFont("Arial", 10, STYLE_NORMAL);
+
+
+
+    if( bRtf ) then
+        szDlg     = "SdCusLicense";
+        nSdDialog = SD_NDLG_LICENSE2_RTF;
+    else
+        szDlg     = "SdCusLicense";
+        nSdDialog = SD_NDLG_LICENSE2;
+    endif;
+
+    // record data produced by this dialog
+    if(MODE=SILENTMODE) then
+        if( bRtf ) then
+            SdMakeName( szAppKey, szDlg, szTitle, nSdLicense2Rtf );
+        else
+            SdMakeName( szAppKey, szDlg, szTitle, nSdLicense2 );
+        endif;
+        SilentReadData( szAppKey, "Result", DATA_NUMBER, szTemp, nId );
+        return nId;
+    endif;
+
+    // Determine license file location. Check path for UNC or disk id
+    szFinalFile = SUPPORTDIR ^ szLicenseFile;
+    if(StrLengthChars(szLicenseFile) > 2) then
+        nValue1 = szLicenseFile[0];
+        nValue2 = szLicenseFile[1];
+        switch (nValue2)
+
+        case 58: // colon
+
+            if( ((nValue1 >= 'a') && (nValue1 <= 'z')) ||
+                ((nValue1 >= 'A') && (nValue1 <= 'Z')) ) then
+                szFinalFile = szLicenseFile; // path contains drive-path-file
+            endif;
+
+        case 92: // slash
+
+            if(nValue1 = 92) then
+                szFinalFile = szLicenseFile; // path is UNC
+            endif;
+
+        endswitch;
+
+    endif;
+
+    // ensure general initialization is complete
+    if(!bSdInit) then
+        SdInit();
+    endif;
+
+    if(EzDefineDialog( szDlg, ISUSER, szDlg, 0  ) = DLG_ERR) then
+        return -1;
+    endif;
+
+    // Loop in dialog until the user selects a standard button
+    bDone = FALSE;
+
+    while (!bDone)
+
+        nId = WaitOnDialog( szDlg );
+
+        switch (nId)
+
+        case DLG_INIT:
+
+			CtrlSetFont(szDlg, hFont1, 110);
+			CtrlSetFont(szDlg, hFont2, 100);
+			CtrlSetFont(szDlg, hFont3, BUTTON_NEXT);
+			CtrlSetFont(szDlg, hFont3, BUTTON_CANC);
+			hwndDlg = CmdGetHwndDlg(szDlg);
+			SetWindowText(hwndDlg, @ID_WINDOWHEADERTITLE);
+
+            if(szOpt1 != "") then
+                SdSetStatic( szDlg, SD_RADIO_LICENSE_ACCEPT, szOpt1);
+            endif;
+
+            if(szOpt2 != "") then
+                SdSetStatic( szDlg, SD_RADIO_LICENSE_NOT_ACCEPT, szOpt2);
+            endif;
+
+            hwndDlg = CmdGetHwndDlg( szDlg );
+            hwndNext = CtrlGetDlgItem("",  hwndDlg, NEXT );
+            SdGeneralInit( szDlg, hwndDlg, 0, szSdProduct );
+
+            SdSetDlgTitle(szDlg, hwndDlg, szTitle); 
+          
+            if(bLicenseAccepted) then
+                CtrlSetState(szDlg, SD_RADIO_LICENSE_ACCEPT, BUTTON_CHECKED);
+                SetFocus(CtrlGetDlgItem("", CmdGetHwndDlg(szDlg), SD_RADIO_LICENSE_ACCEPT));                  
+            else
+                CtrlSetState(szDlg, SD_RADIO_LICENSE_NOT_ACCEPT, BUTTON_CHECKED);
+                SetFocus(CtrlGetDlgItem("", CmdGetHwndDlg(szDlg), SD_RADIO_LICENSE_NOT_ACCEPT));            
+            endif;
+
+            //EnableWindow( hwndNext, CtrlGetState(szDlg, SD_RADIO_LICENSE_ACCEPT) = BUTTON_CHECKED );
+
+            // Allow up to 64K license file.
+            // (This is the maximum supported by the control.)
+            if( bRtf ) then
+                hEdit = CtrlGetDlgItem("", hwndDlg, SD_MULTEDIT_FIELD1);
+                SendMessage( hEdit, EM_EXLIMITTEXT, 0, 0xffffff );
+            endif;
+          
+            // set agreement multi-line edit field
+            list = ListCreate( STRINGLIST );
+            if(!ListReadFromFile( list, szFinalFile )) then
+                CtrlSetMLEText( szDlg, SD_MULTEDIT_FIELD1, list );
+            endif;
+            ListDestroy( list );
+
+            //ScrollBar Refresh Fix for XP        
+            if( bRtf ) then
+                hEdit = CtrlGetDlgItem("", hwndDlg, SD_MULTEDIT_FIELD1); 
+                SendMessage(hEdit, EM_SCROLL, SB_LINEDOWN, 0);
+                SendMessage(hEdit, EM_SCROLL, SB_LINEUP, 0);
+            endif;  
+
+        case SD_RADIO_LICENSE_ACCEPT:
+
+            EnableWindow( hwndNext, CtrlGetState(szDlg, SD_RADIO_LICENSE_ACCEPT) = BUTTON_CHECKED );
+
+        case SD_RADIO_LICENSE_NOT_ACCEPT:
+
+            EnableWindow( hwndNext, CtrlGetState(szDlg, SD_RADIO_LICENSE_ACCEPT) = BUTTON_CHECKED );
+
+        case SD_PBUT_PRINT:
+
+            PrintFile( szFinalFile );
+
+        case BUTTON_NEXT:
+
+            nId   = NEXT;
+            bDone = TRUE;
+
+        case BACK:
+
+            nId    = BACK;
+            bDone  = TRUE;
+
+        case DLG_ERR:
+
+            SdError( -1, szDlg );
+            nId   = -1;
+            bDone = TRUE;
+
+        case DLG_CLOSE:
+
+            SdCloseDlg( hwndDlg, nId, bDone );
+
+        default:
+
+            // check standard handling
+            if(SdIsStdButton( nId ) && SdDoStdButton( nId )) then
+                bDone = TRUE;
+            endif;
+
+        endswitch;
+
+    endwhile;
+
+    // Cleanup Dialog
+    EndDialog( szDlg );
+    ReleaseDialog( szDlg );
+    SdUnInit();
+
+    // record data produced by this dialog
+    if(MODE=RECORDMODE) then
+        if( bRtf ) then
+            SdMakeName( szAppKey, szDlg, szTitle, nSdLicense2Rtf );
+        else
+            SdMakeName( szAppKey, szDlg, szTitle, nSdLicense2 );
+        endif;
+        SilentWriteData( szAppKey, "Result", DATA_NUMBER, "", nId );
+    endif;
+
+    return nId;
+
+end;
+
+
+
+prototype DLG_SdCusFinishReboot(STRING, STRING, NUMBER, STRING, BOOL);
+
+
+// Category Dialog Source
+// Event SdFinishReboot
+// SdFinishReboot -----------------------------------------------------------
+function  DLG_SdCusFinishReboot( szTitle, szMsg, nDefOption, szMsg2, nReserved )
+    string  szDlg, szTemp;
+    number  nId, list, nType, nOS, nResult, nSdDialog, nChoice;
+    HWND    hwndRbut, hwndDlg;
+    BOOL    bDone;
+    HWND hFont1, hFont2, hFont3;
+begin
+
+hFont1 = GetFont("Arial", 11, STYLE_BOLD);
+hFont2 = GetFont("Arial", 9, STYLE_NORMAL);
+hFont3 = GetFont("Arial", 10, STYLE_NORMAL);
+
+    szDlg     = "SdCusFinishReboot";
+    nSdDialog = SD_NDLG_FINISHREBOOT;
+
+    // record data produced by this dialog
+    if(MODE=SILENTMODE) then
+        SdMakeName( szAppKey, szDlg, szTitle, nSdFinishReboot );
+        SilentReadData( szAppKey, "Result", DATA_NUMBER, szTemp, nId );
+        SilentReadData( szAppKey, "BootOption", DATA_NUMBER, szTemp, nChoice );
+
+        if(nChoice = SYS_BOOTMACHINE) then
+            nResult = System( nChoice );
+
+            if(nResult < ISERR_SUCCESS) then 
+                nId = nResult; 
+            endif;
+        endif;
+
+        return nId;
+
+    endif;
+
+    // ensure general initialization is complete
+    if(!bSdInit) then
+        SdInit();
+    endif;
+
+    if(EzDefineDialog( szDlg, ISUSER, szDlg, 0 ) = DLG_ERR) then
+        return -1;
+    endif;
+
+    // Loop in dialog until the user selects a standard button
+    Disable( BACKBUTTON );
+    Disable( CANCELBUTTON );
+
+    bDone = FALSE;
+
+    while (!bDone)
+
+        nId = WaitOnDialog( szDlg );
+
+        switch (nId)
+
+        case DLG_INIT:
+
+			CtrlSetFont(szDlg, hFont1, 505);
+			CtrlSetFont(szDlg, hFont2, 506);
+			CtrlSetFont(szDlg, hFont2, 12);
+			hwndDlg = CmdGetHwndDlg(szDlg);
+			SetWindowText(hwndDlg, @ID_WINDOWHEADERTITLE);
+			
+            SdSetStatic( szDlg, 505, szTitle );
+            SdSetStatic( szDlg, 506, szMsg);
+            
+
+            hwndDlg = CmdGetHwndDlg( szDlg );
+            SdGeneralInit( szDlg, hwndDlg, 0, szSdProduct );
+
+            SdSetDlgTitle(szDlg, hwndDlg, szTitle);
+
+            // set radiobutton
+            CtrlSetState( szDlg, SD_RBUT_RESTARTMACHINE, 0 );
+            CtrlSetState( szDlg, SD_RBUT_NONE, 0 );
+            switch (nDefOption)
+        
+            case SYS_BOOTMACHINE:
+                CtrlSetState( szDlg, SD_RBUT_RESTARTMACHINE, BUTTON_CHECKED );
+                hwndRbut = CtrlGetDlgItem("",  hwndDlg, SD_RBUT_RESTARTMACHINE );
+      
+            default:
+                CtrlSetState( szDlg, SD_RBUT_NONE, BUTTON_CHECKED );
+                hwndRbut = CtrlGetDlgItem("",  hwndDlg, SD_RBUT_NONE );
+
+            endswitch;
+
+            SetFocus( hwndRbut );
+
+        case SD_PBUT_CONTINUE:     // Finish button
+
+            nId   = NEXT;
+            bDone = TRUE;
+
+            nResult = 0;
+            nChoice = NO;
+
+            if(CtrlGetState( szDlg, SD_RBUT_RESTARTMACHINE ) = BUTTON_CHECKED) then
+                nChoice = SYS_BOOTMACHINE;
+                nResult = System( SYS_BOOTMACHINE );
+
+                if(nResult < ISERR_SUCCESS) then
+                    nId = nResult;
+                else
+                    nId = WILL_REBOOT;
+                endif;
+            endif;
+
+        case SD_PBUT_BACK:
+
+            nId = BACK; // should be disabled
+
+        case DLG_ERR:
+
+            SdError( -1, szDlg );
+            nId   = -1;
+            bDone = TRUE;
+
+        case DLG_CLOSE:
+
+            SdCloseDlg( hwndDlg, nId, bDone );
+
+        default:
+
+            // check standard handling
+            if(SdIsStdButton( nId ) && SdDoStdButton( nId )) then
+                bDone = TRUE;
+            endif;
+ 
+        endswitch;
+
+    endwhile;
+
+    // Cleanup Dialog
+    EndDialog( szDlg );
+    ReleaseDialog( szDlg );
+    SdUnInit();
+    Enable( BACKBUTTON );
+    Enable( CANCELBUTTON );
+
+    // record data produced by this dialog
+    if(MODE=RECORDMODE) then
+        SdMakeName( szAppKey, szDlg, szTitle, nSdFinishReboot );
+        SilentWriteData( szAppKey, "Result", DATA_NUMBER, "", nId );
+        SilentWriteData( szAppKey, "BootOption", DATA_NUMBER, "", nChoice );
+    endif;
+
+    return nId;
+
+end;
+

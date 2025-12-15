@@ -1,0 +1,360 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE></TITLE>
+<META http-equiv=Content-Type content="text/html; charset=us-ascii">
+<META content="MSHTML 6.00.2900.2769" name=GENERATOR></HEAD>
+<BODY><B>Subject:</B> RAGE - WR155 API and other changes release notes<BR>
+<DIR>
+<P>RAGE users,</P>
+<P>Below are notes regarding API and other structural changes that are part of 
+the WR155 release of RAGE. </P>
+<P>This list is intended to capture changes that end-users of Rage should be 
+aware of &#8211; e.g. changes to </P>
+<P>API, functionality, module structure, resource versions, command-lines, code 
+semantics, supported external tools, etc.<FONT color=#0000ff> 
+</P></FONT><B><FONT face=Arial color=#000080></B></FONT><FONT face=Tahoma 
+size=2>
+<P>_____________________________________________<BR></P></FONT><B><FONT 
+face=Arial color=#0000ff>
+<P>Miscellaneous</P>
+<DIR></B></FONT><FONT face=Arial size=2>
+<P>(build) </FONT>added pharticulated to the environment variable RAGE_PH_LIBS 
+due to the fact that physics is dependent on pharticulated now</P>
+<P>(build) Check extension on each file to know whether to append C++-specific 
+options or not, instead of just checking the first file. Allows for a mix of .c 
+and .cpp files in the same library.</P>
+<P>(bink) Added the ability to change movie files without reallocating textures 
+if the texture format doesnt change.</P></DIR><B><FONT face=Arial color=#0000ff>
+<P>Tester / samples / vewiers</P>
+<DIR></B></FONT>
+<P>suite\qa\qa_aicover\qaitems.sln - See AI</P><FONT face=Arial color=#0000ff 
+size=2></DIR></FONT><B><FONT face=Arial color=#0000ff>
+<P>Tools</P>
+<DIR></B></FONT>
+<P>(devcam) </P>
+<DIR>
+<P>All triangles are rendered to the same target (used stencil buffer to prevent 
+adjacent triangles from overwritting each other)</P>
+<P>If polygon is backfaced, draw it all black</P>
+<P>Added documentation for LH dev camera</P></DIR>
+<P>(rexMax) dump the export log to the users temp folder</P>
+<P>(rexMaxToGeneric) force rex to always export without a root</P>
+<P>(rstMaxMtl) added colour picker for vector3 editing in shader</P>
+<P>(rexMaxUtility) added export of specified normals rather always recalculating 
+them from the smoothing groups</P>
+<P>(xlast2c) Added enumeration of field ids for generated schema structs.</P>
+<P>(prttools, uvatlas)</P>
+<DIR>
+<P>Smeared border is passed into the AddSmearedBorder() function instead of 
+being hardcoded to 4</P>
+<P>uvaConvolver::Blur() takes an illegalColor as a second argument. Any color in 
+the grcImage that matches illegalColor will not be used in the blur, which 
+prevents the blurring from leaking into other texture 
+charts</P></DIR></DIR><B><FONT face=Arial color=#0000ff>
+<P>ATL</P>
+<DIR></B></FONT>
+<P>(atl) Added atBinaryMap::SafeInsert and atHashedMap::SafeInsert, which will 
+return false in __DEV builds if the key is already in the map</P>
+<P>(atl) </P>
+<DIR>
+<P>atBinaryMap::SafeInsert now checks that the item to insert isn't already in 
+the map in all builds (and always runs in O(N) time)</P>
+<P>atBinaryMap::Insert still only checks for key collisions in __DEV 
+builds.</P></DIR>
+<P>(atl) base\src\atl\pool.h - In non-__FINAL builds memory is obliterated in 
+Delete()</P>
+<P>(atl) atBinaryMap::Has() and atHashedMap::Has() can now be called before 
+FinishInitialization has been called. If they are called before 
+FinishInitialization they will run in O(N) time instead of O(log N) Also, the 
+Sorted flag exists in dev and non-dev builds.</P><FONT face=Arial 
+size=2></DIR></FONT><B><FONT face=Arial color=#0000ff>
+<P>Vector</P>
+<DIR></B></FONT>
+<P>(devcam, vector, sample_grcore) </P>
+<DIR>
+<P>Added an up vector parameter to Matrix34::LookAt and Matrix34::LookDown 
+functions. This up vector is the inital world up vector, the actual matrix up 
+vector is computed in this function. The Matrix34::LookDown function now does a 
+cross product with the view vector and the passed in up vector to determine the 
+right vector. It then does another cross product with the right vector and the 
+view vector to get the actual up vector. The result is a basis matrix looking in 
+the specified direction based on the input up vector.</P>
+<P>Added support to the dev cams to use the new Matrix34 functions</P></DIR>
+<P>(vector) Added the function FromVectors that creates a quaternion that 
+represents the rotation between two vectors about the given axis.</P>
+<DIR>
+<P>// PURPOSE: Create a quaternion that represents the rotation between two 
+vectors about the given axis.<BR>// PARAMS<BR>// from - The starting 
+vector<BR>// to - The ending vector<BR>// axis - The axis of rotation<BR>// SEE 
+ALSO: FromRotation,FromEulers,FromVectors<BR>&gt; void FromVectors(const 
+Vector3&amp; from, const Vector3&amp; to, const Vector3&amp; 
+axis);</P></DIR></DIR><B><FONT face=Arial color=#0000ff>
+<P>Graphics</P>
+<DIR></B></FONT>
+<P>(grcore, sample_grcore) Moved setting of fillmode from sample framework down 
+to grcSetup so that games can use have the ability to respond to this being set 
+as well (provided the code correctly pops fill mode state if the code needs to 
+set the fillmode itself.) If grcSetup::AddWidgets() is called in your 
+application, you can now set the fill mode (this is on only if __BANK==1)</P>
+<P>(grcore, shaders) </P>
+<DIR>
+<P>Added depth texture codepath (disabled waiting for PSGL code support)</P>
+<P>Use SCE extension when loading ARGB textures so they appear correctly</P>
+<P>Fixed Z calculation on OpenGL perspective matrix (it now follows 
+gluPerspective)</P>
+<P>Float rageComputeDepth(float4 point)</P>
+<P>Takes a post transformed (clip-space) point and returns a fully transformed 
+depth value in the range of 0 to 1 regardless of the platform.</P></DIR>
+<P>(sample_rmlighting, shaders) </P>
+<DIR>
+<P>Depth Shadow Sample changes for PS3:</P>
+<DIR>
+<P>Added workaround for PSGL rendertarget Y flip bug</P>
+<P>Introduced rageComputeDepth() to convert platform specific depth values to 
+0-1</P>
+<P>Moved all linear calculations in rage_diffuse_shadow to vertex shaders</P>
+<P>Fixed minor bugs and inconsistancies in shadow sample</P></DIR></DIR>
+<P>(grcore) Changed the signature of as follows: </P>
+<DIR>
+<P>static void grcState::Dirty(bool doFlush = true);<BR>doFlush is an optional 
+parameter that controls whether a flush is done after setting all states as 
+dirty or not.</P></DIR>
+<P>(grcore) Added support for multisampled rendertargets on PC. For multisampled 
+color targets, it creates both a texture and a surface and does a StretchRect 
+during UnlockRenderTarget. Otherwise it only creates a texture as before. Note 
+that the multisample type of the color and depth targets must match, so you 
+typically need both a color and depth render target, and you need to make sure 
+lockDepth=true in LockRenderTarget.</P>
+<P>(sample_grcore) Adding -zup command line flag to switch the sample framework 
+into using the Z-Axis as the up axis.</P>
+<P>(speedtree, sample_speedtree) Added Z-up support. Note: To use the zup code 
+path in sample_speedtree_zup you need to change the UPVECTOR_POS_Y define in 
+speedtreert/UpVector.h to be UPVECTOR_POS_Z. This is required for speedtree to 
+generate trees in the correct orientation, the sample also uses this define to 
+switch setups between z and y up.</P></DIR><B><FONT face=Arial color=#0000ff>
+<P>Parser</P>
+<DIR></B></FONT>
+<P>(makeworld) Allow makeworld to parse entity.type files with LOD data.</P>
+<P>(parser) When reading arrays of numeric data, if the amount of data in the 
+file doesn't match the amount allocated, read the min of the two and initialize 
+any extra memory.<BR></P></DIR><B><FONT face=Arial color=#0000ff>
+<P>AI</P>
+<DIR></B></FONT>
+<P>(sample_aicover) Added a call to SHUTDOWN_PARSER for symmetry with 
+INIT_PARSER. sample_coverfinder didn't leak memory before because the shutdown 
+was also done by some lower level sample code.</P>
+<P>suite\qa\qa_aicover\qaitems.sln - Added a test for initializing, shutting 
+down, and updating bhCombatCoverFinder objects. The test is fairly 
+sophisticated, though really not much more than what was needed to expose a 
+bug:</P>
+<DIR>
+<P>Uses the same "world" as in sample_aicover/sample_coverfinder, loading 
+navigation, cover, and physics data.</P>
+<P>Creates a number of bhCombatCoverFinder objects, distributed at random 
+positions within a cube of a certain size. I'd like the positions to be on the 
+nav mesh, but they are not in this version.</P>
+<P>Creates a number of "enemies", basically more random positions.</P>
+<P>Sets up a number of different states that each bhCombatCoverFinder object can 
+be in, in terms of their initialization/update/shutdown process. At any given 
+update there is a random chance that it transitions to a new state, which can be 
+an adjacent one or one that has to be reached in several steps.</P>
+<P>Each cover finder gets assigned a number of enemies.</P>
+<P>There is a random chance that each cover finder s witches to (partially) 
+other enemies.</P>
+<P>The cover finders get updated, which includes both line-of-sight tests and 
+pathfinding.</P>
+<P>The test passes after a certain number of updates have succeeded. It really 
+only fails by crashing (incl. failing asserts) at this point.</P>
+<P>This was done to track down bugs reported by Alex C in Vienna.</P></DIR>
+<P>(aicover ainav) </P>
+<DIR>
+<P>Added accessors to navLocusUnion to get the current number of children or a 
+reference to an individual child. I temporarily needed this for some test code 
+that I didn't commit, but the accessors seem reasonable to have.</P>
+<P>Added an assert to ~navLocusUnion() that basically verifies that the user 
+called ClearChildren() (or never added any). It may be more convenient for the 
+user if the destructor just called ClearChildren(), but I'm curious to see if 
+adding the assert now exposes other problems. Before, it would just delete the 
+m_Children array, potentially screwing up the reference counts of the child 
+objects.</P>
+<P>bhCombatCoverFinder::End() now calls navLevel::GetInstance().Cancel(m_Query) 
+instead of navLevel::GetInstance().m_QueryManager.QueryCancel(m_Query). I had 
+added that quite recently and probably copied the cancellation from some AI 
+behavior code that goes through navQueryManager, which bhCombatCoverFinder 
+doesn't use.</P>
+<P>Moved a call to navLocusUnion::ClearChildren() within 
+bhCombatCoverFinder::End(). This ensures that the references from navLocusUnion 
+to the navLocusPoint objects get released and prevents asserts failing when 
+destroying bhCombatCoverFinder object.</P></DIR>
+<P>(ainav ainavigation) Struct navPathObject::InternalNeighborData was changed 
+into class navPathObjectInternalNeighborData. This affects some virtual 
+functions in navPathObjects, and users need to use the accessors to get or set 
+its member variables now. Minor changes to related #includes may also be 
+necessary.</P>
+<P>(ainav ainavigation) </P>
+<DIR>
+<P>Moved two typedefs from 'ainav/pathobject.h' to 'ainav/core.h', which helps 
+to reduce some dependencies.</P>
+<P>Split off parts of 'ainav/pathobject.[h/cpp]' into new files, 
+'ainav/pathobjectiter.[h/cpp]' and 'ainav/pathobjectlink.[h/cpp]'.</P>
+<P>Revised the EKG timers for path objects a bit. There is no longer a #define 
+option to create a new page for them, they are put in a group that's disabled 
+(not at compile time) on the normal "ai Navigation" page. I also moved and 
+renamed the timers a bit to work better with recent changes.</P>
+<P>Hooked up the new EKG group to the "ai Navigation" page.</P>
+<P>Moved some code into its own function.</P></DIR></DIR><B><FONT face=Arial 
+color=#0000ff>
+<P>Networking</P>
+<DIR></B></FONT>
+<P>(net) Added definition for GetAvailablePayloadBitSize(). Previously it was 
+declared but not defined. Thanks to John Gurney for pointing this out.</P>
+<DIR>
+<P>WriteBuf() now returns the number of bytes written.</P>
+<P>WriteBits() now returns the number of bits written.</P></DIR>
+<P>(net) Added operator==()<BR>Added NET_ADDR_FOR_PRINTF macro that generates 
+the var args that can be used to match up the printf format: "%d.%d.%d.%d:%d", 
+which corresponds to the 4 octet ip address plus port number.</P>
+<P>(net) Replaced instances of NET_IP_FOR_PRINTF macro with NET_ADDR_FOR_PRINTF 
+macro.</P>
+<P>(net) Internally generated messages (s/a netDropMessage, netOpenMessage, 
+etc.) now contain the word "Notify", as in netNotifyDropMessage, 
+netNotifyOpenMessage, etc. "Notify" was added to each of these message types to 
+better clarify that these messages are generated internally as event 
+notifications for use by the app. </P>
+<DIR>
+<DIR><B>
+<P>API CHANGES</P></B>
+<P>Changed netDropMessage to netNotifyDropMessage<BR>Changed netOpenMessage to 
+netNotifyOpenMessage<BR>Changed netCloseMessage to 
+netNotifyCloseMessage<BR>Changed netKillMessage to 
+netNotifyKillMessage</P></DIR></DIR>
+<P>(net) Added RebindAddress(). This method changes the destination IP address 
+to which all subsequent messages will be sent. This is used for session 
+migration purposes. Under Xbox Live, when migrating a session to a new host, the 
+sesssion's security attributes change, requiring a regeneration of each peer's 
+IP address.</P>
+<P>(net) Added RebindAddress(). This method changes the destination IP address 
+for the given given connection. This is used for session migration purposes. 
+Under Xbox Live, when migrating a session to a new host, the sesssion's security 
+attributes change, requiring a regeneration of each peer's IP address.</P>
+<P>(sample_net) Update to reflect renaming of netDropMessage to 
+netNotifyDropMessage.</P>
+<P>(rline) base\src\rline\rlpeerdescriptor</P>
+<DIR>
+<P>Added operator!=()</P>
+<P>Added operator&lt;() - used for sorting and inserting into 
+maps/trees</P></DIR>
+<P>(rline) base\src\rline\rlsessiondescriptor</P>
+<DIR>
+<P>Added operator!=()</P></DIR>
+<P>(rline) Added session migration.</P>
+<DIR>
+<P>The config parameter of HostCreate() has been replaced by parameters for 
+session type, number of public/private slots, schema, and flags.</P>
+<P>Added sessionType parameter to GuestCreate()</P>
+<P>The config parameter of OfflineCreate() has been replaced with parameters for 
+schema and flags.</P>
+<P>Removed CloneAsHost() and CloneAsGuest()</P>
+<P>Added Migrate()</P></DIR>
+<P>(rline) </P>
+<DIR>
+<P>Memory for an rlSchema instance is now completely self contained within the 
+rlSchema class. It is no longer necessary to allocate memory for an rlSchema 
+instance.</P>
+<P>Added rlSchema_T template. This is used to construct generic schemas from 
+concrete schemas.</P></DIR>
+<P>(snet)</P>
+<DIR>
+<P>Added clean host migration.</P>
+<P>Refactored some functionality into new classes.</P></DIR>
+<P>(rline) removed rlSessionDescriptor::GetSuid()</P>
+<P>(snet) </P>
+<DIR>
+<P>snSessionManager::Join() now takes two extra parameters: blindData and 
+sizeofBlindData.</P>
+<P>The blind data is app-specific data sent to the host within a join request 
+and can be used by the application to make a decision to accept or deny the 
+joiner.</P><FONT face=Arial></DIR></DIR></FONT><B><FONT face=Arial 
+color=#0000ff>
+<P>Physics</P>
+<DIR></B></FONT>
+<P>(art, nmutils, rockstar, hsm, sample_naturalmotion) New drop from 
+NaturalMotion, including engine fixes as well as a new plugin, in the nmcurve 
+module.</P>
+<DIR>
+<P>_init_CurveEngine should be called now at the same time as _init_HSM, as new 
+behaviors could be using the curve plugin now.</P></DIR>
+<P>naturalmotion\src\nmcurve - Imported new curve library delivered yesterday by 
+NM. Not sure why this didn't go through yesterday, but here it is now.</P>
+<P>(veh_dyna)</P>
+<DIR>
+<P>Improved wheel isect mode: collide.</P>
+<P>Integrate wheel collision and probe modes</P>
+<P>Support material edge collisions</P>
+<P>Corrected the name/usage of PreComputeImpacts(), PreApplyImpacts()</P></DIR>
+<P>(sample_vehicle) </P>
+<DIR>
+<P>Change ShouldCompteImpacts() to PreComputeImpacts() and 
+call<BR>vehChassis::PreComputeImpacts() to handle wheel collisions, if 
+necessary.</P></DIR>
+<P>(veh_dyna) CalcWheelBounds() - Remove check for IsArticulated() which is no 
+longer necessary now that the instance is in the proper location (i.e. model 
+origin)</P>
+<P>(physics instance) </P>
+<DIR>
+<P>Removed outdated GetMaterialFromIsect() from phInst (intersections store 
+material indices now)</P>
+<P>Updated some documentation and removed some unneeded includes in 
+phInst</P></DIR>
+<P>(constraints and articulated bodies)</P>
+<DIR>
+<P>Added a page to sample_constraint with a set of objects getting large initial 
+displacements and rotations from constraints, to test teleporting a constraint 
+without teleporting the constrained object</P>
+<P>Moved articulated ponytail initialization from sample_articulated to the 
+physics demo object, and deleted the ponytail class from sample_articulated</P>
+<P>Added manual rotations to articulated bodies (RotateBody)</P>
+<P>Made articulated collider's ApplyTurn rotate the body, instead of calling the 
+base collider's ApplyTurn</P>
+<P>Added some documentation to collider and articulated collider</P>
+<P>Removed turn angle clamping from colliders</P>
+<P>Added turn computations to constraints, and made rotation constraints apply 
+direct turns on objects for angle changes beyond the maximum collision depth 
+(same thing point constraints already do for linear motion)</P>
+<P>All this is so that the articulated ponytail in Pong can be controlled by the 
+animation without single-fr ame limits on translations or rotations</P></DIR>
+<P>(contacts)</P>
+<DIR>
+<P>Added DisableImpact() to the impact/contact iterator, so derived instances 
+can cancel individual impacts in collisions (for vehicle wheels)</P>
+<P>Made RemoveContactFromGroup in the contact manager return a pointer to the 
+next contact in the group</P>
+<P>Changed ApplyLcpSolutionToPhysicsWorld in the contact manager to take the 
+contact group index instead of other group parameters, and made it disable 
+deactivated contacts</P>
+<P>(grcore) Made the overflow check void phBoundOTGrid::InitGrid (float cellDim, 
+int minX, int maxX, int minZ. Int maxZ) transparent for non debug builds (the 
+additional checking code is now wrapped completely within the 
+assert)</P></DIR></DIR><B><FONT face=Arial color=#0000ff>
+<P>Terrain</P>
+<DIR></B></FONT>
+<P>(demesh) suite\src\demesh\demesh.cpp - Added 
+deMesh::ScaleMesh</P></DIR><B><FONT face=Arial color=#0000ff>
+<P>Animation</P>
+<DIR></B></FONT>
+<P>(mfruntime, mffactory)</P>
+<DIR>
+<P>Added parameter dimension scaling</P>
+<P>Fixed shootdodge sampler</P>
+<P>Added clamping to distancegrid</P>
+<P>Added more "contrast" to distancegrid image for debug purposes</P>
+<P>Refactored mfBlendDatabaseEntryType from a std::pair into a proper class</P>
+<P>Removed channeldimension from BlendDatabase</P>
+<P>Refactored K nearest neighbour searching to support blendgroups</P>
+<P>Store blendgroup with each blenddatabase entry </P>
+<P>Bumped BlendDatabase file format version to 2</P>
+<P>Fixed a bug in mfParameter::setToMin()</P>
+<P>Added ShootDodge parameter translator (currently disabled)</P>
+<P>Added ShootDodgeSimple and ShootDodgeSimple2 parameter samplers</P>
+<P>Added mfPointCloud::transform()</P>
+<P>mfRegisteredPlayback::hasTagAtU() now only checks for the tag on the 
+reference motion</P></DIR></DIR></DIR></BODY></HTML>

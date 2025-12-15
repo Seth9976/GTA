@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<client>
+  <endpoint name="ReportClient"
+            address="https://127.0.0.1:8080/VerticaService/Reports"
+            binding="webHttpBinding"
+            bindingConfiguration="defaultWebHttpsBinding"
+            contract="RSG.Statistics.Common.Vertica.ServiceContract.IReportService"
+            behaviorConfiguration="webHttp"/>
+
+  <endpoint name="DataClient"
+            address="https://127.0.0.1:8080/VerticaService/Data"
+            binding="webHttpBinding"
+            bindingConfiguration="defaultWebHttpsBinding"
+            contract="RSG.Statistics.Common.Vertica.ServiceContract.IDataService"
+            behaviorConfiguration="webHttp"/>
+</client>

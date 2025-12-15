@@ -1,0 +1,344 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE></TITLE>
+<META http-equiv=Content-Type content="text/html; charset=us-ascii">
+<META content="MSHTML 6.00.2800.1522" name=GENERATOR></HEAD>
+<BODY><B>Subject:</B> RAGE - WR144 API and other changes release notes<BR><!-- Converted from text/plain format --><FONT face=Arial 
+size=2></FONT><FONT size=2>
+<P><FONT size=3>RAGE users,</FONT></P>
+<P><FONT size=3>Below are notes regarding API and other structural changes that 
+are part of the WR144 release of RAGE.</FONT></P>
+<P><FONT size=3>This list is intended to capture changes that end-users of Rage 
+should be aware of &#8211; e.g. changes to API, module structure, resource versions, 
+command-lines, code semantics, supported external tools, etc. These notes are 
+primarily culled from the logs for release WR144 in 
+rage/qa/notes/release-wr144*.html</FONT></P></FONT><B><FONT size=2>
+<P><FONT color=#0000ff size=3>Miscellaneous </FONT></P>
+<UL></B>
+  <LI><FONT size=3>(system) Added sysBootManager::IsDebuggerPresent() - a 
+  wrapper for checking if the debugger is attached to the current application. 
+  Currently only works for PC and Xbox 360 (always returns false on Sony 
+  products for now), and always returns false on final builds.</FONT> 
+  <LI><FONT size=3>(system) Added sysPerformanceTimer class. Usefull for 
+  profiling. Currently only implemented on __WIN32 builds. This is just a simple 
+  wrapper around QueryPerformanceCounter.</FONT> 
+  <LI><FONT size=3>Consistently enforce that the heap is initialized before we 
+  allow any dynamic memory allocation (before its correctness was subject to the 
+  whims of the build system).</FONT></LI></UL><B>
+<P><FONT size=3><FONT color=#0000ff>Tester / samples</FONT> </FONT></P>
+<UL></B>
+  <LI><FONT size=3>Added test case for atQueue::Insert to testqueue.cpp. 
+  </FONT></LI></UL><B>
+<P><FONT color=#0000ff size=3>Tools </FONT></P>
+<UL></B>
+  <LI><FONT size=3>In rageToolTester, added time outs and multiple attempts to 
+  the code that grabs from CVS</FONT> 
+  <LI><FONT size=3>Refactored the tools installer so as to avoid some of the 
+  issues raised by using the MSWindows Installer</FONT> 
+  <LI><FONT size=3>New tool, animdump. See animation section.</FONT> 
+  <LI><FONT size=3>New tool, animedit. See animation section.</FONT> 
+  <LI><FONT size=3>New offline resource compiler for AI navigation data, airc. 
+  See AI section.</FONT></LI></UL><B>
+<P><FONT color=#0000ff size=3>ATL </FONT></P>
+<UL></B>
+  <LI><FONT size=3>atInBinTree: Added concept of policies to control such things 
+  as whether the tree is balanced and whether it allows duplicate keys. Allowing 
+  duplicate keys causes the tree to behave similarly to a STL multimap.</FONT> 
+  <UL>
+    <LI><FONT size=3>Added Set/GetPolicies().</FONT></LI></UL></LI></UL><B>
+<P><FONT color=#0000ff size=3>Vector </FONT></P>
+<UL></B>
+  <LI><FONT size=3>Vector3: Added a constructor that can be used to take 
+  advantage of the wasted W space in VECTORIZED_PADDING builds. This constructor 
+  takes three padded vectors as input and sets the xyz components to the w 
+  component of each passed in vector.</FONT> 
+  <UL>
+    <LI><FONT size=3>Vector3(Vector3Param vecX, Vector3Param vecY, Vector3Param 
+    vecZ);</FONT></LI></UL>
+  <LI><FONT size=3>Vector3: Added splat functions to initialize all components 
+  of one vector to a specific component of the input vector.</FONT> 
+  <UL>
+    <LI><FONT size=3>void SplatX(Vector3Param in);</FONT> 
+    <LI><FONT size=3>void SplatY(Vector3Param in);</FONT> 
+    <LI><FONT size=3>void SplatZ(Vector3Param in);</FONT> 
+    <LI><FONT size=3>void SplatW(Vector3Param in);</FONT></LI></UL>
+  <LI><FONT size=3>Vector3: Added bitwise AND, OR, and XOR functions</FONT> 
+  <UL>
+    <LI><FONT size=3>void And(Vector3Param and);</FONT> 
+    <LI><FONT size=3>void Or(Vector3Param or);</FONT> 
+    <LI><FONT size=3>void Xor(Vector3Param xor);</FONT></LI></UL>
+  <LI><FONT size=3>Vector3: Added Merge functions. MergeXY can be used to merge 
+  the x and y components of two vectors. MergeZW can be used to merge the z and 
+  w components of two vectors.</FONT> 
+  <UL>
+    <LI><FONT size=3>void MergeXY(Vector3Param vY);</FONT> 
+    <LI><FONT size=3>void MergeXY(Vector3Param vX, Vector3Param vY);</FONT> 
+    <LI><FONT size=3>void MergeZW(Vector3Param vW);</FONT> 
+    <LI><FONT size=3>void MergeZW(Vector3Param vZ, Vector3Param 
+  vW);</FONT></LI></UL></LI></UL><B>
+<P><FONT color=#0000ff size=3>Graphics </FONT></P>
+<UL></B>
+  <LI><FONT size=3>Initial checkin of shader rework; only grcore is expected to 
+  work, and unfortunately, only on Xenon at the moment. Get a blank screen on 
+  Win32PC builds for some reason. grcEffect has been fleshed out and all 
+  explicit vertex and pixel shader support has been ripped out -- everything 
+  will use an effect now for consistency.</FONT> 
+  <UL>
+    <LI><FONT size=3>This code is committed on the shader_rework branch to avoid 
+    hosing everybody while the work is in progress. Please avoid making 
+    gratuitous changes to grcore, grmodel, or rmcore if possible before I'm able 
+    to merge this back to the main trunk.</FONT> 
+    <LI><FONT size=3>The grcEffect interface has been greatly extended; all 
+    technique and variable handles will eventually originate from 
+    here.</FONT></LI></UL></LI></UL><B>
+<P><FONT color=#0000ff size=3>Parser </FONT></P>
+<UL></B>
+  <LI><FONT size=3>ConstString::operator!= will no longer compile. The 
+  ConstString::operator== would compare string contents, but if you used 
+  operator!= (which wasn't defined) the ConstString pointer values would be 
+  compared. So for now trying to use operator!= will instantiate a template that 
+  fails to compile. Instead use !(a == b) to compare string contents or 
+  (a.m_String != b.m_String) to compare pointer values. At some point in the 
+  future we'll change operator!= to one that compares string 
+  contents.</FONT></LI></UL><B>
+<P><FONT color=#0000ff size=3>RAG </FONT></P>
+<UL></B>
+  <LI><FONT size=3>New module rage/base/tools/ragUi. This is the first step in 
+  splitting rag into rag and ragUi modules. ragUi will be a dll containing many 
+  of the controls that rag uses. By making it a seperate dll we can use those 
+  controls from other tools as well.</FONT> 
+  <LI><FONT size=3>Added two new WIP ragUi controls:</FONT> 
+  <UL>
+    <LI><FONT size=3>ControlFile - a control for selecting a file</FONT> 
+    <LI><FONT size=3>ControlPanel - a panel that arranges all its child controls 
+    in a vertical list, like a very simple (non-hierarchical) 
+    ragCore\XpanderList</FONT></LI></UL>
+  <LI><FONT size=3>Added a right click context menu on the Output, Warnings, or 
+  Errors text box; it has the options "Clear All" and "Copy".</FONT></LI></UL><B>
+<P><FONT color=#0000ff size=3>Scripting </FONT></P>
+<UL></B>
+  <LI><FONT size=3>Added ELIF keyword to the language. You can now use:</FONT> 
+  <UL>
+    <P><FONT size=3>IF A</FONT></P>
+    <P><FONT size=3>&#8230;<BR>ELIF B</FONT></P>
+    <P><FONT size=3>&#8230;<BR>ELSE</FONT></P>
+    <P><FONT size=3>&#8230;<BR>ENDIF</FONT></P></UL></LI></UL><B>
+<P><FONT color=#0000ff size=3>Networking </FONT></P>
+<UL></B>
+  <LI><FONT size=3>Added Policies class used to configure voice to auto-check 
+  for player muting. Communication blocking is now properly handled for complete 
+  blocking and for friends-only communication.</FONT> 
+  <LI><FONT size=3>Changed interface for simulated latency and packet drops. You 
+  can now specify a baseline latency and drop % that is always present. During a 
+  burst an extra latency/drop % can be added to the baseline.</FONT> 
+  <UL>
+    <LI><FONT size=3>Removed FakeDrop::m_DropPcnt</FONT> 
+    <LI><FONT size=3>Added FakeDrop::m_BaselineDropPcnt, 
+    m_MaxExtraBurstDropPcnt</FONT> 
+    <LI><FONT size=3>Removed FakeLatency::m_MinLatency, m_MaxLatency</FONT> 
+    <LI><FONT size=3>Added FakeLatency::m_BaselineLatency, 
+    m_MaxExtraBurstLatency</FONT></LI></UL>
+  <LI><FONT size=3>Removed Ring concept for synchronizing objects and replaced 
+  with object priorities.</FONT> 
+  <UL>
+    <LI><FONT size=3>netSyncManager::Synchronize() - replaced ring parameter 
+    with priority parameter</FONT> 
+    <LI><FONT size=3>netSyncManager::BindMaster() - replaced ring parameter with 
+    priority parameter</FONT> 
+    <LI><FONT size=3>Removed netSyncManager::SyncBaseline()</FONT> 
+    <LI><FONT size=3>Removed netSyncObject::NeedsSync()</FONT> 
+    <LI><FONT size=3>Removed netSyncObject::GetDirtyBits(), 
+    SetDirtyBits()</FONT> 
+    <LI><FONT size=3>Added netSyncObject::FlushDirtyBits()</FONT></LI></UL>
+  <LI><FONT size=3>Added rlStatsView::GetTotalRowCount() - returns total number 
+  of rows in a leaderboard.</FONT> 
+  <LI><FONT size=3>Removed rlSessionFindResults::GetHostInfo()</FONT> 
+  <LI><FONT size=3>Added rlSessionFindResults::GetHostName()</FONT> 
+  <LI><FONT size=3>Added netBitBuffer::PeekStr()</FONT> 
+  <LI><FONT size=3>Added netBitBuffer::PeekStrAtBit()</FONT> 
+  <LI><FONT size=3>Added netBitBuffer::PeekBuf()</FONT> 
+  <LI><FONT size=3>Added netBitBuffer::PeekBufAtBit()</FONT></LI></UL><B>
+<P><FONT color=#0000ff size=3>Audio </FONT></P>
+<UL></B>
+  <LI><FONT size=3>Exposed system-wide minimum volume and added accessors for 
+  Vienna.</FONT> 
+  <UL>
+    <LI><FONT size=3>static float audControl::GetMinVolume();</FONT> 
+    <LI><FONT size=3>static void audControl::SetMinVolume(float 
+    minVolume);</FONT></LI></UL><B>
+  <LI><FONT size=3>*</FONT></B><FONT size=3>audBank::RemoveUser() now takes an 
+  optional bool to unload the bank synchonously. Useful for unloading banks 
+  whose sounds have release envelopes when async behavior is not needed and 
+  subsequent code relies on that bank's memory being available.</FONT><B> 
+  <LI><FONT size=3>*</FONT></B><FONT size=3>Added a dynamic range compressor 
+  audio effect. Currently a static instance of this is configured as a mastering 
+  effect. This mastering compressor is in bypass by default, but the standard 
+  audManager::EnableEffect() and audManager::SetEffectParameter() APIs can be 
+  used to interact with it by passing the special EFFECT_INDEX_MASTERING #define 
+  as the effect index. Dynamic instances of this effect can also be created by a 
+  title using the effects.list file and can be interacted with in the normal 
+  fashion.</FONT><B> 
+  <LI><FONT size=3>*</FONT></B><FONT size=3>Added several more effect parameter 
+  enumerations (and strings) as required by the compressor effect.</FONT> 
+  <UL>
+    <LI><FONT size=3>audManager::EnableEffect() and 
+    audManager::SetEffectParameter() APIs now accept EFFECT_INDEX_MASTERING as a 
+    valid effect index argument.</FONT></LI></UL>
+  <LI><FONT size=3>Added the following new rage::EffectParameters 
+  enumerations:</FONT> 
+  <UL><B>
+    <LI><FONT size=3>PARAM_THRESHOLD</FONT> 
+    <LI><FONT size=3>PARAM_RATIO</FONT> 
+    <LI><FONT size=3>PARAM_ATTACK,</FONT> 
+    <LI><FONT size=3>PARAM_RELEASE</FONT> 
+    <LI><FONT size=3>PARAM_AVERAGE</FONT></LI></UL></LI></UL></B><B>
+<P><FONT color=#0000ff size=3>Physics </FONT></P>
+<UL></B>
+  <LI><FONT size=3>Added real-time frame rate mode, accessible by pressing /. An 
+  asterisk next to the sim time indicates that fixed frame mode is active. 
+  Clamping can be controlled by pressing CTRL and using the timewarp buttons [ 
+  and ]. Timewarp is now shared between all samples. Increasing the time warp 
+  above 1.0 now increased by intervals of 0.5 over "normal", instead of 
+  doubling. (Decreasing to less than 1.0 still halves time, as it did 
+  before.)</FONT> 
+  <LI><FONT size=3>First part of work to improve the callback system. There were 
+  some renames for clarity and consistency, the removal of some useless calls, 
+  and the implementation of a new phImpact::Iterator to cover over differences 
+  in the information available between the different places where we need to 
+  make these callbacks. The next big part before this is really useful is to add 
+  a callback in the contact manager that corresponds to what was previous called 
+  the PreImpact function (which is now PreApplyImpacts). </FONT>
+  <LI><FONT size=3>Some virtual functions on the phInst renamed for clarity and 
+  consistency. The old ones are marked as deprecated, and have their parameter 
+  lists deleted, so hopefully they will trigger compile errors so that everyone 
+  will know to switch over to the new ones. The functions that are named 
+  ShouldXXX can return false to abort the collision, while the other are mostly 
+  informative.</FONT> 
+  <UL>
+    <LI><FONT size=3>phInst::DoCollision was renamed to 
+    phInst::ShouldFindImpacts</FONT> 
+    <LI><FONT size=3>phInst::PreImpactCheck is renamed to 
+    phInst::ShouldComputeImpacts</FONT> 
+    <LI><FONT size=3>phInst::PreCalcImpact is renamed to 
+    phInst::PreComputeImpacts</FONT> 
+    <LI><FONT size=3>phInst::PreImpact is renamed to 
+    phInst::PreApplyImpacts</FONT></LI></UL>
+  <LI><FONT size=3>New class phImpact::Iterator can iterator over a 
+  phImpact.</FONT> 
+  <LI><FONT size=3>Exposed GetTotalImpulse() in the phImpact::Iterator</FONT> 
+  <UL>
+    <LI><FONT size=3>Vector3 phImpact::Iterator::GetTotalImpulse(float timeStep, 
+    const phInst* instance, const Vector3* impetusList, int component) 
+    const</FONT></LI></UL>
+  <LI><FONT size=3>Moved phBoundPolyhedron::TestProbe to phBoundGeom, where it 
+  has enough information to correctly fill in the new material index value in 
+  phIntersection. Also renamed the material "ID" in the polygon to a material 
+  "index" so that it is clear that this number is an index into the list owned 
+  by the parent bound, not an index into the global material list.</FONT> 
+  <LI><FONT size=3>Changed the signature of 
+  phInstBehaviorExplosion::PostCollision to take an object to more easily pass 
+  additional information through it. Explosions now do a simple probe to 
+  determine if an object that it finds is blocked by something else. Improved, 
+  and perhaps fixed some bugs, with the force calculation.</FONT></LI></UL><B>
+<P><FONT color=#0000ff size=3>Animation </FONT></P>
+<UL></B>
+  <LI><FONT size=3>animdump = Handy little tool for dumping out info on 
+  animation files in text/csv format.</FONT> 
+  <UL>
+    <LI><FONT size=3>Currently displays: Filename, Duration, Looped, HasMover, 
+    RootNormalized, UsesBoneIds, StrideLength, StrideX, StrideY, StrideZ, 
+    AveSpeed, NumTracks.</FONT> 
+    <LI><FONT size=3>Will try and extend it to display fps, file version, anim 
+    size and some more verbose info on the tracks contained (and eventually 
+    their data).</FONT></LI></UL>
+  <LI><FONT size=3>animedit = Added animation command line editor tool. 
+  Currently only loads and re-saves animation files (which is still immediately 
+  useful for converting old ANI1 files to ANI8 files).</FONT> 
+  <UL>
+    <LI><FONT size=3>Plan to add a range of editing operations in here, such as; 
+    re-compress, change framerate, change speed, 
+    add/remove/edit/relabel/scale/set/offset particular tracks, change loop 
+    status, add/edit mover and normalization, convert to and from bone ids 
+    etc... </FONT>
+    <LI><FONT size=3>I'm often asked to find a way of doing a number of these 
+    things as a post process / post export stage on animations, so the plan is 
+    to move a range of capabilities into a single fully supported tool instead 
+    of having to implement a bespoke tool every ime this sort of thing comes 
+    up.</FONT></LI></UL>
+  <LI><FONT size=3>Makeregistrationcurve: Added -footplant commandline option to 
+  allow footplant based timealignment</FONT> 
+  <LI><FONT size=3>Unified all occurences to MasterClock to mixed-case</FONT> 
+  <LI><FONT size=3>Added 
+  mfRegistrationCurveData::get/setMasterClockFrames()</FONT> 
+  <LI><FONT size=3>Added featurecorrespondencegenerator to mffactory</FONT> 
+  <LI><FONT size=3>Changed mfMotionClips to return mfMotionClipRAGE* instead of 
+  mfMotionClip*</FONT> 
+  <LI><FONT size=3>Refactored mfRegistrationCurveCalculator functions into 
+  calculateViaTimeAlignments(), calculateFromFrameCorrespondences() and 
+  calculateTimeAlignmentToMasterClock()</FONT> 
+  <LI><FONT size=3>crAnimation::UsesBoneIds() [ADDED]</FONT> 
+  <LI><FONT size=3>crAnimation::UsesBoneIDs() [DEPRECATED]</FONT> 
+  <LI><FONT size=3>crAnimation::GetNumInternalFrames() [ADDED]</FONT> 
+  <LI><FONT size=3>crAnimation::GetTrack() [ADDED]</FONT> 
+  <LI><FONT size=3>Moved mfParameterInterpolator into seperate 
+module</FONT></LI></UL><B>
+<P><FONT color=#0000ff size=3>AI </FONT></P>
+<UL></B>
+  <LI><FONT size=3>Committed the first version of a simple offline resource 
+  compiler for AI navigation data. Unlike (some or all) other offline resource 
+  compilers, this one generates both Xenon and PC resources from the same 
+  application (i.e. no need for a __RSC build). This may have to change if 
+  platform-dependent changes are made to low-level classes being used, probably 
+  more likely to be an issue for Vector3 alignment than anything else.</FONT> 
+  <LI><FONT size=3>Broke out (almost all) code from Main() in 'airc/airc.cpp' 
+  into a class aiResourceCompiler. The purpose of this is to allow for 
+  game-specific extensions to the resource compiler, rather than having to 
+  duplicate the whole application (which is quite small and simple, but still). 
+  I broke it up into several smaller functions that the user can override, and 
+  added some member variables for setting things like a default path or the 
+  input/output names. I also added plenty of documentation.</FONT> 
+  <LI><FONT size=3>Made 'aicore/debugdraw.[h/cpp]' !__FINAL &amp;&amp; !__RSC 
+  instead of just !__FINAL, to allow for __RSC builds to compile.</FONT> 
+  <LI><FONT size=3>Made all debug drawing within 'ainav' use #if NAV_DEBUGDRAW 
+  instead of #if __DEV. This is currently defined as __DEV &amp;&amp; !__RSC. 
+  The primary reason for the change was to allow for __RSC builds to compile, 
+  but it's also useful for portability and for somebody that may want to enable 
+  debug visualization in Release builds. To avoid having to introduce new 
+  dependencies I put this in a new header file, 'ainav/config.h', and I also 
+  moved a few other #define options to there.</FONT> 
+  <LI><FONT size=3>Removed an unused constructor in navMeshSpanData.</FONT> 
+  <LI><FONT size=3>Removed the deprecated four-argument constructor of 
+  navSpaceSubgrid.</FONT> 
+  <LI><FONT size=3>Moved the calls that set up the resolution/range of 
+  aiStoredFloat and aiStoredFloat8 out from navLevelGridWorld::Init(), into its 
+  own static function navLevelGridWorld::InitClassResolution() so that it can be 
+  called from elsewhere. Init() still calls it, so there is no change in 
+  behavior.</FONT><B></LI></UL>
+<P><FONT color=#0000ff size=3>Terrain </FONT></P>
+<UL></B>
+  <LI><FONT size=3>Initial multiple material support for deMeshes.</FONT> 
+  <UL>
+    <LI><FONT size=3>Changed the deMesh::m_Materials array from an array of 
+    mshMaterial* to an array of MaterialData objects. These objects store a 
+    mshMaterial*, the name of the shader preset to use, and the contents of the 
+    shader variable file.</FONT></LI></UL>
+  <LI><FONT size=3>mshMaterial::SameNongeometricData now ignores the material 
+  name when checking for equality.</FONT> 
+  <LI><FONT size=3>Added new demesh tool: demesh_to_entity</FONT> 
+  <UL>
+    <LI><FONT size=3>Usage: demesh_to_entity input.dmsh output</FONT> 
+    <LI><FONT size=3>Creates a new directory output/ containing an entity.type 
+    file, a themesh.mesh file, and a number of sva files</FONT> 
+    <LI><FONT size=3>Added deMesh::CreateFromEntity that reads in an entity.type 
+    file and the referenced shaders and meshes (from the high LOD)</FONT> 
+    <LI><FONT size=3>Added deMesh::SaveEntity that creates a new directory 
+    containing an entity.type file, a number of sva files, and a mesh 
+    file.</FONT> 
+    <LI><FONT size=3>deMesh::CreateFromFile will call CreateFromEntity if the 
+    file name ends in .type, so all demesh tools can read in entity files as of 
+    they were demesh files.</FONT> 
+    <LI><FONT size=3>deMesh::SaveMshMesh will now create a mesh with multiple 
+    materials, and containing all the appropriate attributes for each 
+    vertex.</FONT></LI></UL>
+  <LI><FONT size=3>Added a 3d version of deMesh::FindBounds, so we can find the 
+  center of a bounding sphere for the output entity.type 
+file.</FONT></LI></UL></FONT><BR></BODY></HTML>

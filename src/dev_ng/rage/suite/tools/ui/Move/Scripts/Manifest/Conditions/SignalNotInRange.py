@@ -1,0 +1,28 @@
+import clr
+clr.AddReferenceByName("Rage.Move.Core")
+
+from Rage.Move.Core.Dg import *
+
+def Serialize(condition, stream):
+	signal = condition.Get("Signal")
+	upper = condition.Get("Upper Value")
+	lower = condition.Get("Lower Value")
+
+	stream.AppendData(signal)
+	stream.AppendData(upper)
+	stream.AppendData(lower)
+
+def Validate():
+	return True
+
+def Initialize(condition):
+	condition.Attributes.Add(SignalAttribute("Signal"))
+	condition.Attributes.Add(FloatAttribute("Upper Value", 0.5))
+	condition.Attributes.Add(FloatAttribute("Lower Value", 0.5))
+	
+condition = RegisterCondition("Signal Not In Range", 13)
+condition.Serialize = Serialize
+condition.Validate = Validate
+condition.Initialize = Initialize	
+	
+

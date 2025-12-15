@@ -1,0 +1,6 @@
+﻿<triggers xmlns:cb="urn:ccnet.config.builder">
+	<projectTrigger project="ragebuilder_unittest_convert_$(game)_$(branch)">
+    		<triggerStatus>Success</triggerStatus>
+	    	<innerTrigger type="intervalTrigger" seconds="30" buildCondition="ForceBuild"/>
+	</projectTrigger>
+</triggers>

@@ -1,0 +1,62 @@
+@@dlDrawListMgr
+<TITLE dlDrawListMgr and related classes Overview>
+* How Draw Lists Work *
+Each draw list is basically a command buffer with instructions. Each instruction can be cast
+to a dlCmdBase object, and its instruction ID member identifies the dlCmdBase subclass, at which
+point it can be cast accordingly. Note that dlCmdBase or its subclasses may not use any virtual
+functions or members - for maximum performance, its polymorphism is simulated using a jump table.
+* Internal Storage *
+Even though there are separate draw lists with their own command buffer, internally all draw lists
+for one frame are stored as a contiguous buffer in memory. ("Contiguous" is not entirely correct,
+the buffer is using pages of 128KB, but on a higher level, it is read from start to finish).
+
+A draw list is a collection of dlCmdBase-derived classes. Draw lists begin with a dlCmdNewDrawList
+command and end with dlCmdEndDrawList. If a 128KB page runs out, a dlCmdSwitchPage command will
+move the program counter to the next page. If a command needs to be aligned by 16, it may be
+preceded by a dlCmdNop command.
+* How Draw Lists Are Created *
+All draw list creation is done on the update thread. The DLC macro is the most common way to
+add commands to the buffer:
+
+<c>DLC(dlCmdSomeDrawCommand, (arg1, arg2))</c>
+
+This will add the command dlCmdSomeDrawCommand to the command buffer. The arguments are whatever
+dlCmdSomeDrawCommand takes in its constructor. If a dlCmdBase-derived class has multiple constructors,
+either one can be used here.
+
+Anything that needs to be done to make the command fit - like allocating memory for a new page, or
+padding it so it's aligned by 16 if it contains vectors - will be done automatically.
+
+* Creating your own draw list commands *
+Step 1: Define the class. Look at fwdrawlist/drawlist.h for inspiration. You basically just
+need to subclass dlCmdBase. Define the <c>INSTRUCTION_ID</c> and <c>REQUIRED_ALIGNMENT</c> enums -
+the ID should be defined in fwdrawlist/drawlist.h in <c>eInstructionId</c> if you're creating a
+RAGE command, or in your game's code otherwise. If it's the latter, be sure that your ID is
+greater or equal to <c>DC_UserCommands</c>.
+
+REQUIRED_ALIGNMENT can be 0 if you don't require alignment, or 16 if have any vectors or other
+types that require 16 bytes alignment, or whatever other value is appropriate here. Obviously,
+if you don't need to align, then keep this at 0.
+
+Step 2: Define the size of the command. This is typically done via
+<c>s32 GetCommandSize()  {return(sizeof(*this));}</c>
+However, in some cases you may need a different value. Note that it should be possible to evaluate
+this value at compile-time. It is possible for GetCommandSize() to return a variable value, but in
+those cases, you will most likely write your own code to reserve the memory. See dlCmdDataBlock - in fact,
+you typically want to use dlCmdDataBlock if you have variable-size data.
+
+Step 3: Write the constructor. This may take any number of arguments - as many as you need to initialize
+your command. It can be empty if you want - all draw list initialization is done in the base class.
+Note that the constructor is called in the update thread, as draw lists are being created.
+
+Step 4: Define the actual implementation. This is done with <c>static void ExecuteStatic(dlCmdBase &cmd)</c>.
+Given that you probably want to call a method of your dlCmd class, the common implementation is
+
+<c>
+static void ExecuteStatic(dlCmdBase &cmd) { ((dlCmdMyCommand &) cmd).Execute(); }
+void Execute();
+</c>
+
+Step 5: Write the implementation, i.e. the <c>ExecuteStatic</c> function (or <c>Execute</c>, if you
+use the code pattern above). This is the code that is being called on the render thread as the
+draw list is being processed.

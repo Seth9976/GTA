@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!DOCTYPE html 
+     PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+     "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html>
+<head>
+  <title>getopts (Getopt::Std)</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+  <link rel="stylesheet" href="../../.././rdoc-style.css" type="text/css" media="screen" />
+</head>
+<body class="standalone-code">
+  <pre><span class="ruby-comment cmt"># File lib/getopt/std.rb, line 45</span>
+      <span class="ruby-keyword kw">def</span> <span class="ruby-keyword kw">self</span>.<span class="ruby-identifier">getopts</span>(<span class="ruby-identifier">switches</span>)
+         <span class="ruby-identifier">args</span> = <span class="ruby-identifier">switches</span>.<span class="ruby-identifier">split</span>(<span class="ruby-regexp re">/ */</span>)
+         <span class="ruby-identifier">hash</span> = {}
+         
+         <span class="ruby-keyword kw">while</span> <span class="ruby-operator">!</span><span class="ruby-constant">ARGV</span>.<span class="ruby-identifier">empty?</span> <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-constant">ARGV</span>.<span class="ruby-identifier">first</span> <span class="ruby-operator">=~</span> <span class="ruby-regexp re">/^-(.)(.*)/s</span>
+            <span class="ruby-identifier">first</span>, <span class="ruby-identifier">rest</span> = <span class="ruby-identifier">$1</span>, <span class="ruby-identifier">$2</span>
+            <span class="ruby-identifier">pos</span> = <span class="ruby-identifier">switches</span>.<span class="ruby-identifier">index</span>(<span class="ruby-identifier">first</span>)
+
+            <span class="ruby-comment cmt"># Switches on the command line must appear among the characters</span>
+            <span class="ruby-comment cmt"># declared in +switches+.</span>
+            <span class="ruby-identifier">raise</span> <span class="ruby-constant">Error</span>, <span class="ruby-node">&quot;invalid option '#{first}'&quot;</span> <span class="ruby-keyword kw">unless</span> <span class="ruby-identifier">pos</span>
+
+            <span class="ruby-keyword kw">if</span> <span class="ruby-identifier">args</span>[<span class="ruby-identifier">pos</span><span class="ruby-operator">+</span><span class="ruby-value">1</span>] <span class="ruby-operator">==</span> <span class="ruby-value str">&quot;:&quot;</span>
+               <span class="ruby-constant">ARGV</span>.<span class="ruby-identifier">shift</span>
+               <span class="ruby-keyword kw">if</span> <span class="ruby-identifier">rest</span>.<span class="ruby-identifier">empty?</span>
+                  <span class="ruby-identifier">rest</span> = <span class="ruby-constant">ARGV</span>.<span class="ruby-identifier">shift</span>
+
+                  <span class="ruby-comment cmt"># Ensure that switches requiring arguments actually</span>
+                  <span class="ruby-comment cmt"># receive a (non-switch) argument.</span>
+                  <span class="ruby-keyword kw">if</span> <span class="ruby-identifier">rest</span>.<span class="ruby-identifier">nil?</span> <span class="ruby-operator">||</span> <span class="ruby-identifier">rest</span>.<span class="ruby-identifier">empty?</span>
+                     <span class="ruby-identifier">raise</span> <span class="ruby-constant">Error</span>, <span class="ruby-node">&quot;missing argument for '-#{args[pos]}'&quot;</span>
+                  <span class="ruby-keyword kw">end</span>
+
+                  <span class="ruby-comment cmt"># Do not permit switches that require arguments to be</span>
+                  <span class="ruby-comment cmt"># followed immediately by another switch.</span>
+                  <span class="ruby-identifier">temp_args</span> = <span class="ruby-identifier">args</span>.<span class="ruby-identifier">map</span>{ <span class="ruby-operator">|</span><span class="ruby-identifier">e</span><span class="ruby-operator">|</span> <span class="ruby-node">&quot;-#{e}&quot;</span> }
+
+                  <span class="ruby-keyword kw">if</span> <span class="ruby-identifier">temp_args</span>.<span class="ruby-identifier">include?</span>(<span class="ruby-identifier">rest</span>) <span class="ruby-operator">||</span> <span class="ruby-identifier">temp_args</span>.<span class="ruby-identifier">include?</span>(<span class="ruby-identifier">rest</span>[<span class="ruby-value">1</span><span class="ruby-operator">..</span><span class="ruby-value">-1</span>])
+                     <span class="ruby-identifier">err</span> = <span class="ruby-node">&quot;cannot use switch '#{rest}' as argument &quot;</span>
+                     <span class="ruby-identifier">err</span> <span class="ruby-operator">&lt;&lt;</span> <span class="ruby-value str">&quot;to another switch&quot;</span>
+                     <span class="ruby-identifier">raise</span> <span class="ruby-constant">Error</span>, <span class="ruby-identifier">err</span>
+                  <span class="ruby-keyword kw">end</span>
+
+                  <span class="ruby-comment cmt"># For non boolean switches, arguments that appear multiple</span>
+                  <span class="ruby-comment cmt"># times are converted to an array (or pushed onto an already</span>
+                  <span class="ruby-comment cmt"># existant array).</span>
+                  <span class="ruby-keyword kw">if</span> <span class="ruby-identifier">hash</span>.<span class="ruby-identifier">has_key?</span>(<span class="ruby-identifier">first</span>)
+                     <span class="ruby-identifier">hash</span>[<span class="ruby-identifier">first</span>] = [<span class="ruby-identifier">hash</span>[<span class="ruby-identifier">first</span>], <span class="ruby-identifier">rest</span>].<span class="ruby-identifier">flatten</span>
+                  <span class="ruby-keyword kw">else</span>
+                     <span class="ruby-identifier">hash</span>[<span class="ruby-identifier">first</span>] = <span class="ruby-identifier">rest</span>
+                  <span class="ruby-keyword kw">end</span>
+               <span class="ruby-keyword kw">else</span>
+                  <span class="ruby-comment cmt"># Do not permit switches that require arguments to be</span>
+                  <span class="ruby-comment cmt"># followed immediately by another switch.</span>
+                  <span class="ruby-keyword kw">if</span> <span class="ruby-identifier">args</span>.<span class="ruby-identifier">include?</span>(<span class="ruby-identifier">rest</span>) <span class="ruby-operator">||</span> <span class="ruby-identifier">args</span>.<span class="ruby-identifier">include?</span>(<span class="ruby-identifier">rest</span>[<span class="ruby-value">1</span><span class="ruby-operator">..</span><span class="ruby-value">-1</span>])
+                     <span class="ruby-identifier">err</span> = <span class="ruby-node">&quot;cannot use switch '#{rest}' as argument &quot;</span>
+                     <span class="ruby-identifier">err</span> <span class="ruby-operator">+=</span> <span class="ruby-value str">&quot;to another switch&quot;</span>
+                     <span class="ruby-identifier">raise</span> <span class="ruby-constant">Error</span>, <span class="ruby-identifier">err</span>
+                  <span class="ruby-keyword kw">end</span>
+               <span class="ruby-keyword kw">end</span>
+            <span class="ruby-keyword kw">else</span>
+               <span class="ruby-identifier">hash</span>[<span class="ruby-identifier">first</span>] = <span class="ruby-keyword kw">true</span> <span class="ruby-comment cmt"># Boolean switch</span>
+               <span class="ruby-keyword kw">if</span> <span class="ruby-identifier">rest</span>.<span class="ruby-identifier">empty?</span>
+                  <span class="ruby-constant">ARGV</span>.<span class="ruby-identifier">shift</span>
+               <span class="ruby-keyword kw">else</span>
+                  <span class="ruby-constant">ARGV</span>[<span class="ruby-value">0</span>] = <span class="ruby-node">&quot;-#{rest}&quot;</span>
+               <span class="ruby-keyword kw">end</span>
+            <span class="ruby-keyword kw">end</span>
+         <span class="ruby-keyword kw">end</span>
+
+         <span class="ruby-identifier">hash</span>
+      <span class="ruby-keyword kw">end</span></pre>
+</body>
+</html>

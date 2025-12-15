@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="_projgen">
+      <UniqueIdentifier>{56869F06-4999-05B0-5434-00405EF4CCB5}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="config.h" />
+    <ClInclude Include="exportcollision.h" />
+    <ClInclude Include="exportcollisionvehicles.h" />
+    <ClInclude Include="materialinterface.h" />
+    <ClInclude Include="navmeshgenapp.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="config.cpp" />
+    <ClCompile Include="exportcollision.cpp" />
+    <ClCompile Include="exportcollisionvehicles.cpp" />
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="materialinterface.cpp" />
+    <ClCompile Include="navmeshgenapp.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\..\..\tools_ng\etc\projgen\game.build">
+      <Filter>_projgen</Filter>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjGenCompile Include="NavMeshGenerator.makefile">
+      <Filter>_projgen</Filter>
+    </ProjGenCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="config.psc" />
+  </ItemGroup>
+</Project>

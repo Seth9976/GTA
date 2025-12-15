@@ -1,0 +1,3 @@
+call setenv.bat
+cd %RS_TOOLSROOT%
+call p4.exe edit %RS_TOOLSBIN%/CheckBoxComboBox.dll %RS_TOOLSBIN%/MapExportIDEIPL.exe %RS_TOOLSBIN%/MapExportValidation.exe %RS_TOOLSBIN%/RSG.Base.ConfigParser.dll %RS_TOOLSBIN%/RSG.Base.Forms.dll %RS_TOOLSBIN%/RSG.Base.dll %RS_TOOLSBIN%/RSG.ManagedRage.dll %RS_TOOLSBIN%/RSG.Model.Map.dll %RS_TOOLSBIN%/RSG.SceneXml.MapExport.dll %RS_TOOLSBIN%/RSG.SceneXml.dll %RS_TOOLSBIN%/UniversalLogClient.exe %RS_TOOLSBIN%/p4api.dll %RS_TOOLSBIN%/p4dn.dll" %RS_TOOLSBIN%/RSG.Base.ConfigParser.dll %RS_TOOLSBIN%/RSG.base.Editor.dll %RS_TOOLSBIN%/RSG.ManagedRage.dll %RS_TOOLSBIN%/RSG.Model.GlobalTXD.dll

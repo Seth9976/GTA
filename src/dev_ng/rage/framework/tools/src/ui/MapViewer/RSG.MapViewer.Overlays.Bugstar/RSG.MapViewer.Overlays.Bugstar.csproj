@@ -1,0 +1,142 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{D57FE2C7-9664-41DB-8175-CEF06511A845}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RSG.MapViewer.Overlays.Bugstar</RootNamespace>
+    <AssemblyName>RSG.MapViewer.Overlays.Bugstar</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="BugstarMapBackgroundImage.cs" />
+    <Compile Include="Descriptions\BugsInContainerDescription.cs" />
+    <Compile Include="Descriptions\BugsInMissionDescription.cs" />
+    <Compile Include="Descriptions\BugsInGroupDescription.cs" />
+    <Compile Include="OverlayDetails\BugsInContainerDetails.xaml.cs">
+      <DependentUpon>BugsInContainerDetails.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="OverlayDetails\BugstarContainersDetails.xaml.cs">
+      <DependentUpon>BugstarContainersDetails.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="OverlayDetails\BugsInGroupDetails.xaml.cs">
+      <DependentUpon>BugsInGroupDetails.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="OverlayDetails\BugsInMissionDetails.xaml.cs">
+      <DependentUpon>BugsInMissionDetails.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="OverlayDetails\BugsInSearchDetails.xaml.cs">
+      <DependentUpon>BugsInSearchDetails.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Overlays\BugsInContainerOverlay.cs" />
+    <Compile Include="Overlays\BugsInGroupOverlay.cs" />
+    <Compile Include="Overlays\BugstarContainersOverlay.cs" />
+    <Compile Include="Descriptions\BugstarContainersDescription.cs" />
+    <Compile Include="Overlays\BugsInMissionOverlay.cs" />
+    <Compile Include="Overlays\BugstarOverlayBase.cs" />
+    <Compile Include="Overlays\BugsInSearchOverlay.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Descriptions\BugsInSearchDescription.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\libs\RSG.Base\RSG.Base.csproj">
+      <Project>{b7441053-e1c0-47de-b9b1-3b1e8f1f46ee}</Project>
+      <Name>RSG.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\libs\RSG.Interop.Bugstar\RSG.Interop.Bugstar.csproj">
+      <Project>{abef8fcc-bb7e-4498-9fb4-a0e5126e2545}</Project>
+      <Name>RSG.Interop.Bugstar</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\libs\RSG.Editor.Controls.Bugstar\RSG.Editor.Controls.Bugstar.csproj">
+      <Project>{f2bfed3f-4a13-4a77-95a7-39579be46b67}</Project>
+      <Name>RSG.Editor.Controls.Bugstar</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\libs\RSG.Editor.Controls.MapViewport\RSG.Editor.Controls.MapViewport.csproj">
+      <Project>{a4f24614-2d9a-42ab-95b5-96ca0bf6b761}</Project>
+      <Name>RSG.Editor.Controls.MapViewport</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\libs\RSG.Editor.Controls\RSG.Editor.Controls.csproj">
+      <Project>{46a3d480-2e10-4fe7-9437-dd296cabae1a}</Project>
+      <Name>RSG.Editor.Controls</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\libs\RSG.Editor\RSG.Editor.csproj">
+      <Project>{98738eba-2919-433a-a584-94f074cd463a}</Project>
+      <Name>RSG.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RSG.MapViewer.Overlays\RSG.MapViewer.Overlays.csproj">
+      <Project>{1c37804a-c8fc-435f-9c28-b0eab0144a0c}</Project>
+      <Name>RSG.MapViewer.Overlays</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Include="OverlayDetails\BugsInContainerDetails.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="OverlayDetails\BugstarContainersDetails.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="OverlayDetails\BugsInGroupDetails.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="OverlayDetails\BugsInMissionDetails.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="OverlayDetails\BugsInSearchDetails.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PostBuildEvent>mkdir $(ProjectDir)..\MapViewer\bin\x64\$(ConfigurationName)\Overlays
+copy /y $(TargetPath) $(ProjectDir)..\MapViewer\bin\x64\$(ConfigurationName)\Overlays\$(TargetFileName)</PostBuildEvent>
+  </PropertyGroup>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

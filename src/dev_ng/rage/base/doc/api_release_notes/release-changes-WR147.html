@@ -1,0 +1,547 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE></TITLE>
+<META http-equiv=Content-Type content="text/html; charset=us-ascii">
+<META content="MSHTML 6.00.2800.1522" name=GENERATOR></HEAD>
+<BODY><B>Subject:</B> RAGE - WR147 API and other changes release notes<BR><!-- Converted from text/plain format --><FONT face=Arial 
+size=2></FONT><FONT size=2>
+<DIV><FONT size=3>RAGE users,</FONT></DIV>
+<P><FONT size=3>Below are notes regarding API and other structural changes that 
+are part of the WR147 release of RAGE. This list is intended to capture changes 
+that end-users of Rage should be aware of &#8211; e.g. changes to API, functionality, 
+module structure, resource versions, command-lines, code semantics, supported 
+external tools, etc.</FONT></FONT><FONT face=Arial color=#000000 
+size=2></P></FONT><FONT color=#0000ff>
+<P><STRONG>Miscellaneous </STRONG></P></FONT><FONT face="Times New Roman">
+<UL>
+  <LI>Added ColorPicker.NET, a C# open source photoshop style color picker. 
+  Website for it is here: </FONT><A 
+  href="http://sano.dotnetgeeks.net/colorpicker/"><U><FONT 
+  face="Times New Roman" 
+  color=#0000ff>http://sano.dotnetgeeks.net/colorpicker/</U></FONT></A><FONT 
+  face="Times New Roman"> Located at base\tools\ColorPickerNet.</FONT> 
+  <LI><FONT face="Times New Roman">(suite/actiontree) </FONT><FONT 
+  face="Times New Roman" color=#000080>Fixed several problems with missing 
+  virtual destructors in Dr. V actiontree code. This fixes several memory 
+  leaks.</FONT> 
+  <LI><FONT face="Times New Roman">(input) Added function to clear all the 
+  mapped values to a valid null value for each map type.</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added </FONT><FONT face="Times New Roman" 
+    color=#000080>ioMapper::</FONT><FONT 
+    face="Times New Roman">ClearValues()</FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000080>(build) </FONT><FONT 
+  face="Times New Roman">Release tags standardized to include both studio and 
+  project name. New tags will start appearing with WR147</FONT> 
+  <LI><FONT face="Times New Roman">(system) Added constructor </FONT><FONT 
+  face="Times New Roman" color=#000080>to sysMemSimpleAllocator </FONT><FONT 
+  face="Times New Roman">that tak</FONT><FONT face="Times New Roman" 
+  color=#000080>e</FONT><FONT face="Times New Roman">s a pointer to a 
+  caller-allocated buffer that will be used as the allocator's 
+heap.</FONT></LI></UL><B><FONT color=#0000ff>
+<P>Resource versions </P></B></FONT><FONT face="Times New Roman">
+<UL>
+  <LI>Bumped RORC to 10</LI></UL></FONT><B><FONT color=#0000ff>
+<P>Tester / samples / vewiers</P></B></FONT><FONT face="Times New Roman">
+<UL>
+  <LI>base\tools\rexColladaMain/rexColladaMain.sln - See Tools 
+  <LI>suite\samples\sample_aicover/sample_covergrid.sln - See AI 
+  <LI>suite\samples\sample_aicover\sample_coverfinder.sln - See AI 
+  <LI>base\samples\sample_ragui_xml\sample_ragui_xml.sln - See RAG 
+  <LI>suite\samples\sample_charactercloth\sample_charactercloth.sln - See 
+  Physics</FONT><FONT face="Times New Roman" color=#000080> and 
+  Graphics</FONT><FONT face="Times New Roman"> 
+  <LI>Removed suite\src\aicover\sample_cover.sln - See AI 
+  <LI>Removed base\samples\sample_net_physics\sample_basic_net.sln - See 
+  Networking 
+  <LI>veh_dyna (Widgets) Increase max value for 'status' widgets so 'rag' does 
+  not clamp the display values. - See Physics</LI></UL></FONT><B><FONT 
+color=#0000ff>
+<P>Tools </P></B></FONT><FONT face="Times New Roman" color=#000080>
+<UL>
+  <LI>base/tools/</FONT><FONT face="Times New Roman">rexColladaMain: A tool that 
+  given a collada file exports it as Rage data. Currently only supports 
+  meshes.</FONT><FONT face="Times New Roman" color=#000080> 
+  <LI>Added Maya 7.0 configurations of some tools</FONT><FONT 
+  face="Times New Roman"> 
+  <UL>
+    <LI>rageSource 
+    <LI>rageCleanUpScene 
+    <LI>rageOutputWindow 
+    <LI>rageScriptWindow 
+    <LI>rageRexExportDataNode</LI></UL></FONT><FONT face="Times New Roman" 
+  color=#000080>
+  <LI>(</FONT><FONT face="Times New Roman">fx2cgtranslator) Massive internal 
+  reworking; typenames, sampler state names, and render state names are no 
+  longer reserved words; instead they are symbols which are manually (and much 
+  more conveniently) registered at startup. Better expression parsing for 
+  initializer lists. Lots of little tweaks, can compile nearly all of the rage 
+  shaders -- except it can't handle uniform parameters to shader compiles 
+  (VertexShader = compile vs_3_0 VS_Transform(false, false)), something I'm not 
+  sure Cg even supports anyway.</LI></UL></FONT><B><FONT color=#0000ff>
+<P>Vector </P></B></FONT><FONT face="Times New Roman">
+<UL>
+  <LI>Added </FONT><FONT face="Times New Roman" color=#000080>v</FONT><FONT 
+  face="Times New Roman">ectorized </FONT><FONT face="Times New Roman" 
+  color=#000080>Vector3::</FONT><FONT face="Times New Roman">IsZero and IsEqual 
+  functions 
+  <UL>
+    <LI>// PURPOSE: Determine whether a vector is equal to the origin.<BR>// 
+    RETURNS: a vector containing the test result, values have either all bits 
+    cleared for false or all bits set for true<BR>// SEE ALSO: IsNonZero, 
+    IsZero<BR>Vector3 Vector3::IsZeroV() const; 
+    <LI>// PURPOSE: Determine whether a vector is equal to the origin.<BR>// 
+    RETURNS: a vector containing the test result, values have either all bits 
+    cleared for false or all bits set for true<BR>// NOTES: This function also 
+    compares the w component if it is present<BR>// SEE ALSO: IsNonZero, 
+    IsZero<BR>Vector3 Vector3::IsZeroV4() const; 
+    <LI>// PURPOSE: Determine whether a vector is equal to another vector.<BR>// 
+    PARAMS<BR>// a - The other vector.<BR>// RETURNS: a vector containing the 
+    test result, values have either all bits cleared for false or all bits set 
+    for true<BR>// SEE ALSO: IsNotEqual,IsClose,IsEqual<BR>Vector3 
+    Vector3::IsEqualV(Vector3Param a) const;</LI></UL>
+  <LI>Removed rage::Matrix44::I; added rage::M44_IDENTITY. This makes it 
+  consistent with the Matrix34 identity matrix 
+(rage::M34_IDENTITY).</LI></UL></FONT><B><FONT color=#0000ff>
+<P>Graphics </P></B></FONT><FONT face="Times New Roman">
+<UL>
+  <LI>(grmodel) Upped RORC_VERSION because I had to add a new member variable to 
+  grmShaderVar which remembers whether its value originated from a preset or not 
+  (default false, but becomes true if Copy is ever invoked on it). Reconnected 
+  shader presets widgets properly for in-game tuning. One difference -- you have 
+  to call UpdatePresets on any shader group that you might be editing so that it 
+  can push the updated preset values back down into the shader (we lost a level 
+  of indirection for performance reasons which used to give us this editing for 
+  free). 
+  <UL>
+    <LI>You must call grmShaderGroup::UpdatePresets on any shader group that 
+    contains a preset that may have been edited.</LI></UL></FONT>
+  <LI>(grcore) <FONT face="Times New Roman">Added support for running PC builds 
+  under nVidia's PerfHUD utility. A new commandline param is available -perfhud 
+  that enables this support. Do not use this option if your not running under 
+  PerfHUD as it will switch to refrast so everything will run very 
+  slow.<BR>Easiest way to run this is to create a shortcut on the desktop to the 
+  app and set its commandline to have -perfhud on it and then just drop the 
+  shortcut on the NVPerfHUD Launcher icon. 
+  <LI>sample_rmcore 
+  <UL>
+    <LI>Properly delete the drawable in the sample code when generating a 
+    resource heap. This is really important now on WIN32PC builds because we 
+    keep a global linked list of all grcEffect objects (so that Alt+Enter, etc, 
+    can properly recover the effects) and that list gets hosed if you don't 
+    clean up properly.</FONT><FONT face="Times New Roman" color=#000080> 
+    Y</FONT><FONT face="Times New Roman">ou MUST clean up resourced objects 
+    properly during "online" resource builds (delete the toplevel object between 
+    SaveBuild and EndBuild) now or you'll run into problems on WIN32PC 
+    builds.</LI></UL></FONT><FONT face="Times New Roman" color=#000080>
+  <LI>(</FONT><FONT face="Times New Roman">grcore) Looks like while cleaning out 
+  the last of the old vertex shader code an overzealous search and replace 
+  operation accidentally disconnected the composte-matrix-transpose from 
+  correctly updating. Since it was only ever used by the clip plane code, I 
+  removed the interface entirely for clarity and compute the tranpose right when 
+  I need it instead. 
+  <UL>
+    <LI>Removed grcViewport::GetCompositeTranspose</LI></UL>
+  <LI>(grcore) Reintroduced StateManager interface on PC side because there's no 
+  other way to track the renderstate changes made by an effect. Behavior should 
+  now be more consistent with FXLite -- if you choose to restore state, it will 
+  reset to <B>default</B> state any render state (but not sampler state, yet) 
+  that had been modified by the effect during any pass.</FONT><FONT 
+  face="Times New Roman" color=#000080> </FONT><FONT 
+  face="Times New Roman">Since we now never tell the effect framework to restore 
+  state on its own, we avoid the heinous overhead it incurs on the first use of 
+  any effect due to attempting to manage slow-ass state blocks on our 
+  behalf.</FONT><FONT face="Times New Roman" color=#000080> B</FONT><FONT 
+  face="Times New Roman">ehavior is more consistent with FXLite now. 
+  <LI>(grmodel) Added </FONT><FONT face="Times New Roman" 
+  color=#000080>grmShader::</FONT><FONT 
+  face="Times New Roman">UpdateTextureReferences virtual to shaders which allows 
+  a shader to catch changes in underlying texture references. This currently 
+  only works for samplers which define the ResourceName annotation, but this is 
+  the exact case that Pong has needed fixed for a while.</FONT><FONT 
+  face="Times New Roman" color=#000080> </FONT><FONT face="Times New Roman">Call 
+  this on any shader group if you have updated any underlying texture references 
+  and it will reconnect the shaders to the new version of the texture. 
+  <LI>(grmodel) Added grmShader::GetFirstShaderVar which returns the head of the 
+  linked list of per-shader variables; these structures contain the original 
+  values the shader was configured with. This can be used to find all of the 
+  textures assigned to a particular shader. 
+  <LI>(grspeedtree_rm</FONT><FONT face="Times New Roman" 
+  color=#000080>d</FONT><FONT face="Times New Roman">raw) Added 
+  grSpeedTreeData::&lt;SetLodDistNear(float nearClip),SetLodDistFar(float 
+  farClip)&gt; (was in a previous version for RDR2 only) 
+  <LI>(grmodel, grcore) Added GetVar variants for bool, float, Vector*, Matrix* 
+  types.</FONT><FONT face="Times New Roman" color=#000080> </FONT><FONT 
+  face="Times New Roman">Note that GetVar(...,grcTexture*) doesn't currently 
+  exist because the underlying framework doesn't know anything about grcTexture 
+  so there's no place to easily store it. However, this information is available 
+  at a higher level in the grmShader::GetFirstShaderVar linked list.</FONT><FONT 
+  face="Times New Roman" color=#000080> </FONT><FONT 
+  face="Times New Roman">Global variables are no longer considered to be 
+  instanced variables. This keeps them from incorrectly showing up in presets. 
+  grmShaderPreset::Create now uses new SetDefault function to correctly 
+  bootstrap a preset based on a shader from the default values in the effect 
+  itself. Also fixed a bug where loading a preset would append new variables to 
+  the existing preset instead of clearing the list first.</FONT><FONT 
+  face="Times New Roman" color=#000080> 
+  <LI>(</FONT><FONT face="Times New Roman">base/src/grlspshadowmap) First steps 
+  to implement light-space perspective shadow maps. There is a doc file that 
+  shows the design considerations. I would very much appreciate any discussion 
+  on this.</FONT><FONT face="Times New Roman" color=#000080> T</FONT><FONT 
+  face="Times New Roman">his is </FONT><FONT face="Times New Roman" 
+  color=#000080>a </FONT><FONT face="Times New Roman">work in progress ... it 
+  only compiles. You can check it out by opening the sample_simpleworld 
+  example.</FONT><FONT face="Times New Roman" color=#000080> 
+  <LI>(</FONT><FONT face="Times New Roman">grmodel) Marked 
+  grmShaderGroup::UpdatePresets definition as __BANK || __TOOL to make it clear 
+  that it's intended for interactive tuning only. I intentionally did not make 
+  the underlying grmShader::UpdatePresets the same way yet though just in case 
+  we need it for something special. 
+  <LI>(grmodel, grcore) Shader preset widgets now register a callback that 
+  forces bool g_TouchedPreset to true. grmShaderGroup::UpdatePresets now only 
+  does any work if that bool is true, making it safe to call it every frame 
+  without incurring a huge performance hit. Made Begin/End Update/Draw virtual 
+  in grcSetup so that I could subclass BeginUpdate to clear g_TouchedPreset to 
+  false once per frame.</FONT><FONT face="Times New Roman" color=#000080> 
+  <LI>(</FONT><FONT face="Times New Roman">sample_charactercloth</FONT><FONT 
+  face="Times New Roman" color=#000080>)</FONT><FONT face="Times New Roman"> 
+  <UL>
+    <LI>Initial implementation of the character cloth library. This is a 
+    combination of physics and graphics that are required to put simulated cloth 
+    on a character. 
+    <LI>This sample demonstrates multithreaded cloth and mutlithreaded drawing. 
+    There are 4 threads: 2 character threads, 1 Draw thread, 1 Update thread. 
+    This is very similar to the environment used in pong</LI></UL></FONT><FONT 
+  color=#0000ff></LI></UL><B>
+<P>Parser </P></B></FONT><FONT face="Times New Roman">
+<UL>
+  <LI>Russ parCodeGen - Two new features for parCodeGen 
+  <UL>
+    <LI>1) Added option --structdict=FILE. If this is specified, it will look 
+    for the indicated file and add all the structdict elements it just processed 
+    into that file. If a structdef with a matching type is already in the 
+    dictionary file it will be replaced. 
+    <LI>2) parCodeGen now looks for a config file for additional command line 
+    options. The standard locations it looks in are 
+    ..\..\bin\parcodegen_config.txt and ..\..\..\base\bin\parcodegen_config.txt. 
+    If you run with --configfile=FILE you can specify a different location, and 
+    if you run with --noconfig it won't look for any config file. 
+    <LI>So to generate a structure dictionary for your project, create a config 
+    file that contains something like 
+    --structdict=..\..\bin\structdict.xml</FONT><B><FONT 
+  color=#0000ff></LI></UL></LI></UL>
+<DIV>RAG</DIV></B></FONT><FONT face="Times New Roman">
+<UL>
+  <LI>(ragUi) Added ControlCombo, a ControlBase derived version of the combo box 
+  control. Also, in ControlColor.cs and ControlFile.cs, the m_XmlNode is now set 
+  in an overridden OnValueChanged member. 
+  <LI>(ragcore) XPander and XPanderList use SuspendLayout, ResumeLayout, and 
+  SetBounds more. 
+  <LI>WidgetVisible:</FONT><FONT face="Times New Roman" 
+  color=#000080>:</FONT><FONT face="Times New Roman">GetHeight is no longer 
+  abstract. Default impl returns Control.Height 
+  <UL>
+    <LI>Changed def. impl. of ResizeAndReposition to use SetBounds</LI></UL>
+  <LI>Added a new abstract class WidgetControlBaseVisible. This is a 
+  WidgetVisible that contains a single ragUi.ControlBase control. Color, Combo, 
+  List, Slider, Text, and Toggle now all inherit from this class. Some of the 
+  common properties and methods in those concrete classes have been moved up to 
+  the WidgetControlBaseVisible level. In particular it now defines Control, 
+  DragDropControl, UpdatePersist() and Remove() And it has one new method, 
+  FinishCreation, that handles some of the common creation tasks. This should be 
+  called in every subclasses constructor after the control has been created and 
+  m_Widget is set. 
+  <LI>sample_ragui_xml 
+  <UL>
+    <LI>Added an example of using ragUi widgets in a standalone tool. This tool 
+    will bring up a panel with a number of widgets. Use file&gt;open.. to open 
+    an XML file (a sample file, shotgun.xml, is in 
+    T:\rage\assets\sample_ragui_xml) The widgets in the app have XPath 
+    expressions on them (set in the designer) to determine which parts of the 
+    XML file they modify.</LI></UL>
+  <LI>(rag) </FONT><FONT face="Times New Roman" color=#000080>Y</FONT><FONT 
+  face="Times New Roman">ou're allowed to add widgets from the find view to a 
+  favorites view just like you can in the bank tree view</FONT><FONT 
+  face="Times New Roman" color=#000080>. 
+  <LI>(rag) F</FONT><FONT face="Times New Roman">ound widgets don't bunch up on 
+  top of each other initially in a find view</LI></UL></FONT><FONT 
+color=#000080></FONT><B><FONT color=#0000ff>
+<P>AI </P></B></FONT><FONT face="Times New Roman">
+<UL>
+  <LI>Disabled the -testmemleaks and -teststreaming options at the PARAM level 
+  in 'sample_ai/testmesh.cpp', as they are currently not fully 
+  supported.<BR>Added an attribute to navTestMesh for the default filename, so 
+  that it can be different for different samples using the class, if so 
+  desired.<BR>Made some fixes to the path used by 'sample_navsearch.cpp'. It no 
+  longer directly calls SetFullAssetPath(), and passes in the preferred 
+  subdirectory to grcSampleManager::Init(). 
+  <LI>(sample_aicover) 
+  <UL>
+    <LI>First version of a sample for the 'aicover' module, specifically for 
+    demonstrating how to use the bhCombatCoverGrid and bhCombatCoverGridInstance 
+    classes to load cover data as produced by the nav mesh builder. There is no 
+    cover-finding involved, all this sample does now is to load up the data, set 
+    up a bhCombatCoverManager, etc, and draw the cover locations. It has not yet 
+    been documented.</FONT><FONT face="Times New Roman" color=#000080> 
+    <LI>A</FONT><FONT face="Times New Roman">dded a class aiCoverSampleWorld, 
+    which sets up a physics level, navLevel, and cover manager, and loads 
+    matching physics and AI data. These types of data are all needed for 
+    meaningful cover-finding. 
+    <LI>Removed the non-working pseudo-sample 'sample_cover.cpp' that was in the 
+    'aicover' module before, as it has now been worked into a proper sample 
+    'sample_aicover/sample_covergrid.cpp' that runs and is properly 
+    documented.</LI></UL></FONT><FONT face="Times New Roman" color=#000080>
+  <LI>(sample_coverfinder)</FONT><FONT face="Times New Roman"> 
+  <UL>
+    <LI>Added a new sample, 'sample_coverfinder', for demonstrating how to use 
+    bhCombatCoverFinder, currently in a single-shooter single-target scenario. 
+    It's functional as is but hasn't been documented yet, and may need some 
+    other minor work too (adding widgets instead of magic numbers, adding useful 
+    command line parameters, etc). 
+    <LI>Added sample-style documentation to 
+    'sample_coverfinder'.<BR>bhCombatCoverFinder::End() now cancels the 
+    navigation query, and clears out the navLocusUnion it uses for pathfinding 
+    to multiple points, so that the reference counts inside its navLocusPoint 
+    objects will be 0 when bhCombatCoverFinder is destroyed.<BR>Updated the .dtx 
+    file with the latest sample documentation.</LI></UL></FONT><FONT 
+  color=#0000ff></LI></UL><B>
+<P>Resouring / Paging / Streaming </P></B></FONT><FONT face="Times New Roman">
+<UL>
+  <LI>(data) Added IMPLEMENT_PLACE_INLINE macro. This is useful for defining a 
+  Place function in an inlined implementation of a class. 
+  <LI>(paging) Added functions to allow a resource to be loaded 'in place', 
+  basically handing a resource allocated and loaded by the client app to the 
+  paging system for pointer fixup and some basic checks. The functionality is 
+  useful for systems that compress resources, and need to bypass the normal 
+  allocation and loading of resources. The functions were written as derivatives 
+  of the LoadBuilld paging/rscbuilder chain, and constitute an API extension. No 
+  existing functionality was changed. 
+  <UL>
+    <LI>Added private pgStreamer&lt;class T&gt;::InplaceBuild(...) 
+    <LI>Added public pgStreamer&lt;class T&gt;::InplaceLoad(...) 
+    <LI>Added public pgRscBuilder::InplaceBuild(...)</LI></UL>
+  <LI>(paging) Added a flag which gets set whenever a streaming operation failed 
+  due to insufficient memory. Can be queried and cleared by higher-level code. 
+  <UL>
+    <LI>Added pgStreamableBase::GetOutOfMemoryFlag and 
+  ClearOutOfMemoryFlag.</LI></UL></FONT><FONT color=#0000ff></LI></UL><B>
+<P>Networking </P></B></FONT><FONT face="Times New Roman">
+<UL>
+  <LI>Added </FONT><FONT face="Times New Roman">rlSchema::</FONT><FONT 
+  face="Times New Roman">HasNilFields() 
+  <LI>Added </FONT><FONT face="Times New Roman">rlSchema::</FONT><FONT 
+  face="Times New Roman">HasField() 
+  <LI>Added </FONT><FONT face="Times New Roman">rlSchema::</FONT><FONT 
+  face="Times New Roman">GetSize() 
+  <LI>Added </FONT><FONT face="Times New Roman">rlSchema::</FONT><FONT 
+  face="Times New Roman">CopyTo() 
+  <LI>Removed RL_XBOX_TITLE_ID global var 
+  <LI>Added </FONT><FONT face="Times New Roman">rlStatsVeiw::</FONT><FONT 
+  face="Times New Roman">GetRank()</FONT><FONT face="Times New Roman"> 
+  <LI>(sample_net_physics) Beginnings </FONT><FONT face="Times New Roman">of a 
+  managed net object framework</FONT><FONT face="Times New Roman">. 
+  Implementation for:</FONT><FONT face="Times New Roman"> 
+  <UL>
+    <LI>Event system</FONT><FONT face="Times New Roman"> 
+    <LI>N</FONT><FONT face="Times New Roman">et object manager</FONT><FONT 
+    face="Times New Roman"> 
+    <LI>S</FONT><FONT face="Times New Roman">eralziation scheme</FONT><FONT 
+    face="Times New Roman"> 
+    <LI>N</FONT><FONT face="Times New Roman">et object components</FONT><FONT 
+    face="Times New Roman"> 
+    <UL>
+      <LI>R</FONT><FONT face="Times New Roman">igid body net primitive</LI></UL>
+    <LI>Deprecated the following: 
+    <LI>WriteU32(),WriteS32(),WriteU16(),WriteS16(),WriteU8(),WriteS8(),ReadUns32(),ReadS32(),ReadU16(),ReadS16(),ReadU8(),ReadS8()</LI></UL>
+  <LI>Added NET_MESSAGE_DECL_ID macro - takes an explicit message id. 
+  <LI>ReadUns(),ReadInt(),ReadBool(),ReadFloat(),ReadStr() 
+  <LI>(net) New copy/assignment semantics. 
+  <UL>
+    <LI>Each unique bit buffer now effectivlely refers to a unique memory 
+    buffer. 
+    <LI>Copy/assign of a read-only bit buffer will immediately perform a deep 
+    copy. 
+    <LI>Copy/assign of a write-able bit buffer will lazily perform a deep copy 
+    on the next write operation. 
+    <LI>Added implementations of Read*/Write* that take a non-const reference to 
+    the destination. This is a convenience that allows easier cut/paste of 
+    Read/Write functions.</LI></UL>
+  <LI>(sample_net_physics) </FONT><FONT face="Times New Roman">R</FONT><FONT 
+  face="Times New Roman">emov</FONT><FONT face="Times New Roman">ed</FONT><FONT 
+  face="Times New Roman"> deprecated sample_basic_net</LI></UL></FONT><FONT 
+color=#0000ff><B>
+<P>Audio</FONT> </P></B><FONT face="Times New Roman">
+<UL>
+  <LI>Initial version of rave (rage audio visualization environment) 
+  <UL>
+    <LI>The majority of the basic functionality is implemented - the integrated 
+    Wave Browser (used to be the Wave Editor) allows management/importing of 
+    waves and wave banks as well as dealing with the server-side asset build 
+    pipeline, the Sound Browser allows management/creation of sounds within 
+    virtual sound banks, the Sound Heirarchy Viewer provides tree view 
+    navigation of sounds and their child references and the properties editor 
+    supports field value editing with the GUI driven entirely from 
+    SoundDefinitions.xml. 
+    <LI>Drag and drop is supported all over the place - waves can be dragged 
+    from the wave browser to the sound browser to create simple sound wrappers, 
+    or straight onto a parent sound in the heirarchy viewer to create wrapper 
+    sounds and add references to them (e.g. variation waves can be dropped 
+    straight onto a randomized sound). Waves/Sounds can also be dropped onto the 
+    properties editor to over write existing wave/sound references. 
+    <LI>Sound builds can be kicked off within the UI and the xml output from the 
+    sound builder is parsed and presented in a somewhat visual studio 
+  style.</LI></UL>
+  <LI>(audsoundbuilder</FONT><FONT face="Times New Roman" 
+  color=#000080>)</FONT><FONT face="Times New Roman"> 
+  <UL>
+    <LI>RepeatingFieldDef has been removed and that functionality is now 
+    implemented within CompositeFieldDef. This allows for much cleaner code + 
+    data structures when dealing with complex sound types (e.g. the 
+    SequencedNoteSound now contains an array of SoundRef/Duration pairs rather 
+    than two seperate arrays) and simplifies the user interface when editing 
+    repeating sets of data (e.g. variable/value fields within scripted sound 
+    types). 
+    <LI>Added the command line option -xmloutput which ensures all 
+    errors/warnings etc are formatted as Xml to facilitate integration with 
+    rave.</FONT><FONT face="Times New Roman" color=#000080> 
+    <LI>T</FONT><FONT face="Times New Roman">he type "hash" has been added; the 
+    content of any field specified with this type is hashed during the 
+    compile.</LI></UL></FONT><B><FONT color=#000080></LI></UL></FONT><FONT 
+color=#0000ff>
+<P>Physics </P></B></FONT><FONT face="Times New Roman">
+<UL>
+  <LI>Virtualized phCollider::GetInertiaMatrix and added an optional component 
+  number argument for use by articulated </FONT><FONT face="Times New Roman" 
+  color=#000080>c</FONT><FONT face="Times New Roman">olliders 
+  <LI>(sample_rope) Added a page to sample_rope with ragdoll hanging from a 
+  sine-wave controlled rope piece</FONT><FONT face="Times New Roman" 
+  color=#000080> 
+  <LI>(</FONT><FONT face="Times New Roman">sample_charactercloth</FONT><FONT 
+  face="Times New Roman" color=#000080>)</FONT><FONT face="Times New Roman"> 
+  <UL>
+    <LI>Initial implementation of the character cloth library. This is a 
+    combination of physics and graphics that are required to put simulated cloth 
+    on a character. 
+    <LI>This sample demonstrates multithreaded cloth and mutlithreaded drawing. 
+    There are 4 threads: 2 character threads, 1 Draw thread, 1 Update thread. 
+    This is very similar to the environment used in pong</LI></UL>
+  <LI>(pheffects) Implicit formulation of springs for stable thigh 
+  jiggling</FONT><FONT face="Times New Roman" color=#000080> in Pong. 
+  </FONT><FONT face="Times New Roman">The two-body case can still be unstable, 
+  but has a much larger stability region than the explicit case. You should be 
+  using a constraint if you want really stiff springs. 
+  <LI>(</FONT><FONT face="Times New Roman" color=#000080>p</FONT><FONT 
+  face="Times New Roman">hysics, fragment) Added basic ability of 
+  phImpact::Iterator to iterate over phContact's. Changed the operator bool to a 
+  function (with reversed meaning) AtEnd, since the previous meaning was far 
+  from clear. 
+  <UL>
+    <LI>phImpact::Iterator::operator bool() is gone, replaced by 
+    phImpact::Iterator::AtEnd().</LI></UL></FONT></LI></UL><B><FONT color=#0000ff>
+<P>Animation </P></B></FONT><FONT face="Times New Roman" color=#000080>
+<UL>
+  <LI>(crbody) </FONT><FONT face="Times New Roman">Fixed roll handing when 
+  aligning the foot to the surface normal. 
+  <UL>
+    <LI>DEPRECATED void SetUseRotationForPrimarySecondaryRollOnly(bool 
+    b);</FONT><FONT face="Times New Roman" color=#000080> </FONT><FONT 
+    face="Times New Roman">This function is no longer necessary. Use 
+    crIKGoal.SetUseOrientation(bool b) instead.</LI></UL>
+  <LI>Added the following functions to crIKLimb: 
+  <UL>
+    <LI>// PURPOSE: Sets how much of the roll/twist rotation is transfered 
+    onto<BR>// the upper mid bones post IK solve [0..1] 0-&gt;100%<BR>void 
+    SetTransferToUpperMid(float f); 
+    <LI>// PURPOSE: Sets how much of the roll/twist rotation is transfered 
+    onto<BR>// the lower mid bones post IK solve [0..1] 0-&gt;100%<BR>void 
+    SetTransferToLowerMid(float f); 
+    <LI>// PURPOSE: Sets how much of the roll/twist rotation on the appendage 
+    is<BR>// transfered onto the lower mid bones post IK solve [0..1] 
+    0-&gt;100%<BR>void SetTransferToLowerMidFromAppendage(float 
+  f);</LI></UL></FONT><FONT face="Times New Roman" color=#000080>
+  <LI>R</FONT><FONT face="Times New Roman">emoved void SetTransferToMid(float f) 
+  from crIKSolverGleicherLimb 
+  <LI>(crbody) Fixed roll handling on feet and hands.</FONT><FONT 
+  face="Times New Roman" color=#000080> 
+  <LI>(crbody) </FONT><FONT face="Times New Roman">Renamed the following 
+  functions on crIKLimb 
+  <UL>
+    <LI>SetTransferToUpperMid -&gt; SetTransferRollToUpperMid 
+    <LI>SetTransferToLowerMid -&gt; SetTransferRollToLowerMid 
+    <LI>SetTransferToLowerMidFromAppendage -&gt; 
+    SetTransferRollFromAppendage</LI></UL>
+  <LI>(crbody) Added support for limiting the angular acceleration and velocity 
+  of the head and spine while head tracking a target. 
+  <LI>(crbody) Added accessors to set the limits on head and spine acceleration 
+  and speed. The default value is 0 which means no speed limit and instant 
+  acceleration. 
+  <UL>
+    <LI>void crIKHead::SetMaxAnglularVelocity(float f) ; 
+    <LI>float crIKHead::GetMaxAnglularVelocity() const ; 
+    <LI>void crIKHead::SetMaxAngularAcceleration(float f) ; 
+    <LI>float crIKHead::GetMaxAnglularAcceleration() const ; 
+    <LI>void crIKSpine::SetMaxAnglularVelocity(float f) ; 
+    <LI>float crIKSpine::GetMaxAnglularVelocity() const ; 
+    <LI>void crIKSpine::SetMaxAnglularAcceleration(float f) ; 
+    <LI>float crIKSpine::GetMaxAnglularAcceleration() const ;</LI></UL>
+  <LI>(crbody) Updated head and spine solver to allow goal to be specified as a 
+  rotation instead of a look-at position.<BR>Added 
+  crIKSolverBase::SetGoalAdjustment() which lets you handle offsets between the 
+  ankle bone and the sole of the shoe when trying to place the shoe flush with 
+  the ground. 
+  <UL>
+    <LI>// PURPOSE: Sets a transform representing the relative situation of 
+    the<BR>// point you wish to align with the goal to the bone the solver 
+    affects.<BR>// EXAMPLES:<BR>// Set this to the offset and orientation of the 
+    sole of the shoe relative to<BR>// the ankle bone to correctly place and 
+    align the sole of the shoe on the ground.<BR>// Likewise this can be set to 
+    the offset and orientation of the palm relative<BR>// to the wrist bone to 
+    correctly place the palm on surfaces.<BR>// Also this can be set to the 
+    offset of the eyes relative to the head bone<BR>// so that when orienting 
+    the head to look at a point it bases the angle off the<BR>// position of the 
+    goal relative to the eyes instead of the head.<BR>void 
+    crIKSolverBase::SetGoalAdjustment(const Situation &amp;adjust);</LI></UL>
+  <LI>(cranimation) Added resource constructor to crAnimFrame::SimpleDofOpData. 
+  <LI>(cranimation) Extended the bone data iterator to support current, prev, 
+  root, last and first operations.</FONT><FONT face="Times New Roman" 
+  color=#000080> 
+  <UL>
+    <LI>c</FONT><FONT face="Times New Roman">rBoneDataIterator::GetCurrent() 
+    <LI>crBoneDataIterator::GetPrev() 
+    <LI>crBoneDataIterator::GetRoot() 
+    <LI>crBoneDataIterator::GetFirst() 
+    <LI>crBoneDataIterator::GetLast()</LI></UL>
+  <LI>(mfruntime, mffactory)</FONT><FONT face="Times New Roman" color=#000080> 
+  <UL>
+    <LI>A</FONT><FONT face="Times New Roman">dded file-version to BlendDatabase 
+    serialization</FONT><FONT face="Times New Roman" color=#000080> 
+    <LI>Ad</FONT><FONT face="Times New Roman">ded 
+    mfAimingAngleCalculator</FONT><FONT face="Times New Roman" color=#000080> 
+    <LI>F</FONT><FONT face="Times New Roman">ixed bug in 
+    mfParameter::euclidianDistanceSquared()</FONT><FONT face="Times New Roman" 
+    color=#000080> 
+    <LI>A</FONT><FONT face="Times New Roman">dded StrafeLoop translator and 
+    StrafeLoop sampler</FONT><FONT face="Times New Roman" color=#000080> 
+    <LI>A</FONT><FONT face="Times New Roman">dded 
+    mfIParameterSampler::getParameterDimension()</FONT><FONT 
+    face="Times New Roman" color=#000080> 
+    <LI>R</FONT><FONT face="Times New Roman">efactored 
+    mfStrafeTurnParameterSampler and created 
+    mfStrafeLoopParameterSampler</FONT><FONT face="Times New Roman" 
+    color=#000080> 
+    <LI>A</FONT><FONT face="Times New Roman">dded support for more than 1 
+    channel dimension to BlendDatabase (setChannelDimension() becomes 
+    addChannelDimension())</LI></UL></FONT><B><FONT 
+color=#000080></LI></UL></FONT><FONT color=#0000ff>
+<P>Particles</P></B></FONT><FONT face="Times New Roman">
+<UL>
+  <LI>(rmptfx) 
+  <UL>
+    <LI>You can create emitters and ptxrules from scratch using the widget 
+    interface 
+    <LI>Added ptxtrail which spawns emitters attached to tuneable 
+    points</FONT><FONT face="Times New Roman" color=#000080> 
+    <LI>A</FONT><FONT face="Times New Roman">dded ability to attach emitter 
+    instances to Vec_xyzw 
+    <LI>Added ability to keyframe ptxSprite's Color, Size and Theta based on 
+    emitter time</LI></UL></FONT><FONT color=#000080></LI></UL></FONT>
+<DIV><BR></DIV></BODY></HTML>

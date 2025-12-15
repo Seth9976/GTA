@@ -1,0 +1,8 @@
+P4Win Tools File from david.muir
+>>Shelving Tools				0	0	0	1	0	1	0		0
+>>Shelve Changelist (GAME)	p4 shelve	-c %c	$(code)	1	0	0	0	0	1	0		1
+>>Shelve Changelist (RAGE)	p4 shelve	-c %c	$(ragecode)	1	0	0	0	0	1	0		1
+>>Unshelve Changelist... (GAME)	p4 unshelve		$(code)	1	1	0	0	0	1	0	Unshelve a user specified changelist.	1
+>>Unshelve Changelist... (RAGE)	p4 unshelve		$(ragecode)	1	1	0	0	0	1	0	Unshelve a user specified changelist.	1
+>>List Shelved Changelists (GAME)	p4 changes	-s shelved //...	$(code)	1	0	0	0	0	1	0		1
+>>List Shelved Changelists (RAGE)	p4 changes	-s shelved //...	$(ragecode)	1	0	0	0	0	1	0		1

@@ -1,0 +1,15 @@
+﻿<tasks xmlns:cb="urn:ccnet.config.builder">	
+	<cb:scope
+		build_timeout		    ="99999">
+		
+		<exec>
+			<executable>$(RS_TOOLSROOT)\script\util\Build$(plugin_type)MaxPlugins.bat</executable>
+			<buildArgs></buildArgs>
+			<buildTimeoutSeconds>$(build_timeout)</buildTimeoutSeconds>
+			<abortOnFail>true</abortOnFail>
+			<description>building max plugins</description>
+		</exec>
+
+	</cb:scope>
+</tasks>
+

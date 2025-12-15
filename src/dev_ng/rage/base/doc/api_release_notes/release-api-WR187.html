@@ -1,0 +1,154 @@
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New function fiDevice::ConvertFileTimeToSystemTime.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>crAnimFrame::InversePose() [ADDED]<br>crAnimFrame::SetFromPose() [PREFER InversePose from now on]</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>static void SetShowValueType(int)</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>cvCurveCatRom::SetInitiaDirection() and cvCurveCatRom::SetFinalDirection() are now named cvCurveCatRom::SetInitialTangent() and cvCurveCatRom::SetFinalTangent() </p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Changed the behavior of Vector4::AddVector3().  Previously this function added the w component of the Vector3 to the Vector4 on Win32 but did not add the w component on Xenon.  This function now adds the w component on both platforms.  If you don't want to add the w component, use the new AddVector3XYZ() function instead.  This may break existing code that relies on the previous behavior on Xenon.<br><br>Added Vector4::SetVector3ClearW() which sets the XYZ components of the Vector4 to the values of the Vector3 and sets the W component to 0.<br><br>Added Vector4::AddVector3XYZ() which adds the XYZ components of a Vector3 to the Vector4.<br><br>Added a few more useful Vector3 extern consts: VEC3_SMALL_FLOAT, VEC3_VERY_SMALL_FLOAT, VEC3_LARGE_FLOAT which are Vector3 with the corresponding float constant in the XYZ components.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>netSocket::GetMyAddress() is now netSocket::GetAddress()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>netConnectionManager::Init() now takes a pointer to an instance sysMemAllocator instead of a parameter indicating the maximum number of queued messages.  The allocator is used to allocate queued messages and should contain a heap of appropriate size for the application.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>netInit() no londer takes a message heap size.  The message heap is passed as a parameter to netConnectionManager::Init().</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Removed NET_IP_FOR_PRINTF macro - use NET_ADDR_FOR_PRINTF instead.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Changed netMessage::GetMessageName() to netMessage::GetMessageNameFromId().<br><br>Changed netMessage::GetMessageOrdinal() to netMessage::GetMessageOrdinalFromId().</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>netBitBuffer is deprecated.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Removed deprecated variant of constructor that takes a netMessage& parameter.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Due to changes to datBitBuffer netRpcInit() no longer takes a message heap size parameter.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added function FindRelVelocity() to the non-const phImpact::Iterator.  Recomputes the relative velocity of an impact should something have changed after the initial impact list setup.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New macro, QA_FAIL, to force a qa fail condition.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>This necessitated several changes to the internal structure of the effect management code and requires the creation of a new engine-level submix/route effect in every project, PRE_LISTENER (of type NullEffect). The existing listener route effect, LISTENER, should be deleted and replaced with a new ListenerReverbEffect with the same name. A new effect type definitions XML document and new effect object definitions will be commited to the RAGE Audio sample assets project in Alienbrain shortly.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added m_RandomSeed to netSocket::FakeDrop and netSocket::FakeLatency.  This value will be used to seed the random number generators used to simulate lag and loss on a socket.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added netSocket::IsReceivePending() - returns true if there is data in the socket's receive queue.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>phImpact::GetMyPart is now GetMyElement, and GetOtherPart is now GetOtherElement</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>phOctreeCell::InitClass and phQuadtreeCell::InitClass with 3 arguments have been removed. Remove the middle argument (the number of edges), which was ignored.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Changed netSocket::GetSocket() to netSocket::GetRawSocket().<br><br>Added netSocket::SizeofPacket() - Given a payload size, computes the total size of the transport layer packet (including UDP/IP header).</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>There is no longer support for rotation around the X and Z axis. The accessors are still present but don't do anything.<br><br>The functions SetMatrix() and Getmatrix34() don't exist anymore.<br><br>GetMatrix44() and GetInvTransposeMatrix44() still exist but calculate the matrix on the fly.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Deprecated animation/frame calls removed.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Deprecated skeleton/bone calls removed.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Viewport device Z mapping is always 0..1 now, never -1..+1 on some platforms.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>phBoundOctree::AddGeometry is now available in !__TOOL builds.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>crAnimation::InitClass() [ADDED]<br>crAnimation::ShutdownClass() [ADDED]<br><br>crAnimation::InitClass must be called at some point during the intiailziation process in any application that uses the crAnimation module and expects to be able to load, resource or generate animations.  Animation system will assert if any of these are attempted before InitClass has been called.<br><br>Bumped .anim file format version (from 4 -&gt; 5).  All tools, exporters etc will have to be rebuilt to support this new format.  Format is backwards compatiable, new tools can load all previous formats, but old tools can not load new format (will assert with a meaningful error if they try).</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>vehTransmissionTune::<br>o ShiftModulationApproach<br>o ShiftModulationDecay<br><br>vehTransmission::</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Deprecated the 3 argument versions of AddSimpleMember() and AddVectorMember(). Use either AddValue() or the 4 argument versions instead</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>parInstanceVisitor::Visit(void*, parStructure) has been renamed VisitStructure(). Another function, VisitToplevelStructure() takes the same arguments but calls BeginToplevelStructure and EndToplevelStructure as well.<br><br>Added m_ContainingStructureAddress, a variable that the overridden *Member() functions can use to get the address of the structure containing the member being visited.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Deprecated all of the parMember::AddWidgets and ::BuildTreeNode functions. <br><br>Also deprecated some of the old functor-setters in parStructure.<br><br>Deleted the parMember::Init methods and parStructure::Init.</p>
+<!--END_BLOCK:API CHANGES-->

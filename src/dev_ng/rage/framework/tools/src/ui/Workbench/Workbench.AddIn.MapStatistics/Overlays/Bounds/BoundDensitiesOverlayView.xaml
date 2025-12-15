@@ -1,0 +1,110 @@
+﻿<UserControl x:Class="Workbench.AddIn.MapStatistics.Overlays.Bounds.BoundDensitiesOverlayView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:Workbench.AddIn.MapStatistics.Overlays.Bounds"
+             xmlns:ctrls="clr-namespace:RSG.Base.Windows.Controls;assembly=RSG.Base.Windows"
+             mc:Ignorable="d" 
+             d:DesignHeight="600" d:DesignWidth="300">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <DockPanel LastChildFill="False" Margin="5">
+            <TextBlock DockPanel.Dock="Top" Text="Map Overlay Options:" FontWeight="Bold"/>
+            <TextBlock DockPanel.Dock="Top" Text="Collision Types:" Margin="0,0,0,5" />
+            <ItemsControl DockPanel.Dock="Top" ItemsSource="{Binding CollisionTypes}" BorderThickness="0" Margin="0,0,0,5">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="{x:Type local:CollisionTypeHelper}">
+                        <CheckBox Content="{Binding Name}" IsChecked="{Binding Enabled}" Margin="3" />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <DockPanel DockPanel.Dock="Top" Margin="0,0,0,5" LastChildFill="False">
+                <CheckBox Content="Show only the worst" DockPanel.Dock="Left" IsChecked="{Binding OnlyWorstCases}" VerticalAlignment="Center"/>
+                <ctrls:IntegerUpDown Maximum="{Binding MaximumGeometryCount}" Minimum="1" Margin="5,0,0,0" Width="50" DockPanel.Dock="Left" Value="{Binding WorstCaseCount}" />
+                <TextBlock Margin="5,0,0,0" Text="offenders" VerticalAlignment="Center"/>
+            </DockPanel>
+            <DockPanel DockPanel.Dock="Top" Margin="0,0,0,5" LastChildFill="False">
+                <CheckBox Content="Show only if over the limit" DockPanel.Dock="Left" IsChecked="{Binding OnlyGreaterThan}" VerticalAlignment="Center"/>
+                <ctrls:FloatUpDown Margin="5,0,0,0" Width="100" DockPanel.Dock="Left" Minimum="0" Value="{Binding GreaterThanLimit}"></ctrls:FloatUpDown>
+            </DockPanel>
+            <DockPanel DockPanel.Dock="Top" Margin="0,0,0,5" LastChildFill="False">
+                <CheckBox Content="Show only if greater than average." DockPanel.Dock="Left" IsChecked="{Binding OnlyGreaterThanAverage}" VerticalAlignment="Center"/>
+                <Label Margin="5,-6,0,0" Content="{Binding Average, UpdateSourceTrigger=PropertyChanged}" ContentStringFormat="({0})" DockPanel.Dock="Left" VerticalAlignment="Center"/>
+            </DockPanel>
+
+            <Button DockPanel.Dock="Top" Content="Refresh Overlay" Command="{Binding RefreshOverlayCommand}" Width="150" HorizontalAlignment="Left" Margin="0,0,0,5" />
+
+            <TextBlock Text="Selected section's density information:" DockPanel.Dock="Top" Margin="0,5,0,5" FontWeight="Bold"/>
+            <Grid DockPanel.Dock="Top" Margin="0,0,0,5">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Label Grid.Row="0" Grid.Column="0">Section Name:</Label>
+                <Label Grid.Row="0" Grid.Column="1" Content="{Binding SelectedSectionName}" />
+
+                <Label Grid.Row="1" Grid.Column="0">Density (from Selection):</Label>
+                <Label Grid.Row="1" Grid.Column="1" Content="{Binding SelectedSectionPolyInfo.Density}" />
+
+                <Label Grid.Row="2" Grid.Column="0">Weapon Polycount:</Label>
+                <Label Grid.Row="2" Grid.Column="1" Content="{Binding SelectedSectionPolyInfo.WeaponCollision}" />
+
+                <Label Grid.Row="3" Grid.Column="0">Weapon Mover Polycount:</Label>
+                <Label Grid.Row="3" Grid.Column="1" Content="{Binding SelectedSectionPolyInfo.WeaponMoverCollision}" />
+
+                <Label Grid.Row="4" Grid.Column="0">Mover Polycount:</Label>
+                <Label Grid.Row="4" Grid.Column="1" Content="{Binding SelectedSectionPolyInfo.MoverCollision}" />
+
+                <Label Grid.Row="5" Grid.Column="0">Horse Polycount:</Label>
+                <Label Grid.Row="5" Grid.Column="1" Content="{Binding SelectedSectionPolyInfo.HorseCollision}" />
+
+                <Label Grid.Row="6" Grid.Column="0">Horse Vehicle Polycount:</Label>
+                <Label Grid.Row="6" Grid.Column="1" Content="{Binding SelectedSectionPolyInfo.HorseVehicleCollision}" />
+
+                <Label Grid.Row="7" Grid.Column="0">Vehicle Polycount:</Label>
+                <Label Grid.Row="7" Grid.Column="1" Content="{Binding SelectedSectionPolyInfo.VehicleCollision}" />
+
+                <Label Grid.Row="8" Grid.Column="0">Cover Polycount:</Label>
+                <Label Grid.Row="8" Grid.Column="1" Content="{Binding SelectedSectionPolyInfo.CoverCollision}" />
+
+                <Label Grid.Row="9" Grid.Column="0">Foliage Polycount:</Label>
+                <Label Grid.Row="9" Grid.Column="1" Content="{Binding SelectedSectionPolyInfo.FoliageCollision}" />
+
+                <Label Grid.Row="10" Grid.Column="0">River Polycount:</Label>
+                <Label Grid.Row="10" Grid.Column="1" Content="{Binding SelectedSectionPolyInfo.RiverCollision}" />
+
+                <Label Grid.Row="11" Grid.Column="0">Stair Slope Polycount:</Label>
+                <Label Grid.Row="11" Grid.Column="1" Content="{Binding SelectedSectionPolyInfo.StairSlopeCollision}" />
+
+                <Label Grid.Row="12" Grid.Column="0">Other Polycount:</Label>
+                <Label Grid.Row="12" Grid.Column="1" Content="{Binding SelectedSectionPolyInfo.OtherCollision}" />
+            </Grid>
+
+            <Button DockPanel.Dock="Top" Content="Save to CSV" Command="{Binding SaveToCsvCommand}" Width="150" HorizontalAlignment="Left" Margin="0,0,0,5" />
+        </DockPanel>
+    </ScrollViewer>
+</UserControl>

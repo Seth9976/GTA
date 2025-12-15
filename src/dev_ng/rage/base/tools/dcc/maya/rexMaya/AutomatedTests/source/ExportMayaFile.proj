@@ -1,0 +1,18 @@
+<Project InitialTargets="Export"
+	 xmlns="http://schemas.microsoft.com/developer/msbuild/2003" >
+
+	 <PropertyGroup>
+		<Maya8BatchPath>"c:\Program Files\Alias\Maya8.0\bin\mayabatch.exe"</Maya8BatchPath>
+		<MayaBatchPath>$(Maya8BatchPath)</MayaBatchPath>
+		<ExportCommand>"putenv \"RAGE_REX_EXPORT_AS_ASCII\" \"TRUE\";rageBatchExport(\"\", \"$(OutputPath)\")"</ExportCommand>
+	 </PropertyGroup>
+
+	<Target Name="Checkout">
+		<Exec Command = "p4 edit $(OutputPath)\..." />
+	</Target>
+
+	<Target Name="Export" DependsOnTargets="Checkout">
+		<Exec Command = "$(MayaBatchPath) -file $(InputFile) -command $(ExportCommand)" />
+	</Target>
+
+</Project>

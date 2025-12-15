@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+
+	<ItemGroup>
+		<AvailableItemName Include="PscCompile">
+			<Targets>PscCompiler</Targets>
+		</AvailableItemName>
+	</ItemGroup>
+
+	<Target Name="PscBuildAll" Condition="'@(PscCompile)' != ''" DependsOnTargets="PrepareForBuild;SetBuildDefaultEnvironmentVariables;SetUserMacroEnvironmentVariables;$(ComputeCompileInputsTargets);SelectCustomBuild">
+		<GetOutOfDateItems Condition="'@(SelectedFiles)' == ''" Sources="@(PscCompile)" OutputsMetadataName="Outputs" CommandMetadataName="Command" TLogDirectory="$(IntDir)\$(ProjectName).tlog" TLogNamePrefix="psc">
+			<Output TaskParameter="OutOfDateSources" ItemName="_SelectPsc"/>
+		</GetOutOfDateItems>
+	</Target>
+	
+  <Target Name="_PscSelectedFiles" DependsOnTargets="PrepareForBuild;SetBuildDefaultEnvironmentVariables;SetUserMacroEnvironmentVariables;$(ComputeCompileInputsTargets);SelectCustomBuild">
+		<ItemGroup Condition="'@(SelectedFiles)' != ''">
+			<PscCompile Remove="@(PscCompile)" Condition="'%(Identity)'!='@(SelectedFiles)'"/>
+		</ItemGroup>
+	</Target>
+
+	<Target Name="PscSelected" DependsOnTargets="_PscSelectedFiles;">
+		<ItemGroup Condition="'@(SelectedFiles)' != ''">
+			<_SelectPsc Include="@(PscCompile)"/>
+		</ItemGroup>
+	</Target>
+
+	<Target Name="PscCompiler" BeforeTargets="Build" DependsOnTargets="PscBuildAll;PscSelected">
+		<Exec Condition="'@(_SelectPsc)' != ''" Command="echo PSC @(%(_SelectPsc.Identity)->'&quot;%(Identity)&quot;',' ')" />
+		<Exec Condition="'@(_SelectPsc)' != ''" Command="$(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(_SelectPsc.Identity)" WorkingDirectory="$(MSBuildProjectDirectory)"/>
+	</Target>
+
+	<Target Name="PscClean" AfterTargets="_PrepareForClean">
+
+		<ItemGroup>
+			<CleanPscXsd Include="@(PscCompile->'%(RootDir)%(Directory)%(Filename)_parser.xsd*')">
+<!--				<AddedOutputs>@(PscCompile->'%(RootDir)%(Directory)%(Filename)_parser.xsd*')</AddedOutputs>-->
+			</CleanPscXsd>
+		</ItemGroup>
+		
+<!--		<ItemGroup>
+			<CleanPscXsd Include="@(PscCompile->'%(RootDir)%(Directory)%(Filename)_parser.xsd*')"/>
+		</ItemGroup>-->
+<!--		<Message Text="WANK @(PscCompile->'%(RootDir)%(Directory)%(Filename)_parser.xsd*')" />
+		<Message Text="FUCK &quot;@(CleanPscXsd)&quot;" />-->
+		<Exec Condition="'@(CleanPscXsd)' != ''" Command="del /F /Q @(CleanPscXsd->'&quot;%(Identity)&quot;',' ')" />
+		
+<!--		<Delete Files="&quot;%(CleanPscXsd.AddedOutputs)&quot;" />-->
+<!--		<Delete Files="@(PscCompile->'%(RootDir)%(Directory)%(Filename)_parser.xsd*')" />-->
+	</Target>
+	
+</Project>

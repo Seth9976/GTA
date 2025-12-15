@@ -1,0 +1,125 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.50727</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{79AEBD6B-5E84-4D5D-9CFD-62DD8E6860F7}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>ragMemTracker</RootNamespace>
+    <AssemblyName>MemTracker</AssemblyName>
+    <RunPostBuildEvent>OnOutputUpdated</RunPostBuildEvent>
+    <SccProjectName>
+    </SccProjectName>
+    <SccLocalPath>
+    </SccLocalPath>
+    <SccAuxPath>
+    </SccAuxPath>
+    <SccProvider>
+    </SccProvider>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <OldToolsVersion>2.0</OldToolsVersion>
+    <UpgradeBackupLocation />
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="GlacialTreeList">
+      <HintPath>..\..\..\..\..\..\..\..\..\3rdParty\dev\ui\GlacialComponents\GlacialTreeList.dll</HintPath>
+    </Reference>
+    <Reference Include="SandDock">
+      <HintPath>..\..\..\..\..\..\..\..\..\3rdParty\dev\ui\DivelementsLimited\SandDock.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Design" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="MemTracker.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="MemTracker.Designer.cs">
+      <DependentUpon>MemTracker.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PlugIn.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="TrackerPipe.cs" />
+    <Service Include="{94E38DFF-614B-4cbd-B67C-F211BB35CE8B}" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="MemTracker.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>MemTracker.cs</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\libs\RSG.Base\RSG.Base.csproj">
+      <Project>{b7441053-e1c0-47de-b9b1-3b1e8f1f46ee}</Project>
+      <Name>RSG.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\rag\ragCompression\ragCompression.csproj">
+      <Project>{50A61714-2308-4C0D-8693-BC70CF14392D}</Project>
+      <Name>ragCompression</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\rag\ragCore\ragCore.csproj">
+      <Project>{44643A07-3A2C-45CC-985D-E5847B0ABBC0}</Project>
+      <Name>ragCore</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\rag\ragUi\ragUi.csproj">
+      <Project>{65FF7D13-7C27-4803-842F-E301E1D7C42F}</Project>
+      <Name>ragUi</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\rag\ragWidgetPage\ragWidgetPage.csproj">
+      <Project>{DA6D9CDF-3D8C-43F4-9FF0-52879F83A07A}</Project>
+      <Name>ragWidgetPage</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\rag\ragWidgets\ragWidgets.csproj">
+      <Project>{F4FA5B3A-81FE-4D08-99F5-5EFCC20C2B50}</Project>
+      <Name>ragWidgets</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\rag\ragWidgetVisibles\ragWidgetVisibles.csproj">
+      <Project>{42E76D09-0DD0-4E16-B716-6069E2473221}</Project>
+      <Name>ragWidgetVisibles</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\MemTrackerControls\MemTrackerControls.csproj">
+      <Project>{6F76A1C7-D9E1-4F33-9DCF-5E62D51EC5E0}</Project>
+      <Name>MemTrackerControls</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+  <PropertyGroup>
+    <PostBuildEvent>xcopy /C /I /Y $(TargetDir)*.dll $(RS_TOOLSROOT)\bin\rag\plugins</PostBuildEvent>
+  </PropertyGroup>
+</Project>

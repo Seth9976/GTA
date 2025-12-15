@@ -1,0 +1,17 @@
+﻿<VSTemplate Version="3.0.0" Type="Item" xmlns="http://schemas.microsoft.com/developer/vstemplate/2005">
+    <TemplateData>
+        <Name>SanScript Source File (.sc)</Name>
+        <Description>Creates a file containing SanScript source code</Description>
+        <Icon>__TemplateIcon.ico</Icon>
+        <ProjectType>SanScript</ProjectType>
+        <DefaultName>Source</DefaultName>
+        <ProvideDefaultName>true</ProvideDefaultName>
+        <SortOrder>10</SortOrder>
+        <SupportsLanguageDropDown>false</SupportsLanguageDropDown>
+        <CreateInPlace>true</CreateInPlace>
+        <Hidden>false</Hidden>
+    </TemplateData>
+    <TemplateContent>
+        <ProjectItem SubType="Code" TargetFileName="$fileinputname$.sc" ReplaceParameters="true">ScriptSource.sc</ProjectItem>
+    </TemplateContent>
+</VSTemplate>

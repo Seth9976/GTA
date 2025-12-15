@@ -1,0 +1,1 @@
+set LIBS=%RAGE_CORE_LIBS%

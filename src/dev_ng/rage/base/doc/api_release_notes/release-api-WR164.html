@@ -1,0 +1,109 @@
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added atArray::SwapArrayCount<br>Added ATARRAY_SWAP_2D_ARRAY_COUNT macro</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>navCulledNodesIterator's constructor has two new parameters, but they are optional and default to preserve existing behavior.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>api changes from current release</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>- added an EnumNoShadersSkinned argument to rmcDrawableBase::DrawNoShadersSkinned().  This is needed for drawables that have a skeleton, but may not be skinned.  It allows the client to switch on/off rendering paths for skinned or non skinned objects (because you usually want to just bind your shader technique and draw just skinned objects or non-skinned objects.)</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added sysMemAllocator::SetMaster.<br>Removed sysMemAllocator::Push and Pop.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>crSkeletonData::IsAuthoredWithOrients()  [ADDED]</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>BUGS FIXED</h5>
+<!--BEGIN_BLOCK:BUGS FIXED-->
+<p>-- SimpleWorldLiquidEntity now derived from SimpleWorldDrawableEntity to fix TOD lighting problem with the verlet water rendering<br>-- Fixed compile errors due to CShadowMap API changes</p>
+<!--END_BLOCK:BUGS FIXED-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>The LoadGroup() function in the grmShaderGroup class now looks for an optional .mtl file name.  If this exists it store it.  Based on the existance of this file name shader widgets are generated.  If this name does not exist the behavior is as what it was before this commit.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>// PURPOSE: Raise x to the power of y in all components.<br>// PARAMS<br>//	x - The value to be raised<br>//	y - The power to raise to<br>// NOTES: This uses estimate functions on the xenon so may not be very accurate<br>void Vector4::Pow(Vector4Param x, Vector4Param y);<br><br>// PURPOSE: Raise 2 to the power of x in all components<br>// PARAMS:<br>//	x - The power to raise<br>// NOTES: This uses estimate functions on the xenon so may not be very accurate<br>void Vector4::Exp(Vector4Param x);<br><br>// PURPOSE:	Compute the base-2 logarithm of each component of this vector<br>// NOTES: Each component is set to its base-2 logarithm<br>//		log(x), log(y), log(z)<br>void Vector4::Log();<br><br>// PURPOSE:	Compute the base-2 logarithm of each component of the input vector<br>// PARAMS:<br>//	v - The vector to compute the logarithm of<br>// NOTES: Each component is set to the base-2 logarithm of the input vector<br>//		log(v.x), log(v.y), log(v.z)<br>void Vector4::Log(Vector4Param v);<br><br>// PURPOSE:	Compute the base-10 logarithm of each component of this vector<br>// NOTES: Each component is set to its base-2 logarithm<br>//		log10(x), log10(y), log10(z)<br>void Vector4::Log10();<br><br>// PURPOSE:	Compute the base-10 logarithm of each component of the input vector<br>// PARAMS:<br>//	v - The vector to compute the logarithm of<br>// NOTES: Each component is set to the base-10 logarithm of the input vector<br>//		log10(v.x), log10(v.y), log10(v.z)<br>void Vector4::Log10(Vector4Param v);<br><br>// PURPOSE: Rounds components to nearest integral float<br>void Vector4::RoundToNearestInt();<br><br>// PURPOSE: Rounds components to nearest integral float toward zero<br>void Vector4::RoundToNearestIntZero();<br><br>// PURPOSE: Rounds components to nearest integral float toward negative infinity<br>void Vector4::RoundToNearestIntNegInf();<br><br>// PURPOSE: Rounds components to nearest integral float toward positive infinity<br>void Vector4::RoundToNearestIntPosInf();</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added firstFriendIndex parameter to rlFriendsReader::Read().</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Changed rlSession::NOTIFY_RECONFIG_SUCCEEDED to NOTIFY_GUEST_RESLOVE_SUCCEEDED (same for *_FAILED).<br><br>Added rlSession::NOTIFY_CHANGE_PRESENCE_SUCCEEDED/FAILED<br><br>Changed rlSession::CREATE_INVITES_DISABLED to CREATE_PRESENCE_INVITES_DISABLED<br><br>Changed rlSession::CREATE_JOIN_VIA_PRESENCE_DISABLED to CREATE_PRESENCE_JOIN_VIA_PRESENCE_DISABLED<br><br>Changed rlSession::CREATE_JOIN_IN_PROGRESS_DISABLED to CREATE_PRESENCE_JOIN_IN_PROGRESS_DISABLED<br><br>Added rlSession::ChangePresence() - changes presence flags for session.<br><br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added snSession::ChangePresence()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>new crJointData class to specify limits in terms of a more flexible swing/twist description.  crSkeletonData owns a set of these joint data instances and crBoneData keeps a pointer to the crJointData associated with it (if any).</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>crAnimation::CreateFromFramesFast [ADDED]<br>crAnimation::CreateFromFrames [INTERFACE CHANGED, takes atArray of crAnimFrame* now]</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added arbKey parameter to rlSession::ChangePresence()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>pgBase::PageOut() has a different footprint! pgAssetBase* has been added.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Changed defintion of rlGuid from a typedef u64 to a struct.<br><br>Changed RL_MAX_NAME_CHARS from 64 to 16 to match xbox defs.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>rlFriend::GetGuid() now returns void and takes a pointer to an rlGuid which will be filled with the friend's guid.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Removed rlGamer::GetWName().</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Removed rlStatsView::GetGamerId()<br><br>Added rlStatsView::GetGamerGuid()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added variants for RemoveTalker(), IsTalker(), SetTalkerMuted(), IsTalkerMuted() that take rlGuid& instead of rlGamer*<br><br>Added rlVoice::IsLocalTalker().<br><br>Added rlVoice::IsRemoteTalker().</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Removed rlSession::NOTIFY_GAMER_REMOVED,NOTIFY_GAMER_ADDED<br><br>Removed rlSession::GetMemberByIndex()<br>Removed rlSession::GetMemberByGuid()<br>Removed rlSession::GetPublicSlot()<br>Removed rlSession::GetPrivateSlot()<br><br>rlSession::IsMember(), IsInPublicSlot(), IsInPrivateSlot(), GetSlotType() now take a rlGuid& instead of a rlGamer*</p>
+<!--END_BLOCK:API CHANGES-->

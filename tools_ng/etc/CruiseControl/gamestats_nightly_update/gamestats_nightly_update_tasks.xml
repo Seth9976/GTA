@@ -1,0 +1,36 @@
+<tasks xmlns:cb="urn:ccnet.config.builder">
+	<cb:scope msg_prefix = "[colourise=black]INFO_MSG:"
+			  msg_timeout = "60">
+	
+		<exec executable="cmd.exe" buildArgs='/C echo "$(msg_prefix) *** SYNC TOOLS ***"' buildTimeoutSeconds="$(msg_timeout)"/>
+		<exec executable="ruby" 
+			  buildArgs="$(RS_TOOLSROOT)\lib\util\perforce\p4_sync.rb $(toolp4root)/...#head"
+			  description="Syncing Tools"
+			  abortOnFail="false"			
+			  buildTimeoutSeconds="3600" />
+		
+		<exec executable="cmd.exe" buildArgs='/C echo "$(msg_prefix) *** UPDATE BUILD FEATURES ***"' buildTimeoutSeconds="$(msg_timeout)"/>
+		<exec executable="$(RS_TOOLSBIN)\wget.exe" 
+			  buildArgs="http://rsgedista4/StatisticsService/Builds/UpdateBuildFeatures"
+			  description="Running wget on UpdateBuildFeatures page"
+			  abortOnFail="false"			
+			  buildTimeoutSeconds="600" />
+				
+		<exec executable="cmd.exe" buildArgs='/C echo "$(msg_prefix) *** SYNC ASSETS ***"' buildTimeoutSeconds="$(msg_timeout)"/>
+		<exec executable="cmd.exe" 
+			  buildArgs="/C $(RS_TOOLSROOT)/script/stats/sync_assets.bat AUTOMATED"
+			  baseDirectory="$(RS_TOOLSROOT)/script/stats"
+			  description="Syncing game assets to server."
+			  abortOnFail="false"			
+			  buildTimeoutSeconds="3600" />
+				
+		<exec executable="cmd.exe" buildArgs='/C echo "$(msg_prefix) *** GENERATE PRESET ***"' buildTimeoutSeconds="$(msg_timeout)"/>
+		<exec executable="cmd.exe" 
+			  buildArgs="/C $(RS_TOOLSROOT)/script/stats/generate_daily_preset.bat AUTOMATED"
+			  baseDirectory="$(RS_TOOLSROOT)/script/stats"
+			  description="Generating and caching preset for yesterday."
+			  abortOnFail="false"			
+			  buildTimeoutSeconds="3600" />
+	</cb:scope>
+</tasks>
+

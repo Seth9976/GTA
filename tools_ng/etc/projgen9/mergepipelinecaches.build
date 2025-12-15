@@ -1,0 +1,8 @@
+Include .\rageTools.build
+ExporterRules[Exporter=~'VS201'] {
+	Settings.General.OutputDirectoryName = '$(RS_TOOLSBIN)\shadertools_gen9'
+	Settings.General.TargetName = 'mergepipelinecaches'
+
+	Settings.BuildEvents.PreLink.Description          = 'Prepare source control'
+	Settings.BuildEvents.PreLink.Command = 'p4.exe edit $(TargetDir)$(TargetName).*'
+}

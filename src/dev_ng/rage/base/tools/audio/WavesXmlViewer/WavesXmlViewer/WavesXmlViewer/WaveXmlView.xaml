@@ -1,0 +1,24 @@
+﻿<Window x:Class="WavesXmlViewer.WaveXmlView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="WaveXmlView" Height="600" Width="900"
+        WindowStartupLocation="CenterScreen">
+    <DockPanel>
+        <StackPanel DockPanel.Dock="Top">
+            <Border Padding="5">
+                <StackPanel Orientation="Horizontal">
+                    <Label Content="File:" Width="70" />
+                    <Button Name="BrowseButton" Content="Open File" Height="22" Margin="0 0 5 0" Padding="5 0" Click="BrowseButton_OnClick"/>
+                    <Label Name="FilePath" />
+                </StackPanel>
+            </Border>
+            <Border Padding="5">
+                <StackPanel Orientation="Horizontal">
+                    <Label Content="Search:" Width="70" />
+                    <TextBox Name="SearchTextBox" Width="100" KeyUp="SearchTextBox_OnKeyUp" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+        <DataGrid Name="ItemsDataGrid" ItemsSource="{Binding Items}" />
+    </DockPanel>
+</Window>

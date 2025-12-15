@@ -1,0 +1,35 @@
+﻿<Window x:Class="DialogueStar.View.MissingCharacterDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Missing Character" Height="230" Width="300" WindowStartupLocation="CenterOwner">
+    
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <TextBlock Grid.Row="0" Margin="2,2,0,0" TextWrapping="Wrap">
+            <TextBlock.Inlines>
+                <Run Text="Missing Character: "/>
+                <Run Text="{Binding RelativeSource={RelativeSource AncestorType={x:Type Window}}, Path=MissingCharacterName, Mode=OneWay}" FontWeight="Bold"/>
+            </TextBlock.Inlines>
+        </TextBlock>
+        <TextBlock Grid.Row="1" Margin="2,10,0,0" TextWrapping="Wrap">
+            <Run Text="A character you are trying to import {"/>
+            <Run Text="{Binding RelativeSource={RelativeSource AncestorType={x:Type Window}}, Path=MissingCharacterName, Mode=OneWay}"/>
+            <Run Text="} is not recognised by dialogue star as a valid character."/>
+        </TextBlock>
+        <TextBlock Grid.Row="2" Margin="2,10,0,0" Text="You can either add this character now as a new character into dialogue star or leave it as a invalid character." TextWrapping="Wrap"/>
+        <TextBlock Grid.Row="3" Margin="2,10,0,0" Text="What would you like to do?" TextWrapping="Wrap"/>
+        <DockPanel Grid.Row="4" Margin="0,10,0,5" LastChildFill="False">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" DockPanel.Dock="Bottom">
+                <Button Content="Leave As Missing" Height="22" Click="LeaveClick"></Button>
+                <Button Margin="5,0,0,0" Content="Add As New Character" Height="22" Click="AddClick"></Button>
+            </StackPanel>
+        </DockPanel>
+    </Grid>
+    
+</Window>

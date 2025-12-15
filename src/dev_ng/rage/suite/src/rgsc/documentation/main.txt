@@ -1,0 +1,1529 @@
+﻿/*!
+	\mainpage Documentation
+
+	\section ProgrammersReference Programmer Reference
+	- \ref JS2C_API\n
+	- \ref C2JS_API
+	\image html PC_Platform_Diagram.bmp
+	\section NonProgrammersReference Non-Programmer Reference
+	- \ref VersionHistory "Version History"
+		Release notes.
+	- \ref FileSystem "File System"
+		Describes the directory structure used for both 'platform-level' data and 'title-level' save data.
+*/
+
+/*!
+	\page FileSystem
+	\verbatim
+	This page describes the directory structure managed by the DLL.
+
+	The root of the directory structure is Documents\Rockstar Games.
+	This location was chosen to make it easy for players to backup their data. It is also the standard location many other publishers use to store save game data.
+
+	Example stucture:
+	Documents/
+		Rockstar Games/
+			Social Club/						// stores 'platform-level' data that is read and written by the DLL
+				Cache/						// data that is cached. Any data in this directory can be deleted and the DLL will re-create them as necessary.
+										// currently contains downloaded avatar pngs.
+				Profiles/					// contains user-profiles
+					7BFF29B8/				// this is a user's profile directory.
+										// I can't use the name of the user as the directory name since it can contain characters
+										// that are illegal in the OS's file system, and the nickname can also be changed by the user.
+										// The directory name is derived from hash of the user's profile Id.
+					profile.dat				// contains info such as profile id, nickname, e-mail and password if the user choses to have them remembered.
+										// a hash of the user's e-mail and password is stored so the user can sign-in while not connected to the internet.
+					Titles/
+						L.A. Noire			// contains 'platform-level' data that is specific to L.A. Noire. This data is read and written by the DLL.
+										// The name of this directory is provided by each game.
+							achievements.dat	// contains the L.A. Noire achievements earned by the specific player.
+					
+				Renderer/					// directory created an managed by the Chromium web browser.
+				Titles/						// contains 'platform-level' data that is specific to each title, but not specific to a specific player.
+					L.A. Noire/
+						metadata.dat			// contains xlast-like metadata (achievement strings, points values, images, rich presence templates, etc.)
+										// this file is copied from the title's working directory on startup so that other games can access
+										// any game's metadata in the future.
+
+			L.A. Noire/						// stores 'game-level' data specific to L.A. Noire. The name of this directory is provided by each game.
+				global.dat					// this is an example file that could be created by L.A. Noire that is shared across all users.
+				Profiles/					// this directory stores user-specific data for L.A. Noire.
+					7BFF29B8/				// this is a user's profile directory.
+										// I can't use the name of the user as the directory name since it can contain characters
+										// that are illegal in the OS's file system, and the nickname can also be changed by the user.
+										// The directory name is derived from hash of the user's profile Id.
+						savegame1.dat			// this is an example save game file for save slot 1
+						savegame2.dat			// this is an example save game file for save slot 2
+						settings.dat			// this is an example settings file for the specific user
+					2F18A9EE/				// another user's profile
+						...
+
+			Max Payne 3/
+				mp3data.txt					// example of global Max Payne 3 data
+				Profiles/
+					7BFF29B8/				// contains Max Payne 3 data that is associated with this specific user
+						mp3.sav				// example save file
+			GTA V/
+				...
+
+	\endverbatim
+*/
+
+/*!
+\page VersionHistory
+\verbatim
+Version History
+
+1.2.4.2 - Feb 4, 2019
+- Add new RGSC interface to update Steam name, id and application id after initialization.
+- Add new javascript event on steam information changed: RGSC_JS_STEAM_INFO_CHANGED
+
+1.2.4.1 - June 25, 2018
+- Rename subprocess.exe to SocialClubHelper.exe
+- Update uninstallers for latest file list.
+- Add "OsVersionMajor" and "OsVersionMinor" to the title ID response for identifying xp/vista.
+
+1.2.4.0 - May 30, 2018
+- Fix issue with some links not opening in the external browser.
+
+1.2.3.9 - May 7, 2018
+- Add Oculus platform to title ID response
+- Add support for WCF/JSON ticket creation endpoints
+- Enable --enable-browser-side-navigation CEF option and remove the sdk_reload_attempts workaround.
+- Expose IsJavascriptReadyToAcceptCommands to rgsc_ui_interface so MTL can communicate before autosignin has completed.
+- Add 'webkitURL; is deprecated. Please use 'URL; instead." to suppressed error messages
+- Suppress all asserts with console log errors beginning with [SCUI]
+- Ensure asmx/xml services are the default for ticket creation for older titles.
+- Extend logging of cloud save HTTP failures to help diagnose failures to sync cloud saves during a service outage.
+- Fix for Social Club loading timing out and failing to initialize when falling back to offline mode.
+- Updated offline SCUI assets (v4806116)
+
+1.2.3.8 - March 14, 2018
+- Fix for the custom SCUI url from IConfigurationV11::GetOnlineUrl() being overwritten in RgscUi.
+
+1.2.3.7 - March 14, 2018
+- Upgrade to CEF 3.3282.1742.g96f907e / Chromium 64.0.3282.119
+- Add "sdk_reload_attempts" query string for page reload/retries. We retry the online/offline site once before transitioning or failing.
+	- This generates unique URLs as loading the same URL twice doesn't seem to trigger all CefLoadHandler events on recent CEF builds. 
+	- Omitted on the first attempt or after a page has loaded successfully.
+
+1.2.3.6 - March 12, 2018
+- Unify Javascript message buffer sizes and add warnings for large messages.
+- Add common shared exit code messages for Oculus initialization failures.
+
+1.2.3.5 - Feb 26, 2018
+- Disable GPU hardware acceleration due to issues on some configurations. This had been re-enabled in the Chrome 64 upgrade.
+- Fix a crash during shutdown with borderless windows accessing invalid memory.
+
+1.2.3.4 - Feb 21, 2018
+- Upgrade to CEF 3.3282.1732.g973997f / Chromium 64.0.3282.119
+- Re-enable GPU hardware acceleration on x64 builds
+- Fix for audio playback not functioning in SCUI recaptcha
+- Updated offline SCUI assets (v173479)
+
+1.2.3.3 - Feb 7, 2018
+- Increase Javascript message buffer size and add warnings for large messages.
+- Allow 32-bit titles to enable UTF8 file paths in new IFileSystemV5
+- Add Javascript function RGSC_RETAIL_OUTPUT which allows SCUI to write to the user's socialclub.log
+- Add support for command line -scDebugLogging, which toggles on retail logging for RGSC_RETAIL_OUTPUT and RGSC_DEBUG_EVENT.
+- Add another ITitleId Platform interface for Oculus
+- When a popup url is requested (i.e. in recaptcha) with off-screen rendering, call RGSC_JS_REQUEST_URL.
+	- SCUI must then present a dialog to ask the user permission to load in their system browser.
+	- SCUI will respond with RSGC_LAUNCH_EXTERNAL_WEB_BROWSER like any SCUI link.
+
+1.2.3.2 - Jan 17, 2018
+- Fix for subprocess PDBs being corrupted during the build process.
+- Fix for Vive wand displacement when the render target and window are different sizes.
+- Add builder support for symbol validation for the socialclub.dll and subprocess.exe
+
+1.2.3.1 - Dec 6, 2017
+- Updated the 'File Description' of the installer so it is visible in the Steam installation process.
+- Fixed an issue where logging into an autosignin-enabled account in offline mode would display 'undefined' as a user name.
+- Fixed an issue where entering offline mode would clear your autologin flag on the next launch of the game.
+- Updated offline SCUI assets (v157526).
+
+1.2.3.0 - Dec 4, 2017
+- Add support for simplified chinese.
+- Updated offline SCUI assets (v157137).
+
+1.2.2.9 - Nov 27, 2017
+- Add support for LauncherServices WCF auth endpoints.
+- Use WCF auth services by default.
+- Fix bug where transitioning offline with an MFA account would prompt for another MFA code on next online signin.
+- Fix issue where popup urls (i.e. ReCaptcha) would not load in the external browser.
+
+1.2.2.8 - Nov 16, 2017
+- Add new social club error/exit codes to share between launcher and games.
+- Fix for ReadAchievements returning an error on success.
+- Supress a jquery deprecation warning in the console log.
+- Add support for High DPI displays.
+- Add an error response when attempting to create an offline profile with an existing name.
+- Fix for crash when opening popup windows (i.e. target="_blank"). Popup windows will now be supressed.
+- Fix for automatic login failing for an MFA account if it was enabled for the first time within the SCUI settings menu.
+- Welcome notifications now contain controller type information to help identify VR input devices.
+- Fix for SCUI 'HOME' and 'ESCAPE' hotkeys not closing the browser if the VR headset is active.
+- Update offline SCUI assets (v153476).
+
+1.2.2.7 - Nov 3rd, 2017
+- Fix for innocuous error message seen on long SCUI load.
+- Add lanoirevr to the SDK sample_session.
+- Update offline SCUI assets.
+- Update configuration interface for LANVR to always use HTTPS by default.
+- Add Steam and Viveport indicator to the Cloud Save telemetry
+- Fix for failed cloud saves sync leaving an orphaned temp file containing the HTTP error.
+
+1.2.2.6 - Oct 26, 2017
+- A variety of MFA fixes for when to set 'rememberMe' and 'keepMeSignedIn'
+- Fix for the game launcher signin callback triggering a signout for MFA enabled accounts.
+- Fix for autosignin data being deleting after a duplicate login kick.
+- Add support for custom error codes to be shared between the game and launcher for fatal issues shared between titles.
+- Add asserts when receiving an ScAuthToken that is unexpectedly large.
+- Fix for assert/failure to save cloud save metadata for LANoire VR in the MTL
+- Fix for modifying a profile in the SCUI to enable autosignin would not update the remembered machine token
+- Track a window's minimized/restored/maximized state and forward this to the SCUI via RGSC_JS_WINDOW_STATE_CHANGED
+- Fix for avatar download errors (i.e. 404) creating a zero-length file in the avatar cache folder.
+- Fix for assert seen when a game is terminated if a IPC message was already in-flight.
+
+1.2.2.5 - Oct 10, 2017
+- Added support for saving MFA remembered machines to user profile data.
+- New ITitleID interface to support customization of ROS hostnames and add Viveport as a platform id.
+- New IConfiguration interface to support customization of HTTP task behaviours and set the online SCUI url.
+
+1.2.2.4 - Oct 5, 2017
+- Pre-Release of MFA support for QA testing
+
+1.2.2.3 - Sept 28, 2017
+- Update MFA fingerprinting code for the format expected by SCUI.
+- Incorporate MFA device name into fingerprint.
+- Improved retail logging for Sign In and ScAuth errors.
+- Add configuration of the modal background color to the UI interface.
+- Improvements for LANVR input handling.
+- Reduced debug spam when toggling background input.
+- Fix for crash seen when allocating large debug messages.
+
+1.2.2.2 - Sept 5, 2017
+- Fix for assert seen with accounts that have the creator privilege.
+- Ignore duplicate rich presence messages.
+- Fix for ScAuthTokenError not being sent during some login fail cases.
+- Add -scMaxLocalProfiles in non-release builds for changing the max profile enumeration count.
+- Add support for pointing devices (mice, vr headsets, wii remotes, etc) in virtual gamepads instead of requiring axis data.
+- Add support for virtual cursors to render overtop of the SCUI instead of the windows pointer.
+- Update modal dialogs to use a dark background instead of a light background in the SCUI overlay.
+- Updated documentation for RGSC_JS_SET_INPUT_METHOD
+
+1.2.2.1 - August 8, 2017
+- Fix for assert seen with modal dialogs in offline mode.
+- Update retail logging to use -processInstance command line argument.
+- Extend presence interfaces to support a custom callback delegate.
+- Add support for GetVersionEx failing to retrieve windows version.
+
+1.2.2.0 - June 29, 2017
+- Add new configuration interface including option for disabling SCUI.
+- Add new configuration interface including option for opting in to WCF auth services.
+- Add support for Traditional Chinese.
+- Add to the gamepad manager interface the ability to disable simulated kbm events.
+- Add to the gamepad manager interface the ability to enable forwarding gamepad state to SCUI.
+- Gamepad interface can now get/set the name and an enum representing the controller type.
+- Remove xinput/dinput dependencies from x64 build - input marshalling now required on x64 builds.
+- Disable drag enter events in chrome to prevent links/images from being dragged into SCUI
+- Disable back/forward navigation in chrome
+- If a link navigation is requested, generate an event to the SDK to open it in an external browser.
+- If a new tab url is requested, do the same (external browser).
+
+1.2.1.9 - May 15, 2017
+- Remove public interface dependencies on Windows headers and redefine Windows types with RGSC prefixes.
+- Provide a command line argument -scuiIgnoreCertErrors (for the debug SDK only) to ignore SSL cert errors.
+- Fix for assert seen when generating a MFA fingerprint with no label on the primary volume.
+
+1.2.1.8 - April 21, 2017
+- Fix for rare timing-related crash in the WndProc handler, seen during a GPU hang on RDR3.
+- Escape strings in RGSC_GET_COMMAND_LINE_ARGUMENTS so that paths are parsed correctly.
+- Expand RGSC_GET_TITLE_ID to include an array of key-value pairs used in fingerprinting.
+
+1.2.1.7 - March 29, 2017
+- Fix for assert and join game button disappearing when a user is in a transition session on GTAV.
+
+1.2.1.6 - March 23, 2017
+- Optimized retrieval of multiplayer presence attributes when opening the SCUI.
+- Optimized retrieval of presence attributes when the game requests the friend’s list.
+- Presence attributes for online friends are now retrieved in a single service call rather than one service call per player.
+- Add support in configuration interface for specifying an offline packfile location and opting out of metadata services.
+- Fix for crash seen in unit tests when the SDK is passed 0 command line arguments.
+- Fix for crash seen in RDR3 companion app when marshalled gamepads are configured but not initialized.
+- Add -noConnectionStateChecks to disable checks for transitioning to the offline website on the debug SDK.
+
+1.2.1.5 - Feb 22, 2017
+- Cloud Save thread safety optimizations.
+- Improve consistency of background input with respect to GTAV's "pause on lost focus" option.
+- Extend CloudSave TitleConfiguration for MTL to allow for accessing cloud saves for another title.
+
+1.2.1.4 - Feb 8, 2017
+- Roll back some JSON encoding changes from MTL that break the display of achievements.
+
+1.2.1.3 - Feb 6, 2017
+- Fix for telemetry failing to export correctly in Final builds.
+
+1.2.1.2 - Jan 18, 2017
+- Fix for cloud save TCP error codes not being set if the request fails to receive a header.
+- Setup for future support of remappable virtual gamepads (i.e. Steam Controllers).
+- Support for more than 4 virtual gamepads managed by the game client.
+
+1.2.1.1 - Jan 10, 2017
+- Enhanced HTTP logging for cloud saves.
+
+1.2.1.0 - Dec 2, 2016
+- Fix for threading issue in HTTTP library that could cause a request to fail.
+- Fix for crash when the GTAV store is opened repeatedly.
+
+1.2.0.9 - Nov 22, 2016
+- Added new presence interface IPresenceManagerV6
+- Game clients can set a handler for sending presence messages from the SDK.
+- Fix for assert seen when RGSC_MODIFY_PROFILE is called too frequently.
+- Fix for cloud save error seen when cloud save files are made readonly.
+- Fix for POST/GET cloud sync messages not being sent during a failed upload/download.
+
+1.2.0.8 - Nov 3, 2016
+- Added support for PCP network information UI
+- Added optional worker thread for cloud save operations.
+- Fix for crash seen during task cancellation.
+- Add support for -offlineLauncherLocation to load a seperate offline pakfile for the Launcher and game clients.
+
+1.2.0.7 - Oct 14, 2016
+- Fix for SCUI hibernation not shutting down both subprocess instances.
+- Improve tolerance for slow connections during cloud save operations.
+- Extend tracking for cloud save download and upload operations.
+- Add support for transfering the SDK's launcher ticket for a game ticket.
+- Add 'EnableDebugLog' to the RGSC_GET_TITLE_ID response, disabled via -scNoDebugLog
+
+1.2.0.6 - Sept 23, 2016
+- Increased HTTP logging for debug builds using -nethttpdump
+- Add support for subprocess-owned bordlerless windows.
+- Add application user model id support for x64 builds
+- Fix issue with collect scripts that copied the protected Win32(x86) binary into the build folder.
+
+1.2.0.5 - Sept 14, 2016
+- Fix for players appearing in single player after completing a job in GTAV.
+
+1.2.0.4 - Sept 14, 2016
+- Rollback CEF/Chrome to x64 3.2704.1431.ge7ddb8a - Chromium 51.0.2704.84 due to stability concerns.
+
+1.2.0.3 - Sept 12, 2016
+- Added support for hibernating the SCUI while maintaining signin.
+- Updated auth related services to use the new auth- prefix.
+- Add support for new titles to manager their presence connections directly.
+- Upgrade CEF to 3.2785.1474.g4a88e67 / Chromium to 53.0.2785.89
+- Updated the offline SCUI to version 68940
+
+1.2.0.2 - August 16, 2016
+- Ensure a multiplayer presence info response is always returned to the SCUI
+- Fix for a shutdown crash in the Win32 debug SDK
+- Fix for Max Payne 3 entitlements API returning incorrect data if a user registered a sku twice.
+- Update the offline SCUI to version 64129
+
+1.2.0.1 - August 11, 2016
+- The offline SCUI will now load from a packfile (scui.pak) rather than the UI folder.
+- Fixed an issue where disabling only 'saveEmail' in RGSC_MODIFY_PROFILE would not take effect.
+- Extended HTTP debug information for cloud save API requests.
+- Signing in with the SCUI disabled will now enable autologin by default (DEBUG builds only).
+- Autologin can now be prevented using -scNoAutologin
+- Update the offline SCUI to version 63946
+
+1.2.0.0 - July 26, 2016
+- Win32 build moved to its own solution.
+- Win32 build updated CEF to 3.2623.1399.g64e2fe1 - Chromium 49.0.2623.110 
+- x64 build updated CEF to 3.2704.1431.ge7ddb8a - Chromium 51.0.2704.84
+- Vista x64 build will now use the 32-bit subprocess as the chromium 50+ builds depreciate Vista support.
+- Max Payne 3 entitlement APIs integrated to the SDK's commerce interface
+- Arxan protections added to the Win32 build.
+- Add support for 'SaveEmail' modifications in RGSC_MODIFY_PROFILE
+- Optimize and cache results for supporting friends, presence, achievements ,etc.
+- Provide a "fingerprint" flag in RGSC_GET_TITLE_ID for SCUI MFA logins.
+- Fix for full-screen issues in the child/window rendering mode by properly handling WM_NCHITTEST in full screen.
+
+1.1.9.9 - July 7, 2016
+- Add a new UI interface function to request focus to the chrome browser (to be used when the client window is activated).
+- Fix for a flicker seen occasionally when dragging the window using the mouse in the caption area.
+- Fix for a threading/timing issue causing a client to become stuck in the windows modal size/move loop.
+- Add new UI interface function to notify the SCUI that a game shutdown is requested; sent to SCUI via RGSC_JS_SHUTDOWN with a timeout value.
+- Update IsReadyToShutdown() to return false while the SCUI is processing shutdown, lasting until receiving RGSC_SHUTDOWN_RESPONSE or timing out.
+
+1.1.9.8 - June 28, 2016
+- Add support for RGSC_MOUSE_ENTER and RGSC_MOUSE_EXIT, fired from javascript when the mouse enters the window caption region.
+- Add support for child chrome windows to respect the SCUI's modality.
+
+1.1.9.7 - June 20, 2016
+- Add new RgscUi interface for creating chrome windows as a child of another window (no off-screen rendering)
+
+1.1.9.6 - June 13, 2016
+- Increase memory in release builds.
+
+1.1.9.5 - May 26, 2016
+- Updated the offline SCUI to version 55504
+
+1.1.9.4 - May 24, 2016
+- Tighten up the requirements for autosignin via a signintransfer file, and additionally delete the file on shutdown.
+- Add some prototype modal dialog support.
+
+1.1.9.3 - May 18, 2016
+- Fix an edge case where deleting the first revision of a cloud save file, and then restoring it manually would fail to show a keep/delete conflict UI.
+- Add special handling when a user copies an older file into their cloud save directory to present a conflict resolution UI instead of assuming it is out of date.
+
+1.1.9.2 - May 13, 2016
+- When a user manually deletes a synced cloud save file from their Documents folder, it will now be treated as a conflict.
+- Add a new interface for tracking progress of asynchronous cloud save operation: Upload, Download, Delete, Get Metadata and Backup Conflicts.
+
+1.1.9.1 - May 12, 2016
+- Fix for metadata being unnecessarily downloaded for missing on-disk files in a fully synced manifest.
+- Fix for duplicate file upload when cloud save data is manually deleted and restored from disk.
+- Fix for multiple asserts on closing the game in offline mode.
+- Expose a new telemetry interface to cancel pending flushes on sign out.
+
+1.1.9.0 - May 5, 2016
+- Added a new UI interface function to query when chrome is requesting a cursor change.
+- Added a new UI interface function to allow a client to set the SCUI mouse margins (previously hard coded when using Launcher SCUI).
+
+1.1.8.9 - May 2, 2016
+- Fix for asserts and sync errors in edge cases seen after deleting files while using multiple machines.
+
+1.1.8.8 - April 29, 2016
+- Fix for telemetry failing to upload if 15 files are posting, deleting or downloading
+
+1.1.8.7 - April 28, 2016
+- Fix for cloud save backup restorations being identified as conflicts upon a subsequent sync.
+- Fix for cloud save backup restorations displaying incorrect metadata
+- Fix for asserts and cloud save sync errors caused by copying another user's save file
+- Fix for failed cloud save deletions on version 0 of a file.
+- Improved retail (socialclub.log) output for cloud save backups and restorations.
+
+1.1.8.6 - April 21, 2016
+- Fix for cloud save post, get and delete telemetry being uploaded with an empty file list
+
+1.1.8.5 - April 18, 2016
+- Added cloud save operation logging to the retail  social club logs (socialclub.log)
+
+1.1.8.4 - April 11, 2016
+- Extended telemetry collection for cloud save post, get and delete operations.
+- Updated logic for detecting when the mouse is in the window.
+
+1.1.8.3 - April 5, 2016
+- Detect cloud files that are out of date with the server but are unmodified/non-dirty and replace them without a conflict resolution.
+- Cloud files not belonging to a manifest but existing on disk are automatically flagged as dirty to force a conflict UI.
+
+1.1.8.2 - April 1, 2016
+- Add support for storing local cloud save backups when conflicts are identified.
+- Add support for reading and writing cloud save metadata to the server.
+- Fix for cloud save conflict telemetry not writing.
+- Add checks for long file paths and shortened the extensions used with cloud saves.
+- Add cleanup code on shutdown to remove intermediate cloud files (i.e. .temp)
+
+1.1.8.1 - Mar 21, 2016
+- Fix for ticket sharing callback without Remember Me causing an ignorable assert on shutdown.
+- Fix for cloud save conflicts being listed twice on game shutdown
+- Fix for online->offline transitions failing with more than 20 saved profiles on disk.
+
+1.1.8.0 - Mar 11, 2016
+- Add new Cloud Manager function to write conflict resolution telemetry
+- Fix for modified non-dirty files not identifying as a conflict.
+- Improved ticket refreshing support in the Launcher/Game ticket sharing flow
+- Fix for assert in online->offline transitions with Remember Me unchecked.
+- Fix for registry key of the SDK version being being corrupted.
+- Fix for Steam sku edge case: when logged out for duplicate login on a locked account not returning RGSC_JS_FINISH_SIGN_IN
+
+1.1.7.9 - Mar 7, 2016
+- Updated Cloud Manager to support querying cloud saves beta access
+- Updated code signing certificate
+
+1.1.7.8 - Feb 25, 2016
+- Update offline SCUI assets to version 52222
+
+1.1.7.7 - Feb 24, 2016
+- Fix for signin screen being shown after auto login.
+
+1.1.7.6 - Feb 22, 2016
+- Added callbacks for updating the cloud saves enabled state.
+- Fix for cloud saves enabled state being cleared incorrectly.
+
+1.1.7.5 - Feb 18, 2016
+- Add support for single player cloud save file deletion.
+- Bug fix for SP cloud saves enabled state returning incorrect results.
+- Add file version to cloud save data importing/exporting for forward compatibility.
+- Update offline SCUI assets to version 51752
+
+1.1.7.4 - Feb 10, 2016
+- Prevent mouse cursor from being set by SDK when the SCUI is visible but mouse not in window/not in focus.
+- Additional support for SP cloud saves
+
+1.1.7.3 - Feb 4, 2016
+- Extended single player CloudManager interfaces
+- Enabled virtual keyboard for Max Payne 3 and LA Noire
+
+1.1.7.2 - Jan 15, 2016
+- Fix for Vista x64 Steam crash
+- Add CloudManager interface for accessing SP cloud save APIs
+- Add GamerPic interface for accessing gamer pics (avatars)
+- Add support for converting an absolute avatar url to a local cached version.
+- Updated offline assets
+
+1.1.7.1 - Jan 6, 2016
+- Fix for BACK+RB not closing the SCUI on GTAV
+- Updated presence/friends rules for Launcher configurations.
+
+1.1.7.0 - Dec 21, 2015
+- Fix for Social Club DLL crashing if unloaded without calling Init and Shutdown
+- Ensure RGSC_JS_FINISH_SIGN_IN is returned on all RGSC_SIGN_IN calls, even in internal failure states.
+- Fix for OS IME being accidentally disabled in 1.1.6.9.
+- Fix for gamepad input being unresponsive at very high frame rates.
+
+1.1.6.9 - October 28, 2015
+- Expose several hotkey and reload states via the Ui interface
+- Attempt to fall back to offline mode when the sc auth token fails to grab.
+- Add support for multiple window handles
+- Add support for game-driven windows message handling behaviours
+- Add support for disabling the offline transition due to losing an internet connection with -noScuiDisconnect
+
+1.1.6.8 - September 17, 2015
+- Add Input interface to SDK to support input coming from the game.
+- Fix for the final 'OK' button at the end of new SC account activation failing to launch the game
+- The game now measures UDP port binding timeouts. This info comes from the game, the SC DLL uses it to create a variable presence ping interval.
+- Added support for the Network Information panel in the SCUI, which will show information such as public and private address, NAT Type and uPnP status.
+
+1.1.6.7 - September 9, 2015
+- Add 'NumControllers' to the welcome message to provide controller contexts.
+- Fix for CreateScAuthToken on Prod to use HTTPS
+
+1.1.6.6 - September 1, 2015
+- Add support for netHttpDump logging.
+- Remove stored passwords for autosignin, replace with ScAuthToken logins.
+- Offline mode support for e-mail only logins.
+- Fix for a rare Steam crash found via windows error reporting.
+- Various ignorable asserts removed and replaced with errors
+
+1.1.6.5 - August 11, 2015
+- Add support for additional telemetry for the launcher. This is to find out more information about the launcher's bandwidth overages.
+- SCUI offline website update to remove an unnecessary software dependency.
+
+1.1.6.4 - July 24, 2015
+- Increased javascript buffer size to account for large commerce javascript functions.
+- Fix for MultiplayerPresenceinfo queries asserting due to too many attributes.
+- Support for launcher telemetry metrics with their own channel/log levels.
+
+1.1.6.3 - July 21, 2015
+- Rolled back previous CEF upgrade that was only for RDR.
+- Added an event when a player accepts our friend invite.
+- Added gamer handle, name, and avatar URL friend invite received event.
+- Commerce changes, including support for region locking.
+- Fixed Presence::GetAttributesForGamer() not setting status to success (previously unused).
+- Underlying support for Rich Presence and Achievement Progress tracking.
+- Loading timeouts now account for main thread stalls.
+
+1.1.6.2 - June 19, 2015
+- Upgraded to CEF Branch 2357. CEF 3.2357.1276.gd4b589c - Chromium 43.0.2357.81 - June 4, 2015.
+- Intercepting requests and responses so we can log out status, headers, and post params for all HTTP traffic.
+
+1.1.6.1 - June 18, 2015
+- Enabled Chrome’s remote debugging support so the SCUI team can live-debug the SCUI while it’s running in sample session or the game client.
+- Added UTF8 and Wide Char support to logging system.
+- Worked with Amir on eliminating the 10+ second stall when enumerating profiles.
+- Steam DLL is loaded directly from the SC DLL so we can use Steam features without requiring the game to pass us Steam data.
+- Increased the memory heap in the debug version of the Social Club DLL to accommodate large SCUI debug events. No longer registering RGSC_DEBUG_EVENT in the release DLL.
+- Capture mouse on mouse down so we can get mouse up events when clicking and dragging outside of the window.
+- Relaunch the subprocess if it closes. For example, by pressing the PC's power button and then cancelling Windows' shutdown procedure before the game exits.
+- Deletes the auto-sign-in file when both of the following 2 conditions are met:
+	1. the user signs into a profile that isn't flagged as the auto-sign-in profile, and 
+	2. the newly signed in profile doesn't have the auto sign in flag enabled.
+- No longer outputs warnings when command line params that were meant for the game aren't recognized.
+- Fix for closing the SCUI via controller button combo Back+RB conflicting with the game's controls.
+- Corrected buffer length for Steam Persona.
+
+1.1.6.0 - May 6, 2015
+- Fix for the security-enabled version crashing the launcher.
+
+1.1.5.9 - May 5, 2015
+- Updated offline SCUI website to v40103.
+- More unicode support (logging file, metadata path, getting DLL version info, registry reads/writes). Updated the vcproj's to use the Unicode character set.
+- Allow the Social Club DLL to be loaded from a path containing Unicode characters.
+- Fixed an issue that caused all tasks to be queued for the next main thread update, instead of only queuing tasks that were added from a different thread. Rage's sysIpcGetCurrentThreadId() was returning the same value for multiple threads. I changed it to use the Win32 API's GetCurrentThreadId() directly. Also increased the task pool from to 10 to 100.
+- RGSC_GET_PROFILE_LIST_FILTERED() accepts Nickname as a filter type so the SCUI can request a profile by nickname.
+- url:bugstar:2275200 - Friend APIs now return error codes when SCS failures occur.
+- url:bugstar:2324554 - Fix for the game->launcher ticket change callback to update the launcher's ticket
+- url:bugstar:2333740 - Add RGSC_GET_STEAM_PERSONA to return the user's Steam persona name
+- url:bugstar:2258700 - Expire session invites in the SCUI when they are accepted using the in-game UI
+- url:bugstar:2334153 - Preliminary support for accessing Steam API functionality directly from the RGSC SDK.
+- Add metric ids for RgscCustomMetrics used by the GTAV launcher
+- url:bugstar:2306121 - Add RGSC_PAGE_LOAD_ERROR(jsonReason) for the SCUI to early out of the page load process.
+- url:bugstar:2317200 - Only attempt game crash / shutdown tasks from the launcher if we're signed online
+- Add retail logging for the Social Club SDK, saved to C:\Users\{user}\Documents\Rockstar Games\Social Club
+- url:bugstar:2288123 - Expose the GameHeaderInfo callback via TelemetryV2 interface function: SetGameHeaderInfoCallback
+
+1.1.5.8 - April 11, 2015
+- Reverted previous changes to use the 8.3 short paths. The short path includes Unicode characters on localized OS's so that didn't fix the file I/O issues.
+- Converted all file I/O to use Unicode paths as a more complete solution.
+- Path functions that were exposed to Max Payne 3 and L.A. Noire still return ANSI paths to preserve backward compatibility with those titles, since they use the returned paths in ANSI functions.
+
+1.1.5.7 - April 10, 2015
+- Fixes url:bugstar:2301573 - not being able to save the SC profile (which causes sign in to fail) when the Windows username has high-ASCII characters such as Russian Cyrillic characters, or French accents, etc.
+- Latest Arxan script that should make crash dumps more usable.
+
+1.1.5.6 - March 26, 2015
+Non-preload version of 1.1.5.5
+
+1.1.5.5 - March 26, 2015
+** Preload version **
+- Fixed return value of RGSC_JS_INTERNET_CONNECTED_STATE (and all other javascript-bound functions that return a boolean)
+- Change to pass the entitlement visibility flag through the DLL to SCUI. Also make the entitlement offer structure populate the friendly string properly.
+
+1.1.5.4 - March 24, 2015
+Non-preload version of 1.1.5.3
+
+1.1.5.3 - March 24, 2015
+** Preload version **
+- Support for purchase flow telemetry to be passed to Google Analytics when people access the Store.
+- Fixed a fix startup crash with FMA3 machine instruction on 64-bit OS's that don't support AVX2 instruction set (such as Vista 64-bit and Windows 7 64-bit without SP1) when using CPU that supports AVX2.
+- Added an API to allow the calling process to set the UI scale. This is to allow the launcher to scale the UI on 4K displays.
+- Security fixes from Amir.
+- Added RGSC_DID_LAST_STEAM_PURCHASE_FAIL() to determine whether the last Steam purchase failed.
+
+1.1.5.2 - March 20, 2015
+Non-preload version of 1.1.5.1
+
+1.1.5.1 - March 20, 2015
+** Preload version **
+- Social Club tickets are now shared between the launcher and game so the game won't invalidate the launcher's ticket when it signs in.
+- Improved Social Club ticket refreshing code.
+- Added task cancellation logic to many async tasks. Shutting down the game while tasks are in progress properly cancels the tasks.
+- Fixed an issue with the SC subprocess staying open if the user manually launched the subprocess (eg. by double-clicking on the subprocess.exe).
+- Updated offline SCUI website to v38145. Fixes issue with the wrong UI showing up in the launcher in offline mode.
+
+1.1.5.0 - March 16, 2015
+Non-preload version of 1.1.4.9
+Also contains retail installer for 1.1.5.0 (32-bit binaries only (no 64-bit binaries) and stripped down offline SCUI that removes GTA V images and references)
+
+1.1.4.9 - March 16, 2015
+** Preload version **
+- Fixed DLL loading issue on Vista. RageCore needs to use "Platform Toolset Visual Studio 2012 - Windows XP (v110_xp)" to be compatible. I've changed all projects in the RGSC solution to use that toolset.
+- Intercept WM_INPUT and WM_INPUTLANGCHANGE Windows messages to prevent the game from continuously setting your keyboard layout. This was preventing the player from entering Roman alphabet characters such as e-mail, password, nickname, etc. Note: this still needs a game side change to stop forcing the keyboard layout every frame.
+- Controller discovery is now event driven instead of polling to prevent contention with game's XINPUT function calls.
+- Speed up sign in when account has a lot of friends and/or blocked players by requesting up to 100 players at a time instead of 25 at a time.
+
+1.1.4.8 - March 10, 2015
+Non-preload version of 1.1.4.7
+
+1.1.4.7 - March 10, 2015
+** Preload version **
+- Controller inputs for LB (Shift+Tab), RB (Tab) and Start (ENTER) now functional.
+- Handling of ticket invalidation due to duplicate signin.
+- SC will no longer fall back to the offline site when the internet is unplugged on Max Payne 3.
+- Major optimizations to the login flow should result in a significantly faster login experience.
+- RGSC_ENTITLEMENT_EVENT can be called via Javascript with Product Id (sku) and Action (i.e. Download)  and will be passed to the game/launcher via a NOTIFY_ENTITLEMENT_EVENT.
+- When restarting due to a graphics change, we'll call ProfileManager.CreateSigninTransferProfile and sign into the same account that you were logged into before.
+- RGSC_JS_JOIN_VIA_PRESENCE_RESULT now includes RockstarId.
+- RGSC_JS_INTERNET_CONNECTED_STATE_CHANGED fired when the internet connectivity state changes.
+- RGSC_INTERNET_CONNECTED_STATE returns the current internet connection state in RGSC_INTERNET_CONNECTED_STATE_ASYNC_RESULT.
+- Fixed null pointer deref when the SCUI called an auto-async function that returned an empty string.
+
+1.1.4.6 - February 28, 2015
+Non-preload version of 1.1.4.5
+
+1.1.4.5 - February 28, 2015
+** Preload version **
+- SDK now pings the SCUI using RGSC_JS_PING to determine when both are ready to communicate.
+- Timeouts while waiting for Javascript pongs will now retry loading the online/offline site once.
+- Controller button combination to open the SCUI (Back+RB) is now activated when the buttons are held, rather than released.
+- Failing to load both the offline/online site will transition to the fail state properly.
+- When the controller is used to move the mouse while the SCUI is on screen, the motion is more fluid and updates faster.
+- New interface IsReadyToShutdown() allows launcher to yield to the Social Club to finish shutdown tasks.
+- New interface OnGameCrashed() queues off presence sign outs and session unadvertising if the launcher detects a game crash.
+- Additional handling of more than 20 profiles. Now goes through up to 1024 profile timestamps and loads in the most recently accessed 20.
+- Duplicate sign-in kick now works when signing into the same SC account on multiple instances of the game on the same PC (now checks Process ID as well as the MAC address).
+- Updated offline SCUI website to v37400.
+
+1.1.4.4 - February 23, 2015
+Non-preload version of 1.1.4.3
+
+1.1.4.3 - February 23, 2015
+** Preload version **
+- Background input is disabled when in launcher mode to prevent it from injecting input into the game.
+- Controller input now uses SendMessage (window-specific input injection) instead of SendInput (system-wide input injection).
+- Added some handling for more than 20 profiles. If there are more than 20 profiles on disk, enumerate the 20 most recently saved profiles instead of a random set of 20. Fixes issue with not being able to sign in when falling back to offline mode when you have more than 20 profiles on disk.
+
+1.1.4.2 - February 22, 2015
+Non-preload version of 1.1.4.1
+
+1.1.4.1 - February 22, 2015
+** Preload version **
+- Fix for security enabled build crashing the game and launcher after sign in.
+- Updated offline SCUI website to v36758.
+
+1.1.4.0 - February 16, 2015
+Non-preload version of 1.1.3.9
+
+1.1.3.9 - February 16, 2015
+** Preload version **
+- Upgraded from CEF 3.2171.1979 (Chromium 39.0.2171.95 - November 2014) to CEF 3.2272.2029 (Chromium 41.0.2272.43 - February 2015)
+- Chrome upgrade should fix startup crash with FMA3 machine instruction on 64-bit OS's that don't support AVX instruction set (such as Vista 64-bit and Windows 7 64-bit without SP1) when using CPU that supports AVX.
+- Chrome update also seems to have fixed the intermittent white vertical bar that appeared on the right side of the screen when a notification was being rendered.
+- Completed architecture for automatically converting synchronous javascript-to-C function calls to asynchronous calls with asynchronous return values. All synchronous functions now have an equivalent async function that returns its value asynchronously.
+- Fixed a deadlock when a device lost event occurred at the same time we were creating a new HTML window (happened semi-frequently at game startup).
+- Moved file I/O and encryption/decryption to a separate thread when awarding an achievement to avoid stalling the game when an achievement was awarded.
+- Controller input is accepted by the SCUI regardless of whether the game window has focus.
+- Added a new method to the configuration interface that allows the game to specify the path to the metadata.dat file.
+- Added -scshowpaintrects command line to show Chrome's paint and damage rects in debug builds.
+- Added -sccrashtest command line that will produce a crash when viewing accomplishments. This is to test the viability of crash dumps with security enabled builds.
+
+1.1.3.8 - February 9, 2015
+Non-preload version of 1.1.3.7
+
+1.1.3.7 - February 9, 2015
+** Preload version **
+- Notifications/toasts were causing the game to stall (SCUI causes the entire screen to redraw when a notification comes on screen). Added a temporary workaround to improve performance.
+- De-coupled update and render. Instead of sending dirty rect updates over IPC from the subprocess to the DLL, I use a shared memory buffer that gets written by the subprocess and read by the DLL only on the render thread. This reduces animation stutter when the game doesn't give us consistent updates (such as on the loading screens)
+
+1.1.3.6 - February 6, 2015
+Non-preload version of 1.1.3.5
+
+1.1.3.5 - February 6, 2015
+** Preload version **
+- Synced to CL 7181377 and CL 7184031 (security fixes).
+- Disabled GPU usage in the browser. It slows the game down due to contention with the GPU subprocess.
+- Fixed subprocess shutdown crash.
+- Updated installer and uninstaller.
+
+1.1.3.4 - February 4, 2015
+Non-preload version of 1.1.3.3
+
+1.1.3.3 - February 4, 2015
+** Preload version **
+Synced to CL 7164215 + 7165906 + 7166022.
+- Fixed issue with IPC system not cleaning up old IPC channels when transitioning from offline/online.
+- Fixed issue with offline/online transitions spawning multiple subprocesses.
+- Fixed issue with dropdowns appearing with the wrong width (or not at all) after switching resolutions.
+- Fixed issue with SCUI not falling back to offline site if server returned a 5xx error.
+- Fixed issue that caused Chinese characters to be used instead of Japanese Kanji for certain glyphs.
+- Fixed issue that caused the SCUI to render invisibly after online->offline transition and then changing resolution/alt-tabbing.
+- RGSC_RELOAD_UI() is now async (doesn't return a bool any more). Fixes issues with online<->offline transitions.
+- Added telemetry interface to the SC SDK so the launcher can send telemetry to SCS.
+- Join Game/Invite to Game buttons now work with GTA V's transition sessions.
+- Join Game/Invite to Game buttons are now contextual on parties for Max Payne 3
+- Don't allow offline->online transition if we're in offline-only mode.
+- Updated offline website (CL 36382).
+
+1.1.3.2 - January 26, 2015
+Non-preload version of 1.1.3.1
+
+1.1.3.1 - January 26, 2015
+** Preload version **
+- Upgraded from CEF 3.1750.1738 (Chromium version 33.0.1750.170 - December 2013) to CEF 3.2171.1979 (Chromium 39.0.2171.95 - November 2014)
+- Rewrote all the popup/dropdown list rendering code which changed in the latest version of the CEF/Chrome.
+- Fixed improper rendering of the SCUI when a geometry shader was in use by the game. Now saves and restores the state of the geometry, domain, compute, and hull shaders.
+- Presence messages that are encapsulated in a ros.publish container are now stripped of the ros.publish container before sending to the SCUI, as requested.
+- The SC DLL verifies the version number of the subprocess matches the version number of the DLL before launching it. Detects when the subprocess failed to update.
+- rgsc_common interface exposes fatal error code names to the game instead of just their numbers (see FatalErrorCodes enum).
+- Added interfaces for game clients to define and set additional session info strings for JVP/Invite. Used in GTA5 for transition sessions.
+- Added interface to expose signin progress to determine when the ShowSignInUi can be called.
+- Calling ShowSignInUi while a signin is in progress will default to the ShowUi code flow.
+- Updated offline website (CL 35951).
+
+1.1.3.0 - January 17, 2015
+Non-preload version of 1.1.2.9
+
+1.1.2.9 - January 17, 2015
+** Preload version **
+- Fixed offline fallback. The synchronous javascript channel was hanging when multiple renderer processes tried to connect to the DLL. Each renderer subprocess now gets its own channel to the DLL so it can call the DLL's Javascript-bound functions.
+- Fixed offline mode on 32-bit builds (affected MP3 PC and L.A. Noire PC). This was due to RGSC_RAISE_UI_EVENT() being compiled out of 32-bit builds.
+- Reloads to the offline site when we've lost internet connection even after we've loaded the online SCUI at startup.
+- Added RGSC_RELOAD_UI() which the SCUI can call to transition from offline to online SCUI, or vice versa.
+- Eyefinity / multi-monitor support: the SCUI will render to the central monitor only. The game tells the SDK where to render the SCUI. Controller input constrains mouse movements to the SCUI's render area.
+- IAsyncStatus should now get the result codes of the underlying netStatus object in more places.
+- Javascript alerts are now sent to the DLL which shows the alert() in an assert dialog box.
+- DLL no longer connects to the presence server when in launcher mode.
+- Added RockstarId to all RGSC_JS_FRIEND_*_RESULT() responses so the SCUI can lookup the name of the player to show in notifications/toasts.
+- Renews the DLL's SCS ticket when a voucher is successfully consumed.
+- Updated offline website (CL 35557).
+
+1.1.2.8 - January 6, 2015
+Non-preload version of 1.1.2.7
+
+1.1.2.7 - January 6, 2015
+** Preload version **
+- Split ICommerceManagerV3 into two versions. ICommerceManagerV3 is now the preload interface, ICommerceManagerV4 is the non-preload interface (inherited from ICommerceManagerV3). This makes both the preload and non-preload SC DLL binary compatible with the preload launcher (continuing the mantra that newer SC DLLs must be compatible with older exes). Note: since an existing interface has changed, a new version of the launcher and game will need to be built to be compatible with this DLL.
+- Double-click/triple-click (etc.) now selects text as you would expect, as well as mouse click-and-drag, and holding down shift+arrow keys/home/end, etc.
+- Accomplishments that have single-quotes in their name/description now properly show the accomplishment notification/toast when they're awarded.
+- 4K support: the SCUI is now scaled up on higher-resolution monitors (> 1080 lines of vertical resolution), to a max scale factor of 2x on 4K monitors and beyond.
+- Deletes the Chrome cache when a new SC DLL is loaded for the first time. This avoids compatibility issues with older versions of the cache.
+- Fixed issues with friend online/offline/in-session states in the GTA V friend list.
+- Updated offline website (CL 35271).
+
+1.1.2.6 - December 18, 2014
+Non-preload version of 1.1.2.5
+
+1.1.2.5 - December 18, 2014
+** Preload version **
+- Fixed shutdown crash. Subprocesses now run detached from the parent and monitor the parent process' life span, frees CEF resources and self-destructs when the parent dies.
+- Fixed issue with cache being unusable.
+- Fixed rendering of dropdown lists.
+- Fixed rendering after device lost/reset (alt-tab, etc.)
+- Improved client-side duplicate sign-in checking/kicking.
+- Added RGSC_GET_FACEBOOK_LINK_INFO()
+
+1.1.2.4 - December 13, 2014
+Preload version of 1.1.2.3
+
+1.1.2.3 - December 12, 2014
+- Complete rewrite of entire browser/renderer layer. Removed Berkelium and replaced with the Chromium Embedded Framework (CEF)
+	- Upgraded from Chrome 8 (32-bit) to Chrome 33 (64-bit) and makes it possible to continue upgrading Chrome in the future.
+- New installer: 64-bit binaries are now installed to Program Files directory. 32-bit binaries are installed to Program Files (x86) on 64-bit systems as before.
+- SCUI now supports Xbox One and PS4 controllers.
+- B button on controller now closes the SCUI (as well as the usual Back+R1)
+- Re-enabled GuardIT security now that the performance issues are resolved.
+- GetContentPathUrl() function added to ICommerceManagerV3 interface.
+- Fixed Alt-Tab bug that was introduced in 1.1.2.2.
+- Updated offline website (CL 34588).
+- Fixed bug that caused wrong controller button combination to open the SCUI when using the Xbox One controller.
+- url:bugstar:2120561 - SCUI - v2 - Steam - Virtual Keyboard - Second text entry on Steam keyboard appends rather than replaces
+- url:bugstar:2135475 - SCUI - v2 - Steam - API error seen which causes login to fail
+- url:bugstar:2163044 - SCUI - v2 - Steam - Implement RGSC_JS_VIRTUAL_KEYBOARD_RESULT
+- url:bugstar:2163065 - SCUI - v2 - Implement RGSC_REFRESH_STEAM_TOKEN and RGSC_JS_REFRESH_STEAM_TICKET_RESULT
+
+1.1.2.2 - November 7, 2014
+- Right/Left bumpers tab/shift-tab through HTML elements, Start button injects Enter key.
+- Added option for the game to handle external URLs (so the game can open Steam's web browser in big picture mode).
+- Controller input now works in the launcher, which uses multiple HWNDs.
+- Support for Traditional Chinese and Mexican Spanish
+- Updated achievement metadata for new languages.
+- Updated installer to support the new languages, icon change.
+- Updated offline assets.
+- Disabled GuardIT security temporarily because it's causing major performance issues.
+- Disabled Chrome's safe browsing, which isn't necessary since we control the URLs we load. It was causing an assert to go off in the depths of Chrome which led to a ton of IPC messages flooding the DLL which ran out of memory and crashed the game.
+
+1.1.2.1 - October 21, 2014
+- All 4 variants of the Social Club DLL now built with VS 2012 compiler.
+- User input now accepted on its own thread. The gamepad now updates the mouse cursor smoothly regardless of how often the game calls the DLL's update function (was especially slow on the loading screen before this change).
+- Call new JS function (RGSC_JS_SHOW_VIRTUAL_KEYBOARD()) from game to open JavaScript virtual keyboard when necessary.
+- Added GetInputMethod() to IRgscUiV3 interface so that the game can determine which input method the user is using (i.e. Keyboard/Mouse or Controller). Required for Virtual Keyboard support.
+- Add 'ForwardToGame' to SetTextBoxHasFocus event to determine whether the SC DLL should forward the focus event to the game.
+- Added EnableClosingUi to the IRgscUiV3 interface so the launcher can optionally prevent the user from closing the SCUI.
+- RGSC_JS_PLAYER_MULTIPLAYER_PRESENCE_INFO_RESPONSE() no longer assumes the caller pre-filters the list to only include friends who are online and playing the same title. It internally looks up the friend and presence flags for each player in the specified list.
+- RGSC_JS_GAME_INVITE_SEND_RESULT() now includes the RockstarId of the player the invite was sent to.
+- No longer connects to presence server if playing L.A. Noire. Also eliminates calls to SCS Presence.asmx services on L.A. Noire since those services don't exist for ROS v8 and was throwing exceptions on the server.
+- Fixed a crash caused by a javascript function being called with a null parameter when a string was expected.
+- Got rid of old patching code that was no longer used.
+- Updated installer EULAs to latest versions for all languages.
+
+1.1.2.0 - September 30, 2014
+Re-enabled gamepad support. Left analog stick controls the mouse cursor, right-analog stick is page up/page down, 'A' button is left-click.
+Added RGSC_JS_SET_INPUT_METHOD() which tells the SCUI when the player transitions to/from keyboard+mouse and gamepad.
+Added SendVirtualKeyboardResult() to rgsc_ui_interface which populates the currently focused text box. This is used by the Steam Big Picture virtual keyboard.
+Send all presence messages to the SCUI via RGSC_JS_PRESENCE_MESSAGE_RECEIVED(). The SCUI can choose to handle specific presence messages or ignore the messages it doesn't care about. 
+Added RGSC_REQUEST_PLAYER_MULTIPLAYER_PRESENCE_INFO() to request "CanSendGameInvite" and "CanJoinGame" flags for a list of players. Results are sent via RGSC_JS_PLAYER_MULTIPLAYER_PRESENCE_INFO_RESPONSE().
+RGSC_JS_SIGN_OUT() can now take a json object with {"DuplicateSignIn" : true} so the SCUI can show a notification/toast when someone else signs in with the same account.
+Disable the Chrome sandbox because it randomly prevents the SCUI from loading on certain PCs.
+Attempt to reload the page if Chrome gives us back an ERR_TIMED_OUT error.
+Use a separate browser cache for the launcher so we can run the launcher's SCUI and the game's SCUI at the same time. 
+
+1.1.1.9 - September 15, 2014
+Commerce and entitlement fixes.
+Guard.IT Secured DLL.
+Fault tolerance changes to secure relay/presence.
+Fixed some asserts.
+
+1.1.1.8 - September 1, 2014
+Commerce and entitlement fixes.
+
+1.1.1.7 - August 28, 2014
+Commerce and entitlement fixes.
+
+1.1.1.6 - August 20, 2014
+Added function in the UI interface to open an account linking UI for Google, Facebook, TwitchTV accounts.
+Added entitlement interfaces.
+Added new version of the TitleId interface which allows the game to pass the new RSA public key for HTTP requests.
+Fixed an issue when clicking URLs with #anchor tags (don't process the page complete callback if we've already loaded the SCUI).
+Sending more windowing events from the subprocess to the DLL via IPC.
+Handling IPC windowing messages on DLL side
+
+1.1.1.5 - August 6, 2014
+The Social Club DLL is now compiled/linked without Whole Program Optimization since our security software isn't compatible with that option.
+Load the SCUI via HTTPS even in dev
+Commerce interface changes.
+Added the ability for the game to pass the SteamId of the user currently signed in to Steam.
+Fixes for signing into the Social Club without UI via the -scnoui command line.
+
+1.1.1.4 - July 2, 2014
+Commerce fixes.
+New Activation interface.
+Updated offline assets.
+
+1.1.1.3 - June 20, 2014
+Added ICommerceManagerV3 and implementation (Ross Childs)
+Added IRgscUiV3 which defines SendMessageToScui(). This sends the specified json object to javascript via RGSC_JS_RECEIVE_MESSAGE(). This is to allow the installer to communicate directly with the SCUI.
+All the DLL to be compiled without touch input support for people who don't have Windows SDK 7.1 installed.
+Added Shadowlib.dll to the sample_session folders since it's now a requirement to run the sample app.
+Installer now includes the 64-bit version.
+
+1.1.1.2 - May 22, 2014
+Added RGSC_RAISE_UI_EVENT so javascript can notify the game about events such as clicking minimize and close buttons, etc
+Exposed -scuiurlpath to release builds to test SCUIv2.
+Added command line option to simulate launcher mode in sample session (-sclaunchermode)
+Fixed issue with new friend manager.
+
+1.1.1.1 - May 13, 2014
+Changed URL of CDN for avatar images.
+Updated friends system to use the new rage friend manager.
+
+1.1.1.0 - April 30, 2014
+Fixed an issue logging into L.A. Noire
+
+1.1.0.9 - March 18, 2014
+Added option to retreive information about whether friends are in joinable sessions.
+
+1.1.0.8 - February 14, 2014
+Handle "new" presence message format. This fixes several problems including not updating the friends list when friends come online, no notifications appearing in the SCUI, etc.
+Fixed crash in the x64 version when the same SC account is signed into multiple PCs simultaneously
+
+1.1.0.7 - November 1, 2013
+Integrated breaking changes to rlPresenceMessageBuffer and added support for new 'unlimited size' presence messages.
+Fixed DLL path issue with x64 build when hitting prod.
+Allow -processinstance when hitting dev so we can test multiple instances of the game on the same PC with release builds of the social club.
+Detect when the Chrome cache becomes corrupted and attempt recover by reloading the page. 
+Allow any URL with -scuiurl in debug builds.
+Built with latest Rage code. Eliminates some asserts with presence attributes in GTA V.
+
+1.1.0.6 - May 2, 2013
+Added support for local profile on Mac App store titles to comply with an Apple requirement.
+
+1.1.0.5 - April 9, 2013
+Added the x64 folder as a search path to find the metadata.dat file.
+
+1.1.0.4 - April 8, 2013
+Enabled the browswer cache. The SCUI resources will now be served from the local hard drive when possible.
+
+1.1.0.3 - March 12, 2013
+NHN (Naver) platform support.
+	- Passes "NHN" as platform identifier to the SCUI.
+	- Passes the SteamAuthToken and SteamAppId to the SCUI.
+	- Exposed GetRootDataDirectory() so the file delegate knows which part of the absolute path to strip off when accessing files on the Naver cloud.
+Mac platform support.
+	- Added new platform enums for Mac and disables the Chrome sandbox when the platform is set to Mac as requested by Transgaming.
+	- Accepts the Home key as well as the backslash key ('\') to activate the SCUI, since many Mac laptops don't have a Home key.
+- Added RGSC_GET_PROFILE_LIST_FILTERED(<filter>) function to speed up SCUI sign-in when the PC has many SC profiles on disk.
+- Sign-in task no longer performs a full profile enumeration which further speeds up sign-in when many profiles exist.
+- Disabled the sandbox when -pix is specified on the commandline.
+- Disabled support for controller input. Was conflicting with the game's DirectInput usage and wasn't used anyway.
+- Upgraded to latest version of libjson (v7.6.1).
+- Fixed a crash that could occur in the debug build when sending an output string that was longer than 4096 characters to the calling process.
+- Fixed a crash that could occur at shutdown due to a race condition when setting the OS mouse cursor after the UI subsystem had been destroyed. Found via WER crash reports.
+- Fixed a crash that could occur at shutdown due to a race condition when Chrome would request a resource after the resource interceptor had been destroyed. Found via WER crash reports.
+- Fixed a crash that occurred when a textbox containing a backslash character gained or lost focus.
+- Removed some debug strings that got left in the socialclub.dll from people leaving __FILE__ macros in the code in __FINAL builds.
+
+Note: this has a new version of renderer.dll and renderer.exe, and associated pdbs.
+
+1.1.0.2 - January 14, 2013
+64-bit support: re-architected the Social Club DLL. Now houses Berkelium/Chrome in a separate 32-bit process. Communicates between the 64-bit DLL and the 32-bit process via IPC.
+Added support for new publish and subscribe features of the presence system.
+Added support for running the socialclub.dll in an environment where the SCUI website isn't accessible. To use this, specify the following commandlines: -scemail <email> -scpassword <password> -scnoiu
+Added a file delegate for profile data. To support Korean internet cafes that use public shared PCs, game can store Social Club profile data to the user's cloud storage area.
+
+1.1.0.1 - October 29, 2012
+Repackaged the 1.1.0.0 installer to remove the GTA V placeholder images from the offline SCUI website.
+******* Note: this version was released to the public on October 29, 2012. *******
+
+1.1.0.0 - October 12, 2012
+Launcher support:
+	- Added IsLauncher option to declare to the SC DLL that the calling process is a game launcher.
+	- Sign-In Transfer system: the profile that is signed into the launcher automatically gets signed into the game.
+	- Slightly modified the documentation for the RGSC_JS_SIGN_IN function to mention that the Email and Password fields may be supplied even if the SaveEmail or SavePassword fields are false.
+	- Disabled certain features (friends, presence, achievements, etc.) to make loading the SCUI faster in the launcher. The SCUI now loads and signs-in in 3 seconds vs 10 seconds on my machine.
+Fixed a crash that could occur on the first call to render in DX9 mode.
+Fixed a deadlock that would occur when the game calls ExitProcess() without calling the DLL's shutdown code first.
+Fixed an assert when trying to get the gamer handle too early (only affected debug build).
+Fixed the cached block list not getting cleared on sign out.
+Added RGSC_PLAYER_MESSAGE_SENT(). This sends a notification when a SC message is sent to another player so we can display a notification in the SCUI when a message is received.
+Added HandleAutoSign in option. If the calling process sets it to true, auto-sign-in is handled internally by the DLL.
+Added support for Korean and Japanese in the installer.
+Allows the commerce iFrame to open any url from the arvatocim.com domain.
+******* Note: this version was released to the public on October 24, 2012. *******
+
+1.0.9.9 - September 19, 2012
+Fixed crash when the game uses @memvisualize (only affected debug build).
+
+1.0.9.8 - September 7, 2012
+Added error messages to help users with out of date/missing Social Club.
+Allows the commerce iFrame to open any url from the rockstargames.com and rockstarwarehouse.com domains.
+Added support for Korean language.
+Allow the Social Club DLL to load from any directory during development (i.e. when the environment isn't set to prod).
+Allow the root data directory to be specified by the game in non __FINAL builds. This will make it easier to run multiple instances of games on the same PC.
+This is the first version of the SDK that was built on GTA 5's brach of rage so needs extensive testing before releasing.
+
+1.0.9.7 - July 13, 2012
+Added support for sending the Steam Auth Ticket and Steam App ID to the SCUI.
+
+1.0.9.6 - July 6, 2012
+Added error codes to help diagnose SC startup issues.
+Added support for opening URLs in the user's default web browser for the commerce iframe since it can't call the javascript-bound functions directly.
+Compiled new renderer.exe to display a message to the user when launched manually. Also prevents crash report being sent to Windows Error Reporting for this.
+Added -scnosandbox commandline to disable the Chrome sandbox in the Release build.
+Added potential fixes for crashes found from Windows Error Reports (initializing DirectInput for example).
+Added a function to pass a string to the success message of code redemption so we can display what content was unlocked.
+Added a function to give the profile directory name eg. "1C8710BC" for Steam cloud saves.
+Added a check to disable local profiles when the title is Max Payne 3 since hackers changed the game code to pass true for local profile support.
+
+1.0.9.5 - May 31, 2012
+Attempt at duplicate signin detection/prevention, very unreliable due to UDP/presence system.
+******* Note: this version was released to the public with Max Payne 3 PC. Released on June 1, 2012. *******
+
+1.0.9.4 - May 24, 2012
+Send a notification to the SCUI when a friend goes offline.
+Updated installer to add a message when UAC is on.
+Update offline assets to v1.2.14.
+
+1.0.9.3 - May 21, 2012
+If a NULL url is passed to ShowCommerceUi(), pass this onto the SCUI to show a 'waiting...' panel with a spinner.
+Allow a NULL callback function to be passed to RedemptionCodeResult().
+Exposed a function to programmatically close the SCUI.
+Added function to show the Steam account linking UI.
+
+1.0.9.2 - May 18, 2012
+Disable Chrome's automatic proxy detection by default since it's slow on some networks.
+Allow users to enable automatic proxy detection via the command line -scdetectproxy.
+Get rid of all code that expected notifications/toasts to be reference counted since the protocol has changed.
+Fixed for the Windows mouse cursor staying on screen when closing the SCUI via the Exit menu item.
+Temporary hack to get presence messages pushed to the Social Club DLL that actually arrive on the game's relay connection.
+Should speed up receiving presence messages, game invites, friend requests, etc.
+Disallow sending game invites and JVPing to players who are offline or who are playing a different title.
+Allow the language to be specified on the command line in the sample app.
+Updated installer to fix issues running on Japanese OS.
+
+1.0.9.1 - May 16, 2012
+Updated installer for Spanish language.
+
+1.0.9.0 - May 15, 2012
+Added RGSC_REQUEST_PLAYER_INFO() and RGSC_JS_PLAYER_INFO_RESPONSE(). Currently only sends the Online state of a friend.
+Added ACTIVATION_USER_QUIT = 4 as an action in the activation flow.
+Don't send notifications for duplicate game invites from the same person.
+Force notifications/toasts to hide when closing the SCUI.
+Converted SendGameInvite task into a fully async task so we can report the correct success/fail result to the SCUI.
+Updated installer.
+Disable local profile enumeration, creation, and signin for Max Payne 3 but not L.A. Noire.
+Sends friend request received notification to the SCUI (without name until ROS starts sending it).
+Fixed syncing of friend/invite/block list counts after signing out then signing back in.
+
+1.0.8.8 - May 10, 2012
+The Social Club DLL passes the new clan push events to the game, as well as all other events that aren't handled by the Social Club DLL.
+Friend status events no longer trigger a request for the entire friend list (optimization).
+Calls RGSC_JS_JOIN_VIA_PRESENCE_RESULT() in response to RGSC_JOIN_VIA_PRESENCE().
+Calls RGSC_JS_GAME_INVITE_SEND_RESULT() in response to RGSC_GAME_INVITE_SEND().
+Can now specify the full SC UI url via the command line. For example: -scuiurl=http://dev.ros.rockstargames.com/scui/sandbox/desktop/default.aspx
+
+1.0.8.7 - May 8, 2012
+Added support for Welcome toast.
+DownloadStatus toast sends a message id for success/fail cases.
+
+1.0.8.6 - May 7, 2012
+Re-enabled toasts.
+Changed name of all notification arrays to 'Data' as requested.
+Changed automatic patching to be an opt-in feature rather than an opt-out feature so we don't break L.A. Noire before they release their patch.
+
+1.0.8.5 - May 6, 2012
+Fixed more issues with Windows mouse cursor.
+
+1.0.8.4 - May 6, 2012
+Changed Toast protocol to accommodate the SCUI. Fixes issue with SCUI never closing after getting achievements.
+Temporarily disable toasts until they're fixed on the UI side.
+Fixed a bug that caused the Windows mouse cursor to remain visible when the SC UI was closed and the game previously had the cursor hidden.
+Corrected blocked player list sort order to be ascending instead of descending so binary search works.
+
+1.0.8.3 - May 3, 2012
+Added a redemption code API to the commerce manager.
+Added RGSC_REQUEST_PLAYER_LIST_COUNTS() async function to get number of blocked players, friends, invites sent/received, game invites.
+RGSC_JS_FINISH_SIGN_IN() now returns additional data that can be used for Toasts and updating UI elements:
+		"NumFriends" : 250,
+		"NumFriendsOnline" : 42,
+		"NumFriendsPlayingSameTitle" : 10,
+		"NumBlocked" : 1000,
+		"NumInvitesReceieved" : 100,
+		"NumInvitesSent" : 100
+Ripped out the Yummy patcher.
+Wrote a resource interception system that is used to intercept Chrome resource requests.
+Uses resource interception to speed up loading the achievements panel instead of requesting images serially from javascript.
+RGSC_GET_ACHIEVEMENT_IMAGE() is now deprecated.
+Loads the achievement image on a separate IO thread when an achievement is earned.
+No longer attempts to award an achievement if the specified achievement id doesn't exist in the metadata database.
+Added a configuration parameter to force offline-only mode. Used by the launcher/patcher when the user chooses to play without patching.
+Added -scofflineonly command line parameter to test offline-only mode.
+Closes the SCUI when joining a multiplayer game via presence or via invite.
+All DLLs and EXEs and the installer are digitally signed.
+Creates D3D9 resources on the render thread for games that use the D3D9 runtime in single-threaded mode.
+
+1.0.8.2 - April 12, 2012
+Added support for Portuguese and Polish.
+Updated offline assets to v1.2.1.
+
+1.0.8.1 - April 7, 2012
+Join via presence now joins public slots instead of private slots. Invites join private slots when possible.
+Advertises correct session info and joinability flags on the presence system when failing to join a match.
+Only queries session presence info for friends who are online and playing the same title.
+Fixed B* 449440 - Game crashes when using Social Club blades without a network connection.
+Added documentation for upcoming toasts.
+Increased Social Club UI scroll speed when using the mouse wheel.
+Fixed issue with executing queries on the presence database on PC.
+Added support for querying string presence attributes of other gamers.
+
+
+1.0.8.0 - March 29, 2012
+Windows 8 issues - disable Chrome sandbox and Yummy patcher when running on Windows 8 since they're not compatible with that OS.
+Fixed viewport and shader restoration in DX9 to fix SC UI not showing up in MP3 multiplayer since the Radar was setting a custom viewport.
+Now saves and restores all renderstates in DX10/DX11 as well. Fixes bug with the screen going black when the SC UI was rendered over top of Bink movies in MP3.
+Sets and shows the Windows mouse cursor in even more places to try to fix an invisible cursor bug in MP3.
+
+1.0.7.9 - March 22, 2012
+Implemented Join via Presence and added RGSC_JOIN_VIA_PRESENCE().
+Updates the local player's invitable flags so the SCUI knows when it can send game invites.
+Returns additional presence info to the SCUI. See RGSC_JS_PLAYER_LIST_RESPONSE():
+	"IsOnline" : true,
+	"IsPlayingSameTitle" : true,
+	"CanSendGameInvite" : true,
+	"CanJoinGame" : true
+Added RGSC_SET_NOTIFICATION_VISIBLE() to make it easier to implement notifications/toasts.
+The DLL now accepts the full XML reponse from acquiring a ROS ticket.
+Sets the game's ROS credentials before advertising online state.
+Fixed a couple of resource leaks on SC DLL shutdown.
+
+1.0.7.8 - March 13, 2012
+RGSC_SIGN_IN now takes the entire XML response (see docs for RGSC_SIGN_IN()).
+Presence system work in progress.
+Multiplayer Game Invitations:
+	- RGSC_GET_GAME_INVITE_LIST()
+	- RGSC_GAME_INVITE_ACCEPTED()
+	- RGSC_GAME_INVITE_DECLINED()
+	- RGSC_CAN_SEND_GAME_INVITE()
+	- RGSC_GAME_INVITE_SEND()
+New notifications added (see docs for RGSC_JS_NOTIFICATION()):
+	- When signing in RGSC_JS_FINISHED_SIGN_IN() returns the number of friends online and number of friends playing the same title as the local player.
+	- Game invitation received
+	- Friend came online / went offline
+New UI State Requests added (see docs for RGSC_JS_REQUEST_UI_STATE()):
+	- Player Profile UI (for displaying the profile of another player)
+	- Commerce UI (parameters are still to be discussed)
+Several bug fixes.
+
+1.0.7.7 - March 8, 2012
+Internal release to integrate new ROS title id into MP3.
+
+1.0.7.6 - March 3, 2012
+Internal release to fix disconnection issue in MP3.
+
+1.0.7.5 - February 27, 2012
+Added -nosandbox command line to disable the sandbox in __DEV builds so we can run pix with the Social Club DLL.
+Fixed shutdown crash.
+Allows the client area of the window to be a different size than the frame buffer and still have the mouse align properly with the UI.
+Changed "NumAchievements" and "NumNotifications" fields to "Count".
+
+1.0.7.4 - February 21, 2012
+Can now specify the ROS environment (dev, rage, prod) via the command line. For example: -rlrosdomainenv=dev
+Can now specify SC UI relative url path via the command line. For example: -scuiurlpath=/scui/desktop/mysandbox/default.aspx
+Passes Rage's proxy command line to Chrome. For example: -nethttpproxy=192.168.1.1:4567
+
+1.0.7.3 - February 20, 2012
+Passes the game's command lines to the DLL.
+
+1.0.7.2 - February 18, 2012
+Fixed multiple monitor bug in DX11.
+
+1.0.7.1 - February 16, 2012
+Improved support for multiple monitors. The game can specify the size and position of the Social Club UI.
+The home key is ignored if the UI isn't loaded yet.
+Asynchronous task system. Friend functions are called asynchronously instead of depending on being called from a separate thread.
+ROS title id changes for new encryption method. L.A. Noire still uses unencrypted version for backward compatibility.
+
+1.0.7.0 - February 7, 2012
+Internal release only.
+Hits sandbox URL for testing new features.
+RGSC_MODIFY_PROFILE() can now enable/disable auto-sign-in for the signed-in profile.
+
+Changes to sample app:
+Returns stats in JSON format.
+Can run multiple instances on the same PC using -processinstance=N, where N is a positive integer.
+Can create multiplayer sessions with up to 16 players on the same PC.
+
+
+1.0.6.9 - January 23, 2012
+Added Friends APIs.
+
+
+1.0.6.7 - January 11, 2012
+Setting up infrastructure for patching post-yummy.
+
+
+1.0.6.6 - January 7, 2012
+Fix for XP not having the GetTouchInputInfo() function.
+
+
+1.0.6.5 - January 3, 2012
+Internal release for testing patching.
+
+
+1.0.6.4 - December 17, 2011
+Added ProfileV2 interface which adds functions to retrieve the Social Club e-mail and password for the currently signed-in user.
+Now looks for metadata.dat in both the current working directory as well as the calling process's exe directory.
+SDK now includes debug and release pdbs for debugging.
+
+
+1.0.6.3 - December 13, 2011
+Added support for Windows 7 touch input devices (i.e. touchscreen monitors, tablets, phones, etc.)
+
+
+1.0.6.2 - December 9, 2011
+Fixed a memory leak when shutting down the Social Club DLL.
+
+
+1.0.6.1 - November 23, 2011
+Added a check in the SDK to make sure we don't re-award achievements that have already been earned (so we don't hit the backend database unnecessarily). Note: WriteAchievement() will return a value other than S_OK if an achievement is already awarded.
+Focus events weren't getting fired on certain screens when clicking or tabbing between text boxes. Fixed.
+Modified WebKit source to fix the issue that caused the hidden portion of an overflow div to scroll if the scrolling initiated inside of a text box.
+Added double-click support to Berkelium and the Social Club DLL. This allows double clicking in a text box to select text.
+All text boxes now behave as they should.
+Updated libjson from v7.1.1 to version v7.4.1. Standard Library memory allocations go through the Social Club allocator and gets rid of memory allocations during static initialization (bug reports that I submitted to them).
+Updated ypatcher.dll to version v1.2.1.39.
+Updated offline assets to v1.0.3.
+
+
+1.0.5.0 - November 2, 2011
+Removed ironwrapping because it causes patching to fail.
+Updated ypatcher to latest version.
+******* Note: this version was released to the public with L.A. Noire PC Patch 1 (day one patch). Released on November 8, 2011. *******
+
+
+1.0.4.8 - October 31, 2011
+Second attempt at ironwrapping the release version of the Social Club DLL. The ypatcher.dll, YMYPATCH_Settings.dat, and localize.xml files are now embedded.
+Installer fixes:
+	In /Silent mode, no longer brings up a dialog box if a newer version is already installed.
+	Since the Steam version of L.A. Noire can't use the reference counting system, the uninstaller checks the registry to see if L.A. Noire is still installed before allowing the Social Club to be uninstalled.
+	Uses LZMA compressor which saves an additional 25% (5MB) of space off the installer.
+
+
+1.0.4.7 - October 31, 2011
+Internal release only. Tested patching.
+
+
+1.0.4.6 - October 29, 2011
+Disable Chrome's sandbox when the platform is set to OnLive. This avoids the conflict on their platform that caused the Social Club not to load.
+Fix for Chrome browser crash when javascript calls setTimeout() or setInterval() followed by nested synchronous javascript function calls.
+Bumped renderer.exe and renderer.dll version to 1.0.1.0.
+Increased timeout on writing achievements to ROS from 30 seconds to 90 seconds in case games don't call Update() frequently enough after awarding an achievement.
+
+
+1.0.4.5 - October 28, 2011
+Temporarily added support for OnLive to configure Chrome's sandbox policies to test on their system.
+
+
+1.0.4.4 - October 27, 2011
+Fix for OnLive's SetTextBoxHasFocusV2() function not getting called.
+Updated offline assets to v1.0.2.
+
+
+1.0.4.3 - October 24, 2011
+Replaced RegSetKeyValue() with RegOpenKeyEx() and RegSetValueEx() so it works on XP.
+
+
+1.0.4.2 - October 24, 2011
+Removed ironwrapping (temporarily?) since it causes a stack overflow when loading the DLL in L.A. Noire.
+
+
+1.0.4.1 - October 23, 2011
+The release version of the Social Club DLL is now IronWrapped. The ypatcher.dll, YMYPATCH_Settings.dat, and localize.xml files are now embedded.
+The DLL can be loaded from any directory on OnLive platforms.
+Made delegate interface V2 for OnLive's SetTextBoxHasFocus() function, which now accepts additional parameters.
+RGSC_SET_TEXT_BOX_HAS_FOCUS() now takes additional parameters for OnLive (see documentation).
+Updated offline assets to v1.0.0.
+Uninstaller fixes, and new installer icon.
+The DLL updates the version number in the installer's registry key since we can update the DLL outside of the installer.
+Re-route all Rage debug output through the Social Club delegate (rage channeled messages were bypassing the delegate before).
+
+
+1.0.4 - October 18, 2011
+TitleId interface now takes a platform parameter and an optional root data directory for the OnLive platform.
+Social Club auto-updating is disabled for the OnLive platform.
+The SDK now switches between dev and prod depending on the environment passed by the title.
+Fixed the file version number on the renderer.exe (it was 0.0.0.0, now 1.0.0.0).
+RGSC_GET_VERSION_INFO() now includes the title's version in the "TitleVersion" field.
+Added a version number to the debug and release sample apps.
+Updated offline assets to v0.8.95.
+
+
+1.0.0 - October 12, 2011
+Installer fixes for version checking and localization.
+Updated offline assets.
+Bumped version number to 1.0 for release.
+******* Note: this version was released to the public with L.A. Noire PC. Released on November 8, 2011. *******
+
+
+0.8.2 - October 11, 2011
+Increase timeout on offline asset updater.
+Added localization to yummy patching errors.
+Convert yummy's UTF-16 strings to UTF-8 to fix encoding bug.
+Updated offline assets to v0.8.89.
+Updated L.A. Noire's metadata.dat with latest achievement Russian language changes.
+
+
+0.8.0 - October 11, 2011
+Fixed achievement string length limits to account for double-byte (utf-8 encoded) characters.
+
+
+0.7.8 - October 11, 2011
+Fixed a long standing graphical issue that caused UI to show jagged edges in right half of the screen.
+Updated offline assets to v0.8.85.
+
+
+0.7.6 - October 11, 2011
+Possible fix for dual patching issues with yummy's new patcher.
+Got rid of 'waiting for reload' state when a reload is required to patch the DLL.
+Updated offline assets.
+
+
+0.7.4 - October 8, 2011
+Switch everything over to prod, all urls, https on web page url, ymypatch_settings.dat, patches.xml
+Patching API: now sends both StringId and Dynamic text to javascript if they're both passed in.
+Download new offline assets and include them in this SDK drop.
+Updated to Yummy's latest patcher.
+Updated installer from Colin to fix uninstall issue and installing the same version re-installs it in case user deleted their files.
+Added localize.xml to the SDK.
+Created new patch that works on prod.
+
+
+0.7.2 - October 5, 2011
+Working patcher
+Working offline asset updater
+All 60 achievements showing (some are hidden until achieved as per the xlast file).
+Latest installer from Colin which installs the ypatcher and offline assets.
+
+0.6.9 - October 4, 2011
+Default profile support: if a "CallbackData" (int) field is sent to RGSC_SIGN_IN(), pass it back to RGSC_JS_FINISH_SIGN_IN().
+Add custom icon and version resource to Chromium, rebuild Chromium.
+Programmatically register the ypatcher.dll at runtime if it isn't already registered.
+Added AttemptAutoSignIn() function to Profile Manager interface.
+Moved auto-sign-in logic out of the DLL since sign-in can only happen after activation and patching now. The game must now call AttemptAutoSignIn() after patching and activation.
+Added support for patching the DLL without a restart.
+Disabled DLL patching and offline asset updater until next drop since it's still a work in progress.
+Installer: latest installer from Colin.
+Patching API:
+	InitPatchingUi() can accept a NULL animation callback if the game doesn't need it.
+	Added 'showFinalMessage' parameter to ClosePatchingUi().
+	Added CanPerformTitleUpdate() function. Returns false if the there is a DLL update available but updating failed.
+Added IsOfflineMode() to RgscUi interface to detect which assets were loaded (online vs offline).
+
+
+0.6.8 - October 1, 2011
+Offline mode: offline assets included and loaded when there is no internet connection available.
+Controller support: Xbox 360 controller working. Wrote API to send controller input to javascript.
+Achievements: now working with latest ROS backend changes.
+Patching: added a 'modal' parameter to the patching message and dialog API.
+OnLive: added callback to the game when a text box gains or loses focus. This is so the game can show/hide OnLive's virtual keyboard.
+Installer: latest installer from Colin.
+Ignore the home key if the user is inside a text box.
+Change platform id to 8 (pcros).
+Reduce the amount of scrolling per mouse wheel tick.
+Finish auto-sign-in before advertising 'ready' state.
+Removed call to GetAccountInfo now that javascript is passing me the nickname and avatarUrl.
+
+
+0.6.7 - September 27, 2011
+Changed URL to: http://dev.ros.rockstargames.com/scui/desktop/default.aspx
+Fixed issue with UI tearing in games that use a render thread.
+Added "ProfilesExist" : <bool> parameter when requesting SignIn screen so the UI can decide whether to go to the SignIn or SignUp screen.
+Activation and Patching API changes:
+	- StringIds are now ints that get passed unmodified to Javascript.
+ 	- All callbacks now take a userData parameter. The parameter gets sent back to the callback unmodified.
+
+
+0.6.6 - September 21, 2011
+The DLL no longer uses Thread Local Storage so it can be explicitly loaded via LoadLibrary() on XP.
+
+
+0.6.5 - September 20, 2011
+Fixed a bug that caused a deadlock when shutting down if implicit loading was used to load the DLL.
+Patching API change requests:
+	- dynamic strings on all APIs
+	- support for mandatory patches
+	- ability to unhide previously hidden patches
+	- change StringIds to enums
+	- support option re-ordering
+
+
+0.6.4 - September 19, 2011
+Activation and Patching callbacks can be called multiple times instead of being single use per call.
+
+
+0.6.3 - September 16, 2011
+Fixed incorrect state/substate values being sent to javascript via RGSC_JS_REQUEST_UI_STATE().
+
+
+0.6.2 - September 14, 2011
+Changed hotkey to Home, and controller button combo to Select+R1.
+Due to the increasing number of functions for the Activation API, this has been moved to its own Activation interface.
+Change RGSC_JS_REQUEST_UI_STATE() to include SubState field for requesting specific panels of larger UI components.
+Changed some of the Data subfields of RGSC_JS_REQUEST_UI_STATE(). See docs.
+Only load the web site while we're getting frequent updates, otherwise the javascript engine won't get updated frequently enough and we'll miss function calls.
+Added checks to make sure javascript is calling C++ functions with the correct number of arguments.
+Add profile's unique key to GetSignInInfo().
+Figured out that if libjson is set to escape writes, my utf-8 strings were being incorrectly converted. Disabling this fixes unicode achievement strings.
+Fixed a bug when saving e-mail and passwords with profiles.
+Temporary support for very old accounts that have no nickname.
+Add title name and platform ID to RGSC_GET_TITLE_ID()
+Give the title the ability to disable the hotkey, but the blade can still come up programatically.
+Change RGSC_GET_AVATAR, RGSC_GET_ACHIEVEMENT_IMAGE, and RSGC_LAUNCH_EXTERNAL_WEB_BROWSER() to accept a json formatted string.
+Patching API takes StringIds.
+Activation API change requests.
+
+
+0.5.7 - August 31, 2011
+Patching API changes:
+	- Added InitPatchingUi().
+	- Added AnimationCallback() to support javascript animation callbacks and added associated RGSC_PATCHING_ANIMATION_STATE().
+	- Changed ShowDialog() to take a Dialog Type parameter (ok, yes/no, etc.) and changed RGSC_JS_REQUEST_UI_STATE() to pass the dialog type.
+	- Changed ShowDialogCallback to accept an int instead of a bool.
+Activation API changes:
+	- Added ShowCorruptLicenseUi().
+	- Added CorruptLicenseCallback() and RGSC_CORRUPT_LICENSE_DIALOG_RESPONSE().
+	- Changed ActivationCodeResult() to accept a message string to display to the user.
+	- Changed RGSC_JS_ACTIVATION_RESULT() to send that message to javascript.
+
+
+0.5.5 - August 29, 2011
+Return RockstarId with profile list.
+Change RGSC_DELETE_PROFILE() to accept just a RockstarId.
+Add ProfileNumber to local profiles.
+Add Local flag to RGSC_JS_FINISH_SIGN_IN().
+ClosePatchingUi() hides the entire Social Club UI.
+Embed the compiled shader into the DLL. Speeds up load time since the shader no longer needs to be compiled at runtime.
+Support the window's client area being a different resolution than the frame buffer + handle mouse and graphics issues that this causes.
+Triple-head support. The Social Club UI will display only on the center monitor.
+
+
+0.5 - August 26, 2011
+Added RGSC_DELETE_PROFILE() function to support deleting profiles off the local drive.
+Fixed issue with mouse cursor not changing in the Blade UI when running LAN PC.
+Disabled Chromium's spell checker so login/password don't get underlined as a spelling mistake.
+Changed the key combination to open the Social Club UI to Control-Tab.
+Enabled controller input, the Social Club UI can be opened by pressing and releasing Select+L1.
+Currently pressing d-pad right and left just injects tab/shift-tab to the browser respectively.
+
+
+0.4.5 - August 24, 2011
+Bug fixes:
+Fixed an issue that caused the DLL to hang when shutting down.
+
+Javascript API Changes:
+Added RGSC_PATCHING_PROGRESS_RESPONSE()
+
+C++ API Changes:
+Added callback to IPatchingV1::SetProgress()
+
+
+0.4 - August 18, 2011
+Patching API
+
+Javascript API Changes:
+Added:
+RGSC_JS_PATCHING_SET_OPTIONS()
+RGSC_JS_PATCHING_SET_PROGRESS()
+RGSC_JS_PATCHING_FINISHED()
+RGSC_PATCHING_OPTIONS_RESPONSE()
+RGSC_PATCHING_DIALOG_RESPONSE()
+
+C++ API Changes:
+see patching_interface.h
+
+
+0.3.5 - August 17, 2011
+Fixed sign-in issue with session keys.
+Renamed everything to "Social Club" instead of RGSC.
+Added check to make sure DLL is being loaded from the correct location.
+Fixed threading issue when device lost/reset occurs.
+Changed all achievement and profile timestamps back to use posix time ints.
+Added support for changing the nickname on local profiles.
+Corrected documentation regarding activation code API.
+
+
+0.3 - August 16, 2011
+Changed URL to http://dev.ros.rockstargames.com/bladeui/default/
+Device lost/reset handling.
+Activation Code API change requests.
+Local profile creation and sign-in API.
+Added some preliminary support for upgrading local profiles to Social Club accounts.
+Add some preliminary support for syncing achievement data for titles other than the current title.
+Change the encryption of the achievements.dat file so a valid file won't work for a different title.
+
+Javascript API Changes:
+RGSC_GET_PROFILE_LIST() now returns local profiles with "Local" : true flag set.
+RGSC_JS_REQUEST_UI_STATE() can now specify extended data specific to the state being requested (i.e. for Activation Codes)
+Changed all activation code functions based on changes requested see RGSC_ACTIVATION_CODE_RESPONSE() for diagrams.
+
+C++ API changes:
+Added Set/GetRosSecretKey() to the title Id that must be passed by the game.
+Added Rgsc::OnLostDevice() function that should be called when device lost event occurs (before calling OnResetDevice()).
+Changed all activation code functions based on changes requested see RGSC_ACTIVATION_CODE_RESPONSE() for diagrams.
+
+
+0.2.5 - August 10, 2011
+Integrated documentation system.
+Documented all public interfaces.
+Device loss/reset handling (tested on DX10/DX11, could not verify DX9 yet).
+Sign outs are now working.
+
+Javascript API Changes:
+Add aggregate data to achievements list "21 of 50" and "210" total points.
+Don't give a timestamp for an achivement if the recorded timestamp is 0.
+Added RGSC_GET_VERSION_INFO() so we can display DLL version number in UI.
+Basic Stats system that works in online and offline mode. See RGSC_GET_STATS_DATA().
+
+C++ API changes:
+Add GetRosTicket C++ interface to ProfileV1.
+Added function to retreive stats data from the game.
+
+
+0.2 - August 4, 2011
+Javascript API Changes:
+Auto sign in support: calls RGSC_JS_SIGN_IN immediately after RGSC_READY_TO_ACCEPT_COMMANDS if there is an auto-sign-in profile available.
+RGSC_GET_ROS_CREDENTIALS no longer returns user's password.
+Added function to retreive ROS title id information and current language code.
+	json RGSC_GET_TITLE_ID()
+		- returns the title id information necessary to call ROS services
+		Example:
+		{
+			"RosEnvironment" : "dev",
+			"RosTitleName" : "lanoire",
+			"RosTitleVersion" : 8
+			"Language" : "en-US" (for English, or "es-ES" for Spanish, "fr-FR" for French, "de-DE" for German, "it-IT" for Italian, "ja-JP" for Japanese, "ru-RU" for Russian)
+		}
+Changed timestamps on profiles and achivements to use Social Club format (i.e. "2011-07-29T18:25:16").
+Changed REQUEST_VISIBLE_STATE API to a more general REQUEST_UI_STATE that can request a certain part of the UI to be displayed.
+Activation code system.
+
+C++ API changes:
+Filesystem interface - allows games to get title's savegame directory path and profile-specific directory path for the current title.
+TitleId now takes a file-system-friendly directory name for save data.
+Activation code system: rgsc_ui_interface.h - HRESULT ShowActivationCodeUi(ActivationCodeCallback callback)
+
+Other Notes:
+Pointed DLL at new 'latest version' URL.
+DLL now loads http://dev.ros.rockstargames.com/bladeui/latest/javascript/
+Improve error reporting in asserts.
+Rename pc.mdb to metadata.dat.
+When initializing the metadata system, copy the metadata.dat file to platform/titles/<titleid> directory so we can get metadata for titles other than the current title later.
+Add timestamp to metadata file so we know which one is most up to date.
+Moved root of directory structure to standard location (Documents/Rockstar Games) so people can backup their data more easily.
+Fixed a bunch of problems converting between UTC time and local time, taking care of daylight savings time, time zones, etc.
+DON'T INCLUDE ANY RAGE OR GAME AES KEYS IN THE DLL!
+Create an AES key for the PC Platform, profiles and achievement data is encrypted with this key.
+Pass language from game to DLL and then to Web browser.
+
+
+0.1 - July 25, 2011
+Initial drop of Blade UI (after about 6 months in development) for LAN PC.
+Login and registration of online profiles working.
+Login to existing profiles in online and offline mode working.
+Achievements list, metadata, and images working in online and offline mode.
+Profile list working in online and offline mode, including avatars.
+Profile editting working.
+\endverbatim
+*/

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+	<ImportGroup Label="PropertySheets" />
+	<PropertyGroup>
+		<_PropertySheetDisplayName>projgen</_PropertySheetDisplayName>
+	</PropertyGroup>
+
+	<PropertyGroup>
+		<ProjGenExePath>$(RS_TOOLSBIN)\ProjectGeneratorGen9</ProjGenExePath>
+		<ProjGenExe>$(ProjGenExePath)\ProjectGenerator.exe</ProjGenExe>
+		<RunProjGen Condition="'$(RunProjGen)' == '' And (exists($(ProjGenExe)) And '$(RS_CONTINUOUS_BUILD)' != 'true')">true</RunProjGen>
+	</PropertyGroup>
+
+	<ItemGroup Condition="'$(RunProjGen)'=='true'">
+		<AvailableItemName Include="ProjGenCompile">
+			<Targets>ProjGenCompile</Targets>
+		</AvailableItemName>
+	</ItemGroup>
+	
+	<UsingTask TaskName="GetOutOfDateProjects"
+		AssemblyFile="$(ProjGenExePath)\BuildTasks.dll"/>
+
+	<UsingTask TaskName="UpdateProjectTLogs"
+		AssemblyFile="$(ProjGenExePath)\BuildTasks.dll"/>
+
+	<ItemDefinitionGroup>
+		<ProjGenCompile>
+			<Command>-fastbuild</Command>
+		</ProjGenCompile>
+	</ItemDefinitionGroup>
+
+	<Target Name="ProjGenCompile" Condition="'$(RunProjGen)' == 'true' And '$(ConfigurationType)' != 'Makefile'" BeforeTargets="_PrepareForBuild" DependsOnTargets="SetUserMacroEnvironmentVariables">
+		<ItemGroup>
+			<_ProjGenCompileSelectFilter Include="@(ProjGenCompile)" Condition="'%(ProjGenCompile.ExcludedFromBuild)' != 'true'" />
+		</ItemGroup>
+		<GetOutOfDateProjects Condition="'@(ProjGenCompile)' != ''"
+			CodeBranch		="$(RS_CODEBRANCH)"
+			TLogFileRead			="$(TLogLocation)ProjGenCompile.read.1.tlog"
+			Projects			="@(_ProjGenCompileSelectFilter)"
+			SlnDir				="$(SolutionDir)">
+			<Output TaskParameter="OutOfDateSources" ItemName="_ProjGenCompileSelect" />
+		</GetOutOfDateProjects>
+	</Target>
+
+	<Target Name="ProjGenCompileBuild" Condition="'@(_ProjGenCompileSelect)' != ''" AfterTargets="ProjGenCompile">
+		<PropertyGroup>
+			<ProjGenCompileLine>"$(ProjGenExe)" -fastbuild @(_ProjGenCompileSelect)</ProjGenCompileLine>
+		</PropertyGroup>
+		<Exec ConsoleToMsBuild="true" WorkingDirectory="%(_ProjGenCompileSelect.SolutionDir)" Command="$(ProjGenCompileLine)" />
+		<UpdateProjectTLogs
+			CodeBranch		="$(RS_CODEBRANCH)"
+			ProjectDirectory	="$(MSBuildProjectDirectory)"
+			CustomBuild		="$(TLogLocation)CustomBuild.read.1.tlog"
+			TLogFileRead	="$(TLogLocation)ProjGenCompile.read.1.tlog"
+			TLogFileWrite	="$(TLogLocation)ProjGenCompile.write.1.tlog"
+			Outputs				="@(_ProjGenCompileSelect)">
+			<Output TaskParameter="NewParserFiles" ItemName="_NewParserFiles" />
+			<Output TaskParameter="OldParserFiles" ItemName="_OldParserFiles" />
+		</UpdateProjectTLogs>
+	</Target>
+
+	<Target Name="NewParserFiles" Condition="'@(_NewParserFiles)' != ''" AfterTargets="ProjGenCompile">
+		<ItemGroup>
+			<CustomBuildsFullPath Include="%(CustomBuild.RootDir)%(CustomBuild.Directory)%(CustomBuild.Filename).psc" />
+		</ItemGroup>
+		<ItemGroup>
+			<CustomBuild Include="@(_NewParserFiles)" Condition="'%(Identity)'!='@(CustomBuildsFullPath)'">
+				<Command>pushd %(RootDir)%(Directory) &amp;&amp; $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension) &amp;&amp; popd</Command>
+				<Outputs>%(RootDir)%(Directory)%(Filename)_parser.h;%(RootDir)%(Directory)%(Filename)_parser.xsd</Outputs>
+				<AdditionalInputs>$(RS_TOOLSROOT)\bin\coding\python\parCodeGen.zip</AdditionalInputs>
+				<Message>Generating parser code... Command pushd %(RootDir)%(Directory)   $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension)   popd</Message>
+			</CustomBuild>
+		</ItemGroup>
+	</Target>
+
+	<Target Name="OldParserFiles" Condition="'@(_OldParserFiles)' != ''" AfterTargets="ProjGenCompileBuild">
+		<ItemGroup>
+			<CustomBuild Remove="@(_OldParserFiles)"/>
+		</ItemGroup>
+	</Target>
+</Project>

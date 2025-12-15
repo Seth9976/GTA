@@ -1,0 +1,59 @@
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>fiPackfile::Init now accepts up to three parameters; the name (required), whether to keep the name heap around or not (default true), and whether or not to log all accesses to this zipfile (default false).</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p><b>*</b> Added GetCurveName() to audCurve in bank builds<br><b>*</b> Added RenderCurve() to audRemoteControl that should be called from the render loop if curve visualization is required</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added sysTaskManager::AddScheduler (Win32 only).</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Convenience macros PUSH/POP_DEFAULT_SCREEN() macros added.<br><br>Added new routines in grcore/quads.h which efficiently render quads, layered on top of normal immediate-mode functions except they work even on WIN32PC builds.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>rmcDrawableBase::DrawNoShaders and rmcDrawableBase::DrawSkinnedNoShaders now take an additional optional argument. This needs to be changed in all derived classes.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>the shadow tuning file value InvFadeOutSMap is replaced with FadeOutSMap (the distance from the end of the last tile to start fading the shadows)</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Direct users of navMeshPolygon::GetLocalCenter() should switch to use the new version of the function. The old one was marked as DEPRECATED.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>netConnectionManager::RequestConnection() now takes an array of channel ids for channels that will opened when the connection is created.  Also takes blind data that will be delivered to the host.<br><br>netConnectionManager::AcceptConnection() has corresponding parameters.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added datBitBuffer::SkipBits() and SkipBytes().</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Made mayaCurve::ComputeParametricRange() public, in case of editing knot vectors after they are loaded.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>fragInst::GetParent returns the fragInst that the object of the function broke off from originally.<br><br>A new parameter to the fragManager constructor takes an array of fragInst*'s, which are used to initialize the cache entries. This allows the application to specify a derived instance to use for broken parts.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Master PS3 effect version bumped, all PS3 shaders will need to be rebuilt.</p>
+<!--END_BLOCK:API CHANGES-->

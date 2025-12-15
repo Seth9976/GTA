@@ -1,0 +1,13 @@
+<triggers xmlns:cb="urn:ccnet.config.builder">
+	<scheduleTrigger time="23:00" buildCondition="ForceBuild">
+	 	<weekDays>
+        		<weekDay>Saturday</weekDay>
+    		</weekDays>
+	</scheduleTrigger>
+	
+	<projectTrigger project="$(rebuildall_projectname)">
+		<innerTrigger type="intervalTrigger" seconds="180" buildCondition="ForceBuild"/>
+	</projectTrigger>
+	
+</triggers>
+

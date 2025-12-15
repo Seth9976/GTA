@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--PG3 generated (at some point in time - it *may* have been handedited since).-->
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">x64</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{BB00D71F-1CDC-4B29-B0C6-AFF95992ECF2}</ProjectGuid>
+    <OutputType>Exe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RSG.Pipeline.BoundsProcessor</RootNamespace>
+    <AssemblyName>RSG.Pipeline.BoundsProcessor</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>rockstar.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <PlatformTarget>x64</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\..\..\..\..\..\..\..\tools_ng\ironlib\bin\maps\</OutputPath>
+    <DefineConstants>DEBUG;TRACE;__VS2012</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <PlatformTarget>x64</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>..\..\..\..\..\..\..\..\tools_ng\ironlib\bin\maps\</OutputPath>
+    <DefineConstants>TRACE;__VS2012</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="BVHBuilder\BVHBuilder.cs" />
+    <Compile Include="BVHBuilder\ColourQuantiser.cs" />
+    <Compile Include="BVHBuilder\ColourQuantiserOctreeNode.cs" />
+    <Compile Include="BVHBuilder\ColourRGB.cs" />
+    <Compile Include="Manifest\IManifestItem.cs" />
+    <Compile Include="Manifest\InteriorBoundsMapping.cs" />
+    <Compile Include="Manifest\ManifestDataBuilder.cs" />
+    <Compile Include="Manifest\MapDataGroup.cs" />
+    <Compile Include="OrphanedData\BestSplitFinder.cs" />
+    <Compile Include="OrphanedData\Box.cs" />
+    <Compile Include="OrphanedData\BVHSplitter.cs" />
+    <Compile Include="OrphanedData\Capsule.cs" />
+    <Compile Include="OrphanedData\CompositeBuilder.cs" />
+    <Compile Include="OrphanedData\Cylinder.cs" />
+    <Compile Include="OrphanedData\Primitive.cs" />
+    <Compile Include="OrphanedData\PrimitiveBlock.cs" />
+    <Compile Include="OrphanedData\PrimitiveCollection.cs" />
+    <Compile Include="OrphanedData\PrimitiveConverter.cs" />
+    <Compile Include="OrphanedData\Quad.cs" />
+    <Compile Include="OrphanedData\Sphere.cs" />
+    <Compile Include="OrphanedData\Triangle.cs" />
+    <Compile Include="OrphanedData\TriangleEdge.cs" />
+    <Compile Include="SceneXml\CollisionData.cs" />
+    <Compile Include="SceneXml\CollisionObject.cs" />
+    <Compile Include="SceneXml\MiloObject.cs" />
+    <Compile Include="SceneXml\RefObject.cs" />
+    <Compile Include="SceneXml\SceneXmlUtilities.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="BoundsLoader.cs" />
+    <Compile Include="CollisionTypePatcher.cs" />
+    <Compile Include="Config.cs" />
+    <Compile Include="IndexedBounds.cs" />
+    <Compile Include="IndexedBoundsDictionary.cs" />
+    <Compile Include="InteriorsBoundsProcessor.cs" />
+    <Compile Include="MapSectionBoundsProcessor.cs" />
+    <Compile Include="ParallelCompositeGenerator.cs" />
+    <Compile Include="Profiling.cs" />
+    <Compile Include="PropsBoundsProcessor.cs" />
+    <Compile Include="BoundsProcessor.cs" />
+    <Compile Include="Program.cs" />
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\..\..\..\..\..\..\3rdParty\dev\cli\DotNetZip\Zip Partial DLL\Zip Partial DLL.csproj">
+      <Project>{D3B0AD67-44D8-4B3D-BED9-CE1FD6DE2C5A}</Project>
+      <Name>Zip Partial DLL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Base.Configuration\RSG.Base.Configuration.csproj">
+      <Project>{7FF0F5E8-A94B-49A4-B659-9E3E5FC34CF7}</Project>
+      <Name>RSG.Base.Configuration</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Base\RSG.Base.csproj">
+      <Project>{B7441053-E1C0-47DE-B9B1-3B1E8F1F46EE}</Project>
+      <Name>RSG.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Bounds\RSG.Bounds.csproj">
+      <Project>{4FFFB39C-4961-413A-BDEF-6FB635A8DE44}</Project>
+      <Name>RSG.Bounds</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.ManagedRage\RSG.ManagedRage_2010.vcxproj">
+      <Project>{404D5117-34D5-4042-AA44-D085BDB91CBF}</Project>
+      <Name>RSG.ManagedRage_2010</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Libs\Models\RSG.Model.GlobalTXD\RSG.Model.GlobalTXD.csproj">
+      <Project>{B06DE722-2807-45D5-BF7D-350EA9693265}</Project>
+      <Name>RSG.Model.GlobalTXD</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Libs\RSG.Pipeline.Content\RSG.Pipeline.Content.csproj">
+      <Project>{28AF7948-04DC-46BD-A276-0CD96EB67BE9}</Project>
+      <Name>RSG.Pipeline.Content</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Libs\RSG.Pipeline.Core\RSG.Pipeline.Core.csproj">
+      <Project>{33E5B420-02EA-4A0D-A642-A098A055413D}</Project>
+      <Name>RSG.Pipeline.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Libs\RSG.Pipeline.Services\RSG.Pipeline.Services.csproj">
+      <Project>{4AF854CD-9D6A-475A-8FD8-11CFCFEE76BF}</Project>
+      <Name>RSG.Pipeline.Services</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Libs\RSG.SceneXml.MapExport\RSG.SceneXml.MapExport.csproj">
+      <Project>{38242338-8F27-4165-A3F9-B382C66C26D7}</Project>
+      <Name>RSG.SceneXml.MapExport</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Libs\RSG.SceneXml\RSG.SceneXml.csproj">
+      <Project>{E4058F19-0739-47BB-BAAE-FC094C7EC4A9}</Project>
+      <Name>RSG.SceneXml</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="rockstar.ico" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PostBuildEvent>
+    </PostBuildEvent>
+  </PropertyGroup>
+</Project>

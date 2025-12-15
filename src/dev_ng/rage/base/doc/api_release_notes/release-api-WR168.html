@@ -1,0 +1,59 @@
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>api changes from current release</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Removed rlVoice::SetPolicies()<br>Removed rlVoice::GetPolicies()<br>Added rlVoice::AddNotifyHandler()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>parRTStructure::AddValue now returns a parMember* instead of a parMemberSimple*<br><br>Added parRTStructure::AddVectorMember for adding vectors (you can still add vectors through AddValue)</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added rlVoice::IsTalking() - returns true if the specified gamer is talking.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added rlVoice::IsTalking() - returns true if the specified gamer is talking.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added vehPlayerInput::Lerp(value,min,max) for linear interpolation between two tune objects.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added scrThread::Throw which has the same effect as invoking THROW within the scripting language itself.  Cannot be used on the currently executing script, if there is one.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added new render target type grctfA16B16G16R16F_NoExpand.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>sysMemAllocator::LockHeap and UnlockHeap are now static, and properly nest.  IsHeapLocked is now static.  SetHeapLock is now gone.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>pgStreamable::Init now requires a version number to match.<br><br>Added pgStreamer::GetResourceHeader which retrieves the resource header for a streamable handle.  Note that this data may not be valid if the underlying object isn't really a resource (ie XACT audio data).</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>crAnimChannelStaticInt [ADDED]<br>.anim file format changed to 3</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>The embedded:/ device is recognized by any rage code now.  It's handled by the memory: device which internally translates it without having to go through MakeMemoryFilename.<br></p>
+<!--END_BLOCK:API CHANGES-->

@@ -1,0 +1,162 @@
+global proc shelf_MudWalker () {
+    global string $gBuffStr;
+    global string $gBuffStr0;
+    global string $gBuffStr1;
+
+
+    shelfButton
+        -enableCommandRepeat 1
+        -enable 1
+        -width 35
+        -height 35
+        -manage 1
+        -visible 1
+        -preventOverride 0
+        -annotation "{\r\nFBXImportShowUI -v false;\r\nFBXImport -f \"C:/MudboxTemp/OUTPUT.fbx\";\r\nFBX..." 
+        -enableBackground 0
+        -align "center" 
+        -label "{\r\nFBXImportShowUI -v false;\r\nFBXImport -f \"C:/MudboxTemp/OUTPUT.fbx\";\r\nFBX..." 
+        -labelOffset 0
+        -font "tinyBoldLabelFont" 
+        -imageOverlayLabel "IN" 
+        -overlayLabelColor 0.8 0.8 0.8 
+        -overlayLabelBackColor 0 0 0 0.2 
+        -image "C:/Program Files/Autodesk/Mudbox2010/MudWalker/icons/melfbxin.bmp" 
+        -image1 "C:/Program Files/Autodesk/Mudbox2010/MudWalker/icons/melfbxin.bmp" 
+        -style "iconOnly" 
+        -marginWidth 1
+        -marginHeight 1
+        -command "{\nFBXImportShowUI -v false;\nFBXImport -f \"C:/MudboxTemp/OUTPUT.fbx\";\n}" 
+        -sourceType "mel" 
+        -commandRepeatable 1
+    ;
+    shelfButton
+        -enableCommandRepeat 1
+        -enable 1
+        -width 35
+        -height 35
+        -manage 1
+        -visible 1
+        -preventOverride 0
+        -annotation "{\r\nFBXExportShowUI -v false;\r\nFBXExport -f \"C:/MudboxTemp/OUTPUT.fbx\";\r\nFBX..." 
+        -enableBackground 0
+        -align "center" 
+        -label "{\r\nFBXExportShowUI -v false;\r\nFBXExport -f \"C:/MudboxTemp/OUTPUT.fbx\";\r\nFBX..." 
+        -labelOffset 0
+        -font "tinyBoldLabelFont" 
+        -imageOverlayLabel "OUT" 
+        -overlayLabelColor 0.8 0.8 0.8 
+        -overlayLabelBackColor 0 0 0 0.2 
+        -image "C:/Program Files/Autodesk/Mudbox2010/MudWalker/icons/melfbxout.bmp" 
+        -image1 "C:/Program Files/Autodesk/Mudbox2010/MudWalker/icons/melfbxout.bmp" 
+        -style "iconOnly" 
+        -marginWidth 1
+        -marginHeight 1
+        -command "{\nselect -all;\nFBXExportShowUI -v false;\nFBXExport -f \"C:/MudboxTemp/OUTPUT.fbx\";\nsystem(\"c:\\\\MudboxTemp\\\\ReDucto\\\\MudUpdateScene.exe\");  \n}" 
+        -sourceType "mel" 
+        -commandRepeatable 1
+    ;
+    shelfButton
+        -enableCommandRepeat 1
+        -enable 1
+        -width 35
+        -height 35
+        -manage 1
+        -visible 1
+        -preventOverride 0
+        -annotation "file -import -type \"OBJ\" -ra true -namespace \"OUTPUT\" -options \"..." 
+        -enableBackground 0
+        -align "center" 
+        -label "file -import -type \"OBJ\" -ra true -namespace \"OUTPUT\" -options \"..." 
+        -labelOffset 0
+        -font "tinyBoldLabelFont" 
+        -imageOverlayLabel "OBJ In" 
+        -overlayLabelColor 0.8 0.8 0.8 
+        -overlayLabelBackColor 0 0 0 0.25 
+        -image "C:/Program Files/Autodesk/Mudbox2010/MudWalker/icons/melOBJin.bmp" 
+        -image1 "C:/Program Files/Autodesk/Mudbox2010/MudWalker/icons/melOBJin.bmp" 
+        -style "iconOnly" 
+        -marginWidth 1
+        -marginHeight 1
+        -command "file -import -type \"OBJ\" -ra true -namespace \"OUTPUT\" -options \"mo=1\"  -pr -loadReferenceDepth \"all\" \"C:/MudboxTemp/OUTPUT.obj\";" 
+        -sourceType "mel" 
+        -commandRepeatable 1
+    ;
+    shelfButton
+        -enableCommandRepeat 1
+        -enable 1
+        -width 35
+        -height 35
+        -manage 1
+        -visible 1
+        -preventOverride 0
+        -annotation "file -op \"groups=1;ptgroups=1;materials=1;smoothing=1;normals=1\"..." 
+        -enableBackground 0
+        -align "center" 
+        -label "file -op \"groups=1;ptgroups=1;materials=1;smoothing=1;normals=1\"..." 
+        -labelOffset 0
+        -font "tinyBoldLabelFont" 
+        -imageOverlayLabel "OBJ Out" 
+        -overlayLabelColor 0.8 0.8 0.8 
+        -overlayLabelBackColor 0 0 0 0.2 
+        -image "C:/Program Files/Autodesk/Mudbox2010/MudWalker/icons/melOBJOUT.bmp" 
+        -image1 "C:/Program Files/Autodesk/Mudbox2010/MudWalker/icons/melOBJOUT.bmp" 
+        -style "iconOnly" 
+        -marginWidth 1
+        -marginHeight 1
+        -command "file -op \"groups=1;ptgroups=1;materials=1;smoothing=1;normals=1\" -typ \"OBJexport\" -pr -es \"C:/MudboxTemp/OUTPUT.obj\";" 
+        -sourceType "mel" 
+        -commandRepeatable 1
+    ;
+    shelfButton
+        -enableCommandRepeat 1
+        -enable 1
+        -width 35
+        -height 35
+        -manage 1
+        -visible 1
+        -preventOverride 0
+        -annotation " file -op \"groups=1;ptgroups=1;materials=1;smoothing=1;normals=1\" -typ \"OBJexport\" -pr -es \"C:/MudboxTemp/OUTPUT.obj\";\nsystem(\"c:\\\\MudboxTemp\\\\ReDucto\\\\ReDucto.exe\") ;" 
+        -enableBackground 0
+        -align "center" 
+        -label " file -op \"groups=1;ptgroups=1;materials=1;smoothing=1;normals=1..." 
+        -labelOffset 0
+        -font "plainLabelFont" 
+        -overlayLabelColor 0.8 0.8 0.8 
+        -overlayLabelBackColor 0 0 0 0.2 
+        -image "C:/Users/Wayne/Documents/maya/2013-x64/prefs/icons/ReDucto2.bmp" 
+        -image1 "C:/Users/Wayne/Documents/maya/2013-x64/prefs/icons/ReDucto2.bmp" 
+        -style "iconOnly" 
+        -marginWidth 1
+        -marginHeight 1
+        -command " file -op \"groups=1;ptgroups=1;materials=1;smoothing=1;normals=1\" -typ \"OBJexport\" -pr -es \"C:/MudboxTemp/OUTPUT.obj\";\nsystem(\"c:\\\\MudboxTemp\\\\ReDucto\\\\ReDucto.exe\") ;" 
+        -sourceType "mel" 
+        -commandRepeatable 1
+    ;
+    shelfButton
+        -enableCommandRepeat 1
+        -enable 1
+        -width 35
+        -height 35
+        -manage 1
+        -visible 1
+        -preventOverride 0
+        -annotation "system(\"c:\\\\MudboxTemp\\\\ReDucto\\\\ReDucto.exe\") ;" 
+        -enableBackground 0
+        -align "center" 
+        -label "system(\"c:\\\\MudboxTemp\\\\ReDucto\\\\ReDucto.exe\") ;" 
+        -labelOffset 0
+        -font "plainLabelFont" 
+        -overlayLabelColor 0.8 0.8 0.8 
+        -overlayLabelBackColor 0 0 0 0.2 
+        -image "C:/Users/Wayne/Documents/maya/2013-x64/prefs/icons/ReDucto.bmp" 
+        -image1 "C:/Users/Wayne/Documents/maya/2013-x64/prefs/icons/ReDucto.bmp" 
+        -style "iconOnly" 
+        -marginWidth 1
+        -marginHeight 1
+        -command "system(\"c:\\\\MudboxTemp\\\\ReDucto\\\\ReDucto.exe\") ;" 
+        -sourceType "mel" 
+        -commandRepeatable 1
+    ;
+
+} 

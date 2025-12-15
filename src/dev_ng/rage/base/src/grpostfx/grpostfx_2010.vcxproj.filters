@@ -1,0 +1,86 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="edgepost">
+      <UniqueIdentifier>{9FFF331A-E114-53A6-0CED-848E06D5F319}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="EmbeddedShaders">
+      <UniqueIdentifier>{F1711971-9C83-8DAC-A95E-AC14D7DEAE13}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="postfx.h" />
+    <ClInclude Include="edgepostjobheader.h">
+      <Filter>edgepost</Filter>
+    </ClInclude>
+    <ClInclude Include="postparams.h">
+      <Filter>edgepost</Filter>
+    </ClInclude>
+    <ClInclude Include="embedded_rage_postfx_fxl_final.h">
+      <Filter>EmbeddedShaders</Filter>
+    </ClInclude>
+    <ClInclude Include="embedded_rage_postfx_psn.h">
+      <Filter>EmbeddedShaders</Filter>
+    </ClInclude>
+    <ClInclude Include="embedded_rage_postfx_win32_30.h">
+      <Filter>EmbeddedShaders</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="postfx.cpp" />
+    <ClCompile Include="bloomcapture.cpp">
+      <Filter>edgepost</Filter>
+    </ClCompile>
+    <ClCompile Include="dof.cpp">
+      <Filter>edgepost</Filter>
+    </ClCompile>
+    <ClCompile Include="downsample.cpp">
+      <Filter>edgepost</Filter>
+    </ClCompile>
+    <ClCompile Include="edgepost_task.cpp">
+      <Filter>edgepost</Filter>
+    </ClCompile>
+    <ClCompile Include="edgepostspu.cpp">
+      <Filter>edgepost</Filter>
+    </ClCompile>
+    <ClCompile Include="fuzziness.cpp">
+      <Filter>edgepost</Filter>
+    </ClCompile>
+    <ClCompile Include="horizontalgauss.cpp">
+      <Filter>edgepost</Filter>
+    </ClCompile>
+    <ClCompile Include="ilr.cpp">
+      <Filter>edgepost</Filter>
+    </ClCompile>
+    <ClCompile Include="motionblur.cpp">
+      <Filter>edgepost</Filter>
+    </ClCompile>
+    <ClCompile Include="rop.cpp">
+      <Filter>edgepost</Filter>
+    </ClCompile>
+    <ClCompile Include="upsample.cpp">
+      <Filter>edgepost</Filter>
+    </ClCompile>
+    <ClCompile Include="verticalgauss.cpp">
+      <Filter>edgepost</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="bloomcapturespu.frag" />
+    <CustomBuild Include="dofspu.frag" />
+    <CustomBuild Include="downsamplespu.frag" />
+    <CustomBuild Include="fuzzinessspu.frag" />
+    <CustomBuild Include="horizontalgaussspu.frag" />
+    <CustomBuild Include="ilrspu.frag" />
+    <CustomBuild Include="motionblurspu.frag" />
+    <CustomBuild Include="ropspu.frag" />
+    <CustomBuild Include="upsamplespu.frag" />
+    <CustomBuild Include="verticalgaussspu.frag" />
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="edgepostspu.task" />
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="rage_postfx.fx" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,20 @@
+<cb:scope 	xmlns:cb="urn:ccnet.config.builder">
+	<cb:include href="$(RS_TOOLSCONFIG)\CruiseControl\integration_reporter\integration_reporter_base_defs.xml"/>
+
+	<cb:scope 
+		game_integration_report_non_head			=	"$(game_integration_report_non_head_1)" 
+		game_integration_report_non_head_root		= 	"$(game_integration_report_non_head_1_root)"
+		game_integration_report_non_head_p4root		=	"$(game_integration_report_non_head_1_p4root)"  	  
+		game_integration_report_non_head_p4client	=	"$(game_integration_report_non_head_1_p4client)"	
+		game_integration_report_non_head_p4port		=	"$(game_integration_report_non_head_1_p4port)"	
+		game_integration_report_non_head_p4server	=	"$(game_integration_report_non_head_1_p4server)"
+		integration_report_branch					= 	"$(integration_report_branch_non_head_1_to_head)"	
+		additionalOptions							= 	""
+	>
+		<cb:include href="$(RS_TOOLSCONFIG)\CruiseControl\integration_reporter\integration_reporter_other_to_head.xml"/>
+	</cb:scope>
+	
+	
+	<!-- the idea is to add new games here as required and add them to custom.xml -->
+
+</cb:scope>

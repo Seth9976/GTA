@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!DOCTYPE html 
+     PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+     "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+  <title>Class: Wx::Menu</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+  <meta http-equiv="Content-Script-Type" content="text/javascript" />
+  <link rel="stylesheet" href="../.././rdoc-style.css" type="text/css" media="screen" />
+  <script type="text/javascript">
+  // <![CDATA[
+
+  function popupCode( url ) {
+    window.open(url, "Code", "resizable=yes,scrollbars=yes,toolbar=no,status=no,height=150,width=400")
+  }
+
+  function toggleCode( id ) {
+    if ( document.getElementById )
+      elem = document.getElementById( id );
+    else if ( document.all )
+      elem = eval( "document.all." + id );
+    else
+      return false;
+
+    elemStyle = elem.style;
+    
+    if ( elemStyle.display != "block" ) {
+      elemStyle.display = "block"
+    } else {
+      elemStyle.display = "none"
+    }
+
+    return true;
+  }
+  
+  // Make codeblocks hidden by default
+  document.writeln( "<style type=\"text/css\">div.method-source-code { display: none }</style>" )
+  
+  // ]]>
+  </script>
+
+</head>
+<body>
+
+
+
+    <div id="classHeader">
+        <table class="header-table">
+        <tr class="top-aligned-row">
+          <td><strong>Class</strong></td>
+          <td class="class-name-in-header">Wx::Menu</td>
+        </tr>
+        <tr class="top-aligned-row">
+            <td><strong>In:</strong></td>
+            <td>
+                <a href="../../files/lib/wx/classes/menu_rb.html">
+                lib/wx/classes/menu.rb
+                </a>
+        <br />
+            </td>
+        </tr>
+
+        <tr class="top-aligned-row">
+            <td><strong>Parent:</strong></td>
+            <td>
+                <a href="Object.html">
+                Object
+               </a>
+            </td>
+        </tr>
+        </table>
+    </div>
+  <!-- banner header -->
+
+  <div id="bodyContent">
+
+
+
+  <div id="contextContent">
+
+    <div id="description">
+      <p>
+A single labelled list within a drop-down menu, or a popup menu
+</p>
+
+    </div>
+
+
+   </div>
+
+    <div id="method-list">
+      <h3 class="section-bar">Methods</h3>
+
+      <div class="name-list">
+      <a href="#M000108">methods_with_optional_ids</a>&nbsp;&nbsp;
+      <a href="#M000109">methods_with_optional_ids_and_pos</a>&nbsp;&nbsp;
+      </div>
+    </div>
+
+  </div>
+
+
+    <!-- if includes -->
+
+    <div id="section">
+
+
+
+
+
+      
+
+
+    <!-- if method_list -->
+    <div id="methods">
+      <h3 class="section-bar">Public Class methods</h3>
+
+      <div id="method-M000108" class="method-detail">
+        <a name="M000108"></a>
+
+        <div class="method-heading">
+          <a href="Menu.src/M000108.html" target="Code" class="method-signature"
+            onclick="popupCode('Menu.src/M000108.html');return false;">
+          <span class="method-name">methods_with_optional_ids</span><span class="method-args">(*meth_names)</span>
+          </a>
+        </div>
+      
+        <div class="method-description">
+          <p>
+In the standard WxWidgets API, the methods append, prepend, insert (and
+their variants) require a constant integer id as the identifier of the menu
+item. This is then used in event handling.
+</p>
+<p>
+In WxRuby the use of explicit ids can be avoided in most cases, being a
+most unruby-ish practice. So, by analogy with the general use of <a
+href="Window.html">Wx::Window</a> classes and event handlers, where the id
+is implicit in the constructor, and the window can be passed direct to the
+event handler setup method, the below sets up a similar facility for adding
+items to <a href="Menu.html">Wx::Menu</a>.
+</p>
+<p>
+For all these methods, the only required argument is the string name of the
+menu item; a system-default id will be supplied if no explicit one is
+given. The return value of these methods in all cases is a <a
+href="MenuItem.html">Wx::MenuItem</a> object, which can be passed directly
+as the first argument to an evt_menu handler.
+</p>
+        </div>
+      </div>
+
+      <div id="method-M000109" class="method-detail">
+        <a name="M000109"></a>
+
+        <div class="method-heading">
+          <a href="Menu.src/M000109.html" target="Code" class="method-signature"
+            onclick="popupCode('Menu.src/M000109.html');return false;">
+          <span class="method-name">methods_with_optional_ids_and_pos</span><span class="method-args">(*meth_names)</span>
+          </a>
+        </div>
+      
+        <div class="method-description">
+          <p>
+This is much the same as above, except for insert and variants, which take
+an additional first argument, the position at which to insert the new item.
+</p>
+        </div>
+      </div>
+
+
+    </div>
+
+
+  </div>
+
+
+<div id="validator-badges">
+  <p><small><a href="http://validator.w3.org/check/referer">[Validate]</a></small></p>
+</div>
+
+</body>
+</html>

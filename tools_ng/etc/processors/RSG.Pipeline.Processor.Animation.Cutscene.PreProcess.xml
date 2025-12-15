@@ -1,0 +1,21 @@
+<?xml version='1.0'?>
+<!-- 
+ 	File: %RS_TOOLSCONFIG%/processors/RSG.Pipeline.Processor.Animation.Common.compression.xml
+	Description: Compression Processor Parameters
+ 	
+	Author: Mike Wilson <mike.wilson@rockstarnorth.com>
+ 	Date: 31 October 2012
+-->
+<Parameters>
+  <!--
+    Parameter that points the default skeleton file used for compression.
+  -->
+  <Parameter name="DefaultSkel" type="string" value="$(toolsroot)\etc\config\anim\skeletons\player.skel" />
+  <Parameter name="AutomaticallyBuildConcat" type="bool" value="true" />
+  <Parameter name="ProcessConcatLighting" type="bool" value="true" />
+  <Parameter name="UseExcludeList" type="bool" value="false" />
+  <Parameter name="MergeLighting" type="bool" value="true" />
+  <Parameter name="CompressionFile" type="string" value="$(toolsroot)\etc\config\anim\compression.xml" />
+  <Parameter name="UseClipXml" type="bool" value="false" />
+  <Parameter name="AutomaticallyMerge" type="bool" value="true" />
+</Parameters>

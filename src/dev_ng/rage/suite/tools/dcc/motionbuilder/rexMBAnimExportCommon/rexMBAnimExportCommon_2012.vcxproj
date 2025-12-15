@@ -1,0 +1,226 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="ToolDebug-2016|Win32">
+      <Configuration>ToolDebug-2016</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="ToolDebug-2016|x64">
+      <Configuration>ToolDebug-2016</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="ToolRelease-2016|Win32">
+      <Configuration>ToolRelease-2016</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="ToolRelease-2016|x64">
+      <Configuration>ToolRelease-2016</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectName>rexMBAnimExportCommon</ProjectName>
+    <ProjectGuid>{1A0C0E67-2E95-478A-B601-FA31F0AA0EB0}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <WindowsTargetPlatformVersion>8.1</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='ToolDebug-2016|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='ToolRelease-2016|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='ToolDebug-2016|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v110</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='ToolRelease-2016|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v110</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='ToolDebug-2016|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='ToolRelease-2016|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='ToolDebug-2016|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='ToolRelease-2016|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <_ProjectFileVersion>10.0.40219.1</_ProjectFileVersion>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='ToolRelease-2016|Win32'">$(Configuration)\</IntDir>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='ToolRelease-2016|x64'">win64_toolrelease_2012\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='ToolRelease-2016|x64'">$(OutDir)</IntDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='ToolDebug-2016|Win32'">$(Configuration)\</IntDir>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='ToolDebug-2016|x64'">win64_tooldebug_2012\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='ToolDebug-2016|x64'">$(OutDir)</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='ToolRelease-2016|x64'">
+    <PreBuildEvent>
+      <Command>pushd .
+popd
+</Command>
+    </PreBuildEvent>
+    <ClCompile>
+      <Optimization>MaxSpeed</Optimization>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <OmitFramePointers>true</OmitFramePointers>
+      <AdditionalIncludeDirectories>$(RAGE_DIR)\base\src;$(RAGE_DIR)\suite\src;$(RAGE_DIR)\base\tools\dcc\libs;$(RAGE_DIR)\base\tools\libs;$(RAGE_DIR)\suite\tools\dcc\motionbuilder;$(RAGE_DIR)\framework\tools\src\dcc\libs;$(RAGE_DIR)\framework\src;$(RAGE_3RDPARTY)\cli\boost_1_43_0;$(RAGE_3RDPARTY)\cli\libxml2-2.7.6\include;$(RAGE_3RDPARTY)\dcc\Autodesk\MotionBuilder2016SDK\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>_USRDLL;USER_OBJECT_EXPORTS;_CRT_SECURE_NO_WARNINGS;_WINDOWS;WIN64;_WIN64;NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <StringPooling>false</StringPooling>
+      <ExceptionHandling>
+      </ExceptionHandling>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <BufferSecurityCheck>false</BufferSecurityCheck>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <ForceConformanceInForLoopScope>true</ForceConformanceInForLoopScope>
+      <RuntimeTypeInfo>true</RuntimeTypeInfo>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <PrecompiledHeaderFile>
+      </PrecompiledHeaderFile>
+      <ProgramDataBaseFileName>$(IntDir)$(TargetName).pdb</ProgramDataBaseFileName>
+      <WarningLevel>Level4</WarningLevel>
+      <TreatWarningAsError>true</TreatWarningAsError>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <CompileAs>Default</CompileAs>
+      <ForcedIncludeFiles>ForceInclude.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+    </ClCompile>
+    <Lib>
+      <AdditionalOptions>/ignore:4221 %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalDependencies>%(AdditionalDependencies)</AdditionalDependencies>
+      <OutputFile>$(OutDir)$(ProjectName).lib</OutputFile>
+    </Lib>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='ToolDebug-2016|x64'">
+    <PreBuildEvent>
+      <Command>pushd .
+popd
+</Command>
+    </PreBuildEvent>
+    <ClCompile>
+      <Optimization>Disabled</Optimization>
+      <AdditionalIncludeDirectories>$(RAGE_DIR)\base\src;$(RAGE_DIR)\suite\src;$(RAGE_DIR)\base\tools\dcc\libs;$(RAGE_DIR)\base\tools\libs;$(RAGE_DIR)\suite\tools\dcc\motionbuilder;$(RAGE_DIR)\framework\tools\src\dcc\libs;$(RAGE_DIR)\framework\src;$(RAGE_3RDPARTY)\cli\boost_1_43_0;$(RAGE_3RDPARTY)\cli\libxml2-2.7.6\include;$(RAGE_3RDPARTY)\dcc\Autodesk\MotionBuilder2016SDK\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>_USRDLL;USER_OBJECT_EXPORTS;_CRT_SECURE_NO_WARNINGS;_WINDOWS;WIN64;_WIN64;_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <MinimalRebuild>true</MinimalRebuild>
+      <ExceptionHandling>
+      </ExceptionHandling>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <ForceConformanceInForLoopScope>true</ForceConformanceInForLoopScope>
+      <RuntimeTypeInfo>true</RuntimeTypeInfo>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <PrecompiledHeaderFile>
+      </PrecompiledHeaderFile>
+      <ProgramDataBaseFileName>$(IntDir)$(TargetName).pdb</ProgramDataBaseFileName>
+      <WarningLevel>Level4</WarningLevel>
+      <TreatWarningAsError>false</TreatWarningAsError>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <CompileAs>Default</CompileAs>
+      <ForcedIncludeFiles>ForceInclude.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+    </ClCompile>
+    <Lib>
+      <AdditionalOptions>/ignore:4221 %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalDependencies>%(AdditionalDependencies)</AdditionalDependencies>
+      <OutputFile>$(OutDir)$(ProjectName).lib</OutputFile>
+    </Lib>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="customAttributeMgr.h" />
+    <ClInclude Include="cutsceneExport_parser.h" />
+    <ClInclude Include="partFile_parser.h" />
+    <ClInclude Include="syncedscene_parser.h" />
+    <ClInclude Include="animExport.h" />
+    <ClInclude Include="animExportModel.h" />
+    <ClInclude Include="cutsceneExport.h" />
+    <ClInclude Include="cutsceneExportModel.h" />
+    <ClInclude Include="keylist.h" />
+    <ClInclude Include="Logger.h" />
+    <ClInclude Include="partFile.h" />
+    <ClInclude Include="perforce.h" />
+    <ClInclude Include="pipeline.h" />
+    <ClInclude Include="syncedscene.h" />
+    <ClInclude Include="timelist.h" />
+    <ClInclude Include="timerLog.h" />
+    <ClInclude Include="toolobjectinterchange.h" />
+    <ClInclude Include="userObjects.h" />
+    <ClInclude Include="utility.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="animExport.cpp" />
+    <ClCompile Include="animExportModel.cpp" />
+    <ClCompile Include="customAttributeMgr.cpp" />
+    <ClCompile Include="cutsceneExport.cpp" />
+    <ClCompile Include="cutsceneExportModel.cpp" />
+    <ClCompile Include="keylist.cpp" />
+    <ClCompile Include="Logger.cpp" />
+    <ClCompile Include="partFile.cpp" />
+    <ClCompile Include="perforce.cpp" />
+    <ClCompile Include="pipeline.cpp" />
+    <ClCompile Include="syncedscene.cpp" />
+    <ClCompile Include="timelist.cpp" />
+    <ClCompile Include="timerLog.cpp" />
+    <ClCompile Include="toolobjectinterchange.cpp" />
+    <ClCompile Include="userObjects.cpp" />
+    <ClCompile Include="utility.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="cutsceneExport.psc">
+      <FileType>Document</FileType>
+      <Message Condition="'$(Configuration)|$(Platform)'=='ToolDebug-2016|x64'">Generating parser code...</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='ToolDebug-2016|x64'">pushd %(RootDir)%(Directory) &amp;&amp; $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(Filename)%(Extension) &amp;&amp; popd
+</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='ToolDebug-2016|x64'">$(RS_TOOLSROOT)\bin\coding\python\parCodeGen.zip;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='ToolDebug-2016|x64'">%(RootDir)%(Directory)\%(Filename)_parser.h;%(Outputs)</Outputs>
+      <Message Condition="'$(Configuration)|$(Platform)'=='ToolRelease-2016|x64'">Generating parser code...</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='ToolRelease-2016|x64'">pushd %(RootDir)%(Directory) &amp;&amp; $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(Filename)%(Extension) &amp;&amp; popd
+</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='ToolRelease-2016|x64'">$(RS_TOOLSROOT)\bin\coding\python\parCodeGen.zip;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='ToolRelease-2016|x64'">%(RootDir)%(Directory)\%(Filename)_parser.h;%(Outputs)</Outputs>
+    </CustomBuild>
+    <CustomBuild Include="partFile.psc">
+      <FileType>Document</FileType>
+      <Message Condition="'$(Configuration)|$(Platform)'=='ToolDebug-2016|x64'">Generating parser code...</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='ToolDebug-2016|x64'">pushd %(RootDir)%(Directory) &amp;&amp; $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(Filename)%(Extension) &amp;&amp; popd
+</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='ToolDebug-2016|x64'">$(RS_TOOLSROOT)\bin\coding\python\parCodeGen.zip;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='ToolDebug-2016|x64'">%(RootDir)%(Directory)\%(Filename)_parser.h;%(Outputs)</Outputs>
+      <Message Condition="'$(Configuration)|$(Platform)'=='ToolRelease-2016|x64'">Generating parser code...</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='ToolRelease-2016|x64'">pushd %(RootDir)%(Directory) &amp;&amp; $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(Filename)%(Extension) &amp;&amp; popd
+</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='ToolRelease-2016|x64'">$(RS_TOOLSROOT)\bin\coding\python\parCodeGen.zip;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='ToolRelease-2016|x64'">%(RootDir)%(Directory)\%(Filename)_parser.h;%(Outputs)</Outputs>
+      <SubType>Designer</SubType>
+    </CustomBuild>
+    <CustomBuild Include="syncedscene.psc">
+      <FileType>Document</FileType>
+      <Message Condition="'$(Configuration)|$(Platform)'=='ToolDebug-2016|x64'">Generating parser code...</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='ToolDebug-2016|x64'">pushd %(RootDir)%(Directory) &amp;&amp; $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(Filename)%(Extension) &amp;&amp; popd
+</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='ToolDebug-2016|x64'">$(RS_TOOLSROOT)\bin\coding\python\parCodeGen.zip;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='ToolDebug-2016|x64'">%(RootDir)%(Directory)\%(Filename)_parser.h;%(Outputs)</Outputs>
+      <Message Condition="'$(Configuration)|$(Platform)'=='ToolRelease-2016|x64'">Generating parser code...</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='ToolRelease-2016|x64'">pushd %(RootDir)%(Directory) &amp;&amp; $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(Filename)%(Extension) &amp;&amp; popd
+</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='ToolRelease-2016|x64'">$(RS_TOOLSROOT)\bin\coding\python\parCodeGen.zip;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='ToolRelease-2016|x64'">%(RootDir)%(Directory)\%(Filename)_parser.h;%(Outputs)</Outputs>
+    </CustomBuild>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<hibernate-mapping assembly="RSG.Statistics.Domain" namespace="RSG.Statistics.Domain.Entities.GameAssets" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="Weapon">
+    <!-- EntityBase Properties -->
+    <id name="Id" generator="native" />
+    <property name="CreatedOn" not-null="true" />
+
+    <!-- GameAssetBase Properties -->
+    <property name="ModifiedOn" not-null="true" />
+    <property name="Name" />
+    <property name="Identifier" not-null="true" unique="true" />
+
+    <!-- Weapon Properties -->
+    <property name="Category" />
+    <property name="FriendlyName" />
+    <property name="ModelName" />
+    <property name="StatName" />
+    <property name="FriendlyNameOverridden" not-null="true" />
+  </class>
+</hibernate-mapping>

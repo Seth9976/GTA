@@ -1,0 +1,102 @@
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Changed deEdge::GetFaceNormalChangeAngle to deEdge::GetFaceNormalChange. Instead of returning the angle between the new and old normals, returns the dot product of the two. Since we were testing "angle &gt; PI * 0.5", we can change this to "dot &lt;= 0.0" and save an if, sqrt and acosf.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>deMesh::Partition() now returns a mesh containing all verts marked as "left", not "right" (or more technically, all verts with a negative distance to the plane). This makes paritioning more like clipping - given a plane, cutting and partitioning will move all the verts on the "back" side of the plane to a seperate mesh.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>bool audBank::AddUser(const bool shouldWaitToLoad)</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added deMesh::MarkProcessedVerts that will set or clear a flag on each vert based on whether or not it was previously marked as processed.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>None, but CreateMemoryStream has been replaced by fiDevice::MakeMemoryFileN<br>ame for people who were familiar with the AGE version.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>- added fiAssetManager::FindExtensionInPath(const char *path) <br>
+</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Changed netSyncData::SetSource()/SetDest() to SetReadBuffer()/SetWriteBuffer().</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p><b>Note:</b> Many of the following changes (the low-level ones, at least) are wrapped in #if __XENON && _XDK_VER &gt;= 1746, however, since I don't have an older XDK to test on, I'm crossing my fingers that everything still compiles and runs for June and earlier XDKs :)  Obviously none of this will affect XACT for Windows which is built on LEAP rather than XAudio.<br><br><b>*</b>Implemented listener environment reverb effects using the new July XDK XACT methods that let you interact directly with XAudio.  This is not a general effect framework (yet) because I want to get reverb into PONG as soon as possible -- there's still likely some refactoring and improvements to be made later this week.  However, since any game (even those wishing to render multiple reverbs) will always need to render the listener's environment, the fact that the configuration of this reverb is fixed is not something that I would foresee ever needing to change.  A game wishing to have multiple reverbs can always instantiate another reverb effect via the forthcoming general effect framework and route it appropriately.<br><br><b>*</b>Reverb is implemented as an xaudio submix voice that uses a 1 deep fx chain to route directly to the effect.  Since XACT lets you specify a VoiceOutput for a cue rather than just a submix voice, this allows our reverb (or any other effect) to be a sidechain type since we can route our dry signal directly to the mastering voice or any other additional voice(s) we'd like.  Our dry signals are panned to the appropriate channels based on position, or static speaker routings.  The wet signal is routed to all 6 channels, though the LFE never gets input from reverb.  (A really cool future improvement would be to make the reverb speaker panning configurable from high level code so reverberance can be louder in the directions of close walls/obstacles, etc.)<br><br><b>*</b>The Xbox360 reverb currently has a bug (which MS is aware of) which prevents it from running for more than one trailing audio frame after the input voice(s) have stopped outputting data.  This means that once a sound's wave data has finished playing, the reverb tail cannot ring out as it should.  To work around this, I've created an xaudio source voice that plays a small (1k) static buffer of looping silence all the time, and I've routed the output of this source voice to the reverb submix voice.  This keeps the reverb running continuously the way it should and keeps it sounding correct for all sounds, even those that have stopped.  Hopefully this can come out in the August XDK.  Note that this extra voice does not take any significant additional CPU.  As a matter of fact, by keeping the reverb running all the time, our cpu usage for running reverb at all (which *is* significant) should not increase when they fix the bug.<br><br><b>*</b>Removed Dave's #define hackery for the Release()/Destroy() methods since we need to call both for different objects. Used the appropriate _XDK_VER tests where necessary.<br><br><b>*</b>Added a SAFE_DESTROY() macro to complement SAFE_RELEASE() in system_xact.h for objects on which we need to call Destroy()<br><br><b>*</b>Now initializing XAudio prior to letting XACT initialize it so that we can set the xaudio submix stage count (which XACTInitialize() does not do).<br><br><b>*</b>Now that MS has implemented IXACTCue::GetProperties, we can query the loop setting of a given cue and, if it's looping, issue a stop for it prior to putting it in the stopping cues array.  This means that a looping sound that gets retriggered without a prior stop will not get orphaned.<br><br><b>*</b>Now using IXACTCue::SetVoiceOutputVolume() rather than IXACTCue::SetChannelVolume() to adjust a 3d sound's positional (dry) levels.  This was necessary since we must use the SetVoiceOutput() method to accomplish the XAudio effect routing.<br><br><b>*</b>Renamed the old DSPModes enum and strings in rageaudio.h to ReverbModes.  It now contains a list of all the predefined I3DL2 reverb presets (about 30 or so). Prefixed the with "RAGE_" so they do not get confused with the #defines by the same name that contain the different parameter structure values of each preset (as in xauddefs.h)<br><br><b>*</b>audManager::SetDSPEffectType() and audManager::SetDSPEffectVolume() have gone away in favor of SetReverbType() and SetReverbVolume() respectively. Remember, these are for the listener environment (global) reverb, there will be new APIs for creating and manipulating optional DSP effects which may include other reverbs instances if necessary.<br><br><b>*</b>A few changes to audiocontrol (audVoice* and audControl) so it works with the new lower level APIs.<br><br><b>*</b>Several additions to the sample_audiocontrol tester so that I could verify my work.<br><br><b>*</b>Also added #if _XDK_VER &lt; 1746 to the audiomediaplayer code and sample since there were some significant API changes in July.  This is on my list to look at after my first full pass at effects. <br><br><b>*</b>Finally, cleaned up the rage audio assets.  rage\assets\audio\WBanks and rage\assets\audio\X360Banks now contain only the runtime data needed for the sample bank.  The XACT sample.xap project file as well as a GenerateBanks.bat script for generating both Windows and Xbox360 assets now live under rage\audio (not assets).</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p><b>Implemented:</b><br>xact2System::SetReverbType()<br>xact2System::SetReverbVolume()<br>xact2Sound::SetReverbVolume()<br><br><b>Replaced:</b><br>static void audManager::SetDspEffectType(unsigned int fxNum, unsigned int fxType, unsigned int param1, unsigned int param2)<br>with<br>static void audManager::SetReverbType(ReverbModes reverbType);<br><br>static void audManager::SetDspEffectVolume(unsigned int fxNum, float volumeLeft, float volumeRight);<br>with<br>static void audManager::SetReverbVolume(float masterReverbVolume);<br><br>static void audControl::SetGlobalReverbVolume(int effect, float volume);<br>with<br>static void audControl::SetGlobalReverbVolume(float volume);<br><br><b>*</b>Replaced the Pan parameter (which is no longer necessary) of audSfx::Play() and audStream::Play() with an initial reverb send level.<br><br><b>*</b>audSfx::SetReverbVolume() no longer requires a bank number or sound index, only a volume value.<br><br><b>*</b>Added 'reverbVolume' as an additional parameter to audStream::Play() since it never took a Pan value anyway.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>phBoundComposite no longer allows you to own your own phBound array. As such, Init no longer has the middle phBound** parameter. Also removed the ability for the constructor to call Init for you, so the constructor no longer accepts any parameters.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>DeclareStruct is now implemented and working for phBoundGeometry, phBoundCapsule, phBoundBox, phBoundSphere, phBoundOctree, phBoundOTGrid, and phBoundComposite. That's all I'm going to implement today, if someone needs phBoundSurface or phBoundRibbon before I get to them, just let me know.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added scrProgram::Load(const char *,const char*).<br><br>Added scrThread::CreateThread(scrProgramId);<br><br>Removed scrProgram::KillAllPrograms.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added scrProgram::GetProgramId()<br><br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Quite a few changes to the navBuildProp* classes, but hopefully shouldn't affect anything outside of the nav mesh builder code.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Removed navBuildPropInstances::InsertAll() and navBuildPropInstances::RemoveAll(), and added some accessors so that anybody can do the same without the friend privileges that navBuildPropInstances has.<br><br>navMeshWorldBuilderApp now has some virtual functions that subclasses can use to extend the functionality.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Lots of changes to the STRUCT_ macros, in particular:<br>- STRUCT_IGNORE declares either a null pointer or a pad byte.<br>- STRUCT_DYNAMIC_ARRAY no longer needs the element type<br>- STRUCT_CONTAINED_ARRAY should be used instead of datTypeArray<br>- STRUCT_SKIP is available for very special cases where you just need to skip over data without swapping it.<br>pgRscBuilder::SaveBuild no longer takes an optional datTypeStruct* parameter.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>SetActuatorValue is now void.  Added new function GetNormAnalogButton to match other normalized entry points.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Changed rlSession::Connect() to rlSession::CreateAsGuest().<br><br>Moved rlSessionInfo::GetHostIp() to rlSession::GetHostIp().</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>Use old-school (more forceful) casts everywhere to get rid of some const annoyances.  Changed STRUCT_CONTAINED_ARRAY to automatically compute its contained array size (dropping a parameter) but added STRUCT_CONTAINED_ARRAY_COUNT as the old version.<br>
+Converted a bunch of pheffects code over to new STRUCT macros (missed this yesterday because rorc doesn't link with it).  Also made matching changes for STRUCT_CONTAINED_ARR<br>AY... API changes.</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>STRUCT_CONTAINED_ARRAY now computes its size.  STRUCT_CONTAINED_ARRAY_COUNT is the old version.<br><br>
+</p>
+<!--END_BLOCK:API CHANGES-->

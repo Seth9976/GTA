@@ -1,0 +1,33 @@
+--- !ruby/object:RI::MethodDescription 
+aliases: []
+
+block_params: 
+comment: 
+- !ruby/struct:SM::Flow::P 
+  body: Called before every test method runs. Can be used to set up fixture information.
+- !ruby/struct:SM::Flow::P 
+  body: "You can add additional setup tasks by the following code:"
+- !ruby/struct:SM::Flow::VERB 
+  body: "  class TestMyClass &lt; Test::Unit::TestCase\n    def setup\n      ...\n    end\n\n    setup\n    def my_setup1\n      ...\n    end\n\n    setup\n    def my_setup2\n      ...\n    end\n\n    def test_my_class\n      ...\n    end\n  end\n"
+- !ruby/struct:SM::Flow::P 
+  body: "Here is a call order:"
+- !ruby/object:SM::Flow::LIST 
+  contents: 
+  - !ruby/struct:SM::Flow::LI 
+    label: "*"
+    body: setup
+  - !ruby/struct:SM::Flow::LI 
+    label: "*"
+    body: my_setup1
+  - !ruby/struct:SM::Flow::LI 
+    label: "*"
+    body: my_setup2
+  - !ruby/struct:SM::Flow::LI 
+    label: "*"
+    body: test_my_class
+  type: :BULLET
+full_name: Test::Unit::TestCase#setup
+is_singleton: false
+name: setup
+params: ()
+visibility: public

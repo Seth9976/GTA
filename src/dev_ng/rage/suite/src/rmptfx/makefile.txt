@@ -1,0 +1,183 @@
+Project rmptfx
+IncludePath $(RAGE_DIR)\base\src
+Files {
+	Folder Trio {
+		Folder Effect {
+			ptxeffectinst.h
+			ptxeffectinst.cpp
+			ptxeffectrule.h
+			ptxeffectrule.cpp
+			ptxeffectspawning.h
+			ptxeffectspawning.cpp	
+		}
+		Folder Emitter {
+			ptxemitterinst.h
+			ptxemitterinst.cpp
+			ptxemitterrule.h
+			ptxemitterrule.cpp
+		}
+		Folder Point {
+			ptxparticlerule.h
+			ptxparticlerule.cpp
+			ptxpoint.h
+		}
+	}
+	Folder Keyframe {
+		ptxkeyframe.h
+		ptxkeyframe.cpp
+		ptxkeyframeprop.h
+		ptxkeyframeprop.cpp
+		ptxkeyframewidget.h
+		ptxkeyframewidget.cpp
+	}
+	Folder Graphics {
+		ptxclipregion.h
+		ptxclipregion.cpp
+		ptxdrawcommon.h
+		ptxdraw.h
+		ptxdraw.cpp
+		ptxdrawlist.h
+		ptxshader.h
+		ptxshader.cpp
+		ptxshadervar.h
+		ptxshadervar.cpp
+		ptxrendersetup.h
+		ptxrendersetup.cpp
+		ptxrenderstate.h
+		ptxrenderstate.cpp
+	}
+	Folder Domain {
+		ptxdomain.h
+		ptxdomain.cpp
+	}
+	Folder Config {
+		ptxconfig.h
+	}
+	Folder Interface {
+		ptxbytebuff.h
+		ptxbytebuff.cpp
+		ptxinterface.h
+		ptxinterface.cpp
+		ptxtcpcomm.h
+		ptxtcpcomm.cpp
+	}
+	Folder SPU {
+		ptxupdatetask.h
+		ptxupdatetask.cpp
+	}
+	Folder Other {
+		ptxbiaslink.h
+		ptxbiaslink.cpp
+		ptxchannel.h
+		ptxcollision.h
+		ptxcollision.cpp
+		ptxdebug.h
+		ptxdebug.cpp
+		ptxdrawable.h
+		ptxdrawable.cpp
+		ptxevent.h
+		ptxevent.cpp
+		ptxevolution.h
+		ptxevolution.cpp
+		ptxfxlist.h
+		ptxfxlist.cpp
+		ptxiterators.h
+		ptxiterators.cpp
+		ptxlist.h
+		ptxmanager.h
+		ptxmanager.cpp
+		ptxmisc.h
+		ptxmisc.cpp
+		ptxrandomtable.h
+		ptxrandomtable.cpp
+		ptxtimeline.h
+		ptxtimeline.cpp
+	}
+	
+	Folder Behaviours
+	{
+		ptxbehaviour.h
+		ptxbehaviour.cpp
+		ptxbehaviours.h
+		Folder Draw 
+		{
+			ptxd_drawmodel.h
+			ptxd_drawmodel.cpp
+			ptxd_drawsprite.h
+			ptxd_drawsprite.cpp
+			ptxd_drawtrail.h
+			ptxd_drawtrail.cpp
+		}
+		Folder Update
+		{
+			ptxu_acceleration.h
+			ptxu_acceleration.cpp
+			ptxu_attractor.h
+			ptxu_attractor.cpp
+			ptxu_age.h
+			ptxu_age.cpp
+			ptxu_animatetexture.h
+			ptxu_animatetexture.cpp
+			ptxu_collision.h
+			ptxu_collision.cpp
+			ptxu_collision_common.cpp
+			ptxu_colour.h
+			ptxu_colour.cpp
+			ptxu_dampening.h
+			ptxu_dampening.cpp
+			ptxu_matrixweight.h
+			ptxu_matrixweight.cpp
+			ptxu_noise.h
+			ptxu_noise.cpp
+			ptxu_pause.h
+			ptxu_pause.cpp
+			ptxu_rotation.cpp
+			ptxu_rotation.h
+			ptxu_size.h
+			ptxu_size.cpp
+			ptxu_velocity.h
+			ptxu_velocity.cpp
+			ptxu_wind.h
+			ptxu_wind.cpp
+		}
+	}
+}
+
+Custom {
+	rmptfx.dtx
+}
+Parse {
+	ptxbehaviour
+	ptxbiaslink
+	ptxdomain
+	ptxdrawable
+	ptxeffectrule
+	ptxeffectspawning
+	ptxemitterrule
+	ptxevent
+	ptxevolution
+	ptxkeyframe
+	ptxkeyframeprop
+	ptxparticlerule
+	ptxrenderstate
+	ptxshader
+	ptxshadervar
+	ptxtimeline
+	ptxd_drawmodel
+	ptxd_drawsprite
+	ptxd_drawtrail
+	ptxu_acceleration
+	ptxu_attractor
+	ptxu_age
+	ptxu_animatetexture
+	ptxu_colour
+	ptxu_collision
+	ptxu_dampening
+	ptxu_matrixweight
+	ptxu_noise
+	ptxu_pause
+	ptxu_rotation
+	ptxu_size
+	ptxu_velocity
+	ptxu_wind
+}

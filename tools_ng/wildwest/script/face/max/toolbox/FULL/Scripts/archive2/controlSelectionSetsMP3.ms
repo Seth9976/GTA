@@ -1,0 +1,7 @@
+function controlSelectionSetsMP3 = (
+	/*
+	selectionSets["brows"] = #($con_browRaise_cr, $con_browRaise_r, $con_browRaise_cl, $con_browRaise_l, $IM_BrowSqueezeR_circle, $IM_BrowSqueezeL_circle);
+	selectionSets["eyes"] = #($con_eyeBall_l, $con_eyeBall_r, $IM_EyeSquintInnerL_circle, $IM_EyeSquintInnerR_circle, $IM_OpenShutL_Circle, $IM_OpenShutR_Circle)
+	selectionSets["mouth"] = #($con_mouth_c, $con_upperLipRaise_l, $con_lipStretch_l, $con_lowerLipDepress_l, $con_upperLipRaise_r, $con_lipStretch_r, $con_lowerLipDepress_r, $con_lowerLipDepress_c, $con_mouthInner_c, $con_chinRaise_c, $con_upperLipRaise_c, $con_jaw_c, $con_nose_c, $con_cheek_l, $con_cheek_r, $IM_CheekSquintL_circle, $IM_DilateContract_circle, $IM_SneerL_circle, $IM_SneerR_circle, $IM_NasoFurrowR_circle, $IM_NasoFurrowL_circle, $IM_CheekSquintR_circle, $IM_OpenSmileL_circle, $IM_LipsCloseOuterR_circle, $IM_LipsCloseOuterL_circle, $IM_SuckPuffL_circle, $IM_SuckPuffR_circle, $IM_FrownSmileL_circle, $IM_FrownSmileR_circle, $IM_OpenSmileR_circle, $IM_lipRollUR_circle, $IM_lipRollUC_circle, $IM_lipRollUL_circle, $IM_lipRollDL_circle, $IM_lipRollDC_circle, $IM_lipRollDR_circle, $IM_PuckerR_circle, $IM_PuckerL_circle, $IM_Oh_circle, $IM_LowerCH_circle, $IM_UpperCH_circle, $IM_pressR_circle, $IM_pressL_circle, $IM_Funnel_UR_circle, $IM_Funnel_UL_circle, $IM_Funnel_DR_circle, $IM_Funnel_DL_circle, $IM_MouthSuck_UR_circle, $IM_MouthSuck_UL_circle, $IM_MouthSuck_DR_circle, $IM_MouthSuck_DL_circle);
+	*/
+)

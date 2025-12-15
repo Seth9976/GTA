@@ -1,0 +1,23 @@
+uniform float4 cxadd;
+uniform float4 cxmul;
+uniform float4 fsize;
+uniform float2 offset;
+uniform float4 scolor;
+uniform float4 scolor2;
+uniform sampler2D srctex;
+uniform float2 srctexscale;
+uniform sampler2D tex;
+uniform float2 texscale;
+void main(float2 tc : TEXCOORD0,
+          out float4 fcolor : COLOR) {
+  float4 color = 0.0f;
+  float2 i = 0.0f;
+  for (i.x = -fsize.x; i.x <= fsize.x; i.x++)
+    for (i.y = -fsize.y; i.y <= fsize.y; i.y++)
+  {           color += tex2Dlod(tex,float4( tc + (offset + i) * texscale,0, 0.0f));
+      }  fcolor = color * fsize.w;
+  float4 base = tex2Dlod(srctex,float4( tc * srctexscale,0, 0.0f));
+        fcolor = lerp(scolor, base, fcolor.a) * base.a;
+	    fcolor = fcolor * cxmul + cxadd * fcolor.a;
+}
+

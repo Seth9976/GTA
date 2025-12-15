@@ -1,0 +1,832 @@
+<Objects>
+  <SoundSet name="SAVAGE_LANDING_GEAR">
+    <Sounds>
+      <Sound>SAVAGE_HELI_LANDING_GEAR_DEPLOY</Sound>
+      <Name>deploy</Name>
+    </Sounds>
+    <Sounds>
+      <Sound>SAVAGE_HELI_LANDING_GEAR_RETRACT</Sound>
+      <Name>retract</Name>
+    </Sounds>
+  </SoundSet>
+  <WrapperSound name="SAVAGE_HELI_LANDING_GEAR_RETRACT">
+    <Volume>-200</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>VEHICLES_PLANES_EXTRAS</Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <HPFCutoffVariable />
+    <VolumeCurveScaleVariable />
+    <SoundRef>SAVAGE_HELI_LANDING_GEAR_RETRACT_MT</SoundRef>
+  </WrapperSound>
+  <WrapperSound name="SAVAGE_HELI_LANDING_GEAR_DEPLOY">
+    <Volume>-400</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>VEHICLES_PLANES_EXTRAS</Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <HPFCutoffVariable />
+    <VolumeCurveScaleVariable />
+    <SoundRef>SAVAGE_HELI_LANDING_GEAR_DEPLOY_MT</SoundRef>
+  </WrapperSound>
+  <EnvelopeSound name="SAVAGE_HELI_LANDING_GEAR_RETRACT_ENV" folder="SAVAGE_HELI_LANDING_GEAR_COMPONENTS">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>150</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category />
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <HPFCutoffVariable />
+    <VolumeCurveScaleVariable />
+    <Envelope>
+      <Attack>0</Attack>
+      <AttackVariance>0</AttackVariance>
+      <Decay>0</Decay>
+      <DecayVariance>0</DecayVariance>
+      <Sustain>100</Sustain>
+      <SustainVariance>0</SustainVariance>
+      <Hold>200</Hold>
+      <HoldVariance>0</HoldVariance>
+      <Release>150</Release>
+      <ReleaseVariance>0</ReleaseVariance>
+      <AttackCurve>LINEAR_RISE</AttackCurve>
+      <DecayCurve>LINEAR_FALL</DecayCurve>
+      <ReleaseCurve>DEFAULT_RELEASE_CURVE</ReleaseCurve>
+    </Envelope>
+    <AttackVariable />
+    <DecayVariable />
+    <SustainVariable />
+    <HoldVariable />
+    <ReleaseVariable />
+    <Mode>kEnvelopeSoundVolume</Mode>
+    <padding0>0</padding0>
+    <padding1>0</padding1>
+    <OutputVariable />
+    <OutputRange>
+      <min>-100.0</min>
+      <max>0.0</max>
+    </OutputRange>
+    <ShouldStopChildren>yes</ShouldStopChildren>
+    <ShouldCascadeRelease>no</ShouldCascadeRelease>
+    <SoundRef>SAVAGE_HELI_LANDING_GEAR_DOOR_CLOSE</SoundRef>
+  </EnvelopeSound>
+  <MultitrackSound name="SAVAGE_HELI_LANDING_GEAR_RETRACT_MT" folder="SAVAGE_HELI_LANDING_GEAR_COMPONENTS">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>200</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>75</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category />
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <HPFCutoffVariable />
+    <VolumeCurveScaleVariable />
+    <StopWhenChildStops>no</StopWhenChildStops>
+    <SyncChildren>no</SyncChildren>
+    <SoundRef>
+      <SoundId>SAVAGE_HELI_LANDING_GEAR_RETRACT_WHEELS_CLUNK</SoundId>
+    </SoundRef>
+    <SoundRef>
+      <SoundId>SAVAGE_HELI_LANDING_GEAR_RETRACT_ENV</SoundId>
+    </SoundRef>
+    <SoundRef>
+      <SoundId>SAVAGE_HELI_RESIDENT_VEHICLES_LANDING_GEAR</SoundId>
+    </SoundRef>
+    <SoundRef>
+      <SoundId>SAVAGE_HELI_LANDING_GEAR_RETRACT_FLAPS</SoundId>
+    </SoundRef>
+  </MultitrackSound>
+  <WrapperSound name="SAVAGE_HELI_LANDING_GEAR_RETRACT_WHEELS_CLUNK" folder="SAVAGE_HELI_LANDING_GEAR_COMPONENTS">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>-200</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>1500</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category />
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <HPFCutoffVariable />
+    <VolumeCurveScaleVariable />
+    <SoundRef>SAVAGE_HELI_LANDING_GEAR_CLUNK</SoundRef>
+  </WrapperSound>
+  <SimpleSound name="SAVAGE_HELI_RESIDENT_VEHICLES_LANDING_GEAR" folder="SAVAGE_HELI_LANDING_GEAR_COMPONENTS">
+    <Volume>-300</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>100</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>
+    </Category>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <WaveSlotPtr>0</WaveSlotPtr>
+    <WaveRef>
+      <WaveName>LANDING__GEAR</WaveName>
+      <BankName>RESIDENT\VEHICLES</BankName>
+    </WaveRef>
+  </SimpleSound>
+  <MultitrackSound name="SAVAGE_HELI_LANDING_GEAR_DEPLOY_MT" folder="SAVAGE_HELI_LANDING_GEAR_COMPONENTS">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category />
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <HPFCutoffVariable />
+    <VolumeCurveScaleVariable />
+    <StopWhenChildStops>no</StopWhenChildStops>
+    <SyncChildren>no</SyncChildren>
+    <SoundRef>
+      <SoundId>SAVAGE_HELI_LANDING_GEAR_DOOR_CLOSE</SoundId>
+    </SoundRef>
+    <SoundRef>
+      <SoundId>SAVAGE_HELI_LANDING_GEAR_DEPLOY_WHEELS</SoundId>
+    </SoundRef>
+    <SoundRef>
+      <SoundId>SAVAGE_HELI_LANDING_GEAR_WHEELS_DEPLOY_CLUNK</SoundId>
+    </SoundRef>
+  </MultitrackSound>
+  <WrapperSound name="SAVAGE_HELI_LANDING_GEAR_DOOR_CLOSE" folder="SAVAGE_HELI_LANDING_GEAR_COMPONENTS">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>-600</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category />
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <HPFCutoffVariable />
+    <VolumeCurveScaleVariable />
+    <SoundRef>SAVAGE_HELI_LANDING_GEAR_CLUNK</SoundRef>
+  </WrapperSound>
+  <WrapperSound name="SAVAGE_HELI_LANDING_GEAR_DEPLOY_WHEELS" folder="SAVAGE_HELI_LANDING_GEAR_COMPONENTS">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>-200</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>
+    </Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve>
+    </VolumeCurve>
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable>
+    </VolumeVariable>
+    <PitchVariable>
+    </PitchVariable>
+    <PanVariable>
+    </PanVariable>
+    <PreDelayVariable>
+    </PreDelayVariable>
+    <StartOffsetVariable>
+    </StartOffsetVariable>
+    <FilterCutoffVariable>
+    </FilterCutoffVariable>
+    <HPFCutoffVariable>
+    </HPFCutoffVariable>
+    <VolumeCurveScaleVariable>
+    </VolumeCurveScaleVariable>
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <LastPlayTime>0</LastPlayTime>
+    <MinRepeatTime>0</MinRepeatTime>
+    <SoundRef>SAVAGE_HELI_RESIDENT_VEHICLES_LANDING_GEAR</SoundRef>
+  </WrapperSound>
+  <WrapperSound name="SAVAGE_HELI_LANDING_GEAR_WHEELS_DEPLOY_CLUNK" folder="SAVAGE_HELI_LANDING_GEAR_COMPONENTS">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>-400</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>1300</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>
+    </Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve>
+    </VolumeCurve>
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable>
+    </VolumeVariable>
+    <PitchVariable>
+    </PitchVariable>
+    <PanVariable>
+    </PanVariable>
+    <PreDelayVariable>
+    </PreDelayVariable>
+    <StartOffsetVariable>
+    </StartOffsetVariable>
+    <FilterCutoffVariable>
+    </FilterCutoffVariable>
+    <HPFCutoffVariable>
+    </HPFCutoffVariable>
+    <VolumeCurveScaleVariable>
+    </VolumeCurveScaleVariable>
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <LastPlayTime>0</LastPlayTime>
+    <MinRepeatTime>0</MinRepeatTime>
+    <SoundRef>SAVAGE_HELI_LANDING_GEAR_CLUNK</SoundRef>
+  </WrapperSound>
+  <SimpleSound name="SAVAGE_HELI_LANDING_GEAR_CLUNK" folder="SAVAGE_HELI_LANDING_GEAR_COMPONENTS">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>
+    </Category>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <WaveSlotPtr>0</WaveSlotPtr>
+    <WaveRef>
+      <WaveName>PROP_PLANE_DOOR_CLOSE</WaveName>
+      <BankName>RESIDENT\VEHICLES</BankName>
+    </WaveRef>
+  </SimpleSound>
+  <WrapperSound name="SAVAGE_HELI_LANDING_GEAR_RETRACT_FLAPS" folder="SAVAGE_HELI_LANDING_GEAR_COMPONENTS">
+    <Volume>1000</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>400</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>2900</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>
+    </Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve>
+    </VolumeCurve>
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable>
+    </VolumeVariable>
+    <PitchVariable>
+    </PitchVariable>
+    <PanVariable>
+    </PanVariable>
+    <PreDelayVariable>
+    </PreDelayVariable>
+    <StartOffsetVariable>
+    </StartOffsetVariable>
+    <FilterCutoffVariable>
+    </FilterCutoffVariable>
+    <HPFCutoffVariable>
+    </HPFCutoffVariable>
+    <VolumeCurveScaleVariable>
+    </VolumeCurveScaleVariable>
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <LastPlayTime>0</LastPlayTime>
+    <MinRepeatTime>0</MinRepeatTime>
+    <SoundRef>SAVAGE_HELI_LANDING_GEAR_CLUNK</SoundRef>
+  </WrapperSound>
+  <RandomizedSound name="HELI_WHEELS_SUSPENSION_UP" folder="SUSPENSION">
+    <Volume>600</Volume>
+    <VolumeVariance>200</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>250</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <ReleaseTime>100</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>VEHICLES_WHEELS</Category>
+    <OcclusionDamping>1.0</OcclusionDamping>
+    <VolumeCurve />
+    <VolumeCurveScale>75</VolumeCurveScale>
+    <LFECurve />
+    <LFECurveScale>75</LFECurveScale>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PositionXVariable />
+    <PositionYVariable />
+    <PositionZVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <HistoryIndex>0</HistoryIndex>
+    <HistorySpace>1</HistorySpace>
+    <Variations>
+      <Variation>VEHICLES_EXTRAS_SUSPENSION_UP_1</Variation>
+    </Variations>
+    <Variations>
+      <Variation>VEHICLES_EXTRAS_SUSPENSION_UP_2</Variation>
+    </Variations>
+    <Variations>
+      <Variation>VEHICLES_EXTRAS_SUSPENSION_UP_3</Variation>
+    </Variations>
+    <AttackTime>80</AttackTime>
+  </RandomizedSound>
+  <WrapperSound name="HELI_WHEELS_SUSPENSION_LIGHT" folder="SUSPENSION">
+    <Volume>-300</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>50</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category />
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <HPFCutoffVariable />
+    <VolumeCurveScaleVariable />
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <LastPlayTime>0</LastPlayTime>
+    <MinRepeatTime>0</MinRepeatTime>
+    <SoundRef>PROP_PLANE_SUSPENSION_DOWN</SoundRef>
+  </WrapperSound>
+  <RandomizedSound name="HELI_TYRE_LAND_RANDOM" folder="SUSPENSION">
+    <Volume>600</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>
+    </Category>
+    <VolumeCurve />
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable />
+    <PitchVariable />
+    <PanVariable />
+    <PreDelayVariable />
+    <StartOffsetVariable />
+    <FilterCutoffVariable />
+    <OrderedDirection />
+    <HistoryIndex>0</HistoryIndex>
+    <HistorySpace>1</HistorySpace>
+    <Variations>
+      <Variation>RESIDENT_VEHICLES_TYRE_LAND_3</Variation>
+    </Variations>
+    <Variations>
+      <Variation>RESIDENT_VEHICLES_TYRE_LAND_2</Variation>
+    </Variations>
+    <Variations>
+      <Variation>RESIDENT_VEHICLES_TYRE_LAND_1</Variation>
+    </Variations>
+  </RandomizedSound>
+  <MultitrackSound name="HELI_WHEELS_SUSPENSION_DOWN" folder="SUSPENSION">
+    <Volume>0</Volume>
+    <VolumeVariance>0</VolumeVariance>
+    <Pitch>0</Pitch>
+    <PitchVariance>0</PitchVariance>
+    <Pan>-1</Pan>
+    <PanVariance>0</PanVariance>
+    <preDelay>0</preDelay>
+    <preDelayVariance>0</preDelayVariance>
+    <StartOffset>0</StartOffset>
+    <StartOffsetVariance>0</StartOffsetVariance>
+    <AttackTime>0</AttackTime>
+    <ReleaseTime>-1</ReleaseTime>
+    <DopplerFactor>100</DopplerFactor>
+    <Category>VEHICLES_WHEELS</Category>
+    <LPFCutoff>24000</LPFCutoff>
+    <LPFCutoffVariance>0</LPFCutoffVariance>
+    <HPFCutoff>0</HPFCutoff>
+    <HPFCutoffVariance>0</HPFCutoffVariance>
+    <VolumeCurve>
+    </VolumeCurve>
+    <VolumeCurveScale>100</VolumeCurveScale>
+    <VolumeCurvePlateau>0</VolumeCurvePlateau>
+    <SpeakerMask>
+      <FrontLeft>no</FrontLeft>
+      <FrontRight>no</FrontRight>
+      <FrontCenter>no</FrontCenter>
+      <LFE>no</LFE>
+      <RearLeft>no</RearLeft>
+      <RearRight>no</RearRight>
+      <FrontLeftOfCenter>no</FrontLeftOfCenter>
+      <FrontRightOfCenter>no</FrontRightOfCenter>
+    </SpeakerMask>
+    <EffectRoute>EFFECT_ROUTE_AS_PARENT</EffectRoute>
+    <VolumeVariable>
+    </VolumeVariable>
+    <PitchVariable>
+    </PitchVariable>
+    <PanVariable>
+    </PanVariable>
+    <PreDelayVariable>
+    </PreDelayVariable>
+    <StartOffsetVariable>
+    </StartOffsetVariable>
+    <FilterCutoffVariable>
+    </FilterCutoffVariable>
+    <HPFCutoffVariable>
+    </HPFCutoffVariable>
+    <VolumeCurveScaleVariable>
+    </VolumeCurveScaleVariable>
+    <SmallReverbSend>0</SmallReverbSend>
+    <MediumReverbSend>0</MediumReverbSend>
+    <LargeReverbSend>0</LargeReverbSend>
+    <StopWhenChildStops>no</StopWhenChildStops>
+    <SyncChildren>no</SyncChildren>
+    <SoundRef>
+      <SoundId>HELI_TYRE_LAND_RANDOM</SoundId>
+    </SoundRef>
+    <SoundRef>
+      <SoundId>HELI_WHEELS_SUSPENSION_LIGHT</SoundId>
+    </SoundRef>
+  </MultitrackSound>
+</Objects>

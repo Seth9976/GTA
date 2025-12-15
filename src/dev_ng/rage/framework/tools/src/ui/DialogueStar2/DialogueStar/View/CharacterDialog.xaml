@@ -1,0 +1,264 @@
+﻿<Window x:Class="DialogueStar.View.CharacterDialog"
+        Name="CharacterDialogWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:root="clr-namespace:DialogueStar"
+        Title="Characters" Height="317" Width="445" WindowStartupLocation="CenterOwner" Background="LightGray" WindowStyle="ToolWindow"
+        ResizeMode="NoResize">
+
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="../Themes/DialogueStar.Generic.xaml"/>
+                <ResourceDictionary Source="../Themes/DialogueStar.TabControl.Generic.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="5"/>
+            <ColumnDefinition/>
+            <ColumnDefinition  Width="Auto"/>
+            <ColumnDefinition Width="90"/>
+            <ColumnDefinition Width="5"/>
+            <ColumnDefinition Width="90"/>
+            <ColumnDefinition Width="5"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="10"/>
+            <RowDefinition/>
+            <RowDefinition Height="5"/>
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Column="1" Grid.Row="0" Height="220" Width="200" Margin="0,20,0,0">
+            <DockPanel LastChildFill="True">
+                <TreeView Name="CharacterTreeView" BorderBrush="Black" BorderThickness="2" SelectedItemChanged="CharacterTreeView_SelectedItemChanged">
+                    <TreeViewItem Name="RootItem" Header="Characters" ItemTemplate="{StaticResource CharacterTemplate}" IsExpanded="True" Selected="RootItem_Selected"
+                                  ItemsSource="{Binding ElementName=CharacterDialogWindow, Path=Characters, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                </TreeView>
+            </DockPanel>
+        </DockPanel>
+
+        <StackPanel Grid.Column="3" Grid.Row="0" Grid.ColumnSpan="3">
+
+            <Button Name="AddButton" Margin="0,40,0,0" Width="90" HorizontalAlignment="Left" Click="AddButton_Click" ToolTip="Add a new character" Height="22">
+                <Button.Style>
+                    <Style TargetType="{x:Type Button}">
+                        <Setter Property="IsEnabled" Value="True"/>
+                        <Setter Property="Visibility" Value="Visible"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding ElementName=CharacterDialogWindow, Path=AddExpanded}" Value="True">
+                                <Setter Property="IsEnabled" Value="False"/>
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding ElementName=CharacterDialogWindow, Path=RenameExpanded}" Value="True">
+                                <Setter Property="IsEnabled" Value="False"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+                <StackPanel Orientation="Horizontal">
+                    <root:AutoGreyscaleImage Width="16" Height="16" HorizontalAlignment="Center" VerticalAlignment="Center" Source="{StaticResource CharacterAddIcon}"/>
+                    <TextBlock HorizontalAlignment="Center" Text="Add" VerticalAlignment="Center" Margin="5,0,0,0"/>
+                </StackPanel>
+            </Button>
+            <Button Name="AddConfirmButton" Margin="0,40,0,0" Width="90" HorizontalAlignment="Left" Click="AddConfirmButton_Click" ToolTip="Add a new character" Height="22">
+                <Button.Style>
+                    <Style TargetType="{x:Type Button}">
+                        <Setter Property="IsEnabled" Value="True"/>
+                        <Setter Property="Visibility" Value="Collapsed"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding ElementName=CharacterDialogWindow, Path=AddExpanded}" Value="True">
+                                <Setter Property="Visibility" Value="Visible"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding ElementName=CharacterDialogWindow, Path=CharacterNameValid}" Value="False">
+                                <Setter Property="IsEnabled" Value="False"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+                <StackPanel Orientation="Horizontal">
+                    <root:AutoGreyscaleImage Width="16" Height="16" HorizontalAlignment="Center" VerticalAlignment="Center" Source="{StaticResource AcceptIcon}"/>
+                    <TextBlock HorizontalAlignment="Center" Text="Confirm" VerticalAlignment="Center" Margin="5,0,0,0"/>
+                </StackPanel>
+            </Button>
+            <Label Name="AddLabel" FontSize="10" Margin="-4,0,0,0" VerticalAlignment="Top" Content="Please enter new character name:"
+                   Visibility="{Binding ElementName=CharacterDialogWindow, Path=AddExpanded, Converter={StaticResource boolToVisibilityConverter}}"/>
+            <Label Name="AddErrorLabel" Foreground="Red" FontSize="10" Margin="-4,-12,0,0" Content="{Binding ElementName=CharacterDialogWindow, Path=ValidationMessage}">
+                <Label.Style>
+                    <Style TargetType="{x:Type Label}">
+                        <Setter Property="Visibility" Value="Collapsed"/>
+                        <Style.Triggers>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding ElementName=CharacterDialogWindow, Path=ValidationMessage.Length, Converter={StaticResource IntegerToBooleanConverter}}" Value="True"/>
+                                    <Condition Binding="{Binding ElementName=CharacterDialogWindow, Path=AddExpanded}" Value="True"/>
+                                </MultiDataTrigger.Conditions>
+                                <Setter Property="Visibility" Value="Visible"/>
+                            </MultiDataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Label.Style>
+            </Label>
+            <TextBox Name="AddTextBox" Margin="0,0,20,0" TextChanged="TextBox_TextChanged"
+                     Visibility="{Binding ElementName=CharacterDialogWindow, Path=AddExpanded, Converter={StaticResource boolToVisibilityConverter}}"/>
+
+            <Button Name="RemoveButton" Margin="0,10,0,0" Width="90"
+                    HorizontalAlignment="Left" Height="22" Click="RemoveButton_Click" ToolTip="Remove selected character">
+                <Button.Style>
+                    <Style>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding ElementName=CharacterDialogWindow, Path=AddExpanded}" Value="True">
+                                <Setter Property="Button.IsEnabled" Value="False"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding ElementName=CharacterDialogWindow, Path=RenameExpanded}" Value="True">
+                                <Setter Property="Button.IsEnabled" Value="False"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding ElementName=CharacterDialogWindow, Path=AreCharactersSelected}" Value="False">
+                                <Setter Property="Button.IsEnabled" Value="False"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+                <StackPanel Orientation="Horizontal">
+                    <root:AutoGreyscaleImage Width="16" Height="16" Source="{StaticResource CharacterRemoveIcon}"
+                                    HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center"
+                                    Margin="5,0,0,0" Text="Remove"/>
+                </StackPanel>
+            </Button>
+
+            <Button Name="RenameButton" Margin="0,10,0,0" Width="90" HorizontalAlignment="Left" Click="RenameButton_Click" ToolTip="Rename the selected character" Height="22">
+                <Button.Style>
+                    <Style TargetType="{x:Type Button}">
+                        <Setter Property="IsEnabled" Value="True"/>
+                        <Setter Property="Visibility" Value="Visible"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding ElementName=CharacterDialogWindow, Path=RenameExpanded}" Value="True">
+                                <Setter Property="IsEnabled" Value="False"/>
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding ElementName=CharacterDialogWindow, Path=AreCharactersSelected, UpdateSourceTrigger=PropertyChanged}" Value="False">
+                                <Setter Property="IsEnabled" Value="False"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding ElementName=CharacterDialogWindow, Path=AddExpanded}" Value="True">
+                                <Setter Property="IsEnabled" Value="False"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+                <StackPanel Orientation="Horizontal">
+                    <root:AutoGreyscaleImage Width="16" Height="16" HorizontalAlignment="Center" VerticalAlignment="Center" Source="{StaticResource CharacterRenameIcon}"/>
+                    <TextBlock HorizontalAlignment="Center" Text="Rename" VerticalAlignment="Center" Margin="5,0,0,0"/>
+                </StackPanel>
+            </Button>
+            <Button Name="RenameConfirmButton" Margin="0,10,0,0" Width="90" HorizontalAlignment="Left" Click="RenameConfirmButton_Click" ToolTip="Rename the selected character" Height="22">
+                <Button.Style>
+                    <Style TargetType="{x:Type Button}">
+                        <Setter Property="IsEnabled" Value="True"/>
+                        <Setter Property="Visibility" Value="Collapsed"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding ElementName=CharacterDialogWindow, Path=RenameExpanded}" Value="True">
+                                <Setter Property="Visibility" Value="Visible"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding ElementName=CharacterDialogWindow, Path=CharacterNameValid}" Value="False">
+                                <Setter Property="IsEnabled" Value="False"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+                <StackPanel Orientation="Horizontal">
+                    <root:AutoGreyscaleImage Width="16" Height="16" HorizontalAlignment="Center" VerticalAlignment="Center" Source="{StaticResource AcceptIcon}"/>
+                    <TextBlock HorizontalAlignment="Center" Text="Confirm" VerticalAlignment="Center" Margin="5,0,0,0"/>
+                </StackPanel>
+            </Button>
+            <Label Name="RenameLabel" FontSize="10" Margin="-4,0,0,0" VerticalAlignment="Top" Content="Please enter new character name:"
+                   Visibility="{Binding ElementName=CharacterDialogWindow, Path=RenameExpanded, Converter={StaticResource boolToVisibilityConverter}}"/>
+            <Label Name="RenameErrorLabel" Foreground="Red" FontSize="10" Margin="-4,-12,0,0" Content="{Binding ElementName=CharacterDialogWindow, Path=ValidationMessage}">
+                <Label.Style>
+                    <Style TargetType="{x:Type Label}">
+                        <Setter Property="Visibility" Value="Collapsed"/>
+                        <Style.Triggers>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding ElementName=CharacterDialogWindow, Path=ValidationMessage.Length, Converter={StaticResource IntegerToBooleanConverter}}" Value="True"/>
+                                    <Condition Binding="{Binding ElementName=CharacterDialogWindow, Path=RenameExpanded}" Value="True"/>
+                                </MultiDataTrigger.Conditions>
+                                <Setter Property="Visibility" Value="Visible"/>
+                            </MultiDataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Label.Style>
+            </Label>
+            <TextBox Name="RenameTextBox" Margin="0,0,20,0" TextChanged="TextBox_TextChanged"
+                     Visibility="{Binding ElementName=CharacterDialogWindow, Path=RenameExpanded, Converter={StaticResource boolToVisibilityConverter}}"/>
+
+            <ComboBox Margin="0,10,0,0" SelectedItem="{Binding ElementName=CharacterDialogWindow, Path=CharacterVoice}" 
+                      ItemsSource="{Binding ElementName=CharacterDialogWindow, Path=InstalledVoices.Voices}">
+                <ComboBox.Style>
+                    <Style TargetType="{x:Type ComboBox}">
+                        <Setter Property="Visibility" Value="Collapsed"/>
+                        <Style.Triggers>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding ElementName=CharacterDialogWindow, Path=AreCharactersSelected}" Value="True"/>
+                                    <Condition Binding="{Binding ElementName=CharacterDialogWindow, Path=AddExpanded}" Value="False"/>
+                                </MultiDataTrigger.Conditions>
+                                <Setter Property="Visibility" Value="Visible"/>
+                            </MultiDataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ComboBox.Style>
+            </ComboBox>
+            
+        </StackPanel>
+
+        <StackPanel Grid.Column="5" Grid.Row="0" Grid.ColumnSpan="3">
+            
+            <Button Name="CancelAddButton" Margin="0,40,0,0" Width="90" HorizontalAlignment="Left" Click="CancelAddButton_Click"
+                    Visibility="{Binding ElementName=CharacterDialogWindow, Path=AddExpanded, Converter={StaticResource boolToVisibilityConverter}}">
+                <StackPanel Orientation="Horizontal">
+                    <Image Width="16" Height="16" Source="{StaticResource CancelIcon}"
+                                HorizontalAlignment="Center" VerticalAlignment="Center"
+                                RenderOptions.BitmapScalingMode="HighQuality" SnapsToDevicePixels="True"/>
+                    <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center"
+                                Margin="5,0,0,0" Text="Cancel"/>
+                </StackPanel>
+            </Button>
+
+            <Button Name="CancelRenameButton" Margin="0,104,0,0" Width="90" HorizontalAlignment="Left" Click="CancelRenameButton_Click"
+                    Visibility="{Binding ElementName=CharacterDialogWindow, Path=RenameExpanded, Converter={StaticResource boolToVisibilityConverter}}">
+                <StackPanel Orientation="Horizontal">
+                    <Image Width="16" Height="16" Source="{StaticResource CancelIcon}"
+                                HorizontalAlignment="Center" VerticalAlignment="Center"
+                                RenderOptions.BitmapScalingMode="HighQuality" SnapsToDevicePixels="True"/>
+                    <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center"
+                                Margin="5,0,0,0" Text="Cancel"/>
+                </StackPanel>
+            </Button>
+        
+        </StackPanel>
+
+        <Button Name="Cancel" Grid.Column="5" Grid.Row="2" Content="Cancel" 
+                Height="22" Width="90" Click="Cancel_Click"/>
+        
+        <Button Name="Save" Grid.Column="3" Grid.Row="2" Content="Save"  Height="22" Width="90" Click="Save_Click">
+            <Button.Style>
+                <Style TargetType="{x:Type Button}">
+                    <Setter Property="IsEnabled" Value="True"/>
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding ElementName=CharacterDialogWindow, Path=AddExpanded}" Value="True">
+                            <Setter Property="IsEnabled" Value="False"/>
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding ElementName=CharacterDialogWindow, Path=RenameExpanded}" Value="True">
+                            <Setter Property="IsEnabled" Value="False"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Button.Style>
+        </Button>
+        
+    </Grid>
+</Window>

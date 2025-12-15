@@ -1,0 +1,37 @@
+Project rageDataStoreAttributes
+Template tool_configurations.xml
+
+ConfigurationType dll
+ForceInclude ForceInclude.h
+
+IncludePath $(RAGE_DIR)\base\src
+IncludePath $(RAGE_DIR)\suite\src
+
+Define _USRDLL
+Define ATTRIBUTE_EXPORTS
+
+Files {
+	Folder Attributes {
+		AttribDialog.cpp
+		AttribDialog.h
+		AttribError.h
+		AttribMgr.cpp
+		AttribMgr.h
+		AttribScript.cpp
+		AttribScript.h
+		Attribute.cpp
+		Attribute.h
+		Script.h
+	}
+
+	Folder DynamicDialog {
+		DialogTemplate.cpp
+		DialogTemplate.h
+		DynamicDialog.cpp
+		DynamicDialog.h
+	}
+
+	Attribute.rc
+	Resource.h
+}
+

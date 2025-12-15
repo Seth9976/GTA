@@ -1,0 +1,64 @@
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Calls to rmpOctree::DebugDraw require an additional parameter - the 3D offset (which used to be the shaft's offset).</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added void Teleport(const Matrix34& mtx)</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>void Teleport(const Matrix34& mtx)</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>	// PURPOSE:	Initialize the class; create the window if necessary and attach the Direct3D device to it.<br>	// NOTES:	On Xenon, grcCommandBufferHeapSize and grcCommandBufferHeapNodes should be initialized to<br>	//			the amount of memory you want to allocate for command buffers (in bytes), and the total<br>	//			number of command buffers you expect to have in use at once.  This gets allocated from the<br>	//			XTL heap, so adjust your memory reservations accordingly.  It defaults to a small number<br>	//			(only 64k) so if your application is actively using command buffers it will want to raise<br>	//			the value.<br>	grcEntry void InitClass(bool inWindow, bool topMost=false);<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>added optional grcResolveFlags parameter to CShadowCollector::UnlockShadowCollector() to take advantage of the free clear available on the 360 during resolves</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Users of navActorCapabilities::SetPersonalObstacles() need to switch to pass in these obstacles through navQueryWithObstacleList::m_ObstacleList instead.<br><br>Users of functions in navObstacleManager and navLevel which take an atDNode&lt;navObstacle*&gt;& should switch to just pass in a navObstacle&, and remove their atDNode&lt;navObstacle*&gt; as it's no longer needed. The wrapper functions still exist and should work, besides from that the compiler may protest due to the DEPRECATED macro.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Users of navActorCapabilities::SetPersonalObstacles() need to switch to pass in these obstacles through navQueryWithObstacleList::m_ObstacleList instead.<br><br>Users of functions in navObstacleManager and navLevel which take an atDNode&lt;navObstacle*&gt;& should switch to just pass in a navObstacle&, and remove their atDNode&lt;navObstacle*&gt; as it's no longer needed. The wrapper functions still exist and should work, besides from that the compiler may protest due to the DEPRECATED macro.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>static phSleep::Set* is now phSleep::SetDefault*, and they must be called before sleeps are initialized to have any effect</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>grcState::Set... functions now implicitly update "default state" for the effect framework as well; this causes shaders to basically reset to last known grcState instead of default effect state, which seems more intuitive and useful.<br><br>The grcEffect::SetDefaultState functions will be deprecated soon because they're no longer necessary.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>bool ApplyChanges() const;</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>phContactMgr::GetActiveConstraints() finds all the active constraints on an instance</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Renamed:<br>awCurve -&gt; mayaCurve<br>awCurveIndexed -&gt; mayaCurveIndexed<br>awKnotVector -&gt; mayaKnotVector<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New fragManager::SetGlobalNoRevive turns on "no revive" mode for all fragInst's.</p>
+<!--END_BLOCK:API CHANGES-->

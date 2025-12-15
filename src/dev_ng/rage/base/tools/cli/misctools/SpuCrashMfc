@@ -1,0 +1,167 @@
+#! /bin/sh
+
+if [ "$#" == '0' ] ; then
+    echo "usage: $0 filename [...]"
+    exit 1
+fi
+
+for filename in "$@" ; do
+
+    echo "${filename}:"
+    cat "${filename}" | awk '
+
+BEGIN {
+    printf( "Queue Valid? EA               LSA   Size Op       Tag RT LtAddr LtSize LNQECVBSI SM:DepState Cmd DepType\n" );
+}
+
+function rshift64( x, y ) {
+    if ( y < 32 ) {
+        hi = x / 0x100000000;
+        lo = x % 0x100000000;
+        hir = rshift( hi, y );
+        hil = and( lshift( hi, 32 - y ), 0xffffffff );
+        lor = rshift( lo, y );
+        return  hir * 0x100000000 + hil + lor;
+    }
+    else {
+        return rshift( x / 0x100000000, y - 32 );
+    }
+}
+
+function and64( x, y ) {
+    hix = x / 0x100000000;
+    lox = x % 0x100000000;
+    hiy = y / 0x100000000;
+    loy = y % 0x100000000;
+    return and( hix, hiy ) * 0x100000000 + and( lox, loy );
+}
+
+function or64( x, y ) {
+    hix = x / 0x100000000;
+    lox = x % 0x100000000;
+    hiy = y / 0x100000000;
+    loy = y % 0x100000000;
+    return or( hix, hiy ) * 0x100000000 + or( lox, loy );
+}
+
+# Match mfc command queue save/restore register lines
+/^mfc_cq_sr\[[0-9]+\]/ {
+
+    # Extract entry number
+    n = $1;
+    sub( /^mfc_cq_sr\[/, "", n );
+    sub( /\].*/, "", n );
+
+    # CSR_CMDQ_DW0
+    csr_cmdq_dw0 = strtonum( sprintf( "0x%s%s", $2, $3 ) );
+    ltaddr     = rshift64( and64( csr_cmdq_dw0, 0xfffe000000000000 ), 49 );
+    ltsize     = rshift64( and64( csr_cmdq_dw0, 0x0001ffe000000000 ), 37 );
+    opcode     = rshift64( and64( csr_cmdq_dw0, 0x0000001fe0000000 ), 29 );
+    tag        = rshift64( and64( csr_cmdq_dw0, 0x000000001f000000 ), 24 );
+    listvalid  = rshift64( and64( csr_cmdq_dw0, 0x0000000000800000 ), 23 );
+    rclassid   = rshift64( and64( csr_cmdq_dw0, 0x0000000000700000 ), 20 );
+    tclassid   = rshift64( and64( csr_cmdq_dw0, 0x00000000000e0000 ), 17 );
+    reserved0  = rshift64( and64( csr_cmdq_dw0, 0x000000000001ffff ), 0  );
+    L = listvalid ? "L" : "-";
+    rt = rclassid * 16 + tclassid;
+    opcodestr \
+        = opcode == 0x0020 ? "PUT     " \
+        : opcode == 0x0021 ? "PUTB    " \
+        : opcode == 0x0022 ? "PUTF    " \
+        : opcode == 0x0024 ? "PUTL    " \
+        : opcode == 0x0025 ? "PUTLB   " \
+        : opcode == 0x0026 ? "PUTLF   " \
+        : opcode == 0x0028 ? "PUTS    " \
+        : opcode == 0x0029 ? "PUTBS   " \
+        : opcode == 0x002a ? "PUTFS   " \
+        : opcode == 0x0030 ? "PUTR    " \
+        : opcode == 0x0031 ? "PUTRB   " \
+        : opcode == 0x0032 ? "PUTRF   " \
+        : opcode == 0x0034 ? "PUTRL   " \
+        : opcode == 0x0035 ? "PUTRLB  " \
+        : opcode == 0x0036 ? "PUTRLF  " \
+        : opcode == 0x0040 ? "GET     " \
+        : opcode == 0x0041 ? "GETB    " \
+        : opcode == 0x0042 ? "GETF    " \
+        : opcode == 0x0044 ? "GETL    " \
+        : opcode == 0x0045 ? "GETLB   " \
+        : opcode == 0x0046 ? "GETLF   " \
+        : opcode == 0x0048 ? "GETS    " \
+        : opcode == 0x0049 ? "GETBS   " \
+        : opcode == 0x004a ? "GETFS   " \
+        : opcode == 0x0080 ? "SDCRT   " \
+        : opcode == 0x0081 ? "SDCRTST " \
+        : opcode == 0x0089 ? "SDCRZ   " \
+        : opcode == 0x008d ? "SDCRST  " \
+        : opcode == 0x008f ? "SDCRF   " \
+        : opcode == 0x00a0 ? "SNDSIG  " \
+        : opcode == 0x00a1 ? "SNDSIGB " \
+        : opcode == 0x00a2 ? "SNDSIGF " \
+        : opcode == 0x00b0 ? "PUTLLUC " \
+        : opcode == 0x00b4 ? "PUTLLC  " \
+        : opcode == 0x00b8 ? "PUTQLLUC" \
+        : opcode == 0x00c0 ? "BARRIER " \
+        : opcode == 0x00c8 ? "MFCEIEIO" \
+        : opcode == 0x00cc ? "MFCSYNC " \
+        : opcode == 0x00d0 ? "GETLLAR " \
+                           : "????????";
+
+    # CSR_CMDQ_DW1
+    csr_cmdq_dw1 = strtonum( sprintf( "0x%s%s", $4, $5 ) );
+    eah        = and64( csr_cmdq_dw1, 0xfffffffffffff000 );
+    reserved1  = and64( csr_cmdq_dw1, 0x0000000000000fff );
+
+    # CSR_CMDQ_DW2
+    csr_cmdq_dw2 = strtonum( sprintf( "0x%s%s", $6, $7 ) );
+    lsa        = rshift64( and64( csr_cmdq_dw2, 0xfffc000000000000 ), 50 );
+    size       = rshift64( and64( csr_cmdq_dw2, 0x0003ff8000000000 ), 39 );
+    eal        = rshift64( and64( csr_cmdq_dw2, 0x0000007ff8000000 ), 27 );
+    nopvalid   = rshift64( and64( csr_cmdq_dw2, 0x0000000004000000 ), 26 );
+    qwordvalid = rshift64( and64( csr_cmdq_dw2, 0x0000000002000000 ), 25 );
+    eavalid    = rshift64( and64( csr_cmdq_dw2, 0x0000000001000000 ), 24 );
+    commanderr = rshift64( and64( csr_cmdq_dw2, 0x0000000000800000 ), 23 );
+    reserved2  = rshift64( and64( csr_cmdq_dw2, 0x00000000007fffff ), 0  );
+    ea = or64( eah, eal );
+    N = nopvalid   ? "N" : "-";
+    Q = qwordvalid ? "Q" : "-";
+    E = eavalid    ? "E" : "-";
+    C = commanderr ? "C" : "-";
+
+    issue_word = strtonum( sprintf( "0x%s", $8 ) );
+
+    # SPU queue entry ?
+    if ( n < 16 ) {
+
+        entrydepstate = rshift( and( issue_word, 0xffff0000 ), 16 );
+        entryvalid    = rshift( and( issue_word, 0x00008000 ), 15 );
+        issuetclass   = rshift( and( issue_word, 0x00006000 ), 13 );
+        issuetag      = rshift( and( issue_word, 0x00001f00 ), 8  );
+        issuecmd      = rshift( and( issue_word, 0x00000080 ), 7  );
+        last          = rshift( and( issue_word, 0x00000040 ), 6  );
+        deptype       = rshift( and( issue_word, 0x00000030 ), 4  );
+        stall         = rshift( and( issue_word, 0x00000008 ), 3  );
+        dependency    = rshift( and( issue_word, 0x00000004 ), 2  );
+        reservediw    = rshift( and( issue_word, 0x00000003 ), 0  );
+        validstr = entryvalid ? "Yes" : "No ";
+        V = entryvalid ? "V" : "-";
+        B = last       ? "B" : "-";
+        S = stall      ? "S" : "-";
+        I = dependency ? "I" : "-";
+        cmd = issuecmd ? "PUT" : "GET";
+        dep \
+            = deptype == 0 ? "Normal"           \
+            : deptype == 1 ? "Barrier Modifier" \
+            : deptype == 2 ? "Barrier Command"  \
+                           : "Reserved";
+
+        printf( "%x     %s    %016x %05x %03x  %s %02x  %02x %04x   %03x    %s%s%s%s%s%s%s%s%s    %04x     %s %s\n",
+            n, validstr, ea, lsa, size, opcodestr, tag, rt, ltaddr, ltsize, L, N, Q, E, C, V, B, S, I, entrydepstate, cmd, dep );
+    }
+
+    # Proxy queue entry ?
+    else
+    {
+    }
+}
+'
+done

@@ -1,0 +1,17 @@
+﻿<local:DiagramNode x:Class="Move.DiagramOperator"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2006"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:local="clr-namespace:Move"
+    xmlns:core="clr-namespace:Rage.Move.Core;assembly=Move.Core"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib"
+    local:DragBehaviour.IsDragEnabled="True"
+    local:DragBehaviour.X="{Binding RelativeSource={RelativeSource self}, Path=(Canvas.Left), Mode=TwoWay}"
+    local:DragBehaviour.Y="{Binding RelativeSource={RelativeSource self}, Path=(Canvas.Top), Mode=TwoWay}"                                      
+    Canvas.Left="{Binding RelativeSource={RelativeSource self}, Path=(Left), Mode=TwoWay}"
+    Canvas.Top="{Binding RelativeSource={RelativeSource self}, Path=(Top), Mode=TwoWay}">
+    <Grid>
+            
+    </Grid>
+</local:DiagramNode>

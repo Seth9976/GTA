@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping assembly="RSG.Statistics.Domain" namespace="RSG.Statistics.Domain.Entities.GameAssetStats" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="MapSectionPlatformStat">
+    <!-- DomainEntityBase Properties -->
+    <id name="Id" generator="native" />
+    <property name="CreatedOn" not-null="true" />
+
+    <!-- MapSectionPlatformStat Properties -->
+    <many-to-one name="Platform" column="PlatformId" not-null="true" fetch="join" />
+    <many-to-one name="FileType" column="FileTypeId" not-null="true" fetch="join" />
+    <many-to-one name="MapSectionStat" column="MapSectionStatId" not-null="true" />
+    
+    <property name="PhysicalSize" not-null="true" />
+    <property name="VirtualSize" not-null="true" />
+  </class>
+</hibernate-mapping>

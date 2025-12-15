@@ -1,0 +1,153 @@
+// Microsoft Visual C++ generated resource script.
+//
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#define APSTUDIO_HIDDEN_SYMBOLS
+#include "windows.h"
+#undef APSTUDIO_HIDDEN_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// English (U.S.) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
+#ifdef _WIN32
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+#pragma code_page(1252)
+#endif //_WIN32
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog
+//
+
+IDD_GRIDPARAM DIALOGEX 0, 0, 108, 76
+STYLE DS_SETFONT | WS_CHILD | WS_VISIBLE
+FONT 8, "MS Sans Serif", 0, 0, 0x0
+BEGIN
+    CONTROL         "",IDC_LENGTHEDIT,"CustEdit",WS_GROUP | WS_TABSTOP,45,14,
+                    36,10
+    CONTROL         "",IDC_WIDTHEDIT,"CustEdit",WS_TABSTOP,45,26,36,10
+    CONTROL         "",IDC_GRID,"CustEdit",WS_TABSTOP,45,55,36,10
+    RTEXT           "Length:",IDC_STATIC,18,14,25,8
+    RTEXT           "Width:",IDC_STATIC,20,26,23,8
+    CONTROL         "",IDC_WIDTHSPINNER,"SpinnerControl",WS_GROUP,82,26,7,10
+    CONTROL         "",IDC_LENSPINNER,"SpinnerControl",WS_GROUP,82,14,7,10
+    GROUPBOX        "Spacing",IDC_STATIC,2,42,104,27
+    CONTROL         "",IDC_GRIDSPINNER,"SpinnerControl",WS_GROUP,82,55,7,10
+    LTEXT           "Grid:",IDC_STATIC,28,55,17,8
+    GROUPBOX        "Grid Size",IDC_STATIC,2,2,104,38
+END
+
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE 
+BEGIN
+    "#define APSTUDIO_HIDDEN_SYMBOLS\r\n"
+    "#include ""windows.h""\r\n"
+    "#undef APSTUDIO_HIDDEN_SYMBOLS\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE 
+BEGIN
+    "\r\n"
+    "#include ""veroverrides.h""\r\n"
+    "#include ""maxversion.r""\r\n"
+    "\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// DESIGNINFO
+//
+
+#ifdef APSTUDIO_INVOKED
+GUIDELINES DESIGNINFO 
+BEGIN
+    IDD_GRIDPARAM, DIALOG
+    BEGIN
+        BOTTOMMARGIN, 74
+    END
+END
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// String Table
+//
+
+STRINGTABLE 
+BEGIN
+    IDS_DB_GRID             "Grid"
+    IDS_DB_GENERAL          "General"
+    IDS_DB_PARAMETERS       "Parameters"
+    IDS_DB_POINT            "Point"
+    IDS_DB_POINTHELPER      "PointHelper"
+    IDS_DS_PARAMCHG         "Parameter Change"
+    IDS_DB_LINE             "Line"
+    IDS_DB_LINEHELPER       "LineHelper"
+    IDS_DB_GRID_CLASS       "Grid"
+    IDS_DB_POINTHELPER_CLASS "PointHelper"
+    IDS_DB_POINT_CLASS      "Point"
+    IDS_TH_LENGTH           "Length"
+    IDS_TH_WIDTH            "Width"
+    IDS_DB_GRID_NODENAME    "Grid"
+    IDS_DB_GRIDHELPER       "GridHelper"
+END
+
+STRINGTABLE 
+BEGIN
+    IDS_RB_DEFHELPERS       "Standard helper objects (Discreet)"
+    IDS_JH_GRID2_CLASS      "AEC Grid"
+    IDS_POINT_PARAMS        "Parameters"
+    IDS_POINT_SIZE          "Size"
+    IDS_POINT_CENTERMARKER  "Center Marker"
+    IDS_POINT_AXISTRIPOD    "Axis Tripod"
+    IDS_POINT_CROSS         "Cross"
+    IDS_POINT_BOX           "Box"
+    IDS_POINT_SCREENSIZE    "Constant Screen Size"
+    IDS_POINT_HELPER_NAME   "Point Helper"
+    IDS_POINT_DRAWONTOP     "Draw On Top"
+    IDS_DB_GRID_OBJECT      "Grid"
+    IDS_DB_RSGRIDCLASS      "RSGrid"
+END
+
+#endif    // English (U.S.) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+
+#include "veroverrides.h"
+//#include "maxversion.r"
+
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+

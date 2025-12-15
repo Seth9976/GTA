@@ -1,0 +1,23 @@
+<cb:define	
+	perforceExecutable="c:\Program Files\Perforce\p4.exe"
+	msBuildExecutable="C:\WINDOWS\Microsoft.NET\Framework\v4.0.30319\MSBuild.exe"
+	
+	serverMachineName="RSGEDICC1"
+	webURLServer="http://$(serverMachineName)/ccnet/server/$(COMPUTERNAME)/project"
+	webURLPage="ViewProjectReport.aspx"
+	
+	projectName="Rage"
+			
+	workingDir="$(RS_TOOLSBIN)\$(CC)\"
+	rageTasksDLL="$(workingDir)\Rage.Build.Tasks.dll"
+	
+	ccToolsBase="$(RS_TOOLSCONFIG)\$(CC)"
+	buildBaseDir="$(ccToolsBase)\$(projectName)"
+	sharedDir="$(buildBaseDir)\shared"
+	
+	perforcePS3SDKPrefix="//ps3sdk/dev/usr/local/340_001/cell"
+	
+	versionLabel="1.15.0."
+>
+</cb:define>
+	

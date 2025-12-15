@@ -1,0 +1,53 @@
+﻿<rsg:RsWindow x:Class="RSG.Project.View.UpdateProgressWindow"
+              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:rsg="http://schemas.rockstargames.com/2013/xaml/editor"
+              Title="Update Progress"
+              Width="500"
+              Height="150"
+              CanCloseWindowWithButton="False"
+              CanMaximiseWindow="False"
+              CanMinimiseWindow="False"
+              SizeToContent="Height"
+              WindowStartupLocation="CenterOwner">
+
+    <DockPanel>
+        <TextBlock Name="Message"
+                   Margin="6"
+                   DockPanel.Dock="Top"
+                   TextTrimming="CharacterEllipsis" />
+
+        <Grid Background="{rsg:ThemeResource ItemsBackgroundKey}"
+              DockPanel.Dock="Bottom">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <Button Name="ConfirmButton"
+                    Grid.Column="1"
+                    Width="Auto"
+                    Margin="0,6,6,6"
+                    Command="{x:Static rsg:RockstarViewCommands.ConfirmDialog}">
+                <Button.Content>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="OK" />
+                        <rsg:RsSpinAnimationControl Name="SpinControl"
+                                                    Width="12"
+                                                    Height="12"
+                                                    Margin="5,0,0,0"
+                                                    IsSpinning="True"
+                                                    Visibility="Visible" />
+                    </StackPanel>
+                </Button.Content>
+            </Button>
+        </Grid>
+
+        <ProgressBar Name="Progress"
+                     Height="22"
+                     Margin="6,10,6,20"
+                     VerticalAlignment="Top"
+                     DockPanel.Dock="Top"
+                     Value="0" />
+    </DockPanel>
+</rsg:RsWindow>

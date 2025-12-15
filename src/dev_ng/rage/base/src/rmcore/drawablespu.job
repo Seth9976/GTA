@@ -1,0 +1,42 @@
+#define ENTRYPOINT drawablespu
+#define JOB_USES_EVENT_FLAGS 1
+
+#if !__FINAL
+#if 1
+
+#define SYS_DMA_TIMING		(0 && !__DEV && !__PROFILE)
+
+#if __ASSERT	// Dropping the assert strings and passing NULL saves 4496 bytes of data in PS3 Beta (as of late Sep 2012)
+#undef Assert
+#undef FastAssert
+#undef Assertf
+#undef AssertMsg
+#undef AssertVerify
+#undef Verifyf
+#define Assert(x)			(void)(Likely(x) || (::rage::AssertFailed(0,__FILE__,__LINE__)))
+#define FastAssert(x)		Assert(x)
+#define Assertf(x,...)		do { if (!Likely(x)) { Errorf (__VA_ARGS__); ::rage::AssertFailed(0,__FILE__,__LINE__); } } while(0)
+#define AssertMsg(x,msg)	(void)(Likely(x) || (::rage::AssertFailed(0,__FILE__,__LINE__)))
+#define AssertVerify(x)		(Likely(x) || (::rage::AssertFailed(0,__FILE__,__LINE__)))
+#define Verifyf(x,fmt,...)	AssertVerify(x)
+#endif
+
+#else
+
+#define SYS_DMA_NOTHING		// 111k to 105k in Beta (as of late Sep 2012)
+#undef Assert
+#undef Assertf
+#undef AssertMsg
+#include "diag/trap.h"
+// Eliminating asserts entirely lowers total size to 82k in PS3 Beta.
+// Leaving them as traps (but no strings) costs 88k, which is probably a good compromise.
+#define Assert(x)			rage::TrapZ(int(x))
+#define Assertf(x,...)		rage::TrapZ(int(x))
+#define AssertMsg(x,msg)	rage::TrapZ(int(x))
+#endif
+
+#endif
+
+#include "../system/task_spu.h"
+
+#include "drawablespu.cpp"

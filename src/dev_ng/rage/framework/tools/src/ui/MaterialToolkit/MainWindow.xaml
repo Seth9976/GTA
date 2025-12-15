@@ -1,0 +1,345 @@
+﻿<rsg:RsMainWindow x:Class="MaterialToolkit.MainWindow"
+                  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                  xmlns:rsg="http://schemas.rockstargames.com/2013/xaml/editor"
+                  xmlns:cmds="clr-namespace:MaterialToolkit.Commands"
+                  Icon="Resources\MaterialToolkit.ico"
+                  SupportCoerceTitle="True"
+                  ShowToolBarTray="False"
+                  ShowStatusText="True"
+                  ShowHelpButton="True"
+                  StatusText="{Binding StatusText}"
+                  Height="350"
+                  Width="850">
+    
+    <rsg:RsWindow.Resources>
+        <!-- Icons -->
+        <BitmapImage x:Key="AddTextureIcon"
+                     UriSource="Resources/addTexture16.png" />
+
+        <BitmapImage x:Key="LocalConvertIcon"
+                     UriSource="Resources/localConvert16.png" />
+
+        <BitmapImage x:Key="DatabaseIcon"
+                     UriSource="Resources/database16.png" />
+
+        <BitmapImage x:Key="LocalIcon"
+                     UriSource="Resources/local16.png" />
+
+        <BitmapImage x:Key="NotInDatabaseIcon"
+                     UriSource="Resources/notInDatabase16.png" />
+
+        <BitmapImage x:Key="NotInLocalIcon"
+                     UriSource="Resources/notInLocal16.png" />
+
+        <BitmapImage x:Key="QueueOnAssetBuilderIcon"
+                     UriSource="Resources/queueOnAssetBuilder16.png" />
+        
+        <BitmapImage x:Key="RefreshIcon"
+                     UriSource="Resources/refresh16.png" />
+        
+        <BitmapImage x:Key="RemoveSelectedIcon"
+                     UriSource="Resources/removeSelected16.png" />
+
+        <!-- Converters -->
+        <BooleanToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+
+        <rsg:InvertedBooleanToVisibilityConverter x:Key="InvertedBoolToVisibilityConverter" />
+    </rsg:RsWindow.Resources>
+    
+    <Grid Margin="8">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="20" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        
+        <Grid Grid.Column="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            
+            <TextBlock Text="Textures"
+                       FontSize="18"
+                       FontWeight="Bold"
+                       Grid.Row="0" />
+
+
+            <DataGrid Name="TextureDataGrid"
+                      ItemsSource="{Binding Textures}"
+                      IsEnabled="{Binding NoConversionInProgress}"
+                      Margin="0,5,0,0"
+                      Grid.Row="1"
+                      AutoGenerateColumns="False"
+                      BorderThickness="0"
+                      CanUserReorderColumns="False"
+                      CanUserResizeRows="False"
+                      GridLinesVisibility="None"
+                      HeadersVisibility="Column"
+                      ClipboardCopyMode="None"
+                      SelectionMode="Extended"
+                      SelectionUnit="FullRow"
+                      rsg:SerialisationProperties.Serialise="True"
+                      rsg:SerialisationProperties.SerialiseUid="TextureDataGrid"
+                      AllowDrop="True"
+                      DragOver="TextureDataGrid_DragOver"
+                      Drop="TextureDataGrid_Drop">
+
+                <DataGrid.Columns>
+                    <!-- Database column -->
+                    <DataGridTemplateColumn Width="Auto"
+                                            IsReadOnly="True"
+                                            SortMemberPath="InDatabase"
+                                            ToolTipService.ToolTip="Column indicating whether the texture is in use in the database.">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Grid Width="16"
+                                      Height="16">
+                                    <rsg:RsSpinAnimationControl Width="10"
+                                                                Height="10"
+                                                                IsSpinning="True"
+                                                                Visibility="{Binding Path=DatabaseValueSet,
+                                                                                     Converter={StaticResource InvertedBoolToVisibilityConverter}}"
+                                                                ToolTip="{Binding DatabaseToolTipText}"/>
+                                    
+                                    <rsg:RsThemeImage Visibility="{Binding Path=DatabaseValueSet,
+                                                                           Converter={StaticResource BoolToVisibilityConverter}}"
+                                                      ToolTip="{Binding DatabaseToolTipText}">
+                                        <rsg:RsThemeImage.Style>
+                                            <Style TargetType="{x:Type rsg:RsThemeImage}"
+                                                   BasedOn="{StaticResource {x:Type rsg:RsThemeImage}}">
+                                                <Setter Property="IconBitmap"
+                                                        Value="{StaticResource DatabaseIcon}" />
+                                                
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding InDatabase}"
+                                                                 Value="False">
+                                                        <Setter Property="IconBitmap"
+                                                                Value="{StaticResource NotInDatabaseIcon}" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </rsg:RsThemeImage.Style>
+                                    </rsg:RsThemeImage>
+                                </Grid>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <!-- Locally modified files column -->
+                    <DataGridTemplateColumn Width="Auto"
+                                            IsReadOnly="True"
+                                            SortMemberPath="InLocal"
+                                            ToolTipService.ToolTip="Column indicating whether the texture is in use in your locally modified scene xml files.">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Grid Width="16"
+                                      Height="16">
+                                    <rsg:RsSpinAnimationControl Width="10"
+                                                                Height="10"
+                                                                IsSpinning="True"
+                                                                Visibility="{Binding Path=LocalValueSet,
+                                                                                     Converter={StaticResource InvertedBoolToVisibilityConverter}}"
+                                                                ToolTip="{Binding LocalToolTipText}" />
+
+                                    <rsg:RsThemeImage Visibility="{Binding Path=LocalValueSet,
+                                                                           Converter={StaticResource BoolToVisibilityConverter}}"
+                                                      ToolTip="{Binding LocalToolTipText}">
+                                        <rsg:RsThemeImage.Style>
+                                            <Style TargetType="{x:Type rsg:RsThemeImage}"
+                                                   BasedOn="{StaticResource {x:Type rsg:RsThemeImage}}">
+                                                <Setter Property="IconBitmap"
+                                                        Value="{StaticResource LocalIcon}" />
+
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding InLocal}"
+                                                                 Value="False">
+                                                        <Setter Property="IconBitmap"
+                                                                Value="{StaticResource NotInLocalIcon}" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </rsg:RsThemeImage.Style>
+                                    </rsg:RsThemeImage>
+                                </Grid>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    
+                    <!-- Filepath column -->
+                    <rsg:RsDataGridTextColumn Width="Auto"
+                                              Header="Texture Filepath"
+                                              IsReadOnly="True"
+                                              SortMemberPath="Filepath"
+                                              ToolTipService.ToolTip="Filepath"
+                                              SortDirection="Ascending"
+                                              rsg:SerialisationProperties.SerialiseUid="FilepathDataGridTextColumn"
+                                              Binding="{Binding Filepath}" />
+                </DataGrid.Columns>
+            </DataGrid>
+            
+            <Grid Grid.Row="2"
+                  Margin="0,5,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="5" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Button Command="{x:Static cmds:MaterialToolkitCommands.AddTexture}"
+                        Grid.Column="0">
+                    <StackPanel Orientation="Horizontal"
+                                VerticalAlignment="Center">
+                        <TextBlock Text="Add Texture"
+                                   VerticalAlignment="Center" />
+
+                        <rsg:RsThemeImage IconBitmap="{StaticResource AddTextureIcon}"
+                                          Margin="5,0,0,0"/>
+                    </StackPanel>
+                </Button>
+
+                <Button Command="{x:Static cmds:MaterialToolkitCommands.RemoveTexture}"
+                        Grid.Column="2">
+                    <StackPanel Orientation="Horizontal"
+                                VerticalAlignment="Center">
+                        <TextBlock Text="Remove Selected"
+                                   VerticalAlignment="Center" />
+
+                        <rsg:RsThemeImage IconBitmap="{StaticResource RemoveSelectedIcon}"
+                                          Margin="5,0,0,0"/>
+                    </StackPanel>
+                </Button>
+            </Grid>
+        </Grid>
+        
+        <GridSplitter Grid.Column="1"
+                      VerticalAlignment="Stretch"
+                      HorizontalAlignment="Stretch"
+                      ResizeDirection="Columns" />
+        
+        <Grid Grid.Column="2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <TextBlock Text="Sections to Convert"
+                       FontSize="18"
+                       FontWeight="Bold"
+                       Grid.Row="0" />
+
+            <DataGrid Name="SceneDataGrid"
+                      ItemsSource="{Binding Scenes}"
+                      IsEnabled="{Binding NoConversionInProgress}"
+                      Margin="0,5,0,0"
+                      Grid.Row="1"
+                      AutoGenerateColumns="False"
+                      BorderThickness="0"
+                      CanUserReorderColumns="False"
+                      CanUserResizeRows="False"
+                      GridLinesVisibility="None"
+                      HeadersVisibility="Column"
+                      ClipboardCopyMode="None"
+                      SelectionMode="Extended"
+                      SelectionUnit="FullRow"
+                      rsg:SerialisationProperties.Serialise="True"
+                      rsg:SerialisationProperties.SerialiseUid="SceneDataGrid">
+
+                <DataGrid.Columns>
+                    <rsg:RsDataGridCheckBoxColumn x:Name="ConvertColumn"
+                                                  Binding="{Binding Path=Convert,
+                                                                    Mode=TwoWay,
+                                                                    UpdateSourceTrigger=PropertyChanged}"
+                                                  Width="Auto"
+                                                  CanUserResize="False"
+                                                  CanUserSort="False"
+                                                  ToolTipService.ToolTip="Convert All/None"
+                                                  rsg:SerialisationProperties.SerialiseUid="ConvertDataGridTemplateColumn">
+                        <rsg:RsDataGridCheckBoxColumn.HeaderTemplate>
+                            <DataTemplate>
+                                <CheckBox IsChecked="{Binding Path=DataContext.ConvertAllScenes,
+                                                              RelativeSource={RelativeSource Mode=FindAncestor,
+                                                                                             AncestorLevel=1,
+                                                                                             AncestorType={x:Type DataGrid}}}"/>
+                            </DataTemplate>
+                        </rsg:RsDataGridCheckBoxColumn.HeaderTemplate>
+                    </rsg:RsDataGridCheckBoxColumn>
+                    <DataGridTextColumn Width="Auto"
+                                        Binding="{Binding Path=Filepath}"
+                                        Header="Scene Filepath"
+                                        IsReadOnly="True"
+                                        SortMemberPath="Filepath"
+                                        ToolTipService.ToolTip="Filepath"
+                                        SortDirection="Ascending"
+                                        rsg:SerialisationProperties.SerialiseUid="FilepathDataGridTextColumn" />
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <!-- Refresh button (on left) -->
+            <Button Command="{x:Static cmds:MaterialToolkitCommands.Refresh}"
+                    Visibility="{Binding Path=NoConversionInProgress,
+                                         Converter={StaticResource BoolToVisibilityConverter}}"
+                    Grid.Row="2"
+                    Margin="0,5,0,0"
+                    Width="120"
+                    HorizontalAlignment="Left">
+                <StackPanel Orientation="Horizontal"
+                            VerticalAlignment="Center">
+                    <TextBlock Text="Refresh"
+                               VerticalAlignment="Center" />
+
+                    <rsg:RsThemeImage IconBitmap="{StaticResource RefreshIcon}"
+                                      Margin="5,0,0,0"/>
+                </StackPanel>
+            </Button>
+
+            <!-- Local convert button (on right). Hidden if a conversion is in progress. -->
+            <Button Command="{x:Static cmds:MaterialToolkitCommands.LocalConvert}"
+                    Visibility="{Binding Path=NoConversionInProgress,
+                                         Converter={StaticResource BoolToVisibilityConverter}}"
+                    Grid.Row="2"
+                    Margin="0,5,0,0"
+                    Width="200"
+                    HorizontalAlignment="Right">
+                <StackPanel Orientation="Horizontal"
+                            VerticalAlignment="Center">
+                    <TextBlock Text="Local Convert"
+                               VerticalAlignment="Center" />
+
+                    <rsg:RsThemeImage IconBitmap="{StaticResource LocalConvertIcon}"
+                                      Margin="5,0,0,0"/>
+                </StackPanel>
+            </Button>
+
+            <!-- Cancel button (on right).  Hidden until a conversion is in progress. -->
+            <Button Command="{x:Static cmds:MaterialToolkitCommands.CancelConvert}"
+                    Content="Cancel"
+                    Visibility="{Binding Path=ConversionInProgress,
+                                         Converter={StaticResource BoolToVisibilityConverter}}"
+                    Grid.Row="2"
+                    Margin="0,5,0,0"
+                    Width="200"
+                    HorizontalAlignment="Right" />
+
+            <!-- Queue on Asset Builder button (on bottom right). -->
+            <Button Command="{x:Static cmds:MaterialToolkitCommands.QueueOnAssetBuilder}"
+                    Grid.Row="3"
+                    Margin="0,5,0,0"
+                    Width="200"
+                    HorizontalAlignment="Right">
+                <StackPanel Orientation="Horizontal"
+                            VerticalAlignment="Center">
+                    <TextBlock Text="Queue on Asset Builder"
+                               VerticalAlignment="Center" />
+
+                    <rsg:RsThemeImage IconBitmap="{StaticResource QueueOnAssetBuilderIcon}"
+                                      Margin="5,0,0,0"/>
+                </StackPanel>
+            </Button>
+        </Grid>
+    </Grid>
+</rsg:RsMainWindow>

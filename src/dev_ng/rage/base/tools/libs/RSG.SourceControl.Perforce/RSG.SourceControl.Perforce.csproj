@@ -1,0 +1,214 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.30729</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{85D9F36D-4706-4D3E-9C4B-D7FB4A7A830D}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RSG.SourceControl.Perforce</RootNamespace>
+    <AssemblyName>RSG.SourceControl.Perforce</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>
+    </SccProjectName>
+    <SccLocalPath>
+    </SccLocalPath>
+    <SccAuxPath>
+    </SccAuxPath>
+    <SccProvider>
+    </SccProvider>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <OldToolsVersion>4.0</OldToolsVersion>
+    <UpgradeBackupLocation />
+    <TargetFrameworkProfile>Client</TargetFrameworkProfile>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x64\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <OutputPath>bin\x64\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x86'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x86\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x86'">
+    <OutputPath>bin\x86\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="p4api, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\..\..\3rdParty\dev\cli\P4.Net\bin\CLR_4.0\p4api.dll</HintPath>
+    </Reference>
+    <Reference Include="p4dn, Version=1.0.0.0, Culture=neutral, processorArchitecture=x86">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\..\..\3rdParty\dev\cli\P4.Net\bin\CLR_4.0\p4dn.dll</HintPath>
+    </Reference>
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Extensions\P4Extensions.cs" />
+    <Compile Include="Integration.cs" />
+    <Compile Include="Label.cs" />
+    <Compile Include="P4Web.cs" />
+    <Compile Include="Util\AsciiExpansion.cs" />
+    <Compile Include="Attributes\PerforceConstantAttribute.cs" />
+    <Compile Include="Changelist.cs" />
+    <Compile Include="FileAction.cs" />
+    <Compile Include="FileMapping.cs" />
+    <Compile Include="FileType.cs" />
+    <Compile Include="P4.cs" />
+    <Compile Include="FileState.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Resources\Images.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Images.resx</DependentUpon>
+    </Compile>
+    <Compile Include="P4Batch.cs" />
+    <Compile Include="Util\RecordParser.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\Images.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Images.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Data\file.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Data\file_head_rev.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Data\file_needs_resolved.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Data\file_previous_rev.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Data\overlay_checked_out_other.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Data\overlay_checked_out_user.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Data\file_head_rev_checkedout.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Data\file_head_rev_checkedout_both.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Data\file_head_rev_checkedout_other.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Data\file_add.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Data\file_previous_rev_checkedout.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Data\file_previous_rev_checkedout_both.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Data\file_previous_rev_checkedout_other.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Data\file_error.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Data\file_delete.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\ui\libs\RSG.Base.Editor\RSG.Base.Editor.csproj">
+      <Project>{bc3cd024-c941-417b-895b-a4ac8679f4e4}</Project>
+      <Name>RSG.Base.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\ui\libs\RSG.Base.Windows\RSG.Base.Windows.csproj">
+      <Project>{4B2601C3-4665-43DC-ACDA-4877A2317B02}</Project>
+      <Name>RSG.Base.Windows</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RSG.Base\RSG.Base.csproj">
+      <Project>{B7441053-E1C0-47DE-B9B1-3B1E8F1F46EE}</Project>
+      <Name>RSG.Base</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Data\p4logo.png" />
+    <EmbeddedResource Include="Resources\Images\p4v_depot.png" />
+    <EmbeddedResource Include="Resources\Images\p4v_file_add.png" />
+    <EmbeddedResource Include="Resources\Images\p4v_file_add_other_ws.png" />
+    <EmbeddedResource Include="Resources\Images\p4v_file_branch.png" />
+    <EmbeddedResource Include="Resources\Images\p4v_file_delete.png" />
+    <EmbeddedResource Include="Resources\Images\p4v_file_deleted.png" />
+    <EmbeddedResource Include="Resources\Images\p4v_file_differs.png" />
+    <EmbeddedResource Include="Resources\Images\p4v_file_edit_head.png" />
+    <EmbeddedResource Include="Resources\Images\p4v_file_edit_other.png" />
+    <EmbeddedResource Include="Resources\Images\p4v_file_lock.png" />
+    <EmbeddedResource Include="Resources\Images\p4v_file_lock_other.png" />
+    <EmbeddedResource Include="Resources\Images\p4v_file_needs_resolve.png" />
+    <EmbeddedResource Include="Resources\Images\p4v_file_notmapped.png" />
+    <EmbeddedResource Include="Resources\Images\p4v_file_notsync.png" />
+    <EmbeddedResource Include="Resources\Images\p4v_file_sync.png" />
+    <EmbeddedResource Include="Resources\Images\p4v_file_txt.png" />
+    <EmbeddedResource Include="Resources\Images\p4v_file_ws.png" />
+    <EmbeddedResource Include="Resources\Images\p4v_folder.png" />
+    <EmbeddedResource Include="Resources\Images\p4v_folder_black_triangle.png" />
+    <EmbeddedResource Include="Resources\Images\p4v_integrate.png" />
+    <Resource Include="Data\p4red.png" />
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PostBuildEvent>
+    </PostBuildEvent>
+  </PropertyGroup>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

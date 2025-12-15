@@ -1,0 +1,101 @@
+<tasks xmlns:cb="urn:ccnet.config.builder">
+
+	<modificationWriter path="mods"/>
+	<modificationWriter pendingFilename = "modificationsPending.xml" logDir=".\buildlogs" postScript="$(RS_TOOLSROOT)\script\util\cruisecontrol\post_log_project_state.bat" postArgs="$(projectname_dev)" />
+
+
+	<cb:scope>
+
+		<exec>
+			<executable>ruby</executable>
+			<buildArgs>$(RS_TOOLSROOT)\lib\util\perforce\p4_sync.rb $(toolp4root)/...#head</buildArgs>
+			<abortOnFail>false</abortOnFail>
+			<description>Syncing tools</description>
+			<buildTimeoutSeconds>1200</buildTimeoutSeconds>
+		</exec>
+
+		<exec>
+			<executable>ruby</executable>
+			<buildArgs>$(RS_TOOLSROOT)\lib\util\perforce\p4_sync.rb $(toolp4root)/...#head</buildArgs>
+			<abortOnFail>false</abortOnFail>
+			<description>Syncing tools</description>
+			<buildTimeoutSeconds>1200</buildTimeoutSeconds>
+		</exec>
+
+		<exec 	executable="ruby.exe" 
+			baseDirectory="$(RS_TOOLSLIB)\util\parcodegen_ci"
+			buildArgs="parcodegen_ci.rb --project=$(RS_PROJECT) --branch=$(buildbranch) --dest_folder='$(drive)\$(game)\assets\metadata\definitions' '$(drive)\$(game)\src\$(srcbranch)\game\*.psc'"  
+			description="Rebuild."
+			buildTimeoutSeconds="60000"/>
+
+		<exec 	executable="ruby.exe" 
+			baseDirectory="$(RS_TOOLSLIB)\util\parcodegen_ci"
+			buildArgs="parcodegen_ci.rb --project=$(RS_PROJECT) --branch=$(buildbranch) --dest_folder='$(drive)\$(game)\assets\metadata\definitions' '$(drive)\$(game)\src\$(srcbranch)\rage\framework\src\*.psc'"  
+			description="Rebuild."
+			buildTimeoutSeconds="60000"/>
+			
+		<exec 	executable="ruby.exe" 
+			baseDirectory="$(RS_TOOLSLIB)\util\parcodegen_ci"
+			buildArgs="parcodegen_ci.rb --project=$(RS_PROJECT) --branch=$(buildbranch) --dest_folder='$(drive)\$(game)\assets\metadata\definitions' '$(drive)\$(game)\src\$(srcbranch)\rage\base\src\*.psc'"  
+			description="Rebuild."
+			buildTimeoutSeconds="60000"/>
+
+		<exec 	executable="ruby.exe" 
+			baseDirectory="$(RS_TOOLSLIB)\util\parcodegen_ci"
+			buildArgs="parcodegen_ci.rb --project=$(RS_PROJECT) --branch=$(buildbranch) --dest_folder='$(drive)\$(game)\assets\metadata\definitions' '$(drive)\$(game)\src\$(srcbranch)\rage\suite\src\*.psc'"  
+			description="Rebuild."
+			buildTimeoutSeconds="60000"/>
+			
+		<exec 	executable="ruby.exe" 
+			baseDirectory="$(RS_TOOLSLIB)\util\parcodegen_ci"
+			buildArgs="parcodegen_ci.rb --project=$(RS_PROJECT) --branch=$(buildbranch) --dest_folder='$(drive)\$(game)\assets\metadata\definitions' '$(drive)\$(game)\src\$(srcbranch)\game\*.cpp'"  
+			description="Rebuild."
+			buildTimeoutSeconds="60000"/>	
+
+		<exec 	executable="ruby.exe" 
+			baseDirectory="$(RS_TOOLSLIB)\util\parcodegen_ci"
+			buildArgs="parcodegen_ci.rb --project=$(RS_PROJECT) --branch=$(buildbranch) --dest_folder='$(drive)\$(game)\assets\metadata\definitions' '$(drive)\$(game)\src\$(srcbranch)\game\*.c'"  
+			description="Rebuild."
+			buildTimeoutSeconds="60000"/>	
+
+		<exec 	executable="ruby.exe" 
+			baseDirectory="$(RS_TOOLSLIB)\util\parcodegen_ci"
+			buildArgs="parcodegen_ci.rb --project=$(RS_PROJECT) --branch=$(buildbranch) --dest_folder='$(drive)\$(game)\assets\metadata\definitions' '$(drive)\$(game)\src\$(srcbranch)\rage\framework\src\*.cpp'"  
+			description="Rebuild."
+			buildTimeoutSeconds="60000"/>
+
+		<exec 	executable="ruby.exe" 
+			baseDirectory="$(RS_TOOLSLIB)\util\parcodegen_ci"
+			buildArgs="parcodegen_ci.rb --project=$(RS_PROJECT) --branch=$(buildbranch) --dest_folder='$(drive)\$(game)\assets\metadata\definitions' '$(drive)\$(game)\src\$(srcbranch)\rage\framework\src\*.c'"  
+			description="Rebuild."
+			buildTimeoutSeconds="60000"/>
+
+		<exec 	executable="ruby.exe" 
+			baseDirectory="$(RS_TOOLSLIB)\util\parcodegen_ci"
+			buildArgs="parcodegen_ci.rb --project=$(RS_PROJECT) --branch=$(buildbranch) --dest_folder='$(drive)\$(game)\assets\metadata\definitions' '$(drive)\$(game)\src\$(srcbranch)\rage\base\src\*.cpp'"  
+			description="Rebuild."
+			buildTimeoutSeconds="60000"/>	
+
+		<exec 	executable="ruby.exe" 
+			baseDirectory="$(RS_TOOLSLIB)\util\parcodegen_ci"
+			buildArgs="parcodegen_ci.rb --project=$(RS_PROJECT) --branch=$(buildbranch) --dest_folder='$(drive)\$(game)\assets\metadata\definitions' '$(drive)\$(game)\src\$(srcbranch)\rage\base\src\*.c'"  
+			description="Rebuild."
+			buildTimeoutSeconds="60000"/>	
+
+		<exec 	executable="ruby.exe" 
+			baseDirectory="$(RS_TOOLSLIB)\util\parcodegen_ci"
+			buildArgs="parcodegen_ci.rb --project=$(RS_PROJECT) --branch=$(buildbranch) --dest_folder='$(drive)\$(game)\assets\metadata\definitions' '$(drive)\$(game)\src\$(srcbranch)\rage\suite\src\*.cpp'"  
+			description="Rebuild."
+			buildTimeoutSeconds="60000"/>	
+
+		<exec 	executable="ruby.exe" 
+			baseDirectory="$(RS_TOOLSLIB)\util\parcodegen_ci"
+			buildArgs="parcodegen_ci.rb --project=$(RS_PROJECT) --branch=$(buildbranch) --dest_folder='$(drive)\$(game)\assets\metadata\definitions' '$(drive)\$(game)\src\$(srcbranch)\rage\suite\src\*.c'"  
+			description="Rebuild."
+			buildTimeoutSeconds="60000"/>	
+
+	</cb:scope>
+</tasks>
+
+
+

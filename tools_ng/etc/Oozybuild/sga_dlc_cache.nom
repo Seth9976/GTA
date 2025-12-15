@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ProjectControl version="1.0">
+	<project root="x:\gta5\" />
+
+	<!-- Paths to executables -->
+	<exe>
+	</exe>
+
+	<continuous>
+		<p4 ini="p4.ini" />
+		<data name="Checkout Cache Files">
+			<batch name="Checkout Cache files">
+				<command dir="tools_ng\script\util\BuildDept\GTA5_GEN9_BuildTool_V2\Batchfiles_Automation" cmd="Checkout_DLC_Cache_Files.bat" args="dev_gen9_sga mpSum2"/>
+			</batch>
+		</data>
+		<branch src="dev_gen9_sga" titleupdate="dev_gen9_sga" platform="Prospero">
+			<data name="Generate PS5 DLC Cache Files $(src)" packagename="$(src)">
+				<task name="Start SysTrayRFS" function="StartProcess" args="x:\gta5\tools_ng\bin\SysTrayRfs.exe"/>
+				<batch name="Generate PS5 mpSum2 Debug Cache">
+					<command dir="tools_ng\script\util\BuildDept\GTA5_GEN9_BuildTool_V2\Batchfiles_Automation" cmd="Run_PS5_dlc_cache.bat" args="bankrelease dev_gen9_sga X:\gta5_dlc\mpPacks\mpSum2/ mpSum2" />
+				</batch>
+				<batch name="Generate PS5 mpSum2 Release Cache">
+					<command dir="tools_ng\script\util\BuildDept\GTA5_GEN9_BuildTool_V2\Batchfiles_Automation" cmd="Run_PS5_dlc_cache.bat" args="release dev_gen9_sga X:\gta5_dlc\mpPacks\mpSum2/ mpSum2" />
+				</batch>
+			</data>
+		</branch>
+		<branch src="dev_gen9_sga" titleupdate="dev_gen9_sga" platform="Scarlett">
+			<data name="Generate XBSX DLC Cache Files $(src)" packagename="$(src)">
+				<task name="Start SysTrayRFS" function="StartProcess" args="x:\gta5\tools_ng\bin\SysTrayRfs.exe"/>
+				<batch name="Generate XBSX mpSum2 Debug Cache">
+					<command dir="tools_ng\script\util\BuildDept\GTA5_GEN9_BuildTool_V2\Batchfiles_Automation" cmd="Run_Scarlett_dlc_cache.bat" args="bankrelease_clang dev_gen9_sga X:\gta5_dlc\mpPacks\mpSum2/ mpSum2" />
+				</batch>
+				<batch name="Generate XBSX mpSum2 Release Cache">
+					<command dir="tools_ng\script\util\BuildDept\GTA5_GEN9_BuildTool_V2\Batchfiles_Automation" cmd="Run_Scarlett_dlc_cache.bat" args="release_clang dev_gen9_sga X:\gta5_dlc\mpPacks\mpSum2/ mpSum2" />
+				</batch>
+			</data>
+		</branch>
+	</continuous>
+</ProjectControl>

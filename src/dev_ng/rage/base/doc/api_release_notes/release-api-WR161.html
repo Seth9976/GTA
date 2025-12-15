@@ -1,0 +1,84 @@
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>No visible changes, but lots of stuff is different under the hood.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>You should now specify -platform={pc,xenon,psn} after the required parameters to specify the target platform at runtime.  Default is pc.<br><br>NOTE that code based on rorc (such as srorc) needs to be re-synched up.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>You should now call phSimulator::InitClass instead of phContactMgr::CreateSystemTasks, and you should call phSimulator::ShutdownTasks during shutdown.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Exposed the following xbox live session creation flags:<br>CREATE_MATCHMAKING_DISABLED<br>CREATE_PRESENCE_DISABLED<br>CREATE_INVITES_DISABLED<br>CREATE_JOIN_VIA_PRESENCE_DISABLED<br>CREATE_JOIN_IN_PROGRESS_DISABLED</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Removed three more configurations; loading time of large solutions should be slightly faster than before.  Note that eventually all __RSC-related symbols can go away, along with the other three XenonRSC* configurations, but we'll wait on that.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New class sysSharedHeap and new template sysSharedPtr; these transparently manage taking an object between PPU and SPU address spaces on PS3, and are no-ops on other platforms.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>scrThread::GetThread returns NULL as intended when passed an id of zero.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added rlAcheivementReader:ComputeBufferSize() to compute the size of the buffer required for reading achievements.<br><br>Added rlAchievementReader::GetAchievement() to retrieve a given achievement after successfully reading achievements from Live.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added initValue param to atStringHash().  Defaults to zero.  This can be used to initialize the key to a known value when computing the hash.  Useful for computing incremental hashes or when you might not want to compute the hash for an entire string all at once.  Also useful for resolving hash collisions - when a collision occurs, rehash the string using the previous hash as an initial value.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added void grmModel::SetGenerateModelBoundSpheres(bool enable).<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added variant of SendMessage that takes a netAddress instead of a rlPeerDescriptor.  Can be used to send a message to a peer with no established connection.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Removed fiDevice::Paging.  Added fiDevice::GetResourceInfo.  Note that an upcoming change will revise the header format of ALL rage resource files (allowing for split resources and compressed resources even as standalone files)<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>pgRscHeader structure is gone (shouldn't be used in higher-level code anyway).  New structure datResourceHeader should be used instead; note that "Size" member is now "TotalSize".  "Format" is now "Magic" and should equal datResourceHeader::c_MAGIC, not pgRscBuilder::CurrentFormatVersion.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added flags parameter to netConnection::RebindAddress() and netConnectionManager::RebindAddress().  The flags specify whether to rebind addresses on previously queued messages.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added rlXErrorMsg() - prints error messages resulting from XOnline* calls.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Incremented fragType resource version, since I just invalidated old resources.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New Module grrope and sample which draws rope  to demonstrate.</p>
+<!--END_BLOCK:API CHANGES-->

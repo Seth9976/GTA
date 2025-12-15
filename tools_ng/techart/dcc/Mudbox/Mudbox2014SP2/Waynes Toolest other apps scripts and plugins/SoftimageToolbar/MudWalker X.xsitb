@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+
+<xsi_file type="Shelf" xsi_version="11.0.525.0" syntax_version="1.0">
+   <shelf_view name="MudWalker X" clsid="{CFE90483-6A4D-4396-B8BA-4A332EC6BE1E}">
+      <definition maxinstances="10000" acceptfocus="true" private="false" defaultsize="0,100,200,300" cmdmap="{00000000-0000-0000-0000-000000000000}" supportedtypes="6" category=""></definition>
+      <tabs layout="top" active="MudWalker X">
+         <tab label="MudWalker X" type="toolbar">
+            <properties id="{3664D7FF-EB36-4A9E-91BA-29B75E38605B}" name="" display_preset_as_small="False" display_as_text_only="False"></properties>
+            <item type="scriptbutton" label="ReDucto" userheight="100" scriptengine="VBScript" tooltip="Start ReDucto">
+               <scripttext>&lt;![CDATA[startDir = Application.InstallationPath( siUserPath )
+bBlocking = false 		' We don't want the command prompt to freeze Softimage
+XSIUtils.LaunchProcess &quot;c:\MudboxTemp\ReDucto\ReDucto.exe&quot;, bBlocking, startDir  ]]&gt;</scripttext>
+            </item>
+            <item type="scriptbutton" label="MudWalker Import" userheight="30" scriptengine="VBScript" tooltip="MudWalker Import">
+               <scripttext>&lt;![CDATA[FBXImport( &quot;C:\MudboxTemp\OUTPUT.fbx&quot; )]]&gt;</scripttext>
+            </item>
+            <item type="scriptbutton" label="MudWalker Export" userheight="30" scriptengine="VBScript" tooltip="MudWalker Export">
+               <scripttext>&lt;![CDATA[FBXExport &quot;C:\MudboxTemp\OUTPUT.fbx&quot;]]&gt;</scripttext>
+            </item>
+            <item type="scriptbutton" label="Import OBJ" scriptengine="VBScript" tooltip="Import OBJ">
+               <scripttext>&lt;![CDATA[ObjImport &quot;C:\MudboxTemp\OUTPUT.obj&quot;, 1, 0, True, True, False, True]]&gt;</scripttext>
+            </item>
+            <item type="scriptbutton" label="Export OBJ" scriptengine="VBScript" tooltip="Export OBJ">
+               <scripttext>&lt;![CDATA[ObjExport &quot;C:\MudboxTemp\OUTPUT.obj&quot;, , , , , , , , , , 0, False, , , False]]&gt;</scripttext>
+            </item>
+         </tab>
+      </tabs>
+   </shelf_view>
+</xsi_file>

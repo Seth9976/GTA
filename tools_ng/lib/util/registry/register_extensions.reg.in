@@ -1,0 +1,432 @@
+Windows Registry Editor Version 5.00
+
+;--------------------------------------------------------------------------------
+; Cleanup old handlers
+;--------------------------------------------------------------------------------
+[-HKEY_CLASSES_ROOT\.ist]
+[-HKEY_CLASSES_ROOT\.rb]
+[-HKEY_CLASSES_ROOT\.rbw]
+[-HKEY_CLASSES_ROOT\.iad]
+[-HKEY_CLASSES_ROOT\.ibd]
+[-HKEY_CLASSES_ROOT\.ibn]
+[-HKEY_CLASSES_ROOT\.ibs]
+[-HKEY_CLASSES_ROOT\.idd]
+[-HKEY_CLASSES_ROOT\.ide]
+[-HKEY_CLASSES_ROOT\.idr]
+[-HKEY_CLASSES_ROOT\.ift]
+[-HKEY_CLASSES_ROOT\.ihm]
+[-HKEY_CLASSES_ROOT\.img]
+[-HKEY_CLASSES_ROOT\.ipd]
+[-HKEY_CLASSES_ROOT\.ipfl]
+[-HKEY_CLASSES_ROOT\.ipl]
+[-HKEY_CLASSES_ROOT\.isd]
+[-HKEY_CLASSES_ROOT\.itd]
+[-HKEY_CLASSES_ROOT\.icd]
+[-HKEY_CLASSES_ROOT\.ipm]
+[-HKEY_CLASSES_ROOT\.ied]
+[-HKEY_CLASSES_ROOT\rbFile]
+[-HKEY_CLASSES_ROOT\rbwFile]
+[-HKEY_CLASSES_ROOT\Folder\shell\convert]
+[-HKEY_CLASSES_ROOT\Folder\shell\convert_rave]
+[-HKEY_CLASSES_ROOT\Folder\shell\convert_rec]
+[-HKEY_CLASSES_ROOT\Rage.Packfile.GTA.AnimationDictionary]
+[-HKEY_CLASSES_ROOT\Rage.Packfile.GTA.BoundsDictionary]
+[-HKEY_CLASSES_ROOT\Rage.Packfile.GTA.Bounds]
+[-HKEY_CLASSES_ROOT\Rage.Packfile.GTA.Blendshape]
+[-HKEY_CLASSES_ROOT\Rage.Packfile.GTA.DrawableDictionary]
+[-HKEY_CLASSES_ROOT\Rage.Packfile.GTA.Drawable]
+[-HKEY_CLASSES_ROOT\Rage.Packfile.GTA.Fragment]
+[-HKEY_CLASSES_ROOT\Rage.Packfile.GTA.HTML]
+[-HKEY_CLASSES_ROOT\Rage.Packfile.GTA.PhysicsDictionary]
+[-HKEY_CLASSES_ROOT\Rage.Packfile.GTA.RMPTFXDictionary]
+[-HKEY_CLASSES_ROOT\Rage.Packfile.GTA.BlendshapeDictionary]
+[-HKEY_CLASSES_ROOT\Rage.Packfile.GTA.RMPTFXDictionary]
+[-HKEY_CLASSES_ROOT\Rage.Packfile.GTA.BlendshapeDictionary]
+[-HKEY_CLASSES_ROOT\Rage.Packfile.GTA.SpeedTree]
+[-HKEY_CLASSES_ROOT\Rage.Packfile.GTA.TextureDictionary]
+[-HKEY_CLASSES_ROOT\Rage.Packfile.GTA.ClipDictionary]
+[-HKEY_CLASSES_ROOT\Rage.Packfile.GTA.ParamMotionDictionary]
+[-HKEY_CLASSES_ROOT\Rage.Packfile.GTA.ExpressionsDictionary]
+[-HKEY_CLASSES_ROOT\Rage.Animation.Clip]
+[-HKEY_CLASSES_ROOT\Rage.Animation.Anim]
+[-HKEY_CLASSES_ROOT\Rage.Drawable.Mesh]
+[-HKEY_CLASSES_ROOT\Rage.Packfile.Generic]
+[-HKEY_CLASSES_ROOT\Rockstar.WinCDImage]
+[-HKEY_CLASSES_ROOT\RockstarGames.Binaryfile.Animation.Anim]
+[-HKEY_CLASSES_ROOT\RockstarGames.Binaryfile.Animation.Clip]
+[-HKEY_CLASSES_ROOT\RockstarGames.Binaryfile.Animation.Expression]
+[-HKEY_CLASSES_ROOT\RockstarGames.Binaryfile.CDImage]
+[-HKEY_CLASSES_ROOT\RockstarGames.Binaryfile.MoVENetworkFile]
+[-HKEY_CLASSES_ROOT\RockstarGames.Drawable.Mesh]
+[-HKEY_CLASSES_ROOT\RockstarGames.MemVisualizeRecording]
+[-HKEY_CLASSES_ROOT\RockstarGames.Packfile.AnimationDictionary]
+[-HKEY_CLASSES_ROOT\RockstarGames.Packfile.Blendshape]
+[-HKEY_CLASSES_ROOT\RockstarGames.Packfile.BlendshapeDictionary]
+[-HKEY_CLASSES_ROOT\RockstarGames.Packfile.Bounds]
+[-HKEY_CLASSES_ROOT\RockstarGames.Packfile.BoundsDictionary]
+[-HKEY_CLASSES_ROOT\RockstarGames.Packfile.ClipDictionary]
+[-HKEY_CLASSES_ROOT\RockstarGames.Packfile.Drawable]
+[-HKEY_CLASSES_ROOT\RockstarGames.Packfile.DrawableDictionary]
+[-HKEY_CLASSES_ROOT\RockstarGames.Packfile.ExpressionsDictionary]
+[-HKEY_CLASSES_ROOT\RockstarGames.Packfile.Fragment]
+[-HKEY_CLASSES_ROOT\RockstarGames.Packfile.Generic]
+[-HKEY_CLASSES_ROOT\RockstarGames.Packfile.HTML]
+[-HKEY_CLASSES_ROOT\RockstarGames.Packfile.ParamMotionDictionary]
+[-HKEY_CLASSES_ROOT\RockstarGames.Packfile.PhysicsDictionary]
+[-HKEY_CLASSES_ROOT\RockstarGames.Packfile.RMPTFXDictionary]
+[-HKEY_CLASSES_ROOT\RockstarGames.Textfile.IDEFile]
+[-HKEY_CLASSES_ROOT\RockstarGames.Textfile.IPLFile]
+[-HKEY_CLASSES_ROOT\RSN.IDEFile]
+[-HKEY_CLASSES_ROOT\RSN.IPLFile]
+[-HKEY_CLASSES_ROOT\RSN.CDImage]
+[-HKEY_CLASSES_ROOT\xmlfile\shell\convert2]
+
+;--------------------------------------------------------------------------------
+; Setup File Extensions
+;--------------------------------------------------------------------------------
+
+[HKEY_CLASSES_ROOT\.rpf]
+@="RockstarGames.Packfile.Generic"
+"PerceivedType"="Compressed"
+"Content Type"="application/rpf"
+
+[HKEY_CLASSES_ROOT\.clip]
+@="RockstarGames.Binaryfile.Animation.Clip"
+"PerceivedType"="Document"
+"Content Type"="application/octet-stream"
+
+[HKEY_CLASSES_ROOT\.anim]
+@="RockstarGames.Binaryfile.Animation.Anim"
+"PerceivedType"="Document"
+"Content Type"="application/octet-stream"
+
+[HKEY_CLASSES_ROOT\.expr]
+@="RockstarGames.Binaryfile.Animation.Expression"
+"PerceivedType"="Document"
+"Content Type"="application/octet-stream"
+
+[HKEY_CLASSES_ROOT\.mesh]
+@="RockstarGames.Binaryfile.Mesh"
+"PerceivedType"="Document"
+"Content Type"="application/octet-stream"
+
+[HKEY_CLASSES_ROOT\.meta]
+@="RockstarGames.Textfile.MetaFile"
+"PerceivedType"="Document"
+"Content Type"="application/xml"
+
+[HKEY_CLASSES_ROOT\.psc]
+@="RockstarGames.Textfile.MetaFileDefinitions"
+"PerceivedType"="Document"
+"Content Type"="application/xml"
+
+[HKEY_CLASSES_ROOT\.tcl]
+@="RockstarGames.Textfile.TextureTemplateLink"
+"PerceivedType"="Document"
+"Content Type"="application/xml"
+
+[HKEY_CLASSES_ROOT\.tcp]
+@="RockstarGames.Textfile.TextureTemplate"
+"PerceivedType"="Document"
+"Content Type"="application/xml"
+
+[HKEY_CLASSES_ROOT\.tcs]
+@="RockstarGames.Textfile.TextureSpecification"
+"PerceivedType"="Document"
+"Content Type"="application/xml"
+
+[HKEY_CLASSES_ROOT\.ulog]
+@="RockstarGames.Textfile.UniversalLogFile"
+"PerceivedType"="Document"
+"Content Type"="application/xml"
+
+[HKEY_CLASSES_ROOT\.ulogzip]
+@="RockstarGames.Zipfile.UniversalLogZipFile"
+"PerceivedType"="Compressed"
+"Content Type"="application/zip"
+
+[HKEY_CLASSES_ROOT\.mtf]
+@="RockstarGames.Binaryfile.MoVENetworkFile"
+"PerceivedType"="Document"
+"Content Type"="application/xml"
+
+[HKEY_CLASSES_ROOT\.prof]
+@="RockstarGames.RockyCapture"
+
+[HKEY_CLASSES_ROOT\.svz]
+@="RockstarGames.StreamingVisualizeRecording"
+
+[HKEY_CLASSES_ROOT\.mvz]
+@="RockstarGames.MemVisualizeRecording"
+
+;--------------------------------------------------------------------------------
+; Setup Program Handlers
+;--------------------------------------------------------------------------------
+
+;--------------------------------------------------------------------------------
+; RockstarGames.Packfile.Generic
+;--------------------------------------------------------------------------------
+
+[HKEY_CLASSES_ROOT\RockstarGames.Packfile.Generic]
+@="Rockstar Packfile Archive"
+
+[HKEY_CLASSES_ROOT\RockstarGames.Packfile.Generic\DefaultIcon]
+@="$(toolsbin)\rpfviewer\icons\rpf.ico"
+
+[HKEY_CLASSES_ROOT\RockstarGames.Packfile.Generic\shell]
+@="Open"
+
+[HKEY_CLASSES_ROOT\RockstarGames.Packfile.Generic\shell\Open]
+@="Open"
+
+[HKEY_CLASSES_ROOT\RockstarGames.Packfile.Generic\shell\Open\command]
+@="$(toolsbin)\rpfviewer\rpfviewer.exe $(arg)"
+
+[-HKEY_CLASSES_ROOT\RockstarGames.Packfile.Generic\shell\Convert]
+[-HKEY_CLASSES_ROOT\RockstarGames.Packfile.Generic\shell\ConvertToIMG]
+[-HKEY_CLASSES_ROOT\RockstarGames.Packfile.Generic\shell\OpenRO]
+
+;--------------------------------------------------------------------------------
+; RockstarGames.Textfile.MetaFile
+;--------------------------------------------------------------------------------
+
+[HKEY_CLASSES_ROOT\RockstarGames.Textfile.MetaFile]
+@="Rockstar Metadata File"
+
+[HKEY_CLASSES_ROOT\RockstarGames.Textfile.MetaFile\shell]
+@="Open"
+
+[HKEY_CLASSES_ROOT\RockstarGames.Textfile.MetaFile\shell\Open]
+@="Open"
+
+[HKEY_CLASSES_ROOT\RockstarGames.Textfile.MetaFile\shell\Open\command]
+@="$(toolsbin)\Workbench\Workbench.exe -meta $(arg)"
+
+[-HKEY_CLASSES_ROOT\RockstarGames.Textfile.MetaFile\shell\Convert]
+
+;--------------------------------------------------------------------------------
+; RockstarGames.Textfile.MetaFileDefinitions
+;--------------------------------------------------------------------------------
+
+[HKEY_CLASSES_ROOT\RockstarGames.Textfile.MetaFileDefinitions]
+@="Rockstar Metadata Definitions File"
+
+;--------------------------------------------------------------------------------
+; RockstarGames.Textfile.TextureTemplateLink
+;--------------------------------------------------------------------------------
+
+[HKEY_CLASSES_ROOT\RockstarGames.Textfile.TextureTemplateLink]
+@="Rockstar Texture Template"
+
+[HKEY_CLASSES_ROOT\RockstarGames.Textfile.TextureTemplateLink\shell]
+@="Open"
+
+[HKEY_CLASSES_ROOT\RockstarGames.Textfile.TextureTemplateLink\shell\Open]
+@="Open"
+
+[HKEY_CLASSES_ROOT\RockstarGames.Textfile.TextureTemplateLink\shell\Open\command]
+@="$(toolsbin)\Workbench\Workbench.exe -meta $(arg)"
+
+;--------------------------------------------------------------------------------
+; RockstarGames.Textfile.TextureTemplate
+;--------------------------------------------------------------------------------
+
+[HKEY_CLASSES_ROOT\RockstarGames.Textfile.TextureTemplate]
+@="Rockstar Texture Template"
+
+[HKEY_CLASSES_ROOT\RockstarGames.Textfile.TextureTemplate\shell]
+@="Open"
+
+[HKEY_CLASSES_ROOT\RockstarGames.Textfile.TextureTemplate\shell\Open]
+@="Open"
+
+[HKEY_CLASSES_ROOT\RockstarGames.Textfile.TextureTemplate\shell\Open\command]
+@="$(toolsbin)\Workbench\Workbench.exe -meta $(arg)"
+
+;--------------------------------------------------------------------------------
+; RockstarGames.Textfile.TextureSpecification
+;--------------------------------------------------------------------------------
+
+[HKEY_CLASSES_ROOT\RockstarGames.Textfile.TextureSpecification]
+@="Rockstar Texture Template"
+
+[HKEY_CLASSES_ROOT\RockstarGames.Textfile.TextureSpecification\shell]
+@="Open"
+
+[HKEY_CLASSES_ROOT\RockstarGames.Textfile.TextureSpecification\shell\Open]
+@="Open"
+
+[HKEY_CLASSES_ROOT\RockstarGames.Textfile.TextureSpecification\shell\Open\command]
+@="$(toolsbin)\Workbench\Workbench.exe -meta $(arg)"
+
+;--------------------------------------------------------------------------------
+; RockstarGames.Binaryfile.Animation.Clip
+;--------------------------------------------------------------------------------
+
+[HKEY_CLASSES_ROOT\RockstarGames.Binaryfile.Animation.Clip]
+@="Rockstar Clip File"
+
+[HKEY_CLASSES_ROOT\RockstarGames.Binaryfile.Animation.Clip\shell]
+@="Dump"
+
+[HKEY_CLASSES_ROOT\RockstarGames.Binaryfile.Animation.Clip\shell\Dump]
+@="ClipDump"
+
+[HKEY_CLASSES_ROOT\RockstarGames.Binaryfile.Animation.Clip\shell\Dump\command]
+@="$(toolsbin)\anim\clipdump.bat $(arg)"
+
+
+;--------------------------------------------------------------------------------
+; RockstarGames.Binaryfile.Animation.Anim
+;--------------------------------------------------------------------------------
+
+[HKEY_CLASSES_ROOT\RockstarGames.Binaryfile.Animation.Anim]
+@="Rockstar Animation File"
+
+[HKEY_CLASSES_ROOT\RockstarGames.Binaryfile.Animation.Anim\shell]
+@="Dump"
+
+[HKEY_CLASSES_ROOT\RockstarGames.Binaryfile.Animation.Anim\shell\Dump]
+@="AnimDump"
+
+[HKEY_CLASSES_ROOT\RockstarGames.Binaryfile.Animation.Anim\shell\Dump\command]
+@="$(toolsbin)\anim\animdump.bat $(arg)"
+
+[HKEY_CLASSES_ROOT\RockstarGames.Binaryfile.Animation.Anim\shell\Additive]
+@="AnimAdditive"
+
+[HKEY_CLASSES_ROOT\RockstarGames.Binaryfile.Animation.Anim\shell\Additive\command]
+@="$(toolsbin)\anim\makeadditive.bat $(arg)"
+
+;--------------------------------------------------------------------------------
+; RockstarGames.Binaryfile.Animation.Expression
+;--------------------------------------------------------------------------------
+
+[HKEY_CLASSES_ROOT\RockstarGames.Binaryfile.Animation.Expression]
+@="Rockstar Expression File"
+
+[HKEY_CLASSES_ROOT\RockstarGames.Binaryfile.Animation.Expression\shell]
+@="Dump"
+
+[HKEY_CLASSES_ROOT\RockstarGames.Binaryfile.Animation.Expression\shell\Dump]
+@="ExpressionDump"
+
+[HKEY_CLASSES_ROOT\RockstarGames.Binaryfile.Animation.Expression\shell\Dump\command]
+@="$(toolsbin)\anim\expressionsdump.bat $(arg)"
+
+
+;--------------------------------------------------------------------------------
+; RockstarGames.Binaryfile.Mesh
+;--------------------------------------------------------------------------------
+
+[HKEY_CLASSES_ROOT\RockstarGames.Binaryfile.Mesh]
+@="Rockstar Mesh File"
+
+[HKEY_CLASSES_ROOT\RockstarGames.Binaryfile.Mesh\shell]
+@="Open"
+
+[HKEY_CLASSES_ROOT\RockstarGames.Binaryfile.Mesh\shell\Open\command]
+@="$(toolsbin)\demesh_view.exe $(arg)"
+
+;--------------------------------------------------------------------------------
+; RockstarGames.RockyCapture
+;--------------------------------------------------------------------------------
+
+[HKEY_CLASSES_ROOT\RockstarGames.RockyCapture]
+@="Rocky Performance Capture"
+
+[HKEY_CLASSES_ROOT\RockstarGames.RockyCapture\shell]
+@="Rocky"
+
+[HKEY_CLASSES_ROOT\RockstarGames.RockyCapture\shell\Rocky]
+@="Rocky"
+
+[HKEY_CLASSES_ROOT\RockstarGames.RockyCapture\shell\Rocky\command]
+@="$(toolsbin)\RockyProfiler\RockyProfiler.exe $(arg)"
+
+;--------------------------------------------------------------------------------
+; RockstarGames.Textfile.UniversalLogFile
+;--------------------------------------------------------------------------------
+
+[HKEY_CLASSES_ROOT\RockstarGames.Textfile.UniversalLogFile]
+@="Universal Log File"
+
+[HKEY_CLASSES_ROOT\RockstarGames.Textfile.UniversalLogFile\DefaultIcon]
+@="$(toolsbin)\UniversalLogViewer\uLog32.ico"
+
+[HKEY_CLASSES_ROOT\RockstarGames.Textfile.UniversalLogFile\shell]
+@="Open"
+
+[HKEY_CLASSES_ROOT\RockstarGames.Textfile.UniversalLogFile\shell\Open]
+@="Open"
+
+[HKEY_CLASSES_ROOT\RockstarGames.Textfile.UniversalLogFile\shell\Open\command]
+@="$(toolsbin)\UniversalLogViewer\UniversalLogViewer.exe $(arg)"
+
+;--------------------------------------------------------------------------------
+; RockstarGames.Zipfile.UniversalLogZipFile
+;--------------------------------------------------------------------------------
+
+[HKEY_CLASSES_ROOT\RockstarGames.Zipfile.UniversalLogZipFile]
+@="Universal Log Zip File"
+
+[HKEY_CLASSES_ROOT\RockstarGames.Zipfile.UniversalLogZipFile\DefaultIcon]
+@="$(toolsbin)\UniversalLogViewer\uLog32.ico"
+
+[HKEY_CLASSES_ROOT\RockstarGames.Zipfile.UniversalLogZipFile\shell]
+@="Open"
+
+[HKEY_CLASSES_ROOT\RockstarGames.Zipfile.UniversalLogZipFile\shell\Open]
+@="Open"
+
+[HKEY_CLASSES_ROOT\RockstarGames.Zipfile.UniversalLogZipFile\shell\Open\command]
+@="$(toolsbin)\UniversalLogViewer\UniversalLogViewer.exe $(arg)"
+
+;--------------------------------------------------------------------------------
+; RockstarGames.Binaryfile.MoVENetworkFile
+;--------------------------------------------------------------------------------
+
+[HKEY_CLASSES_ROOT\RockstarGames.Binaryfile.MoVENetworkFile]
+@="MoVE Network File"
+
+[HKEY_CLASSES_ROOT\RockstarGames.Binaryfile.MoVENetworkFile\shell]
+@="Open"
+
+[HKEY_CLASSES_ROOT\RockstarGames.Binaryfile.MoVENetworkFile\shell\Open]
+@="Open"
+
+[HKEY_CLASSES_ROOT\RockstarGames.Binaryfile.MoVENetworkFile\shell\Open\command]
+@="$(toolsbin)\MoVE\tool\Move.exe $(arg)"
+
+;--------------------------------------------------------------------------------
+; RockstarGames.StreamingVisualizeRecording
+;--------------------------------------------------------------------------------
+
+[HKEY_CLASSES_ROOT\RockstarGames.StreamingVisualizeRecording]
+@="StreamingVisualize Recording"
+
+[HKEY_CLASSES_ROOT\RockstarGames.StreamingVisualizeRecording\shell]
+@="Open"
+
+[HKEY_CLASSES_ROOT\RockstarGames.StreamingVisualizeRecording\shell\Open]
+@="Open"
+
+[HKEY_CLASSES_ROOT\RockstarGames.StreamingVisualizeRecording\shell\Open\command]
+@="$(toolsbin)\StreamingVisualize\memvisualize.exe $(arg)"
+
+;--------------------------------------------------------------------------------
+; RockstarGames.MemVisualizeRecording
+;--------------------------------------------------------------------------------
+
+[HKEY_CLASSES_ROOT\RockstarGames.MemVisualizeRecording]
+@="MemVisualize Recording"
+
+[HKEY_CLASSES_ROOT\RockstarGames.MemVisualizeRecording\shell]
+@="Open"
+
+[HKEY_CLASSES_ROOT\RockstarGames.MemVisualizeRecording\shell\Open]
+@="Open"
+
+[HKEY_CLASSES_ROOT\RockstarGames.MemVisualizeRecording\shell\Open\command]
+@="$(toolsbin)\MemVisualize\memvisualize.exe $(arg)"
+

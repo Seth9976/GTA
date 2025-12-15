@@ -1,0 +1,16 @@
+<tasks xmlns:cb="urn:ccnet.config.builder">
+	<exec xmlns:cb="urn:ccnet.config.builder">
+		<executable>ruby</executable>
+		<buildArgs>$(RS_TOOLSROOT)\lib\util\perforce\p4_sync.rb $(toolp4root)/...#head</buildArgs>
+		<abortOnFail>false</abortOnFail>
+		<description>Syncing Tools</description>
+	</exec>
+			
+	<exec 	executable="$(RS_TOOLSBIN)\ReportGenerator\ReportGenerator.exe" 
+			buildArgs="--level $(main_level) --reports NightlyExportStatReport,ComparativeExportStatsReport --nopopups --outputdir $(RS_ASSETS)\reports\exports --p4edit --p4submit --cldesc &quot;Nightly map export stats&quot; --skiplevelload"
+			baseDirectory="$(base_dir)\$(game)"  
+			description="Running gamestats_mapexportstats.bat"
+			abortOnFail="true"			
+			buildTimeoutSeconds="600" />
+</tasks>
+

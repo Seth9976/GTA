@@ -1,0 +1,87 @@
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New command-line switch -safelevel.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>navBuildMesh::SelectDisconnectedRegions() now takes an optional pointer to another mesh. Polygons that touch that mesh and everything they connect to will always be kept even if the area isn't above the normal threshold.<br><br>
+<br>
+<br>
+</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>void Quaternion::Slerp(float, const Quaternion &);  [ADDED]<br>void Quaternion::SlerpNear(float, const Quaternion &);  [ADDED]<br>void Quaternion::SlerpNear(float, const Quaternion &, const Quaternion &);  [ADDED]</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>crAnimation::AnimExists [REMOVED]<br>crAnimation::GetProjectFlags [ADDED]<br>crAnimation::SetProjectFlags [ADDED]</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>XAPFile::MatchGlobalSettings()<br>XAPFile::FindWaveBank()<br>XAPFile::FindSoundBank()<br>XAPFile::AppendWaveBank()<br>XAPFile::AppendSoundBank()<br>XAPFile::CreateWaveBank()<br>XAPFile::CreateSoundBank()<br>XAPFile::ReplaceWaveBank()<br>XAPFile::ReplaceSoundBank()<br>XAPFile::WriteWaveBank()<br>XAPFile::WriteSoundBank()<br>XAPFile::WriteGlobalSettings()<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>MatchGlobalSettings()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>static void* BeginStream(const char *filename,pgStreamerInfo &outInfo,void *dest = NULL,size_t destSize = 0);<br>static void *ContinueStream(pgStreamerInfo &inoutInfo,void *dest = NULL,size_t destSize = 0);<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p> XAPFile::MatchGlobalSettings() requires only an XAPFile* now.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>* added mshRangeArray::GetCount()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>XAPFile::AppendXapWaveBank()<br>XAPFile::AppendXapSoundBank()<br>XAPFile::ReplaceXapWaveBank()<br>XAPFile::ReplaceXapSoundBank()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>These functions are now const:<br>- fragInst::GetBounds()<br>- fragInst::GetGuid()<br>- fragInst::GetOrgPos()<br>- fragInst::GetPackedEulers()<br><br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>CopyFile()<br>CopyXapFile()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>bool IsPointOnSeg(const Vector3& point1, const Vector3& point2, const Vector3& testPoint, const float fTollerance = SMALL_FLOAT);<br>// PURPOSE: Detect if a point is on a line segment.<br>// PARAMS:<br>//	point1 - The beginning of the line segment.<br>//	point2 - The end of the line segment.<br>//	testPoint - The point to test<br>// RETURN: true if the given point is on the line segment, false otherwise.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>phLevelBase::Iterator::SetIterationType is now deprecated. If you were calling SetIterationType(ITERATIONTYPE_INPLACE), you can just delete that call completely. If you were calling SetIterationType(ITERATIONTYPE_CACHED), then create an atArray&lt;u16&gt; and pass it into GetAllLevelIndices and use the atArray's iteration mechanisms.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Changed netMessage::DELIVER_* flags to netMessage::SEND_*.<br><br>Added netMessage::SEND_IMMEDIATE.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>navSpaceSubgrid::GetChunk() is now public.<br><br>This is a list of functions in navSpaceSubgrid that were removed, together with the new way of accessing the same information:<br>CellEnabledGet() -&gt; GetChunk().CellEnabledGet()<br>FindExternalLinkIndex() -&gt; GetChunk().FindExternalLinkIndex()<br>GetChunkConnectedCell()	-&gt; GetChunk().GetConnectedCell()<br>GetChunkConnectedCellsNum() -&gt; GetChunk().GetNumConnectedCells()<br>GetChunkOffsets()	-&gt; GetChunk().GetOffsetX() and GetChunk().GetOffsetZ()<br>GetChunkSizeX() -&gt; GetChunk().GetSizeX()<br>GetChunkSizeY() -&gt; GetChunk().GetSizeY()<br>GetExternallyLinkedChunk() -&gt; GetChunk().GetExternallyLinkedChunk()<br>GetNumExternalLinks() -&gt; GetChunk().GetnumExternalLinks()<br>GetParentNode() -&gt; GetChunk().GetParentNode()<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>phLevelBase::Iterator no longer has GetCullObject(), now anyplace that was calling that should just operate on the iterator directly. For example, iterator.GetCullObject().InitCull_All() should become iterator.InitCull_All().</p>
+<!--END_BLOCK:API CHANGES-->

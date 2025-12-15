@@ -1,0 +1,51 @@
+<Objects>
+  <InteriorRoom name="hei_generic_bank_dlc_Bank_main">
+    <RoomName>Bank_main</RoomName>
+    <ReverbSmall>0.30000000</ReverbSmall>
+    <ReverbMedium>0.000000</ReverbMedium>
+    <ReverbLarge>0.000000</ReverbLarge>
+    <RoomToneSound>ROOM_TONES_PALETO_BANK</RoomToneSound>
+    <ExteriorAudibility>0.1</ExteriorAudibility>
+    <NonMarkedPortalOcclusion>0.75</NonMarkedPortalOcclusion>
+    <DistanceFromPortalForOcclusion>5</DistanceFromPortalForOcclusion>
+    <DistanceFromPortalFadeDistance>8</DistanceFromPortalFadeDistance>
+    <Description>
+    </Description>
+  </InteriorRoom>
+  <InteriorRoom name="hei_generic_bank_dlc_bankvault">
+    <RoomName>bankvault</RoomName>
+    <ReverbSmall>0.60000000</ReverbSmall>
+    <ReverbMedium>0.20000000</ReverbMedium>
+    <ReverbLarge>0.000000</ReverbLarge>
+    <RoomToneSound>ROOM_TONES_POLICE_STATION_ARMOURY</RoomToneSound>
+    <ExteriorAudibility>0</ExteriorAudibility>
+    <NonMarkedPortalOcclusion>1</NonMarkedPortalOcclusion>
+    <DistanceFromPortalForOcclusion>5</DistanceFromPortalForOcclusion>
+    <DistanceFromPortalFadeDistance>5</DistanceFromPortalFadeDistance>
+  </InteriorRoom>
+  <InteriorRoom name="hei_generic_bank_dlc_bankinbetween">
+    <RoomName>bankinbetween</RoomName>
+    <ReverbSmall>0.30000000</ReverbSmall>
+    <ReverbMedium>0.000000</ReverbMedium>
+    <ReverbLarge>0.000000</ReverbLarge>
+    <RoomToneSound>ROOM_TONES_PALETO_BANK</RoomToneSound>
+    <ExteriorAudibility>0</ExteriorAudibility>
+    <RoomOcclusionDamping>0</RoomOcclusionDamping>
+    <NonMarkedPortalOcclusion>1</NonMarkedPortalOcclusion>
+    <DistanceFromPortalForOcclusion>5</DistanceFromPortalForOcclusion>
+    <DistanceFromPortalFadeDistance>5</DistanceFromPortalFadeDistance>
+    <Description>
+    </Description>
+  </InteriorRoom>
+  <InteriorSettings name="hei_generic_bank_dlc">
+    <Room>
+      <Ref>hei_generic_bank_dlc_Bank_main</Ref>
+    </Room>
+    <Room>
+      <Ref>hei_generic_bank_dlc_bankvault</Ref>
+    </Room>
+    <Room>
+      <Ref>hei_generic_bank_dlc_bankinbetween</Ref>
+    </Room>
+  </InteriorSettings>
+</Objects>

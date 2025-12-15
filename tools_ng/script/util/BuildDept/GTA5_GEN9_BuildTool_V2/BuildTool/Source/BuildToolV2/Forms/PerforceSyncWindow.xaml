@@ -1,0 +1,22 @@
+﻿
+    <rsg:RsMainWindow x:Class="BuildToolV2.PerforceSyncWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:rsg="http://schemas.rockstargames.com/2013/xaml/editor"
+        Title="Syncing" Height="200" Width="294" ResizeMode="NoResize" WindowStyle="None" WindowStartupLocation="Manual" CanMaximiseWindow="False" CanMinimiseWindow="False" ShowMainMenu="False" ShowStatusBar="False" ShowToolBarTray="False" ShowActivated="False" Loaded="Window_Loaded" CanCloseWindowWithButton="False" ShowInTaskbar="False">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <Canvas Grid.ColumnSpan="2">
+            <Label Canvas.Left="51" Canvas.Top="73" VerticalAlignment="Center" HorizontalAlignment="Center">syncing</Label>
+            <Label x:Name="AnimatedDot" Canvas.Left="155" Canvas.Top="74" VerticalAlignment="Center" HorizontalAlignment="Center"></Label>
+            <Label x:Name="BranchLabel" Canvas.Top="10" VerticalAlignment="Center" HorizontalAlignment="Center" Height="58" Width="278" Canvas.Left="5">
+                <TextBlock Name="Branch" TextWrapping="WrapWithOverflow" TextAlignment="Center" Height="48" Width="268">BranchLabel</TextBlock>
+            </Label>
+            <ProgressBar Name="P4ProgressBar" Height="10" Canvas.Left="106" Canvas.Top="84" Width="143" IsIndeterminate="True"/>
+            <Button Name="BTN_P4SyncCancel" Click="P4SyncCancel_OnClick" Visibility="Hidden" Content="Cancel" Width="75" Canvas.Left="106" Canvas.Top="126"/>
+        </Canvas>
+    </Grid>
+</rsg:RsMainWindow>

@@ -1,0 +1,18 @@
+﻿<rsg:RsWindow x:Class="RSG.Text.View.RenameWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:rsg="http://schemas.rockstargames.com/2013/xaml/editor"
+        Title="RenameWIndow"
+        WindowStartupLocation="CenterOwner"
+        Width="600"
+        Height="150">
+    <Grid>
+        <DockPanel LastChildFill="False">
+            <TextBox DockPanel.Dock="Top" Name="ResultTextBox" Margin="30,30,30,10"/>
+            <DockPanel DockPanel.Dock="Bottom" LastChildFill="False">
+                <Button DockPanel.Dock="Right" Width="100" Margin="0,0,10,10" IsCancel="True">Cancel</Button>
+                <Button DockPanel.Dock="Right" Width="100" Margin="0,0,10,10" Click="Ok_Click" IsDefault="True">Ok</Button>        
+            </DockPanel>
+        </DockPanel>
+    </Grid>
+</rsg:RsWindow>

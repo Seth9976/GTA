@@ -1,0 +1,1 @@
+spu-lv2-gcc -I ../../src -I .. -include ../../../../rage/base/src/forceinclude/spu_debug.h sample_task_spu.cpp ../../src/diag/assert_spu.cpp ../../src/diag/output_spu.cpp ../../src/diag/printf_spu.cpp ../../src/system/taskserver_spu.cpp ../../src/system/main_spu.cpp -Wno-multichar -llv2spu -o /t/rage/assets/sample_task_spu.elf

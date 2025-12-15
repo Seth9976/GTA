@@ -1,0 +1,172 @@
+<!DOCTYPE cruisecontrol [
+	<!ENTITY base SYSTEM "file:..\..\general\base.xml">
+	<!ENTITY globals SYSTEM "file:..\shared\globals.xml">
+	<!ENTITY standardEmails SYSTEM "file:..\..\general\standardemails.xml" >
+	<!ENTITY buildMasters SYSTEM "file:..\shared\buildmasters.xml" >
+	<!ENTITY emailer SYSTEM "file:..\shared\emailer.xml" >
+	<!ENTITY toolsBuild SYSTEM "file:ToolsBuild.dtd" >
+	<!ENTITY toolsClean SYSTEM "file:ToolsClean.dtd" >
+	<!ENTITY maintenance SYSTEM "file:Maintenance.dtd" >
+	<!ENTITY reboot SYSTEM "file:..\shared\Reboot.dtd" >
+]>
+
+<cruisecontrol xmlns:cb="urn:ccnet.config.builder">
+
+	&base;
+	&globals;
+	
+	<cb:define queueName="ToolsTesterQueue"/>
+	<cb:define subProjectName="Tools"/>
+	<cb:define buildDir="$(ccToolsBase)\$(projectName)\$(subProjectName)"/>
+	
+	<cb:scope		
+		triggersFile="$(sharedDir)\triggers.xml"
+		sourceControlFile="$(sharedDir)\sourcecontrol.xml"
+		
+		branch="Dev"
+        perforceRagePrefix="//rage/dev/rage"
+        rageassetsPrefix="//rageassets/dev"
+		
+		perforcePort="$(ragep4port)"
+		perforceUser="$(ragep4user)"
+		perforceClient="$(ragep4client)"
+		
+		rageDir="$(RAGE_DIR))"
+		
+		assetTree="t:\assets"
+		assetRootDir="$(assetTree)\$(branch)"
+
+		autoGetSource="true"
+
+		artifactsDir="$(buildDir)"
+		projectFile="$(sharedDir)\generic_build.proj"
+	>
+			<!-- Main Tools Dev -->
+		  <cb:scope 
+					projectFullName="$(projectName) $(subProjectName) $(branch)"
+					webURLDir="$(projectName)+$(subProjectName)+$(branch)"
+					queuePriority="3"
+					importProjectFile="$(buildDir)\build_tools.targets"
+					taskTargets="SyncBuildDeploy"
+					labelPrefix="Rage-Tools-Dev-$(versionLabel)"
+			>
+			&toolsBuild;
+		  </cb:scope>
+		  
+			<!-- Main Tools Clean -->
+		  <cb:scope 
+					projectFullName="$(projectName) $(subProjectName) $(branch) Clean"
+					webURLDir="$(projectName)+$(subProjectName)+$(branch)+Clean"
+					importProjectFile="$(buildDir)\build_tools.targets"
+					>
+			&toolsClean;
+		  </cb:scope>
+		  
+		 <!-- Audio Tools Dev -->
+		<cb:scope 
+				projectFullName="$(projectName) Audio $(subProjectName) $(branch)"
+				webURLDir="$(projectName)+Audio+$(subProjectName)+$(branch)"
+				queuePriority="3"
+				importProjectFile="$(buildDir)\build_audio_tools.targets"
+				taskTargets="SyncBuild"
+				labelPrefix="Rage-Audio-Tools-Dev-$(versionLabel)"
+		>
+			&toolsBuild;
+		</cb:scope>
+
+		<!-- Audio Tools Clean -->
+		<cb:scope 
+				projectFullName="$(projectName) Audio $(subProjectName) $(branch) Clean"
+				webURLDir="$(projectName)+Audio+$(subProjectName)+$(branch)+Clean"
+				importProjectFile="$(buildDir)\build_audio_tools.targets"
+		>
+			&toolsClean;
+		</cb:scope>
+		
+		<!-- Maintenance -->
+		<cb:scope 
+				projectFullName="$(projectName) $(subProjectName) Maintenance"
+				webURLDir="$(projectName)+$(subProjectName)+Maintenance"
+				projectFile="$(buildDir)\maintenance.proj"
+				standardEmailsFile="$(general_include_dir)\standardemails.xml"
+			>
+			&maintenance;
+		</cb:scope>
+		
+		<!-- Reboot -->
+		<cb:scope computerName="SANB-RG-TOOL1">
+			&reboot;
+		</cb:scope>
+		
+	</cb:scope>
+	
+	<cb:scope					
+		triggersFile="$(sharedDir)\triggers.xml"
+		sourceControlFile="$(sharedDir)\sourcecontrol.xml"
+		
+		branch="Release"
+		
+		perforcePort="$(ragep4server)"
+		perforceUser="$(ragep4user)"
+		perforceClient="$(ragep4client)"
+		
+        perforceRagePrefix="//rage/$(branch)/rage"
+        perforcePS3SDKPrefix="//ps3sdk/dev/usr/local/300_001/cell"
+        rageassetsPrefix="//rageassets/$(branch)"
+		
+		rootDir="c:\soft"
+		rageDir="$(rootDir)\$(branch)\$(projectName)"
+		
+		assetTree="t:\assets"
+		assetRootDir="$(assetTree)\$(branch)"
+		
+		queueName="ToolsTesterQueue"
+		autoGetSource="true"
+		artifactsDir="$(workingDir)"
+		projectFile="$(sharedDir)\generic_build.proj"
+	>
+			<!-- Main Tools Release -->
+		  <cb:scope 
+					projectFullName="$(projectName) $(subProjectName) $(branch)"
+					webURLDir="$(projectName)+$(subProjectName)+$(branch)"
+					queuePriority="3"
+					importProjectFile="$(buildDir)\build_tools.targets"
+					taskTargets="SyncBuildDeploy"
+					labelPrefix="Rage-Tools-Dev-$(versionLabel)"
+			>
+			&toolsBuild;
+		  </cb:scope>
+		  
+			<!-- Main Tools Clean -->
+		  <cb:scope 
+					projectFullName="$(projectName) $(subProjectName) $(branch) Clean"
+					webURLDir="$(projectName)+$(subProjectName)+$(branch)+Clean"
+					importProjectFile="$(buildDir)\build_tools.targets"
+					>
+			&toolsClean;
+		  </cb:scope>
+
+		  
+		 <!-- Audio Tools Release --> 
+		 <cb:scope 
+				projectFullName="$(projectName) Audio $(subProjectName) $(branch)"
+				webURLDir="$(projectName)+Audio+$(subProjectName)+$(branch)"
+				queuePriority="3"
+				importProjectFile="$(buildDir)\build_audio_tools.targets"
+				taskTargets="SyncBuild"
+				labelPrefix="Rage-Audio-Tools-Dev-$(versionLabel)"
+		>
+			&toolsBuild;
+		</cb:scope>
+
+		<!-- Audio Tools Release Clean -->
+		<cb:scope 
+				projectFullName="$(projectName) Audio $(subProjectName) $(branch) Clean"
+				webURLDir="$(projectName)+Audio+$(subProjectName)+$(branch)+Clean"
+				importProjectFile="$(buildDir)\build_audio_tools.targets"
+		>
+			&toolsClean;
+		</cb:scope>
+	</cb:scope>
+
+</cruisecontrol>

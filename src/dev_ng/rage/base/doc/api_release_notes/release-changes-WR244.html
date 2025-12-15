@@ -1,0 +1,394 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR244 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.2900.3157" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Michael Erickson<BR><B>Sent:</B> Thursday, August 30, 2007 
+5:54 PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> 
+RAGE - WR244 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P><FONT face="Times New Roman">RAGE users,</FONT> </P>
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the WR243 release of RAGE.&nbsp; 
+</FONT><BR><FONT face="Times New Roman" color=#000000>This list is intended to 
+capture changes that end-users of Rage should be aware of – e.g. changes to 
+</FONT><BR><FONT face="Times New Roman" color=#000000>API, functionality, module 
+structure, resource versions, command-lines, code semantics, supported external 
+tools,</FONT><FONT face="Times New Roman" color=#0000ff></FONT> <FONT 
+face="Times New Roman" color=#000000>etc.&nbsp; </FONT></P>
+<P><FONT 
+face="Times New Roman">_____________________________________________</FONT> </P>
+<P><B><FONT face=Arial color=#0000ff>Miscellaneous</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([112656]&nbsp; chm pa_suite plugin 
+  sqldrivers) Added PASuite 1.3.0. The only thing the installer really does for 
+  you is install start menu items for the executable, which is easy enough to do 
+  yourself via a desktop shortcut.</FONT> 
+  <LI><FONT face="Times New Roman">([112894]&nbsp; system)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/112890?ac=10"><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>112890</FONT></U></B></A><B><U></U></B><U></U><U></U> 
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 112890 by 
+    rmack@RMACK2-mc4 on 2007/08/24 17:39:35</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Add a critical section lock 
+      to sysMemSimpleAllocator::GetLargestAvailableBlock().</FONT> 
+    <BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tools</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([112663]&nbsp; 
+  rageMayaConvexDecomposition)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">added undo-redo</FONT> 
+    <LI><FONT face="Times New Roman">fixed some grouping bugs, and created a 
+    whole heap of new ones</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Vector</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([112759]&nbsp; sample_vector 
+  vectormath)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Latest revision. Added: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">HLSL-style class definitions. </FONT>
+      <LI><FONT face="Times New Roman">Unit testing (not yet using QA* system, 
+      only Asssert(0)'s). </FONT>
+      <LI><FONT face="Times New Roman">Exposed 2-vector permute ops (lots!) for 
+      all platforms.</FONT> 
+      <LI><FONT face="Times New Roman">Exposed bounds compare Altivec 
+      instruction.</FONT> <BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Graphics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([112621]&nbsp; grcore) Enable seperate alpha 
+  blending if we pass in different blend ops/factors for rgb/a</FONT> 
+  <LI><FONT face="Times New Roman">([112710]&nbsp; grcore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Reinstate 
+    grcState::SetBlendFactorConstant</FONT> 
+    <LI><FONT face="Times New Roman">Added 
+    grcState::GetBlendFactorConstant</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Parser</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([113156]&nbsp; sample_parser parser 
+  parCodeGen)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">USER INTERFACE CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Vector Widgets are now created for Vector 
+      data types instead of Sliders. </FONT>
+      <LI><FONT face="Times New Roman">Matrix Widgets are now created for Matrix 
+      data types. </FONT>
+      <LI><FONT face="Times New Roman">Added the "init", "min", "max", and 
+      "step" optional attributes to the structdef definition for matrices. With 
+      "init", specify up to 16 comma-separated values for Matrix44 and up to 12 
+      values for Matrix34. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">CODE CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Changed the 
+      parBuildWidgetsVisitor::VectorMember function to create Vector widgets 
+      when encountering the VECTOR2, VECTOR3, and VECTOR4 parMember types. 
+      </FONT>
+      <LI><FONT face="Times New Roman">Overrode the 
+      parBuildWidgetsVisitor::MatrixMember function to create Matrix widgets 
+      when encountering the MATRIX34 and MATRIX44 parMemberTypes. </FONT>
+      <LI><FONT face="Times New Roman">Added members to the 
+      parMemberMatrix::Data struct to store the init, min, max, and step data. 
+      </FONT>
+      <LI><FONT face="Times New Roman">Changed the parInitVisitor::MatrixMember 
+      function to initialize the matrices from the new fields in 
+      parMemberMatrix::Data.</FONT> 
+      <LI><FONT face="Times New Roman">Modified ParCodeGen to handle init, min, 
+      max, and step attributes for matrices.</FONT> 
+<BR><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>RAG and Bank</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([112819]&nbsp; sample_bank rag ragCore 
+  ragWidgets)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">NEW FEATURES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">At startup, remember items in Single 
+      Widget Views and Favorites Views that we don't find by the first frame of 
+      the game. A temporary widget will be put in its place. If they show up 
+      later, the placeholder is replaced with the actual widget, and vice versa 
+      if a real widget is destroyed. </FONT>
+      <LI><FONT face="Times New Roman">All native TTY Windows (Output, Warnings, 
+      Errors, and Script) can now be closed (they actually get hidden). Use the 
+      Output menu to view them again. </FONT>
+      <LI><FONT face="Times New Roman">Every other window,<I> when docked</I>, 
+      has an option menu next to the X to close the window. Opens a drop-down 
+      menu that allows you to specify what happens when you close the window: 
+      hide it or dispose of it completely. Each window type has their own 
+      default setting: </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman">* Favorite: hidden. </FONT>
+        <LI><FONT face="Times New Roman">* Bank View 1: hidden. Every Bank View 
+        after that: disposed. </FONT>
+        <LI><FONT face="Times New Roman">* Single Widget Views: disposed. 
+</FONT>
+        <LI><FONT face="Times New Roman">* User-created TTY Windows: 
+        hidden.</FONT> </LI></UL>
+      <LI><FONT face="Times New Roman">For everything that is hidden, use the 
+      Window menu to view them again.</FONT> </LI></UL>
+    <LI><B><FONT face="Times New Roman">USER INTERFACE CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added a Find button to the Find View. 
+      </FONT>
+      <LI><FONT face="Times New Roman">Executing a search on the Find View will 
+      put the combo box in focus and highlight its text for ease of use.</FONT> 
+      <LI><FONT face="Times New Roman">On the Find View, when searhing with 
+      Match Whole Word, the results are no longer limited by the entire 
+      widget/group name. This means a search of "dynamic" will yield 
+      widgets/groups with names such as "dynamic widget", "dynamic.widget", and 
+      "dynamic_widget".</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([113048]&nbsp; ragUi)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">NEW FEATURES</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">The component labels (X, Y, Z, and W) of 
+      the Vector and Matrix widgets now act like the button on the Slider 
+      widget: put the mouse over it, click and drag left/right to 
+      decrease/increase the value. Note: when the NumericUpDown has focus on any 
+      of these widgets (you'll see the cursor in the box) you can also use the 
+      mosue wheel to adjust the value.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([112983]&nbsp; rag)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">NEW FEATURE</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added "Dump Output in Real Time" option 
+      to File -&gt; Preferences. Just like the "Dump Output on Exit" option, 
+      writes out a text file containing all of the TTY messages from the Output 
+      Window, except in real time rather than just when Rag is closed. 
+      </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">BUGS FIXED</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Changed the Display Window's font to 
+      match the other TTY Windows.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([112975]&nbsp; rag Properties 
+  Resources)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">NEW FEATURES</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Added "Display" window to show TTY piped 
+      with Displayf and Printf. The first time you run this version of Rag (or 
+      later versions), you must use the Output menu to view it.</FONT> 
+    </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([113189]&nbsp; rag Properties)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">These changes are present in the binaries 
+    submitted in Changeset 113188. I committed them out of order. </FONT>
+    <LI><B><FONT face="Times New Roman">USER INTERFACE CHANGES</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Added "User Preferences Directory" option 
+      to File -&gt; Preferences. Click that menu option to change it. All files 
+      will be read from and saved to that location for Rag, no matter which game 
+      or sample is executed.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([113043]&nbsp; sample_bank bank ragUi 
+  ragWidgets)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added bkBank::AddTitle overrides that 
+      take in bool, float, or int. </FONT>
+      <LI><FONT face="Times New Roman">Changed bkBank:AddTitle( const char* str 
+      ) to bkBank::AddTitle( const char* fmt, ... ).</FONT> 
+      <LI><FONT face="Times New Roman">Added bkBank::AddText overrides that take 
+      in bool*, float*, or int*</FONT> <BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>AI</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([113268]&nbsp; ainavigation)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated change #113174 from RDR2 branch: 
+    </FONT>
+    <LI><FONT face="Times New Roman">Made a change to 
+    navMeshPolygonInstanceData, used by navSpaceMeshSubgrid, so that it divides 
+    its 16 bites 4-12 instead of 8-8 for the flags/index, so that more than 255 
+    polygons can be expanded into subgrids. </FONT>
+    <LI><B><FONT face="Times New Roman">API changes</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <UL>
+      <LI><FONT 
+      face="Times New Roman">navMeshPolygonInstanceData::DeclareStruct() was 
+      disabled, but shouldn't have been called by anything, as 
+      navMeshPolygonInstanceData is typically not resourced any longer.</FONT> 
+      <BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Networking</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([113126]&nbsp; snet)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">A few changes to make session management 
+    more robust. </FONT>
+    <LI><FONT face="Times New Roman">snSession now keeps track of filled public 
+    and private slots so it can make decisions about accepting new joiners 
+    without having to wait for XBL async operations to complete. </FONT>
+    <LI><FONT face="Times New Roman">AddGamer and RemoveGamer requests are 
+    handled immediately on the host, but are queued on non-hosts. This allows 
+    the host to immediately update the session state without waiting for async 
+    operations to complete, and to send timely responses to these requests. 
+    </FONT>
+    <LI><FONT face="Times New Roman">Before processing queued AddGamer or 
+    RemoveGamer requests a peer will check that the session state is effectively 
+    the same as when the requests were queued (e.g. the requesting peer is still 
+    valid, the the local peer has not become the host, etc.). If the state is 
+    significantly different the requests are ignored. </FONT>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Added snEventGetHostData event. 
+      Applications should respond to this event by filling the provided buffer 
+      with application-specific host data. This event will only be dispatched to 
+      session hosts. The host data is returned to join requesters in 
+      JoinResponse messages.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([113004]&nbsp; rline xlast2c assets 
+  sample_snet snet)</FONT><FONT face=Arial color=#000000></FONT> <FONT 
+  face="Times New Roman">Added host gamer handle to session finder results 
+  (needed by MC4). On Xenon, this REQUIRES that all matchmaking queries include 
+  GAMERPUID, or the session will not show up in the results. On PS3, no changes 
+  are required on title's part.</FONT> 
+  <LI><FONT face="Times New Roman">([113307]&nbsp; snet)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">snSession<BR>=========<BR>Removed 
+      GetSchema() - the schema can be retrieved by calling GetConfig().</FONT> 
+      <BR><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Audio</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([112814]&nbsp; audioengine audiohardware 
+  grcore pheffects physics rmcore build aiveh crmotiontree rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Changes to the job build system; the build 
+    script now only includes the .job file, not any matching .cpp file, in the 
+    build. This is so that we can generate correct dependencies for the job 
+    file. Most of the .job files changed from having an #if 0 block of magic 
+    dependencies into a single #include of the matching .cpp instead. There is 
+    actually no reason to keep the separate .cpp file around any longer when 
+    it's only used on the SPU, but this simplifies code migration between 
+    branches. </FONT>
+    <LI><FONT face="Times New Roman">I tested the new setup by touching spuget.h 
+    and seeing that it finally properly recompiles drawablespu.job.</FONT> 
+    <LI><B><FONT face="Times New Roman">You need VSI 1.7.5 Beta in order for the 
+    improved dependencies to work properly.</FONT></B><FONT 
+    face="Times New Roman"> It's got a few other issues that I've reported to SN 
+    -- it appears to sometimes take an extra build to be convinced everything is 
+    finally up-to-date, and manually executing any custom build step with 
+    Ctrl-F7 appears to cause all custom build steps to re-execute once, which of 
+    course really blows for shaders</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([113377]&nbsp; audiosoundtypes)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/113376?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>113376</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 113376 by 
+    alastair.macgregor@ali-rage on 2007/08/29 13:31:26</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>RetriggeredOverlappedSound 
+      DelayTime can now be changed while the sound is playing via the 
+      DelayTimeVariable</FONT> 
+      <LI><B><FONT face="Times New Roman" color=#000000>API CHANGE</FONT></B> 
+      <UL>
+        <LI><FONT face="Times New Roman" color=#000000>DelayTime variable is now 
+        specified in seconds, rather than milliseconds, to bring it in line with 
+        all other time variables in RAGE Audio. Any sounds currently specifying 
+        a delay time via a variable must be updated.</FONT> 
+    <BR></LI></UL></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([112620]&nbsp; pharticulated physics 
+  fragment)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrate 100929 from Sandy: </FONT>
+    <LI><FONT face="Times New Roman">Added optional breakScale param to 
+    phSimultor::ApplyImpulse / ApplyImpetus / BreakObjects to let us scale the 
+    size of the impulse used in the fragment damage/breaking calculations 
+    without changing the actual impulse that gets applied. </FONT>
+    <LI><FONT face="Times New Roman">Involved adding the same breakScale param 
+    to phCollider::ApplyImpulse, phInst::ApplyImpulse, 
+    phInst::NotifyImpulse.</FONT> 
+    <LI><FONT face="Times New Roman">Didn't seem to be any use adding the same 
+    to the ApplyForce functions, since this functionality is directed toward 
+    bullet impacts.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([112668]&nbsp; phbound phspurs)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Fixed SPU geometry collisions to work with 
+    POLY_MAX_VERTS == 3. The problem was that we were not replacing the 
+    m_Polygons pointer which was getting accessed inside of FindElementIndex. 
+    Now, we treat the polygons more like the vertices, DMAing them as soon as we 
+    start colliding against a polyhedron. They are not quite the same, though, 
+    since in this new case I initiate the DMA as early as possible but don't 
+    wait for it until we need it.</FONT> 
+    <LI><FONT face="Times New Roman">I also added a bunch of tests to avoid 
+    zero-size DMAs and zero-siza Allocas for geometry bounds that don't have 
+    polygons, or vertices (although I think they all need vertices).</FONT> 
+  </LI></UL>
+  <LI><FONT face="Times New Roman">([113000]&nbsp; phbullet physics)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrate Change 112999 by efoss@efoss_gta2 
+    on 2007/08/27 11:16:56 </FONT>
+    <LI><FONT face="Times New Roman">Added widget to control max number of 
+    conservative advancement iterations. Also tripled the current default max 
+    (from 4 to 12) on advice from Erwin.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([113076]&nbsp; phbound physics)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Switch the main accessors from returning 
+    phMaterial&amp; to returning phMaterialMgr::Id. There are two advantages: 1) 
+    You can get from the Id back to the material, but not vice versa (you lose 
+    all flags when converting from material back to Id) 2) Converting from Id to 
+    phMaterial&amp; is cheaper since it involves a multiply instead of a divide. 
+    </FONT>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Some functions that used to return 
+      phMaterial&amp;s now return phMaterialMgr::Ids, and their names changed 
+      from "GetMaterial" to "GetMaterialId". Existing code that was calling one 
+      of the GetMaterial(X) functions will need to change to call 
+      MATERIALMGR.GetMaterial(GetMaterialId(X)) instead.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([113430]&nbsp; phbound)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Work-in-progrss commit for having the 
+    vertices in a polyhedral bound that lie of the convex hull of that bound get 
+    moved to the front of the vertex list. This will reduce support function 
+    cost for bounds that have a lot of vertices that are not on the convex hull 
+    without affecting the results. It also has the side benefit that, if we ever 
+    want to use the vertices of the convex hull for something (like computing 
+    buoyancy perhaps), we'll have them handy and ready for use. </FONT>
+    <LI><FONT face="Times New Roman">The convex hull-finding code generally 
+    works well, but there are few caveats: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">It doesn't track the mapping from old 
+      vertex to new vertex right now so the vertices get shuffled around but the 
+      indices the polygons use don't change to compensate. Collisions still 
+      happen correctly because they only use the vertices but the polygons (used 
+      by shape tests and the debug drawing) won't be correct. </FONT>
+      <LI><FONT face="Times New Roman">The convex hull finding doesn't handle 
+      the degenerate case of all of the points lying in the same plane (I came 
+      across this in a BVH bound). This isn't the biggest problem in the world 
+      because I should be able to detect that case and handle it after the fact. 
+      </FONT>
+      <LI><FONT face="Times New Roman">It really should be moved to geometry.h 
+      as it doesn't rely on anything phBound- or physics- specific but is really 
+      geometry-related. </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">The convex hull-finding code is present but 
+    the calls to it in phBoundGeometry are currently disabled (in other words, 
+    this commit doesn't change any functionality).</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Particles</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([112791]&nbsp; rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added emitter property to start gpu 
+    particles in phase2 ( splas mode )</FONT> 
+    <LI><FONT face="Times New Roman">Also added camera inertia control.</FONT> 
+    <BR></LI></UL></LI></UL></BODY></HTML>

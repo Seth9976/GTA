@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping assembly="RSG.Statistics.Domain" namespace="RSG.Statistics.Domain.Entities.ResourceStats" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ResourceStat">
+    <!-- DomainEntityBase Properties -->
+    <id name="Id" generator="native" />
+    <property name="CreatedOn" not-null="true" />
+
+    <many-to-one name="Platform" column="PlatformId" not-null="true" />
+    <many-to-one name="FileType" column="FileTypeId" not-null="true" />
+    <many-to-one name="ResourceName" column="ResourceNameId" not-null="true" />
+    <property name="SourceFilename" />
+    <property name="DestinationFilename" />
+    <property name="Timestamp" not-null="true" index="TimestampIdx" />
+
+    <!-- ResourceStat references -->
+    <bag name="Buckets" inverse="true" cascade="all">
+      <key column="ResourceStatId" />
+      <one-to-many class="ResourceBucket" />
+    </bag>
+
+  </class>
+</hibernate-mapping>

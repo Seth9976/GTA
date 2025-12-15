@@ -1,0 +1,3 @@
+require 'pipeline/resourcing/converters/converter_animation_clipdump'
+require 'pipeline/resourcing/converters/converter_animation_coalesce'
+require 'pipeline/resourcing/converters/converter_animation_compress'

@@ -1,0 +1,77 @@
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Rage device "tcpip:" can be used just about anywhere to either establish a listen socket or connect to<br> a server.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>api changes from current release</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>netConnection::Init() now takes an appId (application id) parameter.<br><br>The app id helps discriminate packets sent from different applications.  If the app id of a received packet doesn't match the connection's app id it will be dropped.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>netConnectionManager::Init() now takes an appId (application id) parameter.  The app id should be unique among applications that use netConnectionManager.  The app id is included in every packet sent, and if a received packet contains a non-matching app id it will be dropped.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added rlSessionFinder::IsPending() - returns true if a find operation is pending.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added rlSession::Cancel() - Cleanly cancels any pending operation.<br><br>rlArbRegNotify structure (passed to a notifcation handler with the NOTIFY_ARB_REGISTER_SUCCEEDED notification) is now called ArbitratedGamers.<br><br>rlSession::RegisterForArbitration() is now declared public.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added virtual destructors where necessary.<br><br>Updates to reflect changes in supporting APIs (e.g. net)</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>GetInt, if you called it directly, used to return a 15 bit random int.  Now it returns a 31 bit random int.  </p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added grmShaderGroup::Get/SetAutoTexDict.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Eliminated diagTrackerId typedef, it's no longer necessary on the target platform as an optimization and the internal limits are much higher now.<br><br>
+<br>
+<br>
+</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Forgot to mention, diagTrackerLocal is only defined on __WIN32PC builds now to avoid temptation.  Just use the "tracker" tool in rage/base/tools/misctools instead, you'll be much happier.  The data stream is just text so a sexy realtime rag visualizer should be possible now.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added Key() to ConstIterator - returns the key associated with the value of the current iterator.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>hsmState::HandleEvent() is now OnEvent()<br><br>hsmEvent is now a virtual base class.  Must be overridden by event subclasses.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>snAppData is now a subclass of datBitBuffer.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added snInit() and snShutdown().  These must be called prior to using the snet module.</p>
+<!--END_BLOCK:API CHANGES-->

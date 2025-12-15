@@ -1,0 +1,25 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+
+namespace RSG.Configuration.Installer
+{
+
+    /// <summary>
+    /// Installer configuration data.
+    /// </summary>
+    public interface IInstallerConfig
+    {
+        /// <summary>
+        /// Applications to install information.
+        /// </summary>
+        IEnumerable<IApplicationInstall> Installs { get; }
+
+        /// <summary>
+        /// Installer runlines.
+        /// </summary>
+        IEnumerable<IRunline> Runlines { get; }
+    }
+
+} // RSG.Configuration.Installer namespace

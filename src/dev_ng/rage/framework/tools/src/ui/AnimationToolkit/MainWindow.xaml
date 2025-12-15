@@ -1,0 +1,143 @@
+﻿<rsg:RsMainWindow xmlns:Controls="clr-namespace:RSG.Editor.Controls;assembly=RSG.Editor.Controls"  x:Class="AnimationToolkit.MainWindow"
+                  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                  xmlns:rsg="http://schemas.rockstargames.com/2013/xaml/editor"
+                  Height="350"
+                  Width="300"
+                  SnapsToDevicePixels="True"
+                  TextOptions.TextFormattingMode="Display"
+                  WindowStartupLocation="CenterScreen"
+                  Title="{Binding GetViewModel.Title, UpdateSourceTrigger=PropertyChanged}">
+
+    <rsg:RsMainWindow.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+    </rsg:RsMainWindow.Resources>
+    <DockPanel>
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="10,5,0,0">
+            <TextBlock Text="Config:" Width="50" />
+            <ComboBox Width="100" ItemsSource="{Binding Path=GetViewModel.Projects}" IsSynchronizedWithCurrentItem="True"  SelectedItem="{Binding GetViewModel.SelectedProject, Mode=OneWayToSource}" SelectedIndex="0"/>
+            <TextBlock Text="  Branch:" Width="50" />
+            <ComboBox Width="100" ItemsSource="{Binding Path=GetViewModel.Branches}" SelectedItem="{Binding GetViewModel.SelectedBranch, Mode=TwoWay}"/>
+        </StackPanel>
+
+        <TabControl DockPanel.Dock="Bottom" Margin="10,10,10,10" SelectedIndex="{Binding GetViewModel.SelectedModeTabIndex}">
+            <TabItem Header=" Ingame Animation ">
+                <TabControl Margin="10,10,10,10" SelectedIndex="{Binding GetViewModel.SelectedTabIndex}">
+                    <TabItem Header=" ZIP Processing ">
+                        <DockPanel LastChildFill="True">
+                            <Grid Grid.IsSharedSizeScope="True" DockPanel.Dock="Bottom" HorizontalAlignment="Right" Margin="0,5,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition SharedSizeGroup="MyButtons"/>
+                                    <ColumnDefinition Width="5" />
+                                    <ColumnDefinition SharedSizeGroup="MyButtons"/>
+                                </Grid.ColumnDefinitions>
+                                <Button Grid.Column="0" IsEnabled="{Binding GetViewModel.IngameZipProcessingEnabled}"  Command="{Binding PreviewIngameZipCommand}">Preview</Button>
+                                <Button Grid.Column="2" IsEnabled="{Binding GetViewModel.IngameZipProcessingEnabled}" Command="{Binding CreateIngameZipCommand}">Create Zip(s)</Button>
+                            </Grid>
+                            <DataGrid x:Name="MyIngameZipDataGrid" Margin="5,5,5,5" DockPanel.Dock="Bottom" HeadersVisibility="None" FrozenColumnCount="2" CanUserReorderColumns="False" CanUserSortColumns="False" CanUserResizeRows="False" CanUserResizeColumns="False" ItemsSource="{Binding GetViewModel.IngameAssetFolderObjects}" AutoGenerateColumns="False" KeyDown="MyZipDataGrid_KeyDown">
+                                <DataGrid.Columns>
+                                    <rsg:RsDataGridCheckBoxColumn Binding="{Binding IsChecked, UpdateSourceTrigger=PropertyChanged}"  />
+                                    <rsg:RsDataGridTextColumn Binding="{Binding Name}" IsReadOnly="True" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </DockPanel>
+                    </TabItem>
+                    <TabItem Header=" RPF Processing ">
+                        <DockPanel LastChildFill="True">
+                            <Grid Grid.IsSharedSizeScope="True" DockPanel.Dock="Bottom" HorizontalAlignment="Right" Margin="0,5,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition SharedSizeGroup="MyButtons"/>
+                                </Grid.ColumnDefinitions>
+                                <Button Grid.Column="0" IsEnabled="{Binding GetViewModel.IngameRpfProcessingEnabled}" Command="{Binding CreateIngameRPFCommand}">Create RPF(s)</Button>
+                            </Grid>
+                            <DataGrid x:Name="MyIngameRPFDataGrid" Margin="5,5,5,5" DockPanel.Dock="Bottom" HeadersVisibility="None" FrozenColumnCount="2" CanUserReorderColumns="False" CanUserSortColumns="False" CanUserResizeRows="False" CanUserResizeColumns="False" ItemsSource="{Binding GetViewModel.IngameRagePacketFolderObjects}" AutoGenerateColumns="False" KeyDown="MyRpfDataGrid_KeyDown">
+                                <DataGrid.Columns>
+                                    <rsg:RsDataGridCheckBoxColumn Binding="{Binding IsChecked, UpdateSourceTrigger=PropertyChanged}"  />
+                                    <rsg:RsDataGridTextColumn Binding="{Binding Name}" IsReadOnly="True" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </DockPanel>
+                    </TabItem>
+                    <TabItem Header=" CLIP Processing ">
+                        <DockPanel LastChildFill="True">
+                            <DockPanel DockPanel.Dock="Bottom">
+                                <StackPanel DockPanel.Dock="Top">
+                                    <TextBlock Margin="0,5,0,0">  Compression Templates:</TextBlock>
+                                    <ComboBox ItemsSource="{Binding Path=GetViewModel.CompressionTemplates}" SelectedItem="{Binding GetViewModel.SelectedCompressionTemplate, Mode=TwoWay}"/>
+                                </StackPanel>
+                                <Grid Grid.IsSharedSizeScope="True" DockPanel.Dock="Bottom" HorizontalAlignment="Right" Margin="0,5,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition SharedSizeGroup="MyButtons"/>
+                                        <ColumnDefinition Width="5" />
+                                        <ColumnDefinition SharedSizeGroup="MyButtons"/>
+                                        <ColumnDefinition Width="5" />
+                                        <ColumnDefinition SharedSizeGroup="MyButtons"/>
+                                        <ColumnDefinition Width="5" />
+                                        <ColumnDefinition SharedSizeGroup="MyButtons"/>
+                                        <ColumnDefinition Width="5" />
+                                        <ColumnDefinition SharedSizeGroup="MyButtons"/>
+                                    </Grid.ColumnDefinitions>
+                                    <!--<Button Grid.Column="0" IsEnabled="False" Command="{Binding SaveCSVCommand}">Save CSV</Button>-->
+                                    <Button Grid.Column="2" IsEnabled="{Binding GetViewModel.IngameClipProcessingEnabled}" Command="{Binding ApplyIngameClipChangesCommand}">Apply</Button>
+                                    <Button Grid.Column="4" IsEnabled="{Binding GetViewModel.IngameClipProcessingEnabled}" Command="{Binding PreviewIngameClipCommand}">Preview</Button>
+                                    <Button Grid.Column="6" IsEnabled="{Binding GetViewModel.IngameClipProcessingEnabled}" Command="{Binding CreateIngameClipZipCommand}">Create Zip(s)</Button>
+                                    <Button Grid.Column="8" IsEnabled="{Binding GetViewModel.IngameClipProcessingEnabled}" Command="{Binding CreateIngameClipRPFCommand}">Create RPF(s)</Button>
+                                </Grid>
+                            </DockPanel>
+                            <DataGrid x:Name="MyIngameClipDataGrid" Margin="5,5,5,5" DockPanel.Dock="Bottom" HeadersVisibility="None" FrozenColumnCount="2" CanUserReorderColumns="False" CanUserSortColumns="False" CanUserResizeRows="False" CanUserResizeColumns="False" ItemsSource="{Binding GetViewModel.IngameClipFileObjects}" AutoGenerateColumns="False" KeyDown="MyClipDataGrid_KeyDown">
+                                <DataGrid.Columns>
+                                    <rsg:RsDataGridCheckBoxColumn Binding="{Binding IsChecked, UpdateSourceTrigger=PropertyChanged}"  />
+                                    <rsg:RsDataGridTextColumn Binding="{Binding Name}" IsReadOnly="True" Width="Auto" />
+                                    <rsg:RsDataGridTextColumn Binding="{Binding CompressionTemplate, UpdateSourceTrigger=PropertyChanged}" IsReadOnly="True" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </DockPanel>
+                    </TabItem>
+                </TabControl>
+            </TabItem>
+            <TabItem Header=" Cutscene Animation ">
+                <TabControl Margin="10,10,10,10" SelectedIndex="{Binding GetViewModel.SelectedTabIndex}">
+                    <TabItem Header=" ZIP Processing ">
+                        <DockPanel LastChildFill="True">
+                            <Grid Grid.IsSharedSizeScope="True" DockPanel.Dock="Bottom" HorizontalAlignment="Right" Margin="0,5,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition SharedSizeGroup="MyButtons"/>
+                                    <ColumnDefinition Width="5" />
+                                    <ColumnDefinition SharedSizeGroup="MyButtons"/>
+                                    <ColumnDefinition Width="5" />
+                                    <ColumnDefinition SharedSizeGroup="MyButtons"/>
+                                </Grid.ColumnDefinitions>
+                                <Button Grid.Column="0" IsEnabled="{Binding GetViewModel.CutsceneZipProcessingEnabled}" Command="{Binding PreviewCutsceneZipCommand}">Preview</Button>
+                                <Button Grid.Column="2" IsEnabled="{Binding GetViewModel.CutsceneZipProcessingEnabled}" Command="{Binding CreateBuildCutsceneZipCommand}">Build</Button>
+                                <Button Grid.Column="4" IsEnabled="{Binding GetViewModel.CutsceneZipProcessingEnabled}" Command="{Binding CreateCutsceneZipCommand}">Create Zip(s)</Button>
+                            </Grid>
+                            <DataGrid x:Name="MyCutsceneZipDataGrid" Margin="5,5,5,5" DockPanel.Dock="Bottom" HeadersVisibility="None" FrozenColumnCount="2" CanUserReorderColumns="False" CanUserSortColumns="False" CanUserResizeRows="False" CanUserResizeColumns="False" ItemsSource="{Binding GetViewModel.CutsceneAssetFolderObjects}" AutoGenerateColumns="False" KeyDown="MyCutsceneZipDataGrid_KeyDown">
+                                <DataGrid.Columns>
+                                    <rsg:RsDataGridCheckBoxColumn Binding="{Binding IsChecked, UpdateSourceTrigger=PropertyChanged}"  />
+                                    <rsg:RsDataGridTextColumn Binding="{Binding Name}" IsReadOnly="True" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </DockPanel>
+                    </TabItem>
+                    <TabItem Header=" RPF Processing ">
+                        <DockPanel LastChildFill="True">
+                            <Grid Grid.IsSharedSizeScope="True" DockPanel.Dock="Bottom" HorizontalAlignment="Right" Margin="0,5,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition SharedSizeGroup="MyButtons"/>
+                                </Grid.ColumnDefinitions>
+                                <Button Grid.Column="0" IsEnabled="{Binding GetViewModel.CutsceneRpfProcessingEnabled}" Command="{Binding CreateCutsceneRPFCommand}">Create RPF(s)</Button>
+                            </Grid>
+                            <DataGrid x:Name="MyCutsceneRPFDataGrid" Margin="5,5,5,5" DockPanel.Dock="Bottom" HeadersVisibility="None" FrozenColumnCount="2" CanUserReorderColumns="False" CanUserSortColumns="False" CanUserResizeRows="False" CanUserResizeColumns="False" ItemsSource="{Binding GetViewModel.CutsceneRagePacketFolderObjects}" AutoGenerateColumns="False" KeyDown="MyCutsceneRpfDataGrid_KeyDown">
+                                <DataGrid.Columns>
+                                    <rsg:RsDataGridCheckBoxColumn Binding="{Binding IsChecked, UpdateSourceTrigger=PropertyChanged}"  />
+                                    <rsg:RsDataGridTextColumn Binding="{Binding Name}" IsReadOnly="True" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </DockPanel>
+                    </TabItem>
+                </TabControl>
+            </TabItem>
+        </TabControl>
+    </DockPanel>
+
+</rsg:RsMainWindow>

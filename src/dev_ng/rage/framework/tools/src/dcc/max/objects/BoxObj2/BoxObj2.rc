@@ -1,0 +1,265 @@
+//Microsoft Developer Studio generated resource script.
+//
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#include "afxres.h"
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// English (U.S.) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
+#ifdef _WIN32
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+#pragma code_page(1252)
+#endif //_WIN32
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog
+//
+
+IDD_BOXPARAM3 DIALOG DISCARDABLE  0, 0, 108, 110
+STYLE WS_CHILD | WS_VISIBLE
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL         "",IDC_TI_POSX,"CustEdit",WS_TABSTOP,40,8,36,10
+    CONTROL         "",IDC_TI_POSY,"CustEdit",WS_TABSTOP,40,21,36,10
+    CONTROL         "",IDC_TI_POSZ,"CustEdit",WS_TABSTOP,40,34,36,10
+    CONTROL         "",IDC_LENGTHEDIT,"CustEdit",WS_TABSTOP,40,49,36,10
+    CONTROL         "",IDC_WIDTHEDIT,"CustEdit",WS_TABSTOP,40,62,36,10
+    CONTROL         "",IDC_HEIGHTEDIT,"CustEdit",WS_TABSTOP,40,75,36,10
+    CONTROL         "Create",IDC_TI_CREATE,"CustButton",WS_TABSTOP,40,91,44,
+                    12
+    CONTROL         "",IDC_TI_POSXSPIN,"SpinnerControl",0x0,77,8,7,10
+    CONTROL         "",IDC_TI_POSYSPIN,"SpinnerControl",0x0,77,21,7,10
+    CONTROL         "",IDC_TI_POSZSPIN,"SpinnerControl",0x0,77,34,7,10
+    RTEXT           "X:",IDC_STATIC,14,9,25,8
+    RTEXT           "Y:",IDC_STATIC,14,22,25,8
+    RTEXT           "Z:",IDC_STATIC,14,35,25,8
+    RTEXT           "Length:",IDC_STATIC,14,49,25,8
+    RTEXT           "Height:",IDC_STATIC,15,75,24,8
+    RTEXT           "Width:",IDC_STATIC,16,62,23,8
+    CONTROL         "",IDC_HEIGHTSPINNER,"SpinnerControl",0x0,77,75,7,10
+    CONTROL         "",IDC_WIDTHSPINNER,"SpinnerControl",0x0,77,62,7,10
+    CONTROL         "",IDC_LENSPINNER,"SpinnerControl",0x0,77,49,7,10
+END
+
+IDD_BOXPARAM2 DIALOG DISCARDABLE  0, 0, 108, 220
+STYLE WS_CHILD | WS_VISIBLE
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL         "",IDC_LENGTHEDIT,"CustEdit",WS_TABSTOP,54,5,36,10
+    CONTROL         "",IDC_WIDTHEDIT,"CustEdit",WS_TABSTOP,54,18,36,10
+    CONTROL         "",IDC_HEIGHTEDIT,"CustEdit",WS_TABSTOP,54,31,36,10
+    CONTROL         "",IDC_LSEGS,"CustEdit",WS_TABSTOP,54,48,36,10
+    CONTROL         "",IDC_WSEGS,"CustEdit",WS_TABSTOP,54,61,36,10
+    CONTROL         "",IDC_HSEGS,"CustEdit",WS_TABSTOP,54,74,36,10
+    CONTROL         "Generate Mapping Coords.",IDC_GENTEXTURE,"Button",
+                    BS_AUTOCHECKBOX,6,89,98,10
+    CONTROL         "",IDC_LENSPINNER,"SpinnerControl",0x0,91,5,7,10
+    CONTROL         "",IDC_WIDTHSPINNER,"SpinnerControl",0x0,91,18,7,10
+    CONTROL         "",IDC_HEIGHTSPINNER,"SpinnerControl",0x0,91,31,7,10
+    CONTROL         "",IDC_LSEGSPIN,"SpinnerControl",0x0,91,48,7,10
+    CONTROL         "",IDC_WSEGSPIN,"SpinnerControl",0x0,91,61,7,10
+    CONTROL         "",IDC_HSEGSPIN,"SpinnerControl",0x0,91,74,7,10
+    RTEXT           "Length:",IDC_STATIC,28,5,25,8
+    RTEXT           "Height:",IDC_STATIC,29,31,24,8
+    RTEXT           "Width:",IDC_STATIC,30,18,23,8
+    RTEXT           "Length Segs:",IDC_STATIC,7,48,46,8
+    RTEXT           "Height Segs:",IDC_STATIC,10,74,43,8
+    RTEXT           "Width Segs:",IDC_STATIC,10,61,43,8
+    GROUPBOX        "Create side",IDC_HIDE_STATIC,3,103,102,49
+    CONTROL         "Front",IDC_FRONT_CHECK,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,10,113,43,8
+    CONTROL         "Back",IDC_BACK_CHECK,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,53,113,43,8
+    CONTROL         "Top",IDC_TOP_CHECK,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,10,125,43,8
+    CONTROL         "Bottom",IDC_BOTTOM_CHECK,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,54,125,43,8
+    CONTROL         "Left",IDC_LEFT_CHECK,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,10,137,43,8
+    CONTROL         "Right",IDC_RIGHT_CHECK,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,54,137,43,8
+    CTEXT           "Written by Adam Fowler Rockstar Studios 2002",
+                    IDC_EXPORT_TEXT_1,13,157,81,16
+    CTEXT           "Version 3.0",IDC_VERSION,29,207,50,8
+    CONTROL         111,IDC_DMAMAN_STATIC,"Static",SS_BITMAP,37,176,32,30
+END
+
+IDD_BOXPARAM1 DIALOG DISCARDABLE  0, 0, 108, 16
+STYLE WS_CHILD | WS_VISIBLE
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL         "Cube",IDC_CREATECUBE,"Button",BS_AUTORADIOBUTTON | 
+                    WS_TABSTOP,16,3,43,10
+    CONTROL         "Box",IDC_CREATEBOX,"Button",BS_AUTORADIOBUTTON | 
+                    WS_TABSTOP,61,3,35,10
+END
+
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "#include ""afxres.h""\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "\r\n"
+    "\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// DESIGNINFO
+//
+
+#ifdef APSTUDIO_INVOKED
+GUIDELINES DESIGNINFO DISCARDABLE 
+BEGIN
+    IDD_BOXPARAM2, DIALOG
+    BEGIN
+        BOTTOMMARGIN, 102
+    END
+END
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// String Table
+//
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_LIBDESCRIPTION      "Extended Box Object"
+    IDS_CATEGORY            "Standard Primitives"
+    IDS_CLASS_NAME          "Box2"
+    IDS_PARAMS              "Parameters"
+    IDS_OBJ_NAME            "Box2"
+    IDS_CREATIONMETHOD      "Creation Method"
+    IDS_KEYBOARDENTRY       "Keyboard Entry"
+    IDS_LENGTH              "Length"
+    IDS_WIDTH               "Width"
+    IDS_HEIGHT              "Height"
+    IDS_WSEGS               "Width Segments"
+    IDS_LSEGS               "Length Segments"
+    IDS_HSEGS               "Height segments"
+    IDS_NURBS_SURFACE       "NURBS Surface"
+    IDS_SURFACE             "Surf"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_GENUVS              "Generate UVs"
+    IDS_TOP                 "Top"
+    IDS_BOTTOM              "Bottom"
+    IDS_FRONT               "Front"
+    IDS_BACK                "Back"
+    IDS_LEFT                "Left"
+    IDS_RIGHT               "Right"
+END
+
+#endif    // English (U.S.) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+/////////////////////////////////////////////////////////////////////////////
+// English (U.K.) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENG)
+#ifdef _WIN32
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_UK
+#pragma code_page(1252)
+#endif //_WIN32
+
+#ifndef _MAC
+/////////////////////////////////////////////////////////////////////////////
+//
+// Version
+//
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 3,0,1,0
+ PRODUCTVERSION 3,0,0,0
+ FILEFLAGSMASK 0x3fL
+#ifdef _DEBUG
+ FILEFLAGS 0x1L
+#else
+ FILEFLAGS 0x0L
+#endif
+ FILEOS 0x40004L
+ FILETYPE 0x2L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "080904b0"
+        BEGIN
+            VALUE "Comments", "\0"
+            VALUE "CompanyName", "DMA Design\0"
+            VALUE "FileDescription", "BoxObj2 plugin for 3d Studio Max\0"
+            VALUE "FileVersion", "3.0.1\0"
+            VALUE "InternalName", "BoxObj2\0"
+            VALUE "LegalCopyright", "Copyright © DMA Design 1999\0"
+            VALUE "LegalTrademarks", "\0"
+            VALUE "OriginalFilename", "BoxObj2.dlo\0"
+            VALUE "PrivateBuild", "\0"
+            VALUE "ProductName", "3d Studio Max\0"
+            VALUE "ProductVersion", "3.0\0"
+            VALUE "SpecialBuild", "\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x809, 1200
+    END
+END
+
+#endif    // !_MAC
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Bitmap
+//
+
+IDB_DMAMAN              BITMAP  DISCARDABLE     "..\\..\\rockstar.bmp"
+#endif    // English (U.K.) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+
+
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+

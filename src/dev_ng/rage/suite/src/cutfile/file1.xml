@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<rage__cutfEventDefs>
+  <cHeaderFilename>customCutEvents.h</cHeaderFilename>
+  <cHeaderNamespace>rage</cHeaderNamespace>
+  <eventArgsDefList>
+    <Item type="rage__cutfEventArgsDef">
+      <cName>BoolInt</cName>
+      <attributeList>
+        <BoolValue value="true" type="3"/>
+        <IntValue value="4" type="1"/>
+      </attributeList>
+    </Item>
+    <Item type="rage__cutfEventArgsDef">
+      <cName>FloatString</cName>
+      <attributeList>
+        <FloatValue value="1.500000" type="2"/>
+        <StringValue type="0">test</StringValue>
+      </attributeList>
+    </Item>
+    <Item type="rage__cutfEventArgsDef">
+      <cName>TwoFloats</cName>
+      <attributeList>
+        <FloatValue1 value="1.500000" type="2"/>
+        <FloatValue2 value="3.260000" type="2"/>
+      </attributeList>
+    </Item>
+    <Item type="rage__cutfEventArgsDef">
+      <cName>Float</cName>
+      <attributeList>
+        <FloatValue value="4.000000" type="2"/>
+      </attributeList>
+    </Item>
+  </eventArgsDefList>
+  <eventDefList>
+    <Item type="rage__cutfEventDef">
+      <iEventIdOffset value="0"/>
+      <cName>TestStart</cName>
+      <iRank value="256"/>
+      <iOppositeEventIdOffset value="1"/>
+      <pEventArgsDef ref="0"/>
+    </Item>
+    <Item type="rage__cutfEventDef">
+      <iEventIdOffset value="1"/>
+      <cName>TestEnd</cName>
+      <iRank value="255"/>
+      <iOppositeEventIdOffset value="0"/>
+      <pEventArgsDef ref="0"/>
+    </Item>
+    <Item type="rage__cutfEventDef">
+      <iEventIdOffset value="2"/>
+      <cName>TestOppIsPrev</cName>
+      <iRank value="257"/>
+      <iOppositeEventIdOffset value="-1"/>
+      <pEventArgsDef ref="1"/>
+    </Item>
+    <Item type="rage__cutfEventDef">
+      <iEventIdOffset value="3"/>
+      <cName>TestNoOpp</cName>
+      <iRank value="258"/>
+      <iOppositeEventIdOffset value="-2"/>
+      <pEventArgsDef ref="2"/>
+    </Item>
+    <Item type="rage__cutfEventDef">
+      <iEventIdOffset value="4"/>
+      <cName>TestStartDupArgs</cName>
+      <iRank value="256"/>
+      <iOppositeEventIdOffset value="5"/>
+      <pEventArgsDef ref="3"/>
+    </Item>
+    <Item type="rage__cutfEventDef">
+      <iEventIdOffset value="5"/>
+      <cName>TestEndDupArgs</cName>
+      <iRank value="255"/>
+      <iOppositeEventIdOffset value="4"/>
+      <pEventArgsDef ref="3"/>
+    </Item>
+  </eventDefList>
+</rage__cutfEventDefs>

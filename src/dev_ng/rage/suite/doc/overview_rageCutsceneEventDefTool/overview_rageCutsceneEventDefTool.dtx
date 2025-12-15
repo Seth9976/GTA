@@ -1,0 +1,389 @@
+
+@@Overview
+The <link CutsceneEventDefTool, Cutscene Event Definition Tool>
+and <link cutfeventdef, Cutscene Event Definition Command Line Utility>
+applications are simple interfaces for creating custom events
+that can be used by the Rage Cut Scene System. The Tool
+provides the User Interface while the Utility is command line
+\only. Both applications allows the user to add, remove, and
+edit custom Events and Event Args, and also to generate a
+header file (.h) that can be added to your C++ project and
+compiled into your game.
+
+
+
+The Event Definition File is used in two ways. First, the
+Motion Builder Cut Scene Plugin loads it to generate User
+Interface controls so that a user may add and edit custom
+events within that application. Second, it is used to
+generate a header file to make interfacing with the custom
+events in the game code much easier.
+
+@@CutsceneEventDefTool
+<title Cutscene Event Definition Tool>
+
+This is the User Interface for creating an Event Definition
+\File and optionally generating a header file.
+
+* Notes on Usage *
+  * Event names must be unique within the generated header's
+    namespace.
+  * Event Args names must be unique within the generated
+    header's namespace.
+  * You are allowed to re-order the Events in the list, but
+    it must be done very carefully once you start using the Event
+    Definition File's custom events in your cut scenes. Changing
+    the order after a custom event has been used in a cut file
+    will produce unexpected results.
+  * Opposite Events come in pairs. If one Event specifies an
+    \opposite, but the opposite Event does not point back to the
+    first one, you will be given the opportunity to fix that when
+    the Event Definition File is saved. The same is true if you
+    were to have a ring of opposites (i.e. more than two Events
+    specifying a different opposite in the group).
+  * There is no validation performed against the Sorting
+    Ranks of a pair of Opposite Events. Set the Sorting Ranks
+    carefully.
+  * Each Event Args keeps a reference count. If that count is
+    zero when the Event Definition File is saved, you will be
+    given the opportunity to remove then permanently before
+    saving.
+  * Currently, each project is limited to just one Event
+    Definition File.  You cannot create multiple files and
+    effectly concatenate the data together in MotionBuilder or 
+    in game code.
+
+@@CutsceneEventDefToolMenus
+<title Menus>
+<group CutsceneEventDefTool>
+
+\ \ 
+
+@@CutsceneEventDefToolFileMenu
+<title File Menu>
+<group CutsceneEventDefToolMenus>
+
+
+\ \ 
+<table>
+Menu Item   \Description
+----------  ---------------------------------------------------------------------------------------------------------------
+New         Start a new Event Definition File by clearing the <link CutsceneEventDefToolMainWindowArea, Main Window Area>.
+Open        Open an Event Definition File.
+Save        Save the Event Definition File.
+Save As     Save the Event Definition File under a new name and/or
+             location.
+Exit        Close the program
+</table>
+
+@@CutsceneEventDefToolEditMenu
+<title Edit Menu>
+<group CutsceneEventDefToolMenus>
+
+<table>
+Menu Item    \Description
+-----------  -------------------------------------------------------------------------------------------------------------------------
+New Event    Enables the Preview/Edit Pane of the <link CutsceneEventDefToolMainWindowAreaEvent, Event Editor>
+              for a brand new Event.
+Edit Event   Enables the Preview/Edit Pane of the <link CutsceneEventDefToolMainWindowAreaEvent, Event Editor>
+              for editing the current Event that is selected in the
+              List View.
+Delete       Deletes the currently selected Event in the <link CutsceneEventDefToolMainWindowAreaEvent, Event Editor>'s
+ Event        List View.
+Move Event   Moves the currently selected Event upward in the <link CutsceneEventDefToolMainWindowAreaEvent, Event Editor>'s
+ Up           List View.<p/><p/>Users should be <i>extremely</i>
+              careful when using this option after the Event
+              Definition File has been used to create a cut scene.
+              Re-ordering events after a cut file has been saved may
+              cause unexpected behavior during playback.
+Move Event   Moves the currently selected Event downward in the <link CutsceneEventDefToolMainWindowAreaEvent, Event Editor>'s
+ Down         List View.<p/><p/>Users should be <i>extremely</i>
+              careful when using this option after the Event
+              Definition File has been used to create a cut scene.
+              Re-ordering events after a cut file has been saved may
+              cause unexpected behavior during playback.
+New Event    Enables the Preview/Edit Pane of the <link CutsceneEventDefToolMainWindowAreaEventArgs, Event Args Editor>
+ Args         for a brand new Event Args.
+Edit Event   Enables the Preview/Edit Pane of the <link CutsceneEventDefToolMainWindowAreaEventArgs, Event Args Editor>
+ Args         for editing the current Event Args that is selected in
+              the List View.
+Delete       Deletes the currently selected Event Args in the <link CutsceneEventDefToolMainWindowAreaEventArgs, Event Args Editor>'s
+ Event Args   List View.
+</table>
+
+@@CutsceneEventDefToolToolsMenu
+<title Tools Menu>
+<group CutsceneEventDefToolMenus>
+
+\ \ 
+<table>
+Menu Item     \Description
+------------  ------------------------------------------------------------------------
+Settings...   Opens the <link CutsceneEventDefToolToolsMenuSettings, Settings Dialog>
+               for editing certain properties that are independent of
+               Event Definition Files.
+</table>
+
+@@CutsceneEventDefToolToolsMenuSettings
+<title Settings Dialog>
+<group CutsceneEventDefToolToolsMenu>
+
+Source control can be enabled for the Event Definition File and/or the Generated Header file.  
+You can specify separate source control providers for each one, or they may use the same one.
+
+@@CutsceneEventDefToolHelpMenu
+<title Help Menu>
+<group CutsceneEventDefToolMenus>
+
+\ \ 
+<table>
+Menu Item     \Description
+------------  ----------------------------------------------------
+Help          Opens this help file.
+Submit        Opens the Submit Feedback Dialog, allowing the user
+ Feedback...   to send comments, suggestions, bugs, and feature
+               requests to the author of the application.
+About...      Opens a dialog with copyright and version
+               information.
+</table>
+
+@@CutsceneEventDefToolMainWindowArea
+<title Main Window Area>
+<group CutsceneEventDefTool>
+
+\ \ 
+
+@@CutsceneEventDefToolMainWindowAreaHeader
+<title Generated Header>
+<group CutsceneEventDefToolMainWindowArea>
+
+This area is for settings the options required to generate a
+header file from the Event and Event Args data.
+
+
+
+<i>Filename Text Box </i>and <i>Browse Button</i>
+
+Use these to set the name and location of the header file to
+create.
+
+
+
+<i>Namespace</i>
+
+Specify the namespace to use in the header file.
+
+
+
+<i>Generate Header File</i>
+
+Save the Event Definition File, if needed, and invokes the <link cutfeventdef, Cutscene Event Definition Command Line Utility>
+to generate the header file. A dialog will appear to display
+the progress, including any errors or warnings.
+
+@@CutsceneEventDefToolMainWindowAreaEvent
+<title Event Editor>
+<group CutsceneEventDefToolMainWindowArea>
+
+The Event Editing area is broken down into two parts: The
+list view on the left and the preview/edit pane on the right.
+
+* List View *
+This displays the list of Events and their current property
+settings.
+
+
+
+Above the list is a row of toolbar buttons for editing the
+Events, just like what can be found in the <link CutsceneEventDefToolEditMenu, Edit Menu>.
+  * New Event
+  * Edit Event
+  * Delete Event
+  * Move Event Up
+  * Move Event Down
+
+* Preview/Edit Pane *
+
+Each event has the following properties:
+<table>
+Property     \Description
+-----------  -------------------------------------------------------------
+Name         Used for identification purposes and to create the enum in
+              the generated header file.
+Sorting      After events are added to the cut xml file, they are
+ Rank         sorted by time and by their rank. This ensures that
+              certain events always come before other events if they
+              have the same time. For example, when you have a pair of
+              events that represent a "start" and a "stop", the "stop"
+              event should always have a rank lower than the "start" so
+              that the "stop" event will come first.
+Opposite     The event's opposite, if any. This is important for the
+ Event        scrubbing capability in the Cut Scene System Run Time.
+              When scrubbing backwards, the event will be transformed
+              into the opposite event according to this setting.
+              * CUTSCENE_NO_OPPOSITE_EVENT - the default
+              * CUTSCENE_OPPOSITE_EVENT_USE_PREVIOUS - when the event is
+                reached, the event args from the previous instance of that
+                event is used when playing backwards
+Event Args   The data set to include for this event. Opposite events
+              should use the same set of event args and this is
+              enforced.
+</table>
+
+Commit your edits by clicking the <i>Save Changes</i> button,
+\or cancel editing by clicking <i>Discard Changes.</i>
+
+@@CutsceneEventDefToolMainWindowAreaEventArgs
+<title Event Args Editor>
+<group CutsceneEventDefToolMainWindowArea>
+
+The Event Args Editing area is broken down into two parts:
+The list view on the left and the preview/edit pane on the
+right.
+
+
+
+<b>List View</b>
+
+This displays the list of Event Args and the number of
+references for each one. For example, when no event has been
+assigned a particle event args, its Reference count will be
+\0. When saving the event definition file, a check is made
+for Event Args without references and you are given the
+\option to remove them.
+
+
+
+When an Event Args is selected in the list, the Preview/Edit
+Pane is updated to display its contents.
+
+
+
+Above the list is a row of toolbar buttons for editing the
+Event Args, just like what can be found in the <link CutsceneEventDefToolEditMenu, Edit Menu>.
+  * New Event Ags
+  * Edit Event Args
+  * Delete Event Args
+
+<b>Preview/Edit Pane</b>
+
+
+
+Each Event Args has the following properties:
+<table>
+Property    \Description
+----------  --------------------------------------------------------
+Name        Used for identification purposes and to create the name
+             \of the interface classes in the generated header file.
+Attribute   This defines the data that will accompany an Event when
+ List        it is dispatched. This list provides the names,
+             datatypes, and default values for each attribute.
+</table>
+
+<i>Edit Button</i>
+
+Edit the selected attribute in the Attribute group below it.
+
+
+
+<i>Add Button</i>
+
+Add a new attribute using the Attribute group.
+
+
+
+<i>Remove Button</i>
+
+Remove the currently selected attribute from the List.
+
+
+
+<i>Remove All Button</i>
+
+Remove all attributes from the List.
+
+
+
+Below the Attribute List is the Attribute group that is used
+for adding and editing an attribute.
+
+
+
+<i>Name Text Box</i>
+
+Set or edit the attribute's name.
+
+
+
+<i>Type Combo Box</i>
+
+Set the datatype when adding a new attribute.
+
+
+
+<i>Default Value</i>
+
+Set or edit the attribute's default value. It is flexible to
+handle converting between most datatypes. For example, when
+creating a Bool type, entering a default values of "T" or "1"
+will evaluate to true.
+
+
+
+<i>Done Button</i>
+
+Click this button to commit your changes to the Attribute
+List.
+
+
+
+<i>Cancel Edit</i>
+
+Click this button to discard your changes to the attribute.
+
+
+
+Commit all of your edits by clicking the <i>Save Changes</i>
+button, or cancel editing by clicking <i>Discard Changes.</i>
+
+@@cutfeventdef
+<title Cutscene Event Definition Command Line Utility>
+
+The Command Line Utility is cutfeventdefedit.exe. Among some
+basic editing features, it's most important feature is
+generating the header file.
+
+<table>
+\Param                                                 \Description                                         Required
+-----------------------------------------------------  ---------------------------------------------------  ---------
+\-file                                                 The event def file to work with.                     true
+ \<filename\>                                                                                                
+\-headerfile                                           The name of the header file to create. If the        false
+ \<filename\>                                           full path is not provided, the header will be        
+                                                        saved next to the event def file.                    
+\-headerNamespace                                      The name of the namespace to use in the header       false
+ \<name\>                                               \file.                                               
+\-add                                                  Provide a comma-separated list of event name,        false*
+ \<name,rank,opposite\>|\<name,rank1,opposite,rank2\>   rank, opposite event name. Opposite events need      
+                                                        to be added together, separated by a semi-colon.     
+                                                        * Example1: Test1,last,prev.                         
+                                                        * Example2: Test2,lastUnload-5,none.                 
+                                                        * Example3: TestStart,last+1;TestEnd,last            
+\-remove                                               Provide the event id offset or the name of the       false*
+ \<name|id                                              event def to remove from the file.                   
+ \offset\>                                                                                                   
+\-eventArgs                                            Provide the event args for the event def that is     false
+ \<name\>|\<name=key,defaultValue\>                     being added. The specification is a name             
+                                                        followed by a semi-colon-separated list of           
+                                                        name-defaultValue pairs.                             
+                                                        * Exmaple1 (where the event args already exist       
+                                                          in the file): Test1.                               
+                                                        * Example2:                                          
+                                                          Test2=key1,defaultvalue1;key2,defaultValue2. The   
+                                                          defaultValue will determine the data type (bool,   
+                                                          int, float, or string).                            
+\-saveHeader                                           Whether or not to generate the header file.          false*
+</table>
+
+\* Aside from the -file parameter, you need at least one of
+these parameters.

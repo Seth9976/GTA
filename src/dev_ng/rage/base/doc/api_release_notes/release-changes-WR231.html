@@ -1,0 +1,181 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR231 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.2900.3086" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Michael Erickson<BR><B>Sent:</B> Saturday, June 02, 2007 2:16 
+PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> RAGE 
+- WR231 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P><FONT face="Times New Roman">RAGE users,</FONT> </P>
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the WR231 release of RAGE.&nbsp; 
+</FONT><BR><FONT face="Times New Roman" color=#000000>This list is intended to 
+capture changes that end-users of Rage should be aware of – e.g. changes to 
+</FONT><BR><FONT face="Times New Roman" color=#000000>API, functionality, module 
+structure, resource versions, command-lines, code semantics, supported external 
+tools,</FONT><FONT face="Times New Roman" color=#0000ff></FONT> <FONT 
+face="Times New Roman" color=#000000>etc.&nbsp; </FONT></P>
+<P><FONT 
+face="Times New Roman">_____________________________________________<BR></FONT><BR><B><FONT 
+face=Arial color=#0000ff>Miscellaneous</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([102350]&nbsp; forceinclude build)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Changed PS3 __debugbreak back to a 
+    debugger-friendly tw 31,1,1 for now because people were complaining about 
+    not being able to continue past an assertion failure without having to 
+    actually click a few more things. However, FastAssert now calls 
+    __builtin_trap directly (available as a macro that becomes __debugbreak 
+    again under WIN32) since you typically don't want to continue past a 
+    FastAssert anyway.</FONT> 
+    <LI><FONT face="Times New Roman">(FastAssert is designed to be used on 
+    accessors to protect against null pointers or array bounds. On PS3 using 
+    __</FONT><FONT face="Times New Roman" color=#000000>builtin_trap can save 
+    several instructions much of th etime)</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([102414]&nbsp; atl creature 
+  grblendshapes grcore grmodel rmcore RageGraphics speedtree sample_wilderness 
+  cloth grass rmptfx shadercontrollers ...)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Refactor of vertex buffer 
+    class. All vertex attribute specific access now goes through a seperate 
+    helper class grcVertexBufferHelper. I have also removed implicit locking and 
+    added a helper class grcVertexBuffer::LockHelper to help with 
+    locking/unlocking within a given scope. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Furthermore, I have pulled 
+    over a number of blendshape changes from GTA. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>One last thing… you will need 
+    new resources as well.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([102479]&nbsp; sampleBuilder consoleExec 
+  consoleExecPS3)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Renamed ConsoleExec class and dll to 
+      ConsoleExecXenon to make clear its function in comparison to 
+      ConsoleExecPS3. </FONT>
+      <LI><FONT face="Times New Roman">Changed ConsoleExec.Exec property to 
+      XbrebootCommandLine </FONT>
+      <LI><FONT face="Times New Roman">If "Fatal Error" (case insensitive) is 
+      detected and -noquits is not on the command line, bail out. </FONT>
+      <LI><FONT face="Times New Roman">The installers now copy everything to the 
+      rageGTABuilder folder so when it runs it'll have debug info if something 
+      were to go wrong</FONT> 
+      <LI><FONT face="Times New Roman">Updated samplesHTABuilder.proj to reflect 
+      changes</FONT> <BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Resource versions</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">Bumped RORC to 57 in 
+  base\src\rmcore\drawable.cpp during weekly build solution tests.</FONT> 
+  <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Graphics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([102457]&nbsp; grcore) Added check for 
+  matching vector size to format. </FONT><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>AI</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([102375]&nbsp; aicover)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated change #102370 from RDR2 branch: 
+    </FONT>
+    <LI><FONT face="Times New Roman">Added support for finding cover without any 
+    known threats or targets. This can be done by calling the new function 
+    bhCombatCoverTargets::SetAnywhereWeight() with a strictly positive value. 
+    This gets added to the score of each cover location, which then gets 
+    compared to a threshold like before to determine if it's good enough. 
+</FONT>
+    <LI><FONT face="Times New Roman">Also, I eliminated a floating point compare 
+    in bhCombatCoverContext::IsGood(), did some minor reordering of member 
+    variables, and improved documentation a little. </FONT><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([102408]&nbsp; phbound physics)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added support for SPU shape test tasks to 
+    retrieve and return material Ids correctly. Unfortunately this involved more 
+    than just DMAing data but also fixing up the phBound material-related 
+    functions to work on the SPU. </FONT>
+    <LI><FONT face="Times New Roman">Handling the different ways that different 
+    bound types keep track of their material indices (without using virtual 
+    functions since we can't use those on the SPU) was kind of a pain and kind 
+    of a mess.</FONT> 
+    <LI><FONT face="Times New Roman">To handle shape tests cleanly calling the 
+    correct function in both SPU and non-SPU builds (for non-SPU builds we want 
+    to call a virtual function on the bound whereas for SPU builds we want to 
+    always call the base class function) I created a wrapper function 
+    "ShapeTestGetMaterialId" that should be used instead.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([102418]&nbsp; sample_physics) Added 
+  -validatephysics command to physics samples, to turn on VALIDATE_PHYSICS and 
+  VALIDATE_PHYSICS_ASSERT lines </FONT>
+  <LI><FONT face="Times New Roman">([102389]&nbsp; phcore) Added a physics 
+  validation mode for use by Rage physics peeps, with VALIDATE_PHYSICS(x) and 
+  VALIDATE_PHYSICS_ASSERT(x) only active when phConfig::sm_ValidatePhysics is 
+  turned on</FONT> 
+  <LI><FONT face="Times New Roman">([102297]&nbsp; physics viewcollision)</FONT> 
+
+  <UL>
+    <LI><FONT face="Times New Roman">Separated cull sphere computation from 
+    testing in batched shape tests, so that it's only done once in case the same 
+    batched tests are repeated </FONT>
+    <LI><FONT face="Times New Roman">Made viewcollision repeat cull sphere 
+    computation to work with moving shape tests </FONT>
+    <LI><FONT face="Times New Roman">Added SetCullBox to batched shape tests, to 
+    use a box cull shape instead of a sphere </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">([102344]&nbsp; viewcollision)</FONT><FONT 
+  face="Times New Roman"></FONT> <FONT face="Times New Roman">Added culling 
+  shape drawing of batched shape tests to viewcollision</FONT> 
+  <LI><FONT face="Times New Roman">([102281]&nbsp; physics)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Changed shape tests with multiple 
+    intersections to fill in all the best, instead of filling them in in the 
+    order found until the list is full </FONT>
+    <LI><FONT face="Times New Roman">Changed the default number of intersections 
+    from -1 to 1, since -1 is no longer needed to specify getting just the best 
+    one </FONT>
+    <LI><FONT face="Times New Roman">Removed member t-values from probe tests, 
+    and made them use depth like the other shapes, and moved member depths to 
+    the base shape to simplify </FONT>
+    <LI><FONT face="Times New Roman">Fixed early culling tests on directed 
+    probes </FONT>
+    <LI><FONT face="Times New Roman">Fixed depths on capsule and probe 
+    intersections on primitive bounds </FONT>
+    <LI><FONT face="Times New Roman">Fixed use of the new intersection flag sets 
+    for composite bounds with multiple hits on different bound parts </FONT>
+    <LI><FONT face="Times New Roman">Fixed capsule intersection positions on box 
+    edges and vertices</FONT> 
+    <LI><FONT face="Times New Roman">Fixed capsule intersections of both 
+    hemispheres on the same polygon</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Particles</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([102285]&nbsp; rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">FindPtxDeps.py now takes effect spawning 
+    into account, and starting from an initial fxlist adds any that get spawned 
+    by those effects or their decendants. It saves this closed set of fx files 
+    as the .fullfxlist file (so the original list isn't modified) </FONT>
+    <LI><FONT face="Times New Roman">So now only the root effect needs to be put 
+    into the .fxlist file and resources that get created via the FindPtxDeps.py 
+    lists shouldn't need to reference any other objects.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([102468]&nbsp; rmptfx srorc)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API Changes</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Reworked how resourcing is done for 
+      RMPTFX. </FONT>
+      <LI><FONT face="Times New Roman">Now a resourced fxlist is, to the extent 
+      possible, fully self contained. All of the pointers from effects to emit 
+      and ptx rules will be established when creating the resource, so we don't 
+      have to query the manager to do fixups after loading. </FONT>
+      <LI><FONT face="Times New Roman">We also now support a loading and 
+      unloading multiple fx lists. </FONT>
+      <LI><FONT face="Times New Roman">rmPtfxManager::LoadFxList() now returns a 
+      pointer to the resourced fxlist it loaded (if it loaded a resource and not 
+      a plain text fxlist). You can use this pointer to unload that effect list. 
+      You can also pass that pointer to the rmPtfxManager::Get*Rule or 
+      GetEffectInstance() functions to get a rule or an instance created with a 
+      specifc list (useful in case there are duplicate rules in two fxlist 
+      resources)</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([102469]&nbsp; sample_rmptfx) Added some rag 
+  console commands to help test the new resourcing. Commands are loadfx 
+  &lt;fxlist&gt;, unloadfx &lt;fxlist&gt;, printfx, and spawn &lt;fxname&gt; 
+  </FONT></LI></UL></BODY></HTML>

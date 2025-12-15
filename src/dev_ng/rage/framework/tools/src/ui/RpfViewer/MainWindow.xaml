@@ -1,0 +1,35 @@
+﻿<rsg:RsMainWindow x:Class="RpfViewer.MainWindow"
+                  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                  xmlns:rsg="http://schemas.rockstargames.com/2013/xaml/editor"
+                  Title="{Binding Title}"
+                  Width="1450"
+                  Height="660"
+                  SnapsToDevicePixels="True"
+                  TextOptions.TextFormattingMode="Display"
+                  WindowStartupLocation="CenterScreen">
+
+    <rsg:RsMainWindow.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+    </rsg:RsMainWindow.Resources>
+
+    <rsg:RsMainWindow.StatusContent>
+        <rsg:RpfViewStatusControl DataContext="{Binding RpfViewerDataContext.PackFileViewModel}"
+                                    Visibility="{Binding Loaded,
+                                                         Converter={StaticResource BooleanToVisibilityConverter}}" />
+    </rsg:RsMainWindow.StatusContent>
+
+
+    <rsg:RpfViewControl Name="RpfViewerControl"
+                          DataContext="{Binding RpfViewerDataContext}"
+                          Margin="0,6,0,0"
+                          HorizontalAlignment="Stretch"
+                          HorizontalScrollBarVisibility="Disabled"
+                          ItemsSource="{Binding PackFileViewModel.Entries}"
+                          Visibility="{Binding PackFileViewModel.Loaded,
+                                               Converter={StaticResource BooleanToVisibilityConverter}}">
+        <rsg:RpfViewControl.InitialSortMember>
+            <rsg:InitialSortMember>Index</rsg:InitialSortMember>
+        </rsg:RpfViewControl.InitialSortMember>
+    </rsg:RpfViewControl>
+</rsg:RsMainWindow>

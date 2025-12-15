@@ -1,0 +1,249 @@
+// Microsoft Visual C++ generated resource script.
+//
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#include "afxres.h"
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// English (U.S.) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
+#ifdef _WIN32
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+#pragma code_page(1252)
+#endif //_WIN32
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE 
+BEGIN
+    "#include ""afxres.h""\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE 
+BEGIN
+    "\r\n"
+    "\0"
+END
+
+1 TEXTINCLUDE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE 
+BEGIN
+    "#include ""afxres.h""\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE 
+BEGIN
+    "\r\n"
+    "\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+#endif    // English (U.S.) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+/////////////////////////////////////////////////////////////////////////////
+// English (U.K.) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENG)
+#ifdef _WIN32
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_UK
+#pragma code_page(1252)
+#endif //_WIN32
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// DESIGNINFO
+//
+
+#ifdef APSTUDIO_INVOKED
+GUIDELINES DESIGNINFO 
+BEGIN
+    IDD_DLG_EXPORTSETUP, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 179
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 203
+    END
+
+    IDD_DLG_ITEMEDIT, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 183
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 269
+    END
+
+    IDD_DLG_PROPERTYEDIT, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 179
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 75
+    END
+
+    IDD_DLG_ABOUT, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 123
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 142
+    END
+END
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog
+//
+
+IDD_DLG_EXPORTSETUP DIALOGEX 0, 0, 186, 210
+STYLE DS_SETFONT | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_THICKFRAME
+CAPTION "Rex Setup"
+MENU IDR_MNU_EXPORTSETUP
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",IDC_TREE_SETUP,"SysTreeView32",TVS_HASBUTTONS | TVS_HASLINES | TVS_LINESATROOT | WS_BORDER | WS_TABSTOP,0,0,186,210
+END
+
+IDD_DLG_ITEMEDIT DIALOGEX 0, 0, 190, 276
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Edit Item"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    DEFPUSHBUTTON   "OK",IDOK,36,252,48,14
+    PUSHBUTTON      "Cancel",IDCANCEL,102,252,48,14
+    RTEXT           "Name:",IDC_STATIC,6,12,24,8
+    RTEXT           "Type:",IDC_STATIC,6,30,24,8
+    LISTBOX         IDC_LST_NODES,10,60,168,42,LBS_SORT | LBS_NOINTEGRALHEIGHT | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Nodes:",IDC_STATIC,12,48,24,8
+    LTEXT           "Properties:",IDC_STATIC,12,132,36,8
+    PUSHBUTTON      "Add Selected",IDC_CMD_ADDNODES,66,108,54,14
+    PUSHBUTTON      "Remove",IDC_CMD_REMOVENODE,126,108,54,14
+    CONTROL         "",IDC_LST_PROPERTIES,"SysListView32",LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | LVS_ALIGNLEFT | WS_BORDER | WS_TABSTOP,10,144,168,54
+    COMBOBOX        IDC_CBO_TYPE,36,30,138,156,CBS_DROPDOWNLIST | CBS_SORT | WS_VSCROLL | WS_TABSTOP
+    EDITTEXT        IDC_EDT_NAME,36,12,114,12,ES_AUTOHSCROLL
+    PUSHBUTTON      "Add",IDC_CMD_ADDPROPERTY,66,204,54,14
+    PUSHBUTTON      "Remove",IDC_CMD_REMOVEPROPERTY,66,222,54,14
+    PUSHBUTTON      "Edit",IDC_CMD_EDITPROPERTY,126,204,54,14
+    PUSHBUTTON      "Defaults",IDC_CMD_DEFAULTPROPERTIES,126,222,54,14
+END
+
+IDD_DLG_PROPERTYEDIT DIALOGEX 0, 0, 186, 82
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Edit Property"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    DEFPUSHBUTTON   "OK",IDOK,36,60,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,102,60,50,14
+    RTEXT           "Property:",IDC_STATIC,6,12,36,8
+    RTEXT           "Value:",IDC_STATIC,12,30,30,8
+    COMBOBOX        IDC_CBO_PROPERTYLIST,48,12,126,276,CBS_DROPDOWNLIST | CBS_SORT | WS_VSCROLL | WS_TABSTOP
+    EDITTEXT        IDC_EDT_VALUE,48,30,120,12,ES_AUTOHSCROLL
+END
+
+IDD_DLG_ABOUT DIALOGEX 0, 0, 130, 149
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "About"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    DEFPUSHBUTTON   "OK",IDOK,42,126,48,14
+    CTEXT           "Rex Exporter for Max",IDC_STATIC,6,42,120,8
+    CTEXT           "Rockstar Games 2005",IDC_STATIC,6,108,120,8
+    CTEXT           "version",IDC_STC_VERSION,6,60,120,8
+    CTEXT           "rage",IDC_STC_RAGE,6,72,120,8
+    CTEXT           "build time",IDC_STC_BUILDTIME,6,84,120,8
+    CONTROL         108,IDC_STATIC,"Static",SS_BITMAP,48,6,32,30
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Menu
+//
+
+IDR_MNU_EXPORTSETUP MENU 
+BEGIN
+    POPUP "&File"
+    BEGIN
+        MENUITEM "&Open...",                    ID_FILE_OPENG
+        MENUITEM "&Save",                       ID_FILE_SAVEG
+        MENUITEM "S&ave As...",                 ID_FILE_SAVEAS
+        MENUITEM "&Close",                      ID_FILE_CLOSEME
+        MENUITEM SEPARATOR
+        MENUITEM "Show Log...",                 ID_FILE_SHOWLOG
+    END
+    POPUP "&Entry"
+    BEGIN
+        MENUITEM "&Add...",                     ID_ENTRY_ADD
+        MENUITEM "E&dit...",                    ID_ENTRY_EDIT
+        MENUITEM "&Remove",                     ID_ENTRY_REMOVE
+    END
+    POPUP "&Help"
+    BEGIN
+        MENUITEM "&About",                      ID_HELP_ABOUT
+    END
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Bitmap
+//
+
+IDB_BITMAP1             BITMAP                  "rockstar.bmp"
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// String Table
+//
+
+STRINGTABLE 
+BEGIN
+    IDS_CMD_CAT             "RexMax"
+    IDS_CMD_EXPORT          "Export"
+    IDS_CMD_SETUP           "Setup"
+END
+
+#endif    // English (U.K.) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+
+
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+

@@ -1,0 +1,477 @@
+﻿<rsg:RsUserControl x:Class="RSG.Text.View.DialogueConversationControl"
+                   xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                   xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                   xmlns:local="clr-namespace:RSG.Text.View"
+                   xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                   xmlns:rsg="http://schemas.rockstargames.com/2013/xaml/editor"
+                   xmlns:m="clr-namespace:RSG.Text.Model;assembly=RSG.Text.Model"
+                   x:Name="MyDialogueConversationControl"
+                   BorderThickness="1"
+                   d:DesignHeight="500"
+                   d:DesignWidth="1200"
+                   mc:Ignorable="d">
+
+    <rsg:RsUserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+        <local:CompositeSeparatorVisibilityConveter x:Key="CompositeSeparatorVisibilityConveter" />
+
+        <CollectionViewSource x:Key="ContextMenuItems"
+                              Source="{Binding RelativeSource={RelativeSource AncestorType=rsg:RsUserControl},
+                                               Path=ContextMenuItems}" />
+
+        <rsg:RsDataGridCheckBoxColumn x:Key="PlaceholderColumnResource"
+                                      Width="80"
+                                      Binding="{Binding IsPlaceholder,
+                                                        UpdateSourceTrigger=PropertyChanged,
+                                                        Mode=TwoWay}"
+                                      Header="Place Holder"
+                                      Visibility="{Binding Source={x:Static local:DialogueConversationControl.ColumnVisibilities},
+                                                           Path=PlaceholderColumn,
+                                                           Mode=TwoWay,
+                                                           UpdateSourceTrigger=PropertyChanged}"
+                                      rsg:DataGridProperties.AllowVisibilityToggle="True"
+                                      rsg:DataGridProperties.ResetSize="80"
+                                      rsg:DataGridProperties.ResetVisibility="Collapsed"
+                                      rsg:SerialisationProperties.SerialiseUid="DataGridCheckBoxColumn_1" />
+
+        <rsg:RsDataGridComboBoxColumn x:Key="SubtitleTypeColumnResource"
+                                      Width="130"
+                                      Header="Subtitle Type"
+                                      ItemsSourceBinding="{Binding SubtitleTypes}"
+                                      SelectedValueBinding="{Binding SubtitleType,
+                                                                     Mode=TwoWay,
+                                                                     UpdateSourceTrigger=PropertyChanged}"
+                                      Visibility="{Binding Source={x:Static local:DialogueConversationControl.ColumnVisibilities},
+                                                           Path=SubtitleTypeColumn,
+                                                           Mode=TwoWay,
+                                                           UpdateSourceTrigger=PropertyChanged}"
+                                      rsg:DataGridProperties.AllowVisibilityToggle="True"
+                                      rsg:DataGridProperties.ResetSize="130"
+                                      rsg:DataGridProperties.ResetVisibility="Visible"
+                                      rsg:SerialisationProperties.SerialiseUid="DataGridComboBoxColumn_1" />
+
+        <rsg:RsDataGridCheckBoxColumn x:Key="RandomColumnResource"
+                                      Width="75"
+                                      Binding="{Binding IsRandom,
+                                                        UpdateSourceTrigger=PropertyChanged,
+                                                        Mode=TwoWay}"
+                                      Header="Random"
+                                      Visibility="{Binding Source={x:Static local:DialogueConversationControl.ColumnVisibilities},
+                                                           Path=RandomColumn,
+                                                           Mode=TwoWay,
+                                                           UpdateSourceTrigger=PropertyChanged}"
+                                      rsg:DataGridProperties.AllowVisibilityToggle="True"
+                                      rsg:DataGridProperties.ResetSize="75"
+                                      rsg:DataGridProperties.ResetVisibility="Visible"
+                                      rsg:SerialisationProperties.SerialiseUid="DataGridCheckBoxColumn_2" />
+
+        <rsg:RsDataGridCheckBoxColumn x:Key="InterruptibleColumnResource"
+                                      Width="85"
+                                      Binding="{Binding Interruptible,
+                                                        UpdateSourceTrigger=PropertyChanged,
+                                                        Mode=TwoWay}"
+                                      Header="Interruptible"
+                                      Visibility="{Binding Source={x:Static local:DialogueConversationControl.ColumnVisibilities},
+                                                           Path=InterruptibleColumn,
+                                                           Mode=TwoWay,
+                                                           UpdateSourceTrigger=PropertyChanged}"
+                                      rsg:DataGridProperties.AllowVisibilityToggle="True"
+                                      rsg:DataGridProperties.ResetSize="85"
+                                      rsg:DataGridProperties.ResetVisibility="Visible"
+                                      rsg:SerialisationProperties.SerialiseUid="DataGridCheckBoxColumn_3" />
+
+        <rsg:RsDataGridCheckBoxColumn x:Key="AnimTriggeredColumnResource"
+                                      Width="100"
+                                      Binding="{Binding IsTriggeredByAnimation,
+                                                        UpdateSourceTrigger=PropertyChanged,
+                                                        Mode=TwoWay}"
+                                      Header="Anim Triggered"
+                                      Visibility="{Binding Source={x:Static local:DialogueConversationControl.ColumnVisibilities},
+                                                           Path=AnimTriggeredColumn,
+                                                           Mode=TwoWay,
+                                                           UpdateSourceTrigger=PropertyChanged}"
+                                      rsg:DataGridProperties.AllowVisibilityToggle="True"
+                                      rsg:DataGridProperties.ResetSize="100"
+                                      rsg:DataGridProperties.ResetVisibility="Collapsed"
+                                      rsg:SerialisationProperties.SerialiseUid="DataGridCheckBoxColumn_4" />
+
+        <rsg:RsDataGridCheckBoxColumn x:Key="CutsceneSubtitlesColumnResource"
+                                      Width="115"
+                                      Binding="{Binding CutsceneSubtitles,
+                                                        UpdateSourceTrigger=PropertyChanged,
+                                                        Mode=TwoWay}"
+                                      Header="Cutscene Subtitles"
+                                      Visibility="{Binding Source={x:Static local:DialogueConversationControl.ColumnVisibilities},
+                                                           Path=CutsceneSubtitlesColumn,
+                                                           Mode=TwoWay,
+                                                           UpdateSourceTrigger=PropertyChanged}"
+                                      rsg:DataGridProperties.AllowVisibilityToggle="True"
+                                      rsg:DataGridProperties.ResetSize="110"
+                                      rsg:DataGridProperties.ResetVisibility="Collapsed"
+                                      rsg:SerialisationProperties.SerialiseUid="DataGridCheckBoxColumn_5" />
+
+        <rsg:RsContextMenu x:Key="DataGridRowContextMenu">
+            <rsg:RsContextMenu.ItemsSource>
+                <CompositeCollection>
+                    <rsg:RsMenuItem Header="Change Field">
+                        <local:CollapsedColumnMenuItem Column="{Binding Source={StaticResource AnimTriggeredColumnResource},
+                                                                        BindsDirectlyToSource=True}"
+                                                       VisibleOnlyOnCollapsed="False" />
+
+                        <local:CollapsedColumnMenuItem Column="{Binding Source={StaticResource CutsceneSubtitlesColumnResource},
+                                                                        BindsDirectlyToSource=True}"
+                                                       VisibleOnlyOnCollapsed="False" />
+
+                        <local:CollapsedColumnMenuItem Column="{Binding Source={StaticResource InterruptibleColumnResource},
+                                                                        BindsDirectlyToSource=True}"
+                                                       VisibleOnlyOnCollapsed="False" />
+
+                        <local:CollapsedColumnMenuItem Column="{Binding Source={StaticResource PlaceholderColumnResource},
+                                                                        BindsDirectlyToSource=True}"
+                                                       VisibleOnlyOnCollapsed="False" />
+
+                        <local:CollapsedColumnMenuItem Column="{Binding Source={StaticResource RandomColumnResource},
+                                                                        BindsDirectlyToSource=True}"
+                                                       VisibleOnlyOnCollapsed="False" />
+
+                        <local:CollapsedColumnMenuItem Column="{Binding Source={StaticResource SubtitleTypeColumnResource},
+                                                                        BindsDirectlyToSource=True}"
+                                                       VisibleOnlyOnCollapsed="False" />
+                    </rsg:RsMenuItem>
+                    <Separator />
+
+                    <CollectionContainer Collection="{Binding Source={StaticResource ResourceKey=ContextMenuItems}}" />
+                </CompositeCollection>
+            </rsg:RsContextMenu.ItemsSource>
+        </rsg:RsContextMenu>
+
+        <Style x:Key="RowHeaderGripperStyle"
+               TargetType="{x:Type Thumb}">
+            <Setter Property="FrameworkElement.Height"
+                    Value="8" />
+            <Setter Property="Control.Background"
+                    Value="Transparent" />
+            <Setter Property="FrameworkElement.Cursor"
+                    Value="SizeNS" />
+            <Setter Property="Control.Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Thumb}">
+                        <Border Background="{TemplateBinding Control.Background}"
+                                Padding="{TemplateBinding Control.Padding}" />
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="{x:Type rsg:RsDataGridRowHeader}">
+            <Setter Property="Width"
+                    Value="27" />
+            <Setter Property="Control.Background"
+                    Value="{rsg:ThemeResource ItemsBackgroundKey}" />
+            <Setter Property="Control.Foreground"
+                    Value="{rsg:ThemeResource ItemTextKey}" />
+            <Setter Property="Control.BorderBrush"
+                    Value="{rsg:ThemeResource ItemsBorderKey}" />
+            <Setter Property="Control.BorderThickness"
+                    Value="0,0,1,1" />
+            <Setter Property="Control.Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type rsg:RsDataGridRowHeader}">
+                        <Grid>
+                            <Border Background="{TemplateBinding Control.Background}"
+                                    BorderBrush="{TemplateBinding Control.BorderBrush}"
+                                    BorderThickness="{TemplateBinding Control.BorderThickness}"
+                                    Padding="{TemplateBinding Control.Padding}">
+                                <StackPanel Orientation="Horizontal">
+                                    <ContentPresenter VerticalAlignment="Center"
+                                                      SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" />
+
+                                    <Grid Margin="2,0,0,0">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition />
+                                            <RowDefinition />
+                                        </Grid.RowDefinitions>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition />
+                                            <ColumnDefinition />
+                                        </Grid.ColumnDefinitions>
+
+                                        <TextBlock Grid.Row="0"
+                                                   Grid.Column="0"
+                                                   VerticalAlignment="Center"
+                                                   Background="#FF007F00"
+                                                   FontSize="10"
+                                                   FontWeight="Bold"
+                                                   Foreground="#FFFFFFFF"
+                                                   Padding="2,0,2,0"
+                                                   Text="P"
+                                                   ToolTip="Placeholder Conversation"
+                                                   Visibility="{Binding RelativeSource={RelativeSource AncestorType={x:Type DataGridRow}},
+                                                                        Path=DataContext.IsPlaceholder,
+                                                                        Converter={StaticResource BooleanToVisibilityConverter}}" />
+                                        <TextBlock Name="ErrorControl"
+                                                   Grid.Row="1"
+                                                   Grid.Column="0"
+                                                   VerticalAlignment="Center"
+                                                   Background="{rsg:ThemeResource ErrorVisualKey}"
+                                                   FontSize="10"
+                                                   FontWeight="Bold"
+                                                   Foreground="White"
+                                                   Padding="2,0,3,0"
+                                                   Text="E"
+                                                   Visibility="{Binding RelativeSource={RelativeSource AncestorType={x:Type DataGridRow}},
+                                                                        Path=(Validation.HasError),
+                                                                        Converter={StaticResource BooleanToVisibilityConverter}}" />
+                                        <TextBlock Name="LineErrorControl"
+                                                   Grid.Row="0"
+                                                   Grid.Column="1"
+                                                   Margin="2,0,0,0"
+                                                   VerticalAlignment="Center"
+                                                   Background="{rsg:ThemeResource ErrorVisualKey}"
+                                                   FontSize="10"
+                                                   FontWeight="Bold"
+                                                   Foreground="White"
+                                                   Padding="2,0,3,0"
+                                                   Text="L">
+                                            <TextBlock.Visibility>
+                                                <PriorityBinding FallbackValue="Collapsed">
+                                                    <Binding Converter="{StaticResource BooleanToVisibilityConverter}"
+                                                             IsAsync="True"
+                                                             Path="LinesContainErrors" />
+                                                    <Binding BindsDirectlyToSource="True"
+                                                             Source="{x:Static Visibility.Collapsed}" />
+                                                </PriorityBinding>
+                                            </TextBlock.Visibility>
+                                        </TextBlock>
+                                    </Grid>
+                                    <Popup Name="Popup"
+                                           AllowsTransparency="True"
+                                           HorizontalOffset="0"
+                                           IsOpen="{Binding ElementName=ErrorControl,
+                                                            Path=IsMouseOver,
+                                                            Mode=OneWay,
+                                                            UpdateSourceTrigger=PropertyChanged}"
+                                           Placement="Bottom"
+                                           PlacementTarget="{Binding ElementName=ErrorControl,
+                                                                     BindsDirectlyToSource=True}"
+                                           VerticalOffset="3">
+                                        <Border Name="ErrorBorder"
+                                                Width="Auto"
+                                                Height="Auto"
+                                                MaxWidth="250"
+                                                Margin="0,3,0,0"
+                                                VerticalAlignment="Top"
+                                                Background="{rsg:ThemeResource ErrorVisualKey}"
+                                                CornerRadius="0"
+                                                IsHitTestVisible="False"
+                                                Opacity="1"
+                                                TextElement.Foreground="White">
+                                            <ItemsControl Margin="3,0,6,3"
+                                                          Background="{rsg:ThemeResource ErrorVisualKey}"
+                                                          BorderThickness="0"
+                                                          ItemsSource="{Binding RelativeSource={RelativeSource AncestorType={x:Type DataGridRow}},
+                                                                                Path=(Validation.Errors)}">
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <Border Padding="0,3,0,0">
+                                                            <Grid>
+                                                                <Grid.ColumnDefinitions>
+                                                                    <ColumnDefinition Width="Auto" />
+                                                                    <ColumnDefinition Width="*" />
+                                                                </Grid.ColumnDefinitions>
+
+                                                                <TextBlock Grid.Column="0"
+                                                                           Margin="0,0,6,0"
+                                                                           VerticalAlignment="Top"
+                                                                           Text="•" />
+
+                                                                <ContentPresenter Grid.Column="1"
+                                                                                  Content="{Binding ErrorContent}"
+                                                                                  RecognizesAccessKey="False">
+                                                                    <ContentPresenter.Resources>
+                                                                        <Style TargetType="{x:Type TextBlock}">
+                                                                            <Setter Property="TextWrapping"
+                                                                                    Value="Wrap" />
+                                                                        </Style>
+                                                                    </ContentPresenter.Resources>
+                                                                </ContentPresenter>
+                                                            </Grid>
+                                                        </Border>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                        </Border>
+                                    </Popup>
+                                    <Popup Name="LineErrorPopup"
+                                           AllowsTransparency="True"
+                                           HorizontalOffset="0"
+                                           IsOpen="{Binding ElementName=LineErrorControl,
+                                                            Path=IsMouseOver,
+                                                            Mode=OneWay,
+                                                            UpdateSourceTrigger=PropertyChanged}"
+                                           Placement="Bottom"
+                                           PlacementTarget="{Binding ElementName=LineErrorControl,
+                                                                     BindsDirectlyToSource=True}"
+                                           VerticalOffset="3">
+                                        <Border Name="LineErrorBorder"
+                                                Width="Auto"
+                                                Height="Auto"
+                                                MaxWidth="250"
+                                                Margin="0,3,0,0"
+                                                VerticalAlignment="Top"
+                                                Background="{rsg:ThemeResource ErrorVisualKey}"
+                                                CornerRadius="0"
+                                                IsHitTestVisible="False"
+                                                Opacity="1"
+                                                TextElement.Foreground="White">
+                                            <StackPanel>
+                                                <TextBlock Margin="3,0,6,3"
+                                                           Text="Line Errors" />
+                                                <ItemsControl Margin="3,0,6,3"
+                                                              Background="{rsg:ThemeResource ErrorVisualKey}"
+                                                              BorderThickness="0"
+                                                              ItemsSource="{Binding ElementName=LineErrorPopup,
+                                                                                    Path=PlacementTarget.DataContext.LineErrors}">
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <Border Padding="0,3,0,0">
+                                                                <Grid>
+                                                                    <Grid.ColumnDefinitions>
+                                                                        <ColumnDefinition Width="Auto" />
+                                                                        <ColumnDefinition Width="*" />
+                                                                    </Grid.ColumnDefinitions>
+
+                                                                    <TextBlock Grid.Column="0"
+                                                                               Margin="0,0,6,0"
+                                                                               VerticalAlignment="Top"
+                                                                               Text="•" />
+
+                                                                    <ContentPresenter Grid.Column="1"
+                                                                                      Content="{Binding}"
+                                                                                      RecognizesAccessKey="False">
+                                                                        <ContentPresenter.Resources>
+                                                                            <Style TargetType="{x:Type TextBlock}">
+                                                                                <Setter Property="TextWrapping"
+                                                                                        Value="Wrap" />
+                                                                            </Style>
+                                                                        </ContentPresenter.Resources>
+                                                                    </ContentPresenter>
+                                                                </Grid>
+                                                            </Border>
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
+                                            </StackPanel>
+                                        </Border>
+                                    </Popup>
+                                </StackPanel>
+                            </Border>
+                            <Thumb Name="PART_TopHeaderGripper"
+                                   VerticalAlignment="Top"
+                                   Style="{StaticResource RowHeaderGripperStyle}" />
+                            <Thumb Name="PART_BottomHeaderGripper"
+                                   VerticalAlignment="Bottom"
+                                   Style="{StaticResource RowHeaderGripperStyle}" />
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsRowSelected" Value="True">
+                    <Setter Property="Control.Background"
+                            Value="{rsg:ThemeResource ItemBackgroundActiveSelectedKey}" />
+                    <Setter Property="Control.Foreground"
+                            Value="{rsg:ThemeResource ItemTextActiveSelectedKey}" />
+                </Trigger>
+                <MultiTrigger>
+                    <MultiTrigger.Conditions>
+                        <Condition Property="IsRowSelected" Value="True" />
+                        <Condition Property="Selector.IsSelectionActive" Value="False" />
+                        <Condition Property="rsg:ContextMenuProperties.IsContextMenuOpen" Value="False" />
+                    </MultiTrigger.Conditions>
+                    <Setter Property="Control.Background"
+                            Value="{rsg:ThemeResource ItemBackgroundInactiveSelectedKey}" />
+                    <Setter Property="Control.Foreground"
+                            Value="{rsg:ThemeResource ItemTextInactiveSelectedKey}" />
+                </MultiTrigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Control.Foreground"
+                            Value="{rsg:ThemeResource ItemTextInactiveKey}" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <DataTemplate DataType="{x:Type m:DialogueSubtitleType}">
+            <TextBlock Text="{Binding Name}" />
+        </DataTemplate>
+    </rsg:RsUserControl.Resources>
+
+    <DataGrid Name="ConversationDataGrid"
+              VerticalAlignment="Stretch"
+              AutoGenerateColumns="False"
+              BorderThickness="{Binding ElementName=MyDialogueConversationControl,
+                                        Path=BorderThickness}"
+              CanUserResizeRows="False"
+              CanUserSortColumns="False"
+              IsSynchronizedWithCurrentItem="True"
+              ItemsSource="{Binding ElementName=MyDialogueConversationControl,
+                                    Path=ItemsSource,
+                                    ValidatesOnNotifyDataErrors=True}"
+              KeyboardNavigation.DirectionalNavigation="Cycle"
+              ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+              ScrollViewer.VerticalScrollBarVisibility="Visible"
+              SelectionMode="Single"
+              SelectionUnit="FullRow"
+              rsg:DataGridProperties.HandleResetCommand="True"
+              rsg:DataGridProperties.ShowHeaderVisibilityMenu="True"
+              rsg:RsDataGridRowHeader.DragCompleted="OnDragReorderingCompleted"
+              rsg:RsDataGridRowHeader.SupportsRowReordering="True"
+              x:FieldModifier="public">
+        <DataGrid.Resources>
+            <Style BasedOn="{StaticResource {x:Type DataGridRow}}"
+                   TargetType="{x:Type DataGridRow}">
+                <Setter Property="ContextMenu"
+                        Value="{StaticResource DataGridRowContextMenu}" />
+                <Setter Property="AllowDrop"
+                        Value="True" />
+            </Style>
+        </DataGrid.Resources>
+        <DataGrid.Columns>
+            <StaticResource ResourceKey="PlaceholderColumnResource" />
+
+            <rsg:RsDataGridTextColumn Width="125"
+                                      Binding="{Binding Root,
+                                                        Mode=TwoWay,
+                                                        UpdateSourceTrigger=PropertyChanged,
+                                                        ValidatesOnNotifyDataErrors=True}"
+                                      Header="Root"
+                                      SelectAllOnGotFocus="True"
+                                      rsg:DataGridProperties.AllowVisibilityToggle="False"
+                                      rsg:DataGridProperties.ResetSize="125"
+                                      rsg:DataGridProperties.ResetVisibility="Visible"
+                                      rsg:SerialisationProperties.SerialiseUid="DataGridTextColumn_1" />
+
+            <rsg:RsDataGridTextColumn Width="*"
+                                      Binding="{Binding Description,
+                                                        UpdateSourceTrigger=PropertyChanged,
+                                                        Mode=TwoWay}"
+                                      Header="Description"
+                                      SelectAllOnGotFocus="True"
+                                      rsg:DataGridProperties.AllowVisibilityToggle="False"
+                                      rsg:DataGridProperties.ResetSize="*"
+                                      rsg:DataGridProperties.ResetVisibility="Visible"
+                                      rsg:SerialisationProperties.SerialiseUid="DataGridTextColumn_2" />
+
+            <StaticResource ResourceKey="RandomColumnResource" />
+
+            <StaticResource ResourceKey="SubtitleTypeColumnResource" />
+
+            <StaticResource ResourceKey="InterruptibleColumnResource" />
+
+            <StaticResource ResourceKey="AnimTriggeredColumnResource" />
+
+            <StaticResource ResourceKey="CutsceneSubtitlesColumnResource" />
+        </DataGrid.Columns>
+    </DataGrid>
+</rsg:RsUserControl>

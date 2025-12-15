@@ -1,0 +1,37 @@
+Project queueNode
+Template max_configurations.xml
+
+OutputFileName queue.dlo
+ConfigurationType dll
+
+WarningsAsErrors false
+WarningLevel 3
+
+IncludePath $(RS_TOOLSROOT)\src\GTA_tools\include
+IncludePath $(RAGE_DIR)\base\src
+
+Define GTA_PC;QUEUE_EXPORTS;MAX8
+
+EmbeddedLibAll odbc32.lib odbccp32.lib comctl32.lib bmm.lib core.lib geom.lib gfx.lib mesh.lib maxutil.lib maxscrpt.lib paramblk2.lib
+
+Files {
+	Folder "Header Files" { 
+		Iqueue.h
+		queue.h
+		queueCM.h
+		queueNode.h
+		resource.h
+	}
+	Folder "Resource Files" {
+		..\..\rockstar.bmp
+		queueNode.rc
+	}
+	Folder "Source Files" {
+		DllEntry.cpp
+		queue.cpp
+		queueCM.cpp
+		queueNode.cpp
+		queueNode.def
+		script.cpp
+	}	
+}

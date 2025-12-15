@@ -1,0 +1,65 @@
+	<!-- Status Header -->
+
+	<div id="big-header">
+		
+		<fieldset id="rosplatforms-field" class="resource-stats">
+			<legend title="Filter by selected Platform">Platforms: </legend>
+			<select id="rosplatforms" multiple="multiple"></select>
+		</fieldset>
+	
+		<fieldset id="builds-field" class="resource-stats">
+			<legend title="Filter by selected Builds">Builds: </legend>
+			<select id="builds" multiple="multiple"></select>
+		</fieldset>
+	
+		<fieldset id="game-types-field" class="resource-stats">
+			<legend title="Filter by selected Game Type">Game Type: </legend>
+			<select id="game-types" multiple="multiple"></select>
+		</fieldset>
+					
+		<fieldset  id="dates-field" class="resource-stats">
+			<legend title="Filter by specified Date range"><span>Dates:</span></legend>
+			
+			<div class="clear">
+				<label for="date-from">From: </label>
+				<input type="text" name="date-from" id="date-from" class="datetime" />
+			</div>
+			
+			<div class="clear">
+				<label for="date-to">To: </label>
+				<input type="text" name="date-to" id="date-to" class="datetime" />
+			</div>
+				
+			<br />
+						
+			<div>
+				<input id="utc-force" type="checkbox" value="">
+				<label for="utc-force" title="Check to treat input as UTC">UTC Input</label>
+			<div>
+				
+		</fieldset>
+		
+		<fieldset id="gamer-group-field" class="resource-stats">
+			<legend title="Filter by selected Gamer Group">Gamer Group: </legend>
+			<select id="gamer-group" class="single"></select>
+		</fieldset>
+		
+		<fieldset id="gamer-csv-field" class="resource-stats">
+			<legend title="Filter by inserted Gamers Csv list">Gamers CSV Input: </legend>
+			<input id="gamer-csv" type="file" name="gamer-csv" title="Upload CSV ..." class="single-input" />
+		</fieldset>	
+			
+		<div id="filter-field">
+		
+			<br />
+			
+			<input id="filter-force" type="checkbox" value="">
+			<label for="filter-force" title="Check to force recaching of the report">Force</label>
+
+			<br />
+				
+			<input type="button" name="filter" id="filter" value="Filter" title="Click to filter by the current selection" />
+		</div>	
+		
+	</div>
+	

@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping assembly="RSG.Statistics.Domain" namespace="RSG.Statistics.Domain.Entities.Playthrough" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="PlaythroughCheckpointAttempt">
+    <!-- EntityBase Properties -->
+    <id name="Id" generator="native" />
+    <property name="CreatedOn" not-null="true" />
+
+    <!-- PlaythroughCheckpointAttempt Properties -->
+    <property name="ModifiedOn" not-null="true" />
+    <many-to-one name="PlaythroughMissionAttempt" column="PlaythroughMissionAttemptId" not-null="true" />
+    <many-to-one name="Checkpoint" column="CheckpointId" not-null="true" />
+    <property name="Start" index="StartIdx" />
+    <property name="End" index="EndIdx" />
+    <property name="TimeToComplete" />
+    <property name="Comment" type="StringClob">
+      <column name="Comment" sql-type="text" />
+    </property>
+    <property name="Ignore" column="IgnoreReading" not-null="true" />
+  </class>
+</hibernate-mapping>

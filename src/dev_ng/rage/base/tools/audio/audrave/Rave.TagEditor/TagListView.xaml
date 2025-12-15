@@ -1,0 +1,101 @@
+﻿<UserControl x:Class="Rave.TagEditor.TagListView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:command="http://www.galasoft.ch/mvvmlight"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:i="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:system="clr-namespace:System;assembly=mscorlib"
+             xmlns:tageditor="clr-namespace:Rave.TagEditor"
+             d:DataContext="{d:DesignInstance tageditor:TagListViewModel}"
+             d:DesignHeight="300"
+             d:DesignWidth="300"
+             mc:Ignorable="d"
+			 LostFocus="OnLostFocus">
+	<ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+		<ListBox Name="ListBox"
+		         HorizontalContentAlignment="Stretch"
+		         Background="Transparent"
+		         BorderBrush="Transparent"
+		         BorderThickness="0"
+		         MouseDown="OnMouseDown"
+		         ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+			<ListBox.Resources>
+				<BooleanToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+				<DataTemplate DataType="{x:Type system:String}">
+					<Border Width="Auto"
+					        HorizontalAlignment="Center"
+					        VerticalAlignment="Center"
+					        Background="LightGray"
+					        BorderBrush="DarkGray"
+					        CornerRadius="10"
+					        Padding="5,0,5,0">
+						<StackPanel Width="Auto"
+						            Height="15"
+						            Orientation="Horizontal">
+
+							<TextBlock Name="TextBlock"
+							           MaxWidth="100"
+							           FontSize="10"
+							           Foreground="#FF747474"
+							           Padding="0,0,0,5"
+							           Text="{Binding}"
+							           TextWrapping="Wrap"
+							           ToolTip="{Binding}" />
+							<Button Command="{Binding RelativeSource={RelativeSource AncestorType=UserControl},
+							                          Path=DataContext.RemoveTag}"
+							        CommandParameter="{Binding ElementName=TextBlock,
+							                                   Path=Text}"
+							        Visibility="{Binding RelativeSource={RelativeSource AncestorType=UserControl},
+							                             Path=DataContext.IsCheckedOut,
+							                             Converter={StaticResource BoolToVisibilityConverter}}">
+								<Button.Template>
+									<ControlTemplate>
+										<Border Cursor="Hand"
+										        IsHitTestVisible="True"
+										        Padding="0,3,0,3">
+
+											<Polygon Fill="DarkGray"
+											         Points="18,3 15,0 9,6 2.999,0 0,3 6,9 0,15 2.999,18 9,12 15,18 18,15 12,9"
+											         Stretch="Uniform" />
+
+										</Border>
+									</ControlTemplate>
+								</Button.Template>
+							</Button>
+						</StackPanel>
+					</Border>
+				</DataTemplate>
+				<CollectionViewSource x:Key="TagCollection" Source="{Binding Tags}" />
+
+			</ListBox.Resources>
+			<ListBox.ItemsPanel>
+				<ItemsPanelTemplate>
+					<WrapPanel IsItemsHost="True" Orientation="Horizontal" />
+				</ItemsPanelTemplate>
+			</ListBox.ItemsPanel>
+
+			<ListBox.ItemsSource>
+				<CompositeCollection>
+					<CollectionContainer Collection="{Binding Source={StaticResource TagCollection}}" />
+					<ListBoxItem Width="Auto"
+					             HorizontalAlignment="Stretch"
+					             Visibility="{Binding DataContext.IsCheckedOut,
+					                                  RelativeSource={RelativeSource AncestorType=UserControl},
+					                                  Converter={StaticResource BoolToVisibilityConverter}}">
+						<TextBox Name="NewTagTextBox"
+						         Width="Auto"
+						         MinWidth="20"
+						         HorizontalAlignment="Stretch"
+						         Background="Transparent"
+						         BorderBrush="Transparent"
+						         BorderThickness="0"
+						         KeyUp="NewTagTextBox_OnKeyUP" />
+					</ListBoxItem>
+				</CompositeCollection>
+			</ListBox.ItemsSource>
+		</ListBox>
+
+	</ScrollViewer>
+
+</UserControl>

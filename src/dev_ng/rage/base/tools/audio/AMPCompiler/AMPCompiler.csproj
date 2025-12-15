@@ -1,0 +1,195 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.21022</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{DB07F676-46E8-4175-8E1E-CF7F5C37EDCB}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>rage.AMPCompiler</RootNamespace>
+    <AssemblyName>AMPCompiler</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <OldToolsVersion>3.5</OldToolsVersion>
+    <UpgradeBackupLocation />
+    <TargetFrameworkProfile />
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Core">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Xml.Linq">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data.DataSetExtensions">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AMPSerializer.cs" />
+    <Compile Include="AMPTransformer.cs" />
+    <Compile Include="CompiledOperationFieldDef.cs" />
+    <Compile Include="ModuleTypes\AMP\Abs.cs" />
+    <Compile Include="ModuleTypes\AMP\Adder.cs" />
+    <Compile Include="ModuleTypes\AMP\AddModule.cs" />
+    <Compile Include="ModuleTypes\AMP\Allpass.cs" />
+    <Compile Include="ModuleTypes\AMP\AudioInput.cs" />
+    <Compile Include="ModuleTypes\AMP\AudioOutput.cs" />
+    <Compile Include="ModuleTypes\AMP\AWFilter.cs" />
+    <Compile Include="ModuleTypes\AMP\AWNoise.cs" />
+    <Compile Include="ModuleTypes\AMP\BiquadCoefficients.cs" />
+    <Compile Include="ModuleTypes\AMP\BiquadFilter.cs" />
+    <Compile Include="ModuleTypes\AMP\BiquadProcess.cs" />
+    <Compile Include="ModuleTypes\AMP\ChartRecorder.cs" />
+    <Compile Include="ModuleTypes\AMP\Clipper.cs" />
+    <Compile Include="ModuleTypes\AMP\CompressorEG.cs" />
+    <Compile Include="ModuleTypes\AMP\Constant.cs" />
+    <Compile Include="ModuleTypes\AMP\Converter.cs" />
+    <Compile Include="ModuleTypes\AMP\ConvertToNormalized.cs" />
+    <Compile Include="ModuleTypes\AMP\ConvertToSignal.cs" />
+    <Compile Include="ModuleTypes\AMP\Copy.cs" />
+    <Compile Include="ModuleTypes\AMP\Counter.cs" />
+    <Compile Include="ModuleTypes\AMP\CounterModule.cs" />
+    <Compile Include="ModuleTypes\AMP\CounterTrigger.cs" />
+    <Compile Include="ModuleTypes\AMP\Decimator.cs" />
+    <Compile Include="ModuleTypes\AMP\DigitalOscillator.cs" />
+    <Compile Include="ModuleTypes\AMP\Divider.cs" />
+    <Compile Include="ModuleTypes\AMP\EGSimple.cs" />
+    <Compile Include="ModuleTypes\AMP\EnvelopeFollower.cs" />
+    <Compile Include="ModuleTypes\AMP\EnvelopeGenerator.cs" />
+    <Compile Include="ModuleTypes\AMP\FFT.cs" />
+    <Compile Include="ModuleTypes\AMP\Floor.cs" />
+    <Compile Include="ModuleTypes\AMP\Gate.cs" />
+    <Compile Include="ModuleTypes\AMP\GateModule.cs" />
+    <Compile Include="ModuleTypes\AMP\HardKnee.cs" />
+    <Compile Include="ModuleTypes\AMP\Hold.cs" />
+    <Compile Include="ModuleTypes\AMP\Inverter.cs" />
+    <Compile Include="ModuleTypes\AMP\Junction.cs" />
+    <Compile Include="ModuleTypes\AMP\Max.cs" />
+    <Compile Include="ModuleTypes\AMP\MidiCCIn.cs" />
+    <Compile Include="ModuleTypes\AMP\MidiIn.cs" />
+    <Compile Include="ModuleTypes\AMP\Mixer.cs" />
+    <Compile Include="ModuleTypes\AMP\Modulus.cs" />
+    <Compile Include="ModuleTypes\AMP\Multiplier.cs" />
+    <Compile Include="ModuleTypes\AMP\MultiplierModule.cs" />
+    <Compile Include="ModuleTypes\AMP\NoiseGenerator.cs" />
+    <Compile Include="ModuleTypes\AMP\Lerp.cs" />
+    <Compile Include="ModuleTypes\AMP\Nop.cs" />
+    <Compile Include="ModuleTypes\AMP\NoteToFreq.cs" />
+    <Compile Include="ModuleTypes\AMP\OnePole.cs" />
+    <Compile Include="ModuleTypes\AMP\OscTransform.cs" />
+    <Compile Include="ModuleTypes\AMP\Power.cs" />
+    <Compile Include="ModuleTypes\AMP\RampGenerator.cs" />
+    <Compile Include="ModuleTypes\AMP\RandomizeOnInit.cs" />
+    <Compile Include="ModuleTypes\AMP\Randomizer.cs" />
+    <Compile Include="ModuleTypes\AMP\Rescaler.cs" />
+    <Compile Include="ModuleTypes\AMP\Round.cs" />
+    <Compile Include="ModuleTypes\AMP\SampleAndHold.cs" />
+    <Compile Include="ModuleTypes\AMP\SampleBuffer.cs" />
+    <Compile Include="ModuleTypes\AMP\Sign.cs" />
+    <Compile Include="ModuleTypes\AMP\SmallDelay.cs" />
+    <Compile Include="ModuleTypes\AMP\Subtract.cs" />
+    <Compile Include="ModuleTypes\AMP\Switch.cs" />
+    <Compile Include="ModuleTypes\AMP\TimedTrigger.cs" />
+    <Compile Include="ModuleTypes\AMP\TriggerModule.cs" />
+    <Compile Include="ModuleTypes\AMP\VariableInput.cs" />
+    <Compile Include="ModuleTypes\Field.cs" />
+    <Compile Include="OpcodeTimings.cs" />
+    <Compile Include="RuntimeContext\Buffer.cs" />
+    <Compile Include="RuntimeContext\BufferPool.cs" />
+    <Compile Include="RuntimeContext\Constant.cs" />
+    <Compile Include="RuntimeContext\InputVariables.cs" />
+    <Compile Include="RuntimeContext\Register.cs" />
+    <Compile Include="RuntimeContext\RegisterPool.cs" />
+    <Compile Include="RuntimeContext\StaticValueStore.cs" />
+    <Compile Include="RuntimeContext\ConstantAllocator.cs" />
+    <Compile Include="ModuleInstances\InputPinInstance.cs" />
+    <Compile Include="ModuleInstances\ModuleInstance.cs" />
+    <Compile Include="ModuleInstances\OutputPinInstance.cs" />
+    <Compile Include="ModuleTypes\ModuleType.cs" />
+    <Compile Include="ModuleTypes\ModuleInstanceFactory.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="RuntimeContext\RuntimeContext.cs" />
+    <Compile Include="SynthGraph.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\audmetadatacompiler2\MetaDataCompilerLib\MetaDataCompilerLib.csproj">
+      <Project>{D81573CB-581C-4EF5-B4F5-B7976AB05833}</Project>
+      <Name>MetaDataCompilerLib</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\ToolLib\ToolLib.csproj">
+      <Project>{28B79225-4465-4B64-9AD6-0379E90DE74C}</Project>
+      <Name>ToolLib</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1 Client Profile</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Windows.Installer.3.1">
+      <Visible>False</Visible>
+      <ProductName>Windows Installer 3.1</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="AMPCompiler.dll.config">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

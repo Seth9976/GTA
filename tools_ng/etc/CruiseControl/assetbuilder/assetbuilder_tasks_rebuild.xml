@@ -1,0 +1,33 @@
+<tasks xmlns:cb="urn:ccnet.config.builder">
+
+
+	<exec>
+		<executable>ruby</executable>	
+		<buildArgs>$(RS_TOOLSROOT)\lib\util\perforce\p4_sync.rb $(toolp4root)/lib/util/Assetbuilder/assetbuild_convert_modifications.rb#head</buildArgs>
+		<abortOnFail>false</abortOnFail>
+		<description>SYNC assetbuild_convert_modifications.rb</description>
+	</exec>    
+
+	  <!-- create artifact buildlog dir -->
+  	<exec 	executable="cmd.exe"
+  	    	buildArgs="/C mkdir $(artifacts_dir)\buildlogs>>ignore.log 2&gt;&amp;1"
+  	    	description="making artifacts buildlogs dir"
+  	    	abortOnFail="false"
+		successExitCodes= "0,1" />
+
+	<modificationWriter path="mods"/>
+	<modificationWriter pendingFilename = "modificationsPending.xml" logDir=".\buildlogs" postScript="$(RS_TOOLSROOT)\script\util\cruisecontrol\post_log_project_state.bat" postArgs="$(projectname_dev)" />
+
+
+
+	<cb:scope>
+		<exec 	executable="ruby.exe" 
+			baseDirectory="$(RS_TOOLSLIB)\util\assetbuilder"
+			buildArgs="assetbuild_convert_modifications.rb --project=$(RS_PROJECT) --branch=$(buildbranch) --cc_rebuild $(skip) --cc_projectname=$(projectname) '$(wildcard)'"   
+			description="Convert assets."
+			buildTimeoutSeconds="30000"/>	
+	</cb:scope>
+</tasks>
+
+
+

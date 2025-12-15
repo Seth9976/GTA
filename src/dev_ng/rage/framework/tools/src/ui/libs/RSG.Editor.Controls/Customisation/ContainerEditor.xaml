@@ -1,0 +1,171 @@
+﻿<UserControl x:Class="RSG.Editor.Controls.Customisation.ContainerEditor"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:RSG.Editor.Controls.Customisation"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:res="clr-namespace:RSG.Editor.Controls.Resources"
+             xmlns:conv="clr-namespace:RSG.Editor.Controls.Converters"
+             d:DesignHeight="301"
+             d:DesignWidth="600"
+             x:ClassModifier="internal"
+             mc:Ignorable="d">
+
+    <UserControl.Resources>
+        <conv:NotNullConverter x:Key="NotNullConverter"/>
+    </UserControl.Resources>
+    
+    <Grid Grid.IsSharedSizeScope="True">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <AccessText Grid.Row="0"
+                    Grid.Column="0"
+                    Grid.ColumnSpan="2"
+                    FontSize="14"
+                    FontWeight="Bold"
+                    Text="{Binding Text}" />
+
+        <StackPanel Grid.Row="1"
+                    Margin="0,10,0,0"
+                    DockPanel.Dock="Top"
+                    Orientation="Horizontal">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Margin="0,0,10,0"
+                           VerticalAlignment="Center"
+                           IsEnabled="{Binding CommandBarItem, Converter={StaticResource NotNullConverter}}"
+                           Text="{x:Static res:CustomisationResources.IsVisibleEditLabel}" />
+                <CheckBox VerticalAlignment="Center"
+                          IsChecked="{Binding IsVisible,
+                                              Mode=TwoWay}"
+                          IsEnabled="{Binding CommandBarItem, Converter={StaticResource NotNullConverter}}" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Margin="10,0,10,0"
+                           VerticalAlignment="Center"
+                           IsEnabled="{Binding CommandBarItem, Converter={StaticResource NotNullConverter}}"
+                           Text="{x:Static res:CustomisationResources.TextEditLabel}" />
+                <TextBox Width="220"
+                         VerticalAlignment="Center"
+                         IsEnabled="{Binding CommandBarItem, Converter={StaticResource NotNullConverter}}"
+                         Text="{Binding Text,
+                                        UpdateSourceTrigger=PropertyChanged}" />
+            </StackPanel>
+        </StackPanel>
+
+        <DockPanel Grid.Row="2"
+                   Margin="0,5,0,5"
+                   HorizontalAlignment="Stretch">
+            <Rectangle Width="5"
+                       Height="1"
+                       Margin="0,2,0,0"
+                       Fill="Black" />
+            <TextBlock Margin="5,0,5,0"
+                       FontSize="14"
+                       FontWeight="Bold"
+                       Text="{x:Static res:CustomisationResources.ChildrenSeparatorHeader}" />
+            <Rectangle Height="1"
+                       Margin="0,2,0,0"
+                       Fill="{Binding RelativeSource={RelativeSource Self},
+                                      Path=(TextElement.Foreground)}" />
+        </DockPanel>
+
+        <Grid Grid.Row="4"
+              Margin="0,10,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <ListBox Name="CommandList"
+                     Width="250"
+                     HorizontalAlignment="Stretch"
+                     VerticalAlignment="Stretch"
+                     Background="Transparent"
+                     BorderThickness="0"
+                     ItemsSource="{Binding Children,
+                                           NotifyOnTargetUpdated=True}"
+                     ScrollViewer.VerticalScrollBarVisibility="Visible"
+                     SelectionChanged="SelectionChanged"
+                     TargetUpdated="ListBoxTargetUpdated">
+                <ListBox.ItemContainerStyle>
+                    <Style BasedOn="{StaticResource {x:Type ListBoxItem}}"
+                           TargetType="{x:Type ListBoxItem}">
+                        <Setter Property="HorizontalContentAlignment"
+                                Value="Stretch" />
+                        <Setter Property="VerticalContentAlignment"
+                                Value="Center" />
+                    </Style>
+                </ListBox.ItemContainerStyle>
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <AccessText DockPanel.Dock="Left"
+                                    Text="{Binding Text}" />
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+            <StackPanel Grid.Column="1"
+                        Margin="20,0,0,0">
+                <Button HorizontalAlignment="Stretch"
+                        Command="{x:Static local:CustomViewCommands.AddCommand}"
+                        CommandParameter="{Binding}"
+                        Content="{x:Static res:CustomisationResources.AddCommandButtonText}" />
+                <Button Margin="0,8,0,0"
+                        HorizontalAlignment="Stretch"
+                        Command="{x:Static local:CustomViewCommands.AddNewMenu}"
+                        CommandParameter="{Binding}"
+                        Content="{x:Static res:CustomisationResources.AddNewMenuButtonText}" />
+                <Button Margin="0,8,0,0"
+                        HorizontalAlignment="Stretch"
+                        Command="{x:Static local:CustomViewCommands.AddNewToolbar}"
+                        CommandParameter="{Binding}"
+                        Content="{x:Static res:CustomisationResources.AddNewToolbarButtonText}" />
+                <Button Margin="0,8,0,0"
+                        HorizontalAlignment="Stretch"
+                        Command="{x:Static local:CustomViewCommands.Delete}"
+                        CommandParameter="{Binding ElementName=CommandList,
+                                                   Path=SelectedItem}"
+                        Content="{x:Static res:CustomisationResources.DeleteButtonText}" />
+                <Button Margin="0,8,0,0"
+                        HorizontalAlignment="Stretch"
+                        Command="{x:Static local:CustomViewCommands.MoveUp}"
+                        CommandParameter="{Binding ElementName=CommandList,
+                                                   Path=SelectedItem}"
+                        Content="{x:Static res:CustomisationResources.MoveUpButtonText}" />
+                <Button Margin="0,8,0,0"
+                        HorizontalAlignment="Stretch"
+                        Command="{x:Static local:CustomViewCommands.MoveDown}"
+                        CommandParameter="{Binding ElementName=CommandList,
+                                                   Path=SelectedItem}"
+                        Content="{x:Static res:CustomisationResources.MoveDownButtonText}" />
+                <Button Margin="0,8,0,0"
+                        HorizontalAlignment="Stretch"
+                        Command="{x:Static local:CustomViewCommands.Reset}"
+                        CommandParameter="{Binding}"
+                        Content="{x:Static res:CustomisationResources.ResetButtonText}" />
+            </StackPanel>
+            <DockPanel Grid.Column="2">
+                <ContentControl Margin="20,0,0,0"
+                                Content="{Binding ElementName=CommandList,
+                                                  Path=SelectedItem}">
+                    <ContentControl.Resources>
+                        <DataTemplate DataType="{x:Type local:CommandMenuViewModel}">
+                            <local:QuickContainerEditor />
+                        </DataTemplate>
+                        <DataTemplate DataType="{x:Type local:CommandInstanceViewModel}">
+                            <local:CommandInstanceEditor />
+                        </DataTemplate>
+                        <DataTemplate DataType="{x:Type local:CommandToolBarViewModel}">
+                            <local:QuickContainerEditor />
+                        </DataTemplate>
+                    </ContentControl.Resources>
+                </ContentControl>
+            </DockPanel>
+        </Grid>
+    </Grid>
+</UserControl>

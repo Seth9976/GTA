@@ -1,0 +1,36 @@
+﻿<Window x:Class="Stockstar.Simulator"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Simulator" Height="655" Width="789" ResizeMode="NoResize">
+    <Grid Height="618" Width="761">
+        <GroupBox Header="Graph" Height="328" HorizontalAlignment="Left" Name="graphbox" VerticalAlignment="Top" Width="586" Margin="5,0,0,0">
+            <Grid>
+                <Image Height="252" HorizontalAlignment="Left" Margin="25,25,0,0" Name="simgraph" Stretch="None" VerticalAlignment="Top" Width="520" DataContext="{Binding}" />
+                <Label Content="Max" Height="28" HorizontalAlignment="Left" Margin="6,6,0,0" Name="maxl" VerticalAlignment="Top" />
+                <Label Content="Min" Height="28" HorizontalAlignment="Left" Margin="6,0,0,6" Name="minl" VerticalAlignment="Bottom" />
+            </Grid>
+        </GroupBox>
+        <TabControl Height="316" HorizontalAlignment="Right" Margin="0,12,2,0" Name="tabs" VerticalAlignment="Top" Width="160" >
+            <TabItem Header="Prices" Name="ptab" Foreground="Maroon">
+                <Grid>
+                    <ListBox Height="281" HorizontalAlignment="Left" Margin="0,1,0,0" Name="plist" VerticalAlignment="Top" Width="150" SelectionMode="Multiple" SelectionChanged="plist_SelectionChanged" />
+                </Grid>
+            </TabItem>
+            <TabItem Header="Modifiers" Name="mtab" Foreground="#FF001186">
+                <Grid>
+                    <ListBox Height="281" HorizontalAlignment="Left" Margin="0,1,0,0" Name="mlist" VerticalAlignment="Top" Width="150" SelectionMode="Multiple" SelectionChanged="mlist_SelectionChanged" />
+                </Grid>
+            </TabItem>
+        </TabControl>
+        <Button Content="Fire number of events into selected modifiers" Height="23" HorizontalAlignment="Left" Margin="17,417,0,0" Name="firevent" VerticalAlignment="Top" Width="355" Click="firevent_Click" />
+        <TextBox Height="23" HorizontalAlignment="Left" Margin="17,388,0,0" Name="modventnum" VerticalAlignment="Top" Width="120" Text="1000" />
+        <CheckBox Content="Feed noise into all modifiers" Height="16" HorizontalAlignment="Left" Margin="17,501,0,0" Name="ranrangecheck" VerticalAlignment="Top" />
+        <TextBox Height="23" HorizontalAlignment="Left" Margin="11,523,0,0" Name="minranra" VerticalAlignment="Top" Width="73" Text="0" />
+        <Label Content="to" Height="28" HorizontalAlignment="Left" Margin="90,521,0,0" Name="label1" VerticalAlignment="Top" />
+        <TextBox Height="23" HorizontalAlignment="Right" Margin="0,523,571,0" Name="maxranra" VerticalAlignment="Top" Width="73" Text="100" />
+        <Label Content="events over " Height="28" HorizontalAlignment="Left" Margin="143,386,0,0" Name="label2" VerticalAlignment="Top" />
+        <TextBox Height="23" HorizontalAlignment="Left" Margin="215,388,0,0" Name="framessel" VerticalAlignment="Top" Width="64" Text="10" />
+        <Label Content="updates" Height="28" HorizontalAlignment="Left" Margin="285,386,0,0" Name="label3" VerticalAlignment="Top" />
+        <TextBox Height="275" HorizontalAlignment="Left" Margin="395,334,0,0" Name="scroll" VerticalAlignment="Top" Width="358" TextChanged="scroll_TextChanged" />
+    </Grid>
+</Window>

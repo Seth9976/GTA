@@ -1,0 +1,108 @@
+﻿<layout:ToolWindowBase x:TypeArguments="local:DefinitionExplorerToolWindowViewModel"
+                       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                       xmlns:local="clr-namespace:MetadataEditor.AddIn.DefinitionEditor"
+                       xmlns:layout="clr-namespace:Workbench.AddIn.UI.Layout;assembly=Workbench.AddIn"
+                       xmlns:model="clr-namespace:MetadataEditor.AddIn.DefinitionEditor.ViewModel"
+                       xmlns:metadata="clr-namespace:RSG.Metadata.Model;assembly=RSG.Metadata"
+                       xmlns:metadataparser="clr-namespace:RSG.Metadata.Parser;assembly=RSG.Metadata"
+                       xmlns:metadataviewmodel="clr-namespace:MetadataEditor.AddIn.DefinitionEditor.ViewModel"
+                       x:Class="MetadataEditor.AddIn.DefinitionEditor.DefinitionExplorerToolWindowView"
+                       Title="{x:Static local:DefinitionExplorerToolWindowViewModel.TOOLWINDOW_TITLE}">
+
+    <ContentControl.Resources>
+        <BitmapImage x:Key="Refresh" UriSource="Data/Refresh.png" />
+        <BitmapImage x:Key="FolderOpen" UriSource="Data/FolderOpen.png" />
+        <BitmapImage x:Key="FolderClosed" UriSource="Data/FolderClosed.png" />
+        <BitmapImage x:Key="Definition" UriSource="Data/Definition.png" />
+            
+        <!--
+            RSG.Metadata.Parser.Definition Template
+            
+            Note: the 'DataType' is only used if no x:Key attribute is
+                    specified.
+            See: http://msdn.microsoft.com/en-us/library/ms600655.aspx
+        -->
+        <HierarchicalDataTemplate
+            DataType="{x:Type metadataviewmodel:StructureViewModel}"
+            ItemsSource="{Binding Path=Children}">
+                
+            <StackPanel Orientation="Horizontal">
+                <Image Source="{StaticResource ResourceKey=Definition}" Margin="2,2" />
+                <TextBlock Text="{Binding Path=Model.DataType}" Margin="2,2" />
+            </StackPanel>
+        </HierarchicalDataTemplate>
+            
+        <!--
+            Model.HierarchicalFolder Template
+        -->
+        <HierarchicalDataTemplate
+            DataType="{x:Type model:HierarchicalFolder}"
+            ItemsSource="{Binding Path=Children}">
+
+            <StackPanel Orientation="Horizontal">
+                <Image x:Name="ItemThumbnail" Margin="2,2" />
+                <TextBlock Text="{Binding Path=Alias}" Margin="2,2" />
+            </StackPanel>
+                                
+            <!--
+                DataTriggers to change the icon display when expanded.
+                Ref: http://social.msdn.microsoft.com/forums/en-US/wpf/thread/37a607cb-bbc9-48ec-a7f4-154357f74c39
+            -->
+            <HierarchicalDataTemplate.Triggers>
+                <DataTrigger Binding="{Binding Path=IsExpanded, RelativeSource={RelativeSource TemplatedParent}}" Value="True">
+                    <Setter TargetName="ItemThumbnail" 
+                            Property="Source"
+                            Value="{StaticResource FolderOpen}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Path=IsExpanded, RelativeSource={RelativeSource TemplatedParent}}" Value="False">
+                    <Setter TargetName="ItemThumbnail" 
+                            Property="Source"
+                            Value="{StaticResource FolderClosed}" />
+                </DataTrigger>
+            </HierarchicalDataTemplate.Triggers>
+        </HierarchicalDataTemplate>
+    </ContentControl.Resources>
+        
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="30" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+            
+        <!--
+            Definition Explorer 'Toolbar'
+        -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal">
+            <ToolBar>
+                <Button Width="22" Height="22" Command="{Binding RefreshCommand}" ToolTip="Refresh Metadata Definitions">
+                    <Image Source="{StaticResource x:ResourceKey=Refresh}" />
+                </Button>
+                <Button Width="22" Height="22" Command="{Binding ErrorCommand}" ToolTip="Show Definition Errors During Last Load">
+                    <Image Source="{Binding ErrorIconSource}" />
+                </Button>
+            </ToolBar>
+        </StackPanel>
+            
+        <!--
+            TreeView
+            Control displays a list of loaded definition types; tree view 
+            mimicing the folder hierarchy on disk (although ignoring the PSC
+            files as they contain multiple definitions).
+        -->            
+        <TreeView Grid.Row="1"
+            MouseDoubleClick="TreeView_MouseDoubleClick"
+            ItemsSource="{Binding Roots}" >
+
+            <TreeView.ItemContainerStyle>
+                <Style TargetType="{x:Type TreeViewItem}">
+                    <Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}" />
+                    <Setter Property="IsSelected" Value="{Binding IsSelected, Mode=TwoWay}" />
+                    <EventSetter Event="Selected" Handler="TreeViewItem_Selected"/>
+                </Style>
+            </TreeView.ItemContainerStyle>
+                
+        </TreeView>        
+    </Grid>
+</layout:ToolWindowBase>
+    

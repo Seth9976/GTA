@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+
+	<head>
+   		<title>Automation Web Client</title>
+    	<meta charset="utf-8" />
+		<!-- IE set to latest comp mode -->
+   		<meta http-equiv="X-UA-Compatible" content="IE=edge" >
+		
+		<link rel="stylesheet" href="/libs/jquery-ui-1.8.23/css/smoothness/jquery-ui-1.8.23.custom.css">
+		<!--<link rel="stylesheet" href="../libs/jquery-ui-1.8.23/css/ui-lightness/jquery-ui-1.8.23.custom.css">-->
+				
+		<link rel="stylesheet" type="text/css" href="/libs/jquery-datatables/jquery.dataTables.css">
+		<link rel="stylesheet" type="text/css" href="css/automation.css" />
+		<link rel="stylesheet" type="text/css" href="css/jquery.dataTables-local.css" />
+		<!--link rel="stylesheet" type="text/css" href="css/index.css" /-->		
+
+		<script type="text/javascript" src="../libs/jquery-ui-1.8.23/js/jquery-1.7.2.min.js"></script>
+		<script type="text/javascript" src="../libs/jquery-ui-1.8.23/js/jquery-ui-1.8.23.custom.min.js"></script>
+		
+		<!-- Detect and old browsers  before loading any new libraries that will crash IE -->
+		<script type="text/javascript" src="/js/detect_browser_error.js"></script>
+		
+		<script type="text/javascript" src="../libs/jquery-datatables/jquery.dataTables.min.js"></script>
+		<script type="text/javascript" src="../libs/jquery-datatables/datatables.fnStandingRedraw.js"></script>
+		
+		<!-- d3js -->
+		<script type="text/javascript" src="/js/libs/d3.v2.js"></script>
+		
+		<!-- generic stats functions -->
+		<script type="text/javascript" src="/shared/js/generic.js"></script>
+		
+		<script type="text/javascript" src="js/users.js"></script>
+		<script type="text/javascript" src="js/jobdetail.js"></script>
+		<script type="text/javascript" src="js/tasks.js"></script>
+		<script type="text/javascript" src="js/clients.js"></script>
+		
+  		<!--script type="text/javascript" src="js/index.js"></script-->
+  	</head>
+
+  	<body>
+
+	    <img src="/images/rockstar.png" title="Rockstar Games" alt="Rockstar Games" width="48" height="48" />
+	    
+	    <h3>Automation Web Client</h3>
+	    
+		<div id="tabs">
+			<ul>
+				<li><a href="#tabs-2">Tasks</a></li>
+				<li><a href="#tabs-1">Clients</a></li>
+				<!--li><a href="#tabs-3">Job</a></li-->
+			</ul>
+			<div id="tabs-1">
+				<div id="clients" class="ex_highlight_row">
+					<div id="clientlist">
+						<table cellpadding="0" cellspacing="0" border="0" class="display" id="clientlist1"> </table>
+					</div>
+			   	</div>
+			   	
+			   	<br />
+			   	<br />
+			   	
+			   	<div id="coordinator-log">
+			 	</div>
+			</div>
+			<div id="tabs-2">
+				<div id="tasks" class="ex_highlight_row">
+					<div id="tasklist">
+						<table cellpadding="0" cellspacing="0" border="0" class="display" id="tasklist1"> </table>
+					</div>
+
+					<br/>
+					<!-- <h3>Jobs for Selected Task:</h3> -->
+
+					<div id="joblist">
+						Show Jobs with State : 
+						<input type="checkbox" id="Pending" checked="checked" />
+						<label for="Pending" title="Pending" class="pending">Pending</label>
+		
+						<input type="checkbox" id="Assigned" checked="checked" />
+						<label for="Assigned" title="Assigned" class="assigned">Assigned</label>
+		
+						<input type="checkbox" id="Completed" checked="checked" />
+						<label for="Completed" title="Completed" class="completed">Completed</label>
+		
+						<input type="checkbox" id="Errors" checked="checked" />
+						<label for="Errors" title="Errors" class="errors">Errors</label>
+						
+						<input type="checkbox" id="Skipped" checked="checked" />
+						<label for="Skipped" title="Skipped" class="skipped">Skipped</label>
+						
+						<input type="checkbox" id="Aborted" checked="checked" />
+						<label for="Aborted" title="Aborted" class="aborted">Aborted</label>
+						
+						<input type="checkbox" id="ClientError" checked="checked" />
+						<label for="ClientError" title="Client Error" class="clienterror">ClientError</label>
+						
+						<br />
+						
+						<table cellpadding="0" cellspacing="0" border="0" class="display" id='tasklist2'></table>
+				 	</div>
+			   	</div>			   	
+			</div>	
+		</div>
+		
+		<div id="footer">
+			<div id="footer-links">
+				<a href="https://devstar.rockstargames.com/wiki/index.php/Asset_Pipeline3_Automation_Web_Client"
+				 title="Automation Web Client on Devstar Wiki" target="_blank">Devstar Wiki</a>
+			 	//
+				<a href="mailto:*Tools@rockstarnorth.com?subject=Automation Web Client"
+					title="Contact Tools" target="_blank">Contact Tools</a>
+			</div>
+		</div>
+
+		<div style="display:none;">
+			 	<div id="jobpage">
+			 		<div id="jobdetail"></div>
+			 		<table id='list3' cellpadding="0" cellspacing="0" border="0" class="display"> </table>
+			 	</div>
+		</div>
+
+		<script>
+			$(document).ready(function() {		
+				$("#tabs").tabs(); 
+								
+				processUsersInfo();
+				initTasks();
+				initClients();				
+			});
+		</script>
+	</body>
+</html>

@@ -1,0 +1,71 @@
+
+@@Overview
+
+* Origin Of Module Name *
+Grmodel stands for "GRaphics MODEL".
+
+* Overview *
+The grmodel module contains the platform independent model representations as well as a couple of shader implementations.
+
+* Models *
+The grmModelGeom is the primary model class currently used in RAGE, and it is composed of the various geometry packets required to render a mesh on screen.  grmModelGeom sits on top of grmModel, which can be used as a base class for future model representations, such as grmModelPatch for example.
+
+* Shaders *
+The shader systems are where the most power of this module resides in regards to flexibility.  Currently, three separate shader systems exist: grmShaderBasic, grmShaderInstance, and grmShaderFx
+
+	* grmShaderBasic represents the most simplistic shader.  It basically only stores a texture, however projects are free to derive their own to store other information that is most commonly used for a given model.  It's main purpose is to be cheap in terms of memory usage and CPU time for shader setup.
+
+	* grmShaderInstance represents a more "generic" shader, and is also the shader system to use for experimenting purposes on platforms that do not support the .fx framework.  The grmShaderInstance system allows for arbitrarily setting render states and passes based from the shader file or through shader variables.  The grmShaderInstance class was primarily designed for prototyping purposes and rarely used shaders.  A project will always be much better off if it can identify any grmShaderInstance objects that are heavily used and create custom derived grmShader classes to implement that functionality in a more streamlined fashion.
+
+	* grmShaderFx represents a wrapper around Microsoft's .fx framework.  Limited support is available for XBOX, but the primary focus for this has been on PC and XENON.  The grmShaderFx implementation automatically searches the specified effect files for specialized techniques to render the various models supported by RAGE.  For example, if a .fx file has a technique called "<B>drawskinned</b>", it will automatically switch to that technique for a skinned model.  As another example, if a technique exists in the effect file with a name of "<B>unlit_draw</B>", it will automatically switch to that technique when lighting is disabled -- allowing the shader author to provide a more optimized code path for that condition.  This automatic technique grouping is beneficial, because now artists aren't required to know which shader can be used for skinned models, and which shaders can be used for non-skinned models.  As long as the techniques exist, the same shader can take care of both.
+
+A shader factory is used to determine which types of shaders to instantiate.  The default RAGE shader factory will key off of the file name(s) requested.  The current implementation of this, grmShaderFactoryStandard, will create a grmBasicShader for any shader named "default.shadert", a grmShaderFx for any shader without an extension, and a grmShaderInstance object for anything else.  Projects are encouraged to derive their own shader factories to meet their specialized needs.
+
+* Shader Variables *
+The grmShaderInstance and the grmShaderFx systems both accept the concept of shader variables.  The latest version of the shader variable solution was just recently added to RAGE, and it's described below:
+
+A grmShaderValue represents an individual shader variable.  It enforces type safety by asserting out if the wrong Get<I>TYPE</I>() or Set<I>TYPE</I>() method is called.  Also, a grmShaderData object is present to represent a group of variables, and it also stores info such as variable names, if needed for lookups.
+
+The shader variables currently support ints, floats, Color32, Vector3 & 4, Matrix34 & 44, and textures.  We currently provide local storage for these types (textures are stored as pointers), which makes it easier to set these variables during the update phase of a game loop instead of in the renderlist traversal portion of the render phase.
+
+There are now 3 concepts of variable groups -- Globals, Locals, and Instanced.  
+
+	* Global variables are variables shared across all shaders, and can represent things like time, camera position, world matricies, lighting data, etc.  Variables set in the global group will have the largest potential for future optimizations.  Global variables used in the .fx framework will have to be declared as "shared" for the optimizations to work, and are stored by their semantic name first, followed by the variable name if no semantic is available.
+
+	* Local variables are variables associated with a shader group -- usually one shader group is created per rmcDrawable.  This can have data that is dynamically configurable at runtime and is generally used for more localized variables, such as "brakelightsOn" or "damage".  If instanced rmcDrawables are needed, an interface is available to get a custom copy of the local variable group for each instance if needed.
+
+	* Instanced variables represent the values set in the .type files.  These values are generally set by artists (i.e. alpha cutoff values, or texture blinking rate), and can't be changed procedurally.  Also, instanced variables override any similarly named variables in Globals.  However, we should be able to provide in-game widgets for dynamic adjustments.  The .type file format doesn't currently get read back into Maya, so no per shader instanced variable saves will be provided in the near future.
+
+The ShaderFX system has been updated to work with the shader variables.  This means ShaderFX now supports variables in the local group of types Texture, Float, Int, Bool, Vector, & Matrix.  Bools are treated as integers internally.  In terms of variables of the Instanced type, only Textures, Floats, Bools & Ints are currently supported.  Vectors & Matricies can be added as soon as a formatting standard is chosen for how the values will be represented in the .type file.  Shader value parameters listed in a type file in the traditional manner require that the values fall in the EXACT same order as the variables are declared in the .fx file.  If, for example, a float, a texture, and an int are declared in that order as the first 3 variables, the first 3 values of the type file will be treated as a float, a texture, and an int.  However, another unique feature of the ShaderFX system, is that arguments passed in from the type file can have an optional "variableName=value" syntax (no spaces around the '=' character).  This allows for arbitrary ordering of values in the type file, and allows for variables to be shuffled around in the .fx file without requiring a new export.
+
+The ShaderTemplate system has also been updated to use the shader variables and groups.  The '%' escape sequence is still valid, but how the characters immediately after it are treated slightly different.  If the characters immediately after '%' are numeric, then the standard, default behavior is taken -- the integer is taken as the parameter index to use, and the type is pulled from context in which it is used.  If the characters following '%' do not represent a numeric value, then the characters are treated as a variable name.  If a variable by the same name exists in globals, it will link to that.  Otherwise, it will link to a variable within the local group.
+
+This early version does not yet have the Globals variable group fully hooked up and functional.  The plan for this is to place all RAGE "intrinsic" variables here and provide a mechanism for each project to add their own.  Also, only the previously existing behavior of ShaderTemplates has been verified -- the Local & Global group support of ShaderTemplate has not been tested.  The primary focus here has been on the ShaderFx framework.
+
+The one big item that is not yet implemented is array support for things like bone matrix arrays.  This one will be tricky due to how it can quickly balloon up in terms of memory consumption, especially for the Locals or Instanced variable groups.  It's also the primary reason why Globals aren't completely hooked up in this first pass.
+
+
+@@Components
+Here's a table listing the primary components of this module.
+
+@@Relationships
+Insert text with inheritance and dependency info for the
+classes in this library.  Ideally, include UML diagrams
+(as a GIF) followed by any additional explanations.
+
+##BEGIN COMMAND-LINE-SECTION is automatically generated - do not edit this section!
+@@Command Line Options
+<TABLE>
+Parameter Name  In File       Description                                                                             
+--------------  ------------  --------------------------------------------------------------------------------------  
+edgegeom        model.cpp     Use Edge geometry on PS3                                                                
+loadmaterials   shaderfx.cpp  load from source material files                                                         
+nocpv           model.cpp     Disable loading instance cpv files in grmore                                            
+regenmodel      model.cpp     Force model resources to be regenerated (default is to perform an out-of-date check)    
+rscmodel        model.cpp     Sets size of resource model heap; parameter is heap size in kilobytes, default is 512.  
+</TABLE>
+##END COMMAND-LINE-SECTION is automatically generated - do not edit this section!
+
+@@Working Examples
+##BEGIN SAMPLES-SECTION is automatically generated - do not edit this section!
+##END SAMPLES-SECTION is automatically generated - do not edit this section!

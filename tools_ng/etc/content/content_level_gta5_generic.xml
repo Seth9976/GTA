@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:xi="http://www.w3.org/2003/XInclude"
+    xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  
+  <!--
+    GTA5 Level Generic Data
+  -->
+  <graph id="cutspeds" edgedefault="directed">
+    <!--Nodes-->
+    <!--Source Nodes-->
+    <node id="gta5::generic::cutsobjects::source">
+      <data key="content_type">file</data>
+      <data key="path">$(art)/models/generic/cutsobjects.max</data>
+      <data key="max_type">props</data>
+      <data key="archetypes">true</data>
+      <data key="entities">false</data>
+      <data key="prefix"></data>
+    </node>
+    <node id="gta5::generic::icons::source">
+      <data key="content_type">file</data>
+      <data key="path">$(art)/models/generic/icons.max</data>
+      <data key="max_type">props</data>
+      <data key="archetypes">true</data>
+      <data key="entities">false</data>
+      <data key="prefix"></data>
+    </node>
+    <node id="gta5::generic::clouds::source">
+      <data key="content_type">file</data>
+      <data key="path">$(art)/models/generic/cloudhats/v_clouds.max</data>
+      <data key="max_type">props</data>
+      <data key="archetypes">true</data>
+      <data key="entities">false</data>
+      <data key="prefix"></data>
+    </node>
+    <node id="gta5::generic::procobj::source">
+      <data key="content_type">file</data>
+      <data key="path">$(art)/models/generic/procobj.max</data>
+      <data key="max_type">props</data>
+      <data key="archetypes">true</data>
+      <data key="entities">false</data>
+      <data key="prefix"></data>
+    </node>
+	<node id="gta5::generic::ped_props::source">
+      <data key="content_type">file</data>
+      <data key="path">$(art)/models/generic/ped_props.max</data>
+      <data key="max_type">props</data>
+      <data key="archetypes">true</data>
+      <data key="entities">false</data>
+      <data key="prefix"></data>
+    </node>
+    <!--Export Nodes-->
+    <node id="gta5::generic::cutspeds::export">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/levels/gta5/generic/cutspeds</data>
+    </node>
+    <node id="gta5::generic::cutspeds::scenexml">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/levels/gta5/generic/cutspeds</data>
+    </node>
+    <node id="gta5::generic::cutspeds::platform">
+      <data key="content_type">file</data>
+      <data key="path">$(target)/levels/gta5/generic/cutspeds.rpf</data>
+    </node>
+	<node id="gta5::generic::gtxd::xml">
+      <data key="content_type">file</data>
+      <data key="path">$(assets)/maps/ParentTxds.xml</data>
+	  <data key="gtxdxml">true</data>
+    </node>
+	<node id="gta5::generic::gtxd::export">
+      <data key="content_type">file</data>
+      <data key="path">$(export)/levels/gta5/generic/gtxd.zip</data>
+	  <data key="gtxdzip">true</data>
+    </node>
+    <node id="gta5::generic::cutsobjects::export">
+      <data key="content_type">file</data>
+      <data key="path">$(export)/levels/gta5/generic/cutsobjects.zip</data>
+    </node>
+    <node id="gta5::generic::icons::export">
+      <data key="content_type">file</data>
+      <data key="path">$(export)/levels/gta5/generic/icons.zip</data>
+    </node>
+    <node id="gta5::generic::clouds::export">
+      <data key="content_type">file</data>
+      <data key="path">$(export)/levels/gta5/cloudhats/v_clouds.zip</data>
+    </node>
+    <node id="gta5::generic::procobj::export">
+      <data key="content_type">file</data>
+      <data key="path">$(export)/levels/gta5/generic/procobj.zip</data>
+    </node>
+	<node id="gta5::generic::ped_props::export">
+      <data key="content_type">file</data>
+      <data key="path">$(export)/levels/gta5/generic/ped_props.zip</data>
+    </node>
+    <!--Processed Nodes-->
+    <node id="gta5::generic::cutsobjects::processed">
+      <data key="content_type">file</data>
+      <data key="path">$(processed)/levels/gta5/generic/cutsobjects.zip</data>
+    </node>
+    <node id="gta5::generic::icons::processed">
+      <data key="content_type">file</data>
+      <data key="path">$(processed)/levels/gta5/generic/icons.zip</data>
+    </node>
+    <node id="gta5::generic::clouds::processed">
+      <data key="content_type">file</data>
+      <data key="path">$(processed)/levels/gta5/cloudhats/v_clouds.zip</data>
+    </node>
+    <node id="gta5::generic::procobj::processed">
+      <data key="content_type">file</data>
+      <data key="path">$(processed)/levels/gta5/generic/procobj.zip</data>
+    </node>
+	 <node id="gta5::generic::ped_props::processed">
+      <data key="content_type">file</data>
+      <data key="path">$(processed)/levels/gta5/generic/ped_props.zip</data>
+    </node>
+    <!--Combine Nodes-->
+    <!--Target Nodes-->
+    <node id="gta5::generic::cutsobjects::target">
+      <data key="content_type">file</data>
+      <data key="path">$(target)/levels/gta5/generic/cutsobjects.rpf</data>
+    </node>
+    <node id="gta5::generic::icons::target">
+      <data key="content_type">file</data>
+      <data key="path">$(target)/levels/gta5/generic/icons.rpf</data>
+    </node>
+    <node id="gta5::generic::clouds::target">
+      <data key="content_type">file</data>
+      <data key="path">$(target)/levels/gta5/cloudhats/v_clouds.rpf</data>
+    </node>
+    <node id="gta5::generic::procobj::target">
+      <data key="content_type">file</data>
+      <data key="path">$(target)/levels/gta5/generic/procobj.rpf</data>
+    </node>
+	 <node id="gta5::generic::ped_props::target">
+      <data key="content_type">file</data>
+      <data key="path">$(target)/levels/gta5/generic/ped_props.rpf</data>
+    </node>
+    <!--Edges-->
+    <!--Source->Export Edges-->
+    <edge source="gta5::generic::cutsobjects::source" target="gta5::generic::cutsobjects::export">
+      <data key="processor">RSG.Pipeline.Processor.Common.Dcc3dsmaxExportProcessor</data>
+      <data key="dcc_export_process">true</data>
+    </edge>
+    <edge source="gta5::generic::icons::source" target="gta5::generic::icons::export">
+      <data key="processor">RSG.Pipeline.Processor.Common.Dcc3dsmaxExportProcessor</data>
+      <data key="dcc_export_process">true</data>
+    </edge>
+    <edge source="gta5::generic::clouds::source" target="gta5::generic::clouds::export">
+          <data key="processor">RSG.Pipeline.Processor.Common.Dcc3dsmaxExportProcessor</data>
+          <data key="dcc_export_process">true</data>
+    </edge>
+    <edge source="gta5::generic::procobj::source" target="gta5::generic::procobj::export">
+      <data key="processor">RSG.Pipeline.Processor.Common.Dcc3dsmaxExportProcessor</data>
+      <data key="dcc_export_process">true</data>
+    </edge>
+	 <edge source="gta5::generic::ped_props::source" target="gta5::generic::ped_props::export">
+      <data key="processor">RSG.Pipeline.Processor.Common.Dcc3dsmaxExportProcessor</data>
+      <data key="dcc_export_process">true</data>
+    </edge>
+    <!--Export->Processed Edges-->
+    <edge source="gta5::generic::cutsobjects::export" target="gta5::generic::cutsobjects::processed">
+      <data key="processor">RSG.Pipeline.Processor.Map.PreProcess</data>
+    </edge>
+    <edge source="gta5::generic::icons::export" target="gta5::generic::icons::processed">
+      <data key="processor">RSG.Pipeline.Processor.Map.PreProcess</data>
+    </edge>
+    <edge source="gta5::generic::clouds::export" target="gta5::generic::clouds::processed">
+      <data key="processor">RSG.Pipeline.Processor.Map.PreProcess</data>
+    </edge>
+    <edge source="gta5::generic::procobj::export" target="gta5::generic::procobj::processed">
+      <data key="processor">RSG.Pipeline.Processor.Map.PreProcess</data>
+    </edge>
+	<edge source="gta5::generic::ped_props::export" target="gta5::generic::ped_props::processed">
+      <data key="processor">RSG.Pipeline.Processor.Map.PreProcess</data>
+    </edge>
+    <!--Export->Combine Edges-->
+	<!-- Empty -->
+    <!--Processed->Target Edges-->
+    <edge source="gta5::generic::cutsobjects::processed" target="gta5::generic::cutsobjects::target">
+      <data key="processor">RSG.Pipeline.Processor.Platform.Rage</data>
+    </edge>
+    <edge source="gta5::generic::icons::processed" target="gta5::generic::icons::target">
+      <data key="processor">RSG.Pipeline.Processor.Platform.Rage</data>
+    </edge>
+    <edge source="gta5::generic::clouds::processed" target="gta5::generic::clouds::target">
+      <data key="processor">RSG.Pipeline.Processor.Platform.Rage</data>
+    </edge>
+    <edge source="gta5::generic::procobj::processed" target="gta5::generic::procobj::target">
+      <data key="processor">RSG.Pipeline.Processor.Platform.Rage</data>
+    </edge>
+	<edge source="gta5::generic::ped_props::processed" target="gta5::generic::ped_props::target">
+      <data key="processor">RSG.Pipeline.Processor.Platform.Rage</data>
+    </edge>
+    <edge source="gta5::generic::cutspeds::export" target="gta5::generic::cutspeds::platform">
+      <data key="processor">RSG.Pipeline.Processor.Common.CharacterProcessor</data>
+    </edge>
+	<edge source="gta5::generic::gtxd::xml" target="gta5::generic::gtxd::export">
+      <data key="processor">RSG.Pipeline.Processor.Map.ParentTextureDictionary</data>
+    </edge>
+  </graph>
+</graphml>

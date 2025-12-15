@@ -1,0 +1,189 @@
+﻿<Window x:Class="Rave.WavePlayer.WaveAuditionPopup.WaveAuditionPopup"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:shell="clr-namespace:Microsoft.Windows.Shell;assembly=Xceed.Wpf.AvalonDock"
+        xmlns:waveAuditionPopup="clr-namespace:Rave.WavePlayer.WaveAuditionPopup"
+        xmlns:wavePlayer="clr-namespace:Rave.WavePlayer"
+        x:Name="PopupWindow"
+        BorderBrush="#007ACC"
+        BorderThickness="1"
+        SizeToContent="Height"
+        WindowStyle="None"
+        d:DataContext="{d:DesignInstance waveAuditionPopup:ViewModel}"
+        mc:Ignorable="d">
+	<Window.Resources>
+		<Style x:Key="MetroWindowButtonStyle" TargetType="{x:Type Button}">
+			<Setter Property="FocusVisualStyle">
+				<Setter.Value>
+					<Style>
+						<Setter Property="Control.Template">
+							<Setter.Value>
+								<ControlTemplate>
+									<Rectangle Margin="2"
+									           SnapsToDevicePixels="True"
+									           Stroke="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"
+									           StrokeDashArray="1 2"
+									           StrokeThickness="1" />
+								</ControlTemplate>
+							</Setter.Value>
+						</Setter>
+					</Style>
+				</Setter.Value>
+			</Setter>
+			<Setter Property="Background" Value="{x:Null}" />
+			<Setter Property="BorderBrush" Value="#FF707070" />
+			<Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}" />
+			<Setter Property="BorderThickness" Value="0" />
+			<Setter Property="HorizontalContentAlignment" Value="Center" />
+			<Setter Property="VerticalContentAlignment" Value="Center" />
+			<Setter Property="Padding" Value="1" />
+			<Setter Property="Template">
+				<Setter.Value>
+					<ControlTemplate TargetType="{x:Type Button}">
+						<Border x:Name="border"
+						        Background="{TemplateBinding Background}"
+						        BorderBrush="{TemplateBinding BorderBrush}"
+						        BorderThickness="{TemplateBinding BorderThickness}"
+						        SnapsToDevicePixels="True">
+							<ContentPresenter x:Name="contentPresenter"
+							                  Margin="{TemplateBinding Padding}"
+							                  HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+							                  VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+							                  Content="{TemplateBinding Content}"
+							                  ContentStringFormat="{TemplateBinding ContentStringFormat}"
+							                  ContentTemplate="{TemplateBinding ContentTemplate}"
+							                  Focusable="False"
+							                  RecognizesAccessKey="True"
+							                  SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+						</Border>
+						<ControlTemplate.Triggers>
+							<Trigger Property="IsDefaulted" Value="True">
+								<Setter TargetName="border" Property="BorderBrush"
+								        Value="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}" />
+							</Trigger>
+							<Trigger Property="IsMouseOver" Value="True">
+								<Setter TargetName="border" Property="Background" Value="#FFBEE6FD" />
+								<Setter TargetName="border" Property="BorderBrush" Value="#FF3C7FB1" />
+							</Trigger>
+							<Trigger Property="IsPressed" Value="True">
+								<Setter TargetName="border" Property="Background" Value="#FFC4E5F6" />
+								<Setter TargetName="border" Property="BorderBrush" Value="#FF2C628B" />
+							</Trigger>
+							<Trigger Property="IsEnabled" Value="False">
+								<Setter TargetName="border" Property="Background" Value="#FFF4F4F4" />
+								<Setter TargetName="border" Property="BorderBrush" Value="#FFADB2B5" />
+								<Setter TargetName="contentPresenter" Property="TextElement.Foreground" Value="#FF838383" />
+							</Trigger>
+						</ControlTemplate.Triggers>
+					</ControlTemplate>
+				</Setter.Value>
+			</Setter>
+		</Style>
+	</Window.Resources>
+	<shell:WindowChrome.WindowChrome>
+		<shell:WindowChrome CaptionHeight="28"
+		                    CornerRadius="3,3,3,3"
+		                    GlassFrameThickness="0"
+		                    ResizeBorderThickness="2"
+		                    ShowSystemMenu="False" />
+	</shell:WindowChrome.WindowChrome>
+	<Grid>
+		<Grid.RowDefinitions>
+			<RowDefinition Height="28" />
+			<RowDefinition Height="Auto" />
+			<RowDefinition Height="*" />
+		</Grid.RowDefinitions>
+		<Grid.ColumnDefinitions>
+			<ColumnDefinition Width="1*" />
+			<ColumnDefinition Width="1*" />
+		</Grid.ColumnDefinitions>
+
+		<Border Grid.Row="0"
+		        Grid.ColumnSpan="2"
+		        HorizontalAlignment="Stretch"
+		        VerticalAlignment="Center"
+		        Background="LightGray">
+			<StackPanel Orientation="Horizontal">
+				<Label Content="Wave Properties - " FontWeight="Bold" />
+				<Label Content="{Binding Path=WaveName}" />
+			</StackPanel>
+		</Border>
+
+		<Button x:Name="PART_CLOSE"
+		        Grid.Row="0"
+		        Grid.Column="1"
+		        Width="25"
+		        Height="20"
+		        Margin="0,-8,0,-8"
+		        HorizontalAlignment="Right"
+		        VerticalAlignment="Center"
+		        Click="PART_CLOSE_Click"
+		        DockPanel.Dock="Right"
+		        Style="{DynamicResource MetroWindowButtonStyle}"
+		        shell:WindowChrome.IsHitTestVisibleInChrome="True">
+			<Border Width="20"
+			        Height="20"
+			        Background="Transparent">
+				<Path Width="10"
+				      Margin="0,0,0,0"
+				      Data="F1M54.0573,47.8776L38.1771,31.9974 54.0547,16.1198C55.7604,14.4141 55.7604,11.6511 54.0573,9.94531 52.3516,8.23962 49.5859,8.23962 47.8802,9.94531L32.0026,25.8229 16.1224,9.94531C14.4167,8.23962 11.6511,8.23962 9.94794,9.94531 8.24219,11.6511 8.24219,14.4141 9.94794,16.1198L25.8255,32 9.94794,47.8776C8.24219,49.5834 8.24219,52.3477 9.94794,54.0534 11.6511,55.7572 14.4167,55.7585 16.1224,54.0534L32.0026,38.1745 47.8802,54.0534C49.5859,55.7585 52.3516,55.7572 54.0573,54.0534 55.7604,52.3477 55.763,49.5834 54.0573,47.8776z"
+				      Fill="#FFAAAAAA"
+				      Stretch="Uniform" />
+			</Border>
+		</Button>
+
+		<StackPanel Grid.Row="1"
+		            Grid.Column="0"
+		            Margin="5"
+		            Orientation="Vertical">
+			<Label>Original Wave Properties:</Label>
+			<Border BorderBrush="DarkGray" BorderThickness="2">
+				<StackPanel Orientation="Vertical">
+					<StackPanel Orientation="Horizontal">
+						<Label Content="Bits per sample:" />
+						<Label Content="{Binding BitsPerSample}" />
+					</StackPanel>
+					<StackPanel Orientation="Horizontal">
+						<Label Content="Number of Channels:" />
+						<Label Content="{Binding ChannelCount}" />
+					</StackPanel>
+					<StackPanel Orientation="Horizontal">
+						<Label Content="Sample Rate:" />
+						<Label Content="{Binding SampleRate}" />
+					</StackPanel>
+					<StackPanel Orientation="Horizontal">
+						<Label Content="Number Of Samples:" />
+						<Label Content="{Binding SampleCount}" />
+					</StackPanel>
+					<StackPanel Orientation="Horizontal">
+						<Label Content="Duration:" />
+						<Label Content="{Binding Duration}" />
+					</StackPanel>
+				</StackPanel>
+			</Border>
+		</StackPanel>
+
+		<StackPanel Grid.Row="1"
+		            Grid.Column="1"
+		            Margin="5"
+		            Orientation="Vertical">
+			<Label>Built Wave Properties:</Label>
+			<Border MaxHeight="200"
+			        BorderBrush="DarkGray"
+			        BorderThickness="2">
+				<ScrollViewer VerticalScrollBarVisibility="Auto">
+					<TextBlock Text="{Binding Path=BuiltWavesText}" />
+				</ScrollViewer>
+			</Border>
+		</StackPanel>
+
+		<wavePlayer:WavePlayer x:Name="WavePlayer"
+		                       Grid.Row="2"
+		                       Grid.Column="0"
+		                       Grid.ColumnSpan="2"
+		                       WavFile="{Binding DataContext.WavePath,
+		                                         ElementName=PopupWindow}" />
+	</Grid>
+</Window>

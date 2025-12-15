@@ -1,0 +1,19 @@
+<rsg:RsMainWindow x:Class="AutomationMonitor.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:rsg="http://schemas.rockstargames.com/2013/xaml/editor"
+        Title="{Binding AutomationMonitorDataContext.Title}" 
+        Icon="Resources/AutomationMonitor.bmp"
+        Height="1024" 
+        Width="768"
+        SnapsToDevicePixels="True"
+        StatusText="{Binding AutomationMonitorDataContext.StatusText}"
+        ShowStatusText="True"
+        TextOptions.TextFormattingMode="Display"
+        WindowState="Maximized">
+    
+    <!-- Automation Monitor -->
+    <rsg:AutomationMonitorControl Name="AutomationMonitorControl"
+                                    DataContext="{Binding AutomationMonitorDataContext}">
+    </rsg:AutomationMonitorControl>  
+</rsg:RsMainWindow>

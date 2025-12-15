@@ -1,0 +1,71 @@
+﻿<ad:DockableContent x:Class="Rockstar.MoVE.Components.RequestEditor.RequestEditor"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:core="clr-namespace:New.Move.Core;assembly=Move.Core"
+    xmlns:ad="clr-namespace:AvalonDock;assembly=AvalonDock" 
+    Name="RequestView"
+    Title="Request Editor"
+    Width="100">
+    <ad:DockableContent.Resources>
+        <DataTemplate DataType="{x:Type core:Request}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="16"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="48"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Image Width="16" Height="32" Source="{Binding Path=UsedIcon}" ToolTip="Currently not being used" Grid.Column="0"/>
+                <Button Click="Request_Click" Grid.Column="1">
+                    <Label Content="{Binding Path=Name}" BorderThickness="0" Margin="5,2,5,2"/>
+                </Button>
+                <Grid Grid.Column="3">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Button Content="Remove" Click="Remove_Click" Grid.Row="0"/>
+                    <Button Content="Rename" Click="Remame_Click" Grid.Row="1"/>
+                </Grid>
+                <Grid Grid.Column="4">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Button Content="Up" Click="MoveUp_Click" Grid.Row="0"/>
+                    <Button Content="Down" Click="MoveDown_Click" Grid.Row="1"/>
+                </Grid>
+            </Grid>
+        </DataTemplate>
+    </ad:DockableContent.Resources>
+    <!--
+    BorderBrush="{StaticResource DockablePaneHeaderBrush}"
+        Background="{StaticResource DockablePaneHeaderBrush}"
+    -->
+    <Border 
+        BorderThickness="5" 
+        CornerRadius="3">
+        <DockPanel>
+            <Grid DockPanel.Dock="Top">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBox Grid.Row="0" x:Name="NameTextBox" />
+                <Button Grid.Row="1" Content="Add Request" Click="AddRequest_Click"/>
+            </Grid>
+            <ListBox DockPanel.Dock="Top" x:Name="ListView">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <ContentPresenter Content="{TemplateBinding Property=ContentControl.Content}" />
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </DockPanel>
+    </Border>
+</ad:DockableContent>

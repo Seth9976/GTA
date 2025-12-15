@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 
+  File: %RS_TOOLSCONFIG%/automation/local/Codebuild_jobdef.xml
+  Description: Basic code build task description.
+  
+  Author: Travis Primm <travis.primm@rockstarsandiego.com>
+  Date: 24 June 2013
+-->
+<Jobs>
+  <Job type="CodeBuilderJob">
+    <SolutionPath>%RS_PROJROOT%\testBuildSolution\testBuildSolution.sln</SolutionPath>
+    <Configuration>Debug</Configuration>
+    <Platform>x86</Platform>
+    <BuildSystemType>Incredibuild</BuildSystemType>
+  	<BuildCommand>Build</BuildCommand>
+    <CheckoutFiles>
+      <CheckoutFile>//depot/gta5/tools_ng/etc/automation/Integrator.xml</CheckoutFile>
+      <CheckoutFile>//depot/gta5/tools_ng/etc/automation/Codebuilder.xml</CheckoutFile>
+    </CheckoutFiles>
+    <PreBuildCommand>%RS_PROJROOT%/testBuildSolution/preBuild.bat</PreBuildCommand>
+    <PreBuildArguments>buffer</PreBuildArguments>
+    <BuildResultDirectory></BuildResultDirectory>
+    <!-- <BuildResultDirectory>//depot/gta5/tools_ng/etc/automation/services/...</BuildResultDirectory> -->
+  </Job>
+<!--   <Job type="CodeBuilderJob">
+    <SolutionPath>X:\gta5\testBuildSolution\testBuildSolution.sln</SolutionPath>
+    <Configuration>Debug</Configuration>
+    <Platform>x86</Platform>
+    <BuildSystemType>Incredibuild</BuildSystemType>
+  	<BuildCommand>Build</BuildCommand>
+    <PreBuildCommand>X:/gta5/testBuildSolution/postBuild.bat</PreBuildCommand>
+    <PreBuildArguments>buffer</PreBuildArguments>
+  	<SubmitFiles>false</SubmitFiles>
+  </Job> -->
+</Jobs>

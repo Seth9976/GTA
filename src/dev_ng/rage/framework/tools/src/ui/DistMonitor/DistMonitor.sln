@@ -1,0 +1,224 @@
+Microsoft Visual Studio Solution File, Format Version 9.00
+# Visual Studio 2005
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DistMonitor", "DistMonitor.csproj", "{3A1B4BEF-4181-4D1F-B514-D26F04177AAC}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Core Assemblies", "Core Assemblies", "{92C69334-ABAF-4B0A-9BC0-1F6FC2C4A921}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GameInterface", "Plugins\GameInterface\GameInterface.csproj", "{2F580E3E-3D29-45F3-969A-022DAF0E6354}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MachineInterface", "Plugins\MachineInterface\MachineInterface.csproj", "{ACF90C89-BD16-4E99-83FB-47B42CEFA250}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Machine Plugins", "Machine Plugins", "{31E2B5CB-A1FE-4494-8F6A-C5F563864D25}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "XBox360", "Plugins\XBox360\XBox360.csproj", "{0BC0D998-A3A1-48EB-8C67-2D15B4166BF7}"
+	ProjectSection(ProjectDependencies) = postProject
+		{2F580E3E-3D29-45F3-969A-022DAF0E6354} = {2F580E3E-3D29-45F3-969A-022DAF0E6354}
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PS3", "Plugins\PS3\PS3.csproj", "{02C4F20A-DD60-4F3A-8AB2-801A4E2C981A}"
+	ProjectSection(ProjectDependencies) = postProject
+		{2F580E3E-3D29-45F3-969A-022DAF0E6354} = {2F580E3E-3D29-45F3-969A-022DAF0E6354}
+		{ACF90C89-BD16-4E99-83FB-47B42CEFA250} = {ACF90C89-BD16-4E99-83FB-47B42CEFA250}
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ToolInterface", "Plugins\ToolInterface\ToolInterface.csproj", "{B23625F5-8D17-4C56-93FB-6EA05A42E573}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Tool Plugins", "Tool Plugins", "{46E88727-8677-4619-906B-26DEC302627F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AreaTools", "Plugins\AreaTools\AreaTools.csproj", "{092352B8-08DC-4E24-AF1D-959D7326946F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RSG.Base", "..\..\..\..\..\base\tools\libs\RSG.Base\RSG.Base.csproj", "{A35041D3-2E95-4FD2-A78D-B04EE739BECA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RSG.Base.Forms", "..\..\..\..\..\base\tools\ui\libs\RSG.Base.Forms\RSG.Base.Forms.csproj", "{395B8AFC-1A07-4471-B03B-7948996BDABE}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Debug|Mixed Platforms = Debug|Mixed Platforms
+		Debug|Win32 = Debug|Win32
+		Debug|x86 = Debug|x86
+		Release|Any CPU = Release|Any CPU
+		Release|Mixed Platforms = Release|Mixed Platforms
+		Release|Win32 = Release|Win32
+		Release|x86 = Release|x86
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{3A1B4BEF-4181-4D1F-B514-D26F04177AAC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3A1B4BEF-4181-4D1F-B514-D26F04177AAC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3A1B4BEF-4181-4D1F-B514-D26F04177AAC}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
+		{3A1B4BEF-4181-4D1F-B514-D26F04177AAC}.Debug|Mixed Platforms.Build.0 = Debug|Any CPU
+		{3A1B4BEF-4181-4D1F-B514-D26F04177AAC}.Debug|Win32.ActiveCfg = Debug|Any CPU
+		{3A1B4BEF-4181-4D1F-B514-D26F04177AAC}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{3A1B4BEF-4181-4D1F-B514-D26F04177AAC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3A1B4BEF-4181-4D1F-B514-D26F04177AAC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3A1B4BEF-4181-4D1F-B514-D26F04177AAC}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
+		{3A1B4BEF-4181-4D1F-B514-D26F04177AAC}.Release|Mixed Platforms.Build.0 = Release|Any CPU
+		{3A1B4BEF-4181-4D1F-B514-D26F04177AAC}.Release|Win32.ActiveCfg = Release|Any CPU
+		{3A1B4BEF-4181-4D1F-B514-D26F04177AAC}.Release|x86.ActiveCfg = Release|Any CPU
+		{2F580E3E-3D29-45F3-969A-022DAF0E6354}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2F580E3E-3D29-45F3-969A-022DAF0E6354}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2F580E3E-3D29-45F3-969A-022DAF0E6354}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
+		{2F580E3E-3D29-45F3-969A-022DAF0E6354}.Debug|Mixed Platforms.Build.0 = Debug|Any CPU
+		{2F580E3E-3D29-45F3-969A-022DAF0E6354}.Debug|Win32.ActiveCfg = Debug|Any CPU
+		{2F580E3E-3D29-45F3-969A-022DAF0E6354}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{2F580E3E-3D29-45F3-969A-022DAF0E6354}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2F580E3E-3D29-45F3-969A-022DAF0E6354}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2F580E3E-3D29-45F3-969A-022DAF0E6354}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
+		{2F580E3E-3D29-45F3-969A-022DAF0E6354}.Release|Mixed Platforms.Build.0 = Release|Any CPU
+		{2F580E3E-3D29-45F3-969A-022DAF0E6354}.Release|Win32.ActiveCfg = Release|Any CPU
+		{2F580E3E-3D29-45F3-969A-022DAF0E6354}.Release|x86.ActiveCfg = Release|Any CPU
+		{ACF90C89-BD16-4E99-83FB-47B42CEFA250}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{ACF90C89-BD16-4E99-83FB-47B42CEFA250}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{ACF90C89-BD16-4E99-83FB-47B42CEFA250}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
+		{ACF90C89-BD16-4E99-83FB-47B42CEFA250}.Debug|Mixed Platforms.Build.0 = Debug|Any CPU
+		{ACF90C89-BD16-4E99-83FB-47B42CEFA250}.Debug|Win32.ActiveCfg = Debug|Any CPU
+		{ACF90C89-BD16-4E99-83FB-47B42CEFA250}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{ACF90C89-BD16-4E99-83FB-47B42CEFA250}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{ACF90C89-BD16-4E99-83FB-47B42CEFA250}.Release|Any CPU.Build.0 = Release|Any CPU
+		{ACF90C89-BD16-4E99-83FB-47B42CEFA250}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
+		{ACF90C89-BD16-4E99-83FB-47B42CEFA250}.Release|Mixed Platforms.Build.0 = Release|Any CPU
+		{ACF90C89-BD16-4E99-83FB-47B42CEFA250}.Release|Win32.ActiveCfg = Release|Any CPU
+		{ACF90C89-BD16-4E99-83FB-47B42CEFA250}.Release|x86.ActiveCfg = Release|Any CPU
+		{0BC0D998-A3A1-48EB-8C67-2D15B4166BF7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0BC0D998-A3A1-48EB-8C67-2D15B4166BF7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0BC0D998-A3A1-48EB-8C67-2D15B4166BF7}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
+		{0BC0D998-A3A1-48EB-8C67-2D15B4166BF7}.Debug|Mixed Platforms.Build.0 = Debug|Any CPU
+		{0BC0D998-A3A1-48EB-8C67-2D15B4166BF7}.Debug|Win32.ActiveCfg = Debug|Any CPU
+		{0BC0D998-A3A1-48EB-8C67-2D15B4166BF7}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{0BC0D998-A3A1-48EB-8C67-2D15B4166BF7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0BC0D998-A3A1-48EB-8C67-2D15B4166BF7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0BC0D998-A3A1-48EB-8C67-2D15B4166BF7}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
+		{0BC0D998-A3A1-48EB-8C67-2D15B4166BF7}.Release|Mixed Platforms.Build.0 = Release|Any CPU
+		{0BC0D998-A3A1-48EB-8C67-2D15B4166BF7}.Release|Win32.ActiveCfg = Release|Any CPU
+		{0BC0D998-A3A1-48EB-8C67-2D15B4166BF7}.Release|x86.ActiveCfg = Release|Any CPU
+		{02C4F20A-DD60-4F3A-8AB2-801A4E2C981A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{02C4F20A-DD60-4F3A-8AB2-801A4E2C981A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{02C4F20A-DD60-4F3A-8AB2-801A4E2C981A}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
+		{02C4F20A-DD60-4F3A-8AB2-801A4E2C981A}.Debug|Mixed Platforms.Build.0 = Debug|Any CPU
+		{02C4F20A-DD60-4F3A-8AB2-801A4E2C981A}.Debug|Win32.ActiveCfg = Debug|Any CPU
+		{02C4F20A-DD60-4F3A-8AB2-801A4E2C981A}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{02C4F20A-DD60-4F3A-8AB2-801A4E2C981A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{02C4F20A-DD60-4F3A-8AB2-801A4E2C981A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{02C4F20A-DD60-4F3A-8AB2-801A4E2C981A}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
+		{02C4F20A-DD60-4F3A-8AB2-801A4E2C981A}.Release|Mixed Platforms.Build.0 = Release|Any CPU
+		{02C4F20A-DD60-4F3A-8AB2-801A4E2C981A}.Release|Win32.ActiveCfg = Release|Any CPU
+		{02C4F20A-DD60-4F3A-8AB2-801A4E2C981A}.Release|x86.ActiveCfg = Release|Any CPU
+		{B23625F5-8D17-4C56-93FB-6EA05A42E573}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B23625F5-8D17-4C56-93FB-6EA05A42E573}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B23625F5-8D17-4C56-93FB-6EA05A42E573}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
+		{B23625F5-8D17-4C56-93FB-6EA05A42E573}.Debug|Mixed Platforms.Build.0 = Debug|Any CPU
+		{B23625F5-8D17-4C56-93FB-6EA05A42E573}.Debug|Win32.ActiveCfg = Debug|Any CPU
+		{B23625F5-8D17-4C56-93FB-6EA05A42E573}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{B23625F5-8D17-4C56-93FB-6EA05A42E573}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B23625F5-8D17-4C56-93FB-6EA05A42E573}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B23625F5-8D17-4C56-93FB-6EA05A42E573}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
+		{B23625F5-8D17-4C56-93FB-6EA05A42E573}.Release|Mixed Platforms.Build.0 = Release|Any CPU
+		{B23625F5-8D17-4C56-93FB-6EA05A42E573}.Release|Win32.ActiveCfg = Release|Any CPU
+		{B23625F5-8D17-4C56-93FB-6EA05A42E573}.Release|x86.ActiveCfg = Release|Any CPU
+		{092352B8-08DC-4E24-AF1D-959D7326946F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{092352B8-08DC-4E24-AF1D-959D7326946F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{092352B8-08DC-4E24-AF1D-959D7326946F}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
+		{092352B8-08DC-4E24-AF1D-959D7326946F}.Debug|Mixed Platforms.Build.0 = Debug|Any CPU
+		{092352B8-08DC-4E24-AF1D-959D7326946F}.Debug|Win32.ActiveCfg = Debug|Any CPU
+		{092352B8-08DC-4E24-AF1D-959D7326946F}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{092352B8-08DC-4E24-AF1D-959D7326946F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{092352B8-08DC-4E24-AF1D-959D7326946F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{092352B8-08DC-4E24-AF1D-959D7326946F}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
+		{092352B8-08DC-4E24-AF1D-959D7326946F}.Release|Mixed Platforms.Build.0 = Release|Any CPU
+		{092352B8-08DC-4E24-AF1D-959D7326946F}.Release|Win32.ActiveCfg = Release|Any CPU
+		{092352B8-08DC-4E24-AF1D-959D7326946F}.Release|x86.ActiveCfg = Release|Any CPU
+		{A35041D3-2E95-4FD2-A78D-B04EE739BECA}.Debug|Any CPU.ActiveCfg = Debug|x86
+		{A35041D3-2E95-4FD2-A78D-B04EE739BECA}.Debug|Mixed Platforms.ActiveCfg = Debug|x86
+		{A35041D3-2E95-4FD2-A78D-B04EE739BECA}.Debug|Mixed Platforms.Build.0 = Debug|x86
+		{A35041D3-2E95-4FD2-A78D-B04EE739BECA}.Debug|Win32.ActiveCfg = Debug|x86
+		{A35041D3-2E95-4FD2-A78D-B04EE739BECA}.Debug|x86.ActiveCfg = Debug|x86
+		{A35041D3-2E95-4FD2-A78D-B04EE739BECA}.Debug|x86.Build.0 = Debug|x86
+		{A35041D3-2E95-4FD2-A78D-B04EE739BECA}.Release|Any CPU.ActiveCfg = Release|x86
+		{A35041D3-2E95-4FD2-A78D-B04EE739BECA}.Release|Mixed Platforms.ActiveCfg = Release|x86
+		{A35041D3-2E95-4FD2-A78D-B04EE739BECA}.Release|Mixed Platforms.Build.0 = Release|x86
+		{A35041D3-2E95-4FD2-A78D-B04EE739BECA}.Release|Win32.ActiveCfg = Release|x86
+		{A35041D3-2E95-4FD2-A78D-B04EE739BECA}.Release|x86.ActiveCfg = Release|x86
+		{A35041D3-2E95-4FD2-A78D-B04EE739BECA}.Release|x86.Build.0 = Release|x86
+		{395B8AFC-1A07-4471-B03B-7948996BDABE}.Debug|Any CPU.ActiveCfg = Debug|x86
+		{395B8AFC-1A07-4471-B03B-7948996BDABE}.Debug|Mixed Platforms.ActiveCfg = Debug|x86
+		{395B8AFC-1A07-4471-B03B-7948996BDABE}.Debug|Mixed Platforms.Build.0 = Debug|x86
+		{395B8AFC-1A07-4471-B03B-7948996BDABE}.Debug|Win32.ActiveCfg = Debug|x86
+		{395B8AFC-1A07-4471-B03B-7948996BDABE}.Debug|x86.ActiveCfg = Debug|x86
+		{395B8AFC-1A07-4471-B03B-7948996BDABE}.Debug|x86.Build.0 = Debug|x86
+		{395B8AFC-1A07-4471-B03B-7948996BDABE}.Release|Any CPU.ActiveCfg = Release|x86
+		{395B8AFC-1A07-4471-B03B-7948996BDABE}.Release|Mixed Platforms.ActiveCfg = Release|x86
+		{395B8AFC-1A07-4471-B03B-7948996BDABE}.Release|Mixed Platforms.Build.0 = Release|x86
+		{395B8AFC-1A07-4471-B03B-7948996BDABE}.Release|Win32.ActiveCfg = Release|x86
+		{395B8AFC-1A07-4471-B03B-7948996BDABE}.Release|x86.ActiveCfg = Release|x86
+		{395B8AFC-1A07-4471-B03B-7948996BDABE}.Release|x86.Build.0 = Release|x86
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{A35041D3-2E95-4FD2-A78D-B04EE739BECA} = {92C69334-ABAF-4B0A-9BC0-1F6FC2C4A921}
+		{395B8AFC-1A07-4471-B03B-7948996BDABE} = {92C69334-ABAF-4B0A-9BC0-1F6FC2C4A921}
+		{0BC0D998-A3A1-48EB-8C67-2D15B4166BF7} = {31E2B5CB-A1FE-4494-8F6A-C5F563864D25}
+		{02C4F20A-DD60-4F3A-8AB2-801A4E2C981A} = {31E2B5CB-A1FE-4494-8F6A-C5F563864D25}
+		{092352B8-08DC-4E24-AF1D-959D7326946F} = {46E88727-8677-4619-906B-26DEC302627F}
+	EndGlobalSection
+	GlobalSection(SourceCodeControl) = preSolution
+		SccNumberOfProjects = 8
+		SccProjectUniqueName0 = DistMonitor.csproj
+		SccLocalPath0 = .
+		SccProjectUniqueName1 = ..\\..\\Libs\\RsBase\\RsBase.csproj
+		SccProjectTopLevelParentUniqueName1 = DistMonitor.sln
+		SccLocalPath1 = ..\\..\\Libs
+		SccProjectFilePathRelativizedFromConnection1 = RsBaseForms\\
+		SccLocalPath2 = .
+		SccProjectUniqueName3 = DistMonitor.csproj
+		SccLocalPath3 = .
+		SccProjectUniqueName4 = Plugins\\GameInterface\\GameInterface.csproj
+		SccLocalPath4 = .
+		SccProjectFilePathRelativizedFromConnection4 = Plugins\\GameInterface\\
+		SccProjectUniqueName5 = Plugins\\MachineInterface\\MachineInterface.csproj
+		SccLocalPath5 = .
+		SccProjectFilePathRelativizedFromConnection5 = Plugins\\MachineInterface\\
+		SccProjectUniqueName6 = Plugins\\XBox360\\XBox360.csproj
+		SccProjectTopLevelParentUniqueName6 = DistMonitor.sln
+		SccLocalPath6 = .
+		SccProjectFilePathRelativizedFromConnection6 = Plugins\\XBox360\\
+		SccProjectUniqueName7 = Plugins\\PS3\\PS3.csproj
+		SccProjectTopLevelParentUniqueName7 = DistMonitor.sln
+		SccLocalPath1 = ..\\..\\Libs
+		SccProjectFilePathRelativizedFromConnection1 = RsBase\\
+		SccProjectUniqueName2 = ..\\..\\Libs\\RsBaseForms\\RsBaseForms.csproj
+		SccProjectTopLevelParentUniqueName2 = DistMonitor.sln
+		SccLocalPath2 = ..\\..\\Libs
+		SccProjectFilePathRelativizedFromConnection2 = RsBaseForms\\
+		SccProjectUniqueName3 = DistMonitor.csproj
+		SccLocalPath3 = .
+		SccProjectUniqueName4 = Plugins\\GameInterface\\GameInterface.csproj
+		SccLocalPath4 = .
+		SccProjectFilePathRelativizedFromConnection4 = Plugins\\GameInterface\\
+		SccProjectUniqueName5 = Plugins\\MachineInterface\\MachineInterface.csproj
+		SccLocalPath5 = .
+		SccProjectFilePathRelativizedFromConnection5 = Plugins\\MachineInterface\\
+		SccProjectUniqueName6 = Plugins\\XBox360\\XBox360.csproj
+		SccProjectTopLevelParentUniqueName6 = DistMonitor.sln
+		SccLocalPath6 = .
+		SccProjectFilePathRelativizedFromConnection6 = Plugins\\XBox360\\
+		SccProjectUniqueName7 = Plugins\\PS3\\PS3.csproj
+		SccProjectTopLevelParentUniqueName7 = DistMonitor.sln
+		SccLocalPath1 = ..\\..\\Libs\\RsBaseForms
+		SccProjectUniqueName2 = Plugins\\MachineInterface\\MachineInterface.csproj
+		SccLocalPath2 = Plugins\\MachineInterface
+		SccProjectUniqueName3 = Plugins\\PS3\\PS3.csproj
+		SccProjectTopLevelParentUniqueName3 = DistMonitor.sln
+		SccLocalPath3 = Plugins\\PS3
+		SccProjectUniqueName4 = ..\\..\\Libs\\RsBase\\RsBase.csproj
+		SccProjectTopLevelParentUniqueName4 = DistMonitor.sln
+		SccLocalPath4 = ..\\..\\Libs\\RsBase
+		SccProjectUniqueName5 = Plugins\\XBox360\\XBox360.csproj
+		SccProjectTopLevelParentUniqueName5 = DistMonitor.sln
+		SccLocalPath5 = Plugins\\XBox360
+		SccProjectUniqueName6 = Plugins\\GameInterface\\GameInterface.csproj
+		SccLocalPath6 = Plugins\\GameInterface
+		SccLocalPath7 = .
+	EndGlobalSection
+EndGlobal

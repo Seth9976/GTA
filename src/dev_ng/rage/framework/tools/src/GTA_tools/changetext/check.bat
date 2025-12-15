@@ -1,0 +1,2 @@
+checktext
+pause

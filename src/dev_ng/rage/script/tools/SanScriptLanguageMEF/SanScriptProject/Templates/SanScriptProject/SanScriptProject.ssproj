@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{99999999-9999-9999-9999-999999999999}</ProjectGuid>
+    <OutputType>Exe</OutputType>
+    <EnableUnmanagedDebugging>false</EnableUnmanagedDebugging>
+    <AssemblyName>$projectname$</AssemblyName>
+    <Name>$projectname$</Name>
+    <RootNamespace>$projectname$</RootNamespace>
+  </PropertyGroup>
+  <PropertyGroup>
+    <!-- Set the SacScriptPath property by checking where it could be installed -->
+    <!-- Experimental LocalAppData -->
+    <SanScriptPath Condition=" '$(SanScriptPath)' == '' AND Exists('$(LocalAppData)\Microsoft\VisualStudio\10.0Exp\Extensions\Rockstar\SanScript Project\1.0\SanScriptProject.targets')">$(LocalAppData)\Microsoft\VisualStudio\10.0Exp\Extensions\Rockstar\SanScript Project\1.0</SanScriptPath>
+    <!-- Regular Install Extensions Folder -->
+    <SanScriptPath Condition=" '$(SanScriptPath)' == '' AND Exists('C:\Program Files (x86)\Microsoft Visual Studio 10.0\Common7\IDE\CommonExtensions\Rockstar\SanScript Project\1.0\SanScriptProject.targets')">C:\Program Files (x86)\Microsoft Visual Studio 10.0\Common7\IDE\CommonExtensions\Rockstar\SanScript Project\1.0</SanScriptPath>
+    <!-- Compiler exes -->
+    <CompilerExe>$(SolutionDir)..\dev\sc.exe</CompilerExe>
+    <ResourceExe>$(SolutionDir)..\dev\scriptrc.exe</ResourceExe>
+    <ResourceExe64>$(SolutionDir)..\dev\scriptrc_x64.exe</ResourceExe64>
+	<PS3ResourceExtension>.csc</PS3ResourceExtension>
+	<Win32ResourceExtension>.wsc</Win32ResourceExtension>
+	<Win64ResourceExtension>.ysc</Win64ResourceExtension>
+	<Xbox360ResourceExtension>.xsc</Xbox360ResourceExtension>
+	<RagebuilderScriptExtension>.rbs</RagebuilderScriptExtension>
+	<RagebuilderTempPath>$(RS_TOOLSROOT)\tmp\script_xge\$(RS_PROJECT)\dev\convert</RagebuilderTempPath>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>sco\DEBUG\</OutputPath>
+    <CmdLineParams></CmdLineParams>
+    <Include>-include rage_builtins.sch</Include>
+    <IncludePath></IncludePath>
+    <PostCompilePath></PostCompilePath>
+    <WarningsAsErrors>-werror</WarningsAsErrors>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
+    <DebugSymbols>false</DebugSymbols>
+    <OutputPath>sco\RELEASE\</OutputPath>
+    <CmdLineParams></CmdLineParams>
+    <Include>-include rage_builtins.sch</Include>
+    <IncludePath></IncludePath>
+    <PostCompilePath></PostCompilePath>
+    <WarningsAsErrors>-werror</WarningsAsErrors>
+  </PropertyGroup>
+  <Import Project="$(SanScriptPath)\SanScriptProject.targets" />
+</Project>

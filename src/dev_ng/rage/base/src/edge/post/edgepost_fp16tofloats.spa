@@ -1,0 +1,70 @@
+/* SCE CONFIDENTIAL
+ * PLAYSTATION(R)Edge (edge_post_preview3)
+ * Copyright (C) 2007 Sony Computer Entertainment Inc.
+ * All Rights Reserved.
+ */
+
+//--------------------------------------------------------------------------------------------------
+//  FUNCTION DEFINITION
+//--------------------------------------------------------------------------------------------------
+
+//--------------------------------------------------------------------------------------------------
+/**
+
+	void edgePostFP16HiToFloats( void* output, void* input, uint32_t count );
+	void edgePostFP16LoToFloats( void* output, void* input, uint32_t count );
+	void edgePostFP16ToFloats( void* output, void* input, uint32_t count );
+	
+**/
+//--------------------------------------------------------------------------------------------------
+
+
+.include "edgepost_helpers.inc"
+
+
+.cfunc void edgePostFP16HiToFloats( qword output, qword input, qword count )
+	EDGEPOST_DECLARE_HELPER_CONSTANTS
+
+	.reg		kMask
+	il128		kMask, 0xffff0000_ffff0000_ffff0000_ffff0000
+	
+loop:
+	ai			output, output, 0x10
+	ai			input, input, 0x10
+	ai			count, count, -4
+	
+	// Load source
+	.reg		s0
+	lqd			s0, -0x10( input )
+	
+	// Convert
+	and			s0, s0, kMask
+	EDGEPOST_FP16_TO_FLOAT( s0, s0)
+	
+	// Store
+	stqd		s0, -0x10( output )
+	brnz		count, loop
+.endfunc
+
+
+.cfunc void edgePostFP16LoToFloats( qword output, qword input, qword count )
+	EDGEPOST_DECLARE_HELPER_CONSTANTS
+
+loop:
+	ai			output, output, 0x10
+	ai			input, input, 0x10
+	ai			count, count, -4
+	
+	// Load source
+	.reg		s0
+	lqd			s0, -0x10( input )
+	
+	// Convert
+	shli		s0, s0, 16
+	EDGEPOST_FP16_TO_FLOAT( s0, s0)
+	
+	// Store
+	stqd		s0, -0x10( output )
+	brnz		count, loop
+.endfunc
+

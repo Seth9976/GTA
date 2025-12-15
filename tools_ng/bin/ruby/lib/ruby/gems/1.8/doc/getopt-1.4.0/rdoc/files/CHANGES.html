@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!DOCTYPE html 
+     PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+     "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+  <title>File: CHANGES</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+  <meta http-equiv="Content-Script-Type" content="text/javascript" />
+  <link rel="stylesheet" href=".././rdoc-style.css" type="text/css" media="screen" />
+  <script type="text/javascript">
+  // <![CDATA[
+
+  function popupCode( url ) {
+    window.open(url, "Code", "resizable=yes,scrollbars=yes,toolbar=no,status=no,height=150,width=400")
+  }
+
+  function toggleCode( id ) {
+    if ( document.getElementById )
+      elem = document.getElementById( id );
+    else if ( document.all )
+      elem = eval( "document.all." + id );
+    else
+      return false;
+
+    elemStyle = elem.style;
+    
+    if ( elemStyle.display != "block" ) {
+      elemStyle.display = "block"
+    } else {
+      elemStyle.display = "none"
+    }
+
+    return true;
+  }
+  
+  // Make codeblocks hidden by default
+  document.writeln( "<style type=\"text/css\">div.method-source-code { display: none }</style>" )
+  
+  // ]]>
+  </script>
+
+</head>
+<body>
+
+
+
+  <div id="fileHeader">
+    <h1>CHANGES</h1>
+    <table class="header-table">
+    <tr class="top-aligned-row">
+      <td><strong>Path:</strong></td>
+      <td>CHANGES
+      </td>
+    </tr>
+    <tr class="top-aligned-row">
+      <td><strong>Last Update:</strong></td>
+      <td>Mon Oct 11 11:20:46 +0100 2010</td>
+    </tr>
+    </table>
+  </div>
+  <!-- banner header -->
+
+  <div id="bodyContent">
+
+
+
+  <div id="contextContent">
+
+    <div id="description">
+      <h2>1.4.0 - 5-Sep-2009</h2>
+<ul>
+<li>Fixed a packaging bug where the libs weren&#8216;t actually being included!
+Gah! Thanks go to Steven Hilton for the spot.
+
+</li>
+<li>Other minor refactorings to the gemspec.
+
+</li>
+<li>The release number does not reflect any code changes. I simply ran out of
+numbers. :)
+
+</li>
+</ul>
+<h2>1.3.9 - 29-Jul-2009</h2>
+<ul>
+<li>Now compatible with Ruby 1.9.x.
+
+</li>
+<li>Gemspec updates, including a license change to Artistic 2.0.
+
+</li>
+<li>Added individual rake tasks for testing <a
+href="../classes/Getopt/Long.html">Getopt::Long</a> and <a
+href="../classes/Getopt/Std.html">Getopt::Std</a>.
+
+</li>
+<li>Changed the &#8216;release - date&#8217; format of this file.
+
+</li>
+<li>The test-unit library was switched from a standard dependency to a
+development dependency.
+
+</li>
+</ul>
+<h2>1.3.8 - 6-Jan-2008</h2>
+<ul>
+<li>Fixed RF bug 23477 - <a href="../classes/Getopt/Std.html">Getopt::Std</a>
+inadvertently raises an error if you pass a letter (without a hyphen) as an
+argument to a switch that matches that letter, e.g. &quot;-a a&quot; should
+be legal. Thanks go to an anonymous user for the spot.
+
+</li>
+<li>Added tests for RF bug 23477.
+
+</li>
+<li>Added Test::Unit 2.x as a prerequisite.
+
+</li>
+</ul>
+<h2>1.3.7 - 27-Jul-2008</h2>
+<ul>
+<li>Fixed a potential infinite hash recursion bug in ARGV processing. This was
+smoked out as the result of the alternate hash implementations in JRuby and
+Ruby 1.9.
+
+</li>
+<li>Added the example programs to the gemspec.
+
+</li>
+<li>Removed the ts_all.rb file, and renamed the other test files. The Rakefile
+test task was updated accordingly.
+
+</li>
+</ul>
+<h2>1.3.6 - 8-Aug-2007</h2>
+<ul>
+<li>The Getopt::StdError class is now <a
+href="../classes/Getopt/Std/Error.html">Getopt::Std::Error</a>.
+
+</li>
+<li>The Getopt::LongError class is now <a
+href="../classes/Getopt/Long/Error.html">Getopt::Long::Error</a>.
+
+</li>
+<li>Added some inline rdoc documentation to the source code.
+
+</li>
+<li>Added a Rakefile with tasks for installation and testing.
+
+</li>
+<li>Removed the install.rb file - use the &#8216;rake install&#8217; task
+instead.
+
+</li>
+</ul>
+<h2>1.3.5 - 5-Jul-2006</h2>
+<ul>
+<li>Fixed a bug where multiple long switches with the same first character
+could cause invalid results. Thanks go to Michael Campbell for the spot.
+
+</li>
+<li>Added documentation to the README file that explains what happens if you
+specify multiple long switches with the same first character and no short
+switch alias.
+
+</li>
+</ul>
+<h2>1.3.4 - 7-Mar-2006</h2>
+<ul>
+<li>Fixed <a href="../classes/Getopt/Long.html">Getopt::Long</a> so that it can
+handle embedded hyphens in the long form, e.g. &#8212;foo-bar. Thanks go to
+Mark Meves for the spot.
+
+</li>
+<li>Corresponding test suite additions.
+
+</li>
+<li>Added example to the &#8216;example_long.rb&#8217; file that uses long form
+with embedded hyphens.
+
+</li>
+</ul>
+<h2>1.3.3 - 22-Feb-2006</h2>
+<ul>
+<li>Bug fix for the two argument form of Getopt::Long.getopts.
+
+</li>
+<li>Corresponding test suite additions.
+
+</li>
+</ul>
+<h2>1.3.2 - 13-Feb-2006</h2>
+<ul>
+<li>Improved error message if an option is passed without a preceding switch.
+
+</li>
+<li>Minor documentation fixes and clarifications.
+
+</li>
+</ul>
+<h2>1.3.1 - 18-Nov-2005</h2>
+<ul>
+<li>Added support for compressed switches with getopt/long.
+
+</li>
+<li>More tests.
+
+</li>
+<li>Fixed a bug in the gemspec.
+
+</li>
+</ul>
+<h2>1.3.0 - 4-Nov-2005</h2>
+<ul>
+<li>Added the <a href="../classes/Getopt/Long.html">Getopt::Long</a> class
+(long.rb). This is a complete revamp of the old getoptlong package, with
+ideas tossed in from Perl&#8216;s <a
+href="../classes/Getopt/Long.html">Getopt::Long</a> package. See the README
+and example script for more detail.
+
+</li>
+<li>Added an example, and renamed the &quot;test_std.rb&quot; example to
+&quot;example_std.rb&quot;.
+
+</li>
+<li>Added lots of documentation to the README file.
+
+</li>
+<li>Updated the MANIFEST, test suite, etc.
+
+</li>
+</ul>
+<h2>1.2.0 - 24-Oct-2005</h2>
+<ul>
+<li>Altered the way multiple occurrences of the same switch are handled, for
+those switches that accept arguments.
+
+</li>
+</ul>
+<h2>1.1.0 - 7-Oct-2005</h2>
+<ul>
+<li>Changed parser, added a bit stricter enforcement
+
+</li>
+<li>Now handles squished arguments properly, e.g. &quot;-ID&quot; as well as
+&quot;-I -D&quot;
+
+</li>
+<li>Some test suite changes
+
+</li>
+</ul>
+<h2>1.0.0 - 5-Oct-2005</h2>
+<ul>
+<li>Initial commit
+
+</li>
+</ul>
+
+    </div>
+
+
+   </div>
+
+
+  </div>
+
+
+    <!-- if includes -->
+
+    <div id="section">
+
+
+
+
+
+      
+
+
+    <!-- if method_list -->
+
+
+  </div>
+
+
+<div id="validator-badges">
+  <p><small><a href="http://validator.w3.org/check/referer">[Validate]</a></small></p>
+</div>
+
+</body>
+</html>

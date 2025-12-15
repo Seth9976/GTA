@@ -1,0 +1,44 @@
+Project MemoryHasher
+
+ConfigurationType exe
+
+RootDirectory .
+
+ForceInclude ..\..\game\basetypes.h
+ForceInclude ..\..\game\game_config.h
+
+IncludePath $(RAGE_DIR)\framework\tools\src\cli\
+IncludePath $(RAGE_DIR)\base\src
+IncludePath $(RAGE_DIR)\3rdParty
+IncludePath $(RAGE_DIR)\3rdParty\Arxan\TransformIT\x64\include
+
+Files {
+	HashCreator.cpp
+	HashCreator.h
+	main.cpp
+	memorycheck.h
+	OSUtils.cpp
+	OSUtils.h
+	TFIT_Keys.cpp
+	TFIT_Keys.h
+	rage_stubs.cpp
+	Folder  Rage {
+		Folder  String {
+			..\..\rage\base\src\string\city.cpp
+			..\..\rage\base\src\system\city.h
+			..\..\rage\base\src\string\stringhash.cpp
+			..\..\rage\base\src\system\stringhash.h
+		}
+
+		Folder  System {
+			..\..\rage\base\src\system\param.cpp
+			..\..\rage\base\src\system\param.h
+		}
+	}
+}
+
+Libraries {
+#	%RAGE_DIR%\base\src\vcproj\RageCore\RageCore
+#	%RAGE_DIR%\base\src\vcproj\RageGraphics\RageGraphics
+#	%RAGE_DIR%\base\src\vcproj\RageNet\RageNet
+}

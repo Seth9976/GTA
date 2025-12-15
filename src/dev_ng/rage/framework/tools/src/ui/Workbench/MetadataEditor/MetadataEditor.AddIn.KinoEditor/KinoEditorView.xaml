@@ -1,0 +1,14 @@
+﻿<wblayout:DocumentBase x:TypeArguments="local:KinoEditorViewModel"
+                               xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                               xmlns:wblayout="clr-namespace:Workbench.AddIn.UI.Layout;assembly=Workbench.AddIn"
+                               xmlns:ctrls="clr-namespace:RSG.Base.Windows.Controls;assembly=RSG.Base.Windows"
+                               xmlns:local="clr-namespace:MetadataEditor.AddIn.KinoEditor"
+                               xmlns:metaView="clr-namespace:MetadataEditor.AddIn.View;assembly=MetadataEditor.AddIn"
+                               x:Class="MetadataEditor.AddIn.KinoEditor.KinoEditorView">
+
+    <Grid>
+        <local:DragCanvasViewer Width="Auto" Height="Auto"/>
+    </Grid>
+    
+</wblayout:DocumentBase>

@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping assembly="RSG.Statistics.Domain" namespace="RSG.Statistics.Domain.Entities.GameAssetStats" xmlns="urn:nhibernate-mapping-2.2">
+  <!-- NHibernate doesn't handle generic types very well.  We need to provide the full assembly qualified
+       name below so that one-to-many relationships work -->
+  <class name="TxdExportSizeStat`1[RSG.Statistics.Domain.Entities.GameAssetStats.ArchetypeStat, RSG.Statistics.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]" table="ArchetypeTxdExportSizeStat">
+    <!-- DomainEntityBase Properties -->
+    <id name="Id" generator="native" />
+    <property name="CreatedOn" not-null="true" />
+
+    <!-- CollisionPolyStat Properties -->
+    <many-to-one name="ReferencedStat" column="ReferencedStatId" not-null="true" />
+    <property name="TxdName" not-null="true" />
+    <property name="Size" not-null="true" />
+  </class>
+</hibernate-mapping>

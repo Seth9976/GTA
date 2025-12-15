@@ -1,0 +1,492 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR196 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.2900.2963" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Michael Erickson<BR><B>Sent:</B> Thursday, September 28, 2006 
+4:47 PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> 
+RAGE - WR196 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P><FONT face="Times New Roman">RAGE users,</FONT> </P>
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the WR196 release of RAGE.&nbsp; 
+</FONT><BR><FONT face="Times New Roman" color=#000000>This list is intended to 
+capture changes that end-users of Rage should be aware of – e.g. changes to 
+</FONT><BR><FONT face="Times New Roman" color=#000000>API, functionality, module 
+structure, resource versions, command-lines, code semantics, supported external 
+tools, etc.&nbsp; </FONT></P>
+<P><FONT face=Tahoma 
+size=2>_____________________________________________<BR></FONT><BR><B><FONT 
+face=Arial color=#0000ff>Miscellaneous</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(build)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">No spurious p4 error when bootstrapping a 
+    fresh project. </FONT>
+    <LI><FONT face="Times New Roman">New -addp4 switch adds all relevant files 
+    to perforce when done. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">(build) Explicitly add makefile.bat, not all 
+  *.bat files, and also explicitly add vsi.nul.</FONT> 
+  <LI><FONT face="Times New Roman">(system) Implemented legacy bucket system for 
+  externalheap.</FONT> 
+  <LI><FONT face="Times New Roman">(bin systrayrfs) If running on port 9002 
+  (default for PS3), write rfs.dat to c:\ instead of $(TEMP), that way we can 
+  find it easily on PS3 and avoid the -localhost switch.</FONT> 
+  <LI><FONT face="Times New Roman">(math) Added InRange and NotInRange tests to 
+  simple math.</FONT> 
+  <LI><FONT face="Times New Roman">(Plugins bin diag misctools ragMemTracker) 
+  Added Available Memory messages for Show by Memory Type on Overview tab</FONT> 
+  <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tester / samples / vewiers</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>(sample_simpleworld) Shadow 
+  collector now uses a compressed rendertarget as default on xennon </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>(speedtree)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Added support for imposter 
+    size based billboard switching to speedtree. This basically means that it 
+    will use the size of the imposter to know when to switch to and from the 
+    imposter. For example if an imposter is 256x256 when the tree is 
+    approximately less than 256x256 pixels onscreen it will fade in the 
+    imposter. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>This is an improvement over 
+    the static distance selection before, as with this method imposters will 
+    never go blurry, and different sized trees will change at different times. 
+    This also reduces visible lod popping, as there is no longer one uniform 
+    line of transiitions. </FONT>
+    <LI><FONT face="Times New Roman" 
+    color=#000000>Forest-&gt;UseBillboardSizeSelection(); // will switch it on 
+    </FONT>
+    <LI><FONT face="Times New Roman" 
+    color=#000000>Forest-&gt;SetBillboardBlendRange( float range ) // specifies 
+    the range in pixels how much it should blend </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>(speedtree) Instances now have 
+  a fadeout value. This is used to control fading to and from the imposter. It 
+  shall be compressed in a future version. </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>(speedtree)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Added a billboard shrink size 
+    which allows for smaller objects to automatically use a smaller 
+    rendertarget. This can save considerable memory. </FONT>
+    <LI><FONT face="Times New Roman" 
+    color=#000000>treeData::SetBillboardShrinkSize( 4.0f ); // objects smaller 
+    than 4 get a smaller rendertarget </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Also added ability to select 
+    if you want compressed imposters ( use 16 bits per pixel rather than 32 ). 
+    With compressed imposters currently they cannot fade out. </FONT>
+    <LI><FONT face="Times New Roman" 
+    color=#000000>treeData::UseCompressedBillboard() // use 16 bits instead of 
+    32 bits </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>And now you can select if you 
+    don't want leaf lods. The leaf canopys tranisition badly through lods. Also 
+    when blending is being done multiple leaf canopies are drawn ontop of 
+    eachother so having blending actually causes a more expensive worse case. 
+    </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>treeData::DisableLeafLods(); 
+    // all leaves have only one lod. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>(speedtree) Added Draw bounds 
+  to the widgets. Also changed the bounds calculation so it's a lot tighter. If 
+  this causes any problems give me shout.</FONT> 
+  <LI><FONT face="Times New Roman">(Plugins ragKeyframeEditor test 
+  ragParticleEditor sample_rmptfx rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Fixed a keyframe control bug where "undo" 
+    would erase all the curves </FONT>
+    <LI><FONT face="Times New Roman">Added "Redo" to the keyframe control 
+    (ctrl-y) </FONT>
+    <LI><FONT face="Times New Roman">Rewrote evolution property widgets to be 
+    persistant (makes RAG happier) </FONT>
+    <LI><FONT face="Times New Roman">Optimized evolution file format by removing 
+    the property reference list</FONT> 
+    <LI><FONT face="Times New Roman">Organized evolution data to allow domain 
+    type changes</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>(geo sample_wilderness)</FONT> 
+  <FONT face="Times New Roman">VisiblleRigidBody geos are now working in the 
+  wilderness demo. These are a combination of a bound and an rmcDrawable. They 
+  are generally meant to be placed as static geometry but have a "Dynamic" flag 
+  that can be set to true to add them to the PHSIM as active objects.</FONT> 
+  <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tools</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(rageMakeThisTheOnlyRagePath Properties 
+  qa)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added a new tool that makes sure the 
+    correct rage path is in your environment varibles. </FONT>
+    <LI><FONT face="Times New Roman">Initially this was going to be a bat file, 
+    but path have got so complicated and confused that it was just easier to do 
+    as as CSharp. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">(rageTextureConverter) Adding control over 
+  exposure adjustments to the texture converter. Exposure values can be set 
+  using the cmd line argument : -x (exposure value)</FONT> 
+  <LI><FONT face="Times New Roman">(rexMayaRAGE rexRAGE)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Adding REX Export boolean property 
+    "WriteBoundFlags". When enabled any special flags that have been set on 
+    bounds will be written out inline with the bound filename into the .type 
+    file in a comma separated list of values enclosed with brackets. 
+    E.g.<BR><BR>bound {<BR>bound pSphere3.bnd [ "HiRes" ]<BR>bound pSphere2.bnd 
+    [ "HiRes", "LoRes" ]<BR>} </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>(rexMax) Adding 
+  /LARGEADDRESSAWARE Link option.</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>(rageHdrLib rageHdrTextureTool 
+  rageTextureLib) Texture tool now uses the new rageTextureLib to load tif 
+  files, thus preserving full 16 bit precision.</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>(devil) TestDevil now 
+  supporting HDR texture construction from multiple input textures.</FONT> 
+  <LI><FONT face="Times New Roman">(rageToolsInstaller2) Added a commandline 
+  option not to install the CommandCenter </FONT>
+  <LI><FONT face="Times New Roman">(rageUsefulCSharpToolClasses) Added commands 
+  to checkout and revert folders.</FONT> 
+  <LI><FONT face="Times New Roman">(rageGEODataSet) Added a visitor class for 
+  visiting all the members in a GeoType </FONT><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>ATL</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(atl) Add support for resourcing array of 
+  arrays that are resourced.</FONT> 
+  <LI><FONT face="Times New Roman">(atl) Added atCreateResourceAtPtr( ) whcih 
+  sets the reference count for atPtrs when used with physics and graphics 
+  objects.</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Vector</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(vector)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added a non-vectorized version of 
+    TestBoxToBoxAABB, for a roughly 25% gain in performance of that function on 
+    PC. Also marked the console versions of TestPolygonToOrientedBoxFP as 
+    __XENON || __PSN, instead of VECTORIZED, because in theory we should be able 
+    to turn on VECTORIZED on PC but these the console versions of that function 
+    are not PC compatible at all. </FONT>
+    <LI><FONT face="Times New Roman">BTW, I got some puzzling runtime errors 
+    when I turned VECTORIZED on in PC builds. That's too bad...it would be nice 
+    to take advantage of the MMX/SSE instructions in RAGE. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">(vector) Added resourcing support to MatrixT 
+  and VectorT</FONT> 
+  <LI><FONT face="Times New Roman">(vector)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Wrote an MMX version of Vector3::Select, 
+    which is used heavily by the physics LCP solver, and elsewhere in the 
+    physics. The solver in the Shao Chen physics demo went from 72 ms down to 24 
+    ms! The improvement was enough that I was willing to sort of hack this 
+    in...it is turned on even though VECTORIZED is still turned off for the PC. 
+    We should possibly figure out how to get VECTORIZED turned on for the PC 
+    (also fixing whatever was causing the slowness that David reported in Win32 
+    VECTORIZED blend shapes). </FONT>
+    <LI><FONT face="Times New Roman">VTune also warned me I was incurring a 
+    memory stall with this new code. I guess the memory stall was not 
+    problematic enough to offset the gains from doing this operation with MMX 
+    instructions.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(vector) Added Vector4::Param (alias for 
+  Vector4::Vector4Param) and Vector4::Ref (alias for Vector4::Vector4Ref). 
+  </FONT><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Graphics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(grcore) SetNearClip and SetFarClip should 
+  work with either perspective or ortho matrices now, and only recompute the 
+  .c.z and .d.z portion of the matrix without screwing everything else up. 
+  </FONT>
+  <LI><FONT face="Times New Roman">(grshadowmap shaderlib)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">FadeOutLastSMap is now a local variable 
+    since it is only really used by rage_blendshadows.fx (and currently 
+    speedtree as well). </FONT>
+    <LI><FONT face="Times New Roman">IMPORTANT: FadeOutLastSMap is now local. If 
+    you had used it (or either BlendShadows() or ShadowMaps()), you'll need to 
+    include rage_blendshadows.fxh and set the variable in code. </FONT>
+    <LI><FONT face="Times New Roman">Currently, speedtrees have left-over code 
+    that use those functions. </FONT>
+    <LI><FONT face="Times New Roman">Register 38 is now at your disposal.</FONT> 
+    </LI></UL>
+  <LI><FONT face="Times New Roman">(grcore grpostfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">On the PS3, we differ now between a front 
+    and a back buffer. The front buffer is registered as the display output 
+    buffer and can therefore only be 8:8:8:8. A back buffer can be a 16:16:16:16 
+    fp render target for HDR effects. Additionally MSAA will need a dedicated 
+    back buffer. </FONT>
+    <LI><FONT face="Times New Roman">I added Steve's changes for the 360. They 
+    allow the usage of one predicated tiled color buffer throughout the renderer 
+    (this is already possible with the depth buffer). </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">(grcore) Added return value check for create 
+  Index buffer </FONT>
+  <LI><FONT face="Times New Roman">(grcore grpostfx grshadowmap)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Made the distinction between the front and 
+    the back buffer clearer on the PS3. Probably worth moving this work over to 
+    the PC and 360 as well. </FONT>
+    <LI><FONT face="Times New Roman">Still work in progress.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(grcore grconvert rageHdrLib)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added sRGB gamma support for textures. 
+    Basically if a DDS texture header stores a 2.2 as the gamma value (this is 
+    now a field in our own DDS headers) then it fixes up the D3DFormat to be a 
+    sRGB format which the Xenon can take back down to 1.0 gamma before it hits 
+    the pixelshader for free. This way the textures store a lot more data in the 
+    low color range. </FONT>
+    <LI><FONT face="Times New Roman">The HDR toollib now only writes out 2.2 
+    gamma textures.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(shadercontrollers) Added support for 
+  possible extension to simple fog</FONT> 
+  <LI><FONT face="Times New Roman">(grcore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Replaced "old style" IsSphereVisible (and 
+    IsModelSphereVisible) implementations with versions that use the frustum 
+    cull planes. Stripped out the 2D equations and their setup, which should 
+    reduce the overhead of perspective matrix setup slightly, and the old-style 
+    functions should now work correctly in any circumstance. </FONT>
+    <LI><FONT face="Times New Roman">Note that the new implementations are over 
+    twice as slow as the originals on Xenon, but are also more correct than 
+    before because the previous Xenon-specific version would never return 
+    cullClipped, which probably hosed hierarchical culling. </FONT>
+    <LI><FONT face="Times New Roman">If you don't need an exact in/out/clipped 
+    result (and especially if you don't need the Z distance) you're better off 
+    using the vectorized versions.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>(grcore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Added new functions 
+    GetSphereCullStatus which return a "legacy" grcCullStatus (both with and 
+    without a zOut parameter). This version is vectorized so that the full cull 
+    status is only slightly more expensive than the simple in/out version. 
+    Implemented legacy sphere routines in terms of this version (they just 
+    assemble a proper Vector4 from the inputs now, which is still not ideal), 
+    lowering the execution time from 310us to 174us (relative to 76us for the 
+    "no z out and in/out only" version, and 132us for the 2D clip plane version 
+    which didn't return cullClipped on Xenon anyway and also didn't work 
+    correctly for ortho viewports).</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>If I modify the 
+    sample_culling test harness to directly call GetSphereCullStatusInline (for 
+    which the legacy entry point is just a wrapper which deals with zOut being 
+    there or not, and constructing a proper Vector4), the time drops from 174us 
+    to 115us, so even that minimal overhead is significant. Granted, you won't 
+    likely see these gains in real applications unless you also batched your 
+    sphere culling together (and did it in a way that was cache-friendly)</FONT> 
+    </LI></UL>
+  <LI><FONT face="Times New Roman">(shadercontrollers) Changed UI for skyhat so 
+  you can pass in grcTexture ptrs to the skyhat as well as the texture names. 
+  This allows game teams to use whatever resourcing they want for their 
+  textures.</FONT> 
+  <LI><FONT face="Times New Roman">(rageHdrLib)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added m_IgnoreBadPixels. Currently this 
+    gets set to true when multiple exposures are used. </FONT>
+    <LI><FONT face="Times New Roman">When only one exposure texture is used this 
+    gets set to false, (HACK) so we don't break our (bad for HDR) existing 
+    textures. </FONT>
+    <LI><FONT face="Times New Roman">Also fixed software composing (not using 
+    the GPU) of HDR textures.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(shaders) Added "draw" and "drawskinned" 
+  techniques to rmptfx_litsprite shader<BR></FONT><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Parser</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>(parCodeGen)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>s can take an optional 
+    attribute template="true". Use this to indicate that the structdef is 
+    defining the members for a specialized template. It generates code necessary 
+    for the ps3 compiler. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>That's "&lt;structdef&gt;s 
+    can take an optional attribute..."</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>RAG and Bank</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(rag Plugins bin ControlLibrary 
+  ragCompression ragCompressionTest ragConsole ragCore ragEventEditor)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">All: Changed ArrayList, Hashtable, Queue, 
+    etc. to Generics </FONT>
+    <LI><FONT face="Times New Roman">Rag: Some use of SuspendLayout/ResumeLayout 
+    to try to improve performance </FONT>
+    <LI><FONT face="Times New Roman">Rag: added ragCompression project 
+    </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">(Plugins ragMemTracker)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added Memory Type column to Allocations 
+    tree list </FONT>
+    <LI><FONT face="Times New Roman">Added "Show by Memory Type" options to 
+    Allocations tab </FONT>
+    <LI><FONT face="Times New Roman">On Refresh All, all tabs will sync to the 
+    current tab's selected report (or to the latest report if none is selected) 
+    </FONT>
+    <LI><FONT face="Times New Roman">On Generate Report, the old Left Comparison 
+    on the Overview tab will become the new Right Comparison automatically. 
+    </FONT>
+    <LI><FONT face="Times New Roman">Added Generate Report (All) button to 
+    create a report and Refresh All </FONT>
+    <LI><FONT face="Times New Roman">More helpful tooltips</FONT> 
+  <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Audio</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(audioengine audiohardware) Added a class to 
+  init and mount RPF files during audio initialization.</FONT> 
+  <LI><FONT face="Times New Roman">(audiohardware) Added ability to enumerate 
+  audio RPF files using a directory either as a param or via config file.</FONT> 
+
+  <LI><FONT face="Times New Roman">(audprojectsettings WaveBrowser) Added 
+  support to specify a workspace/client view from RAVE to the build 
+  service</FONT> 
+  <LI><FONT face=Arial color=#000000 size=2>(audiosoundtypes)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated from MC4 branch: </FONT>
+    <LI><FONT face="Times New Roman">Added a 'continueUpdatingEntity' param 
+    (default = false) to audSoundControl::StopAndForget(). If set to true, this 
+    sound will keep its pointer to its owning entity and use that pointer to 
+    continue calling the entity's UpdateSound() method. </FONT>
+    <LI><FONT face="Times New Roman">Allows positioning (or other modulation) of 
+    sounds that are releasing without requiring an audTracker and without having 
+    to maintain multiple pointers to the same sound in the event that you want 
+    to stop one instance of a sound and immediately start another. 
+    </FONT><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(physics) Made the simulator's 
+  AddCollisionToManifold set the contact's manifold pointer, for Bullet 
+  collisions </FONT>
+  <LI><FONT face="Times New Roman">(physics) Added compiled-out verification 
+  that all the segments in TestProbeBatch fit inside the given sphere and box, 
+  for debugging missed wheel probes</FONT> 
+  <LI><FONT face="Times New Roman">(physics) Added static void 
+  SetLCPSolverIterations(int) </FONT>
+  <LI><FONT face="Times New Roman">(physics) Removed the number of active 
+  contacts in the contact manager from compiling in Bullet collisions, and 
+  removed remaining uses in Bullet </FONT>
+  <LI><FONT face="Times New Roman">(physics) Changed the physics level's 
+  AddActiveObject to AddActiveObjectFromSimulator, to avoid accidental active 
+  object additions to the level instead of the simulator, which results in the 
+  object not really being active</FONT> 
+  <LI><FONT face="Times New Roman">(phcore physics)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Changed sleep to per-island. This fixes the 
+    "sleep-wave" problem, where larger and more irregular stacks would have 
+    trouble getting to sleep because the one of the few awake objects in each 
+    stack would tend to wake the whole stack up again. After countless restless 
+    nights, the "splash octree" physics demo can finally go to sleep (with 
+    Bullet enabled). </FONT>
+    <LI><FONT face="Times New Roman">Changed the meaning of sleep slightly. Now, 
+    collisions are computed for sleeping objects vs. the world, and pushes are 
+    computed and applied. Without that, an active object could get trapped under 
+    a pile of sleeping objects with not enough room, and the collision system 
+    and solver would not allow it to become stable enough to fall asleep, 
+    causing it to keep the whole stack from deactivating.We still allow no 
+    momentum...that helps stacks go to sleep since it acts as a sort of infinite 
+    damping on the sleeping objects. </FONT>
+    <LI><FONT face="Times New Roman">Fixed a major problem in the island 
+    building code, where islands would sometimes not be connected together 
+    correctly. That would cause an instance to be in two islands simultaneously 
+    which resulted in all sorts of bad things. </FONT>
+    <LI><FONT face="Times New Roman">Fixed a problem with the Bullet collision 
+    code path, where sleeping objects would not get activated when being 
+    collided against, until too late in the simulator. </FONT>
+    <LI><FONT face="Times New Roman">Added protection against running out of 
+    Bullet manifolds. Further collisions beyond the number of allocated 
+    manifolds will simply be skipped. </FONT>
+    <LI><FONT face="Times New Roman">Added a bunch more sleep-related profile 
+    drawing, including a new color. Objects drawn in orange are motionless 
+    (ASLEEP) but not ready to be deactivated yet (DONESLEEPING). There is a new 
+    "sleep HUD" that prints up the velocities, etc. that keep an object awake. 
+    </FONT>
+    <LI><FONT face="Times New Roman">Added an assert in phContact::GetColliderA 
+    and B to catch a problem I had for a little while where the collider being 
+    retured didn't really belong to the contact's instance. It is only availabe 
+    in Debug builds because it is in a function we definitely want to inline in 
+    optimized builds, but requires a header that can't be included due to 
+    circular inclusion problems. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">(physics) Added new profile drawing page, "ph 
+  Memory". For now, this just plots the total memory allocated in the scratchpad 
+  vs. the memory being used.</FONT> 
+  <LI><FONT face="Times New Roman">(phbound) Made "edges:" optional in geometry 
+  bound files</FONT> 
+  <LI><FONT face="Times New Roman">(phbound) Added the new first and second axis 
+  indices in phBoundQuadtree to the resource constructor</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>(sample_physics)</FONT> <FONT 
+  face="Times New Roman">Added a z-up quadtree bowling world to sample_contacts 
+  (new assets required)</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>(phbound)</FONT> <FONT 
+  face="Times New Roman">Made quadtree bounds able to orient with z as up, by 
+  setting SetUpDirectionZ() or adding "zUp" in the bound file (same as with 
+  octree grid bounds)</FONT> 
+  <LI><FONT face="Times New Roman">(fragmentnm)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added an optional const char *pMask 
+    parameter to fragInstNM::ActivePose(), which is passed to the Active_Pose 
+    behavior per the NaturalMotion documentation. </FONT>
+    <LI><FONT face="Times New Roman">(I chose to manually add these lines 
+    instead of integrating from the RDR2 branch, because the RDR2 branch had 
+    other changes that I didn't want to bring over.) </FONT><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Terrain</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(mesh) Added a reverse function, to reverse 
+  the drawing order of a mesh. This is useful for negativly scaled 
+  objects</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Animation</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(crmotionfamilies)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added weight support to point clouds. 
+    </FONT>
+    <LI><FONT face="Times New Roman">Can now bias importance of different points 
+    within a point cloud. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">(crmotiontree)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added support for style transfer node 
+    modifying timing of child nodes. </FONT>
+    <LI><FONT face="Times New Roman">Untested. Added delta time stack to 
+    updater, added preupdate call to nodes. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">(crclip crmotiontree)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Extended functionality of clip node. 
+</FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">correctly deal with looping </FONT>
+      <LI><FONT face="Times New Roman">generate loop and end messages </FONT>
+      <LI><FONT face="Times New Roman">process tag triggers </FONT>
+      <LI><FONT face="Times New Roman">generate tag trigger enter and exit 
+      messages (with tag as payload) </FONT>
+      <LI><FONT face="Times New Roman">(untested at the moment) 
+    </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(crstyletransfer) Added resourcing support to 
+  style transfer </FONT>
+  <LI><FONT face="Times New Roman">(sample_styletransfer crstyletransfer) Added 
+  a new global blend weight. It controls how much to apply a style at runtime. 
+  </FONT>
+  <LI><FONT face="Times New Roman">(crclip) Added looped property to 
+  clips</FONT> 
+  <LI><FONT face="Times New Roman">(sample_styletransfer) The style transfer 
+  sample now adjusts the timing of the motion based on the style. </FONT>
+  <LI><FONT face="Times New Roman">(crstyletransfer)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">A style now stores the time alignment slope 
+    limit it was trained on (useful for clamping timing results during 
+    playback). </FONT>
+    <LI><FONT face="Times New Roman">Also, a style now uses</FONT> <FONT 
+    face="Times New Roman">the orientation of the root rather than mover 
+    information in order to infer timing variations.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(styletools)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added applystyle command line tool. </FONT>
+    <LI><FONT face="Times New Roman">Using a style file, takes a series of 
+    animations and stylizes them, outputting the results as more animations. 
+    Useful for non-interactive testing and offline batch processing of 
+    animations.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>(crskeleton)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added support for externally specifying 
+    bone mirror indices. </FONT>
+    <LI><FONT face="Times New Roman">New .skel file version added (110). 
+    Backwards compatiable with all previous versions. Supports new mirror 
+    keyword with mirror bone index. If specified for all bones, will disable old 
+    bone name string matching algorithm (which is bad as it assumes very 
+    specific naming convention). </FONT>
+    <LI><FONT face="Times New Roman">Will add new command line tool to edit 
+    skeletons in future (but need to support skeleton self serialization 
+    first).</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(crclip)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added code for new tags; block, anchor and 
+    turn. </FONT>
+    <LI><FONT face="Times New Roman">anchor and turn will superseed the 
+    footplant and sharpturn tags used by motion families on the old clip class. 
+    Turn needs some further fleshing out (ie turn direction/angle/type?), and 
+    anchor might benefit from addition of mid point, or other markers like heel 
+    toe etc... </FONT>
+    <LI><FONT face="Times New Roman">block is a new tag that will be used to 
+    signify parts of a clip that shouldn't be composited. Useful for avoiding 
+    problematic interpolation around camera cuts etc. Needs hooking up on the 
+    clip side before this actually works!</FONT> 
+<BR></LI></UL></LI></UL></BODY></HTML>

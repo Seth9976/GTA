@@ -1,0 +1,14 @@
+﻿<UserControl x:Class="Rave.ParameterTransformEditor.ParameterTransformEditorView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ParameterTransformEditor="clr-namespace:Rave.ParameterTransformEditor"
+             xmlns:Editing="clr-namespace:Rave.ParameterTransformEditor.Editing"
+             Unloaded="OnUserControlUnloaded"
+             Loaded="UserControl_Loaded">
+	<ScrollViewer HorizontalScrollBarVisibility="Auto">
+		<Grid>
+			<Editing:EditingView x:Name="editingView"/>
+			<ParameterTransformEditor:ReadOnlyView x:Name="readOnlyView"/>
+		</Grid>
+	</ScrollViewer>
+</UserControl>

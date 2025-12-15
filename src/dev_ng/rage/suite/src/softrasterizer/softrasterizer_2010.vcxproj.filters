@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+	<ItemGroup>
+		<Filter Include="[Parser Files]">
+			<UniqueIdentifier>{CBF83D43-3AE8-4DA2-9B40-70F7409B7383}</UniqueIdentifier>
+		</Filter>
+	</ItemGroup>
+	<ItemGroup>
+		<ClInclude Include="softrasterizer.h">
+			<Filter/>
+		</ClInclude>
+		<ClInclude Include="tiler.h">
+			<Filter/>
+		</ClInclude>
+		<ClInclude Include="scan.h">
+			<Filter/>
+		</ClInclude>
+		<ClInclude Include="scansetup.h">
+			<Filter/>
+		</ClInclude>
+		<ClInclude Include="boxoccluder.h">
+			<Filter/>
+		</ClInclude>
+		<ClInclude Include="occludeModel.h">
+			<Filter/>
+		</ClInclude>
+		<ClInclude Include="tsklib.h">
+			<Filter/>
+		</ClInclude>
+		<ClInclude Include="occluders_parser.h">
+			<Filter>[Parser Files]</Filter>
+		</ClInclude>
+	</ItemGroup>
+	<ItemGroup>
+		<ClCompile Include="softrasterizer.cpp">
+			<Filter/>
+		</ClCompile>
+		<ClCompile Include="tiler.cpp">
+			<Filter/>
+		</ClCompile>
+		<ClCompile Include="scan.cpp">
+			<Filter/>
+		</ClCompile>
+		<ClCompile Include="boxoccluder.cpp">
+			<Filter/>
+		</ClCompile>
+		<ClCompile Include="occludeModel.cpp">
+			<Filter/>
+		</ClCompile>
+		<ClCompile Include="tsklib.cpp">
+			<Filter/>
+		</ClCompile>
+	</ItemGroup>
+	<ItemGroup>
+		<CustomBuild Include="stencilcompareandgenerate.job">
+			<Filter/>
+		</CustomBuild>
+		<CustomBuild Include="generatewatertris.job">
+			<Filter/>
+		</CustomBuild>
+		<CustomBuild Include="stencilwriter.job">
+			<Filter/>
+		</CustomBuild>
+		<CustomBuild Include="boxoccluder.job">
+			<Filter/>
+		</CustomBuild>
+		<CustomBuild Include="boxselector.job">
+			<Filter/>
+		</CustomBuild>
+		<CustomBuild Include="scan.job">
+			<Filter/>
+		</CustomBuild>
+		<CustomBuild Include="modelselector.job">
+			<Filter/>
+		</CustomBuild>
+		<CustomBuild Include="generatewatertris_frag.frag">
+			<Filter/>
+		</CustomBuild>
+		<CustomBuild Include="stencilwriter_frag.frag">
+			<Filter/>
+		</CustomBuild>
+		<CustomBuild Include="boxoccluder_frag.frag">
+			<Filter/>
+		</CustomBuild>
+		<CustomBuild Include="boxselector_frag.frag">
+			<Filter/>
+		</CustomBuild>
+		<CustomBuild Include="scan_frag.frag">
+			<Filter/>
+		</CustomBuild>
+		<CustomBuild Include="modelselector_frag.frag">
+			<Filter/>
+		</CustomBuild>
+		<CustomBuild Include="addTasks_frag.frag">
+			<Filter/>
+		</CustomBuild>
+		<CustomBuild Include="occluders.psc">
+			<Filter/>
+		</CustomBuild>
+	</ItemGroup>
+</Project>

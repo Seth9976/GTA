@@ -1,0 +1,46 @@
+	<div id="big-header">
+		<fieldset id="section-field" class="map-exports">
+			<legend title="Type text to filter by Section">Section: </legend>
+			<input type="text" name="section" id="section"  class="single-input" />
+		</fieldset>
+		
+		<fieldset id="user-field" class="map-exports">
+			<legend title="Filter by specified User">User: </legend>
+			<input type="text" name="user" id="user"  class="single-input" />
+		</fieldset>	
+				
+		<fieldset  id="dates-field" class="map-exports">
+			<legend title="Filter by specified Date range"><span>Dates:</span></legend>
+			
+			<div class="clear">
+				<label for="date-from">From: </label>
+				<input type="text" name="date-from" id="date-from" />
+			</div>
+			
+			<div class="clear">
+				<label for="date-to">To: </label>
+				<input type="text" name="date-to" id="date-to" />
+			</div>
+				
+			<br />
+						
+			<div>
+				<input id="utc-force" type="checkbox" value="">
+				<label for="utc-force" title="Check to treat input as UTC">UTC Input</label>
+			<div>
+				
+		</fieldset>
+			
+		<div id="filter-field">
+		
+			<br />
+			
+			<input id="filter-force" type="checkbox" value="">
+			<label for="filter-force" title="Check to force recaching of the report">Force</label>
+
+			<br />
+				
+			<input type="button" name="filter" id="filter" value="Filter" title="Click to filter by the current selection" />
+		</div>	
+		
+	</div>

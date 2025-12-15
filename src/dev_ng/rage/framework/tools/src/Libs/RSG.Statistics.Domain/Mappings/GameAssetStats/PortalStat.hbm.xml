@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping assembly="RSG.Statistics.Domain" namespace="RSG.Statistics.Domain.Entities.GameAssetStats" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="PortalStat">
+    <!-- DomainEntityBase Properties -->
+    <id name="Id" generator="native" />
+    <property name="CreatedOn" not-null="true" />
+
+    <!-- PortalStat Properties -->
+    <many-to-one name="InteriorStat" column="InteriorStatId" not-null="true" />
+    <property name="Name" not-null="true" />
+    <many-to-one name="RoomStatA" column="RoomStatAId" />
+    <many-to-one name="RoomStatB" column="RoomStatBId" />
+  </class>
+</hibernate-mapping>

@@ -1,0 +1,10 @@
+﻿<cb:scope xmlns:cb="urn:ccnet.config.builder">
+	<cb:scope smoke="levelSoak" 		smoke_command_line="-smoketest=levelload -smokeDuration=-1" 	duration="600">	<cb:include href="$(base_file)"/></cb:scope>
+	<cb:scope smoke="warping" 		smoke_command_line="-smoketest=warping   -smokeDuration=-1" 	duration="600">	<cb:include href="$(base_file)"/></cb:scope>
+	<cb:scope smoke="wandering" 		smoke_command_line="-smoketest=wandering -smokeDuration=-1" 	duration="600">	<cb:include href="$(base_file)"/></cb:scope>
+	<cb:scope smoke="restart" 		smoke_command_line="-smoketest=restart   -smokeDuration=-1" 	duration="600">	<cb:include href="$(base_file)"/></cb:scope>
+	<cb:scope smoke="shutdown" 		smoke_command_line="-smoketest=shutdown  -smokeDuration=-1" 	duration="600">	<cb:include href="$(base_file)"/></cb:scope>
+	<cb:scope smoke="explosion" 		smoke_command_line="-smoketest=explosion -smokeDuration=-1" 	duration="600">	<cb:include href="$(base_file)"/></cb:scope>
+	<cb:scope smoke="memory" 		smoke_command_line="-smoketest=memory    -smokeDuration=-1" 	duration="600">	<cb:include href="$(base_file)"/></cb:scope>
+</cb:scope>
+

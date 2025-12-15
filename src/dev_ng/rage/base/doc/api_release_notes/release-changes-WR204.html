@@ -1,0 +1,404 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR204 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.2900.2995" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Michael Erickson<BR><B>Sent:</B> Wednesday, November 22, 2006 
+3:46 PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> 
+RAGE - WR204 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P><FONT face="Times New Roman">RAGE users,</FONT> </P>
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the WR204 release of RAGE.&nbsp; 
+</FONT><BR><FONT face="Times New Roman" color=#000000>This list is intended to 
+capture changes that end-users of Rage should be aware of – e.g. changes to 
+</FONT><BR><FONT face="Times New Roman" color=#000000>API, functionality, module 
+structure, resource versions, command-lines, code semantics, supported external 
+tools,</FONT><FONT face=Arial color=#0000ff size=2></FONT> <FONT 
+face="Times New Roman" color=#000000>etc.&nbsp; </FONT></P>
+<P><FONT face=Tahoma 
+size=2>_____________________________________________<BR></FONT><BR><B><FONT 
+face=Arial color=#0000ff>Miscellaneous</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(qa sample_rmworld rmworld Tables) Removed 
+  rmworld module since RDR2 is no longer using it and nobody else ever did. 
+  </FONT>
+  <LI><FONT face="Times New Roman">(unittest ainavrmworld) Removed ainavrmworld 
+  too</FONT> 
+  <LI><FONT face="Times New Roman">(bin grcore fx2cgtranslator)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Cull mode is now backface by default (our 
+      setup code used to handle this, now it's a part of the effect default 
+      values itself) </FONT>
+      <LI><FONT face="Times New Roman">New functions 
+      grcEffect::ApplyDefaultRender/SamplerStates do what you'd expect -- make 
+      those states actually current. Both are called at the end of 
+      grcDevice::BeginFrame on all three platforms for consistency.</FONT> 
+      <LI><FONT face="Times New Roman">Added support for TRILINEARTHRESHOLD 
+      Xenon sampler state (also implemented on PS3; no-op on PC currently) (also 
+      added to the effect compiler so that we can selectively change it if 
+      necessary; default is ONEFOURTH on all platforms, which is supposedly the 
+      previous default on PS3).</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(rage pyRage)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added base\tools\pyRage, a python package 
+    for rage code. Currently there are bindings for atStringHash and 
+    atLiteralStringHash </FONT>
+    <LI><FONT face="Times New Roman">Usage: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">To build it, run "python setup.py install 
+      --install_lib ..\..\..\build\parCodeGen" (or wherever you want to build it 
+      to) </FONT>
+      <LI><FONT face="Times New Roman">Then in your python environment do 
+      this:<BR>import os, 
+      sys<BR>sys.path.append(os.path.join(os.environ.get("RAGE_ROOT_FOLDER"), 
+      "build\parCodeGen")) </FONT>
+      <LI><FONT face="Times New Roman">And then you can do this:<BR>from 
+      rage.string import *<BR>atStringHash("here's a string!") 
+    </FONT><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tester / samples / vewiers</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(SamplerBuilder) SampleBuilder now supports 
+  automatic smoke tests of samples which the artists use.</FONT> 
+  <LI><FONT face="Times New Roman">(speedtree srorc)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">SpeedTree now has the option to Reference 
+    all textures when resourcing. If you want to use this option just call 
+    speedTreeData::SetReferenceAllTextures(). You will of course have to make 
+    sure that the required speedtree textures are placed in a texture 
+    dictionary. </FONT>
+    <LI><FONT face="Times New Roman">The commandline option in srorc 
+    -referenceAllTextures has been added to allow for this.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(SamplerBuilder) Added fully smoke testing 
+  suite</FONT> 
+  <LI><FONT face="Times New Roman">(speedtree)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">SpeedTree Shader Release 
+    Change</FONT></B><FONT face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Changed the speedtree renderer, so that 
+      it frees it shaders on destruction. This means 
+      speedTreeRenderer-&gt;ClearDefaultShaders () calls should be removed. The 
+      reason for this, is with shader overrides it is very easy to leak the 
+      shader. </FONT><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tools</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(rageTextureGEOLib) Adding code to read the 
+  sharpen mip maps setting from the texture options files.</FONT> 
+  <LI><FONT face="Times New Roman">(rageMtlsToTextures rageTextureConverter 
+  rageTextureGEOLib) Adding support for specifying user created mip-maps through 
+  the GEO texture options system.</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>ATL</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(atl) Atptr now has an equality 
+  operator</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Graphics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(grcore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Here is a first draft of a new method that 
+    is called SwitchRenderTargets(). Instead of enclosing every render target 
+    blit on the PS3 and the PC with a LockRenderTarget() / UnlockRenderTarget() 
+    pair, we can also switch the render target with this function. This way we 
+    would save one SetRenderTarget() call on PC and one cellGcmSetSurface() on 
+    the PS3, but we would also need to keep track of the state of the render 
+    targets manually. </FONT>
+    <LI><FONT face="Times New Roman">This is a first draft and untested and not 
+    expected to work correctly.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(grcore grpostfx grshadowmap)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">fixed a design flaw with the 
+    UnlockRenderTarget() method in texturegcm.cpp that gave me some headache 
+    over the last two days. It was probably a left-over from the PSGL times. So 
+    here is now how LockRenderTarget() and UnlockRenderTarget() are supposed to 
+    work: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">LockRenderTarget() tells the renderer 
+      "please render into this render target" </FONT>
+      <LI><FONT face="Times New Roman">UnlockRenderTarget() tells the renderer: 
+      "whereever you currently render, please fallback to the backbuffer in case 
+      of super-sampling or the frontbuffer by default" </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">The consequence out of this design is, that 
+    you can perfectly forget to call UnlockRenderTarget() and nothing bad should 
+    happen to you :-) ... the only thing you need to assure is that at the end 
+    of the whole rendering you need to fall back to render into your back buffer 
+    or front buffer. </FONT>
+    <LI><FONT face="Times New Roman">This follows pretty much the design 
+    philosophy of D3D ... I believe OpenGL forces you do use an equivalent to 
+    Lock / Unlock all the time, so we need to keep this probably in to stay 
+    cross-platform. </FONT>
+    <LI><FONT face="Times New Roman">Nevertheless it would be an interesting 
+    idea to think about removing UnlockRenderTarget() calls from everything :-) 
+    </FONT>
+    <LI><FONT face="Times New Roman">I re-wrote parts of rage_shadowdepth.fx by 
+    removing old PSGL fix-ups from the code and make it as simple as possible. 
+    Everything else are minor code changes. </FONT>
+    <LI><FONT face="Times New Roman">I should mention that all this is for the 
+    PS3 ... and Dave just highlighted to me that the 360 needs a 
+    UnlockRenderTarget() to resolve, so to stay cross-platform we would need to 
+    call this everywhere.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(sample_grcore) Added smoke test 
+  functionality to samples</FONT> 
+  <LI><FONT face="Times New Roman">(grcore) DefaultEffect clears it's default 
+  texture reference count at the end of the frame</FONT> 
+  <LI><FONT face="Times New Roman">(grcore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added grcTexture::IsSRGB (and forwarding 
+    func in texture reference class). Currently only correct and used on PC 
+    builds; effect framework checks this flag when setting up a sampler and 
+    updates the D3DSAMP_SRGBTEXTURE state properly. </FONT>
+    <LI><FONT face="Times New Roman">(There's probably no reason to keep the 
+    default render state for this on PC builds now, but I don't want to cause 
+    later enumerants to be renumbered)</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(grcore grmodel)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added new class, grcTextureReferenceHDR, 
+    only for use on offline resource compilers. It looks for an active texture 
+    dictionary, then the current directory, then up one level. We only parse 
+    enough of the header to get the size and HDR exponent and offset so that it 
+    can be properly set up in the resourced per-instance variables. </FONT>
+    <LI><FONT face="Times New Roman">(This fixes the massively wacked city 
+    textures on MC4 -- HDR constants are now valid. Well, it seems to improve 
+    things, but I think I need to re-merge some code to be sure) </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">(shaders)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added support for changing particle color 
+    over life through the use of a color map. </FONT>
+    <LI><FONT face="Times New Roman">Added a particle post processing step in 
+    rmptfx_common.fxh which handles: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">HybridAdd blend mode </FONT>
+      <LI><FONT face="Times New Roman">Soft Particles </FONT>
+      <LI><FONT face="Times New Roman">Color Map </FONT>
+      <LI><FONT face="Times New Roman">All particle shaders should call 
+      POSTPROCESS_VP and POSTPROCESS_PS at the end of the vertex and pixel 
+      shaders, respectively. </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(shaders rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added support for placing a "background 
+    image" over the particles in the shader </FONT>
+    <LI><FONT face="Times New Roman">Added velocity to the particle 
+    declaration</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(grcore) Added some descriptive asserts to 
+  catch mismatched shader instance data (which would otherwise tend to show up 
+  as a much less intuitive assertion later on in the pipeline). The remedy is to 
+  regenerate your resources. (Which is not ideal, because adding or removing 
+  parameters from .fx shaders can now break resources. Such is the cost of 
+  avoiding a bunch of parsing overhead at pagein time.)</FONT> 
+  <LI><FONT face="Times New Roman">(grcore) Added refcount varialbe so I could 
+  easily see how many leaking D3Ddevice references there are.</FONT> 
+<BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Scripting</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(base scripts) Added a way to setup the 
+  shaderviewer option in the moduleSetting.xml file </FONT><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Audio</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(audioengine audiosoundtypes) added 
+  m_IsInitialising to audSound in dev builds - its only valid to touch metadata 
+  if this flag is set. All access to metadata should go through GetMetadata(), 
+  which asserts appropriately. If sound types dont store a pointer to metadata 
+  themselves but instead cast the result of GetMetadata() that will prevent PS3 
+  specific bugs.</FONT> 
+  <LI><FONT face="Times New Roman">(audiohardware audiosoundtypes) Integration 
+  with recent changes in dev_north_gta: </FONT>
+  <UL>
+    <LI><FONT face="Times New Roman">Fixed a bug in the voice manager where the 
+    playtime would be extracted from a streaming voice before playback had 
+    really begun (whilst the data was being added to the voice.) </FONT>
+    <LI><FONT face="Times New Roman">Added support for setting the requested 
+    settings to be used by a sound to an external instance, which is managed and 
+    deleted</FONT> <FONT face="Times New Roman">externally. </FONT>
+    <LI><FONT face="Times New Roman">Disabled some of the less critical 
+    audSpeechSound warning spew in optimized builds. </FONT>
+    <LI><FONT face="Times New Roman">Added support for optionally creating a 
+    local requested settings instance for each child sound beneath an 
+    audStreamingSound. These requested settings instances are managed and 
+    committed by the owning audStreamingSound. </FONT>
+    <LI><FONT face="Times New Roman">Fixed a nasty array indexing bug in 
+    audWaveMetadataMarkerSound.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(audioengine audiosoundtypes)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Environment sound no longer relies on sound 
+    functions with metadata dependencies outside of Init(). To facilitate this, 
+    doppler factor and speaker mask have been moved into requested settings. 
+    Code wise, the doppler factor set on the requested settings controlling 
+    doppler is used (all others are ignored), and the speaker mask set on the 
+    requested settings controlling position is used and others are ignored. 
+    Metadata set doppler/speaker mask works as before. </FONT>
+    <LI><B><FONT face="Times New Roman">APICHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">SetDopplerFactor() -&gt; 
+      SetRequestedDopplerFactor() </FONT>
+      <LI><FONT face="Times New Roman">SetSpeakerMask() -&gt; 
+      SetRequestedSpeakerMask()</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(audioengine audiosoundtypes) reimplemented 
+  audSound::Pause() using the function table/invoke method. Ditched 
+  audSound::UnPause() since it didnt actually do anything other than traverse 
+  the sound hierarchy. </FONT>
+  <LI><FONT face="Times New Roman">(audioengine audiosoundtypes)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Implemented 
+    audSound::ComputeDurationMsExcludingStartOffsetAndPredelay() with function 
+    list/invoke method.<BR>Also changed sound destruction to use a similar 
+    method to invoke sound type specific destructors without using a virtual 
+    destructor since we'll be destructing sounds in SPU jobs. </FONT>
+    <LI><FONT face="Times New Roman">The only virtual functions left in audSound 
+    are either only ever be called on the PPU or streaming/variable related and 
+    hence not used in my current test case - I'll sort them later.</FONT> 
+  </LI></UL>
+  <LI><FONT face="Times New Roman">(audiohardware)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added code to load and initialize the 
+    Multistream stock time domain reverb effect. The affect can be placed on any 
+    of the sub mix busses. The effect is can be enabled via define for testing. 
+    </FONT>
+    <LI><FONT face="Times New Roman">The audio driver now displays more 
+    information about allocated memory during init.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(sample_audio) audSoundControl -&gt; 
+  audSound</FONT> 
+  <LI><FONT face="Times New Roman">(audioeffecttypes RageAudio)</FONT> <FONT 
+  face="Times New Roman">Added stub code for PS3 SPU-based DSP audio effects as 
+  a custom build step. At the moment, the effects are more comments than code, 
+  but as the existing effects are ported to the SPU hopefully that will change! 
+  </FONT><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(physics vector)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Further improvements to the axis sweep. 
+    This is looking promising; there are some test scenes we have where the old 
+    level would take half of the collision time, but the axis sweep takes almost 
+    no time at all. Those scenes (such as GTA) are therefore almost twice as 
+    fast. There is still a really awful cost for inserting objects which can 
+    probably be fixed, I'm going to work on that soon. </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Fixed collision problems with objects 
+      which were inserted as inactive and later became active </FONT>
+      <LI><FONT face="Times New Roman">Stored level indices instead of instance 
+      pointers in the broadphase pairs, so that state information can be 
+      retrieved without loading the inst into the cache. </FONT>
+      <LI><FONT face="Times New Roman">Added traversing the overlapping pairs 
+      but only returning active examples, which is about ten times faster in 
+      GTA. </FONT>
+      <LI><FONT face="Times New Roman">Added computation of proper AABB's, which 
+      resulted in about 1/3 as many overlapping pairs in some cases. </FONT>
+      <LI><FONT face="Times New Roman">Configured the number of handles based on 
+      the number of objects known to the phLevel.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(physics)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added some asserts to try to help diagnose 
+    a different assert</FONT> 
+    <LI><FONT 
+    face="Times New Roman">("m_EquivalenceClasses.HasObj(&amp;(node-&gt;*LINK))") 
+    that MC is getting with Bullet turned on.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(vehdyna)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">vehSuspension: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Adjust the SuspensionValue based on the 
+      location of the shock (scale) suspension component. </FONT>
+      <LI><FONT face="Times New Roman">If vehAxle pointer set in vehSuspension, 
+      take the axle average suspension value into account when scaling the 
+      shock.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(phbound physics)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Made the new physics level sphere tests 
+    work with z-up octree grid bounds </FONT>
+    <LI><FONT face="Times New Roman">Constified octree grid bound axis index 
+    accessors</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(phbound physics vector)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API CHANGE</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Expanded the bounding box for the axis 
+      sweep to take motion into account. This has to be passed into 
+      UpdateObjectLocation, because there is no way for the level to access that 
+      information without introducing a dependency that we don't want. There is 
+      a new optional paramater, which you must fill in if you have a rapidly 
+      animating object that is under game control instead of physics control. 
+      You didn't need to do this before because motion was taken into account 
+      when active instances were iterated over for collision. Now that we are 
+      simply zipping through the list of overlapping pairs every frame, they 
+      need to be updated continuously with their swept boxes. As a bonus, we 
+      actually should catch "bullet through bullet" problems better than we did 
+      before. </FONT>
+      <LI><FONT face="Times New Roman">I also moved 
+      phSimulator::ExpandExtentsFromMotion over to 
+      geomBoxes::ExpandOBBFromMotion so that it could be called from the 
+      phLevel.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(physics)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Eliminate the concept of an "SAP index" 
+    altogether. Now, level indices are used directly wherever SAP indices were 
+    used before. </FONT>
+    <LI><FONT face="Times New Roman">The biggest benefit to this is that the 
+    phInst no longer has to grow by 2 bytes, which are actually more because of 
+    structure alignment. So, anyone who is resourcing phInst's can use their 
+    (pre-Friday, 78697) resources without regenerating them again. </FONT>
+    <LI><FONT face="Times New Roman">As a bonus, there is less bookkeeping 
+    needed and the size of the axis sweep "handle" decreases by six bytes. Also, 
+    the definition of SWEEP_AND_PRUNE is now moved over to levelnew.h, which 
+    probably makes more sense anyway. I haven't done a survey at all, but I 
+    would gess levelnew.h is included by fewer things than inst.h.</FONT> 
+    <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Animation</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(creature crmotiontree)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Started adding the optimized composer. 
+    </FONT>
+    <LI><FONT face="Times New Roman">Just an empty shell at the moment. Next 
+    step is to start to implement basic task collection and execution, 
+    supporting only the most basic operations to start with. This will hopefully 
+    expose further changes that are required to the whole composer interface. 
+    </FONT>
+    <LI><FONT face="Times New Roman">The initial aim of the optimized composer 
+    will not be to produce a faster composer, but just one that does not have to 
+    immediately execute tasks - it can instead collect them and defer execution 
+    until later (or at least until it stalls on a non-collectable operation). 
+    Optimization and spu work can then follow later on this stack of tasks. 
+    </FONT>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Removed crmtComposer::TopFrame(), merged 
+      into crmtComposer::PopFrame() (call with true to top instead of pop the 
+      frame) </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(sample_motiontree)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added new sample, 
+    sample_motiontree_creature. </FONT>
+    <LI><FONT face="Times New Roman">Will demonstrate creatures (and therefore 
+    blendshapes) working through the motion tree. All we need now are some test 
+    assets ;) </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">(sample_motiontree)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Working motion tree creature sample (sort 
+    of).</FONT> 
+    <LI><FONT face="Times New Roman">Looks exactly the same as the simple sample 
+    at the moment. Will have to remain like this until James G gets back and we 
+    can finalize some proper Rage creature test assets (on a modified version of 
+    the Rage male). Hopefully something like a facial animation with blend 
+    shapes, and some torso locomotion.</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Particles</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(rmptfx)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API Changes</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added BeginBatchLoading and 
+      EndBatchLoading calls to ptxManager (__BANK only). Use these to suppress 
+      widget creation between the two calls.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(ptcore shaders rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added support for a modified particle 
+    vertex declaration. Particle life is now passed to the shader as well, and 
+    more data can easily added later on. This should work on both PC and 360 
+    without affecting performance. </FONT>
+    <LI><FONT face="Times New Roman">Commented out a lot of code that doesn't 
+    seem to be used anymore in ptcore. </FONT><BR></LI></UL></LI></UL></BODY></HTML>

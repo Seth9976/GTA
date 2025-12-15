@@ -1,0 +1,120 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- This color will be used to draw a border around the TabControl, on the bottom of the TabItemPanel and on the bottom of unselected TabItems. -->
+    <Color x:Key="BorderColorBase">White</Color>
+   
+    <!-- Main background colour for the tab control -->
+    <SolidColorBrush x:Key="TabControlBackground">
+        <SolidColorBrush.Color>
+            <Color A="255" R="204" G="204" B="204"/>
+        </SolidColorBrush.Color>
+    </SolidColorBrush>
+    
+    <!-- Outer border selected brush with focus -->
+    <SolidColorBrush x:Key="OuterBorderFocusBackground">
+        <SolidColorBrush.Color>
+            <Color A="255" R="255" G="232" B="166"/>
+        </SolidColorBrush.Color>
+    </SolidColorBrush>
+
+    <!-- Outer border selected brush with focus -->
+    <SolidColorBrush x:Key="OuterBorderNonFocusBackground">
+        <SolidColorBrush.Color>
+            <Color A="255" R="206" G="212" B="223"/>
+        </SolidColorBrush.Color>
+    </SolidColorBrush>
+    
+    <!-- Tab Control Style -->
+    <Style TargetType="{x:Type TabControl}">
+        <Setter Property="SnapsToDevicePixels" Value="true"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TabControl">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <Border Background="Transparent" Padding="0">
+                            <!-- This is the area in which TabItems (the strips) will be drawn. -->
+                            <TabPanel IsItemsHost="True" Margin="2,0,0,0"/>
+                        </Border>
+                        
+                        <!-- This is the outer border of the TabControl. The top-border will not be drawn as otherwise the TabItemPanel
+                        would always show a thin line for the selected Tab (which we want to avoid so they blend together).-->
+                        <Border Name="OuterBorder" BorderThickness="0,0,1,0" Grid.Row="1" BorderBrush="{StaticResource TabControlBackground}" 
+                             Background="{StaticResource TabControlBackground}" CornerRadius="0,3,3,3" >
+                            
+                            <!-- This is the first/outer Border drawn on the TabPage -->
+                            <Border Name="InnerBorder" BorderThickness="0" BorderBrush="Transparent" CornerRadius="0" Margin="5,5,5,5"
+                                    Background="{StaticResource TabControlBackground}">
+                                <!--This is where the Content of the selected TabPage will be rendered. -->
+                                <ContentPresenter ContentSource="SelectedContent" Margin="0"/>
+                            </Border>
+                        </Border>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    
+    <!-- Brush for a selected TabItem -->
+    <LinearGradientBrush x:Key="SelectedTabItem" StartPoint="0.5,1" EndPoint="0.5,0">
+        <LinearGradientBrush.GradientStops>
+            <GradientStop Offset="0" Color="#CCCCCC"/>
+            <GradientStop Offset="0.5" Color="#CCCCCC"/>
+            <GradientStop Offset="1" Color="White"/>
+        </LinearGradientBrush.GradientStops>
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="UnSelectedTabItem" StartPoint="0.5,1" EndPoint="0.5,0">
+        <LinearGradientBrush.GradientStops>
+            <GradientStop Offset="0" Color="#919191"/>
+            <GradientStop Offset="0.5" Color="#919191"/>
+            <GradientStop Offset="1" Color="#FBFCFC"/>
+        </LinearGradientBrush.GradientStops>
+    </LinearGradientBrush>
+
+    <!-- The Style for TabItems (strips). -->
+    <Style TargetType="{x:Type TabItem}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type TabItem}">
+                    <Grid Height="30" VerticalAlignment="Bottom" Margin="-2,0,3,0">
+                        <Border Name="Border" Background="{StaticResource SelectedTabItem}" BorderBrush="{StaticResource TabControlBackground}"
+                                BorderThickness="2,2,2,0" CornerRadius="3,3,0,0"/>
+
+                        <ContentPresenter x:Name="ContentSite" VerticalAlignment="Center"
+                                          HorizontalAlignment="Center"
+                                          ContentSource="Header"
+                                          Margin="12,0,12,0"
+                                          RecognizesAccessKey="True"/>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        
+                        <!-- The appearance of a TabItem when it's inactive/unselected -->
+                        <Trigger Property="IsSelected" Value="False">
+                            <Setter Property="Panel.ZIndex" Value="50" />
+                            <Setter TargetName="Border" Property="Background" Value="{StaticResource UnSelectedTabItem}" />
+                            <Setter TargetName="Border" Property="Margin" Value="0,6,0,0" />
+                            <Setter TargetName="ContentSite" Property="Margin" Value="20,6,20,0" />
+                        </Trigger>
+
+                        <!-- The appearance of a TabItem when it's active/selected -->
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter Property="Panel.ZIndex" Value="100" />
+                            <Setter TargetName="Border" Property="Background" Value="{StaticResource SelectedTabItem}" />
+                            <Setter TargetName="Border" Property="Margin" Value="0,0,0,0" />
+                            <Setter TargetName="ContentSite" Property="Margin" Value="20,0,20,0" />
+                        </Trigger>
+                        
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    
+</ResourceDictionary>

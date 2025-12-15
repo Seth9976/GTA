@@ -1,0 +1,17 @@
+Solution gxtmaker2 { 
+	Include %RS_TOOLSROOT%/etc/projgen/rageTools.slntargets
+	Include %RS_TOOLSROOT%/etc/projgen/rageTools.slnrules
+    Projects { 
+        gxtmaker2 gxtmaker2 { 
+            Dependencies { 
+                Include     %RAGE_DIR%\base\src\vcproj\ragecore\ragecore.slndeps
+				
+                RsULog 		..\..\dcc\libs\RsULog\RsULog {
+                    Dependencies { 
+                        libxml2			%RAGE_3RDPARTY%\cli\libxml2-2.7.6\vcproj\libxml2
+                    }
+                }
+            } 
+        }
+    }
+}

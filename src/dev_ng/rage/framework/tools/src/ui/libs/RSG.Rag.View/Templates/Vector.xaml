@@ -1,0 +1,100 @@
+﻿<!--
+    <copyright file="Vector.xaml" company="Rockstar">
+    Copyright © Rockstar Games 2014. All rights reserved
+    </copyright>
+-->
+
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:rsg="http://schemas.rockstargames.com/2013/xaml/editor"
+                    xmlns:local="clr-namespace:RSG.Rag.View"
+                    xmlns:vm="clr-namespace:RSG.Rag.ViewModel.Widgets;assembly=RSG.Rag.ViewModel">
+
+    <rsg:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+
+    <DataTemplate DataType="{x:Type vm:VectorViewModel}">
+        <local:WidgetControl>
+            <UniformGrid Rows="1">
+                <!-- X Component -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    
+                    <TextBlock Text="X:"
+                               Grid.Column="0"
+                               VerticalAlignment="Center" />
+
+                    <rsg:RsFloatSpinner Margin="5,0,0,0"
+                                        Grid.Column="1"
+                                        Value="{Binding X}"
+                                        Minimum="{Binding Minimum}"
+                                        Maximum="{Binding Maximum}"
+                                        Step="{Binding Step}" />
+                </Grid>
+
+                <!-- Y Component -->
+                <Grid Margin="5,0,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Text="Y:"
+                               Grid.Column="0"
+                               VerticalAlignment="Center" />
+
+                    <rsg:RsFloatSpinner Margin="5,0,0,0"
+                                        Grid.Column="1"
+                                        Value="{Binding Y}"
+                                        Minimum="{Binding Minimum}"
+                                        Maximum="{Binding Maximum}"
+                                        Step="{Binding Step}" />
+                </Grid>
+
+                <!-- Z Component -->
+                <Grid Margin="5,0,0,0"
+                      Visibility="{Binding Path=ShowZ,
+                                           Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Text="Z:"
+                               Grid.Column="0"
+                               VerticalAlignment="Center" />
+
+                    <rsg:RsFloatSpinner Margin="5,0,0,0"
+                                        Grid.Column="1"
+                                        Value="{Binding Z}"
+                                        Minimum="{Binding Minimum}"
+                                        Maximum="{Binding Maximum}"
+                                        Step="{Binding Step}" />
+                    </Grid>
+
+                <!-- W Component -->
+                <Grid Margin="5,0,0,0"
+                      Visibility="{Binding Path=ShowW,
+                                           Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Text="W:"
+                               Grid.Column="0"
+                               VerticalAlignment="Center" />
+
+                    <rsg:RsFloatSpinner Margin="5,0,0,0"
+                                        Grid.Column="1"
+                                        Value="{Binding W}"
+                                        Minimum="{Binding Minimum}"
+                                        Maximum="{Binding Maximum}"
+                                        Step="{Binding Step}" />
+                </Grid>
+            </UniformGrid>
+        </local:WidgetControl>
+    </DataTemplate>
+</ResourceDictionary>

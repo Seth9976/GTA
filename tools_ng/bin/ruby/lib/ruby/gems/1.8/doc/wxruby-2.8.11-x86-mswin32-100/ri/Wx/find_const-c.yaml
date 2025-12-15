@@ -1,0 +1,14 @@
+--- !ruby/object:RI::MethodDescription 
+aliases: []
+
+block_params: 
+comment: 
+- !ruby/struct:SM::Flow::P 
+  body: Given an integer constant <tt>int_const</tt>, returns an array Wx constant names which have this value. If a string <tt>prefix</tt> is supplied, find only constants whose names begin with this prefix. For example, passing &quot;EVT&quot; would return only constants with a name like Wx::EVT_XXX
+- !ruby/struct:SM::Flow::P 
+  body: This is primarily useful for debugging, when an unknown constant is returned, eg as an event type id.
+full_name: Wx::find_const
+is_singleton: true
+name: find_const
+params: (sought, prefix = "")
+visibility: public

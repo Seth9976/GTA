@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping assembly="RSG.Statistics.Domain" namespace="RSG.Statistics.Domain.Entities.Profile" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ProfileStatDefinition">
+    <!-- DomainEntityBase Properties -->
+    <id name="Id" generator="native" />
+    <property name="CreatedOn" not-null="true" />
+
+    <!-- ProfileStatDefinition Properties -->
+    <property name="RosId" not-null="true" />
+    <property name="Name" not-null="true" />
+    <property name="Type" not-null="true" />
+    <property name="DefaultValue" not-null="true" />
+    <property name="Comment" not-null="true" />
+    <property name="Active" not-null="true" />
+  </class>
+</hibernate-mapping>

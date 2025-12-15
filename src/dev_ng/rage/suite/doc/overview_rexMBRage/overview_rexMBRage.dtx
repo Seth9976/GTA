@@ -1,0 +1,1483 @@
+
+@@Overview
+RexMBRage is a Motion Builder plugin for exporting animations
+and cut scene data. It has 3 components:
+  * <link AnimExportWindow, Animation Export Window>
+  * <link CutSceneExportWindow, Cut Scene Export Window>
+  * <link EffectsWindow, Effects Window> \ \ 
+
+@@AnimExportWindow
+<title Animation Export Window>
+
+The Animation Export Window provides a way to export any
+skeletal animation. To export animations for cut-scenes, use
+the <link CutSceneExportWindow, Cut Scene Export Window>.
+
+
+
+<image rexMBRage_anim_export>
+
+* Output Path *
+Specifies the directory to export the animation(s) to.
+
+* Control File Path *
+Indicates the control file to use. The control file is a
+configuration file that specifies what bones and joints to
+export, as well as what degrees of freedom to export for each
+bone or joint. This field is optional.
+
+* Root Node *
+Select the root bone of a model in the Scene Navigator, and
+click the <i>Set Selected</i> Button.
+
+* Mover Node *
+Select the mover node of the model in the Scene Navigator,
+and click the <i>Set Selected</i> Button. This field is
+\optional.
+
+* Segment Spreadsheet *
+To export an animation, you must specify a Segment. Add
+segments with the <i>Add Segment</i> Button. Once added, you
+may change the Segment Name and the other properties on that
+line. If Start Frame and/or End Frame is -1, the current time
+start or end frame is used.
+
+
+
+The <i>Remove Segment</i> Button removes the selected
+Segment.
+
+
+
+The <i>Clear Segment </i>Button removes all Segments.
+
+* Export *
+Once all required fields have been filled, click the <i>Export</i>
+Button to export the animation(s).
+
+@@CutSceneExportWindow
+<title Cut Scene Export Window>
+
+The Cut Scene Export Window provides all of the functionality
+for saving and loading cut scene data, and for exporting
+cut-scene animations.
+
+
+
+<image rexMBRage_cutscene_export_window>
+
+* Backup Cut File Button *
+Backs up the cut file for the current scene to the MotionBuilderCutsceneBackupPath.  See <link CutSceneModuleSettings, Module Settings>
+
+* Import Cut File Button *
+Imports a cut file into the current scene.  This will overwrite the current cut scene data.
+
+* Reload Tune File Button *
+Reloads the cut tune files, if any, into the current scene.  This is useful for preventing accidental overrides of the cut tune
+files if you happen to leave the FBX file open while editing cut tune files in-game, then later export the cut file (which also saves
+the tune file if there are differences).
+
+* Source Control *
+Opens the Source Control Settings popup for enabling/disabling source control integration.
+
+* Help Button *
+Click to open this help file.
+
+* Cut File Information *
+
+<b>Object Spreadsheet</b>
+
+This spreadsheet contains every item that is part of the
+scene. If an object is not in this list, or if it is in the
+list, and its Export field is unchecked, it will not be
+exported. The Asset Manager is required and will always be
+exported, regardless of the state of its Export Check Box.
+
+The Export Check box is <i>not</i> used when you export from the command line, otherwise
+known as the Cut Scene Python Batch Exporter.  The check box is only used by the User
+Interface to control what is exported and to help you iterate on small changes faster.
+
+
+<i>Edit Button</i>
+
+After selecting a row in the Spreadsheet, this button will
+\open up the Edit Item popup, taylored for the type of
+\object. See <link CutSceneExportWindowEditPopup, Cut Scene Edit Item Popup>.
+
+
+
+<i>Add Button</i>
+
+Adds a new model or item to the Spreadsheet. Selecting one or
+more models in the Scene Navigator then clicking the <i>Add</i>
+Button will open the <link CutSceneExportWindowAddModelsPopup, Cut Scene Add Components Popup>.
+That popup will give you the option of switching to the <link CutSceneExportWindowAddItemPopup, Cut Scene Add Item Popup>.
+Otherwise, clicking <i>Add</i> with no models selected will
+\open up the Add Item Popup right away.
+
+
+
+<i>Remove Button</i>
+
+Removes the currently selected item from the Spreadsheet. The
+Asset Manager is required and cannot be removed.
+
+
+
+<i>Remove All Button</i>
+
+Clears the Spreadsheet of all items excepted the required
+Asset Manager.
+
+
+
+<i>Refresh Button</i>
+
+Calculates the total animation size of all items in the
+Spreadsheet. Obviously, not every item has an animation, so
+some totals will be 0.
+
+
+
+<i>Cleanup Button</i>
+
+Deletes all of a scene's animations.
+
+* Options *
+
+<b>Range</b>
+
+The start and end frame numbers determine what portion of the
+scene that is played back at Run Time. If the start frame is
+0, it will be automatically set to the Transport Control's
+start frame on export. Same goes for the end frame.
+
+
+
+<b>Edit Scene Properties Button</b>
+
+Click this button to open a <link CutSceneExportWindowEditPopup, Cut Scene Edit Item Popup>
+to edit the scene-level attributes. It will contain a few
+special fields:
+
+
+
+<i>Scene Offset and Scene Rotation</i>
+
+The cut scene, as authored in Motion Builder, should be
+centered about the origin. However, in the game world, this
+is unlikely to be the case. Set the offset and rotation so
+that the scene plays back at the correct location and
+\orientation within the game world.
+
+
+
+<i>Extra Room and Position</i>
+
+Oftentimes, extra data is needed about a location. One use of
+this field is to indicate an indoor environment for the
+\purposes of streaming in the surrounding world and
+\occlusion.
+
+
+
+<b>Edit Scene Events Button</b>
+
+This button opens the <link CutSceneExportWindowEditEventPopup, Cut Scene Edit Events Popup>.
+
+
+
+<b>Cleanup Cut File Button</b>
+
+Click this button to cleanup the Cut File by removing unused
+EventArgs.
+
+
+<b>Interpolate Camera Check Box</b>
+
+When checked, the exported camera animation will consist of the Motion Builder-interpolated camera transformations.  This option enabled 
+will take more time to export than with it unchecked.
+
+When Interplate Camera is unchecked, the keyed animation is exported, which is faster but requires more preparation on the animator's part.
+
+See <link CutSceneCameraSetup, Camera> for more information about this option.
+
+
+<b>Disable In-game Ambient Lights Check Box</b>
+
+Check this to tell the run-time to turn off ambient lights.
+It should be expected that the author will setup and export
+the lights needed.
+
+
+
+<b>Disable In-game Vehicle Lights Check Box</b>
+
+Check this to tell the run-time to turn off vehicle lights.
+It should be expected that the author will setup and export
+the vehicle lights needed.
+
+<b>Use One Audio Check Box</b>
+
+When planning to concatenate cutscenes, check this box if the first scene contains the audio for the entire string of concatenated cutscenes.
+
+<b>Use One Scene Orientation Check Box</b>
+
+When planning to concatenate cutscenes, check this box if the first scene contains the scene orientation for the entire string of concatenated cutscenes.
+If left unchecked, it will be up to you to specify each concat section's scene orientation through their .cutxml or .cuttune files.
+
+<b>Use Camera Depth Of Field (in game)</b>
+
+Control when the Depth Of Field settings are used by the game engine.
+
+<b>Fade In and Fade Out Check Boxes</b>
+
+Check either one of these options to have the run-time
+perform a fade at the start and/or end of the scene. Specify
+the duration of the fade and the color to which to fade.
+
+
+
+<b>Split Animations Into Sections Combo Box</b>
+
+These options specify how the animations are to be sectioned when
+executing the Build and Patch Anim Dictionaries buttons. The
+settings will be stored in the cut file for future use, but
+they may be overridden at any time by executing the cutscene_anims
+MSBuild project from the command line.
+  * (none) - no sectioning will occur.
+  * Time Slice - create a section on a regular time interval.
+    This is the recommended method. The default interval is 8
+    seconds.
+  * SectionSplit Property - create a section for each span
+    defined by the SectionSplit property on the Camera
+  * Camera Cuts - create a section for each camera in the
+    Camera Switcher.
+
+* Export Information *
+
+<b>Config Combo Box</b>
+
+Each project, may have multiple configurations, such as "RDR2" and "RDR2-migration".
+
+<b>Scene Name</b>
+
+Displays the name of the current cut scene.  This will be used to determine the filename
+of the exported cut file and the export path of the animatons.
+
+If the cut scene data has been modified and not yet exported, an
+indicator will appear on the far right of this line.
+
+<b>Export Path Label</b>
+
+This is the directory where the scene's animations will be exported.  This information comes from moduleSettings.xml and by default, 
+this is "T:\$(config)\assets\cuts" where "$(config)" is the current value of the Config Combo Box.
+
+<b>Face Export Path Label</b>
+
+This is the directory where the scene's exported face animations live.  This information comes from moduleSettings.xml and by default, 
+this is "T:\$(config)\assets\cuts\$(scene)\faces" where "$(config)" is the current value of the Config Combo Box and "$(scene)" is 
+the current value of the Scene Name Text Box. 
+
+<b>Refresh Button</b>
+
+This button will re-read the settings from the moduleSettings.xml file and update the Project, Config, Export Path, and Face Export Path.
+
+* Exported Selected Anim(s) Button *
+Starting with the objects selected in the Scene Navigator,
+exports the animations for each of those items that is also
+in the Object Spreadsheet and is marked for export.
+
+* Exported Spreadsheet Anim(s) Button *
+Exports all of the animations marked for export on the Object
+Spreadsheet
+
+* Build Anim Dictionaries Button *
+Saves the cut file, if needed, exports all of the scene's
+animations, and builds the animation dictionaries for the
+scene.
+
+* Build All Anim Dictionaries Button *
+Performs the same steps as the <i>Build Anim Dictionaries
+button</i>, then builds the dictionaries for every scene in
+the Export Root directory.
+
+* Export Camera Animation Button *
+Exports the camera animation.
+
+* Export Cut File Button *
+This button will export the cut file.
+
+* Patch Anim Dictionaries Button *
+The same as <i>Build Anim Dictionaries</i>, except they are
+copied (not moved) to the patch directory (defined by the
+MotionBuilderPatchPath item in moduleSettings.xml).
+
+* Patch All Anim Dictionaries Button *
+The same as <i>Build All Anim Dictionaries</i>, except they
+are copied (not moved) to the patch directory (defined by the
+MotionBuilderPatchPath item in moduleSettings.xml).
+
+@@EffectsWindow
+<title Effects Window>
+
+The Effects Window provides functionality to help set up Cut
+Scenes.
+
+
+
+<image rexMBRage_effects>
+
+* Particle Effects *
+The <i>Rmptfx Path<i> field shows the current value of the 
+MotionBuilderRmptfxPath which is in the moduleSettings.xml file.  When
+that is not found, the default path uses RAGE_ASSET_ROOT environment
+variable:  %RAGE_ASSET_ROOT%/tune/rmptfx.  It is inside the rmptfx folder 
+that the effectrules and fxlists subfolders and their files need to be located.
+
+The <i>Fx List</i> field displays the currently loaded
+.fxlist file. This file provides a list of the currently
+available particle effects that can be added to the scene.  Click the <i>Refresh</i>
+button to look for a new Rmptfx Path and reload the current .fxlist.
+
+With a .fxlist file open, use the <i>Effects</i> Combo Box to
+select which effect to create.  The combo box will only contain those particle effects 
+that are contained in the cutscenes section of the .fxlist file.  That section starts
+with "## CUTSCENES ##" and ends at the next section or the end of file.
+
+Create the placeholder particle effect by clicking the <i>Create
+Effect</i> Button.  This will add a placeholder object to the
+scene with the name of the effect. It's position and
+\orientation can be animated, as well as any Evolution Parameters
+that may be available for the effect.  Those Parameters contain the 
+prefix "fx_" and you can add keys to them.  Also, a variety of custom 
+properties are created that allows you to initialize the effect with.  
+These all contain the prefix "fxinit_".
+
+To control when an effect starts and stops, place keys on it's 
+<i>Visibility</i> property.  In the old system, this would be like
+making a Trigger effect.  Without keys, it would be like an Active effect.
+
+
+* Create DOF Objects *
+Select a camera and click the <i>Create DOF Objects</i> Button to create a group named
+"<i>camera name</i> DOF" with two models underneath, "NearPlane" and "FarPlane".
+The models are constrained to the camera you selected and are used to
+determine the Near Depth of Field and Far Depth of Field
+distances. This data is added to the exported camera
+animation.
+
+Once the planes have been added, you may set keys on their
+\x-translation. Please note that the values are 100x larger
+in Motion Builder than they will be in the game. For example,
+if you want a 0.5 meter near depth of field in the run-time,
+your NearPlane's x-translation should actually be set to
+50.0.
+
+See <link CutSceneExportWindow, Cut Scene Export Window>.
+
+* Create Screen Fade Object *
+Select a camera and click the <i>Create Screen Fade Object</i> button to create a group named
+"<i>camera name</i> Screen Fade" which contains a Shader and a Shader Material underneath.
+The model is constrained to the camera you selected and is used to control
+screen fades that take place in the middle of the scene.
+
+See <link CutSceneScreenFadeSetup, Screen Fade Setup>.
+
+* Global Light Intensity *
+This slider provides a convenient way to adjust the intensity
+\of all lights in the scene. First, set the slider or edit
+the Numeric Up Down. Then click the <i>Plus</i> or <i>Minus</i>
+Button to increase or decrease the intensity by that percentage.  Be aware 
+that when a light has keyframes placed on its Itensity property, each
+key will be changed individually.
+
+@@CutSceneSetup
+<group CutSceneExportWindow>
+<title Cut Scene Setup>
+
+@@CutSceneSkeletalAnimationSetup
+<title Skeletal Animation>
+<group CutSceneSetup>
+
+All of the rules for setting up your models and skeletons for
+cut scene animation export applies here as it does when
+exporting with the <link AnimExportWindow, Animation Export Window>.
+See <link AnimSetup, Animation Setup>.
+
+In addition, you can set keys on the Visiblity property of the same node 
+that you added to the <link CutSceneExportWindow,Cut Scene Export Window>.
+The exported animation will not have any breaks, but at run-time the system
+will tell the object to start and stop animating.  Currently, it is up to
+each project's code to decide whether or not to turn on/off the visibility
+of the object when those events are received.
+
+@@CutSceneCameraSetup
+<title Camera>
+<group CutSceneSetup>
+
+The camera animation for the scene is exported from the camera model that was added to the Object Spreadsheet.  
+This camera must be plotted from the Camera Switcher because we are unable to export directly from the Switcher and because the camera 
+cuts are crucial.
+
+To plot the camera for export, go to the Scene Navigator, right-click the Camera Switcher and select one of the cameras in Plot To.  The first time
+you will have to make a new camera and that is what should be added to the Object Spreadsheet.
+
+When using the <i>Interpolate Camera</i> option, this is all that's needed.  However, you may want to save time exporting by leaving it
+unchecked.  
+
+When not using the <i>Interpolate Camera</i> option, it is <b>highly</b> recommended that you Plot a key on each frame to achieve best results.  
+Otherwise, your camera animation will not come out quite as you see it in Motion Builder.  To do this, select the export camera and use 
+the "Plot Selected (All Properties)" command which can be found on the Key Controls window's  Animation drop down menu.  On the dialog that appears, 
+make sure to use these settings:
+* Plot on frame: checked
+* Plot Rate:  30 FPS
+* Constant Key Reducer: UNCHECKED
+
+
+
+* Field of View *
+
+This property exists on each Motion Builder camera and is
+exported with the camera animation.
+
+* Roll *
+
+This property is also exported.
+
+* Near Clip and Far Clip *
+
+These properties are exported to the game and are used as the default Near and Far Draw Distances for 
+the scene.  Separate Draw Distance events may be created using the in-game Rag widgets to override these settings
+during playback.
+
+* Depth of Field *
+
+Using the <link EffectsWindow, Effects Window>, you can
+create the DOF objects to animate the Depth of Field. If no
+keys are specified on a DOF plane, the current x-translation
+\of is used for the entire length of the scene.  Remember that
+the x-translation should be 100x larger in MotionBuilder than
+what is desired for the run-time.
+
+* Screen Overlays *
+
+Custom properties that begin with "Overlay" will be treated
+as Screen Overlays. Add pairs of keys to indicate the start
+and stop times for a particular Overlay.  See 
+<link CutSceneScreenFadeSetup, Screen Fades>.
+
+* SectionSplit *
+
+This custom property is used to manually specify where each
+section should start and end. Add a key to indicate each
+section break.
+
+<i>Future Work</i>:
+
+If it is possible to edit the animation keys in the game
+world, Draw Distance (aka clipping planes) will be added to
+the camera animation.
+
+@@CutSceneParticleEffectsSetup
+<title Particle Effects>
+<group CutSceneSetup>
+
+When a particle effect is created, we look at its .effectrule file to determine
+what, if any, Evolution Parameters are available.  They get added as keyable
+properties prefixed with "fx_".  In addition, several initializer properties 
+are added.  They begin with "fxinit_" and cannot be keyed.  See 
+<link EffectsWindow, Effects Window>.
+
+You may set keys on the Visiblity property in order to trigger the effect at certain times
+and to stop the effect at others.  Without keys, the current value of that property is used.
+
+@@CutSceneLightsSetup
+<title Lights>
+<group CutSceneSetup>
+
+We can export 3 types of lights:  directional, point, and spot.  Each light's animation is
+slightly different in what attributes are exported, but all lights export color and intensity.  
+
+* Directional Light *
+  1. Direction
+  2. Color
+  3. Intensity
+  
+* Point Light *
+  1. Position
+  2. Color
+  3. Intensity
+  4. Fall Off (This is a custom attribute which the user can add manually.  The default value is 0.)
+  
+* Spot Light *
+  1. Position
+  2. Direction
+  3. Color
+  4. Intensity
+  5. Fall Off (This is a custom attribute which the user can add manually.  The default value is 0.)
+  6. Cone angle
+  
+It is up to each project to determine which light type(s) to support.  In the 
+future, the Exporter should be able to restrict which light types can be added to the 
+<link CutSceneExportWindow,Cut Scene Export Window> according to project-level settings.
+
+The Intensity of every light in the scene can also be adjusted simultaneously.  See <link EffectsWindow, Effects Window>.
+
+@@CutSceneScreenFadeSetup
+<title Screen Fades>
+<group CutSceneSetup>
+
+Using the <link EffectsWindow, Effects Window>, you can create a Screen Fade 
+\object to key screen fades that take place in the middle of a scene.  This 
+capability is above and beyond the screen fade settings on the 
+<link CutSceneExportWindow, Cut Scene Export Window>.  A material named 
+"ScreenFadeMaterial" is created for the object.  
+
+You may place keys on the material's <i>Opacity</i> property to specify when 
+screen fades should occur.  Any change in <i>Opacity</i> from 1 will be treated as a fade out 
+and will end when the <i>Opacity</i> reaches 0.  Vice versa for a fade in.  There
+should be two keys for a fade (one for the start and one for end), but a fade out 
+directly to a fade in (or vice versa) can be done with just 3 keys, going from 0 to 1 
+to 0 again (or 1 to 0 to 1 to do the opposite).
+
+The color for the fade is controlled with the <i>Diffuse</i> property and is sampled 
+at the point where the <i>Opacity</i> property is 1.  However, in the interest of
+an accurate preview in Motion Builder, we suggest that you place the same keyframes
+on this property that you do for <i>Opacity</i>.
+
+Depending on your Field of View, you may not be able to see the screen fade out when looking
+through your export camera.  To remedy that, simply locate the Parent/Child Constraint under the Screen Fade
+object and find its <i>camera name</i>.Offset T property.  Change the X value until you can see the simulated screen fade.
+
+@@CutSceneBlockingBoundsSetup
+<title Blocking Bounds>
+<group CutSceneSetup>
+
+A Blocking Bounds is a cube primitive, scaled to your liking.  The data that is exported includes 
+the four points that make up its base, and the height of the tallest point.  In essence, we assume
+the top and bottom of the cube are parallel to the group while its sides are perpendicular.
+
+Keys can be added to the Visibility property of each Blocking Bounds to control when 
+it is active.  If no keys have been set, the current value of the Visibility property
+is used.
+
+The purpose of this object is to specify the area in which the scene takes place.  The stage, if will. The game engine
+can use the areas defined by these objects to know where the bounds of the scene are.  For example,
+The bounds can be treated as a wall.  If an ambient pedestrial collides it, he/she should turn around
+and walk away from the stage.  Alternatively, a one or more bounds can contain the scene to define its area.
+
+@@CutSceneRemovalBoundsSetup
+<title Removal Bounds>
+<group CutSceneSetup>
+
+Similar to <link CutSceneBlockingBoundsSetup, Blocking Bounds>, these are also cube primitives.  Unlike Blocking Bounds,
+however, you cannot activate and deactivate this during the scene.  The Visibility property has no affect on the 
+exported data.
+
+These objects can be used to define areas in which you may need to remove or otherwise hide game objects (props).  During
+production, the location of placed objects in the world may change frequently and without notice.  Use these objects to
+automatically handle changes to the scene.  For example, say you have a character sitting at a desk.  He may rest his arms
+on the desk or have them near the top.  Place a Removal Bounds on top of the desk where the character's arms will be,
+and your game can hide objects such as a pencil cups, vases, and other office supplies so that we don't see the character
+passing through any of those props.
+
+@@CutSceneNamingConventions
+<title Naming Conventions>
+<group CutSceneSetup>
+
+There are several naming conventions that help the <link CutSceneExportWindowAddModelsPopup, Cut Scene Add Components Popup>
+automatically determine what type of object the model is.
+Some of them look like namespaces, and all are
+case-insensitive.
+
+No name can end with a dash and a number.  Something like "blah-4" would be illegal and the Animation Dictionary Builder
+would produce unintended results.  This includes named models in the Motion Builder scene, as well as non-models such as
+Subtitles and Overlays.
+
+* Ped Model *
+  * :ped
+  * :char
+  * :player
+  * :plyr
+
+* Vehicle Model *
+  * :chassis
+  * :vehicle
+  * :veh
+
+* Prop Model *
+  * :prop
+  * :object
+  * :obj
+
+* Blocking Bounds *
+  * blockbounds
+  * blockingbounds
+
+* Removal Bounds *
+  * removebounds
+  * removalbounds
+
+* Light *
+  * light
+
+* Camera *
+  * camera
+
+* Particle Effect *
+  * :fx
+  * :effect (this is the default namespace used when creating an effect with the <link EffectsWindow, Effects Window>.
+
+@@CutSceneModuleSettings
+<title Module Settings>
+<group CutSceneSetup>
+
+Various operations of the Cut Scene Export Window rely on
+certain items in the moduleSettings.xml file.
+
+* MotionBuilderConfigFilePath *
+
+This points to an xml file that provides an alternate way of
+placing the model bone names into the exported animations.
+This option is deprecated.
+
+* MotionBuilderRmptfxPath *
+
+Points to the location of the rmptfx folder. Underneath this,
+should be a few folders, but the ones we are interested in
+are <i>effectrules</i> and <i>fxlists</i>. They will be used
+by the <link EffectsWindow, Effects Window> and the <link CutSceneExportWindow, Cut Scene Export Window>.
+
+Default: <i>%RAGE_ASSET_ROOT%/tune/rmptfx</i>
+
+* MotionBuilderFxListCutsceneSectionName *
+
+Specifies the name of the section in the .fxlist file whose particles should be made available on the <link EffectsWindow, Effects Window>.  If
+this is an empty string (at least one whitespace character), all particles will be available.  It's a case-insensitive comparison.  Set to "all"
+to include particles from all sections.
+
+Default:  <i>CUTSCENES</i>
+
+* MotionBuilderAnimCtrlFilePath *
+
+This directory contains two sets of files:
+  1. Files ending in "spec.xml" represent the available <link CutSceneModuleSettingsAnimExportCtrlSpec, AnimExportCtrlSpec>
+     files that are used to specify which animation tracks are
+     exported for models.
+  2. Files ending in "compress.txt" represent the available <link CutsceneModuleSettingsCompressFile, animcompress.exe command line files>
+     which are used after export to compress the animations.
+
+For the 3 model types (Ped, Vehicle, and Prop), default
+configs that are found will by automatically set when an
+\object of that type is added to the <link CutSceneExportWindow, Cut Scene Export Window>.
+These are named Ped_Model_Default_Spec.xml,
+Ped_Model_Default_Compress.txt,
+Vehicle_Model_Default_Spec.xml, and so on.
+
+Default: <i>%RAGE_ROOT_FOLDER%/tools/motionbuilder/config</i>
+
+* MotionBuilderProjectConfigs *
+
+This setting contains a comma-separated list of
+configurations. These correspond to directories on a user's T
+drive.
+
+Default: <i>RAGE</i>
+
+* MotionBuilderCutsceneExportPath *
+
+This is the root path where the cutscenes will be exported.  The value of the Scene Name Text Box will always be appended to this when
+exporting a particular cutscene.  MotionBuilderCutsceneExportPath supports environment variables and 2 special variables:
+* $(config) - The current value of the Config Combo Box.
+* $(scene) - The current value of the Scene Name Text Box.
+* $(fbxPath) - The path to the current FBX file that is loaded.
+
+Default: <i>T:/$(config)/assets/cuts</i>
+
+* MotionBuilderCutsceneFaceExportPath *
+
+Similar to MotionBuilderCutsceneExportPath, this is the directory where the exported face animations live.
+
+Here, it's best policy to always include "$(scene)" somewhere in the path.
+
+Default: <i>T:/$(config)/assets/cuts/$(scene)/faces</i>
+
+* MotionBuilderCutsceneBackupPath *
+
+Similar to MotionBuilderCutsceneExportPath, this is the directory where the you will save Backups of the cutfile to.
+
+Default: <i>Value of MotionBuilderCutsceneExportPath</i>
+
+* MotionBuilderPatchPath *
+
+This setting indicates where the animation dictionaries will
+be copied to when executing one of the <i>Patch</i> buttons
+\on the <link CutSceneExportWindow, Cut Scene Export Window>.
+
+Default: <i>%RAGE_ASSET_ROOT%/../patch</i>
+
+* MotionBuilderCutsceneTunePath *
+
+This setting indicates where the .cuttune files are stored.
+
+Default: <i>%RAGE_ASSET_ROOT%/tune/cutscene</i>
+
+* MotionBuilderPreSaveCutfileScript *
+
+Before exporting a cut scene file, this script is
+executed, if provided. If it returns an error code, the
+export will not proceed.  See <link CutSceneModuleSettingsPythonScripts, Python Scripts>.
+
+* MotionBuilderPostSaveCutfileScript *
+
+If provided, this script will be executed after the cut scene file
+export, and only if it succeeded.  See <link CutSceneModuleSettingsPythonScripts, Python Scripts>.
+
+* MotionBuilderPreExportScript *
+
+Before exporting a cut scene animation, this script is
+executed, if provided. If it returns an error code, the
+export will not proceed.  See <link CutSceneModuleSettingsPythonScripts, Python Scripts>.
+
+* MotionBuilderPostExportScript *
+
+If provided, this script will be executed after the animation
+export, and only if it succeeded.  See <link CutSceneModuleSettingsPythonScripts, Python Scripts>.
+
+* MotionBuilderScriptLogFile *
+
+When set, the plugin will look for that file after executing any of the Pre- and Post- python scripts.  The contents
+of the log will be added to the rest of the cutscene export log.  Lines that start with "warning: " will be logged 
+as warnings.  Lines that start with "error: " will be logged as errors and will cause the export to fail.  Both strings are
+case-insensitive.
+
+<b>IMPORTANT</b>
+MotionBuilder does not provide a facility for a python script to return an error code, at least not anything that can
+be read by a plugin.  This log file is the only way you can cancel an export operation with one of 
+the Pre- scripts.
+
+See <link CutSceneModuleSettingsPythonScripts, Python Scripts>.
+
+* MotionBuilderCutsceneIniFilePath *
+
+Specifies the path to the Cutscene Export Window .INI file
+which specifies what options are Readonly and what their
+default values are. This is meant to be a per-project
+settings file.  See <link CutsceneModuleSettingsIniSettingsFile, INI Settings File>
+for the format specification.
+
+@@CutSceneModuleSettingsPythonScripts
+<title Python Scripts>
+<group CutSceneModuleSettings>
+
+Right before executing a Pre- or Post- Python script, a .rexcs file is saved out in the %TEMP% folder with
+the name of the FBX file.  For example, if you have myScene.fbx, the name and location of the file will be 
+<i>%TEMP%/myScene.rexcs</i>.  You can load and parse this file to find information about the export (what 
+things are called, where things are going), and what the .cutxml will look like.
+
+<b>IMPORTANT</b>
+This script must be compatible with batch export mode.  It is highly recommended that you use the script log file and
+do NOT launch your own popups.  The Cutscene Exporter will handle the popups for you (and suppress them in batch mode). 
+However, if you must use popups, you need to check the REXMBCUTSCENEBATCH environment variable.  When it is 0, you are
+safe to launch your own popups.  Otherwise, if you open a popup when that is 1, you may break the batch export.
+
+@@CutSceneModuleSettingsAnimExportCtrlSpec
+<title AnimExportCtrlSpec>
+<group CutSceneModuleSettings>
+
+This is a control file, originall written for Rex, that controls
+how a skeleton's animation is exported. It specifies what
+bones in the skeleton are exported and how they are exported
+(translation-only, rotation-only, both, etc.). While the
+format specification includes compression information, it is
+ignored by this exporter because that step is done completely
+\offline now.
+
+
+
+Control files are not necessary to export skeletal animation,
+but they can be useful. One common thing to do is to write
+\one for a character that ignores any face-rig bones in the
+skeleton. Those bones will interfere with the face animation
+coming from Image Metrix or other source. Here's an example:
+
+<code>
+\<rage__AnimExportCtrlSpec\>
+  \<TrackSpecs\>
+
+    \<Item\>
+      \<nameExpr\>root\</nameExpr\>
+      \<bIncludeChildren value="false" /\>
+      \<Tracks\>
+        \<Item\>
+          \<inputName\>translate\</inputName\>
+          \<outputName\>trans\</outputName\>
+          \<components\>X,Y,Z\</components\>
+          \<compressionTol value="0.0000"/\>
+        \</Item\>
+        \<Item\>
+          \<inputName\>rotate\</inputName\>
+          \<outputName\>rot\</outputName\>
+          \<components\>X,Y,Z\</components\>
+          \<compressionTol value="0.0000"/\>
+        \</Item\>
+      \</Tracks\>
+    \</Item\>
+
+    \<Item\>
+      \<nameExpr\>Facial_root\</nameExpr\>
+      \<bIncludeChildren value="true" /\>
+      \<Tracks\>
+      \</Tracks\>
+    \</Item\>
+
+    \<Item\>
+      \<nameExpr\>*\</nameExpr\>
+      \<bIncludeChildren value="false" /\>
+      \<Tracks\>
+        \<Item\>
+          \<inputName\>rotate\</inputName\>
+          \<outputName\>rot\</outputName\>
+          \<components\>X,Y,Z\</components\>
+          \<compressionTol value="0.0000"/\>
+        \</Item\>
+      \</Tracks\>
+    \</Item\>
+
+  \</TrackSpecs\>
+\</rage__AnimExportCtrlSpec\>
+</code>
+
+@@CutsceneModuleSettingsCompressFile
+<title Animation Compression>
+<group CutSceneModuleSettings>
+
+A utility titled "animcompress.exe" is used to compress all
+\of the skeletal animations later in the pipeline. However,
+the rules for how to compress them are specified on the <link CutSceneExportWindowEditPopup, Edit Item Popup>
+by selecting a pre-made compress.txt file. That file contains a
+subset of the command line parameters that can be sent to
+animcompress.exe.
+
+<table>
+Parameter                        \Description
+-------------------------------  --------------------------------------------------
+\-skel                           Skeleton file (Example: skeleton.skel)
+ \<skeleton                       
+ \file\>                          
+\-maxblocksize                   Use to optimize animation chunking, so largest
+ \<max block                      frames per chunk is selected while block
+ size in bytes\>                  memory usage remains below runtime limit
+                                  (usually 65536). 
+\-compressionrotation            Specify default compression tolerance on
+ \<compression                    rotation tracks (usually 0.0005) 
+ tolerance\>                      
+\-compressiontranslation         Specify default compression tolerance on
+ \<compression                    translation tracks (usually 0.0005) 
+ tolerance\>                      
+\-compressiondefault             Specify default compression tolerance on all
+ \<compression                    \other tracks (except root/mover) (usually
+ tolerance\>                      0.001) 
+\-compressioncost                Specify maximum cost during offline
+ \<compression                    compression (usually 100, as exhaustive as
+ cost\>                           possible) 
+\-decompressioncost              Specify maximum cost during runtime
+ \<decompression                  decompression (usually 40, medium
+ cost\>                           decompression cost) 
+\-compressionrules               Compression rules take the form of \<track
+ \<compression                    text\>,\<id text\>,\<compression tolerance\>;<p/>
+ rules\>                          They are semicolon seperated, and there's no
+                                  limit to how many can be specified, the order
+                                  is important though (as they are evaluated in
+                                  \order and they support things like
+                                  wildcards).<p/> \<track text\> can be either a
+                                  track type name (ie bonetranslation,
+                                  moverrotation, blendshape etc), or a integer
+                                  (preceded by a #) or * for a wildcard to catch
+                                  all track types.<p/> \<id text\> can be either
+                                  a bone name (ie thumb_l) or a partial bone
+                                  name (ie thumb*, finger_?_?_r) or a bone or
+                                  \other id (preceded by a #) or a * for a
+                                  wildcard to catch all. It can be followed by a
+                                  \+ (in the case of bone related tracks) to
+                                  include all child bones in this rule (ie arm*+
+                                  would catch the left and right arm, and all
+                                  bones below it including hands, fingers etc).<p/>
+                                  \<compression tolerance\> the compression
+                                  tolerance to use for track/id combinations
+                                  caught by this rule (must be \>= 0.0). 
+\-compressionmovement            Enable movement based compression
+\-compressionspeedconstriction   Movement compression speed constriction factor
+ \<constriction                   (Example: 1)
+ factor\>                         
+\-compressionspeedrelaxation     Movement compression speed relaxation factor
+ \<relaxation                     (Example: 2)
+ factor\>                         
+\-compressionminspeed            Movement compression min speed threshold
+ \<min speed                      (Example: 0.1)
+ threshold)                       
+\-compressionmaxspeed            Movement compression max speed threshold
+ \<max speed                      (Example: 0.5)
+ threshold)                       
+\-compressionbonechains          Movement compression bone chains (Example:
+ \<bone1,bone2,...\>              Foot_L,FootR)
+</table>
+
+@@CutsceneModuleSettingsIniSettingsFile
+<title INI Settings File>
+<group CutSceneModuleSettings>
+
+The Rage implementation of the INI File Format is roughly
+based on this format specification: <extlink http://www.cloanto.com/specs/ini.html>http://www.cloanto.com/specs/ini.html</extlink>.
+
+Unlike traditional INI files, the array of possible section
+names and their keys is not known ahead of time. The values
+are interpreted on-demand using the typed retrieval function
+(string, bool, int, float, Vector3, Vector4, and Color32).
+
+* Format Specification *
+
+<i>Section Names</i>
+  * Enclosed in square brackets
+  * Must begin at the beginning of a line.
+  * Case-insensitive
+  * Cannot contain whitespace (space, tab, newline, etc.)
+  * If a section is defined multiple times, the last one in
+    the file takes precedence.
+
+<i>Key Names</i>
+  * Must begin at the beginning of a line.
+  * Case-insensitive
+  * Cannot contain whitespace (space, tab, newline, etc.)
+  * If a key is defined multiple times in the same section,
+    the last one in the section takes precedence.
+
+Key Values
+  * Must occur on the same line as a Key Name, separated by
+    an equal sign (=) and any number of whitespace characters on
+    either side of the equal sign.
+  * A Value can be blank as long as the equal sign (=) is
+    present after the Key Name.
+  * The value can be encapsulated in quotation marks.
+  * Use commas (,) to separate multiple values. This is used
+    when interpreting the value as a Vector3, Vecto4, or Color32
+    data type.
+  * Strings: May optionally be enclosed in quotation marks
+    ("). String values beginning or ending with spaces, or
+    containing commas or semicolons, must be enclosed in quotes.
+    Quote and backslash characters (), as well as binary
+    characters appearing inside strings must be encoded using the
+    escape sequences described below.
+  * Strings: Can contain certain escape sequences
+    (backslashed followed by a lowercase letter) which will be
+    interpreted as a single character. All other escape sequences
+    are ignored.
+<table>
+Escape     Represents
+ Sequence   
+---------  ---------------------------------------------------
+\\a        Bell (alert)
+\\b        Backspace
+\\f        Form feed
+\\n        New line
+\\r        Carriage return
+\\t        Horizontal tab
+\\v        Vertical tab
+\\"        Double quotation mark
+\\         Backslash
+\\o000     ASCII character in octal notation (up to 3 digits)
+\\xhh      ASCII character in hexadecimal notation (up to 2
+            digits and /or the letters A-F)
+</table>
+
+<i>Comments</i>
+  * Begins with a semi-colon (;) and goes to the end of the
+    line.
+  * Can occur after a Section Name's closing bracket (])
+  * Can occur after a Key Value
+  * Can occur on any line that is otherwise blank.
+
+* Example *
+<code>
+[SectionName]
+
+keyname=value
+
+;comment
+
+keyname=value, value, value ;comment
+</code>
+
+* Available Options *
+This is the contents of the default INI file, <i>rage/tools/motionbuilder/config/cutsceneExportWindow.ini</i>,
+which contains all of the items you can set.
+
+<code>
+; Readonly.  By default, everything is editable (value = false)
+[Readonly]
+
+; Cutscene Export Window
+range=false
+editSceneProperties=false
+faceLocation=false
+disableInGameAmbientLights=false
+disableInGameVehicleLights=false
+useOneAudio=false
+interpolateCamera=false
+fadeOutGame=false
+fadeOutGameSeconds=false
+fadeOutGameColor=false
+fadeInCutscene=false
+fadeInCutsceneSeconds=false
+fadeOutCutscene=false
+fadeOutCutsceneSeconds=false
+fadeOutCutsceneColor=false
+fadeInGame=false
+fadeInGameSeconds=false
+splitAnimationsIntoSections=false
+splitAnimationsIntoSectionsSeconds=false
+config=false
+gameRoot=false
+exportRoot=false
+buildAnimDictionaries=false
+patchAnimDictionaries=false
+buildAllAnimDictionaries=false
+patchAllAnimDictionaries=false
+useParentScale=false
+
+; Edit Scene Events Popup
+displayAllEvents=true               ; typically, we don't want an artist to be able to view the auto-generated events
+
+; Edit Scene Properties Popup
+sceneOrientation=false              ; covers both position and rotation
+extraRoom=false
+extraRoomPosition=false
+
+
+; Default values.  These allow you to specify a default value, even though an item may be invisible or readonly
+[Defaults]
+disableInGameAmbientLights=false
+disableInGameVehicleLights=false
+useOneAudio=false
+interpolateCamera=false
+fadeOutGame=true
+fadeOutGameSeconds=1.0
+fadeOutGameColor=0, 0, 0                ; RGB value, 0-255
+fadeInCutscene=true
+fadeInCutsceneSeconds=1.0
+fadeOutCutscene=true
+fadeOutCutsceneSeconds=1.0
+fadeOutCutsceneColor=0, 0, 0            ; RGB value, 0-255
+fadeInGame=true
+fadeInGameSeconds=1.0
+splitAnimationsIntoSections=1           ; 0=None, 1=Time Slice, 2=Camera Cuts, 3=Section Splits
+splitAnimationsIntoSectionsSeconds=8.0  ; only used when splitAnimationsIntoSections=1 (Time Slice)
+useParentScale=false
+
+; Edit Scene Events Popup
+displayAllEvents=false                  ; typically, we only want to view the Custom Events
+</code>
+
+@@AnimSetup
+<group AnimExportWindow>
+<title Animation Setup>
+
+* Root Bone Rules *
+All rotation and translation to align the model in the scene
+at the desired location should be applied to the root bone of
+the skeleton.
+
+
+
+We are aware of certain inconsistencies when importing models
+from other art packages. There is a strong tendency to want
+to fix things up by placing the root under a parent node, and
+then adjusting the parent. <i>Do not do this</i>. If you do,
+you will experience erratic behavior when using the Story
+Window and other tools within Motion Builder. In addition,
+the <link AnimExportWindow, Animation Export Window> does
+look not at parent nodes when exporting the root translation
+and rotation.
+
+* Excluding Bones *
+Exclude bones from the exported animation by adding one of
+the following to their names:
+  * _null
+  * _NULL
+  * _hide
+  * _HIDE
+
+@@CutsceneExportWindowPopups
+<group CutSceneExportWindow>
+<title Popups>
+
+@@CutSceneExportWindowEditPopup
+<title Cut Scene Edit Item Popup>
+<group CutsceneExportWindowPopups>
+
+Below is an example of an Edit Item Popup. Every editable
+item will have, at minimum, the controls shown here. Several
+Item types will show additional information and/or allowing
+editing of specific properties.
+
+
+
+<image rexMBRage_cutscene_edit_dialog> 
+
+* Attribute Spreadsheet *
+This is a table of name/value pairs. A value can be an
+integer, float, boolean, or string.
+
+
+
+<i>Edit Button</i>
+
+Enables editing of the selected attribute. It will appear in
+the <i>Name</i>, <i>Type</i>, and <i>Value</i> fields where
+you can edit the <i>Value</i> field.
+
+
+
+<i>Add Button</i>
+
+Creates a new attribute. Give it a name, select its type, and
+give it a value.
+
+
+
+<i>Remove</i>
+
+Removes the selected Attribute.
+
+
+
+<i>Remove All</i>
+
+Clears the entire spreadsheet.
+
+
+
+<i>Done</i>
+
+When you are finished creating or editing an attribute, click
+the <i>Done</i> Button to commit the change to the
+spreadsheet.
+
+
+
+<i>Cancel Edit</i>
+
+This button cancels the current operation without changing
+the spreadsheet.
+
+@@CutSceneExportWindowAddItemPopup
+<title Cut Scene Add Item Popup>
+<group CutsceneExportWindowPopups>
+
+This popup is activated when you click the <i>Add</i> Button
+\on the <link CutSceneExportWindow, Cut Scene Export Window>
+when no models are selected in the Scene Navigator, or when
+you click <i>Other...</i> on the <link CutSceneExportWindowAddModelsPopup, Cut Scene Add Components Popup>.
+
+
+
+<image rexMBRage_cutscene_add_item>
+
+
+
+Select the type of item to create. Some items require a
+unique name to be provided. In many cases, the name is
+important for the run-time, so establish your own naming
+conventions as needed. The name cannot be altered once the
+item is added, so if you must make a change, the item first
+needs to be removed from the Object Spreadsheet and re-added
+with the new name. The available item types are
+  * Fixup Model (this is a model that doesn't exist in the
+    Motion Builder scene, but it may exist in the game world)
+  * Hidden Model (this is a model that doesn't exist in the
+    Motion Builder scene, but it may exist in the game world)
+  * Overlay
+  * Subtitle
+
+@@CutSceneExportWindowAddModelsPopup
+<title Cut Scene Add Components Popup>
+<group CutsceneExportWindowPopups>
+
+This popup is activated when you click the <i>Add</i> Button
+\on the <link CutSceneExportWindow, Cut Scene Export Window>
+when one or more items are selected in the Scene Navigator.
+
+
+
+<image rexMBRage_cutscene_add_models> 
+
+* Component Spreadsheet *
+The left column displays the name of the item. This may be
+slightly different than the selected scene node's name and
+represents the name that will go in the Object Spreadsheet
+should you choose to add it.
+
+
+
+All objects are explicitly typed. A best guess is made based
+\on some naming conventions (see <link CutSceneSetup, Cut Scene Setup>).
+The type cannot be altered once the model is added, so if you
+must make a change, the item first needs to be removed from
+the Object Spreadsheet and re-added as the new type. The
+available component types are
+  * Blocking Bound
+  * Camera
+  * Light
+  * Particle Effect
+  * Ped Model
+  * Vehicle Model
+  * Prop Model
+  * Audio
+  * Screen Fade
+
+The Add column allows you to select which items out of the
+selected models should be added.
+
+* Other... *
+If you want to add a new non-component to the Object Spreadsheet,
+click this button to go to the <link CutSceneExportWindowAddItemPopup, Cut Scene Add Item Popup>.
+
+@@CutSceneExportWindowEditEventPopup
+<title Cut Scene Edit Events Popup>
+<group CutsceneExportWindowPopups>
+
+The Event Editing Popup is the most complex and powerful
+editing tool for Cut Scenes. It allows you to view the data
+contained in the cut file, edit the EventArgs, and to create
+new instances of Custom Events (events defined by the CutSceneEventDefTool).
+
+
+
+\NOTE: All changes, except where there is a Discard Changes
+\or Cancel Edit button, act on the live cut file data. There
+is no cancel or undo. Once the cut file is saved, these
+changes become permanent.
+
+
+
+<image rexMBRage_cutscene_event_dialog>
+* Event Panel *
+The topmost panel is the Event Panel. The left side is the
+Event Spreadsheet, a list of all events in the cut scene. The
+right side is the Event Editing Pane.
+
+
+
+<i>Event Spreadsheet</i>
+<table>
+Button   \Description
+-------  ---------------------------------------------------------
+Add      Creates a new Event by opening a popup that contains the
+          list of Custom Events that have been created by the
+          CutSceneEventDefTool. Edit the new event in the Event
+          Editing Pane.
+Edit     Click this to edit Custom Event instances. The
+          auto-generated events cannot be edited.
+Remove   Removes the selected event. Auto-generated events cannot
+          be removed.
+Display  By default, this will be unchecked so that all you see
+ All      are the custom events.  Checking it to view all of the
+          events that will be exported to the cut file.
+Sort     Sorts the events by their frame number.          
+</table>
+
+<i>Event Editing Pane</i>
+<table>
+Item         \Description
+-----------  ----------------------------------------------------
+Name         The name of the selected Event.
+Load Event   The cut file contains two separate lists of events:
+              Load Events and regular Events. The Load Events are
+              executing during the loading stage of cutscene
+              playback. Once you have committed your changes by
+              clicking the Save Changes Button, you cannot alter
+              this setting.
+Recipient    The object that is going to receive the Event.
+Frame        The frame on which the Event should be dispatched.
+Event Args   The EventArgs associated with the Event. Use the
+              EventArgs Panel to edit and create new EventArgs.
+Save         Click this button to commit your changes.
+ Changes      
+ Button       
+Discard      Click this button to cancel your changes.
+ Changes      
+ Button       
+</table>
+
+* EventArgs Panel *
+The bottom panel displays the EventArgs Spreadsheet and the
+EventArgs Editing Pane.
+
+
+
+<i>EventArgs Spreadsheet</i>
+<table>
+Button    \Description
+--------  -----------------------------------------------------------
+Add       Creates a new EventArgs instance by opening a popup that
+           allows you to select which Custom EventArgs to create. The
+           Custom EventArgs are defined using the
+           CutSceneEventDefTool. Edit the new event in the EventArgs
+           Pane.
+Edit      Any EventArgs can be edited in the EventArgs Pane.
+           However, certain EventArgs types have attributes that
+           cannot be removed and/or edited, but new attributes can be
+           added freely.
+Remove    Only Custom EventArgs can be removed, and only after there
+           are no more references to it.
+Cleanup   Click this button to remove all EventArgs that no longer
+           have any references.
+</table>
+
+<i>EventArgs Editing Pane</i>
+<table>
+Item         \Description
+-----------  -------------------------------------------------
+Name         The name of the currently selected EventArgs.
+Edit         Edit the selected Attribute. The base Attributes
+              cannot be edited.
+Add          Add a new Attribute.
+Remove       Remove the selected Attribute. Base Attributes
+              cannot be removed.
+Remove All   Removes all of the Attributes that were added by
+              the user, if any.
+Save         Click this button to commit your changes.
+ Changes      
+ Button       
+Discard      Click this button to cancel your changes.
+ Changes      
+ Button       
+</table>
+
+Inside the EventArgs Editing Pane is an area for editing each
+Attribute. It functions the same as the basic <link CutSceneExportWindowEditPopup, Cut Scene Edit Item Popup>,
+but with one exception.  There is an additional column named "Description".  For items that can be identified 
+as an ObjectId (which is how the cut file internally references an object), the object's name is shown.
+
+@@CutsceneIngameTunables
+<group CutSceneExportWindow>
+<title In-Game Tunables>
+
+Several items are best edited inside the game (or in a
+viewer) because they are highly dependent upon the renderer,
+in-game assets, and other things that are not appropriate in
+MotionBuilder. These items are edited using a set of Rag
+Widgets that have been created specifically for cutscenes.
+Each Item has its own Save button in the Widgets, allowing
+you to make temporary changes to one item while only saving
+\out changes you've made to another.
+
+
+
+Tunable items are saved in a .cuttune file which is stored in
+<i>%RAGE_ASSET_ROOT%\\tune\\cutscene</i>. Whenever a cutscene
+is loaded in MotionBuilder, or when a .cutxml file is loaded
+by an offline tool, the .cuttune file is merged with it so
+that the data being worked on is up to date. In
+MotionBuilder, this means you will almost always be viewing
+the latest data.
+
+
+
+There are 3 classes of in-game tunables: items that can be
+edited <i>only</i> in the game engine, item that can be
+edited in both the game and in MotionBuilder, and items that
+can be edited in the game engine but not saved in the
+.cuttune file.
+
+
+
+<b>Editable Items in the Game Engine Only</b>
+
+These items are stored in the .cutxml/.cutbin and in the
+.cuttune files. The data in the .cuttune file always
+\overrides anything in the .cutxml/.cutbin. You cannot edit
+any of these things in MotionBuilder.
+
+
+
+<i>Draw Distances</i>
+
+These items specify the Near and Far distances from the
+camera, between which items should be drawn by the renderer.
+The Widgets allow you to create a Draw Distance for each of
+the camera cuts in the scene, modify the time, and set the
+near and far distances. Additionally, you can make temporary
+changes using one of the override check boxes.
+
+
+
+<i>Hidden Objects</i>
+
+A Hidden Object is a model or thing in the game that needs to
+be hidden for the duration of the cut scene. The Widgets
+allow you to add, remove, and edit Hidden Objects one at a
+time. You can edit the object's name, position in the world,
+and radius from that position. These three parameters are
+used by the game engine to identify the object that should be
+hidden, even if the object has moved slightly since the time
+that it was added as a Hidden Object to the cut scene.
+
+
+
+<i>Fixup Objects</i>
+
+A Fixup Object is very similar to a Hidden Object, except it
+is intended to indicate when a game object's physics should
+be disabled. It has all of the same Widgets as the Hidden
+Objects.
+
+
+
+<b>Editable Items in Both the Game Engine and MotionBuilder</b>
+
+These items are stored in the .cutxml/.cutbin and in the
+.cuttune files. The data in the .cuttune file always
+\overrides anything in the .cutxml/.cutbin. You can edit
+these items in MotionBuilder as well.
+
+
+
+<i>Scene Orientation</i>
+
+The Scene Orientation includes the Position, Rotation, Extra
+Room Name, and Extra Room Position of the scene. Typically,
+the user will modify the Position and/or Rotation until the
+cut scene lines up with its location in the world.
+
+
+
+<i>Playback Range</i>
+
+This is the Start and End Frames for the scene. The Start
+Frame can go from 0 to End Frame - 1, while the End Frame can
+go from Start Frame + 1 to the original End Frame. You cannot
+push it out any farther because additional animation is not
+exported.
+
+
+
+<b>Editable Items in the Game Engine (Preview Only)</b>
+
+These items are <i>not</i> stored in the .cuttune file, or
+even the .cutxml/.cutbin. They are exported from
+MotionBuilder as Clip Animations and you are only allowed to
+preview the changes and adjustments you make with the Rag
+Widgets. You must manually bring back changes to
+MotionBuilder that you want to keep.
+
+
+
+<i>Lights</i>
+
+Each editable property has a corresponding Override check box
+which allows you to easily switch back and forth between the
+\original data and your modification. The properties,
+depending on the light type, include Intensity, Fall Off,
+Cone Angle, Color, Position, and Direction.

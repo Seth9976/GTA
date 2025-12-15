@@ -1,0 +1,40 @@
+Project softrasterizer
+IncludePath ..\..\..\base\src
+IncludePath ..\..\..\suite\src
+Files {
+	softrasterizer.cpp
+	softrasterizer.h
+	tiler.cpp
+	tiler.h
+	scan.h
+	scan.cpp
+	scansetup.h
+	scanwaterreflection.cpp
+	scanwaterreflection.h
+	boxoccluder.h
+	boxoccluder.cpp
+	occludeModel.h
+	occludeModel.cpp
+	tsklib.h
+	tsklib.cpp
+}
+Custom {
+	stencilcompareandgenerate.job
+	generatewatertris.job
+	stencilwriter.job
+	boxoccluder.job
+	boxselector.job
+	scan.job
+	modelselector.job
+	generatewatertris_frag.frag
+	stencilwriter_frag.frag
+	boxoccluder_frag.frag
+	boxselector_frag.frag
+	scan_frag.frag
+	modelselector_frag.frag
+	addTasks_frag.frag
+}
+Parse {
+	occluders
+}
+

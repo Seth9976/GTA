@@ -1,0 +1,36 @@
+﻿<cb:scope xmlns:cb="urn:ccnet.config.builder">
+	
+	<exec xmlns:cb="urn:ccnet.config.builder">
+		<executable>cmd.exe</executable>
+		<buildArgs>/C echo dummy > $(game_dir)\game\dummy.lib</buildArgs>
+		<abortOnFail>false</abortOnFail>
+		<description>Nuking game libs - make a dummy lib to avoid errors</description>
+		<successExitCodes>0,1,-1</successExitCodes>
+	</exec>
+
+	<exec xmlns:cb="urn:ccnet.config.builder">
+		<executable>cmd.exe</executable>
+		<buildArgs>/C erase /A-R /Q /S $(game_dir)\game\*.lib</buildArgs>
+		<abortOnFail>false</abortOnFail>
+		<description>Nuking game libs</description>
+		<successExitCodes>0,1,-1</successExitCodes>
+	</exec>
+
+
+	<exec xmlns:cb="urn:ccnet.config.builder">
+		<executable>cmd.exe</executable>
+		<buildArgs>/C echo dummy > $(rage_dir)\dummy.lib</buildArgs>
+		<abortOnFail>false</abortOnFail>
+		<description>Nuking game libs - make a dummy lib to avoid errors</description>
+		<successExitCodes>0,1,-1</successExitCodes>
+	</exec>
+
+	<exec xmlns:cb="urn:ccnet.config.builder">
+		<executable>cmd.exe</executable>
+		<buildArgs>/C erase /A-R /Q /S $(rage_dir)\*.lib</buildArgs>
+		<abortOnFail>false</abortOnFail>
+		<description>Nuking rage libs</description>
+		<successExitCodes>0,1,-1</successExitCodes>
+	</exec>
+
+</cb:scope>

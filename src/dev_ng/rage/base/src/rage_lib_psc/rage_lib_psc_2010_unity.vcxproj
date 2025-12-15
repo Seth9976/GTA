@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Condition="('$(ImportDirectoryBuildProps)' == 'true' or '$(ImportDirectoryBuildProps)' == '') and '$(DirectoryBuildPropsPath)' == ''">
+    <ImportDirectoryBuildProps>true</ImportDirectoryBuildProps>
+    <_DirectoryBuildPropsFile Condition="'$(_DirectoryBuildPropsFile)' == ''">Directory.Build.props</_DirectoryBuildPropsFile>
+    <_DirectoryBuildPropsBasePath Condition="'$(_DirectoryBuildPropsBasePath)' == ''">$([MSBuild]::GetDirectoryNameOfFileAbove($(MSBuildProjectDirectory), '$(_DirectoryBuildPropsFile)'))</_DirectoryBuildPropsBasePath>
+    <DirectoryBuildPropsPath Condition="'$(_DirectoryBuildPropsBasePath)' != '' and '$(_DirectoryBuildPropsFile)' != ''">$([System.IO.Path]::Combine('$(_DirectoryBuildPropsBasePath)', '$(_DirectoryBuildPropsFile)'))</DirectoryBuildPropsPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(ImportDirectoryBuildProps)' == 'true' and exists('$(DirectoryBuildPropsPath)')">
+    <MSBuildAllProjects>$(MSBuildAllProjects);$(DirectoryBuildPropsPath)</MSBuildAllProjects>
+  </PropertyGroup>
+  <Import Project="$(DirectoryBuildPropsPath)" Condition="'$(ImportDirectoryBuildProps)' == 'true' and exists('$(DirectoryBuildPropsPath)')" />
+  <PropertyGroup>
+    <ImportDirectoryBuildProps>false</ImportDirectoryBuildProps>
+  </PropertyGroup>
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectName>rage_lib_psc</ProjectName>
+    <ProjectGuid>{7D56BD54-AC3C-4110-BA47-95731399A802}</ProjectGuid>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Utility</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v100</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(SolutionDir)Game.props" Label="RS_SETUP" Condition="exists('$(SolutionDir)Game.props')" />
+  </ImportGroup>
+  <ImportGroup Label="ExtensionSettings" />
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <_ProjectFileVersion>10.0.30319.1</_ProjectFileVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <OutDir>$(rs_codebranch)/objects/$(msbuildprojectname)/$(platformname)_$(configuration)/$(platformtoolset)/</OutDir>
+    <IntDir>$(rs_codebranch)/objects/$(msbuildprojectname)/$(platformname)_$(configuration)/$(platformtoolset)/</IntDir>
+    <IncludePath>$(WindowsSdk_Dir)\Include\shared;$(WindowsSdk_Dir)\Include\um;$(DXSDK_DIR)\Include;$(RAGE_DIR)\3rdparty\Arxan\TransformIT\x64\include\;$(RAGE_DIR)\3rdparty\Arxan\TransformIT\x64\include\;$(IncludePath)</IncludePath>
+    <LibraryPath>$(WindowsSdk_Dir)\lib\win8\um\x64;$(DXSDK_DIR)\Lib\x64;$(LibraryPath)</LibraryPath>
+    <TargetName>$(ProjectName)</TargetName>
+    <OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <CustomBuild>
+      <BuildInParallel>true</BuildInParallel>
+    </CustomBuild>
+  </ItemDefinitionGroup>
+  <PropertyGroup>
+    <CustomBuildAfterTargets>OldParserFiles</CustomBuildAfterTargets>
+  </PropertyGroup>
+  <ItemGroup>
+    <ClInclude Include="..\crskeleton\jointdata_parser.h" />
+    <ClInclude Include="..\file\device_installer_parser.h" />
+    <ClInclude Include="..\input\input_calibration_parser.h" />
+    <ClInclude Include="..\input\mapper_defs_parser.h" />
+    <ClInclude Include="..\parser\extstructure_parser.h" />
+    <ClInclude Include="..\parsercore\attribute_parser.h" />
+    <ClInclude Include="..\phbound\bound_parser.h" />
+    <ClInclude Include="..\phbound\boundcapsule_parser.h" />
+    <ClInclude Include="..\phbound\boundcomposite_parser.h" />
+    <ClInclude Include="..\phbound\boundplane_parser.h" />
+    <ClInclude Include="..\pheffects\tune_parser.h" />
+    <ClInclude Include="..\pheffects\cloth_verlet_parser.h" />
+    <ClInclude Include="..\pheffects\clothdata_parser.h" />
+    <ClInclude Include="..\physics\debugplayback_parser.h" />
+    <ClInclude Include="..\physics\debugevents_parser.h" />
+    <ClInclude Include="..\physics\debugcontacts_parser.h" />
+    <ClInclude Include="..\spatialdata\metadata_parser.h" />
+    <ClInclude Include="..\spatialdata\grid2d_parser.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\..\3rdParty\curl-7.28.0\makefile.txt" />
+    <None Include="..\..\..\3rdParty\miniupnpc-2.0\makefile.txt" />
+    <None Include="..\..\..\3rdParty\portcullis\makefile.txt" />
+    <None Include="..\atl\makefile.txt" />
+    <None Include="..\audioasiolib\makefile.txt" />
+    <None Include="..\audiodata\makefile.txt" />
+    <None Include="..\audioeffecttypes\makefile.txt" />
+    <None Include="..\audioengine\makefile.txt" />
+    <None Include="..\audiohardware\makefile.txt" />
+    <None Include="..\audioscriptsoundtypes\makefile.txt" />
+    <None Include="..\audiosoundtypes\makefile.txt" />
+    <None Include="..\audiosynth\makefile.txt" />
+    <None Include="..\bank\makefile.txt" />
+    <None Include="..\cranimation\makefile.txt" />
+    <None Include="..\creature\makefile.txt" />
+    <None Include="..\crmetadata\makefile.txt" />
+    <None Include="..\crskeleton\makefile.txt" />
+    <None Include="..\curve\makefile.txt" />
+    <None Include="..\data\makefile.txt" />
+    <None Include="..\diag\makefile.txt" />
+    <None Include="..\file\makefile.txt" />
+    <None Include="..\forceinclude\makefile.txt" />
+    <None Include="..\grcore\makefile.txt" />
+    <None Include="..\grmodel\makefile.txt" />
+    <None Include="..\grprofile\makefile.txt" />
+    <None Include="..\input\makefile.txt" />
+    <None Include="..\jpeg\makefile.txt" />
+    <None Include="..\math\makefile.txt" />
+    <None Include="..\mathext\makefile.txt" />
+    <None Include="..\mesh\makefile.txt" />
+    <None Include="..\net\makefile.txt" />
+    <None Include="..\output\makefile.txt" />
+    <None Include="..\paging\makefile.txt" />
+    <None Include="..\parser\makefile.txt" />
+    <None Include="..\parsercore\makefile.txt" />
+    <None Include="..\pharticulated\makefile.txt" />
+    <None Include="..\phbound\makefile.txt" />
+    <None Include="..\phbullet\makefile.txt" />
+    <None Include="..\phcore\makefile.txt" />
+    <None Include="..\pheffects\makefile.txt" />
+    <None Include="..\phsolver\makefile.txt" />
+    <None Include="..\physics\makefile.txt" />
+    <None Include="..\profile\makefile.txt" />
+    <None Include="..\qa\makefile.txt" />
+    <None Include="..\rline\makefile.txt" />
+    <None Include="..\rmcore\makefile.txt" />
+    <None Include="..\shaderlib\makefile.txt" />
+    <None Include="..\spatialdata\makefile.txt" />
+    <None Include="..\string\makefile.txt" />
+    <None Include="..\system\makefile.txt" />
+    <None Include="..\text\makefile.txt" />
+    <None Include="..\vector\makefile.txt" />
+    <None Include="..\vectormath\makefile.txt" />
+    <None Include="..\zlib\makefile.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\..\..\..\..\tools_ng\etc\projgen\rage_base_src.build" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjGenCompile Include="rage_lib_psc.makefile" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\..\..\..\..\tools_ng\etc\projgen\game.exporters" />
+    <None Include="..\..\..\..\..\..\tools_ng\etc\projgen\game.rules" />
+    <None Include="..\..\..\..\..\..\tools_ng\etc\projgen\game.targets" />
+    <CustomBuild Include="..\crskeleton\jointdata.psc">
+      <Command>pushd %(RootDir)%(Directory) &amp;&amp; $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension) &amp;&amp; popd</Command>
+      <Outputs>%(RootDir)%(Directory)%(Filename)_parser.h;%(RootDir)%(Directory)%(Filename)_parser.xsd;%(Outputs)</Outputs>
+      <AdditionalInputs>$(RS_TOOLSROOT)\bin\coding\python\parCodeGen.zip;%(AdditionalInputs)</AdditionalInputs>
+      <Message>Generating parser code... Command pushd %(RootDir)%(Directory)   $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension)   popd</Message>
+    </CustomBuild>
+    <CustomBuild Include="..\file\device_installer.psc">
+      <Command>pushd %(RootDir)%(Directory) &amp;&amp; $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension) &amp;&amp; popd</Command>
+      <Outputs>%(RootDir)%(Directory)%(Filename)_parser.h;%(RootDir)%(Directory)%(Filename)_parser.xsd;%(Outputs)</Outputs>
+      <AdditionalInputs>$(RS_TOOLSROOT)\bin\coding\python\parCodeGen.zip;%(AdditionalInputs)</AdditionalInputs>
+      <Message>Generating parser code... Command pushd %(RootDir)%(Directory)   $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension)   popd</Message>
+    </CustomBuild>
+    <CustomBuild Include="..\input\input_calibration.psc">
+      <Command>pushd %(RootDir)%(Directory) &amp;&amp; $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension) &amp;&amp; popd</Command>
+      <Outputs>%(RootDir)%(Directory)%(Filename)_parser.h;%(RootDir)%(Directory)%(Filename)_parser.xsd;%(RootDir)%(Directory)%(Filename).cpp;%(RootDir)%(Directory)%(Filename).h;%(Outputs)</Outputs>
+      <AdditionalInputs>$(RS_TOOLSROOT)\bin\coding\python\parCodeGen.zip;%(AdditionalInputs)</AdditionalInputs>
+      <Message>Generating parser code... Command pushd %(RootDir)%(Directory)   $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension)   popd</Message>
+    </CustomBuild>
+    <CustomBuild Include="..\input\mapper_defs.psc">
+      <Command>pushd %(RootDir)%(Directory) &amp;&amp; $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension) &amp;&amp; popd</Command>
+      <Outputs>%(RootDir)%(Directory)%(Filename)_parser.h;%(RootDir)%(Directory)%(Filename)_parser.xsd;%(RootDir)%(Directory)%(Filename).cpp;%(RootDir)%(Directory)%(Filename).h;%(Outputs)</Outputs>
+      <AdditionalInputs>$(RS_TOOLSROOT)\bin\coding\python\parCodeGen.zip;%(AdditionalInputs)</AdditionalInputs>
+      <Message>Generating parser code... Command pushd %(RootDir)%(Directory)   $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension)   popd</Message>
+    </CustomBuild>
+    <CustomBuild Include="..\parser\extstructure.psc">
+      <Command>pushd %(RootDir)%(Directory) &amp;&amp; $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension) &amp;&amp; popd</Command>
+      <Outputs>%(RootDir)%(Directory)%(Filename)_parser.h;%(RootDir)%(Directory)%(Filename)_parser.xsd;%(Outputs)</Outputs>
+      <AdditionalInputs>$(RS_TOOLSROOT)\bin\coding\python\parCodeGen.zip;%(AdditionalInputs)</AdditionalInputs>
+      <Message>Generating parser code... Command pushd %(RootDir)%(Directory)   $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension)   popd</Message>
+    </CustomBuild>
+    <CustomBuild Include="..\parsercore\attribute.psc">
+      <Command>pushd %(RootDir)%(Directory) &amp;&amp; $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension) &amp;&amp; popd</Command>
+      <Outputs>%(RootDir)%(Directory)%(Filename)_parser.h;%(RootDir)%(Directory)%(Filename)_parser.xsd;%(Outputs)</Outputs>
+      <AdditionalInputs>$(RS_TOOLSROOT)\bin\coding\python\parCodeGen.zip;%(AdditionalInputs)</AdditionalInputs>
+      <Message>Generating parser code... Command pushd %(RootDir)%(Directory)   $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension)   popd</Message>
+    </CustomBuild>
+    <CustomBuild Include="..\phbound\bound.psc">
+      <Command>pushd %(RootDir)%(Directory) &amp;&amp; $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension) &amp;&amp; popd</Command>
+      <Outputs>%(RootDir)%(Directory)%(Filename)_parser.h;%(RootDir)%(Directory)%(Filename)_parser.xsd;%(Outputs)</Outputs>
+      <AdditionalInputs>$(RS_TOOLSROOT)\bin\coding\python\parCodeGen.zip;%(AdditionalInputs)</AdditionalInputs>
+      <Message>Generating parser code... Command pushd %(RootDir)%(Directory)   $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension)   popd</Message>
+    </CustomBuild>
+    <CustomBuild Include="..\phbound\boundcapsule.psc">
+      <Command>pushd %(RootDir)%(Directory) &amp;&amp; $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension) &amp;&amp; popd</Command>
+      <Outputs>%(RootDir)%(Directory)%(Filename)_parser.h;%(RootDir)%(Directory)%(Filename)_parser.xsd;%(Outputs)</Outputs>
+      <AdditionalInputs>$(RS_TOOLSROOT)\bin\coding\python\parCodeGen.zip;%(AdditionalInputs)</AdditionalInputs>
+      <Message>Generating parser code... Command pushd %(RootDir)%(Directory)   $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension)   popd</Message>
+    </CustomBuild>
+    <CustomBuild Include="..\phbound\boundcomposite.psc">
+      <Command>pushd %(RootDir)%(Directory) &amp;&amp; $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension) &amp;&amp; popd</Command>
+      <Outputs>%(RootDir)%(Directory)%(Filename)_parser.h;%(RootDir)%(Directory)%(Filename)_parser.xsd;%(Outputs)</Outputs>
+      <AdditionalInputs>$(RS_TOOLSROOT)\bin\coding\python\parCodeGen.zip;%(AdditionalInputs)</AdditionalInputs>
+      <Message>Generating parser code... Command pushd %(RootDir)%(Directory)   $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension)   popd</Message>
+    </CustomBuild>
+    <CustomBuild Include="..\phbound\boundplane.psc">
+      <Command>pushd %(RootDir)%(Directory) &amp;&amp; $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension) &amp;&amp; popd</Command>
+      <Outputs>%(RootDir)%(Directory)%(Filename)_parser.h;%(RootDir)%(Directory)%(Filename)_parser.xsd;%(Outputs)</Outputs>
+      <AdditionalInputs>$(RS_TOOLSROOT)\bin\coding\python\parCodeGen.zip;%(AdditionalInputs)</AdditionalInputs>
+      <Message>Generating parser code... Command pushd %(RootDir)%(Directory)   $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension)   popd</Message>
+    </CustomBuild>
+    <CustomBuild Include="..\pheffects\tune.psc">
+      <Command>pushd %(RootDir)%(Directory) &amp;&amp; $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension) &amp;&amp; popd</Command>
+      <Outputs>%(RootDir)%(Directory)%(Filename)_parser.h;%(RootDir)%(Directory)%(Filename)_parser.xsd;%(Outputs)</Outputs>
+      <AdditionalInputs>$(RS_TOOLSROOT)\bin\coding\python\parCodeGen.zip;%(AdditionalInputs)</AdditionalInputs>
+      <Message>Generating parser code... Command pushd %(RootDir)%(Directory)   $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension)   popd</Message>
+    </CustomBuild>
+    <CustomBuild Include="..\pheffects\cloth_verlet.psc">
+      <Command>pushd %(RootDir)%(Directory) &amp;&amp; $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension) &amp;&amp; popd</Command>
+      <Outputs>%(RootDir)%(Directory)%(Filename)_parser.h;%(RootDir)%(Directory)%(Filename)_parser.xsd;%(Outputs)</Outputs>
+      <AdditionalInputs>$(RS_TOOLSROOT)\bin\coding\python\parCodeGen.zip;%(AdditionalInputs)</AdditionalInputs>
+      <Message>Generating parser code... Command pushd %(RootDir)%(Directory)   $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension)   popd</Message>
+    </CustomBuild>
+    <CustomBuild Include="..\pheffects\clothdata.psc">
+      <Command>pushd %(RootDir)%(Directory) &amp;&amp; $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension) &amp;&amp; popd</Command>
+      <Outputs>%(RootDir)%(Directory)%(Filename)_parser.h;%(RootDir)%(Directory)%(Filename)_parser.xsd;%(Outputs)</Outputs>
+      <AdditionalInputs>$(RS_TOOLSROOT)\bin\coding\python\parCodeGen.zip;%(AdditionalInputs)</AdditionalInputs>
+      <Message>Generating parser code... Command pushd %(RootDir)%(Directory)   $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension)   popd</Message>
+    </CustomBuild>
+    <CustomBuild Include="..\physics\debugplayback.psc">
+      <Command>pushd %(RootDir)%(Directory) &amp;&amp; $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension) &amp;&amp; popd</Command>
+      <Outputs>%(RootDir)%(Directory)%(Filename)_parser.h;%(RootDir)%(Directory)%(Filename)_parser.xsd;%(Outputs)</Outputs>
+      <AdditionalInputs>$(RS_TOOLSROOT)\bin\coding\python\parCodeGen.zip;%(AdditionalInputs)</AdditionalInputs>
+      <Message>Generating parser code... Command pushd %(RootDir)%(Directory)   $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension)   popd</Message>
+    </CustomBuild>
+    <CustomBuild Include="..\physics\debugevents.psc">
+      <Command>pushd %(RootDir)%(Directory) &amp;&amp; $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension) &amp;&amp; popd</Command>
+      <Outputs>%(RootDir)%(Directory)%(Filename)_parser.h;%(RootDir)%(Directory)%(Filename)_parser.xsd;%(Outputs)</Outputs>
+      <AdditionalInputs>$(RS_TOOLSROOT)\bin\coding\python\parCodeGen.zip;%(AdditionalInputs)</AdditionalInputs>
+      <Message>Generating parser code... Command pushd %(RootDir)%(Directory)   $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension)   popd</Message>
+    </CustomBuild>
+    <CustomBuild Include="..\physics\debugcontacts.psc">
+      <Command>pushd %(RootDir)%(Directory) &amp;&amp; $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension) &amp;&amp; popd</Command>
+      <Outputs>%(RootDir)%(Directory)%(Filename)_parser.h;%(RootDir)%(Directory)%(Filename)_parser.xsd;%(Outputs)</Outputs>
+      <AdditionalInputs>$(RS_TOOLSROOT)\bin\coding\python\parCodeGen.zip;%(AdditionalInputs)</AdditionalInputs>
+      <Message>Generating parser code... Command pushd %(RootDir)%(Directory)   $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension)   popd</Message>
+    </CustomBuild>
+    <CustomBuild Include="..\spatialdata\metadata.psc">
+      <Command>pushd %(RootDir)%(Directory) &amp;&amp; $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension) &amp;&amp; popd</Command>
+      <Outputs>%(RootDir)%(Directory)%(Filename)_parser.h;%(RootDir)%(Directory)%(Filename)_parser.xsd;%(Outputs)</Outputs>
+      <AdditionalInputs>$(RS_TOOLSROOT)\bin\coding\python\parCodeGen.zip;%(AdditionalInputs)</AdditionalInputs>
+      <Message>Generating parser code... Command pushd %(RootDir)%(Directory)   $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension)   popd</Message>
+    </CustomBuild>
+    <CustomBuild Include="..\spatialdata\grid2d.psc">
+      <Command>pushd %(RootDir)%(Directory) &amp;&amp; $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension) &amp;&amp; popd</Command>
+      <Outputs>%(RootDir)%(Directory)%(Filename)_parser.h;%(RootDir)%(Directory)%(Filename)_parser.xsd;%(Outputs)</Outputs>
+      <AdditionalInputs>$(RS_TOOLSROOT)\bin\coding\python\parCodeGen.zip;%(AdditionalInputs)</AdditionalInputs>
+      <Message>Generating parser code... Command pushd %(RootDir)%(Directory)   $(RS_TOOLSROOT)\bin\coding\python\parCodeGen.exe %(filename)%(extension)   popd</Message>
+    </CustomBuild>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ItemGroup />
+  <ImportGroup Label="ExtensionTargets" />
+</Project>

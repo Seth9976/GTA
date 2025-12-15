@@ -1,0 +1,18 @@
+/////////////////////////////////////////////////////////////////////////////////
+//
+// FILE    : uiScaling.cpp
+// PURPOSE : Header for some scaling functions we share across a few features
+//
+// AUTHOR  : james.strain
+// STARTED : January 2021
+//
+/////////////////////////////////////////////////////////////////////////////////
+#include "fwuiScaling.h"
+
+namespace rage
+{
+    namespace fwuiScaling
+    {
+        
+    }
+}

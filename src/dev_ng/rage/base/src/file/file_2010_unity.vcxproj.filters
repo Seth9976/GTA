@@ -1,0 +1,171 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Compression">
+      <UniqueIdentifier>{E63A9EBA-5BDF-8627-110B-45BE5BC4486A}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Devices\[Parser Files]">
+      <UniqueIdentifier>{0296D5F9-EACC-3368-04AE-5C13A1736095}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Devices">
+      <UniqueIdentifier>{CB8BAFEC-BBF2-F30B-7E1A-12A7CDA78523}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Savegame">
+      <UniqueIdentifier>{23F3DEAF-FA7B-AD9B-807E-872864A4775F}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="file_config.h" />
+    <ClInclude Include="asset.h" />
+    <ClInclude Include="stream.h" />
+    <ClInclude Include="winsock.h" />
+    <ClInclude Include="serialize.h" />
+    <ClInclude Include="token.h" />
+    <ClInclude Include="cachepartition.h" />
+    <ClInclude Include="diskcache.h" />
+    <ClInclude Include="embedded.h" />
+    <ClInclude Include="ftpserver.h" />
+    <ClInclude Include="asynchstream.h" />
+    <ClInclude Include="handle.h" />
+    <ClInclude Include="archive.h" />
+    <ClInclude Include="limits.h" />
+    <ClInclude Include="compress.h">
+      <Filter>Compression</Filter>
+    </ClInclude>
+    <ClInclude Include="decompress.h">
+      <Filter>Compression</Filter>
+    </ClInclude>
+    <ClInclude Include="ficompressiondata.h">
+      <Filter>Compression</Filter>
+    </ClInclude>
+    <ClInclude Include="compress_internal.h">
+      <Filter>Compression</Filter>
+    </ClInclude>
+    <ClInclude Include="device_relative.h">
+      <Filter>Devices</Filter>
+    </ClInclude>
+    <ClInclude Include="device.h">
+      <Filter>Devices</Filter>
+    </ClInclude>
+    <ClInclude Include="device_xcontent.h">
+      <Filter>Devices</Filter>
+    </ClInclude>
+    <ClInclude Include="device_installer.h">
+      <Filter>Devices</Filter>
+    </ClInclude>
+    <ClInclude Include="packfile_builder.h">
+      <Filter>Devices</Filter>
+    </ClInclude>
+    <ClInclude Include="packfile.h">
+      <Filter>Devices</Filter>
+    </ClInclude>
+    <ClInclude Include="zipfile.h">
+      <Filter>Devices</Filter>
+    </ClInclude>
+    <ClInclude Include="remote.h">
+      <Filter>Devices</Filter>
+    </ClInclude>
+    <ClInclude Include="tcpip.h">
+      <Filter>Devices</Filter>
+    </ClInclude>
+    <ClInclude Include="device_installer_parser.h">
+      <Filter>Devices\[Parser Files]</Filter>
+    </ClInclude>
+    <ClInclude Include="savegame.h">
+      <Filter>Savegame</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="asset.cpp" />
+    <ClCompile Include="stream.cpp" />
+    <ClCompile Include="winsock.cpp" />
+    <ClCompile Include="serialize.cpp" />
+    <ClCompile Include="token.cpp" />
+    <ClCompile Include="cachepartition.cpp" />
+    <ClCompile Include="diskcache.cpp" />
+    <ClCompile Include="embedded.cpp" />
+    <ClCompile Include="ftpserver.cpp" />
+    <ClCompile Include="asynchstream.cpp" />
+    <ClCompile Include="streambuffers.cpp" />
+    <ClCompile Include="ficompress.cpp">
+      <Filter>Compression</Filter>
+    </ClCompile>
+    <ClCompile Include="decompress.cpp">
+      <Filter>Compression</Filter>
+    </ClCompile>
+    <ClCompile Include="ficompressiondata.cpp">
+      <Filter>Compression</Filter>
+    </ClCompile>
+    <ClCompile Include="device_relative.cpp">
+      <Filter>Devices</Filter>
+    </ClCompile>
+    <ClCompile Include="device_win32.cpp">
+      <Filter>Devices</Filter>
+    </ClCompile>
+    <ClCompile Include="device_psn.cpp">
+      <Filter>Devices</Filter>
+    </ClCompile>
+    <ClCompile Include="device_psp2.cpp">
+      <Filter>Devices</Filter>
+    </ClCompile>
+    <ClCompile Include="device_common.cpp">
+      <Filter>Devices</Filter>
+    </ClCompile>
+    <ClCompile Include="device_xcontent.cpp">
+      <Filter>Devices</Filter>
+    </ClCompile>
+    <ClCompile Include="device_installer.cpp">
+      <Filter>Devices</Filter>
+    </ClCompile>
+    <ClCompile Include="packfile.cpp">
+      <Filter>Devices</Filter>
+    </ClCompile>
+    <ClCompile Include="packfile_tool.cpp">
+      <Filter>Devices</Filter>
+    </ClCompile>
+    <ClCompile Include="packfile_builder.cpp">
+      <Filter>Devices</Filter>
+    </ClCompile>
+    <ClCompile Include="zipfile.cpp">
+      <Filter>Devices</Filter>
+    </ClCompile>
+    <ClCompile Include="remote.cpp">
+      <Filter>Devices</Filter>
+    </ClCompile>
+    <ClCompile Include="tcpip_win32.cpp">
+      <Filter>Devices</Filter>
+    </ClCompile>
+    <ClCompile Include="tcpip_psn.cpp">
+      <Filter>Devices</Filter>
+    </ClCompile>
+    <ClCompile Include="tcpip_psp2.cpp">
+      <Filter>Devices</Filter>
+    </ClCompile>
+    <ClCompile Include="tcpip_common.cpp">
+      <Filter>Devices</Filter>
+    </ClCompile>
+    <ClCompile Include="savegame_xenon.cpp">
+      <Filter>Savegame</Filter>
+    </ClCompile>
+    <ClCompile Include="savegame_dummy.cpp">
+      <Filter>Savegame</Filter>
+    </ClCompile>
+    <ClCompile Include="savegame_psn.cpp">
+      <Filter>Savegame</Filter>
+    </ClCompile>
+    <ClCompile Include="savegame_pc.cpp">
+      <Filter>Savegame</Filter>
+    </ClCompile>
+    <ClCompile Include="dummy_titleid.cpp">
+      <Filter>Savegame</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="device_installer.psc">
+      <Filter>Devices</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="file.dtx" />
+  </ItemGroup>
+</Project>

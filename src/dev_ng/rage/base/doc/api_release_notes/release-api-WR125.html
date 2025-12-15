@@ -1,0 +1,35 @@
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>The user of navBuildCoverVisibilityPointIteratorMesh now has to supply a grid spacing value in the constructor, and some cover-building-related classes moved to new header files.<br><br>
+</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added phInst::DoCollision() for aborting collisions at a very early stage.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Renamed navBuildCoverSettingsGlobal::GetCoverTuning() to GetCoverSettings(), to better match how the files and classes are named, and moved some constants out from the navBuildCoverLocationTypes namespace.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>- <code>awAlllocator::GetCurve(), GetCV(), and GetKnot()</code> return references instead of pointers<br>- renamed <code>awAllocator::CountUsedCurves(),CountUsedCVs(),CountUsedKnots()</code> to <code>GetUsedCurvesCount(),GetUsedCVsCount(), and GetUsedKnotsCount()</code> to be consistent with RAGE coding standards</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>- added <code>rmwCurveManager::GetCurves()</code></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added phInst::PreImpactCheck().<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>ForAll callback type changed from <br><br>	typedef bool (*DictionaryCB)(_T&, void* data);<br><br>to<br><br>	typedef bool (*DictionaryCB)(_T&, u32, void* data);<br></p>
+<!--END_BLOCK:API CHANGES-->

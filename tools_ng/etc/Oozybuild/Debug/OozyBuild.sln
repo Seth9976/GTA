@@ -1,0 +1,57 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.30204.135
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{911E67C6-3D85-4FCE-B560-20A9C3E3FF48}") = "OozyBuild", "OozyBuild.exe", "{B31CA1CD-843C-4F48-A6EA-173B57645EC0}"
+	ProjectSection(DebuggerProjectSystem) = preProject
+		PortSupplier = 00000000-0000-0000-0000-000000000000
+		Executable = X:\gta5\tools_ng\bin\gen9\OozyBuild\OozyBuild.exe
+		RemoteMachine = 127.0.0.1
+		StartingDirectory = X:\gta5\tools_ng\bin\gen9\OozyBuild
+		Arguments = -continuousD=dnd_gta5_ci -testD -RunNightbuildNowD
+		Environment = Default
+		LaunchingEngine = 00000000-0000-0000-0000-000000000000
+		UseLegacyDebugEngines = No
+		LaunchSQLEngine = No
+		AttachLaunchAction = No
+		IORedirection = Auto
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{172032DF-D384-42CE-885B-E6D98818C5FD}"
+	ProjectSection(SolutionItems) = preProject
+		%APPDATA%\RuffianGames\JimBuild.xml = %APPDATA%\RuffianGames\JimBuild.xml
+		..\p4.ini = ..\p4.ini
+		..\slack.ini = ..\slack.ini
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Debug", "Debug.csproj", "{35A74002-68CB-4C14-8285-0755F1C3A649}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Debug|x64 = Debug|x64
+		Release|Any CPU = Release|Any CPU
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B31CA1CD-843C-4F48-A6EA-173B57645EC0}.Debug|Any CPU.ActiveCfg = Release|x64
+		{B31CA1CD-843C-4F48-A6EA-173B57645EC0}.Debug|x64.ActiveCfg = Release|x64
+		{B31CA1CD-843C-4F48-A6EA-173B57645EC0}.Release|Any CPU.ActiveCfg = Release|x64
+		{B31CA1CD-843C-4F48-A6EA-173B57645EC0}.Release|x64.ActiveCfg = Release|x64
+		{35A74002-68CB-4C14-8285-0755F1C3A649}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{35A74002-68CB-4C14-8285-0755F1C3A649}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{35A74002-68CB-4C14-8285-0755F1C3A649}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{35A74002-68CB-4C14-8285-0755F1C3A649}.Debug|x64.Build.0 = Debug|Any CPU
+		{35A74002-68CB-4C14-8285-0755F1C3A649}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{35A74002-68CB-4C14-8285-0755F1C3A649}.Release|Any CPU.Build.0 = Release|Any CPU
+		{35A74002-68CB-4C14-8285-0755F1C3A649}.Release|x64.ActiveCfg = Release|Any CPU
+		{35A74002-68CB-4C14-8285-0755F1C3A649}.Release|x64.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {AF68945F-AC6E-463B-B18D-46EFC96A00E2}
+	EndGlobalSection
+EndGlobal

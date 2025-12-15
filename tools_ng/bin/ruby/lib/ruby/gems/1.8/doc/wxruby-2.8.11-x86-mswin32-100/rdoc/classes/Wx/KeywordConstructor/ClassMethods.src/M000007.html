@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!DOCTYPE html 
+     PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+     "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html>
+<head>
+  <title>wx_ctor_params (Wx::KeywordConstructor::ClassMethods)</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+  <link rel="stylesheet" href="../../../.././rdoc-style.css" type="text/css" media="screen" />
+</head>
+<body class="standalone-code">
+  <pre><span class="ruby-comment cmt"># File lib/wx/keyword_ctors.rb, line 123</span>
+      <span class="ruby-keyword kw">def</span> <span class="ruby-identifier">wx_ctor_params</span>(<span class="ruby-operator">*</span><span class="ruby-identifier">params</span>)
+        <span class="ruby-keyword kw">self</span>.<span class="ruby-identifier">param_spec</span> <span class="ruby-operator">+=</span> <span class="ruby-identifier">params</span>.<span class="ruby-identifier">map</span> <span class="ruby-keyword kw">do</span> <span class="ruby-operator">|</span> <span class="ruby-identifier">param</span> <span class="ruby-operator">|</span>
+          <span class="ruby-identifier">param</span>.<span class="ruby-identifier">kind_of?</span>(<span class="ruby-constant">Hash</span>) <span class="ruby-operator">?</span> 
+            <span class="ruby-constant">Parameter</span>[ <span class="ruby-identifier">param</span>.<span class="ruby-identifier">keys</span>.<span class="ruby-identifier">first</span>, <span class="ruby-identifier">param</span>.<span class="ruby-identifier">values</span>.<span class="ruby-identifier">first</span> ] <span class="ruby-operator">:</span> 
+            <span class="ruby-constant">Parameter</span>[ <span class="ruby-identifier">param</span>, <span class="ruby-constant">STANDARD_DEFAULTS</span>[<span class="ruby-identifier">param</span>] ]
+        <span class="ruby-keyword kw">end</span>
+      <span class="ruby-keyword kw">end</span></pre>
+</body>
+</html>

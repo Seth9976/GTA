@@ -1,0 +1,335 @@
+//
+// vfx/decal/decaldamage.job
+//
+// Copyright (C) 2013-2013 Rockstar Games.  All Rights Reserved.
+//
+
+#if !__TOOL && !__RESOURCECOMPILER
+
+#define ENTRYPOINT          DecalDamage
+#define PASS_SPURS_ARGS     0
+
+// includes (lv2)
+#include <sys/sys_fixed_addr.h>
+
+// includes (rage)
+#include "grcore/edge_vehicledamage.h"
+#include "system/dma.h"
+#include "system/memops.h"
+#include "system/nelem.h"
+#include "system/task_spu.h"
+#include "vectormath/vectormath.h"
+
+// includes (framework)
+#include "fwsys/glue.h"
+#include "vfx/channel.h"
+#include "vfx/slistitor.h"
+#include "vfx/decal/decalbucket.h"
+#include "vfx/decal/decaldamagetaskdesc.h"
+#include "vfx/decal/decaldmahelpers.h"
+#include "vfx/decal/decalinst.h"
+#include "vfx/decal/decalminiidxbuf.h"
+#include "vfx/decal/decalvertex.h"
+#include "vfx/decal/decalvertexcache.h"
+
+// THIS IS REALLY BAD.  WE ARE INCLUDING GAMEPLAY CODE FROM INSIDE OF RAGE.
+// includes (game)
+#include "../../../../../game/shader_source/vehicles/vehicle_common_values.h"
+
+CompileTimeAssert(DMATAG_BLOCKING == 0);
+#define DMATAG_GET_BUCKET   (1)
+#define DMATAG_GET_INST     (2)
+#define DMATAG_GET_INVTX0   (3)
+#define DMATAG_GET_INVTX1   (4)
+#define DMATAG_GET_INVTX2   (5)
+#define DMATAG_GET_TEX      (6)
+#define DMATAG_GET_MIB      (7)
+#define DMATAG_PUT_OFFSETS  (8)
+
+
+namespace rage
+{
+
+	///////////////////////////////////////////////////////////////////////////
+	//  VertexDamager
+	///////////////////////////////////////////////////////////////////////////
+
+	class VertexDamager
+	{
+	public:
+
+		///////////////////////////////////////////////////////////////////////
+		//  CTOR
+		///////////////////////////////////////////////////////////////////////
+
+		VertexDamager(u32 *outputVertexArray, const void *damageTexEa, float damageTexOffsetX, float damageTexOffsetY, float damageTexOffsetZ, ScalarV_In posScale, float boundRadius)
+			: m_posScale(posScale)
+			, m_boundRadius(boundRadius)
+			, m_damageTexOffsetX(damageTexOffsetX)
+			, m_damageTexOffsetY(damageTexOffsetY)
+			, m_damageTexOffsetZ(damageTexOffsetZ)
+			, m_outputVertexArray(outputVertexArray)
+			, m_numBuffered(0)
+		{
+			sysDmaLargeGet(m_damageTex, (u32)damageTexEa, TEX_SIZE, DMATAG_GET_TEX);
+		}
+
+
+		///////////////////////////////////////////////////////////////////////
+		//  DTOR
+		///////////////////////////////////////////////////////////////////////
+
+		~VertexDamager()
+		{
+			FlushVertices();
+			sysDmaWaitTagStatusAll(1<<DMATAG_PUT_OFFSETS);
+		}
+
+
+		///////////////////////////////////////////////////////////////////////
+		//  AddVertex
+		///////////////////////////////////////////////////////////////////////
+
+		void AddVertex(unsigned idx, Vec3V_In pos, ScalarV_In damageScale)
+		{
+			unsigned numBuffered = m_numBuffered;
+			decalAssert(numBuffered < MAX_BUFFERED);
+			m_bufPos[numBuffered] = pos.GetIntrin128();
+			m_bufDmgScale[numBuffered] = damageScale.GetIntrin128();
+			m_idx[numBuffered] = idx;
+			m_numBuffered = ++numBuffered;
+			if (Unlikely(numBuffered == MAX_BUFFERED))
+			{
+				FlushVertices();
+			}
+		}
+
+
+	private:
+
+		enum { TEX_SIZE = GTA_VEHICLE_DAMAGE_TEXTURE_SIZE * GTA_VEHICLE_DAMAGE_TEXTURE_SIZE * 3 };   // 48KB
+		u8 m_damageTex[TEX_SIZE] ALIGNED(128);
+
+		ScalarV m_posScale;
+		float m_boundRadius;
+		float m_damageTexOffsetX, m_damageTexOffsetY, m_damageTexOffsetZ;
+		u32 *m_outputVertexArray;
+
+		enum { MAX_BUFFERED = 128 };
+		Vec::Vector_4V m_bufPos[MAX_BUFFERED];
+		Vec::Vector_4V m_damagedPos[MAX_BUFFERED];
+		Vec::Vector_4V m_bufDmgScale[MAX_BUFFERED];
+		u16 m_idx[MAX_BUFFERED];
+		unsigned m_numBuffered;
+
+
+		///////////////////////////////////////////////////////////////////////
+		//  FlushVertices
+		///////////////////////////////////////////////////////////////////////
+
+		void FlushVertices()
+		{
+			using namespace Vec;
+
+			// Note that we still need to wait on DMATAG_GET_TEX even if
+			// m_numBuffered is zero, since we may be being called via the dtor.
+			// May as well wait on DMATAG_PUT_OFFSETS in the same channel
+			// command.
+			sysDmaWaitTagStatusAll((1<<DMATAG_GET_TEX) | (1<<DMATAG_PUT_OFFSETS));
+
+			const unsigned numBuffered = m_numBuffered;
+			if (Likely(numBuffered))
+			{
+				m_numBuffered = 0;
+
+				sysMemCpy(m_damagedPos, m_bufPos, numBuffered*16);
+
+				vec_float4 *const pNorm = NULL;
+				vec_float4 *const pDiffuse = NULL;
+				ApplyVehicleDamage((vec_float4*)m_damagedPos, pNorm, pDiffuse, numBuffered, m_damageTex, m_damageTexOffsetX, m_damageTexOffsetY, m_damageTexOffsetZ, m_boundRadius);
+
+				u32 *const outputVertexArray = m_outputVertexArray;
+
+				// Duplicate the last few entries so that we can unroll the loop
+				CompileTimeAssert((MAX_BUFFERED&3) == 0);
+				const unsigned lastUnique = numBuffered-1;
+				for (unsigned last=lastUnique+1; last&3; ++last)
+				{
+					m_damagedPos[last]  = m_damagedPos[lastUnique];
+					m_bufPos[last]      = m_bufPos[lastUnique];
+					m_bufDmgScale[last] = m_bufDmgScale[lastUnique];
+					m_idx[last]         = m_idx[lastUnique];
+				}
+
+				for (unsigned i=0; i<numBuffered; i+=4)
+				{
+					const unsigned i0 = i;
+					const unsigned i1 = i+1;
+					const unsigned i2 = i+2;
+					const unsigned i3 = i+3;
+
+					Vector_4V d0 = m_damagedPos[i0];
+					Vector_4V d1 = m_damagedPos[i1];
+					Vector_4V d2 = m_damagedPos[i2];
+					Vector_4V d3 = m_damagedPos[i3];
+
+					Vector_4V u0 = m_bufPos[i0];
+					Vector_4V u1 = m_bufPos[i1];
+					Vector_4V u2 = m_bufPos[i2];
+					Vector_4V u3 = m_bufPos[i3];
+
+					Vector_4V s0 = m_bufDmgScale[i0];
+					Vector_4V s1 = m_bufDmgScale[i1];
+					Vector_4V s2 = m_bufDmgScale[i2];
+					Vector_4V s3 = m_bufDmgScale[i3];
+
+					d0 = V4Scale(V4Subtract(d0, u0), s0);
+					d1 = V4Scale(V4Subtract(d1, u1), s1);
+					d2 = V4Scale(V4Subtract(d2, u2), s2);
+					d3 = V4Scale(V4Subtract(d3, u3), s3);
+
+					d0 = V4SplatX(V4PackNormFloats_11_11_10(d0));
+					d1 = V4SplatX(V4PackNormFloats_11_11_10(d1));
+					d2 = V4SplatX(V4PackNormFloats_11_11_10(d2));
+					d3 = V4SplatX(V4PackNormFloats_11_11_10(d3));
+
+					m_damagedPos[i0] = d0;
+					m_damagedPos[i1] = d1;
+					m_damagedPos[i2] = d2;
+					m_damagedPos[i3] = d3;
+
+					const u32 ea0 = (u32)(outputVertexArray + m_idx[i0]);
+					const u32 ea1 = (u32)(outputVertexArray + m_idx[i1]);
+					const u32 ea2 = (u32)(outputVertexArray + m_idx[i2]);
+					const u32 ea3 = (u32)(outputVertexArray + m_idx[i3]);
+
+					sysDmaSmallPut((char*)&m_damagedPos[i0]+(ea0&15), ea0, 4, DMATAG_PUT_OFFSETS);
+					sysDmaSmallPut((char*)&m_damagedPos[i1]+(ea1&15), ea1, 4, DMATAG_PUT_OFFSETS);
+					sysDmaSmallPut((char*)&m_damagedPos[i2]+(ea2&15), ea2, 4, DMATAG_PUT_OFFSETS);
+					sysDmaSmallPut((char*)&m_damagedPos[i3]+(ea3&15), ea3, 4, DMATAG_PUT_OFFSETS);
+				}
+			}
+		}
+	};
+
+}
+// namespace rage
+
+
+///////////////////////////////////////////////////////////////////////////////
+//  DecalDamage
+///////////////////////////////////////////////////////////////////////////////
+
+void DecalDamage(rage::sysTaskParameters &params)
+{
+	using namespace rage;
+	using namespace Vec;
+
+ 	decalDamageTaskDesc *const desc = (decalDamageTaskDesc*)params.Input.Data;
+
+	const bool initialPrefetch = 0;
+	decalVertexCache vtxCache(desc->inputVertexArray, sizeof(*(desc->inputVertexArray)), DMATAG_GET_INVTX0, initialPrefetch);
+
+	u32 *const outputVertexArray = desc->outputVertexArray;
+
+	const decalMiniIdxBuf *const mibBase = desc->mibs;
+	const decalMiniIdxBufSListPtrConverter mibConv(mibBase);
+
+	const ScalarV modelSpaceOffsetUnits(desc->modelSpaceOffsetUnits);
+
+	// Iterate over each of the bucket lists, one per render pass
+	for (unsigned pass=0; pass<NELEM(desc->buckets); ++pass)
+	{
+		// Iterate over each bucket in the list for this pass
+		SLIST_CONST_ITOR(decalBucket, bucketItor, (desc->buckets[pass], DMATAG_GET_BUCKET));
+		const decalBucket *bucket;
+		while ((bucket=bucketItor.Ptr()) != NULL)
+		{
+			// Skip bucket if there is no vehicle damage
+			const fwTexturePayload *const texPayloadEa = bucket->GetVehDamage();
+			if (Likely(!texPayloadEa))
+			{
+				continue;
+			}
+			BLOCKING_DMA_GET(fwTexturePayload, texPayload, texPayloadEa);
+			const void *const texEa = texPayload->AcquireBasePtr(grcsRead);
+			if (Unlikely(!texEa))
+			{
+				continue;
+			}
+
+			// Initialize the vehicle damage
+			const ScalarV posScale = bucket->GetPosScale();
+			const Vec3V msOffsetFlt = bucket->GetModelSpaceOffsetInt() * modelSpaceOffsetUnits;
+			const float dmgRadius = bucket->GetDamageRadius();
+			// Scoped here to ensure that the VertexDamager dtor is called
+			// _before_ fwTexturePayload::ReleaseBasePtr().
+			{
+				// TODO: extract correct bone offsets for vehicle mods
+				VertexDamager damager(outputVertexArray, texEa, 0.0f, 0.0f, 0.0f, posScale, dmgRadius);
+
+				// Iterate over each decal instance in this bucket
+				SLIST_CONST_ITOR(decalInst, instItor, (bucket->GetInstListHead(), DMATAG_GET_INST));
+				const decalInst *inst;
+				while ((inst=instItor.Ptr()) != NULL)
+				{
+					SLIST_CONST_ITOR(decalMiniIdxBuf, mibItor, (decalMiniIdxBuf::GetPtr(mibBase, inst->GetMibs()), DMATAG_GET_MIB, mibConv));
+					const decalMiniIdxBuf *mib;
+					while ((mib=mibItor.Ptr()) != NULL)
+					{
+						const unsigned numIdxs = mib->GetNumTris() * 3;
+						decalAssert(numIdxs);
+						unsigned idxIdx = 0;
+						do
+						{
+							const unsigned idx0 = mib->m_idx[idxIdx + 0];
+							const unsigned idx1 = mib->m_idx[idxIdx + 1];
+							const unsigned idx2 = mib->m_idx[idxIdx + 2];
+
+							// Prefetch all three vertices up front
+							vtxCache.Prefetch(idx0);
+							vtxCache.Prefetch(idx1);
+							vtxCache.Prefetch(idx2);
+
+							// Extract relevant stuff out of the vertices.
+							// Process one vertex at a time, as the
+							// decalVertexCache::Get() calls will block on the
+							// corresponding mfc get.  (ie, don't reorder this
+							// code to do the three Get()s, then the three
+							// GetPos()s, etc, just to look nicer).
+#							define PROCESS_VERTEX(N)                           \
+								const decalVtx *const vtx##N = (decalVtx*)vtxCache.Get(idx##N); \
+								const Vec3V pos##N = vtx##N->GetPos(posScale, msOffsetFlt); \
+								const ScalarV damageScale##N = vtx##N->GetVehicleDamageScale(); \
+								damager.AddVertex(idx##N, pos##N, damageScale##N)
+							PROCESS_VERTEX(0);
+							PROCESS_VERTEX(1);
+							PROCESS_VERTEX(2);
+#							undef PROCESS_VERTEX
+
+							idxIdx += 3;
+						}
+						while (Likely(idxIdx < numIdxs));
+					}
+				}
+			}
+
+			texPayload->ReleaseBasePtr();
+		}
+	}
+
+	// The output vertex array is in RSX local, as is the label that the RSX is
+	// blocked on.  So there is no need to do a get to synchronize.  A fenced
+	// put on the same tag (DMATAG_PUT_OFFSETS) is sufficient.  If the output
+	// vertex array was moved to XDR, then a get from XDR would be required.
+	decalAssert((u32)outputVertexArray - RSX_FB_BASE_ADDR < 0x10000000);
+	// Note that labels are always on a 16-byte boundary.  So no need to splat
+	// the sequence number.
+	qword labelLs = si_from_uint(desc->seqNum);
+	const u32 labelEa = (u32)desc->rsxWaitLabel;
+	decalAssert((labelEa&15) == 0);
+	sysDmaSmallPutfAndWait((char*)&labelLs, labelEa, 4, DMATAG_PUT_OFFSETS);
+}
+
+
+#endif // !__TOOL && !__RESOURCECOMPILER

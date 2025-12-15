@@ -1,0 +1,17 @@
+Solution makeposedb { 
+
+	Include %RS_TOOLSROOT%\etc\projgen\rageTools.slnTargets
+	Include %RS_TOOLSROOT%\etc\projgen\rageTools.slnRules
+
+	Projects { 
+		makeposedb makeposedb { 
+			Dependencies { 
+				crposedb %RAGE_DIR%\suite\src\crposedb\crposedb
+				RageCore %RAGE_DIR%\base\src\vcproj\RageCore\RageCore 
+				RageCreature %RAGE_DIR%\base\src\vcproj\RageCreature\RageCreature 
+				RageGraphics %RAGE_DIR%\base\src\vcproj\RageGraphics\RageGraphics 
+				RageSuiteCreature %RAGE_DIR%\suite\src\vcproj\RageSuiteCreature\RageSuiteCreature 
+			} 
+		} 
+	} 
+} 

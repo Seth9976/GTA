@@ -1,0 +1,49 @@
+Project grass
+
+IncludePath $(RAGE_DIR)\base\src
+
+Files {
+	manager.cpp
+	manager.h
+	field.cpp
+	field.h
+	fieldfactory.cpp
+	fieldfactory.h
+	patch.cpp
+	patch.h
+	rage_grasscommon.h
+	staticparticles.cpp
+	staticparticles.h
+	wind.cpp
+	wind.h
+	Folder EmbeddedShaders {
+		embedded_rage_grass_animation_fxl_final.h
+		embedded_rage_grass_animation_psn.h
+		embedded_rage_grass_animation_win32_30.h
+		embedded_rage_grass_fxl_final.h
+		embedded_rage_grass_psn.h
+		embedded_rage_grass_pushable_fxl_final.h
+		embedded_rage_grass_pushable_psn.h
+		embedded_rage_grass_pushable_win32_30.h
+		embedded_rage_grass_rain_fxl_final.h
+		embedded_rage_grass_rain_psn.h
+		embedded_rage_grass_rain_win32_30.h
+		embedded_rage_grass_win32_30.h
+	}
+}
+
+Custom {
+	rage_grass.fx
+	rage_grass_animation.fx
+	rage_grass_pushable.fx
+	rage_grass_rain.fx
+	rage_grasshigh.frag
+	rage_grasslow.frag
+	rage_grasshigh.job
+	rage_grasslow.job
+}
+
+Parse {
+	patch
+	staticparticles
+}

@@ -1,0 +1,5 @@
+﻿@helper foo() {}
+
+@helper AddClass(String CurrentUrl, String ClassName) {
+    @((@CurrentUrl == @Request.Url.AbsolutePath) ? @ClassName : "")
+}

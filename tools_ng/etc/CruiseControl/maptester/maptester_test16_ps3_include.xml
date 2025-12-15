@@ -1,0 +1,32 @@
+<cb:scope xmlns:cb="urn:ccnet.config.builder" 
+	  grid_size = "500" inc = "$(RS_TOOLSCONFIG)\CruiseControl\maptester\maptester_ps3_include.xml">
+
+	<cb:scope sy="-4000" ey="-1000">
+		<cb:scope sx="-3500" ex="-1500"><cb:include href="$(inc)"/></cb:scope>
+		<cb:scope sx="-1500" ex="500"><cb:include href="$(inc)"/></cb:scope>
+		<cb:scope sx="500"   ex="2500"><cb:include href="$(inc)"/></cb:scope>
+		<cb:scope sx="2500"  ex="4500"><cb:include href="$(inc)"/></cb:scope>
+	</cb:scope>
+
+	<cb:scope sy="-1000" ey="2000">
+		<cb:scope sx="-3500" ex="-1500"><cb:include href="$(inc)"/></cb:scope>
+		<cb:scope sx="-1500" ex="500"><cb:include href="$(inc)"/></cb:scope>
+		<cb:scope sx="500"   ex="2500"><cb:include href="$(inc)"/></cb:scope>
+		<cb:scope sx="2500"  ex="4500"><cb:include href="$(inc)"/></cb:scope>
+	</cb:scope>
+
+	<cb:scope sy="2000" ey="5000">
+		<cb:scope sx="-3500" ex="-1500"><cb:include href="$(inc)"/></cb:scope>
+		<cb:scope sx="-1500" ex="500"><cb:include href="$(inc)"/></cb:scope>
+		<cb:scope sx="500"   ex="2500"><cb:include href="$(inc)"/></cb:scope>
+		<cb:scope sx="2500"  ex="4500"><cb:include href="$(inc)"/></cb:scope>
+	</cb:scope>
+
+	<cb:scope sy="5000" ey="7500">
+		<cb:scope sx="-3500" ex="-1500"><cb:include href="$(inc)"/></cb:scope>
+		<cb:scope sx="-1500" ex="500"><cb:include href="$(inc)"/></cb:scope>
+		<cb:scope sx="500"   ex="2500"><cb:include href="$(inc)"/></cb:scope>
+		<cb:scope sx="2500"  ex="4500"><cb:include href="$(inc)"/></cb:scope>
+	</cb:scope>		
+
+</cb:scope>	

@@ -1,0 +1,554 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR236 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.2900.3132" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Michael Erickson<BR><B>Sent:</B> Friday, July 06, 2007 2:26 
+PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> RAGE 
+- WR236 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P><FONT face="Times New Roman">RAGE users,</FONT> </P>
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the WR236 release of RAGE.&nbsp; 
+</FONT><BR><FONT face="Times New Roman" color=#000000>This list is intended to 
+capture changes that end-users of Rage should be aware of – e.g. changes to 
+</FONT><BR><FONT face="Times New Roman" color=#000000>API, functionality, module 
+structure, resource versions, command-lines, code semantics, supported external 
+tools,</FONT><FONT face="Times New Roman" color=#0000ff></FONT> <FONT 
+face="Times New Roman" color=#000000>etc.&nbsp; </FONT></P>
+<P><FONT 
+face="Times New Roman">_____________________________________________</FONT> </P>
+<P><B><FONT face=Arial color=#0000ff>Miscellaneous</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([106377]&nbsp; system)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Suggestion from Colin H @ Sony - use lv2 
+    event queues to signal job completion. They really do work from SPURS jobs. 
+    Structurally, the only thing that's really changed under the hood is that 
+    instead of polling a completion flag and then sleeping for 30us if it wasn't 
+    ready yet, we now poll and then block on a shared condition object. That 
+    condition object signals all blocked threads every time any job completes. 
+    There typically aren't many threads blocked on jobs finishing, so it's 
+    easier to just wake them all up instead of trying to figure out which thread 
+    "owned" the job handle. (And we currently don't require the same thread that 
+    created the job to be the one that ultimately waits on it, although that 
+    wouldn't be too onerous). </FONT>
+    <LI><FONT face="Times New Roman">This will helpfully improve performance of 
+    the motiontree scheduler under heavy load. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([106381]&nbsp; doc 
+  overview_helpgenerator bin templates docqa HelpGenerator HelpGeneratorCore 
+  HelpGeneratorUI)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">NEW FEATURES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Unified Help. With Override Output 
+      Directory checked, all Source Directory Trees are unified into one set of 
+      help files. With it unchecked, a set of unified help files is created for 
+      each Tree. In this case, you lose the connection between base, script, and 
+      suite, unless you generate Help2 files and then Install them. </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman">* All Rage documentation will be 
+        generated using this feature because it creates a much smaller number of 
+        files, and provides for cross-referencing of all symbols. 
+      </FONT></LI></UL></LI></UL>
+    <LI><B><FONT face="Times New Roman">USER INTERFACE CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added<I> Master Dox Template File</I> 
+      option </FONT>
+      <LI><FONT face="Times New Roman">Added</FONT><I> <FONT 
+      face="Times New Roman">Unified Help Files</FONT></I><FONT 
+      face="Times New Roman"> option </FONT>
+      <LI><FONT face="Times New Roman">Moved some settings around. </FONT>
+      <LI><FONT face="Times New Roman">The Hxa Attribute group is now 
+      the</FONT><I> <FONT face="Times New Roman">Company Filter</FONT></I><FONT 
+      face="Times New Roman"> and</FONT><I> <FONT face="Times New Roman">Project 
+      Filter groups</FONT></I><FONT face="Times New Roman">. </FONT>
+      <LI><FONT face="Times New Roman">Added</FONT><I> <FONT 
+      face="Times New Roman">Show When Finished</FONT></I><FONT 
+      face="Times New Roman"> option to attempt to open the Help file after it's 
+      been built. </FONT>
+      <LI><FONT face="Times New Roman">In docqa, changed</FONT><I> <FONT 
+      face="Times New Roman">/out_dir</FONT></I><FONT face="Times New Roman"> 
+      command line parameter to</FONT><I> <FONT 
+      face="Times New Roman">/out_file</FONT></I><FONT face="Times New Roman">, 
+      in case I want to feed it to docqagui at some point in the future. </FONT>
+      <LI><FONT face="Times New Roman">In docqa, changed</FONT><I> <FONT 
+      face="Times New Roman">/created_help2_dir</FONT></I><FONT 
+      face="Times New Roman"> command line parameter to</FONT><I> <FONT 
+      face="Times New Roman">/created_dir</FONT></I><FONT 
+      face="Times New Roman"> </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">BUGS FIXED</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">The Help 2 Registration did not produce 
+      help that is properly filtered, grouped, and searchable. </FONT>
+      <LI><FONT face="Times New Roman">In docqa, the Possible Stray Topic 
+      extraction didn't allow for spaces in the Title. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">MISC</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Updated the col_hierarchy.txt files and 
+      are using those to determine the Unified Help TOC layout. </FONT>
+      <LI><FONT face="Times New Roman">In docqa, the HxT is optional. That way I 
+      can generate .chm instead. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">TESTABLES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">F1 and Dynamic Help in Visual Studio 
+      don't quite work correctly.</FONT> 
+      <LI><FONT face="Times New Roman">The Chm Help Compiler cannot handle 
+      combing base, script AND suite into a single unified help file, so for now 
+      it is split by tree and copied to the output directory specified by the 
+      Override Output Directory option.</FONT> <BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>ATL</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([106124]&nbsp; atl system) Added sysMemZero, 
+  a new way to quickly zero small arrays of size known at compile time. This 
+  comes from an idea by Ryan Mack to speed up initialization of atFixedBitSets. 
+  This simple but clever idea allows arrays of up to to 64 bytes to be 
+  initialized by an unrolled loop. Future idea: use VMX instructions to do this 
+  faster. </FONT><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Graphics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([105863]&nbsp; grcore)</FONT> 
+  <FONT face="Times New Roman">Added support for 2 sided stencil</FONT> 
+  <LI><FONT face="Times New Roman">(rage submit: [106107]&nbsp; sample_creature 
+  sample_rmcore creature grcore grmodel rmcore shaderlib RageGraphics 
+  RagePhysics )</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Lots of changes here. </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Draw entry points reworked to no longer 
+      accept crSkeleton's. Accepts a grmMatrixSet now instead, which is expected 
+      to be persistent until the GPU actually reads the matrices. You create a 
+      grmMatrixSet from a crSkeleton and call Update with the crSkeleton </FONT>
+      <LI><FONT face="Times New Roman">Vertex buffer skinning resurrected on 
+      Xenon. Not the performance win I'd expected so it's disabled for now. 
+      </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">Checked several fragment-related testers 
+    and wilderness demo. Fragment breaking code needs some love, and I'm not 
+    sure where best to allocate a matrixset in that code, so I'm going to have 
+    to work with Eugene on it. </FONT>
+    <LI><FONT face="Times New Roman">Edge skinning now works with "real" 
+    matrices. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">([106111]&nbsp; sample_rmcore creature 
+  grmodel rmcore sample_fragment sample_simpleworld cloth fragment)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">With a bunch of help from Eugene, changed 
+    the API slightly again to allow skinned objects to have an optional root 
+    matrix. This makes shared skeletons on fragment instances much faster, 
+    because we don't have to keep updating the same skeleton with a new parent 
+    matrix. (And we can't do this now anyway without having a grmMatrixSet for 
+    every instance, which would be too expensive). </FONT>
+    <LI><FONT face="Times New Roman">Tested the hot dog cart, skinned table, and 
+    detective (ragdoll) and all work properly again. </FONT>
+    <LI><B><FONT face="Times New Roman">NOTES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Your shaders</FONT><B> <FONT 
+      face="Times New Roman">must</FONT></B><FONT face="Times New Roman"> 
+      respect both the world matrix and the bone matrix in order for this to 
+      work correctly. The rage megashader respects both for rendering, but 
+      doesn't correctly respect both for lighting. If your "prop" shaders were 
+      already optimizing for only the bone matrix, you'll end up with a bunch of 
+      props in the wrong place. This is a little more work for the vertex shader 
+      (free with PS3 edge, which is already doing the work) but a huge savings 
+      on the CPU.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([106424]&nbsp; grmodel)</FONT> 
+
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/106265?ac=10"><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>106265</FONT></U></B></A><B><U></U></B><U></U><U></U> 
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 106265 by 
+    mkrehan@SANW-MKREHAN on 2007/07/02 14:45:04</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added support for flashing 
+      instances, just like the SPS used to have.<BR>This support extends to 
+      everything that is added via grmShaderGroup::AddWidgets(), both SPS as 
+      well as MTLs.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>Trying to save an MTL file 
+      that is read-only (i.e. not checked out in Alienbrain) will result in an 
+      ignorable assertion. Artists do not necessarily keep a close eye on 
+      warnings in RAG and might easily ignore the message, thus losing the 
+      shader tuning work.</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman" color=#000000>appr/de </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([106474]&nbsp; grcore)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/104248?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>104248</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 104248 by 
+    andrzej.madajczyk@RageSD on 2007/06/15 09:54:32</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>PSN: 
+      grcRenderTargetMemPool: It's now possible to switch between memory pools 
+      back and forth without wrong values for pitch and "isTiled"-flag being 
+      wrongly re-used.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([106527]&nbsp; grcore 
+  grconvert)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/105960?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>105960</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 105960 by 
+    sreed@SANW-SREED01-soft on 2007/06/28 21:21:49</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>added support for non 
+      square mipmap interleaving</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>fixes problem with some 
+      special cases (128x128 with 2 mips or 64x64 with no mip levels over wrote 
+      other textures when re-using slots)</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>break apart contigous 
+      textures (64x64 and smaller) in some cases to put them in reused slots, 
+      instead of a new slot</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>steal pages off the end of 
+      a DXT5 mip chain for dxt1 textures in some cases.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>added DisplayFreeSlotMem() 
+      to dump the number of non reused slots left over when a texture dictionary 
+      is finsihed</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>overall saved about 2.75M 
+      in the MC4 global texture dictionary and almost 1M for the prop 
+      dictionary.</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman" color=#000000>Replaced my changes with 
+    MC4's version since it handles many more cases than I did (including 
+    non-square textures. They reported saving about 2.5M on global tex dict and 
+    1M on props)</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>AI</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([105928]&nbsp; 
+  ainavigationbuild)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated change #105923 from RDR2 branch: 
+    </FONT>
+    <LI><FONT face="Times New Roman">Made the check for degenerate polygons 
+    after building a nav mesh and quantizing the vertices slightly more 
+    aggressive. Before, I found some polygons where all vertices were "exactly" 
+    (after quantization) on a line, being saved out with an area of 0 (after 
+    rounding for the ascii save), but probably having an area slightly larger 
+    than 0 before being saved out in the nav mesh builder. These polygons could 
+    cause trouble on the runtime side, in particular 
+    navMeshPolygon::CalcDistanceToPoint(), which is used for sphere culls and 
+    finding the nearest polygon, didn't deal with them well and could return 
+    false positives. It turned out to not be enough to just set the area 
+    threshold to a &gt;0 value, but I also had to change it so that these checks 
+    are performed with the mesh chunk centered at the origin. </FONT>
+    <LI><FONT face="Times New Roman">I also added a check for the normal here, 
+    to remove polygons that are strictly vertical, after vertex quantization. 
+    These also sometimes made it through. There is currently a check in 
+    navSpaceSubgridChunk::Init() as a safeguard for that, but it would be nice 
+    to be able to remove that some time in the future.</FONT> 
+<BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Networking</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([106232]&nbsp; rline)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">rlSchema<BR>========<BR>Added 
+      FieldTypeFromId() - returns a field type given a field id.</FONT> 
+    </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([106114]&nbsp; rline)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">rlSchema<BR>========<BR>Added 
+      GetTotalSizeofFieldData()</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([106357]&nbsp; avchat)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/106356?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>106356</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 106356 by 
+    kbaca@KEVINBACA-001 on 2007/07/03 05:56:18</FONT></U> 
+    <UL>
+      <LI><B><FONT face="Times New Roman" color=#000000>API CHANGES</FONT></B> 
+      <UL>
+        <LI><FONT face="Times New Roman" 
+        color=#000000>VoiceChat<BR>=========<BR>Added RemoveAllTalkers().</FONT> 
+        </LI></UL></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([106760]&nbsp; rline RageNet 
+  xlast2c sample_snet snet exes)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integration of NP scoring. </FONT>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">rlStats<BR>=======<BR>Write() now takes a 
+      pointer to an instance of rlLeaderboardUpdate instead of a schema. </FONT>
+      <LI><FONT face="Times New Roman">snSession<BR>=========<BR>WriteStats() 
+      now takes a pointer to an instance of rlLeaderboardUpdate instead of a 
+      schema.</FONT> <BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([106055]&nbsp; phbound 
+  phspurs)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">SPU code now supports compressed vertices. 
+    Speed is almost exactly the same as it was with uncompressed vertices. (The 
+    last piece of the puzzle to getting it faster was to use small_cache_read 
+    instead of regular DMAs, which is what the uncompressed vertex-grabbing code 
+    is doing too.)</FONT> 
+    <LI><FONT face="Times New Roman">To enable compressed vertices just change 
+    the #define near the top of boundpolyhedron.h. My personal recommendation is 
+    to go with 48-bit vertices since they give you the most memory savings and 
+    seem to perform no worse than the 96-bit vertices.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([106043]&nbsp; 
+  sample_physics)</FONT> <FONT face="Times New Roman">Reactivated 
+  PostLoadCompute for geometry bounds.</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([106013]&nbsp; 
+  physics)</FONT><FONT face="Times New Roman"> Added a settable function pointer 
+  to shape tests (non-SPU only) for testing instances for inclusion, default is 
+  the shape test's NotInExclusionList (formerly !InExcludeInstanceList), to 
+  merge with RDR2's optional function pointer for shape tests</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([105885]&nbsp; sample_physics 
+  physics fragmentnm rockstar)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">NEW FUNCTIONALITY</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <LI><B><FONT face="Times New Roman">PERFORMANCE CHANGE</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <LI><B><FONT face="Times New Roman">API CHANGE</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">You can opt to use the LevelBroadphase to 
+      add new batches of objects to the 3axis sweep-and-prune broadphase. This 
+      turns out to be faster than adding directly to the 3axis SAP when you have 
+      thousands of seperate objects in the world. </FONT>
+      <LI><FONT face="Times New Roman">Added the ability to delay removiong 
+      objects so it's done in one batch. So now you have a new way to fuck 
+      yourself over. There is a hacky trick that should not have been explioted 
+      in the first place that I've noticed being used that will cause bad things 
+      to happen now. The hack in question is where you figure that by removing 
+      an object and then immediately adding a new one you will end up with the 
+      same level index. This isn't true when delayed adding and removing are in 
+      effect. I fixed on in natural motion related code, there are probably more 
+      that exist. </FONT>
+      <LI><FONT face="Times New Roman">Here are the relevant enabler methods: 
+      </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman">SetDelaySAPAddRemoveEnabled </FONT>
+        <LI><FONT 
+        face="Times New Roman">EnableSecondaryBroadphaseForBatchAdd</FONT> 
+      </LI></UL>
+      <LI><FONT face="Times New Roman">using both of these features and 3axis 
+      SAP will give you a very high performance broadphase, both for run-time 
+      avg and add/removeing objects.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([105856]&nbsp; physics)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">testOverlap personally optimized by Bruce 
+    Dawson. Should speed up the PS3 version also. I also removed the assert and 
+    tests he mentioned, because we haven't hit the asserts since they were put 
+    in months ago. He said: </FONT>
+    <LI><FONT face="Times New Roman">There are a few optimizations possible in 
+    this function, which is called rather a lot. </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">The function contains an assert, which 
+      inflates its cost. It also contains a couple of pointer checks that 
+      currently are retained in the release build. Those should be removed. 
+      </FONT>
+      <LI><FONT face="Times New Roman">The function calls shouldOverlap which 
+      expects a pair of u16 parameters. Those should be changed to u32. There 
+      are 1044 references to u16 (and perhaps more references to short or u8 or 
+      char). Some of them (arrays and structures) may be justified, but I 
+      suspect some of them are not. Across many different platforms (but 
+      especially on Xbox 360) int and unsigned should never be slower, and will 
+      often be faster than u16. getHandle also takes an unsigned short (declared 
+      as unsigned short instead of u16), so I changed it also. </FONT>
+      <LI><FONT face="Times New Roman">The function does two pointer 
+      subtractions, which are converted to imul/shift/shift/add by the 
+      optimizer. If you tell the compiler to do an idiv it will generate smaller 
+      and slightly faster code. This can be done with some optimization pragmas. 
+      </FONT>
+      <LI><FONT face="Times New Roman">In some cases - when being called from 
+      pruneActiveOverlappingPairs which is the most frequent caller - the caller 
+      converts from indices to pointers, and testOverlap immediately converts 
+      back. That's a remarkably expensive way to pass a couple of integers! That 
+      is easily fixed by adding an overload that takes indices instead of 
+      pointers. This saves about eleven instructions on each call from that 
+      site, and some expensive divides in testOverlap.</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman">I also marked a couple of functions const, 
+    because it seemed appropriate.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([106109]&nbsp; sample_fragment 
+  fragment)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Worked with Dave to make sure the matrix 
+    sets are allocated correctly in the fragment system. There is a shared 
+    matrix set in the type and a unique matrix set for each cache entry, just 
+    like the skeletons.</FONT> 
+    <LI><FONT face="Times New Roman">There is a problem with the existing sample 
+    code, which used to not be the case for the skeleton based rendering we were 
+    doing before. We can no longer pose the matrices just before rendering the 
+    way we were before, so instances which were using the shared skeleton won't 
+    render in the right place anymore. I think most projects are making a copy 
+    of the skeleton in their draw list currently anyway. We are hoping to move 
+    away from that by requring the vertex shader to respect the instance matrix, 
+    but another possible (but probably slower) option is to make a copy of the 
+    matrix set in the draw list.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([106320]&nbsp; physics)</FONT> 
+
+  <UL>
+    <LI><FONT face="Times New Roman">Removed pass-thru accessors in phContact, 
+    you now have to actually call the relevant manifold function yourself, to 
+    increase visitibly that you're changing values in the manifold. </FONT>
+    <LI><FONT face="Times New Roman">In phContactMgr::ReplaceInstanceComponent, 
+    don't bother to loop over contacts because we only need to change values in 
+    the manifolds anyway.</FONT> 
+    <LI><FONT face="Times New Roman">Added protection from non-articulated 
+    colliders getting into the articulated collider array. That would happen 
+    when an articulated collider was forcibly deactivated while in contact with 
+    other things.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([106368]&nbsp; phbound)</FONT> 
+
+  <UL>
+    <LI><FONT face="Times New Roman">Added ComputeCellExtents to grid bounds, 
+    for use by shape tests to avoid duplicating intersections on polygons that 
+    cross cell boundaries</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([106504]&nbsp; 
+  physics)</FONT><FONT face="Times New Roman" color=#000000></FONT> <FONT 
+  face="Times New Roman">Split the initial loop over manifolds into two. In the 
+  first one, we take care of activating the objects, and then in the second one 
+  we deal with their colliders. The reason for this is that previously the 
+  collider pointers in some manifolds were incorrect, when an object was 
+  activated but another manifold that referenced it (but did not activate it) 
+  had been processed earlier in the loop. This does not seem to have any 
+  significant performance impact (less than 1% difference in my tests). </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>([106538]&nbsp; sample_physics 
+  phbound)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Bound loading and non-SPU collisions now 
+    support compressed vertices on regular old polyhedral bounds. Getting SPU 
+    collisions working with this will require a bit more work. Getting SPU shape 
+    tests to work will require a bit more work. Getting non-SPU shape tests to 
+    work might require more than a bit more work. </FONT>
+    <LI><FONT face="Times New Roman">Added a new #define to control this, 
+    SUPPORT_UNCOMPRESSED_WITH_COMPRESSED, which should be adequately explained 
+    in boundpolyhedron.h so I won't bother explaining it here.<BR>All of this 
+    still defaults to being turned off and the #define controlling the 
+    compression method still behaves the same as it used to if you had changed 
+    it before. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([106565]&nbsp; physics)</FONT> 
+  <FONT face="Times New Roman">Don't crash (but go ahead and assert) when 
+  running out of pairs in the overlapping pair cache.</FONT> 
+  <LI><FONT face="Times New Roman">([106779]&nbsp; phbound phcore 
+  pheffects)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Simplified the requirements for having 
+    polyhedral bounds with compressed vertices be created correctly. Now you 
+    only need to have compressed vertices enabled (via a static function call) 
+    before phBoundPolyhedron::Init() gets called in order to have the bound be 
+    created with compressed vertices. Previously you needed to enable and 
+    disable that in two spots, and it was very possible to mess things up by not 
+    calling it in both places. </FONT>
+    <LI><FONT face="Times New Roman">BVH bounds that are loaded like 'normal' 
+    (through Load_v110) handle this for you automatically. When bounds are 
+    created a run-time this is generally done through Copy()ing an 
+    already-existing bound and, if you're copying into a BVH (regardless of 
+    whether the bound you're copying from is a BVH or not) it will be handled 
+    for you as well. The only time you would need to call 
+    SetUseCompressedVertices() now would be if you were creating a BVH bound and 
+    calling Init() on it yourself. </FONT>
+    <LI><FONT face="Times New Roman">The big idea behind this simplification is 
+    to simply not allocate m_Vertices if we don't intend to use it. Then we 
+    don't have to delete it later in the creation/initialization process when 
+    we're done. Previously we would load into m_Vertices and then, after all of 
+    the loading and processing was done, copy over all of the vertices in the 
+    compressed vertex array and then delete m_Vertices. </FONT>
+    <LI><FONT face="Times New Roman">Unfortunately this improvement ended up 
+    being more complicated than expected. For one thing, there's a bit of a 
+    'chicken and egg' problem - to compress the vertices of a bound you need to 
+    know its bounding box, but to know its bounding box you need to know its 
+    vertices. This isn't a problem when copying bounds as we already have the 
+    bounding box available at that time and it goes smoothly. For the case when 
+    we're loading a bound (typically when resourcing), we now allocate a 
+    temporary array of uncompressed vertices into which to read them, then 
+    compute the bounding box, then compresse the vertices, and then delete that 
+    temporary array. </FONT>
+    <LI><FONT face="Times New Roman">Secondly, a lot of loading/processing code 
+    expected easy access to an uncompressed vertex array, which we no longer 
+    have, so I had to change those places to instead decompress vertices and 
+    pass those along, sometimes requiring interface changes. On the positive 
+    side, sometimes those interface changes resulted in cleaner code with less 
+    repetition. </FONT>
+    <LI><FONT face="Times New Roman">At this time *non-BVH* bounds with 
+    compressed vertices don't work in all circumstances with all build 
+    configurations. In particular, they basically can only be used for 
+    collisions and then only when quads are enabled. </FONT>
+    <LI><FONT face="Times New Roman">Note that BVH bounds with compressed 
+    vertices still work as well as they used to (which is that they are expected 
+    to work anywhere that a BVH worked before compressed vertices were born) 
+    and, even a little bit better if you consider that they now copy more 
+    easily.</FONT> 
+    <LI><FONT face="Times New Roman">As a final note, all of these changes 
+    should only make any difference at run-time. Specifically, re-exporting and 
+    re-resourcing of assets should not be necessary. </FONT><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Animation</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([106566]&nbsp; 
+  crmotiontree)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">New version of the PS3 asynchronous motion 
+    tree scheduler worker thread, takes advantage of new wait multiple task 
+    system call. </FONT>
+    <LI><FONT face="Times New Roman">Also fixed problem with worker thread 
+    blocking other worker threads on 360, when yielding after signally higher 
+    priority main thread to continue. </FONT><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Particles</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([106153]&nbsp; rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Default the kShowPhysics flag to false 
+    </FONT>
+    <LI><FONT face="Times New Roman">Hooked up PostLoad and PostResourceLoad 
+    chain to include ptxrule class </FONT>
+    <LI><FONT face="Times New Roman">Directional sprite change -build cards so 
+    they are consistantly faced </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">default directional sprited to cullmode 
+      none -so they can bee seen from all angles </FONT>
+      <LI><FONT face="Times New Roman">this is experimental</FONT> 
+  </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([106755]&nbsp; rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">More work on SPU side update and having all 
+    particles update in parallel. </FONT>
+    <LI><B><FONT face="Times New Roman">IMPORTANT NOTE for RMPTFX 
+    Developers</FONT></B><FONT face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">The major change here is that many of the 
+      update functions (in levels below the manager level) have been broken into 
+      3 functions. UpdateSetup(), UpdateParallel() and UpdateFinalize(). The new 
+      update process looks like this:</FONT> 
+      <UL>
+        <LI><FONT face="Courier New" size=2>For all effects<BR>For all 
+        events<BR>UpdateSetup()<BR>For all effects<BR>For all 
+        events<BR>UpdateParallel()<BR>For all effects<BR>For all 
+        events<BR>UpdateFinalize()</FONT> </LI></UL>
+      <LI><FONT face="Times New Roman">UpdateSetup and UpdateFinalize will be 
+      run serially. They are allowed to write to global objects (including 
+      instance pools, linked lists, etc.) </FONT>
+      <LI><FONT face="Times New Roman">UpdateParallel may be run on all effects 
+      at the same time. Those functions may read from global data (traversing 
+      linked lists, reading from the random table, etc.) but may not write back 
+      to the global data. </FONT>
+      <LI><FONT face="Times New Roman">Currently, on PS3 if the "Update on PPU 
+      Only" widget is disabled, we start up to 10 jobs at a time for 
+      UpdateParallel(). This give about a 3x performance increase on PS3 in our 
+      test cases. </FONT>
+      <LI><FONT face="Times New Roman">A better scheduler that doesn't wait on 
+      all 10 jobs before starting the next 10 will be coming soon, as will a way 
+      to move more of the tasks onto SPUs and decrease the total wait time. 
+      </FONT>
+      <LI><FONT face="Times New Roman">Also refactored the code so that the SPU 
+      job uses the same Update() function that ptxSprite (and ptxModel) use, 
+      rather than having a copy of the job. 
+</FONT></LI></UL></LI></UL></LI></UL></BODY></HTML>

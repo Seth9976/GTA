@@ -1,0 +1,467 @@
+3$@@Overview$DTX_SECTION_NOT_FILLED_IN
+3$@@Components$DTX_SECTION_NOT_FILLED_IN
+3$@@Relationships$DTX_SECTION_NOT_FILLED_IN
+3$@@Working Examples$DTX_SECTION_NOT_FILLED_IN
+3$CloseEnough@const Vector3 &@const Vector3 &@const float$SYMBOL_NO_DESC
+3$CoLinearByAngle@const Vector3 &@const Vector3 &@const Vector3 &@const float$SYMBOL_NO_DESC
+3$GetTriNormal@const Vector3&@const Vector3&@const Vector3&@Vector3&$SYMBOL_NO_DESC
+3$IsConvex@const Vector3 &@const Vector3 &@const Vector3 &@const Vector3 &$SYMBOL_NO_DESC
+3$IsPolyPlanar@const Vector3&@const Vector3&@const Vector3&@const Vector3&$SYMBOL_NO_DESC
+1$rexObjectCSCamera$SYMBOL_NO_DESC
+    2$rexObjectCSCamera::~rexObjectCSCamera$SYMBOL_NO_DESC
+    2$rexObjectCSCamera::CreateNew$SYMBOL_NO_DESC
+    2$rexObjectCSCamera::FrameData$SYMBOL_NO_DESC
+    2$rexObjectCSCamera::FrameData::mData$SYMBOL_NO_DESC
+    2$rexObjectCSCamera::FrameData::mNumChannels$SYMBOL_NO_DESC
+    2$rexObjectCSCamera::GetFlags@const$SYMBOL_NO_DESC
+    2$rexObjectCSCamera::GetFrame@int@const$SYMBOL_NO_DESC
+    2$rexObjectCSCamera::GetMagic@const$SYMBOL_NO_DESC
+    2$rexObjectCSCamera::GetName@const$SYMBOL_NO_DESC
+    2$rexObjectCSCamera::GetNumChannels@const$SYMBOL_NO_DESC
+    2$rexObjectCSCamera::GetNumFrames@const$SYMBOL_NO_DESC
+    2$rexObjectCSCamera::GetStride@const$SYMBOL_NO_DESC
+    2$rexObjectCSCamera::Init$SYMBOL_NO_DESC
+    2$rexObjectCSCamera::mFlags$SYMBOL_NO_DESC
+    2$rexObjectCSCamera::mFrames$SYMBOL_NO_DESC
+    2$rexObjectCSCamera::mMagic$SYMBOL_NO_DESC
+    2$rexObjectCSCamera::mName$SYMBOL_NO_DESC
+    2$rexObjectCSCamera::mNumChannels$SYMBOL_NO_DESC
+    2$rexObjectCSCamera::mNumFrames$SYMBOL_NO_DESC
+    2$rexObjectCSCamera::mStride$SYMBOL_NO_DESC
+    2$rexObjectCSCamera::SetFlags@int$SYMBOL_NO_DESC
+    2$rexObjectCSCamera::SetFrameData@int@const FrameData &$SYMBOL_NO_DESC
+    2$rexObjectCSCamera::SetFrameData@int@int@const float *$SYMBOL_NO_DESC
+    2$rexObjectCSCamera::SetMagic@int$SYMBOL_NO_DESC
+    2$rexObjectCSCamera::SetName@const atString&$SYMBOL_NO_DESC
+    2$rexObjectCSCamera::SetNumChannels@int$SYMBOL_NO_DESC
+    2$rexObjectCSCamera::SetNumFrames@int$SYMBOL_NO_DESC
+    2$rexObjectCSCamera::SetStride@float@float@float$SYMBOL_NO_DESC
+1$rexObjectCSCast$SYMBOL_NO_DESC
+    2$rexObjectCSCast::==@const rexObjectCSCast &@const$SYMBOL_NO_DESC
+    2$rexObjectCSCast::CreateNew$SYMBOL_NO_DESC
+    2$rexObjectCSCast::mCategory$SYMBOL_NO_DESC
+    2$rexObjectCSCast::mName$SYMBOL_NO_DESC
+    2$rexObjectCSCast::mType$SYMBOL_NO_DESC
+    2$rexObjectCSCast::rexObjectCSCast@bool@const char *@const char *@const char *$SYMBOL_NO_DESC
+1$rexObjectCSData$SYMBOL_NO_DESC
+    2$rexObjectCSData::==@const rexObjectCSData &@const$SYMBOL_NO_DESC
+    2$rexObjectCSData::CreateNew$SYMBOL_NO_DESC
+    2$rexObjectCSData::mFileName$SYMBOL_NO_DESC
+    2$rexObjectCSData::rexObjectCSData@const char *@const char *$SYMBOL_NO_DESC
+1$rexObjectCSEvent$SYMBOL_NO_DESC
+    2$rexObjectCSEvent::CreateNew$SYMBOL_NO_DESC
+    2$rexObjectCSEvent::GetClipFar@const$SYMBOL_NO_DESC
+    2$rexObjectCSEvent::GetClipNear@const$SYMBOL_NO_DESC
+    2$rexObjectCSEvent::GetEmitterName@const$SYMBOL_NO_DESC
+    2$rexObjectCSEvent::GetEmitterType@const$SYMBOL_NO_DESC
+    2$rexObjectCSEvent::GetEndFrame@const$SYMBOL_NO_DESC
+    2$rexObjectCSEvent::GetEventString@const$SYMBOL_NO_DESC
+    2$rexObjectCSEvent::GetFPS@const$SYMBOL_NO_DESC
+    2$rexObjectCSEvent::GetName@const$SYMBOL_NO_DESC
+    2$rexObjectCSEvent::GetOffsetX@const$SYMBOL_NO_DESC
+    2$rexObjectCSEvent::GetOffsetY@const$SYMBOL_NO_DESC
+    2$rexObjectCSEvent::GetOffsetZ@const$SYMBOL_NO_DESC
+    2$rexObjectCSEvent::GetParentActor@const$SYMBOL_NO_DESC
+    2$rexObjectCSEvent::GetParentBone@const$SYMBOL_NO_DESC
+    2$rexObjectCSEvent::GetSceneStartFrame@const$SYMBOL_NO_DESC
+    2$rexObjectCSEvent::GetStartFrame@const$SYMBOL_NO_DESC
+    2$rexObjectCSEvent::GetStreamName@const$SYMBOL_NO_DESC
+    2$rexObjectCSEvent::GetType@const$SYMBOL_NO_DESC
+    2$rexObjectCSEvent::mClipFar$SYMBOL_NO_DESC
+    2$rexObjectCSEvent::mEmitterType$SYMBOL_NO_DESC
+    2$rexObjectCSEvent::mEndFrame$SYMBOL_NO_DESC
+    2$rexObjectCSEvent::mFPS$SYMBOL_NO_DESC
+    2$rexObjectCSEvent::mOffsetX$SYMBOL_NO_DESC
+    2$rexObjectCSEvent::mOffsetY$SYMBOL_NO_DESC
+    2$rexObjectCSEvent::mOffsetZ$SYMBOL_NO_DESC
+    2$rexObjectCSEvent::mParentActor$SYMBOL_NO_DESC
+    2$rexObjectCSEvent::mParentBone$SYMBOL_NO_DESC
+    2$rexObjectCSEvent::mSceneStartFrame$SYMBOL_NO_DESC
+    2$rexObjectCSEvent::mStartFrame$SYMBOL_NO_DESC
+    2$rexObjectCSEvent::mType$SYMBOL_NO_DESC
+    2$rexObjectCSEvent::SetClipFar@float$SYMBOL_NO_DESC
+    2$rexObjectCSEvent::SetClipNear@float$SYMBOL_NO_DESC
+    2$rexObjectCSEvent::SetEmitterName@const atString&$SYMBOL_NO_DESC
+    2$rexObjectCSEvent::SetEmitterType@const atString&$SYMBOL_NO_DESC
+    2$rexObjectCSEvent::SetEndFrame@int$SYMBOL_NO_DESC
+    2$rexObjectCSEvent::SetEventString@const atString&$SYMBOL_NO_DESC
+    2$rexObjectCSEvent::SetFPS@float$SYMBOL_NO_DESC
+    2$rexObjectCSEvent::SetName@const atString&$SYMBOL_NO_DESC
+    2$rexObjectCSEvent::SetOffsetX@float$SYMBOL_NO_DESC
+    2$rexObjectCSEvent::SetOffsetY@float$SYMBOL_NO_DESC
+    2$rexObjectCSEvent::SetOffsetZ@float$SYMBOL_NO_DESC
+    2$rexObjectCSEvent::SetParentActor@const atString&$SYMBOL_NO_DESC
+    2$rexObjectCSEvent::SetParentBone@const atString&$SYMBOL_NO_DESC
+    2$rexObjectCSEvent::SetSceneStartFrame@int$SYMBOL_NO_DESC
+    2$rexObjectCSEvent::SetStartFrame@int$SYMBOL_NO_DESC
+    2$rexObjectCSEvent::SetStreamName@const atString&$SYMBOL_NO_DESC
+    2$rexObjectCSEvent::SetType@const atString&$SYMBOL_NO_DESC
+1$rexObjectCSLight$SYMBOL_NO_DESC
+    2$rexObjectCSLight::CreateNew$SYMBOL_NO_DESC
+    2$rexObjectCSLight::GetName@const$SYMBOL_NO_DESC
+    2$rexObjectCSLight::mName$SYMBOL_NO_DESC
+    2$rexObjectCSLight::SetName@const atString&$SYMBOL_NO_DESC
+1$rexObjectCutscene$SYMBOL_NO_DESC
+    2$rexObjectCutscene::CreateNew$SYMBOL_NO_DESC
+    2$rexObjectCutscene::GetBookmarks@const$SYMBOL_NO_DESC
+    2$rexObjectCutscene::GetName@const$SYMBOL_NO_DESC
+    2$rexObjectCutscene::GetNumBookmarks@const$SYMBOL_NO_DESC
+    2$rexObjectCutscene::mNumBookmarks$SYMBOL_NO_DESC
+    2$rexObjectCutscene::SetBookmarks@const atString&$SYMBOL_NO_DESC
+    2$rexObjectCutscene::SetName@const atString&$SYMBOL_NO_DESC
+    2$rexObjectCutscene::SetNumBookmarks@int$SYMBOL_NO_DESC
+1$rexObjectGenericAnimation$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimation::ChannelInfo$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimation::ChannelInfo::ChannelInfo$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimation::ChannelInfo::m_ChannelID$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimation::ChannelInfo::m_EndTime$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimation::ChannelInfo::m_InitialValue$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimation::ChannelInfo::m_IsLocked$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimation::ChannelInfo::m_Keyframes$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimation::ChannelInfo::m_Name$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimation::ChannelInfo::m_PostInfinityType$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimation::ChannelInfo::m_PreInfinityType$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimation::ChannelInfo::m_StartTime$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimation::ChannelInfo::mIsAnimCurve$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimation::ChannelInfo::mIsStatic$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimation::ChannelInfo::mIsWeighted$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimation::ChunkInfo$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimation::ChunkInfo::ChunkInfo$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimation::ChunkInfo::GetChunkNamesRecursively@atArray<atString>&$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimation::ChunkInfo::GetDescendantCount@const$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimation::ChunkInfo::GetEndTime@const$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimation::ChunkInfo::GetStartTime@const$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimation::ChunkInfo::m_BoneIndex$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimation::ChunkInfo::m_BoneMatrix$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimation::ChunkInfo::m_ChannelData$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimation::ChunkInfo::m_Children$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimation::ChunkInfo::m_InitialExclusiveMatrix$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimation::ChunkInfo::m_InitialTransformationMatrix$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimation::ChunkInfo::m_IsJoint$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimation::ChunkInfo::m_Name$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimation::ChunkInfo::m_Parent$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimation::ChunkInfo::m_Scale$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimation::CreateNew$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimation::GetChunkByName@const atString&@ChunkInfo*@const$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimation::GetTimeExtents@const atArray<atString>&@float&@float&$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimation::InfinityType$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimation::InfinityType::INF_CONSTANT$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimation::InfinityType::INF_CYCLE$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimation::InfinityType::INF_CYCLERELATIVE$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimation::InfinityType::INF_LINEAR$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimation::InfinityType::INF_OSCILLATE$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimation::KeyframeInfo$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimation::KeyframeInfo::m_InTangentType$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimation::KeyframeInfo::m_InTangentVector$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimation::KeyframeInfo::m_OutTangentType$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimation::KeyframeInfo::m_OutTangentVector$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimation::KeyframeInfo::m_Time$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimation::KeyframeInfo::m_Value$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimation::m_MoverChannelData$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimation::m_ParentMatrix$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimation::m_RootChunks$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimation::rexObjectGenericAnimation$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimation::TangentType$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimation::TangentType::TAN_CLAMPED$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimation::TangentType::TAN_FIXED$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimation::TangentType::TAN_FLAT$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimation::TangentType::TAN_GLOBAL$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimation::TangentType::TAN_LINEAR$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimation::TangentType::TAN_SMOOTH$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimation::TangentType::TAN_STEP$SYMBOL_NO_DESC
+1$rexObjectGenericAnimationSegment$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimationSegment::CreateNew$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimationSegment::GetChunkByIndex@const rexObjectGenericAnimation&@int@const$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimationSegment::GetChunkCount@const rexObjectGenericAnimation&@const$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimationSegment::m_Autoplay$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimationSegment::m_ChunkNames$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimationSegment::m_EndTime$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimationSegment::m_IgnoreChildBones$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimationSegment::m_Looping$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimationSegment::m_StartTime$SYMBOL_NO_DESC
+    2$rexObjectGenericAnimationSegment::rexObjectGenericAnimationSegment$SYMBOL_NO_DESC
+1$rexObjectGenericBound$SYMBOL_NO_DESC
+    2$rexObjectGenericBound::IsValidMesh@const$SYMBOL_NO_DESC
+    2$rexObjectGenericBound::m_Type$SYMBOL_NO_DESC
+    2$rexObjectGenericBound::rexObjectGenericBound$SYMBOL_NO_DESC
+1$rexObjectGenericBoundHierarchy$SYMBOL_NO_DESC
+    2$rexObjectGenericBoundHierarchy::CreateNew$SYMBOL_NO_DESC
+    2$rexObjectGenericBoundHierarchy::rexObjectGenericBoundHierarchy$SYMBOL_NO_DESC
+1$rexObjectGenericEdgeModelHierarchy$SYMBOL_NO_DESC
+    2$rexObjectGenericEdgeModelHierarchy::CreateNew$SYMBOL_NO_DESC
+    2$rexObjectGenericEdgeModelHierarchy::m_AllowMultipleEdgeModels$SYMBOL_NO_DESC
+    2$rexObjectGenericEdgeModelHierarchy::rexObjectGenericEdgeModelHierarchy$SYMBOL_NO_DESC
+1$rexObjectGenericEntity$SYMBOL_NO_DESC
+    2$rexObjectGenericEntity::CreateNew$SYMBOL_NO_DESC
+    2$rexObjectGenericEntity::m_EntityTypeFileName$SYMBOL_NO_DESC
+    2$rexObjectGenericEntity::m_Referenced$SYMBOL_NO_DESC
+    2$rexObjectGenericEntity::rexObjectGenericEntity$SYMBOL_NO_DESC
+1$rexObjectGenericEntityComponent$SYMBOL_NO_DESC
+    2$rexObjectGenericEntityComponent::GetName@const$SYMBOL_NO_DESC
+    2$rexObjectGenericEntityComponent::m_Name$SYMBOL_NO_DESC
+    2$rexObjectGenericEntityComponent::SetName@const atString&$SYMBOL_NO_DESC
+1$rexObjectGenericLight$SYMBOL_NO_DESC
+    2$rexObjectGenericLight::CreateNew$SYMBOL_NO_DESC
+    2$rexObjectGenericLight::LightType$SYMBOL_NO_DESC
+    2$rexObjectGenericLight::LightType::LIGHT_AMBIENT$SYMBOL_NO_DESC
+    2$rexObjectGenericLight::LightType::LIGHT_DIRECTIONAL$SYMBOL_NO_DESC
+    2$rexObjectGenericLight::LightType::LIGHT_POINT$SYMBOL_NO_DESC
+    2$rexObjectGenericLight::LightType::LIGHT_SPOTLIGHT$SYMBOL_NO_DESC
+    2$rexObjectGenericLight::m_BoneIndex$SYMBOL_NO_DESC
+    2$rexObjectGenericLight::m_CastShadowRange$SYMBOL_NO_DESC
+    2$rexObjectGenericLight::m_Color$SYMBOL_NO_DESC
+    2$rexObjectGenericLight::m_Direction$SYMBOL_NO_DESC
+    2$rexObjectGenericLight::m_Intensity$SYMBOL_NO_DESC
+    2$rexObjectGenericLight::m_LightType$SYMBOL_NO_DESC
+    2$rexObjectGenericLight::m_Location$SYMBOL_NO_DESC
+    2$rexObjectGenericLight::m_RoomIndex$SYMBOL_NO_DESC
+    2$rexObjectGenericLight::m_SpotAngle$SYMBOL_NO_DESC
+    2$rexObjectGenericLight::rexObjectGenericLight$SYMBOL_NO_DESC
+3$rexObjectGenericLightGroup::CreateNew$SYMBOL_NO_DESC
+1$rexObjectGenericLocator$SYMBOL_NO_DESC
+    2$rexObjectGenericLocator::CreateNew$SYMBOL_NO_DESC
+    2$rexObjectGenericLocator::m_BoneIndex$SYMBOL_NO_DESC
+    2$rexObjectGenericLocator::m_GroupIndex$SYMBOL_NO_DESC
+    2$rexObjectGenericLocator::m_Matrix$SYMBOL_NO_DESC
+    2$rexObjectGenericLocator::rexObjectGenericLocator$SYMBOL_NO_DESC
+3$rexObjectGenericLocatorGroup::CreateNew$SYMBOL_NO_DESC
+1$rexObjectGenericMesh$FUNC_PARAM_NO_DESC
+    2$rexObjectGenericMesh::CreateAdapter@void$FUNC_PARAM_NO_DESC
+    2$rexObjectGenericMesh::Load@atString &$FUNC_PARAM_NO_DESC
+    2$rexObjectGenericMesh::ReadAdjunctInfo@rexObjectAdapter *@int &@int@void *$FUNC_PARAM_NO_DESC
+    2$rexObjectGenericMesh::ReadMaterialInfo@rexObjectAdapter *@int &@int@void *$FUNC_PARAM_NO_DESC
+    2$rexObjectGenericMesh::ReadPrimitiveInfo@rexObjectAdapter *@int &@int@void *$FUNC_PARAM_NO_DESC
+    2$rexObjectGenericMesh::ReadVertexInfo@rexObjectAdapter *@int &@int@void *$FUNC_PARAM_NO_DESC
+    2$rexObjectGenericMesh::Save@atString &$FUNC_PARAM_NO_DESC
+    2$rexObjectGenericMesh::WriteAdjunctInfo@rexObjectAdapter *@int@const void *$FUNC_PARAM_NO_DESC
+    2$rexObjectGenericMesh::WriteMaterialInfo@rexObjectAdapter *@int@const void *$FUNC_PARAM_NO_DESC
+    2$rexObjectGenericMesh::WritePrimitiveInfo@rexObjectAdapter *@int@const void *$FUNC_PARAM_NO_DESC
+    2$rexObjectGenericMesh::WriteVertexInfo@rexObjectAdapter *@int@const void *$FUNC_PARAM_NO_DESC
+1$rexObjectGenericMesh$FUNC_PARAM_NO_NAME
+    2$rexObjectGenericMesh::CreateAdapter@void$FUNC_PARAM_NO_NAME
+    2$rexObjectGenericMesh::Load@atString &$FUNC_PARAM_NO_NAME
+    2$rexObjectGenericMesh::ReadAdjunctInfo@rexObjectAdapter *@int &@int@void *$FUNC_PARAM_NO_NAME
+    2$rexObjectGenericMesh::ReadMaterialInfo@rexObjectAdapter *@int &@int@void *$FUNC_PARAM_NO_NAME
+    2$rexObjectGenericMesh::ReadPrimitiveInfo@rexObjectAdapter *@int &@int@void *$FUNC_PARAM_NO_NAME
+    2$rexObjectGenericMesh::ReadVertexInfo@rexObjectAdapter *@int &@int@void *$FUNC_PARAM_NO_NAME
+    2$rexObjectGenericMesh::Save@atString &$FUNC_PARAM_NO_NAME
+    2$rexObjectGenericMesh::WriteAdjunctInfo@rexObjectAdapter *@int@const void *$FUNC_PARAM_NO_NAME
+    2$rexObjectGenericMesh::WriteMaterialInfo@rexObjectAdapter *@int@const void *$FUNC_PARAM_NO_NAME
+    2$rexObjectGenericMesh::WritePrimitiveInfo@rexObjectAdapter *@int@const void *$FUNC_PARAM_NO_NAME
+    2$rexObjectGenericMesh::WriteVertexInfo@rexObjectAdapter *@int@const void *$FUNC_PARAM_NO_NAME
+1$rexObjectGenericMesh$FUNC_RETURN_VAL_NO_DESC
+    2$rexObjectGenericMesh::CreateAdapter@void$FUNC_RETURN_VAL_NO_DESC
+    2$rexObjectGenericMesh::Load@atString &$FUNC_RETURN_VAL_NO_DESC
+    2$rexObjectGenericMesh::ReadAdjunctInfo@rexObjectAdapter *@int &@int@void *$FUNC_RETURN_VAL_NO_DESC
+    2$rexObjectGenericMesh::ReadMaterialInfo@rexObjectAdapter *@int &@int@void *$FUNC_RETURN_VAL_NO_DESC
+    2$rexObjectGenericMesh::ReadPrimitiveInfo@rexObjectAdapter *@int &@int@void *$FUNC_RETURN_VAL_NO_DESC
+    2$rexObjectGenericMesh::ReadVertexInfo@rexObjectAdapter *@int &@int@void *$FUNC_RETURN_VAL_NO_DESC
+    2$rexObjectGenericMesh::Save@atString &$FUNC_RETURN_VAL_NO_DESC
+    2$rexObjectGenericMesh::WriteAdjunctInfo@rexObjectAdapter *@int@const void *$FUNC_RETURN_VAL_NO_DESC
+    2$rexObjectGenericMesh::WriteMaterialInfo@rexObjectAdapter *@int@const void *$FUNC_RETURN_VAL_NO_DESC
+    2$rexObjectGenericMesh::WritePrimitiveInfo@rexObjectAdapter *@int@const void *$FUNC_RETURN_VAL_NO_DESC
+    2$rexObjectGenericMesh::WriteVertexInfo@rexObjectAdapter *@int@const void *$FUNC_RETURN_VAL_NO_DESC
+1$rexObjectGenericMesh$SYMBOL_NO_DESC
+    2$rexObjectGenericMesh::~rexObjectGenericMesh$SYMBOL_NO_DESC
+    2$rexObjectGenericMesh::1$SYMBOL_NO_DESC
+    2$rexObjectGenericMesh::AdjunctInfo$SYMBOL_NO_DESC
+    2$rexObjectGenericMesh::AdjunctInfo::m_Color$SYMBOL_NO_DESC
+    2$rexObjectGenericMesh::AdjunctInfo::m_NormalIndex$SYMBOL_NO_DESC
+    2$rexObjectGenericMesh::AdjunctInfo::m_TextureCoordinates$SYMBOL_NO_DESC
+    2$rexObjectGenericMesh::AdjunctInfo::m_TextureCoordinateSetNames$SYMBOL_NO_DESC
+    2$rexObjectGenericMesh::AdjunctInfo::m_VertexIndex$SYMBOL_NO_DESC
+    2$rexObjectGenericMesh::Assimilate@const rexObjectGenericMesh&@bool$SYMBOL_NO_DESC
+    2$rexObjectGenericMesh::Consolidate$SYMBOL_NO_DESC
+    2$rexObjectGenericMesh::CreateNew$SYMBOL_NO_DESC
+    2$rexObjectGenericMesh::GetAdjunctCount@const$SYMBOL_NO_DESC
+    2$rexObjectGenericMesh::GetTriCount@const$SYMBOL_NO_DESC
+    2$rexObjectGenericMesh::GetVertexPositions@atArray<Vector3,int,INT_MAX>&@bool$SYMBOL_NO_DESC
+    2$rexObjectGenericMesh::GetVertexPositions@atArray<Vector3>&@bool$SYMBOL_NO_DESC
+    2$rexObjectGenericMesh::GetVertexPositions@T&@bool@const$SYMBOL_NO_DESC
+    2$rexObjectGenericMesh::IsValidMesh@const$SYMBOL_NO_DESC
+    2$rexObjectGenericMesh::m_BoneIndex$SYMBOL_NO_DESC
+    2$rexObjectGenericMesh::m_Center$SYMBOL_NO_DESC
+    2$rexObjectGenericMesh::m_ChildOfLevelInstanceNode$SYMBOL_NO_DESC
+    2$rexObjectGenericMesh::m_GroupID$SYMBOL_NO_DESC
+    2$rexObjectGenericMesh::m_GroupIndex$SYMBOL_NO_DESC
+    2$rexObjectGenericMesh::m_HasMultipleTextureCoordinates$SYMBOL_NO_DESC
+    2$rexObjectGenericMesh::m_IsSkinned$SYMBOL_NO_DESC
+    2$rexObjectGenericMesh::m_LODGroupIndex$SYMBOL_NO_DESC
+    2$rexObjectGenericMesh::m_LODLevel$SYMBOL_NO_DESC
+    2$rexObjectGenericMesh::m_LODThreshold$SYMBOL_NO_DESC
+    2$rexObjectGenericMesh::m_Materials$SYMBOL_NO_DESC
+    2$rexObjectGenericMesh::m_Matrix$SYMBOL_NO_DESC
+    2$rexObjectGenericMesh::m_Name$SYMBOL_NO_DESC
+    2$rexObjectGenericMesh::m_Normals$SYMBOL_NO_DESC
+    2$rexObjectGenericMesh::m_PivotPoint$SYMBOL_NO_DESC
+    2$rexObjectGenericMesh::m_Primitives$SYMBOL_NO_DESC
+    2$rexObjectGenericMesh::m_SkinBoneMatrices$SYMBOL_NO_DESC
+    2$rexObjectGenericMesh::m_SpecialFlags$SYMBOL_NO_DESC
+    2$rexObjectGenericMesh::m_Vertices$SYMBOL_NO_DESC
+    2$rexObjectGenericMesh::MakeOptimizedBoundingBox@Matrix34&@float&@float&@float&@bool$SYMBOL_NO_DESC
+    2$rexObjectGenericMesh::MakeOptimizedBoundingSphere@Vector3&@float&@bool$SYMBOL_NO_DESC
+    2$rexObjectGenericMesh::MaterialInfo$SYMBOL_NO_DESC
+    2$rexObjectGenericMesh::MaterialInfo::=@const MaterialInfo &$SYMBOL_NO_DESC
+    2$rexObjectGenericMesh::MaterialInfo::IsSame@const MaterialInfo&@const$SYMBOL_NO_DESC
+    2$rexObjectGenericMesh::MaterialInfo::m_AttributeNames$SYMBOL_NO_DESC
+    2$rexObjectGenericMesh::MaterialInfo::m_AttributeValues$SYMBOL_NO_DESC
+    2$rexObjectGenericMesh::MaterialInfo::m_InputTextureFileNames$SYMBOL_NO_DESC
+    2$rexObjectGenericMesh::MaterialInfo::m_IsLayered$SYMBOL_NO_DESC
+    2$rexObjectGenericMesh::MaterialInfo::m_Name$SYMBOL_NO_DESC
+    2$rexObjectGenericMesh::MaterialInfo::m_OutputTextureFileNames$SYMBOL_NO_DESC
+    2$rexObjectGenericMesh::MaterialInfo::m_PrimitiveIndices$SYMBOL_NO_DESC
+    2$rexObjectGenericMesh::MaterialInfo::m_TypeName$SYMBOL_NO_DESC
+    2$rexObjectGenericMesh::PrimitiveInfo$SYMBOL_NO_DESC
+    2$rexObjectGenericMesh::PrimitiveInfo::m_Adjuncts$SYMBOL_NO_DESC
+    2$rexObjectGenericMesh::PrimitiveInfo::m_FaceNormal$SYMBOL_NO_DESC
+    2$rexObjectGenericMesh::PrimitiveInfo::m_MaterialIndex$SYMBOL_NO_DESC
+    2$rexObjectGenericMesh::primitiveIsQuad@int@const$SYMBOL_NO_DESC
+    2$rexObjectGenericMesh::rexObjectGenericMesh$SYMBOL_NO_DESC
+    2$rexObjectGenericMesh::VertexInfo$SYMBOL_NO_DESC
+    2$rexObjectGenericMesh::VertexInfo::m_BoneIndices$SYMBOL_NO_DESC
+    2$rexObjectGenericMesh::VertexInfo::m_BoneWeights$SYMBOL_NO_DESC
+    2$rexObjectGenericMesh::VertexInfo::m_Position$SYMBOL_NO_DESC
+3$rexObjectGenericMeshHierarchy::Consolidate$FUNC_RETURN_VAL_NO_DESC
+1$rexObjectGenericMeshHierarchy$SYMBOL_NO_DESC
+    2$rexObjectGenericMeshHierarchy::CreateNew$SYMBOL_NO_DESC
+    2$rexObjectGenericMeshHierarchy::GetLODGroupChildIndices@atArray< int >&@const$SYMBOL_NO_DESC
+    2$rexObjectGenericMeshHierarchy::GetLODGroupDepths@atArray< int >&@const$SYMBOL_NO_DESC
+    2$rexObjectGenericMeshHierarchy::GetLODMeshesAndMaterials@atArray< atArray< rexObjectGenericMesh* > >&@atArray< float >&@atArray< rexObjectGenericMesh* >&@atArray<rexObjectGenericMesh::MaterialInfo>&@bool@const$SYMBOL_NO_DESC
+    2$rexObjectGenericMeshHierarchy::GetLODsMeshesAndMaterials@atArray< atArray< atArray<rexObjectGenericMesh*> > >&@atArray< atArray< float > >&@atArray<rexObjectGenericMesh*>&@atArray<rexObjectGenericMesh::MaterialInfo>&@bool@const$SYMBOL_NO_DESC
+    2$rexObjectGenericMeshHierarchy::GetMaterials@atArray<rexObjectGenericMesh::MaterialInfo>&@bool@const$SYMBOL_NO_DESC
+    2$rexObjectGenericMeshHierarchy::GetMeshCount@const$SYMBOL_NO_DESC
+    2$rexObjectGenericMeshHierarchy::GetMeshes@atArray< rexObjectGenericMesh* >&@bool@const$SYMBOL_NO_DESC
+    2$rexObjectGenericMeshHierarchy::m_ChildIndex$SYMBOL_NO_DESC
+    2$rexObjectGenericMeshHierarchy::m_IsLOD$SYMBOL_NO_DESC
+    2$rexObjectGenericMeshHierarchy::m_LODDepth$SYMBOL_NO_DESC
+    2$rexObjectGenericMeshHierarchy::m_LODThresholds$SYMBOL_NO_DESC
+    2$rexObjectGenericMeshHierarchy::rexObjectGenericMeshHierarchy$SYMBOL_NO_DESC
+3$rexObjectGenericMeshHierarchyDrawable::CreateNew$SYMBOL_NO_DESC
+1$rexObjectGenericMeshMagic$SYMBOL_NO_DESC
+    2$rexObjectGenericMeshMagic::rogmAdjunctInfo$SYMBOL_NO_DESC
+    2$rexObjectGenericMeshMagic::rogmGenericMesh$SYMBOL_NO_DESC
+    2$rexObjectGenericMeshMagic::rogmMaterialInfo$SYMBOL_NO_DESC
+    2$rexObjectGenericMeshMagic::rogmPrimitiveInfo$SYMBOL_NO_DESC
+    2$rexObjectGenericMeshMagic::rogmVertexInfo$SYMBOL_NO_DESC
+1$rexObjectGenericNurbsCurve$SYMBOL_NO_DESC
+    2$rexObjectGenericNurbsCurve::CreateNew$SYMBOL_NO_DESC
+    2$rexObjectGenericNurbsCurve::m_BoneIndex$SYMBOL_NO_DESC
+    2$rexObjectGenericNurbsCurve::m_ControlVertices$SYMBOL_NO_DESC
+    2$rexObjectGenericNurbsCurve::m_Degree$SYMBOL_NO_DESC
+    2$rexObjectGenericNurbsCurve::m_GroupIndex$SYMBOL_NO_DESC
+    2$rexObjectGenericNurbsCurve::m_Knots$SYMBOL_NO_DESC
+    2$rexObjectGenericNurbsCurve::m_Type$SYMBOL_NO_DESC
+    2$rexObjectGenericNurbsCurve::rexObjectGenericNurbsCurve$SYMBOL_NO_DESC
+    2$rexObjectGenericNurbsCurve::Type$SYMBOL_NO_DESC
+    2$rexObjectGenericNurbsCurve::Type::NC_CLOSED$SYMBOL_NO_DESC
+    2$rexObjectGenericNurbsCurve::Type::NC_INVALID$SYMBOL_NO_DESC
+    2$rexObjectGenericNurbsCurve::Type::NC_OPEN$SYMBOL_NO_DESC
+    2$rexObjectGenericNurbsCurve::Type::NC_PERIODIC$SYMBOL_NO_DESC
+3$rexObjectGenericNurbsCurveGroup::CreateNew$SYMBOL_NO_DESC
+1$rexObjectGenericSkeleton$SYMBOL_NO_DESC
+    2$rexObjectGenericSkeleton::~rexObjectGenericSkeleton$SYMBOL_NO_DESC
+    2$rexObjectGenericSkeleton::Bone$SYMBOL_NO_DESC
+    2$rexObjectGenericSkeleton::Bone::~Bone$SYMBOL_NO_DESC
+    2$rexObjectGenericSkeleton::Bone::AddChild@const atString&@const Matrix34&$SYMBOL_NO_DESC
+    2$rexObjectGenericSkeleton::Bone::Bone$SYMBOL_NO_DESC
+    2$rexObjectGenericSkeleton::Bone::ChannelInfo$SYMBOL_NO_DESC
+    2$rexObjectGenericSkeleton::Bone::ChannelInfo::m_IsLimited$SYMBOL_NO_DESC
+    2$rexObjectGenericSkeleton::Bone::ChannelInfo::m_IsLocked$SYMBOL_NO_DESC
+    2$rexObjectGenericSkeleton::Bone::ChannelInfo::m_Max$SYMBOL_NO_DESC
+    2$rexObjectGenericSkeleton::Bone::ChannelInfo::m_Min$SYMBOL_NO_DESC
+    2$rexObjectGenericSkeleton::Bone::ChannelInfo::m_Name$SYMBOL_NO_DESC
+    2$rexObjectGenericSkeleton::Bone::GetDescendantCount@const$SYMBOL_NO_DESC
+    2$rexObjectGenericSkeleton::Bone::m_BoneTags$SYMBOL_NO_DESC
+    2$rexObjectGenericSkeleton::Bone::m_Channels$SYMBOL_NO_DESC
+    2$rexObjectGenericSkeleton::Bone::m_Children$SYMBOL_NO_DESC
+    2$rexObjectGenericSkeleton::Bone::m_IsJoint$SYMBOL_NO_DESC
+    2$rexObjectGenericSkeleton::Bone::m_Matrix$SYMBOL_NO_DESC
+    2$rexObjectGenericSkeleton::Bone::m_Name$SYMBOL_NO_DESC
+    2$rexObjectGenericSkeleton::Bone::m_Offset$SYMBOL_NO_DESC
+    2$rexObjectGenericSkeleton::Bone::m_Parent$SYMBOL_NO_DESC
+    2$rexObjectGenericSkeleton::CreateNew$SYMBOL_NO_DESC
+    2$rexObjectGenericSkeleton::GetBoneCount@const$SYMBOL_NO_DESC
+    2$rexObjectGenericSkeleton::m_RootBone$SYMBOL_NO_DESC
+    2$rexObjectGenericSkeleton::m_SkeletonType$SYMBOL_NO_DESC
+    2$rexObjectGenericSkeleton::rexObjectGenericSkeleton$SYMBOL_NO_DESC
+1$rexObjectHierarchy$SYMBOL_NO_DESC
+    2$rexObjectHierarchy::CreateNew$SYMBOL_NO_DESC
+    2$rexObjectHierarchy::rexObjectHierarchy$SYMBOL_NO_DESC
+3$rexOctreeCell::MeshesShouldBeCombined@const rexObjectGenericMesh&@const rexObjectGenericMesh&@int@int@float@float@bool@float@float@const$FUNC_PARAM_NO_DESC
+3$rexOctreeCell::MeshesShouldBeCombined@const rexObjectGenericMesh&@const rexObjectGenericMesh&@int@int@float@float@bool@float@float@const$FUNC_PARAM_NO_NAME
+3$rexOctreeCell::MeshesShouldBeCombined@const rexObjectGenericMesh&@const rexObjectGenericMesh&@int@int@float@float@bool@float@float@const$FUNC_RETURN_VAL_NO_DESC
+1$rexOctreeCell$SYMBOL_NO_DESC
+    2$rexOctreeCell::~rexOctreeCell$SYMBOL_NO_DESC
+    2$rexOctreeCell::AddMesh@rexObjectGenericMesh&$SYMBOL_NO_DESC
+    2$rexOctreeCell::CombineMeshes@int@int@float@float@bool@float@float$SYMBOL_NO_DESC
+    2$rexOctreeCell::InitOctree@const Vector3&@const Vector3&@float@rexOctreeCell*$SYMBOL_NO_DESC
+    2$rexOctreeCell::m_Center$SYMBOL_NO_DESC
+    2$rexOctreeCell::m_Children$SYMBOL_NO_DESC
+    2$rexOctreeCell::m_CombinedMeshes$SYMBOL_NO_DESC
+    2$rexOctreeCell::m_Dimensions$SYMBOL_NO_DESC
+    2$rexOctreeCell::m_InputMeshes$SYMBOL_NO_DESC
+    2$rexOctreeCell::m_Parent$SYMBOL_NO_DESC
+    2$rexOctreeCell::PrintInputMeshes$SYMBOL_NO_DESC
+    2$rexOctreeCell::rexOctreeCell$SYMBOL_NO_DESC
+1$rexProcessorMeshCombiner$FUNC_PARAM_NO_DESC
+    2$rexProcessorMeshCombiner::SetBoundMode@bool$FUNC_PARAM_NO_DESC
+    2$rexProcessorMeshCombiner::SetMaxLODThresholdRatio@float$FUNC_PARAM_NO_DESC
+1$rexProcessorMeshCombiner$FUNC_PARAM_NO_NAME
+    2$rexProcessorMeshCombiner::SetBoundMode@bool$FUNC_PARAM_NO_NAME
+    2$rexProcessorMeshCombiner::SetMaxLODThresholdRatio@float$FUNC_PARAM_NO_NAME
+1$rexProcessorMeshCombiner$SYMBOL_NO_DESC
+    2$rexProcessorMeshCombiner::CreateNew@const$SYMBOL_NO_DESC
+    2$rexProcessorMeshCombiner::GetBoundMode@const$SYMBOL_NO_DESC
+    2$rexProcessorMeshCombiner::GetMaxDistanceToCombineMesh@const$SYMBOL_NO_DESC
+    2$rexProcessorMeshCombiner::GetMaxLODThresholdRatio@const$SYMBOL_NO_DESC
+    2$rexProcessorMeshCombiner::GetMaxPolyCountForCombinedMesh@const$SYMBOL_NO_DESC
+    2$rexProcessorMeshCombiner::GetMaxPolyCountToCombine@const$SYMBOL_NO_DESC
+    2$rexProcessorMeshCombiner::GetPrimitiveBoundCompositeMaxDistance$SYMBOL_NO_DESC
+    2$rexProcessorMeshCombiner::GetPrimitiveBoundCompositeMaxDistanceToBoundRadiusRatio$SYMBOL_NO_DESC
+    2$rexProcessorMeshCombiner::m_BoundMode$SYMBOL_NO_DESC
+    2$rexProcessorMeshCombiner::m_MaxDistanceToCombineMesh$SYMBOL_NO_DESC
+    2$rexProcessorMeshCombiner::m_MaxLODThresholdRatio$SYMBOL_NO_DESC
+    2$rexProcessorMeshCombiner::m_MaxPolyCountForCombinedMesh$SYMBOL_NO_DESC
+    2$rexProcessorMeshCombiner::m_MaxPolyCountToCombine$SYMBOL_NO_DESC
+    2$rexProcessorMeshCombiner::m_PrimitiveBoundCompositeMaxDistance$SYMBOL_NO_DESC
+    2$rexProcessorMeshCombiner::m_PrimitiveBoundCompositeMaxDistanceToBoundRadiusRatio$SYMBOL_NO_DESC
+    2$rexProcessorMeshCombiner::Process@rexObject*@const$SYMBOL_NO_DESC
+    2$rexProcessorMeshCombiner::rexProcessorMeshCombiner$SYMBOL_NO_DESC
+    2$rexProcessorMeshCombiner::SetMaxDistanceToCombineMesh@float$SYMBOL_NO_DESC
+    2$rexProcessorMeshCombiner::SetMaxPolyCountForCombinedMesh@int$SYMBOL_NO_DESC
+    2$rexProcessorMeshCombiner::SetMaxPolyCountToCombine@int$SYMBOL_NO_DESC
+    2$rexProcessorMeshCombiner::SetPrimitiveBoundCompositeMaxDistance@float$SYMBOL_NO_DESC
+    2$rexProcessorMeshCombiner::SetPrimitiveBoundCompositeMaxDistanceToBoundRadiusRatio@float$SYMBOL_NO_DESC
+3$rexPropertyBoundSetPrimitiveBoundCompositeMaxDistance::SetupModuleInstance@rexModule&@rexValue@const atArray<rexObject*>&@const$FUNC_PARAM_NO_DESC
+3$rexPropertyBoundSetPrimitiveBoundCompositeMaxDistance::SetupModuleInstance@rexModule&@rexValue@const atArray<rexObject*>&@const$FUNC_PARAM_NO_NAME
+3$rexPropertyBoundSetPrimitiveBoundCompositeMaxDistance::SetupModuleInstance@rexModule&@rexValue@const atArray<rexObject*>&@const$FUNC_RETURN_VAL_NO_DESC
+3$rexPropertyBoundSetPrimitiveBoundCompositeMaxDistance::CreateNew@const$SYMBOL_NO_DESC
+3$rexPropertyBoundSetPrimitiveBoundCompositeMaxDistanceToBoundRadiusRatio::SetupModuleInstance@rexModule&@rexValue@const atArray<rexObject*>&@const$FUNC_PARAM_NO_DESC
+3$rexPropertyBoundSetPrimitiveBoundCompositeMaxDistanceToBoundRadiusRatio::SetupModuleInstance@rexModule&@rexValue@const atArray<rexObject*>&@const$FUNC_PARAM_NO_NAME
+3$rexPropertyBoundSetPrimitiveBoundCompositeMaxDistanceToBoundRadiusRatio::SetupModuleInstance@rexModule&@rexValue@const atArray<rexObject*>&@const$FUNC_RETURN_VAL_NO_DESC
+3$rexPropertyBoundSetPrimitiveBoundCompositeMaxDistanceToBoundRadiusRatio::CreateNew@const$SYMBOL_NO_DESC
+3$rexPropertyMeshCombineMaxDistance::SetupModuleInstance@rexModule&@rexValue@const atArray<rexObject*>&@const$FUNC_PARAM_NO_DESC
+3$rexPropertyMeshCombineMaxDistance::SetupModuleInstance@rexModule&@rexValue@const atArray<rexObject*>&@const$FUNC_PARAM_NO_NAME
+3$rexPropertyMeshCombineMaxDistance::SetupModuleInstance@rexModule&@rexValue@const atArray<rexObject*>&@const$FUNC_RETURN_VAL_NO_DESC
+3$rexPropertyMeshCombineMaxDistance::CreateNew@const$SYMBOL_NO_DESC
+3$rexPropertyMeshCombineMaxLODThresholdRatio::SetupModuleInstance@rexModule&@rexValue@const atArray<rexObject*>&@const$FUNC_PARAM_NO_DESC
+3$rexPropertyMeshCombineMaxLODThresholdRatio::SetupModuleInstance@rexModule&@rexValue@const atArray<rexObject*>&@const$FUNC_PARAM_NO_NAME
+3$rexPropertyMeshCombineMaxLODThresholdRatio::SetupModuleInstance@rexModule&@rexValue@const atArray<rexObject*>&@const$FUNC_RETURN_VAL_NO_DESC
+3$rexPropertyMeshCombineMaxLODThresholdRatio::CreateNew@const$SYMBOL_NO_DESC
+3$rexPropertyMeshCombineMaxPolyCountOfCombinedMesh::SetupModuleInstance@rexModule&@rexValue@const atArray<rexObject*>&@const$FUNC_PARAM_NO_DESC
+3$rexPropertyMeshCombineMaxPolyCountOfCombinedMesh::SetupModuleInstance@rexModule&@rexValue@const atArray<rexObject*>&@const$FUNC_PARAM_NO_NAME
+3$rexPropertyMeshCombineMaxPolyCountOfCombinedMesh::SetupModuleInstance@rexModule&@rexValue@const atArray<rexObject*>&@const$FUNC_RETURN_VAL_NO_DESC
+3$rexPropertyMeshCombineMaxPolyCountOfCombinedMesh::CreateNew@const$SYMBOL_NO_DESC
+3$rexPropertyMeshCombineMaxPolyCountToCombine::SetupModuleInstance@rexModule&@rexValue@const atArray<rexObject*>&@const$FUNC_PARAM_NO_DESC
+3$rexPropertyMeshCombineMaxPolyCountToCombine::SetupModuleInstance@rexModule&@rexValue@const atArray<rexObject*>&@const$FUNC_PARAM_NO_NAME
+3$rexPropertyMeshCombineMaxPolyCountToCombine::SetupModuleInstance@rexModule&@rexValue@const atArray<rexObject*>&@const$FUNC_RETURN_VAL_NO_DESC
+3$rexPropertyMeshCombineMaxPolyCountToCombine::CreateNew@const$SYMBOL_NO_DESC
+1$rexSerializerGenericContainer$SYMBOL_NO_DESC
+    2$rexSerializerGenericContainer::~rexSerializerGenericContainer$SYMBOL_NO_DESC
+    2$rexSerializerGenericContainer::m_Callbacks$SYMBOL_NO_DESC
+    2$rexSerializerGenericContainer::m_ObjectTypes$SYMBOL_NO_DESC
+    2$rexSerializerGenericContainer::RegisterObjectType@rexObject&@rexSerializerGenericContainerCallback$SYMBOL_NO_DESC
+    2$rexSerializerGenericContainer::rexSerializerGenericContainer$SYMBOL_NO_DESC
+    2$rexSerializerGenericContainer::WriteObjectInformation@rexObject&@fiStream*@const$SYMBOL_NO_DESC
+3$__REX_GENERIC_OBJECTHIERARCHY__$SYMBOL_NO_DESC
+3$rexSerializerGenericContainerCallback$SYMBOL_NO_DESC

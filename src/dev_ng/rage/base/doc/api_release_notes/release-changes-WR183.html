@@ -1,0 +1,487 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR183 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.2900.2912" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Michael Erickson<BR><B>Sent:</B> Thursday, June 29, 2006 7:15 
+PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> RAGE 
+- WR183 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P><FONT face="Times New Roman">RAGE users,</FONT> </P>
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the WR183 release of RAGE.&nbsp; 
+</FONT><BR><FONT face="Times New Roman" color=#000000>This list is intended to 
+capture changes that end-users of Rage should be aware of – e.g. changes to 
+</FONT><BR><FONT face="Times New Roman" color=#000000>API, functionality, module 
+structure, resource versions, command-lines, code semantics, supported 
+external</FONT><FONT face=Arial color=#0000ff size=2></FONT> <FONT 
+face="Times New Roman" color=#000000>tools, etc.&nbsp; </FONT></P>
+<P><FONT face=Tahoma 
+size=2>_____________________________________________<BR></FONT><BR><B><FONT 
+face=Arial color=#0000ff>Miscellaneous</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(bin) New version of RAG for directed script 
+  spew window. Looks for "Script :" prefix simialr to how warning and errors are 
+  parsed. This version of RAG should still support the old output format. 
+  However the old version of RAG will not be able to correctly parse the debug 
+  spew if the code is using the newer output format with the prepended type. 
+  </FONT>
+  <LI><FONT face="Times New Roman">(build)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">When doing dependency generation for 
+    custom-built files, if we can't find the file immediately, try looking in 
+    the same directory its parent (including) file was in. Should allow external 
+    references that included local (to them) files to propagate dependencies 
+    properly.</FONT> 
+    <LI><FONT face="Times New Roman">Also complain if a dependent file cannot be 
+    found -- this can happen if the build step itself knows about an include 
+    path order of some kind but the genproj has no idea. Arguably we should 
+    remove the implicit search paths from our shader command lines and use 
+    relative pathnames so that dependencies always match up.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(system) function to query current top of 
+  heap</FONT> 
+  <LI><FONT face="Times New Roman">(system) Added new class sysMemFixedAllocator 
+  which implements the sysMemAllocator API but for a very simple management 
+  scheme where all blocks are the same size. Allocation and free are both O(1). 
+  For now (and really only to avoid requiring extra workspace memory) the 
+  maximum number of entries in the heap is limited to 256. Since I expect the 
+  immediate need for this heap type (MC4 band-aid) to have an element size of at 
+  least a megabyte, this isn't a bad restriction for the moment.</FONT> 
+  <LI><FONT face="Times New Roman">(sample_system, system, pheffects)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Broke much of the guts of sysTaskHeader out 
+    into a separate structure sysTaskParameters, which in turn contains several 
+    sysTaskBuffer objects. Can now also pass up to four extra "read only" data 
+    segments and a small number of extra arbitrary parameters through the job 
+    structure. Cloth is wired up to run on SPU, but isn't expected to actually 
+    work yet.</FONT> 
+    <LI><FONT face="Times New Roman">The signature of all high-level task 
+    functions has changed from accepting a sysTaskHeader to a sysTaskParameters 
+    instead.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(</FONT><FONT face="Times New Roman" 
+  color=#000000>rageHdrLib)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Added methods to delete 
+    texture arrays and seperate method to reset (shutdown) texture arrays</FONT> 
+
+    <LI><FONT face="Times New Roman" color=#000000>Added DeleteAll to only 
+    delete the textures, but not reset the arrays.</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Resource versions</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">Bumped RORC to 35 in 
+  rmcore/drawable.cpp</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tester / samples / vewiers</FONT></B> 
+<UL>
+  <LI><FONT 
+  face="Times New Roman">(suite\samples\sample_ponytail\sample_ponytail.sln) - 
+  See Animation</FONT> 
+  <LI><FONT 
+  face="Times New Roman">(base\samples\sample_parser\sample_visitor.sln ) - See 
+  Parser</FONT> 
+  <LI><FONT 
+  face="Times New Roman">(suite\samples\sample_crfragment\sample_crfragment) - 
+  See Physics</FONT> 
+  <LI><FONT face="Times New Roman">(viewfraganim)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Derived NMViewer from rmcSampleSimpleWorld 
+    and moved viewfragnm code to it.<BR>Implemented nmbehavior classes to 
+    save/load behaviors and behavior instances.<BR>Cleaned up the NaturalMotion 
+    widget bank for ease of use.</FONT> 
+    <LI><FONT face="Times New Roman">Requires: 
+    alienbrain://SANRAGE/rage/assets/naturalmotion/NMBehaviors.xml</FONT> 
+    <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>ATL</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(atl) Added Place() to atString.</FONT> 
+  <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Graphics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(grcore) GCM version of grcDevice::Clear 
+  checks the currently active color and depthstencil targets to make sure that 
+  we're not trying to clear a missing target. Issue an error in that case, 
+  avoiding a hardware fault instead.</FONT> 
+  <LI><FONT face="Times New Roman">(shaders)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">The post-processing pipeline has now five 
+    choices:</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">"Color Filters Only", </FONT>
+      <LI><FONT face="Times New Roman">"HDR (temporary 360 only)", </FONT>
+      <LI><FONT face="Times New Roman">"HDR + Depth of Field (360 only)", 
+</FONT>
+      <LI><FONT face="Times New Roman">"HDR + Depth of Field Night (360 only)", 
+      </FONT>
+      <LI><FONT face="Times New Roman">"Sepia + Film Grain", </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">The first item was renamed from "No-Post 
+    Processing" to "Color Filters Only". The HDR + DOF for the night effect is 
+    new. It uses a kind of Gauss filter that consists of two passes each with a 
+    9-tap filter. This is on a 320x180 render target about 0.65 ms. Overall the 
+    performance numbers with 7e3 render targets are as follows (about 40% less 
+    with a normal 8-bit render target):</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">0.578 ms "Color Filters Only", </FONT>
+      <LI><FONT face="Times New Roman">2.232 ms "HDR (temporary 360 only)", 
+      </FONT>
+      <LI><FONT face="Times New Roman">2.617 ms "HDR + Depth of Field (360 
+      only)", </FONT>
+      <LI><FONT face="Times New Roman">3.216 ms "HDR + Depth of Field Night (360 
+      only)", </FONT>
+      <LI><FONT face="Times New Roman">1.298 ms "Sepia + Film Grain", 
+      </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">Major code clean-up and I added a lot of 
+    comments.</FONT> 
+    <LI><FONT face="Times New Roman">Please get the noise texture for the film 
+    grain effect from the RAGE directory in Alienbrain.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(grpostfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Stripped out all the features that are not 
+    requested by game teams so far. Now there are only three choices 
+    left:</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">No Post-Processing</FONT> 
+      <LI><FONT face="Times New Roman">HDR + cheap DOF</FONT> 
+      <LI><FONT face="Times New Roman">Sepia + Film Grain</FONT> 
+</LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(rageShaderMaya) Added a callback to setup 
+  the shaders just after a file has been referenced.</FONT> 
+  <LI><FONT face="Times New Roman">(sample_rmcore) Added a -center option to 
+  sample_drawable that moves the drawable to the origin</FONT> 
+  <LI><FONT face="Times New Roman">(shaders) Added high quality normal maps and 
+  global texture support</FONT> 
+  <LI><FONT face="Times New Roman">(grcore) On PC builds, GetHiDef returns true 
+  if the number of pixels is greater than or equal to 1280*720. Was originally 
+  going to consider anything larger than 720*480 as high definition but upon 
+  further thought the other platforms require at least 720p. Obviously we can 
+  tweak this if necessary.</FONT> 
+  <LI><FONT face="Times New Roman">(grcore) Set up tiling regions for both color 
+  buffers and the depth buffer, and enable zcull. Cuts the GPU time of 
+  sample_shaderperf nearly in half.</FONT> 
+  <LI><FONT face="Times New Roman">(grconvert) New image formats supported 
+  (including one that has been missing for a while)</FONT> 
+  <LI><FONT face="Times New Roman">(grcore) Added 
+  GRCDEVICE.SetVertexShaderConstant.</FONT> 
+  <LI><FONT face="Times New Roman">(rmcore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Instanced rendering reworked to use 
+    "portable" entry points. No longer keep the inverse transpose around (we 
+    should shove any special scaling constants in the unused .w channel), and 
+    don't store the matrix transposed in the first place since it's less work on 
+    the CPU. Also avoids a transpose during sphere culling.</FONT> 
+    <LI><FONT face="Times New Roman">Still works fine on Xenon (cpu draw is 
+    slightly lower on beta builds because we're calling into rage functions 
+    instead of the d3d device directly, but I expect that difference to 
+    disappear on LTCG builds). Could also be solved by some judicious inlining 
+    if necessary. Ought to work on PS3 now, but something is hosed -- GPU time 
+    varies throughout the scene but nothing is visible.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(shaders)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Made bloom size of gaussian blur 
+    adjustable.</FONT> 
+    <LI><FONT face="Times New Roman">Optimized single bright pass float values 
+    into a vector4.</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Parser</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(parser)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Revised some documentation</FONT> 
+    <LI><FONT face="Times New Roman">Some WIP on changing over to visitors for 
+    writing XML files.</FONT> 
+    <LI><FONT face="Times New Roman">Added a new visitor 
+    NeedsTreeForOutputVisitor. The m_Result flag on it will be true if the 
+    visited structure or any substructures have a PreSave delegate.</FONT> 
+    <LI><FONT face="Times New Roman">This lets us use the stream-based writer if 
+    no tree manipulation is needed while writing, otherwise we can build a 
+    parTreeNode tree and write the node tree out.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(parser) Added WIP for a visitor that builds 
+  bank widgets</FONT> 
+  <LI><FONT face="Times New Roman">(sample_parser) Adding some new data types to 
+  the samples (Matrix34, Matrix44, ConstString and a structure containing an 
+  array of derived pointers)</FONT> 
+  <LI><FONT face="Times New Roman">(parser) Added 
+  parTreeNode::FindNumChildren()</FONT> 
+  <LI><FONT 
+  face="Times New Roman">(base\samples\sample_parser\sample_visitor.sln ) Added 
+  sample_visitor, a simple visitor test</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>RAG and Bank</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(rag)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added support for parsing the new debug 
+    output format which prepends the enum type. This will allow us in the future 
+    to redirect text output by ID without parsing it for particular 
+    strings.</FONT> 
+    <LI><FONT face="Times New Roman">This version will still support the old 
+    output format as well.</FONT> 
+    <LI><FONT face="Times New Roman">Added support for the script output window 
+    requested by the designers. All debug output text from the scripts will go 
+    into this window. \</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(ragUi) Added a control for a vector3 (not 
+  used by rag, but can be used by plugins or other tools)</FONT> 
+  <LI><FONT face="Times New Roman">(ragCore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">If a bank that's currently visible rebuilds 
+    itself, the new widgets will now show up right away (you won't have to 
+    switch banks and switch back anymore)</FONT> 
+    <LI><FONT face="Times New Roman">The redraw on this is currently very slow, 
+    partly because we don't know when the game is done adding widgets, so we 
+    have to re-do the layout after each one.</FONT> 
+    <LI><FONT face="Times New Roman">Also, to make this work I had to change how 
+    the top level bank widget worked. Lets say you had the following widgets in 
+    your bank (with parens denoting groups):<BR>A B C (D (E F)) (G H) I J</FONT> 
+
+    <LI><FONT face="Times New Roman">The old way it worked was that everything 
+    in a bank needed to be in a group. So it would create a unnamed top level 
+    group to contain (A B C) and one to contain (I J).<BR>(A B C) (D (E F)) (G 
+    H) (I J)</FONT> 
+    <LI><FONT face="Times New Roman">Now we need to know which group to add a 
+    child to, regardless of when it was created (i.e. above, when adding 'I' 
+    we'd have to know if it was added before the (D (E F)) group or after to 
+    know if it went in the first or last unnamed bank.</FONT> 
+    <LI><FONT face="Times New Roman">So now we create o ne toplevel group that 
+    contains all chilldren. It looks like this:<BR>(A B C (D (E F)) (G H) I 
+    J)</FONT> 
+    <LI><FONT face="Times New Roman">So we get more consitency with how the 
+    other groups work, but it does change the behavior. You no longer have an 
+    upper and lower unnamed group to contain widgets that aren't already in a 
+    group. And for the time being you have one single unnamed group that 
+    contains all the widgets inside it (making collapsing this group kind of 
+    useless)</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(rag)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Rag will now try to create the 
+    RemoteControl object 10 times (with a sleep of 100ms between each try) in 
+    case rag was restarting and windows still considers the port for the remote 
+    object to be in use.</FONT> 
+    <LI><FONT face="Times New Roman">If it fails after 10 attempts, it will 
+    display a warning message and continue on without remote control. This means 
+    that you won't be able to kill the running instance with rag -exit.</FONT> 
+    <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Scripting</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(script) Added hooks for the various debug 
+  output functions of the scripts. This allows external programs to redirect or 
+  reformat their otuput. Defaults to the previous implemnetiaon if they are not 
+  overriden.</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>AI</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(ainavigation)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">navSpacePathObjects::CullPointClose() now 
+    calls navPathObject::CullPointClose(). This effectively means that A* 
+    searches starting (or ending) "inside" a path object can work correctly. 
+    Before, those would (typically) find the nearest polygon and start the 
+    search from (or end at) there, which sometimes meant that the path would go 
+    through obstructing parts of the object.</FONT> 
+    <LI><FONT face="Times New Roman">Made a change to 
+    navSpacePathObjects::FindTopLevelAncestor() so that it works for nodes 
+    belonging to path objects. Most likely this would never happen the way it 
+    was used before.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(ainav)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Turned navPathObjectManager::CullPoint() 
+    into a more general CullSphere() function. Implemented a CullPoint() again, 
+    for now as a simple call to CullSphere() with a radius of 0.</FONT> 
+    <LI><FONT face="Times New Roman">Made navPathObjectManager::DebugDraw() use 
+    CullSphere(), instead of iterating over all objects and doing its own sphere 
+    tests. This improves debug draw performance and also serves as an 
+    interactive test of the sphere cull function.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(ainav)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Made a change so that 
+    navPathObjectLinks::Add() adds the static link index in the elements of the 
+    sparse matrix, rather than associated with the node ID (which is basically 
+    one of the dimensions of the matrix). Before, there would be a conflict if 
+    multiple path objects linked with the same navigation node 
+    ("polygon").</FONT> 
+    <LI><FONT face="Times New Roman">Fixes bugs with navPathObjectLinks::Add() 
+    when two (or more) path objects connect to the same node.</FONT> 
+  <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Networking</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(net) Added constructor that takes IP and 
+  port.</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(physics) removed the non-streaming AccLCP 
+  solver. Streaming solver is more SPU friendly so the other-one is 
+  obsolete.</FONT> 
+  <LI><FONT face="Times New Roman">(physics, phbound, phcore, atl, fragment, 
+  bullet)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">When BULLET_COLLISION is defined, the LCP 
+    solver is now driven directly by phManifold's. phManifoldPoint and phContact 
+    were merged into one class, so that phManifold now holds four phContact's. 
+    phImpact (phImpactSet, etc.) is not used at all, saving quite a bit of data 
+    copying. But the big win is in using the union-find algorithm to find 
+    simulation islands.</FONT> 
+    <LI><FONT face="Times New Roman">A case can be constructed to show any 
+    amount of gain you would want, but just as an example, the Shao Chen page in 
+    sample_contacts went, on 360, from taking 35 milliseconds to perform 
+    collision, down to 5 milliseconds.</FONT> 
+    <LI><FONT face="Times New Roman">One cost to this change is that the phInst 
+    got fatter, gaining a pointer. It is necessary for inactive instances to be 
+    allowed to be part of simulation islands, and also for there to be a 
+    non-searching way to go from an instance to its island. There might be some 
+    other way to do this, but I am not sure about that. Note that that does not 
+    happen unless BULLET_COLLISION is turned on.</FONT> 
+    <LI><FONT face="Times New Roman">No ne of these changes should have any 
+    effect if BULLET_COLLISION is 0, but there were pretty major changes in the 
+    contact manager that are hopefully entirely cosmetic. Instead of iterating 
+    over contacts by accessing their members directly, the 
+    phContactMgr::Iterator is used now, allowing that class to be the focus of 
+    Bullet vs non-Bullet code divergence. Also in the contact manger, 
+    ContactGroupData is now a nested class, and it is also allocated on the heap 
+    with the rest of the contact manager data, instead of being allocated on the 
+    stack.</FONT> 
+    <LI><FONT face="Times New Roman">There is a fairly long list of things that 
+    do not work with the current version of BULLET_COLLISION == 1 right now. 
+    These need to be put back in, but I needed to get this committed as an 
+    interim step. They are: material properties (friction and elasticity); 
+    constraints; articulated body self-collisions; instance behaviors. There are 
+    also most likely new bugs that haven't been found yet.</FONT> 
+    <LI><FONT face="Times New Roman">The manifold manager had some bug fixes, 
+    most notably that now that it has info about which manifolds actually 
+    resulted in a collision each frame, it no longer re-uses any manifold that 
+    was already used on a particular frame. When it was doing that, it was 
+    playing all kinds of hell with the union find data structure.</FONT> 
+    <LI><FONT face="Times New Roman">Manifolds are no longer refreshed every 
+    time a point is added, instead they are refreshed during 
+    phContactMgr::Update. This allows less wasted work.</FONT> 
+    <LI><FONT face="Times New Roman">Reworked the union find iterator, so that 
+    it follow more of an STL-like paradigm. You now start iterating over an 
+    island by calling GetNextIsland, and using that like an STL end iterator. 
+    This is cleaner than having a boolean to tell whether the iterator is at the 
+    end of an island.</FONT> 
+    <LI><FONT face="Times New Roman">Renamed qa_Object, used by 
+    qa_atInUnionFind, to prevent collisions with symbols defined by other unit 
+    tests.</FONT> </LI></UL>
+  <LI><FONT 
+  face="Times New Roman">(suite\samples\sample_crfragment\sample_crfragment)</FONT> 
+
+  <UL>
+    <LI><FONT face="Times New Roman">Added new sample, crfragment, to 
+    suite.</FONT> 
+    <LI><FONT face="Times New Roman">Intended as a base to support creature 
+    samples that require fragments and physics support. </FONT>
+    <LI><FONT face="Times New Roman">The physics code from sample_motiontree 
+    will be moved into here, and sample_motiontree will be altered to derive 
+    from sample_crfragment. The pony tail sample will also derieve from 
+    sample_crfragment.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(physics) Accumulation solver is now turned 
+  on by default.</FONT> 
+  <LI><FONT face="Times New Roman">(physics level)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Moved shape test bound sorting out of 
+    individual shape types to remove code duplication</FONT> 
+    <LI><FONT face="Times New Roman">Added octree grid bound shape testing, 
+    instead of calling TestProbe in the octree grid bound, for use by multiple 
+    shapes</FONT> 
+    <LI><FONT face="Times New Roman">Converted shape tests on polyhedrons to 
+    share code with shape-specific tests only on single polygons</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(phbound)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Restructured how geometry is added to the 
+    octree grid.</FONT> 
+    <LI><FONT face="Times New Roman">Before - You had to add a single bound that 
+    represented the entire octree grid. This would cause every polygon to check 
+    to see if it was inside each of the octree grid cells. This was causing a 
+    big performance issue.</FONT> 
+    <LI><FONT face="Times New Roman">Now - You can add each bound to the octree 
+    where it will then only check the cells that will overlap the bounding box 
+    for the given bound. After all the bounds have been added you call the 
+    InitOctrees() function then to inialize all the octrees for the grid.</FONT> 
+
+    <UL>
+      <LI><FONT face="Times New Roman">Process -<BR><BR>for ( numBounds 
+      )<BR>{<BR>AddGeometry(bound);<BR>}<BR><BR>InitOctrees();</FONT> 
+    </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(articulated)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added prismatic (1-D sliding) joints in 
+    articulated bodies</FONT> 
+    <LI><FONT face="Times New Roman">Added translation and force methods to 
+    articulated body, for prismatic joints</FONT> 
+    <LI><FONT face="Times New Roman">Removed wrong use of stiffness in 1Dof 
+    rotational joints</FONT> 
+    <LI><FONT face="Times New Roman">Added furniture initializer to articulated 
+    body, for testing prismatic joints</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(sample_physics) Added furniture 
+  initialization to demo objects, for testing prismatic joints</FONT> 
+  <LI><FONT face="Times New Roman">(physics, system, atl, math)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">AccLCP solver ( rigid-body 
+    stacking/constraint solver ) SPU version.</FONT> 
+    <LI><FONT face="Times New Roman">Conditions for sending the LCP task to an 
+    SPU:</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">more than 8 contacts/constraints ( 
+      overhead of task transfer to high for small problem sizes )</FONT> 
+      <LI><FONT face="Times New Roman">no articulated bodies or rope 
+      involved</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman">Currently blocks until task is done. I'll 
+    change this soon.</FONT> 
+    <LI><FONT face="Times New Roman">Some results (ms):</FONT> 
+    <UL>
+      <LI><FONT 
+      face="Times New Roman">Demo:-----SPU----PPU----Xenon<BR>Jenga-------1.1----1.7------1.3<BR>Pyramid----1.1-----1.6-----1.3<BR>Park---------0.9-----0.4----0.28 
+      ( 3 or 4 disjoint objects/small stacks ) </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">So SPU is, as has been advertised, kick-ass 
+    for physics. Providing you only try to solve very large problems... "Park" 
+    suffers on SPU because it has a number of very small problems ( several 
+    tasks ) rather than one large one.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(phbound) Changed box bound region finding 
+  from a function to a static member, for use by physics level shape tests, and 
+  changed required pointer arguments to references</FONT> 
+  <LI><FONT face="Times New Roman">(physics level) Added sphere tests on 
+  primitive bounds to physics level shape tests</FONT> 
+  <LI><FONT face="Times New Roman">(physics) Added grabbing of real friction and 
+  elasticity info for new manifold-based collisions. Moved that and some other 
+  setup stuff into PrepareForImpulseComputation, a new phContact 
+  function.</FONT> 
+  <LI><FONT face="Times New Roman">(fragmentnm, viewfragnm) Changed the last 
+  parameter of PrepareForActivation from a phContact pointer to a 
+  phContactMgr::Iterator pointer, to go along with recent API changes.</FONT> 
+  <LI><FONT face="Times New Roman">(physics level) Added physics level shape 
+  tests for edges as undirected probes, and for points as zero-radius 
+  spheres</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Terrain</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(sample_mesh) Added a toggle to draw the mesh 
+  as a wireframe</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Animation</FONT></B> 
+<UL>
+  <LI><FONT 
+  face="Times New Roman">(suite\samples\sample_ponytail\sample_ponytail.sln)</FONT> 
+
+  <UL>
+    <LI><FONT face="Times New Roman">Added empty pony tail sample. </FONT>
+    <LI><FONT face="Times New Roman">Will be used to test and demo the 
+    refactored pong hair code.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(sample_crfragment) Added automatic fragment 
+  updating to sample_crfragment to synchronize fragment and skeleton for simple 
+  samples.</FONT> 
+  <LI><FONT face="Times New Roman">(sample_motiontree) Override automatic 
+  fragment update added to sample_crfragment for simpler derived samples than 
+  the motion trees.</FONT> 
+  <LI><FONT face="Times New Roman">(sample_ponytail)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Reworked pony tail sample to use 
+    sample_crfragment. Now loads fragment and animates it. </FONT>
+    <LI><FONT face="Times New Roman">Next up, needs to load ponytail 
+    configuration file and simulate pony tail.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(cranimation)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added delta/mover support to the simple 
+    animation player.</FONT> 
+    <LI><FONT face="Times New Roman">Update and composite now handle delta and 
+    movers (though composite can only deal with a single mover, id 0, until the 
+    new automatic delta track support is added).</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">crSimpleAnimPlayer::GetDelta 
+      [ADDED]</FONT> 
+      <LI><FONT face="Times New Roman">crSimpleAnimPlayer::SetDelta 
+      [ADDED]</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(pheffects) made it possible to add a body 
+  instance without requiring a geometry bound.</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Particles</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(rmptfx) Effect level Color tint property now 
+  affects directional sprites</FONT> </LI></UL></BODY></HTML>

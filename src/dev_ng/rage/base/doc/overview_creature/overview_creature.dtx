@@ -1,0 +1,99 @@
+
+@@Overview
+The RAGE creature library provides these functions:
+    * it can load skeleton data from files into game tools and applications for various platforms (PS2,
+      XB, GC, PC),
+    * pose a skeleton with animation data or IK,
+    * and it computes local and global transformation matrices.
+The skeleton data is exported from Maya into our own game format (.skel files.)
+The skeleton data is generated originally in Maya and
+exported into the game format. The skeleton can posed with
+animations and/or IK.
+
+The RAGE Animation library has all functions:
+    * to load animation data from files into game tools(PS2,
+      XB, GC, PC),
+    * to generate new animation data with blender,
+    * to pose the skeleton with the animation data,
+    * to save the animation data as resources into files.
+The animations are exported from Maya into our own game format (.anim files.)  
+There may be many animations for one character. The animation data has to have the 
+same number of channels and bones as the skeleton in order for the animation to 
+play back correctly. crAnimation has enough information to
+check if it can be applied to the skeleton.
+
+The compression method used for our animation channels is to store the minimum and maximum
+range of the channel as floats and used a fixed point 16 bit interpolant for each channel frame.
+If the channel doesn't change during the animation, then no interpolants are stored.
+
+@@Components
+The RAGE creature library contains the following components:
+	*	<B><C>crBone</B></C> defines the skeletal bone. It contains the rotation data
+		and translation data to locate the bone in the skeletal chain (or
+		skeleton). It also has function to compute local and global
+		transformation matrices.
+	*	<B><C>crBoneData</B></C> contains the extra bone data, such as number of DOFs,
+		bone limits, bone index. The bone transformation is computed in <C>crBone</C>.
+	*	<B><C>crSkeleton</B></C> defines the skeletal chain. A skeleton contains a list
+		of <C>crBone</C> objects. The skeleton data is stored in the data member
+		<C>crSkeletonData</C>.
+	*	<B><C>crSkeletonData</B></C> contains the skeleton data, such as the total
+		translation and rotation DOFs, the number of bones, and a list of bone
+		data. The data can be loaded from a file, and written into a file.
+	*	<B><C>crArmData</B></C> defines the arm branch of the skeleton. The arm
+		contains the following bones, spine, clavicle, shoulder, elbow and
+		wrist. They are all instances of the <C>crBoneData</C>. With a given IK goal,
+		the IK solution can be solved for the arm.
+	*	<B><C>crHeadData</B></C> defines the head branch of the skeleton. The head
+		contains the following bones, spine, neck and head. They are all
+		instances of the <C>crBoneData</C>. With a given IK goal, the IK solution can
+		be solved for the head.
+	*	<B><C>crLegData</B></C> defines the leg branch of the skeleton. The leg
+		contains the following bones, pelvis, hip, knee, ankle and toe. They are
+		all instances of the <C>crBoneData</C>. With a given IK goal, the IK solution
+		can be solved for the leg.
+	*	<B><C>crSpineData</B></C> defines the spine branch of the skeleton. The spine
+		contains the following bones (starting from the root), several spines,
+		and pelvis. They are all instances of the <C>crBoneData</C>. With a given IK
+		goal, the IK solution can be solved for the spine.
+	*	<B><C>crBodyDataBase</B></C> defines the minimal interface for body data.
+	*	<B><C>crBodyData</B></C> is derived from <c>crBodyDataBase</C>.  It defines 
+		the complete skeleton for a character. The body contains the following branches, 
+		spine, head, arms and legs. A valid body means that all branches are valid. The 
+		IK can be solved through each branch of the body. The IK algorithm may be different from
+		branch to branch.
+	*	<B><C>crIKGoal</B></C> defines the IK goal. An IK goal has two components,
+		translation goal and rotation goal. The IK solution can be blended with
+		the original bone data locally.
+	*	<B><C>crKinematicsBase</B></C> contains all the necessary for our inverse
+ 	  	kinematics system. 
+	*	<B><C>crKinematics</B></C> is derived from <c>crKinematicsBase</c>.
+		It defines a center of the inverse kinematics system.
+		In this center, there are body data which is initialized with the
+		skeleton data, and IK goals for different branches of the skeleton.
+		When the center update, it triggers the IK process to solve the IK
+		solutions for branches.
+The RAGE animation library contains the following components:
+    *   <B><C>crAnimation</B></C> contains a list of frame data,
+        either normal data or compressed ones. The
+        crAnimation object does not know where its frame
+        data may be applied.
+    *   <B><C>crAnimBlender </B></C>has a list of animations
+        (really represented by crAnimPlayer). During the
+        playback, it blends all animations linearly and
+        applies the blending result to the skeleton. It can
+        also blend all its animations with an input
+        animation. The crAnimBlender object may know which
+        skeleton it is going to apply the blending result.
+    *   <B><C>crAnimPlayer</B></C> contains data for animation
+        controls, such as blend-in, blend-out, rate, loop,
+        pause. The real animation data could be from a
+        crAnimation object, or crAnimFrame object, or
+        another crAnimBlender object.
+    *   <B><C>crAnimFrame</B></C> is the base of this library since
+        the basic functionalities are done in this class,
+        such as blending frame data, posing skeleton, and
+        \other manipulating the animation data.
+    *   <B><C>crAnimCompressor</B></C> is the base class for
+        compressed animation data.
+ 

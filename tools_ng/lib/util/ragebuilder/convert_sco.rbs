@@ -1,0 +1,9 @@
+src = get_param("src")
+dst = get_param("dst")
+platform = get_param("platform")
+
+set_platform(platform)
+basename = remove_extension_from_path(dst)
+load_script(src)
+save_script(basename)
+

@@ -1,0 +1,173 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.30729</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{AE83B53D-4F8A-43DA-90AE-F58D68F8DCE2}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>SpeechGenLib</RootNamespace>
+    <AssemblyName>SpeechGenLib</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <OldToolsVersion>3.5</OldToolsVersion>
+    <UpgradeBackupLocation />
+    <TargetFrameworkProfile />
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>TRACE;DEBUG;SINGLE_THREADED</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Speech">
+      <RequiredTargetFramework>3.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Xml.Linq">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Dialogue\Conversation.cs" />
+    <Compile Include="Dialogue\ConversationCollection.cs" />
+    <Compile Include="Dialogue\Dialogue.cs" />
+    <Compile Include="Dialogue\DialogueParseTokens.cs" />
+    <Compile Include="Dialogue\DialogueRepository.cs" />
+    <Compile Include="Dialogue\IConversation.cs" />
+    <Compile Include="Dialogue\IConversationCollection.cs" />
+    <Compile Include="Dialogue\IDialogue.cs" />
+    <Compile Include="Dialogue\IDialogueRepository.cs" />
+    <Compile Include="Dialogue\ILine.cs" />
+    <Compile Include="Dialogue\Line.cs" />
+    <Compile Include="Processing\ITextToSpeechProcessor.cs" />
+    <Compile Include="Processing\IWaveCompressorProcessor.cs" />
+    <Compile Include="Processing\TextToSpeechFileSizeLimitedProcessor.cs" />
+    <Compile Include="Processing\WaveCompressorProcessor.cs" />
+    <Compile Include="SpeechGeneration\BuildListGenerationUtility.cs" />
+    <Compile Include="SpeechGeneration\BuildListGenerator.cs" />
+    <Compile Include="SpeechGeneration\BuildListResults.cs" />
+    <Compile Include="SpeechGeneration\BuildState.cs" />
+    <Compile Include="SpeechGeneration\ExternalProcessSpeechSynth.cs" />
+    <Compile Include="SpeechGeneration\IBuildListGenerator.cs" />
+    <Compile Include="SpeechGeneration\ISpeechGenerator.cs" />
+    <Compile Include="SpeechGeneration\ISpeechSynth.cs" />
+    <Compile Include="SpeechGeneration\LineToBuild.cs" />
+    <Compile Include="SpeechGeneration\MultiThreadedSpeechSynthWorkPool.cs" />
+    <Compile Include="SpeechGeneration\PerforceConnectionSettings.cs" />
+    <Compile Include="SpeechGeneration\SingleThreadSpeechSynth.cs" />
+    <Compile Include="SpeechGeneration\WavesFileCleanup.cs" />
+    <Compile Include="SpeechGeneration\SpeechGenerationParams.cs" />
+    <Compile Include="SpeechGeneration\MultiThreadedSpeechSynth.cs" />
+    <Compile Include="SpeechGeneration\WaveAssetCleanup.cs" />
+    <Compile Include="Voices\CharacterVoice.cs" />
+    <Compile Include="WaveLists\Bank.cs" />
+    <Compile Include="WaveLists\BankFolder.cs" />
+    <Compile Include="WaveLists\IBank.cs" />
+    <Compile Include="WaveLists\IBankFolder.cs" />
+    <Compile Include="WaveLists\IBuiltWavesRepository.cs" />
+    <Compile Include="WaveLists\ILoad.cs" />
+    <Compile Include="WaveLists\IOperation.cs" />
+    <Compile Include="WaveLists\IPack.cs" />
+    <Compile Include="WaveLists\IParse.cs" />
+    <Compile Include="WaveLists\IPendingWaveRepository.cs" />
+    <Compile Include="WaveLists\ISave.cs" />
+    <Compile Include="WaveLists\ISerialize.cs" />
+    <Compile Include="WaveLists\ITag.cs" />
+    <Compile Include="WaveLists\IWave.cs" />
+    <Compile Include="WaveLists\IWaveFolder.cs" />
+    <Compile Include="WaveLists\IWavesFile.cs" />
+    <Compile Include="WaveLists\Pack.cs" />
+    <Compile Include="WaveLists\Tag.cs" />
+    <Compile Include="WaveLists\PendingWaveRepository.cs" />
+    <Compile Include="SpeechGeneration\SpeechGenerator.cs" />
+    <Compile Include="Voices\CharacterParseTokens.cs" />
+    <Compile Include="Voices\CharacterVoiceRepository.cs" />
+    <Compile Include="Voices\ICharacterVoiceRepository.cs" />
+    <Compile Include="Voices\IVoiceRepository.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Processing\TextToSpeechSpeakerProcessor.cs" />
+    <Compile Include="Processing\TextToSpeechFileProcessor.cs" />
+    <Compile Include="Voices\VoiceRepository.cs" />
+    <Compile Include="WaveLists\BuiltWavesRepository.cs" />
+    <Compile Include="WaveLists\Wave.cs" />
+    <Compile Include="WaveLists\WaveFolder.cs" />
+    <Compile Include="WaveLists\WaveListOperation.cs" />
+    <Compile Include="WaveLists\WaveListParseTokens.cs" />
+    <Compile Include="WaveLists\WavesFile.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\AssetManager\Rockstar.AssetManager.Interfaces\Rockstar.AssetManager.Interfaces.csproj">
+      <Project>{A9B7CD6B-F605-4A9D-A6BE-51BE8BDC3F19}</Project>
+      <Name>Rockstar.AssetManager.Interfaces</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\audwavelib\Wavelib.csproj">
+      <Project>{06259A73-52B4-4D84-8445-1F81498F1C59}</Project>
+      <Name>Wavelib</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\ToolLib\ToolLib.csproj">
+      <Project>{28B79225-4465-4B64-9AD6-0379E90DE74C}</Project>
+      <Name>ToolLib</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1 Client Profile</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Windows.Installer.3.1">
+      <Visible>False</Visible>
+      <ProductName>Windows Installer 3.1</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

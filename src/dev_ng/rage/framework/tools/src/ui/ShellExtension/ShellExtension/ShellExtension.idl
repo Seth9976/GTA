@@ -1,0 +1,52 @@
+// ShellExtension.idl : IDL source for ShellExtension
+//
+
+// This file will be processed by the MIDL tool to
+// produce the type library (ShellExtension.tlb) and marshalling code.
+
+import "oaidl.idl";
+import "ocidl.idl";
+
+[
+	object,
+	uuid(20603B4A-C767-49C9-BC4A-B850A9C2EDAB),
+	helpstring("IRockstarMenu Interface"),
+	pointer_default(unique)
+]
+interface IRockstarMenu : IUnknown{
+};
+[
+	object,
+	uuid(1EAAB775-1199-4370-AB20-D690982B59C0),
+	dual,
+	nonextensible,
+	pointer_default(unique)
+]
+interface IRpfFileSystem : IUnknown{
+};
+[
+	uuid(77613898-4E2F-457B-AC05-BA84678B55A1),
+	version(1.0),
+	helpstring("ShellExtension 1.0 Type Library")
+]
+library ShellExtensionLib
+{
+	importlib("stdole2.tlb");
+	[
+		uuid(F818B71E-A877-4FEA-B4A8-321216C4433B),
+		helpstring("Rockstar Games Context Menu")
+	]
+	coclass RockstarMenu
+	{
+		[default] interface IRockstarMenu;
+	};
+
+	[
+		uuid(03AA3F77-3ECB-49E7-B451-8B0167D2DC0E),
+		helpstring("Rockstar Games RPF FileSystem")
+	]
+	coclass RpfFileSystem
+	{
+		[default] interface IRpfFileSystem;
+	};
+};

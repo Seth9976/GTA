@@ -1,0 +1,217 @@
+<?xml version='1.0'?>
+<!-- 
+	File: %RS_TOOLSCONFIG%/statistics.xml
+	Description: GTA5 top-level statistics server configuration.
+	
+	Author: Michael Taschler <michael.taschler@rockstarnorth.com>
+	Date: 31 May, 2012
+-->
+<statistics>
+	<!-- Server List -->
+	<servers default="dev">
+		<!-- Main dev stats server -->
+		<server name="dev"
+				address="dev.stats.rockstargames.com"
+				http_port="80"
+				https_port="443"
+				tcp_port="9000"
+				db_name="stats_production"
+				db_location="rsgedista2"
+				db_username="stats"
+				db_password="gta5st4ts*"
+				dialect="NHibernate.Spatial.Dialect.MySQLSpatialDialect,NHibernate.Spatial.MySQL"
+				driver="NHibernate.Driver.MySqlDataDriver"
+				db_table_prefix=""
+				command_timeout="1200"
+				debug_mode="false"
+				read_only="false"
+				web_root_dir="$(toolsroot)\web\dev"
+				using_iis="true"
+				vertica_server="dev" />
+		
+		<!-- Cert server -->
+		<server name="cert"
+				address="cert.stats.rockstargames.com"
+				http_port="80"
+				https_port="443"
+				tcp_port="9000"
+				db_name="stats_cert"
+				db_location="rsgedista2"
+				db_username="stats"
+				db_password="gta5st4ts*"
+				dialect="NHibernate.Spatial.Dialect.MySQLSpatialDialect,NHibernate.Spatial.MySQL"
+				driver="NHibernate.Driver.MySqlDataDriver"
+				db_table_prefix=""
+				command_timeout="1200"
+				debug_mode="false"
+				read_only="false"
+				web_root_dir="$(toolsroot)\web\cert"
+				using_iis="true"
+				vertica_server="cert" />
+				
+		<!-- Production server -->
+		<server name="prod"
+				address="prod.stats.rockstargames.com"
+				http_port="80"
+				https_port="443"
+				tcp_port="9000"
+				db_name="stats_prod"
+				db_location="rsgedista2"
+				db_username="stats"
+				db_password="gta5st4ts*"
+				dialect="NHibernate.Spatial.Dialect.MySQLSpatialDialect,NHibernate.Spatial.MySQL"
+				driver="NHibernate.Driver.MySqlDataDriver"
+				db_table_prefix=""
+				command_timeout="1200"
+				debug_mode="false"
+				read_only="false"
+				web_root_dir="$(toolsroot)\web\prod"
+				using_iis="true"
+				vertica_server="prod" />
+				
+		<!-- Staging dev server -->
+		<server name="staging"
+				address="rsgedista3.rockstar.t2.corp"
+				http_port="80"
+				https_port="443"
+				tcp_port="9000"
+				db_name="stats_2013-08-25"
+				db_location="rsgedista3"
+				db_username="stats"
+				db_password="gta5st4ts*"
+				dialect="NHibernate.Spatial.Dialect.MySQLSpatialDialect,NHibernate.Spatial.MySQL"
+				driver="NHibernate.Driver.MySqlDataDriver"
+				db_table_prefix=""
+				command_timeout="600"
+				debug_mode="false"
+				read_only="false"
+				web_root_dir="$(toolsroot)\web\dev"
+				using_iis="true"
+				vertica_server="staging" />
+		
+		<!-- Local development server (self hosted) -->
+		<server name="local"
+				address="localhost"
+				http_port="8080"
+				https_port="8081"
+				tcp_port="9090"
+				db_name="stats"
+				db_location="localhost"
+				db_username="root"
+				db_password="password"
+				dialect="NHibernate.Spatial.Dialect.MySQLSpatialDialect,NHibernate.Spatial.MySQL"
+				driver="NHibernate.Driver.MySqlDataDriver"
+				db_table_prefix=""
+				command_timeout="600"
+				debug_mode="true"
+				read_only="false"
+				using_iis="false"
+				web_root_dir="$(toolsroot)\web\dev"
+				vertica_server="local" />
+		
+		<!-- Local development server (IIS) -->
+		<server name="local_iis"
+				address="localhost"
+				http_port="80"
+				https_port="443"
+				tcp_port="9000"
+				db_name="stats"
+				db_location="localhost"
+				db_username="root"
+				db_password="password"
+				dialect="NHibernate.Spatial.Dialect.MySQLSpatialDialect,NHibernate.Spatial.MySQL"
+				driver="NHibernate.Driver.MySqlDataDriver"
+				db_table_prefix=""
+				command_timeout="600"
+				debug_mode="true"
+				read_only="false"
+				web_root_dir="$(toolsroot)\web\dev"
+				using_iis="true"
+				vertica_server="local_iis" />
+	</servers>
+	
+	<!-- Vertica servers -->
+	<vertica_servers>
+		<!-- Main development server -->
+		<vertica_server name="dev"
+						server_address="devnorthstats.rockstargames.com"
+						server_port="443"
+						server_service="DevVerticaService"
+						db_name="RosTitleAnalytics"
+						db_location="rsgewrvrtdv-vip.taketwo.online"
+						db_username="rosuser"
+						db_password="vertica"
+						command_timeout="300"
+						using_iis="true"
+						schema_prefix="dev_gta5_11" />
+		
+		<!-- Certification server -->
+		<vertica_server name="cert"
+						server_address="devnorthstats.rockstargames.com"
+						server_port="443"
+						server_service="CertVerticaService"
+						db_name="RosTitleAnalytics"
+						db_location="rsgewrvrt1ct.taketwo.online"
+						db_username="mtaschler"
+						db_password="BraZa8aD"
+						command_timeout="300"
+						using_iis="true"
+						schema_prefix="cert_gta5_11" />
+		
+		<!-- Certification server -->
+		<vertica_server name="prod"
+						server_address="devnorthstats.rockstargames.com"
+						server_port="443"
+						server_service="ProdVerticaService"
+						db_name="RosTitleAnalytics"
+						db_location="rsgewrvrtdv-vip.taketwo.online"
+						db_username="rosuser"
+						db_password="vertica"
+						command_timeout="300"
+						using_iis="true"
+						schema_prefix="prod_gta5_11" />
+		
+		<!-- Staging server -->
+		<vertica_server name="staging"
+						server_address="devnorthstats.rockstargames.com"
+						server_port="443"
+						server_service="StagingVerticaService"
+						db_name="RosTitleAnalytics"
+						db_location="rsgewrvrtdv-vip.taketwo.online"
+						db_username="rosuser"
+						db_password="vertica"
+						command_timeout="300"
+						using_iis="true"
+						schema_prefix="dev_gta5_11" />
+		
+		<!-- Local server (self-hosted) -->
+		<vertica_server name="local"
+						server_address="localhost"
+						server_port="18080"
+						server_service="VerticaService"
+						db_name="RosTitleAnalytics"
+						db_location="rsgewrvrtdv-vip.taketwo.online "
+						db_username="rosuser"
+						db_password="vertica"
+						command_timeout="300"
+						using_iis="false"
+						schema_prefix="dev_gta5_11" />
+		
+		<!-- Local server (IIS hosted) -->
+		<vertica_server name="local_iis"
+						server_address="localhost"
+						server_port="80"
+						server_service="VerticaService"
+						db_name="RosTitleAnalytics"
+						db_location="rsgewrvrtdv-vip.taketwo.online"
+						db_username="rosuser"
+						db_password="vertica"
+						command_timeout="300"
+						using_iis="true"
+						schema_prefix="dev_gta5_11" />
+	</vertica_servers>
+	
+	<!-- Reports Config -->
+	<reports stylesheets_dir="$(toolsroot)\data\reports\stylesheets"
+			 cache_dir="$(cache)\statistics\reports" />
+</statistics>

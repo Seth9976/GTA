@@ -1,0 +1,5 @@
+set FILES=
+set CUSTOM=
+set TESTERS=sample_profiledraw
+set LIBS=%RAGE_GFX_LIBS% %RAGE_CORE_LIBS% %RAGE_SAMPLE_GRCORE_LIBS%
+set XPROJ=%RAGE_DIR%\base\src

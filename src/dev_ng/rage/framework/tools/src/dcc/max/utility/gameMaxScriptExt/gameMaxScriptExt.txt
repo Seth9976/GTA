@@ -1,0 +1,34 @@
+Project gameMaxScriptExt
+Template max_configurations.xml
+
+OutputFileName gameMaxScriptExt.dlu
+ConfigurationType dll
+
+WarningsAsErrors false
+WarningLevel 3
+
+Define __WIN32PC;GTA_PC
+
+EmbeddedLibAll acap.lib atscore.lib biped.lib bmm.lib composite.lib core.lib crowd.lib custdlg.lib edmodel.lib expr.lib flt.lib geom.lib gfx.lib gup.lib igame.lib imageviewers.lib manipsys.lib maxnet.lib maxscrpt.lib maxutil.lib menuman.lib menus.lib mesh.lib mnmath.lib paramblk2.lib particle.lib ParticleFlow.lib physique.lib poly.lib renderutil.lib springsys.lib tessint.lib viewfile.lib zlibdll.lib
+
+IncludePath $(RAGE_DIR)\framework\tools\src\GTA_tools
+IncludePath $(RAGE_DIR)\framework\tools\src\GTA_tools\include
+IncludePath $(RAGE_DIR)\base\src
+IncludePath $(RAGE_DIR)\base\tools\dcc\max\rageMaxCollisionVolumes
+
+ForceInclude forceinclude.h
+
+Files {
+	Folder "Header Files" {
+		binarytree.h
+		forceinclude.h
+	}	
+	Folder "Source Files" {
+		binarytree.cpp
+		DllEntry.cpp
+		MaxScript.cpp
+		MaxScript_MeshOps.cpp
+		MaxScript_VehicleRecordings.cpp
+		gameMaxScriptExt.def
+	}	
+}

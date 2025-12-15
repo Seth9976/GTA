@@ -1,0 +1,13 @@
+
+USING "mp_globals_interactions_definitions.sch"
+
+
+
+INTERACTION_INTERNAL_DATA_OLD gInteractionsPlayerData_Old
+INTERACTION_INTERNAL_DATA_OLD gInteractionsQuickplayData_Old
+INTERACTION_INTERNAL_DATA_OLD gInteractionsQuickplayDataVeh_Old
+INTERACTION_INTERNAL_DATA_OLD gInteractionsPedsData_Old[NUM_NETWORK_PLAYERS]
+	
+
+MPGlobalsInteractionsStruct_OLD MPGlobalsInteractions_Old
+

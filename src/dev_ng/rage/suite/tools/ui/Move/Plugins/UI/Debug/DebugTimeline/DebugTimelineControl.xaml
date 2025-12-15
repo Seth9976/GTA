@@ -1,0 +1,231 @@
+﻿<ad:DockableContent x:Class="Move.UI.DebugTimelineControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:Move.UI"
+    xmlns:diagnostics="clr-namespace:System.Diagnostics;assembly=WindowsBase"
+    xmlns:ad="clr-namespace:AvalonDock;assembly=AvalonDock" 
+    Name = "DebugTimelineView"
+    Title = "Debug Timeline"
+>
+    
+    <!-- Add diagnostics:PresentationTraceSources.TraceLevel=High to a binding to debug it -->
+
+    <ad:DockableContent.Resources>
+
+        <!-- 
+        *************************************************************************
+                                 Control Templates 
+        *************************************************************************
+        -->
+
+        <ControlTemplate x:Key="TransitionIntervalControlTemplate" TargetType="{x:Type local:TransitionIntervalControl}">
+            <ControlTemplate.Resources>
+                <Storyboard x:Key="HoverOn">
+                    <DoubleAnimation 
+                                    Storyboard.TargetName="backRect" Storyboard.TargetProperty="(UIElement.Opacity)"
+                                    From="0.5" To="1" Duration="0:0:0.1"/>
+                </Storyboard>
+
+                <Storyboard x:Key="HoverOff">
+                    <DoubleAnimation 
+                                    Storyboard.TargetName="backRect" Storyboard.TargetProperty="(UIElement.Opacity)"
+                                    From="1" To="0.5" Duration="0:0:0.3"/>
+                </Storyboard>
+            </ControlTemplate.Resources>
+
+            <Grid>
+                <Rectangle Fill="{TemplateBinding Background}" Opacity=".5" x:Name="backRect"/>
+                <Viewbox>
+                    <ContentPresenter Margin="2"/>
+                </Viewbox>
+            </Grid>
+
+            <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="true">
+                    <Trigger.EnterActions>
+                        <BeginStoryboard Storyboard="{StaticResource HoverOn}" />
+                    </Trigger.EnterActions>
+                    <Trigger.ExitActions>
+                        <BeginStoryboard Storyboard="{StaticResource HoverOff}"/>
+                    </Trigger.ExitActions>
+
+                </Trigger>
+            </ControlTemplate.Triggers>
+        </ControlTemplate>
+        
+        <ControlTemplate x:Key="StateIntervalControlTemplate" TargetType="{x:Type local:StateIntervalControl}">
+
+            <ControlTemplate.Resources>
+                <Storyboard x:Key="HoverOn">
+                    <DoubleAnimation 
+                                    Storyboard.TargetName="highlightBrush" Storyboard.TargetProperty="(Brush.Opacity)"
+                                    From="0" To="1" Duration="0:0:0.1"/>
+                </Storyboard>
+
+                <Storyboard x:Key="HoverOff">
+                    <DoubleAnimation 
+                                    Storyboard.TargetName="highlightBrush" Storyboard.TargetProperty="(Brush.Opacity)"
+                                    From="1" To="0" Duration="0:0:0.3"/>
+                </Storyboard>
+            </ControlTemplate.Resources>
+
+            <Grid>
+                <Rectangle Fill="{TemplateBinding Background}"
+                               Stroke="Black"
+                               StrokeThickness="1.0">
+                </Rectangle>
+                <Rectangle x:Name="hilight">
+                    <Rectangle.Fill>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1" x:Name="highlightBrush" Opacity="0">
+                            <GradientStop Offset="0" Color="Transparent"/>
+                            <GradientStop Offset="1" Color="#88FFFFFF"/>
+                        </LinearGradientBrush>
+                    </Rectangle.Fill>
+                </Rectangle>
+                <Viewbox>
+                    <ContentPresenter Margin="{TemplateBinding Padding}"/>
+                </Viewbox>
+            </Grid>
+
+            <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="true">
+                    <Trigger.EnterActions>
+                        <BeginStoryboard Storyboard="{StaticResource HoverOn}" />
+                    </Trigger.EnterActions>
+                    <Trigger.ExitActions>
+                        <BeginStoryboard Storyboard="{StaticResource HoverOff}"/>
+                    </Trigger.ExitActions>
+                </Trigger>
+            </ControlTemplate.Triggers>
+        </ControlTemplate>
+
+
+        <!-- 
+        *************************************************************************
+                                 Styles 
+        *************************************************************************
+        -->
+        
+        <Style TargetType="{x:Type local:TransitionIntervalControl}">
+            <Setter Property="Template" Value="{StaticResource TransitionIntervalControlTemplate}" />
+        </Style>
+        
+        <Style TargetType="{x:Type local:StateIntervalControl}">
+            <Setter Property="Template" Value="{StaticResource StateIntervalControlTemplate}"/>
+        </Style>
+
+        <!-- 
+        *************************************************************************
+                                 Binding Sources 
+        *************************************************************************
+        -->
+
+        <local:TimelineRowSet x:Key="TimelineRows"/>
+
+    </ad:DockableContent.Resources>
+    
+    <ad:DockableContent.CommandBindings>
+        <CommandBinding 
+            Command="Zoom"
+            CanExecute="navigationCommandZoom_CanExecute"
+            Executed="navigationCommandZoom_Executed" />
+        <CommandBinding
+            Command="Refresh"
+            CanExecute="navigationCommandRefresh_CanExecute"
+            Executed="navigationCommandRefresh_Executed"/>
+        <CommandBinding
+            Command="FirstPage"
+            CanExecute="navigationCommandFirstPage_CanExecute"
+            Executed="navigationCommandFirstPage_Executed"/>
+        <CommandBinding
+            Command="LastPage"
+            CanExecute="navigationCommandLastPage_CanExecute"
+            Executed="navigationCommandLastPage_Executed"/>
+    </ad:DockableContent.CommandBindings>
+    <DockPanel>
+        
+        <ToolBarTray DockPanel.Dock="Top">
+            <ToolBar AllowDrop="False">
+                <Button Command="Zoom" CommandParameter="0.5">
+                    <Image Source="Images/Zoom_In.png"/>
+                </Button>
+                <Button Command="Zoom" CommandParameter="2.0">
+                    <Image Source="Images/Zoom_Out.png" />
+                </Button>
+                <Button Command="Zoom" CommandParameter="Fit">
+                    <Image Source="Images/ZoomToFit.png"/>
+                </Button>
+                <Button Command="FirstPage">
+                    <Image Source="Images/DataContainer_MoveFirstHS.png" Margin="0"/>
+                </Button>
+                <Button Command="LastPage">
+                    <Image Source="Images/DataContainer_MoveLastHS.png"/>
+                </Button>
+                <ToggleButton Name="_AutoSort">
+                    AutoSort
+                </ToggleButton>
+                <Button Command="Refresh">
+                    Refresh
+                </Button>
+            </ToolBar>
+        </ToolBarTray>
+       
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition />
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="200" MinWidth="100"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition MinWidth="30"/>
+            </Grid.ColumnDefinitions>
+            
+            
+            <local:TimeStrip Grid.Column="2" Grid.Row="0" VerticalAlignment="Bottom" x:Name="_TimeStrip">
+            </local:TimeStrip>
+
+            <ScrollViewer Name="TreeScroller" Grid.Column="0" Grid.Row="1" Grid.RowSpan="2" HorizontalScrollBarVisibility="Visible" >
+                <TreeView Name="StateTree" TreeViewItem.Expanded="InvalidateTimeline" TreeViewItem.Collapsed="InvalidateTimeline" FontSize="14"
+                          ItemsSource="{Binding Source={StaticResource TimelineRows}, Path=Children}">
+                    <!-- 
+                        The ItemContainerStyle controls the style of the TreeViewItems that the TreeView creates.
+                        The HierarchicalDataTemplate controls the _contents_ of each of those TreeViewItems
+                    -->
+                    <TreeView.ItemContainerStyle>
+                        <Style TargetType="{x:Type TreeViewItem}" BasedOn="{StaticResource {x:Type TreeViewItem}}">
+                            <Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}"/>
+                            <Setter Property="IsSelected" Value="{Binding IsSelected, Mode=TwoWay}"/>
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                            <Setter Property="VerticalContentAlignment" Value="Center"/>
+                            <Setter Property="FontWeight" Value="Normal" />
+                            <Style.Triggers>
+                                <Trigger Property="IsSelected" Value="True">
+                                    <Setter Property="FontWeight" Value="Bold" />
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TreeView.ItemContainerStyle>
+                    <TreeView.Resources>
+                        <HierarchicalDataTemplate
+                        DataType="{x:Type local:TimelineRow}"
+                        ItemsSource="{Binding Children}"
+                        >
+                            <TextBlock Text="{Binding ShortName}" Height="{Binding Height}"/>
+                        </HierarchicalDataTemplate>
+                    </TreeView.Resources>
+                </TreeView>
+            </ScrollViewer>
+            
+            <GridSplitter HorizontalAlignment="Center" Name="gridSplitter1" Grid.Row="0" Grid.RowSpan="2" Grid.Column="1" Width="5" />
+
+            <ScrollViewer Name="TimelineScroller" Grid.Column="2" Grid.Row="1" HorizontalScrollBarVisibility="Visible" VerticalScrollBarVisibility="Hidden" ScrollChanged="TimelineScroller_ScrollChanged">
+                <AdornerDecorator>
+                    <Canvas Name="TimelineCanvas" Grid.Column="2" HorizontalAlignment="Left" VerticalAlignment="Top">
+                    </Canvas>
+                </AdornerDecorator>
+            </ScrollViewer>
+        </Grid>
+    </DockPanel>
+</ad:DockableContent>

@@ -1,0 +1,134 @@
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>api changes from current release</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>Signficant API changes; all grmShader and grmModel functions which used to require a ShaderData for either locals or globals no longer accept it.  grmShader::Load no longer requires a shadergroup when loading a shader.  Removed all notion of GetGlobals from grmShader, and GetLocals from grmShaderGroup.</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p><b>THIS IS VERY IMPORTANT</b><br><br>Signficant API changes; all grmShader and grmModel functions which used to require a ShaderData for either locals or globals no longer accept it.  grmShader::Load no longer requires a shadergroup when loading a shader.  Removed all notion of GetGlobals from grmShader, and GetLocals from grmShaderGroup.<br><br>int id = shaderGroup-&gt;GetLocals()-&gt;FindId("SomeLocal");<br><br>is now:<br><br>grcEffectVar id = shader-&gt;GetEffect().LookupVar("SomeLocal");<br><br>And<br><br>int id = shader-&gt;GetGlobals()-&gt;FindId("SomeGlobal")<br><br>is now:<br><br>grcEffectGlobalVar id = grcEffect::LookupGlobalVar("SomeGlobal");<br><br>Both Lookup*Var functions accept an optional bool (default true) which will cause a failure if the variable doesn't exist.  <br><br>Variable handles are zero if they are not found, instead of -1.  They are enumerants so that they are type-safe but don't take &gt;32bits on PS3; use grcevNONE for empty local variables, and grcegvNONE for empty global variables.<br><br>if (someId != -1)<br>  shaderGroup-&gt;GetLocals()-&gt;SetWhatever(someId, someValue);<br><br>is now<br><br>if (someId)<br>  shader-&gt;GetEffect().SetVar(someId, someValue);<br><br>Likewise<br><br>if (someGlobalId != -1)<br>  shader-&gt;GetGlobals()-&gt;SetWhatever(someGlobalId, someValue);<br><br>is now:<br><br>if (someGlobalId)<br>  grcEffect::SetGlobalVar(someGlobalId, someValue);<br><br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Various Draw* functions had their grmShaderData parameter removed.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>model.h<br>-----------<br>Vector4 const * GetBoundSpheres() {return m_BoundSpheres;}<br><br>shader.h<br>------------<br>    void SetSortKey(u32 sortKey){m_SortKey = sortKey;} <br>    int GetSortKey() const {return m_SortKey;} <br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Vector3& operator=(const Vector3& v);</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Vector3 grcVertexBuffer::GetPositionDynamic(int vertIndex);<br>Vector3 grcVertexBuffer::GetUVDynamic(int vertIndex, int uvSet);<br>bool grcVertexBuffer::IsDynamic() const;</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>grmShader::Blit now requires an additional technique override parameter (no default value because when doing Blit's you can usually avoid registering a technique group, which is good because they affect the cost of every single shader).  PostFX now uses this to use the correct technique.<br><br>grmShader::BeginDraw now takes an additional optional technique override; if nonzero, this technique is used instead of the one normally associated with the shader (depending on lighting state and forced technique group override).</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>BEFORE:<br>bool BeginSelectDevice(int signInId,u32 contentType,u32 minSpaceAvailable = 0);<br><br>AFTER:<br>bool BeginSelectDevice(int signInId,u32 contentType,u32 minSpaceAvailable = 0,bool forceShow=false);</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Vehicle BoneTag Names:<br>o whl[0..N] changed to wheel_[0..N]<br>o axle[0..N] changed to axle_[0..N]<br>o arm[0..N] changed to arm_[0..N]<br>o shock[0..N] changed to shock_[0..N]</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Vector4& operator=(Vector4Param a);</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Vector3 grcVertexBuffer::GetPositionDynamic();<br>Vector4 grcVertexBuffer::GetTangentDynamic(int vertIndex, int uvSet);<br>Vector4 grcVertexBuffer::GetTangentDynamic(int uvSet);<br>Vector4 grcVertexBuffer::GetBlendWeightsDynamic(int vertIndex);<br>Vector4 grcVertexBuffer::GetBlendWeightsDynamic();<br>void grcVertexBuffer::SetNormalDynamic(int vertIndex, const Vector3& nrm);<br>void grcVertexBuffer::SetNormalDynamic(const Vector3& nrm);</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added two new entries to the rage::EffectParameters enum:<br><br><b>PARAM_HIGHCUT,</b> and<br><b>PARAM_LOWCUT</b></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added #defines for strncasecmp() and stnicmp() depending on which target is compiled.<br>Added strlwr() for PSN builds<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Deprecated:<br>float getAngle(const Vector3& ref, const Vector3& v);<br>float getAngle(const Vector2& ref, const Vector2& v);<br>float getAngleIn0To2PiRange(const Vector2& ref, const Vector2& v);<br><br>Added:<br>float getAngleCCW(const Vector3& ref, const Vector3& v);<br>float getAngleCCW(const Vector2& ref, const Vector2& v);<br>float getAngleCW(const Vector3& ref, const Vector3& v);<br>float getAngleCW(const Vector2& ref, const Vector2& v);<br>float getAngleIn0To2PiRangeCCW(const Vector2& ref, const Vector2& v);<br>float getAngleIn0To2PiRangeCW(const Vector2& ref, const Vector2& v);</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Removed phImpactSet::GetNextPositionA, GetNextPositionB, SetNextPositionA, and SetNextPositionB</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Removed phCollider::GetNextColliderPos, GetLastVelocity, GetLastAngVelocity, GetForceLcpSolverPenetrationRecovery and SetForceLcpSolverPenetrationRecovery<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>void Vector3::Log();<br>void Vector3::Log(Vector3Param v);<br>void Vector3::Log10();<br>void Vector3::Log10(Vector3Param v);</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>static int scrThread::GetThreadCount<br>static scrThread& scrThread::GetThreadByIndex(int);<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>1. Added ConvertEntityClassFunctor as the second to last parameter to the fragManager constructor. Now the constructor looks like this:<br><br>fragManager(UserDataInit callback = UserDataInit::NullFunctor(),<br>				InsertMovableFunctor insertMovable = InsertMovableFunctor::NullFunctor(),<br>				RemoveMovableFunctor removeMovable = RemoveMovableFunctor::NullFunctor(),<br>				UpdateMovableFunctor updateMovable = UpdateMovableFunctor::NullFunctor(),<br>				NewMovableFunctor newMovable = MakeFunctorRet(ReturnZero),<br>				DeleteMovableFunctor deleteMovable = DeleteMovableFunctor::NullFunctor(),<br>				AddToDrawBucketFunctor addToDrawBucket = MakeFunctorRet(ReturnFalse),<br>				ConvertEntityClassFunctor convertEntityClass = ConvertEntityClassFunctor::NullFunctor(),<br>				u32 numCacheEntries = 64);</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>added paramterized Draw() functions to pfEKGMgr and pfProfiler that allow you to pass a custom screen-width and height.<br>that way you can resize the profiler on screen to your likings.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>Fixes for recent API changes.</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>Other fixes for recent API changes.</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>Updating with a fix for release config builds, and to reflect api changes in sample_file.<br></p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>crSkeleton::GetAuthoredMtx() [ADDED x2]<br>crSkeleton::SetAuthoredMtx() [ADDED x2]</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>	// PURPOSE: Create a quaternion that represents the rotation between two vectors.<br>	// PARAMS<br>	//   from - The starting vector<br>	//   to - The ending vector<br>	// NOTES<br>	//   - This method creates a rotation about an axis perpendicular to the<br>	//     starting and ending vectors.<br>	//   - This method returns the identity quaternion if the vectors are colinear<br>	//     in the same direction and a 180 degree rotation around an arbitrary<br>	//     perpendicular axis when the vectors are colinear in opposite directions.<br>	// SEE ALSO: FromRotation,FromEulers<br>	void FromVectors(const Vector3& from, const Vector3& to);<br><br>	// PURPOSE: Calculate the amount of twist around an arbitrary vector.<br>	// PARAMS<br>	//   v - The vector to calculate the twist around<br>	// RETURN: angle of twist around the vector<br>	float TwistAngle(const Vector3 & v) const;</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>void atArray::Swap(atArray &that);</p>
+<!--END_BLOCK:API CHANGES-->

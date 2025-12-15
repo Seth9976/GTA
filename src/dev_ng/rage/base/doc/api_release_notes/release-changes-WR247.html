@@ -1,0 +1,481 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR247 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.2900.3157" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Michael Erickson<BR><B>Sent:</B> Thursday, September 20, 2007 
+5:36 PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> 
+RAGE - WR247 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P><FONT face="Times New Roman">RAGE users,</FONT> </P>
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the WR247 release of RAGE.&nbsp; 
+</FONT><BR><FONT face="Times New Roman" color=#000000>This list is intended to 
+capture changes that end-users of Rage should be aware of – e.g. changes to 
+</FONT><BR><FONT face="Times New Roman" color=#000000>API, functionality, module 
+structure, resource versions, command-lines, code semantics, supported external 
+tools,</FONT><FONT face="Times New Roman" color=#0000ff></FONT> <FONT 
+face="Times New Roman" color=#000000>etc.&nbsp; </FONT></P>
+<P><FONT 
+face="Times New Roman">_____________________________________________</FONT> </P>
+<P><B><FONT face=Arial color=#0000ff>Tools</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([115440]&nbsp; drvtool lib)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Optimized several operations in 
+    actionNodeView. The next build of Dr. V should be much more responsive now, 
+    especially when adding, deleting, pasting, and moving tracks.</FONT> 
+    <LI><FONT face="Times New Roman">Clear the reset button text when no track 
+    is selected.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([115496]&nbsp; rexRAGE)</FONT> <FONT 
+  face="Times New Roman">Make rooms/portals use the rotations from the mesh 
+  matrix and the translation from the mesh center. (approved TL)</FONT> 
+  <LI><FONT face="Times New Roman">([116290]&nbsp; rageShaderMaya 
+  scripts)</FONT> <FONT face="Times New Roman">Added the ability to change the 
+  template an mtl is using.</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Parser</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([116205]&nbsp; parser)</FONT> <FONT 
+  face="Times New Roman">Added a flag to control whether to preload the XML file 
+  into memory before parsing it.</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>RAG and Bank</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([115443]&nbsp; bank rag)</FONT><B></B> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">BUGS FIXED</FONT></B> 
+    <UL>
+      <LI><FONT face="Times New Roman">Delay showing the MainWindow until after 
+      we've loaded the apps and settings files. This way the window will appear 
+      exactly where it should and with the correct size, etc. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">NOTE:</FONT></B> <FONT 
+    face="Times New Roman">During startup, you see the following spew: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">^[XNET:2] tcpWarn: [3005CB28] Received 
+      RST while in SYN_SENT state. Resetting connection.<BR>[XNET:1] Warning: 
+      connect failed: 10061<BR>[SOCK] Warning: connect failed: 10061<BR>Error: 
+      sysNamedPipe - cannot connect to 10.0.19.230:50001</FONT> 
+      <LI><FONT face="Times New Roman">This is the Rag Output Pipe trying to 
+      connect with Rag. This is normal because Rag has to do some work before it 
+      can open its side of the Output Pipe. I've added some Displayf's around 
+      the connection code to clarify this a bit.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([115956]&nbsp; ragCore ragUi 
+  ragWidgets)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">NEW FEATURES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added Copy and Paste functionality 
+      between Widgets. </FONT>
+      <LI><FONT face="Times New Roman">NOTES: </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman">Just like Undo, Copy and Paste can be 
+        found on the right-click context menu for a Widget. </FONT>
+        <LI><FONT face="Times New Roman">Just like Undo, the keyboard can be 
+        used in certain situations as well (Ctrl+C and Ctrl+Z). </FONT>
+        <LI><FONT face="Times New Roman">Right now, Widgets can only paste to 
+        other Widgets of the same type. but this can be expanded at a later 
+        date. For example, Color and Vector Widgets could be interchangeable, as 
+        well as Combo and Text. If we get real fancy, we could even copy/paste 
+        rows/columns between a Matrix and a Vector Widget. 
+    </FONT></LI></UL></LI></UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">To WidgetVisible, added: </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman">CanCopy property - return true if we 
+        can copy the value of its Control to the Clipboard. </FONT>
+        <LI><FONT face="Times New Roman">CanPaste property - return true if we 
+        can paste over the value of its Control to the Clipboard. </FONT>
+        <LI><FONT face="Times New Roman">CanUndo property - return true if we 
+        can undo the last edit made to the value of its Control. </FONT>
+        <LI><FONT face="Times New Roman">IsClipboardDataAvailable property - 
+        return true if CanPaste is true, and an object compatible with the 
+        Control is on the clipboard. </FONT>
+        <LI><FONT face="Times New Roman">IsUndoable property - return true if 
+        CanUndo is true and when we can execute Undo(). </FONT>
+        <LI><FONT face="Times New Roman">CopyToClipboard() function </FONT>
+        <LI><FONT face="Times New Roman">PasteFromClipboard() function </FONT>
+        <LI><FONT face="Times New Roman">Undo() function </FONT>
+        <LI><FONT face="Times New Roman">To ControlBase, added: </FONT>
+        <LI><FONT face="Times New Roman">The same properties and functions as 
+        above. </FONT>
+        <LI><FONT face="Times New Roman">ClipboardData property - gets and sets 
+        the object that goes on the Clipboard. This is the object that contains 
+        the value of the Control. It is very important because it is used to 
+        determine compatibility between Widget types. </FONT>
+        <UL>
+          <LI><FONT face="Times New Roman">To WidgetControlBaseVisible, overrode 
+          the above WidgetVisible virtual properties and functions to call the 
+          equivalent items on the associated ControlBase instance.</FONT> 
+          <LI><FONT face="Times New Roman">Gave appropriate ControlBase-derived 
+          classes the ability to Undo, Copy, and/or Paste.</FONT> 
+        <BR><BR></LI></UL></LI></UL></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>AI</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([115522]&nbsp; sample_ai aicore 
+  ainavigation)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated changes #115514, #115515, 
+    #115516, and #115520 from RDR2 branch: </FONT>
+    <LI><FONT face="Times New Roman">Implemented a function that shrinks a 
+    convex 2D polygon. It should be robust and deal properly with cases where 
+    the result has fewer vertices than the input (edges shrinking away into 
+    nothing) or disappeared completely. </FONT>
+    <LI><FONT face="Times New Roman">Added a new interactive test case to 
+    'sample_navmesh', for the new function aiGeometry::ShrinkConvexPolygon2d(). 
+    While that function isn't really specific to nav meshes, it was simple to 
+    reuse the sample for it and being able to test it on all nav mesh polygons 
+    at the same time makes it easy to spot any problems. </FONT>
+    <LI><FONT face="Times New Roman">Made use of the new function for shrinking 
+    a convex polygon, to deal with a problem in the navigation system where 
+    navConstraintBox::UpdateSubgrid() before would grow the box by the size of 
+    the actor instead of shrinking it. This meant that (in particular large) 
+    actors would often leave their restriction volumes. In our game, they would 
+    soon detect this and find their way back, but it did take away a lot from 
+    the smoothness of their movement along the volume restrictions.</FONT> 
+    <LI><FONT face="Times New Roman">Changed an XMemSet() I just added to 
+    sysMemSet(), which is what I was thinking I was using in the first 
+    place.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([115794] sample_aicover aicover 
+  airesourcecompiler)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated change #115699, #115774, 
+    #115775, and #115788 from RDR2 branch: </FONT>
+    <LI><FONT face="Times New Roman">Numerous changes to support streaming of AI 
+    cover data, through bhCombatCoverGrid/bhCombatCoverGridInstance. It's 
+    similar to how it's done for AI navigation data. The existing grid structure 
+    is used, and each file contains a square in this grid consisting of one or 
+    more cells. bhCombatCoverGridInstance has been modified to automatically 
+    request the data to stream in based on the position/range passed in by the 
+    user to bhCombatCoverGridInstance::Update(), though the user will need to 
+    add a call to bhCombatCoverGrid::StreamingUpdate() to actually make it 
+    stream in the data. The old mode where all data is resident is still 
+    supported, and is determined from the contents of the resource file. </FONT>
+    <LI><FONT face="Times New Roman">Moved some code over to the resource 
+    compiler side. </FONT>
+    <LI><FONT face="Times New Roman">Added some comments to sample_covergrid 
+    regarding how to modify it to stream the cover data. These are left out from 
+    the regular step-by-step documentation to keep it simple for first time 
+    users. </FONT>
+    <LI><B><FONT face="Times New Roman">API changes</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <LI><FONT face="Times New Roman">Added the following functions in 
+    bhCombatCoverGrid:<BR>StreamingInit()<BR>StreamingUpdate()<BR>StreamingIsResident()<BR>StreamingTouch()<BR>StreamingAddRef()<BR>StreamingRemoveRef() 
+    </FONT>
+    <LI><FONT face="Times New Roman">bhCombatCoverGrid::Clone() now takes an 
+    optional parameter for specifying if the cell contents should be copied. 
+    That function is virtual, so if anyone had an override for it, it would have 
+    to be adjusted. </FONT>
+    <LI><FONT face="Times New Roman">bhCombatCoverGridInstance::Update() takes a 
+    new optional parameter which specifies an extra distance within which to try 
+    to stream in data ahead of time. </FONT>
+    <LI><FONT face="Times New Roman">Added 
+    bhCombatCoverGridInstance::GetWaitingForStreamedData(). </FONT>
+    <LI><FONT face="Times New Roman">Added a command line parameter 
+    -covergridscale to the AI resource compiler, set to &gt;=1 to build 
+    streamable resources. </FONT>
+    <LI><FONT face="Times New Roman">The static 
+    bhCombatCoverGrid::BuildResources() no longer exists. Instead, use the 
+    BuildCoverResources() function in 
+    'airesourcecompiler/coverwriter.[h/cpp]'.</FONT> 
+    <LI><B><FONT face="Times New Roman">AI cover resources will have to be 
+    rebuilt. The resource version was increased.</FONT></B> </LI></UL>
+  <LI><FONT face=Arial color=#000000>(</FONT><FONT 
+  face="Times New Roman">[116161]&nbsp; ainav)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated change #116149 from RDR2 branch: 
+    </FONT>
+    <LI><FONT face="Times New Roman">Added a limit in navPathExec to how long it 
+    can make the tangent used to compute the current point to move towards when 
+    following a circular arc (such as rounding a corner). Before, it would just 
+    use the radius of the circle, but depending on how the actors use this point 
+    to determine how fast to turn, if the radius was large (for example in a 
+    smoothed high speed path), the actors may not be turning fast enough to 
+    actually follow the arc. The limit is set by a new parameter in 
+    navPathExecTuning, and defaults to a high value which will preserve existing 
+    behavior unless set. </FONT>
+    <LI><B><FONT face="Times New Roman">API changes</FONT></B> 
+    <UL>
+      <LI><FONT face="Times New Roman">Added 
+      navPathExecTuning::m_RoundCornerMaxTangentLength. </FONT>
+      <LI><FONT face="Times New Roman">Added 
+      navPathExecTuning::AddWidgets().</FONT> 
+      <LI><FONT face="Times New Roman">Added 
+      navPathExecTuning::GetTuning().</FONT> <BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Resourcing / Paging / Streaming</FONT><FONT 
+face="Times New Roman" color=#0000ff></FONT> </B>
+<UL>
+  <LI><FONT face="Times New Roman">([116207]&nbsp; paging)</FONT> <FONT 
+  face="Times New Roman">Added optional callbacks for opening, closing, and 
+  reading a resource. </FONT><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Networking</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([115589]&nbsp; snet)<U></U></FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/115588?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>115588</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 115588 by 
+    kbaca@KEVINBACA-001 on 2007/09/14 09:35:50</FONT></U> 
+    <UL>
+      <LI><B><FONT face="Times New Roman" color=#000000>API CHANGES</FONT></B> 
+      <LI><FONT face="Times New Roman" color=#000000>Added m_HostAddr network 
+      address to snEventSessionJoined event.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([115598]&nbsp; net)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/115590?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>115590</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 115590 by 
+    kbaca@KEVINBACA-001 on 2007/09/14 09:51:59</FONT></U> 
+    <UL>
+      <LI><B><FONT face="Times New Roman" color=#000000>API CHANGES</FONT></B> 
+      <LI><FONT face="Times New Roman" 
+      color=#000000>netTimeSync<BR>===========<BR>Added initialServerTime 
+      parameter to Start(). If non-NULL it immediately synchronizes to the 
+      initial server time.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>This is used in situations 
+      where prior communication with the server provided the initial server 
+      time.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([115860]&nbsp; lsprluploadproxy)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Main loop is enclosed in exception handler, 
+    so stack trace will be logged to file on crash. </FONT>
+    <LI><FONT face="Times New Roman">Added cmdline parameter "logPath" to set 
+    logfile path. (Read from registry when running as a service.) Defaults to 
+    c:\lsproot\logs. (c:\lsproot is default dir for XLSP install, and is where 
+    our title server will run from.) </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">([116334]&nbsp; avchat)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/116333?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>116333</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 116333 by 
+    kbaca@KEVINBACA-001 on 2007/09/20 04:05:15</FONT></U> 
+    <UL>
+      <LI><B><FONT face="Times New Roman" color=#000000>API CHANGES</FONT></B> 
+      <UL>
+        <LI><FONT face="Times New Roman" 
+        color=#000000>VoiceChat<BR>=========<BR>Added IsAnyTalking()<BR>Added 
+        IsAnyLocalTalking()<BR>Added IsAnyRemoteTalking()</FONT> 
+      <BR></LI></UL></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([115424]&nbsp; physics) Made constraints 
+  able to be both hard and soft, to be more like constrained colliders</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([115631]&nbsp; 
+  pharticulated)</FONT> <FONT face="Times New Roman" color=#000000>Made 
+  aritculated bodies update using velocities relative to the root link instead 
+  of in world space, to remove roundoff errors that caused fast spinning objects 
+  to gain speed</FONT> 
+  <LI><FONT face="Times New Roman">([115784]&nbsp; physics)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/110039?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>110039</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 110039 by 
+    ecosky@sanw-ecosky on 2007/08/01 16:31:17</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Debug draw now retrieves 
+      the PFD_HighlightFlags value and passes this value into the Bound's Draw 
+      function, which is required for the phMaterial colors to be rendered (we 
+      use this feature to display different colors for path types). This appears 
+      to have been something that broke with migration, and was only noticed 
+      today as I was diagnosing material flag issues with the ambient 
+      scanner.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([115831]&nbsp; pheffects cloth 
+  fragment)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">moving cloth changes from rdr2 to the head 
+    of rage. </FONT>
+    <LI><FONT face="Times New Roman">if a cloth drawable has more than one model 
+    in the lod it will now be treated as a "cloth prop" where the position of 
+    the fragment inst is controlled externally. </FONT>
+    <LI><FONT face="Times New Roman">the draw function will now draw the cloth 
+    peices in worlds space and the rest of the models peices will be drawn using 
+    the fragment inst's matrix </FONT>
+    <LI><FONT face="Times New Roman">added cloth interface functions to the frag 
+    manager for the creation and destruction of environoment cloth to notify the 
+    client game of these actions (for game specific management). </FONT>
+    <LI><FONT face="Times New Roman">moved CopyCurrentBuffer implementation to 
+    the clothController from the characterClothController </FONT>
+    <LI><FONT face="Times New Roman">added params -noEnvCloth -noCharCloth 
+    </FONT>
+    <LI><FONT face="Times New Roman">fixed env cloth framgment resource 
+    cleanup</FONT> 
+    <LI><FONT face="Times New Roman">fixed character cloth drawing when running 
+    -noCharCloth</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([115934]&nbsp; physics fragment)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">ntegrated RDR2's multithreaded locking 
+    mechanisms that were added to phLevelNew and various related classes. These 
+    mechanisms are disabled by default and are compiled out when disabled. 
+    </FONT>
+    <LI><FONT face="Times New Roman">Some details: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Settings are configured in lockconfig.h 
+      (new file) </FONT>
+      <LI><FONT face="Times New Roman">The phIterator can optionally acquire the 
+      physics lock on construction, and if locked will release it on 
+      destruction. </FONT>
+      <LI><FONT face="Times New Roman">phLevelNew has a new protected function, 
+      GetStateLockFree(), which bypasses the physics lock when the locking 
+      mechanisms are actually enabled. </FONT>
+      <LI><FONT face="Times New Roman">The original phLevelNew::GetState() 
+      function in the RDR2 code *was* calling PH_LOCK_SCOPE but some time ago 
+      this lock was lost in a migration; after a review of what this function is 
+      used for we have determined that locking the physics isn't really solving 
+      the problem it was intended to solve so we didn't re-enable that; really 
+      what is needed here is a confirmation that the physics is already locked 
+      by the current thread at the time GetState() is called. See the comments 
+      for phLevelNew::GetState() for more details. Should be an easy thing to 
+      add, but needs to be tested carefully before going into RAGE. </FONT>
+      <LI><FONT face="Times New Roman">phLevelNew and fragInst now call 
+      PH_LOCK_SCOPE in as many places as we felt neccessary to protect against 
+      threading conflicts. </FONT>
+      <LI><FONT face="Times New Roman">Some obsolete code related to 
+      multithreaded physics has also been removed from fragment/instance.cpp 
+      (fragInst). The code was dealing with deferred matrix updates, which was 
+      an RDR2 specific hack to help MT physics for for us that has been replaced 
+      with a proper solution at the app level.</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman">Approved by Eugene.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([116044]&nbsp; physics</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API ADDITION</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">added ability to specify a twin breakable 
+      constraint. That is a constraint that will break when it's sibling breaks. 
+      This is useful if you want a immovable constraint that breaks both its 
+      linear and angular constraint at the same time ( fixed_point and 
+      fixed_rotation ). </FONT>
+      <LI><FONT face="Times New Roman">Example: </FONT>
+      <LI><FONT face="Times New Roman">phConstraint* constraint = 
+      contactMgr-&gt;AttachObjectToWorld(gluePoint, box); 
+      constraint-&gt;SetFixedRotation();<BR>constraint-&gt;SetRelativeOrientation(ORIGIN); 
+      constraint-&gt;SetBreakingStrength( bs);<BR><BR>phConstraint* 
+      constraintLin = contactMgr-&gt;AttachObjectToWorld(gluePoint, 
+      box);<BR>constraintLin-&gt;SetBreakingStrength( 
+      bs);<BR>constraintLin-&gt;SetBreakTwin( constraint );</FONT> 
+  </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([116076]&nbsp; fragment) Created widgets to 
+  turn -fragdebug and -fragdebug2 on or off at runtime. These provide runtime 
+  TTY spew for fragment breaking and damage decisions, and can be helpful when 
+  tuning.</FONT> 
+  <LI><FONT face="Times New Roman">([116169]&nbsp; physics)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/116142?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>116142</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 116142 by 
+    ecosky@sanw-ecosky on 2007/09/19 09:36:53</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Changed constructor to deal 
+      with PHYSICS_LOCK_ENABLED better. Previously, places in code that 
+      constructed an iterator via this code:</FONT> 
+      <UL>
+        <LI><FONT face="Times New Roman" color=#000000>phIterator 
+        myIterator(PHYSICS_LOCK_ENABLED(true))<BR>would result in a line of code 
+        that compiled as this:<BR>phIterator myIterator();<BR>which, as it turns 
+        out, is not the same as<BR>phIterator myIterator;<BR>and was causing 
+        app-level compile errors.</FONT> </LI></UL>
+      <LI><FONT face="Times New Roman" color=#000000>This actually restores it 
+      to pretty much what it was before I changed the #defines around.</FONT> 
+      <LI><FONT face="Times New Roman">By 'restored' I was referring to what was 
+      in the RDR2 branch; this should be the neccessary form for the rage 
+      head.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([116247]&nbsp; physics)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">added a tuning value to allow seperate 
+    maximum iteration counts for contact groups that includes articulated 
+    bodies. </FONT>
+    <LI><FONT face="Times New Roman">This is neccessary to help clients not 
+    shoot themselves in the foot too directly. </FONT>
+    <LI><FONT face="Times New Roman">For those teams who choose to allow 
+    designers to create inadvisable physical objects such as those that are long 
+    and skinny and/or have high mass ratios between objects in the same scene; 
+    you will need to increase the number of solver iterations. There is an early 
+    out to balance this. Well designed physical objects wont be penalized by 
+    having poorly designed objects in your game. Piles of good objects will 
+    converge to zero error quickly and the LCP solver will exit early. </FONT>
+    <LI><FONT face="Times New Roman">Articulated bodies always register very 
+    high error values, so the LCP solver will always go to the maximum # of 
+    iterations in piles that involve them. Articulated bodies are also the most 
+    expensive things to solve, so there is a seperate iteration max for piles 
+    involving them.</FONT> 
+    <LI><FONT face="Times New Roman">Both iteration counts are set to 8 right 
+    now.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([116245]&nbsp; physics)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Turn on early exit in LCP solver. Tightened 
+    down the tolerance all the way to zero. This works really well for single 
+    objects. </FONT>
+    <LI><FONT face="Times New Roman">Now you can turn up the number of 
+    iterations and get bigger swings in solver performance!</FONT> 
+    <LI><FONT face="Times New Roman">Any group that includes an Articulated body 
+    will almost surely go to the maximum iterations. </FONT><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Animation</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([115796]&nbsp; cranimation)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Bumped .anim file version to 9. </FONT>
+    <LI><FONT face="Times New Roman">Added flags to tracks (none used yet). 
+    </FONT>
+    <LI><FONT face="Times New Roman">Removed legacy stride vector from animation 
+    header</FONT> 
+    <LI><FONT face="Times New Roman">New tools/exporter needed after picking up 
+    this change. Backwards compatiable with all previous .anim file versions (so 
+    anything in the last 2.5 years).</FONT> <BR><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Particles</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([115761]&nbsp; ParticleEditor rmptfx 
+  exes)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">Breaks EffectRule Resources</FONT></B> 
+    <LI><FONT face="Times New Roman">Interface version is now 3.27</FONT> 
+    <LI><FONT face="Times New Roman">Added generic "m_Type" to Datacapsule 
+    objects -tuneable as u8 (0-255) within interface</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([115419]&nbsp; ParticleEditor rmptfx 
+  exes)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">Breaks Particle Resources</FONT></B> 
+    <LI><FONT face="Times New Roman">Upped rmptfx interface version to 3.26 
+    </FONT>
+    <LI><FONT face="Times New Roman">Added Rnd Position Variance to 
+    ptxEffectRuleStd and ptxEffectInst</FONT> 
+    <LI><FONT face="Times New Roman">This prop will randomize the offset matrix 
+    by the specified amount every time the effect loops</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([115947]&nbsp; rmptfx)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/115942?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>115942</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 115942 by 
+    rschaaf@rschaaf_ragedev on 2007/09/18 11:03:25</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added support for an 
+      SPU-side position "callback". See ptxspupositioncallback.h for the class 
+      you need to implement.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>ptxModel and ptxSPrite no 
+      longer reject SPU update for particles with position callbacks.</FONT> 
+      </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([116310]&nbsp; rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added ptxEffectInst::IsUpdateCulled. 
+    Returns true if we shouldn't update this frame because of culling. </FONT>
+    <LI><FONT face="Times New Roman">Check IsUpdateCulled in UpdateParallel and 
+    UpdateFinalize, to prevent extraneous updating.</FONT> 
+    <LI><FONT face="Times New Roman">Changed ptxEffectRuleStd::UpdateSetup to 
+    check GetDataUpdate-&gt;m_Culled instead of DataDraw</FONT> 
+<BR></LI></UL></LI></UL></BODY></HTML>

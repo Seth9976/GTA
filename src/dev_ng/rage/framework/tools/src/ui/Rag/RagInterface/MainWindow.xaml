@@ -1,0 +1,33 @@
+﻿<rsg:RsMainWindow x:Class="RagInterface.MainWindow"
+                  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                  xmlns:rsg="http://schemas.rockstargames.com/2013/xaml/editor"
+                  xmlns:local="clr-namespace:RagInterface"
+                  Title="{Binding Title, TargetNullValue=''}"
+                  StatusText="{Binding BankManagerViewModel.TimingInformation}"
+                  ShowStatusText="True"
+                  Height="350"
+                  Width="525"
+                  SnapsToDevicePixels="True"
+                  TextOptions.TextFormattingMode="Display"
+                  WindowStartupLocation="CenterScreen">
+
+    <rsg:RsMainWindow.Resources>
+
+        <local:RagGameViewportHost x:Key="GameViewportBlah"
+                                       FillColour="DarkOliveGreen"
+                                       Focusable="True" />
+    </rsg:RsMainWindow.Resources>
+    
+    
+    <rsg:RsDocumentPane>
+        <rsg:RsDocumentItem Header="Widget View">
+            <rsg:WidgetViewControl x:Name="BankView"
+                                   DataContext="{Binding BankManagerViewModel}" />
+        </rsg:RsDocumentItem>
+        
+        <rsg:RsDocumentItem Header="Render Window">
+            <ContentControl Content="{StaticResource ResourceKey=GameViewportBlah}" />
+        </rsg:RsDocumentItem>
+    </rsg:RsDocumentPane>
+</rsg:RsMainWindow>

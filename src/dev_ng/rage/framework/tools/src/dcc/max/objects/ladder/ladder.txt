@@ -1,0 +1,39 @@
+Project ladderNode
+Template max_configurations.xml
+
+OutputFileName ladder.dlo
+ConfigurationType dll
+
+WarningsAsErrors false
+WarningLevel 3
+
+IncludePath $(RS_TOOLSROOT)\src\GTA_tools\include
+IncludePath $(RAGE_DIR)\base\src
+
+Define GTA_PC;LADDER_EXPORTS;MAX8
+
+EmbeddedLibAll odbc32.lib odbccp32.lib comctl32.lib bmm.lib core.lib geom.lib gfx.lib mesh.lib maxutil.lib maxscrpt.lib paramblk2.lib
+
+ForceInclude forceinclude.h
+
+Files {
+	Folder "Header Files" { 
+		forceinclude.h
+		Iladder.h
+		ladder.h
+		ladderCM.h
+		ladderNode.h
+		resource.h
+	}
+	Folder "Resource Files" {
+		..\..\rockstar.bmp
+		ladderNode.rc
+	}
+	Folder "Source Files" {
+		DllEntry.cpp
+		ladder.cpp
+		ladderCM.cpp
+		ladderNode.cpp
+		ladderNode.def
+	}	
+}

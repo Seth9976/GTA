@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup />
+  <ItemGroup>
+    <ClInclude Include="softrasterizer.h" />
+    <ClInclude Include="tiler.h" />
+    <ClInclude Include="scan.h" />
+    <ClInclude Include="scansetup.h" />
+    <ClInclude Include="boxoccluder.h" />
+    <ClInclude Include="occludeModel.h" />
+    <ClInclude Include="tsklib.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="softrasterizer.cpp" />
+    <ClCompile Include="tiler.cpp" />
+    <ClCompile Include="scan.cpp" />
+    <ClCompile Include="boxoccluder.cpp" />
+    <ClCompile Include="occludeModel.cpp" />
+    <ClCompile Include="tsklib.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="stencilwriter_frag.frag" />
+    <CustomBuild Include="boxoccluder_frag.frag" />
+    <CustomBuild Include="boxselector_frag.frag" />
+    <CustomBuild Include="scan_frag.frag" />
+    <CustomBuild Include="modelselector_frag.frag" />
+    <CustomBuild Include="addTasks_frag.frag" />
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="stencilwriter.job" />
+    <CustomBuild Include="boxoccluder.job" />
+    <CustomBuild Include="boxselector.job" />
+    <CustomBuild Include="scan.job" />
+    <CustomBuild Include="modelselector.job" />
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="occluders.psc" />
+  </ItemGroup>
+</Project>

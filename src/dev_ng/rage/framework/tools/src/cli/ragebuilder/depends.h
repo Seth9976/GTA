@@ -1,0 +1,6 @@
+#ifndef __RAGEBUILDER_DEPENDS_H__
+#define __RAGEBUILDER_DEPENDS_H__
+
+
+
+#endif // __RAGEBUILDER_DEPENDS_H__

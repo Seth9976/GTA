@@ -1,0 +1,1 @@
+"%XEDK%\bin\win32\xbcp.exe"  /Y /D xE:\*.pix2 DebugLocationsSite\

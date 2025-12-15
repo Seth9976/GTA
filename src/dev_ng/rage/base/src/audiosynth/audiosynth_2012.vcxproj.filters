@@ -1,0 +1,868 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="tools_ng\etc\projgen">
+      <UniqueIdentifier>{C3FD447F-C90D-6CF0-75B0-C1EC4BCE7A67}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\ModuleViews">
+      <UniqueIdentifier>{750ABDF8-770B-E91D-67F4-33E2217D7A4B}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\UIComponents">
+      <UniqueIdentifier>{D71806D5-6C47-D66A-ACE3-201AE8D132F8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI">
+      <UniqueIdentifier>{DFDEB207-C367-2F77-B883-118AFF6C74C4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Filter">
+      <UniqueIdentifier>{2DF716CC-EE05-7FF9-976F-06FAD99B0DB5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Generate\KissFFT">
+      <UniqueIdentifier>{559A35DE-8A07-19C3-5CA5-075EB2B1FE2A}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Generate">
+      <UniqueIdentifier>{A99AB5DF-54CA-32ED-A828-C6FEC22D39E5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Transform">
+      <UniqueIdentifier>{CEE7A3B1-263D-38DB-8E6E-E410CE836CA9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Combine">
+      <UniqueIdentifier>{CF675585-8226-968F-02FE-12065AF6EBFD}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Reverb">
+      <UniqueIdentifier>{5BB5B6AF-6EA5-E1F6-5B4C-8362F17CC96C}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="IO">
+      <UniqueIdentifier>{72953626-59C5-1C48-E565-9295F6B2B6AF}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Debug">
+      <UniqueIdentifier>{C1D69AB5-B0DD-7945-8A0E-F780527AEA3B}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Jobs">
+      <UniqueIdentifier>{EE784FD1-C9AB-810E-F685-E64BD833973E}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="commentbox.h" />
+    <ClInclude Include="sampleframe.h" />
+    <ClInclude Include="module.h" />
+    <ClInclude Include="modulefactory.h" />
+    <ClInclude Include="modulegroup.h" />
+    <ClInclude Include="moduleserializer.h" />
+    <ClInclude Include="pin.h" />
+    <ClInclude Include="synthcontext.h" />
+    <ClInclude Include="synthcore.h" />
+    <ClInclude Include="synthcoredisasm.h" />
+    <ClInclude Include="synthcorejob.h" />
+    <ClInclude Include="synthcorejobdeps.h" />
+    <ClInclude Include="synthcoretest.h" />
+    <ClInclude Include="synthcorexapo.h" />
+    <ClInclude Include="synthesizer.h" />
+    <ClInclude Include="synthdefs.h" />
+    <ClInclude Include="synthobjects.h" />
+    <ClInclude Include="synthopcodes.h" />
+    <ClInclude Include="synthutil.h" />
+    <ClInclude Include="moduleview.h">
+      <Filter>UI</Filter>
+    </ClInclude>
+    <ClInclude Include="pinview.h">
+      <Filter>UI</Filter>
+    </ClInclude>
+    <ClInclude Include="synthesizerview.h">
+      <Filter>UI</Filter>
+    </ClInclude>
+    <ClInclude Include="uiview.h">
+      <Filter>UI</Filter>
+    </ClInclude>
+    <ClInclude Include="1poleview.h">
+      <Filter>UI\ModuleViews</Filter>
+    </ClInclude>
+    <ClInclude Include="allpassview.h">
+      <Filter>UI\ModuleViews</Filter>
+    </ClInclude>
+    <ClInclude Include="audioinputview.h">
+      <Filter>UI\ModuleViews</Filter>
+    </ClInclude>
+    <ClInclude Include="audiooutputview.h">
+      <Filter>UI\ModuleViews</Filter>
+    </ClInclude>
+    <ClInclude Include="biquadfilterview.h">
+      <Filter>UI\ModuleViews</Filter>
+    </ClInclude>
+    <ClInclude Include="chartrecorderview.h">
+      <Filter>UI\ModuleViews</Filter>
+    </ClInclude>
+    <ClInclude Include="clipperview.h">
+      <Filter>UI\ModuleViews</Filter>
+    </ClInclude>
+    <ClInclude Include="egview.h">
+      <Filter>UI\ModuleViews</Filter>
+    </ClInclude>
+    <ClInclude Include="envelopefollowerview.h">
+      <Filter>UI\ModuleViews</Filter>
+    </ClInclude>
+    <ClInclude Include="feedbackpinview.h">
+      <Filter>UI\ModuleViews</Filter>
+    </ClInclude>
+    <ClInclude Include="fftview.h">
+      <Filter>UI\ModuleViews</Filter>
+    </ClInclude>
+    <ClInclude Include="hardkneeview.h">
+      <Filter>UI\ModuleViews</Filter>
+    </ClInclude>
+    <ClInclude Include="maxview.h">
+      <Filter>UI\ModuleViews</Filter>
+    </ClInclude>
+    <ClInclude Include="minview.h">
+      <Filter>UI\ModuleViews</Filter>
+    </ClInclude>
+    <ClInclude Include="midiccinview.h">
+      <Filter>UI\ModuleViews</Filter>
+    </ClInclude>
+    <ClInclude Include="midiinview.h">
+      <Filter>UI\ModuleViews</Filter>
+    </ClInclude>
+    <ClInclude Include="mixerview.h">
+      <Filter>UI\ModuleViews</Filter>
+    </ClInclude>
+    <ClInclude Include="multitapdelayview.h">
+      <Filter>UI\ModuleViews</Filter>
+    </ClInclude>
+    <ClInclude Include="notchview.h">
+      <Filter>UI\ModuleViews</Filter>
+    </ClInclude>
+    <ClInclude Include="note2freqview.h">
+      <Filter>UI\ModuleViews</Filter>
+    </ClInclude>
+    <ClInclude Include="oscillatorview.h">
+      <Filter>UI\ModuleViews</Filter>
+    </ClInclude>
+    <ClInclude Include="phaserview.h">
+      <Filter>UI\ModuleViews</Filter>
+    </ClInclude>
+    <ClInclude Include="polycurveview.h">
+      <Filter>UI\ModuleViews</Filter>
+    </ClInclude>
+    <ClInclude Include="pwmnoiseview.h">
+      <Filter>UI\ModuleViews</Filter>
+    </ClInclude>
+    <ClInclude Include="randomizerview.h">
+      <Filter>UI\ModuleViews</Filter>
+    </ClInclude>
+    <ClInclude Include="rescalerview.h">
+      <Filter>UI\ModuleViews</Filter>
+    </ClInclude>
+    <ClInclude Include="revswitchview.h">
+      <Filter>UI\ModuleViews</Filter>
+    </ClInclude>
+    <ClInclude Include="sampleandholdview.h">
+      <Filter>UI\ModuleViews</Filter>
+    </ClInclude>
+    <ClInclude Include="sampleplayerview.h">
+      <Filter>UI\ModuleViews</Filter>
+    </ClInclude>
+    <ClInclude Include="sequencerview.h">
+      <Filter>UI\ModuleViews</Filter>
+    </ClInclude>
+    <ClInclude Include="smalldelayview.h">
+      <Filter>UI\ModuleViews</Filter>
+    </ClInclude>
+    <ClInclude Include="svfilterview.h">
+      <Filter>UI\ModuleViews</Filter>
+    </ClInclude>
+    <ClInclude Include="switchview.h">
+      <Filter>UI\ModuleViews</Filter>
+    </ClInclude>
+    <ClInclude Include="timedtriggerview.h">
+      <Filter>UI\ModuleViews</Filter>
+    </ClInclude>
+    <ClInclude Include="triggerview.h">
+      <Filter>UI\ModuleViews</Filter>
+    </ClInclude>
+    <ClInclude Include="variableinputview.h">
+      <Filter>UI\ModuleViews</Filter>
+    </ClInclude>
+    <ClInclude Include="junctionview.h">
+      <Filter>UI\ModuleViews</Filter>
+    </ClInclude>
+    <ClInclude Include="numericinputbox.h">
+      <Filter>UI\UIComponents</Filter>
+    </ClInclude>
+    <ClInclude Include="uibutton.h">
+      <Filter>UI\UIComponents</Filter>
+    </ClInclude>
+    <ClInclude Include="uicomponent.h">
+      <Filter>UI\UIComponents</Filter>
+    </ClInclude>
+    <ClInclude Include="uicurveview.h">
+      <Filter>UI\UIComponents</Filter>
+    </ClInclude>
+    <ClInclude Include="uidropdownlist.h">
+      <Filter>UI\UIComponents</Filter>
+    </ClInclude>
+    <ClInclude Include="uihorizontallayout.h">
+      <Filter>UI\UIComponents</Filter>
+    </ClInclude>
+    <ClInclude Include="uilabel.h">
+      <Filter>UI\UIComponents</Filter>
+    </ClInclude>
+    <ClInclude Include="uilevelmeter.h">
+      <Filter>UI\UIComponents</Filter>
+    </ClInclude>
+    <ClInclude Include="uimenuitem.h">
+      <Filter>UI\UIComponents</Filter>
+    </ClInclude>
+    <ClInclude Include="uimenuview.h">
+      <Filter>UI\UIComponents</Filter>
+    </ClInclude>
+    <ClInclude Include="uiplane.h">
+      <Filter>UI\UIComponents</Filter>
+    </ClInclude>
+    <ClInclude Include="uirangeview.h">
+      <Filter>UI\UIComponents</Filter>
+    </ClInclude>
+    <ClInclude Include="uiscrollbar.h">
+      <Filter>UI\UIComponents</Filter>
+    </ClInclude>
+    <ClInclude Include="uitextbox.h">
+      <Filter>UI\UIComponents</Filter>
+    </ClInclude>
+    <ClInclude Include="uiwavedataview.h">
+      <Filter>UI\UIComponents</Filter>
+    </ClInclude>
+    <ClInclude Include="1polelpf.h">
+      <Filter>Filter</Filter>
+    </ClInclude>
+    <ClInclude Include="allpass.h">
+      <Filter>Filter</Filter>
+    </ClInclude>
+    <ClInclude Include="biquadfilter.h">
+      <Filter>Filter</Filter>
+    </ClInclude>
+    <ClInclude Include="framesmoother.h">
+      <Filter>Filter</Filter>
+    </ClInclude>
+    <ClInclude Include="fv_combfilter.h">
+      <Filter>Filter</Filter>
+    </ClInclude>
+    <ClInclude Include="fv_allpassfilter.h">
+      <Filter>Filter</Filter>
+    </ClInclude>
+    <ClInclude Include="notchfilter.h">
+      <Filter>Filter</Filter>
+    </ClInclude>
+    <ClInclude Include="pinkingfilter.h">
+      <Filter>Filter</Filter>
+    </ClInclude>
+    <ClInclude Include="statevariable.h">
+      <Filter>Filter</Filter>
+    </ClInclude>
+    <ClInclude Include="awnoise.h">
+      <Filter>Generate</Filter>
+    </ClInclude>
+    <ClInclude Include="envelopegenerator.h">
+      <Filter>Generate</Filter>
+    </ClInclude>
+    <ClInclude Include="dsfoscillator.h">
+      <Filter>Generate</Filter>
+    </ClInclude>
+    <ClInclude Include="noisegenerator.h">
+      <Filter>Generate</Filter>
+    </ClInclude>
+    <ClInclude Include="oscillator.h">
+      <Filter>Generate</Filter>
+    </ClInclude>
+    <ClInclude Include="pwmnoise.h">
+      <Filter>Generate</Filter>
+    </ClInclude>
+    <ClInclude Include="randomizer.h">
+      <Filter>Generate</Filter>
+    </ClInclude>
+    <ClInclude Include="readtime.h">
+      <Filter>Generate</Filter>
+    </ClInclude>
+    <ClInclude Include="sampleandhold.h">
+      <Filter>Generate</Filter>
+    </ClInclude>
+    <ClInclude Include="sequencer.h">
+      <Filter>Generate</Filter>
+    </ClInclude>
+    <ClInclude Include="timedtrigger.h">
+      <Filter>Generate</Filter>
+    </ClInclude>
+    <ClInclude Include="trigger.h">
+      <Filter>Generate</Filter>
+    </ClInclude>
+    <ClInclude Include="sampleplayer.h">
+      <Filter>Generate</Filter>
+    </ClInclude>
+    <ClInclude Include="_kiss_fft_guts.h">
+      <Filter>Generate\KissFFT</Filter>
+    </ClInclude>
+    <ClInclude Include="kiss_fft.h">
+      <Filter>Generate\KissFFT</Filter>
+    </ClInclude>
+    <ClInclude Include="kiss_fftr.h">
+      <Filter>Generate\KissFFT</Filter>
+    </ClInclude>
+    <ClInclude Include="abs.h">
+      <Filter>Transform</Filter>
+    </ClInclude>
+    <ClInclude Include="ceil.h">
+      <Filter>Transform</Filter>
+    </ClInclude>
+    <ClInclude Include="clipper.h">
+      <Filter>Transform</Filter>
+    </ClInclude>
+    <ClInclude Include="compressor.h">
+      <Filter>Transform</Filter>
+    </ClInclude>
+    <ClInclude Include="convertor.h">
+      <Filter>Transform</Filter>
+    </ClInclude>
+    <ClInclude Include="counter.h">
+      <Filter>Transform</Filter>
+    </ClInclude>
+    <ClInclude Include="decimator.h">
+      <Filter>Transform</Filter>
+    </ClInclude>
+    <ClInclude Include="delayline.h">
+      <Filter>Transform</Filter>
+    </ClInclude>
+    <ClInclude Include="envelopefollower.h">
+      <Filter>Transform</Filter>
+    </ClInclude>
+    <ClInclude Include="exp.h">
+      <Filter>Transform</Filter>
+    </ClInclude>
+    <ClInclude Include="floor.h">
+      <Filter>Transform</Filter>
+    </ClInclude>
+    <ClInclude Include="fftmodule.h">
+      <Filter>Transform</Filter>
+    </ClInclude>
+    <ClInclude Include="gate.h">
+      <Filter>Transform</Filter>
+    </ClInclude>
+    <ClInclude Include="hardknee.h">
+      <Filter>Transform</Filter>
+    </ClInclude>
+    <ClInclude Include="inputsmoother.h">
+      <Filter>Transform</Filter>
+    </ClInclude>
+    <ClInclude Include="inverter.h">
+      <Filter>Transform</Filter>
+    </ClInclude>
+    <ClInclude Include="min.h">
+      <Filter>Transform</Filter>
+    </ClInclude>
+    <ClInclude Include="max.h">
+      <Filter>Transform</Filter>
+    </ClInclude>
+    <ClInclude Include="mod.h">
+      <Filter>Transform</Filter>
+    </ClInclude>
+    <ClInclude Include="multitapdelay.h">
+      <Filter>Transform</Filter>
+    </ClInclude>
+    <ClInclude Include="note2freq.h">
+      <Filter>Transform</Filter>
+    </ClInclude>
+    <ClInclude Include="phaser.h">
+      <Filter>Transform</Filter>
+    </ClInclude>
+    <ClInclude Include="polycurve.h">
+      <Filter>Transform</Filter>
+    </ClInclude>
+    <ClInclude Include="rectifier.h">
+      <Filter>Transform</Filter>
+    </ClInclude>
+    <ClInclude Include="rescaler.h">
+      <Filter>Transform</Filter>
+    </ClInclude>
+    <ClInclude Include="revswitch.h">
+      <Filter>Transform</Filter>
+    </ClInclude>
+    <ClInclude Include="round.h">
+      <Filter>Transform</Filter>
+    </ClInclude>
+    <ClInclude Include="sign.h">
+      <Filter>Transform</Filter>
+    </ClInclude>
+    <ClInclude Include="smalldelay.h">
+      <Filter>Transform</Filter>
+    </ClInclude>
+    <ClInclude Include="switch.h">
+      <Filter>Transform</Filter>
+    </ClInclude>
+    <ClInclude Include="tremolo.h">
+      <Filter>Transform</Filter>
+    </ClInclude>
+    <ClInclude Include="adder.h">
+      <Filter>Combine</Filter>
+    </ClInclude>
+    <ClInclude Include="divider.h">
+      <Filter>Combine</Filter>
+    </ClInclude>
+    <ClInclude Include="mixer.h">
+      <Filter>Combine</Filter>
+    </ClInclude>
+    <ClInclude Include="multiplier.h">
+      <Filter>Combine</Filter>
+    </ClInclude>
+    <ClInclude Include="power.h">
+      <Filter>Combine</Filter>
+    </ClInclude>
+    <ClInclude Include="subtracter.h">
+      <Filter>Combine</Filter>
+    </ClInclude>
+    <ClInclude Include="blocks.h">
+      <Filter>Reverb</Filter>
+    </ClInclude>
+    <ClInclude Include="dattorro.h">
+      <Filter>Reverb</Filter>
+    </ClInclude>
+    <ClInclude Include="freeverb.h">
+      <Filter>Reverb</Filter>
+    </ClInclude>
+    <ClInclude Include="mverb.h">
+      <Filter>Reverb</Filter>
+    </ClInclude>
+    <ClInclude Include="progenitor.h">
+      <Filter>Reverb</Filter>
+    </ClInclude>
+    <ClInclude Include="audioinput.h">
+      <Filter>IO</Filter>
+    </ClInclude>
+    <ClInclude Include="audiooutput.h">
+      <Filter>IO</Filter>
+    </ClInclude>
+    <ClInclude Include="constant.h">
+      <Filter>IO</Filter>
+    </ClInclude>
+    <ClInclude Include="junction.h">
+      <Filter>IO</Filter>
+    </ClInclude>
+    <ClInclude Include="midiccin.h">
+      <Filter>IO</Filter>
+    </ClInclude>
+    <ClInclude Include="midiin.h">
+      <Filter>IO</Filter>
+    </ClInclude>
+    <ClInclude Include="feedbackpin.h">
+      <Filter>IO</Filter>
+    </ClInclude>
+    <ClInclude Include="chartrecorder.h">
+      <Filter>Debug</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="commentbox.cpp" />
+    <ClCompile Include="sampleframe.cpp" />
+    <ClCompile Include="module.cpp" />
+    <ClCompile Include="modulefactory.cpp" />
+    <ClCompile Include="modulegroup.cpp" />
+    <ClCompile Include="moduleserializer.cpp" />
+    <ClCompile Include="pin.cpp" />
+    <ClCompile Include="synthcontext.cpp" />
+    <ClCompile Include="synthcore.cpp" />
+    <ClCompile Include="synthcoredisasm.cpp" />
+    <ClCompile Include="synthcorejob.cpp" />
+    <ClCompile Include="synthcoretest.cpp" />
+    <ClCompile Include="synthcorexapo.cpp" />
+    <ClCompile Include="synthesizer.cpp" />
+    <ClCompile Include="moduleview.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="pinview.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="synthesizerview.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="uiview.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="1poleview.cpp">
+      <Filter>UI\ModuleViews</Filter>
+    </ClCompile>
+    <ClCompile Include="allpassview.cpp">
+      <Filter>UI\ModuleViews</Filter>
+    </ClCompile>
+    <ClCompile Include="audioinputview.cpp">
+      <Filter>UI\ModuleViews</Filter>
+    </ClCompile>
+    <ClCompile Include="audiooutputview.cpp">
+      <Filter>UI\ModuleViews</Filter>
+    </ClCompile>
+    <ClCompile Include="biquadfilterview.cpp">
+      <Filter>UI\ModuleViews</Filter>
+    </ClCompile>
+    <ClCompile Include="chartrecorderview.cpp">
+      <Filter>UI\ModuleViews</Filter>
+    </ClCompile>
+    <ClCompile Include="clipperview.cpp">
+      <Filter>UI\ModuleViews</Filter>
+    </ClCompile>
+    <ClCompile Include="egview.cpp">
+      <Filter>UI\ModuleViews</Filter>
+    </ClCompile>
+    <ClCompile Include="envelopefollowerview.cpp">
+      <Filter>UI\ModuleViews</Filter>
+    </ClCompile>
+    <ClCompile Include="feedbackpinview.cpp">
+      <Filter>UI\ModuleViews</Filter>
+    </ClCompile>
+    <ClCompile Include="fftview.cpp">
+      <Filter>UI\ModuleViews</Filter>
+    </ClCompile>
+    <ClCompile Include="hardkneeview.cpp">
+      <Filter>UI\ModuleViews</Filter>
+    </ClCompile>
+    <ClCompile Include="maxview.cpp">
+      <Filter>UI\ModuleViews</Filter>
+    </ClCompile>
+    <ClCompile Include="minview.cpp">
+      <Filter>UI\ModuleViews</Filter>
+    </ClCompile>
+    <ClCompile Include="midiccinview.cpp">
+      <Filter>UI\ModuleViews</Filter>
+    </ClCompile>
+    <ClCompile Include="midiinview.cpp">
+      <Filter>UI\ModuleViews</Filter>
+    </ClCompile>
+    <ClCompile Include="mixerview.cpp">
+      <Filter>UI\ModuleViews</Filter>
+    </ClCompile>
+    <ClCompile Include="multitapdelayview.cpp">
+      <Filter>UI\ModuleViews</Filter>
+    </ClCompile>
+    <ClCompile Include="notchview.cpp">
+      <Filter>UI\ModuleViews</Filter>
+    </ClCompile>
+    <ClCompile Include="note2freqview.cpp">
+      <Filter>UI\ModuleViews</Filter>
+    </ClCompile>
+    <ClCompile Include="oscillatorview.cpp">
+      <Filter>UI\ModuleViews</Filter>
+    </ClCompile>
+    <ClCompile Include="phaserview.cpp">
+      <Filter>UI\ModuleViews</Filter>
+    </ClCompile>
+    <ClCompile Include="polycurveview.cpp">
+      <Filter>UI\ModuleViews</Filter>
+    </ClCompile>
+    <ClCompile Include="pwmnoiseview.cpp">
+      <Filter>UI\ModuleViews</Filter>
+    </ClCompile>
+    <ClCompile Include="randomizerview.cpp">
+      <Filter>UI\ModuleViews</Filter>
+    </ClCompile>
+    <ClCompile Include="rescalerview.cpp">
+      <Filter>UI\ModuleViews</Filter>
+    </ClCompile>
+    <ClCompile Include="revswitchview.cpp">
+      <Filter>UI\ModuleViews</Filter>
+    </ClCompile>
+    <ClCompile Include="sampleandholdview.cpp">
+      <Filter>UI\ModuleViews</Filter>
+    </ClCompile>
+    <ClCompile Include="sampleplayerview.cpp">
+      <Filter>UI\ModuleViews</Filter>
+    </ClCompile>
+    <ClCompile Include="sequencerview.cpp">
+      <Filter>UI\ModuleViews</Filter>
+    </ClCompile>
+    <ClCompile Include="smalldelayview.cpp">
+      <Filter>UI\ModuleViews</Filter>
+    </ClCompile>
+    <ClCompile Include="svfilterview.cpp">
+      <Filter>UI\ModuleViews</Filter>
+    </ClCompile>
+    <ClCompile Include="switchview.cpp">
+      <Filter>UI\ModuleViews</Filter>
+    </ClCompile>
+    <ClCompile Include="timedtriggerview.cpp">
+      <Filter>UI\ModuleViews</Filter>
+    </ClCompile>
+    <ClCompile Include="triggerview.cpp">
+      <Filter>UI\ModuleViews</Filter>
+    </ClCompile>
+    <ClCompile Include="variableinputview.cpp">
+      <Filter>UI\ModuleViews</Filter>
+    </ClCompile>
+    <ClCompile Include="junctionview.cpp">
+      <Filter>UI\ModuleViews</Filter>
+    </ClCompile>
+    <ClCompile Include="numericinputbox.cpp">
+      <Filter>UI\UIComponents</Filter>
+    </ClCompile>
+    <ClCompile Include="uibutton.cpp">
+      <Filter>UI\UIComponents</Filter>
+    </ClCompile>
+    <ClCompile Include="uicomponent.cpp">
+      <Filter>UI\UIComponents</Filter>
+    </ClCompile>
+    <ClCompile Include="uicurveview.cpp">
+      <Filter>UI\UIComponents</Filter>
+    </ClCompile>
+    <ClCompile Include="uidropdownlist.cpp">
+      <Filter>UI\UIComponents</Filter>
+    </ClCompile>
+    <ClCompile Include="uihorizontallayout.cpp">
+      <Filter>UI\UIComponents</Filter>
+    </ClCompile>
+    <ClCompile Include="uilabel.cpp">
+      <Filter>UI\UIComponents</Filter>
+    </ClCompile>
+    <ClCompile Include="uilevelmeter.cpp">
+      <Filter>UI\UIComponents</Filter>
+    </ClCompile>
+    <ClCompile Include="uimenuitem.cpp">
+      <Filter>UI\UIComponents</Filter>
+    </ClCompile>
+    <ClCompile Include="uimenuview.cpp">
+      <Filter>UI\UIComponents</Filter>
+    </ClCompile>
+    <ClCompile Include="uiplane.cpp">
+      <Filter>UI\UIComponents</Filter>
+    </ClCompile>
+    <ClCompile Include="uirangeview.cpp">
+      <Filter>UI\UIComponents</Filter>
+    </ClCompile>
+    <ClCompile Include="uiscrollbar.cpp">
+      <Filter>UI\UIComponents</Filter>
+    </ClCompile>
+    <ClCompile Include="uitextbox.cpp">
+      <Filter>UI\UIComponents</Filter>
+    </ClCompile>
+    <ClCompile Include="uiwavedataview.cpp">
+      <Filter>UI\UIComponents</Filter>
+    </ClCompile>
+    <ClCompile Include="1polelpf.cpp">
+      <Filter>Filter</Filter>
+    </ClCompile>
+    <ClCompile Include="allpass.cpp">
+      <Filter>Filter</Filter>
+    </ClCompile>
+    <ClCompile Include="biquadfilter.cpp">
+      <Filter>Filter</Filter>
+    </ClCompile>
+    <ClCompile Include="framesmoother.cpp">
+      <Filter>Filter</Filter>
+    </ClCompile>
+    <ClCompile Include="fv_combfilter.cpp">
+      <Filter>Filter</Filter>
+    </ClCompile>
+    <ClCompile Include="fv_allpassfilter.cpp">
+      <Filter>Filter</Filter>
+    </ClCompile>
+    <ClCompile Include="notchfilter.cpp">
+      <Filter>Filter</Filter>
+    </ClCompile>
+    <ClCompile Include="pinkingfilter.cpp">
+      <Filter>Filter</Filter>
+    </ClCompile>
+    <ClCompile Include="statevariable.cpp">
+      <Filter>Filter</Filter>
+    </ClCompile>
+    <ClCompile Include="awnoise.cpp">
+      <Filter>Generate</Filter>
+    </ClCompile>
+    <ClCompile Include="envelopegenerator.cpp">
+      <Filter>Generate</Filter>
+    </ClCompile>
+    <ClCompile Include="dsfoscillator.cpp">
+      <Filter>Generate</Filter>
+    </ClCompile>
+    <ClCompile Include="noisegenerator.cpp">
+      <Filter>Generate</Filter>
+    </ClCompile>
+    <ClCompile Include="oscillator.cpp">
+      <Filter>Generate</Filter>
+    </ClCompile>
+    <ClCompile Include="pwmnoise.cpp">
+      <Filter>Generate</Filter>
+    </ClCompile>
+    <ClCompile Include="randomizer.cpp">
+      <Filter>Generate</Filter>
+    </ClCompile>
+    <ClCompile Include="readtime.cpp">
+      <Filter>Generate</Filter>
+    </ClCompile>
+    <ClCompile Include="sampleandhold.cpp">
+      <Filter>Generate</Filter>
+    </ClCompile>
+    <ClCompile Include="sequencer.cpp">
+      <Filter>Generate</Filter>
+    </ClCompile>
+    <ClCompile Include="timedtrigger.cpp">
+      <Filter>Generate</Filter>
+    </ClCompile>
+    <ClCompile Include="trigger.cpp">
+      <Filter>Generate</Filter>
+    </ClCompile>
+    <ClCompile Include="sampleplayer.cpp">
+      <Filter>Generate</Filter>
+    </ClCompile>
+    <ClCompile Include="abs.cpp">
+      <Filter>Transform</Filter>
+    </ClCompile>
+    <ClCompile Include="ceil.cpp">
+      <Filter>Transform</Filter>
+    </ClCompile>
+    <ClCompile Include="clipper.cpp">
+      <Filter>Transform</Filter>
+    </ClCompile>
+    <ClCompile Include="compressor.cpp">
+      <Filter>Transform</Filter>
+    </ClCompile>
+    <ClCompile Include="convertor.cpp">
+      <Filter>Transform</Filter>
+    </ClCompile>
+    <ClCompile Include="counter.cpp">
+      <Filter>Transform</Filter>
+    </ClCompile>
+    <ClCompile Include="decimator.cpp">
+      <Filter>Transform</Filter>
+    </ClCompile>
+    <ClCompile Include="delayline.cpp">
+      <Filter>Transform</Filter>
+    </ClCompile>
+    <ClCompile Include="envelopefollower.cpp">
+      <Filter>Transform</Filter>
+    </ClCompile>
+    <ClCompile Include="exp.cpp">
+      <Filter>Transform</Filter>
+    </ClCompile>
+    <ClCompile Include="floor.cpp">
+      <Filter>Transform</Filter>
+    </ClCompile>
+    <ClCompile Include="fftmodule.cpp">
+      <Filter>Transform</Filter>
+    </ClCompile>
+    <ClCompile Include="gate.cpp">
+      <Filter>Transform</Filter>
+    </ClCompile>
+    <ClCompile Include="hardknee.cpp">
+      <Filter>Transform</Filter>
+    </ClCompile>
+    <ClCompile Include="inputsmoother.cpp">
+      <Filter>Transform</Filter>
+    </ClCompile>
+    <ClCompile Include="inverter.cpp">
+      <Filter>Transform</Filter>
+    </ClCompile>
+    <ClCompile Include="min.cpp">
+      <Filter>Transform</Filter>
+    </ClCompile>
+    <ClCompile Include="max.cpp">
+      <Filter>Transform</Filter>
+    </ClCompile>
+    <ClCompile Include="mod.cpp">
+      <Filter>Transform</Filter>
+    </ClCompile>
+    <ClCompile Include="multitapdelay.cpp">
+      <Filter>Transform</Filter>
+    </ClCompile>
+    <ClCompile Include="note2freq.cpp">
+      <Filter>Transform</Filter>
+    </ClCompile>
+    <ClCompile Include="phaser.cpp">
+      <Filter>Transform</Filter>
+    </ClCompile>
+    <ClCompile Include="polycurve.cpp">
+      <Filter>Transform</Filter>
+    </ClCompile>
+    <ClCompile Include="rectifier.cpp">
+      <Filter>Transform</Filter>
+    </ClCompile>
+    <ClCompile Include="rescaler.cpp">
+      <Filter>Transform</Filter>
+    </ClCompile>
+    <ClCompile Include="revswitch.cpp">
+      <Filter>Transform</Filter>
+    </ClCompile>
+    <ClCompile Include="round.cpp">
+      <Filter>Transform</Filter>
+    </ClCompile>
+    <ClCompile Include="sign.cpp">
+      <Filter>Transform</Filter>
+    </ClCompile>
+    <ClCompile Include="smalldelay.cpp">
+      <Filter>Transform</Filter>
+    </ClCompile>
+    <ClCompile Include="switch.cpp">
+      <Filter>Transform</Filter>
+    </ClCompile>
+    <ClCompile Include="tremolo.cpp">
+      <Filter>Transform</Filter>
+    </ClCompile>
+    <ClCompile Include="adder.cpp">
+      <Filter>Combine</Filter>
+    </ClCompile>
+    <ClCompile Include="divider.cpp">
+      <Filter>Combine</Filter>
+    </ClCompile>
+    <ClCompile Include="mixer.cpp">
+      <Filter>Combine</Filter>
+    </ClCompile>
+    <ClCompile Include="multiplier.cpp">
+      <Filter>Combine</Filter>
+    </ClCompile>
+    <ClCompile Include="power.cpp">
+      <Filter>Combine</Filter>
+    </ClCompile>
+    <ClCompile Include="subtracter.cpp">
+      <Filter>Combine</Filter>
+    </ClCompile>
+    <ClCompile Include="dattorro.cpp">
+      <Filter>Reverb</Filter>
+    </ClCompile>
+    <ClCompile Include="freeverb.cpp">
+      <Filter>Reverb</Filter>
+    </ClCompile>
+    <ClCompile Include="mverb.cpp">
+      <Filter>Reverb</Filter>
+    </ClCompile>
+    <ClCompile Include="progenitor.cpp">
+      <Filter>Reverb</Filter>
+    </ClCompile>
+    <ClCompile Include="audioinput.cpp">
+      <Filter>IO</Filter>
+    </ClCompile>
+    <ClCompile Include="audiooutput.cpp">
+      <Filter>IO</Filter>
+    </ClCompile>
+    <ClCompile Include="constant.cpp">
+      <Filter>IO</Filter>
+    </ClCompile>
+    <ClCompile Include="junction.cpp">
+      <Filter>IO</Filter>
+    </ClCompile>
+    <ClCompile Include="midiccin.cpp">
+      <Filter>IO</Filter>
+    </ClCompile>
+    <ClCompile Include="midiin.cpp">
+      <Filter>IO</Filter>
+    </ClCompile>
+    <ClCompile Include="feedbackpin.cpp">
+      <Filter>IO</Filter>
+    </ClCompile>
+    <ClCompile Include="chartrecorder.cpp">
+      <Filter>Debug</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="kiss_fft.c">
+      <Filter>Generate\KissFFT</Filter>
+    </ClCompile>
+    <ClCompile Include="kiss_fftr.c">
+      <Filter>Generate\KissFFT</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="synthcorejob.job">
+      <Filter>Jobs</Filter>
+    </CustomBuild>
+  </ItemGroup>
+</Project>

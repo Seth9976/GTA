@@ -1,0 +1,1250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GTA5 Cutscene Animation Content Tree; defining the assets and processes for the cutscene animation pipeline. -->
+<graphml>
+  <graph id="animation::cutscene" edgedefault="directed">
+    <!-- The zipxml for zipping up raw anims/clips -->
+    <node id="animation::cutscene::export::ZIPXML">
+      <data key="content_type">file</data>
+      <data key="path">$(export)/anim/cutscene/master_icd_list.xml</data>
+    </node>
+    <!-- Define fake node used as output for zip generation. -->
+    <node id="animation::cutscene::zipxml::target">
+      <data key="content_type">dummy</data>
+      <data key="path">$(target)/anim/cutscene/clip_$(name).rpf</data>
+    </node>
+    <!-- Define the processor for the zip generation. -->
+    <edge source="animation::cutscene::export::ZIPXML" target="animation::cutscene::zipxml::target">
+      <data key="processor">RSG.Pipeline.Processor.Common.AssetPackProcessor</data>
+    </edge>
+    <node id="animation::cutscene::export::AH_1">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/AH_1</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::AH_2">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/AH_2</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::AH_3A">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/AH_3A</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::AH_3B">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/AH_3B</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Armenian_1">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Armenian_1</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Armenian_2">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Armenian_2</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Armenian_3">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Armenian_3</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Biotech_Heist_Finale">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Biotech_Heist_Finale</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::BS_1">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/BS_1</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::BS_2A">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/BS_2A</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::BS_2B">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/BS_2B</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::BSS_1">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/BSS_1</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::CAR_STEAL_1">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/CAR_STEAL_1</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::CAR_STEAL_2">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/CAR_STEAL_2</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::CAR_STEAL_3">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/CAR_STEAL_3</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::CAR_STEAL_4">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/CAR_STEAL_4</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::CAR_STEAL_5">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/CAR_STEAL_5</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::CAR_STEAL_INT">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/CAR_STEAL_INT</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Chinese_1">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Chinese_1</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Chinese_2">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Chinese_2</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::CHOICE">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/CHOICE</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::DHP1">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/DHP1</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::DRF">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/DRF</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::EF_1">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/EF_1</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::EF_2">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/EF_2</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::EF_3">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/EF_3</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Exile_1">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Exile_1</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Exile_2">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Exile_2</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Exile_3">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Exile_3</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Fame_or_Shame">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Fame_or_Shame</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Family_1">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Family_1</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Family_2">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Family_2</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Family_3">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Family_3</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Family_4">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Family_4</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Family_5">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Family_5</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Family_6">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Family_6</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::FBI_1">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/FBI_1</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::FBI_2">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/FBI_2</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::FBI_3">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/FBI_3</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::FBI_4">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/FBI_4</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::FBI_5">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/FBI_5</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::FBI_5b">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/FBI_5b</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::FBI_Heist_1">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/FBI_Heist_1</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::FIN_B">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/FIN_B</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::FIN_C_EXT">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/FIN_C_EXT</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Finale_1A">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Finale_1A</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Finale_1C">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Finale_1C</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Finale_2">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Finale_2</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Finale_C2">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Finale_C2</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Finale_EXT">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Finale_EXT</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Franklin_0">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Franklin_0</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Franklin_1">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Franklin_1</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Franklin_2">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Franklin_2</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Jewellery_Heist_1">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Jewellery_Heist_1</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Jewellery_Heist_2_arrest_fail">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Jewellery_Heist_2_arrest_fail</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Jewellery_Heist_2_Finale">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Jewellery_Heist_2_Finale</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Jewellery_Heist_2A">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Jewellery_Heist_2A</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Jewellery_Heist_2B">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Jewellery_Heist_2B</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Josh_1">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Josh_1</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Josh_2">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Josh_2</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Josh_3">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Josh_3</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Josh_4">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Josh_4</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Josh_Montage">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Josh_Montage</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Lamar_1">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Lamar_1</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Lamar_and_Friend">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Lamar_and_Friend</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Lester_1">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Lester_1</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Lester_2">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Lester_2</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::LSDH_1">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/LSDH_1</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::LSDH_2">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/LSDH_2</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::LSDH_INT">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/LSDH_INT</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::LSDHS">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/LSDHS</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Magenta_1">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Magenta_1</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Magenta_2">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Magenta_2</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Martin_1">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Martin_1</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Michael_1">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Michael_1</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Michael_2">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Michael_2</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Michael_3">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Michael_3</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::MP">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/MP</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Multiplayer">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Multiplayer</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::OddJobs">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/OddJobs</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Prologue">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Prologue</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Rampages">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Rampages</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Random_Event">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Random_Event</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Random_Peds">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Random_Peds</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Rural_Bank_Heist_2">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Rural_Bank_Heist_2</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Rural_Bank_Heist_Setup">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Rural_Bank_Heist_Setup</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::SH_1">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/SH_1</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::SH_2">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/SH_2</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Solomon_1">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Solomon_1</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Solomon_2">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Solomon_2</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Solomon_3">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Solomon_3</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Solomon_4">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Solomon_4</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Solomon_5">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Solomon_5</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::TEST">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/TEST</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Trailer2">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Trailer2</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Trevor_1">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Trevor_1</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Trevor_2">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Trevor_2</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Trevor_3">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Trevor_3</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Trevor_4">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Trevor_4</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Trevor_5">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Trevor_5</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::Trevor_Drive">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/Trevor_Drive</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <node id="animation::cutscene::export::TV">
+      <data key="content_type">directory</data>
+      <data key="path">$(export)/anim/cutscene/TV</data>
+      <data key="wildcard">*.icd.zip</data>
+    </node>
+    <!-- Define fake node used as output for all preprocess processes. -->
+ 
+
+<node id="animation::cutscene::AH_1_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_AH_1.rpf</data>
+</node>
+<node id="animation::cutscene::AH_2_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_AH_2.rpf</data>
+</node>
+<node id="animation::cutscene::AH_3A_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_AH_3A.rpf</data>
+</node>
+<node id="animation::cutscene::AH_3B_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_AH_3B.rpf</data>
+</node>
+<node id="animation::cutscene::Armenian_1_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Armenian_1.rpf</data>
+</node>
+<node id="animation::cutscene::Armenian_2_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Armenian_2.rpf</data>
+</node>
+<node id="animation::cutscene::Armenian_3_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Armenian_3.rpf</data>
+</node>
+<node id="animation::cutscene::Biotech_Heist_Finale_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Biotech_Heist_Finale.rpf</data>
+</node>
+<node id="animation::cutscene::BS_1_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_BS_1.rpf</data>
+</node>
+<node id="animation::cutscene::BS_2A_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_BS_2A.rpf</data>
+</node>
+<node id="animation::cutscene::BS_2B_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_BS_2B.rpf</data>
+</node>
+<node id="animation::cutscene::BSS_1_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_BSS_1.rpf</data>
+</node>
+<node id="animation::cutscene::CAR_STEAL_1_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_CAR_STEAL_1.rpf</data>
+</node>
+<node id="animation::cutscene::CAR_STEAL_2_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_CAR_STEAL_2.rpf</data>
+</node>
+<node id="animation::cutscene::CAR_STEAL_3_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_CAR_STEAL_3.rpf</data>
+</node>
+<node id="animation::cutscene::CAR_STEAL_4_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_CAR_STEAL_4.rpf</data>
+</node>
+<node id="animation::cutscene::CAR_STEAL_5_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_CAR_STEAL_5.rpf</data>
+</node>
+<node id="animation::cutscene::CAR_STEAL_INT_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_CAR_STEAL_INT.rpf</data>
+</node>
+<node id="animation::cutscene::Chinese_1_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Chinese_1.rpf</data>
+</node>
+<node id="animation::cutscene::Chinese_2_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Chinese_2.rpf</data>
+</node>
+<node id="animation::cutscene::CHOICE_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_CHOICE.rpf</data>
+</node>
+<node id="animation::cutscene::DHP1_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_DHP1.rpf</data>
+</node>
+<node id="animation::cutscene::DRF_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_DRF.rpf</data>
+</node>
+<node id="animation::cutscene::EF_1_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_EF_1.rpf</data>
+</node>
+<node id="animation::cutscene::EF_2_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_EF_2.rpf</data>
+</node>
+<node id="animation::cutscene::EF_3_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_EF_3.rpf</data>
+</node>
+<node id="animation::cutscene::Exile_1_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Exile_1.rpf</data>
+</node>
+<node id="animation::cutscene::Exile_2_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Exile_2.rpf</data>
+</node>
+<node id="animation::cutscene::Exile_3_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Exile_3.rpf</data>
+</node>
+<node id="animation::cutscene::Fame_or_Shame_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Fame_or_Shame.rpf</data>
+</node>
+<node id="animation::cutscene::Family_1_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Family_1.rpf</data>
+</node>
+<node id="animation::cutscene::Family_2_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Family_2.rpf</data>
+</node>
+<node id="animation::cutscene::Family_3_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Family_3.rpf</data>
+</node>
+<node id="animation::cutscene::Family_4_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Family_4.rpf</data>
+</node>
+<node id="animation::cutscene::Family_5_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Family_5.rpf</data>
+</node>
+<node id="animation::cutscene::Family_6_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Family_6.rpf</data>
+</node>
+<node id="animation::cutscene::FBI_1_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_FBI_1.rpf</data>
+</node>
+<node id="animation::cutscene::FBI_2_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_FBI_2.rpf</data>
+</node>
+<node id="animation::cutscene::FBI_3_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_FBI_3.rpf</data>
+</node>
+<node id="animation::cutscene::FBI_4_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_FBI_4.rpf</data>
+</node>
+<node id="animation::cutscene::FBI_5_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_FBI_5.rpf</data>
+</node>
+<node id="animation::cutscene::FBI_5b_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_FBI_5b.rpf</data>
+</node>
+<node id="animation::cutscene::FBI_Heist_1_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_FBI_Heist_1.rpf</data>
+</node>
+<node id="animation::cutscene::FIN_B_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_FIN_B.rpf</data>
+</node>
+<node id="animation::cutscene::FIN_C_EXT_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_FIN_C_EXT.rpf</data>
+</node>
+<node id="animation::cutscene::Finale_1A_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Finale_1A.rpf</data>
+</node>
+<node id="animation::cutscene::Finale_1C_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Finale_1C.rpf</data>
+</node>
+<node id="animation::cutscene::Finale_2_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Finale_2.rpf</data>
+</node>
+<node id="animation::cutscene::Finale_C2_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Finale_C2.rpf</data>
+</node>
+<node id="animation::cutscene::Finale_EXT_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Finale_EXT.rpf</data>
+</node>
+<node id="animation::cutscene::Franklin_0_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Franklin_0.rpf</data>
+</node>
+<node id="animation::cutscene::Franklin_1_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Franklin_1.rpf</data>
+</node>
+<node id="animation::cutscene::Franklin_2_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Franklin_2.rpf</data>
+</node>
+<node id="animation::cutscene::Jewellery_Heist_1_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Jewellery_Heist_1.rpf</data>
+</node>
+<node id="animation::cutscene::Jewellery_Heist_2_arrest_fail_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Jewellery_Heist_2_arrest_fail.rpf</data>
+</node>
+<node id="animation::cutscene::Jewellery_Heist_2_Finale_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Jewellery_Heist_2_Finale.rpf</data>
+</node>
+<node id="animation::cutscene::Jewellery_Heist_2A_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Jewellery_Heist_2A.rpf</data>
+</node>
+<node id="animation::cutscene::Jewellery_Heist_2B_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Jewellery_Heist_2B.rpf</data>
+</node>
+<node id="animation::cutscene::Josh_1_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Josh_1.rpf</data>
+</node>
+<node id="animation::cutscene::Josh_2_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Josh_2.rpf</data>
+</node>
+<node id="animation::cutscene::Josh_3_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Josh_3.rpf</data>
+</node>
+<node id="animation::cutscene::Josh_4_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Josh_4.rpf</data>
+</node>
+<node id="animation::cutscene::Josh_Montage_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Josh_Montage.rpf</data>
+</node>
+<node id="animation::cutscene::Lamar_1_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Lamar_1.rpf</data>
+</node>
+<node id="animation::cutscene::Lamar_and_Friend_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Lamar_and_Friend.rpf</data>
+</node>
+<node id="animation::cutscene::Lester_1_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Lester_1.rpf</data>
+</node>
+<node id="animation::cutscene::Lester_2_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Lester_2.rpf</data>
+</node>
+<node id="animation::cutscene::LSDH_1_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_LSDH_1.rpf</data>
+</node>
+<node id="animation::cutscene::LSDH_2_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_LSDH_2.rpf</data>
+</node>
+<node id="animation::cutscene::LSDH_INT_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_LSDH_INT.rpf</data>
+</node>
+<node id="animation::cutscene::LSDHS_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_LSDHS.rpf</data>
+</node>
+<node id="animation::cutscene::Magenta_1_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Magenta_1.rpf</data>
+</node>
+<node id="animation::cutscene::Magenta_2_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Magenta_2.rpf</data>
+</node>
+<node id="animation::cutscene::Martin_1_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Martin_1.rpf</data>
+</node>
+<node id="animation::cutscene::Michael_1_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Michael_1.rpf</data>
+</node>
+<node id="animation::cutscene::Michael_2_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Michael_2.rpf</data>
+</node>
+<node id="animation::cutscene::Michael_3_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Michael_3.rpf</data>
+</node>
+<node id="animation::cutscene::MP_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_MP.rpf</data>
+</node>
+<node id="animation::cutscene::Multiplayer_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Multiplayer.rpf</data>
+</node>
+<node id="animation::cutscene::OddJobs_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_OddJobs.rpf</data>
+</node>
+<node id="animation::cutscene::Prologue_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Prologue.rpf</data>
+</node>
+<node id="animation::cutscene::Rampages_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Rampages.rpf</data>
+</node>
+<node id="animation::cutscene::Random_Event_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Random_Event.rpf</data>
+</node>
+<node id="animation::cutscene::Random_Pedstarget">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Random_Pedstarget.rpf</data>
+</node>
+<node id="animation::cutscene::Rural_Bank_Heist_2_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Rural_Bank_Heist_2.rpf</data>
+</node>
+<node id="animation::cutscene::Rural_Bank_Heist_Setup_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Rural_Bank_Heist_Setup.rpf</data>
+</node>
+<node id="animation::cutscene::SH_1_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_SH_1.rpf</data>
+</node>
+<node id="animation::cutscene::SH_2_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_SH_2.rpf</data>
+</node>
+<node id="animation::cutscene::Solomon_1_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Solomon_1.rpf</data>
+</node>
+<node id="animation::cutscene::Solomon_2_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Solomon_2.rpf</data>
+</node>
+<node id="animation::cutscene::Solomon_3_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Solomon_3.rpf</data>
+</node>
+<node id="animation::cutscene::Solomon_4_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Solomon_4.rpf</data>
+</node>
+<node id="animation::cutscene::Solomon_5_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Solomon_5.rpf</data>
+</node>
+<node id="animation::cutscene::TEST_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_TEST.rpf</data>
+</node>
+<node id="animation::cutscene::Trailer2_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Trailer2.rpf</data>
+</node>
+<node id="animation::cutscene::Trevor_1_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Trevor_1.rpf</data>
+</node>
+<node id="animation::cutscene::Trevor_2_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Trevor_2.rpf</data>
+</node>
+<node id="animation::cutscene::Trevor_3_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Trevor_3.rpf</data>
+</node>
+<node id="animation::cutscene::Trevor_4_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Trevor_4.rpf</data>
+</node>
+<node id="animation::cutscene::Trevor_5_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Trevor_5.rpf</data>
+</node>
+<node id="animation::cutscene::Trevor_Drive_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_Trevor_Drive.rpf</data>
+</node>
+<node id="animation::cutscene::TV_target">
+	<data key="content_type">file</data>
+	<data key="path">$(target)/anim/cutscene/cuts_TV.rpf</data>
+</node>
+
+
+
+    <edge source="animation::cutscene::export::AH_1" target="animation::cutscene::AH_1_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::AH_2" target="animation::cutscene::AH_2_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::AH_3A" target="animation::cutscene::AH_3A_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::AH_3B" target="animation::cutscene::AH_3B_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Armenian_1" target="animation::cutscene::Armenian_1_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Armenian_2" target="animation::cutscene::Armenian_2_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Armenian_3" target="animation::cutscene::Armenian_3_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Biotech_Heist_Finale" target="animation::cutscene::Biotech_Heist_Finale_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::BS_1" target="animation::cutscene::BS_1_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::BS_2A" target="animation::cutscene::BS_2A_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::BS_2B" target="animation::cutscene::BS_2B_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::BSS_1" target="animation::cutscene::BSS_1_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::CAR_STEAL_1" target="animation::cutscene::CAR_STEAL_1_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::CAR_STEAL_2" target="animation::cutscene::CAR_STEAL_2_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::CAR_STEAL_3" target="animation::cutscene::CAR_STEAL_3_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::CAR_STEAL_4" target="animation::cutscene::CAR_STEAL_4_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::CAR_STEAL_5" target="animation::cutscene::CAR_STEAL_5_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::CAR_STEAL_INT" target="animation::cutscene::CAR_STEAL_INT_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Chinese_1" target="animation::cutscene::Chinese_1_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Chinese_2" target="animation::cutscene::Chinese_2_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::CHOICE" target="animation::cutscene::CHOICE_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::DHP1" target="animation::cutscene::DHP1_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::DRF" target="animation::cutscene::DRF_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::EF_1" target="animation::cutscene::EF_1_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::EF_2" target="animation::cutscene::EF_2_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::EF_3" target="animation::cutscene::EF_3_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Exile_1" target="animation::cutscene::Exile_1_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Exile_2" target="animation::cutscene::Exile_2_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Exile_3" target="animation::cutscene::Exile_3_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Fame_or_Shame" target="animation::cutscene::Fame_or_Shame_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Family_1" target="animation::cutscene::Family_1_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Family_2" target="animation::cutscene::Family_2_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Family_3" target="animation::cutscene::Family_3_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Family_4" target="animation::cutscene::Family_4_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Family_5" target="animation::cutscene::Family_5_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Family_6" target="animation::cutscene::Family_6_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::FBI_1" target="animation::cutscene::FBI_1_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::FBI_2" target="animation::cutscene::FBI_2_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::FBI_3" target="animation::cutscene::FBI_3_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::FBI_4" target="animation::cutscene::FBI_4_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::FBI_5" target="animation::cutscene::FBI_5_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::FBI_5b" target="animation::cutscene::FBI_5b_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::FBI_Heist_1" target="animation::cutscene::FBI_Heist_1_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::FIN_B" target="animation::cutscene::FIN_B_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::FIN_C_EXT" target="animation::cutscene::FIN_C_EXT_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Finale_1A" target="animation::cutscene::Finale_1A_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Finale_1C" target="animation::cutscene::Finale_1C_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Finale_2" target="animation::cutscene::Finale_2_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Finale_C2" target="animation::cutscene::Finale_C2_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Finale_EXT" target="animation::cutscene::Finale_EXT_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Franklin_0" target="animation::cutscene::Franklin_0_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Franklin_1" target="animation::cutscene::Franklin_1_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Franklin_2" target="animation::cutscene::Franklin_2_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Jewellery_Heist_1" target="animation::cutscene::Jewellery_Heist_1_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Jewellery_Heist_2_arrest_fail" target="animation::cutscene::Jewellery_Heist_2_arrest_fail_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Jewellery_Heist_2_Finale" target="animation::cutscene::Jewellery_Heist_2_Finale_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Jewellery_Heist_2A" target="animation::cutscene::Jewellery_Heist_2A_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Jewellery_Heist_2B" target="animation::cutscene::Jewellery_Heist_2B_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Josh_1" target="animation::cutscene::Josh_1_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Josh_2" target="animation::cutscene::Josh_2_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Josh_3" target="animation::cutscene::Josh_3_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Josh_4" target="animation::cutscene::Josh_4_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Josh_Montage" target="animation::cutscene::Josh_Montage_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Lamar_1" target="animation::cutscene::Lamar_1_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Lamar_and_Friend" target="animation::cutscene::Lamar_and_Friend_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Lester_1" target="animation::cutscene::Lester_1_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Lester_2" target="animation::cutscene::Lester_2_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::LSDH_1" target="animation::cutscene::LSDH_1_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::LSDH_2" target="animation::cutscene::LSDH_2_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::LSDH_INT" target="animation::cutscene::LSDH_INT_target">
+          <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::LSDHS" target="animation::cutscene::LSDHS_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Magenta_1" target="animation::cutscene::Magenta_1_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Magenta_2" target="animation::cutscene::Magenta_2_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Martin_1" target="animation::cutscene::Martin_1_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Michael_1" target="animation::cutscene::Michael_1_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Michael_2" target="animation::cutscene::Michael_2_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Michael_3" target="animation::cutscene::Michael_3_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::MP" target="animation::cutscene::MP_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Multiplayer" target="animation::cutscene::Multiplayer_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::OddJobs" target="animation::cutscene::OddJobs_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Prologue" target="animation::cutscene::Prologue_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Rampages" target="animation::cutscene::Rampages_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Random_Event" target="animation::cutscene::Random_Event_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Random_Peds" target="animation::cutscene::Random_Pedstarget">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Rural_Bank_Heist_2" target="animation::cutscene::Rural_Bank_Heist_2_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Rural_Bank_Heist_Setup" target="animation::cutscene::Rural_Bank_Heist_Setup_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::SH_1" target="animation::cutscene::SH_1_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::SH_2" target="animation::cutscene::SH_2_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Solomon_1" target="animation::cutscene::Solomon_1_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Solomon_2" target="animation::cutscene::Solomon_2_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Solomon_3" target="animation::cutscene::Solomon_3_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Solomon_4" target="animation::cutscene::Solomon_4_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Solomon_5" target="animation::cutscene::Solomon_5_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::TEST" target="animation::cutscene::TEST_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Trailer2" target="animation::cutscene::Trailer2_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Trevor_1" target="animation::cutscene::Trevor_1_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Trevor_2" target="animation::cutscene::Trevor_2_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Trevor_3" target="animation::cutscene::Trevor_3_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Trevor_4" target="animation::cutscene::Trevor_4_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Trevor_5" target="animation::cutscene::Trevor_5_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::Trevor_Drive" target="animation::cutscene::Trevor_Drive_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+    <edge source="animation::cutscene::export::TV" target="animation::cutscene::TV_target">
+      <data key="processor">RSG.Pipeline.Processor.Animation.Cutscene.PreProcess</data>
+    </edge>
+  </graph>
+</graphml>

@@ -1,0 +1,115 @@
+@@Overview
+Net provides a collection of classes used to communicate data over a network.
+
+All data is communicated using instances of netSocket.  Depending on the platform,
+netSocket is a thin abstraction for a BSD style network socket.
+
+Data is communicated in discrete packages called "frames".  The maximum size of
+data that can fit in a frame is defined in the file packet.h.
+
+@@Network Reliability
+<GROUP Overview>
+Net implements a reliable protocol on top of UDP.
+
+There are three types of reliability with which a frame can be sent.
+* Unreliable, Sequenced *
+Frames sent unreliably are not guaranteed to arrive at their destination, but
+if they do arrive they are guaranteed to arrive in increasing sequential order.
+In otherwords, some frames may be lost, but those that do arrive will arrive in
+the order they were sent.
+* Reliable, Sequenced *
+Frames sent reliably and sequenced are guaranteed to arrive at their destination
+in the order they were sent.
+* Reliable, Unsequenced *
+Frames sent reliably and unsequenced are guaranteed to arrive at their destination
+but they may not arrive in the order they were sent.
+
+@@Connection Manager
+<GROUP Overview>
+An instance of netConnectionManager manages network communication to and
+from remote peers.
+
+A connection manager can manage one or more connections for each remote peer,
+and each connection can have one or more channels on which frames can be sent
+and received.
+
+A connection manager can run in multi-thread (MT) mode or single thread (ST)
+mode.  In MT mode the manager processes the network socket in a separate
+thread.  It is recommended that the connection manager always be initialized
+to run in MT mode.
+
+@@Delegates
+<GROUP Connection Manager>
+
+@@Events
+<GROUP Delegates>
+
+@@Connections
+<GROUP Connection Manager>
+A connection represents a virtual circuit to a remote peer over which data
+can be sent and received.  Multiple connections can exist to the same peer.
+
+Opening a connection to a remote peer involves a three-way handshake (TWH):
+1.  Peer A sends a connection request to peer B.
+2.  Peer B receives the requenst and sends an accept message to peer A.
+3.  Peer A receives the accept message and sends an acknowledgement to peer B.
+At step 2 peer B may also reject the request.  When peer A receives the
+rejection the connection will be closed.
+
+At each step in the TWH all delegates registered with the connection manager
+will be called with events related to that step.
+
+At step 1 peer A receives a ConnectionCreated event.
+
+At step 2 peer B receives a ConnectionRequested event.  In response to the
+event peer B can either accept or reject the request.  Accepting the request
+will generate a ConnectionCreated event on peer B.
+
+At step 3 peer A recieves a ConnectionOpened event (or a ConnectionRequestRejected
+event if the connection was rejected).  When peer B receives the final
+acknowledgement it too will recieve a ConnectionOpened event.
+
+At the point a connection is created (step 1 of the TWH on the requesting peer,
+step 2 of the TWH on the accepting peer) one or more channels may be opened on
+that connection.  The same number of channels with the same channel ids must
+be opened on both ends of the connection.  If this is not the case data sent
+on a channel which is not open on the remote end will be lost.
+
+@@Channels
+<GROUP Connections>
+Each connection manages a collection of channels.  Channels are typically used
+to segregate the types of data sent and received on a connection.  For example,
+separate channels may be allocated for entity data, stats data, and voice data.
+
+The channel configuration of a connection should be identical on both the
+local and remote peer.  If locally a connection has 4 channels, then the
+remote peer's view of that connection
+
+@@Components
+Here's a table listing the primary components of this module.
+
+@@Relationships
+Insert text with inheritance and dependency info for the
+classes in this library.  Ideally, include UML diagrams
+(as a GIF) followed by any additional explanations.
+
+##BEGIN COMMAND-LINE-SECTION is automatically generated - do not edit this section!
+@@Command Line Options
+<TABLE>
+Parameter Name  In File      Description                                                                                  
+--------------  -----------  -------------------------------------------------------------------------------------------  
+fastonly        qaitems.cpp  will only run fast tests allowing for fast tests locally and more stringent tests offline    
+netDebug        netdiag.cpp  Debug level for network lib                                                                  
+qadraw          qaitems.cpp  Draw drawable qa items                                                                       
+resultsfile     qaitems.cpp  The location of the file to put the results in (defaulting to qaresults).                    
+runname         qaitems.cpp  The name to apply to the current run in the log file (defaults to the RAGE release number).  
+showerrors      qaitems.cpp  outputs fails as errors                                                                      
+testname        qaitems.cpp  Only run the test specified in this parameter.                                               
+xmlformat       qaitems.cpp  saves results in xml format                                                                  
+xmllog          qaitems.cpp  outputs in xml log                                                                           
+</TABLE>
+##END COMMAND-LINE-SECTION is automatically generated - do not edit this section!
+
+@@Working Examples
+##BEGIN SAMPLES-SECTION is automatically generated - do not edit this section!
+##END SAMPLES-SECTION is automatically generated - do not edit this section!

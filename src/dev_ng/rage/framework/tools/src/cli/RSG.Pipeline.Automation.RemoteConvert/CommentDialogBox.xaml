@@ -1,0 +1,117 @@
+﻿<rsg:RsWindow x:Class="RSG.Pipeline.Automation.RemoteConvert.CommentDialogBox"
+                xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:rsg="http://schemas.rockstargames.com/2013/xaml/editor"
+                xmlns:editor="clr-namespace:RSG.Editor;assembly=RSG.Editor"
+                xmlns:ext="clr-namespace:RSG.Editor.Controls.Extensions;assembly=RSG.Editor.Controls"
+                xmlns:local="clr-namespace:RSG.Pipeline.Automation.RemoteConvert"
+                xmlns:res="clr-namespace:RSG.Pipeline.Automation.RemoteConvert.Resources"
+                Width="560"
+                MinWidth="560"  
+                Height="480"
+                MinHeight="480"
+                WindowState="Normal"
+                WindowStartupLocation="CenterScreen"
+                CanMaximiseWindow="False"
+                CanMinimiseWindow="False"
+                ShowHelpButton="True"
+                FocusManager.FocusedElement="{Binding ElementName=CommentBox,
+                                                      BindsDirectlyToSource=True}"
+                Title="{x:Static res:StringTable.TitleContent}"
+                Icon="/Resources/Images/rockstar.png"
+                TextOptions.TextFormattingMode="Display"
+                UseLayoutRounding="True"
+                x:ClassModifier="internal">
+
+    <Grid Margin="0,0,8,8"
+          Grid.IsSharedSizeScope="True">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <DockPanel Margin="4,0,0,0"
+                   HorizontalAlignment="Stretch"
+                   VerticalAlignment="Stretch">
+            <Grid Margin="50,15,0,0"
+                  HorizontalAlignment="Stretch"
+                  VerticalAlignment="Top">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="200" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!-- Description -->
+                <TextBlock Margin="0,7,7,7" 
+                           Grid.Row="0" Grid.ColumnSpan="2" 
+                           TextWrapping="WrapWithOverflow"
+                           Text="{x:Static res:StringTable.DescriptionContent}" />
+                
+                <!-- Files ListView -->
+                <TextBlock Margin="0,7,7,0" Grid.Row="1" Grid.Column="0" Text="Files:" VerticalAlignment="Top" />
+                <ListView Grid.Row="1" Grid.Column="1" 
+                          ItemsSource="{Binding Files}">
+                    <ListView.View>
+                        <GridView AllowsColumnReorder="False">
+                            <GridView.Columns>
+                                <GridViewColumn Width="Auto" Header="Filename" 
+                                                DisplayMemberBinding="{Binding Item1}" />
+                                <GridViewColumn Width="100" Header="Size"
+                                                DisplayMemberBinding="{Binding Item2}"/>
+                            </GridView.Columns>
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+
+                <!-- User Comment -->
+                <TextBlock Margin="0,7,7,0" Grid.Row="2" Grid.Column="0" Text="Comment:" VerticalAlignment="Top" />
+                <TextBox Name="CommentBox"
+                         Text="{Binding UserComment, Mode=OneWayToSource}"
+                         Grid.Row="2"
+                         Grid.Column="1"
+                         Margin="0,7,0,0"
+                         Height="Auto"
+                         TextWrapping="Wrap"
+                         AcceptsReturn="True"
+                         VerticalScrollBarVisibility="Visible"/>
+
+                <!-- Error Message -->
+                <TextBlock Name="ErrorMessage"
+                           Grid.Row="3"
+                           Grid.ColumnSpan="2"
+                           Margin="0,7,15,0"
+                           HorizontalAlignment="Stretch"
+                           Foreground="{ext:ThemeResource ErrorVisualKey}"
+                           TextWrapping="WrapWithOverflow" />
+            </Grid>
+        </DockPanel>
+
+        <!-- Button Bar -->
+        <Grid Grid.Row="1"
+              HorizontalAlignment="Right">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"
+                                  SharedSizeGroup="ButtonWidth" />
+                <ColumnDefinition Width="Auto"
+                                  SharedSizeGroup="ButtonWidth" />
+            </Grid.ColumnDefinitions>
+            <Button Grid.Column="0"
+                    Margin="0,0,8,0"
+                    IsDefault="True" 
+                    Command="{x:Static local:CommentDialogBox.SubmitCommand}"
+                    Content="{x:Static res:StringTable.SubmitContent}"
+                    ToolTip="{x:Static res:StringTable.SubmitToolTipContent}" />
+            <Button Grid.Column="1"
+                    Click="CancelButtonClicked"
+                    IsCancel="True" 
+                    Content="{x:Static res:StringTable.CancelContent}"
+                    ToolTip="{x:Static res:StringTable.CancelToolTipContent}" />
+        </Grid>
+    </Grid>
+</rsg:RsWindow>

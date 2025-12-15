@@ -1,0 +1,87 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="Animation\MPropertyAttribute.cpp" />
+    <ClCompile Include="Animation\MClip.cpp" />
+    <ClCompile Include="Animation\mProperty.cpp" />
+    <ClCompile Include="Animation\mTag.cpp" />
+    <ClCompile Include="atl\hashstring.cpp" />
+    <ClCompile Include="BuildPlatform.cpp" />
+    <ClCompile Include="core\ManagedRage.cpp" />
+    <ClCompile Include="core\PhysicsConstants.cpp" />
+    <ClCompile Include="file\AsciiToken.cpp" />
+    <ClCompile Include="file\BaseToken.cpp" />
+    <ClCompile Include="file\handle.cpp" />
+    <ClCompile Include="file\Packfile.cpp" />
+    <ClCompile Include="atl\atString.cpp" />
+    <ClCompile Include="AssemblyInfo.cpp" />
+    <ClCompile Include="string\mstringhash.cpp" />
+    <ClCompile Include="parser\mpsobuilder.cpp">
+      <Filter>parser</Filter>
+    </ClCompile>
+    <ClCompile Include="parser\mpsodata.cpp">
+      <Filter>parser</Filter>
+    </ClCompile>
+    <ClCompile Include="parser\mpsofile.cpp">
+      <Filter>parser</Filter>
+    </ClCompile>
+    <ClCompile Include="parser\mpsoschema.cpp">
+      <Filter>parser</Filter>
+    </ClCompile>
+    <ClCompile Include="parser\mpsotypes.cpp">
+      <Filter>parser</Filter>
+    </ClCompile>
+    <ClCompile Include="data\maes.cpp">
+      <Filter>data</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Animation\mClip.h" />
+    <ClInclude Include="Animation\mProperty.h" />
+    <ClInclude Include="Animation\MPropertyAttribute.h" />
+    <ClInclude Include="Animation\mTag.h" />
+    <ClInclude Include="atl\hashstring.h" />
+    <ClInclude Include="core\ManagedRage.h" />
+    <ClInclude Include="core\PhysicsConstants.h" />
+    <ClInclude Include="core\Types.h" />
+    <ClInclude Include="file\AsciiToken.h" />
+    <ClInclude Include="file\BaseToken.h" />
+    <ClInclude Include="file\device.h" />
+    <ClInclude Include="file\handle.h" />
+    <ClInclude Include="file\Packfile.h" />
+    <ClInclude Include="MarshallingUtils.h" />
+    <ClInclude Include="BuildPlatform.h" />
+    <ClInclude Include="resource.h" />
+    <ClInclude Include="string\mstringhash.h" />
+    <ClInclude Include="vector.h" />
+    <ClInclude Include="parser\mpsotypes.h">
+      <Filter>parser</Filter>
+    </ClInclude>
+    <ClInclude Include="parser\mpsobuilder.h">
+      <Filter>parser</Filter>
+    </ClInclude>
+    <ClInclude Include="parser\mpsodata.h">
+      <Filter>parser</Filter>
+    </ClInclude>
+    <ClInclude Include="parser\mpsofile.h">
+      <Filter>parser</Filter>
+    </ClInclude>
+    <ClInclude Include="parser\mpsoschema.h">
+      <Filter>parser</Filter>
+    </ClInclude>
+    <ClInclude Include="data\maes.h">
+      <Filter>data</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="resources.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="parser">
+      <UniqueIdentifier>{b91a85c4-8527-4107-ab78-1d0eab5f88b7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="data">
+      <UniqueIdentifier>{4d3504f4-fad8-4aa7-b1d6-c41075dc9234}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

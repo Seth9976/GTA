@@ -1,0 +1,138 @@
+﻿<!--
+    <copyright file="WidgetControl.generic.xaml" company="Rockstar">
+    Copyright © Rockstar Games 2014. All rights reserved
+    </copyright>
+-->
+
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:cmds="clr-namespace:RSG.Editor;assembly=RSG.Editor"
+                    xmlns:local="clr-namespace:RSG.Rag.View"
+                    xmlns:s="clr-namespace:System;assembly=mscorlib">
+
+    <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+
+    <!-- Control template where the label is display to the left of the widget content. -->
+    <ControlTemplate x:Key="LabelOnLeftWidgetTemplate"
+                     TargetType="{x:Type local:WidgetControl}">
+        <Grid Margin="2,2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="2*" />
+                <ColumnDefinition Width="5" />
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Text="{Binding Name}"
+                       Visibility="{TemplateBinding DisplayName,
+                                                    Converter={StaticResource BooleanToVisibilityConverter}}"
+                       Grid.Column="0"
+                       Margin="0,0,5,0"
+                       TextTrimming="CharacterEllipsis"
+                       ToolTip="{Binding Name}">
+            </TextBlock>
+
+            <ContentPresenter Margin="0,0,5,0"
+                              IsEnabled="{Binding IsEnabled}">
+                <ContentPresenter.Style>
+                    <Style TargetType="{x:Type ContentPresenter}">
+                        <Setter Property="Grid.Column"
+                                Value="1" />
+                        <Setter Property="Grid.ColumnSpan"
+                                Value="1" />
+
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding RelativeSource={RelativeSource TemplatedParent},
+                                                           Path=DisplayName}"
+                                         Value="False">
+                                <Setter Property="Grid.Column"
+                                        Value="0" />
+                                <Setter Property="Grid.ColumnSpan"
+                                        Value="2" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ContentPresenter.Style>
+            </ContentPresenter>
+
+            <Rectangle Grid.Column="2"
+                       Fill="LightSkyBlue"
+                       HorizontalAlignment="Stretch"
+                       VerticalAlignment="Stretch"
+                       Visibility="{Binding Path=IsModified,
+                                            Converter={StaticResource BooleanToVisibilityConverter}}">
+                <Rectangle.ToolTip>
+                    <TextBlock Text="{Binding Path=DefaultValue,
+                                              StringFormat='This item has been modified from it\'s default value of \'{0}\'.'}"/>
+                </Rectangle.ToolTip>
+            </Rectangle>
+        </Grid>
+    </ControlTemplate>
+
+    <!-- Control template where the label is display on top of the widget content. -->
+    <ControlTemplate x:Key="LabelOnTopWidgetTemplate"
+                     TargetType="{x:Type local:WidgetControl}">
+        <Grid Margin="2,2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="5" />
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Text="{Binding Name}"
+                       Visibility="{TemplateBinding DisplayName,
+                                                    Converter={StaticResource BooleanToVisibilityConverter}}"
+                       Grid.Row="0"
+                       Grid.Column="0"
+                       Margin="0,0,0,5"
+                       TextTrimming="CharacterEllipsis"
+                       ToolTip="{Binding Name}">
+            </TextBlock>
+
+            <ContentPresenter Margin="0,0,5,0"
+                              Grid.Row="1"
+                              Grid.Column="0"
+                              IsEnabled="{Binding IsEnabled}" />
+
+            <Rectangle Grid.Row="1"
+                       Grid.Column="1"
+                       Fill="LightSkyBlue"
+                       HorizontalAlignment="Stretch"
+                       VerticalAlignment="Stretch"
+                       Visibility="{Binding Path=IsModified,
+                                            Converter={StaticResource BooleanToVisibilityConverter}}">
+                <Rectangle.ToolTip>
+                    <TextBlock Text="{Binding Path=DefaultValue,
+                                              StringFormat='This item has been modified from it\'s default value of \'{0}\'.'}"/>
+                </Rectangle.ToolTip>
+            </Rectangle>
+        </Grid>
+    </ControlTemplate>
+        
+    <!--
+        Default style for the type :-
+        x:Type={RSG.Rag.View.WidgetControl}
+    -->
+    <Style TargetType="{x:Type local:WidgetControl}">
+        <Setter Property="Background"
+                Value="Transparent" />
+        <Setter Property="HorizontalAlignment"
+                Value="Stretch" />
+        <Setter Property="VerticalAlignment"
+                Value="Stretch" />
+        <Setter Property="Control.Template"
+                Value="{StaticResource LabelOnLeftWidgetTemplate}" />
+        
+        <Style.Triggers>
+            <Trigger Property="NameDock" Value="Top">
+                <Trigger.Setters>
+                    <Setter Property="Control.Template"
+                            Value="{StaticResource LabelOnTopWidgetTemplate}" />
+                </Trigger.Setters>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+</ResourceDictionary>

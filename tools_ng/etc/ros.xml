@@ -1,0 +1,20 @@
+<ros environment="dev" server="ros.rockstargames.com" version="11" title="gta5" usessl="true">
+	<authservices>
+		<service id="admin" relative_url="auth/$(version)/authservices/adminauth.asmx"/>
+		<service id="user" relative_url="auth/$(version)/authservices/userauth.asmx"/>
+	</authservices>
+	<gameservices>
+		<service id="telemetry" relative_url="$(title)/$(version)/gameservices/telemetry.asmx"/>
+        <service id="profilestats" relative_url="$(title)/$(version)/scgameservices/profilestats.asmx"/>
+	</gameservices>
+	<globalservices>
+		<service id="ugc" relative_url="socialclub/$(version)/scglobalservices/ugc.asmx"/>
+		<service id="accounts" relative_url="socialclub/$(version)/scglobalservices/accounts.asmx"/>
+	</globalservices>
+	
+	<!-- List of supported ROS platforms (should map to the RSG.ROS.ROSPlatform enumeration) -->
+	<platforms>
+		<platform name="PS3"/>
+		<platform name="Xbox360"/>
+	</platforms>
+</ros>

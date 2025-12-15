@@ -1,0 +1,184 @@
+<cb:scope 	xmlns:cb="urn:ccnet.config.builder"
+			global_sig_checker="$(RS_TOOLSROOT)\script/util/script/global_sig_checker.bat">
+			
+	<cb:include href="$(RS_TOOLSCONFIG)\CruiseControl\scriptbuilder\scriptbuilder_base_defs.xml"/>
+
+	<cb:scope 	
+      			subproject	    	="debug"
+			build_config	  	="Debug"
+			projectname	    	="$(projectname_base)_$(subproject)"
+			projectname_dev		="$(projectname)$(dev_blanking_underbar)"				
+			webURL     	    	="http://$(dashboard)/ccnet/server/$(COMPUTERNAME)/project/$(projectname_dev)/ViewProjectReport.aspx"				
+			artifacts_dir	  	="$(artifacts_root_dir)\$(projectname_dev)"
+			project_file    	="$(drive)\$(game)\script\$(scriptbranch)\singleplayer\$(game)_SP.scproj"
+			project_file_xge_xml    ="C:\Users\$(USERNAME)\Documents\ragScriptEditor\XGE\$(game)_SP.xml">
+		<cb:include href="$(base_file)"/>	
+	</cb:scope>
+
+	<cb:scope 	
+      			subproject	    	="release"
+			build_config	  	="Release"
+			projectname	    	="$(projectname_base)_$(subproject)"
+			projectname_dev		="$(projectname)$(dev_blanking_underbar)"				
+			webURL     	    	="http://$(dashboard)/ccnet/server/$(COMPUTERNAME)/project/$(projectname_dev)/ViewProjectReport.aspx"				
+			artifacts_dir	  	="$(artifacts_root_dir)\$(projectname_dev)"
+			project_file    	="$(drive)\$(game)\script\$(scriptbranch)\singleplayer\$(game)_SP.scproj"
+			project_file_xge_xml    ="C:\Users\$(USERNAME)\Documents\ragScriptEditor\XGE\$(game)_SP.xml">
+		<cb:include href="$(base_file)"/>	
+	</cb:scope>
+
+	<cb:scope 	
+      			subproject	    	="debug"
+			build_config	  	="Debug"
+			projectname	    	="scriptbuilder_gta5_dev_network_dlcagenttrevor_$(subproject)"
+			projectname_dev		="$(projectname)$(dev_blanking_underbar)"				
+			webURL     	    	="http://$(dashboard)/ccnet/server/$(COMPUTERNAME)/project/$(projectname_dev)/ViewProjectReport.aspx"				
+			artifacts_dir	  	="$(artifacts_root_dir)\$(projectname_dev)"
+			project_file    	="$(drive)\$(game)\script\$(scriptbranch)\dlcscripts\dlcagenttrevor\dlcagenttrevor.scproj"
+			project_file_xge_xml    ="C:\Users\$(USERNAME)\Documents\ragScriptEditor\XGE\dlcagenttrevor.xml">
+		<cb:include href="$(base_file)"/>	
+	</cb:scope>
+
+	<cb:scope 	
+      			subproject	    	="release"
+			build_config	  	="Release"
+			projectname	    	="scriptbuilder_gta5_dev_network_dlcagenttrevor_$(subproject)"
+			projectname_dev		="$(projectname)$(dev_blanking_underbar)"				
+			webURL     	    	="http://$(dashboard)/ccnet/server/$(COMPUTERNAME)/project/$(projectname_dev)/ViewProjectReport.aspx"				
+			artifacts_dir	  	="$(artifacts_root_dir)\$(projectname_dev)"
+			project_file    	="$(drive)\$(game)\script\$(scriptbranch)\dlcscripts\dlcagenttrevor\dlcagenttrevor.scproj"
+			project_file_xge_xml    ="C:\Users\$(USERNAME)\Documents\ragScriptEditor\XGE\dlcagenttrevor.xml">
+		<cb:include href="$(base_file)"/>	
+	</cb:scope>
+
+	<cb:scope 	
+      			subproject	    	="debug"
+			build_config	  	="Debug"
+			projectname	    	="scriptbuilder_gta5_dev_network_dlcassassination_$(subproject)"
+			projectname_dev		="$(projectname)$(dev_blanking_underbar)"				
+			webURL     	    	="http://$(dashboard)/ccnet/server/$(COMPUTERNAME)/project/$(projectname_dev)/ViewProjectReport.aspx"				
+			artifacts_dir	  	="$(artifacts_root_dir)\$(projectname_dev)"
+			project_file    	="$(drive)\$(game)\script\$(scriptbranch)\dlcscripts\dlcassassination\dlcassassination.scproj"
+			project_file_xge_xml    ="C:\Users\$(USERNAME)\Documents\ragScriptEditor\XGE\dlcassassination.xml">
+		<cb:include href="$(base_file)"/>	
+	</cb:scope>
+
+	<cb:scope 	
+      			subproject	    	="release"
+			build_config	  	="Release"
+			projectname	    	="scriptbuilder_gta5_dev_network_dlcassassination_$(subproject)"
+			projectname_dev		="$(projectname)$(dev_blanking_underbar)"				
+			webURL     	    	="http://$(dashboard)/ccnet/server/$(COMPUTERNAME)/project/$(projectname_dev)/ViewProjectReport.aspx"				
+			artifacts_dir	  	="$(artifacts_root_dir)\$(projectname_dev)"
+			project_file    	="$(drive)\$(game)\script\$(scriptbranch)\dlcscripts\dlcassassination\dlcassassination.scproj"
+			project_file_xge_xml    ="C:\Users\$(USERNAME)\Documents\ragScriptEditor\XGE\dlcassassination.xml">
+		<cb:include href="$(base_file)"/>	
+	</cb:scope>
+
+	<cb:scope 	
+      			subproject	    	="debug"
+			build_config	  	="Debug"
+			projectname	    	="scriptbuilder_gta5_dev_network_dlcpilotschool_$(subproject)"
+			projectname_dev		="$(projectname)$(dev_blanking_underbar)"				
+			webURL     	    	="http://$(dashboard)/ccnet/server/$(COMPUTERNAME)/project/$(projectname_dev)/ViewProjectReport.aspx"				
+			artifacts_dir	  	="$(artifacts_root_dir)\$(projectname_dev)"
+			project_file    	="$(drive)\$(game)\script\$(scriptbranch)\dlcscripts\dlcpilotschool\dlcpilotschool.scproj"
+			project_file_xge_xml    ="C:\Users\$(USERNAME)\Documents\ragScriptEditor\XGE\dlcpilotschool.xml"
+			global_sig_checker	="X:\gta5\script\dev_network\dlcscripts\dlcPilotSchool\dlc_global_sig_checker_DEBUG.bat">
+		<cb:include href="$(base_file)"/>	
+	</cb:scope>
+
+	<cb:scope 	
+      			subproject	    	="release"
+			build_config	  	="Release"
+			projectname	    	="scriptbuilder_gta5_dev_network_dlcpilotschool_$(subproject)"
+			projectname_dev		="$(projectname)$(dev_blanking_underbar)"				
+			webURL     	    	="http://$(dashboard)/ccnet/server/$(COMPUTERNAME)/project/$(projectname_dev)/ViewProjectReport.aspx"				
+			artifacts_dir	  	="$(artifacts_root_dir)\$(projectname_dev)"
+			project_file    	="$(drive)\$(game)\script\$(scriptbranch)\dlcscripts\dlcpilotschool\dlcpilotschool.scproj"
+			project_file_xge_xml    ="C:\Users\$(USERNAME)\Documents\ragScriptEditor\XGE\dlcpilotschool.xml"
+			global_sig_checker	="X:\gta5\script\dev_network\dlcscripts\dlcPilotSchool\dlc_global_sig_checker_RELEASE.bat">
+		<cb:include href="$(base_file)"/>	
+	</cb:scope>
+
+	<cb:scope 	
+      			subproject	    	="debug"
+			build_config	  	="Debug"
+			projectname	    	="scriptbuilder_gta5_dev_network_dlczombies_$(subproject)"
+			projectname_dev		="$(projectname)$(dev_blanking_underbar)"				
+			webURL     	    	="http://$(dashboard)/ccnet/server/$(COMPUTERNAME)/project/$(projectname_dev)/ViewProjectReport.aspx"				
+			artifacts_dir	  	="$(artifacts_root_dir)\$(projectname_dev)"
+			project_file    	="$(drive)\$(game)\script\$(scriptbranch)\dlcscripts\dlczombies\dlczombies.scproj"
+			project_file_xge_xml    ="C:\Users\$(USERNAME)\Documents\ragScriptEditor\XGE\dlczombies.xml">
+		<cb:include href="$(base_file)"/>	
+	</cb:scope>
+
+	<cb:scope 	
+      			subproject	    	="release"
+			build_config	  	="Release"
+			projectname	    	="scriptbuilder_gta5_dev_network_dlczombies_$(subproject)"
+			projectname_dev		="$(projectname)$(dev_blanking_underbar)"				
+			webURL     	    	="http://$(dashboard)/ccnet/server/$(COMPUTERNAME)/project/$(projectname_dev)/ViewProjectReport.aspx"				
+			artifacts_dir	  	="$(artifacts_root_dir)\$(projectname_dev)"
+			project_file    	="$(drive)\$(game)\script\$(scriptbranch)\dlcscripts\dlczombies\dlczombies.scproj"
+			project_file_xge_xml    ="C:\Users\$(USERNAME)\Documents\ragScriptEditor\XGE\dlczombies.xml">
+		<cb:include href="$(base_file)"/>	
+	</cb:scope>
+
+	<cb:scope>
+		<cb:scope 	
+      				subproject	    	="debug"
+				build_config	  	="Debug"
+				projectname	    	="$(projectname_base)_testbed_$(subproject)"
+				projectname_dev		="$(projectname)$(dev_blanking_underbar)"				
+				webURL     	    	="http://$(dashboard)/ccnet/server/$(COMPUTERNAME)/project/$(projectname_dev)/ViewProjectReport.aspx"				
+				artifacts_dir	  	="$(artifacts_root_dir)\$(projectname_dev)"
+				project_file    	="$(drive)\$(game)\script\$(scriptbranch)\Code\TestBed\TestBed.scproj"
+				project_file_xge_xml    ="C:\Users\$(USERNAME)\Documents\ragScriptEditor\XGE\testbed.xml">
+			<cb:include href="$(base_file)"/>	
+		</cb:scope>
+
+		<cb:scope 	
+      				subproject	    	="dev"
+				build_config	  	="dev"
+				projectname	    	="$(projectname_base)_nmtest_$(subproject)"
+				projectname_dev		="$(projectname)$(dev_blanking_underbar)"				
+				webURL     	    	="http://$(dashboard)/ccnet/server/$(COMPUTERNAME)/project/$(projectname_dev)/ViewProjectReport.aspx"				
+				artifacts_dir	  	="$(artifacts_root_dir)\$(projectname_dev)"
+				project_file    	="$(drive)\$(game)\script\$(scriptbranch)\Code\nm_test\nm_test.scproj"
+				project_file_xge_xml    ="C:\Users\$(USERNAME)\Documents\ragScriptEditor\XGE\nm_test.xml">
+			<cb:include href="$(base_file)"/>	
+		</cb:scope>
+	</cb:scope>
+
+
+	<cb:scope 	source_control_file  	="$(game_include_dir)\$(function)\$(function)_coretest_source_control.xml"
+  			tasks_file 		="$(game_include_dir)\$(function)\$(function)_coretest_tasks.xml"
+			project_file    	="$(drive)\$(game)\script\dev_coretest\core_test.scproj"
+			users_file		= "$(game_include_dir)\$(function)\$(function)_coretest_users.xml">
+
+		<cb:scope 	
+      				subproject	="debug"
+				build_config	="Debug"
+				projectname	="$(projectname_base)_coretest_$(subproject)"
+				projectname_dev	="$(projectname)$(dev_blanking_underbar)"				
+				webURL     	="http://$(dashboard)/ccnet/server/$(COMPUTERNAME)/project/$(projectname_dev)/ViewProjectReport.aspx"				
+				artifacts_dir	="$(artifacts_root_dir)\$(projectname_dev)"
+				>
+			<cb:include href="$(base_file)"/>	
+		</cb:scope>
+
+		<cb:scope 	
+      				subproject	="release"
+				build_config	="Release"
+				projectname	="$(projectname_base)_coretest_$(subproject)"
+				projectname_dev	="$(projectname)$(dev_blanking_underbar)"				
+				webURL     	="http://$(dashboard)/ccnet/server/$(COMPUTERNAME)/project/$(projectname_dev)/ViewProjectReport.aspx"				
+				artifacts_dir	="$(artifacts_root_dir)\$(projectname_dev)"
+				>
+			<cb:include href="$(base_file)"/>	
+		</cb:scope>
+	</cb:scope>
+
+
+</cb:scope>

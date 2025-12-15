@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup />
+  <ItemGroup>
+    <ClInclude Include="rscbuilder.h" />
+    <ClInclude Include="streamer.h" />
+    <ClInclude Include="streamer_internal.h" />
+    <ClInclude Include="paging.h" />
+    <ClInclude Include="array.h" />
+    <ClInclude Include="base.h" />
+    <ClInclude Include="base_spu.h" />
+    <ClInclude Include="dictionary.h" />
+    <ClInclude Include="knownrefpool.h" />
+    <ClInclude Include="owner.h" />
+    <ClInclude Include="ref.h" />
+    <ClInclude Include="handle.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="rscbuilder.cpp" />
+    <ClCompile Include="streamer.cpp" />
+    <ClCompile Include="paging.cpp" />
+    <ClCompile Include="base.cpp" />
+    <ClCompile Include="base_spu.cpp" />
+    <ClCompile Include="dictionary.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="paging.dtx" />
+  </ItemGroup>
+</Project>

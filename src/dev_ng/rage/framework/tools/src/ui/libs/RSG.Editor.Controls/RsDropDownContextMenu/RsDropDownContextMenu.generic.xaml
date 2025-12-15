@@ -1,0 +1,169 @@
+﻿
+<!--
+    <copyright file="RsDropDownContextMenu.generic.xaml" company="Rockstar">
+    Copyright © Rockstar Games 2013. All rights reserved
+    </copyright>
+-->
+
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:adp="clr-namespace:RSG.Editor.Controls.AttachedDependencyProperties"
+                    xmlns:chromes="clr-namespace:RSG.Editor.Controls.Chromes"
+                    xmlns:cmds="clr-namespace:RSG.Editor.Controls.Commands"
+                    xmlns:ext="clr-namespace:RSG.Editor.Controls.Extensions"
+                    xmlns:local="clr-namespace:RSG.Editor.Controls">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/RSG.Editor.Controls;component/Converters.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <!--
+        Default style for the type :-
+        x:Type={RSG.Editor.Controls.RsDropDownContextMenu}
+    -->
+    <Style TargetType="{x:Type local:RsDropDownContextMenu}">
+        <Setter Property="Width"
+                Value="{Binding Path=ActualHeight,
+                                RelativeSource={RelativeSource Self}}" />
+        <Setter Property="Foreground"
+                Value="{Binding Path=GlyphForeground,
+                                RelativeSource={RelativeSource Self}}" />
+        <Setter Property="Background"
+                Value="{ext:ThemeResource ContentBackgroundKey}" />
+        <Setter Property="BorderBrush"
+                Value="{ext:ThemeResource ContentBackgroundKey}" />
+        <Setter Property="BorderThickness"
+                Value="1" />
+        <Setter Property="Focusable"
+                Value="True" />
+        <Setter Property="IsHitTestVisible"
+                Value="True" />
+        <Setter Property="Control.Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type local:RsDropDownContextMenu}">
+                    <Grid>
+                        <ToggleButton Name="ToggleButton" Grid.ColumnSpan="2"
+                                      Background="{TemplateBinding Control.Background}"
+                                      BorderBrush="{TemplateBinding Control.BorderBrush}"
+                                      BorderThickness="0,0,0,0"
+                                      Content="{TemplateBinding Button.Content}"
+                                      Focusable="False"
+                                      Foreground="{TemplateBinding Foreground}"
+                                      IsChecked="{Binding Path=IsDropDownOpen,
+                                                          Mode=TwoWay,
+                                                          RelativeSource={RelativeSource TemplatedParent}}"
+                                      Padding="0,0,0,0" />
+                        <Popup Name="PART_Popup"
+                               AllowsTransparency="True"
+                               Focusable="True"
+                               HorizontalOffset="0"
+                               IsOpen="{Binding Path=IsDropDownOpen,
+                                                RelativeSource={RelativeSource TemplatedParent}}"
+                               Placement="Bottom"
+                               PopupAnimation="{DynamicResource {x:Static SystemParameters.MenuPopupAnimationKey}}">
+                            <chromes:SystemDropShadowChrome x:Name="Shdw"
+                                                            Margin="0,0,5,5"
+                                                            Colour="{ext:ThemeResource PopupShadowKey}"
+                                                            SnapsToDevicePixels="True">
+                                <Border Name="PART_PopupRoot"
+                                        Background="{ext:ThemeResource PopupIconColumnBackgroundKey}"
+                                        BorderBrush="{ext:ThemeResource PopupBorderKey}"
+                                        BorderThickness="1">
+                                    <ScrollViewer Grid.IsSharedSizeScope="True"
+                                                  Style="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type FrameworkElement},
+                                                                                                ResourceId=MenuScrollViewer}}">
+                                        <Grid Name="PopupGrid"
+                                              Background="{ext:ThemeResource PopupBackgroundKey}"
+                                              RenderOptions.ClearTypeHint="Enabled"
+                                              adp:ThemeProperties.ImageBackgroundColour="{ext:ThemeResource PopupIconColumnBackgroundKey}">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="Auto"
+                                                                  MinWidth="25"
+                                                                  SharedSizeGroup="MenuItemIconColumnGroup" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <Border Grid.Column="0"
+                                                    Width="3"
+                                                    HorizontalAlignment="Stretch"
+                                                    Background="{ext:ThemeResource PopupIconColumnBackgroundKey}" />
+                                            <Border Grid.Column="1"
+                                                    HorizontalAlignment="Stretch"
+                                                    Background="{ext:ThemeResource PopupIconColumnBackgroundKey}" />
+                                            <ItemsPresenter Grid.ColumnSpan="3"
+                                                            Margin="3"
+                                                            KeyboardNavigation.DirectionalNavigation="Cycle"
+                                                            KeyboardNavigation.TabNavigation="Cycle"
+                                                            SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" />
+                                        </Grid>
+                                    </ScrollViewer>
+                                </Border>
+                            </chromes:SystemDropShadowChrome>
+                        </Popup>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="ToggleButton"
+                                    Property="Background">
+                                <Setter.Value>
+                                    <Binding Path="HoverBackground"
+                                             RelativeSource="{RelativeSource Mode=TemplatedParent}" />
+                                </Setter.Value>
+                            </Setter>
+                            <Setter TargetName="ToggleButton"
+                                    Property="BorderBrush">
+                                <Setter.Value>
+                                    <Binding Path="HoverBorderBrush"
+                                             RelativeSource="{RelativeSource Mode=TemplatedParent}" />
+                                </Setter.Value>
+                            </Setter>
+                            <Setter TargetName="ToggleButton"
+                                    Property="BorderThickness">
+                                <Setter.Value>
+                                    <Binding Path="HoverBorderThickness"
+                                             RelativeSource="{RelativeSource Mode=TemplatedParent}" />
+                                </Setter.Value>
+                            </Setter>
+                            <Setter Property="Foreground">
+                                <Setter.Value>
+                                    <Binding Path="HoverForeground"
+                                             RelativeSource="{RelativeSource Mode=Self}" />
+                                </Setter.Value>
+                            </Setter>
+                        </Trigger>
+                        <Trigger Property="IsDropDownOpen" Value="True">
+                            <Setter TargetName="ToggleButton"
+                                    Property="Background">
+                                <Setter.Value>
+                                    <Binding Path="PressedBackground"
+                                             RelativeSource="{RelativeSource Mode=TemplatedParent}" />
+                                </Setter.Value>
+                            </Setter>
+                            <Setter TargetName="ToggleButton"
+                                    Property="BorderBrush">
+                                <Setter.Value>
+                                    <Binding Path="PressedBorderBrush"
+                                             RelativeSource="{RelativeSource Mode=TemplatedParent}" />
+                                </Setter.Value>
+                            </Setter>
+                            <Setter TargetName="ToggleButton"
+                                    Property="BorderThickness">
+                                <Setter.Value>
+                                    <Binding Path="PressedBorderThickness"
+                                             RelativeSource="{RelativeSource Mode=TemplatedParent}" />
+                                </Setter.Value>
+                            </Setter>
+                            <Setter Property="Foreground">
+                                <Setter.Value>
+                                    <Binding Path="PressedForeground"
+                                             RelativeSource="{RelativeSource Mode=Self}" />
+                                </Setter.Value>
+                            </Setter>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

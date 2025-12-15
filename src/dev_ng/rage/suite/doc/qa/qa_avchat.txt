@@ -1,0 +1,966 @@
+3$@@Overview$DTX_SECTION_NOT_FILLED_IN
+3$@@Components$DTX_SECTION_NOT_FILLED_IN
+3$@@Relationships$DTX_SECTION_NOT_FILLED_IN
+3$@@Working Examples$DTX_SECTION_NOT_FILLED_IN
+3$Working$POSSIBLE_STRAY_TOPIC
+1$_JitterBufferPacket$SYMBOL_NO_DESC
+    2$_JitterBufferPacket::data$SYMBOL_NO_DESC
+    2$_JitterBufferPacket::len$SYMBOL_NO_DESC
+    2$_JitterBufferPacket::span$SYMBOL_NO_DESC
+    2$_JitterBufferPacket::timestamp$SYMBOL_NO_DESC
+3$_speex_putc@int@void *$FUNC_PARAM_NO_DESC
+3$_speex_putc@int@void *$FUNC_PARAM_NO_NAME
+3$_spx_autocorr@const spx_word16_t *@spx_word16_t *@int@int$FUNC_PARAM_NO_DESC
+3$_spx_lpc@spx_coef_t *@const spx_word16_t *@int$FUNC_PARAM_NO_DESC
+3$_spx_lpc@spx_coef_t *@const spx_word16_t *@int$FUNC_RETURN_VAL_NO_DESC
+3$bw_lpc@spx_word16_t@const spx_coef_t *@spx_coef_t *@int$FUNC_PARAM_NO_DESC
+3$bw_lpc@spx_word16_t@const spx_coef_t *@spx_coef_t *@int$FUNC_PARAM_NO_NAME
+3$compute_curve@VorbisPsy *@float *@float *$SYMBOL_NO_DESC
+3$compute_impulse_response@const spx_coef_t *@const spx_coef_t *@const spx_coef_t *@spx_word16_t *@int@int@char *$SYMBOL_NO_DESC
+3$compute_rms@const spx_sig_t *@int$SYMBOL_NO_DESC
+3$compute_rms16@const spx_word16_t *@int$SYMBOL_NO_DESC
+3$curve_to_lpc@VorbisPsy *@float *@float *@float *@int$SYMBOL_NO_DESC
+1$DecState$SYMBOL_NO_DESC
+    2$DecState::dtx_enabled$SYMBOL_NO_DESC
+    2$DecState::encode_submode$SYMBOL_NO_DESC
+    2$DecState::lbr_48k$SYMBOL_NO_DESC
+    2$DecState::sampling_rate$SYMBOL_NO_DESC
+    2$DecState::speex_callbacks$SYMBOL_NO_DESC
+    2$DecState::user_callback$SYMBOL_NO_DESC
+    2$DecState::voc_m2$SYMBOL_NO_DESC
+    2$DecState::voc_mean$SYMBOL_NO_DESC
+    2$DecState::voc_offset$SYMBOL_NO_DESC
+1$drft_lookup$SYMBOL_NO_DESC
+    2$drft_lookup::n$SYMBOL_NO_DESC
+    2$drft_lookup::splitcache$SYMBOL_NO_DESC
+    2$drft_lookup::trigcache$SYMBOL_NO_DESC
+1$EncState$SYMBOL_NO_DESC
+    2$EncState::abr_count$SYMBOL_NO_DESC
+    2$EncState::abr_drift$SYMBOL_NO_DESC
+    2$EncState::abr_drift2$SYMBOL_NO_DESC
+    2$EncState::curve$SYMBOL_NO_DESC
+    2$EncState::encode_submode$SYMBOL_NO_DESC
+    2$EncState::lbr_48k$SYMBOL_NO_DESC
+    2$EncState::old_curve$SYMBOL_NO_DESC
+    2$EncState::pitch$SYMBOL_NO_DESC
+    2$EncState::plc_tuning$SYMBOL_NO_DESC
+    2$EncState::psy$SYMBOL_NO_DESC
+    2$EncState::psy_window$SYMBOL_NO_DESC
+    2$EncState::sampling_rate$SYMBOL_NO_DESC
+3$filter_mem16@const spx_word16_t *@const spx_coef_t *@const spx_coef_t *@spx_word16_t *@int@int@spx_mem_t *@char *$SYMBOL_NO_DESC
+3$filter_mem2@const spx_sig_t *@const spx_coef_t *@const spx_coef_t *@spx_sig_t *@int@int@spx_mem_t *$SYMBOL_NO_DESC
+3$fir_mem_up@const spx_sig_t *@const spx_word16_t *@spx_sig_t *@int@int@spx_word32_t *@char *$FUNC_PARAM_NO_DESC
+3$fir_mem_up@const spx_sig_t *@const spx_word16_t *@spx_sig_t *@int@int@spx_word32_t *@char *$FUNC_PARAM_NO_NAME
+3$fir_mem16@const spx_word16_t *@const spx_coef_t *@spx_word16_t *@int@int@spx_mem_t *@char *$SYMBOL_NO_DESC
+3$fir_mem2@const spx_sig_t *@const spx_coef_t *@spx_sig_t *@int@int@spx_mem_t *$SYMBOL_NO_DESC
+3$forced_pitch_quant@spx_word16_t target[]@spx_word16_t *@spx_coef_t ak[]@spx_coef_t awk1[]@spx_coef_t awk2[]@spx_sig_t exc[]@const void *@int@int@spx_word16_t@int@int@SpeexBits *@char *@spx_word16_t *@spx_word16_t *@int@int@int@spx_word32_t *$FUNC_PARAM_NO_DESC
+3$forced_pitch_quant@spx_word16_t target[]@spx_word16_t *@spx_coef_t ak[]@spx_coef_t awk1[]@spx_coef_t awk2[]@spx_sig_t exc[]@const void *@int@int@spx_word16_t@int@int@SpeexBits *@char *@spx_word16_t *@spx_word16_t *@int@int@int@spx_word32_t *$FUNC_PARAM_NO_NAME
+3$forced_pitch_quant@spx_word16_t target[]@spx_word16_t *@spx_coef_t ak[]@spx_coef_t awk1[]@spx_coef_t awk2[]@spx_sig_t exc[]@const void *@int@int@spx_word16_t@int@int@SpeexBits *@char *@spx_word16_t *@spx_word16_t *@int@int@int@spx_word32_t *$FUNC_RETURN_VAL_NO_DESC
+3$forced_pitch_unquant@spx_word16_t exc[]@spx_word32_t exc_out[]@int@int@spx_word16_t@const void *@int@int *@spx_word16_t *@SpeexBits *@char *@int@int@spx_word16_t@int$FUNC_PARAM_NO_DESC
+3$forced_pitch_unquant@spx_word16_t exc[]@spx_word32_t exc_out[]@int@int@spx_word16_t@const void *@int@int *@spx_word16_t *@SpeexBits *@char *@int@int@spx_word16_t@int$FUNC_PARAM_NO_NAME
+3$highpass@const spx_word16_t *@spx_word16_t *@int@int@spx_mem_t *$SYMBOL_NO_DESC
+3$iir_mem16@const spx_word16_t *@const spx_coef_t *@spx_word16_t *@int@int@spx_mem_t *@char *$SYMBOL_NO_DESC
+3$iir_mem2@const spx_sig_t *@const spx_coef_t *@spx_sig_t *@int@int@spx_mem_t *$SYMBOL_NO_DESC
+3$inner_prod@const spx_word16_t *@const spx_word16_t *@int$SYMBOL_NO_DESC
+3$jitter_buffer_destroy@JitterBuffer *$FUNC_PARAM_NO_DESC
+3$jitter_buffer_destroy@JitterBuffer *$FUNC_PARAM_NO_NAME
+3$jitter_buffer_get@JitterBuffer *@JitterBufferPacket *@spx_uint32_t *$FUNC_PARAM_NO_DESC
+3$jitter_buffer_get@JitterBuffer *@JitterBufferPacket *@spx_uint32_t *$FUNC_PARAM_NO_NAME
+3$jitter_buffer_get@JitterBuffer *@JitterBufferPacket *@spx_uint32_t *$FUNC_RETURN_VAL_NO_DESC
+3$jitter_buffer_get_pointer_timestamp@JitterBuffer *$FUNC_PARAM_NO_DESC
+3$jitter_buffer_get_pointer_timestamp@JitterBuffer *$FUNC_PARAM_NO_NAME
+3$jitter_buffer_get_pointer_timestamp@JitterBuffer *$FUNC_RETURN_VAL_NO_DESC
+3$jitter_buffer_put@JitterBuffer *@const JitterBufferPacket *$FUNC_PARAM_NO_DESC
+3$jitter_buffer_put@JitterBuffer *@const JitterBufferPacket *$FUNC_PARAM_NO_NAME
+3$jitter_buffer_reset@JitterBuffer *$FUNC_PARAM_NO_DESC
+3$jitter_buffer_reset@JitterBuffer *$FUNC_PARAM_NO_NAME
+3$jitter_buffer_tick@JitterBuffer *$FUNC_PARAM_NO_DESC
+3$jitter_buffer_tick@JitterBuffer *$FUNC_PARAM_NO_NAME
+1$kiss_config$SYMBOL_NO_DESC
+    2$kiss_config::backward$SYMBOL_NO_DESC
+    2$kiss_config::forward$SYMBOL_NO_DESC
+    2$kiss_config::freq_data$SYMBOL_NO_DESC
+    2$kiss_config::N$SYMBOL_NO_DESC
+3$kiss_fft@kiss_fft_cfg@const kiss_fft_cpx *@kiss_fft_cpx *$FUNC_PARAM_NO_DESC
+3$kiss_fft@kiss_fft_cfg@const kiss_fft_cpx *@kiss_fft_cpx *$FUNC_PARAM_NO_NAME
+3$kiss_fft_alloc@int@int@void *@size_t *$FUNC_PARAM_NO_DESC
+3$kiss_fft_alloc@int@int@void *@size_t *$FUNC_PARAM_NO_NAME
+3$kiss_fft_alloc@int@int@void *@size_t *$FUNC_RETURN_VAL_NO_DESC
+1$kiss_fft_cpx@1$SYMBOL_NO_DESC
+    2$kiss_fft_cpx@1::i$SYMBOL_NO_DESC
+    2$kiss_fft_cpx@1::r$SYMBOL_NO_DESC
+1$kiss_fft_state$SYMBOL_NO_DESC
+    2$kiss_fft_state::factors$SYMBOL_NO_DESC
+    2$kiss_fft_state::inverse$SYMBOL_NO_DESC
+    2$kiss_fft_state::nfft$SYMBOL_NO_DESC
+    2$kiss_fft_state::twiddles$SYMBOL_NO_DESC
+3$kiss_fft_stride@kiss_fft_cfg@const kiss_fft_cpx *@kiss_fft_cpx *@int$FUNC_PARAM_NO_DESC
+3$kiss_fft_stride@kiss_fft_cfg@const kiss_fft_cpx *@kiss_fft_cpx *@int$FUNC_PARAM_NO_NAME
+3$kiss_fftr@kiss_fftr_cfg@const kiss_fft_scalar *@kiss_fft_cpx *$SYMBOL_NO_DESC
+3$kiss_fftr_alloc@int@int@void *@size_t *$SYMBOL_NO_DESC
+1$kiss_fftr_state$SYMBOL_NO_DESC
+    2$kiss_fftr_state::pad$SYMBOL_NO_DESC
+    2$kiss_fftr_state::substate$SYMBOL_NO_DESC
+    2$kiss_fftr_state::super_twiddles$SYMBOL_NO_DESC
+    2$kiss_fftr_state::tmpbuf$SYMBOL_NO_DESC
+3$kiss_fftri@kiss_fftr_cfg@const kiss_fft_cpx *@kiss_fft_scalar *$SYMBOL_NO_DESC
+3$lpc_to_lsp@spx_coef_t *@int@spx_lsp_t *@int@spx_word16_t@char *$SYMBOL_NO_DESC
+3$lsp_enforce_margin@spx_lsp_t *@int@spx_word16_t$FUNC_PARAM_NO_DESC
+3$lsp_enforce_margin@spx_lsp_t *@int@spx_word16_t$FUNC_PARAM_NO_NAME
+3$lsp_interpolate@spx_lsp_t *@spx_lsp_t *@spx_lsp_t *@int@int@int$SYMBOL_NO_DESC
+3$lsp_quant_48k@spx_lsp_t *@spx_lsp_t *@int@SpeexBits *$FUNC_PARAM_NO_DESC
+3$lsp_quant_48k@spx_lsp_t *@spx_lsp_t *@int@SpeexBits *$FUNC_PARAM_NO_NAME
+3$lsp_quant_high@spx_lsp_t *@spx_lsp_t *@int@SpeexBits *$FUNC_PARAM_NO_DESC
+3$lsp_quant_high@spx_lsp_t *@spx_lsp_t *@int@SpeexBits *$FUNC_PARAM_NO_NAME
+3$lsp_quant_lbr@spx_lsp_t *@spx_lsp_t *@int@SpeexBits *$FUNC_PARAM_NO_DESC
+3$lsp_quant_lbr@spx_lsp_t *@spx_lsp_t *@int@SpeexBits *$FUNC_PARAM_NO_NAME
+3$lsp_quant_nb@spx_lsp_t *@spx_lsp_t *@int@SpeexBits *$FUNC_PARAM_NO_DESC
+3$lsp_quant_nb@spx_lsp_t *@spx_lsp_t *@int@SpeexBits *$FUNC_PARAM_NO_NAME
+3$lsp_to_lpc@spx_lsp_t *@spx_coef_t *@int@char *$SYMBOL_NO_DESC
+3$lsp_unquant_48k@spx_lsp_t *@int@SpeexBits *$FUNC_PARAM_NO_DESC
+3$lsp_unquant_48k@spx_lsp_t *@int@SpeexBits *$FUNC_PARAM_NO_NAME
+3$lsp_unquant_high@spx_lsp_t *@int@SpeexBits *$FUNC_PARAM_NO_DESC
+3$lsp_unquant_high@spx_lsp_t *@int@SpeexBits *$FUNC_PARAM_NO_NAME
+3$lsp_unquant_lbr@spx_lsp_t *@int@SpeexBits *$FUNC_PARAM_NO_DESC
+3$lsp_unquant_lbr@spx_lsp_t *@int@SpeexBits *$FUNC_PARAM_NO_NAME
+3$lsp_unquant_nb@spx_lsp_t *@int@SpeexBits *$FUNC_PARAM_NO_DESC
+3$lsp_unquant_nb@spx_lsp_t *@int@SpeexBits *$FUNC_PARAM_NO_NAME
+1$ltp_params@1$SYMBOL_NO_DESC
+    2$ltp_params@1::gain_bits$SYMBOL_NO_DESC
+    2$ltp_params@1::gain_cdbk$SYMBOL_NO_DESC
+    2$ltp_params@1::pitch_bits$SYMBOL_NO_DESC
+3$multicomb@spx_word16_t *@spx_word16_t *@spx_coef_t *@int@int@int@int@spx_word16_t@char *$FUNC_PARAM_NO_DESC
+3$nb_decode@void *@SpeexBits *@void *$FUNC_PARAM_NO_DESC
+3$nb_decode@void *@SpeexBits *@void *$FUNC_PARAM_NO_NAME
+3$nb_decode@void *@SpeexBits *@void *$FUNC_RETURN_VAL_NO_DESC
+3$nb_decoder_ctl@void *@int@void *$FUNC_PARAM_NO_DESC
+3$nb_decoder_ctl@void *@int@void *$FUNC_PARAM_NO_NAME
+3$nb_decoder_ctl@void *@int@void *$FUNC_RETURN_VAL_NO_DESC
+3$nb_decoder_destroy@void *$FUNC_PARAM_NO_DESC
+3$nb_decoder_destroy@void *$FUNC_PARAM_NO_NAME
+3$nb_decoder_init@const SpeexMode *$FUNC_PARAM_NO_DESC
+3$nb_decoder_init@const SpeexMode *$FUNC_PARAM_NO_NAME
+3$nb_decoder_init@const SpeexMode *$FUNC_RETURN_VAL_NO_DESC
+3$nb_encode@void *@void *@SpeexBits *$FUNC_PARAM_NO_DESC
+3$nb_encode@void *@void *@SpeexBits *$FUNC_PARAM_NO_NAME
+3$nb_encode@void *@void *@SpeexBits *$FUNC_RETURN_VAL_NO_DESC
+3$nb_encoder_ctl@void *@int@void *$FUNC_PARAM_NO_DESC
+3$nb_encoder_ctl@void *@int@void *$FUNC_PARAM_NO_NAME
+3$nb_encoder_ctl@void *@int@void *$FUNC_RETURN_VAL_NO_DESC
+3$nb_encoder_destroy@void *$FUNC_PARAM_NO_DESC
+3$nb_encoder_destroy@void *$FUNC_PARAM_NO_NAME
+3$nb_encoder_init@const SpeexMode *$FUNC_PARAM_NO_DESC
+3$nb_encoder_init@const SpeexMode *$FUNC_PARAM_NO_NAME
+3$nb_encoder_init@const SpeexMode *$FUNC_RETURN_VAL_NO_DESC
+3$nb_mode_query@const void *@int@void *$SYMBOL_NO_DESC
+3$noise_codebook_quant@spx_word16_t target[]@spx_coef_t ak[]@spx_coef_t awk1[]@spx_coef_t awk2[]@const void *@int@int@spx_sig_t *@spx_word16_t *@SpeexBits *@char *@int@int$FUNC_PARAM_NO_DESC
+3$noise_codebook_quant@spx_word16_t target[]@spx_coef_t ak[]@spx_coef_t awk1[]@spx_coef_t awk2[]@const void *@int@int@spx_sig_t *@spx_word16_t *@SpeexBits *@char *@int@int$FUNC_PARAM_NO_NAME
+3$noise_codebook_unquant@spx_sig_t *@const void *@int@SpeexBits *@char *@spx_int32_t *$FUNC_PARAM_NO_DESC
+3$normalize16@const spx_sig_t *@spx_word16_t *@spx_sig_t@int$SYMBOL_NO_DESC
+3$open_loop_nbest_pitch@spx_word16_t *@int@int@int@int *@spx_word16_t *@int@char *$SYMBOL_NO_DESC
+3$pitch_search_3tap@spx_word16_t target[]@spx_word16_t *@spx_coef_t ak[]@spx_coef_t awk1[]@spx_coef_t awk2[]@spx_sig_t exc[]@const void *@int@int@spx_word16_t@int@int@SpeexBits *@char *@spx_word16_t *@spx_word16_t *@int@int@int@spx_word32_t *$FUNC_PARAM_NO_DESC
+3$pitch_search_3tap@spx_word16_t target[]@spx_word16_t *@spx_coef_t ak[]@spx_coef_t awk1[]@spx_coef_t awk2[]@spx_sig_t exc[]@const void *@int@int@spx_word16_t@int@int@SpeexBits *@char *@spx_word16_t *@spx_word16_t *@int@int@int@spx_word32_t *$FUNC_PARAM_NO_NAME
+3$pitch_search_3tap@spx_word16_t target[]@spx_word16_t *@spx_coef_t ak[]@spx_coef_t awk1[]@spx_coef_t awk2[]@spx_sig_t exc[]@const void *@int@int@spx_word16_t@int@int@SpeexBits *@char *@spx_word16_t *@spx_word16_t *@int@int@int@spx_word32_t *$FUNC_RETURN_VAL_NO_DESC
+3$pitch_unquant_3tap@spx_word16_t exc[]@spx_word32_t exc_out[]@int@int@spx_word16_t@const void *@int@int *@spx_word16_t *@SpeexBits *@char *@int@int@spx_word16_t@int$FUNC_PARAM_NO_DESC
+3$pitch_unquant_3tap@spx_word16_t exc[]@spx_word32_t exc_out[]@int@int@spx_word16_t@const void *@int@int *@spx_word16_t *@SpeexBits *@char *@int@int@spx_word16_t@int$FUNC_PARAM_NO_NAME
+3$pitch_xcorr@const spx_word16_t *@const spx_word16_t *@spx_word32_t *@int@int@char *$FUNC_PARAM_NO_DESC
+3$pitch_xcorr@const spx_word16_t *@const spx_word16_t *@spx_word32_t *@int@int@char *$FUNC_PARAM_NO_NAME
+3$print_vec@float *@int@char *$FUNC_PARAM_NO_DESC
+3$print_vec@float *@int@char *$FUNC_PARAM_NO_NAME
+3$qmf_decomp@const spx_word16_t *@const spx_word16_t *@spx_sig_t *@spx_sig_t *@int@int@spx_word16_t *@char *$SYMBOL_NO_DESC
+1$rage$FUNC_PARAM_NO_DESC
+    2$rage::VoiceChat::HaveTalker@const rlGamerId&@const$FUNC_PARAM_NO_DESC
+    2$rage::VoiceChat::IsTalking@const rlGamerId&@const$FUNC_PARAM_NO_DESC
+    2$rage::VoiceChat::RemoveTalker@const rlGamerId&$FUNC_PARAM_NO_DESC
+1$rage$FUNC_PARAM_NO_NAME
+    2$rage::VoiceChat::HaveTalker@const rlGamerId&@const$FUNC_PARAM_NO_NAME
+    2$rage::VoiceChat::IsTalking@const rlGamerId&@const$FUNC_PARAM_NO_NAME
+    2$rage::VoiceChat::RemoveTalker@const rlGamerId&$FUNC_PARAM_NO_NAME
+1$rage$FUNC_RETURN_VAL_NO_DESC
+    2$rage::datRingBuffer::GetCapacity@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::datRingBuffer::GetSize@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::VoiceChat::AddTalker@const rlGamerInfo&@const netAddress*$FUNC_RETURN_VAL_NO_DESC
+    2$rage::VoiceChat::GetSendInterval@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::VoiceChat::HaveTalker@const rlGamerId&@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::VoiceChat::Init@const int@const int@netConnectionManager*@const unsigned@const int$FUNC_RETURN_VAL_NO_DESC
+    2$rage::VoiceChat::IsInitialized@const$FUNC_RETURN_VAL_NO_DESC
+    2$rage::VoiceChat::IsTalking@const rlGamerId&@const$FUNC_RETURN_VAL_NO_DESC
+1$rage$SYMBOL_NO_DESC
+    2$rage::AVC_SPEEX_DOWN_SCALE$SYMBOL_NO_DESC
+    2$rage::AVC_SPEEX_QUALITY$SYMBOL_NO_DESC
+    2$rage::datRingBuffer::datRingBuffer$SYMBOL_NO_DESC
+    2$rage::MAX_SIZEOF_VPKT_HEADER$SYMBOL_NO_DESC
+    2$rage::MIN_VPKT_SIZEOF_PAYLOAD$SYMBOL_NO_DESC
+    2$rage::vcDebug$SYMBOL_NO_DESC
+    2$rage::vcError$SYMBOL_NO_DESC
+    2$rage::vcWarning$SYMBOL_NO_DESC
+    2$rage::VoiceChat$SYMBOL_NO_DESC
+    2$rage::VoiceChat::~VoiceChat$SYMBOL_NO_DESC
+    2$rage::VoiceChat::enum@1::MAX_LOCAL_TALKERS$SYMBOL_NO_DESC
+    2$rage::VoiceChat::enum@3::MAX_TALKERS$SYMBOL_NO_DESC
+    2$rage::VoiceChat::enum@4::AVC_SPEEX_SAMPLE_RATE$SYMBOL_NO_DESC
+    2$rage::VoiceChat::enum@4::AVC_SPEEX_SAMPLES_PER_FRAME$SYMBOL_NO_DESC
+    2$rage::VoiceChat::HaveTalker@const rlGamerInfo&@const$SYMBOL_NO_DESC
+    2$rage::VoiceChat::IsTalking@const rlGamerInfo&@const$SYMBOL_NO_DESC
+    2$rage::VoiceChat::RemoveTalker@const rlGamerInfo&$SYMBOL_NO_DESC
+    2$rage::VoiceChat::State$SYMBOL_NO_DESC
+    2$rage::VoiceChat::State::STATE_CREATED_AUD_QUEUE$SYMBOL_NO_DESC
+    2$rage::VoiceChat::State::STATE_CREATED_MIC_QUEUE$SYMBOL_NO_DESC
+    2$rage::VoiceChat::State::STATE_INITIALIZED_MIC$SYMBOL_NO_DESC
+    2$rage::VoiceChat::State::STATE_INVALID$SYMBOL_NO_DESC
+    2$rage::VoiceChat::State::STATE_LOADED_MODULE$SYMBOL_NO_DESC
+    2$rage::VoiceChat::State::STATE_OPENED_AUD_PORT$SYMBOL_NO_DESC
+    2$rage::VoiceChat::State::STATE_REGISTERED_AUD_QUEUE$SYMBOL_NO_DESC
+    2$rage::VoiceChat::State::STATE_REGISTERED_MIC_QUEUE$SYMBOL_NO_DESC
+    2$rage::VoiceChat::TalkersById$SYMBOL_NO_DESC
+    2$rage::VoiceChat::union@1::m_State$SYMBOL_NO_DESC
+    2$rage::VoiceChat::union@1::m_StateCode$SYMBOL_NO_DESC
+    2$rage::VoiceChat::VoiceChat$SYMBOL_NO_DESC
+3$residue_percep_zero@const spx_sig_t *@const spx_coef_t *@const spx_coef_t *@const spx_coef_t *@spx_sig_t *@int@int@char *$SYMBOL_NO_DESC
+3$sb_decode@void *@SpeexBits *@void *$FUNC_PARAM_NO_DESC
+3$sb_decode@void *@SpeexBits *@void *$FUNC_PARAM_NO_NAME
+3$sb_decode@void *@SpeexBits *@void *$FUNC_RETURN_VAL_NO_DESC
+3$sb_decoder_ctl@void *@int@void *$SYMBOL_NO_DESC
+3$sb_decoder_destroy@void *$FUNC_PARAM_NO_DESC
+3$sb_decoder_destroy@void *$FUNC_PARAM_NO_NAME
+3$sb_decoder_init@const SpeexMode *$FUNC_PARAM_NO_DESC
+3$sb_decoder_init@const SpeexMode *$FUNC_PARAM_NO_NAME
+3$sb_decoder_init@const SpeexMode *$FUNC_RETURN_VAL_NO_DESC
+3$sb_encode@void *@void *@SpeexBits *$FUNC_PARAM_NO_DESC
+3$sb_encode@void *@void *@SpeexBits *$FUNC_PARAM_NO_NAME
+3$sb_encode@void *@void *@SpeexBits *$FUNC_RETURN_VAL_NO_DESC
+3$sb_encoder_ctl@void *@int@void *$SYMBOL_NO_DESC
+3$sb_encoder_destroy@void *$FUNC_PARAM_NO_DESC
+3$sb_encoder_destroy@void *$FUNC_PARAM_NO_NAME
+3$sb_encoder_init@const SpeexMode *$FUNC_PARAM_NO_DESC
+3$sb_encoder_init@const SpeexMode *$FUNC_PARAM_NO_NAME
+3$sb_encoder_init@const SpeexMode *$FUNC_RETURN_VAL_NO_DESC
+1$SBDecState$SYMBOL_NO_DESC
+    2$SBDecState::encode_submode$SYMBOL_NO_DESC
+    2$SBDecState::exc$SYMBOL_NO_DESC
+    2$SBDecState::excBuf$SYMBOL_NO_DESC
+    2$SBDecState::first$SYMBOL_NO_DESC
+    2$SBDecState::frame_size$SYMBOL_NO_DESC
+    2$SBDecState::full_frame_size$SYMBOL_NO_DESC
+    2$SBDecState::g0_mem$SYMBOL_NO_DESC
+    2$SBDecState::g1_mem$SYMBOL_NO_DESC
+    2$SBDecState::high$SYMBOL_NO_DESC
+    2$SBDecState::interp_qlpc$SYMBOL_NO_DESC
+    2$SBDecState::interp_qlsp$SYMBOL_NO_DESC
+    2$SBDecState::lpc_enh_enabled$SYMBOL_NO_DESC
+    2$SBDecState::lpcSize$SYMBOL_NO_DESC
+    2$SBDecState::mem_sp$SYMBOL_NO_DESC
+    2$SBDecState::nbSubframes$SYMBOL_NO_DESC
+    2$SBDecState::old_qlsp$SYMBOL_NO_DESC
+    2$SBDecState::pi_gain$SYMBOL_NO_DESC
+    2$SBDecState::qlsp$SYMBOL_NO_DESC
+    2$SBDecState::sampling_rate$SYMBOL_NO_DESC
+    2$SBDecState::seed$SYMBOL_NO_DESC
+    2$SBDecState::stack$SYMBOL_NO_DESC
+    2$SBDecState::subframeSize$SYMBOL_NO_DESC
+    2$SBDecState::submodeID$SYMBOL_NO_DESC
+    2$SBDecState::submodes$SYMBOL_NO_DESC
+    2$SBDecState::x0d$SYMBOL_NO_DESC
+    2$SBDecState::x1d$SYMBOL_NO_DESC
+    2$SBDecState::y0$SYMBOL_NO_DESC
+    2$SBDecState::y1$SYMBOL_NO_DESC
+1$SBEncState$SYMBOL_NO_DESC
+    2$SBEncState::abr_count$SYMBOL_NO_DESC
+    2$SBEncState::abr_drift$SYMBOL_NO_DESC
+    2$SBEncState::abr_drift2$SYMBOL_NO_DESC
+    2$SBEncState::complexity$SYMBOL_NO_DESC
+    2$SBEncState::encode_submode$SYMBOL_NO_DESC
+    2$SBEncState::g0_mem$SYMBOL_NO_DESC
+    2$SBEncState::g1_mem$SYMBOL_NO_DESC
+    2$SBEncState::mem_sp2$SYMBOL_NO_DESC
+    2$SBEncState::pi_gain$SYMBOL_NO_DESC
+    2$SBEncState::relative_quality$SYMBOL_NO_DESC
+    2$SBEncState::sampling_rate$SYMBOL_NO_DESC
+    2$SBEncState::submodeID$SYMBOL_NO_DESC
+    2$SBEncState::submodes$SYMBOL_NO_DESC
+    2$SBEncState::submodeSelect$SYMBOL_NO_DESC
+    2$SBEncState::x0d$SYMBOL_NO_DESC
+    2$SBEncState::x1d$SYMBOL_NO_DESC
+    2$SBEncState::y0$SYMBOL_NO_DESC
+    2$SBEncState::y1$SYMBOL_NO_DESC
+3$scal_quant@spx_word16_t@const spx_word16_t *@int$SYMBOL_NO_DESC
+3$scal_quant32@spx_word32_t@const spx_word32_t *@int$SYMBOL_NO_DESC
+3$signal_div@const spx_word16_t *@spx_word16_t *@spx_word32_t@int$SYMBOL_NO_DESC
+3$signal_mul@const spx_sig_t *@spx_sig_t *@spx_word32_t@int$FUNC_PARAM_NO_DESC
+3$signal_mul@const spx_sig_t *@spx_sig_t *@spx_word32_t@int$FUNC_PARAM_NO_NAME
+3$speex_bits_advance@SpeexBits *@int$FUNC_PARAM_NO_DESC
+3$speex_bits_advance@SpeexBits *@int$FUNC_PARAM_NO_NAME
+3$speex_bits_destroy@SpeexBits *$FUNC_PARAM_NO_DESC
+3$speex_bits_destroy@SpeexBits *$FUNC_PARAM_NO_NAME
+3$speex_bits_init@SpeexBits *$FUNC_PARAM_NO_DESC
+3$speex_bits_init@SpeexBits *$FUNC_PARAM_NO_NAME
+3$speex_bits_init_buffer@SpeexBits *@void *@int$FUNC_PARAM_NO_DESC
+3$speex_bits_init_buffer@SpeexBits *@void *@int$FUNC_PARAM_NO_NAME
+3$speex_bits_insert_terminator@SpeexBits *$FUNC_PARAM_NO_DESC
+3$speex_bits_insert_terminator@SpeexBits *$FUNC_PARAM_NO_NAME
+3$speex_bits_nbytes@SpeexBits *$FUNC_PARAM_NO_DESC
+3$speex_bits_nbytes@SpeexBits *$FUNC_PARAM_NO_NAME
+3$speex_bits_nbytes@SpeexBits *$FUNC_RETURN_VAL_NO_DESC
+3$speex_bits_pack@SpeexBits *@int@int$FUNC_PARAM_NO_DESC
+3$speex_bits_pack@SpeexBits *@int@int$FUNC_PARAM_NO_NAME
+3$speex_bits_peek@SpeexBits *$FUNC_PARAM_NO_DESC
+3$speex_bits_peek@SpeexBits *$FUNC_PARAM_NO_NAME
+3$speex_bits_peek@SpeexBits *$FUNC_RETURN_VAL_NO_DESC
+3$speex_bits_peek_unsigned@SpeexBits *@int$FUNC_PARAM_NO_DESC
+3$speex_bits_peek_unsigned@SpeexBits *@int$FUNC_PARAM_NO_NAME
+3$speex_bits_peek_unsigned@SpeexBits *@int$FUNC_RETURN_VAL_NO_DESC
+3$speex_bits_read_from@SpeexBits *@char *@int$FUNC_PARAM_NO_DESC
+3$speex_bits_read_from@SpeexBits *@char *@int$FUNC_PARAM_NO_NAME
+3$speex_bits_read_whole_bytes@SpeexBits *@char *@int$FUNC_PARAM_NO_DESC
+3$speex_bits_read_whole_bytes@SpeexBits *@char *@int$FUNC_PARAM_NO_NAME
+3$speex_bits_remaining@SpeexBits *$FUNC_PARAM_NO_DESC
+3$speex_bits_remaining@SpeexBits *$FUNC_PARAM_NO_NAME
+3$speex_bits_remaining@SpeexBits *$FUNC_RETURN_VAL_NO_DESC
+3$speex_bits_reset@SpeexBits *$FUNC_PARAM_NO_DESC
+3$speex_bits_reset@SpeexBits *$FUNC_PARAM_NO_NAME
+3$speex_bits_rewind@SpeexBits *$FUNC_PARAM_NO_DESC
+3$speex_bits_rewind@SpeexBits *$FUNC_PARAM_NO_NAME
+3$speex_bits_unpack_signed@SpeexBits *@int$FUNC_PARAM_NO_DESC
+3$speex_bits_unpack_signed@SpeexBits *@int$FUNC_PARAM_NO_NAME
+3$speex_bits_unpack_signed@SpeexBits *@int$FUNC_RETURN_VAL_NO_DESC
+3$speex_bits_unpack_unsigned@SpeexBits *@int$FUNC_PARAM_NO_DESC
+3$speex_bits_unpack_unsigned@SpeexBits *@int$FUNC_PARAM_NO_NAME
+3$speex_bits_unpack_unsigned@SpeexBits *@int$FUNC_RETURN_VAL_NO_DESC
+3$speex_bits_write@SpeexBits *@char *@int$FUNC_PARAM_NO_DESC
+3$speex_bits_write@SpeexBits *@char *@int$FUNC_PARAM_NO_NAME
+3$speex_bits_write@SpeexBits *@char *@int$FUNC_RETURN_VAL_NO_DESC
+3$speex_bits_write_whole_bytes@SpeexBits *@char *@int$FUNC_PARAM_NO_DESC
+3$speex_bits_write_whole_bytes@SpeexBits *@char *@int$FUNC_PARAM_NO_NAME
+3$speex_bits_write_whole_bytes@SpeexBits *@char *@int$FUNC_RETURN_VAL_NO_DESC
+3$speex_decode@void *@SpeexBits *@float *$FUNC_PARAM_NO_DESC
+3$speex_decode@void *@SpeexBits *@float *$FUNC_PARAM_NO_NAME
+3$speex_decode@void *@SpeexBits *@float *$FUNC_RETURN_VAL_NO_DESC
+3$speex_decode_int@void *@SpeexBits *@spx_int16_t *$FUNC_PARAM_NO_DESC
+3$speex_decode_int@void *@SpeexBits *@spx_int16_t *$FUNC_PARAM_NO_NAME
+3$speex_decode_int@void *@SpeexBits *@spx_int16_t *$FUNC_RETURN_VAL_NO_DESC
+3$speex_decode_native@void *@SpeexBits *@spx_word16_t *$SYMBOL_NO_DESC
+3$speex_decode_stereo@float *@int@SpeexStereoState *$FUNC_PARAM_NO_DESC
+3$speex_decode_stereo@float *@int@SpeexStereoState *$FUNC_PARAM_NO_NAME
+3$speex_decode_stereo_int@spx_int16_t *@int@SpeexStereoState *$FUNC_PARAM_NO_DESC
+3$speex_decode_stereo_int@spx_int16_t *@int@SpeexStereoState *$FUNC_PARAM_NO_NAME
+3$speex_decoder_ctl@void *@int@void *$FUNC_PARAM_NO_DESC
+3$speex_decoder_ctl@void *@int@void *$FUNC_PARAM_NO_NAME
+3$speex_decoder_ctl@void *@int@void *$FUNC_RETURN_VAL_NO_DESC
+3$speex_decoder_destroy@void *$FUNC_PARAM_NO_DESC
+3$speex_decoder_destroy@void *$FUNC_PARAM_NO_NAME
+3$speex_decoder_init@const SpeexMode *$FUNC_PARAM_NO_DESC
+3$speex_decoder_init@const SpeexMode *$FUNC_PARAM_NO_NAME
+3$speex_decoder_init@const SpeexMode *$FUNC_RETURN_VAL_NO_DESC
+3$speex_default_user_handler@SpeexBits *@void *@void *$FUNC_PARAM_NO_DESC
+3$speex_default_user_handler@SpeexBits *@void *@void *$FUNC_PARAM_NO_NAME
+3$speex_default_user_handler@SpeexBits *@void *@void *$FUNC_RETURN_VAL_NO_DESC
+3$speex_echo_cancel@SpeexEchoState *@const spx_int16_t *@const spx_int16_t *@spx_int16_t *@spx_int32_t *$FUNC_PARAM_NO_DESC
+3$speex_echo_cancel@SpeexEchoState *@const spx_int16_t *@const spx_int16_t *@spx_int16_t *@spx_int32_t *$FUNC_PARAM_NO_NAME
+3$speex_echo_capture@SpeexEchoState *@const spx_int16_t *@spx_int16_t *@spx_int32_t *$FUNC_PARAM_NO_DESC
+3$speex_echo_capture@SpeexEchoState *@const spx_int16_t *@spx_int16_t *@spx_int32_t *$FUNC_PARAM_NO_NAME
+3$speex_echo_ctl@SpeexEchoState *@int@void *$FUNC_PARAM_NO_DESC
+3$speex_echo_ctl@SpeexEchoState *@int@void *$FUNC_PARAM_NO_NAME
+3$speex_echo_ctl@SpeexEchoState *@int@void *$FUNC_RETURN_VAL_NO_DESC
+3$speex_echo_playback@SpeexEchoState *@const spx_int16_t *$FUNC_PARAM_NO_DESC
+3$speex_echo_playback@SpeexEchoState *@const spx_int16_t *$FUNC_PARAM_NO_NAME
+3$speex_echo_state_destroy@SpeexEchoState *$FUNC_PARAM_NO_DESC
+3$speex_echo_state_destroy@SpeexEchoState *$FUNC_PARAM_NO_NAME
+3$speex_echo_state_reset@SpeexEchoState *$FUNC_PARAM_NO_DESC
+3$speex_echo_state_reset@SpeexEchoState *$FUNC_PARAM_NO_NAME
+3$speex_encode@void *@float *@SpeexBits *$FUNC_PARAM_NO_DESC
+3$speex_encode@void *@float *@SpeexBits *$FUNC_PARAM_NO_NAME
+3$speex_encode@void *@float *@SpeexBits *$FUNC_RETURN_VAL_NO_DESC
+3$speex_encode_int@void *@spx_int16_t *@SpeexBits *$FUNC_PARAM_NO_DESC
+3$speex_encode_int@void *@spx_int16_t *@SpeexBits *$FUNC_PARAM_NO_NAME
+3$speex_encode_int@void *@spx_int16_t *@SpeexBits *$FUNC_RETURN_VAL_NO_DESC
+3$speex_encode_native@void *@spx_word16_t *@SpeexBits *$SYMBOL_NO_DESC
+3$speex_encode_stereo@float *@int@SpeexBits *$FUNC_PARAM_NO_DESC
+3$speex_encode_stereo@float *@int@SpeexBits *$FUNC_PARAM_NO_NAME
+3$speex_encode_stereo_int@spx_int16_t *@int@SpeexBits *$FUNC_PARAM_NO_DESC
+3$speex_encode_stereo_int@spx_int16_t *@int@SpeexBits *$FUNC_PARAM_NO_NAME
+3$speex_encoder_ctl@void *@int@void *$FUNC_PARAM_NO_DESC
+3$speex_encoder_ctl@void *@int@void *$FUNC_PARAM_NO_NAME
+3$speex_encoder_ctl@void *@int@void *$FUNC_RETURN_VAL_NO_DESC
+3$speex_encoder_destroy@void *$FUNC_PARAM_NO_DESC
+3$speex_encoder_destroy@void *$FUNC_PARAM_NO_NAME
+3$speex_encoder_init@const SpeexMode *$FUNC_PARAM_NO_DESC
+3$speex_encoder_init@const SpeexMode *$FUNC_PARAM_NO_NAME
+3$speex_encoder_init@const SpeexMode *$FUNC_RETURN_VAL_NO_DESC
+3$speex_error@const char *$FUNC_PARAM_NO_DESC
+3$speex_error@const char *$FUNC_PARAM_NO_NAME
+3$speex_free@void *$FUNC_PARAM_NO_DESC
+3$speex_free@void *$FUNC_PARAM_NO_NAME
+3$speex_free_scratch@void *$FUNC_PARAM_NO_DESC
+3$speex_free_scratch@void *$FUNC_PARAM_NO_NAME
+3$speex_header_to_packet@SpeexHeader *@int *$FUNC_PARAM_NO_DESC
+3$speex_header_to_packet@SpeexHeader *@int *$FUNC_PARAM_NO_NAME
+3$speex_header_to_packet@SpeexHeader *@int *$FUNC_RETURN_VAL_NO_DESC
+3$speex_inband_handler@SpeexBits *@SpeexCallback *@void *$FUNC_PARAM_NO_DESC
+3$speex_inband_handler@SpeexBits *@SpeexCallback *@void *$FUNC_PARAM_NO_NAME
+3$speex_inband_handler@SpeexBits *@SpeexCallback *@void *$FUNC_RETURN_VAL_NO_DESC
+3$speex_init_header@SpeexHeader *@int@int@const struct SpeexMode *$FUNC_PARAM_NO_DESC
+3$speex_init_header@SpeexHeader *@int@int@const struct SpeexMode *$FUNC_PARAM_NO_NAME
+3$speex_jitter_destroy@SpeexJitter *$FUNC_PARAM_NO_DESC
+3$speex_jitter_destroy@SpeexJitter *$FUNC_PARAM_NO_NAME
+3$speex_jitter_get@SpeexJitter *@spx_int16_t *@int *$FUNC_PARAM_NO_DESC
+3$speex_jitter_get@SpeexJitter *@spx_int16_t *@int *$FUNC_PARAM_NO_NAME
+3$speex_jitter_get_pointer_timestamp@SpeexJitter *$FUNC_PARAM_NO_DESC
+3$speex_jitter_get_pointer_timestamp@SpeexJitter *$FUNC_PARAM_NO_NAME
+3$speex_jitter_get_pointer_timestamp@SpeexJitter *$FUNC_RETURN_VAL_NO_DESC
+3$speex_jitter_init@SpeexJitter *@void *@int$FUNC_PARAM_NO_DESC
+3$speex_jitter_init@SpeexJitter *@void *@int$FUNC_PARAM_NO_NAME
+3$speex_jitter_put@SpeexJitter *@char *@int@int$FUNC_PARAM_NO_DESC
+3$speex_jitter_put@SpeexJitter *@char *@int@int$FUNC_PARAM_NO_NAME
+3$speex_lib_ctl@int@void *$FUNC_PARAM_NO_DESC
+3$speex_lib_ctl@int@void *$FUNC_PARAM_NO_NAME
+3$speex_lib_ctl@int@void *$FUNC_RETURN_VAL_NO_DESC
+3$speex_memcpy_bytes@char *@char *@int$FUNC_PARAM_NO_DESC
+3$speex_memcpy_bytes@char *@char *@int$FUNC_PARAM_NO_NAME
+3$speex_memset_bytes@char *@char@int$FUNC_PARAM_NO_DESC
+3$speex_memset_bytes@char *@char@int$FUNC_PARAM_NO_NAME
+3$speex_mode_query@const SpeexMode *@int@void *$FUNC_PARAM_NO_DESC
+3$speex_mode_query@const SpeexMode *@int@void *$FUNC_PARAM_NO_NAME
+3$speex_mode_query@const SpeexMode *@int@void *$FUNC_RETURN_VAL_NO_DESC
+3$speex_move@void *@void *@int$FUNC_PARAM_NO_DESC
+3$speex_move@void *@void *@int$FUNC_PARAM_NO_NAME
+3$speex_move@void *@void *@int$FUNC_RETURN_VAL_NO_DESC
+3$speex_packet_to_header@char *@int$FUNC_PARAM_NO_DESC
+3$speex_packet_to_header@char *@int$FUNC_PARAM_NO_NAME
+3$speex_packet_to_header@char *@int$FUNC_RETURN_VAL_NO_DESC
+3$speex_preprocess@SpeexPreprocessState *@spx_int16_t *@spx_int32_t *$FUNC_PARAM_NO_DESC
+3$speex_preprocess@SpeexPreprocessState *@spx_int16_t *@spx_int32_t *$FUNC_PARAM_NO_NAME
+3$speex_preprocess@SpeexPreprocessState *@spx_int16_t *@spx_int32_t *$FUNC_RETURN_VAL_NO_DESC
+3$speex_preprocess_ctl@SpeexPreprocessState *@int@void *$FUNC_PARAM_NO_DESC
+3$speex_preprocess_ctl@SpeexPreprocessState *@int@void *$FUNC_PARAM_NO_NAME
+3$speex_preprocess_ctl@SpeexPreprocessState *@int@void *$FUNC_RETURN_VAL_NO_DESC
+3$speex_preprocess_estimate_update@SpeexPreprocessState *@spx_int16_t *@spx_int32_t *$FUNC_PARAM_NO_DESC
+3$speex_preprocess_estimate_update@SpeexPreprocessState *@spx_int16_t *@spx_int32_t *$FUNC_PARAM_NO_NAME
+3$speex_preprocess_state_destroy@SpeexPreprocessState *$FUNC_PARAM_NO_DESC
+3$speex_preprocess_state_destroy@SpeexPreprocessState *$FUNC_PARAM_NO_NAME
+3$speex_rand@spx_word16_t@spx_int32_t *$FUNC_PARAM_NO_DESC
+3$speex_rand@spx_word16_t@spx_int32_t *$FUNC_PARAM_NO_NAME
+3$speex_rand@spx_word16_t@spx_int32_t *$FUNC_RETURN_VAL_NO_DESC
+3$speex_realloc@void *@int$FUNC_PARAM_NO_DESC
+3$speex_realloc@void *@int$FUNC_PARAM_NO_NAME
+3$speex_realloc@void *@int$FUNC_RETURN_VAL_NO_DESC
+3$speex_std_char_handler@SpeexBits *@void *@void *$FUNC_PARAM_NO_DESC
+3$speex_std_char_handler@SpeexBits *@void *@void *$FUNC_PARAM_NO_NAME
+3$speex_std_char_handler@SpeexBits *@void *@void *$FUNC_RETURN_VAL_NO_DESC
+3$speex_std_enh_request_handler@SpeexBits *@void *@void *$SYMBOL_NO_DESC
+3$speex_std_high_mode_request_handler@SpeexBits *@void *@void *$FUNC_PARAM_NO_DESC
+3$speex_std_high_mode_request_handler@SpeexBits *@void *@void *$FUNC_PARAM_NO_NAME
+3$speex_std_high_mode_request_handler@SpeexBits *@void *@void *$FUNC_RETURN_VAL_NO_DESC
+3$speex_std_low_mode_request_handler@SpeexBits *@void *@void *$SYMBOL_NO_DESC
+3$speex_std_mode_request_handler@SpeexBits *@void *@void *$FUNC_PARAM_NO_DESC
+3$speex_std_mode_request_handler@SpeexBits *@void *@void *$FUNC_PARAM_NO_NAME
+3$speex_std_mode_request_handler@SpeexBits *@void *@void *$FUNC_RETURN_VAL_NO_DESC
+3$speex_std_stereo_request_handler@SpeexBits *@void *@void *$FUNC_PARAM_NO_DESC
+3$speex_std_stereo_request_handler@SpeexBits *@void *@void *$FUNC_PARAM_NO_NAME
+3$speex_std_stereo_request_handler@SpeexBits *@void *@void *$FUNC_RETURN_VAL_NO_DESC
+3$speex_std_vbr_quality_request_handler@SpeexBits *@void *@void *$SYMBOL_NO_DESC
+3$speex_std_vbr_request_handler@SpeexBits *@void *@void *$SYMBOL_NO_DESC
+3$speex_warning@const char *$FUNC_PARAM_NO_DESC
+3$speex_warning@const char *$FUNC_PARAM_NO_NAME
+3$speex_warning_int@const char *@int$FUNC_PARAM_NO_DESC
+3$speex_warning_int@const char *@int$FUNC_PARAM_NO_NAME
+1$SpeexEchoState_$SYMBOL_NO_DESC
+    2$SpeexEchoState_::adapted$SYMBOL_NO_DESC
+    2$SpeexEchoState_::beta_max$SYMBOL_NO_DESC
+    2$SpeexEchoState_::beta0$SYMBOL_NO_DESC
+    2$SpeexEchoState_::cancel_count$SYMBOL_NO_DESC
+    2$SpeexEchoState_::d$SYMBOL_NO_DESC
+    2$SpeexEchoState_::E$SYMBOL_NO_DESC
+    2$SpeexEchoState_::e$SYMBOL_NO_DESC
+    2$SpeexEchoState_::Eh$SYMBOL_NO_DESC
+    2$SpeexEchoState_::fft_table$SYMBOL_NO_DESC
+    2$SpeexEchoState_::last_y$SYMBOL_NO_DESC
+    2$SpeexEchoState_::M$SYMBOL_NO_DESC
+    2$SpeexEchoState_::memD$SYMBOL_NO_DESC
+    2$SpeexEchoState_::memE$SYMBOL_NO_DESC
+    2$SpeexEchoState_::memX$SYMBOL_NO_DESC
+    2$SpeexEchoState_::notch_mem$SYMBOL_NO_DESC
+    2$SpeexEchoState_::notch_radius$SYMBOL_NO_DESC
+    2$SpeexEchoState_::Pey$SYMBOL_NO_DESC
+    2$SpeexEchoState_::PHI$SYMBOL_NO_DESC
+    2$SpeexEchoState_::play_buf_pos$SYMBOL_NO_DESC
+    2$SpeexEchoState_::power$SYMBOL_NO_DESC
+    2$SpeexEchoState_::power_1$SYMBOL_NO_DESC
+    2$SpeexEchoState_::preemph$SYMBOL_NO_DESC
+    2$SpeexEchoState_::prop$SYMBOL_NO_DESC
+    2$SpeexEchoState_::Pyy$SYMBOL_NO_DESC
+    2$SpeexEchoState_::Rf$SYMBOL_NO_DESC
+    2$SpeexEchoState_::sampling_rate$SYMBOL_NO_DESC
+    2$SpeexEchoState_::saturated$SYMBOL_NO_DESC
+    2$SpeexEchoState_::spec_average$SYMBOL_NO_DESC
+    2$SpeexEchoState_::sum_adapt$SYMBOL_NO_DESC
+    2$SpeexEchoState_::W$SYMBOL_NO_DESC
+    2$SpeexEchoState_::window$SYMBOL_NO_DESC
+    2$SpeexEchoState_::window_size$SYMBOL_NO_DESC
+    2$SpeexEchoState_::wtmp$SYMBOL_NO_DESC
+    2$SpeexEchoState_::wtmp2$SYMBOL_NO_DESC
+    2$SpeexEchoState_::X$SYMBOL_NO_DESC
+    2$SpeexEchoState_::x$SYMBOL_NO_DESC
+    2$SpeexEchoState_::Xf$SYMBOL_NO_DESC
+    2$SpeexEchoState_::Y$SYMBOL_NO_DESC
+    2$SpeexEchoState_::y$SYMBOL_NO_DESC
+    2$SpeexEchoState_::Yf$SYMBOL_NO_DESC
+    2$SpeexEchoState_::Yh$SYMBOL_NO_DESC
+    2$SpeexEchoState_::Yps$SYMBOL_NO_DESC
+3$SpeexJitter::packets$SYMBOL_NO_DESC
+1$SpeexPreprocessState$SYMBOL_NO_DESC
+    2$SpeexPreprocessState::agc_enabled$SYMBOL_NO_DESC
+    2$SpeexPreprocessState::agc_level$SYMBOL_NO_DESC
+    2$SpeexPreprocessState::dereverb_enabled$SYMBOL_NO_DESC
+    2$SpeexPreprocessState::echo_noise$SYMBOL_NO_DESC
+    2$SpeexPreprocessState::last_speech$SYMBOL_NO_DESC
+    2$SpeexPreprocessState::noise_bands$SYMBOL_NO_DESC
+    2$SpeexPreprocessState::noise_bands2$SYMBOL_NO_DESC
+    2$SpeexPreprocessState::noise_bandsN$SYMBOL_NO_DESC
+    2$SpeexPreprocessState::reverb_decay$SYMBOL_NO_DESC
+    2$SpeexPreprocessState::reverb_level$SYMBOL_NO_DESC
+    2$SpeexPreprocessState::speech_bands$SYMBOL_NO_DESC
+    2$SpeexPreprocessState::speech_bands2$SYMBOL_NO_DESC
+    2$SpeexPreprocessState::speech_bandsN$SYMBOL_NO_DESC
+    2$SpeexPreprocessState::speech_prob$SYMBOL_NO_DESC
+    2$SpeexPreprocessState::speech_prob_continue$SYMBOL_NO_DESC
+    2$SpeexPreprocessState::speech_prob_start$SYMBOL_NO_DESC
+    2$SpeexPreprocessState::vad_enabled$SYMBOL_NO_DESC
+    2$SpeexPreprocessState::Zlast$SYMBOL_NO_DESC
+    2$SpeexPreprocessState::Zpeak$SYMBOL_NO_DESC
+1$SpeexSBMode$SYMBOL_NO_DESC
+    2$SpeexSBMode::$SYMBOL_NO_DESC
+    2$SpeexSBMode::folding_gain$SYMBOL_NO_DESC
+    2$SpeexSBMode::nb_modes$SYMBOL_NO_DESC
+1$split_cb_params$SYMBOL_NO_DESC
+    2$split_cb_params::have_sign$SYMBOL_NO_DESC
+    2$split_cb_params::nb_subvect$SYMBOL_NO_DESC
+    2$split_cb_params::shape_bits$SYMBOL_NO_DESC
+    2$split_cb_params::shape_cb$SYMBOL_NO_DESC
+    2$split_cb_params::subvect_size$SYMBOL_NO_DESC
+3$split_cb_search_shape_sign@spx_word16_t target[]@spx_coef_t ak[]@spx_coef_t awk1[]@spx_coef_t awk2[]@const void *@int@int@spx_sig_t *@spx_word16_t *@SpeexBits *@char *@int@int$FUNC_PARAM_NO_DESC
+3$split_cb_search_shape_sign@spx_word16_t target[]@spx_coef_t ak[]@spx_coef_t awk1[]@spx_coef_t awk2[]@const void *@int@int@spx_sig_t *@spx_word16_t *@SpeexBits *@char *@int@int$FUNC_PARAM_NO_NAME
+3$split_cb_shape_sign_unquant@spx_sig_t *@const void *@int@SpeexBits *@char *@spx_int32_t *$FUNC_PARAM_NO_DESC
+3$spx_drft_backward@struct drft_lookup *@float *$SYMBOL_NO_DESC
+3$spx_drft_clear@struct drft_lookup *$SYMBOL_NO_DESC
+3$spx_drft_forward@struct drft_lookup *@float *$SYMBOL_NO_DESC
+3$spx_drft_init@struct drft_lookup *@int$SYMBOL_NO_DESC
+3$spx_fft@void *@spx_word16_t *@spx_word16_t *$FUNC_PARAM_NO_DESC
+3$spx_fft@void *@spx_word16_t *@spx_word16_t *$FUNC_PARAM_NO_NAME
+3$spx_fft_destroy@void *$FUNC_PARAM_NO_DESC
+3$spx_fft_destroy@void *$FUNC_PARAM_NO_NAME
+3$spx_fft_float@void *@float *@float *$FUNC_PARAM_NO_DESC
+3$spx_fft_float@void *@float *@float *$FUNC_PARAM_NO_NAME
+1$spx_float_t@1$SYMBOL_NO_DESC
+    2$spx_float_t@1::e$SYMBOL_NO_DESC
+    2$spx_float_t@1::m$SYMBOL_NO_DESC
+3$spx_ifft@void *@spx_word16_t *@spx_word16_t *$FUNC_PARAM_NO_DESC
+3$spx_ifft@void *@spx_word16_t *@spx_word16_t *$FUNC_PARAM_NO_NAME
+3$spx_ifft_float@void *@float *@float *$FUNC_PARAM_NO_DESC
+3$spx_ifft_float@void *@float *@float *$FUNC_PARAM_NO_NAME
+3$syn_percep_zero@const spx_sig_t *@const spx_coef_t *@const spx_coef_t *@const spx_coef_t *@spx_sig_t *@int@int@char *$SYMBOL_NO_DESC
+3$vbr_analysis@VBRState *@spx_word16_t *@int@int@float$SYMBOL_NO_DESC
+3$vbr_destroy@VBRState *$SYMBOL_NO_DESC
+3$vbr_init@VBRState *$SYMBOL_NO_DESC
+1$VBRState$SYMBOL_NO_DESC
+    2$VBRState::accum_sum$SYMBOL_NO_DESC
+    2$VBRState::average_energy$SYMBOL_NO_DESC
+    2$VBRState::consec_noise$SYMBOL_NO_DESC
+    2$VBRState::energy_alpha$SYMBOL_NO_DESC
+    2$VBRState::last_energy$SYMBOL_NO_DESC
+    2$VBRState::last_log_energy$SYMBOL_NO_DESC
+    2$VBRState::last_pitch_coef$SYMBOL_NO_DESC
+    2$VBRState::last_quality$SYMBOL_NO_DESC
+    2$VBRState::noise_accum$SYMBOL_NO_DESC
+    2$VBRState::noise_accum_count$SYMBOL_NO_DESC
+    2$VBRState::noise_level$SYMBOL_NO_DESC
+    2$VBRState::soft_pitch$SYMBOL_NO_DESC
+3$vorbis_psy_destroy@VorbisPsy *$SYMBOL_NO_DESC
+1$VorbisPsy@1$SYMBOL_NO_DESC
+    2$VorbisPsy@1::bark$SYMBOL_NO_DESC
+    2$VorbisPsy@1::lookup$SYMBOL_NO_DESC
+    2$VorbisPsy@1::n$SYMBOL_NO_DESC
+    2$VorbisPsy@1::noiseoffset$SYMBOL_NO_DESC
+    2$VorbisPsy@1::rate$SYMBOL_NO_DESC
+    2$VorbisPsy@1::vi$SYMBOL_NO_DESC
+    2$VorbisPsy@1::window$SYMBOL_NO_DESC
+1$VorbisPsyInfo@1$SYMBOL_NO_DESC
+    2$VorbisPsyInfo@1::noisecompand$SYMBOL_NO_DESC
+    2$VorbisPsyInfo@1::noiseoff$SYMBOL_NO_DESC
+    2$VorbisPsyInfo@1::noisewindowfixed$SYMBOL_NO_DESC
+    2$VorbisPsyInfo@1::noisewindowhi$SYMBOL_NO_DESC
+    2$VorbisPsyInfo@1::noisewindowhimin$SYMBOL_NO_DESC
+    2$VorbisPsyInfo@1::noisewindowlo$SYMBOL_NO_DESC
+    2$VorbisPsyInfo@1::noisewindowlomin$SYMBOL_NO_DESC
+3$vq_index@float *@const float *@int@int$FUNC_PARAM_NO_DESC
+3$vq_index@float *@const float *@int@int$FUNC_PARAM_NO_NAME
+3$vq_index@float *@const float *@int@int$FUNC_RETURN_VAL_NO_DESC
+3$vq_nbest@spx_word16_t *@const __m128 *@int@int@__m128 *@int@int *@spx_word32_t *@char *$SYMBOL_NO_DESC
+3$vq_nbest@spx_word16_t *@const spx_word16_t *@int@int@spx_word32_t *@int@int *@spx_word32_t *@char *$SYMBOL_NO_DESC
+3$vq_nbest_sign@spx_word16_t *@const __m128 *@int@int@__m128 *@int@int *@spx_word32_t *@char *$SYMBOL_NO_DESC
+3$vq_nbest_sign@spx_word16_t *@const spx_word16_t *@int@int@spx_word32_t *@int@int *@spx_word32_t *@char *$FUNC_PARAM_NO_DESC
+3$vq_nbest_sign@spx_word16_t *@const spx_word16_t *@int@int@spx_word32_t *@int@int *@spx_word32_t *@char *$FUNC_PARAM_NO_NAME
+3$wb_mode_query@const void *@int@void *$SYMBOL_NO_DESC
+3$__AK2LSPD__$SYMBOL_NO_DESC
+3$_SPEEX_TYPES_H$SYMBOL_NO_DESC
+3$_V_SMFT_H_$SYMBOL_NO_DESC
+3$A1$SYMBOL_NO_DESC
+3$A2$SYMBOL_NO_DESC
+3$A3$SYMBOL_NO_DESC
+3$ADD16$SYMBOL_NO_DESC
+3$ADD32$SYMBOL_NO_DESC
+3$ADD64$SYMBOL_NO_DESC
+3$ALIGN$SYMBOL_NO_DESC
+3$ALLOC$SYMBOL_NO_DESC
+3$ARCH_H$SYMBOL_NO_DESC
+3$attenuation$SYMBOL_NO_DESC
+3$AUD_SAMPLE_RATE$SYMBOL_NO_DESC
+3$be_int@spx_uint32_t$FUNC_PARAM_NO_DESC
+3$be_int@spx_uint32_t$FUNC_PARAM_NO_NAME
+3$be_int@spx_uint32_t$FUNC_RETURN_VAL_NO_DESC
+3$BITS_H$SYMBOL_NO_DESC
+3$BITS_PER_CHAR$SYMBOL_NO_DESC
+3$C_ADD$SYMBOL_NO_DESC
+3$C_ADDTO$SYMBOL_NO_DESC
+3$C_MUL$SYMBOL_NO_DESC
+3$C_MULBYSCALAR$SYMBOL_NO_DESC
+3$C_SUB$SYMBOL_NO_DESC
+3$C_SUBFROM$SYMBOL_NO_DESC
+3$C1$SYMBOL_NO_DESC
+3$C2$SYMBOL_NO_DESC
+3$C3$SYMBOL_NO_DESC
+3$C4$SYMBOL_NO_DESC
+3$CB_SEARCH_H$SYMBOL_NO_DESC
+3$cdbk_lsp_vlbr$SYMBOL_NO_DESC
+3$cdbk_lsp2_vlbr$SYMBOL_NO_DESC
+3$cdbk_nb_high1$SYMBOL_NO_DESC
+3$cdbk_nb_high2$SYMBOL_NO_DESC
+3$cdbk_nb_low1$SYMBOL_NO_DESC
+3$cdbk_nb_low2$SYMBOL_NO_DESC
+3$CHECKBUF$SYMBOL_NO_DESC
+3$DIV32$SYMBOL_NO_DESC
+3$DIV32_16$SYMBOL_NO_DESC
+3$DIVSCALAR$SYMBOL_NO_DESC
+3$DUP_MIC_SAMPLES$SYMBOL_NO_DESC
+3$ENDIAN_SWITCH$SYMBOL_NO_DESC
+3$exc_10_16_table$SYMBOL_NO_DESC
+3$exc_10_32_table$SYMBOL_NO_DESC
+3$exc_12_32_table$SYMBOL_NO_DESC
+3$exc_20_32_table$SYMBOL_NO_DESC
+3$exc_5_256_table$SYMBOL_NO_DESC
+3$exc_5_64_table$SYMBOL_NO_DESC
+3$exc_8_128_table$SYMBOL_NO_DESC
+3$exc_gain_quant_scal1$SYMBOL_NO_DESC
+3$exc_gain_quant_scal1_bound$SYMBOL_NO_DESC
+3$exc_gain_quant_scal3$SYMBOL_NO_DESC
+3$exc_gain_quant_scal3_bound$SYMBOL_NO_DESC
+3$EXTEND32$SYMBOL_NO_DESC
+3$EXTRA_BUFFER$SYMBOL_NO_DESC
+3$EXTRACT16$SYMBOL_NO_DESC
+3$FFTWRAP_H$SYMBOL_NO_DESC
+3$FILTERS_H$SYMBOL_NO_DESC
+3$FIXED_ARM4_H$SYMBOL_NO_DESC
+3$FIXED_ARM5E_H$SYMBOL_NO_DESC
+3$FIXED_BFIN_H$SYMBOL_NO_DESC
+3$FIXED_DEBUG_H$SYMBOL_NO_DESC
+3$FIXED_GENERIC_H$SYMBOL_NO_DESC
+3$FLOAT_ADD$SYMBOL_NO_DESC
+3$FLOAT_DIV32$SYMBOL_NO_DESC
+3$FLOAT_DIV32_FLOAT$SYMBOL_NO_DESC
+3$FLOAT_DIVU$SYMBOL_NO_DESC
+3$FLOAT_EXTRACT16$SYMBOL_NO_DESC
+3$FLOAT_EXTRACT32$SYMBOL_NO_DESC
+3$FLOAT_GT$SYMBOL_NO_DESC
+3$FLOAT_HALF$SYMBOL_NO_DESC
+3$FLOAT_LT$SYMBOL_NO_DESC
+3$FLOAT_MUL32$SYMBOL_NO_DESC
+3$FLOAT_MUL32U$SYMBOL_NO_DESC
+3$FLOAT_MULT$SYMBOL_NO_DESC
+3$FLOAT_ONE$SYMBOL_NO_DESC
+3$FLOAT_SHL$SYMBOL_NO_DESC
+3$FLOAT_SQRT$SYMBOL_NO_DESC
+3$FLOAT_SUB$SYMBOL_NO_DESC
+3$FLOAT_ZERO$SYMBOL_NO_DESC
+3$FRACBITS$SYMBOL_NO_DESC
+3$FREQ_SCALE$SYMBOL_NO_DESC
+3$fromBARK$SYMBOL_NO_DESC
+3$fromdB$SYMBOL_NO_DESC
+3$fromOC$SYMBOL_NO_DESC
+3$gain_3tap_to_1tap$SYMBOL_NO_DESC
+3$gain_cdbk_lbr$SYMBOL_NO_DESC
+3$gain_cdbk_ulbr$SYMBOL_NO_DESC
+3$GAIN_SCALING$SYMBOL_NO_DESC
+3$GAIN_SCALING_1$SYMBOL_NO_DESC
+3$GAMMA_SCALING$SYMBOL_NO_DESC
+3$gc_quant_bound$SYMBOL_NO_DESC
+3$GE32$SYMBOL_NO_DESC
+3$GT32$SYMBOL_NO_DESC
+3$h0$SYMBOL_NO_DESC
+3$h1$SYMBOL_NO_DESC
+3$HALF_OF$SYMBOL_NO_DESC
+3$hexc_10_32_table$SYMBOL_NO_DESC
+3$hexc_table$SYMBOL_NO_DESC
+3$high_lsp_cdbk$SYMBOL_NO_DESC
+3$high_lsp_cdbk2$SYMBOL_NO_DESC
+3$HIGHPASS_INPUT$SYMBOL_NO_DESC
+3$HIGHPASS_IRS$SYMBOL_NO_DESC
+3$HIGHPASS_NARROWBAND$SYMBOL_NO_DESC
+3$HIGHPASS_OUTPUT$SYMBOL_NO_DESC
+3$HIGHPASS_WIDEBAND$SYMBOL_NO_DESC
+3$JITTER_BUFFER_BAD_ARGUMENT$SYMBOL_NO_DESC
+3$JITTER_BUFFER_INCOMPLETE$SYMBOL_NO_DESC
+3$jitter_buffer_init@int$FUNC_PARAM_NO_DESC
+3$jitter_buffer_init@int$FUNC_PARAM_NO_NAME
+3$jitter_buffer_init@int$FUNC_RETURN_VAL_NO_DESC
+3$JITTER_BUFFER_INTERNAL_ERROR$SYMBOL_NO_DESC
+3$JITTER_BUFFER_MISSING$SYMBOL_NO_DESC
+3$JITTER_BUFFER_OK$SYMBOL_NO_DESC
+3$JitterBuffer$SYMBOL_NO_DESC
+3$JitterBufferPacket$SYMBOL_NO_DESC
+3$K1$SYMBOL_NO_DESC
+3$K2$SYMBOL_NO_DESC
+3$K3$SYMBOL_NO_DESC
+3$K4$SYMBOL_NO_DESC
+3$kf_cexp$SYMBOL_NO_DESC
+3$kiss_fft_cfg$SYMBOL_NO_DESC
+3$kiss_fft_cleanup@void$FUNC_PARAM_NO_DESC
+3$kiss_fft_cleanup@void$FUNC_PARAM_NO_NAME
+3$KISS_FFT_COS$SYMBOL_NO_DESC
+3$kiss_fft_cpx$SYMBOL_NO_DESC
+3$KISS_FFT_H$SYMBOL_NO_DESC
+3$KISS_FFT_MALLOC$SYMBOL_NO_DESC
+3$KISS_FFT_SIN$SYMBOL_NO_DESC
+3$kiss_fftr_cfg$SYMBOL_NO_DESC
+3$kiss_fftr_free$SYMBOL_NO_DESC
+3$KISS_FTR_H$SYMBOL_NO_DESC
+3$LATE_BINS$SYMBOL_NO_DESC
+3$le_int@spx_uint32_t$FUNC_PARAM_NO_DESC
+3$le_int@spx_uint32_t$FUNC_PARAM_NO_NAME
+3$le_int@spx_uint32_t$FUNC_RETURN_VAL_NO_DESC
+3$LE32$SYMBOL_NO_DESC
+3$LOG_MIN_MAX_1$SYMBOL_NO_DESC
+3$LOG2_BITS_PER_CHAR$SYMBOL_NO_DESC
+3$LOUDNESS_EXP$SYMBOL_NO_DESC
+3$LPC_H$SYMBOL_NO_DESC
+3$LPC_SCALING$SYMBOL_NO_DESC
+3$LPC_SHIFT$SYMBOL_NO_DESC
+3$lpc_window$SYMBOL_NO_DESC
+3$LSP_DELTA1$SYMBOL_NO_DESC
+3$LSP_DELTA2$SYMBOL_NO_DESC
+3$LSP_DIV_1024$SYMBOL_NO_DESC
+3$LSP_DIV_256$SYMBOL_NO_DESC
+3$LSP_DIV_512$SYMBOL_NO_DESC
+3$LSP_LINEAR$SYMBOL_NO_DESC
+3$LSP_LINEAR_HIGH$SYMBOL_NO_DESC
+3$LSP_MARGIN$SYMBOL_NO_DESC
+3$LSP_PI$SYMBOL_NO_DESC
+3$LSP_SCALE$SYMBOL_NO_DESC
+3$LSP_SCALING$SYMBOL_NO_DESC
+3$LSP_SHIFT$SYMBOL_NO_DESC
+3$LT32$SYMBOL_NO_DESC
+3$MAC16_16$SYMBOL_NO_DESC
+3$MAC16_16_P13$SYMBOL_NO_DESC
+3$MAC16_16_Q11$SYMBOL_NO_DESC
+3$MAC16_16_Q13$SYMBOL_NO_DESC
+3$MAC16_32_Q11$SYMBOL_NO_DESC
+3$MAC16_32_Q15$SYMBOL_NO_DESC
+3$MATH_APPROX_H$SYMBOL_NO_DESC
+3$max$SYMBOL_NO_DESC
+3$MAX$SYMBOL_NO_DESC
+3$MAX_CHARS_PER_FRAME$SYMBOL_NO_DESC
+3$MAX_FFT_SIZE$SYMBOL_NO_DESC
+3$MAX_IN_SAMPLES$SYMBOL_NO_DESC
+3$MAX_LSP_SIZE$SYMBOL_NO_DESC
+3$MAXFACTORS$SYMBOL_NO_DESC
+3$median3$SYMBOL_NO_DESC
+3$MIC_SAMPLE_RATE$SYMBOL_NO_DESC
+3$MIN$SYMBOL_NO_DESC
+3$MIN_ENERGY$SYMBOL_NO_DESC
+3$MIN_LEAK$SYMBOL_NO_DESC
+3$MIPS_INC$SYMBOL_NO_DESC
+3$MISC_H$SYMBOL_NO_DESC
+3$MODES_H$SYMBOL_NO_DESC
+3$MUL_16_32_R15$SYMBOL_NO_DESC
+3$MULT16_16_P13$SYMBOL_NO_DESC
+3$MULT16_16_P14$SYMBOL_NO_DESC
+3$MULT16_16_P15$SYMBOL_NO_DESC
+3$MULT16_16_Q11_32$SYMBOL_NO_DESC
+3$MULT16_16_Q13$SYMBOL_NO_DESC
+3$MULT16_16_Q14$SYMBOL_NO_DESC
+3$MULT16_16_Q15$SYMBOL_NO_DESC
+3$MULT16_32_Q11$SYMBOL_NO_DESC
+3$MULT16_32_Q12$SYMBOL_NO_DESC
+3$MULT16_32_Q13$SYMBOL_NO_DESC
+3$MULT16_32_Q14$SYMBOL_NO_DESC
+3$MULT16_32_Q15$SYMBOL_NO_DESC
+3$NB_BANDS$SYMBOL_NO_DESC
+3$NB_CDBK_SIZE$SYMBOL_NO_DESC
+3$NB_CDBK_SIZE_HIGH1$SYMBOL_NO_DESC
+3$NB_CDBK_SIZE_HIGH2$SYMBOL_NO_DESC
+3$NB_CDBK_SIZE_LOW1$SYMBOL_NO_DESC
+3$NB_CDBK_SIZE_LOW2$SYMBOL_NO_DESC
+3$NB_CELP_H$SYMBOL_NO_DESC
+3$NB_DEC_STACK$SYMBOL_NO_DESC
+3$NB_ENC_STACK$SYMBOL_NO_DESC
+3$NB_SUBMODE_BITS$SYMBOL_NO_DESC
+3$NB_SUBMODES$SYMBOL_NO_DESC
+3$NEG16$SYMBOL_NO_DESC
+3$NEG32$SYMBOL_NO_DESC
+3$NOISE_COMPAND_LEVELS$SYMBOL_NO_DESC
+3$NOISE_OVERCOMPENS$SYMBOL_NO_DESC
+3$NOISE_POW$SYMBOL_NO_DESC
+3$NORMALIZE_SCALEDOWN$SYMBOL_NO_DESC
+3$NORMALIZE_SCALEUP$SYMBOL_NO_DESC
+3$nscratchbuf$SYMBOL_NO_DESC
+3$ntmpbuf$SYMBOL_NO_DESC
+3$NULL$SYMBOL_NO_DESC
+3$NUM_AUD_BLOCKS$SYMBOL_NO_DESC
+3$ol_gain_table$SYMBOL_NO_DESC
+3$OVERRIDE_CHEB_POLY_EVA$SYMBOL_NO_DESC
+3$OVERRIDE_COMPUTE_IMPULSE_RESPONSE$SYMBOL_NO_DESC
+3$OVERRIDE_COMPUTE_PITCH_ERROR$SYMBOL_NO_DESC
+3$OVERRIDE_COMPUTE_WEIGHTED_CODEBOOK$SYMBOL_NO_DESC
+3$OVERRIDE_FILTER_MEM16$SYMBOL_NO_DESC
+3$OVERRIDE_FILTER_MEM2$SYMBOL_NO_DESC
+3$OVERRIDE_FIR_MEM16$SYMBOL_NO_DESC
+3$OVERRIDE_FIR_MEM2$SYMBOL_NO_DESC
+3$OVERRIDE_IIR_MEM16$SYMBOL_NO_DESC
+3$OVERRIDE_IIR_MEM2$SYMBOL_NO_DESC
+3$OVERRIDE_INNER_PROD$SYMBOL_NO_DESC
+3$OVERRIDE_LSP_QUANT$SYMBOL_NO_DESC
+3$OVERRIDE_LSP_WEIGHT_QUANT$SYMBOL_NO_DESC
+3$OVERRIDE_NORMALIZE16$SYMBOL_NO_DESC
+3$OVERRIDE_OPEN_LOOP_NBEST_PITCH$SYMBOL_NO_DESC
+3$OVERRIDE_PITCH_GAIN_SEARCH_3TAP_VQ$SYMBOL_NO_DESC
+3$OVERRIDE_PITCH_XCORR$SYMBOL_NO_DESC
+3$OVERRIDE_SPEEX_AUTOCORR$SYMBOL_NO_DESC
+3$OVERRIDE_SPEEX_MOVE$SYMBOL_NO_DESC
+3$OVERRIDE_TARGET_UPDATE$SYMBOL_NO_DESC
+3$OVERRIDE_VQ_NBEST$SYMBOL_NO_DESC
+3$OVERRIDE_VQ_NBEST_SIGN$SYMBOL_NO_DESC
+3$PDIV32$SYMBOL_NO_DESC
+3$PDIV32_16$SYMBOL_NO_DESC
+3$PSEUDOFLOAT$SYMBOL_NO_DESC
+3$PSEUDOFLOAT_H$SYMBOL_NO_DESC
+3$PSHR$SYMBOL_NO_DESC
+3$PSHR16$SYMBOL_NO_DESC
+3$PSHR32$SYMBOL_NO_DESC
+3$PUSH$SYMBOL_NO_DESC
+3$PUSHS$SYMBOL_NO_DESC
+3$Q15ONE$SYMBOL_NO_DESC
+3$QCONST16$SYMBOL_NO_DESC
+3$QCONST32$SYMBOL_NO_DESC
+3$QMF_ORDER$SYMBOL_NO_DESC
+3$QUANT_LSP_H$SYMBOL_NO_DESC
+3$REALFLOAT$SYMBOL_NO_DESC
+3$S_MUL$SYMBOL_NO_DESC
+3$SAMP_MAX$SYMBOL_NO_DESC
+3$SAMP_MIN$SYMBOL_NO_DESC
+3$SAMPPROD$SYMBOL_NO_DESC
+3$SATURATE$SYMBOL_NO_DESC
+3$SATURATE16$SYMBOL_NO_DESC
+3$SATURATE32$SYMBOL_NO_DESC
+3$SB_CELP_H$SYMBOL_NO_DESC
+3$SB_DEC_STACK$SYMBOL_NO_DESC
+3$SB_ENC_STACK$SYMBOL_NO_DESC
+3$SB_SUBMODE_BITS$SYMBOL_NO_DESC
+3$SB_SUBMODES$SYMBOL_NO_DESC
+3$scratchbuf$SYMBOL_NO_DESC
+3$shift_filt$SYMBOL_NO_DESC
+3$SHL$SYMBOL_NO_DESC
+3$SHL16$SYMBOL_NO_DESC
+3$SHL32$SYMBOL_NO_DESC
+3$SHR$SYMBOL_NO_DESC
+3$SHR16$SYMBOL_NO_DESC
+3$SHR32$SYMBOL_NO_DESC
+3$SIG_SCALING$SYMBOL_NO_DESC
+3$SIG_SHIFT$SYMBOL_NO_DESC
+3$SIGN_CHANGE$SYMBOL_NO_DESC
+3$SIZEOF_AUD_BLOCK$SYMBOL_NO_DESC
+3$SIZEOF_AUD_BUFFER$SYMBOL_NO_DESC
+3$smul$SYMBOL_NO_DESC
+3$speex_alloc@int$FUNC_PARAM_NO_DESC
+3$speex_alloc@int$FUNC_PARAM_NO_NAME
+3$speex_alloc@int$FUNC_RETURN_VAL_NO_DESC
+3$speex_alloc_scratch@int$FUNC_PARAM_NO_DESC
+3$speex_alloc_scratch@int$FUNC_PARAM_NO_NAME
+3$speex_alloc_scratch@int$FUNC_RETURN_VAL_NO_DESC
+3$SPEEX_CALLBACKS_H$SYMBOL_NO_DESC
+3$SPEEX_ECHO_H$SYMBOL_NO_DESC
+3$speex_echo_state_init@int@int$FUNC_PARAM_NO_DESC
+3$speex_echo_state_init@int@int$FUNC_PARAM_NO_NAME
+3$speex_echo_state_init@int@int$FUNC_RETURN_VAL_NO_DESC
+3$SPEEX_H$SYMBOL_NO_DESC
+3$SPEEX_HEADER_H$SYMBOL_NO_DESC
+3$SPEEX_HEADER_STRING_LENGTH$SYMBOL_NO_DESC
+3$SPEEX_JITTER_H$SYMBOL_NO_DESC
+3$speex_lib_get_mode@int$FUNC_PARAM_NO_DESC
+3$speex_lib_get_mode@int$FUNC_PARAM_NO_NAME
+3$speex_lib_get_mode@int$FUNC_RETURN_VAL_NO_DESC
+3$SPEEX_PREPROCESS_GET_PROB_CONTINUE$SYMBOL_NO_DESC
+3$SPEEX_PREPROCESS_GET_PROB_START$SYMBOL_NO_DESC
+3$SPEEX_PREPROCESS_H$SYMBOL_NO_DESC
+3$SPEEX_PREPROCESS_SET_PROB_CONTINUE$SYMBOL_NO_DESC
+3$SPEEX_PREPROCESS_SET_PROB_START$SYMBOL_NO_DESC
+3$speex_preprocess_state_init@int@int$FUNC_PARAM_NO_DESC
+3$speex_preprocess_state_init@int@int$FUNC_PARAM_NO_NAME
+3$speex_preprocess_state_init@int@int$FUNC_RETURN_VAL_NO_DESC
+3$SPEEX_PROB_CONTINUE_DEFAULT$SYMBOL_NO_DESC
+3$SPEEX_PROB_START_DEFAULT$SYMBOL_NO_DESC
+3$SpeexEchoState$SYMBOL_NO_DESC
+3$split_cb_nb_48k$SYMBOL_NO_DESC
+3$spx_acos$SYMBOL_NO_DESC
+3$spx_acos@spx_word16_t$SYMBOL_NO_DESC
+3$spx_coef_t$SYMBOL_NO_DESC
+3$spx_cos@spx_word16_t$SYMBOL_NO_DESC
+3$spx_fft_init@int$FUNC_PARAM_NO_DESC
+3$spx_fft_init@int$FUNC_PARAM_NO_NAME
+3$spx_fft_init@int$FUNC_RETURN_VAL_NO_DESC
+3$spx_float_t$SYMBOL_NO_DESC
+3$spx_lsp_t$SYMBOL_NO_DESC
+3$spx_mem_t$SYMBOL_NO_DESC
+3$spx_mips$SYMBOL_NO_DESC
+3$SPX_PI_2$SYMBOL_NO_DESC
+3$spx_sig_t$SYMBOL_NO_DESC
+3$spx_sqrt$SYMBOL_NO_DESC
+3$spx_sqrt@spx_word32_t$SYMBOL_NO_DESC
+3$spx_uint16_t$SYMBOL_NO_DESC
+3$spx_uint32_t$SYMBOL_NO_DESC
+3$spx_word16_t$SYMBOL_NO_DESC
+3$spx_word32_t$SYMBOL_NO_DESC
+3$sqr$SYMBOL_NO_DESC
+3$SQRT_M_PI_2$SYMBOL_NO_DESC
+3$sround$SYMBOL_NO_DESC
+3$STACK_ALLOC_H$SYMBOL_NO_DESC
+3$STEREO_H$SYMBOL_NO_DESC
+3$SUB16$SYMBOL_NO_DESC
+3$SUB32$SYMBOL_NO_DESC
+3$SUBMODE$SYMBOL_NO_DESC
+3$tmpbuf$SYMBOL_NO_DESC
+3$toBARK$SYMBOL_NO_DESC
+3$todB$SYMBOL_NO_DESC
+3$toOC$SYMBOL_NO_DESC
+3$TOP16$SYMBOL_NO_DESC
+3$VARDECL$SYMBOL_NO_DESC
+3$VBR_H$SYMBOL_NO_DESC
+3$vbr_hb_thresh$SYMBOL_NO_DESC
+3$VBR_MEMORY_SIZE$SYMBOL_NO_DESC
+3$vbr_nb_thresh$SYMBOL_NO_DESC
+3$vbr_uhb_thresh$SYMBOL_NO_DESC
+3$VERIFY_INT$SYMBOL_NO_DESC
+3$VERIFY_SHORT$SYMBOL_NO_DESC
+3$VERY_LARGE16$SYMBOL_NO_DESC
+3$VERY_LARGE32$SYMBOL_NO_DESC
+3$VERY_SMALL$SYMBOL_NO_DESC
+3$VORBIS_PSY_H$SYMBOL_NO_DESC
+3$vorbis_psy_init@int@int$SYMBOL_NO_DESC
+3$VorbisPsy$SYMBOL_NO_DESC
+3$VorbisPsyInfo$SYMBOL_NO_DESC
+3$VQ_H$SYMBOL_NO_DESC
+3$wb_submode1$SYMBOL_NO_DESC
+3$wb_submode2$SYMBOL_NO_DESC
+3$wb_submode3$SYMBOL_NO_DESC
+3$wb_submode4$SYMBOL_NO_DESC
+3$WEIGHT_SHIFT$SYMBOL_NO_DESC
+3$ZMAX$SYMBOL_NO_DESC
+3$ZMIN$SYMBOL_NO_DESC
+3$ZMIN_1$SYMBOL_NO_DESC

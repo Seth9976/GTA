@@ -1,0 +1,387 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+    
+  <!-- 
+        GTA5 cptestbed Level; defining the assets and processes for 
+        the cptestbed level.
+    -->
+  <graph id="level:cptestbed" edgedefault="directed">
+    <!-- Assets -->
+	
+	
+	<!-- GROUP START  -->
+    <node id="level:cptestbed:cptestbed:source">
+      <data key="content_type">file</data>
+      <data key="path">$(art)/Models/cptestbed/cptestbed/cptestbed.max</data>
+      <data key="max_type">map_container</data>
+      <data key="archetypes">true</data>
+      <data key="entities">true</data>
+      <data key="prefix">tt_</data>
+    </node>
+    <node id="level:cptestbed:cptestbed:export">
+      <data key="content_type">file</data>
+      <data key="path">$(export)/levels/cptestbed/cptestbed.zip</data>
+    </node>
+    <node id="level:cptestbed:cptestbed:scenexml">
+      <data key="content_type">file</data>
+      <data key="path">$(export)/levels/cptestbed/cptestbed.xml</data>
+    </node>
+    <node id="level:cptestbed:cptestbed:processed">
+      <data key="content_type">file</data>
+      <data key="path">$(processed)/levels/cptestbed/cptestbed.zip</data>
+    </node>
+    <node id="level:cptestbed:cptestbed:target">
+      <data key="content_type">file</data>
+      <data key="path">$(target)/levels/cptestbed/cptestbed.rpf</data>
+    </node>
+	
+	<!-- EDGES -->
+	<edge source="level:cptestbed:cptestbed:source" target="level:cptestbed:cptestbed:export">
+	  <data key="processor">RSG.Pipeline.Processor.Common.Dcc3dsmaxExportProcessor</data>
+	  <data key="dcc_export_process">true</data>
+	</edge>
+	<edge source="level:cptestbed:cptestbed:export" target="level:cptestbed:cptestbed:processed">
+	  <data key="processor">RSG.Pipeline.Processor.Map.PreProcess</data>
+	</edge>
+	<edge source="level:cptestbed:cptestbed:processed" target="level:cptestbed:cptestbed:target">
+	  <data key="processor">RSG.Pipeline.Processor.Platform.Rage</data>
+	</edge>	
+	<!-- GROUP END  -->
+	
+	
+	
+	<!-- GROUP START  -->
+    <node id="level:cptestbed:lightsRendering:source">
+      <data key="content_type">file</data>
+      <data key="path">$(art)/Models/cptestbed/cptestbed/lightsRendering.max</data>
+      <data key="max_type">map_container</data>
+      <data key="archetypes">true</data>
+      <data key="entities">true</data>
+      <data key="prefix">tblr_</data>
+    </node>
+    <node id="level:cptestbed:lightsRendering:export">
+      <data key="content_type">file</data>
+      <data key="path">$(export)/levels/cptestbed/lightsRendering.zip</data>
+    </node>
+    <node id="level:cptestbed:lightsRendering:scenexml">
+      <data key="content_type">file</data>
+      <data key="path">$(export)/levels/cptestbed/lightsRendering.xml</data>
+    </node>
+    <node id="level:cptestbed:lightsRendering:processed">
+      <data key="content_type">file</data>
+      <data key="path">$(processed)/levels/cptestbed/lightsRendering.zip</data>
+    </node>
+    <node id="level:cptestbed:lightsRendering:target">
+      <data key="content_type">file</data>
+      <data key="path">$(target)/levels/cptestbed/lightsRendering.rpf</data>
+    </node>
+	
+	<!-- EDGES -->
+	<edge source="level:cptestbed:lightsRendering:source" target="level:cptestbed:lightsRendering:export">
+	  <data key="processor">RSG.Pipeline.Processor.Common.Dcc3dsmaxExportProcessor</data>
+	  <data key="dcc_export_process">true</data>
+	</edge>
+	<edge source="level:cptestbed:lightsRendering:export" target="level:cptestbed:lightsRendering:processed">
+	  <data key="processor">RSG.Pipeline.Processor.Map.PreProcess</data>
+	</edge>
+	<edge source="level:cptestbed:lightsRendering:processed" target="level:cptestbed:lightsRendering:target">
+	  <data key="processor">RSG.Pipeline.Processor.Platform.Rage</data>
+	</edge>
+	<!-- GROUP END  -->
+	
+	
+	
+	<!-- GROUP START  -->
+    <node id="level:cptestbed:physicsAnimation:source">
+      <data key="content_type">file</data>
+      <data key="path">$(art)/Models/cptestbed/cptestbed/physicsAnimation.max</data>
+      <data key="max_type">map_container</data>
+      <data key="archetypes">true</data>
+      <data key="entities">true</data>
+      <data key="prefix">tbpa_</data>
+    </node>
+    <node id="level:cptestbed:physicsAnimation:export">
+      <data key="content_type">file</data>
+      <data key="path">$(export)/levels/cptestbed/physicsAnimation.zip</data>
+    </node>
+    <node id="level:cptestbed:physicsAnimation:scenexml">
+      <data key="content_type">file</data>
+      <data key="path">$(export)/levels/cptestbed/physicsAnimation.xml</data>
+    </node>
+    <node id="level:cptestbed:physicsAnimation:processed">
+      <data key="content_type">file</data>
+      <data key="path">$(processed)/levels/cptestbed/physicsAnimation.zip</data>
+    </node>
+    <node id="level:cptestbed:physicsAnimation:target">
+      <data key="content_type">file</data>
+      <data key="path">$(target)/levels/cptestbed/physicsAnimation.rpf</data>
+    </node>
+	
+	<!-- EDGES -->
+	<edge source="level:cptestbed:physicsAnimation:source" target="level:cptestbed:physicsAnimation:export">
+	  <data key="processor">RSG.Pipeline.Processor.Common.Dcc3dsmaxExportProcessor</data>
+	  <data key="dcc_export_process">true</data>
+	</edge>
+	<edge source="level:cptestbed:physicsAnimation:export" target="level:cptestbed:physicsAnimation:processed">
+	  <data key="processor">RSG.Pipeline.Processor.Map.PreProcess</data>
+	</edge>
+	<edge source="level:cptestbed:physicsAnimation:processed" target="level:cptestbed:physicsAnimation:target">
+	  <data key="processor">RSG.Pipeline.Processor.Platform.Rage</data>
+	</edge>
+	<!-- GROUP END  -->
+	
+	
+	<!-- GROUP START  -->
+    <node id="level:cptestbed:vegProcedural:source">
+      <data key="content_type">file</data>
+      <data key="path">$(art)/Models/cptestbed/cptestbed/vegProcedural.max</data>
+      <data key="max_type">map_container</data>
+      <data key="archetypes">true</data>
+      <data key="entities">true</data>
+      <data key="prefix">tbvp_</data>
+    </node>
+    <node id="level:cptestbed:vegProcedural:export">
+      <data key="content_type">file</data>
+      <data key="path">$(export)/levels/cptestbed/vegProcedural.zip</data>
+    </node>
+    <node id="level:cptestbed:vegProcedural:scenexml">
+      <data key="content_type">file</data>
+      <data key="path">$(export)/levels/cptestbed/vegProcedural.xml</data>
+    </node>
+    <node id="level:cptestbed:vegProcedural:processed">
+      <data key="content_type">file</data>
+      <data key="path">$(processed)/levels/cptestbed/vegProcedural.zip</data>
+    </node>
+    <node id="level:cptestbed:vegProcedural:target">
+      <data key="content_type">file</data>
+      <data key="path">$(target)/levels/cptestbed/vegProcedural.rpf</data>
+    </node>
+	
+	<!-- EDGES -->
+	<edge source="level:cptestbed:vegProcedural:source" target="level:cptestbed:vegProcedural:export">
+	  <data key="processor">RSG.Pipeline.Processor.Common.Dcc3dsmaxExportProcessor</data>
+	  <data key="dcc_export_process">true</data>
+	</edge>
+	<edge source="level:cptestbed:vegProcedural:export" target="level:cptestbed:vegProcedural:processed">
+	  <data key="processor">RSG.Pipeline.Processor.Map.PreProcess</data>
+	</edge>
+	<edge source="level:cptestbed:vegProcedural:processed" target="level:cptestbed:vegProcedural:target">
+	  <data key="processor">RSG.Pipeline.Processor.Platform.Rage</data>
+	</edge>
+	<!-- GROUP END  -->
+	
+	<!-- GROUP START  -->
+    <node id="level:cptestbed:misc:source">
+      <data key="content_type">file</data>
+      <data key="path">$(art)/Models/cptestbed/cptestbed/misc.max</data>
+      <data key="max_type">map_container</data>
+      <data key="archetypes">true</data>
+      <data key="entities">true</data>
+      <data key="prefix">tbmc_</data>
+    </node>
+    <node id="level:cptestbed:misc:export">
+      <data key="content_type">file</data>
+      <data key="path">$(export)/levels/cptestbed/misc.zip</data>
+    </node>
+    <node id="level:cptestbed:misc:scenexml">
+      <data key="content_type">file</data>
+      <data key="path">$(export)/levels/cptestbed/misc.xml</data>
+    </node>
+    <node id="level:cptestbed:misc:processed">
+      <data key="content_type">file</data>
+      <data key="path">$(processed)/levels/cptestbed/misc.zip</data>
+    </node>
+    <node id="level:cptestbed:misc:target">
+      <data key="content_type">file</data>
+      <data key="path">$(target)/levels/cptestbed/misc.rpf</data>
+    </node>
+	
+	<!-- EDGES -->
+	<edge source="level:cptestbed:misc:source" target="level:cptestbed:misc:export">
+	  <data key="processor">RSG.Pipeline.Processor.Common.Dcc3dsmaxExportProcessor</data>
+	  <data key="dcc_export_process">true</data>
+	</edge>
+	<edge source="level:cptestbed:misc:export" target="level:cptestbed:misc:processed">
+	  <data key="processor">RSG.Pipeline.Processor.Map.PreProcess</data>
+	</edge>
+	<edge source="level:cptestbed:misc:processed" target="level:cptestbed:misc:target">
+	  <data key="processor">RSG.Pipeline.Processor.Platform.Rage</data>
+	</edge>
+	<!-- GROUP END  -->
+	
+	
+	
+	
+    <node id="level:cptestbed:cp_int_01:source">
+      <data key="content_type">file</data>
+      <data key="path">$(art)/Models/cptestbed/cptestbed/interior/cp_int_01.max</data>
+      <data key="max_type">map_container</data>
+      <data key="archetypes">true</data>
+      <data key="entities">true</data>
+      <data key="prefix">tt_</data>
+    </node>
+    <node id="level:cptestbed:cp_int_01:export">
+      <data key="content_type">file</data>
+      <data key="path">$(export)/levels/cptestbed/interior/cp_int_01.zip</data>
+    </node>
+    <node id="level:cptestbed:cp_int_01:scenexml">
+      <data key="content_type">file</data>
+      <data key="path">$(export)/levels/cptestbed/interior/cp_int_01.xml</data>
+    </node>
+    <node id="level:cptestbed:cp_int_01:target">
+      <data key="content_type">file</data>
+      <data key="path">$(target)/levels/cptestbed/interior/cp_int_01.rpf</data>
+    </node>
+    <node id="level:cptestbed:dummy1:source">
+      <data key="content_type">file</data>
+      <data key="path">$(art)/Models/cptestbed/cptestbed/dummy1.max</data>
+      <data key="max_type">props</data>
+      <data key="archetypes">true</data>
+      <data key="entities">false</data>
+      <data key="prefix">tt_</data>
+    </node>    
+    <node id="level:cptestbed:dummy1:export">
+      <data key="content_type">file</data>
+      <data key="path">$(export)/levels/cptestbed/dummy1.zip</data>
+    </node>
+    <node id="level:cptestbed:dummy1:scenexml">
+      <data key="content_type">file</data>
+      <data key="path">$(export)/levels/cptestbed/dummy1.xml</data>
+    </node>
+    <node id="level:cptestbed:dummy1:processed">
+      <data key="content_type">file</data>
+      <data key="path">$(processed)/levels/cptestbed/dummy1.zip</data>
+    </node>
+    <node id="level:cptestbed:dummy1:target">
+      <data key="content_type">file</data>
+      <data key="path">$(target)/levels/cptestbed/dummy1.rpf</data>
+    </node>
+    <node id="level:cptestbed:dummy2:source">
+      <data key="content_type">file</data>
+      <data key="path">$(art)/Models/cptestbed/cptestbed/dummy2.max</data>
+      <data key="max_type">props</data>
+      <data key="archetypes">true</data>
+      <data key="entities">false</data>
+      <data key="prefix">tt_</data>
+    </node>    
+    <node id="level:cptestbed:dummy2:export">
+      <data key="content_type">file</data>
+      <data key="path">$(export)/levels/cptestbed/dummy2.zip</data>
+    </node>
+    <node id="level:cptestbed:dummy2:scenexml">
+      <data key="content_type">file</data>
+      <data key="path">$(export)/levels/cptestbed/dummy2.xml</data>
+    </node>
+    <node id="level:cptestbed:dummy2:processed">
+      <data key="content_type">file</data>
+      <data key="path">$(processed)/levels/cptestbed/dummy2.zip</data>
+    </node>
+    <node id="level:cptestbed:dummy2:target">
+      <data key="content_type">file</data>
+      <data key="path">$(target)/levels/cptestbed/dummy2.rpf</data>
+    </node>
+    <node id="level:cptestbed:dummy3:source">
+      <data key="content_type">file</data>
+      <data key="path">$(art)/Models/cptestbed/cptestbed/dummy3.max</data>
+      <data key="max_type">props</data>
+      <data key="archetypes">true</data>
+      <data key="entities">false</data>
+      <data key="prefix">tt_</data>
+    </node>        
+    <node id="level:cptestbed:dummy3:export">
+      <data key="content_type">file</data>
+      <data key="path">$(export)/levels/cptestbed/dummy3.zip</data>
+    </node>
+    <node id="level:cptestbed:dummy3:scenexml">
+      <data key="content_type">file</data>
+      <data key="path">$(export)/levels/cptestbed/dummy3.xml</data>
+    </node>
+    <node id="level:cptestbed:dummy3:processed">
+      <data key="content_type">file</data>
+      <data key="path">$(processed)/levels/cptestbed/dummy3.zip</data>
+    </node>
+    <node id="level:cptestbed:dummy3:target">
+      <data key="content_type">file</data>
+      <data key="path">$(target)/levels/cptestbed/dummy3.rpf</data>
+    </node>
+    <node id="level:cptestbed:dummy4:source">
+      <data key="content_type">file</data>
+      <data key="path">$(art)/Models/cptestbed/cptestbed/dummy4.max</data>
+      <data key="max_type">props</data>
+      <data key="archetypes">true</data>
+      <data key="entities">false</data>
+      <data key="prefix">tt_</data>
+    </node>    
+    <node id="level:cptestbed:dummy4:export">
+      <data key="content_type">file</data>
+      <data key="path">$(export)/levels/cptestbed/dummy4.zip</data>
+    </node>
+    <node id="level:cptestbed:dummy4:scenexml">
+      <data key="content_type">file</data>
+      <data key="path">$(export)/levels/cptestbed/dummy4.xml</data>
+    </node>
+    <node id="level:cptestbed:dummy4:processed">
+      <data key="content_type">file</data>
+      <data key="path">$(processed)/levels/cptestbed/dummy4.zip</data>
+    </node>
+    <node id="level:cptestbed:dummy4:target">
+      <data key="content_type">file</data>
+      <data key="path">$(target)/levels/cptestbed/dummy4.rpf</data>
+    </node>  
+	
+    <!-- Processes -->
+	<edge source="level:cptestbed:cp_int_01:source" target="level:cptestbed:cp_int_01:export">
+	  <data key="processor">RSG.Pipeline.Processor.Common.Dcc3dsmaxExportProcessor</data>
+	  <data key="dcc_export_process">true</data>
+	</edge>
+	<edge source="level:cptestbed:cp_int_01:export" target="level:cptestbed:cp_int_01:target">
+	  <data key="processor">RSG.Pipeline.Processor.Platform.Rage</data>
+	</edge>
+    
+    <edge source="level:cptestbed:dummy1:source" target="level:cptestbed:dummy1:export">
+      <data key="processor">RSG.Pipeline.Processor.Common.Dcc3dsmaxExportProcessor</data>
+      <data key="dcc_export_process">true</data>
+    </edge>
+    <edge source="level:cptestbed:dummy1:export" target="level:cptestbed:dummy1:processed">
+      <data key="processor">RSG.Pipeline.Processor.Map.PreProcess</data>
+    </edge>
+    <edge source="level:cptestbed:dummy1:processed" target="level:cptestbed:dummy1:target">
+      <data key="processor">RSG.Pipeline.Processor.Platform.Rage</data>
+    </edge>   
+    
+    <edge source="level:cptestbed:dummy2:source" target="level:cptestbed:dummy2:export">
+      <data key="processor">RSG.Pipeline.Processor.Common.Dcc3dsmaxExportProcessor</data>
+      <data key="dcc_export_process">true</data>
+    </edge>
+    <edge source="level:cptestbed:dummy2:export" target="level:cptestbed:dummy2:processed">
+      <data key="processor">RSG.Pipeline.Processor.Map.PreProcess</data>
+    </edge>
+    <edge source="level:cptestbed:dummy2:processed" target="level:cptestbed:dummy2:target">
+      <data key="processor">RSG.Pipeline.Processor.Platform.Rage</data>
+    </edge>    
+    
+    <edge source="level:cptestbed:dummy3:source" target="level:cptestbed:dummy3:export">
+      <data key="processor">RSG.Pipeline.Processor.Common.Dcc3dsmaxExportProcessor</data>
+      <data key="dcc_export_process">true</data>
+    </edge>
+    <edge source="level:cptestbed:dummy3:export" target="level:cptestbed:dummy3:processed">
+      <data key="processor">RSG.Pipeline.Processor.Map.PreProcess</data>
+    </edge>
+    <edge source="level:cptestbed:dummy3:processed" target="level:cptestbed:dummy3:target">
+      <data key="processor">RSG.Pipeline.Processor.Platform.Rage</data>
+    </edge>  
+    
+    <edge source="level:cptestbed:dummy4:source" target="level:cptestbed:dummy4:export">
+      <data key="processor">RSG.Pipeline.Processor.Common.Dcc3dsmaxExportProcessor</data>
+      <data key="dcc_export_process">true</data>
+    </edge>
+    <edge source="level:cptestbed:dummy4:export" target="level:cptestbed:dummy4:processed">
+      <data key="processor">RSG.Pipeline.Processor.Map.PreProcess</data>
+    </edge>
+    <edge source="level:cptestbed:dummy4:processed" target="level:cptestbed:dummy4:target">
+      <data key="processor">RSG.Pipeline.Processor.Platform.Rage</data>
+    </edge>    
+  </graph>
+</graphml>

@@ -1,0 +1,32 @@
+--- !ruby/object:RI::ClassDescription 
+attributes: 
+- !ruby/object:RI::Attribute 
+  comment: 
+  name: param_spec
+  rw: W
+class_methods: []
+
+comment: 
+constants: 
+- !ruby/object:RI::Constant 
+  comment: 
+  - !ruby/struct:SM::Flow::P 
+    body: Common Wx constructor argument keywords, with their default values.
+  name: STANDARD_DEFAULTS
+  value: "{         :id        => -1,         :size      => Wx::DEFAULT_SIZE,         :pos       => Wx::DEFAULT_POSITION,         :style     => 0,         :title     => '',         :validator => Wx::DEFAULT_VALIDATOR,         :choices   => []"
+full_name: Wx::KeywordConstructor::ClassMethods
+includes: []
+
+instance_methods: 
+- !ruby/object:RI::MethodSummary 
+  name: args_as_hash
+- !ruby/object:RI::MethodSummary 
+  name: args_as_list
+- !ruby/object:RI::MethodSummary 
+  name: describe_constructor
+- !ruby/object:RI::MethodSummary 
+  name: param_spec
+- !ruby/object:RI::MethodSummary 
+  name: wx_ctor_params
+name: ClassMethods
+superclass: 

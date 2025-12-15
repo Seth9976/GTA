@@ -1,0 +1,16 @@
+--- !ruby/object:RI::MethodDescription 
+aliases: []
+
+block_params: 
+comment: 
+- !ruby/struct:SM::Flow::P 
+  body: Passes if <tt>object</tt>.kind_of?(<tt>klass</tt>). When <tt>klass</tt> is an array of classes or modules, it passes if any class or module satisfies +object.kind_of?(class_or_module).
+- !ruby/struct:SM::Flow::P 
+  body: "Example:"
+- !ruby/struct:SM::Flow::VERB 
+  body: "  assert_kind_of(Object, 'foo')                # -&gt; pass\n  assert_kind_of([Fixnum, NilClass], 100)      # -&gt; pass\n  assert_kind_of([Fixnum, NilClass], &quot;string&quot;) # -&gt; fail\n"
+full_name: Test::Unit::Assertions#assert_kind_of
+is_singleton: false
+name: assert_kind_of
+params: (klass, object, message="")
+visibility: public

@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<hibernate-mapping assembly="RSG.Statistics.Domain" namespace="RSG.Statistics.Domain.Entities.Vertica" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="VerticaGamer">
+    <!-- DomainEntityBase Properties -->
+    <id name="Id" generator="native" />
+    <property name="CreatedOn" not-null="true" />
+
+    <!-- Gamer Properties -->
+    <property name="Name" not-null="true" unique-key="GamerIdx" />
+    <many-to-one name="Platform" column="PlatformId" not-null="true" unique-key="GamerIdx" />
+
+    <set name="GamerGroups" table="VerticaGamerGroup_VerticaGamer" inverse="true" lazy="true">
+      <key column="GamerId" not-null="true"/>
+      <many-to-many class="RSG.Statistics.Domain.Entities.Vertica.VerticaGamerGroup" column="GamerGroupId"/>
+    </set>
+  </class>
+</hibernate-mapping>

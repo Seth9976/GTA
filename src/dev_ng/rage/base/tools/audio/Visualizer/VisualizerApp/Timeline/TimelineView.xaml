@@ -1,0 +1,78 @@
+﻿<UserControl x:Class="VisualizerApp.Timeline.TimelineView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Loaded="OnLoaded"
+             Unloaded="OnUnloaded"
+             HorizontalAlignment="Stretch"
+             FontSize="12"
+             FontWeight="SemiBold"
+             Background="WhiteSmoke">
+	<Grid HorizontalAlignment="Stretch"
+	      VerticalAlignment="Stretch">
+
+		<Grid.RowDefinitions>
+			<RowDefinition Height="0.5*"/>
+			<RowDefinition Height="3*"/>
+			<RowDefinition Height="1.5*"/>
+		</Grid.RowDefinitions>
+
+		<Slider Grid.Row="1"
+		        x:Name="currentTimeSlider"
+		        ValueChanged="OnCurrentTimeSliderValueChanged"
+		        IsMoveToPointEnabled="True"
+		        Margin="10,10,10,10"
+		        HorizontalAlignment="Stretch"
+		        VerticalAlignment="Center"
+		        Thumb.DragStarted="OnCurrentTimeSliderDragStarted"
+		        Thumb.DragCompleted="OnCurrentTimeSliderDragCompleted"/>
+
+		<Grid Grid.Row="2"
+		      HorizontalAlignment="Stretch"
+		      VerticalAlignment="Stretch">
+
+			<Grid.ColumnDefinitions>
+				<ColumnDefinition/>
+				<ColumnDefinition/>
+				<ColumnDefinition/>
+			</Grid.ColumnDefinitions>
+
+			<TextBlock Grid.Column="0"
+			           x:Name="startTime"
+			           Margin="10,10,10,10"
+			           HorizontalAlignment="Left"
+			           VerticalAlignment="Center">
+				startTime
+			</TextBlock>
+
+			<TextBlock Grid.Column="2"
+			           x:Name="endTime"
+			           Margin="10,10,10,10"
+			           HorizontalAlignment="Right"
+			           VerticalAlignment="Center">
+				endTime
+			</TextBlock>
+
+			<StackPanel Grid.Column="1"
+			            Orientation="Horizontal"
+			            HorizontalAlignment="Center"
+			            VerticalAlignment="Center">
+
+				<TextBox x:Name="currentTime"
+				         AcceptsReturn="False"
+				         Background="Transparent"
+				         BorderBrush="Transparent"
+				         KeyDown="OnCurrentTimeKeyDown"
+				         KeyUp="OnCurrentTimeKeyUp"
+				         Margin="10,10,10,10">
+					currentTime
+				</TextBox>
+
+				<Button x:Name="go"
+				        Click="OnGoClicked"
+				        Margin="5,5,5,5">
+					Go
+				</Button>
+			</StackPanel>
+		</Grid>
+	</Grid>
+</UserControl>

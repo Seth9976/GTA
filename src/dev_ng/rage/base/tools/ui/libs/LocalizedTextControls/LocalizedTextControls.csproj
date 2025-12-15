@@ -1,0 +1,368 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.50727</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{4F764655-81E4-48C1-B2BE-BEFD4C1998F4}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>LocalizedTextControls</RootNamespace>
+    <AssemblyName>LocalizedTextControls</AssemblyName>
+    <RunPostBuildEvent>OnOutputUpdated</RunPostBuildEvent>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <OldToolsVersion>2.0</OldToolsVersion>
+    <UpgradeBackupLocation />
+    <TargetFrameworkProfile />
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x86'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x86\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisIgnoreBuiltInRuleSets>false</CodeAnalysisIgnoreBuiltInRuleSets>
+    <CodeAnalysisIgnoreBuiltInRules>false</CodeAnalysisIgnoreBuiltInRules>
+    <CodeAnalysisFailOnMissingRules>false</CodeAnalysisFailOnMissingRules>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x86'">
+    <OutputPath>bin\x86\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisIgnoreBuiltInRules>false</CodeAnalysisIgnoreBuiltInRules>
+    <CodeAnalysisFailOnMissingRules>false</CodeAnalysisFailOnMissingRules>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x64\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <OutputPath>bin\x64\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisIgnoreBuiltInRuleSets>false</CodeAnalysisIgnoreBuiltInRuleSets>
+    <CodeAnalysisIgnoreBuiltInRules>false</CodeAnalysisIgnoreBuiltInRules>
+    <CodeAnalysisFailOnMissingRules>false</CodeAnalysisFailOnMissingRules>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="GlacialTreeList">
+      <HintPath>..\..\..\..\..\3rdParty\GlacialComponents\GlacialTreeList.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Design" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="DefaultLocalizedTextExporter.cs" />
+    <Compile Include="DefaultLocalizedTextRenderer.cs" />
+    <Compile Include="EditCommand.cs" />
+    <Compile Include="ILocalizedTextExporter.cs" />
+    <Compile Include="ILocalizedTextRenderer.cs" />
+    <Compile Include="InsertVariableDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="InsertVariableDialog.Designer.cs">
+      <DependentUpon>InsertVariableDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="LocalizedTextEditorControlSettings.cs" />
+    <Compile Include="LocalizedTextEditorDialogComponent.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="LocalizedTextEditorDialogComponent.Designer.cs">
+      <DependentUpon>LocalizedTextEditorDialogComponent.cs</DependentUpon>
+    </Compile>
+    <Compile Include="LocalizedTextExporterComponent.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="LocalizedTextExporterComponent.Designer.cs">
+      <DependentUpon>LocalizedTextExporterComponent.cs</DependentUpon>
+    </Compile>
+    <Compile Include="LocalizedTextExporterSettings.cs" />
+    <Compile Include="LocalizedTextExporterSettingsControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="LocalizedTextExporterSettingsControl.Designer.cs">
+      <DependentUpon>LocalizedTextExporterSettingsControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="LocalizedTextFlagOptions.cs" />
+    <Compile Include="LocalizedTextFontOptions.cs" />
+    <Compile Include="LocalizedTextLanguageOptions.cs" />
+    <Compile Include="LocalizedTextOptions.cs" />
+    <Compile Include="LocalizedTextOptionsDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="LocalizedTextOptionsDialog.Designer.cs">
+      <DependentUpon>LocalizedTextOptionsDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="LocalizedTextPlatformOptions.cs" />
+    <Compile Include="LocalizedTextProjectComponent.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="LocalizedTextProjectComponent.Designer.cs">
+      <DependentUpon>LocalizedTextProjectComponent.cs</DependentUpon>
+    </Compile>
+    <Compile Include="LocalizedTextProjectData.cs" />
+    <Compile Include="LocalizedTextProjectSettings.cs" />
+    <Compile Include="LocalizedTextRegionOptions.cs" />
+    <Compile Include="LocalizedTextVariableOptions.cs" />
+    <Compile Include="MultiLineEditorDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MultiLineEditorDialog.Designer.cs">
+      <DependentUpon>MultiLineEditorDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PreviewDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PreviewDialog.Designer.cs">
+      <DependentUpon>PreviewDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="MultiSelectComboBoxColumnTemplate.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="MultiSelectComboBoxColumnTemplate.Designer.cs">
+      <DependentUpon>MultiSelectComboBoxColumnTemplate.cs</DependentUpon>
+    </Compile>
+    <Compile Include="LocalizedTextData.cs" />
+    <Compile Include="NumericUpDownColumnTemplate.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="LocalizedRichTextBox.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="LocalizedRichTextBox.Designer.cs">
+      <DependentUpon>LocalizedRichTextBox.cs</DependentUpon>
+    </Compile>
+    <Compile Include="LocalizedTextEditorControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="LocalizedTextEditorControl.designer.cs">
+      <DependentUpon>LocalizedTextEditorControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="LocalizedRichTextBoxColumnTemplate.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ListBoxSettingsEditItemDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ListBoxSettingsEditItemDialog.Designer.cs">
+      <DependentUpon>ListBoxSettingsEditItemDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ListBoxSettingsControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ListBoxSettingsControl.Designer.cs">
+      <DependentUpon>ListBoxSettingsControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Utility.cs" />
+    <Service Include="{94E38DFF-614B-4cbd-B67C-F211BB35CE8B}" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="InsertVariableDialog.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>InsertVariableDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="LocalizedRichTextBox.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>LocalizedRichTextBox.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="LocalizedTextExporterComponent.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>LocalizedTextExporterComponent.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="LocalizedTextExporterSettingsControl.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>LocalizedTextExporterSettingsControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="LocalizedTextOptionsDialog.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>LocalizedTextOptionsDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="LocalizedTextProjectComponent.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>LocalizedTextProjectComponent.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MultiLineEditorDialog.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>MultiLineEditorDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="NumericUpDownColumnTemplate.resx">
+      <DependentUpon>NumericUpDownColumnTemplate.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="LocalizedTextEditorControl.resx">
+      <DependentUpon>LocalizedTextEditorControl.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PreviewDialog.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>PreviewDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\licenses.licx" />
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <SubType>Designer</SubType>
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MultiSelectComboBoxColumnTemplate.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>MultiSelectComboBoxColumnTemplate.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ListBoxSettingsEditItemDialog.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>ListBoxSettingsEditItemDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ListBoxSettingsControl.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>ListBoxSettingsControl.cs</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\arrow_down.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\PasteHS.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\boldhs.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Color_fontHS.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\CopyHS.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\CutHS.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\DeleteHS.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Edit_RedoHS.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Edit_UndoHS.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\ItalicHS.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\NewCardHS.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\UnderlineHS.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Resources\aqua.png" />
+    <Content Include="Resources\black.png" />
+    <Content Include="Resources\blue.png" />
+    <Content Include="Resources\fuchsia.png" />
+    <Content Include="Resources\gray.png" />
+    <Content Include="Resources\green.png" />
+    <Content Include="Resources\lime.png" />
+    <Content Include="Resources\maroon.png" />
+    <Content Include="Resources\navy.png" />
+    <Content Include="Resources\olive.png" />
+    <Content Include="Resources\purple.png" />
+    <Content Include="Resources\red.png" />
+    <Content Include="Resources\silver.png" />
+    <Content Include="Resources\teal.png" />
+    <Content Include="Resources\white.png" />
+    <Content Include="Resources\yellow.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1 Client Profile</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Windows.Installer.3.1">
+      <Visible>False</Visible>
+      <ProductName>Windows Installer 3.1</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\libs\RSG.Base\RSG.Base.csproj">
+      <Project>{B7441053-E1C0-47DE-B9B1-3B1E8F1F46EE}</Project>
+      <Name>RSG.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RSG.Base.Forms\RSG.Base.Forms.csproj">
+      <Project>{36240445-33AE-414C-8F9D-F10D2259764E}</Project>
+      <Name>RSG.Base.Forms</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+  <PropertyGroup>
+    <PostBuildEvent>"$(SDK40ToolsPath)sgen.exe" /a:$(TargetDir)$(TargetFileName) /f
+</PostBuildEvent>
+  </PropertyGroup>
+</Project>

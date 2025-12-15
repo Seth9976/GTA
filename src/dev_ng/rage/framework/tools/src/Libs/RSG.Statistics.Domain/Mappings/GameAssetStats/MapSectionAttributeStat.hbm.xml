@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping assembly="RSG.Statistics.Domain" namespace="RSG.Statistics.Domain.Entities.GameAssetStats" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="MapSectionAttributeStat">
+    <!-- DomainEntityBase Properties -->
+    <id name="Id" generator="native" />
+    <property name="CreatedOn" not-null="true" />
+
+    <!-- MapSectionAttributeStat Properties -->
+    <many-to-one name="MapSectionStat" column="MapSectionStatId" not-null="true" />
+    <property name="Name" not-null="true" />
+    <property name="Type" not-null="true" />
+    <property name="Value" not-null="true" />
+  </class>
+</hibernate-mapping>

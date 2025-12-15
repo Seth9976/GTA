@@ -1,0 +1,424 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR245 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.2900.3157" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Michael Erickson<BR><B>Sent:</B> Thursday, September 06, 2007 
+4:41 PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> 
+RAGE - WR245 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P><FONT face="Times New Roman">RAGE users,</FONT> </P>
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the WR245 release of RAGE.&nbsp; 
+</FONT><BR><FONT face="Times New Roman" color=#000000>This list is intended to 
+capture changes that end-users of Rage should be aware of – e.g. changes to 
+</FONT><BR><FONT face="Times New Roman" color=#000000>API, functionality, module 
+structure, resource versions, command-lines, code semantics, supported external 
+tools,</FONT><FONT face=Arial color=#0000ff size=2></FONT> <FONT 
+face="Times New Roman" color=#000000>etc.&nbsp; </FONT></P>
+<P><FONT 
+face="Times New Roman">_____________________________________________</FONT> </P>
+<P><B><FONT face=Arial color=#0000ff>Miscellaneous</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([114472]&nbsp; qa_physics sample_atl 
+  sample_audio sample_bank sample_cranimation sample_crbody sample_creature 
+  sample_curve sample_data ...)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Removed SN_PS3_PATH from projects; the SN 
+    headers were already kept under PS3 sdk in perforce, and now the libs are as 
+    well. This means that neither the debugger nor Tuner need to be installed -- 
+    just the SDK from perforce, and VSI. Also removed some really stale 
+    references to PSGL lib directories. </FONT>
+    <LI><FONT face="Times New Roman">Who knows, a shorter include path might 
+    improve compile times by some epsilon. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">([114470]&nbsp; sn lib) Update SN headers to 
+  latest versions. Added libs so separate SN tuner / debugger install are no 
+  longer required.</FONT> 
+  <LI><FONT face="Times New Roman">([114540]&nbsp; bin)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>INTEGRATED CHANGESET 
+    </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/114539?ac=10"><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>114539</FONT></U></B></A><B><U></U></B><U></U><U></U> 
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 114539 by 
+    etherton@sanw-detherton on 2007/09/05 16:15:13</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>If (and only if) the string 
+      //DCL appears in the toplevel .fx file, switch to a new method of dcl file 
+      creation which just specifies the dcl directly instead of trying to glean 
+      it from disassembly output. This is important for the new packed texture 
+      coordinate support MC4 is trying to use, because otherwise you get into a 
+      nasty situation where old resources work properly with newly-fixed 
+      shaders, but these new shaders no longer reflect the correct number of 
+      texture coordinates (because they were packed together), causing the next 
+      set of resources to be missing half their data!</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>The format is just a list 
+      of inputs to expect: position, normal, texcoord0, etc. Eventually there 
+      will be support for optional compression specifiers.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>An example, from 
+      CityGrimeDecal.fx, which needs three texture coordinate sets packed into 
+      two inputs:</FONT> 
+      <LI>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <FONT 
+      face="Times New Roman" color=#000000>//DCL position normal color color1 
+      texcoord0 texcoord1 texcoord2 tangent</FONT> 
+      <P>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+      <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <FONT 
+      face="Times New Roman" color=#000000>struct&nbsp; VS_INPUT 
+      </FONT><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <FONT 
+      face="Times New Roman" color=#000000>{</FONT> 
+      <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <FONT face="Times New Roman" 
+      color=#000000>float4&nbsp; 
+      Position&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+      :&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; POSITION;</FONT> 
+      <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <FONT face="Times New Roman" 
+      color=#000000>float3&nbsp; Normal&nbsp; 
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+      :&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; NORMAL;</FONT> 
+      <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <FONT face="Times New Roman" 
+      color=#000000>float4&nbsp; Diffuse 
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+      :&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; COLOR0;</FONT> 
+      <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <FONT face="Times New Roman" 
+      color=#000000>float4&nbsp; Occlusion&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+      :&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; COLOR1;</FONT> 
+      <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <FONT face="Times New Roman" 
+      color=#000000>float4&nbsp; TexCoord0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+      :&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; TEXCOORD0;</FONT> 
+      <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <FONT face="Times New Roman" 
+      color=#000000>float2&nbsp; TexCoord2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+      :&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; TEXCOORD1;</FONT> 
+      <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <FONT face="Times New Roman" 
+      color=#000000>float4&nbsp; Tangent 
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+      :&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+      TANGENT0;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </FONT></P></LI></UL>
+    <P>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <FONT face="Times New Roman" 
+    color=#000000>};</FONT> </P></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Vector</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([114178]&nbsp; sample_vectormath 
+  vectormath)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added Fast/Safe function versions to 
+    Vec3V/Vec4V.</FONT> 
+    <LI><FONT face="Times New Roman">Also added Vector_2 data structure and 
+    V2*() functions to the free function library.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([</FONT><FONT face="Times New Roman" 
+  color=#000000>114299]&nbsp; vectormath)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Added rage::Vec::V1*() free 
+    functions. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Added more 
+    rage::VecMath::AoS::Vec1V functionality, via the aforementioned free 
+    functions. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Fixed some typos. 
+    </FONT><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>RAG and Bank</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([113814]&nbsp; rag)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">USER INTERFACE CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added Application menu to be able to 
+      control the Render Window much like the other windows: show, dock, float, 
+      center. </FONT>
+      <LI><FONT face="Times New Roman">The right-click context menu over the 
+      entire Render Window is now accessible via right-click on the window's tab 
+      and on the Application menu. Now the right mouse button can be passed 
+      freely to the game without the context menu appearing. </FONT>
+      <LI><FONT face="Times New Roman">Added "Maintain Aspect Ratio" option to 
+      the Application Render Windows. When enabled, resizing the window will 
+      maintain the same aspect ratio of the Render Window. </FONT>
+      <LI><FONT face="Times New Roman">Added "Lock Resolution" option to the 
+      Application Render Window menus. When enabled, resizing the window will 
+      not change the size of the Render Window. </FONT>
+      <LI><FONT face="Times New Roman">The "Maximize" option is now context 
+      sensitive. If docked, the Render Window will merely fill its window. If 
+      floating, you'll get the old behavior of filling your entire screen. 
+      </FONT>
+      <LI><FONT face="Times New Roman">The other resolution options will change 
+      the size of the Render Window as before, but they will not change the 
+      Docked/Floating state of the window. This means it will be possible for 
+      your Render Window to extend beyond the borders of the window containing 
+      it. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">TESTABLES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">When changing the Render Window from 
+      Docked to Floating, the size of the floating window is not fully under 
+      control. This is a, shall we say, design flaw of the SandDock system. Best 
+      way to deal with this: Before going from Docked to Floating, set the 
+      resolution you want, then enable "Lock Resolution". You may or may not 
+      have to resize the window after undocking it, but with "Lock Resolution" 
+      enabled, managing this flaw will be much easier. </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([113864]&nbsp; rag)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">USER INTERFACE CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added "Display Path" check box to Find 
+      View and Favorites View. Uncheck to hide the path names. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">TESTABLES</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">You'll see a little flash because I have 
+      to remove all the widgets and re-add them. Very inefficient, I know, but 
+      it's the best way given the current architecture.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([114386]&nbsp; sample_bank bank rag 
+  ragColorGradientEditor ragCore ragEventEditor ragKeyframeEditor 
+  ragSamplePlugin ragWidgets ...)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">NEW FEATURES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">All Widgets can now be colorized. See the 
+      "fillColor" parameter on all bkBank::Add* functions and each bkWidget 
+      constructor. Basically, it follows the same special format as 
+      bkManager::CreateOutputWindow(). </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added FILL_COLOR and FillColor enums to 
+      bkPacket::RemotePacket and BankRemotPacket.EnumPacketType, respectively. 
+      </FONT>
+      <LI><FONT face="Times New Roman">Added bkWidget::SetFillColor() function. 
+      Use it to change the color of your Widget at any time. Because of the 
+      optional parameters on the bkBank::AddTitle( const char* fmt, ... ) 
+      function, SetFillColor() is the only way to get that colorized. </FONT>
+      <LI><FONT face="Times New Roman">Added "const char* fillColor=NULL" 
+      parameter to all bkBank::Add* functions. </FONT>
+      <LI><FONT face="Times New Roman">Added "const char* fillColor=NULL" 
+      parameter to bkBank::PushGroup(). </FONT>
+      <LI><FONT face="Times New Roman">Added "const char* fillColor=NULL" 
+      parameter and "Color fillColor" parameter to all bkWidget and Widget 
+      constructors, respectively. </FONT>
+      <LI><FONT face="Times New Roman">Added "FillColor" virtual property to 
+      Widget and WidgetVisible classes. </FONT>
+      <LI><FONT face="Times New Roman">Moved Color serialization into Widget 
+      class. </FONT>
+      <LI><FONT face="Times New Roman">Added color component accessors to 
+      bkColor to facilitate examples. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">MISC</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Bumped Rage Handshake version to 
+      1.94f.</FONT> 
+      <LI><FONT face="Times New Roman">Added colorization examples to 
+      sample_widgets (Text Widget group, Slider Widget group, and Dynamic 
+      Widgets bank).</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([114475]&nbsp; rag)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">CHANGES</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Changed the "Dump Output" functionality 
+      to add a timestamp to the file name. This way you'll never lose past runs 
+      of a game or sample unless you manually delete the log.</FONT> 
+      <BR><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Scripting</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([113596]&nbsp; base scripts)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">added presets for convex decomposition. 
+    hides away complex options behind edit rather than in your face.</FONT> 
+    <LI><FONT face="Times New Roman">added path to module settings for presets 
+    file.</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>AI</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([114021]&nbsp; ainav)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated change #114017 from RDR2 branch: 
+    </FONT>
+    <LI><FONT face="Times New Roman">Changed how the vertex index and local link 
+    index arrays of a navMeshPolygon are allocated. Before, each polygon would 
+    allocate these two arrays in separate allocations. Now, a navMeshChunkData 
+    just allocates two arrays big enough to hold the data for all polygons in 
+    that chunk, and the polygons just point into them. I was considering making 
+    this change two years ago or something, but at the time I think there was 
+    barely any overhead from the separate allocations while building a resource. 
+    These days each one of these allocations was 16 byte aligned, so there was a 
+    considerable overhead. To be precise, in a full scale (&gt;300 MB rsc data) 
+    test case, this change was measured to save more than 18% of the streamable 
+    navigation data size. </FONT>
+    <LI><FONT face="Times New Roman">A further change I'm considering would be 
+    to not store the full pointers in navMeshPolygons, just the indices (or 
+    premultiplied offsets) into the arrays, which I think could save another 4 
+    bytes per polygon (out of 28), but that would require a little more work to 
+    make sure the base array addresses are available where needed and stuff like 
+    that. </FONT>
+    <LI><B><FONT face="Times New Roman">API changes</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">navMeshPolygon::operator=() no longer 
+      copies the local link index array or the vertex index array, because they 
+      are not owned by navMeshPolygon. navMeshChunkData::operator=() should work 
+      like before, from the user's point of view. </FONT>
+      <LI><FONT face="Times New Roman">Added #define NAV_MESH_COMBINED_ARRAYS, 
+      which is set to 1 now. This enables the combined array change. Probably no 
+      reason to change it, except for if you need to run old resources or if you 
+      have some custom code that operates on loose navMeshPolygon objects. 
+      \</FONT> 
+      <LI><FONT face="Times New Roman">Increased the resource version for 
+      navigation data (kRscVersionSpaceMesh, and, indirectly rvNavMesh).</FONT> 
+      <BR><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Resourcing / Paging / Streaming</FONT><FONT 
+face="Times New Roman" color=#0000ff></FONT> </B>
+<UL>
+  <LI><FONT face="Times New Roman">([114564]&nbsp; paging)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated a few changes from RDR2. </FONT>
+    <LI><FONT face="Times New Roman">When deleting a streamable, the system will 
+    now assert if Release() returns a reference count of anything other than 0. 
+    Those cases could indicate that a resource is not deleted and remains 
+    untracked in memory. </FONT>
+    <LI><FONT face="Times New Roman">Removed the silly exception handling 
+    checking for the "evil array cookie" that has been expelled from the code 
+    base a lot time ago already. The exception nicely concealed problems during 
+    a clean-up and made QA error reports less useful if something went wrong in 
+    a destructor. </FONT>
+    <LI><FONT face="Times New Roman">A resource is now tracked the moment it is 
+    starting to stream in instead of when it gets placed, since that's when the 
+    actual memory allocation is done. </FONT>
+    <LI><B><FONT face="Times New Roman">NOTE:</FONT></B><FONT 
+    face="Times New Roman"> This change will require that all objects that are 
+    managed through a pgStreamable need to have their Release() function return 
+    an int. This should have been the case already, but now it won't compile 
+    without it. Simply return 0 if you're not doing any reference 
+    counting.<BR>appr/de </FONT><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Networking</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([114257]&nbsp; 
+  snet)</FONT><U></U> 
+  <UL>
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 114256 by 
+    kbaca@KEVINBACA-001 on 2007/09/04 04:41:08</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Handle case where a host 
+      migration is occurring and the rlSession's view of the current host 
+      differs from the snSession's view of the current host due to 
+      asynchronicity.</FONT> 
+      <LI><B><FONT face="Times New Roman" color=#000000>API CHANGES</FONT></B> 
+      <UL>
+        <LI><FONT face="Times New Roman" 
+        color=#000000>snSession<BR>=========<BR>GetHostPeerAddress() now takes a 
+        pointer to a rlPeerAddress and returns a boolean.</FONT> 
+    </LI></UL></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([114298]&nbsp; rline 
+  sample_snet)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Added 
+    rlLeaderboardInfo::GetCloneSize(), so rlMatch can allocate the correct 
+    amount of memory when caching leaderboard info. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Fixed bug in rlGamespySake 
+    (mismatch in return codes when reading a random record was hitting an 
+    assert).</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([114319]&nbsp; 
+  snet)</FONT><U></U> 
+  <UL>
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 114318 by 
+    kbaca</FONT><FONT face="Times New Roman" color=#000000>@KEVINBACA-001 on 
+    2007/09/04 12:18:53</FONT></U> 
+    <UL>
+      <LI><B><FONT face="Times New Roman" color=#000000>API CHANGES</FONT></B> 
+      <UL>
+        <LI><FONT face="Times New Roman" 
+        color=#000000>snSession<BR>=========<BR>Removed Kick() - this is better 
+        handled at the application level.</FONT> 
+  <BR></LI></UL></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([113732]&nbsp; sample_physics)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Moved the crates and the constraint 
+    positions on the first page of sample_constraint so that they collide 
+    without input, since it's in the weekly tests now</FONT> 
+    <LI><FONT face="Times New Roman">Restored the objects on the second page of 
+    sample_constraint (they were removed to test buried sliding doors)</FONT> 
+    </LI></UL>
+  <LI><FONT face="Times New Roman">([113770]&nbsp; fragment)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/113761?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>113761</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <UL>
+      <LI><U><FONT face="Times New Roman" color=#000000>Change 113761 by 
+      mkrehan@SANW-MKREHAN on 2007/08/31 10:22:07</FONT></U> 
+      <LI><FONT face="Times New Roman" color=#000000>Added a new signature for 
+      fragType::Draw() that takes the POI as an argument. If used with the old 
+      signature, the function will use what it had used before - 
+      FRAGMGR-&gt;GetInterestMatrix().d - as the POI.</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman">appr/ef </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">([114478]&nbsp; physics) Added TestPolygon 
+  timers to shape tests </FONT>
+  <LI><FONT face="Times New Roman">([113562]&nbsp; fragment)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Adding support for fragment tuning "Break 
+    Presets". This allows projects to create a list of presets for fragment 
+    group strength and force transmission parameters that can quickly be applied 
+    to either all fragment groups, or an individual group, through the fragment 
+    tuning interface. </FONT>
+    <LI><FONT face="Times New Roman">Presets are specified in the fragment.xml 
+    file by adding a &lt;BreakPresets&gt; tag as a child of the root 
+    &lt;__rage__fragTuneStruct&gt; tag. The XML snippet below shows an example 
+    of specifying two presets, "Solid" and "Fragile" </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">&lt;BreakPresets&gt;<BR>&lt;Item 
+      type="__rage__fragTuneBreakPreset"&gt;<BR>&lt;Name&gt;Solid&lt;/Name&gt;<BR>&lt;Strength 
+      value="-1.0"/&gt;<BR>&lt;ForceTransmissionUp 
+      value="1.0"/&gt;<BR>&lt;ForceTransmissionDown 
+      value="1.0"/&gt;<BR>&lt;/Item&gt;<BR>&lt;Item 
+      type="__rage__fragTuneBreakPreset"&gt;<BR>&lt;Name&gt;Fragile&lt;/Name&gt;<BR>&lt;Strength 
+      value="1.0"/&gt;<BR>&lt;ForceTransmissionUp 
+      value="0.25"/&gt;<BR>&lt;ForceTransmissionDown 
+      value="0.25"/&gt;<BR>&lt;/Item&gt;<BR>&lt;/BreakPresets&gt; 
+      </FONT><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Animation</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([113649]&nbsp; cranimation 
+  crmotiontree)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Refactoring of accelerators. </FONT>
+    <LI><FONT face="Times New Roman">Reorganized accelerator arrays inside frame 
+    accelerators. Abstracted array and operations into new crAccelerator 
+    structure, made Accelerator (now called Entry) and Lock sub classes. 
+    Restructured calls, and the way the locking operation works. Consolidated 
+    critical sections. </FONT>
+    <LI><FONT face="Times New Roman">Adjusted calling code in interators and 
+    task composer to cope with the changes in naming, organisation and 
+    calls.</FONT> 
+    <LI><FONT face="Times New Roman">Changes made so anim block cache can also 
+    use accelerators and locks.</FONT> <BR><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Particles</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([113727]&nbsp; rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added ability to relocate effects via the 
+    ptxEffectinst-&gt;Relocate function </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">this will go thru all active particles 
+      and teleport them as if by magic. </FONT>
+      <LI><FONT face="Times New Roman">Call this function after you have set the 
+      new position of the effect instance -or are sure that whatever it has 
+      pointed to has already been relocated.</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman">Also fixed a bug where selecting effects in 
+    the editor would reposition the existing effects (this was causing spawned 
+    via scripts to be relocated unrepentantly)</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([114063]&nbsp; rmptfx)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">Breaks Resources</FONT></B> 
+    <LI><FONT face="Times New Roman">Changed ptxeffectrule data spheres to 
+    datacapsules</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">added new keyframeable prop for 
+      orientation and length</FONT> <BR></LI></UL></LI></UL></LI></UL></BODY></HTML>

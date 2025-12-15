@@ -1,0 +1,1 @@
+﻿Please build RSG.ManagedRage from //rage/gta5/dev_ng/rage/framework/tools/src/Pipeline3.sln 

@@ -1,0 +1,575 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR267 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.6000.16608" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Michael Erickson<BR><B>Sent:</B> Thursday, March 13, 2008 
+6:10 PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> 
+RAGE - WR267 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P><FONT face="Times New Roman">RAGE users,</FONT> </P>
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the WR267 release of RAGE.&nbsp; This 
+list is intended to capture changes that end-users of Rage should be aware of – 
+e.g. changes to API, functionality, module structure, resource versions, 
+command-lines, code semantics, supported external tools, etc.</FONT></P>
+<P><FONT 
+face="Times New Roman">_____________________________________________</FONT> </P>
+<P><B><FONT face=Arial color=#0000ff>Miscellaneous</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([136251]&nbsp; bin lib 1.8 
+  bigdecimal cgi session date digest dl drb i386-mswin32_80 io racc) Initial 
+  commit of ruby-1.8.6-p111 </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>([136259]&nbsp; flash)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 135851 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 135851 by 
+    rschaaf@rschaaf_mcdev on 2008/03/03 17:55:26 </FONT>
+    <UL>
+      <LI><B><FONT face="Times New Roman" color=#000000>THIS BREAKS FLASH 
+      RESOURCES</FONT></B><FONT face="Times New Roman" color=#000000></FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>Converted symbol tables 
+      from using const char*s to using string hashes. This should substantailly 
+      reduce the number of strcmps we're doing each frame, but it does come at 
+      the cost of a larger swfVARIANT object (it has to store a string pointer 
+      and a hash value now). Also, in __ASSERT builds we still do strcmps to 
+      make sure that we haven't hit a string collision. </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([137219]&nbsp; sample_flash) 
+  Added a command line option -updateperframe and a toggle to make the movie 
+  update once per frame (once per Draw() call) rather than running at its 
+  specified frame rate. </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>([137224]&nbsp; file)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 137217 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 137217 by 
+    agardner@SANW-AGARDNER01 on 2008/03/11 14:30:45 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Russ-approved.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>Added 
+      fiDevice::GetLocalSystemTime which uses GetLocalTime from the 360 API and 
+      cellRtcGetCurrentClockLocalTime from the PS3 API. </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([137557]&nbsp; file)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 126143 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 126143 by 
+    agardner@sanw-agardner on 2007/12/12 15:40:07</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added in a new struct, 
+      Device, which mirrors XDEVICE_DATA, as well as GetDeviceData and 
+      GetCurrentDeviceData. Also added IsDeviceValid, which is the same as 
+      IsCurrentDeviceValid except it takes a device ID as an input parameter. 
+      This is all for Xbox only. Not integrating into RAGE base until it's been 
+      stress tested.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([137524]&nbsp; site-packages) Added the 
+  perforce python module. Docs are here: </FONT><A 
+  href="http://www.perforce.com/perforce/doc.current/manuals/p4script/p4script.pdf"><U><FONT 
+  face="Times New Roman" 
+  color=#0000ff>http://www.perforce.com/perforce/doc.current/manuals/p4script/p4script.pdf</FONT></U></A><FONT 
+  face="Times New Roman"></FONT> <BR><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tools</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([136951]&nbsp; 
+  rageUsefulCSharpToolClasses rageColladaFindTextureRefs)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Converted rageTextureRefTask 
+    from an MSBuild task into its own executable named 
+    rageColladaFindTextureRefs.</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>Added a function for 
+    converting an absolute path into a path relative to a given directory 
+    (copied from the old MSBuild task) to rageUsefulCSharpToolClasses.</FONT> 
+    </LI></UL>
+  <LI><FONT face="Times New Roman">([136984]&nbsp; rexGeneric rexMaya 
+  rexMayaToGeneric rexNodes rexRAGE scripts)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Modified scale manipulation of cylinder 
+    collision primitives in Maya to force uniform scaleX and scaleZ. </FONT>
+    <LI><FONT face="Times New Roman">Updated MEL scripts to allow creation of 
+    cylinder collision primitives through the Rage Tools menu. </FONT>
+    <LI><FONT face="Times New Roman">Updated Maya conversion to REX generic 
+    bounds to allow for cylinder collision primitives.</FONT> 
+    <LI><FONT face="Times New Roman">Updated serialization of REX generic bounds 
+    to allow for cylinder collision primitives. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([136915]&nbsp; diag misctools) 
+  with this change, the tracker executable in rage supports filtering based on 
+  allocation type (-f=&lt;filter&gt;) </FONT>
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 136911 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 136911 by 
+    laubach@SANW-TLAUBACH on 2008/03/10 10:57:25 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>removed rdr mods for memory 
+      allocation filtering (moved all this code into the tracker executable's 
+      main code)</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>in 
+      diagTrackerLocal::UnTally, don't untally anything if the entry for that 
+      ptr isn't found (under new filtering scheme things can be untallied that 
+      weren't tallied)</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([136210]&nbsp; FColladaCSharp 
+  FColladaRuby) Added SWIG to Release builds for Ruby and C#</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>ATL</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([136323]&nbsp; atl)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 136321 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 136321 by 
+    rmack@RMACK2-mc4 on 2008/03/05 19:49:54</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Changed 
+      atFixedBitSet&lt;_ArraySize, u32&gt;::atFixedBitSet(bool isSet) to call 
+      atFixedBitSetBase&lt;_ArraySize, u32&gt;(int minBitsToZero) instead of 
+      atFixedBitSetBase&lt;_ArraySize, u32&gt;(bool isSet) because otherwise we 
+      call the base class implmentation of SetAll(), which does not zero the 
+      trailing bits in the last word, causing CountOnBits() to return an invalid 
+      value. This was triggering an assert in the replay camera code which 
+      happened to use that combination of functions on a 20 bit bitset. 
+      </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([136445]&nbsp; atl) Changed 
+  atFixedBitSetBase::SetAll() , Reset(int), and SetBits() to zero out any 
+  undefined bits in the bitset. The reason is that a number of functions operate 
+  on the undefined bits, like operator==. So two bitsets could have the same 
+  used bit pattern, but the unused bits would make them compare unequal. </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>([136544]&nbsp; atl)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Added new impl. of this 
+    change for the new atFixedBitSetBase template. Thanks to Michael Krehan for 
+    the original </FONT>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 125649 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 125649 by 
+    mkrehan@SANW-MKREHAN on 2007/12/08 20:41:32 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added missing Place() 
+      function. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>I also finally gave in and 
+      added a datResource_sm_Current check in atFixedBitSet's default 
+      constructor so that it doesn't reset itself. This will fix situations when 
+      an atFixedBitSet is inside a static array or atRangeArray.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>This sucks, technically 
+      atRangeArray should be fixed to not call its members' default constructors 
+      when being fixed up, but I can't think of a good way to implement 
+      that.</FONT><BR><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Scripting</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([136575]&nbsp; script) 
+  (Integrated functionality from MC4 branch) </FONT>
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Added functionality to not 
+    run TIMERA and TIMEB when the game is paused. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Enable by calling 
+    SetUpdateTimersWhenPaused(false).</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>Default behaviour is to not 
+    pause the timers (so as not to break any projects).</FONT> 
+  <BR><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>AI</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([136645]&nbsp; ainav)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 136507 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 136507 by 
+    fredrik@sanw-ffarnstrom on 2008/03/06 16:50:10 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added code to 
+      navPathPostprocessor to deal with some cases where the result of the 
+      corner rounding would include some path actions that, in the context of 
+      the other actions, would incorrectly involve turning almost a full lap 
+      (often into a wall). </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>I already added some 
+      similar code at a later stage of the processing, but I believe that the 
+      further away from the source of the problem, the harder it is to fix - in 
+      particular, I came across a case where that code didn't work, because by 
+      fixing one action it would move the problem to an adjacent one, and it 
+      didn't know how to continue resolving that. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>I think that the real 
+      source of the problem is even a little deeper than this new fix, but I 
+      suspect that it would be hard to fix. I believe it boils down to how 
+      navPathPostprocessor uses the already very complex navPathWaypointFinder 
+      and how that can't really know up front if you are going to turn left or 
+      right in some cases. </FONT>
+      <LI><B><FONT face="Times New Roman" color=#000000>API 
+      changes:</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman" color=#000000>Added 
+        navPathPostprocessor::SetAllowResolvePathConflictsWrongTurnDir(). Call 
+        with 'false' as the parameter if you want to preserve the previous 
+        behavior - probably no reason to do this unless you suspect that the new 
+        code has a problem. </FONT>
+        <LI><FONT face="Times New Roman" color=#000000>Added 
+        navPathPostprocessor::GetAllowResolvePathConflictsWrongTurnDir().</FONT> 
+
+        <LI><FONT face="Times New Roman" color=#000000>Note: Requires change 
+        #136642 to compile in Release builds.</FONT> 
+    <BR><BR></LI></UL></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Networking</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([136977]&nbsp; rline)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 136976 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 136976 by 
+    kbaca@KEVINBACA-001 on 2008/03/10 13:51:23 </FONT>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 136975 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 136975 by 
+    kbaca@KEVINBACA-001 on 2008/03/10 13:49:21 </FONT>
+    <UL>
+      <LI><B><FONT face="Times New Roman" color=#000000>API 
+      CHANGES</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman" 
+        color=#000000>rlGamerHandle<BR>=============<BR>bool GetSceNpId(SceNpId* 
+        id) is now const SceNpId&amp; GetSceNpId() 
+  </FONT></LI></UL></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([136609]&nbsp; net)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Check all memory allocations 
+    before passing to placement new. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Normally placement new 
+    handles NULL pointers, but we've enabled a compile option on PS3 such that 
+    this is not the case.</FONT><B> </B>
+    <LI><B><FONT face="Times New Roman" color=#000000>API CHANGES</FONT></B> 
+    <UL>
+      <LI><B><FONT face="Times New Roman" color=#000000>Added 
+      netEventOutOfMemory event. This event is fatal. If the app ever receives 
+      this event all connections must be closed and the connection manager must 
+      be shut down.</FONT></B> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([136816]&nbsp; natneg rline 
+  snet)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>GS 
+    NNBeginNegotiationWithSocket() now checks if cookie already in use, in which 
+    case it fails to start. (There is no good outcome when multiple negotiators 
+    are using the same cookie.) </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Improved detection of 
+    finished remote negotiators, so local lingering negotiators can finish 
+    faster (which helps alleviate issue of cookie reuse). </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Commented natneg.h/c to make 
+    it easier to tell what's going on (it previously was very confusing). 
+</FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Fixed __XENON final build 
+    compile issue in rlMatch.cpp. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([136839]&nbsp; rline 
+  snet)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 136836 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 136836 by 
+    kbaca@KEVINBACA-001 on 2008/03/09 09:39:02 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Removed all instances of 
+      placement new that take a sysMemAllocator parameter. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>On PS3 rage has disabled 
+      placement new's ability to check for NULL pointers, which causes crashes 
+      if a mem allocation fails. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>All instances of this have 
+      been replaced with the allocate/check/construct pattern. 
+    </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([136857]&nbsp; 
+  sample_snet)</FONT><FONT face="Times New Roman" color=#000000></FONT> <FONT 
+  face="Times New Roman" color=#000000>Updated sample_session Atlas stats 
+  version to be generated by XLAST2C v1.1 </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>([137446]&nbsp; net 
+  snet)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Added logging for 
+    snSession::Enable/DisableNetwork(). </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Chagned snQueryConfigTask to 
+    enable and disable network on snSession as appropriate (was causing key 
+    exchange to fail).</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>Added netDebug3 logging for 
+    CxnMgr encrypting.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([137354]&nbsp; sample_snet) 
+  Lobby and game screens now display who is the session host. </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>([137601]&nbsp; rline)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 137592 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 137592 by 
+    beazley@SANW-MBEAZLEY-soft on 2008/03/12 19:29:26 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added: </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman" color=#000000>- static bool 
+        HasUserContentPrivilegesFriendsOnly(const int localIndex); </FONT>
+        <LI><FONT face="Times New Roman" color=#000000>- static bool 
+        IsFriendsWith(const int localIndex, const rlGamerHandle&amp; 
+        otherGamer); </FONT></LI></UL>
+      <LI><FONT face="Times New Roman" color=#000000>Note that these functions 
+      are really only supported on Xenon. </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([137606]&nbsp; snu)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 137594 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 137594 by 
+    beazley@SANW-MBEAZLEY-soft on 2008/03/12 19:30:20 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Support for User Created 
+      Content privilege. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Added IsFriendsWith(). 
+      </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([137627]&nbsp; rline)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 137624 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 137624 by 
+    kbaca@KEVINBACA-001 on 2008/03/13 06:30:37 </FONT>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 137623 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 137623 by 
+    kbaca@KEVINBACA-001 on 2008/03/13 05:48:33 </FONT>
+    <UL>
+      <LI><B><FONT face="Times New Roman" color=#000000>API 
+      CHANGES</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman" color=#000000>Gamespy matchmaking 
+        attributes no longer include the field id in the attribute string. 
+        They're now just the field value. </FONT>
+        <LI><FONT face="Times New Roman" color=#000000>This necessitated adding 
+        another schema parameter to rlSessionFinder::Find(). The parameter is 
+        called "returns" and it is a concrete schema that defines which fields 
+        will be returned from a matchmaking query. The easiest way to construct 
+        this schema is to use the MatchCreate template (the same that's used for 
+        hosting sessions). That way all fields advertised by the host will be 
+        returned in queries.</FONT> 
+        <LI><FONT face="Times New Roman" color=#000000>Note that on xbox the 
+        desired return fields must also be specified in the xlast matchmaking 
+        section, but this has always been the case.</FONT> 
+    <BR><BR></LI></UL></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([136927]&nbsp; phspurs 
+  physics)</FONT><FONT face="Times New Roman" color=#000000></FONT> <FONT 
+  face="Times New Roman" color=#000000>Final version of sweep-from-safe-position 
+  idea that we plan to ship GTA with. This prevents objects from falling through 
+  the map when shot into an interior corner at high speed. In that case the 
+  object may impact only one of the polygons that come together at the corner, 
+  and the push solver may come up with a position which is actually on the other 
+  side of one of the other corner polygons. The new version here stores a last 
+  "safe" instance matrix in additinon to the usual last matrix. That matrix is 
+  only updated when we know that the object is not in penetration with its 
+  environment. Then whenever we become penetrated with the environment, we 
+  always do CCD sweeps from the last safe position to the current proposed 
+  position, so we will always end up on the correct side of the wall. This is 
+  working on PS3 as well, and there is a a widget ("sweep from safe position") 
+  to turn the effect off. </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>([136636]&nbsp; physics)</FONT> 
+
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 136635 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 136635 by 
+    efoss@efoss_gta on 2008/03/07 11:04:04</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>In __ASSERT builds, set the 
+      instance pointer in managed colliders to NULL when recycling them, and 
+      assert that the pointer is NULL or not NULL at various places. Approved by 
+      Sandy.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([136722]&nbsp; sample_physics) 
+  Added new sample testing out some functionality that Vancouver was using, 
+  specifically, having an instance pretend that it's moving (by overriding one 
+  or more of the GetExternallyControlled...Velocity() functions) so as to act 
+  like a conveyer belt. Everything seems to work fine with that.</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([136983]&nbsp; phbound) Added 
+  Save_v110 function to phBoundCurvedGeometry. </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>([136378]&nbsp; art bspy 
+  nmutils rockstar NaturalMotion)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>06-Mar-2008 NM drop </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Horse asset changed to fix 
+      hierarchy. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>APPLY_PARAMETER bug fixed 
+      in NMRsCharacterDInvoke. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>bSpy changes, so the 
+      runtime code can now be compiled out based on the #defines in 
+      clientplatformincludes.h </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Shot: FallToKnees type 
+      added.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>Behavior API 
+      changes:</FONT> <A 
+      href="https://rsgsanwiki.rockstar.t2.corp/index.php?title=NaturalMotion/TechnicalInformation/APIRevHist/03/06/2008"><U></U><U><FONT 
+      face="Times New Roman" 
+      color=#0000ff>https://rsgsanwiki.rockstar.t2.corp/index.php?title=NaturalMotion/TechnicalInformation/APIRevHist/03/06/2008</FONT></U></A><FONT 
+      face="Times New Roman" color=#000000></FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([137193]&nbsp; sample_physics) 
+  Demo world now has a widget "Redraw while paused" that defaults to off which 
+  is a change in behavior. While the simulation was paused, the physics samples 
+  used to just replay the same batcher buffer. This has the advantage that you 
+  can freeze some momentary effects such as impulse drawing on screen. The 
+  disadvantage is that changing debug drawing options (e.g. turning on manifold 
+  drawing options) does not take effect until the next frame. So now you can 
+  choose at runtime which disadvantage you can tolerate depending on what you're 
+  working on. I'm defaulting it to "on" since this is more like how most games 
+  operate. </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>([136083]&nbsp; viewcollision) 
+  Added a retest intersections option to viewcollision</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([137178]&nbsp; physics) New 
+  SPU LCP solver: groups with enough articulated bodies that they don't fit on a 
+  single SPU can now fall back to PPU.</FONT> <BR><BR><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Animation</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([136194]&nbsp; 
+  cranimation)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Enabled frame initializers by 
+    default. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>All crFrame::InitXXX calls 
+    will now internally use frame intializers to populate the frames. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>If this causes any problems 
+    it can be disabled using the #define USE_FRAME_INITIALIZERS in 
+    animation_config.h </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([136196]&nbsp; cranimation 
+  crmotiontree)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Packed frames. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Packed frames are an 
+    improvement on the old crFrameBuffer class, inspired by changes Adam Fowler 
+    made to the GTA branch of Rage. Packed frames allocate their all their dofs 
+    from a private packed buffer. The buffer is automatically sized correctly if 
+    frame initializers are used (or if a standard crFrame::InitXXX call is 
+    made). </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Packed frames can even cope 
+    with multiple initializers / init calls (with subsequent calls not setting 
+    destroyExistingDofs), and even use of the individual crFrame::CreateDof 
+    calls. If the private packed buffer is exhausted, it is resized and any 
+    existing dofs are copied and their pointers are fixed up (obviously this is 
+    an expensive process, so in circumstances of extreme repetition of init / 
+    createdof calls, use of the ReserveDofs call is advised, or if not possible, 
+    reverting to using regular crFrames). </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>However, in most normal 
+    circumstances (where frames are just initialized once or twice) packed 
+    frames should prove significantly faster to initialize, and have less memory 
+    overhead associated with them. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Packed frames will now be 
+    used by default in crmtFrameBufferFixed and crmtFrameBufferDynamic. If this 
+    causes any problems it can be disabled by the #define USE_PACKED_FRAMES in 
+    animation_config.h </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([136272]&nbsp; 
+  creature)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Blend shape creature 
+    component optimizations. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Since the number of blend 
+    shapes seems to be rising with each project that uses them for facial 
+    animation, I've made some much needed optimizations to a number of the blend 
+    shape component calls. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Pose, InversePose and 
+    Identity now use frame iterators and filters to perform their operations 
+    internally. This brings several benefits; the use of accelerator tables to 
+    find the blend shape dofs in the frames, replacing a whole host of binary 
+    searches with an ordered walk on two arrays, actually respecting the filters 
+    that are passed into these operations (though I doubt anyone has been 
+    selectively filtering blend shapes... yet). </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Changes are disabled at the 
+    moment, as Rage lacks blend shape test data that actually works with a 
+    motion tree / creature. I'll have to test and debug this code using project 
+    data. Can be enabled using USE_BLEND_SHAPE_ITERATORS at top of 
+    componentblendshape.h. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Will try and take a look at 
+    the Finalize operation next, as that too seems full of unnecessary binary 
+    searches... </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([136279]&nbsp; 
+  creature)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Optimized creature component 
+    blend shapes finalize call. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Removed all the binary 
+    searches. Whole process was wrong way round, code was iterating through a 
+    map, and then binary searching an ordered list. Replaced with walk through 
+    list, and then randomly accessing elements in the map using their keys. 
+    </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>New code disabled by default 
+    (until I can test on project code). Can be enabled via #define 
+    USE_FAST_FINALIZE at top of componentblendshape.h </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Should significantly improve 
+    performance of both optimized and non-optimized blend shape finalize.</FONT> 
+
+    <LI><FONT face="Times New Roman" color=#000000>Looking at the blend shape 
+    code, it looks like it could benefit from some key functions being inlined, 
+    but I'll leave that delightful task for the maintainer of the blend shape 
+    code, Tom :) </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([137502]&nbsp; 
+  crmotiontree)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>New merge node and request. 
+    </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Added merge push and stack to 
+    composers, new merge task added, PPU only at the moment. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Also pulled over a number of 
+    wip resource changes to motion tree. Slowly trying to add resource 
+    constructors to all motion tree classes, but work nowhere near complete yet. 
+    </FONT>
+    <LI><B><FONT face="Times New Roman" color=#000000>API 
+    CHANGES</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>crmtNodeMerge [ADDED] 
+      </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>crmtRequestMerge [ADDED] 
+      </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>crmtComposer::PushMerge 
+      [ADDED] </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>crmtComposer::StackMerge 
+      [ADDED] </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([137567]&nbsp; crextra 
+  crmotiontree exprtools)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Added support for range of 
+    new unary and binary operations Todd recently added to expression 
+    specification (lots of trig and assorted other useful functionality).</FONT> 
+
+    <LI><FONT face="Times New Roman" color=#000000>Added SPU implementation of 
+    all new functionality. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([137478]&nbsp; 
+  cranimation)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Altered merge operation on 
+    crFrameDof and crFrame. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Merge used to use fairly 
+    meanless numeric threshold, which only really had meaning for DOFs with an 
+    identity of zero - and even then was of questionable use for quaternions, 
+    vectors and ints. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Changed to remove threshold, 
+    instead merge now bases operation on the invalid bit in the dof. dest will 
+    be merged if source was invalid. If source is valid, or both source and 
+    destination are invalid, output will be source (ie merge behaves like an or 
+    operation). </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Will add merge node to motion 
+    tree in future. </FONT>
+    <LI><B><FONT face="Times New Roman" color=#000000>API 
+    CHANGES</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>crFrameDof::Merge [CHANGED, 
+      no threshold parameter, now uses invalid bit]</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>crFrame::Merge [CHANGED, no 
+      threshold parameter, now uses invalid bit] </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([137454]&nbsp; 
+  sample_motiontree) Added filtering of bones/blendshapes and animated normal 
+  maps. </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>([137464]&nbsp; 
+  sample_motiontree)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Add widgets/shader hookup for 
+    2 light's properties (same as MC4) \</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>Added #define 
+    RAGE_MC4_CHARSHADERS to control whether or not all this junk gets compiled 
+    in</FONT> <BR><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Particles</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([136136]&nbsp; rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Integrated a change from GTA 
+    that prevents updating effect matrices on a child effect if the child effect 
+    doesn't point back to the parent (i.e. if the effect had died and been 
+    recycled) </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Integ. a change to ptxModel 
+    that DMAs in the correct model radius from the rmcLodGroup. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>For sprites updating on SPU, 
+    hold 2 _PointData structures in memory and interleave loads, reads, and 
+    writes so DMA stalls basically go away. Indiv. particle update went from 
+    about 3us to 2.6us. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Also, call vectorized 
+    geomSegments::SegmentTriangleIntersectUndirected (its about 30% faster on 
+    SPU than the non-vectorized)</FONT> </LI></UL></LI></UL></BODY></HTML>

@@ -1,0 +1,274 @@
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>ComputeSkinMtx now accepts a float4 instead of an int4.  Numerous instances of an IndexVector were deleted from calling code since it's now done internally.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added RebindMaster()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added grcImage::HasAlpha.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>crAnimTrack::ConvertMoverNameToID() [ADDED]</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Multiple movers now supported.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<<<<<<< current-release.html
+<p>Added:<b><br>rage::SPEAKER_ROUTING_LFE_ONLY<br>rage::SPEAKER_ROUTING_REAR_STEREO_LFE<br></b></p>
+=======
+<p>- added bkManager::SendMemoryString() (doesn't do anything yet)</p>
+>>>>>>> 1.3052
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added to dcamCam:<br>virtual void Frame(const spdSphere& frameSphere) = 0;</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added Pause() and UnPause() to the SoundManager - will likely wrap that in AudioEngine.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Matrix34::CoordinateInverseSafe() can be used in place of Inverse() for matrices that should be orthonormal (coordinate matrices) but may not be. Matrix34::Inverse() is for general (non-orthonormal) matrices and is slower.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added DrawIndexedPrimitive()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added SetEdgeModel()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>The default material can now be loaded and saved.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Bumped master resource number, all resources need to be regenerated.<br>Removed optional heapIndex parameter from sysMemAllocator::Free.<br>We can now detect leaks when building resource heaps.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>By default, profile draw items' Begin automatically turns off lighting and sets the world matrix to identity. Parameters were added to override this behavior</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>added grcTexture::SetEffectInfo()<br><br>this function is called when an effect is selecting this grcTexture. the idea is that through this function grcTexture gets a chance to know in which effect(s) this texture is used. this can be helpful if you had a streamable-texture that would update the texture-pointer in all effects that use this texture, once the texture has become resident.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added GetPriority()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added WriteBits(), WriteBitsAt()<br>Added ReadBits(), ReadBitsAt()<br>Added PeekBits(), PeekBitsAt()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added GetBaseBitOffset()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added ReadBits(), WriteBits()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>SetWriteBuffer() and SetReadBuffer() now take all buffer sizes and offsets in bits instead of bytes.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>All functions that previously took a netSyncData parameter now take a netBitBuffer parameter.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added:<br><b>PARAM_HIGHGAIN</b>,<br><b>PARAM_LOWGAIN</b>, and<br><b>PARAM_SLOPE</b><br>to the <b>rage::EffectParameters</b> enum.<br><br>Added:<br><b>FILTER_MODE_LOW_SHELF</b>,<br><b>FILTER_MODE_HIGH_SHELF</b>, and<br><b>FILTER_MODE_DUAL_SHELF</b><br>to the <b>rage::FilterModes</b> enum.<br><br>Changed:<br><b>PARAM_HIGHCUT</b> to <b>PARAM_HIGHCUTFREQ</b> and<br><b>PARAM_LOWCUT</b> to <b>PARAM_LOWCUTFREQ</b><br>in the <b>rage::EffectParamters</b> enum</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Inst behaviors can now override UpdateConstraint to control the way they react to constraints.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>crSkeleton::ResetOffsets() [ADDED]</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added GetUnclippedWindow() - returns unclipped viewport parameters, whereas GetWindow() returns possibly clipped viewport parameters.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added macros BIT_SET, BIT_CLEAR, BIT_ISSET</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Converted macros BIT_SET, BIT_CLEAR, BIT_ISSET to template functions in order to handle u64.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added grcbsAlphaSubtract, which is defined as:<br>GRCDEVICE.SetRenderState(D3DRS_SRCBLEND, D3DBLEND_SRCALPHA);<br>GRCDEVICE.SetRenderState(D3DRS_DESTBLEND, D3DBLEND_ONE);<br>GRCDEVICE.SetRenderState(D3DRS_BLENDOP, D3DBLENDOP_REVSUBTRACT);<br><br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added  Set/GetRender/SamplerState calls (six total including overloads).<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Removed a bool argument in navMeshWorldBuilderApp::Init(). In most cases, the compiler should catch it, but since optional arguments are involved, it's possible that it doesn't. I added an assert so that if an old "false" value gets interpreted as 0.0f for defaultCellSize, it will be caught at runtime.<br><br>navMeshWorldBuilderApp::AddBoundsForProps() is gone. It was public, but probably only used internally.<br><br>
+</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Remove unused class navSpaceWorldChunkLink.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>class crDofOpBoneBasic [ADDED]<br>class crDofOpBoneMultiWeight [ADDED]<br>class crDofOpBoneLegacy [ADDED]<br><br>struct crAnimFrame::SimpleDofOpData [DEPRECATED]</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Allow the COUNT_OF operator to be applied to an enumerant type.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Removed:<br><b>rage::FilterModes</b> enum<br><b>const char* rage::s_FilterModesStr[]</b><br><br>Added:<br><b>rage::BiquadFilterModes</b> enum<br><b>rage::ShelvingFilterModes</b> enum<br><b>const char* rage::s_BiquadFilterModesStr[]</b><br><b>const char* rage::s_ShelvingFilterModesStr[]</b></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>crDofOpBoneMultiWeight::GetNumWeights() [REMOVED]<br>crDofOpBoneMultiWeight::GetNumWeightGroups() [ADDED]</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added INT_TO_ENUM.  This is potentially dangerous but could be useful for serialization or something like this:<br>ENUM randomState = INT_TO_ENUM(STATE, RANDOM_RANGE_INT(0, COUNT_OF(STATE)-1)<br>).</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>virtual bool SetEndOfFile(fiHandle handle) const;</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added new version of LoadSvaFile()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Type checking in SWITCH and CASE statements is stricter.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>// Helper to explicitly add _N bytes of padding to a class<br>template &lt;unsigned int _N&gt; struct datPadding;</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>WorldInverseTranspose global variable is no longer supported or allowed!<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added:<br><b>rage::AudioFxStatus</b> enum</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>- added grcState::SetGlobalsInherited() - Specifies that lighting globals are inherited; for use with command buffers.  Will also execute global variables lookups, and it will assert if the global variables have already been set, so make sure you call this function before SetLightingGroup().</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Fragment tuning interface reworked, now keeps types sorted by name. New fragType::Update searches for fragInsts under the mouse cursor and selects them for tuning in game.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>pgRscBuilder::FreeResourcePointer is gone and there's no reason to call it any longer; either delete the memory normally (if not byte swapping) or don't delete it at all (if byte swapping; EndBuild will clean up for us in that case).<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>EndLayer now returns the number of leaks.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>sysMemAllocator::EndLayer now returns number of leaks found, if available.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>crAnimFrame::SimpleDofOpData [REMOVED] (switch to crDofOpBoneLegacy in framecallbacks.h instead)</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>parRTStructure c'tor takes two new arguments: maxMembers and nameBufferLength. maxMembers is the number of members you can add, and nameBufferLength is the total length of all the names for those members.<br><br>Default values are 32 members and a 1024 byte name buffer (down from 128 members and an 8k name buffer)<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>CalcAuthoredOffset() has moved from crBoneData to crSkeletonData.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>CalcAuthoredOffset() has moved from crBoneData to crSkeletonData.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>rlStatsReader::Read() now takes an array of rlGuids instead of rlGamer*.<br>rlStatsReader::ReabByGamer() now takes an rlGuid& instead of an rlGamer*.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added netMessage::SetWritePos()<br>Added netMessage::MoveWritePos()<br>Added netMessage:GetWritePos()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>rmcDrawableBase::Draw now takes a const pointer to the atBitSet for enabled bones. Everything outside RAGE that derives and implements this function should be adjusted.</p>
+<!--END_BLOCK:API CHANGES-->

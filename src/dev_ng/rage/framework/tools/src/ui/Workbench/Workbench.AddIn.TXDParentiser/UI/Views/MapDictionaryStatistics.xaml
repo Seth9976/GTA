@@ -1,0 +1,192 @@
+﻿<UserControl x:Class="Workbench.AddIn.TXDParentiser.UI.Views.MapDictionaryStatistics"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:root="clr-namespace:Workbench.AddIn.TXDParentiser"
+             mc:Ignorable="d" 
+             d:DesignHeight="200" d:DesignWidth="300">
+
+    <!--<Border BorderThickness="1,0,1,1" BorderBrush="#828790" Background="Transparent" RenderOptions.EdgeMode="Aliased" RenderOptions.BitmapScalingMode="Fant">
+        <ScrollViewer CanContentScroll="True" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                
+                <Grid.Resources>
+                    <root:MapDictionaryToBooleanConverter x:Key="MapToBoolean"/>
+
+                    <Style TargetType="ScrollViewer" x:Key="LeftScrollViewer">
+                        <Setter Property="HorizontalContentAlignment" Value="Left" />
+                        <Setter Property="VerticalContentAlignment" Value="Top" />
+                        <Setter Property="VerticalScrollBarVisibility" Value="Visible" />
+                        <Setter Property="Padding" Value="4"/>
+                        <Setter Property="BorderThickness" Value="1"/>
+                        <Setter Property="BorderBrush">
+                            <Setter.Value>
+                                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                    <GradientStop Color="#FFA3AEB9" Offset="0"/>
+                                    <GradientStop Color="#FF8399A9" Offset="0.375"/>
+                                    <GradientStop Color="#FF718597" Offset="0.375"/>
+                                    <GradientStop Color="#FF617584" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Setter.Value>
+                        </Setter>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="ScrollViewer">
+                                    <Border BorderBrush="#828790" BorderThickness="1">
+                                        <Grid Background="Transparent">
+                                        
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="*"/>
+                                                <RowDefinition Height="Auto"/>
+                                            </Grid.RowDefinitions>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <ScrollContentPresenter x:Name="PART_ScrollContentPresenter" CanContentScroll="True"
+                                                      Cursor="{TemplateBinding Cursor}"
+                                                      Margin="{TemplateBinding Padding}"
+                                                      ContentTemplate="{TemplateBinding Content}"
+                                                      Grid.Column="1"/>
+
+                                            <Rectangle Grid.Column="1" Grid.Row="1" Fill="#FFE9EEF4"/>
+
+                                            <ScrollBar x:Name="PART_VerticalScrollBar" Width="18"
+                                                IsTabStop="False"
+                                                Visibility="{TemplateBinding ComputedVerticalScrollBarVisibility}"
+                                                Grid.Column="0" Grid.Row="0" Orientation="Vertical"
+                                                ViewportSize="{TemplateBinding ViewportHeight}"
+                                                Maximum="{TemplateBinding ScrollableHeight}"
+                                                Minimum="0"
+                                                Value="{TemplateBinding VerticalOffset}"
+                                                Margin="0,-1,-1,-1"/>
+
+                                            <ScrollBar x:Name="PART_HorizontalScrollBar" Visibility="Hidden"/>
+
+                                        </Grid>
+                                    </Border>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+
+
+                </Grid.Resources>
+            
+                <DockPanel Grid.Column="0" LastChildFill="True">
+                    <Label Content="Textures:" DockPanel.Dock="Top" FontSize="12" FontWeight="Bold"/>
+
+                        <Border BorderBrush="#828790" BorderThickness="0,1,1,0" RenderOptions.EdgeMode="Aliased" RenderOptions.BitmapScalingMode="Fant">
+                            <ItemsControl Name="Previews" DockPanel.Dock="Top" 
+                            ItemsSource="{Binding RelativeSource={RelativeSource AncestorType=UserControl, AncestorLevel=1}, Path=TexturePreviews, UpdateSourceTrigger=PropertyChanged}">
+                            </ItemsControl>
+                        </Border>
+                </DockPanel>
+
+                <DockPanel Grid.Column="1" LastChildFill="True">
+                    <Label Content="Statistics:" DockPanel.Dock="Top" FontSize="12" FontWeight="Bold"/>
+                
+                    <StackPanel Grid.Column="1" Orientation="Vertical" Margin="5,0,10,5">
+                    
+                        <StackPanel Grid.Column="1" Orientation="Horizontal">
+                            <Label Content="Name:"/>
+                            <TextBlock Margin="2,0,0,0" VerticalAlignment="Center" Text="{Binding Data, Path=Name}"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" Orientation="Horizontal">
+                            <Label Content="Original Size:"/>
+                            <TextBlock Margin="2,0,0,0" VerticalAlignment="Center">
+                                <TextBlock.Style>
+                                    <Style TargetType="{x:Type TextBlock}">
+                                        <Setter Property="Text" Value=""/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType={x:Type UserControl}, AncestorLevel=1}, Path=CorrectSource, UpdateSourceTrigger=PropertyChanged}" Value="True">
+                                                <Setter Property="Text" Value="{Binding RelativeSource={RelativeSource AncestorType={x:Type UserControl}, AncestorLevel=1}, Path=Source.OriginalSize, UpdateSourceTrigger=PropertyChanged}"/>
+                                            </DataTrigger>  
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                            <TextBlock Margin="2,0,0,0" Text="KB" VerticalAlignment="Center"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" Orientation="Horizontal">
+                            <Label Content="Current Size:"/>
+                            <TextBlock Margin="2,0,0,0" VerticalAlignment="Center">
+                                <TextBlock.Style>
+                                    <Style TargetType="{x:Type TextBlock}">
+                                        <Setter Property="Text" Value=""/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType={x:Type UserControl}, AncestorLevel=1}, Path=CorrectSource, UpdateSourceTrigger=PropertyChanged}" Value="True">
+                                                <Setter Property="Text" Value="{Binding RelativeSource={RelativeSource AncestorType={x:Type UserControl}, AncestorLevel=1}, Path=Source.CurrentSize}"/>
+                                            </DataTrigger>  
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                            <TextBlock Margin="2,0,0,0" Text="KB" VerticalAlignment="Center"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" Orientation="Horizontal">
+                            <Label Content="Saving Through Promotion:"/>
+                            <TextBlock Margin="2,0,0,0" VerticalAlignment="Center">
+                                <TextBlock.Style>
+                                    <Style TargetType="{x:Type TextBlock}">
+                                        <Setter Property="Text" Value=""/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType={x:Type UserControl}, AncestorLevel=1}, Path=CorrectSource, UpdateSourceTrigger=PropertyChanged}" Value="True">
+                                                <Setter Property="Text" Value="{Binding RelativeSource={RelativeSource AncestorType={x:Type UserControl}, AncestorLevel=1}, Path=Source.SavingSize}"/>
+                                            </DataTrigger>  
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                            <TextBlock Margin="2,0,0,0" Text="KB" VerticalAlignment="Center"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" Orientation="Horizontal">
+                            <Label Content="Original Texture Count:"/>
+                            <TextBlock Margin="2,0,0,0" VerticalAlignment="Center">
+                                <TextBlock.Style>
+                                    <Style TargetType="{x:Type TextBlock}">
+                                        <Setter Property="Text" Value=""/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType={x:Type UserControl}, AncestorLevel=1}, Path=CorrectSource, UpdateSourceTrigger=PropertyChanged}" Value="True">
+                                                <Setter Property="Text" Value="{Binding RelativeSource={RelativeSource AncestorType={x:Type UserControl}, AncestorLevel=1}, Path=Source.Model.TextureCount}"/>
+                                            </DataTrigger>  
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" Orientation="Horizontal">
+                            <Label Content="Promoted Texture Count:"/>
+                            <TextBlock Margin="2,0,0,0" VerticalAlignment="Center">
+                                <TextBlock.Style>
+                                    <Style TargetType="{x:Type TextBlock}">
+                                        <Setter Property="Text" Value=""/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType={x:Type UserControl}, AncestorLevel=1}, Path=CorrectSource, UpdateSourceTrigger=PropertyChanged}" Value="True">
+                                                <Setter Property="Text" Value="{Binding RelativeSource={RelativeSource AncestorType={x:Type UserControl}, AncestorLevel=1}, Path=Source.PromotedTextureCount}"/>
+                                            </DataTrigger>  
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </StackPanel>
+
+                    </StackPanel>
+                </DockPanel>
+
+            </Grid>
+        </ScrollViewer>
+    </Border>-->
+</UserControl>

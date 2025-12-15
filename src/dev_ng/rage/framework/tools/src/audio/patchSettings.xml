@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8" ?> 
+<PatchSettings>
+	
+	<PatchServer host="10.11.23.98" port="22050"/>
+	
+	<PatchGroup name="Ali">
+		<Patch name="Amp Output"		patch="ALI_AMP_OUT"/>
+	</PatchGroup>
+	<PatchGroup name="George">
+		<Patch name="Xenon"		patch="GEORGE_XENON"/>
+		<Patch name="PS3"		patch="GEORGE_PS3"/>
+		<Patch name="PC"		patch="GEORGE_PC"/>	
+	</PatchGroup>
+	<PatchGroup name="Matt">
+		<Patch name="Amp Output"		patch="MATT_AMP_OUT"/>
+	</PatchGroup>
+	<PatchGroup name="Erika">
+		<Patch name="PC"		patch="ERIKA_PC"/>
+		<Patch name="Xenon" patch="ERIKA_XENON"/>
+	</PatchGroup>
+	<PatchGroup name="E1">
+		<Patch name="PC"		patch="E1_PC"/>
+		<Patch name="Xenon" patch="E1_XENON"/>
+	</PatchGroup>
+	<PatchGroup name="Colin">
+		<Patch name="Xenon"		patch="COLIN_XENON"/>
+		<Patch name="PS3"		patch="COLIN_PS3"/>
+		<Patch name="PC"		patch="COLIN_PC"/>	
+	</PatchGroup>
+
+	<PortMap>
+		<InputPort name="COLIN_PC"		port="1"/>
+		<InputPort name="COLIN_XENON"		port="2"/>
+		<InputPort name="COLIN_PS3"		port="3"/>
+		<InputPort name="GEORGE_PC"	port="4"/>
+		<InputPort name="GEORGE_XENON"		port="5"/>
+		<InputPort name="GEORGE_PS3"		port="6"/>
+		<InputPort name="ERIKA_PC"	port="7"/>
+		<InputPort name="ERIKA_XENON"		port="8"/>
+		<InputPort name="ALI_AMP_OUT"		port="9"/>
+		<InputPort name="MATT_AMP_OUT"	port="10"/>
+		<InputPort name="E1_XENON" 		port="11"/>
+		<InputPort name="E1_PC" 		port="12"/>
+		
+
+		<OutputPort name="COLIN_AMP"		port="1"/>
+		<OutputPort name="GEORGE_AMP"	port="2"/>
+		<OutputPort name="ERIKA_AMP"		port="3"/>
+		<OutputPort name="ALI_AMP"	port="4"/>
+		<OutputPort name="MATT_AMP"	port="5"/>
+		<OutputPort name="E1_AMP"	port="6"/>
+	</PortMap>
+	
+	<OutputMap>
+		
+		<Output host="EDIW-AMACGRE1">
+			<OutputPort name="ALI_AMP" displayName="My Amp"/>
+		</Output>
+		
+		<Output host="EDIW-GEWILLIA">
+			<Patch name="Xenon"		patch="GEORGE_XENON"/>
+			<Patch name="PS3"		patch="GEORGE_PS3"/>
+			<Patch name="PC"		patch="GEORGE_PC"/>
+			<OutputPort name="GEORGE_AMP" displayName="My Amp"/>
+		</Output>
+		
+		<Output host="EDIW-MSMITH">
+			<OutputPort name="MATT_AMP" displayName="My Amp"/>
+		</Output>
+		
+		<Output host="EDIW-AUDIOPC">
+			<Patch name="PC" patch="E1_PC"/>
+			<Patch name="Xenon" patch="E1_XENON"/>
+			<OutputPort name="E1_AMP" displayName="My Amp"/>
+		</Output>
+		
+		<Output host="EDIW-EBIRSE">
+			<Patch name="PC"		patch="ERIKA_PC"/>
+			<Patch name="Xenon"		patch="ERIKA_XENON"/>			
+			<OutputPort name="ERIKA_AMP" displayName="My Amp"/>
+		</Output>
+		
+		<Output host="EDIW-CWALDER">
+			<Patch name="Xenon"		patch="COLIN_XENON"/>
+			<Patch name="PS3"		patch="COLIN_PS3"/>
+			<Patch name="PC"		patch="COLIN_PC"/>
+			<OutputPort name="COLIN_AMP" displayName="My Amp"/>
+		</Output>
+		
+	</OutputMap>
+	
+</PatchSettings>

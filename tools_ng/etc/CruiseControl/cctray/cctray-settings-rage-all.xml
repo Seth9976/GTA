@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Projects>
+    <Project serverUrl="tcp://ediw-cc-8:21234/CruiseManager.rem" projectName="Rage Tools Dev" showProject="true" />
+    <Project serverUrl="tcp://ediw-cc-8:21234/CruiseManager.rem" projectName="Rage Tools Dev Clean" showProject="false" />
+    <Project serverUrl="tcp://ediw-cc-8:21234/CruiseManager.rem" projectName="Rage Tools Release" showProject="true" />
+    <Project serverUrl="tcp://ediw-cc-8:21234/CruiseManager.rem" projectName="Rage Tools Release Clean" showProject="false" />
+    <Project serverUrl="tcp://ediw-cc-8:21234/CruiseManager.rem" projectName="Rage Maya Tools Dev" showProject="true" />
+    <Project serverUrl="tcp://ediw-cc-8:21234/CruiseManager.rem" projectName="Rage Maya Tools Dev Clean" showProject="false" />
+    <Project serverUrl="tcp://ediw-cc-8:21234/CruiseManager.rem" projectName="Rage Maya Tools Release" showProject="true" />
+    <Project serverUrl="tcp://ediw-cc-8:21234/CruiseManager.rem" projectName="Rage Maya Tools Release Clean" showProject="false" />
+    <Project serverUrl="tcp://ediw-cc-8:21234/CruiseManager.rem" projectName="Rage Samples Dev" showProject="true" />
+    <Project serverUrl="tcp://ediw-cc-8:21234/CruiseManager.rem" projectName="Rage Samples Dev Clean" showProject="false" />
+    <Project serverUrl="tcp://ediw-cc-8:21234/CruiseManager.rem" projectName="Rage Samples Release" showProject="true" />
+    <Project serverUrl="tcp://ediw-cc-8:21234/CruiseManager.rem" projectName="Rage Samples Release Clean" showProject="false" />
+    <Project serverUrl="tcp://ediw-cc-8:21234/CruiseManager.rem" projectName="Rage PS3 Dev" showProject="true" />
+    <Project serverUrl="tcp://ediw-cc-8:21234/CruiseManager.rem" projectName="Rage PS3 Dev Clean" showProject="false" />
+    <Project serverUrl="tcp://ediw-cc-8:21234/CruiseManager.rem" projectName="Rage PS3 Release" showProject="true" />
+    <Project serverUrl="tcp://ediw-cc-8:21234/CruiseManager.rem" projectName="Rage PS3 Release Clean" showProject="false" />
+    <Project serverUrl="tcp://ediw-cc-8:21234/CruiseManager.rem" projectName="Rage All Dev" showProject="true" />
+  </Projects>
+  <PollPeriodSeconds>5</PollPeriodSeconds>
+  <BuildTransitionNotification showBalloon="false" showBalloonOnRogueBuild="false" rogueBuildSeconds="120" rogueBuildNotificationIntervalMinutes="5" minimumNotificationLevel="Info">
+    <Sound />
+    <BalloonMessages>
+      <BrokenBuildMessage>
+        <Caption>Broken build</Caption>
+        <Message>Recent checkins have broken the build</Message>
+      </BrokenBuildMessage>
+      <FixedBuildMessage>
+        <Caption>Fixed build</Caption>
+        <Message>Recent checkins have fixed the build</Message>
+      </FixedBuildMessage>
+      <StillFailingBuildMessage>
+        <Caption>Build still failing</Caption>
+        <Message>The build is still broken...</Message>
+      </StillFailingBuildMessage>
+      <StillSuccessfulBuildMessage>
+        <Caption>Build successful</Caption>
+        <Message>Yet another successful build!</Message>
+      </StillSuccessfulBuildMessage>
+      <RogueBuildMessage>
+        <Caption>Rogue build</Caption>
+        <Message>The build is overdue and may have gone rogue.</Message>
+      </RogueBuildMessage>
+    </BalloonMessages>
+  </BuildTransitionNotification>
+  <TrayIconDoubleClickAction>ShowStatusWindow</TrayIconDoubleClickAction>
+  <Icons />
+  <X10>
+    <Enabled>false</Enabled>
+    <ComPort>COM1</ComPort>
+    <DeviceType>CM17A</DeviceType>
+    <HouseCode>A</HouseCode>
+    <SuccessUnitCode>1</SuccessUnitCode>
+    <FailureUnitCode>2</FailureUnitCode>
+    <StartTime>01:00:00.0000000-08:00</StartTime>
+    <EndTime>09:00:00.0000000-08:00</EndTime>
+    <ActiveDays>
+      <boolean>false</boolean>
+      <boolean>true</boolean>
+      <boolean>true</boolean>
+      <boolean>true</boolean>
+      <boolean>true</boolean>
+      <boolean>true</boolean>
+      <boolean>false</boolean>
+    </ActiveDays>
+  </X10>
+  <Speech>
+    <Enabled>false</Enabled>
+    <SpeakBuildStarted>true</SpeakBuildStarted>
+    <SpeakBuildResults>true</SpeakBuildResults>
+  </Speech>
+  <AlwaysOnTop>false</AlwaysOnTop>
+  <ShowInTaskbar>false</ShowInTaskbar>
+  <FixUserName />
+</Configuration>

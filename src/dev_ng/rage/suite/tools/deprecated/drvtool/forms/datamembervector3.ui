@@ -1,0 +1,246 @@
+<!DOCTYPE UI><UI version="3.1" stdsetdef="1">
+<class>DataMemberVector3</class>
+<widget class="QWidget">
+    <property name="name">
+        <cstring>DataMemberVector3</cstring>
+    </property>
+    <property name="geometry">
+        <rect>
+            <x>0</x>
+            <y>0</y>
+            <width>594</width>
+            <height>25</height>
+        </rect>
+    </property>
+    <property name="sizePolicy">
+        <sizepolicy>
+            <hsizetype>7</hsizetype>
+            <vsizetype>0</vsizetype>
+            <horstretch>10</horstretch>
+            <verstretch>0</verstretch>
+        </sizepolicy>
+    </property>
+    <property name="minimumSize">
+        <size>
+            <width>50</width>
+            <height>25</height>
+        </size>
+    </property>
+    <property name="maximumSize">
+        <size>
+            <width>32767</width>
+            <height>25</height>
+        </size>
+    </property>
+    <property name="caption">
+        <string>DataMemberVector3</string>
+    </property>
+    <grid>
+        <property name="name">
+            <cstring>unnamed</cstring>
+        </property>
+        <property name="margin">
+            <number>0</number>
+        </property>
+        <property name="spacing">
+            <number>5</number>
+        </property>
+        <widget class="QLineEdit" row="0" column="3">
+            <property name="name">
+                <cstring>lineEdit3</cstring>
+            </property>
+            <property name="minimumSize">
+                <size>
+                    <width>20</width>
+                    <height>20</height>
+                </size>
+            </property>
+            <property name="maximumSize">
+                <size>
+                    <width>32767</width>
+                    <height>20</height>
+                </size>
+            </property>
+            <property name="frameShape">
+                <enum>LineEditPanel</enum>
+            </property>
+            <property name="frameShadow">
+                <enum>Sunken</enum>
+            </property>
+            <property name="alignment">
+                <set>AlignRight</set>
+            </property>
+        </widget>
+        <widget class="QLineEdit" row="0" column="2">
+            <property name="name">
+                <cstring>lineEdit2</cstring>
+            </property>
+            <property name="minimumSize">
+                <size>
+                    <width>20</width>
+                    <height>20</height>
+                </size>
+            </property>
+            <property name="maximumSize">
+                <size>
+                    <width>32767</width>
+                    <height>20</height>
+                </size>
+            </property>
+            <property name="frameShape">
+                <enum>LineEditPanel</enum>
+            </property>
+            <property name="frameShadow">
+                <enum>Sunken</enum>
+            </property>
+            <property name="alignment">
+                <set>AlignRight</set>
+            </property>
+        </widget>
+        <widget class="QLabel" row="0" column="0">
+            <property name="name">
+                <cstring>DataMemberName</cstring>
+            </property>
+            <property name="sizePolicy">
+                <sizepolicy>
+                    <hsizetype>4</hsizetype>
+                    <vsizetype>5</vsizetype>
+                    <horstretch>0</horstretch>
+                    <verstretch>0</verstretch>
+                </sizepolicy>
+            </property>
+            <property name="minimumSize">
+                <size>
+                    <width>120</width>
+                    <height>20</height>
+                </size>
+            </property>
+            <property name="maximumSize">
+                <size>
+                    <width>120</width>
+                    <height>20</height>
+                </size>
+            </property>
+            <property name="text">
+                <string>DataMemberName</string>
+            </property>
+            <property name="alignment">
+                <set>AlignVCenter|AlignRight</set>
+            </property>
+        </widget>
+        <widget class="QLineEdit" row="0" column="1">
+            <property name="name">
+                <cstring>lineEdit1</cstring>
+            </property>
+            <property name="minimumSize">
+                <size>
+                    <width>20</width>
+                    <height>20</height>
+                </size>
+            </property>
+            <property name="maximumSize">
+                <size>
+                    <width>32767</width>
+                    <height>20</height>
+                </size>
+            </property>
+            <property name="frameShape">
+                <enum>LineEditPanel</enum>
+            </property>
+            <property name="frameShadow">
+                <enum>Sunken</enum>
+            </property>
+            <property name="frame">
+                <bool>true</bool>
+            </property>
+            <property name="alignment">
+                <set>AlignRight</set>
+            </property>
+        </widget>
+        <spacer row="0" column="5">
+            <property name="name">
+                <cstring>spacer9_2</cstring>
+            </property>
+            <property name="orientation">
+                <enum>Horizontal</enum>
+            </property>
+            <property name="sizeType">
+                <enum>Fixed</enum>
+            </property>
+            <property name="sizeHint">
+                <size>
+                    <width>16</width>
+                    <height>20</height>
+                </size>
+            </property>
+        </spacer>
+    </grid>
+</widget>
+<connections>
+    <connection>
+        <sender>lineEdit1</sender>
+        <signal>lostFocus()</signal>
+        <receiver>DataMemberVector3</receiver>
+        <slot>onLostFocusX()</slot>
+    </connection>
+    <connection>
+        <sender>lineEdit1</sender>
+        <signal>returnPressed()</signal>
+        <receiver>DataMemberVector3</receiver>
+        <slot>onReturnPressedX()</slot>
+    </connection>
+    <connection>
+        <sender>lineEdit2</sender>
+        <signal>lostFocus()</signal>
+        <receiver>DataMemberVector3</receiver>
+        <slot>onLostFocusY()</slot>
+    </connection>
+    <connection>
+        <sender>lineEdit2</sender>
+        <signal>returnPressed()</signal>
+        <receiver>DataMemberVector3</receiver>
+        <slot>onReturnPressedY()</slot>
+    </connection>
+    <connection>
+        <sender>lineEdit3</sender>
+        <signal>lostFocus()</signal>
+        <receiver>DataMemberVector3</receiver>
+        <slot>onLostFocusZ()</slot>
+    </connection>
+    <connection>
+        <sender>lineEdit3</sender>
+        <signal>returnPressed()</signal>
+        <receiver>DataMemberVector3</receiver>
+        <slot>onReturnPressedZ()</slot>
+    </connection>
+</connections>
+<tabstops>
+    <tabstop>lineEdit1</tabstop>
+    <tabstop>lineEdit2</tabstop>
+    <tabstop>lineEdit3</tabstop>
+</tabstops>
+<includes>
+    <include location="local" impldecl="in declaration">../allActionTree.h</include>
+</includes>
+<variables>
+    <variable>int layoutReady;</variable>
+</variables>
+<signals>
+    <signal>updated()</signal>
+</signals>
+<slots>
+    <slot>onLostFocusX()</slot>
+    <slot>onReturnPressedX()</slot>
+    <slot>onLostFocusY()</slot>
+    <slot>onReturnPressedY()</slot>
+    <slot>onLostFocusZ()</slot>
+    <slot>onReturnPressedZ()</slot>
+</slots>
+<functions>
+    <function access="protected" specifier="pure virtual">setValueX()</function>
+    <function access="protected" specifier="pure virtual">setValueY()</function>
+    <function access="protected" specifier="pure virtual">setValueZ()</function>
+</functions>
+<pixmapinproject/>
+<layoutdefaults spacing="6" margin="11"/>
+</UI>

@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<hibernate-mapping assembly="RSG.Statistics.Domain" namespace="RSG.Statistics.Domain.Entities.GameAssetStats" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="WeaponPlatformStat">
+    <!-- EntityBase Properties -->
+    <id name="Id" generator="native" />
+    <property name="CreatedOn" not-null="true" />
+
+    <!-- WeaponPlatformStat Properties -->
+    <property name="PhysicalSize" not-null="true" />
+    <property name="VirtualSize" not-null="true" />
+
+    <many-to-one name="WeaponStat" column="WeaponStatId" not-null="true" />
+    <many-to-one name="Platform" column="PlatformId" not-null="true" />
+  </class>
+</hibernate-mapping>

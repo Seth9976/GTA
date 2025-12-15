@@ -1,0 +1,797 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR188 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.2900.2912" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Michael Erickson<BR><B>Sent:</B> Thursday, August 03, 2006 
+5:57 PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> 
+RAGE - WR188 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P><FONT face="Times New Roman">RAGE users,</FONT> </P>
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the WR188 release of RAGE.&nbsp; 
+</FONT><BR><FONT face="Times New Roman" color=#000000>This list is intended to 
+capture changes that end-users of Rage should be aware of – e.g. changes to 
+</FONT><BR><FONT face="Times New Roman" color=#000000>API, functionality, module 
+structure, resource versions, command-lines, code semantics, supported 
+external</FONT><FONT face=Arial color=#0000ff size=2></FONT> <FONT 
+face="Times New Roman" color=#000000>tools, etc.&nbsp; </FONT></P>
+<P><FONT face=Tahoma 
+size=2>_____________________________________________<BR></FONT><BR><B><FONT 
+face=Arial color=#0000ff>Miscellaneous</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(system)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Reworked the PS3 task system to use a 
+    single looping job chain, should eliminate a lot of the job startup / 
+    shutdown overhead and also eliminates the 16 task limit in the system. The 
+    task limit is now arbitrarily set to 128 in flight at once; each job header 
+    is now 128 bytes instead of 256 (this can be changed back if people start 
+    seeing assertion failures relating to userSize) so that our overhead is 16k 
+    instead of 64k.</FONT> 
+    <LI><FONT face="Times New Roman">I also had to raise the usleep timeout from 
+    10us to 100us to avoid hammering the bus so much during waits that the 
+    system would hang. This could use some improvement.</FONT> 
+    <LI><FONT face="Times New Roman">There is also a single looping job buffer 
+    that is 8k long (1023 job slots). This is currently intentionally 
+    significantly larger than the number of total tasks because it isn't a true 
+    proper FIFO -- in particular, you could in theory overwrite a job's entry 
+    before it ever managed to launch (overwriting it after it's already 
+    in-flight is fine) which would cause that task to never finish (because it 
+    never started) but I can't even invent a situation where that could happen 
+    in practice.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(data)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added swapper support for 64bit types. 
+    Resource header is now 64 bits per entry instead of 32 bits per entry on 
+    64bit operating systems.</FONT> 
+    <LI><FONT face="Times New Roman">Note that I don't intend to ever support 
+    generating offline resources for a platform with a different pointer size. A 
+    64bit resource compiler will always target a 64bit OS.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(bin) Added new rag binaries that will catch 
+  AbandonedMutexExceptions on startup</FONT> 
+  <LI><FONT face="Times New Roman">(bin) new exes/dlls of RAG with the force 
+  output prefrence option.</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tester / samples / vewiers</FONT></B> 
+<UL>
+  <LI><FONT 
+  face="Times New Roman">(base\samples\sample_audio/sample_audio_console.sln) - 
+  See Audio</FONT> 
+  <LI><FONT 
+  face="Times New Roman">(suite\tools\demeshtools\demesh_add_skirt.sln) - See 
+  Terrain</FONT> 
+  <LI><FONT face="Times New Roman">(rageRegistrySetter) Added options to just 
+  refresh the world and to skip refreshing the world at all.</FONT> 
+  <LI><FONT face="Times New Roman">(grass)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Made the grass 
+    pgStreamable-resourcable</FONT> 
+    <LI><FONT face="Times New Roman">Grass evict widget reloads all 
+    fields</FONT> 
+    <LI><FONT face="Times New Roman">You can paint over channel maps by deleting 
+    the #sg resource and evicting grass.</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tools</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(rstMaxMtl) added numerous additions to the 
+  rage viewport to make it easier to navigate (fov change, help text, zoom 
+  extents, movements scaled to size of object)</FONT> 
+  <LI><FONT face="Times New Roman">(rageShaderMaya)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Fixed a few bug with the Maya render 
+    displaying black on certain faces.</FONT> 
+    <LI><FONT face="Times New Roman">Added some new features -</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Added a new command -shine (0.0 - 1.0) to 
+      control the level of specularity.</FONT> 
+      <LI><FONT face="Times New Roman">Improved the UV set selection. Made it 
+      more user friendly.</FONT> 
+      <LI><FONT face="Times New Roman">Optimized the code that adds variables to 
+      Maya.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(rageMayaVertexColourDetector) A new tool to 
+  detect badly coloured vertices that cause problems with ambient 
+  occlusion.</FONT> 
+  <LI><FONT face="Times New Roman">(rexGeneric) Adding a check in the mesh 
+  combiner for an instance attribute named "nocombine". If this attribute is set 
+  on either of the input meshes they will not be combined. The motivation for 
+  adding this was to allow for excluding individual meshes from the mesh combine 
+  process (i.e. environmental cloth pieces etc..)</FONT> 
+  <LI><FONT face="Times New Roman">(rmportal)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">The debug draw functions now take an 
+    additional parameter: The 3D offset of the visualization. This always used 
+    to be the center of the shaft, but with the option to draw individual shafts 
+    on top, this value is necessary.</FONT> 
+    <LI><FONT face="Times New Roman">There is a wrapper in rmpWorld::DebugDraw 
+    that takes the shaft's center so existing code won't break.</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Calls to rmpOctree::DebugDraw require an 
+      additional parameter - the 3D offset (which used to be the shaft's 
+      offset).</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(rageVersionControl, Properties)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">A library to help unify all the various 
+    version control systems in use through out Rockstar.</FONT> 
+    <LI><FONT face="Times New Roman">Ideally to use this version control library 
+    people should only need to make calls to functions within 
+    rageSimpleVersionControl.cs</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>ATL</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(atl) pad header out to 16-bytes. This was 
+  probably the cause of the rare allocation assert in the contactMgr::setupstuff 
+  in RDR2.</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Vector</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(vector) Added alternative definitions of 
+  Vector3::Vector3Param and Vector3::Vector3Ref, called Vector3::Param and 
+  Vector3::Ref respectively. I don't know if I felt sorry for my poor parameter 
+  lists getting shoved off the side of my screen, or if it was the sheer 
+  redudancy of the original names, but they rubbed me the wrong way.</FONT> 
+  <LI><FONT face="Times New Roman">(vector) Added Serialize method to 
+  MatrixMN</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Graphics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(grcore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Suggestion from Mark Robinson: 
+    grcState::Set... functions now implicitly update "default state" for the 
+    effect framework as well; this causes shaders to basically reset to last 
+    known grcState instead of default effect state, which seems more intuitive 
+    and useful.</FONT> 
+    <LI><FONT face="Times New Roman">The grcEffect::SetDefaultState functions 
+    will be deprecated soon because they're no longer necessary.</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">grcState::Set... functions now implicitly 
+      update "default state" for the effect framework as well; this causes 
+      shaders to basically reset to last known grcState instead of default 
+      effect state, which seems more intuitive and useful.</FONT> 
+      <LI><FONT face="Times New Roman">The grcEffect::SetDefaultState functions 
+      will be deprecated soon because they're no longer necessary.</FONT> 
+    </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(rmlighting) Added function that can be used 
+  by command buffer graphics state callbacks. These must be called when 
+  recording command buffers for objects that are rendered into the shadow 
+  map.</FONT> 
+  <LI><FONT face="Times New Roman">(grshadowmap)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Don't allocate backing store for the depth 
+    buffer used during shadow collection. (Saves 3.5 megs of system memory on 
+    the 360)</FONT> 
+    <LI><FONT face="Times New Roman">Added optional grcResolveFlags parameter to 
+    CShadowCollector::UnlockShadowCollector() to take advantage of the free 
+    clear available on the 360 during resolves</FONT> 
+    <LI><FONT face="Times New Roman">Added code to check if predicted tiling is 
+    active when CShadowCollector::LockShadowCollector() is called. if so, just 
+    render to the active rendertarget for tiling, and resolve using a tiling 
+    aware GRCDEVICE.SaveBackBuffer() call in UnlockShadowCollector(). This lets 
+    the game app leave the depth buffer in tact for a free z prepass.</FONT> 
+    <LI><FONT face="Times New Roman">Bumped WR185-SANDIEGO-MC4 tags to pick up 
+    these changes</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Added optional grcResolveFlags parameter 
+      to CShadowCollector::UnlockShadowCollector() to take advantage of the free 
+      clear available on the 360 during resolves</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(grcore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Changed command buffers to be allocated 
+    from a special heap set up by InitClass. This avoids an annoying assertion, 
+    and also probably prevents a lot of fragmentation in the main Xenon physical 
+    heap (which is generally used for resource streaming and has relatively 
+    large allocation sizes otherwise).</FONT> 
+    <LI><FONT face="Times New Roman">NOTE that the default command buffer heap 
+    size is pretty small (to avoid wasting memory for people not using command 
+    buffers). Also, since the heap is totally private right now it will spew an 
+    error on every 25th allocation failure so you can tell if your command 
+    buffer heap is too small.</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">// PURPOSE: Initialize the class; create 
+      the window if necessary and attach the Direct3D device to it.<BR>// NOTES: 
+      On Xenon, grcCommandBufferHeapSize and grcCommandBufferHeapNodes should be 
+      initialized to<BR>// the amount of memory you want to allocate for command 
+      buffers (in bytes), and the total<BR>// number of command buffers you 
+      expect to have in use at once. This gets allocated from the<BR>// XTL 
+      heap, so adjust your memory reservations accordingly. It defaults to a 
+      small number<BR>// (only 64k) so if your application is actively using 
+      command buffers it will want to raise<BR>// the value.<BR>grcEntry void 
+      InitClass(bool inWindow, bool topMost=false);</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(grcore) On unoptimized Xenon builds, work 
+  around an annoying assertion by allocating memory for command buffers via 
+  XPhysicalAlloc/Free directly. This uses the D3D heap instead of our resource 
+  streaming heap, so overhead should be modified accordingly. Also, D3D 
+  typically allocates with 4k granularity so it makes much poorer utilization of 
+  memory than we do.</FONT> 
+  <LI><FONT face="Times New Roman">(grcore, grmodel, rmcore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Made interface to byte swap the contents of 
+    an index buffer and vertex buffer.</FONT> 
+    <LI><FONT face="Times New Roman">Right now these are compiled for __WIN32PC 
+    builds only</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(changes to grcDraw2dText)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Modified the dialog box for asserts to be 
+    just an ok dialog when the command line -noquits is enabled. This prevents 
+    the accidental exiting of a program.</FONT> 
+    <LI><FONT face="Times New Roman">Fixed grcDraw2dText for non-batch mode to 
+    set the color of the text non-destructively. Doesn't change the internal 
+    font color, rather uses the altnerate draw funcitons which allows the 
+    passing in of the color. This makes it more inline with the behavior of the 
+    batch mode impl.</FONT> 
+    <LI><FONT face="Times New Roman">ekg now sets the font color it wants to 
+    use. Now that grcDraw2dText actually uses the color component for non-batch 
+    drawing. If this turns out to be a headache we can revert it back to default 
+    white but this would result in 2 different beahvior for batch/non-batch 
+    modes.</FONT> 
+    <LI><FONT face="Times New Roman">As per Freds suggestion changed drawtext to 
+    be non-invaisve to the font it operates on. As well as fixed the anoying 
+    issue with the ekg and the font color.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(rmcore) Added function 
+  rmcLodGroup::TransformCullInfo() for tool purposes. This is meant to take lod 
+  group information that is model space and put it into world space.</FONT> 
+  <LI><FONT face="Times New Roman">(shaders) Shaders which allow for a huge 
+  textures to be created from texture tiles. Allows for pseudo resolutions of 
+  million by million pixels. Also rough surface is a shader specific to 
+  rendering bump surfaces with self shadowing and ambient occulsion.</FONT> 
+  <LI><FONT face="Times New Roman">(shaders) Moon color now controls the bright 
+  side of the moon (instead of a bias across the board)</FONT> 
+  <LI><FONT face="Times New Roman">(rageShaderMaterial)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added a new feature.</FONT> 
+    <LI><FONT face="Times New Roman">If you pass "same" as the ui name it will 
+    inherit the ui name from the variable name. This was done to make some 
+    macros work for HLSL.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(shaders) Added new gLightDirection globals 
+  to list</FONT> 
+  <LI><FONT face="Times New Roman">(rmlighting)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added some additional depth-related render 
+    states when setting the command buffer state for the shadow pass.</FONT> 
+    <LI><FONT face="Times New Roman">It doesn't make sense, but apparently the 
+    depth-related flags are combined with the depth bias, so we were trashing 
+    them as we set the depth bias. This should fix problems with objects not 
+    rendering when using the shadow system with command buffers.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(shaders) Added more functions for simple 
+  parrallex which does seem to be the best option for games.</FONT> 
+  <LI><FONT face="Times New Roman">(grshadowmap) Added ability for shadow 
+  collector to use 16 bit format thus speeding up resolve. Also shadow collector 
+  is allocated differently so that it can be used as a z pre pass for our 
+  samples</FONT> 
+  <LI><FONT face="Times New Roman">(shaders)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">rage_megatexture.fxh is a combination of 
+    functions to allow megatextures to be used. A megatexture is a combination 
+    of three textures, one channel map which selects which tile to use and two 
+    texture atlas's which store color, height and normal information. It allows 
+    for a mesh to have a texture of a logical resolution of a million by 
+    million.</FONT> 
+    <LI><FONT face="Times New Roman">rage_megatexture.fx is a shader for using 
+    the megatexture on terrain. Which displays how it can be used to with 
+    selfshadowing bumps and ambient occlusion to get highly relealistic 
+    terrain.</FONT> 
+    <LI><FONT face="Times New Roman">An example of this shall be shown in the 
+    next release in the wilderness demo.</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>RAG and Bank</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(rag)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added prefrence in file menu under 
+    File-&gt;Preferences. </FONT>
+    <LI><FONT face="Times New Roman">Added toggleable preference for dumping 
+    output on exit ( this will cause RAG to always dump the output on exit. ) 
+    This pref is stored with the rest of the RAG prefs and will be restored upon 
+    running rag. By default this pref is off.</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>AI</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(ainavigation)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Changed 
+    navObstacleManager::AddPersonalObstacles() and RemovePersonalObstacles() to 
+    take a const navObstacleList&amp; instead of a const 
+    navActorCapabilities&amp;.</FONT> 
+    <LI><FONT face="Times New Roman">Made the query handlers in navLevelSimple 
+    use navQueryWithObstacleList::m_ObstacleList instead of 
+    navActorCapabilities::m_PersonalObstacles.</FONT> 
+    <LI><FONT face="Times New Roman">Uncommented the DEPRECATED before some 
+    wrapper functions in navObstacleManager.</FONT> 
+    <LI><FONT face="Times New Roman">Uncommented the DEPRECATED before some 
+    wrapper functions in navLevel.</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Users of 
+      navActorCapabilities::SetPersonalObstacles() need to switch to pass in 
+      these obstacles through navQueryWithObstacleList::m_ObstacleList 
+      instead.</FONT> 
+      <LI><FONT face="Times New Roman">Users of functions in navObstacleManager 
+      and navLevel which take an atDNode&lt;navObstacle*&gt;&amp; should switch 
+      to just pass in a navObstacle&amp;, and remove their 
+      atDNode&lt;navObstacle*&gt; as it's no longer needed. The wrapper 
+      functions still exist and should work, besides from that the compiler may 
+      protest due to the DEPRECATED macro.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(aiveh) Added additional info to ai tuning 
+  data collection.</FONT> 
+  <LI><FONT face="Times New Roman">(aicover)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Extended bhHotspotContext so that it 
+    contains a navObstacleList, containing personal obstacles or constraints to 
+    consider for this cover/hotspot-finding actor.</FONT> 
+    <LI><FONT face="Times New Roman">Made bhCombatCoverFinder use the obstacle 
+    list, by passing it on to the navQueryQuickestPath. For now, this is the 
+    only thing it's used for, but I would much like to test potential 
+    cover/hotspot locations against the obstacles in this list at an earlier 
+    point, to avoid wasting visibility probes on points we won't have any chance 
+    to get to anyway, or be starved from finding the points we are interested in 
+    by testing a bunch of invalid points.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(ainavigation) Added a subclass of navQuery, 
+  called navQueryWithObstacleList. This provides a navObstacleList to which the 
+  user can add references to navObstacle objects that will only affect that 
+  query. Made navQueryPath (and indirectly its subclasses) and 
+  navQueryFindValidActorPos derive from navQueryWithObstacleList. More code will 
+  be committed shortly to actually make use of it.</FONT> 
+  <LI><FONT face="Times New Roman">(ainavigation) Added a class 
+  navObstacleListNodePool which derives from 
+  aiRefListNodePool&lt;navObstacle&gt; without doing anything else. This just 
+  makes it appear more consistent with navObstacleList and 
+  navObstacleListIterator for the user, and makes it easier to forward declare 
+  than the template would.</FONT> 
+  <LI><FONT face="Times New Roman">(ainavigation) Added new classes 
+  navObstacleList and navObstacleListIterator, that don't do much except serving 
+  as forward-declarable typedefs for the list templates I added in 
+  'aicore/reflist.h'.</FONT> 
+  <LI><FONT face="Times New Roman">(aicore) Added a set of templates that 
+  implement lists which reference other objects, where the objects can be in 
+  many lists at any time. It's currently a single-linked list where the nodes 
+  are taken from a preallocated pool (though it's using atDynaPool which should 
+  be able to increase in size if the preallocation is insufficient). These lists 
+  can be copied, and the objects themselves are reference-counted. Both the 
+  linked list nodes and the lists themselves are 8 bytes each, and the nodes are 
+  preallocated in a single array. The (initial) use for these templates is to 
+  specify particular dynamic obstacles to by a pathfinding (or other AI 
+  navigation) query.</FONT> 
+  <LI><FONT face="Times New Roman">(aiveh) Split aivRaceLine into aivRaceLine 
+  and aivRaceLineBase. The base version contains only data and code that should 
+  be run on the worker thread / SPU. The aivRaceLine class included debugging 
+  functionality, tuning value loading, and the main thread interface to the race 
+  line calculation. Also added an SPU job wrapper around the raceline update 
+  calculation.</FONT> 
+  <LI><FONT face="Times New Roman">(ainav)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added 
+    navSearchGoalQuickestPathToAllowedSpace, a search goal that specifies an 
+    undirected, flood-fill style search for a node in "allowed space," as 
+    defined by the query's list of personal obstacles &amp; navigation 
+    constraints.</FONT> 
+    <LI><FONT face="Times New Roman">navSearchGoalQuickestPathToAllowedSpace's 
+    version of GoalAchievedTest uses navSpace::IsNodeObstructedDuringQuery to 
+    determine whether the node is obstructed (if not, then it's considered to be 
+    a goal node).</FONT> 
+    <LI><FONT 
+    face="Times New Roman">navSearchGoalQuickestPathToAllowedSpace::ComputeNeighborCost 
+    simply returns the cost to move from a node to its neighbor, while 
+    navSearchGoalQuickestPathToAllowedSpace::EstimateRemainingCost simply always 
+    returns 0, which, again, makes the search undirected and 
+    "flood-fill"-ish.</FONT> 
+    <LI><FONT face="Times New Roman">Added 
+    navSpace::IsNodeObstructedDuringQuery, a virtual stub that always returns 
+    false, but should return true for obstructed nodes in navSpaces with a 
+    notion of obstacles.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(ainavigation)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added a Vector3 m_ActorPos to 
+    navQueryWithObstacleList, so that such queries can specify not only where 
+    the obstacles are, but where the actor is (and thus we can automatically 
+    handle situations where the actor is currently inside one of it's own 
+    personal obstacles).</FONT> 
+    <LI><FONT face="Times New Roman">Added navQueryQuickestPathToAllowedSpace, 
+    the purpose of which is to find the quickest path that starts at some locus 
+    and heads to "allowed space" -- which is to say, a node that's at least 
+    partly outside of the actor's personal obstacles (and inside of the actor's 
+    personal constraints).</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(ainavigation)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added navObstacle::TestActor, which takes a 
+    position and a navActorCapabilities, and determines whether an actor with 
+    those capabilities (primarily taking into account its width and height, and 
+    modeling the actor as an upright capsule, consistently with the model used 
+    by other obstacle code) could stand at that spot without intersecting the 
+    bound of that obstacle.</FONT> 
+    <LI><FONT face="Times New Roman">Added versions of this for navObstacleBox 
+    (which makes use of geomBoxes::TestCapsuleToAlignedBoxFP) and 
+    navConstraintBox (which simply shrinks the box by the capsule radius, and 
+    then tests that both endpoints are within the box).</FONT> 
+    <LI><FONT face="Times New Roman">Added a "STATEFLAG_IGNORE" to the list of 
+    obstacle flags, and also added the concept of some stateflags being strictly 
+    for "internal" use by the obstacle manager, while others are for the client 
+    use. (STATEFLAG_IGNORE is a good example of an obstacle stateflag that is 
+    meant only for use by the obstacle manager.)</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(ainavigation)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added 
+    navObstacleManager::TestActorAgainstPersonalObstacles, for query handlers to 
+    use, to determine whether an actor is currently inside any personal 
+    obstacles. Optionally, they can also mark any personal obstacles that the 
+    actor is currently inside, so that they'll be ignored for the rest of the 
+    query (until the personal obstacles are removed again).</FONT> 
+    <LI><FONT face="Times New Roman">Added 
+    navObstacleManager::IsActorInsideAnyObstacleInList. This is meant for use in 
+    situations where you want to know quickly whether an actor is inside any 
+    obstacles, without the hassle of temporarily adding the listed obstacles to 
+    the manager, calling TestActorAgainstPersonalObstacles to get the result, 
+    and then removing the obstacles again. Instead, it simply tests the actor 
+    against each obstacle in the caller's list.</FONT> 
+    <LI><FONT face="Times New Roman">Converted PolygonHasObstacles, 
+    UpdateSubgridObstacles and CullObstaclesSphere so that instead of just 
+    taking a bool to indicate whether to ignore moving objects, the caller can 
+    now pass in tw o bitflags, describing what bits are relevant, and what value 
+    you want them to have.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(ainavigation)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added virtual member function 
+    IsActorInsideAnyObstacleInList to navLevel; this simply calls the 
+    corresponding navObstacleManager function.</FONT> 
+    <LI><FONT face="Times New Roman">navLevel::CullObstaclesSphere translates 
+    its includeMoving flag into the "concern" + "value" stateflag paradigm now 
+    expected by m_ObstacleManager::CullObstaclesSphere.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(ainaviagation)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added a HandleQuickestPathToAllowedSpace 
+    path query handler to navLevelSimple, which is really just wrapping a 
+    navSearchGoalQuickestPathToAllowedSpace search goal.</FONT> 
+    <LI><FONT face="Times New Roman">Added a navLevelSimple version of 
+    IsActorInsideAnyObstacleInList, which locks the obstacle manager before 
+    performing the test.</FONT> 
+    <LI><FONT face="Times New Roman">Added to navSearchHierarchyGridWorld a real 
+    implementation of the virtual stub navSpace::IsNodeObstructedDuringQuery. 
+    This uses the obstacle manager's TestActorAgainstPersonalObstacles function 
+    (which is why, ad the name indicates, this function must be used during a 
+    query -- because that is when personal obstacles are present in the obstacle 
+    manager).</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(sample_ai)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">The navigation query sample now uses 
+    IsActorInsideAnyObstacleInList to determine whether our test search start 
+    position is in a "restricted area" (outside of the demonstration 
+    navConstraintBox). </FONT>
+    <LI><FONT face="Times New Roman">If it is, then instead of finding a path to 
+    the specified goal location, the sample uses a 
+    navQueryQuickestPathToAllowedSpace to find a path back to the "allowed 
+    space" within the constraint box.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(aicover) -bhHotspotNode::GetParentMatrix is 
+  now a virtual that copies the matrix and returns true when the reulst is 
+  valid. Implemented base class version using the pointer. This change allows 
+  more variation in how the matrix is stored and accessed but is obviously going 
+  to be somewhat slower than the original.</FONT> 
+  <LI><FONT face="Times New Roman">(ainavigation)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Made significant changes to how 
+    navQueryFindValidActorPos queries are processed. They now request to use the 
+    pathfinding "resource", which basically means that it's allowed full use of 
+    the navigation spaces. This happens after the navFindValidActorPos resource 
+    has been grabbed. Only after that does it add the "personal obstacles" to 
+    the obstacle manager, and then lets navFindValidActorPos do the part of the 
+    work that requires the spaces. Then, it removes the personal obstacles, 
+    releases the pathfinding resource, and goes back to be updated by the main 
+    thread (since it needs to use the physics level) like before.</FONT> 
+    <LI><FONT face="Times New Roman">The problem before was that the query would 
+    try to use the subgrid space while potentially pathfinding queries were in 
+    process. When navFindValidActorPos was first written, this was handled by 
+    just never using the subgrid, but for a while it has been used. Before, this 
+    was less serious, as all queries just used whatever obstacles where 
+    currently inserted in navObstacleManager, but now since different queries 
+    can have different constraints, there was a serious risk of one actor's 
+    navigation constraints having an effect on how another actor found a valid 
+    position, and in practice we at least started to occasionally experience 
+    some related asserts failing.</FONT> 
+    <LI><FONT face="Times New Roman">There are still a few more issues related 
+    to navFindValidActorPos that I'd like to fix: I think one thing I'm seeing 
+    is that when it switches over to use the main thread, it may not be holding 
+    on to the navFindValidActorPos resource, which means that another query 
+    could potentially make the first one fail by cancelling it. Another issue 
+    when used together with navigation constraints is that it tends to cause too 
+    many polygons to expand to subgrids (since it happens wherever the actor 
+    can't be, within a potentially quite large radius).</FONT> 
+<BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Audio</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(audioengine)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added SetAuditionOcclusionFactor() to 
+    remote control (and accessor fn to audEngine).</FONT> 
+    <LI><FONT face="Times New Roman">This factor gets passed through to any 
+    sound auditioned from Rave.</FONT> </LI></UL>
+  <LI><FONT 
+  face="Times New Roman">(base\samples\sample_audio/sample_audio_console.sln)</FONT> 
+
+  <UL>
+    <LI><FONT face="Times New Roman">Added a new audio sample - a simple audio 
+    console.</FONT> 
+    <LI><FONT face="Times New Roman">It displays a 2D grid, where an emitter can 
+    be moved around, and sounds auditioned from RAVE with the appropriate 
+    position and distance, making auditioning much more representative without 
+    needing to run up a full game. Grid squares are 1 meter.</FONT> 
+    <LI><FONT face="Times New Roman">This is a rough first cut - there's old 
+    (audioEntities) code still in there, and I've not checked the positioning 
+    with full 5.1 speakers. (I wouldn't be surprised if it's back-to-front or 
+    something)</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(audioeffectttypes)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Rolled use of Undenormalise macro from PC 
+    into Xenon implementation of biquad filter. This prevents the massive CPU 
+    spikes that can occur with some input data due to denormal numbers.</FONT> 
+    <LI><FONT face="Times New Roman">It should be noted that denormals are only 
+    being identified and erradicated at the end of each block of 256 samples for 
+    performance reasons. This successfully prevents propagation of denormals 
+    across XAudio processing frames, but cannot prevent the processing of 
+    denormals within a single frame. This presently appears to result in 
+    acceptably small ripples in performance, up to a peak of a few percent of a 
+    hardware thread for all 100 source filters in Xenon. We should monitor this 
+    situation and consider moving the denormal detection, or alternatively 
+    prevention, into the per-sample loop if this becomes necessary to guarantee 
+    a safe frame time.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(audiohardware, audiosoundtypes, 
+  audioengine)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Major rework of voice management. 
+    Previously virtual/physical voices were updated directly as part of the 
+    environment sound's update - with this change the environment sound 
+    populates an audVoiceSettings structure with its requested values and the 
+    actual voice update happens as part of the voice manager. Not only does this 
+    improve our cache efficiency by enabling more array-based processing, it 
+    will now be pretty straightforward to shift all of the voice manager 
+    processing onto SPUs for PS3.</FONT> 
+    <LI><FONT face="Times New Roman">The virtual voice class has been removed - 
+    physical voices now point directly at the voicesettings structure thats 
+    controlling them, and virtual playtimes are computed by the voice manager. 
+    Replacing the pool of virtual voices is a pretty efficient free 
+    voicesettings list maintained by the voicemanager.</FONT> 
+    <LI><FONT face="Times New Roman">One current issue is that physical voices 
+    no longer have their volumes ramped down to silence before stopping - the 
+    hope is that this can be better implemented by the 'hardware' voice 
+    implementations, but this requires some experimentation.</FONT> 
+    <LI><FONT face="Times New Roman">Several of the smaller audDriverUtil 
+    functions are now inlined, as are parts of the 
+    audSound::ManagedAudioUpdate().</FONT> 
+    <LI><FONT face="Times New Roman">The audio thread now runs on thread 5 on 
+    Xenon. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">(audiohardware)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">The number of output speakers is now 
+    configurable per platform via driverSettings.xml as well as the param 
+    -audiooutputchannels. The default is 2 channel output. </FONT>
+    <LI><FONT face="Times New Roman">Using the param will override any xml 
+    tuning value.</FONT> 
+    <LI><FONT face="Times New Roman">For example, to use 6 speaker (5.1) output, 
+    the new following line should be added to each platform's driverSettings.xml 
+    as follows:<BR>&lt;NumOutputSpeakers value="6"/&gt;</FONT> 
+<BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(physics simulator) Changed the simulator's 
+  sleep boolean to static, added it to the simulator widgets, and stopped the 
+  simulator from updating sleeps when sleep is disabled</FONT> 
+  <LI><FONT face="Times New Roman">(sleep)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Changed all 5 static members controlling 
+    phSleep behavior to be non-static, with static default values</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">static phSleep::Set* is now 
+      phSleep::SetDefault*, and they must be called before sleeps are 
+      initialized to have any effect</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(viewcollision) Made viewcollision able to do 
+  an arbitrary collection of batched shape tests</FONT> 
+  <LI><FONT face="Times New Roman">(viewcollision) Added drawing for multiple 
+  shapes in viewcollision</FONT> 
+  <LI><FONT face="Times New Roman">(physics) Added a tunable parameter for a 
+  minimum number of contacts points required before a threaded task for a island 
+  will be dispatched. This will help smooth the cpu spikes out. Also added a 
+  toggle to turn off multithreaded phsycis</FONT> 
+  <LI><FONT face="Times New Roman">(phbullet, phbound, physics, phcore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Implemented debug rendering of non-planar 
+    quads, select Physics/Bounds/BadQuads and adjust Physics/Bounds/QuadBadness 
+    to visualize how bad your quads really are.</FONT> 
+    <LI><FONT face="Times New Roman">Several more Bullet fixes to composite vs. 
+    octree collisions, which together allow vehicles to drive across octree 
+    grids pretty well, to wit:</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Patched the normal in convex/concave 
+      collisions to be the triangle normal, so that things don't bump into the 
+      border between triangles. One side effect of this is that bounds are now 
+      more one-sided than they were.</FONT> 
+      <LI><FONT face="Times New Roman">Fixed a problem where a manifold was 
+      being re-used for all the composite parts of a composite/concave 
+      collision.</FONT> 
+      <LI><FONT face="Times New Roman">Fixed a problem where the OBB of the 
+      whole composite was being used to cull the concave bound for each part, 
+      instead of the OBB for the part.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(physics level) Added initialization, polygon 
+  tests, culling, and octree and octree grid polygon culling for batched shape 
+  tests</FONT> 
+  <LI><FONT face="Times New Roman">(pheffects)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Rearranged ordering of variables in class 
+    definitions</FONT> 
+    <LI><FONT face="Times New Roman">Implemented / completed DeclareStruct() 
+    member functions</FONT> 
+    <LI><FONT face="Times New Roman">Added padding to class</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(physics) Added sphere, swept sphere and 
+  capsule tests on octree grid bounds to physics level shape tests</FONT> 
+  <LI><FONT face="Times New Roman">(physics) Added TestPoint initializers to 
+  physics level shape tests</FONT> 
+  <LI><FONT face="Times New Roman">(vehbase)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added a function to reposition the vehicle, 
+    keeping the internal location of the vehicle in sync.</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Added void Teleport(const Matrix34&amp; 
+      mtx)</FONT><B></B> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(vehdyna) </FONT>
+  <UL>
+    <LI><FONT face="Times New Roman">Teleport() - (re)implement Teleport(const 
+    Matrix34&amp;) such that the instance, collider and level are all made aware 
+    of the requested vehicle location.</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">void Teleport(const Matrix34&amp; 
+      mtx)</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(viewfragnm)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added a couple of helpful 
+    displayf's.</FONT> 
+    <LI><FONT face="Times New Roman">In NMInst::PrepareForActivation, changed 
+    the order of when CreateAndPostArtMessage is called to prevent it from being 
+    called twice due to our neccesity of calling PrepareForActivation 
+    twice.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(cloth)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Rearranged ordering of variables in class 
+    definitions</FONT> 
+    <LI><FONT face="Times New Roman">Implemented / completed DeclareStruct() 
+    member functions</FONT> 
+    <LI><FONT face="Times New Roman">Added padding to class</FONT> 
+    <LI><FONT face="Times New Roman">Added offline resource friendly code to the 
+    environmentCloth::LoadCloth member function. Resource buffers are 
+    byte</FONT> 
+    <LI><FONT face="Times New Roman">Swapped once in the beginning, and then 
+    byte swapped at the end of the function.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(cloth) Added accessors to get the 
+  phClothVerletInst from the environment cloth object</FONT> 
+  <LI><FONT face="Times New Roman">(vehdyna) Use vehTuneBase::ApplyChanges() 
+  instead of IsBankShown() to trigger the computation of instance constants from 
+  the tune data.</FONT> 
+  <LI><FONT face="Times New Roman">(vehbase)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Created an alternative API to apply the 
+    changes to the tune data since IsBankShown(), which calls 
+    AreAnyWidetsShown(), is a very expensive function to call.</FONT> 
+    <LI><FONT face="Times New Roman">Added 'Apply' button below 'Load' and 
+    'Save'.</FONT> 
+    <LI><FONT face="Times New Roman">Added 'bool ApplyChanges()' which returns 
+    true if the apply or load button has been pressed. This is to be used to 
+    force higher level code to all ComputeConstants() on the instance data which 
+    may cache tune data.</FONT> 
+    <LI><FONT face="Times New Roman">NOTE: Calling ApplyChanges() also clears 
+    the data has changed flag so it should be called only once per frame.</FONT> 
+    </LI></UL>
+  <LI><FONT face="Times New Roman">(viewcollision) Added widget control for 
+  positions and radii of physics level shape tests in viewcollision</FONT> 
+  <LI><FONT face="Times New Roman">(viewcollsion) Made viewcollision draw and 
+  control multiple batched shape tests</FONT> 
+  <LI><FONT face="Times New Roman">(pheffects) Added atArray variables to the 
+  rersource constructor</FONT> 
+  <LI><FONT face="Times New Roman">(physics) Added intersection transformations 
+  and counting for batched shape tests</FONT> 
+  <LI><FONT face="Times New Roman">(physics constraints)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added a constraint finder to the contact 
+    manager - pass in an instance and an empty list of constraint pointers and 
+    it finds the constraints on the instance</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">phContactMgr::GetActiveConstraints() 
+      finds all the active constraints on an instance</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(curve)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Some of the more useful parts of awCurve 
+    are being migrated to the curve module, with renaming of some classes. The 
+    old awcurve will still be around until I finish sorting out the impact of 
+    removing it altogether.</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Renamed:<BR>awCurve -&gt; 
+      mayaCurve<BR>awCurveIndexed -&gt; mayaCurveIndexed<BR>awKnotVector -&gt; 
+      mayaKnotVector</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(fragment)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added a globl way to set "no revive" mode, 
+    which means that props are not typically stood back up again when their 
+    cache entry is recycled. The recycling of props was causing an infinite loop 
+    in MC with a very complex prop since they have a very small cache. By the 
+    time the prop had fallen apart, especially if anything else in the scene was 
+    still bouncing around, it had a tendency to come back to life again. This 
+    would typically break the prop again, which would then get "stuck" doing 
+    this forever. Fascinating to watch, though.</FONT> 
+    <LI><FONT face="Times New Roman">Calling fragInst::SetNoRevive should have 
+    been a fix for this, but it wasn't working for some reason, we need to track 
+    that down later. But if a game is OK with all instances being "no revive" 
+    then this global one seems to be working right now.</FONT> 
+    <LI><FONT face="Times New Roman">New fragManager::SetGlobalNoRevive turns on 
+    "no revive" mode for all fragInst's.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(phbullet)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">New version of 
+    VornoiSimplexSolver::ClosestPtPointTriangle is about ten times faster on 
+    Xenon than the old verison by leveraging vector operations and avoiding 
+    branches. Since this function takes about 10% of the simulator time in one 
+    test case I have, this changes causes about a 9% speedup in that 
+    case.</FONT> 
+    <LI><FONT face="Times New Roman">The new version also sidesteps a Xenon 
+    optimization bug that was driving me nuts, since the function was simply 
+    rewritten. This bug was causing completely wrong contact points to be 
+    generated by Bullet in optimized Xenon builds. That bug was actually what 
+    caused me to rewrite this function in the first place, the speed gain is 
+    just a bonus. I'm sure more optimization is possible if that were someone's 
+    main goal.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(articulated) Added initialization from 
+  bounds and accessors for prismatic joints to articulated bodies</FONT> 
+  <LI><FONT face="Times New Roman">(vehdyna) AddWidgets() - Change gear banks 
+  from labels to groups.</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Terrain</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(demeshtools) Added code to draw terrain 
+  pieces using square subdivisions instead of BDAM tiles.</FONT> 
+  <LI><FONT face="Times New Roman">(demeshtools)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added two new options to demesh_dice</FONT> 
+
+    <UL>
+      <LI><FONT face="Times New Roman">-square divides the mesh into square 
+      pieces instead of the normal triangluar wedges. The output format string 
+      is still the same, but all directions will be N</FONT> 
+      <LI><FONT face="Times New Roman">-plane=x,y,z,w takes the plane parameters 
+      (normal and distance) and cuts the input mesh using only that plane. The 
+      two output files will use the output format string and have directions E 
+      and W (row and column will be 0)</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(demeshtools) Added script for generating 
+  square LODs. mostly based on generate_bdam_lods<BR>(all the arguments to the 
+  script are the same)</FONT> 
+  <LI><FONT 
+  face="Times New Roman">(suite\tools\demeshtools\demesh_add_skirt.sln) Added 
+  new demesh tool for adding a vertical skirt of polys along boundary edges to 
+  hide holes in the mesh caused by mismatched edges (created by simplification 
+  techniques that don't force edges to match)</FONT> 
+  <LI><FONT face="Times New Roman">(sample_motiontree)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added mover support to motion tree 
+    samples.</FONT> 
+    <LI><FONT face="Times New Roman">Added creature to LIBS.</FONT> 
+  <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Animation</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(crstyletransfer) Added Serialize 
+  methods</FONT> 
+  <LI><FONT face="Times New Roman">(crmotiontree)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Various motion tree changes.</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Added support for creatures in motion 
+      trees. This is likely to require the addition of the creature module to 
+      LIBS for anything that uses crmotiontree (I will go through and fix/rewiz 
+      all the projects I can find after this commit).</FONT> 
+      <LI><FONT face="Times New Roman">Changed the way nodes reqister. This is 
+      important for factories, resourcing and proper support of custom project 
+      nodes. Added new marcos and NodeTypeInfo structures... not final yet 
+      though. Changed some top level functions, moved node type to variable in 
+      crmtNode (needed for polymorphic resource fix up in future).</FONT> 
+      <LI><FONT face="Times New Roman">Haven't decided entirely how node 
+      factories will work (single static vs multiple, shared over several trees 
+      etc). However, macros will hopefully keep changes required here to main 
+      node.h. Main result of these changes from user's perspective is need for 
+      calls to crmtMotionTree::InitClass and ShutdownClass to force registration 
+      of built in node types.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(sample_crfragment0 Added mover inst support 
+  to sample_crfragment.</FONT> 
+  <LI><FONT face="Times New Roman">(crstyletransfer) Introduced a new feature 
+  vector to a style</FONT> 
+  <LI><FONT face="Times New Roman">(sample_cranimation) Added support for the 
+  camera tracking bones or the mover.</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Particles</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added particle rule level playback rate 
+    (min max) this allows you to slow down or speed up particles based on 
+    individual age.</FONT> 
+    <LI><FONT face="Times New Roman">Bumped up ptxsprite file version.</FONT> 
+    </LI></UL></LI></UL></BODY></HTML>

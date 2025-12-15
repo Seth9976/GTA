@@ -1,0 +1,46 @@
+Project breakableglass
+
+IncludePath $(RAGE_DIR)\base\src
+
+Files {
+	bgarray.h
+	bgchannel.cpp
+	bgchannel.h
+	bgdebug.h
+	bgdrawable.cpp
+	bgdrawable.h
+	geometrydata.h
+	breakable.cpp
+	breakable.h
+	crackstemplate.cpp
+	crackstemplate.h
+	edge.h
+	geometrybuilder.cpp
+	geometrybuilderspu.cpp
+	geometrybuilderspu.h
+	geometrybuildercommon.cpp
+	geometrybuildercommon.h
+	geometrybuilder.h
+	glassmanager.cpp
+	glassmanager.h
+	memutils.h
+	meshclipper.cpp
+	meshclipper.h
+	mesheditor.cpp
+	mesheditor.h
+	optimisations.h
+	piecegeometry.h
+	physics.cpp
+	physics.h
+	polygondicer.cpp
+	polygondicer.h
+	swapvector.h
+}
+
+Custom {
+	geometrybuilderspu.job
+}
+
+Parse {
+	crackstemplate
+}

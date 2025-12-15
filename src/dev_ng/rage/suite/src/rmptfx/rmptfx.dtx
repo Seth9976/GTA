@@ -1,0 +1,296 @@
+
+@@Overview
+<GROUP rmptfx>
+* Overview *
+Rmptfx is the rage particle system.
+
+@@gpuParticle
+<GROUP rmptfx>
+<TITLE GPU Particle System>
+
+The rage gpuParticle system is based on a rain system but designed with intregatation into rmptfx. 
+It is cross platform and uses gpu's to calculate all the physics and rendering,
+thus having virtually no cpu overhead. A description of GPU particle systems can be found <EXTLINK http://www.2ld.de/gdc2004/index.html>here</EXTLINK>
+If you have any suggestions on how to improve or modifiy this help either contact rkerr@rockstarsandiego or modify the rmptfx.dtx file.
+* Data Files *
+The gpu particle system splits system configuration into two blocks,  Emitter and render. Emitter determines how the particles are emitted out into the world, 
+whereas render specifies how the particles are drawn. For example in GTA the rain ones are called 
+gtaRainEmitter.xml and gtaRainRender.xml. These files are saved from the Widgets using the standard load, save and saveAs buttons. So if you want to make a new effect, just modify the closest one to it and use the saveAs button to load it up.
+* Emitter Controls *
+This are controlled by the Emitter Class <LINK rage::ptxSimpleEmitter>, where the data members are tuneable
+by the artist.
+* Renderer Controls *
+<table>          
+motionBlurAmt     Determines how much to stretch the particle in it's direction of motion.
+Radius          Size of the particle
+lifeFade        currently disabled.
+useDirectional    If selected the particles will follow the direction of motion ( like rmptfx )
+tintColor           Color to set the particles.
+tintColor2           Color to set the particles after the first phase of their life
+AnimStart           particle life at which to start animating particle texture
+AnimEnd             particle life at which to stop animating particle texture.
+NumFrames         Number of frames in texture.
+</table>
+<B>Note:</B> whether the render or emitter controls work is up to the shader and technique chosen, and it is up to the shader writers if they use the control. For example the drawRain technique only applys the animation controls to the particles after they have collided with the ground.
+* Customization *
+In the code there are Update and Render shaders and these are configurable by the game teams so they can run their one shaders for specific effects and lighting.
+* Collision *
+For collsion maps this is set through the update shader.
+* ZUp support *
+Z up support is the default , for YUp change the technique for the updateShader to YUp variant.
+
+SEE ALSO: gpuptxGameImp
+
+@@gpuptxGameImp
+<GROUP gpuParticle>
+<TITLE Example Game Integration Information>
+
+* Game physics integration *
+A game wants to control the wind direction, strength, gusts etc procedurally. For game runtime modifications, 
+the simple design is to take the emitter and render structures that define the effect and modifiy them before 
+passing to the gpuParticleSystem.
+ 
+For example to apply wind force and modify gustiness intensity.
+<CODE>
+Vector3 v = GetGameWindForce();
+ 
+m_gpuParticleSystem.SetGravity(  GravityForce + v );
+ptxSimpleEmitter  modifiedEmitter = m_gpuEmitter ; // <-- artist set values
+
+... play with them for gust effects
+
+modifiedEmitter.gustForceAmplifier *= GetGameGustinessAtPlayerPos();
+m_gpuParticleSystem.SetEmitter( modifiedEmitter  );
+</CODE>
+This simple technique allows for mixing static artist settings with the run-time game per frame settings.
+* Code *
+The interface is basically the same as in sample_viewer.cpp.
+The interface is in core/renderer/Rain.cpp. There is a define
+NEW_RAIN at the top of the file which when selected will use
+the gpu particle system.
+* Rain Effect *
+The rain effect uses the CWeather::Rain value to determine
+how much rain it applys and mixing the tintColor alpha with
+the Rain strength and the number of rain particles to render
+it allows the rain to gently fade in and out.
+* Textures *
+Textures are set through code currently and the default Rain
+effect uses rain.dds and rainAnim.dds in the fxRain folder.
+* Collision Map *
+The collision map implementation is in
+core/renderer/RenderPhaseHeightMap.cpp. It uses the
+renderflags as setup in camera/viewports.cpp.
+
+The collision map in GTA is a modification of the height map
+for the reflections. It's configuration is set through
+visualSettings. It renders every frame and has vehicles and
+Hilod buildings. This could be to the normal reflection
+height map if generation cost is an issue. also there are
+widgets which control it in Renderer -\> HeightMap. For the
+collision heightmap it renders hi lod buildings and cars. To
+display the collision map, select Debug Render Targets and it
+will show it as the second grayscale map.
+* Data Files *
+There are two xml files which are uses gtaRainEmitter.xml and
+gtaRainRender.xml. Also visualSettings.xls stores rain configuration settings
+
+<TABLE>
+Name						Default Value		 Reloadable		Description
+-----						-------------		----------		-------------------------------
+rain.NumberParticles		16384			false				Maximum number of particles to render 
+rain.UseLitShader			true			false				Whether to use per vertex lit rain shader
+rain.gravity				<0,0,-0.98>		true				Gravitational force on particles 
+rain.fadeInScale			2.0				true				Amount to fade rain in by, higher values fade it in quicker.
+rain.diffuse				1.0				true				Diffuse lighting amount of rain
+rain.ambient				0.4				true				Ambient lighting amount
+rain.wrapScale				0.6				true				Wrap lighting scale amount 
+rain.wrapBias				0.4				true				Wrap lighting bias amount
+</TABLE>
+* Lighting *
+For game specific lighting, GTA has it's own specific shader ( gta_rmptfx_gpurender.fx ) and a rendersetup
+class which sets up the globals. This shader is passed to the rage::ptxGpuRenderShader shader and used instead of
+the default embedded shader if rain.UseLitShader is set to true.
+@@Components
+<GROUP rmptfx>
+Here's a table listing the primary components of this module.
+
+@@Relationships
+<GROUP rmptfx>
+Insert text with inheritance and dependency info for the
+classes in this library.  Ideally, include UML diagrams
+(as a GIF) followed by any additional explanations.
+
+##BEGIN COMMAND-LINE-SECTION is automatically generated - do not edit this section!
+@@Command Line Options
+<TABLE>
+Parameter Name   In File         Description                           
+---------------  --------------  ------------------------------------  
+notuneparticles  ptxmanager.cpp  Disables the particle tuning widgets  
+rmptfxpath       ptxmanager.cpp  RMPTFX File Save path                 
+</TABLE>
+##END COMMAND-LINE-SECTION is automatically generated - do not edit this section!
+
+@@Working Examples
+<GROUP rmptfx>
+##BEGIN SAMPLES-SECTION is automatically generated - do not edit this section!
+@@Fluid Sample
+<GROUP Working Examples>
+
+This sample demonstrates how to use the particles to simulate fluids.
+The sample is broken into several steps:
+1. Allocate space to hold your particle points
+2. Load any textures needed by the particles
+3. Prepare for rendering particles
+4. Render the particles
+5. Inform rage that we are no longer rendering particles
+
+* Allocate space to hold your particle points *
+If all you need are screen aligned billboards, then you only need a position.  However, we
+want to demonstrate non-screen aligned particles as well, so we'll allocate storage to hold
+a complete matrix.
+<CODE>
+
+
+int maxNumParticles = 1000;
+m_FluidParticles.Resize(maxNumParticles);
+m_ParticleRadius = 0.04f;
+m_InteractionDistance = 0.2f;
+m_ProductionRate = 50.0f;
+m_PressureConstant = 1.0f;
+m_RestDensity = 0.02f;
+
+// Initialize the spatial grid for sorting particles.
+const float gridSize = 3.2f;		// 3.2m on a side (20cm per cell)
+const int gridSizeInCells = 16;		// 16 cells on a side (4096 total cells)
+m_SpatialGrid.Init(gridSize,gridSizeInCells);
+
+// Make the lifespan just long enough that the first particle expires about the same time the initial pool of inactive particles runs out.
+m_LifeSpan = (float)maxNumParticles/m_ProductionRate;
+m_SpareTime = 0.0f;
+m_FirstInactiveIndex = 0;
+m_FirstActiveIndex = 0;
+
+// Initialize all the particles as inactive.
+int particleIndex;
+for (particleIndex=0; particleIndex<m_FluidParticles.GetCount(); particleIndex++)
+{
+m_FluidParticles[particleIndex].m_Life = -1.0f;
+}
+
+// Create an initial production time worth of particles. Their lifespans are adjusted so that they phase out at the production rate.
+const float initialProductionTime = 1.0f;
+int numStartingPtx = ComputeNumToActivate(initialProductionTime);
+float lifeSpan = m_LifeSpan-initialProductionTime;
+float deltaLifeSpan = 1.0f/m_ProductionRate;
+int frameCount = TIME.GetFrameCount();
+for (int i = 0; i < numStartingPtx; ++i)
+{
+ActivateParticle(lifeSpan,frameCount);
+lifeSpan += deltaLifeSpan;
+}
+
+</CODE>
+
+
+* Load any textures needed by the particles *
+We'll load a simple R* texture for now
+<CODE>
+
+m_ParticleTex = grcTextureFactory::GetInstance().Create("rs");
+
+</CODE>
+
+* Prepare for rendering particles *
+Ideally, particles will be rendered in a batch (i.e. no other render calls but particles).
+You will want to call the following code once per batched render of particles.
+<b>NOTE:</b> It is very <b>important</b> that you call ptcBuildRotTable after every
+camera change, since this is what is used for billboarded particles.
+<CODE>
+
+
+</CODE>
+This call is used to inform the particle engine how many unique particle "tiles" are
+contained within one texture.  This setting may change outside of a Begin/End group.
+In our case, we're using a texture broken into 3x3 tiles
+<CODE>
+
+ptcSetRes(3);
+
+</CODE>
+Also need to bind the texture to use.  This setting may also change outside of a
+Begin/End group.
+<CODE>
+
+grcBindTexture( m_ParticleTex);
+
+</CODE>
+
+* Render the particles *
+The RAGE base particle system can only handle a fixed number of particles at any given
+time, so we need to continue iterating through our list until all particles are rendered.
+Note how the calls are similar to the immediate mode render calls (i.e. Begin/Draw/End)
+<CODE>
+
+/*		const int maxRenderCount = (m_DrawMode == BILLBOARD) ? ptcBeginMax : ptcBeginQuadsMax;
+const int particlesToDraw = m_FluidParticles.GetCount();
+int particlesDrawn = 0;
+while( particlesDrawn != particlesToDraw ) {
+// Tell the particle engine how many particles to render in this iteration
+const int loopCount = Min(maxRenderCount, particlesToDraw - particlesDrawn);
+// We currently use 2 different draw methods based on how you want the particles displayed
+if ( m_DrawMode == BILLBOARD ) {
+ptcBegin(loopCount);
+for (int i = 0; i < loopCount; ++i) {
+const ptcFluidParticle &pt = m_FluidParticles[particlesDrawn++];
+// Arbitrarily choose X angular velocity for rotation
+ptcDraw(pt.m_TileId, pt.m_AngularVelocity.x*pt.m_Life, pt.m_Matrix.d.x, pt.m_Matrix.d.y,pt.m_Matrix.d.z,
+pt.m_SizeX, pt.m_SizeY, Color32(1.f,1.f,1.f,Min(pt.m_Life*2.f,1.f)));
+}
+
+// Send these particles down the pipe and prepare for next batch if needed
+ptcEnd();
+}
+else if ( m_DrawMode == FLAT ) {
+ptcBeginQuads(loopCount);
+for (int i = 0; i < loopCount; ++i) {
+const ptcFluidParticle &pt = m_FluidParticles[particlesDrawn++];
+
+// We're going to use the x-y plane of the matrix for each quad
+
+ptcDrawQuad(pt.m_TileId, pt.m_Matrix.d, pt.m_Matrix.b, pt.m_Matrix.a,
+pt.m_SizeX, pt.m_SizeY, Color32(1.f,1.f,1.f,Min(pt.m_Life*2.f,1.f)));
+}
+
+// Send these particles down the pipe and prepare for next batch if needed
+ptcEnd();
+}
+else if (m_DrawMode == SPHERE)
+{
+const int steps = 4;
+const bool longitudinalCircles = false;
+const bool solid = true;
+grcState::Dirty();
+grcState::Flush();
+grcWorldIdentity();
+grcColor(Color_MediumTurquoise);
+for (int particleIndex=0; particleIndex<loopCount; particleIndex++)
+{
+const Vector3& center = m_FluidParticles[particlesDrawn++].m_Matrix.d;
+grcDrawSphere(m_ParticleRadius, center, steps, longitudinalCircles, solid);
+}
+}
+}
+
+</CODE>
+
+
+* Inform rage that we are no longer rendering particles *
+This needs to be done before any other type of rendering is done
+<CODE>
+
+ptcMicrocode(false);*/
+
+</CODE>
+
+
+##END SAMPLES-SECTION is automatically generated - do not edit this section!

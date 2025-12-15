@@ -1,0 +1,283 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.50727</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{E9D13DF2-1CED-4255-BD29-3451F5DA8C9D}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>rageToolsInstaller2</RootNamespace>
+    <AssemblyName>rageToolsInstaller2</AssemblyName>
+    <TargetZone>Custom</TargetZone>
+    <GenerateManifests>false</GenerateManifests>
+    <ManifestCertificateThumbprint>6399EFF9C0ED0AC2291DFCE4B3C50BBC66B98E89</ManifestCertificateThumbprint>
+    <ManifestKeyFile>rageToolsInstaller2_1_TemporaryKey.pfx</ManifestKeyFile>
+    <SignManifests>false</SignManifests>
+    <IsWebBootstrapper>true</IsWebBootstrapper>
+    <SignAssembly>false</SignAssembly>
+    <SccProjectName>
+    </SccProjectName>
+    <SccLocalPath>
+    </SccLocalPath>
+    <SccAuxPath>
+    </SccAuxPath>
+    <SccProvider>
+    </SccProvider>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <OldToolsVersion>2.0</OldToolsVersion>
+    <UpgradeBackupLocation />
+    <TargetFrameworkProfile />
+    <PublishUrl>http://localhost/rageToolsInstaller2/</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Web</InstallFrom>
+    <UpdateEnabled>true</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <UseVSHostingProcess>false</UseVSHostingProcess>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <COMReference Include="IWshRuntimeLibrary">
+      <Guid>{F935DC20-1CF0-11D0-ADB9-00C04FD58A0B}</Guid>
+      <VersionMajor>1</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+    </COMReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\..\libs\shared\CommonAssemblyInfo.cs">
+      <Link>CommonAssemblyInfo.cs</Link>
+    </Compile>
+    <Compile Include="BaseInstallWindow.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="BaseInstallWindow.Designer.cs">
+      <DependentUpon>BaseInstallWindow.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ThirdPartyProgressWindow.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ThirdPartyProgressWindow.Designer.cs">
+      <DependentUpon>ThirdPartyProgressWindow.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UninstallWindow.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UninstallWindow.Designer.cs">
+      <DependentUpon>UninstallWindow.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UpdateEnvironmentProgressWindow.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UpdateEnvironmentProgressWindow.Designer.cs">
+      <DependentUpon>UpdateEnvironmentProgressWindow.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FilesInUseWindow.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FilesInUseWindow.Designer.cs">
+      <DependentUpon>FilesInUseWindow.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Form1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form1.Designer.cs">
+      <DependentUpon>Form1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InstallationCompleteWindow.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="InstallationCompleteWindow.Designer.cs">
+      <DependentUpon>InstallationCompleteWindow.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InstallationOptionsWindow.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="InstallationOptionsWindow.Designer.cs">
+      <DependentUpon>InstallationOptionsWindow.cs</DependentUpon>
+    </Compile>
+    <Compile Include="IntroWindow.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="IntroWindow.Designer.cs">
+      <DependentUpon>IntroWindow.cs</DependentUpon>
+    </Compile>
+    <Compile Include="LocalInfoWindow.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="LocalInfoWindow.Designer.cs">
+      <DependentUpon>LocalInfoWindow.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="ProgressWindow.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ProgressWindow.Designer.cs">
+      <DependentUpon>ProgressWindow.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ProjectAndDCCWindow.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ProjectAndDCCWindow.Designer.cs">
+      <DependentUpon>ProjectAndDCCWindow.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="BaseInstallWindow.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>BaseInstallWindow.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ThirdPartyProgressWindow.resx">
+      <DependentUpon>ThirdPartyProgressWindow.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UninstallWindow.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>UninstallWindow.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UpdateEnvironmentProgressWindow.resx">
+      <DependentUpon>UpdateEnvironmentProgressWindow.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FilesInUseWindow.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>FilesInUseWindow.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="InstallationOptionsWindow.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>InstallationOptionsWindow.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="IntroWindow.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>IntroWindow.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="LocalInfoWindow.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>LocalInfoWindow.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ProjectAndDCCWindow.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>ProjectAndDCCWindow.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UnZipWindow.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>UnZipWindow.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UpdateFilesProgressWindow.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>UpdateFilesProgressWindow.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UpdateReviewWindow.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>UpdateReviewWindow.cs</DependentUpon>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <BaseApplicationManifest Include="Properties\app.manifest" />
+    <None Include="app.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Compile Include="UnZipWindow.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UnZipWindow.Designer.cs">
+      <DependentUpon>UnZipWindow.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UpdateFilesProgressWindow.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UpdateFilesProgressWindow.Designer.cs">
+      <DependentUpon>UpdateFilesProgressWindow.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UpdateReviewWindow.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UpdateReviewWindow.Designer.cs">
+      <DependentUpon>UpdateReviewWindow.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1 Client Profile</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.2.0">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 2.0</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\3rdParty\zip\src\Zip\Zip.csproj">
+      <Project>{4E94226F-2107-4314-BCD8-95A1EAA943DB}</Project>
+      <Name>Zip</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\deprecated\rageUsefulCSharpToolClasses\rageUsefulCSharpToolClasses.csproj">
+      <Project>{C77AFFB4-ADCB-4550-972B-F82E9AEE04CD}</Project>
+      <Name>rageUsefulCSharpToolClasses</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

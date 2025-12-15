@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping assembly="RSG.Statistics.Domain" namespace="RSG.Statistics.Domain.Entities.GameAssetStats" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="LevelStat">
+    <!-- EntityBase Properties -->
+    <id name="Id" generator="native" />
+    <property name="CreatedOn" not-null="true" />
+
+    <!-- LevelStat Properties -->
+    <many-to-one name="Build" column="BuildId" not-null="true" />
+    <many-to-one name="Level" column="LevelId" not-null="true" />
+
+    <property name="ExportDataPath" not-null="true" />
+    <property name="ProcessedDataPath" not-null="true" />
+    <property name="LowerLeft" not-null="false">
+      <type name="NHibernate.Spatial.Type.GeometryType, NHibernate.Spatial"/>
+    </property>
+    <property name="UpperRight" not-null="false">
+      <type name="NHibernate.Spatial.Type.GeometryType, NHibernate.Spatial"/>
+    </property>
+    <many-to-one name="BackgroundImage" column="BackgroundImageId" not-null="false" />
+
+    <bag name="SpawnPointStats" inverse="true" cascade="all">
+      <key column="LevelStatId" />
+      <one-to-many class="SpawnPointStat" />
+    </bag>
+  </class>
+</hibernate-mapping>

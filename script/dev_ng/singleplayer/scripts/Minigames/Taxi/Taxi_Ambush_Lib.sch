@@ -1,0 +1,152 @@
+ENUM eAMBUSH_LOCATION
+	AL_INVALID = 0,
+	AL_EASTLA,
+	AL_INDUSTRIAL,
+	AL_CONSTRUCTION,
+	AL_AIRPORT, 
+	AL_SOUTHWESTLA,
+	AL_NORTHLA,
+	AL_NWLAPARKING,
+	AL_SWSSTRAILER,
+ 	AL_ECLAPARK,
+	AL_NCLAROOF,
+	AL_WCOASTHIGH,
+	AL_WCOASTMID,
+	AL_NWCOASTTOWN,
+	AL_NCOASTFARM,
+	AL_SHIPYARD,
+	AL_SWLANEARAIR
+ENDENUM
+
+ENUM eTaxiOJ_MoneyOwner
+
+	TAXIOJ_MONEY_PASSENGER = 0,
+	TAXIOJ_MONEY_BIG_1_1,
+	TAXIOJ_MONEY_BIG_1_2,
+	TAXIOJ_MONEY_BIG_2_1,
+	TAXIOJ_MONEY_BIG_2_2,
+	TAXIOJ_MONEY_SMALL_1_1,
+	TAXIOJ_MONEY_SMALL_1_2,
+	TAXIOJ_MONEY_SMALL_1_3,
+	TAXIOJ_MONEY_SMALL_1_4,
+	TAXIOJ_MONEY_SMALL_2_1,
+	TAXIOJ_MONEY_SMALL_2_2,
+	TAXIOJ_MONEY_SMALL_2_3,
+	TAXIOJ_MONEY_SMALL_2_4,
+	
+	TAXIOJ_MONEY_NUM_GOONS
+ENDENUM
+
+ENUM eTaxiGangs
+	GANG_LATIN,
+	GANG_REDNECKS,
+	GANG_ASIAN,
+	GANG_BLACK
+ENDENUM
+
+ENUM AMBUSH_CAR_STATE
+	ACS_INIT,
+	ACS_DRIVING,
+	ACS_STOPPING,
+	ACS_EXITING,
+	ACS_FIGHTING,
+	ACS_BOARDING,
+	ACS_CHASING,
+	ACS_DEAD
+ENDENUM
+
+STRUCT TaxiAmbushStruct
+	eAMBUSH_LOCATION AmbushLocation
+	AMBUSH_CAR_STATE BigCarState1
+	AMBUSH_CAR_STATE BigCarState2
+	AMBUSH_CAR_STATE Small1CarState
+	AMBUSH_CAR_STATE Small2CarState
+	VECTOR DropOffPos
+	VECTOR Stash1Pos
+	VECTOR Stash2Pos
+	
+	PED_INDEX piBig1[2]
+	PED_INDEX piBig2[2]
+	PED_INDEX piSmall1[4]
+	PED_INDEX piSmall2[4]
+
+	VEHICLE_INDEX viBig1
+	VEHICLE_INDEX viBig2
+	VEHICLE_INDEX viSmall1
+	VEHICLE_INDEX viSmall2
+
+	BLIP_INDEX blipBig1[2]
+	BLIP_INDEX blipBig2[2]
+	BLIP_INDEX blipSmall1[4]
+	BLIP_INDEX blipSmall2[4]
+	structTimer carTimerBig1
+	structTimer carTimerBig2
+	structTimer carTimerSmall1
+	structTimer carTimerSmall2
+	MODEL_NAMES gangmodel
+	MODEL_NAMES CarBig
+	MODEL_NAMES CarSmall1
+	MODEL_NAMES CarSmall2
+	WEAPON_TYPE GunSmall
+	WEAPON_TYPE GunBig
+	
+	FLOAT GunBigChance
+	INT iAccuracy
+	FLOAT fFireThreshold
+	VECTOR vStartPosBig1
+	FLOAT fStartHeadBig1
+	VECTOR vStopPosBig1
+	FLOAT fStopHeadBig1
+	VECTOR vStartPosBig2
+	FLOAT fStartHeadBig2
+	VECTOR vStopPosBig2
+	FLOAT fStopHeadBig2
+	VECTOR vStartPosSmall1
+	FLOAT fStartHeadSmall1
+	VECTOR vStopPosSmall1
+	FLOAT fStopHeadSmall1
+	VECTOR vStartPosSmall2
+	FLOAT fStartHeadSmall2
+	VECTOR vStopPosSmall2
+	FLOAT fStopHeadSmall2
+	INT BigStartHealth1
+	INT BigStartHealth2
+	INT SmallStartHealth1
+	INT SmallStartHealth2
+	INT MaxOccupants
+ENDSTRUCT
+
+
+STRUCT TaxiAmbushPedInfo
+
+	MODEL_NAMES modelName_Ped
+	VECTOR vSpawnPos_Ped
+	FLOAT fSpawnHead_Ped
+	
+ENDSTRUCT
+
+STRUCT TaxiAmbushVehicleInfo
+
+	MODEL_NAMES modelName_Veh
+	VECTOR vSpawnPos_Veh
+	FLOAT fSpawnHead_Veh
+	
+ENDSTRUCT
+
+STRUCT TaxiAmbushStruct_v2
+	VECTOR DropOffPos
+	
+	PED_INDEX piAmbush[7]
+
+	BLIP_INDEX blipPedAmbush[7]
+	
+	MODEL_NAMES gangmodel[7]
+	
+	VEHICLE_INDEX viGangCar[4]
+	MODEL_NAMES modelName_GangCar[4]
+	
+	BLIP_INDEX blipVehAmbush[4]
+		
+ENDSTRUCT
+
+//EOF

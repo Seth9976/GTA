@@ -1,0 +1,135 @@
+﻿<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.50727</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{092352B8-08DC-4E24-AF1D-959D7326946F}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>AreaTools</RootNamespace>
+    <AssemblyName>AreaTools</AssemblyName>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>none</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>
+    </DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <UseVSHostingProcess>false</UseVSHostingProcess>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="cArea.cs" />
+    <Compile Include="cAreaManager.cs" />
+    <Compile Include="cAreaProgressFileMonitor.cs" />
+    <Compile Include="cAreaToolBase.cs" />
+    <Compile Include="cAreaToolBaseSettings.cs" />
+    <Compile Include="cDatabaseOutput.cs" />
+    <Compile Include="cPerformanceToolGTA5.cs" />
+    <Compile Include="cWorkUnit.cs" />
+    <Compile Include="MemoryToolBase.cs" />
+    <Compile Include="MemoryToolGTA5.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="UI\uiAreaMapControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UI\uiAreaMapControl.Designer.cs">
+      <DependentUpon>uiAreaMapControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\uiAreaToolConfig.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\uiAreaToolConfig.Designer.cs">
+      <DependentUpon>uiAreaToolConfig.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\uiAreaView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UI\uiAreaView.designer.cs">
+      <DependentUpon>uiAreaView.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\..\..\..\base\tools\libs\RSG.Base\RSG.Base.csproj">
+      <Project>{A35041D3-2E95-4FD2-A78D-B04EE739BECA}</Project>
+      <Name>RSG.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\GameInterface\GameInterface.csproj">
+      <Project>{2F580E3E-3D29-45F3-969A-022DAF0E6354}</Project>
+      <Name>GameInterface</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\MachineInterface\MachineInterface.csproj">
+      <Project>{ACF90C89-BD16-4E99-83FB-47B42CEFA250}</Project>
+      <Name>MachineInterface</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\ToolInterface\ToolInterface.csproj">
+      <Project>{B23625F5-8D17-4C56-93FB-6EA05A42E573}</Project>
+      <Name>ToolInterface</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <SubType>Designer</SubType>
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\uiAreaToolConfig.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>uiAreaToolConfig.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\uiAreaView.resx">
+      <DependentUpon>uiAreaView.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Data\AreaTools.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\AreaTools_MailingList.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\AreaTools_MailingListPublic.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\gta5_map_gta4.jpg" />
+    <Content Include="Data\gta5_map_gta5.jpg" />
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

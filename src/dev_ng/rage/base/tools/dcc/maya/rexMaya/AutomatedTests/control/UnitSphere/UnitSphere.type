@@ -1,0 +1,26 @@
+Version: 103
+skel {
+	skel none
+}
+shadinggroup {
+	shadinggroup {
+		Count 1
+		Shaders 1 {
+			Vers: 1
+			default.sps 1 sphere_default_000.sva
+		}
+	}
+}
+lodgroup {
+	mesh {
+		high 1
+			pSphere1.mesh 0
+			9999.000000
+		med none 9999.000000 
+		low none 9999.000000 
+		vlow none 9999.000000 
+		center 0.000000 -0.000000 -0.000000
+		radius 1.000000
+		box -1.000000 -1.000000 -1.000000 1.000000 1.000000 1.000000
+	}
+}

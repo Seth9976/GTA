@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<XlspCluster name="CertNetCluster" siteId="0x5454080A" tsFilename="sample_titleservers.xml" sgLoadBalancer="">
+  <!--XLSP Proxy-->
+  <Proxy name="XLSP-PCERT-184" env="certnet" ip="198.168.69.184" port="8000" />
+
+  <!--XLSP Security Gateways-->
+  <Sgs>
+    <Sg name="XLSP-SGCERT-185">
+      <InternetNic ip="198.133.210.186" mask="255.255.255.128" gateway="198.133.210.129" nic="0004757AC863" />
+      <DatacenterNic id="7" ip="192.168.69.185" mask="255.255.255.0" gateway="192.168.69.185" nic="0040F4CC31A4" natIpStart="192.169.69.182" natIpEnd="192.169.69.196" />
+    </Sg>
+  </Sgs>
+
+</XlspCluster>
+

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<BuildSet FormatVersion="1">
+  <Environments>
+    <Environment Name="Default">
+      <Tools>
+        <Tool Name="RunLocalOnly" Path="$(ExeDir)stresstester.exe" AllowRemote="false" GroupPrefix="Running locally..." Params="$(CommonParams)"/>
+        <Tool Name="RunAnywhere" Path="$(ExeDir)stresstester.exe" AllowRemote="true" GroupPrefix="Running locally and remotely..." Params="$(CommonParams)"/>
+      </Tools>
+      <Variables>
+        <Variable Name="ExeDir" Value="C:\soft\rage\rockon\tools\stresstester\stresstester\bin\debug\" />
+        <Variable Name="CommonParams" Value="-class SgTests -method TestMassLogin -numclients 1 -numiter 1" />
+      </Variables>
+    </Environment>
+  </Environments>
+  <Project Env="Default" Name="RockOnStressTester" WorkingDir="C:\">
+    <TaskGroup Name="RunAll">
+      <!--<Task Name="ForceLocal" Tool="RunLocalOnly" Params="$(inherited:params) -beginargs 10" />-->
+      <TaskGroup Name="RunAnywhere" Tool="RunAnywhere" >
+        <Task Params="$(inherited:params) -beginargs 10 10000" />
+        <Task Params="$(inherited:params) -beginargs 10 20000" />
+        <Task Params="$(inherited:params) -beginargs 10 30000" />
+        <Task Params="$(inherited:params) -beginargs 10 40000" />
+        <Task Params="$(inherited:params) -beginargs 10 50000" />
+        <Task Params="$(inherited:params) -beginargs 10 60000" />
+        <Task Params="$(inherited:params) -beginargs 10 70000" />
+        <Task Params="$(inherited:params) -beginargs 10 80000" />
+        <Task Params="$(inherited:params) -beginargs 10 90000" />
+        <Task Params="$(inherited:params) -beginargs 10 100000" />
+        <Task Params="$(inherited:params) -beginargs 10 110000" />
+        <Task Params="$(inherited:params) -beginargs 10 120000" />
+        <Task Params="$(inherited:params) -beginargs 10 130000" />
+        <Task Params="$(inherited:params) -beginargs 10 140000" />
+        <Task Params="$(inherited:params) -beginargs 10 150000" />
+        <Task Params="$(inherited:params) -beginargs 10 160000" />
+        <Task Params="$(inherited:params) -beginargs 10 170000" />
+        <Task Params="$(inherited:params) -beginargs 10 180000" />
+        <Task Params="$(inherited:params) -beginargs 10 190000" />
+        <Task Params="$(inherited:params) -beginargs 10 200000" />
+        <Task Params="$(inherited:params) -beginargs 10 210000" />
+        <Task Params="$(inherited:params) -beginargs 10 220000" />
+        <Task Params="$(inherited:params) -beginargs 10 230000" />
+        <Task Params="$(inherited:params) -beginargs 10 240000" />
+      </TaskGroup> 
+    </TaskGroup>
+  </Project>
+</BuildSet>

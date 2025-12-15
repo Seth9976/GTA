@@ -1,0 +1,1 @@
+<%@ WebService Language="C#" CodeBehind="GlobalDbService.asmx.cs" Class="Rockstar.Rockon.Services.Global.GlobalDbService" %>

@@ -1,0 +1,335 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.30729</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{36240445-33AE-414C-8F9D-F10D2259764E}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RSG.Base.Forms</RootNamespace>
+    <AssemblyName>RSG.Base.Forms</AssemblyName>
+    <SccProjectName>
+    </SccProjectName>
+    <SccLocalPath>
+    </SccLocalPath>
+    <SccAuxPath>
+    </SccAuxPath>
+    <SccProvider>
+    </SccProvider>
+    <StartupObject>
+    </StartupObject>
+    <SignAssembly>true</SignAssembly>
+    <AssemblyOriginatorKeyFile>
+    </AssemblyOriginatorKeyFile>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <OldToolsVersion>4.0</OldToolsVersion>
+    <UpgradeBackupLocation>
+    </UpgradeBackupLocation>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <TargetFrameworkProfile>
+    </TargetFrameworkProfile>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x86' ">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x86\Debug\</OutputPath>
+    <DefineConstants>TRACE;DEBUG</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x86' ">
+    <OutputPath>bin\x86\Release\</OutputPath>
+    <Optimize>true</Optimize>
+    <PlatformTarget>x86</PlatformTarget>
+    <UseVSHostingProcess>false</UseVSHostingProcess>
+    <ErrorReport>prompt</ErrorReport>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>TRACE;DEBUG;__ANYCPU</DefineConstants>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <DebugType>full</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisIgnoreBuiltInRuleSets>false</CodeAnalysisIgnoreBuiltInRuleSets>
+    <CodeAnalysisIgnoreBuiltInRules>false</CodeAnalysisIgnoreBuiltInRules>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|AnyCPU'">
+    <OutputPath>bin\Release\</OutputPath>
+    <Optimize>true</Optimize>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <UseVSHostingProcess>false</UseVSHostingProcess>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisIgnoreBuiltInRuleSets>false</CodeAnalysisIgnoreBuiltInRuleSets>
+    <CodeAnalysisIgnoreBuiltInRules>false</CodeAnalysisIgnoreBuiltInRules>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x64\Debug\</OutputPath>
+    <DefineConstants>TRACE;DEBUG;__ANYCPU</DefineConstants>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisIgnoreBuiltInRuleSets>false</CodeAnalysisIgnoreBuiltInRuleSets>
+    <CodeAnalysisIgnoreBuiltInRules>false</CodeAnalysisIgnoreBuiltInRules>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <OutputPath>bin\x64\Release\</OutputPath>
+    <Optimize>true</Optimize>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <PlatformTarget>x64</PlatformTarget>
+    <UseVSHostingProcess>false</UseVSHostingProcess>
+    <ErrorReport>prompt</ErrorReport>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.DirectoryServices" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AboutBox.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AboutBox.designer.cs">
+      <DependentUpon>AboutBox.cs</DependentUpon>
+    </Compile>
+    <Compile Include="AssetDependencyDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AssetDependencyDialog.Designer.cs">
+      <DependentUpon>AssetDependencyDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ColourPickerDlg.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ColourPickerDlg.designer.cs">
+      <DependentUpon>ColourPickerDlg.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\HtmlDataGridCell.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Controls\ImageGridView.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controls\PropertyGrid.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controls\TimeButton.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controls\uiComboBoxEx.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controls\uiListViewEx.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controls\uiPluginListView.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controls\uiToolStripCheckBox.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Debug\iBaseDebugForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Debug\iBaseDebugForm.Designer.cs">
+      <DependentUpon>iBaseDebugForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Drawing\cColourWheel.cs" />
+    <Compile Include="ExceptionStackTraceDlg.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ExceptionStackTraceDlg.designer.cs">
+      <DependentUpon>ExceptionStackTraceDlg.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Deprecated\FeedbackForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Deprecated\FeedbackForm.designer.cs">
+      <DependentUpon>FeedbackForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="MessageAlertBox.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MessageAlertBox.Designer.cs">
+      <DependentUpon>MessageAlertBox.cs</DependentUpon>
+    </Compile>
+    <Compile Include="MessageListBox.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MessageListBox.designer.cs">
+      <DependentUpon>MessageListBox.cs</DependentUpon>
+    </Compile>
+    <Compile Include="MessageListBoxTimeout.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MessageListBoxTimeout.designer.cs">
+      <DependentUpon>MessageListBoxTimeout.cs</DependentUpon>
+    </Compile>
+    <Compile Include="MRUMenu.cs" />
+    <Compile Include="PluginListDlg.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PluginListDlg.designer.cs">
+      <DependentUpon>PluginListDlg.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ProgressBarSplashScreen.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ProgressBarSplashScreen.Designer.cs">
+      <DependentUpon>ProgressBarSplashScreen.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Deprecated\rageMessageBox.cs" />
+    <Compile Include="Resources.Designer.cs">
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Include="Deprecated\RichTextBoxSearchComponent.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Deprecated\RichTextBoxSearchComponent.designer.cs">
+      <DependentUpon>RichTextBoxSearchComponent.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Deprecated\RichTextBoxSearchReplace.cs" />
+    <Compile Include="Deprecated\RichTextBoxSearchReplaceDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Deprecated\RichTextBoxSearchReplaceDialog.designer.cs">
+      <DependentUpon>RichTextBoxSearchReplaceDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="SCM\Perforce.cs" />
+    <Compile Include="SCM\SourceControlProvider.cs" />
+    <Compile Include="Selection\Selection.cs" />
+    <Compile Include="SettingsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SettingsForm.designer.cs">
+      <DependentUpon>SettingsForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Deprecated\SourceControlProviderControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Deprecated\SourceControlProviderControl.designer.cs">
+      <DependentUpon>SourceControlProviderControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Splashscreen.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Splashscreen.designer.cs">
+      <DependentUpon>Splashscreen.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Deprecated\UnhandledExceptionDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Deprecated\UnhandledExceptionDialog.designer.cs">
+      <DependentUpon>UnhandledExceptionDialog.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="AboutBox.resx">
+      <DependentUpon>AboutBox.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AssetDependencyDialog.resx">
+      <DependentUpon>AssetDependencyDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ColourPickerDlg.resx">
+      <DependentUpon>ColourPickerDlg.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Debug\iBaseDebugForm.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>iBaseDebugForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ExceptionStackTraceDlg.resx">
+      <DependentUpon>ExceptionStackTraceDlg.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Deprecated\FeedbackForm.resx">
+      <DependentUpon>FeedbackForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MessageAlertBox.resx">
+      <DependentUpon>MessageAlertBox.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MessageListBox.resx">
+      <DependentUpon>MessageListBox.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MessageListBoxTimeout.resx">
+      <DependentUpon>MessageListBoxTimeout.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PluginListDlg.resx">
+      <DependentUpon>PluginListDlg.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ProgressBarSplashScreen.resx">
+      <DependentUpon>ProgressBarSplashScreen.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources.resx">
+      <SubType>Designer</SubType>
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Deprecated\RichTextBoxSearchComponent.resx">
+      <DependentUpon>RichTextBoxSearchComponent.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Deprecated\RichTextBoxSearchReplaceDialog.resx">
+      <DependentUpon>RichTextBoxSearchReplaceDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SettingsForm.resx">
+      <DependentUpon>SettingsForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Deprecated\SourceControlProviderControl.resx">
+      <DependentUpon>SourceControlProviderControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Splashscreen.resx">
+      <DependentUpon>Splashscreen.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Deprecated\UnhandledExceptionDialog.resx">
+      <DependentUpon>UnhandledExceptionDialog.cs</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Data\REDO.BMP" />
+    <None Include="Data\UNDO.BMP" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\libs\RSG.Base\RSG.Base.csproj">
+      <Project>{B7441053-E1C0-47DE-B9B1-3B1E8F1F46EE}</Project>
+      <Name>RSG.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\libs\RSG.Interop.Microsoft\RSG.Interop.Microsoft.csproj">
+      <Project>{d60a927e-ab34-4307-b06f-c075f349ad0d}</Project>
+      <Name>RSG.Interop.Microsoft</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PostBuildEvent>
+    </PostBuildEvent>
+  </PropertyGroup>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

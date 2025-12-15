@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!DOCTYPE html 
+     PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+     "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html>
+<head>
+  <title>new (Wx::KeywordConstructor)</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+  <link rel="stylesheet" href="../../.././rdoc-style.css" type="text/css" media="screen" />
+</head>
+<body class="standalone-code">
+  <pre><span class="ruby-comment cmt"># File lib/wx/keyword_ctors.rb, line 159</span>
+        <span class="ruby-keyword kw">def</span> <span class="ruby-identifier">initialize</span>(<span class="ruby-identifier">parent</span> = <span class="ruby-identifier">:default_ctor</span>, <span class="ruby-operator">*</span><span class="ruby-identifier">mixed_args</span>, <span class="ruby-operator">&amp;</span><span class="ruby-identifier">block</span>)
+          <span class="ruby-comment cmt"># allow zero-args ctor for use with XRC</span>
+          <span class="ruby-keyword kw">if</span> <span class="ruby-identifier">parent</span> <span class="ruby-operator">==</span> <span class="ruby-identifier">:default_ctor</span>
+            <span class="ruby-identifier">pre_wx_kwctor_init</span>()
+            <span class="ruby-keyword kw">return</span>
+          <span class="ruby-keyword kw">end</span>
+
+          <span class="ruby-keyword kw">begin</span>
+            <span class="ruby-identifier">real_args</span> = [ <span class="ruby-identifier">parent</span> ] <span class="ruby-operator">+</span> <span class="ruby-keyword kw">self</span>.<span class="ruby-identifier">class</span>.<span class="ruby-identifier">args_as_list</span>(<span class="ruby-operator">*</span><span class="ruby-identifier">mixed_args</span>)
+            <span class="ruby-identifier">pre_wx_kwctor_init</span>(<span class="ruby-operator">*</span><span class="ruby-identifier">real_args</span>)
+          <span class="ruby-keyword kw">rescue</span> =<span class="ruby-operator">&gt;</span> <span class="ruby-identifier">err</span>
+            <span class="ruby-identifier">msg</span> = <span class="ruby-node">&quot;Error initializing #{self.inspect}\n&quot;</span><span class="ruby-operator">+</span>
+                  <span class="ruby-node">&quot; : #{err.message} \n&quot;</span> <span class="ruby-operator">+</span>
+                  <span class="ruby-node">&quot;Correct parameters for #{self.class.name}.new are:\n&quot;</span> <span class="ruby-operator">+</span> 
+                   <span class="ruby-keyword kw">self</span>.<span class="ruby-identifier">class</span>.<span class="ruby-identifier">describe_constructor</span>()
+
+            <span class="ruby-identifier">new_err</span> = <span class="ruby-identifier">err</span>.<span class="ruby-identifier">class</span>.<span class="ruby-identifier">new</span>(<span class="ruby-identifier">msg</span>)
+            <span class="ruby-identifier">new_err</span>.<span class="ruby-identifier">set_backtrace</span>(<span class="ruby-identifier">caller</span>)
+            <span class="ruby-constant">Kernel</span>.<span class="ruby-identifier">raise</span> <span class="ruby-identifier">new_err</span>
+          <span class="ruby-keyword kw">end</span>
+
+          <span class="ruby-comment cmt"># If a block was given, pass the newly created Window instance</span>
+          <span class="ruby-comment cmt"># into it; use block</span>
+          <span class="ruby-keyword kw">if</span> <span class="ruby-identifier">block</span>
+            <span class="ruby-keyword kw">if</span> <span class="ruby-identifier">block</span>.<span class="ruby-identifier">arity</span> <span class="ruby-operator">==</span> <span class="ruby-value">-1</span> <span class="ruby-keyword kw">or</span> <span class="ruby-identifier">block</span>.<span class="ruby-identifier">arity</span> <span class="ruby-operator">==</span> <span class="ruby-value">0</span>
+              <span class="ruby-keyword kw">self</span>.<span class="ruby-identifier">instance_eval</span>(<span class="ruby-operator">&amp;</span><span class="ruby-identifier">block</span>)
+            <span class="ruby-keyword kw">elsif</span> <span class="ruby-identifier">block</span>.<span class="ruby-identifier">arity</span> <span class="ruby-operator">==</span> <span class="ruby-value">1</span>
+              <span class="ruby-identifier">block</span>.<span class="ruby-identifier">call</span>(<span class="ruby-keyword kw">self</span>)
+            <span class="ruby-keyword kw">else</span> 
+              <span class="ruby-constant">Kernel</span>.<span class="ruby-identifier">raise</span> <span class="ruby-constant">ArgumentError</span>, 
+                           <span class="ruby-value str">&quot;Block to initialize accepts zero or one arg&quot;</span>
+            <span class="ruby-keyword kw">end</span>
+          <span class="ruby-keyword kw">end</span>
+        <span class="ruby-keyword kw">end</span></pre>
+</body>
+</html>

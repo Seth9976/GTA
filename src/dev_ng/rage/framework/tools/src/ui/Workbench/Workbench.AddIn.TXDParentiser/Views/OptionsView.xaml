@@ -1,0 +1,19 @@
+﻿<UserControl x:Class="Workbench.AddIn.TXDParentiser.Views.OptionsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <UserControl.Resources>
+        <ResourceDictionary Source="OptionsViewResources.xaml" />
+    </UserControl.Resources>
+    
+    <Grid>
+        <Menu Background="Transparent">
+            <MenuItem Background="Transparent"
+                      ItemsSource="{Binding}"
+                      Header="Sort Options"
+                      ItemContainerStyle="{StaticResource OptionGroupStyle}">
+            </MenuItem>
+        </Menu>
+    </Grid>
+    
+</UserControl>

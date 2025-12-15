@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<client>
+  <endpoint name="JobDatabaseConsumer"
+            address="net.tcp://127.0.0.1:9000/Jobs.svc"
+            binding="netTcpBinding"
+            bindingConfiguration="defaultNetTcpBinding_IJobDatabase"
+            contract="RSG.Pipeline.Automation.Database.Common.ServiceContract.IJobDatabaseService"/>
+</client>

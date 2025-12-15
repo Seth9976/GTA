@@ -1,0 +1,47 @@
+﻿<UserControl x:Class="RSG.MaxUtils.MaterialComparatorView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:cc="clr-namespace:RSG.MaxUtils"
+             mc:Ignorable="d" 
+             d:DesignHeight="405" d:DesignWidth="495">
+    <UserControl.Resources>
+        <DataTemplate x:Key="CustomTemplate">
+            <Border Padding="3" Background="Purple">
+                <TextBox Text="{Binding Path=., Mode=TwoWay}" />
+            </Border>
+        </DataTemplate>
+    </UserControl.Resources>
+    <Grid>
+        <DataGrid 
+            AutoGenerateColumns="False" 
+            HorizontalAlignment="Stretch" 
+            Name="MtlComparatorGrid" 
+            VerticalAlignment="Stretch" 
+            HeadersVisibility="All"
+            IsReadOnly="True"
+            ItemsSource="{Binding Path=Records}"
+         >
+            <!-- cc:DataGridExtension.MatrixSource="{Binding}" -->
+            <!-- ItemsSource="{Binding Path=.}"  -->
+            <DataGrid.RowHeaderStyle>
+                <Style TargetType="DataGridRowHeader">
+                    <EventSetter Event="DataGridRowHeader.Click" Handler="DatGridRowHeader_Click" />
+                    <Setter Property="Content" Value="{Binding Path=Title}" />
+                </Style>
+            </DataGrid.RowHeaderStyle>
+<!--             <DataGrid.Columns> -->
+<!--                 <DataGridTemplateColumn> -->
+<!--                     <DataGridTemplateColumn.CellTemplate> -->
+<!--                         <DataTemplate> -->
+<!--                             <Border Padding="3" Background="Purple"> -->
+<!--                                 <TextBox Text="{Binding Path=Key}" /> -->
+<!--                             </Border> -->
+<!--                         </DataTemplate> -->
+<!--                     </DataGridTemplateColumn.CellTemplate> -->
+<!--                 </DataGridTemplateColumn> -->
+<!--             </DataGrid.Columns> -->
+        </DataGrid>
+    </Grid>
+</UserControl>

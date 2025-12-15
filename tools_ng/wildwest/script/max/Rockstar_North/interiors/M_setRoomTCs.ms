@@ -1,0 +1,1 @@
+filein (RsConfigGetWildwestDir() + "script/3dsMax/Maps\Interiors\Set_Timecycle.ms")

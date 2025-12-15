@@ -1,0 +1,54 @@
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>If you were using sysIpcCriticalSection you need to switch to using sysCriticalSection and include system/criticalsection.h.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>api changes from current release</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>crAnimPool [REMOVED]<br>crAnimList [REMOVED]</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added createFlags parameter to rlSession::GuestCreate()<br><br>Renamed rlSession::Reconfigure() to rlSession::GuestReconfigure()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added flags parameter to snSession::GuestCreate().</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added setPhInstForAgent(ART::AgentID, rage::phInst*) for controlling which inst is associated with an agent.<br><br>Added second parameter to fragNMAssetManager::Load, specifying how many agents to create in the pool. Defaults to 32.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added new parameter to fragManager::AddToDrawBucketFunctor. The new signature is<br><br>bool AddToDrawBucket(const rmcDrawable&, const Matrix34*, const crSkeleton*, <b>crSkeleton*</b>, float)<br><br>The callee is allowed to store the pointer to the skeleton, but is responsible for calling sharedSkeleton-&gt;SetParentMtx(matrix); sharedSkeleton-&gt;Update(); before calling Draw on the drawable.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New virtual function fragInst::NotifyCouldntGetCacheEntry is called whenever a cache entry is needed for that inst but can't be allocated.<br><br>New command line parameter -fragcachewarn controls the number of times a warning message is printed by the default behavior or NotifyCouldntGetCacheEntry.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>rlSession::Migrate() now takes an arbKey parameter.  This is the arbitration key of the session to which we're migrating.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Removed class hsmMachine.<br><br>Changed bool hsmState::OnEvent() to void hsmState::OnEvent()<br><br>Added bool& handled parameter to hsmState::OnEvent() - its value should be set to true if the event is handled.<br><br>changed hsmState::OnInitial() to hsmState::OnDefault().<br><br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added snSession::AcquireHost() - Initiates a process to perform a host migration and make the local peer the new host.<br><br>Changed snNotifyConnectionDropped to snNotifyPeerDropped.<br><br>Changed snSession::NOTIFY_CONNECTION_DROPPED to snSession::NOTIFY_PEER_DROPPED.<br><br>Changed snSession::Leave() to snSession::LeaveLocal().<br><br>Added snSession::LeaveRemote().<br><br>Added snSession::GetMyPeerDescriptor().<br><br>Added snSession::GetGamer()<br><br>Added snSession::GetGamerCount()<br><br>Added variant of snSession::GetGamers() that retrieves the list of gamers associated with a particular peer.<br><br></p>
+<!--END_BLOCK:API CHANGES-->

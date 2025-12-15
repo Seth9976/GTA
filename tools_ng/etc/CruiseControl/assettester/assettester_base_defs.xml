@@ -1,0 +1,8 @@
+<cb:config-template xmlns:cb="urn:ccnet.config.builder">
+	<cb:include href="$(RS_TOOLSCONFIG)\CruiseControl\General\base.xml"/>
+	<cb:define function        	  	="assettester"/>
+	<cb:define base_file		      	="$(game_include_dir)\$(function)\$(function)_game.xml"/>
+	<cb:define project_file       		="$(game_include_dir)\$(function)\$(function)_project.xml"/>
+ 	<cb:define mailRegexpSubjectReplacement	="$2: $4 $5 ($7)"/> 	
+	<cb:define queue_priority	="20"/>
+</cb:config-template>

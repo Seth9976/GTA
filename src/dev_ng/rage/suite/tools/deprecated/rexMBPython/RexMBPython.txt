@@ -1,0 +1,26 @@
+Project RexMBPython
+Template motionbuilder_configurations.xml
+
+Define _USRDLL
+Define REXMBPYTHON_EXPORTS
+
+IncludePath STLPORT
+IncludePath PYTHON
+IncludePath $(RAGE_DIR)\base\src
+IncludePath $(RAGE_DIR)\suite\src
+IncludePath $(RAGE_DIR)\base\tools\dcc\libs
+IncludePath $(RAGE_DIR)\suite\tools\dcc\libs
+IncludePath $(RAGE_DIR)\base\tools\libs
+IncludePath $(RAGE_DIR)\suite\tools\libs
+IncludePath $(RAGE_DIR)\suite\tools\dcc\motionbuilder
+IncludePath STLPORT
+
+ConfigurationType dll
+
+EmbeddedLibAll $(RAGE_DIR)\3rdParty\Python2.4.3\libs\python24.lib
+
+ForceInclude ForceInclude.h
+
+Files {	
+	Entry.cpp
+}

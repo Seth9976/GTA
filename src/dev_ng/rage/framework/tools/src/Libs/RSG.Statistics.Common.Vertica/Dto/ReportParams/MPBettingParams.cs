@@ -1,0 +1,36 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.Serialization;
+using System.Text;
+using RSG.Model.Common.Report;
+using RSG.ROS;
+
+namespace RSG.Statistics.Common.Vertica.Dto.ReportParams
+{
+    /// <summary>
+    /// Parameter transfer object for communication between stats/vertica servers.
+    /// </summary>
+    [DataContract]
+    [ReportType]
+    public class MPBettingParams : TelemetryParams
+    {
+        [DataMember]
+        public DateTimeGroupMode GroupMode { get; set; }
+
+        [DataMember]
+        public IList<FreemodeMissionCategory> MissionCategories { get; set; }
+
+        [DataMember]
+        public DateTime? MissionCreatedStart { get; set; }
+
+        [DataMember]
+        public DateTime? MissionCreatedEnd { get; set; }
+
+        [DataMember]
+        public bool? MissionPublishedOnly { get; set; }
+
+        [DataMember]
+        public List<String> UGCIdentifiers { get; set; }
+    } // MPBettingParams
+}

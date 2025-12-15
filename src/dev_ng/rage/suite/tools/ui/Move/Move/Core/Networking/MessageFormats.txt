@@ -1,0 +1,201 @@
+﻿
+This is a list of all of the MoVE network messages, and their payloads
+
+In some cases there are also message sequences or expected behaviors. Unless otherwise indicated all
+messages are received by the debugger.
+
+Some basic types:
+Guid:	u64
+string: {u16 length; byte data[length];}
+
+--------------------------------------------------------------------------------------------
+
+MSG_UNKNOWN:
+	N/A
+	
+--------------------------------------------------------------------------------------------
+
+NetworkMessageBase:
+	u32	Size;			// Length of the buffer
+	u32 MessageType;	// Which of the MSG_* messages this is
+	s32 ResponderId;	// Who to respond to, if a response is required
+	
+--------------------------------------------------------------------------------------------
+
+LinkNetworkMessageBase: NetworkMessageBase
+	u32  NetworkInstanceId;	// The id of the network this message applies to
+	u32 UpdatePass;			// Should never decrease
+	
+--------------------------------------------------------------------------------------------
+
+MSG_SYSINFO: NetworkMessageBase
+	u32 Version;		// Version number of the message protocol
+		
+This message gets sent as soon as a connection is established between the game and the debugger
+
+--------------------------------------------------------------------------------------------
+
+MSG_REQUEST_NETWORK_INSTANCES: NetworkMessageBase
+
+This message is sent from the debugger. The game should respond with a MSG_NETWORK_INSTANCES message
+
+--------------------------------------------------------------------------------------------
+
+MSG_NETWORK_INSTANCES:	NetworkMessageBase
+	u32 Count;
+	struct NetworkInfo [Count] {
+		u32 NetworkInstanceId; // The instance number for this network - must be unique across all networks
+		Guid NetworkGuid;	// GUID of this network
+		s32 Version;		// Version number for the runtime (?)
+		s32 Crc;			// CRC of the network file (the .mtf)
+		string Filename;	// Name of the network file
+		string Description; // Description of the network instance. E.g. the character the instance is attached to. 
+	};
+
+--------------------------------------------------------------------------------------------
+
+MSG_REQUEST_START_DEBUGGING: NetworkMessageBase
+	u32 NetworkInstanceId;				// The ID of the network to start getting data for
+	
+This message is sent from the debugger. Id will contain an Id retrieved from MSG_NETWORK_INSTANCES
+
+--------------------------------------------------------------------------------------------
+
+MSG_START_DEBUGGING: LinkNetworkMessageBase
+	bool	Confirmation;	// false if the game can't debug this network
+	u16		NumStatebitWords;	// How many u32 words we're sending with state bit information (state bits are flags + requests)
+	u16		NumFlags;		// How many individual flag bits will get sent each frame
+	u16		FlagOffset;		// Which bit in the statebits set do the flags start at
+	u16		NumRequests;	// How many invididual request bits will get sent each frame
+	u16		RequestOffset;	// Which bit in the statebits set do the requests start at
+	float	InitialTime;	// Subsequent dt values will be relative to this time
+	
+This should be the first Link message that the game sends to the debugger, and should only be sent
+in response to a MSG_REQUEST_START_DEBUGGING
+
+--------------------------------------------------------------------------------------------
+
+MSG_REQUEST_STOP_DEBUGGING: NetworkMessageBase
+	u32 NetworkInstanceId;				// The ID of the network we want to stop debugging
+
+This message is sent from the debugger. Once the game receives it it should send a MSG_STOP_DEBUGGING reply and then 
+stop sending Link messages.
+
+--------------------------------------------------------------------------------------------
+
+MSG_STOP_DEBUGGING: LinkNetworkMessageBase
+	bool	Confirmation;	// false if the game can't stop debugging this network
+
+--------------------------------------------------------------------------------------------
+
+MSG_START_TRANSITION:	LinkNetworkMessageBase
+	u16		FromId;			// The node we're transitioning from
+	u16		ToId;			// The node we're transitioning to
+	u32		ParentMachineInstance // Instance ID of the parent state machine that runs us
+	u16		Via;			// The ID of the outgoing transition we're taking
+	u8		Descendants;	// The number of descendant nodes that are also starting
+	struct Descendant[Descendants] {
+		u16 Id;
+		u16 ParentId;
+		u32 ParentMachineInstance; // Instance ID of the parent state machine that runs this starting state
+	};
+
+--------------------------------------------------------------------------------------------
+
+MSG_STOP_TRANSITION:	LinkNetworkMessageBase
+	u16		FromId;			// The node we're transitioning from
+	u16		ToId;			// The node we're transitioning to
+	u32		ParentMachineInstance // Instance ID of the parent state machine that runs us
+	u16		Via;			// The ID of the outgoing transition we're taking
+	u8		Descendants;	// The number of descendant nodes that are also stopping
+	struct  Descendant[Descendants] {
+		u16		Id[Descendants];
+		u32		ParentMachineInstance; // Instance ID of the parent state machien that runs this stopping state
+	}
+
+--------------------------------------------------------------------------------------------
+
+MSG_START_STATE_SET:	LinkNetworkMessageBase
+	u8 States;				// The number of state nodes that are starting
+	struct State[States] {
+		u16 Id;
+		u16 ParentId;
+		u32 ParentMachineInstance; // Instance ID of the parent state machine that runs this starting state
+	};
+
+--------------------------------------------------------------------------------------------
+
+MSG_STOP_STATE_SET:	LinkNetworkMessageBase
+	u8	States;				// The number of state nodes that are stopping
+	struct State[States] {
+		u16 Id[States];
+		u32 ParentMachineInstance; // Instance ID of the parent state machine that runs this starting state
+	}
+--------------------------------------------------------------------------------------------
+
+MSG_UPDATE_ROOT: LinkNetworkMessageBase
+	float dt;				// Time since last update pass
+	u16 NumStatebitWords;	// The number of flag and request words (not bits)
+	u32 StatebitWords[NumStatebitWords]; // Bits holding flag and request values for this update
+
+
+--------------------------------------------------------------------------------------------
+
+MSG_SIGNAL_SET: LinkNetworkMessageBase
+	u16 NumSignals
+	struct Signals[NumSignals] {
+		u32 SignalId;
+		u16 WriterId;
+		u16 ParentId;
+		u32	ParentMachineInstance // Instance ID of the parent state machine that runs the ParentId state
+		u8 Type:5;			// top 5 bits are the type (32 types)
+		u8 Flags:3;			// bottom 3 bits are flags (3 flags)
+		union {
+			s32 IntVal;
+			float FloatVal;
+			struct StringVal {
+				u16 Length;
+				char String[Length];
+			}
+			u16 NodeVal;
+		}
+	}
+	
+	where Type is:
+	0 - invalid
+	1 - real (FloatVal)
+	2 - boolean
+			Flag 0 - boolean value
+	3 - animation (StringVal)
+			Flag 0 - unchanged from previous frame
+	4 - clip (StringVal)
+			Flag 0 - unchanged from previous frame
+	5 - expression (StringVal)
+			Flag 0 - unchanged from previous frame
+	6 - filter (StringVal)
+			Flag 0 - unchanged from previous frame
+	7 - frame ?
+	8 - parameterized motion (StringVal)
+			Flag 0 - unchanged from previous frame
+	9 - node (NodeVal)
+
+	expanded type + flag values:
+	8 - real
+	16 - bool false
+	17 - bool true
+	24 - animation with string
+	25 - animation, unchanged
+	32 - clip with string
+	33 - clip, unchanged
+	40 - expression with string
+	41 - expression unchanged
+	48 - filter with string
+	49 - filter unchanged
+	56 - frame
+	64 - pm with string
+	65 - pm unchanged
+	72 - node
+	
+
+--------------------------------------------------------------------------------------------
+	

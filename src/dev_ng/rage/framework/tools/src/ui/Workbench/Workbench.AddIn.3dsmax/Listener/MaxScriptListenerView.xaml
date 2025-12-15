@@ -1,0 +1,71 @@
+﻿<layout:ToolWindowBase 
+    x:TypeArguments="local:MaxScriptListenerViewModel"
+    x:Class="Workbench.AddIn._3dsmax.Listener.MaxScriptListenerView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:layout="clr-namespace:Workbench.AddIn.UI.Layout;assembly=Workbench.AddIn"
+    xmlns:local="clr-namespace:Workbench.AddIn._3dsmax.Listener"
+    xmlns:mxs="clr-namespace:RSG.Interop.Autodesk3dsmax;assembly=RSG.Interop.Autodesk3dsmax"
+    Title="Autodesk 3dsmax MaxScript Listener">
+    
+    <Grid>
+        <Grid.Resources>
+            <BitmapImage x:Key="MaxIcon" UriSource="../Resources/Images/max.png" />
+            <BitmapImage x:Key="Connected" UriSource="../Resources/Images/Connected.png" />
+            <BitmapImage x:Key="Disconnected" UriSource="../Resources/Images/Disconnected.png" />
+            <BitmapImage x:Key="Refresh" UriSource="../Resources/Images/Refresh.png" />
+
+            <DataTemplate DataType="{x:Type mxs:MaxInstance}">
+                <StackPanel Orientation="Horizontal">
+                    <Image Margin="0,0,2,0" Source="{StaticResource MaxIcon}" />
+                    <TextBlock Text="{Binding Process.Id}" />
+                    <TextBlock Text=": " />
+                    <TextBlock Text="{Binding Process.MainWindowTitle}" />
+                </StackPanel>
+            </DataTemplate>
+        </Grid.Resources>
+
+        <!--
+            DockPanel (top-level)
+        -->
+        <DockPanel>
+            <ToolBar DockPanel.Dock="Top">
+                <Button Height="22"
+                        Margin="2,2,2,2"
+                        Click="RefreshButton_Click">
+                    <Image Source="{StaticResource Refresh}" />
+                </Button>
+                <TextBlock Margin="2,2,2,2" 
+                           VerticalAlignment="Center"
+                           Text="Instance:" />
+                <ComboBox Margin="2,2,2,2"
+                          Height="22"
+                          Width="Auto"
+                          SelectedItem="{Binding SelectedMaxInstance, Mode=TwoWay}"
+                          ItemsSource="{Binding MaxInstances}" />
+                <Image x:Name="ConnectionStatus"
+                   Grid.Row="0"
+                   Grid.Column="2"
+                   Width="22"
+                   Height="22"
+                   Source="{StaticResource Disconnected}">
+
+                    <!--
+                    <Image.Triggers>
+                        <DataTrigger Binding="{Binding SelectedMaxInstance.Connected, RelativeSource={RelativeSource Parent}}" Value="True">
+                            <Setter TargetName="ConnectionStatus" Property="Source" Value="{StaticResource Connected}" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding SelectedMaxInstance.Connected, RelativeSource={RelativeSource Parent}}" Value="False">
+                            <Setter TargetName="ConnectionStatus" Property="Source" Value="{StaticResource Disconnected}" />
+                        </DataTrigger>
+                    </Image.Triggers> -->
+                </Image>
+            </ToolBar>
+
+            <TextBox Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="4" 
+                     Margin="2,2,2,2"
+                     TextWrapping="Wrap" />
+        </DockPanel>
+    </Grid>
+</layout:ToolWindowBase>

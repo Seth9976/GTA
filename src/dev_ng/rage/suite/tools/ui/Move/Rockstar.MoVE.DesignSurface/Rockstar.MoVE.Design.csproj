@@ -1,0 +1,567 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="3.5" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.30729</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{BA4CE2A1-D96F-45C9-8974-BCE629954F97}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Rockstar.MoVE.Design</RootNamespace>
+    <AssemblyName>Rockstar.MoVE.Design</AssemblyName>
+    <TargetFrameworkVersion>v3.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="PresentationCore">
+      <RequiredTargetFramework>3.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="PresentationFramework">
+      <RequiredTargetFramework>3.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="PresentationFramework.Aero">
+      <RequiredTargetFramework>3.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.Composition, Version=2009.26.8.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\bin\System.ComponentModel.Composition.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Xml.Linq">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data.DataSetExtensions">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="UIAutomationProvider">
+      <RequiredTargetFramework>3.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="WindowsBase">
+      <RequiredTargetFramework>3.0</RequiredTargetFramework>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="BezierSpline.cs" />
+    <Compile Include="Breadcrumb\Breadcrumb.cs" />
+    <Compile Include="Breadcrumb\BreadcrumbButton.cs" />
+    <Compile Include="Breadcrumb\BreadcrumbItem.cs" />
+    <Compile Include="Breadcrumb\BreadcrumbView.cs" />
+    <Compile Include="Breadcrumb\DebugConverter.cs" />
+    <Compile Include="Breadcrumb\Helper.cs" />
+    <Compile Include="Breadcrumb\ImageToImageConverter.cs" />
+    <Compile Include="DatabaseDocument.cs" />
+    <Compile Include="Diagram.cs" />
+    <Compile Include="DiagramViewer.xaml.cs">
+      <DependentUpon>DiagramViewer.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="DocumentHost.cs" />
+    <Compile Include="NewDocumentDialog.xaml.cs">
+      <DependentUpon>NewDocumentDialog.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Unhappy\Actions\CreateNodeFromDescAction.cs" />
+    <Compile Include="Unhappy\DiagramAdorner.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Unhappy\DiagramAnchor.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Unhappy\DiagramAnchorAnimationSource.xaml.cs">
+      <SubType>Code</SubType>
+      <DependentUpon>DiagramAnchorAnimationSource.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Unhappy\DiagramAnchorBooleanSource.xaml.cs">
+      <SubType>Code</SubType>
+      <DependentUpon>DiagramAnchorBooleanSource.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Unhappy\DiagramAnchorClipSource.xaml.cs">
+      <SubType>Code</SubType>
+      <DependentUpon>DiagramAnchorClipSource.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Unhappy\DiagramAnchorEvent.xaml.cs">
+      <SubType>Code</SubType>
+      <DependentUpon>DiagramAnchorEvent.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Unhappy\DiagramAnchorExpressionSource.xaml.cs">
+      <SubType>Code</SubType>
+      <DependentUpon>DiagramAnchorExpressionSource.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Unhappy\DiagramAnchorFilterNSource.xaml.cs">
+      <DependentUpon>DiagramAnchorFilterNSource.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Unhappy\DiagramAnchorFilterSource.xaml.cs">
+      <SubType>Code</SubType>
+      <DependentUpon>DiagramAnchorFilterSource.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Unhappy\DiagramAnchorFrameSource.xaml.cs">
+      <SubType>Code</SubType>
+      <DependentUpon>DiagramAnchorFrameSource.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Unhappy\DiagramAnchorParameterizedMotionSource.xaml.cs">
+      <SubType>Code</SubType>
+      <DependentUpon>DiagramAnchorParameterizedMotionSource.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Unhappy\DiagramAnchorPassthroughTransform.xaml.cs">
+      <SubType>Code</SubType>
+      <DependentUpon>DiagramAnchorPassthroughTransform.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Unhappy\DiagramAnchorRealInput.xaml.cs">
+      <SubType>Code</SubType>
+      <DependentUpon>DiagramAnchorRealInput.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Unhappy\DiagramAnchorRealOutput.xaml.cs">
+      <SubType>Code</SubType>
+      <DependentUpon>DiagramAnchorRealOutput.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Unhappy\DiagramAnchorRealSource.xaml.cs">
+      <SubType>Code</SubType>
+      <DependentUpon>DiagramAnchorRealSource.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Unhappy\DiagramAnchorResultTransform.xaml.cs">
+      <SubType>Code</SubType>
+      <DependentUpon>DiagramAnchorResultTransform.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Unhappy\DiagramAnchorSourceTransform.xaml.cs">
+      <SubType>Code</SubType>
+      <DependentUpon>DiagramAnchorSourceTransform.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Unhappy\DiagramConnection.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Unhappy\DiagramLogical.xaml.cs">
+      <SubType>Code</SubType>
+      <DependentUpon>DiagramLogical.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Unhappy\DiagramLogicalParent.xaml.cs">
+      <SubType>Code</SubType>
+      <DependentUpon>DiagramLogicalParent.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Unhappy\DiagramNetwork.xaml.cs">
+      <SubType>Code</SubType>
+      <DependentUpon>DiagramNetwork.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Unhappy\DiagramReference.xaml.cs">
+      <SubType>Code</SubType>
+      <DependentUpon>DiagramReference.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Unhappy\DiagramSignal.xaml.cs">
+      <SubType>Code</SubType>
+      <DependentUpon>DiagramSignal.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Unhappy\DiagramSignalBase.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Unhappy\DiagramSignal_Animation.xaml.cs">
+      <SubType>Code</SubType>
+      <DependentUpon>DiagramSignal_Animation.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Unhappy\DiagramSignal_Boolean.xaml.cs">
+      <SubType>Code</SubType>
+      <DependentUpon>DiagramSignal_Boolean.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Unhappy\DiagramSignal_Clip.xaml.cs">
+      <SubType>Code</SubType>
+      <DependentUpon>DiagramSignal_Clip.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Unhappy\DiagramSignal_Expression.xaml.cs">
+      <SubType>Code</SubType>
+      <DependentUpon>DiagramSignal_Expression.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Unhappy\DiagramSignal_Filter.xaml.cs">
+      <SubType>Code</SubType>
+      <DependentUpon>DiagramSignal_Filter.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Unhappy\DiagramSignal_Frame.xaml.cs">
+      <SubType>Code</SubType>
+      <DependentUpon>DiagramSignal_Frame.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Unhappy\DiagramSignal_ParameterizedMotion.xaml.cs">
+      <SubType>Code</SubType>
+      <DependentUpon>DiagramSignal_ParameterizedMotion.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Unhappy\DiagramState.xaml.cs">
+      <SubType>Code</SubType>
+      <DependentUpon>DiagramState.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Unhappy\DiagramTransition.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Unhappy\DiagramTransitionAdorner.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Unhappy\DiagramTunnelEvent.xaml.cs">
+      <SubType>Code</SubType>
+      <DependentUpon>DiagramTunnelEvent.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Unhappy\DiagramTunnelParameter.xaml.cs">
+      <SubType>Code</SubType>
+      <DependentUpon>DiagramTunnelParameter.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Unhappy\Drag.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Unhappy\FlagDialog.xaml.cs">
+      <SubType>Code</SubType>
+      <DependentUpon>FlagDialog.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Unhappy\FlagEditDialog.xaml.cs">
+      <SubType>Code</SubType>
+      <DependentUpon>FlagEditDialog.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Unhappy\IAnimationAnchor.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Unhappy\IBooleanAnchor.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Unhappy\IClipAnchor.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Unhappy\IDiagramAnchor.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Unhappy\IDiagramElement.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Unhappy\IDiagramState.cs" />
+    <Compile Include="Unhappy\IEventAnchor.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Unhappy\IExpressionAnchor.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Unhappy\IFilterAnchor.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Unhappy\IFilterNAnchor.cs" />
+    <Compile Include="Unhappy\IFrameAnchor.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Unhappy\INodeAnchor.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Unhappy\IParameterizedMotionAnchor.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Unhappy\IRealAnchor.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Unhappy\ITagTypeAnchor.cs" />
+    <Compile Include="Unhappy\RealSignal.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Unhappy\Reference\IReferenceAnchor.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Unhappy\Reference\ReferenceAnimationAnchor.xaml.cs">
+      <SubType>Code</SubType>
+      <DependentUpon>ReferenceAnimationAnchor.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Unhappy\Reference\ReferenceBooleanAnchor.xaml.cs">
+      <SubType>Code</SubType>
+      <DependentUpon>ReferenceBooleanAnchor.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Unhappy\Reference\ReferenceClipAnchor.xaml.cs">
+      <SubType>Code</SubType>
+      <DependentUpon>ReferenceClipAnchor.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Unhappy\Reference\ReferenceExpressionAnchor.xaml.cs">
+      <SubType>Code</SubType>
+      <DependentUpon>ReferenceExpressionAnchor.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Unhappy\Reference\ReferenceFilterAnchor.xaml.cs">
+      <SubType>Code</SubType>
+      <DependentUpon>ReferenceFilterAnchor.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Unhappy\Reference\ReferenceFrameAnchor.xaml.cs">
+      <SubType>Code</SubType>
+      <DependentUpon>ReferenceFrameAnchor.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Unhappy\Reference\ReferenceNodeAnchor.xaml.cs">
+      <SubType>Code</SubType>
+      <DependentUpon>ReferenceNodeAnchor.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Unhappy\Reference\ReferenceParameterizedMotionAnchor.xaml.cs">
+      <SubType>Code</SubType>
+      <DependentUpon>ReferenceParameterizedMotionAnchor.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Unhappy\Reference\ReferenceRealAnchor.xaml.cs">
+      <SubType>Code</SubType>
+      <DependentUpon>ReferenceRealAnchor.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Unhappy\RequestDialog.xaml.cs">
+      <SubType>Code</SubType>
+      <DependentUpon>RequestDialog.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Unhappy\RequestEditDialog.xaml.cs">
+      <SubType>Code</SubType>
+      <DependentUpon>RequestEditDialog.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Unhappy\Selection.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Unhappy\SignalDialog.xaml.cs">
+      <SubType>Code</SubType>
+      <DependentUpon>SignalDialog.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Unhappy\SignalEditDialog.xaml.cs">
+      <SubType>Code</SubType>
+      <DependentUpon>SignalEditDialog.xaml</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AvalonDock\AvalonDock\AvalonDock.csproj">
+      <Project>{2FF700C2-A38A-48BD-A637-8CAFD4FE6237}</Project>
+      <Name>AvalonDock</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Move\Core\Move.Core.csproj">
+      <Project>{88FB0049-6E2E-4173-96E2-83B52AD63453}</Project>
+      <Name>Move.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Move\Utils\Move.Utils.csproj">
+      <Project>{5B4BA0D3-661C-4942-B95F-62BC8EC302E7}</Project>
+      <Name>Move.Utils</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Rockstar.MoVE.Components\Rockstar.MoVE.Components.csproj">
+      <Project>{DB7F0737-3C6D-4DE7-8477-0EF7B89FD286}</Project>
+      <Name>Rockstar.MoVE.Components</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Rockstar.MoVE.Framework\Rockstar.MoVE.Framework.csproj">
+      <Project>{277B4CF8-960D-4725-A21B-14065FB47F80}</Project>
+      <Name>Rockstar.MoVE.Framework</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Rockstar.Move.Services\Rockstar.MoVE.Services.csproj">
+      <Project>{07145923-7C6F-484C-862A-21653661DDA2}</Project>
+      <Name>Rockstar.MoVE.Services</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Include="Breadcrumb\Themes\Brushes.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Breadcrumb\Themes\Generic.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="DiagramViewer.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="NewDocumentDialog.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Unhappy\DiagramAnchorAnimationSource.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Unhappy\DiagramAnchorBooleanSource.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Unhappy\DiagramAnchorClipSource.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Unhappy\DiagramAnchorEvent.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Unhappy\DiagramAnchorExpressionSource.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Unhappy\DiagramAnchorFilterNSource.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Unhappy\DiagramAnchorFilterSource.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Unhappy\DiagramAnchorFrameSource.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Unhappy\DiagramAnchorParameterizedMotionSource.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Unhappy\DiagramAnchorPassthroughTransform.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Unhappy\DiagramAnchorRealInput.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Unhappy\DiagramAnchorRealOutput.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Unhappy\DiagramAnchorRealSource.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Unhappy\DiagramAnchorResultTransform.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Unhappy\DiagramAnchorSourceTransform.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Unhappy\DiagramLogical.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Unhappy\DiagramLogicalParent.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Unhappy\DiagramNetwork.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Unhappy\DiagramReference.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Unhappy\DiagramSignal.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Unhappy\DiagramSignal_Animation.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Unhappy\DiagramSignal_Boolean.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Unhappy\DiagramSignal_Clip.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Unhappy\DiagramSignal_Expression.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Unhappy\DiagramSignal_Filter.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Unhappy\DiagramSignal_Frame.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Unhappy\DiagramSignal_ParameterizedMotion.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Unhappy\DiagramState.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Unhappy\DiagramTunnelEvent.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Unhappy\DiagramTunnelParameter.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Unhappy\FlagDialog.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Unhappy\FlagEditDialog.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Unhappy\Reference\ReferenceAnimationAnchor.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Unhappy\Reference\ReferenceBooleanAnchor.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Unhappy\Reference\ReferenceClipAnchor.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Unhappy\Reference\ReferenceExpressionAnchor.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Unhappy\Reference\ReferenceFilterAnchor.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Unhappy\Reference\ReferenceFrameAnchor.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Unhappy\Reference\ReferenceNodeAnchor.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Unhappy\Reference\ReferenceParameterizedMotionAnchor.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Unhappy\Reference\ReferenceRealAnchor.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Unhappy\RequestDialog.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Unhappy\RequestEditDialog.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Unhappy\SignalDialog.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Unhappy\SignalEditDialog.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

@@ -1,0 +1,20 @@
+Project MaterialPresets
+ConfigurationType library
+
+IncludePath $(RAGE_DIR)\base\src
+IncludePath $(RAGE_DIR)\base\tools\cli
+IncludePath $(RAGE_DIR)\base\tools\libs
+
+Files { 
+	forceinclude.h
+	MaterialPreset.cpp
+	MaterialPreset.h
+	MaterialPresetManager.cpp
+	MaterialPresetManager.h
+	materialpreset_parser.h
+	VariableTypes.h
+}
+
+Parse {
+	MaterialPreset
+}

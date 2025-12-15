@@ -1,0 +1,68 @@
+﻿<ResourceDictionary x:Class="ArbitraryNameToEliminateBogusGenericsError2"
+                    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:scm="clr-namespace:System.ComponentModel;assembly=WindowsBase"
+                    xmlns:vm="clr-namespace:ContentBrowser.ViewModel"
+                    xmlns:ctrls="clr-namespace:RSG.Base.Windows.Controls;assembly=RSG.Base.Windows">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="CommonViewResources.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+
+    
+    <!--********************************************************************************
+    ****               Collection View Source for the Base Hierarchy                 ***
+    *********************************************************************************-->
+    <CollectionViewSource Source="{Binding AssetHierarchy}" x:Key="SortedAssetHierarchy">
+        <CollectionViewSource.SortDescriptions>
+            <scm:SortDescription PropertyName="Name"/>
+        </CollectionViewSource.SortDescriptions>
+    </CollectionViewSource>
+
+    
+    <!--********************************************************************************
+    ****                    Data Template for a Command ViewModel                    ***
+    *********************************************************************************-->
+    <DataTemplate DataType="{x:Type vm:ContentBrowserCommandViewModel}">
+        <Button Command="{Binding Path=Command}" ToolTip="{Binding Description}" SnapsToDevicePixels="True">
+            <Button.Style>
+                <Style TargetType="{x:Type Button}">
+                    <Setter Property="OverridesDefaultStyle" Value="True"/>
+                    <Setter Property="SnapsToDevicePixels" Value="True"/>
+                    <Setter Property="Margin" Value="0,0,4,0"/>
+                    <Setter Property="Height" Value="20" />
+                    <Setter Property="Width" Value="20" />
+                    <Setter Property="Background" Value="Transparent"/>
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="{x:Type Button}">
+
+                                <Border Name="ImageBorder" Padding="1" 
+                                        BorderThickness="1" CornerRadius="2" 
+                                        BorderBrush="{TemplateBinding BorderBrush}" 
+                                        Background="{TemplateBinding Background}">
+
+                                    <ctrls:GreyableImage x:Name="ButtonImage" Width="16" Height="16" Source="{Binding Image}" SnapsToDevicePixels="True"
+                                                         RenderOptions.BitmapScalingMode="Fant" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="ImageBorder" Property="BorderBrush" Value="DodgerBlue" />
+                                        <Setter TargetName="ImageBorder" Property="Background" Value="#C2E0FF"/>
+                                    </Trigger>
+                                    <Trigger Property="IsPressed" Value="True">
+                                        <Setter TargetName="ImageBorder" Property="BorderBrush" Value="DodgerBlue" />
+                                        <Setter TargetName="ImageBorder" Property="Background" Value="LightSkyBlue" />
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </Button.Style>
+        </Button>
+    </DataTemplate>
+
+</ResourceDictionary>

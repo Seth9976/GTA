@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<NetworkManifest xmlns="http://schemas.microsoft.com/xbox/2012/networkmanifest">
+  <SocketDescriptions>
+	  <SocketDescription Name="RAG" SecureIpProtocol="Tcp" BoundPort="2000">
+		  <AllowedUsages>
+			  <SecureDeviceSocketUsage Type="Initiate" />
+			  <SecureDeviceSocketUsage Type="Accept" />
+			  <SecureDeviceSocketUsage Type="SendChat" />
+			  <SecureDeviceSocketUsage Type="SendGameData" />
+			  <SecureDeviceSocketUsage Type="SendDebug" />
+			  <SecureDeviceSocketUsage Type="SendInsecure" />
+			  <SecureDeviceSocketUsage Type="ReceiveChat" />
+			  <SecureDeviceSocketUsage Type="ReceiveGameData" />
+			  <SecureDeviceSocketUsage Type="ReceiveDebug" />
+			  <SecureDeviceSocketUsage Type="ReceiveInsecure" />
+		  </AllowedUsages>
+	  </SocketDescription>
+  	  <SocketDescription Name="RFS" SecureIpProtocol="Tcp" BoundPort="9001">
+		  <AllowedUsages>
+			  <SecureDeviceSocketUsage Type="Initiate" />
+			  <SecureDeviceSocketUsage Type="Accept" />
+			  <SecureDeviceSocketUsage Type="SendChat" />
+			  <SecureDeviceSocketUsage Type="SendGameData" />
+			  <SecureDeviceSocketUsage Type="SendDebug" />
+			  <SecureDeviceSocketUsage Type="SendInsecure" />
+			  <SecureDeviceSocketUsage Type="ReceiveChat" />
+			  <SecureDeviceSocketUsage Type="ReceiveGameData" />
+			  <SecureDeviceSocketUsage Type="ReceiveDebug" />
+			  <SecureDeviceSocketUsage Type="ReceiveInsecure" />
+		  </AllowedUsages>
+	  </SocketDescription>
+   	  <SocketDescription Name="Bugstar" SecureIpProtocol="Tcp" BoundPort="8443">
+		  <AllowedUsages>
+			  <SecureDeviceSocketUsage Type="Initiate" />
+			  <SecureDeviceSocketUsage Type="Accept" />
+			  <SecureDeviceSocketUsage Type="SendChat" />
+			  <SecureDeviceSocketUsage Type="SendGameData" />
+			  <SecureDeviceSocketUsage Type="SendDebug" />
+			  <SecureDeviceSocketUsage Type="SendInsecure" />
+			  <SecureDeviceSocketUsage Type="ReceiveChat" />
+			  <SecureDeviceSocketUsage Type="ReceiveGameData" />
+			  <SecureDeviceSocketUsage Type="ReceiveDebug" />
+			  <SecureDeviceSocketUsage Type="ReceiveInsecure" />
+		  </AllowedUsages>
+	  </SocketDescription>
+	  <SocketDescription Name="PeerSocket" SecureIpProtocol="Udp" BoundPort="11111">
+		  <AllowedUsages>
+			  <SecureDeviceSocketUsage Type="Initiate" />
+			  <SecureDeviceSocketUsage Type="Accept" />
+			  <SecureDeviceSocketUsage Type="SendGameData" />
+			  <SecureDeviceSocketUsage Type="ReceiveGameData" />
+		  </AllowedUsages>
+	  </SocketDescription>
+  </SocketDescriptions>
+  <SecureDeviceAssociationTemplates>
+	  <SecureDeviceAssociationTemplate Name="RAG" InitiatorSocketDescription="RAG" AcceptorSocketDescription="RAG" MultiplayerSessionRequirement="None">
+		  <AllowedUsages>
+			  <SecureDeviceAssociationUsage Type="Default" />
+		</AllowedUsages>
+	  </SecureDeviceAssociationTemplate>
+	  <SecureDeviceAssociationTemplate Name="RFS" InitiatorSocketDescription="RFS" AcceptorSocketDescription="RFS" MultiplayerSessionRequirement="None">
+		  <AllowedUsages>
+			  <SecureDeviceAssociationUsage Type="Default" />
+		</AllowedUsages>
+	  </SecureDeviceAssociationTemplate>
+  	  <SecureDeviceAssociationTemplate Name="Bugstar" InitiatorSocketDescription="Bugstar" AcceptorSocketDescription="Bugstar" MultiplayerSessionRequirement="None">
+		  <AllowedUsages>
+			  <SecureDeviceAssociationUsage Type="Default" />
+		</AllowedUsages>
+	  </SecureDeviceAssociationTemplate>
+  	  <SecureDeviceAssociationTemplate Name="PeerTraffic" InitiatorSocketDescription="PeerSocket" AcceptorSocketDescription="PeerSocket" MultiplayerSessionRequirement="None">
+		  <AllowedUsages>
+			  <SecureDeviceAssociationUsage Type="Default" />
+		</AllowedUsages>
+	  </SecureDeviceAssociationTemplate>
+  </SecureDeviceAssociationTemplates>
+</NetworkManifest>

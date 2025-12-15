@@ -1,0 +1,96 @@
+--
+-- File:: pso_debugstring_size.rbs
+-- Description:: Finds how much space the debug strings take in PSO files.
+--
+-- Author:: Russ Schaaf
+-- Date:: 17 April 2013
+--
+
+function usageError()
+	error("Usage: ragebuilder pso_debugstring_size.rbs -path <PATH>")
+end
+
+path = get_param("path")
+if path == nil then
+	usageError()
+end
+
+function walk_tree(path, eachFileCb)
+	local files = find_files(path .. "\\*.*")
+	for key, value in files do
+		eachFileCb(path .. "\\" .. value)
+	end
+
+	-- recurse in all directories
+	local dirs = find_dirs(path)
+	for key, value in dirs do
+		local dir = path .. "\\" .. value
+		walk_tree(dir, eachFileCb)
+	end
+end
+
+
+function processFile(path)
+	if string.find(path, "%.rpf$") or string.find(path, "%.zip$") then
+		processPack(path)
+	elseif string.find(path, "%..map$") or string.find(path, "%..typ$") or string.find(path, "%..mt$") or string.find(path, "%.cut$") then
+		processPso(path)
+	end
+end
+
+g_PackfileStack = {}
+g_PackDepth = 0
+function processPack(path, isRpf)
+	g_PackDepth = g_PackDepth + 1
+	table.insert(g_PackfileStack, path)
+	local mountPointName = "packfile" .. g_PackDepth .. ":"
+
+	local isRpf = string.find(path, "%.rpf$")
+	
+	if isRpf then
+		mount_pack(path, mountPointName)
+	else
+		mount_zip(path, mountPointName)
+	end
+
+	walk_tree(mountPointName, processFile)
+
+	if isRpf then
+		unmount_pack(path)
+	else
+		unmount_zip(path)
+	end
+
+	table.remove(g_PackfileStack)
+	g_PackDepth = g_PackDepth - 1
+end
+
+g_TotalSize = 0
+g_TotalDebugString = 0
+
+function processPso(path)
+	
+	-- need to extract the PSO file first
+	memFile = extract_file_to_memory(path)
+	
+	local packfile = g_PackfileStack[table.getn(g_PackfileStack)] or ''
+	local fullname = packfile .. ' :: ' .. string.gsub(path, "packfile%d*:\\", "")
+	
+	local debugSize = pso_debugstring_size(memFile)
+	local size = filesize(memFile)
+	g_TotalDebugString = g_TotalDebugString + debugSize
+	g_TotalSize = g_TotalSize + size
+	print(string.format("%s %d/%d (%.2f%%)", fullname, debugSize, size, (100.0 * debugSize / size)))
+	
+	release_file_from_memory(memFile)
+end
+
+walk_tree(path, processFile)
+
+print("Total size: " .. g_TotalSize)
+print("Total debug strings: " .. g_TotalDebugString)
+print("Overhead: " .. (100.0 * g_TotalDebugString / g_TotalSize))
+
+
+
+

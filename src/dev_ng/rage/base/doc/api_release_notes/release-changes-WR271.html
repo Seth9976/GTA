@@ -1,0 +1,379 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR271 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.6000.16640" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Michael Erickson<BR><B>Sent:</B> Thursday, April 10, 2008 
+5:42 PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> 
+RAGE - WR271 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P><FONT face="Times New Roman">RAGE users,</FONT> </P>
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the WR271 release of RAGE.&nbsp; This 
+list is intended to capture changes that end-users of Rage should be aware of – 
+e.g. changes to API, functionality, module structure, resource versions, 
+command-lines, code semantics, supported external tools, etc.</FONT></P>
+<P><FONT 
+face="Times New Roman">_____________________________________________</FONT> </P>
+<P><B><FONT face=Arial color=#0000ff>Miscellaneous</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([141547]&nbsp; file)</FONT> <A 
+  href="https://ps3.scedev.net/technotes/view/716"><U></U><U><FONT 
+  face="Times New Roman" 
+  color=#0000ff>https://ps3.scedev.net/technotes/view/716</FONT></U></A><FONT 
+  face="Times New Roman" color=#000000> </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>([141415]&nbsp; ps3gen tool) 
+  Version 1.85 </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>([141359]&nbsp; art bspy 
+  fragmentnm rockstar)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 141349 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 141349 by 
+    charles@SANW-CEUBANKS on 2008/04/04 10:59:37</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>04-Apr-2008 NM drop.</FONT> 
+      </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([141644]&nbsp; 
+  Rage.Build.Util) packed vertex colors now adding actaul source and input 
+  arrays and removing unused source data after packing. </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>([141893]&nbsp; 
+  actiontree)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 134264 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 134264 by 
+    laubach@SANW-TLAUBACH on 2008/02/20 13:32:33 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>added a virtual function to 
+      the action context to get the actor name. then using this in the print 
+      action for showing the name of the actor</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>(this replaces the 
+      temporary implementation of a global function pointer which is best 
+      forgotten)</FONT> <BR><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tester / samples / vewiers</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([141411]&nbsp; shaders 
+  sample_motiontree)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Add widget for normal map 
+    intensity.</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>Allow normal/wrinkle map 
+    intensities to be set below 1.0</FONT> <BR><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tools</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([141609]&nbsp; rexRAGE) Changing the REX 
+  animation serializer to default to using lossless compression. Projects that 
+  don't want to export lossless animations directly from REX can either set 
+  per-track compression values through an animation control file, or can set the 
+  global "CompressionErrorTolerance" property in their .rule files (setting a 
+  value of -1 will cause REX to revert to using the crAnimation module default 
+  compression values). </FONT>
+  <LI><FONT face="Times New Roman">([141608]&nbsp; rexGeneric rexRAGE 
+  rexMBRage)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Main focus was fixing the camera animation 
+    export. Also, cleaned up the Particle Effects and Light animation export, 
+    but will need more work later. Also switched the Ped, Vehicle, and Object 
+    animation exports to use the new RexRageAnimExport. </FONT>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Renamed anim.h &amp; .cpp to 
+      cutsceneExport.h &amp; .cpp for clarity </FONT>
+      <LI><FONT face="Times New Roman">Renamed RexRageAnimExport (from the 
+      former anim.h) to RexRageCutsceneExport for clarity. </FONT>
+      <LI><FONT face="Times New Roman">Renamed exporttool.h &amp; .cpp to 
+      cutsceneExportTool.h &amp; .cpp for clarity </FONT>
+      <LI><FONT face="Times New Roman">Renamed RexRageExportTool to 
+      RexRageCutsceneExportTool for clarity </FONT>
+      <LI><FONT face="Times New Roman">Removed the rexMBUtilty progres meter 
+      functions </FONT>
+      <LI><FONT face="Times New Roman">Added new rexMBUtility progress meter 
+      functions that use the FBProgress class. </FONT>
+      <LI><FONT face="Times New Roman">Added 
+      RexRageCutsceneExport::ExportNew(...) to use the new RexRageAnimExport 
+      class for exporting Peds, Vehicles, and Objects. </FONT>
+      <LI><FONT face="Times New Roman">Changed 
+      rexObjectGenericAnimation::TRACK_LIGHT_COLOUR enum to TRACK_COLOUR to make 
+      it more generic </FONT>
+      <LI><FONT face="Times New Roman">Added 
+      rexObjectGenericAnimation::TRACK_DIRECTION to be able to specify and add a 
+      vector to the anim data </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Changed 
+      rexSerializerRAGEAnimation::SerializeAni8(...) to save the track types 
+      rexObjectGenericAnimation::TRACK_CAMERA_DOF, TRACK_COLOUR, and 
+      TRACK_DIRECTION as vector data </FONT>
+      <LI><FONT face="Times New Roman">Corrected the jump cuts frames</FONT> 
+      <LI><FONT face="Times New Roman">Added Block Tags to the camera clip, 
+      based on those jump cut frames</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([141620]&nbsp; Rage.Build.Process 
+  Rage.Build.Util rageAssetBuild Rage.Collada.RemapUVSets)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">mesh combining now keeps relevant sources 
+    apart (rather than just sticking all colors in one source and all texcoords 
+    in another).</FONT> 
+    <LI><FONT face="Times New Roman">added a tool to remap uvsets. removes 
+    unneeded uvsets for a material and reorders indices as required.</FONT> 
+  </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([141140]&nbsp; rexBase 
+  rexMayaRAGE rexMayaToGeneric) DEV: rexProperty: curves exported relative to 
+  bones even if bone index is 0 (done so props can have the proper positioning 
+  of ledge curves when used in ME situation) and better filtering of modules to 
+  allow tagging the mesh as a HiRes bound and not export roomvolumes and such as 
+  part of the bound</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([141326]&nbsp; 
+  Rage.Build.Util) *set set number for geometry input </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>([141774]&nbsp; 
+  rexMBRage)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>CHANGES</FONT></B><FONT 
+    face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>When creating the DOF 
+      Planes with the Effects Tool, the NearPlane and FarPlane now have default 
+      x-translation values of 50.0 and 1500.0f, respectively. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>BUGS FIXED</FONT></B><FONT 
+    face="Times New Roman" color=#000000></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>If no keys are present on 
+      the DOF Planes, use the current x-translation.</FONT> 
+  <BR><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Graphics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([141203]&nbsp; grcore) The PS3 actually 
+  supports the half texel offset render state </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>([141331]&nbsp; grcore 
+  system)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 141330 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 141330 by 
+    etherton@sanw-detherton on 2008/04/04 10:14:58 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>RSX label support for 
+      latest version of Tuner.</FONT><B> <FONT face="Times New Roman" 
+      color=#000000>Doesn't work yet,</FONT></B><FONT face="Times New Roman" 
+      color=#000000> tyring to get it sorted out with SN. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>If there's at least 256M of 
+      system memory, we reserve 16M of it for tuner. Also cleaned up the pix gcm 
+      mappings now that there's a single label call supported by gcm directly 
+      (and verified labels still work properly in replay captures).</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>(If you run into compile 
+      problems with this code, your ps3sdk is probably out of date) 
+    </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([141443]&nbsp; grmodel)</FONT> 
+
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 141438 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 141438 by 
+    mkrehan@sanw-mkrehan-alternative01 on 2008/04/04 16:25:46 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added the option to disable 
+      a shader through the shader tuning widgets, similar to "flash instance" 
+      and "draw wireframe". </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>This will only work with 
+      MTLs, not SPS shaders.</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman" color=#000000>appr/de</FONT> 
+  <BR><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Scripting</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([141758]&nbsp; 
+  rageToolBuilderScripts) changed collada standalone targets to target an 
+  existing build config</FONT> <BR><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>AI</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([141383]&nbsp; ainav 
+  ainavigationbuild)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 140499 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 140499 by 
+    fredrik@sanw-ffarnstrom on 2008/03/31 12:31:05 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>When saving out AI cover, 
+      bhCombatCoverLocationTypePoint::SetSurfaceDistance() is now called. 
+      Before, I believe low cover points were saved out with the default value, 
+      rather than getting it with navBuildCoverSettings (its default was the 
+      same though, so it didn't matter unless you wanted to change it). 
+      </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 140500 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 140500 by 
+    fredrik@sanw-ffarnstrom on 2008/03/31 12:31:21 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Made the nav mesh builder 
+      build cover data also when used with the debug options to build just by a 
+      specific position or to build a particular chunk. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 140501 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 140501 by 
+    fredrik@sanw-ffarnstrom on 2008/03/31 12:32:43 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Implemented the 
+      PhysLevelInsert() and PhysLevelRemove() functions for 
+      navBuildSourceObjectFragInst. At this time, they just insert straight into 
+      the phLevelNew that gets passed in to those functions. I tried the more 
+      proper approach of going through FRAGMGR, but I hit some difficulties 
+      (fragment cache needed initialization, hit a crash in the cloth code, etc) 
+      and the phLevelNew approach seems to work well enough for my purposes for 
+      now. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>This change enables 
+      fragInsts to be included in (offline) cover visibility probes. </FONT>
+      <LI><B><FONT face="Times New Roman" color=#000000>API 
+      changes</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman" color=#000000>Added 
+        navBuildSourceObjectFragInst::SetInsertInPhysLevel(). Call it and pass 
+        in false if the old behavior needs to be preserved for some reason. 
+        </FONT>
+        <LI><FONT face="Times New Roman" 
+        color=#000000>navBuildSourceObjectFragInst's constructor now requires a 
+        non-const fragInst reference. </FONT></LI></UL></LI></UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 141374 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 141374 by 
+    fredrik@sanw-ffarnstrom on 2008/04/04 11:47:00 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Increased the number of 
+      phLevelNew octree nodes in the nav mesh builder. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Relaxed an assert condition 
+      a bit so that it doesn't fail if new[0] returns NULL. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Added an extra call to 
+      phBoundGeom::WeldVertices() after loading bounds for the nav mesh builder 
+      (the BVH also has to be rebuilt). This is done to work around a problem 
+      where degenerate polygons could be present, even if they weren't when the 
+      exporter called WeldVertices(). I believe that in rare cases this could 
+      occur because of vertex compression (quantization). A more proper fix 
+      would be to work on the exporters to quantize the vertices as if they were 
+      compressed, and then strip out degenerate polygons.</FONT> 
+    <BR><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Networking</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([141178]&nbsp; rline xlast2c 
+  sample_snet exes) Updated rline and XLAST2C to handle int64s correctly when 
+  writing to Atlas and reading from Sake. This bumps XLAST2C to version 
+  1.2.</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([142048]&nbsp; rline 
+  xlsprluploadproxy)</FONT> <FONT face="Times New Roman">Added ability for 
+  servers to override rlGamespy GP disconnect. Servers need to remain connected 
+  to GP so they can detect a loss of service and relogin.</FONT> 
+<BR><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([141404]&nbsp; physics 
+  RagePhysics)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>A couple of sorta big changes 
+    that are unfortunately hard to tease apart so I'm submitting them together. 
+    </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>1. SPU force solver now 
+      overlaps DMA with processing much, much better. DMA stalls are greatly 
+      reduced, and some cases have improved almost 25% in speed.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>2. When 
+      PHCONTACT_SUPPORT_ARTICULATED == 0, even more code is now removed. 
+      </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>(</FONT><FONT 
+  face="Times New Roman" color=#000000>[141597]&nbsp; physics)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Since phArchetype got aligned 
+    and had padding inserted that meant that more padding had to be inserted in 
+    phArchetypePhys because its float members got pushed further into the class. 
+    PS3 builds always had all of this padding and alignment before, this only 
+    affects Win32/360 and makes them the same as PS3.</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>It would sure be nice to 
+    condense the members of these archetype classes here (for example packing 
+    mass and inverse mass into the w component of the inertia members in 
+    phArchetypePhys, and getting rid of the active dampening flags in 
+    phArchetypeDamp) and maybe make derived classes make use of the padding left 
+    by base classes.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([141582]&nbsp; physics) Added 
+  new named padding to DeclareStruct(). </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>([141417]&nbsp; physics 
+  RagePhysics) New SPURS task ELF for non-articulated body islands, selected at 
+  runtime for each island depending on whether it has any articulated bodies. 
+  The new ELF is compiled with speed optimization (-O2), and has bigger buffers 
+  too. </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>([141426]&nbsp; viewfragnm) API 
+  change to match 04-Apr-2008 NM drop.</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([141865]&nbsp; pharticulated) 
+  Added bound part world position calculator to articulated collider</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([141878]&nbsp; physics) Added 
+  matrix relative orientation calculator to constraints</FONT> <BR><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Animation</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([141588]&nbsp; 
+  sample_expressions crextra crmotiontree exprtools) </FONT>
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Changed the expression 
+    processor to the expression container class. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Change made to clairfy roles, 
+    once new crExpressionPlayer isntance class is added. crExpressions is 
+    strictly a type data container only. </FONT>
+    <LI><B><FONT face="Times New Roman" color=#000000>API 
+    CHANGES</FONT></B><FONT face="Times New Roman" color=#000000></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>crExpressionProcessor 
+      [RENAMED to crExpressions]</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([141655]&nbsp; crmotiontree) 
+  Hooked up expression player to motion tree expression node. </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>([141822]&nbsp; cranimation 
+  creature RageCreature crmotiontree) Camera Animation via MotionTrees. </FONT>
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>NEW 
+    FEATURES</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Created the 
+      crCreatureComponentRoot class which is a base class for a matrix-based 
+      animation without a skeleton. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Created the 
+      crCreatureComponentCamera class which is derived from 
+      crCreatureComponentRoot. Adds Field of View and Depth of Field. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>crCreatureComponentRoot 
+      will be used for Lights and Particle Effects in the near future. 
+      </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>API 
+    CHANGES</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added 
+      crAnimTrack::TRACK_CAMERA_FIELD_OF_VIEW and TRACK_CAMERA_DEPTH_OF_FIELD 
+      enums. Recognized by the names "cameraFOV" and "cameraDOF". The former is 
+      a float (in degrees) and the latter is a Vector3 where x is the near depth 
+      of field distance, and y is the far (z is ignored). </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Added 
+      crComponent::kCreatureComponentTypeCamera enum. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Added an additional 
+      crCreature constructor for a non-drawable (no blend shapes, either). 
+      </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Added an additional 
+      crCreature::Init(...) function to match the new constructor. 
+    </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([141823]&nbsp; sample_cutscene 
+  sample_simpleworld cutscene)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>CHANGES</FONT></B><FONT 
+    face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added clip capability to 
+      cutscene animation entities. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Asset Manager Entity will 
+      now look for .clip files in addition to .anim files. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Created SampleAnimCamera 
+      class to animate a camera. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>BUGS FIXED</FONT></B><FONT 
+    face="Times New Roman" color=#000000></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Fixed cutsManager::Unload() 
+      to work properly when it called in the middle of a scene.</FONT> 
+    </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([141958]&nbsp;</FONT> <FONT 
+  face="Times New Roman" color=#000000>sample_cutscene)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Turn off the sample screen 
+    overlays </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Disable the animated camera 
+    on the stop event in addition to the end of scene event (in case the user 
+    ends the cutscene in the middle) </FONT></LI></UL></LI></UL></BODY></HTML>

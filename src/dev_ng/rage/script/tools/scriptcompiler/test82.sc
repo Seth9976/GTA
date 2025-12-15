@@ -1,0 +1,11 @@
+
+
+SCRIPT
+	POOLINDEX P, Q
+
+	// P = P + 1
+	IF P = INVALID_POOLINDEX
+		Q = P
+	ENDIF
+	
+ENDSCRIPT

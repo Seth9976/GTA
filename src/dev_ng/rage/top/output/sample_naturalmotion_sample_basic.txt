@@ -1,0 +1,23 @@
+Preloading shaders from 't:/rage/assets//tune/shaders/lib'...
+MemoryStream:: using custom allocators with manually-managed memory free'ing flags - this will leak!
+MemoryStream:: using custom allocators with manually-managed memory free'ing flags - this will leak!
+MemoryStream:: using custom allocators with manually-managed memory free'ing flags - this will leak!
+>>>>>>>>>>>>>>>>>>>>>>>>>> FRAME: 0 <<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+[traceback] Parsing symbols from [C:\soft\rage\naturalmotion\samples\sample_naturalmotion\win32_beta\sample_basic_win32_beta.map]
+[traceback] Allocating space for 18414 symbols, heap 1009139, total 1156451
+53295f - int __cdecl rage::AssertFailed(char const *,char const *,int,char *)+df
+4b76e3 - public: int __thiscall rage::phArchetype::Release(bool)+43
+40e1ca - public: void __thiscall ART::Rockstar::ArticulatedWrapper::deleteArticulatedData(void)+3a
+410eef - public: virtual __thiscall ART::Rockstar::RockstarClump::~RockstarClump(void)+bf
+4115b8 - public: virtual void * __thiscall ART::Rockstar::RockstarClump::`vector deleting destructor'(unsigned int)+8
+40734c - public: virtual bool __thiscall ART::Rockstar::RockstarART::termAgent(class ART::Agent *)+3c
+4504a0 - public: bool __thiscall ART::AgentBuilder::destroyAgent(unsigned int)+b0
+401212 - public: virtual void __thiscall ragesamples::ArticulatedBodyManager::ShutdownClient(void)+32
+4a86f7 - public: virtual void __thiscall ragesamples::grcSampleManager::Shutdown(void)+17
+40219f - int __cdecl Main(void)+6f
+533792 - int __cdecl rage::ExceptMain(void)+62
+533b1f - int __cdecl rage::CommonMain(int,char * *)+14f
+55faa2 - _mainCRTStartup+16c
+7c816d4f - notfound+0
+Fatal Error: Assert(m_RefCount && "phArchetype:Release - already has 0 references") failed in [C:\soft\rage\base\src\physics\archetype.cpp, line 484] [pedantic=0].

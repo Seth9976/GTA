@@ -1,0 +1,28 @@
+Solution netUnitTest { 
+	Include %RS_TOOLSROOT%\etc\projgen\sample.slnTargets 
+	Include %RS_TOOLSROOT%\etc\projgen\sample.slnRules 
+	Projects { 
+		netUnitTest netUnitTest { 
+			Dependencies { 
+				RageAudio ..\..\..\base\src\vcproj\RageAudio\RageAudio
+				RageCore ..\..\..\base\src\vcproj\RageCore\RageCore
+				RageCreature ..\..\..\base\src\vcproj\RageCreature\RageCreature 
+				RageGraphics ..\..\..\base\src\vcproj\RageGraphics\RageGraphics 
+				RageNet ..\..\..\base\src\vcproj\RageNet\RageNet 
+				snet %RAGE_DIR%\suite\src\snet\snet
+				avchat %RAGE_DIR%\suite\src\avchat\avchat
+			} 
+		}
+		netUnitTestConsole netUnitTestConsole { 
+			Dependencies { 
+				RageAudio ..\..\..\base\src\vcproj\RageAudio\RageAudio
+				RageCore ..\..\..\base\src\vcproj\RageCore\RageCore
+				RageCreature ..\..\..\base\src\vcproj\RageCreature\RageCreature
+				RageGraphics ..\..\..\base\src\vcproj\RageGraphics\RageGraphics
+				RageNet ..\..\..\base\src\vcproj\RageNet\RageNet 
+				snet %RAGE_DIR%\suite\src\snet\snet
+				avchat %RAGE_DIR%\suite\src\avchat\avchat
+			} 
+		} 
+	} 
+} 

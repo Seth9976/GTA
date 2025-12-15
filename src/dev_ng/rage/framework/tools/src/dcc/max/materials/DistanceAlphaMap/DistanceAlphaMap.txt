@@ -1,0 +1,38 @@
+Project DistanceAlphaMap
+Template max_configurations.xml
+
+OutputFileName DistanceAlphaMap.dlt
+ConfigurationType dll
+
+WarningsAsErrors false
+WarningLevel 3
+
+Define _SECURE_SCL=0;WIN32;NDEBUG;_WINDOWS;_USRDLL;WIN64;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;_SCL_SECURE_NO_DEPRECATE;ISOLATION_AWARE_ENABLED=1;MODULE_NAME=$(TargetFileName)
+
+IncludePath $(RAGE_DIR)\stlport\STLport-5.0RC5\stlport
+IncludePath $(RAGE_DIR)\framework\tools\src\test\DistanceFieldGenerator-Rage\Source
+IncludePath $(RAGE_DIR)\base\tools\libs
+IncludePath $(RAGE_DIR)\base\src
+IncludePath $(RAGE_DIR)\framework\tools\src\GTA_tools\3dStudioMax\lib
+IncludePath $(RAGE_DIR)\base\tools\dcc\max\rexMaxUtility
+
+ForceInclude forceinclude.h
+
+EmbeddedLibAll odbc32.lib odbccp32.lib comctl32.lib bmm.lib core.lib geom.lib gfx.lib mesh.lib maxutil.lib maxscrpt.lib manipsys.lib paramblk2.lib assetmanagement.lib
+
+Files {
+	Folder "Header Files" { 
+		3dsmaxsdk_preinclude.h
+		DistanceAlphaMap.h
+		forceinclude.h
+	}
+	Folder "Resource Files" {	
+		resource.h
+		DistanceAlphaMap.rc
+	}
+	Folder "Source Files" {
+		DistanceAlphaMap.cpp
+		DistanceAlphaMap.def
+		DllEntry.cpp
+	}	
+}

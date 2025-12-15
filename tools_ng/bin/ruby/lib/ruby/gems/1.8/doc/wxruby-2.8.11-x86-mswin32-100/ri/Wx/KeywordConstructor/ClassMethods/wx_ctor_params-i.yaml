@@ -1,0 +1,14 @@
+--- !ruby/object:RI::MethodDescription 
+aliases: []
+
+block_params: 
+comment: 
+- !ruby/struct:SM::Flow::P 
+  body: Adds a list of named parameters <b>params</b> to the parameter specification for this Wx class's constructor. Each parameter should be specified as a either a common known symbol, such as +:size+ or +:pos:+ or +:style:+ (corresponding to the common constructor arguments in WxWidgets API), or a single-key with the key the name of the argument, and the value a default value.
+- !ruby/struct:SM::Flow::P 
+  body: Parameters should be specified in the order they occur in the Wx API constructor
+full_name: Wx::KeywordConstructor::ClassMethods#wx_ctor_params
+is_singleton: false
+name: wx_ctor_params
+params: (*params)
+visibility: public

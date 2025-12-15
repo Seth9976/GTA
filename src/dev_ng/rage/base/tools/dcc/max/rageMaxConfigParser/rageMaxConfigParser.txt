@@ -1,0 +1,46 @@
+Project rageMaxConfigParser
+
+Template max_configurations.xml
+
+OutputFileName rageMaxConfigParser.gup
+ConfigurationType dll
+CharacterSet 1
+
+Define RAGEMAXCOLLISIONVOLUMES_EXPORTS
+
+EmbeddedLibAll acap.lib atscore.lib biped.lib bmm.lib composite.lib core.lib crowd.lib custdlg.lib edmodel.lib expr.lib flt.lib geom.lib gfx.lib gup.lib igame.lib imageviewers.lib manipsys.lib maxnet.lib maxscrpt.lib maxutil.lib menuman.lib menus.lib mesh.lib mnmath.lib paramblk2.lib particle.lib ParticleFlow.lib physique.lib poly.lib renderutil.lib springsys.lib tessint.lib viewfile.lib zlibdll.lib ws2_32.lib
+
+ForceInclude forceinclude.h
+
+IncludePath BOOST
+IncludePath LIBXML
+IncludePath $(RAGE_DIR)\base\src
+IncludePath $(RAGE_DIR)\base\tools\libs
+
+Files { 
+	ClassCfg.h
+	ContentFileValue.cpp
+	ContentFileValue.h
+	ContentGroupValue.cpp
+	ContentGroupValue.h
+	ContentLevelValue.cpp
+	ContentLevelValue.h
+	ContentMapValues.cpp
+	ContentMapValues.h
+	ContentRpfValue.cpp
+	ContentRpfValue.h
+	ContentZipValue.cpp
+	ContentZipValue.h
+	ContentUnknownValue.cpp
+	ContentUnknownValue.h
+	ContentValueFactory.cpp
+	ContentValueFactory.h
+	ContentVehicleValues.cpp
+	ContentVehicleValues.h
+	PerforceInfoValue.cpp
+	PerforceInfoValue.h
+	DllEntry.cpp
+	MaxScript.cpp
+	Resource.h
+	Resources.rc
+}

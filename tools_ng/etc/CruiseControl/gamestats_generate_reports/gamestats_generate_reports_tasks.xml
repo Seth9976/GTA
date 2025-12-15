@@ -1,0 +1,28 @@
+<tasks xmlns:cb="urn:ccnet.config.builder">
+	<cb:scope msg_prefix = "[colourise=black]INFO_MSG:"
+			  msg_timeout = "60">
+		
+		<exec executable="cmd.exe" buildArgs='/C echo "$(msg_prefix) *** SYNC BUILD LABEL P4 ***"' buildTimeoutSeconds="$(msg_timeout)"/>
+		<exec 	executable="cmd.exe" 	                       
+			buildArgs="/C %RS_TOOLSROOT%/script/stats/gamestats_sync_data.bat"
+			description="Running gamestats_sync_data.bat"
+			abortOnFail="true"			
+			buildTimeoutSeconds="14400" />
+
+		<exec executable="cmd.exe" buildArgs='/C echo "$(msg_prefix) *** SYNC TOOLS ***"' buildTimeoutSeconds="$(msg_timeout)"/>
+		<exec xmlns:cb="urn:ccnet.config.builder">
+			<executable>ruby</executable>
+			<buildArgs>$(RS_TOOLSROOT)\lib\util\perforce\p4_sync.rb $(toolp4root)/...#head</buildArgs>
+			<abortOnFail>false</abortOnFail>
+			<description>Syncing Tools</description>
+		</exec>
+
+		<exec executable="cmd.exe" buildArgs='/C echo "$(msg_prefix) *** GENERATE REPORTS ***"' buildTimeoutSeconds="$(msg_timeout)"/>
+		<exec 	executable="cmd.exe" 	                       
+			buildArgs="/C %RS_TOOLSROOT%/script/stats/gamestats_generate_reports.bat"   
+			description="Running gamestats_generate_reports.bat"
+			abortOnFail="true"			
+			buildTimeoutSeconds="21600" />
+	</cb:scope>
+</tasks>
+

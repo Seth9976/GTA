@@ -1,0 +1,38 @@
+IF
+SN PS3 Debug|Win32
+SN PS3 Beta|Win32
+SN PS3 BankRelease|Win32
+SN PS3 Release|Win32
+SN PS3 PreRelease|Win32
+SN PS3 Final|Win32
+BEGIN
+				<Tool
+					Name="VCCustomBuildTool"
+					Description="Building embedded shader $(InputName) . . ."
+					CommandLine="call makeembeddedshader.bat -platform psn $(InputName).fx"
+					Outputs="embedded_$(InputName)_psn.h"
+				/>
+ELSE
+Debug|Xbox 360
+Beta|Xbox 360
+BankRelease|Xbox 360
+Release|Xbox 360
+PreRelease|Xbox 360
+Profile|Xbox 360
+Final|Xbox 360
+BEGIN
+				<Tool
+					Name="VCCustomBuildTool"
+					Description="Building embedded shader $(InputName) . . ."
+					CommandLine="call makeembeddedshader.bat -platform fxl_final $(InputName).fx"
+					Outputs="embedded_$(InputName)_fxl_final.h"
+				/>
+ELSE
+DEFAULT
+BEGIN
+				<Tool
+					Name="VCCustomBuildTool"
+					Description="Building embedded shader $(InputName) . . ."
+					CommandLine="call makeembeddedshader.bat -platform win32_30 $(InputName).fx"
+					Outputs="embedded_$(InputName)_win32_30.h"
+				/>

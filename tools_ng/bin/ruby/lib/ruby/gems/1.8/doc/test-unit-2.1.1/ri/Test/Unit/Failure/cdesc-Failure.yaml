@@ -1,0 +1,69 @@
+--- !ruby/object:RI::ClassDescription 
+attributes: 
+- !ruby/object:RI::Attribute 
+  comment: 
+  name: actual
+  rw: R
+- !ruby/object:RI::Attribute 
+  comment: 
+  name: expected
+  rw: R
+- !ruby/object:RI::Attribute 
+  comment: 
+  name: inspected_actual
+  rw: R
+- !ruby/object:RI::Attribute 
+  comment: 
+  name: inspected_expected
+  rw: R
+- !ruby/object:RI::Attribute 
+  comment: 
+  name: location
+  rw: R
+- !ruby/object:RI::Attribute 
+  comment: 
+  name: message
+  rw: R
+- !ruby/object:RI::Attribute 
+  comment: 
+  name: test_name
+  rw: R
+- !ruby/object:RI::Attribute 
+  comment: 
+  name: user_message
+  rw: R
+class_methods: 
+- !ruby/object:RI::MethodSummary 
+  name: new
+comment: 
+- !ruby/struct:SM::Flow::P 
+  body: Encapsulates a test failure. Created by Test::Unit::TestCase when an assertion fails.
+constants: 
+- !ruby/object:RI::Constant 
+  comment: 
+  name: SINGLE_CHARACTER
+  value: "'F'"
+- !ruby/object:RI::Constant 
+  comment: 
+  name: LABEL
+  value: "\"Failure\""
+full_name: Test::Unit::Failure
+includes: []
+
+instance_methods: 
+- !ruby/object:RI::MethodSummary 
+  name: critical?
+- !ruby/object:RI::MethodSummary 
+  name: diff
+- !ruby/object:RI::MethodSummary 
+  name: label
+- !ruby/object:RI::MethodSummary 
+  name: long_display
+- !ruby/object:RI::MethodSummary 
+  name: short_display
+- !ruby/object:RI::MethodSummary 
+  name: single_character_display
+- !ruby/object:RI::MethodSummary 
+  name: to_s
+name: Failure
+superclass: Object

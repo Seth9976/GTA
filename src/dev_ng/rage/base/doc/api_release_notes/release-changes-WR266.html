@@ -1,0 +1,500 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR266 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.6000.16608" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Michael Erickson<BR><B>Sent:</B> Wednesday, March 05, 2008 
+4:12 PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> 
+RAGE - WR266 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P><FONT face="Times New Roman">RAGE users,</FONT> </P>
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the WR266 release of RAGE.&nbsp; This 
+list is intended to capture changes that end-users of Rage should be aware of – 
+e.g. changes to API, functionality, module structure, resource versions, 
+command-lines, code semantics, supported external tools, etc.</FONT></P>
+<P><FONT 
+face="Times New Roman">_____________________________________________</FONT> </P>
+<P><B><FONT face=Arial color=#0000ff>Miscellaneous</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([135212]&nbsp; rockstar) 
+  22-Feb-2008 NM drop, plus 26-Feb-2008 mini-drop.</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([135339]&nbsp; system) Added 
+  two new job chains, SEQUENTIAL_A and SEQUENTIAL_B. Add your jobs to these 
+  chains and they should get run sequentially, but jobs from A and B can 
+  overlap, they will also jump between SPUs 0 to 3. These jobs also run at the 
+  same priority as the default jobs.</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([135456]&nbsp; system)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 135455 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 135455 by 
+    laubach@SANW-TLAUBACH on 2008/02/29 11:29:37 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>changed sysStack::InitClass 
+      to take an optional bool for whether the class should auto-load the 
+      symbols for the current executable </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>made 
+      sysStack::LoadSymbolTable public and changed it to take an optional 
+      parameter for the explicit filename of the map file. supply this to load 
+      the symbols for an executable other than the current one 
+    </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([135457]&nbsp; rockstar 
+  NaturalMotion)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>29-Feb-2008 NM drop.</FONT> 
+    <LI><A 
+    href="https://rsgsanwiki.rockstar.t2.corp/index.php?title=NaturalMotion/TechnicalInformation/APIRevHist/02/29/2008"><U></U><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>https://rsgsanwiki.rockstar.t2.corp/index.php?title=NaturalMotion/TechnicalInformation/APIRevHist/02/29/2008</FONT></U></A><FONT 
+    face="Times New Roman" color=#000000> </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([135526]&nbsp; diag 
+  system)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 135516 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 135516 by 
+    laubach@SANW-TLAUBACH on 2008/02/29 13:33:11 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>added a new game 
+      commandline parameter: -trackerfilecallstack (this will spit out callstack 
+      information with each tally in the trackerfile) </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>changed the default XENON 
+      location of the trackerfile from c:/tracker.txt to devkit:/tracker.txt 
+      (this makes the tracker run *significantly* faster) </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>changed diagTrackerFile to 
+      support the new callstack functionality</FONT> 
+  <BR><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tools</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([135235]&nbsp; ziptools) 
+  Changed makerpf to align to 4k boundaries, except for non-resource files that 
+  fit entirely into the previous 4k block. This should minimize split reads 
+  caused by the 4k kernel page size. Files &gt;= 128k are aligned to 32k 
+  boundaries which should prevent wasting ECC cache slots. I think. Results in a 
+  slight increase in archive size, but I am so sick of having to build my own 
+  archives that it's time I checked this in.</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([135454]&nbsp; 
+  rageToolsInstaller2)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>USER INTERFACE 
+    CHANGES</FONT></B><FONT face="Times New Roman" color=#000000></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added -defaultErrorResponse 
+      command line arg. Options are "abort", "retry", and "ignore" (case 
+      insensitive). Any time an error ocurrs, this response will be used instead 
+      of displaying an error dialog. Use at your own risk.</FONT> 
+  </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([135948]&nbsp; ColladaMaya 
+  TranslatorHelpers) ColladaMaya plug-in can now import RAGE shader materials. 
+  </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>([135966]&nbsp; actiontree 
+  drvtool forms generated lib)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Changed TracksListCreateView 
+    to use a QListView instead of a QListBox, and rearranged the UI code to 
+    display conditions in a tree view. </FONT>
+    <LI><B><FONT face="Times New Roman" color=#000000>INTERFACE 
+    CHANGES</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>The Dr. V tool now displays 
+      conditions in a tree view. Specifically, ConditionGroups will display the 
+      nested conditions in the main view. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>To add conditions to a 
+      ConditionGroup, first select the ConditionGroup, then click the "Create" 
+      button. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>To paste a condition into a 
+      ConditionGroup, right-click the ConditionGroup and select "Paste" from the 
+      context menu.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>To add a condition to the 
+      top level, make sure that a ConditionGroup is<I> not</I> selected before 
+      hitting the Create button or pasting.</FONT> 
+<BR><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Vector</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([135854]&nbsp; spatialdata 
+  vector)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Integrated some optimizations 
+    from RDR2 back to RAGE. These include vectorization of a lot of functions, 
+    and packing of the AABB's bounding radius into the .w component of its Min 
+    register. It also caches the inner radius into the .w component of its Max 
+    register (which is used by the shaft's visibility test). Also added 
+    Vector3::IsFalseFalseFalse(). </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>The shaft's tests are still 
+    not perfect, but they remove a lot of float math. More to come. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>NOTE that this will change 
+    the structure of spdAABB - it's now 32 bytes instead of 48 bytes. If you're 
+    creating resources that contain spdAABB, you will need to re-resource them. 
+    </FONT>
+    <LI><FONT face="Times New Roman" 
+  color=#000000>appr/rs<BR></FONT><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Parser</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([135652]&nbsp; parser)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>CSV loading works now, at 
+    least in a test. Loading won't call any load callbacks (since we don't 
+    create a parTreeNode tree). </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>CSV sections in XML are 
+    limited to 100 columns. The columns don't need to match the order of the 
+    members in the structure, columns can be missing and extra columns will be 
+    ignored. Also each cell is limited to 2k of text.</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>Saving works but is only 
+    available in parXmlWriterVisitor and is currently disabled. It will be 
+    enabled after further load testing and adding a way to enable/disable csv 
+    for tables. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([135603]&nbsp; parsercore) 
+  Added some utility functions for doing string -&gt; bool, int and float 
+  conversions, so we can have consistency across parser functions.</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([</FONT><FONT 
+  face="Times New Roman" color=#000000>135605]&nbsp; parser)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>WIP for CSV style arrays of 
+    structures </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>The idea here is that if we 
+    come across an array of structures where the structure contains fairly 
+    simple data*, we can write out something like this: </FONT>
+    <UL>
+      <LI><FONT face="Courier New" color=#000000 size=2>&lt;Inventory 
+      content="csv"&gt;<BR>Name, Count, Weight<BR>"Boomerang", 1, 
+      0.5<BR>"Bombs", 10, 0.2<BR>&lt;/Inventory&gt;</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman" color=#000000>instead of the old 
+    &lt;Item&gt;...&lt;/Item&gt; thing for each one.</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>the current plans is the 
+    structure may only contain ints, floats, vectors, bools, strings, and 
+    external_named pointers. And the array has to be an array of structures, or 
+    an array of simple_owner pointers.</FONT> <BR><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>AI</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([135449]&nbsp; aicore aicover 
+  ainav ainavigation)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 135382 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 135382 by 
+    fredrik@sanw-ffarnstrom on 2008/02/28 19:48:11 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added a compile time option 
+      to enable or disable all('ish) support for warning and error messages in 
+      the navigation system. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Made use of the new compile 
+      time option to use instead of __DEV for warning and error messages. 
+</FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Added static runtime 
+      options to a bunch of AI core, navigation, and cover classes, that can be 
+      used to enable or disable warnings and errors, individually or in some 
+      cases with similar conditions grouped together into one option. In 
+      'aicore' and 'aicover', these exist in __DEV builds, in the pure 
+      navigation code it's controlled by the new NAV_WARN_ERR option. </FONT>
+      <LI><B><FONT face="Times New Roman" color=#000000>API 
+      changes:</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman" color=#000000>Added a compile time 
+        option NAV_WARN_ERR to 'ainav/config.h'. </FONT>
+        <LI><FONT face="Times New Roman" color=#000000>Added NAV_WARN_ERR-only 
+        static functions to the following classes, for controlling warning and 
+        error messages: </FONT>
+        <UL>
+          <LI><FONT face="Times New Roman" color=#000000>navSpaceMesh </FONT>
+          <LI><FONT face="Times New Roman" color=#000000>navPathGroup </FONT>
+          <LI><FONT face="Times New Roman" color=#000000>navPathPostprocessor 
+          </FONT>
+          <LI><FONT face="Times New Roman" color=#000000>navSpace </FONT>
+          <LI><FONT face="Times New Roman" color=#000000>navNodeStorageBinHeap 
+          </FONT>
+          <LI><FONT face="Times New Roman" color=#000000>navObstacleBox </FONT>
+          <LI><FONT face="Times New Roman" color=#000000>navObstacleManager 
+          </FONT>
+          <LI><FONT face="Times New Roman" color=#000000>navSpaceSubgrid </FONT>
+          <LI><FONT face="Times New Roman" 
+          color=#000000>navSpaceSubgridPolygonRasterizer </FONT></LI></UL>
+        <LI><FONT face="Times New Roman" color=#000000>Added __DEV-only static 
+        functions to the following classes, for controlling warning and error 
+        messages: </FONT>
+        <UL>
+          <LI><FONT face="Times New Roman" color=#000000>aiPointHash </FONT>
+          <LI><FONT face="Times New Roman" color=#000000>bhHotspotManager 
+          </FONT></LI></UL>
+        <LI><FONT face="Times New Roman" color=#000000>Everything in this commit 
+        has default values that preserve the existing behavior. 
+      </FONT></LI></UL></LI></UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 135383 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 135383 by 
+    fredrik@sanw-ffarnstrom on 2008/02/28 19:57:02 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>This was meant to go in my 
+      previous commit. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 135442 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 135442 by 
+    fredrik@sanw-ffarnstrom on 2008/02/29 10:46:40</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Fixed a mistake in my 
+      commit regarding warnings in the navigation system. 
+</FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([136040]&nbsp; aicover 
+  RageSuiteAi)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 135875 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 135875 by 
+    fredrik@sanw-ffarnstrom on 2008/03/03 19:44:57 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added a memory mechanism 
+      for cover locations. A single aiCoverMemory object can be shared by 
+      multiple bhCombatCoverFinders, but each one is treated like an individual 
+      user. The part that's shared is the memory buffer that's inside of 
+      aiCoverMemory. Each user (that needs it) gets a contiguous part of that 
+      buffer assigned to it, in which it maintains a sorted array of the cover 
+      locations to remember. If a user runs out of its assigned space, a new 
+      contiguous part of the buffer gets assigned to it, reserved at the end of 
+      the buffer. If the end of the shared buffer is reached, a garbage 
+      collection phase compacts the memory buffer. I believe this data structure 
+      should offer good performance for its purpose, given that we will have a 
+      lot more read accesses than insertions and that there will be great 
+      variability in the amount of memory each user (cover-seeking actors) will 
+      need. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>This commit contains only 
+      the new aiCoverMemory class. Basic memory and user management should be in 
+      a working state, but full scale testing and integration with 
+      bhCombatCoverFinder still needs to be done.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([136042]&nbsp; aicover)</FONT> 
+
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 136009 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 136009 by 
+    fredrik@sanw-ffarnstrom on 2008/03/04 17:30:31 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>aiCoverMemory is now more 
+      time aware, and its memory entries expire. This happens after a few 
+      seconds for failed visibility, and significantly longer for failed 
+      pathfinding (because it's a condition less frequently changing over time). 
+      </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Added Update(), 
+      AddWidgets(), and DebugDraw() functions to aiCoverMemory. Its update 
+      function is responsible for cleaning out entries that have expired or were 
+      for a cover location that no longer exists. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Modified 
+      bhCombatCoverFinder so that it can use aiCoverMemory. 
+  </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([136043]&nbsp; aicover)</FONT> 
+
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 136035 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 136035 by 
+    fredrik@sanw-ffarnstrom on 2008/03/04 19:21:41</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added reasonably thorough 
+      documentation of aiCoverMemory and its use by bhCombatCoverFinder. Fixed a 
+      few minor things there, with no significant change in 
+      functionality.</FONT> <BR><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Resourcing / Paging / Streaming</FONT><FONT 
+face="Times New Roman" color=#0000ff></FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([135975]&nbsp; paging)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 135862 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 135862 by 
+    mkrehan@SANW-MKREHAN01 on 2008/03/03 18:54:10 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>pgStreamableBase now has a 
+      static accessor that returns the pgStreamable that is currently being 
+      fixed up (useful in resource constructors). </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Can be useful for several 
+      things, like printing out GetHandleName() if an error occurs to be very 
+      descriptive about which object is erroring out. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>This function is 
+      thread-safe (since I'm planning on allowing people to mark select resource 
+      constructors as MT-capable so they can be run in worker threads).</FONT> 
+      </LI></UL>
+    <LI><FONT face="Times New Roman" color=#000000>Just to reiterate, resource 
+    constructors using that should check the result for NULL, which it will be 
+    if the resource is created using any method other than a pgStreamable (like 
+    pgRscBuilder::Load(), for example). appr/de</FONT> <BR><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Networking</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([135237]&nbsp; sake rline 
+  xlast2c xlsprluploadproxystress sample_snet exes)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Enabled ranked session 
+    support for PS3. Fixed bug in server browser filter (wasn't taking game type 
+    into account, so would return both standard and ranked in all finds). 
+    Changed rlMatch::WriteScore() to discard non-arbitrated scores on PS3 (not 
+    supported by Atlas). </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Changed XLAST2C to generate 
+    definitions for all skill LBs (previously would ignore ranked skill LBs). 
+    Upped XLAST2C version to 1.1, since it produces different Atlas 
+    output.</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>Updated XLSP proxy stress 
+    client to latest rage code. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([135506]&nbsp; rline)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 135500 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 135500 by 
+    kbaca@KEVINBACA-001 on 2008/02/29 12:49:10 </FONT>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 135490 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 135490 by 
+    kbaca@KEVINBACA-001 on 2008/02/29 12:39:09 </FONT>
+    <UL>
+      <LI><B><FONT face="Times New Roman" color=#000000>API 
+      CHANGES</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman" 
+        color=#000000>rlFriend<BR>========<BR>Changed IsInSameGame() to 
+        IsInSameTitle() so it's less confusing as to the meaning. I didn't want 
+        this to be mistaken for indicating the friend was in the same session. 
+        </FONT></LI></UL></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([135742]&nbsp; rline)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>API 
+    CHANGES</FONT></B><FONT face="Times New Roman" color=#000000></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added 
+      rlGamespy::GetRemoteAuthToken(). </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([135710]&nbsp; net rline 
+  xlast2c sample_snet)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Lowered default number of DNS 
+    retries from 5 to 3, which reduces max DNS timeout from 32 to 8 seconds. 
+    </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Changed PS3 rlGamerHandle 
+    string form to "NP {NP environment ID} "{NPID handle}"". This eliminates 
+    potential parsing problems with spaces in handle, and problems where same 
+    handle is used in different NP environments (like sp-int and np). Note that 
+    this invalidates Atlas tables with gamerhandles that use the previous 
+    method; those tables need to be cleared or (better) new versions 
+    created.</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>Fixed a typo in XLAST2C 
+    usage. Removed some dead commented-out code in app.cpp.</FONT> 
+  <BR><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([135452]&nbsp; physics)</FONT> 
+
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 135433 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 135433 by 
+    laubach@SANW-TLAUBACH on 2008/02/29 10:08:43 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>* in phConstraint, store 
+      the previous frame's m_PositionA in addition to the previous m_PositionB 
+      (new member variable m_PrevPositionA)</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>* in phConstraint::Update, 
+      an update in m_PositionA can trigger waking up the attached instances 
+      (previously only updating m_PositionB could cause attached instances to 
+      wake up) </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([135534]&nbsp; 
+  phbullet)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 135521 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 135521 by 
+    jlink@JLINK-sandiego on 2008/02/29 13:48:12 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Made a minor adjustment to 
+      the tolerance used by the new contact filtering implementation by 
+      increasing it from 0.0001 to 0.001. This small change got rid of the 
+      undesirable filtering out of wheel contacts in certain cases in GTA that 
+      were due to slightly inward pointing normals (that really should have been 
+      aligned with the face normal). It also seemed safe to increase it all the 
+      way to 0.01 (I ran with it like that for a while), but 0.001 was enough to 
+      take care of the problem I was seeing and I didn't want to be any more 
+      tolerant than I need to be.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>Also made a minor 
+      optimization to avoid subtracting then renormalizing a vector when the 
+      vector that we'd be subtracting is zero. </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([135923]&nbsp; phbound)</FONT> 
+
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 135921 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 135921 by 
+    jlink@JLINK-sandiego on 2008/03/04 11:03:13 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added function 
+      RotateQuads() to phBoundBVH to check all quads to ensure that their 
+      vertices are in an order that will result in a good decomposition into 
+      triangles when it comes time for collision detection. If a quad is going 
+      to get split along its longer diagonal, then we will rotate the vertices 
+      to change that. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>This is now utilized in 
+      phBoundBVH::Build() and a disabled call to it is in the resource 
+      constructor, to be enabled for testing without requiring the regeneration 
+      of resources. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Also removed a member 
+      function declaration for a function that didn't exist.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>Approved for commit by 
+      Sandy.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([135321]&nbsp; phbound) Added 
+  TestSphereWorldSpace to polyhedron bounds, for use by cloth collisions</FONT> 
+  <BR><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Animation</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([135585]&nbsp; 
+  cranimation)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Added initial implementation 
+    of frame initializers. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Primary motivations for 
+    seperating initialization functionality include; eventual simplification of 
+    frame class, allows for specialist initialization of frames with good 
+    performance (creatures will be first users of this), will allow better 
+    support of derived frame implementations (ie buffer[ed] frames - which will 
+    be renamed "packed frames"). </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Not quite ready for use yet. 
+    Api may be subject to some further change. Needs testing and performance 
+    needs checking. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Provided re-implementation of 
+    existing frame init functions to call these new initializers (with #define 
+    USE_FRAME_INITIALIZERS to switch between old and new code - default is off, 
+    use old code at the moment). </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>(this work has only been 
+    pending for about two years now - was initially discussed at Rage summit in 
+    NY :) </FONT>
+    <UL>
+      <LI><B><FONT face="Times New Roman" color=#000000>API 
+      CHANGES</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman" color=#000000>crFrameInitializer 
+        [ADDED] </FONT>
+        <LI><FONT face="Times New Roman" color=#000000>crFrameInitializerFrame 
+        [ADDED] </FONT>
+        <LI><FONT face="Times New Roman" 
+        color=#000000>crFrameInitializerBoneAndMover [ADDED] </FONT>
+        <LI><FONT face="Times New Roman" 
+        color=#000000>crFrameInitializerRootBone [ADDED] </FONT>
+        <LI><FONT face="Times New Roman" color=#000000>crFrameInitializerMover 
+        [ADDED] </FONT>
+        <LI><FONT face="Times New Roman" color=#000000>crFrameInitializerDofs 
+        [ADDED] </FONT>
+        <LI><FONT face="Times New Roman" 
+        color=#000000>crFrameInitializerAnimation [ADDED]</FONT> 
+        <LI><FONT face="Times New Roman" color=#000000>crFrame::ReserveDofs [NEW 
+        PARAMETER destroyExistingDofs - default true, behaviour unchanged] 
+        </FONT></LI></UL></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([135822]&nbsp; cranimation 
+  creature)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Added new creature frame 
+    initializer. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>New calls added to all 
+    creature components. A PreInitDofs call, that returns max number of dofs 
+    required, and an InitDofs that takes a initializer as a parameter. Old 
+    creature methods retained for the moment, to allow #define to switch between 
+    new and old code. </FONT>
+    <LI><B><FONT face="Times New Roman" color=#000000>API 
+    CHANGES</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>crFrameInitializerCreature 
+      [ADDED] </FONT>
+      <LI><FONT face="Times New Roman" 
+      color=#000000>crCreatureComponent::PreInitDofs [ADDED]</FONT> 
+      <LI><FONT face="Times New Roman" 
+      color=#000000>crCreatureComponent::InitDofs [NEW VERSION ADDED - takes 
+      crFrameInitializerCreature]</FONT> </LI></UL></LI></UL></LI></UL></BODY></HTML>

@@ -1,0 +1,633 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR154 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=us-ascii">
+<META content="MSHTML 6.00.2900.2769" name=GENERATOR></HEAD>
+<BODY><B>Subject:</B> RAGE - WR154 API and other changes release notes<BR>
+<P><FONT face="Times New Roman">RAGE users,</FONT> </P>
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the WR154 release of RAGE.&nbsp; 
+</FONT><BR><FONT face="Times New Roman" color=#000000>This list is intended to 
+capture changes that end-users of Rage should be aware of &#8211; e.g. changes to 
+</FONT><BR><FONT face="Times New Roman" color=#000000>API, functionality, module 
+structure, resource versions, command-lines, code semantics, supported</FONT> 
+<FONT face="Times New Roman">external tools, etc.</FONT><FONT 
+face="Times New Roman" color=#0000ff>&nbsp; </FONT></P>
+<P><FONT face=Tahoma 
+size=2>_____________________________________________<BR></FONT><BR><B><FONT 
+face=Arial color=#0000ff>Miscellaneous</FONT></B> 
+<UL>
+  <UL>
+    <LI><FONT face="Times New Roman">(commitEmailComposer, bin) - added the 
+    ability to conditionally see the results from the smtp exception</FONT> 
+    <LI><FONT face="Times New Roman">(system) exposed GetMode() to return the 
+    mode the time manager is set to</FONT> 
+    <LI><FONT face="Times New Roman">(system) Added sysIpcSetThreadProcessor and 
+    sysIpcGetProcessorCount.</FONT><STRIKE></STRIKE> 
+    <LI><FONT face="Times New Roman">(build) </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Changed<BR><I>if (ext &amp;&amp; 
+      !strcmp(ext,".lib") &amp;&amp; strchr(out,'\\')) {</I><BR>to<BR><I>if (ext 
+      &amp;&amp; (!strcmp(ext,".lib") || !strcmp(ext,".lib\"")) &amp;&amp; 
+      strchr(out,'\\')) {</I><BR></FONT><FONT face="Times New Roman" 
+      color=#000000>so it recognizes library names enclosed in quotes.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>Reinstated some checks to 
+      catch threads that we didn't launch ourselves and thunk them to the sony 
+      libraries. Also properly respect alignment so that libmixer doesn't crap 
+      out. Temporary, really, because it's going to redirect all memory 
+      management instead of using our game heap. North reported problems where 
+      my TLS wasn't working properly (I require the stack to be 
+      zero-initialized).</FONT> <BR></LI></UL></LI></UL>
+  <P><B><FONT face=Arial color=#0000ff>Tester / samples / vewiers</FONT></B> 
+  <UL>
+    <LI><FONT 
+    face="Times New Roman">base\samples\sample_parser\sample_numericarray.sln - 
+    See Parser</FONT> 
+    <LI><FONT face="Times New Roman">base\tools\viewgraph\viewgraph.sln - See 
+    Tools</FONT> <BR></LI></UL>
+  <P><B><FONT face=Arial color=#0000ff>Tools</FONT></B> 
+  <UL>
+    <LI><FONT face="Times New Roman">(devcam)</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Adding an "LH Viewer" style camera. This 
+      camera functions similar to the polar cam, but maps to the controller 
+      differently, and adds mouse support.</FONT> 
+      <LI><FONT face="Times New Roman">Mouse Usage:<BR>ALT : Activate camera 
+      controls<BR>LMB : (left/right) Orbit, (up/down) Incline<BR>RMB : (up/down) 
+      Zoom In/Out<BR>MMB : (up/down) Move Camera Up/Down</FONT> 
+      <LI><FONT face="Times New Roman">Controller Usage:<BR>Right Stick : 
+      (left/right) Oribt, (up/down) Incline<BR>Left Stick : (up/down) Zoom 
+      In/Out<BR>R1 &amp; R2 : Move Camera Up/Down</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman">base\tools\viewgraph\viewgraph.sln - Added 
+    a programmer's tool for viewing 2D and 3D graphs of any math function (no 
+    parser, functions are entered in code, but viewing options and function 
+    constants will be widget-controlled)</FONT> 
+    <LI><FONT face="Times New Roman">(viewgraph) Added function constants and 
+    widget control to viewgraph</FONT> 
+    <LI><FONT face="Times New Roman">(RexMayaToGeneric, rexRAGE)</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Adding support for assigning materials to 
+      physics primitives through the use of an extra attribute on the primitive 
+      node.</FONT> 
+      <LI><FONT face="Times New Roman">To enable this add the following line to 
+      the Bound section of the rule file:</FONT> 
+      <LI><FONT 
+      face="Times New Roman">ConvInstanceAttributes,HI_ConvInstanceAttributes,string,(phmaterial|string)</FONT> 
+
+      <LI><FONT face="Times New Roman">On any primitive that needs to be 
+      assigned a physics material, add an extra attribute named "phmaterial" 
+      (all lowercase). REX will then write out the physics material name for the 
+      bound as the value of that attribute.</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman">(sample_simpleworld) First pass of fragment 
+    module integration with sample_simpleworld.</FONT> 
+    <LI><FONT face="Times New Roman">(sample_simpleworld) Adding F4 as a reset 
+    hot-key for the rmptfx system.</FONT> 
+    <LI><FONT face="Times New Roman">(prttools) Added 
+    pltLightMapDirect::RenderFromLightPOVBetter(), renamed 
+    pltLightMapDirect::RenderFromLightPOV() to 
+    pltLightMapDirect::RenderFromLightPOVBroken()<BR>this new method works 
+    better than the method that I was developing (thanks to David Etherton for 
+    suggesting the new method.) The only problem is that it doesn't support 
+    stretching of texture coordinates (currently) by the DirectX uvatlas 
+    creation functions, so stretching is currently set to 0.0</FONT> 
+    <LI><FONT face="Times New Roman">(rageUsefulCSharpToolClasses) Changed the 
+    way text it output to standard out.</FONT> 
+    <LI><FONT face="Times New Roman">(rageUsefulCSharpToolClasses) Added the 
+    option to output to standard out.</FONT> 
+    <LI><FONT face="Times New Roman">(ShellExtensions, rageToolCommandCenter) 
+    Added right click menus to Maya and Collada files</FONT> <BR></LI></UL>
+  <P><B><FONT face=Arial color=#0000ff>ATL</FONT></B> <FONT size=2></P></FONT>
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>(atl)</FONT> Modified 
+    base\src\atl\atfunctortemplate.h 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added Clear() - invalidates 
+      the functor</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>Added operator==()</FONT> 
+      <BR></LI></UL></LI></UL>
+  <P><B><FONT face=Arial color=#0000ff>Graphics</FONT></B> 
+  <UL>
+    <LI><FONT face="Times New Roman">(shaders) Added some simple batch files 
+    which force the env vars to compile only xenon or psn and then run 
+    makeshaders.bat. Useful when doing optimizations or whatever for just one 
+    platform and you have to keep hitting shared header files. (Thanks to Steve 
+    for the idea)</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">base\src\shaders\psn_only.bat </FONT>
+      <LI><FONT face="Times New Roman">base\src\shaders\xenon_only.bat 
+      </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">(sample_verletwater) new version of water 
+    shader. added full control for refraction, reflection and fresnel. also 
+    added seperate control for reflection distortion and refraction 
+    index.</FONT> 
+    <LI><FONT face="Times New Roman">(speedtree) Added some instance and tree 
+    count query functions</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">// PURPOSE: Get the number of tree types 
+      in this forest<BR>// RETURNS: An integer containing the number of tree 
+      types in this forest<BR>int GetTreeCount() const;<BR><BR>// PURPOSE: Get 
+      the total number of instances in this forest<BR>// RETURNS: An integer 
+      containing the number of instances in this forest<BR>int 
+      GetInstanceCount() const;<BR><BR>// PURPOSE: Get the number of instances 
+      of a given tree<BR>// RETURNS: An integer containing the number of 
+      instances of a given tree in this forest<BR>int GetTreeInstanceCount(int 
+      nTreeIndex) const;</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman">(speedtree)</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Added some Instance management functions 
+      to speedTreeForest</FONT> 
+      <LI><FONT face="Times New Roman">Added a validity flag to 
+      speedTreeInstance. speedTreeForest::Update now checks to make sure it only 
+      draws valid instances. Instances can be made invalid by removing them from 
+      the forest.</FONT> 
+      <UL>
+        <LI><FONT face="Times New Roman">speedTreeForest changes:<BR>// PURPOSE: 
+        Remove an instances of a tree from the forest<BR>// PARAMS:<BR>// 
+        nTreeIndex - The index of the tree whose instance is to be removed<BR>// 
+        nInstanceIndex - The index of the instance to be removed<BR>void 
+        RemoveTreeInstance(int nTreeIndex, int nInstanceIndex);<BR><BR>// 
+        PURPOSE: Remove all instances at the specified position<BR>// 
+        PARAMS:<BR>// vPosition - The position at which to remove any tree 
+        instances<BR>void RemoveInstance(const Vector3&amp; 
+        vPosition);<BR><BR>// PURPOSE: Remove all of the instances from the 
+        forest<BR>void RemoveAllInstances();<BR><BR>// PURPOSE: Remove a tree 
+        and all of its instances from the forest<BR>// PARAMS:<BR>// nTreeIndex 
+        - The index of the tree to remove<BR>// NOTES:<BR>// This function does 
+        not re-order the tree indices<BR>void RemoveTree(int 
+        nTreeIndex);<BR><BR>// PURPOSE: Remove all the trees and all of the 
+        instances from the forest<BR>void RemoveAllTrees();<BR><BR>// PURPOSE: 
+        Get the index of the instance at the specified position<BR>// 
+        PARAMS:<BR>// nTreeIndex - The index of the tree for the desired 
+        instance<BR>// vPosition - The position of the desired instance<BR>// 
+        RETURNS: An integer containing the index of the instance of the tree at 
+        the specifed position. -1 if not found<BR>// NOTES:<BR>// This function 
+        only searches the tree specified by nTreeIndex<BR>int 
+        FindTreeInstance(int nTreeIndex, const Vector3&amp; vPosition) 
+        const;<BR><BR>// PURPOSE: Get the index of the instance at the specified 
+        position<BR>// PARAMS:<BR>// vPosition - The position of the desired 
+        instance<BR>// nTreeIndex - OUT The index of the tree for the desired 
+        instance<BR>// RETURNS: An integer containing the index of the instance 
+        of the tree at the specifed position. -1 if not found<BR>// NOTES:<BR>// 
+        This function searches all of the tree lists for the first instance at 
+        this position, the tree<BR>// index is returned in nTreeIndex.<BR>int 
+        FindInstance(const Vector3&amp; vPosition, int&amp; nTreeIndex) 
+        const;<BR><BR>speedTreeInstance changes:<BR>// PURPOSE: Test to see if 
+        this instance is valid<BR>// RETURNS: true if the instance is valid, 
+        false otherwise<BR>bool IsValid() const<BR><BR>// PURPOSE: Set the 
+        validity state of this instance to invalid<BR>void Invalidate()</FONT> 
+        </LI></UL></LI></UL>
+    <LI><FONT face="Times New Roman">(speedtree) Added Instance access functions 
+    to speedTreeForest</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">// PURPOSE: Get a pointer to the instance 
+      at the specified index<BR>// PARAMS:<BR>// nIndex - The absolute index of 
+      the desired instance<BR>// nTreeIndex - OUT The index of the tree of the 
+      desired instance<BR>// nInstanceIndex - OUT The local index of the desired 
+      isntance<BR>// RETURNS: A pointer to a speedTreeInstance object 
+      representing the specified instance. NULL if the instance is not 
+      found<BR>const speedTreeInstance* GetInstance(int nIndex, int&amp; 
+      nTreeIndex, int&amp; nInstanceIndex);<BR><BR>// PURPOSE: Get a pointer to 
+      the instance at the specified index<BR>// PARAMS:<BR>// nTreeIndex - The 
+      index of the tree whos instance is to be retreived<BR>// nInstanceIndex - 
+      The index of the desired instance<BR>const speedTreeInstance* 
+      GetInstance(int nTreeIndex, int nInstanceIndex);</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman">(grcore)</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Added a greyscale test pattern to the 
+      colorbar widget</FONT> 
+      <LI><FONT face="Times New Roman">Added grcEffect::GetVar(grcEffectVar 
+      handle,void *&amp;textureHandle);</FONT><B></B> 
+      <LI><FONT face="Times New Roman">You can check this handle against NULL to 
+      see if a texture is preset.</FONT><B></B> <BR></LI></UL></LI></UL>
+  <P><B><FONT face=Arial color=#0000ff>Parser</FONT></B> 
+  <UL>
+    <LI><FONT 
+    face="Times New Roman">base\samples\sample_parser\sample_numericarray.sln - 
+    Added sample_numericarray, a sample testing the parsers handling of arrays 
+    of numeric data (float, int, short, vector2,3,4, etc)<BR>Also added new type 
+    FixedPointerArray, for testing fixed length arrays.</FONT> 
+    <LI><FONT face="Times New Roman">(parCodeGen)</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Added new ConstString type for string 
+      members.</FONT> 
+      <UL>
+        <LI><FONT face="Times New Roman">Example:<BR>class myClass 
+        {<BR>ConstString a, b;<BR>};<BR><BR>&lt;structdef 
+        type="myClass"&gt;<BR>&lt;string name="a" 
+        type="ConstString"/&gt;<BR>&lt;string name="b" 
+        type="ConstString"/&gt;<BR>&lt;/structdef&gt;</FONT> </LI></UL></LI></UL>
+    <LI><FONT face="Times New Roman">(parser)</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Arrays of numeric data will now all write 
+      out with raw data, instead of some writing out using raw data and some 
+      using lists of &lt;Item&gt; elements.</FONT> 
+      <LI><FONT face="Times New Roman">Reading now supports both raw data and 
+      lists of &lt;Item&gt; elements for numeric data arrays.</FONT> 
+      <LI><FONT face="Times New Roman">Arrays of bools still use &lt;Item&gt; 
+      lists.</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman">(parser, parCodeGen)</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">When the XML parser loads or saves 
+      externally named resources, it normally automatically converts (in either 
+      direction) between a null pointer in the code and the string "NULL" in 
+      XML. This auto-conversion bypasses the usual toString and fromString 
+      routines. </FONT>
+      <LI><FONT face="Times New Roman">This commit adds an optional flag 
+      called</FONT><B> <FONT 
+      face="Times New Roman">userHandlesNull</FONT></B><FONT 
+      face="Times New Roman">. When the structdef for an externally named 
+      pointer contains</FONT><B> <FONT 
+      face="Times New Roman">userHandlesNull="true"</FONT></B><FONT 
+      face="Times New Roman">, the fromString routine is called, even if the 
+      string name is "NULL", and the "toString" routine is called, even if the 
+      pointer is null.</FONT> 
+      <LI><FONT face="Times New Roman">Trivial example:<BR>&lt;pointer 
+      type="whatever" policy="external_named" userHandlesNull="true" 
+      toString="blah::foo" fromString="blah::bar"/&gt;</FONT> 
+  <BR></LI></UL></LI></UL>
+  <P><B><FONT face=Arial color=#0000ff>RAG and Bank</FONT></B> 
+  <UL>
+    <LI><FONT face="Times New Roman">(ragUi) Added scrubbar size control</FONT> 
+    <LI><FONT face="Times New Roman">(ragUi) </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added new behavior "reverse range" which 
+      will place max on the top instead of min</FONT> 
+      <UL>
+        <LI><FONT face="Times New Roman">This behavior is toggleable in the 
+        designer and supports real time switching</FONT> </LI></UL></LI></UL>
+    <LI><FONT face="Times New Roman">(ragUi)</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Added appearance attribute to have 
+      scrollbars draw as sliders (similar to trackbar control)</FONT> 
+      <LI><FONT face="Times New Roman">Added ability to toggle up and down 
+      arrow's visibility.</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman">(ragUi) </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Rag Vertical scrollbar complete:</FONT> 
+      <UL>
+        <LI><FONT face="Times New Roman">Identical functionality to standard 
+        VScrollbar but easier to use and with finer control</FONT> 
+        <LI><FONT face="Times New Roman">Uses floating point values supporting 
+        any range</FONT> 
+        <LI><FONT face="Times New Roman">Has scrub scalar </FONT>
+        <LI><FONT face="Times New Roman">No longer limited to (1 -&gt; 1) mouse 
+        movement -&gt; scrub</FONT> 
+        <LI><FONT face="Times New Roman">Value scrubs from min to max (not min 
+        to max-largevalue-1 like standard scrollbar)</FONT> 
+        <LI><FONT face="Times New Roman">Properties and relevant events exposed 
+        to designer</FONT> </LI></UL></LI></UL>
+    <LI><FONT face="Times New Roman">(bin, bank, ragWidgets, sample_bank, 
+    ragCore) Added requested functionality to Combo Widgets so you can 
+    dynamically change their attributes.</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">bkCombo::UpdateCombo( const char *title, 
+      void *value, int numitems, const char **list, int valueOffset, datCallback 
+      callback=NullCB, const char *memo=0 ) </FONT>
+      <LI><FONT face="Times New Roman">bkCombo::UpdateCombo( const char *title, 
+      void *value, int numitems, const char **list, datCallback callback=NullCB, 
+      const char *memo=0 )</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman">(ragUi)</FONT> 
+    <LI><FONT face="Times New Roman">Changed how having controls bound to XML 
+    data works. Each ControlBase subclass used to have an m_XmlNode, and it was 
+    the controls responsibility to set the data on the node when the control 
+    value changed. Now, we use data binding objects to synchronize the control 
+    and the XML data. It currently uses the standard .Net data binding, but 
+    could change to a homegrown data binding if we wanted two-way 
+    synchronization or wanted to synchronsize on change rather than on lost 
+    focus.</FONT> <BR></LI></UL>
+  <P><B><FONT face=Arial color=#0000ff>Scripting</FONT></B> 
+  <UL>
+    <LI><FONT face="Times New Roman">(script)</FONT><STRIKE></STRIKE> 
+    <UL>
+      <LI><FONT face="Times New Roman">Went through the unpleasantness of 
+      packing every part of the scrThread that needs to be serialized into a 
+      substructure to make the code safer and cleaner (mostly had to tack 
+      m_Serialized. in front of a zillion member variable accesses). Also 
+      changed m_Prog from a pointer to an enum so it's the same size on PS3. 
+      Since the "Serialized" structure consists entirely of 32bit objects it 
+      should be trivial to byte-swap if necessary.</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman">(script)</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Added accessors which give you the block 
+      that should be serialized to restore thread state, along with its 
+      size.</FONT> 
+      <UL>
+        <LI><FONT face="Times New Roman">// RETURNS: Pointer to serializable 
+        state block<BR>void *GetSerializedState() { return &amp;m_Serialized; 
+        }</FONT> 
+        <LI><FONT face="Times New Roman">// RETURNS: Size of the state block, in 
+        bytes; can change because we only serialize as much of the stack as we 
+        actually use<BR>int GetSerializedStateSize() const { return 
+        sizeof(m_Serialized) - sizeof(m_Serialized.m_Stack) + m_Serialized.m_SP 
+        * sizeof(scrValue); }</FONT> </LI></UL></LI></UL>
+    <LI><FONT face="Times New Roman">(scriptcompiler) Added INT_TO_NATIVE and 
+    NATIVE_TO_INT operators that are identical to INT_TO_ENUM and ENUM_TO_INT 
+    except they except NATIVE type objects instead of ENUM objects.</FONT> 
+    <LI><FONT face="Times New Roman">(bin, SanScriptParser) Added INT_TO_NATIVE 
+    and NATIVE_TO_INT to intellisense and syntax highlighting</FONT> 
+    <LI><FONT face="Times New Roman">(scriptcompiler) In anticipation of very 
+    large scripts in the future, warn about scripts that have object code longer 
+    than 50k, and fatal abort on scripts that have object code longer than 64k. 
+    It wouldn't be difficult to support scripts longer than that (we would have 
+    to widen branch and call instructions from 16bits to 24bits) but I'm not 
+    sure we want to support ones that big anyway for streaming purposes.</FONT> 
+    <LI><FONT face="Times New Roman">(scriptcompiler) Added directives 
+    "NATIVE_TO_INT FALSE" and "INT_TO_NATIVE FALSE" which allow projects to ban 
+    use of these constructs. They are enabled by default and there is 
+    intentionally no way to disable them again once they are disabled.</FONT> 
+    <BR></LI></UL>
+  <P><B><FONT face=Arial color=#0000ff>AI</FONT></B> 
+  <UL>
+    <LI><FONT face="Times New Roman">(tools/ainavtools) </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added the space reserved by path objects 
+      to the set of obstacle polygons used for actor size restrictions when 
+      building a navigation mesh. The effect of this is basically that actors 
+      should try to keep their whole body out of the reserved space, not just 
+      the center point, which means that they for example will be better at not 
+      getting stuck on an open door.</FONT> 
+      <LI><FONT face="Times New Roman">Added a file containing a version number 
+      for the 'ainavtools' module. The idea is that if code changes are made 
+      that affect the output, the version number can be increased to force a 
+      rebuild of navigation data. This ability is important when building 
+      navigation meshes incrementally, as it relies on that the output from the 
+      mesh builder is uniquely determined by the input (and the code). This 
+      version number isn't used for anything just yet.</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman">(ainav)</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Changed to use Vector3::Vector3Param for 
+      some function arguments, and Vector3 as a return value rather than const 
+      Vector3&amp;. It would probably be a good idea to go over the navigation 
+      code and make changes like that everywhere where it makes sense. I also 
+      added accessors for returning a vertex position without applying the 
+      scaling from the representation used within aiStoredFloat, sacrificing 
+      some encapsulation for performance.</FONT> 
+      <LI><FONT face="Times New Roman">Optimized 
+      navMeshPolygon::CalcDistanceToPoint() somewhat. That function is used both 
+      for sphere culls and when finding the closest polygon to a point. The 
+      optimizations involve using more vector math (DotV etc), reordering some 
+      of the math, making use of a fixed size array on the stack instead of 
+      using alloca() (which seemed to generate an extra branch even in Release 
+      builds), and scaling the vertex positions manually rather than letting 
+      aiStoredVector3 do it. More details about the optimizations are in code 
+      comments. I also listed quite a few other possible optimizations (to that 
+      function) that hopefully would further increase performance.</FONT> 
+      <LI><FONT face="Times New Roman">Added another, disabled, version of 
+      CalcDistanceToPoint(). In this version I tried eliminating just about all 
+      of the float math in favor of vector math, but without making further 
+      changes it ended up not improving performance, and made the code a lot 
+      less readable. I wanted to have it committed for reference in case we 
+      pursue this a gain later.</FONT> 
+      <LI><FONT face="Times New Roman">When loading a mesh polygon, there is now 
+      a check to make sure that it doesn't have more vertices than the fixed 
+      size stack-allocated array in CalcDistanceToPoint() can support. 
+      Currently, the limit is 32, but I would not expect a big performance hit 
+      if we had to increase it. We probably won't need to though, in the large 
+      mesh for our world the current maximum in any polygon is currently 12 
+      vertices.</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman">(ainav) Added calls to datSwapArrayCount() 
+    to byteswap the internal array count in some arrays. I also added some calls 
+    to a function template that prints a warning if space is wasted by arrays 
+    larger than necessary in the resource, which hopefully shouldn't 
+    happen.</FONT> 
+    <LI><FONT face="Times New Roman">(ainavigation, ainavrmworld, aicover, 
+    ainav, airesourcecompiler) Change resource file location for nav data. Nav 
+    resource files now live in their own rsc_&lt;level&gt; directory. Also, 
+    streamable files are numbers 001 ... 00N.</FONT> 
+    <LI><FONT face="Times New Roman">(ainav ainavigation)</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Added more detailed performance timers to 
+      navPathfinder. Only the timer for the total time spent in the class, which 
+      already existed before, is on by default. The others can be turned on 
+      through widgets.</FONT> 
+      <LI><FONT face="Times New Roman">Added a group of EKG timers for the 
+      navAStarSearch class. The whole group is off by default, can be turned on 
+      through widgets. The total of these is effectively already included as a 
+      part of the "Pathfinding" group.</FONT> 
+      <LI><FONT face="Times New Roman">Added a group of performance timers with 
+      one timer for each nav space iterator, incl. neighbor and child iterators. 
+      Since the iterator code is relatively low level and gets executed a lot, I 
+      added a compile time option NAV_SPACEITER_DETAILED_EKG that must be turned 
+      on if you want them to be available. Quite a lot of the total AI 
+      navigation time is spent in the iterations, so it's nice to finally have 
+      these timers in place. It was a bit messy to set up for the hierarchy 
+      iterators, as I wanted the timers to partition the iteration time I had to 
+      stop timers and start them again when using the subspace iterators.</FONT> 
+      </LI></UL>
+    <LI><FONT face="Times New Roman">(ainav, aicover, ainavigation, 
+    airesourcecompiler, ainavrmworld)</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Commented new nav streaming code and 
+      removed some unused parameters left over from old streaming system.</FONT> 
+
+      <LI><FONT face="Times New Roman">Removed unused chunkSize parameter from 
+      bhCombatCoverGrid::BuildResources</FONT> 
+      <LI><FONT face="Times New Roman">Removed unused category parameter from 
+      navHierarchyGridWorldRscChunk::Init</FONT> 
+      <LI><FONT face="Times New Roman">Removed unused fileOrdinal, dataCategory, 
+      and pageSize parameters from 
+      navLevelGridWorld::StreamingEnable</FONT><B></B> 
+      <LI><FONT face="Times New Roman">Moved chunkSize paramater from 
+      navLevelGridWorld::BuildResources to 
+      navLevelGridWorld::StreamingEnable</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman">(ainav ainavigation 
+    tools/ainavigationbuild)</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Split off parts of 
+      'ainav/pathobject.[h/cpp]' into new files, 
+      'ainav/pathobjectstatic.[h/cpp]'. The new files contain the data 
+      structures that keep track of precomputed data about fixed path objects 
+      (individual instances), incl. the connections to the navigation space. At 
+      least in their current form these really form two independent units in the 
+      sense that either .cpp file can be compiled without directly or indirectly 
+      including the other's header file. Note that the parsable stuff ended up 
+      in the new files.</FONT> 
+      <LI><FONT face="Times New Roman">Code that directly or indirectly included 
+      'ainav/pathobject.h' may now need to include 'ainav/pathobjectstatic.h' 
+      (and may also not need to include the old header, in some cases).</FONT> 
+      </LI></UL>
+    <LI><FONT face="Times New Roman">(ainav) Revised the data structures used 
+    for dynamic links between the navigation space and path objects:</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Turned on 
+      NAV_PATHOBJECT_LINKS_USE_ATBINTREE, and removed the other code path. This 
+      enables a binary tree implementation that I worked on a while back, but at 
+      that time for a number of reasons it didn't improve performance 
+      much.</FONT> 
+      <LI><FONT face="Times New Roman">Replaced 
+      navPathObjectLinks::AddIncoming() and AddOutgoing() by a single function, 
+      Add(). This is the only change to the external API, basically making all 
+      links be bi-directional. Individual path objects may still decide to not 
+      treat them as such when they are used.</FONT> 
+      <LI><FONT face="Times New Roman">Added some classes for 
+      "multi-dimensional" single linked lists, basically linked in such a way 
+      that you can have a sparse matrix and quickly iterate over or remove 
+      either columns or rows. The single linkage makes removals of arbitrary 
+      columns or rows reasonably quick only if the matrix is very sparse, but in 
+      our case very few polygons will be linked with more than one or two path 
+      objects, so using double linked lists may not be worth the extra memory. 
+      Each entry in the matrix has a pointer back to the list head in each 
+      dimension.</FONT> 
+      <LI><FONT face="Times New Roman">Made it non-fatal to run out of nodes in 
+      the binary tree's pool. One thing that's still missing from the current 
+      implementation is removing from the binary tree the nav nodes that are no 
+      longer connected to path objects, which basically means that more nodes 
+      are required so we are more likely to run out. There is some disabled code 
+      to do the removal, but that implementation would be harmful for the 
+      performance since it involves another binary tree lookup.</FONT> 
+    <BR></LI></UL></LI></UL>
+  <P><B><FONT face=Arial color=#0000ff>Resouring / Paging / Streaming</FONT></B> 
+
+  <UL>
+    <LI><FONT face="Times New Roman">(paging) When loading, streaming, or 
+    writing a resource file you can now use the '#' character in a file or 
+    directory name and it will be replaced by the platform identifier character 
+    ('x', 'w', etc.).</FONT> 
+    <LI><FONT face="Times New Roman">(paging) Add DeclareStruct to pgStreamable. 
+    Make pgPaging decide to use the xenon resource file name on win32 builds if 
+    g_ByteSwap is true.</FONT><B></B> 
+    <LI><FONT face="Times New Roman">(paging) increased MAX_TRACK (resource 
+    tracker) again... this time to 8192</FONT><B></B> 
+    <LI><FONT face="Times New Roman">(paging) Added a passthough chunkSize 
+    argument to pgPaging::BeginBuild.</FONT> <BR></LI></UL>
+  <P><B><FONT face=Arial color=#0000ff>Networking</FONT></B> 
+  <UL>
+    <LI><FONT face="Times New Roman">(snet)</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Added hsm_ACTIVITY macro.</FONT> 
+      <LI><FONT face="Times New Roman">Added hsmState::CancelActivity()</FONT> 
+      </LI></UL>
+    <LI><FONT face="Times New Roman">(snet) Added hsmContext* parameter to 
+    activity callbacks</FONT> 
+    <LI><FONT face="Times New Roman">(rline)</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Removed GetEmptyPublic/PrivateSlots() - 
+      replaced w/GetEmptySlots()</FONT> 
+      <LI><FONT face="Times New Roman">Removed GetFilledPublic/PrivateSlots() - 
+      replaced/GetFilledSlots()</FONT> 
+      <LI><FONT face="Times New Roman">Added CloneAsHost() - in prep for session 
+      migration</FONT> 
+      <LI><FONT face="Times New Roman">Added CloneAsGuest() - in prep for 
+      session migration</FONT> 
+      <LI><FONT face="Times New Roman">Replaced all u64 gamer ids with 
+      rlGuid.</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman">(rline)</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Added typedef for gamer unique id 
+      (rlGuid).</FONT> 
+      <LI><FONT face="Times New Roman">Added typedef for session unique id 
+      (rlSuid).</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman">(snet) Added hsm_evcast template function 
+    for safe casting of events.</FONT> 
+    <LI><FONT face="Times New Roman">(snet) Added support for multiple sessions 
+    per gamer.</FONT> 
+    <LI><FONT face="Times New Roman">(net) Add 
+    netConnectionManager::IsPendingDisconnect()</FONT> 
+    <LI><FONT face="Times New Roman">(sample_rline) snSessionManager::Gamer is 
+    now snGamer</FONT> 
+    <LI><FONT face="Times New Roman">(netsynch) Added virtual destructor for net 
+    event so inherited classes can be destructed correclty using managed 
+    allocations.</FONT> <BR></LI></UL>
+  <P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> 
+  <UL>
+    <LI><FONT face="Times New Roman">(phcore) Added an impact data accessor to 
+    get the impact normal on either colliding object</FONT> 
+    <LI><FONT face="Times New Roman">(sample_constraint) </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added a pile of logs in the train car in 
+      sample_constraint that go flying out on the way around the tracks</FONT> 
+      <LI><FONT face="Times New Roman">Made the camera follow the train car in 
+      the sample_constraint train page</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman">(wheels) </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added a page to fragcar with a box on 
+      four wheels without a vehicle sim</FONT> 
+      <LI><FONT face="Times New Roman">Made fragcar able to have multiple sample 
+      pages</FONT> 
+      <LI><FONT face="Times New Roman">Added wheel initialization without a 
+      vehicle - InitWithoutSim(), which uses a physics instance to compute wheel 
+      properties</FONT> 
+      <LI><FONT face="Times New Roman">Added optional collider arguments to 
+      wheel Update() and ComputeTorque(), and an optional instance argument to 
+      ComputeProbe(), for wheels without a vehicle sim</FONT> 
+      <LI><FONT face="Times New Roman">Added TestSingleProbe for wheels without 
+      a vehicle sim</FONT> 
+      <LI><FONT face="Times New Roman">Made wheel tune parser register only when 
+      the parser is created</FONT> 
+      <LI><FONT face="Times New Roman">Wheels can work alone now, attached to 
+      any active object without a vehicle sim</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman">(veh_dyna) </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">vehChassis:: WheelProbeLOD variable name 
+      and accessors change to more descriptive names that follows RAGE coding 
+      style.</FONT> 
+      <LI><FONT face="Times New Roman">New API: Get/SetWheelIsectLOD() with enum 
+      values { kSingleProbeLOD, kNormalProbeLOD, kCollisionLOD }</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman">(veh_dyna)</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">&nbsp;RAGE API change:</FONT> 
+      <UL>
+        <LI><FONT face="Times New Roman">Use 
+        phImpact::GetNormal(Vector3&amp;,bool)</FONT> 
+        <LI><FONT face="Times New Roman">Instead of GetComponentNormal(bool, 
+        Vector3&amp;)</FONT> </LI></UL></LI></UL>
+    <LI><FONT face="Times New Roman">(physics, pharticulated) </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Articulated bodies now integrated into 
+      Accumulation LCP Solver.</FONT> 
+      <LI><FONT face="Times New Roman">Appear to be some bugs, which I'll need 
+      to sort out when Sam Buss visits next. So, it's still disabled by 
+      default.</FONT> <BR></LI></UL></LI></UL>
+  <P><B><FONT face=Arial color=#0000ff>Terrain</FONT></B> 
+  <UL>
+    <LI><FONT face="Times New Roman">Russ (demesh) Made the deMesh::SaveEntity 
+    dirname param ASSERT_ONLY()</FONT> 
+    <LI><FONT face="Times New Roman">(spatialdata) Added new class 
+    spdBdamSinglePointSplit, a function object for use with 
+    spdBdamTreelessLocationIterator. It can take a min and max LOD, a grid size, 
+    and a point of interest.</FONT> 
+    <LI><FONT face="Times New Roman">(spatialdata) Added 
+    spdBdamLocation::Compare, to sort lists of bdam locations</FONT> 
+    <LI><FONT face="Times New Roman">(sample_spatialdata)</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Added some new options for running 
+      sample_bdam_iter.</FONT> 
+      <LI><FONT face="Times New Roman">If you use -location along with either 
+      -battleship or -row, -col, -lod, and -dir, it'll output a list based on 
+      that location being the point of interest.</FONT> 
+      <LI><FONT face="Times New Roman">-minLod and -maxLod control the min and 
+      max lods to output</FONT> 
+      <LI><FONT face="Times New Roman">If you run with -location, -maxLod, and 
+      -radius, you can output a list of all nodes within some radius around 
+      location<BR>(actually currently within a square area around 
+      location)</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman">(ainavigationbuild, phbound) Support 
+    auto-flagging bounds as terrain based off their size.</FONT> <BR></LI></UL>
+  <P><B><FONT face=Arial color=#0000ff>Animation</FONT></B> 
+  <UL>
+    <LI><FONT face="Times New Roman">(mfcore) </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added mfMotionClipRAGE::hasMover()</FONT> 
+
+      <LI><FONT face="Times New Roman">Fixed 
+      mfMotionClipRAGE::getMoverFrameAtAnimationFrame() and 
+      getRootFrameAtAnimationFrame() to not compose a complete frame (thanks to 
+      JamesMiller)</FONT> 
+      <LI><FONT face="Times New Roman">Refactored 
+      mfAnimUtils::getMover/RootFrameFromAnimationFrame()</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman">(mfruntime)</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Extracted some modules out of 
+      ParameterizedMotion</FONT> 
+      <LI><FONT face="Times New Roman">Removed legacy WildMagic headers</FONT> 
+      </LI></UL>
+    <LI><FONT face="Times New Roman">(mfruntime) </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added support for Null BlendDatabases in 
+      .pm files (this allows viewing of RegistrationCurves only in the 
+      MFViewer)</FONT> 
+      <LI><FONT face="Times New Roman">Added Null Parameterization</FONT> 
+      <BR></LI></UL></LI></UL>
+  <P><B><FONT face=Arial color=#0000ff>Particles</FONT></B> 
+  <UL>
+    <LI><FONT face="Times New Roman">(rmptfx) Added option -notuneparticles, to 
+    disable particle tuning widgets.</FONT> </LI></UL></UL></BODY></HTML>

@@ -1,0 +1,2477 @@
+!SESSION 2014-05-27 17:57:55.986 -----------------------------------------------
+eclipse.buildId=M20110210-1200
+java.version=1.7.0_51
+java.vendor=Oracle Corporation
+BootLoader constants: OS=win32, ARCH=x86, WS=win32, NL=en_US
+Command-line arguments:  -os win32 -ws win32 -arch x86
+
+This is a continuation of log file C:\arxan\workspace_83\.metadata\.bak_4.log
+Created Time: 2014-05-28 07:41:56.585
+
+!ENTRY org.eclipse.core.resources 4 2 2014-05-28 07:41:56.585
+!MESSAGE Problems occurred when invoking code from plug-in: "org.eclipse.core.resources".
+!STACK 0
+java.lang.NullPointerException
+	at com.arxan.guardit.actions.GuardSpecProtectionReportAction$1.resourceChanged(Unknown Source)
+	at org.eclipse.core.internal.events.NotificationManager$2.run(NotificationManager.java:291)
+	at org.eclipse.core.runtime.SafeRunner.run(SafeRunner.java:42)
+	at org.eclipse.core.internal.events.NotificationManager.notify(NotificationManager.java:285)
+	at org.eclipse.core.internal.events.NotificationManager.broadcastChanges(NotificationManager.java:149)
+	at org.eclipse.core.internal.resources.Workspace.broadcastPostChange(Workspace.java:327)
+	at org.eclipse.core.internal.resources.Workspace.endOperation(Workspace.java:1181)
+	at org.eclipse.core.internal.resources.File.setContents(File.java:369)
+	at com.arxan.guardit.model.ProjectResourceModelElement.writeFile(Unknown Source)
+	at com.arxan.guardit.model.ProjectResourceModelElement.setActiveGuardScriptPath(Unknown Source)
+	at com.arxan.guardit.model.GuarditResourceManager.setActiveGuardScript(Unknown Source)
+	at com.arxan.guardit.wizards.NewGuarditGuardScriptWizard.performFinish(Unknown Source)
+	at org.eclipse.jface.wizard.WizardDialog.finishPressed(WizardDialog.java:811)
+	at org.eclipse.jface.wizard.WizardDialog.buttonPressed(WizardDialog.java:430)
+	at org.eclipse.jface.dialogs.Dialog$2.widgetSelected(Dialog.java:624)
+	at org.eclipse.swt.widgets.TypedListener.handleEvent(TypedListener.java:234)
+	at org.eclipse.swt.widgets.EventTable.sendEvent(EventTable.java:84)
+	at org.eclipse.swt.widgets.Widget.sendEvent(Widget.java:1053)
+	at org.eclipse.swt.widgets.Display.runDeferredEvents(Display.java:4066)
+	at org.eclipse.swt.widgets.Display.readAndDispatch(Display.java:3657)
+	at org.eclipse.jface.window.Window.runEventLoop(Window.java:825)
+	at org.eclipse.jface.window.Window.open(Window.java:801)
+	at org.eclipse.ui.internal.actions.NewWizardShortcutAction.run(NewWizardShortcutAction.java:135)
+	at org.eclipse.jface.action.Action.runWithEvent(Action.java:498)
+	at org.eclipse.jface.action.ActionContributionItem.handleWidgetSelection(ActionContributionItem.java:584)
+	at org.eclipse.jface.action.ActionContributionItem.access$2(ActionContributionItem.java:501)
+	at org.eclipse.jface.action.ActionContributionItem$5.handleEvent(ActionContributionItem.java:411)
+	at org.eclipse.swt.widgets.EventTable.sendEvent(EventTable.java:84)
+	at org.eclipse.swt.widgets.Widget.sendEvent(Widget.java:1053)
+	at org.eclipse.swt.widgets.Display.runDeferredEvents(Display.java:4066)
+	at org.eclipse.swt.widgets.Display.readAndDispatch(Display.java:3657)
+	at org.eclipse.ui.internal.Workbench.runEventLoop(Workbench.java:2640)
+	at org.eclipse.ui.internal.Workbench.runUI(Workbench.java:2604)
+	at org.eclipse.ui.internal.Workbench.access$4(Workbench.java:2438)
+	at org.eclipse.ui.internal.Workbench$7.run(Workbench.java:671)
+	at org.eclipse.core.databinding.observable.Realm.runWithDefault(Realm.java:332)
+	at org.eclipse.ui.internal.Workbench.createAndRunWorkbench(Workbench.java:664)
+	at org.eclipse.ui.PlatformUI.createAndRunWorkbench(PlatformUI.java:149)
+	at org.eclipse.ui.internal.ide.application.IDEApplication.start(IDEApplication.java:115)
+	at org.eclipse.equinox.internal.app.EclipseAppHandle.run(EclipseAppHandle.java:196)
+	at org.eclipse.core.runtime.internal.adaptor.EclipseAppLauncher.runApplication(EclipseAppLauncher.java:110)
+	at org.eclipse.core.runtime.internal.adaptor.EclipseAppLauncher.start(EclipseAppLauncher.java:79)
+	at org.eclipse.core.runtime.adaptor.EclipseStarter.run(EclipseStarter.java:369)
+	at org.eclipse.core.runtime.adaptor.EclipseStarter.run(EclipseStarter.java:179)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(Unknown Source)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)
+	at java.lang.reflect.Method.invoke(Unknown Source)
+	at org.eclipse.equinox.launcher.Main.invokeFramework(Main.java:620)
+	at org.eclipse.equinox.launcher.Main.basicRun(Main.java:575)
+	at org.eclipse.equinox.launcher.Main.run(Main.java:1408)
+
+!ENTRY org.eclipse.core.resources 4 2 2014-05-28 07:41:56.585
+!MESSAGE Problems occurred when invoking code from plug-in: "org.eclipse.core.resources".
+!STACK 0
+java.lang.NullPointerException
+	at com.arxan.guardit.actions.ProtectAction$2.resourceChanged(Unknown Source)
+	at org.eclipse.core.internal.events.NotificationManager$2.run(NotificationManager.java:291)
+	at org.eclipse.core.runtime.SafeRunner.run(SafeRunner.java:42)
+	at org.eclipse.core.internal.events.NotificationManager.notify(NotificationManager.java:285)
+	at org.eclipse.core.internal.events.NotificationManager.broadcastChanges(NotificationManager.java:149)
+	at org.eclipse.core.internal.resources.Workspace.broadcastPostChange(Workspace.java:327)
+	at org.eclipse.core.internal.resources.Workspace.endOperation(Workspace.java:1181)
+	at org.eclipse.core.internal.resources.File.setContents(File.java:369)
+	at com.arxan.guardit.model.ProjectResourceModelElement.writeFile(Unknown Source)
+	at com.arxan.guardit.model.ProjectResourceModelElement.setActiveGuardScriptPath(Unknown Source)
+	at com.arxan.guardit.model.GuarditResourceManager.setActiveGuardScript(Unknown Source)
+	at com.arxan.guardit.wizards.NewGuarditGuardScriptWizard.performFinish(Unknown Source)
+	at org.eclipse.jface.wizard.WizardDialog.finishPressed(WizardDialog.java:811)
+	at org.eclipse.jface.wizard.WizardDialog.buttonPressed(WizardDialog.java:430)
+	at org.eclipse.jface.dialogs.Dialog$2.widgetSelected(Dialog.java:624)
+	at org.eclipse.swt.widgets.TypedListener.handleEvent(TypedListener.java:234)
+	at org.eclipse.swt.widgets.EventTable.sendEvent(EventTable.java:84)
+	at org.eclipse.swt.widgets.Widget.sendEvent(Widget.java:1053)
+	at org.eclipse.swt.widgets.Display.runDeferredEvents(Display.java:4066)
+	at org.eclipse.swt.widgets.Display.readAndDispatch(Display.java:3657)
+	at org.eclipse.jface.window.Window.runEventLoop(Window.java:825)
+	at org.eclipse.jface.window.Window.open(Window.java:801)
+	at org.eclipse.ui.internal.actions.NewWizardShortcutAction.run(NewWizardShortcutAction.java:135)
+	at org.eclipse.jface.action.Action.runWithEvent(Action.java:498)
+	at org.eclipse.jface.action.ActionContributionItem.handleWidgetSelection(ActionContributionItem.java:584)
+	at org.eclipse.jface.action.ActionContributionItem.access$2(ActionContributionItem.java:501)
+	at org.eclipse.jface.action.ActionContributionItem$5.handleEvent(ActionContributionItem.java:411)
+	at org.eclipse.swt.widgets.EventTable.sendEvent(EventTable.java:84)
+	at org.eclipse.swt.widgets.Widget.sendEvent(Widget.java:1053)
+	at org.eclipse.swt.widgets.Display.runDeferredEvents(Display.java:4066)
+	at org.eclipse.swt.widgets.Display.readAndDispatch(Display.java:3657)
+	at org.eclipse.ui.internal.Workbench.runEventLoop(Workbench.java:2640)
+	at org.eclipse.ui.internal.Workbench.runUI(Workbench.java:2604)
+	at org.eclipse.ui.internal.Workbench.access$4(Workbench.java:2438)
+	at org.eclipse.ui.internal.Workbench$7.run(Workbench.java:671)
+	at org.eclipse.core.databinding.observable.Realm.runWithDefault(Realm.java:332)
+	at org.eclipse.ui.internal.Workbench.createAndRunWorkbench(Workbench.java:664)
+	at org.eclipse.ui.PlatformUI.createAndRunWorkbench(PlatformUI.java:149)
+	at org.eclipse.ui.internal.ide.application.IDEApplication.start(IDEApplication.java:115)
+	at org.eclipse.equinox.internal.app.EclipseAppHandle.run(EclipseAppHandle.java:196)
+	at org.eclipse.core.runtime.internal.adaptor.EclipseAppLauncher.runApplication(EclipseAppLauncher.java:110)
+	at org.eclipse.core.runtime.internal.adaptor.EclipseAppLauncher.start(EclipseAppLauncher.java:79)
+	at org.eclipse.core.runtime.adaptor.EclipseStarter.run(EclipseStarter.java:369)
+	at org.eclipse.core.runtime.adaptor.EclipseStarter.run(EclipseStarter.java:179)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(Unknown Source)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)
+	at java.lang.reflect.Method.invoke(Unknown Source)
+	at org.eclipse.equinox.launcher.Main.invokeFramework(Main.java:620)
+	at org.eclipse.equinox.launcher.Main.basicRun(Main.java:575)
+	at org.eclipse.equinox.launcher.Main.run(Main.java:1408)
+
+!ENTRY org.eclipse.core.resources 4 2 2014-05-28 07:41:56.586
+!MESSAGE Problems occurred when invoking code from plug-in: "org.eclipse.core.resources".
+!STACK 0
+java.lang.NullPointerException
+	at com.arxan.guardit.actions.GuardSpecProtectionReportAction$1.resourceChanged(Unknown Source)
+	at org.eclipse.core.internal.events.NotificationManager$2.run(NotificationManager.java:291)
+	at org.eclipse.core.runtime.SafeRunner.run(SafeRunner.java:42)
+	at org.eclipse.core.internal.events.NotificationManager.notify(NotificationManager.java:285)
+	at org.eclipse.core.internal.events.NotificationManager.broadcastChanges(NotificationManager.java:149)
+	at org.eclipse.core.internal.resources.Workspace.broadcastPostChange(Workspace.java:327)
+	at org.eclipse.core.internal.resources.Workspace.endOperation(Workspace.java:1181)
+	at org.eclipse.core.internal.resources.File.setContents(File.java:369)
+	at com.arxan.guardit.model.ProjectResourceModelElement.writeFile(Unknown Source)
+	at com.arxan.guardit.model.ProjectResourceModelElement.setActiveGuardScriptPath(Unknown Source)
+	at com.arxan.guardit.model.GuarditResourceManager.setActiveGuardScript(Unknown Source)
+	at com.arxan.guardit.wizards.NewGuarditGuardScriptWizard.performFinish(Unknown Source)
+	at org.eclipse.jface.wizard.WizardDialog.finishPressed(WizardDialog.java:811)
+	at org.eclipse.jface.wizard.WizardDialog.buttonPressed(WizardDialog.java:430)
+	at org.eclipse.jface.dialogs.Dialog$2.widgetSelected(Dialog.java:624)
+	at org.eclipse.swt.widgets.TypedListener.handleEvent(TypedListener.java:234)
+	at org.eclipse.swt.widgets.EventTable.sendEvent(EventTable.java:84)
+	at org.eclipse.swt.widgets.Widget.sendEvent(Widget.java:1053)
+	at org.eclipse.swt.widgets.Display.runDeferredEvents(Display.java:4066)
+	at org.eclipse.swt.widgets.Display.readAndDispatch(Display.java:3657)
+	at org.eclipse.jface.window.Window.runEventLoop(Window.java:825)
+	at org.eclipse.jface.window.Window.open(Window.java:801)
+	at org.eclipse.ui.internal.actions.NewWizardShortcutAction.run(NewWizardShortcutAction.java:135)
+	at org.eclipse.jface.action.Action.runWithEvent(Action.java:498)
+	at org.eclipse.jface.action.ActionContributionItem.handleWidgetSelection(ActionContributionItem.java:584)
+	at org.eclipse.jface.action.ActionContributionItem.access$2(ActionContributionItem.java:501)
+	at org.eclipse.jface.action.ActionContributionItem$5.handleEvent(ActionContributionItem.java:411)
+	at org.eclipse.swt.widgets.EventTable.sendEvent(EventTable.java:84)
+	at org.eclipse.swt.widgets.Widget.sendEvent(Widget.java:1053)
+	at org.eclipse.swt.widgets.Display.runDeferredEvents(Display.java:4066)
+	at org.eclipse.swt.widgets.Display.readAndDispatch(Display.java:3657)
+	at org.eclipse.ui.internal.Workbench.runEventLoop(Workbench.java:2640)
+	at org.eclipse.ui.internal.Workbench.runUI(Workbench.java:2604)
+	at org.eclipse.ui.internal.Workbench.access$4(Workbench.java:2438)
+	at org.eclipse.ui.internal.Workbench$7.run(Workbench.java:671)
+	at org.eclipse.core.databinding.observable.Realm.runWithDefault(Realm.java:332)
+	at org.eclipse.ui.internal.Workbench.createAndRunWorkbench(Workbench.java:664)
+	at org.eclipse.ui.PlatformUI.createAndRunWorkbench(PlatformUI.java:149)
+	at org.eclipse.ui.internal.ide.application.IDEApplication.start(IDEApplication.java:115)
+	at org.eclipse.equinox.internal.app.EclipseAppHandle.run(EclipseAppHandle.java:196)
+	at org.eclipse.core.runtime.internal.adaptor.EclipseAppLauncher.runApplication(EclipseAppLauncher.java:110)
+	at org.eclipse.core.runtime.internal.adaptor.EclipseAppLauncher.start(EclipseAppLauncher.java:79)
+	at org.eclipse.core.runtime.adaptor.EclipseStarter.run(EclipseStarter.java:369)
+	at org.eclipse.core.runtime.adaptor.EclipseStarter.run(EclipseStarter.java:179)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(Unknown Source)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)
+	at java.lang.reflect.Method.invoke(Unknown Source)
+	at org.eclipse.equinox.launcher.Main.invokeFramework(Main.java:620)
+	at org.eclipse.equinox.launcher.Main.basicRun(Main.java:575)
+	at org.eclipse.equinox.launcher.Main.run(Main.java:1408)
+
+!ENTRY org.eclipse.core.resources 4 2 2014-05-28 07:41:56.586
+!MESSAGE Problems occurred when invoking code from plug-in: "org.eclipse.core.resources".
+!STACK 0
+java.lang.NullPointerException
+	at com.arxan.guardit.actions.ProtectAction$2.resourceChanged(Unknown Source)
+	at org.eclipse.core.internal.events.NotificationManager$2.run(NotificationManager.java:291)
+	at org.eclipse.core.runtime.SafeRunner.run(SafeRunner.java:42)
+	at org.eclipse.core.internal.events.NotificationManager.notify(NotificationManager.java:285)
+	at org.eclipse.core.internal.events.NotificationManager.broadcastChanges(NotificationManager.java:149)
+	at org.eclipse.core.internal.resources.Workspace.broadcastPostChange(Workspace.java:327)
+	at org.eclipse.core.internal.resources.Workspace.endOperation(Workspace.java:1181)
+	at org.eclipse.core.internal.resources.File.setContents(File.java:369)
+	at com.arxan.guardit.model.ProjectResourceModelElement.writeFile(Unknown Source)
+	at com.arxan.guardit.model.ProjectResourceModelElement.setActiveGuardScriptPath(Unknown Source)
+	at com.arxan.guardit.model.GuarditResourceManager.setActiveGuardScript(Unknown Source)
+	at com.arxan.guardit.wizards.NewGuarditGuardScriptWizard.performFinish(Unknown Source)
+	at org.eclipse.jface.wizard.WizardDialog.finishPressed(WizardDialog.java:811)
+	at org.eclipse.jface.wizard.WizardDialog.buttonPressed(WizardDialog.java:430)
+	at org.eclipse.jface.dialogs.Dialog$2.widgetSelected(Dialog.java:624)
+	at org.eclipse.swt.widgets.TypedListener.handleEvent(TypedListener.java:234)
+	at org.eclipse.swt.widgets.EventTable.sendEvent(EventTable.java:84)
+	at org.eclipse.swt.widgets.Widget.sendEvent(Widget.java:1053)
+	at org.eclipse.swt.widgets.Display.runDeferredEvents(Display.java:4066)
+	at org.eclipse.swt.widgets.Display.readAndDispatch(Display.java:3657)
+	at org.eclipse.jface.window.Window.runEventLoop(Window.java:825)
+	at org.eclipse.jface.window.Window.open(Window.java:801)
+	at org.eclipse.ui.internal.actions.NewWizardShortcutAction.run(NewWizardShortcutAction.java:135)
+	at org.eclipse.jface.action.Action.runWithEvent(Action.java:498)
+	at org.eclipse.jface.action.ActionContributionItem.handleWidgetSelection(ActionContributionItem.java:584)
+	at org.eclipse.jface.action.ActionContributionItem.access$2(ActionContributionItem.java:501)
+	at org.eclipse.jface.action.ActionContributionItem$5.handleEvent(ActionContributionItem.java:411)
+	at org.eclipse.swt.widgets.EventTable.sendEvent(EventTable.java:84)
+	at org.eclipse.swt.widgets.Widget.sendEvent(Widget.java:1053)
+	at org.eclipse.swt.widgets.Display.runDeferredEvents(Display.java:4066)
+	at org.eclipse.swt.widgets.Display.readAndDispatch(Display.java:3657)
+	at org.eclipse.ui.internal.Workbench.runEventLoop(Workbench.java:2640)
+	at org.eclipse.ui.internal.Workbench.runUI(Workbench.java:2604)
+	at org.eclipse.ui.internal.Workbench.access$4(Workbench.java:2438)
+	at org.eclipse.ui.internal.Workbench$7.run(Workbench.java:671)
+	at org.eclipse.core.databinding.observable.Realm.runWithDefault(Realm.java:332)
+	at org.eclipse.ui.internal.Workbench.createAndRunWorkbench(Workbench.java:664)
+	at org.eclipse.ui.PlatformUI.createAndRunWorkbench(PlatformUI.java:149)
+	at org.eclipse.ui.internal.ide.application.IDEApplication.start(IDEApplication.java:115)
+	at org.eclipse.equinox.internal.app.EclipseAppHandle.run(EclipseAppHandle.java:196)
+	at org.eclipse.core.runtime.internal.adaptor.EclipseAppLauncher.runApplication(EclipseAppLauncher.java:110)
+	at org.eclipse.core.runtime.internal.adaptor.EclipseAppLauncher.start(EclipseAppLauncher.java:79)
+	at org.eclipse.core.runtime.adaptor.EclipseStarter.run(EclipseStarter.java:369)
+	at org.eclipse.core.runtime.adaptor.EclipseStarter.run(EclipseStarter.java:179)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(Unknown Source)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)
+	at java.lang.reflect.Method.invoke(Unknown Source)
+	at org.eclipse.equinox.launcher.Main.invokeFramework(Main.java:620)
+	at org.eclipse.equinox.launcher.Main.basicRun(Main.java:575)
+	at org.eclipse.equinox.launcher.Main.run(Main.java:1408)
+
+!ENTRY org.eclipse.core.resources 4 2 2014-05-28 07:41:56.587
+!MESSAGE Problems occurred when invoking code from plug-in: "org.eclipse.core.resources".
+!STACK 0
+java.lang.NullPointerException
+	at com.arxan.guardit.actions.GuardSpecProtectionReportAction$1.resourceChanged(Unknown Source)
+	at org.eclipse.core.internal.events.NotificationManager$2.run(NotificationManager.java:291)
+	at org.eclipse.core.runtime.SafeRunner.run(SafeRunner.java:42)
+	at org.eclipse.core.internal.events.NotificationManager.notify(NotificationManager.java:285)
+	at org.eclipse.core.internal.events.NotificationManager.broadcastChanges(NotificationManager.java:149)
+	at org.eclipse.core.internal.resources.Workspace.broadcastPostChange(Workspace.java:327)
+	at org.eclipse.core.internal.resources.Workspace.endOperation(Workspace.java:1181)
+	at org.eclipse.core.internal.resources.File.setContents(File.java:369)
+	at com.arxan.guardit.model.ProjectResourceModelElement.writeFile(Unknown Source)
+	at com.arxan.guardit.model.ProjectResourceModelElement.setActiveGuardScriptPath(Unknown Source)
+	at com.arxan.guardit.model.GuarditResourceManager.setActiveGuardScript(Unknown Source)
+	at com.arxan.guardit.wizards.NewGuarditGuardScriptWizard.performFinish(Unknown Source)
+	at org.eclipse.jface.wizard.WizardDialog.finishPressed(WizardDialog.java:811)
+	at org.eclipse.jface.wizard.WizardDialog.buttonPressed(WizardDialog.java:430)
+	at org.eclipse.jface.dialogs.Dialog$2.widgetSelected(Dialog.java:624)
+	at org.eclipse.swt.widgets.TypedListener.handleEvent(TypedListener.java:234)
+	at org.eclipse.swt.widgets.EventTable.sendEvent(EventTable.java:84)
+	at org.eclipse.swt.widgets.Widget.sendEvent(Widget.java:1053)
+	at org.eclipse.swt.widgets.Display.runDeferredEvents(Display.java:4066)
+	at org.eclipse.swt.widgets.Display.readAndDispatch(Display.java:3657)
+	at org.eclipse.jface.window.Window.runEventLoop(Window.java:825)
+	at org.eclipse.jface.window.Window.open(Window.java:801)
+	at org.eclipse.ui.internal.actions.NewWizardShortcutAction.run(NewWizardShortcutAction.java:135)
+	at org.eclipse.jface.action.Action.runWithEvent(Action.java:498)
+	at org.eclipse.jface.action.ActionContributionItem.handleWidgetSelection(ActionContributionItem.java:584)
+	at org.eclipse.jface.action.ActionContributionItem.access$2(ActionContributionItem.java:501)
+	at org.eclipse.jface.action.ActionContributionItem$5.handleEvent(ActionContributionItem.java:411)
+	at org.eclipse.swt.widgets.EventTable.sendEvent(EventTable.java:84)
+	at org.eclipse.swt.widgets.Widget.sendEvent(Widget.java:1053)
+	at org.eclipse.swt.widgets.Display.runDeferredEvents(Display.java:4066)
+	at org.eclipse.swt.widgets.Display.readAndDispatch(Display.java:3657)
+	at org.eclipse.ui.internal.Workbench.runEventLoop(Workbench.java:2640)
+	at org.eclipse.ui.internal.Workbench.runUI(Workbench.java:2604)
+	at org.eclipse.ui.internal.Workbench.access$4(Workbench.java:2438)
+	at org.eclipse.ui.internal.Workbench$7.run(Workbench.java:671)
+	at org.eclipse.core.databinding.observable.Realm.runWithDefault(Realm.java:332)
+	at org.eclipse.ui.internal.Workbench.createAndRunWorkbench(Workbench.java:664)
+	at org.eclipse.ui.PlatformUI.createAndRunWorkbench(PlatformUI.java:149)
+	at org.eclipse.ui.internal.ide.application.IDEApplication.start(IDEApplication.java:115)
+	at org.eclipse.equinox.internal.app.EclipseAppHandle.run(EclipseAppHandle.java:196)
+	at org.eclipse.core.runtime.internal.adaptor.EclipseAppLauncher.runApplication(EclipseAppLauncher.java:110)
+	at org.eclipse.core.runtime.internal.adaptor.EclipseAppLauncher.start(EclipseAppLauncher.java:79)
+	at org.eclipse.core.runtime.adaptor.EclipseStarter.run(EclipseStarter.java:369)
+	at org.eclipse.core.runtime.adaptor.EclipseStarter.run(EclipseStarter.java:179)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(Unknown Source)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)
+	at java.lang.reflect.Method.invoke(Unknown Source)
+	at org.eclipse.equinox.launcher.Main.invokeFramework(Main.java:620)
+	at org.eclipse.equinox.launcher.Main.basicRun(Main.java:575)
+	at org.eclipse.equinox.launcher.Main.run(Main.java:1408)
+
+!ENTRY org.eclipse.core.resources 4 2 2014-05-28 07:41:56.587
+!MESSAGE Problems occurred when invoking code from plug-in: "org.eclipse.core.resources".
+!STACK 0
+java.lang.NullPointerException
+	at com.arxan.guardit.actions.ProtectAction$2.resourceChanged(Unknown Source)
+	at org.eclipse.core.internal.events.NotificationManager$2.run(NotificationManager.java:291)
+	at org.eclipse.core.runtime.SafeRunner.run(SafeRunner.java:42)
+	at org.eclipse.core.internal.events.NotificationManager.notify(NotificationManager.java:285)
+	at org.eclipse.core.internal.events.NotificationManager.broadcastChanges(NotificationManager.java:149)
+	at org.eclipse.core.internal.resources.Workspace.broadcastPostChange(Workspace.java:327)
+	at org.eclipse.core.internal.resources.Workspace.endOperation(Workspace.java:1181)
+	at org.eclipse.core.internal.resources.File.setContents(File.java:369)
+	at com.arxan.guardit.model.ProjectResourceModelElement.writeFile(Unknown Source)
+	at com.arxan.guardit.model.ProjectResourceModelElement.setActiveGuardScriptPath(Unknown Source)
+	at com.arxan.guardit.model.GuarditResourceManager.setActiveGuardScript(Unknown Source)
+	at com.arxan.guardit.wizards.NewGuarditGuardScriptWizard.performFinish(Unknown Source)
+	at org.eclipse.jface.wizard.WizardDialog.finishPressed(WizardDialog.java:811)
+	at org.eclipse.jface.wizard.WizardDialog.buttonPressed(WizardDialog.java:430)
+	at org.eclipse.jface.dialogs.Dialog$2.widgetSelected(Dialog.java:624)
+	at org.eclipse.swt.widgets.TypedListener.handleEvent(TypedListener.java:234)
+	at org.eclipse.swt.widgets.EventTable.sendEvent(EventTable.java:84)
+	at org.eclipse.swt.widgets.Widget.sendEvent(Widget.java:1053)
+	at org.eclipse.swt.widgets.Display.runDeferredEvents(Display.java:4066)
+	at org.eclipse.swt.widgets.Display.readAndDispatch(Display.java:3657)
+	at org.eclipse.jface.window.Window.runEventLoop(Window.java:825)
+	at org.eclipse.jface.window.Window.open(Window.java:801)
+	at org.eclipse.ui.internal.actions.NewWizardShortcutAction.run(NewWizardShortcutAction.java:135)
+	at org.eclipse.jface.action.Action.runWithEvent(Action.java:498)
+	at org.eclipse.jface.action.ActionContributionItem.handleWidgetSelection(ActionContributionItem.java:584)
+	at org.eclipse.jface.action.ActionContributionItem.access$2(ActionContributionItem.java:501)
+	at org.eclipse.jface.action.ActionContributionItem$5.handleEvent(ActionContributionItem.java:411)
+	at org.eclipse.swt.widgets.EventTable.sendEvent(EventTable.java:84)
+	at org.eclipse.swt.widgets.Widget.sendEvent(Widget.java:1053)
+	at org.eclipse.swt.widgets.Display.runDeferredEvents(Display.java:4066)
+	at org.eclipse.swt.widgets.Display.readAndDispatch(Display.java:3657)
+	at org.eclipse.ui.internal.Workbench.runEventLoop(Workbench.java:2640)
+	at org.eclipse.ui.internal.Workbench.runUI(Workbench.java:2604)
+	at org.eclipse.ui.internal.Workbench.access$4(Workbench.java:2438)
+	at org.eclipse.ui.internal.Workbench$7.run(Workbench.java:671)
+	at org.eclipse.core.databinding.observable.Realm.runWithDefault(Realm.java:332)
+	at org.eclipse.ui.internal.Workbench.createAndRunWorkbench(Workbench.java:664)
+	at org.eclipse.ui.PlatformUI.createAndRunWorkbench(PlatformUI.java:149)
+	at org.eclipse.ui.internal.ide.application.IDEApplication.start(IDEApplication.java:115)
+	at org.eclipse.equinox.internal.app.EclipseAppHandle.run(EclipseAppHandle.java:196)
+	at org.eclipse.core.runtime.internal.adaptor.EclipseAppLauncher.runApplication(EclipseAppLauncher.java:110)
+	at org.eclipse.core.runtime.internal.adaptor.EclipseAppLauncher.start(EclipseAppLauncher.java:79)
+	at org.eclipse.core.runtime.adaptor.EclipseStarter.run(EclipseStarter.java:369)
+	at org.eclipse.core.runtime.adaptor.EclipseStarter.run(EclipseStarter.java:179)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(Unknown Source)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)
+	at java.lang.reflect.Method.invoke(Unknown Source)
+	at org.eclipse.equinox.launcher.Main.invokeFramework(Main.java:620)
+	at org.eclipse.equinox.launcher.Main.basicRun(Main.java:575)
+	at org.eclipse.equinox.launcher.Main.run(Main.java:1408)
+
+!ENTRY org.eclipse.core.resources 4 2 2014-05-28 07:41:56.588
+!MESSAGE Problems occurred when invoking code from plug-in: "org.eclipse.core.resources".
+!STACK 0
+java.lang.NullPointerException
+	at com.arxan.guardit.actions.GuardSpecProtectionReportAction$1.resourceChanged(Unknown Source)
+	at org.eclipse.core.internal.events.NotificationManager$2.run(NotificationManager.java:291)
+	at org.eclipse.core.runtime.SafeRunner.run(SafeRunner.java:42)
+	at org.eclipse.core.internal.events.NotificationManager.notify(NotificationManager.java:285)
+	at org.eclipse.core.internal.events.NotificationManager.broadcastChanges(NotificationManager.java:149)
+	at org.eclipse.core.internal.resources.Workspace.broadcastPostChange(Workspace.java:327)
+	at org.eclipse.core.internal.resources.Workspace.endOperation(Workspace.java:1181)
+	at org.eclipse.core.internal.resources.File.setContents(File.java:369)
+	at com.arxan.guardit.model.ProjectResourceModelElement.writeFile(Unknown Source)
+	at com.arxan.guardit.model.ProjectResourceModelElement.setActiveGuardScriptPath(Unknown Source)
+	at com.arxan.guardit.model.GuarditResourceManager.setActiveGuardScript(Unknown Source)
+	at com.arxan.guardit.wizards.NewGuarditGuardScriptWizard.performFinish(Unknown Source)
+	at org.eclipse.jface.wizard.WizardDialog.finishPressed(WizardDialog.java:811)
+	at org.eclipse.jface.wizard.WizardDialog.buttonPressed(WizardDialog.java:430)
+	at org.eclipse.jface.dialogs.Dialog$2.widgetSelected(Dialog.java:624)
+	at org.eclipse.swt.widgets.TypedListener.handleEvent(TypedListener.java:234)
+	at org.eclipse.swt.widgets.EventTable.sendEvent(EventTable.java:84)
+	at org.eclipse.swt.widgets.Widget.sendEvent(Widget.java:1053)
+	at org.eclipse.swt.widgets.Display.runDeferredEvents(Display.java:4066)
+	at org.eclipse.swt.widgets.Display.readAndDispatch(Display.java:3657)
+	at org.eclipse.jface.window.Window.runEventLoop(Window.java:825)
+	at org.eclipse.jface.window.Window.open(Window.java:801)
+	at org.eclipse.ui.internal.actions.NewWizardShortcutAction.run(NewWizardShortcutAction.java:135)
+	at org.eclipse.jface.action.Action.runWithEvent(Action.java:498)
+	at org.eclipse.jface.action.ActionContributionItem.handleWidgetSelection(ActionContributionItem.java:584)
+	at org.eclipse.jface.action.ActionContributionItem.access$2(ActionContributionItem.java:501)
+	at org.eclipse.jface.action.ActionContributionItem$5.handleEvent(ActionContributionItem.java:411)
+	at org.eclipse.swt.widgets.EventTable.sendEvent(EventTable.java:84)
+	at org.eclipse.swt.widgets.Widget.sendEvent(Widget.java:1053)
+	at org.eclipse.swt.widgets.Display.runDeferredEvents(Display.java:4066)
+	at org.eclipse.swt.widgets.Display.readAndDispatch(Display.java:3657)
+	at org.eclipse.ui.internal.Workbench.runEventLoop(Workbench.java:2640)
+	at org.eclipse.ui.internal.Workbench.runUI(Workbench.java:2604)
+	at org.eclipse.ui.internal.Workbench.access$4(Workbench.java:2438)
+	at org.eclipse.ui.internal.Workbench$7.run(Workbench.java:671)
+	at org.eclipse.core.databinding.observable.Realm.runWithDefault(Realm.java:332)
+	at org.eclipse.ui.internal.Workbench.createAndRunWorkbench(Workbench.java:664)
+	at org.eclipse.ui.PlatformUI.createAndRunWorkbench(PlatformUI.java:149)
+	at org.eclipse.ui.internal.ide.application.IDEApplication.start(IDEApplication.java:115)
+	at org.eclipse.equinox.internal.app.EclipseAppHandle.run(EclipseAppHandle.java:196)
+	at org.eclipse.core.runtime.internal.adaptor.EclipseAppLauncher.runApplication(EclipseAppLauncher.java:110)
+	at org.eclipse.core.runtime.internal.adaptor.EclipseAppLauncher.start(EclipseAppLauncher.java:79)
+	at org.eclipse.core.runtime.adaptor.EclipseStarter.run(EclipseStarter.java:369)
+	at org.eclipse.core.runtime.adaptor.EclipseStarter.run(EclipseStarter.java:179)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(Unknown Source)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)
+	at java.lang.reflect.Method.invoke(Unknown Source)
+	at org.eclipse.equinox.launcher.Main.invokeFramework(Main.java:620)
+	at org.eclipse.equinox.launcher.Main.basicRun(Main.java:575)
+	at org.eclipse.equinox.launcher.Main.run(Main.java:1408)
+
+!ENTRY com.arxan.guardit 4 0 2014-05-28 07:54:07.516
+!MESSAGE couldn't create full ObjectFileFullPath
+
+!ENTRY com.arxan.guardit 4 0 2014-05-28 07:54:07.696
+!MESSAGE couldn't create full ObjectFileFullPath
+
+!ENTRY com.arxan.guardit 4 0 2014-05-28 07:54:07.872
+!MESSAGE couldn't create full ObjectFileFullPath
+
+!ENTRY com.arxan.guardit 4 0 2014-05-28 07:54:08.021
+!MESSAGE couldn't create full ObjectFileFullPath
+
+!ENTRY com.arxan.guardit 4 0 2014-05-28 07:54:08.224
+!MESSAGE couldn't create full ObjectFileFullPath
+
+!ENTRY com.arxan.guardit 4 0 2014-05-28 07:54:08.379
+!MESSAGE couldn't create full ObjectFileFullPath
+
+!ENTRY com.arxan.guardit 4 0 2014-05-28 07:54:08.532
+!MESSAGE couldn't create full ObjectFileFullPath
+
+!ENTRY com.arxan.guardit 4 0 2014-05-28 07:54:08.696
+!MESSAGE couldn't create full ObjectFileFullPath
+
+!ENTRY com.arxan.guardit 4 0 2014-05-28 07:54:08.828
+!MESSAGE couldn't create full ObjectFileFullPath
+
+!ENTRY com.arxan.guardit 4 0 2014-05-28 07:54:09.026
+!MESSAGE couldn't create full ObjectFileFullPath
+
+!ENTRY com.arxan.guardit 4 0 2014-05-28 07:54:09.150
+!MESSAGE couldn't create full ObjectFileFullPath
+
+!ENTRY com.arxan.guardit 4 0 2014-05-28 07:54:09.293
+!MESSAGE couldn't create full ObjectFileFullPath
+
+!ENTRY com.arxan.guardit 4 0 2014-05-28 07:54:09.434
+!MESSAGE couldn't create full ObjectFileFullPath
+
+!ENTRY com.arxan.guardit 4 0 2014-05-28 07:54:09.604
+!MESSAGE couldn't create full ObjectFileFullPath
+
+!ENTRY com.arxan.guardit 4 0 2014-05-28 07:54:09.764
+!MESSAGE couldn't create full ObjectFileFullPath
+
+!ENTRY com.arxan.guardit 4 0 2014-05-28 07:54:09.953
+!MESSAGE couldn't create full ObjectFileFullPath
+
+!ENTRY com.arxan.guardit 4 0 2014-05-28 07:54:10.089
+!MESSAGE couldn't create full ObjectFileFullPath
+
+!ENTRY com.arxan.guardit 4 0 2014-05-28 07:54:10.264
+!MESSAGE couldn't create full ObjectFileFullPath
+
+!ENTRY com.arxan.guardit 4 0 2014-05-28 07:54:10.426
+!MESSAGE couldn't create full ObjectFileFullPath
+
+!ENTRY com.arxan.guardit 4 0 2014-05-28 07:54:10.429
+!MESSAGE couldn't create full ObjectFileFullPath
+
+!ENTRY com.arxan.guardit 4 0 2014-05-28 07:54:10.431
+!MESSAGE couldn't create full ObjectFileFullPath
+!SESSION 2014-05-28 08:54:52.794 -----------------------------------------------
+eclipse.buildId=M20110210-1200
+java.version=1.7.0_51
+java.vendor=Oracle Corporation
+BootLoader constants: OS=win32, ARCH=x86, WS=win32, NL=en_US
+Command-line arguments:  -os win32 -ws win32 -arch x86
+
+!ENTRY org.eclipse.core.resources 4 2 2014-05-28 08:55:28.986
+!MESSAGE Problems occurred when invoking code from plug-in: "org.eclipse.core.resources".
+!STACK 0
+java.lang.NullPointerException
+	at com.arxan.guardit.actions.ProtectAction$2.resourceChanged(Unknown Source)
+	at org.eclipse.core.internal.events.NotificationManager$2.run(NotificationManager.java:291)
+	at org.eclipse.core.runtime.SafeRunner.run(SafeRunner.java:42)
+	at org.eclipse.core.internal.events.NotificationManager.notify(NotificationManager.java:285)
+	at org.eclipse.core.internal.events.NotificationManager.broadcastChanges(NotificationManager.java:149)
+	at org.eclipse.core.internal.resources.Workspace.broadcastPostChange(Workspace.java:327)
+	at org.eclipse.core.internal.resources.Workspace.endOperation(Workspace.java:1181)
+	at org.eclipse.core.internal.resources.Resource.deleteMarkers(Resource.java:831)
+	at com.arxan.guardit.model.GuardScriptParser.parse(Unknown Source)
+	at com.arxan.guardit.model.GuarditModelManager.getGuardScriptModel(Unknown Source)
+	at com.arxan.guardit.views.GuarditProjectContentProvider.getChildren(Unknown Source)
+	at org.eclipse.jface.viewers.AbstractTreeViewer.getRawChildren(AbstractTreeViewer.java:1354)
+	at org.eclipse.jface.viewers.TreeViewer.getRawChildren(TreeViewer.java:391)
+	at org.eclipse.jface.viewers.StructuredViewer.getFilteredChildren(StructuredViewer.java:896)
+	at org.eclipse.jface.viewers.AbstractTreeViewer.getSortedChildren(AbstractTreeViewer.java:601)
+	at org.eclipse.jface.viewers.AbstractTreeViewer$1.run(AbstractTreeViewer.java:801)
+	at org.eclipse.swt.custom.BusyIndicator.showWhile(BusyIndicator.java:70)
+	at org.eclipse.jface.viewers.AbstractTreeViewer.createChildren(AbstractTreeViewer.java:778)
+	at org.eclipse.jface.viewers.TreeViewer.createChildren(TreeViewer.java:644)
+	at org.eclipse.jface.viewers.AbstractTreeViewer.createChildren(AbstractTreeViewer.java:749)
+	at org.eclipse.jface.viewers.AbstractTreeViewer.handleTreeExpand(AbstractTreeViewer.java:1444)
+	at org.eclipse.jface.viewers.TreeViewer.handleTreeExpand(TreeViewer.java:952)
+	at org.eclipse.jface.viewers.AbstractTreeViewer$4.treeExpanded(AbstractTreeViewer.java:1455)
+	at org.eclipse.swt.widgets.TypedListener.handleEvent(TypedListener.java:132)
+	at org.eclipse.swt.widgets.EventTable.sendEvent(EventTable.java:84)
+	at org.eclipse.swt.widgets.Widget.sendEvent(Widget.java:1053)
+	at org.eclipse.swt.widgets.Widget.sendEvent(Widget.java:1077)
+	at org.eclipse.swt.widgets.Widget.sendEvent(Widget.java:1062)
+	at org.eclipse.swt.widgets.Tree.wmNotifyChild(Tree.java:7408)
+	at org.eclipse.swt.widgets.Control.wmNotify(Control.java:5098)
+	at org.eclipse.swt.widgets.Composite.wmNotify(Composite.java:1887)
+	at org.eclipse.swt.widgets.Control.WM_NOTIFY(Control.java:4728)
+	at org.eclipse.swt.widgets.Control.windowProc(Control.java:4217)
+	at org.eclipse.swt.widgets.Display.windowProc(Display.java:4873)
+	at org.eclipse.swt.internal.win32.OS.CallWindowProcW(Native Method)
+	at org.eclipse.swt.internal.win32.OS.CallWindowProc(OS.java:2362)
+	at org.eclipse.swt.widgets.Tree.callWindowProc(Tree.java:1536)
+	at org.eclipse.swt.widgets.Tree.WM_LBUTTONDOWN(Tree.java:6303)
+	at org.eclipse.swt.widgets.Control.windowProc(Control.java:4197)
+	at org.eclipse.swt.widgets.Tree.windowProc(Tree.java:5844)
+	at org.eclipse.swt.widgets.Display.windowProc(Display.java:4886)
+	at org.eclipse.swt.internal.win32.OS.DispatchMessageW(Native Method)
+	at org.eclipse.swt.internal.win32.OS.DispatchMessage(OS.java:2459)
+	at org.eclipse.swt.widgets.Display.readAndDispatch(Display.java:3655)
+	at org.eclipse.ui.internal.Workbench.runEventLoop(Workbench.java:2640)
+	at org.eclipse.ui.internal.Workbench.runUI(Workbench.java:2604)
+	at org.eclipse.ui.internal.Workbench.access$4(Workbench.java:2438)
+	at org.eclipse.ui.internal.Workbench$7.run(Workbench.java:671)
+	at org.eclipse.core.databinding.observable.Realm.runWithDefault(Realm.java:332)
+	at org.eclipse.ui.internal.Workbench.createAndRunWorkbench(Workbench.java:664)
+	at org.eclipse.ui.PlatformUI.createAndRunWorkbench(PlatformUI.java:149)
+	at org.eclipse.ui.internal.ide.application.IDEApplication.start(IDEApplication.java:115)
+	at org.eclipse.equinox.internal.app.EclipseAppHandle.run(EclipseAppHandle.java:196)
+	at org.eclipse.core.runtime.internal.adaptor.EclipseAppLauncher.runApplication(EclipseAppLauncher.java:110)
+	at org.eclipse.core.runtime.internal.adaptor.EclipseAppLauncher.start(EclipseAppLauncher.java:79)
+	at org.eclipse.core.runtime.adaptor.EclipseStarter.run(EclipseStarter.java:369)
+	at org.eclipse.core.runtime.adaptor.EclipseStarter.run(EclipseStarter.java:179)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(Unknown Source)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)
+	at java.lang.reflect.Method.invoke(Unknown Source)
+	at org.eclipse.equinox.launcher.Main.invokeFramework(Main.java:620)
+	at org.eclipse.equinox.launcher.Main.basicRun(Main.java:575)
+	at org.eclipse.equinox.launcher.Main.run(Main.java:1408)
+
+!ENTRY org.eclipse.core.resources 4 2 2014-05-28 08:55:28.990
+!MESSAGE Problems occurred when invoking code from plug-in: "org.eclipse.core.resources".
+!STACK 0
+java.lang.NullPointerException
+	at com.arxan.guardit.actions.GuardSpecProtectionReportAction$1.resourceChanged(Unknown Source)
+	at org.eclipse.core.internal.events.NotificationManager$2.run(NotificationManager.java:291)
+	at org.eclipse.core.runtime.SafeRunner.run(SafeRunner.java:42)
+	at org.eclipse.core.internal.events.NotificationManager.notify(NotificationManager.java:285)
+	at org.eclipse.core.internal.events.NotificationManager.broadcastChanges(NotificationManager.java:149)
+	at org.eclipse.core.internal.resources.Workspace.broadcastPostChange(Workspace.java:327)
+	at org.eclipse.core.internal.resources.Workspace.endOperation(Workspace.java:1181)
+	at org.eclipse.core.internal.resources.Resource.deleteMarkers(Resource.java:831)
+	at com.arxan.guardit.model.GuardScriptParser.parse(Unknown Source)
+	at com.arxan.guardit.model.GuarditModelManager.getGuardScriptModel(Unknown Source)
+	at com.arxan.guardit.views.GuarditProjectContentProvider.getChildren(Unknown Source)
+	at org.eclipse.jface.viewers.AbstractTreeViewer.getRawChildren(AbstractTreeViewer.java:1354)
+	at org.eclipse.jface.viewers.TreeViewer.getRawChildren(TreeViewer.java:391)
+	at org.eclipse.jface.viewers.StructuredViewer.getFilteredChildren(StructuredViewer.java:896)
+	at org.eclipse.jface.viewers.AbstractTreeViewer.getSortedChildren(AbstractTreeViewer.java:601)
+	at org.eclipse.jface.viewers.AbstractTreeViewer$1.run(AbstractTreeViewer.java:801)
+	at org.eclipse.swt.custom.BusyIndicator.showWhile(BusyIndicator.java:70)
+	at org.eclipse.jface.viewers.AbstractTreeViewer.createChildren(AbstractTreeViewer.java:778)
+	at org.eclipse.jface.viewers.TreeViewer.createChildren(TreeViewer.java:644)
+	at org.eclipse.jface.viewers.AbstractTreeViewer.createChildren(AbstractTreeViewer.java:749)
+	at org.eclipse.jface.viewers.AbstractTreeViewer.handleTreeExpand(AbstractTreeViewer.java:1444)
+	at org.eclipse.jface.viewers.TreeViewer.handleTreeExpand(TreeViewer.java:952)
+	at org.eclipse.jface.viewers.AbstractTreeViewer$4.treeExpanded(AbstractTreeViewer.java:1455)
+	at org.eclipse.swt.widgets.TypedListener.handleEvent(TypedListener.java:132)
+	at org.eclipse.swt.widgets.EventTable.sendEvent(EventTable.java:84)
+	at org.eclipse.swt.widgets.Widget.sendEvent(Widget.java:1053)
+	at org.eclipse.swt.widgets.Widget.sendEvent(Widget.java:1077)
+	at org.eclipse.swt.widgets.Widget.sendEvent(Widget.java:1062)
+	at org.eclipse.swt.widgets.Tree.wmNotifyChild(Tree.java:7408)
+	at org.eclipse.swt.widgets.Control.wmNotify(Control.java:5098)
+	at org.eclipse.swt.widgets.Composite.wmNotify(Composite.java:1887)
+	at org.eclipse.swt.widgets.Control.WM_NOTIFY(Control.java:4728)
+	at org.eclipse.swt.widgets.Control.windowProc(Control.java:4217)
+	at org.eclipse.swt.widgets.Display.windowProc(Display.java:4873)
+	at org.eclipse.swt.internal.win32.OS.CallWindowProcW(Native Method)
+	at org.eclipse.swt.internal.win32.OS.CallWindowProc(OS.java:2362)
+	at org.eclipse.swt.widgets.Tree.callWindowProc(Tree.java:1536)
+	at org.eclipse.swt.widgets.Tree.WM_LBUTTONDOWN(Tree.java:6303)
+	at org.eclipse.swt.widgets.Control.windowProc(Control.java:4197)
+	at org.eclipse.swt.widgets.Tree.windowProc(Tree.java:5844)
+	at org.eclipse.swt.widgets.Display.windowProc(Display.java:4886)
+	at org.eclipse.swt.internal.win32.OS.DispatchMessageW(Native Method)
+	at org.eclipse.swt.internal.win32.OS.DispatchMessage(OS.java:2459)
+	at org.eclipse.swt.widgets.Display.readAndDispatch(Display.java:3655)
+	at org.eclipse.ui.internal.Workbench.runEventLoop(Workbench.java:2640)
+	at org.eclipse.ui.internal.Workbench.runUI(Workbench.java:2604)
+	at org.eclipse.ui.internal.Workbench.access$4(Workbench.java:2438)
+	at org.eclipse.ui.internal.Workbench$7.run(Workbench.java:671)
+	at org.eclipse.core.databinding.observable.Realm.runWithDefault(Realm.java:332)
+	at org.eclipse.ui.internal.Workbench.createAndRunWorkbench(Workbench.java:664)
+	at org.eclipse.ui.PlatformUI.createAndRunWorkbench(PlatformUI.java:149)
+	at org.eclipse.ui.internal.ide.application.IDEApplication.start(IDEApplication.java:115)
+	at org.eclipse.equinox.internal.app.EclipseAppHandle.run(EclipseAppHandle.java:196)
+	at org.eclipse.core.runtime.internal.adaptor.EclipseAppLauncher.runApplication(EclipseAppLauncher.java:110)
+	at org.eclipse.core.runtime.internal.adaptor.EclipseAppLauncher.start(EclipseAppLauncher.java:79)
+	at org.eclipse.core.runtime.adaptor.EclipseStarter.run(EclipseStarter.java:369)
+	at org.eclipse.core.runtime.adaptor.EclipseStarter.run(EclipseStarter.java:179)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(Unknown Source)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)
+	at java.lang.reflect.Method.invoke(Unknown Source)
+	at org.eclipse.equinox.launcher.Main.invokeFramework(Main.java:620)
+	at org.eclipse.equinox.launcher.Main.basicRun(Main.java:575)
+	at org.eclipse.equinox.launcher.Main.run(Main.java:1408)
+
+!ENTRY org.eclipse.core.resources 4 2 2014-05-28 08:55:29.237
+!MESSAGE Problems occurred when invoking code from plug-in: "org.eclipse.core.resources".
+!STACK 0
+java.lang.NullPointerException
+	at com.arxan.guardit.actions.ProtectAction$2.resourceChanged(Unknown Source)
+	at org.eclipse.core.internal.events.NotificationManager$2.run(NotificationManager.java:291)
+	at org.eclipse.core.runtime.SafeRunner.run(SafeRunner.java:42)
+	at org.eclipse.core.internal.events.NotificationManager.notify(NotificationManager.java:285)
+	at org.eclipse.core.internal.events.NotificationManager.broadcastChanges(NotificationManager.java:149)
+	at org.eclipse.core.internal.resources.Workspace.broadcastPostChange(Workspace.java:327)
+	at org.eclipse.core.internal.resources.Workspace.endOperation(Workspace.java:1181)
+	at org.eclipse.core.internal.resources.Workspace.run(Workspace.java:1984)
+	at org.eclipse.ui.texteditor.MarkerUtilities.createMarker(MarkerUtilities.java:399)
+	at com.arxan.guardit.GuarditPlugin$2.run(Unknown Source)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:54)
+
+!ENTRY org.eclipse.core.resources 4 2 2014-05-28 08:55:29.238
+!MESSAGE Problems occurred when invoking code from plug-in: "org.eclipse.core.resources".
+!STACK 0
+java.lang.NullPointerException
+	at com.arxan.guardit.actions.GuardSpecProtectionReportAction$1.resourceChanged(Unknown Source)
+	at org.eclipse.core.internal.events.NotificationManager$2.run(NotificationManager.java:291)
+	at org.eclipse.core.runtime.SafeRunner.run(SafeRunner.java:42)
+	at org.eclipse.core.internal.events.NotificationManager.notify(NotificationManager.java:285)
+	at org.eclipse.core.internal.events.NotificationManager.broadcastChanges(NotificationManager.java:149)
+	at org.eclipse.core.internal.resources.Workspace.broadcastPostChange(Workspace.java:327)
+	at org.eclipse.core.internal.resources.Workspace.endOperation(Workspace.java:1181)
+	at org.eclipse.core.internal.resources.Workspace.run(Workspace.java:1984)
+	at org.eclipse.ui.texteditor.MarkerUtilities.createMarker(MarkerUtilities.java:399)
+	at com.arxan.guardit.GuarditPlugin$2.run(Unknown Source)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:54)
+!SESSION 2014-05-31 18:34:08.330 -----------------------------------------------
+eclipse.buildId=M20110210-1200
+java.version=1.7.0_51
+java.vendor=Oracle Corporation
+BootLoader constants: OS=win32, ARCH=x86, WS=win32, NL=en_US
+Command-line arguments:  -os win32 -ws win32 -arch x86
+
+!ENTRY org.eclipse.core.resources 2 10035 2014-05-31 18:35:41.948
+!MESSAGE The workspace exited with unsaved changes in the previous session; refreshing workspace to recover changes.
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:05:42.460
+!MESSAGE couldn't create full ObjectFileFullPath
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:05:42.718
+!MESSAGE couldn't create full ObjectFileFullPath
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:06:24.397
+!MESSAGE couldn't create full ObjectFileFullPath
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:06:24.462
+!MESSAGE couldn't create full ObjectFileFullPath
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:07.212
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:07.263
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:07.313
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:07.363
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:07.413
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:07.463
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:07.513
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:07.563
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:07.613
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:07.663
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:07.713
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:07.763
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:07.813
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:07.863
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:07.913
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:07.963
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:08.013
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:08.063
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:08.113
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:08.163
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:08.213
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:08.263
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:08.313
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:08.363
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:08.413
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:08.463
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:08.513
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:08.563
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:08.613
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:08.663
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:08.713
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:08.763
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:08.813
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:08.863
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:08.913
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:08.963
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:09.013
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:09.063
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:09.113
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:09.163
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:09.213
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:09.263
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:09.313
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:09.363
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:09.413
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:09.463
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:09.513
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:09.563
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:09.613
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:09.663
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:09.713
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:09.763
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:09.813
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:09.863
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:09.914
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:09.964
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:10.014
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:10.064
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:10.115
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:10.165
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:10.215
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:10.265
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:10.315
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:10.365
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:10.415
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:10.465
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:10.515
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:10.565
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:10.615
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:10.665
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:10.715
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:10.765
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:10.815
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:10.865
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:10.915
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:10.965
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:11.015
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:11.065
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:11.115
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:11.165
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:11.215
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:11.265
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:11.315
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:11.365
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:11.415
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:11.465
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:11.515
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:11.565
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:11.615
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:11.665
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:11.716
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:11.766
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:11.816
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:11.866
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:11.916
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:11.966
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:12.016
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:12.066
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:12.116
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:12.166
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:12.216
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:12.266
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:12.316
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:12.366
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:12.416
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:12.466
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:12.516
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:12.566
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:12.616
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:12.666
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:12.716
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:12.766
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:12.816
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:12.866
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:12.916
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:12.966
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:13.016
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:13.066
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:13.116
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:13.166
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:13.216
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:13.266
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:13.316
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:13.366
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:13.416
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:13.466
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:13.516
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:13.566
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:13.616
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:13.666
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:13.716
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:13.766
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:13.816
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:13.866
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:13.916
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:13.966
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:14.016
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:14.066
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:14.116
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:14.166
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:14.216
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:14.266
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:14.316
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:14.366
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:14.416
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:14.466
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:14.516
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:14.566
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:14.616
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:14.666
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:14.716
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:14.766
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:14.816
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:14.866
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:14.916
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:14.966
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:15.016
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:15.066
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:15.116
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:15.166
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:15.216
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:15.266
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:15.316
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:15.366
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:15.416
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:15.466
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:15.516
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:15.566
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:15.616
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:15.666
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:15.716
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:15.766
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:15.816
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:15.866
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:15.916
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:15.966
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:16.016
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:16.066
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:16.116
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:16.166
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:16.216
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:16.266
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:16.316
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:16.367
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:16.417
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:16.468
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:16.518
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:16.568
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:16.618
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:16.668
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:16.718
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:16.768
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:16.818
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:16.868
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:16.918
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:16.968
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:09:17.018
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:00.523
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:00.573
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:00.623
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:00.673
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:00.723
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:00.773
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:00.823
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:00.873
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:00.923
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:00.973
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:01.023
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:01.073
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:01.123
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:01.173
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:01.223
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:01.273
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:01.323
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:01.373
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:01.423
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:01.473
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:01.523
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:01.573
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:01.623
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:01.673
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:01.723
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:01.773
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:01.823
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:01.873
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:01.923
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:01.973
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:02.023
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:02.073
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:02.123
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:02.173
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:02.223
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:02.273
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:02.323
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:02.373
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:02.423
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:02.473
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:02.523
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:02.573
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:02.623
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:02.673
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:02.723
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:02.773
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:02.823
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:02.873
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:02.923
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:02.973
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:03.023
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:03.073
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:03.123
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:03.173
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:03.223
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:03.273
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:03.323
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:03.373
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:03.423
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:03.473
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:03.523
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:03.573
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:03.623
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:03.673
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:03.723
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:03.773
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:03.823
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:03.873
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:03.923
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:03.973
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:04.023
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:04.073
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:04.123
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:04.173
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:04.223
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:04.273
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:04.323
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:04.373
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:04.423
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:04.473
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:04.523
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:04.573
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:04.623
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:04.673
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:04.723
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:04.773
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:04.823
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:04.873
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:04.923
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:04.973
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:05.023
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:05.073
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:05.123
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:05.173
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:05.223
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:05.273
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:05.323
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:05.373
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:05.423
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:05.473
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:05.523
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:05.573
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:05.623
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:05.673
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:05.723
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:05.773
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:05.823
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:05.873
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:05.923
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:05.973
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:06.023
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:06.073
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:06.123
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:06.173
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:06.223
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:06.273
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:06.323
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:06.373
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:06.423
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:06.473
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:06.523
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:06.573
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:06.623
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:06.673
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:06.723
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:06.773
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:06.823
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:06.873
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:06.923
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:06.973
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:07.023
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:07.073
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:07.123
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:07.173
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:07.223
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:07.273
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:07.323
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:07.373
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:07.423
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:07.473
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:07.523
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:07.573
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:07.623
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:07.673
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:07.723
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:07.773
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:07.823
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:07.873
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:07.923
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:07.973
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:08.023
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:08.073
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:08.123
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:08.173
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:08.223
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:08.273
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:08.323
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:08.373
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:08.423
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:08.473
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:08.523
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:08.573
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:08.623
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:08.673
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:08.723
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:08.773
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:08.823
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:08.873
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:08.923
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:08.973
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:09.023
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:09.073
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:09.123
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:09.173
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:09.223
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:09.273
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:09.323
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:09.373
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:09.423
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:09.473
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:09.524
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:09.574
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:09.624
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:09.674
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:09.724
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:09.774
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:09.824
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:09.874
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:09.925
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:09.975
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:10.025
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:10.075
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:10.125
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:10.175
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:10.225
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:10.275
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:10.326
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:10.377
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:10.427
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:10.477
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:10.527
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:10.577
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:10.627
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:10.677
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:10.727
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:10.777
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:10.827
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 11:10:10.877
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 12:13:15.751
+!MESSAGE couldn't create full ObjectFileFullPath
+
+!ENTRY com.arxan.guardit 4 0 2014-06-04 12:13:15.785
+!MESSAGE couldn't create full ObjectFileFullPath
+
+!ENTRY com.arxan.guardit 4 0 2014-06-05 19:35:26.163
+!MESSAGE XML document structures must start and end within the same entity.
+
+!ENTRY com.arxan.guardit 4 0 2014-06-05 19:35:38.587
+!MESSAGE XML document structures must start and end within the same entity.
+
+!ENTRY com.arxan.guardit 4 0 2014-06-05 19:35:41.507
+!MESSAGE XML document structures must start and end within the same entity.
+
+!ENTRY com.arxan.guardit 4 0 2014-06-05 19:36:28.905
+!MESSAGE XML document structures must start and end within the same entity.
+
+!ENTRY com.arxan.guardit 4 0 2014-06-05 19:36:30.988
+!MESSAGE XML document structures must start and end within the same entity.
+
+!ENTRY com.arxan.guardit 4 0 2014-06-05 19:36:35.302
+!MESSAGE XML document structures must start and end within the same entity.
+
+!ENTRY org.eclipse.ui 4 0 2014-06-09 17:45:00.716
+!MESSAGE Unhandled event loop exception
+!STACK 0
+java.lang.NullPointerException
+	at com.arxan.guardit.model.RangeSetTypeModelElement.toString(Unknown Source)
+	at com.arxan.guardit.model.InvocationSetTypeModelElement.toString(Unknown Source)
+	at com.arxan.guardit.model.GuardCommandModelElement.toString(Unknown Source)
+	at com.arxan.guardit.model.ImageCommandModelElement.toString(Unknown Source)
+	at com.arxan.guardit.model.GuardScriptModelElement.toString(Unknown Source)
+	at com.arxan.guardit.model.GuardScriptModelElement.toString(Unknown Source)
+	at com.arxan.guardit.views.EditAction.run(Unknown Source)
+	at org.eclipse.ui.actions.BaseSelectionListenerAction.runWithEvent(BaseSelectionListenerAction.java:168)
+	at org.eclipse.jface.action.ActionContributionItem.handleWidgetSelection(ActionContributionItem.java:584)
+	at org.eclipse.jface.action.ActionContributionItem.access$2(ActionContributionItem.java:501)
+	at org.eclipse.jface.action.ActionContributionItem$5.handleEvent(ActionContributionItem.java:411)
+	at org.eclipse.swt.widgets.EventTable.sendEvent(EventTable.java:84)
+	at org.eclipse.swt.widgets.Widget.sendEvent(Widget.java:1053)
+	at org.eclipse.swt.widgets.Display.runDeferredEvents(Display.java:4066)
+	at org.eclipse.swt.widgets.Display.readAndDispatch(Display.java:3657)
+	at org.eclipse.ui.internal.Workbench.runEventLoop(Workbench.java:2640)
+	at org.eclipse.ui.internal.Workbench.runUI(Workbench.java:2604)
+	at org.eclipse.ui.internal.Workbench.access$4(Workbench.java:2438)
+	at org.eclipse.ui.internal.Workbench$7.run(Workbench.java:671)
+	at org.eclipse.core.databinding.observable.Realm.runWithDefault(Realm.java:332)
+	at org.eclipse.ui.internal.Workbench.createAndRunWorkbench(Workbench.java:664)
+	at org.eclipse.ui.PlatformUI.createAndRunWorkbench(PlatformUI.java:149)
+	at org.eclipse.ui.internal.ide.application.IDEApplication.start(IDEApplication.java:115)
+	at org.eclipse.equinox.internal.app.EclipseAppHandle.run(EclipseAppHandle.java:196)
+	at org.eclipse.core.runtime.internal.adaptor.EclipseAppLauncher.runApplication(EclipseAppLauncher.java:110)
+	at org.eclipse.core.runtime.internal.adaptor.EclipseAppLauncher.start(EclipseAppLauncher.java:79)
+	at org.eclipse.core.runtime.adaptor.EclipseStarter.run(EclipseStarter.java:369)
+	at org.eclipse.core.runtime.adaptor.EclipseStarter.run(EclipseStarter.java:179)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(Unknown Source)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)
+	at java.lang.reflect.Method.invoke(Unknown Source)
+	at org.eclipse.equinox.launcher.Main.invokeFramework(Main.java:620)
+	at org.eclipse.equinox.launcher.Main.basicRun(Main.java:575)
+	at org.eclipse.equinox.launcher.Main.run(Main.java:1408)
+
+!ENTRY com.arxan.guardit 4 0 2014-06-09 17:46:23.344
+!MESSAGE The element type "location" must be terminated by the matching end-tag "</location>".
+
+!ENTRY com.arxan.guardit 4 0 2014-06-09 17:46:50.308
+!MESSAGE The element type "location" must be terminated by the matching end-tag "</location>".
+!SESSION 2014-06-15 17:01:47.649 -----------------------------------------------
+eclipse.buildId=M20110210-1200
+java.version=1.7.0_51
+java.vendor=Oracle Corporation
+BootLoader constants: OS=win32, ARCH=x86, WS=win32, NL=en_US
+Command-line arguments:  -os win32 -ws win32 -arch x86
+
+!ENTRY com.arxan.guardit 4 0 2014-06-15 17:53:13.070
+!MESSAGE The element type "dynamic" must be terminated by the matching end-tag "</dynamic>".
+
+!ENTRY com.arxan.guardit 4 0 2014-06-15 17:53:19.188
+!MESSAGE The element type "dynamic" must be terminated by the matching end-tag "</dynamic>".
+
+!ENTRY com.arxan.guardit 4 0 2014-06-15 18:34:54.479
+!MESSAGE The element type "include" must be terminated by the matching end-tag "</include>".
+!SESSION 2014-06-25 16:42:42.651 -----------------------------------------------
+eclipse.buildId=M20110210-1200
+java.version=1.7.0_51
+java.vendor=Oracle Corporation
+BootLoader constants: OS=win32, ARCH=x86, WS=win32, NL=en_US
+Command-line arguments:  -os win32 -ws win32 -arch x86
+
+!ENTRY org.eclipse.core.resources 2 10035 2014-06-25 16:42:51.265
+!MESSAGE The workspace exited with unsaved changes in the previous session; refreshing workspace to recover changes.
+!SESSION 2014-06-26 12:47:22.040 -----------------------------------------------
+eclipse.buildId=M20110210-1200
+java.version=1.7.0_51
+java.vendor=Oracle Corporation
+BootLoader constants: OS=win32, ARCH=x86, WS=win32, NL=en_US
+Command-line arguments:  -os win32 -ws win32 -arch x86
+
+!ENTRY com.arxan.guardit 4 0 2014-06-26 13:20:38.301
+!MESSAGE couldn't create full ObjectFileFullPath
+
+!ENTRY com.arxan.guardit 4 0 2014-06-26 13:20:38.376
+!MESSAGE couldn't create full ObjectFileFullPath
+
+!ENTRY com.arxan.guardit 4 0 2014-06-26 13:20:47.810
+!MESSAGE X:\gta5\src\dev_ng\rage\3rdparty\Arxan\GuardIT\8.3.0\sample_protection\sample_protection\sample_protection.gsml (Access is denied)
+
+!ENTRY com.arxan.guardit 4 0 2014-06-26 13:20:48.015
+!MESSAGE couldn't create full ObjectFileFullPath
+
+!ENTRY com.arxan.guardit 4 0 2014-06-26 13:20:48.040
+!MESSAGE couldn't create full ObjectFileFullPath
+
+!ENTRY com.arxan.guardit 4 0 2014-06-26 13:21:12.977
+!MESSAGE couldn't create full ObjectFileFullPath
+
+!ENTRY com.arxan.guardit 4 0 2014-06-26 13:21:12.981
+!MESSAGE couldn't create full ObjectFileFullPath
+
+!ENTRY com.arxan.guardit 4 0 2014-06-26 13:21:30.330
+!MESSAGE X:\gta5\src\dev_ng\rage\3rdparty\Arxan\GuardIT\8.3.0\sample_protection\sample_protection\sample_protection.gsml (Access is denied)
+
+!ENTRY com.arxan.guardit 4 0 2014-06-26 13:40:48.188
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-26 13:40:48.274
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-26 13:40:48.325
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-26 13:40:48.375
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-26 13:40:48.427
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-26 13:40:48.478
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-26 13:40:48.529
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-26 13:40:48.579
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-26 13:40:48.630
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-26 13:40:48.682
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-26 13:40:48.733
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-26 13:40:48.784
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-26 13:40:48.835
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-26 13:40:48.886
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-26 13:40:48.937
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-26 13:40:48.989
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-26 13:40:49.039
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-26 13:40:49.091
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-26 13:40:49.142
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-26 13:40:49.193
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-26 13:40:49.244
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-26 13:40:49.295
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-26 13:40:49.346
+!MESSAGE process has not exited
+
+!ENTRY com.arxan.guardit 4 0 2014-06-26 13:40:49.397
+!MESSAGE process has not exited
+!SESSION 2014-06-26 18:48:41.762 -----------------------------------------------
+eclipse.buildId=M20110210-1200
+java.version=1.7.0_51
+java.vendor=Oracle Corporation
+BootLoader constants: OS=win32, ARCH=x86, WS=win32, NL=en_US
+Command-line arguments:  -os win32 -ws win32 -arch x86 -data X:\gta5\tools_ng/script/coding/protection/guardit/workspace
+
+!ENTRY org.eclipse.equinox.p2.reconciler.dropins 4 0 2014-06-26 18:48:43.397
+!MESSAGE 
+!STACK 0
+org.osgi.framework.BundleException: Exception in org.eclipse.equinox.internal.p2.reconciler.dropins.Activator.start() of bundle org.eclipse.equinox.p2.reconciler.dropins.
+	at org.eclipse.osgi.framework.internal.core.BundleContextImpl.startActivator(BundleContextImpl.java:806)
+	at org.eclipse.osgi.framework.internal.core.BundleContextImpl.start(BundleContextImpl.java:755)
+	at org.eclipse.osgi.framework.internal.core.BundleHost.startWorker(BundleHost.java:370)
+	at org.eclipse.osgi.framework.internal.core.AbstractBundle.resume(AbstractBundle.java:374)
+	at org.eclipse.osgi.framework.internal.core.Framework.resumeBundle(Framework.java:1067)
+	at org.eclipse.osgi.framework.internal.core.StartLevelManager.resumeBundles(StartLevelManager.java:561)
+	at org.eclipse.osgi.framework.internal.core.StartLevelManager.resumeBundles(StartLevelManager.java:546)
+	at org.eclipse.osgi.framework.internal.core.StartLevelManager.incFWSL(StartLevelManager.java:459)
+	at org.eclipse.osgi.framework.internal.core.StartLevelManager.doSetStartLevel(StartLevelManager.java:243)
+	at org.eclipse.osgi.framework.internal.core.StartLevelManager.dispatchEvent(StartLevelManager.java:440)
+	at org.eclipse.osgi.framework.eventmgr.EventManager.dispatchEvent(EventManager.java:227)
+	at org.eclipse.osgi.framework.eventmgr.EventManager$EventThread.run(EventManager.java:337)
+Caused by: java.lang.IllegalStateException: Profile not locked due to exception: X:\gta5\src\dev_ng\rage\3rdparty\Arxan\GuardIT\8.3.0\p2\org.eclipse.equinox.p2.engine\profileRegistry\epp.package.cpp.profile\.lock (Access is denied)
+	at org.eclipse.equinox.internal.p2.engine.ProfileLock.lock(ProfileLock.java:106)
+	at org.eclipse.equinox.internal.p2.engine.SimpleProfileRegistry.restore(SimpleProfileRegistry.java:428)
+	at org.eclipse.equinox.internal.p2.engine.SimpleProfileRegistry.getProfileMap(SimpleProfileRegistry.java:274)
+	at org.eclipse.equinox.internal.p2.engine.SimpleProfileRegistry.internalGetProfile(SimpleProfileRegistry.java:235)
+	at org.eclipse.equinox.internal.p2.engine.SimpleProfileRegistry.getProfile(SimpleProfileRegistry.java:165)
+	at org.eclipse.equinox.internal.p2.extensionlocation.Activator.getCurrentProfile(Activator.java:68)
+	at org.eclipse.equinox.internal.p2.extensionlocation.Activator.getBundlePoolRepository(Activator.java:79)
+	at org.eclipse.equinox.internal.p2.extensionlocation.BundlePoolFilteredListener.<init>(BundlePoolFilteredListener.java:29)
+	at org.eclipse.equinox.internal.p2.extensionlocation.SiteListener.synchronizeRepositories(SiteListener.java:109)
+	at org.eclipse.equinox.internal.p2.extensionlocation.ExtensionLocationMetadataRepository.ensureInitialized(ExtensionLocationMetadataRepository.java:66)
+	at org.eclipse.equinox.internal.p2.extensionlocation.ExtensionLocationMetadataRepository.getProperties(ExtensionLocationMetadataRepository.java:194)
+	at org.eclipse.equinox.internal.p2.repository.helpers.AbstractRepositoryManager.addRepository(AbstractRepositoryManager.java:125)
+	at org.eclipse.equinox.internal.p2.repository.helpers.AbstractRepositoryManager.loadRepository(AbstractRepositoryManager.java:657)
+	at org.eclipse.equinox.internal.p2.metadata.repository.MetadataRepositoryManager.loadRepository(MetadataRepositoryManager.java:96)
+	at org.eclipse.equinox.internal.p2.metadata.repository.MetadataRepositoryManager.loadRepository(MetadataRepositoryManager.java:92)
+	at org.eclipse.equinox.internal.p2.reconciler.dropins.Activator.loadMetadataRepository(Activator.java:98)
+	at org.eclipse.equinox.internal.p2.reconciler.dropins.PlatformXmlListener.synchronizeConfiguration(PlatformXmlListener.java:227)
+	at org.eclipse.equinox.internal.p2.reconciler.dropins.PlatformXmlListener.stopPoll(PlatformXmlListener.java:133)
+	at org.eclipse.equinox.internal.provisional.p2.directorywatcher.DirectoryWatcher.stopPoll(DirectoryWatcher.java:171)
+	at org.eclipse.equinox.internal.provisional.p2.directorywatcher.DirectoryWatcher.poll(DirectoryWatcher.java:109)
+	at org.eclipse.equinox.internal.p2.reconciler.dropins.Activator.watchConfiguration(Activator.java:469)
+	at org.eclipse.equinox.internal.p2.reconciler.dropins.Activator.start(Activator.java:174)
+	at org.eclipse.osgi.framework.internal.core.BundleContextImpl$1.run(BundleContextImpl.java:783)
+	at java.security.AccessController.doPrivileged(Native Method)
+	at org.eclipse.osgi.framework.internal.core.BundleContextImpl.startActivator(BundleContextImpl.java:774)
+	... 11 more
+Root exception:
+java.lang.IllegalStateException: Profile not locked due to exception: X:\gta5\src\dev_ng\rage\3rdparty\Arxan\GuardIT\8.3.0\p2\org.eclipse.equinox.p2.engine\profileRegistry\epp.package.cpp.profile\.lock (Access is denied)
+	at org.eclipse.equinox.internal.p2.engine.ProfileLock.lock(ProfileLock.java:106)
+	at org.eclipse.equinox.internal.p2.engine.SimpleProfileRegistry.restore(SimpleProfileRegistry.java:428)
+	at org.eclipse.equinox.internal.p2.engine.SimpleProfileRegistry.getProfileMap(SimpleProfileRegistry.java:274)
+	at org.eclipse.equinox.internal.p2.engine.SimpleProfileRegistry.internalGetProfile(SimpleProfileRegistry.java:235)
+	at org.eclipse.equinox.internal.p2.engine.SimpleProfileRegistry.getProfile(SimpleProfileRegistry.java:165)
+	at org.eclipse.equinox.internal.p2.extensionlocation.Activator.getCurrentProfile(Activator.java:68)
+	at org.eclipse.equinox.internal.p2.extensionlocation.Activator.getBundlePoolRepository(Activator.java:79)
+	at org.eclipse.equinox.internal.p2.extensionlocation.BundlePoolFilteredListener.<init>(BundlePoolFilteredListener.java:29)
+	at org.eclipse.equinox.internal.p2.extensionlocation.SiteListener.synchronizeRepositories(SiteListener.java:109)
+	at org.eclipse.equinox.internal.p2.extensionlocation.ExtensionLocationMetadataRepository.ensureInitialized(ExtensionLocationMetadataRepository.java:66)
+	at org.eclipse.equinox.internal.p2.extensionlocation.ExtensionLocationMetadataRepository.getProperties(ExtensionLocationMetadataRepository.java:194)
+	at org.eclipse.equinox.internal.p2.repository.helpers.AbstractRepositoryManager.addRepository(AbstractRepositoryManager.java:125)
+	at org.eclipse.equinox.internal.p2.repository.helpers.AbstractRepositoryManager.loadRepository(AbstractRepositoryManager.java:657)
+	at org.eclipse.equinox.internal.p2.metadata.repository.MetadataRepositoryManager.loadRepository(MetadataRepositoryManager.java:96)
+	at org.eclipse.equinox.internal.p2.metadata.repository.MetadataRepositoryManager.loadRepository(MetadataRepositoryManager.java:92)
+	at org.eclipse.equinox.internal.p2.reconciler.dropins.Activator.loadMetadataRepository(Activator.java:98)
+	at org.eclipse.equinox.internal.p2.reconciler.dropins.PlatformXmlListener.synchronizeConfiguration(PlatformXmlListener.java:227)
+	at org.eclipse.equinox.internal.p2.reconciler.dropins.PlatformXmlListener.stopPoll(PlatformXmlListener.java:133)
+	at org.eclipse.equinox.internal.provisional.p2.directorywatcher.DirectoryWatcher.stopPoll(DirectoryWatcher.java:171)
+	at org.eclipse.equinox.internal.provisional.p2.directorywatcher.DirectoryWatcher.poll(DirectoryWatcher.java:109)
+	at org.eclipse.equinox.internal.p2.reconciler.dropins.Activator.watchConfiguration(Activator.java:469)
+	at org.eclipse.equinox.internal.p2.reconciler.dropins.Activator.start(Activator.java:174)
+	at org.eclipse.osgi.framework.internal.core.BundleContextImpl$1.run(BundleContextImpl.java:783)
+	at java.security.AccessController.doPrivileged(Native Method)
+	at org.eclipse.osgi.framework.internal.core.BundleContextImpl.startActivator(BundleContextImpl.java:774)
+	at org.eclipse.osgi.framework.internal.core.BundleContextImpl.start(BundleContextImpl.java:755)
+	at org.eclipse.osgi.framework.internal.core.BundleHost.startWorker(BundleHost.java:370)
+	at org.eclipse.osgi.framework.internal.core.AbstractBundle.resume(AbstractBundle.java:374)
+	at org.eclipse.osgi.framework.internal.core.Framework.resumeBundle(Framework.java:1067)
+	at org.eclipse.osgi.framework.internal.core.StartLevelManager.resumeBundles(StartLevelManager.java:561)
+	at org.eclipse.osgi.framework.internal.core.StartLevelManager.resumeBundles(StartLevelManager.java:546)
+	at org.eclipse.osgi.framework.internal.core.StartLevelManager.incFWSL(StartLevelManager.java:459)
+	at org.eclipse.osgi.framework.internal.core.StartLevelManager.doSetStartLevel(StartLevelManager.java:243)
+	at org.eclipse.osgi.framework.internal.core.StartLevelManager.dispatchEvent(StartLevelManager.java:440)
+	at org.eclipse.osgi.framework.eventmgr.EventManager.dispatchEvent(EventManager.java:227)
+	at org.eclipse.osgi.framework.eventmgr.EventManager$EventThread.run(EventManager.java:337)
+
+!ENTRY org.eclipse.equinox.preferences 4 4 2014-06-26 18:48:43.639
+!MESSAGE Exception saving preferences to: X:/gta5/src/dev_ng/rage/3rdparty/Arxan/GuardIT/8.3.0/p2/org.eclipse.equinox.p2.engine/profileRegistry/epp.package.cpp.profile/.data/.settings/org.eclipse.equinox.p2.metadata.repository.prefs.
+!STACK 0
+java.io.FileNotFoundException: X:\gta5\src\dev_ng\rage\3rdparty\Arxan\GuardIT\8.3.0\p2\org.eclipse.equinox.p2.engine\profileRegistry\epp.package.cpp.profile\.data\.settings\org.eclipse.equinox.p2.metadata.repository.prefs (Access is denied)
+	at java.io.FileOutputStream.open(Native Method)
+	at java.io.FileOutputStream.<init>(Unknown Source)
+	at java.io.FileOutputStream.<init>(Unknown Source)
+	at org.eclipse.core.internal.preferences.EclipsePreferences.save(EclipsePreferences.java:997)
+	at org.eclipse.equinox.internal.p2.engine.ProfilePreferences.doSave(ProfilePreferences.java:137)
+	at org.eclipse.equinox.internal.p2.engine.ProfilePreferences$SaveJob.run(ProfilePreferences.java:49)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:54)
+
+!ENTRY org.eclipse.equinox.p2.engine 2 0 2014-06-26 18:48:43.640
+!MESSAGE Exception saving profile preferences
+!STACK 0
+org.osgi.service.prefs.BackingStoreException: Exception saving preferences to: X:/gta5/src/dev_ng/rage/3rdparty/Arxan/GuardIT/8.3.0/p2/org.eclipse.equinox.p2.engine/profileRegistry/epp.package.cpp.profile/.data/.settings/org.eclipse.equinox.p2.metadata.repository.prefs.
+	at org.eclipse.core.internal.preferences.EclipsePreferences.save(EclipsePreferences.java:1005)
+	at org.eclipse.equinox.internal.p2.engine.ProfilePreferences.doSave(ProfilePreferences.java:137)
+	at org.eclipse.equinox.internal.p2.engine.ProfilePreferences$SaveJob.run(ProfilePreferences.java:49)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:54)
+
+!ENTRY org.eclipse.equinox.preferences 4 4 2014-06-26 18:48:43.781
+!MESSAGE Exception saving preferences to: X:/gta5/src/dev_ng/rage/3rdparty/Arxan/GuardIT/8.3.0/p2/org.eclipse.equinox.p2.engine/profileRegistry/epp.package.cpp.profile/.data/.settings/org.eclipse.equinox.p2.artifact.repository.prefs.
+!STACK 0
+java.io.FileNotFoundException: X:\gta5\src\dev_ng\rage\3rdparty\Arxan\GuardIT\8.3.0\p2\org.eclipse.equinox.p2.engine\profileRegistry\epp.package.cpp.profile\.data\.settings\org.eclipse.equinox.p2.artifact.repository.prefs (Access is denied)
+	at java.io.FileOutputStream.open(Native Method)
+	at java.io.FileOutputStream.<init>(Unknown Source)
+	at java.io.FileOutputStream.<init>(Unknown Source)
+	at org.eclipse.core.internal.preferences.EclipsePreferences.save(EclipsePreferences.java:997)
+	at org.eclipse.equinox.internal.p2.engine.ProfilePreferences.doSave(ProfilePreferences.java:137)
+	at org.eclipse.equinox.internal.p2.engine.ProfilePreferences$SaveJob.run(ProfilePreferences.java:49)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:54)
+
+!ENTRY org.eclipse.equinox.p2.engine 2 0 2014-06-26 18:48:43.781
+!MESSAGE Exception saving profile preferences
+!STACK 0
+org.osgi.service.prefs.BackingStoreException: Exception saving preferences to: X:/gta5/src/dev_ng/rage/3rdparty/Arxan/GuardIT/8.3.0/p2/org.eclipse.equinox.p2.engine/profileRegistry/epp.package.cpp.profile/.data/.settings/org.eclipse.equinox.p2.artifact.repository.prefs.
+	at org.eclipse.core.internal.preferences.EclipsePreferences.save(EclipsePreferences.java:1005)
+	at org.eclipse.equinox.internal.p2.engine.ProfilePreferences.doSave(ProfilePreferences.java:137)
+	at org.eclipse.equinox.internal.p2.engine.ProfilePreferences$SaveJob.run(ProfilePreferences.java:49)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:54)
+
+!ENTRY com.arxan.guardit 4 0 2014-06-26 18:48:52.113
+!MESSAGE LicenseCheckError
+
+!ENTRY com.arxan.guardit 4 0 2014-06-26 18:48:52.127
+!MESSAGE 
+
+!ENTRY com.arxan.guardit 4 0 2014-06-26 18:49:07.240
+!MESSAGE Resource '/gtav_redeux/dev_ng/rage/3rdparty/Arxan/GuardIT/8.3.0/sample_protection/sample_protection/sample_protection.gsml' does not exist.
+!SESSION 2014-06-26 18:50:21.226 -----------------------------------------------
+eclipse.buildId=M20110210-1200
+java.version=1.7.0_51
+java.vendor=Oracle Corporation
+BootLoader constants: OS=win32, ARCH=x86, WS=win32, NL=en_US
+Command-line arguments:  -os win32 -ws win32 -arch x86 -data X:\gta5\tools_ng/script/coding/protection/guardit/workspace
+
+!ENTRY org.eclipse.equinox.p2.reconciler.dropins 4 0 2014-06-26 18:50:22.014
+!MESSAGE 
+!STACK 0
+org.osgi.framework.BundleException: Exception in org.eclipse.equinox.internal.p2.reconciler.dropins.Activator.start() of bundle org.eclipse.equinox.p2.reconciler.dropins.
+	at org.eclipse.osgi.framework.internal.core.BundleContextImpl.startActivator(BundleContextImpl.java:806)
+	at org.eclipse.osgi.framework.internal.core.BundleContextImpl.start(BundleContextImpl.java:755)
+	at org.eclipse.osgi.framework.internal.core.BundleHost.startWorker(BundleHost.java:370)
+	at org.eclipse.osgi.framework.internal.core.AbstractBundle.resume(AbstractBundle.java:374)
+	at org.eclipse.osgi.framework.internal.core.Framework.resumeBundle(Framework.java:1067)
+	at org.eclipse.osgi.framework.internal.core.StartLevelManager.resumeBundles(StartLevelManager.java:561)
+	at org.eclipse.osgi.framework.internal.core.StartLevelManager.resumeBundles(StartLevelManager.java:546)
+	at org.eclipse.osgi.framework.internal.core.StartLevelManager.incFWSL(StartLevelManager.java:459)
+	at org.eclipse.osgi.framework.internal.core.StartLevelManager.doSetStartLevel(StartLevelManager.java:243)
+	at org.eclipse.osgi.framework.internal.core.StartLevelManager.dispatchEvent(StartLevelManager.java:440)
+	at org.eclipse.osgi.framework.eventmgr.EventManager.dispatchEvent(EventManager.java:227)
+	at org.eclipse.osgi.framework.eventmgr.EventManager$EventThread.run(EventManager.java:337)
+Caused by: java.lang.IllegalStateException: Profile not locked due to exception: X:\gta5\src\dev_ng\rage\3rdparty\Arxan\GuardIT\8.3.0\p2\org.eclipse.equinox.p2.engine\profileRegistry\epp.package.cpp.profile\.lock (Access is denied)
+	at org.eclipse.equinox.internal.p2.engine.ProfileLock.lock(ProfileLock.java:106)
+	at org.eclipse.equinox.internal.p2.engine.SimpleProfileRegistry.restore(SimpleProfileRegistry.java:428)
+	at org.eclipse.equinox.internal.p2.engine.SimpleProfileRegistry.getProfileMap(SimpleProfileRegistry.java:274)
+	at org.eclipse.equinox.internal.p2.engine.SimpleProfileRegistry.internalGetProfile(SimpleProfileRegistry.java:235)
+	at org.eclipse.equinox.internal.p2.engine.SimpleProfileRegistry.getProfile(SimpleProfileRegistry.java:165)
+	at org.eclipse.equinox.internal.p2.extensionlocation.Activator.getCurrentProfile(Activator.java:68)
+	at org.eclipse.equinox.internal.p2.extensionlocation.Activator.getBundlePoolRepository(Activator.java:79)
+	at org.eclipse.equinox.internal.p2.extensionlocation.BundlePoolFilteredListener.<init>(BundlePoolFilteredListener.java:29)
+	at org.eclipse.equinox.internal.p2.extensionlocation.SiteListener.synchronizeRepositories(SiteListener.java:109)
+	at org.eclipse.equinox.internal.p2.extensionlocation.ExtensionLocationMetadataRepository.ensureInitialized(ExtensionLocationMetadataRepository.java:66)
+	at org.eclipse.equinox.internal.p2.extensionlocation.ExtensionLocationMetadataRepository.getProperties(ExtensionLocationMetadataRepository.java:194)
+	at org.eclipse.equinox.internal.p2.repository.helpers.AbstractRepositoryManager.addRepository(AbstractRepositoryManager.java:125)
+	at org.eclipse.equinox.internal.p2.repository.helpers.AbstractRepositoryManager.loadRepository(AbstractRepositoryManager.java:657)
+	at org.eclipse.equinox.internal.p2.metadata.repository.MetadataRepositoryManager.loadRepository(MetadataRepositoryManager.java:96)
+	at org.eclipse.equinox.internal.p2.metadata.repository.MetadataRepositoryManager.loadRepository(MetadataRepositoryManager.java:92)
+	at org.eclipse.equinox.internal.p2.reconciler.dropins.Activator.loadMetadataRepository(Activator.java:98)
+	at org.eclipse.equinox.internal.p2.reconciler.dropins.PlatformXmlListener.synchronizeConfiguration(PlatformXmlListener.java:227)
+	at org.eclipse.equinox.internal.p2.reconciler.dropins.PlatformXmlListener.stopPoll(PlatformXmlListener.java:133)
+	at org.eclipse.equinox.internal.provisional.p2.directorywatcher.DirectoryWatcher.stopPoll(DirectoryWatcher.java:171)
+	at org.eclipse.equinox.internal.provisional.p2.directorywatcher.DirectoryWatcher.poll(DirectoryWatcher.java:109)
+	at org.eclipse.equinox.internal.p2.reconciler.dropins.Activator.watchConfiguration(Activator.java:469)
+	at org.eclipse.equinox.internal.p2.reconciler.dropins.Activator.start(Activator.java:174)
+	at org.eclipse.osgi.framework.internal.core.BundleContextImpl$1.run(BundleContextImpl.java:783)
+	at java.security.AccessController.doPrivileged(Native Method)
+	at org.eclipse.osgi.framework.internal.core.BundleContextImpl.startActivator(BundleContextImpl.java:774)
+	... 11 more
+Root exception:
+java.lang.IllegalStateException: Profile not locked due to exception: X:\gta5\src\dev_ng\rage\3rdparty\Arxan\GuardIT\8.3.0\p2\org.eclipse.equinox.p2.engine\profileRegistry\epp.package.cpp.profile\.lock (Access is denied)
+	at org.eclipse.equinox.internal.p2.engine.ProfileLock.lock(ProfileLock.java:106)
+	at org.eclipse.equinox.internal.p2.engine.SimpleProfileRegistry.restore(SimpleProfileRegistry.java:428)
+	at org.eclipse.equinox.internal.p2.engine.SimpleProfileRegistry.getProfileMap(SimpleProfileRegistry.java:274)
+	at org.eclipse.equinox.internal.p2.engine.SimpleProfileRegistry.internalGetProfile(SimpleProfileRegistry.java:235)
+	at org.eclipse.equinox.internal.p2.engine.SimpleProfileRegistry.getProfile(SimpleProfileRegistry.java:165)
+	at org.eclipse.equinox.internal.p2.extensionlocation.Activator.getCurrentProfile(Activator.java:68)
+	at org.eclipse.equinox.internal.p2.extensionlocation.Activator.getBundlePoolRepository(Activator.java:79)
+	at org.eclipse.equinox.internal.p2.extensionlocation.BundlePoolFilteredListener.<init>(BundlePoolFilteredListener.java:29)
+	at org.eclipse.equinox.internal.p2.extensionlocation.SiteListener.synchronizeRepositories(SiteListener.java:109)
+	at org.eclipse.equinox.internal.p2.extensionlocation.ExtensionLocationMetadataRepository.ensureInitialized(ExtensionLocationMetadataRepository.java:66)
+	at org.eclipse.equinox.internal.p2.extensionlocation.ExtensionLocationMetadataRepository.getProperties(ExtensionLocationMetadataRepository.java:194)
+	at org.eclipse.equinox.internal.p2.repository.helpers.AbstractRepositoryManager.addRepository(AbstractRepositoryManager.java:125)
+	at org.eclipse.equinox.internal.p2.repository.helpers.AbstractRepositoryManager.loadRepository(AbstractRepositoryManager.java:657)
+	at org.eclipse.equinox.internal.p2.metadata.repository.MetadataRepositoryManager.loadRepository(MetadataRepositoryManager.java:96)
+	at org.eclipse.equinox.internal.p2.metadata.repository.MetadataRepositoryManager.loadRepository(MetadataRepositoryManager.java:92)
+	at org.eclipse.equinox.internal.p2.reconciler.dropins.Activator.loadMetadataRepository(Activator.java:98)
+	at org.eclipse.equinox.internal.p2.reconciler.dropins.PlatformXmlListener.synchronizeConfiguration(PlatformXmlListener.java:227)
+	at org.eclipse.equinox.internal.p2.reconciler.dropins.PlatformXmlListener.stopPoll(PlatformXmlListener.java:133)
+	at org.eclipse.equinox.internal.provisional.p2.directorywatcher.DirectoryWatcher.stopPoll(DirectoryWatcher.java:171)
+	at org.eclipse.equinox.internal.provisional.p2.directorywatcher.DirectoryWatcher.poll(DirectoryWatcher.java:109)
+	at org.eclipse.equinox.internal.p2.reconciler.dropins.Activator.watchConfiguration(Activator.java:469)
+	at org.eclipse.equinox.internal.p2.reconciler.dropins.Activator.start(Activator.java:174)
+	at org.eclipse.osgi.framework.internal.core.BundleContextImpl$1.run(BundleContextImpl.java:783)
+	at java.security.AccessController.doPrivileged(Native Method)
+	at org.eclipse.osgi.framework.internal.core.BundleContextImpl.startActivator(BundleContextImpl.java:774)
+	at org.eclipse.osgi.framework.internal.core.BundleContextImpl.start(BundleContextImpl.java:755)
+	at org.eclipse.osgi.framework.internal.core.BundleHost.startWorker(BundleHost.java:370)
+	at org.eclipse.osgi.framework.internal.core.AbstractBundle.resume(AbstractBundle.java:374)
+	at org.eclipse.osgi.framework.internal.core.Framework.resumeBundle(Framework.java:1067)
+	at org.eclipse.osgi.framework.internal.core.StartLevelManager.resumeBundles(StartLevelManager.java:561)
+	at org.eclipse.osgi.framework.internal.core.StartLevelManager.resumeBundles(StartLevelManager.java:546)
+	at org.eclipse.osgi.framework.internal.core.StartLevelManager.incFWSL(StartLevelManager.java:459)
+	at org.eclipse.osgi.framework.internal.core.StartLevelManager.doSetStartLevel(StartLevelManager.java:243)
+	at org.eclipse.osgi.framework.internal.core.StartLevelManager.dispatchEvent(StartLevelManager.java:440)
+	at org.eclipse.osgi.framework.eventmgr.EventManager.dispatchEvent(EventManager.java:227)
+	at org.eclipse.osgi.framework.eventmgr.EventManager$EventThread.run(EventManager.java:337)
+
+!ENTRY org.eclipse.equinox.preferences 4 4 2014-06-26 18:50:22.430
+!MESSAGE Exception saving preferences to: X:/gta5/src/dev_ng/rage/3rdparty/Arxan/GuardIT/8.3.0/p2/org.eclipse.equinox.p2.engine/profileRegistry/epp.package.cpp.profile/.data/.settings/org.eclipse.equinox.p2.metadata.repository.prefs.
+!STACK 0
+java.io.FileNotFoundException: X:\gta5\src\dev_ng\rage\3rdparty\Arxan\GuardIT\8.3.0\p2\org.eclipse.equinox.p2.engine\profileRegistry\epp.package.cpp.profile\.data\.settings\org.eclipse.equinox.p2.metadata.repository.prefs (Access is denied)
+	at java.io.FileOutputStream.open(Native Method)
+	at java.io.FileOutputStream.<init>(Unknown Source)
+	at java.io.FileOutputStream.<init>(Unknown Source)
+	at org.eclipse.core.internal.preferences.EclipsePreferences.save(EclipsePreferences.java:997)
+	at org.eclipse.equinox.internal.p2.engine.ProfilePreferences.doSave(ProfilePreferences.java:137)
+	at org.eclipse.equinox.internal.p2.engine.ProfilePreferences$SaveJob.run(ProfilePreferences.java:49)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:54)
+
+!ENTRY org.eclipse.equinox.p2.engine 2 0 2014-06-26 18:50:22.431
+!MESSAGE Exception saving profile preferences
+!STACK 0
+org.osgi.service.prefs.BackingStoreException: Exception saving preferences to: X:/gta5/src/dev_ng/rage/3rdparty/Arxan/GuardIT/8.3.0/p2/org.eclipse.equinox.p2.engine/profileRegistry/epp.package.cpp.profile/.data/.settings/org.eclipse.equinox.p2.metadata.repository.prefs.
+	at org.eclipse.core.internal.preferences.EclipsePreferences.save(EclipsePreferences.java:1005)
+	at org.eclipse.equinox.internal.p2.engine.ProfilePreferences.doSave(ProfilePreferences.java:137)
+	at org.eclipse.equinox.internal.p2.engine.ProfilePreferences$SaveJob.run(ProfilePreferences.java:49)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:54)
+
+!ENTRY org.eclipse.equinox.preferences 4 4 2014-06-26 18:50:22.432
+!MESSAGE Exception saving preferences to: X:/gta5/src/dev_ng/rage/3rdparty/Arxan/GuardIT/8.3.0/p2/org.eclipse.equinox.p2.engine/profileRegistry/epp.package.cpp.profile/.data/.settings/org.eclipse.equinox.p2.artifact.repository.prefs.
+!STACK 0
+java.io.FileNotFoundException: X:\gta5\src\dev_ng\rage\3rdparty\Arxan\GuardIT\8.3.0\p2\org.eclipse.equinox.p2.engine\profileRegistry\epp.package.cpp.profile\.data\.settings\org.eclipse.equinox.p2.artifact.repository.prefs (Access is denied)
+	at java.io.FileOutputStream.open(Native Method)
+	at java.io.FileOutputStream.<init>(Unknown Source)
+	at java.io.FileOutputStream.<init>(Unknown Source)
+	at org.eclipse.core.internal.preferences.EclipsePreferences.save(EclipsePreferences.java:997)
+	at org.eclipse.equinox.internal.p2.engine.ProfilePreferences.doSave(ProfilePreferences.java:137)
+	at org.eclipse.equinox.internal.p2.engine.ProfilePreferences$SaveJob.run(ProfilePreferences.java:49)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:54)
+
+!ENTRY org.eclipse.equinox.p2.engine 2 0 2014-06-26 18:50:22.432
+!MESSAGE Exception saving profile preferences
+!STACK 0
+org.osgi.service.prefs.BackingStoreException: Exception saving preferences to: X:/gta5/src/dev_ng/rage/3rdparty/Arxan/GuardIT/8.3.0/p2/org.eclipse.equinox.p2.engine/profileRegistry/epp.package.cpp.profile/.data/.settings/org.eclipse.equinox.p2.artifact.repository.prefs.
+	at org.eclipse.core.internal.preferences.EclipsePreferences.save(EclipsePreferences.java:1005)
+	at org.eclipse.equinox.internal.p2.engine.ProfilePreferences.doSave(ProfilePreferences.java:137)
+	at org.eclipse.equinox.internal.p2.engine.ProfilePreferences$SaveJob.run(ProfilePreferences.java:49)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:54)
+!SESSION 2014-06-26 18:53:53.809 -----------------------------------------------
+eclipse.buildId=M20110210-1200
+java.version=1.7.0_51
+java.vendor=Oracle Corporation
+BootLoader constants: OS=win32, ARCH=x86, WS=win32, NL=en_US
+Command-line arguments:  -os win32 -ws win32 -arch x86 -data X:\gta5\tools_ng/script/coding/protection/guardit/workspace
+
+!ENTRY org.eclipse.equinox.p2.reconciler.dropins 4 0 2014-06-26 18:53:54.569
+!MESSAGE 
+!STACK 0
+org.osgi.framework.BundleException: Exception in org.eclipse.equinox.internal.p2.reconciler.dropins.Activator.start() of bundle org.eclipse.equinox.p2.reconciler.dropins.
+	at org.eclipse.osgi.framework.internal.core.BundleContextImpl.startActivator(BundleContextImpl.java:806)
+	at org.eclipse.osgi.framework.internal.core.BundleContextImpl.start(BundleContextImpl.java:755)
+	at org.eclipse.osgi.framework.internal.core.BundleHost.startWorker(BundleHost.java:370)
+	at org.eclipse.osgi.framework.internal.core.AbstractBundle.resume(AbstractBundle.java:374)
+	at org.eclipse.osgi.framework.internal.core.Framework.resumeBundle(Framework.java:1067)
+	at org.eclipse.osgi.framework.internal.core.StartLevelManager.resumeBundles(StartLevelManager.java:561)
+	at org.eclipse.osgi.framework.internal.core.StartLevelManager.resumeBundles(StartLevelManager.java:546)
+	at org.eclipse.osgi.framework.internal.core.StartLevelManager.incFWSL(StartLevelManager.java:459)
+	at org.eclipse.osgi.framework.internal.core.StartLevelManager.doSetStartLevel(StartLevelManager.java:243)
+	at org.eclipse.osgi.framework.internal.core.StartLevelManager.dispatchEvent(StartLevelManager.java:440)
+	at org.eclipse.osgi.framework.eventmgr.EventManager.dispatchEvent(EventManager.java:227)
+	at org.eclipse.osgi.framework.eventmgr.EventManager$EventThread.run(EventManager.java:337)
+Caused by: java.lang.IllegalStateException: Profile not locked due to exception: X:\gta5\src\dev_ng\rage\3rdparty\Arxan\GuardIT\8.3.0\p2\org.eclipse.equinox.p2.engine\profileRegistry\epp.package.cpp.profile\.lock (Access is denied)
+	at org.eclipse.equinox.internal.p2.engine.ProfileLock.lock(ProfileLock.java:106)
+	at org.eclipse.equinox.internal.p2.engine.SimpleProfileRegistry.restore(SimpleProfileRegistry.java:428)
+	at org.eclipse.equinox.internal.p2.engine.SimpleProfileRegistry.getProfileMap(SimpleProfileRegistry.java:274)
+	at org.eclipse.equinox.internal.p2.engine.SimpleProfileRegistry.internalGetProfile(SimpleProfileRegistry.java:235)
+	at org.eclipse.equinox.internal.p2.engine.SimpleProfileRegistry.getProfile(SimpleProfileRegistry.java:165)
+	at org.eclipse.equinox.internal.p2.extensionlocation.Activator.getCurrentProfile(Activator.java:68)
+	at org.eclipse.equinox.internal.p2.extensionlocation.Activator.getBundlePoolRepository(Activator.java:79)
+	at org.eclipse.equinox.internal.p2.extensionlocation.BundlePoolFilteredListener.<init>(BundlePoolFilteredListener.java:29)
+	at org.eclipse.equinox.internal.p2.extensionlocation.SiteListener.synchronizeRepositories(SiteListener.java:109)
+	at org.eclipse.equinox.internal.p2.extensionlocation.ExtensionLocationMetadataRepository.ensureInitialized(ExtensionLocationMetadataRepository.java:66)
+	at org.eclipse.equinox.internal.p2.extensionlocation.ExtensionLocationMetadataRepository.getProperties(ExtensionLocationMetadataRepository.java:194)
+	at org.eclipse.equinox.internal.p2.repository.helpers.AbstractRepositoryManager.addRepository(AbstractRepositoryManager.java:125)
+	at org.eclipse.equinox.internal.p2.repository.helpers.AbstractRepositoryManager.loadRepository(AbstractRepositoryManager.java:657)
+	at org.eclipse.equinox.internal.p2.metadata.repository.MetadataRepositoryManager.loadRepository(MetadataRepositoryManager.java:96)
+	at org.eclipse.equinox.internal.p2.metadata.repository.MetadataRepositoryManager.loadRepository(MetadataRepositoryManager.java:92)
+	at org.eclipse.equinox.internal.p2.reconciler.dropins.Activator.loadMetadataRepository(Activator.java:98)
+	at org.eclipse.equinox.internal.p2.reconciler.dropins.PlatformXmlListener.synchronizeConfiguration(PlatformXmlListener.java:227)
+	at org.eclipse.equinox.internal.p2.reconciler.dropins.PlatformXmlListener.stopPoll(PlatformXmlListener.java:133)
+	at org.eclipse.equinox.internal.provisional.p2.directorywatcher.DirectoryWatcher.stopPoll(DirectoryWatcher.java:171)
+	at org.eclipse.equinox.internal.provisional.p2.directorywatcher.DirectoryWatcher.poll(DirectoryWatcher.java:109)
+	at org.eclipse.equinox.internal.p2.reconciler.dropins.Activator.watchConfiguration(Activator.java:469)
+	at org.eclipse.equinox.internal.p2.reconciler.dropins.Activator.start(Activator.java:174)
+	at org.eclipse.osgi.framework.internal.core.BundleContextImpl$1.run(BundleContextImpl.java:783)
+	at java.security.AccessController.doPrivileged(Native Method)
+	at org.eclipse.osgi.framework.internal.core.BundleContextImpl.startActivator(BundleContextImpl.java:774)
+	... 11 more
+Root exception:
+java.lang.IllegalStateException: Profile not locked due to exception: X:\gta5\src\dev_ng\rage\3rdparty\Arxan\GuardIT\8.3.0\p2\org.eclipse.equinox.p2.engine\profileRegistry\epp.package.cpp.profile\.lock (Access is denied)
+	at org.eclipse.equinox.internal.p2.engine.ProfileLock.lock(ProfileLock.java:106)
+	at org.eclipse.equinox.internal.p2.engine.SimpleProfileRegistry.restore(SimpleProfileRegistry.java:428)
+	at org.eclipse.equinox.internal.p2.engine.SimpleProfileRegistry.getProfileMap(SimpleProfileRegistry.java:274)
+	at org.eclipse.equinox.internal.p2.engine.SimpleProfileRegistry.internalGetProfile(SimpleProfileRegistry.java:235)
+	at org.eclipse.equinox.internal.p2.engine.SimpleProfileRegistry.getProfile(SimpleProfileRegistry.java:165)
+	at org.eclipse.equinox.internal.p2.extensionlocation.Activator.getCurrentProfile(Activator.java:68)
+	at org.eclipse.equinox.internal.p2.extensionlocation.Activator.getBundlePoolRepository(Activator.java:79)
+	at org.eclipse.equinox.internal.p2.extensionlocation.BundlePoolFilteredListener.<init>(BundlePoolFilteredListener.java:29)
+	at org.eclipse.equinox.internal.p2.extensionlocation.SiteListener.synchronizeRepositories(SiteListener.java:109)
+	at org.eclipse.equinox.internal.p2.extensionlocation.ExtensionLocationMetadataRepository.ensureInitialized(ExtensionLocationMetadataRepository.java:66)
+	at org.eclipse.equinox.internal.p2.extensionlocation.ExtensionLocationMetadataRepository.getProperties(ExtensionLocationMetadataRepository.java:194)
+	at org.eclipse.equinox.internal.p2.repository.helpers.AbstractRepositoryManager.addRepository(AbstractRepositoryManager.java:125)
+	at org.eclipse.equinox.internal.p2.repository.helpers.AbstractRepositoryManager.loadRepository(AbstractRepositoryManager.java:657)
+	at org.eclipse.equinox.internal.p2.metadata.repository.MetadataRepositoryManager.loadRepository(MetadataRepositoryManager.java:96)
+	at org.eclipse.equinox.internal.p2.metadata.repository.MetadataRepositoryManager.loadRepository(MetadataRepositoryManager.java:92)
+	at org.eclipse.equinox.internal.p2.reconciler.dropins.Activator.loadMetadataRepository(Activator.java:98)
+	at org.eclipse.equinox.internal.p2.reconciler.dropins.PlatformXmlListener.synchronizeConfiguration(PlatformXmlListener.java:227)
+	at org.eclipse.equinox.internal.p2.reconciler.dropins.PlatformXmlListener.stopPoll(PlatformXmlListener.java:133)
+	at org.eclipse.equinox.internal.provisional.p2.directorywatcher.DirectoryWatcher.stopPoll(DirectoryWatcher.java:171)
+	at org.eclipse.equinox.internal.provisional.p2.directorywatcher.DirectoryWatcher.poll(DirectoryWatcher.java:109)
+	at org.eclipse.equinox.internal.p2.reconciler.dropins.Activator.watchConfiguration(Activator.java:469)
+	at org.eclipse.equinox.internal.p2.reconciler.dropins.Activator.start(Activator.java:174)
+	at org.eclipse.osgi.framework.internal.core.BundleContextImpl$1.run(BundleContextImpl.java:783)
+	at java.security.AccessController.doPrivileged(Native Method)
+	at org.eclipse.osgi.framework.internal.core.BundleContextImpl.startActivator(BundleContextImpl.java:774)
+	at org.eclipse.osgi.framework.internal.core.BundleContextImpl.start(BundleContextImpl.java:755)
+	at org.eclipse.osgi.framework.internal.core.BundleHost.startWorker(BundleHost.java:370)
+	at org.eclipse.osgi.framework.internal.core.AbstractBundle.resume(AbstractBundle.java:374)
+	at org.eclipse.osgi.framework.internal.core.Framework.resumeBundle(Framework.java:1067)
+	at org.eclipse.osgi.framework.internal.core.StartLevelManager.resumeBundles(StartLevelManager.java:561)
+	at org.eclipse.osgi.framework.internal.core.StartLevelManager.resumeBundles(StartLevelManager.java:546)
+	at org.eclipse.osgi.framework.internal.core.StartLevelManager.incFWSL(StartLevelManager.java:459)
+	at org.eclipse.osgi.framework.internal.core.StartLevelManager.doSetStartLevel(StartLevelManager.java:243)
+	at org.eclipse.osgi.framework.internal.core.StartLevelManager.dispatchEvent(StartLevelManager.java:440)
+	at org.eclipse.osgi.framework.eventmgr.EventManager.dispatchEvent(EventManager.java:227)
+	at org.eclipse.osgi.framework.eventmgr.EventManager$EventThread.run(EventManager.java:337)
+
+!ENTRY org.eclipse.equinox.preferences 4 4 2014-06-26 18:53:54.979
+!MESSAGE Exception saving preferences to: X:/gta5/src/dev_ng/rage/3rdparty/Arxan/GuardIT/8.3.0/p2/org.eclipse.equinox.p2.engine/profileRegistry/epp.package.cpp.profile/.data/.settings/org.eclipse.equinox.p2.metadata.repository.prefs.
+!STACK 0
+java.io.FileNotFoundException: X:\gta5\src\dev_ng\rage\3rdparty\Arxan\GuardIT\8.3.0\p2\org.eclipse.equinox.p2.engine\profileRegistry\epp.package.cpp.profile\.data\.settings\org.eclipse.equinox.p2.metadata.repository.prefs (Access is denied)
+	at java.io.FileOutputStream.open(Native Method)
+	at java.io.FileOutputStream.<init>(Unknown Source)
+	at java.io.FileOutputStream.<init>(Unknown Source)
+	at org.eclipse.core.internal.preferences.EclipsePreferences.save(EclipsePreferences.java:997)
+	at org.eclipse.equinox.internal.p2.engine.ProfilePreferences.doSave(ProfilePreferences.java:137)
+	at org.eclipse.equinox.internal.p2.engine.ProfilePreferences$SaveJob.run(ProfilePreferences.java:49)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:54)
+
+!ENTRY org.eclipse.equinox.p2.engine 2 0 2014-06-26 18:53:54.980
+!MESSAGE Exception saving profile preferences
+!STACK 0
+org.osgi.service.prefs.BackingStoreException: Exception saving preferences to: X:/gta5/src/dev_ng/rage/3rdparty/Arxan/GuardIT/8.3.0/p2/org.eclipse.equinox.p2.engine/profileRegistry/epp.package.cpp.profile/.data/.settings/org.eclipse.equinox.p2.metadata.repository.prefs.
+	at org.eclipse.core.internal.preferences.EclipsePreferences.save(EclipsePreferences.java:1005)
+	at org.eclipse.equinox.internal.p2.engine.ProfilePreferences.doSave(ProfilePreferences.java:137)
+	at org.eclipse.equinox.internal.p2.engine.ProfilePreferences$SaveJob.run(ProfilePreferences.java:49)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:54)
+
+!ENTRY org.eclipse.equinox.preferences 4 4 2014-06-26 18:53:54.982
+!MESSAGE Exception saving preferences to: X:/gta5/src/dev_ng/rage/3rdparty/Arxan/GuardIT/8.3.0/p2/org.eclipse.equinox.p2.engine/profileRegistry/epp.package.cpp.profile/.data/.settings/org.eclipse.equinox.p2.artifact.repository.prefs.
+!STACK 0
+java.io.FileNotFoundException: X:\gta5\src\dev_ng\rage\3rdparty\Arxan\GuardIT\8.3.0\p2\org.eclipse.equinox.p2.engine\profileRegistry\epp.package.cpp.profile\.data\.settings\org.eclipse.equinox.p2.artifact.repository.prefs (Access is denied)
+	at java.io.FileOutputStream.open(Native Method)
+	at java.io.FileOutputStream.<init>(Unknown Source)
+	at java.io.FileOutputStream.<init>(Unknown Source)
+	at org.eclipse.core.internal.preferences.EclipsePreferences.save(EclipsePreferences.java:997)
+	at org.eclipse.equinox.internal.p2.engine.ProfilePreferences.doSave(ProfilePreferences.java:137)
+	at org.eclipse.equinox.internal.p2.engine.ProfilePreferences$SaveJob.run(ProfilePreferences.java:49)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:54)
+
+!ENTRY org.eclipse.equinox.p2.engine 2 0 2014-06-26 18:53:54.983
+!MESSAGE Exception saving profile preferences
+!STACK 0
+org.osgi.service.prefs.BackingStoreException: Exception saving preferences to: X:/gta5/src/dev_ng/rage/3rdparty/Arxan/GuardIT/8.3.0/p2/org.eclipse.equinox.p2.engine/profileRegistry/epp.package.cpp.profile/.data/.settings/org.eclipse.equinox.p2.artifact.repository.prefs.
+	at org.eclipse.core.internal.preferences.EclipsePreferences.save(EclipsePreferences.java:1005)
+	at org.eclipse.equinox.internal.p2.engine.ProfilePreferences.doSave(ProfilePreferences.java:137)
+	at org.eclipse.equinox.internal.p2.engine.ProfilePreferences$SaveJob.run(ProfilePreferences.java:49)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:54)
+
+!ENTRY com.arxan.guardit 4 0 2014-06-26 18:54:03.738
+!MESSAGE LicenseCheckError
+
+!ENTRY com.arxan.guardit 4 0 2014-06-26 18:54:03.741
+!MESSAGE 

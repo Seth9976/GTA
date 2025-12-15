@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project>
+    <ConfigurationSwitches>
+        <Switch>Settings</Switch>
+        <Switch>Language</Switch>
+    </ConfigurationSwitches>
+    <PropertyGroup Condition="">
+        <Settings>All Missions</Settings>
+        <Language>American</Language>
+        <ProjectGuid>$(*NewGuid)</ProjectGuid>
+        <ProjectTypeGuids>{D537245E-B7B4-4B18-BAEC-8D830A1AEE7C}</ProjectTypeGuids>
+        <Name>$(Name)</Name>
+        <Configurations>$(ConfigurationPath)</Configurations>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Settings)|$(Language)' == 'All Missions|American'">
+        <Singleplayer>True</Singleplayer>
+        <Multiplayer>True</Multiplayer>
+        <Placeholder>True</Placeholder>
+        <NonPlaceholder>True</NonPlaceholder>
+        <Ambient>True</Ambient>
+        <Mocap>True</Mocap>
+    </PropertyGroup>
+</Project>

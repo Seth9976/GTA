@@ -1,0 +1,97 @@
+Project GKernel
+IncludePath ../../Include;../GRenderer;../GKernel;$(RAGE_DIR)/base/src/jpeg;$(RAGE_DIR)/base/src/zlib
+Files 
+{
+    GArrayPaged.h
+    GArrayUnsafe.h
+    GAutoPtr.h
+    GHeapBitSet1.h
+    GHeapBitSet2.h
+    GHeapTypes.h
+    GListAlloc.h
+    GRadixTree.h
+    GRange.h
+    GRefCountCollector.h
+    GScreenToWorld.h
+    GSplayTree.h
+    GZlibFile.h
+    
+    GAtomic.cpp
+    GColor.cpp
+    GDebug.cpp
+    GFile.cpp
+    GFile_FILE.cpp
+    GHeapStaticTables.cpp
+    GImage.cpp
+    GImage_PNG.cpp
+    GJPEGUtil.cpp
+    GJPEGUtil_jpeglib.cpp
+    GLocale.cpp
+    GMatrix2D.cpp
+    GMatrix3D.cpp
+    GMemoryHeap.cpp
+    GMemReport.cpp
+    GMsgFormat.cpp
+    GRefCount.cpp
+    GScreenToWorld.cpp
+    GSound.cpp
+    GStats.cpp
+    GStd.cpp
+    GString.cpp
+    GSysFile.cpp
+    GSystem.cpp
+    GThreads.cpp
+    GThreads_win32.cpp
+    GThreads_ps3.cpp
+	GThreads_orbis.cpp
+    GTimer.cpp
+    GUTF8Util.cpp
+    GZLibFile.cpp
+	
+	Directory HeapMH {
+		GHeapAllocBitSet2MH.cpp
+		GHeapAllocBitSet2MH.h
+		GHeapAllocEngineMH.h
+		GHeapAllocEngineMH.cpp
+		GHeapDebugInfoMH.cpp
+		GHeapDebugInfoMH.h
+		GHeapFreeBinMH.cpp
+		GHeapFreeBinMH.h
+		GHeapRootMH.cpp
+		GHeapRootMH.h
+		GMemoryHeapMH.cpp
+	}
+	
+	Directory HeapPT {
+		GHeapAllocBitSet1.cpp
+		GHeapAllocBitSet1.h
+		GHeapAllocBitSet2.cpp
+		GHeapAllocBitSet2.h
+		GHeapAllocEngine.cpp
+		GHeapAllocEngine.h
+		GHeapAllocLite.cpp
+		GHeapAllocLite.h
+		GHeapBookkeeper.cpp
+		GHeapBookkeeper.h
+		GHeapDebugInfo.cpp
+		GHeapDebugInfo.h
+		GHeapFreeBin.cpp
+		GHeapFreeBin.h
+		GHeapGranulator.cpp
+		GHeapGranulator.h
+		GHeapPageTable.cpp
+		GHeapPageTable.h
+		GHeapRoot.h
+		GHeapStarter.cpp
+		GHeapStarter.h
+		GMemoryHeapPT.cpp
+		GSysAllocGranulator.cpp
+		GSysAllocGranulator.h
+		GSysAllocMemoryMap.cpp
+		GSysAllocMemoryMap.h
+		GSysAllocPagedMalloc.cpp
+		GSysAllocPS3.cpp
+		GSysAllocStatic.cpp
+		GSysAllocWinAPI.cpp
+	}
+}

@@ -1,0 +1,57 @@
+
+@@Overview
+* Origin Of Module Name *
+Xmldata stands for "eXtensible Markup Language DATA handling".
+
+* Overview *
+XMLData provides a number of classes for serializing data structures into an XML format. It includes xmlAsciiTokenizerXml - a subclass of fiAsciiTokenizer designed to make reading and writing xml data easier, and aDataStruct - a base class you can inherit from to make easily serialized classes.
+
+xmlAsciiTokenizerXml is a fairly straightforward extension of fiTokenizer with a number of functions to make handling XML data easier. It's used heavily by aDataStruct and its related classes, and is also available for more general use.
+
+aDataStruct, and its related classes aDataStructManager, aAttribute, aDataType, etc are used to create easily serializable and editable classes. Using a few simple macros, the user can make a class loadable, savable, and provide widgets for interactive editing. The class members that can be saved out can be ints, floats, Vector3s, enumerations, bitfields, bools, and strings.
+
+For each class that gets serialized (i.e. each subclass of aDataStruct), the aDataStructManager contains a list of aAttributes, which have information about the type and location of each serializable attribute in that class. To create a mapping from class to aAttribute list in aDataStructManager, the user needs to create an ID enum that looks like this:
+
+<code>
+#include "xmldata/id.h"
+enum IDs {
+	ID(ClassToSerialize),
+	ID(AnotherClass),
+	ID(AThird),
+	// ...
+}
+</code>
+
+All the classes that are going to be serialized with XMLData need to be listed here.
+
+Next each class needs a static InitClass method that lists out the attributes that are to be saved, using the macros provided in data.h
+
+<code>
+static void InitClass() {
+	BEGIN_ATTRIBUTES(theClass);
+	INHERIT_ATTRIBUTES(theBaseClass);
+	ATTRIBUTE(Position);
+	ATTRIBUTE(Orientation);
+	ATTRIBUTE(MaxHealth);
+	END_ATTRIBUTES(theClass);
+}
+</code>
+
+Now the new class can use LoadXML and SaveXML methods to read and write itself to a file, and AddWidgets to add itself to a widget bank.
+
+@@Components
+Here's a table listing the primary components of this module.
+
+@@Relationships
+Insert text with inheritance and dependency info for the
+classes in this library.  Ideally, include UML diagrams
+(as a GIF) followed by any additional explanations.
+
+##BEGIN COMMAND-LINE-SECTION is automatically generated - do not edit this section!
+##END COMMAND-LINE-SECTION is automatically generated - do not edit this section!
+
+@@Working Examples
+##BEGIN SAMPLES-SECTION is automatically generated - do not edit this section!
+@@ Sample
+<GROUP Working Examples>
+##END SAMPLES-SECTION is automatically generated - do not edit this section!

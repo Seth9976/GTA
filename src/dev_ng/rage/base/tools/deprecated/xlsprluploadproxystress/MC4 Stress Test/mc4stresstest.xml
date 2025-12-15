@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<BuildSet FormatVersion="1">
+  <Environments>
+    <Environment Name="Default">
+      <Tools>
+        <Tool Name="RunLocalOnly" Path="$(ExeDir)xlsprluploadproxystress_win32_debug.exe" AllowRemote="false" GroupPrefix="Running locally..." Params="$(CommonParams)"/>
+        <Tool Name="RunAnywhere" Path="$(ExeDir)xlsprluploadproxystress_win32_debug.exe" AllowRemote="true" GroupPrefix="Running locally and remotely..." Params="$(CommonParams)"/>
+      </Tools>
+      <Variables>
+        <Variable Name="ExeDir" Value="C:\soft\rage\base\tools\xlsprluploadproxystress\win32_debug\" />
+        <!--<Variable Name="CommonParams" Value="-secs=35 -numclients=25 -serveraddr=198.133.210.180 -serverport=8001 -serverportend=8001 -tableid=RMRStressTest -uploadfilesize=6000" />-->
+        <!--<Variable Name="CommonParams" Value="-secs=35 -numclients=25 -serveraddr=198.133.210.180 -serverport=9999 -serverportend=9999 -tableid=rlUploadStressTest -uploadfilesize=6000" />-->
+        <Variable Name="CommonParams" Value="-secs=35 -numclients=25 -serveraddr=10.0.19.233 -serverport=8002 -serverportend=8002 -tableid=RMRStressTest -uploadfilesize=6000" />
+      </Variables>
+    </Environment>
+  </Environments>
+  <Project Env="Default" Name="rlUploadProxyStressTester" WorkingDir="C:\">
+    <TaskGroup Name="RunAll">
+      <!--<Task Name="ForceLocal" Tool="RunLocalOnly" Params="$(inherited:params) -baseprofileid=1000 -gamername=tester1" />-->
+      <TaskGroup Name="RunAnywhere" Tool="RunAnywhere" >
+        <Task Params="$(inherited:params) -baseprofileid=1000 -gamername=tester1" />
+        <Task Params="$(inherited:params) -baseprofileid=1100 -gamername=tester2" />
+        <Task Params="$(inherited:params) -baseprofileid=1200 -gamername=tester3" />
+        <Task Params="$(inherited:params) -baseprofileid=1300 -gamername=tester4" />
+        <Task Params="$(inherited:params) -baseprofileid=1400 -gamername=tester5" />
+        <Task Params="$(inherited:params) -baseprofileid=1500 -gamername=tester6" />
+        <Task Params="$(inherited:params) -baseprofileid=1600 -gamername=tester7" />
+        <Task Params="$(inherited:params) -baseprofileid=1700 -gamername=tester8" />
+        <!--<Task Params="$(inherited:params) -baseprofileid=1800 -gamername=tester9" />
+        <Task Params="$(inherited:params) -baseprofileid=1900 -gamername=tester10" />
+        <Task Params="$(inherited:params) -baseprofileid=2000 -gamername=tester11" />
+        <Task Params="$(inherited:params) -baseprofileid=2100 -gamername=tester12" />-->-->
+      </TaskGroup> 
+    </TaskGroup>
+  </Project>
+</BuildSet>

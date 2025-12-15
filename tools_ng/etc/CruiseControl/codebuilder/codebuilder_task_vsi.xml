@@ -1,0 +1,25 @@
+<exec xmlns:cb="urn:ccnet.config.builder">
+	<executable>$(build_exe)</executable>
+	<buildArgs>$(solution) "$(target)" $(incredicmd)</buildArgs>
+	<buildTimeoutSeconds>$(build_timeout)</buildTimeoutSeconds>
+	<abortOnFail>$(abortonfail)</abortOnFail>
+	<description>Building code</description>
+	<environment>
+		<variable>
+			<name>BUILD_FOLDER</name>
+			<value>$(build_folder)</value>
+		</variable>
+		<variable>
+			<name>RAGE_DIR</name>
+			<value>$(rage_dir)</value>
+		</variable>		
+		<variable>
+			<name>XBECOPY_SUPPRESS_COPY</name>
+			<value>1</value>
+		</variable>
+		<variable>
+			<name>PATH</name>
+			<value>$(path);C:\Windows\Microsoft.NET\Framework\v4.0.30319</value>
+		</variable>				
+	</environment>
+</exec>

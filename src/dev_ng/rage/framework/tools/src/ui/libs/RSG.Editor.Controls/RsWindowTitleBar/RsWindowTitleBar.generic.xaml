@@ -1,0 +1,133 @@
+﻿
+<!--
+    <copyright file="RsWindowTitleBar.generic.xaml" company="Rockstar">
+    Copyright © Rockstar Games 2013. All rights reserved
+    </copyright>
+-->
+
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:ext="clr-namespace:RSG.Editor.Controls.Extensions"
+                    xmlns:local="clr-namespace:RSG.Editor.Controls"
+                    xmlns:res="clr-namespace:RSG.Editor.Controls.Resources"
+                    xmlns:rsg="http://schemas.rockstargames.com/2013/xaml/editor">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/RSG.Editor.Controls;component/Converters.xaml" />
+        <ResourceDictionary Source="/RSG.Editor.Controls;component/Geometry.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <!--
+        Default style for the type :-
+        x:Type={RSG.Editor.Controls.RsWindowTitleBar}
+    -->
+    <Style TargetType="{x:Type local:RsWindowTitleBar}">
+        <Setter Property="Panel.Background"
+                Value="{ext:ThemeResource WindowBackgroundKey}" />
+        <Setter Property="TextElement.Foreground"
+                Value="{ext:ThemeResource NonClientTextKey}" />
+        <Setter Property="Focusable"
+                Value="False"/>
+        <Setter Property="Control.Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type local:RsWindowTitleBar}">
+                    <DockPanel Background="{TemplateBinding Panel.Background}"
+                               LastChildFill="True">
+                        <local:RsSystemMenu Name="SystemMenu"
+                                            Width="20"
+                                            Height="20"
+                                            Margin="12,6,12,3"
+                                            DockPanel.Dock="Left">
+                            <local:RsSystemMenu.VectorIcon>M 16.9375 116.375 L 16.9375 212.375 L 46.40625 212.375 L 46.40625 175.65625 L 55.6875 175.65625 L 69.6875 212.375 L 69.84375 212.375 L 90.8125 230.9375 L 87.46875 258.71875 L 111.5625 244.5 L 136.96875 256.28125 L 130.875 228.96875 L 149.9375 208.4375 L 122.0625 205.78125 L 108.46875 181.3125 L 98.75 203.65625 L 85 170.53125 C 91.843667 167.29692 96.406162 163.55474 98.65625 159.3125 C 100.90616 155.07037 102.03116 150.18756 102.03125 144.65625 C 102.03116 136.17195 98.960847 129.33602 92.84375 124.15625 C 86.726484 118.97666 78.124931 116.3751 67.0625 116.375 L 16.9375 116.375 z M 46.40625 136.78125 L 59.96875 136.78125 C 67.515566 136.78132 71.281188 139.85945 71.28125 146 C 71.281188 149.00007 70.156189 151.26568 67.90625 152.8125 C 65.656193 154.35943 62.703071 155.12505 59 155.125 L 46.40625 155.125 L 46.40625 136.78125 z</local:RsSystemMenu.VectorIcon>
+                        </local:RsSystemMenu>
+                        <StackPanel VerticalAlignment="Top"
+                                    DockPanel.Dock="Right"
+                                    Orientation="Horizontal">
+                            <local:RsWindowTitleBarButton Width="34"
+                                                          Height="26"
+                                                          Command="{x:Static rsg:RockstarViewCommands.ShowOptionsFromTitleBar}"
+                                                          Glyph="{StaticResource OptionsGlyph}"
+                                                          Padding="9,8,10,0"
+                                                          ToolTip="{x:Static res:WindowResources.WindowOptionsToolTip}"
+                                                          Visibility="{Binding RelativeSource={RelativeSource TemplatedParent},
+                                                                               Path=ShowOptionsButton,
+                                                                               Converter={StaticResource BooleanToVisibilityConverter}}" />
+                            
+                            <local:RsWindowTitleBarButton Width="34"
+                                                          Height="26"
+                                                          Command="{x:Static rsg:RockstarViewCommands.ShowHelpFromTitleBar}"
+                                                          Glyph="{StaticResource QuestionGlyph}"
+                                                          Padding="11,8,11,7"
+                                                          ToolTip="{x:Static res:WindowResources.WindowHelpToolTip}"
+                                                          Visibility="{Binding RelativeSource={RelativeSource TemplatedParent},
+                                                                               Path=ShowHelpButton,
+                                                                               Converter={StaticResource BooleanToVisibilityConverter}}" />
+                            <local:RsWindowTitleBarButton Width="34"
+                                                          Height="26"
+                                                          Command="{x:Static rsg:RockstarViewCommands.MinimiseWindow}"
+                                                          Glyph="{StaticResource MinimiseGlyph}"
+                                                          Padding="12,8,11,0"
+                                                          ToolTip="{x:Static res:WindowResources.WindowMinimizeToolTip}"
+                                                          Visibility="{Binding RelativeSource={RelativeSource TemplatedParent},
+                                                                               Path=ShowMinimiseButton,
+                                                                               Converter={StaticResource BooleanToVisibilityConverter}}" />
+
+                            <local:RsWindowTitleBarButton Name="MaximiseRestoreButton"
+                                                          Width="34"
+                                                          Height="26"
+                                                          Visibility="{Binding RelativeSource={RelativeSource TemplatedParent},
+                                                                               Path=ShowMaximiseButton,
+                                                                               Converter={StaticResource BooleanToVisibilityConverter}}">
+                                <local:RsWindowTitleBarButton.Style>
+                                    <Style TargetType="local:RsWindowTitleBarButton">
+                                        <Setter Property="Glyph"
+                                                Value="{StaticResource MaximiseGlyph}" />
+                                        <Setter Property="ToolTip"
+                                                Value="{x:Static res:WindowResources.WindowMaximizeToolTip}" />
+                                        <Setter Property="Padding"
+                                                Value="12,2,11,0" />
+                                        <Setter Property="Command"
+                                                Value="{x:Static rsg:RockstarViewCommands.MaximiseWindow}" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType=Window},
+                                                                           Path=WindowState}"
+                                                         Value="Maximized">
+                                                <Setter Property="Glyph"
+                                                        Value="{StaticResource RestoreGlyph}" />
+                                                <Setter Property="Padding"
+                                                        Value="11,3,11,0" />
+                                                <Setter Property="ToolTip"
+                                                        Value="{x:Static res:WindowResources.WindowRestoreToolTip}" />
+                                                <Setter Property="Command"
+                                                        Value="{x:Static rsg:RockstarViewCommands.RestoreWindow}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </local:RsWindowTitleBarButton.Style>
+                            </local:RsWindowTitleBarButton>
+
+                            <local:RsWindowTitleBarButton Width="34"
+                                                          Height="26"
+                                                          Command="{x:Static rsg:RockstarViewCommands.CloseWindow}"
+                                                          Glyph="{StaticResource CloseGlyph}"
+                                                          IsEnabled="{Binding RelativeSource={RelativeSource TemplatedParent},
+                                                                              Path=EnableCloseButton}"
+                                                          Padding="11,10,11,7"
+                                                          ToolTip="{x:Static res:WindowResources.WindowCloseToolTip}" />
+                        </StackPanel>
+                        <TextBlock Margin="0,7,0,4"
+                                   VerticalAlignment="Center"
+                                   Text="{TemplateBinding Title}"
+                                   TextAlignment="Left"
+                                   TextBlock.FontFamily="Segoe UI"
+                                   TextBlock.FontSize="12"
+                                   TextBlock.FontStyle="Normal"
+                                   TextBlock.FontWeight="Normal"
+                                   TextTrimming="CharacterEllipsis" />
+                    </DockPanel>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+</ResourceDictionary>

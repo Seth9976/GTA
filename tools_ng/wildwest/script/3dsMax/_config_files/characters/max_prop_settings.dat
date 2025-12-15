@@ -1,0 +1,9 @@
+
+-- Define some things that we will refer to through the prop functions inside fn_rigging.ms
+--
+-- define the prop prefix that we will use when selecting props
+propPrefix = "p_"
+
+-- define a few of arrays
+MasterPropList = #(#("P_HE","P_EY","P_EA","P_MO"),#("P_LH"),#("P_RH"),#("P_LW", "P_LF"),#("P_RW", "P_RF"),#("P_HI")) -- all prop name types
+propAndLinkBones = #($Skel_Head,$SKEL_L_Hand,$SKEL_R_Hand,$SKEL_L_Forearm,$SKEL_R_Forearm,$SKEL_Pelvis) -- bones props are parented too

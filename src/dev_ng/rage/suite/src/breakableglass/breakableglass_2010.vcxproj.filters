@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup />
+  <ItemGroup>
+    <ClInclude Include="bgarray.h" />
+    <ClInclude Include="bgchannel.h" />
+    <ClInclude Include="bgdrawable.h" />
+    <ClInclude Include="geometrydata.h" />
+    <ClInclude Include="breakable.h" />
+    <ClInclude Include="crackstemplate.h" />
+    <ClInclude Include="edge.h" />
+    <ClInclude Include="geometrybuilderspu.h" />
+    <ClInclude Include="geometrybuildercommon.h" />
+    <ClInclude Include="geometrybuilder.h" />
+    <ClInclude Include="glassmanager.h" />
+    <ClInclude Include="memutils.h" />
+    <ClInclude Include="meshclipper.h" />
+    <ClInclude Include="mesheditor.h" />
+    <ClInclude Include="optimisations.h" />
+    <ClInclude Include="piecegeometry.h" />
+    <ClInclude Include="physics.h" />
+    <ClInclude Include="polygondicer.h" />
+    <ClInclude Include="swapvector.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="bgchannel.cpp" />
+    <ClCompile Include="bgdrawable.cpp" />
+    <ClCompile Include="breakable.cpp" />
+    <ClCompile Include="crackstemplate.cpp" />
+    <ClCompile Include="geometrybuilder.cpp" />
+    <ClCompile Include="geometrybuilderspu.cpp" />
+    <ClCompile Include="geometrybuildercommon.cpp" />
+    <ClCompile Include="glassmanager.cpp" />
+    <ClCompile Include="meshclipper.cpp" />
+    <ClCompile Include="mesheditor.cpp" />
+    <ClCompile Include="physics.cpp" />
+    <ClCompile Include="polygondicer.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="geometrybuilderspu.job" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="makefile.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="crackstemplate.psc" />
+  </ItemGroup>
+</Project>

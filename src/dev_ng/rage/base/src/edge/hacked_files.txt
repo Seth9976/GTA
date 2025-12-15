@@ -1,0 +1,49 @@
+- see https://ps3.scedev.net/forums/thread/80440
+
+- Modified edgeGeomProcessBlendShapes to take in draw buffer index (edgegeom_decompress.cpp)
+
+- Modified EdgeGeomBlendShapeInfo struct to triple buffer alpha value (edgegeom_structs.h)
+
+- Modified EdgeGeomPpuConfigInfo struct to contain some custom stuff that we insert at resource time (geometry.cpp)
+	uint32_t versionTag;		// 128
+	uint8_t* baseAllocation;	// 132
+	uint32_t spuVertexesOffset0;	// 136
+	uint32_t pad[1];		// 140
+
+- void* rsxOnlyVertexes in EdgeGeomPpuConfigInfo struct contains VRAM offset, not address
+
+- edgegeom_attributes.h - added to EdgeGeomAttributeId enum
+
+	EDGE_GEOM_ATTRIBUTE_ID_UV4		= 0x11,
+	EDGE_GEOM_ATTRIBUTE_ID_UV5		= 0x12,
+	EDGE_GEOM_ATTRIBUTE_ID_SPECULAR	= 0x13,
+	EDGE_GEOM_ATTRIBUTE_ID_TANGENT1	= 0x14,
+	EDGE_GEOM_ATTRIBUTE_ID_BINORMAL1 = 0x15,
+
+- edgegeom_vertexformat.cpp - added to g_slotIndexesByAttribute array
+
+	12,	// EDGE_GEOM_ATTRIBUTE_ID_UV4		= 0x11,
+	13,	// EDGE_GEOM_ATTRIBUTE_ID_UV5		= 0x12,
+	4,	// EDGE_GEOM_ATTRIBUTE_ID_SPECULAR	= 0x13,
+	5,	// EDGE_GEOM_ATTRIBUTE_ID_TANGENT1	= 0x14,
+	6,	// EDGE_GEOM_ATTRIBUTE_ID_BINORMAL1	= 0x15,
+
+- edge/geom/Makefile is a custom merge of the current 0.4.2 version and the one that
+  was written for us back at 0.3.x by Sony
+  In particular, we force include our forceinclude/spu_psn_final.h so we have access
+  to our defines
+  
+- Added totalAlloc member to EdgeGeomRingBufferInfo and modified allocateOutputSpaceFromRingBuffer in edgegeom.cpp
+  to increment value so we can keep track of the maximum ring buffer usage per frame
+  
+- Added edgeGeomOptimizeVertexStreamDescription to edgegeom.cpp/h. Called inside edgeGeomProcessBlendShapes so that
+  we can mask off unused blend shape vertex attributes. We also pass in an attribute mask into this function now.
+  
+- Added support for NULL output vertex format.
+	edgegeom_compress.cpp - don't fail edgeGeomCompressVertexes if the output vertex format is NULL
+	libedgegeom_wrap.cpp - added NULL pointer checks for edgeFormat.m_spuOutputVertexFormat
+
+- Marked everything as #ifdef __SPU__ in geom\edgegeom_*.cpp
+
+- Added optional define CUSTOM_EDGE_SAFE_MEMORY.  When defined, Edge code will safely return an error value rather
+    than crashing when it runs out of local store.

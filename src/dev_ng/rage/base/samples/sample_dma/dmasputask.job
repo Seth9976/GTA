@@ -1,0 +1,54 @@
+#define ENTRYPOINT dmasputask
+#include "../../../../rage/base/src/system/task_spu.h"
+
+#include "dmasputask.h"
+#include "dmastructs.h"
+#include "math/simplemath.h"
+
+#include <cell/dma.h>
+
+using namespace rage;
+
+void dmasputask(sysTaskParameters& p)
+{
+	// Print hello.
+	spu_printf( "Entering SPU code...\n" );
+
+	// SPURS has our input for us at *(params.Input.Data) in LS.
+	ppuAvailableFuncAddrTable funcTable = *(ppuAvailableFuncAddrTable*)(p.Input.Data);
+
+	// Save scratch input data.
+	u32 scratchSpaceAddr = (u32)(p.Scratch.Data);
+	u32 scratchSpaceSizeLeft = (u32)(p.Scratch.Size);
+
+	// DEBUG: Show where our scratch space is...
+	spu_printf( "We have %uB of scratch space, at 0x%X.\n", scratchSpaceSizeLeft, scratchSpaceAddr );
+
+	// These are SPU scratch function pointers.
+	intTakingIntInt_t* pAdd;
+//	intTakingIntInt_t* pSub;
+
+	// DMA in the new functions (into scratch space, or into stack space? Stack is auto-managed when going out of scope, so that's nice...)
+	sysDmaGet( (void*)(scratchSpaceAddr), (uint64_t)(funcTable.pAddFunc), RoundUp<16>(funcTable.addFuncSize), 30 );
+	pAdd = (intTakingIntInt_t*)(scratchSpaceAddr);
+	scratchSpaceSizeLeft	-= RoundUp<16>(funcTable.addFuncSize);
+	scratchSpaceAddr		+= RoundUp<16>(funcTable.addFuncSize);
+	//sysDmaGet( (void*)(scratchSpaceAddr), (uint64_t)(funcTable.pSubFunc), RoundUp<16>(funcTable.subFuncSize), 1 );
+	//pSub = (intTakingIntInt_t*)(funcTable.pSubFunc);
+	//scratchSpaceSizeLeft	-= RoundUp<16>(funcTable.subFuncSize);
+	//scratchSpaceAddr		+= RoundUp<16>(funcTable.subFuncSize);
+
+	// Wait for DMAs to finish.
+	sysDmaWaitTagStatusAll( 1 << 30 );
+
+	// Sync instruction stream!
+	// Don't forget to do this after DMAing any code!!!
+	spu_sync_c();
+
+	int j = 0;
+	for( int i = 0; i < 100; i++ )
+	{
+		j = (*pAdd)( j, 1 );
+		spu_printf( "j is incrementing... now = %i\n", j );
+	}
+}

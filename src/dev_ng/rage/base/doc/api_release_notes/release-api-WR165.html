@@ -1,0 +1,94 @@
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added:<br><br>bool BeginDelete(u32 contentType,const char *filename);<br>bool CheckDelete();<br>void EndDelete();</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>To create templates include a gentemplates.bat in the project directory.  The .bat file should include the templatepath and the userdatapath variables.  The following is an example.<br><br>set templatepath=t:/mc4/assets/templates/city/<br>set userdatapath=t:/mc4/assets/userData/city/</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>api changes from current release</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>getRageShaderMaterialTemplates now takes 4 parameters instead of 3.  The PathToDefaultEffect now is required when not using the modulesettings.xml file.  The template file name is no longer required just the template path name.<br><br>User data.  If there is no user data available the behavior is the same as far as template generation, however a userdata file will be generated automatically with no data in it but the template name.  This is done to make it easier to modify.<br><br>The userdata file is a rageShaderMaterialUserDataGroup which contains multiple rageShaderMaterialUserData objects.  For each of these objects one can create a unique template file.  One can override the parameters of the template by including them in the file.  Once can add userdata parameters by adding them to the file.<br><br>Hidden data does not get set by the user but is initalized directly from the template.  So at export time when the material is loaded and written to the shader group file the variables are initalized with what the template contains.  This allows for group editing of variable parameters.<br><br>I will be adding these changes to the document for better explanations.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>- added bkManager::&lt;CopyTextToClipboard(),ClearClipboard()&gt;<br>- RAG will copy text into the Windows clipboard passed through bkManager::CopyTextToClipboard(), and it will clear the Windows clipboard if bkManager::ClearClipboard() is called <br>- overloaded ControlList::Rebuild() to take a columnWidth argument</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>You may need to #include "parser/rtstructure.h" now.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>SetRequestedDopplerFactor() is now SetDopplerFactor() to distinguish it from the other SetRequested...() functions which are valid when a sound is playing.  The same goes for Predelay, StartOffset and SpeakerMask.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Changed rlSession::CREATE_MATCHMAKING_DISABLED to rlSession::CREATE_PRESENCE_MATCHMAKING_DISABLED.<br><br>rlSession::CREATE_PRESENCE_MATCHMAKING_DISABLED can now be included in the flags passed to rlSession::ChangePresence().</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added netAddress::IsLocalHost()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>The shadergroup file now has an optional "Template" name that is used to group all the shader parameters with a certain template.  This group is neccessary to handle global variables.  When the SaveMtl is executed it checks to see if there are global variables and modifies the template and the userdata appropriately.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>sysNamedPipe::InitClass and GetRemoteAddress are gone, replaced by fiDeviceTcpIp::Get/SetLocalHost.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added rlStatsReader::Read() - Reads stats for an array of gamers.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>BEFORE:<br><br>float swfFILE::MeasureString(...)<br><br>AFTER:<br><br>float swfFILE::MeasureString(...) const</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Sound types that affect playback parameters of their child sounds (volume, pitch, position etc) in custom ways must now register their interest in those parameters at Init() time.  Just now this only affects audTwinLoopSound and, once position is implemented using the new approach, audPositionedDirectionalSound.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>audSoundFactory::GetInstance(const u32,audSound*,const u32), used by sound types to instantiate their child sound instances, is now GetChildInstanceFromOffset().</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added rlGamerProfile::IsVibrationOn()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>- Added STRUCT_POTENTIAL_PADDING.<br>- atMap has a working DeclareStruct.<br>- The obsolete atMap::DeclareStruct function without arguments has been removed.<br>- atl/map_struct.h is a new include file that is required to call DeclareStruct on atMap.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>DeclareStruct works on every swf* class.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added:<br><br>PARSER.Init() sets all the members in a particular object to their initial values. Will not release memory if the object had allocated pointers to data.<br><br>PARSER.InitAndLoad() will init an object first, then load data into it.<br>You can use this for an initial load, then use the standard Load() function for reloads that won't reallocate memory.<br><br>The following parSettings flags are currently used (see settings.h for full descriptions)<br>WRITE_XML_HEADER<br>PROCESS_SPECIAL_ATTRS<br>NEVER_SORT_ATTR_LIST<br>WARN_ON_MISSING_DATA<br>WARN_ON_MINOR_VERSION_MISMATCH<br>INITIALIZE_MISSING_DATA<br></p>
+<!--END_BLOCK:API CHANGES-->

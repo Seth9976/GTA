@@ -1,0 +1,22 @@
+﻿<tasks xmlns:cb="urn:ccnet.config.builder">	
+	<cb:scope
+		script_tools_folder	="$(drive_alias)\$(game)\script\$(scriptbranch)\"
+		common_data_folder	="$(drive_alias)\$(buildroot)\common\data\"
+		independent_folder	="$(RS_EXPORT)\"
+		build_timeout		    ="0">
+
+		<exec>
+			<executable>$(script_tools_folder)enum_maker.bat</executable>
+			<buildArgs>-cruisecontrol</buildArgs>
+			<buildTimeoutSeconds>$(build_timeout)</buildTimeoutSeconds>
+			<abortOnFail>false</abortOnFail>
+			<description>Building Model Enums</description>
+			<environment>
+				<variable>
+					<name>RAGE_DIR</name>
+					<value>$(rage_dir)</value>
+				</variable>
+			</environment>
+		</exec>
+	</cb:scope>
+</tasks>

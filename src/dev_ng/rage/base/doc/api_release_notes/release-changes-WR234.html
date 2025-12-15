@@ -1,0 +1,465 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR234 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.2900.3132" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Michael Erickson<BR><B>Sent:</B> Thursday, June 21, 2007 4:10 
+PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> RAGE 
+- WR234 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P><FONT face="Times New Roman">RAGE users,</FONT> </P>
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the WR234 release of RAGE.&nbsp; 
+</FONT><BR><FONT face="Times New Roman" color=#000000>This list is intended to 
+capture changes that end-users of Rage should be aware of – e.g. changes to 
+</FONT><BR><FONT face="Times New Roman" color=#000000>API, functionality, module 
+structure, resource versions, command-lines, code semantics, supported external 
+tools,</FONT><FONT face="Times New Roman" color=#0000ff></FONT> <FONT 
+face="Times New Roman" color=#000000>etc.&nbsp; </FONT></P>
+<P><FONT 
+face="Times New Roman">_____________________________________________</FONT> </P>
+<P><B><FONT face=Arial color=#0000ff>Miscellaneous</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([104236]&nbsp; system)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Add SPU prefetch functionality</FONT> 
+    <LI><FONT face="Times New Roman">Make sure that the size of scratch memory 
+    is a multiple of 16 bytes when you create a task (because we integer divide 
+    it internally by 16).</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([104234]&nbsp; system)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added sysIpcTryLockMutex. Reimplemented 
+    critical section just in terms of sysIpcMutex on PS3 at least since it has 
+    the semantics we want (including support for recursion).</FONT> 
+    <LI><FONT face="Times New Roman">Hopefully this new mutex class is fast 
+    enough that we can pretend the damned spinlocks were never invented.</FONT> 
+    </LI></UL>
+  <LI><FONT face="Times New Roman">([104232]&nbsp; cranimation diag 
+  system)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">New mutex functions. Converted some code 
+    over to use them as proof of concept. Really need to clean up our critical 
+    section class but I can't make sense of the wacky templatization in there 
+    right now. </FONT>
+    <LI><FONT face="Times New Roman">In general, we've been having really crappy 
+    luck with spinlocks. But the semaphores seem to be really slow on PS3, so 
+    I'm hoping this new mutex class (based on sys_lwmutex_t on PS3) will be an 
+    improvement. </FONT>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Added sysIpcCreateMutex, LockMutex, 
+      UnlockMutex, and DestroyMutex. These should be faster on PS3 when all you 
+      really needed was a mutex, not a sema.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([104693]&nbsp; profile) Calling 
+  pfDrawManager::SendDrawCameraForServer now stores the camera position and 
+  orientation matrix. This matrix is accessable using GetDrawCamera(). Use this 
+  to get the camera position when doing profile drawing.</FONT> 
+  <LI><FONT face="Times New Roman">([104905]&nbsp; anim edge geom lib)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Import edge 2.2.2 runtime into rage.</FONT> 
+
+    <LI><FONT face="Times New Roman">I thought about putting it into the PS3 
+    sdk, but pc-side tools will need access and it will be easier to keep this 
+    up-to-date given that some people install the sdk from archives instead of 
+    p4.</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Resource versions</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([104795]&nbsp; rmptfx) Bumped RORC version 
+  for ptxrules to 7</FONT> 
+  <LI><FONT face="Times New Roman">([104946]&nbsp; rmcore) Bumped RORC to 57 in 
+  base\src\rmcore\drawable.cpp during weekly build solution tests</FONT> 
+  <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tools</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([104586]&nbsp; rageTextureConverter 
+  rageTextureLib)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Updating the rageTextureConverter to allow 
+    for specifying the mip-filter to be used when generating mips. The new 
+    functionality is accessible through the new '-mipfilter (filter name)' cmd 
+    line argument. Valid filter names are, "point", "box", "triangle", 
+    "quadratic", "cubic", "catrom", and "mitchell". </FONT>
+    <LI><FONT face="Times New Roman">Example cmd line:</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">rageTextureConvert -f=DXT1 
+      -mipfilter=mitchell -in=T:\rage\art\texture.tif 
+      -out=T:\rage\assets\texture.tif</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([104102]&nbsp; GEOTemplates) Added new field 
+  "OnEnterParticles" for trigger volume geos</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>ATL</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([104363]&nbsp; atl) Idea from MikeD to avoid 
+  calling sysMemSet in atFixedBitSet::Reset if the number of bits is small and a 
+  mutiple of 32. There is probably some clever template metaprogramming that 
+  would make this more general, but for now this speeds up our most common uses. 
+  This speeds up sample_multithreaded on 360 by about 10% (from 3.5M 
+  instructions to 3.2M). </FONT><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Graphics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([104413]&nbsp; grcore grmodel)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Yet another format change: On Xenon, 
+    resourced (and<I> only</I> resourced, see below) index and vertex buffers 
+    (the vast majority of them in a real game) now allocate their D3D "wrapper" 
+    object in the rage object itself to save a layer of pointer chasing and 
+    cache misses. The pointer is still there, but it will point to the next word 
+    in the structure in this case instead some other random part of memory. 
+    </FONT>
+    <LI><FONT face="Times New Roman">Originally I wanted to standardize the 
+    creation code to go through our own heaps instead of letting D3D manage the 
+    memory for non-resourced objects, but that required some ugly hackery in the 
+    grass code, and ultimately proved disastrous because it went through buddy 
+    allocator on Xenon, which doesn't cope with odd sizes well. Also, it was a 
+    bigger change than I'd like to make and would have required everybody 
+    re-adjusting their D3D heap sizes.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([104364]&nbsp; grmodel)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/104355?ac=10"><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>104355</FONT></U></B></A><B><U></U></B><U></U><U></U> 
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 104355 by 
+    mkrehan@SANW-MKREHAN on 2007/06/15 16:18:10</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" 
+      color=#000000>grmShaderGroup::SetTexDict() now officially works again. The 
+      changes:</FONT> 
+      <UL>
+        <LI><FONT face="Times New Roman" color=#000000>It is no longer necessary 
+        for the new dictionary to contain textures in the same order as the 
+        first one. Instead, they are now matched by the hash code. Missing 
+        textures will be clearly identified by name.</FONT> 
+        <LI><FONT face="Times New Roman" color=#000000>I kept the check to 
+        require a texture dictionary to have the same number of textures as the 
+        other one. This is no longer necessary (see point #1), but having the 
+        check makes sure that dictionaries can be switched back and forth 
+        between.</FONT> 
+        <LI><FONT face="Times New Roman" color=#000000>The system now uses the 
+        new grcEffect::InstanceData system to switch textures since the previous 
+        one is obsolete and unused since WR202. (Thanks to Dave for pointing me 
+        to the InstanceData)<BR>appr/de</FONT> </LI></UL></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([104109]&nbsp; bin grcore grmodel)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Some cleanup and bugfixes: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Pulled geomlist caching (already disabled 
+      on GTA4) </FONT>
+      <LI><FONT face="Times New Roman">Pulled support for tangents 1-7 and 
+      binormals 1-7, they were never used (and our mesh format doesn't even 
+      support them). Saves some space in the FVF structure.</FONT><B> <FONT 
+      face="Times New Roman">Will require new .dcl files to be generated if they 
+      had binormals in them.</FONT></B><FONT face="Times New Roman"> </FONT>
+      <LI><FONT face="Times New Roman">grmGeometry no longer contains an fvf of 
+      its own, it just uses one from a vertex buffer it owns. </FONT>
+      <LI><FONT face="Times New Roman">Added support for a second vertex 
+      declarator in grmGeometry that is used during blendshapes; avoids an issue 
+      GTA4 ran into where the original declarator would be destroyed the first 
+      time you rendered with a blendshape, making it impossible to use the 
+      object again without a blendshape. </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([104406]&nbsp; grcore grmodel speedtree 
+  cloth grass)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Reworked interface to index buffers in 
+    preparation for compression support on PS3 (which will not allow runtime 
+    locking of data). Renamed Lock and LockReadOnly to LockRW and LockRO because 
+    the return type changed and I wanted to catch old old. </FONT>
+    <LI><FONT face="Times New Roman">There are no longer any get/set functions, 
+    the lock returns a u16* directly. I also dropped support for u32's, they're 
+    a waste of space. Grass code was using them before for some reason but still 
+    seems to run fine with u16's. </FONT>
+    <LI><FONT face="Times New Roman">Tested sample_drawable, resource 
+    compilation, and sample_wilderness on all three platforms. </FONT>
+    <LI><FONT face="Times New Roman">Side note -- got index data to go through 
+    the SPU successfully, turns out there was a timing issue on the first few 
+    frames of tha app I was able to work around. Need to keep an eye on it 
+    though. </FONT>
+    <LI><FONT face="Times New Roman">Resource formats have changed again. The 
+    index buffer class is now 16 bytes instead of 32 bytes and has some other 
+    cruft taken out.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">( [104646]&nbsp; sample_grcore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">New sample will take an arbitrary effect / 
+    technique and draw it fullscreen 10 times to test fragment performance. 
+    </FONT>
+    <LI><FONT face="Times New Roman">Unfortunately it exposes some weird bug in 
+    the xenon frame timer.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([104717]&nbsp; sample_grcore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Creates a grid in a vertex buffer for 
+    rendering. Can also control density and which channels are added. </FONT>
+    <LI><FONT face="Times New Roman">For rage_diffuse on PS3, running with 
+    -dense -small renders about 100k triangles ten times and shows that the 
+    vertex shader can be a bottleneck. </FONT>
+    <LI><FONT face="Times New Roman">With four attributes and an 18 cycle 
+    shader, gpu time was 6.52ms. By removing diffuse color from the inputs 
+    (hardcoding it to 1,1,1,1 in the vertex program) we drop to 4 attr/18 
+    cycles, and render time is 4.98ms. </FONT>
+    <LI><FONT face="Times New Roman">Next, I hacked in some code to use two 
+    half4's that store (x,y,z,s) and (nx,ny,nz,t) (16 bytes instead of 20). This 
+    required major shader surgery -- several vertex inputs that were float3's 
+    became float4's and I had to use .xyz modifiers to eliminate warnings. But 
+    it dropped the gpu time to 4.34ms. (it was 2 attrs, 19 cycles -- extra cycle 
+    to move the tex coord). </FONT>
+    <LI><FONT face="Times New Roman">As a final step, I removed an unnecessary 
+    normalize call and disabled interpolating the viewpos (saving an output, and 
+    lowering the shader to 15 cycles). This brought the gpu time down to 4.29ms. 
+    I tried reinstating the viewpos interp and it went back up to 2/16/4.34ms. 
+    </FONT>
+    <LI><FONT face="Times New Roman">Executive summary: Definitely remove 
+    attributes you don't need. It's also worth doing some measure of packing 
+    although rage doesn't currently provide non-hackful ways to do that. Once 
+    your attribute load and cycle count are in the same ballparrk, you get 
+    diminishing returns quickly.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([104903]&nbsp; grcore) Added 
+  ENABLE_RAGE_GCM_FIFO define (enabled). If you turn it off you also need to 
+  turn spu shader patching off. For diagnosing replay problems (didn't make any 
+  difference).</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Audio</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([104749]&nbsp; 
+  audwaveslotbuilder)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>A wave slot builder change 
+    that enables the savings that</FONT> <FONT face="Times New Roman">can be 
+    made by utilising the new scratch header wave slot, particularly for banks 
+    containing a large number of waves that are loaded individually, such as 
+    speech banks.</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Removed the clamp that ensured that a 
+      wave slot was guaranteed to fit the entirety of the largest associated 
+      wave bank header, as the full header is now loaded into the scratch header 
+      wave slot.</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman">NOTE: Please ensure that you only grab this 
+    changelist as a part of a full tagged release. Also ensure that you manage 
+    the sync of code and data that results from updating the runtime and tool 
+    code to include these streaming changes. It is advisable to force a full 
+    rebuild of all audio assets for all target platforms (using the 'rebuild' 
+    tag) when picking up this (and associated) changelists.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([104734]&nbsp; audiohardware)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/101641?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" color=#0000ff>101641</FONT></U></B><B></B></A><B></B> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 101641 by 
+    colin.entwistle@colinentwistle-dev on 2007/05/25 07:49:58</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added a FIFO system for 
+      servicing wave slot load requests and applied the restriction that only 
+      one slot can load data at a time. This prevents audio load requests 
+      filling up the pgStreamer command buffer, which should be the death of 
+      some nasty streaming asserts in GTA4.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>NOTE: This has proven 
+      stable through moderate local testing. Nonetheless, this changelist will 
+      not be integrated into HEAD until it has passed several days of QA in 
+      GTA4.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([104737]&nbsp; audiohardware)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/101988?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>101988</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 101988 by 
+    colin.entwistle@colinentwistle-dev on 2007/05/29 12:21:48</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Memory-saving changes to 
+      the loading of individual waves from wave banks and changes to the 
+      streaming sound and streaming wave slot that should support SPU-based 
+      sound updates on PS3.</FONT> 
+      <UL>
+        <LI><FONT face="Times New Roman" color=#000000>The wave bank header is 
+        now loaded into a special scratch header wave slot when loading an 
+        individual wave from a wave bank. This means that 'wave' slots no longer 
+        need to be sized to include the largest possible bank header (which 
+        could be huge with custom wave metadata and/or large seek tables on 
+        PS3), but instead are only as large as the largest associated wave (and 
+        metadata.)</FONT> 
+        <LI><FONT face="Times New Roman" color=#000000>The scratch header wave 
+        slot is auto-generated by the latest version of the wave slot 
+        builder.</FONT> 
+        <LI><FONT face="Times New Roman" color=#000000>The memory savings will 
+        be enabled within the wave slot builder in the next few days, after 
+        which point anyone using new data must have this runtime code in their 
+        executable to avoid a world of wave slot size asserts.</FONT> 
+        <LI><FONT face="Times New Roman" color=#000000>The streaming sound and 
+        streaming wave slot should now support SPU updates. Some unsafe 
+        operations that were being performed within the wave slot during the 
+        sound update are now flagged for actioning during the PPU wave slot 
+        update.</FONT> 
+        <LI><FONT face="Times New Roman" color=#000000>These streaming changes 
+        should be pretty self-containing for most simple streaming scenarios 
+        (those that do not involve virtual streaming), so no change to game code 
+        should be required to accomodate this changelist.</FONT> 
+        <LI><FONT face="Times New Roman" color=#000000>NOTE: These changes will 
+        be integrated into HEAD after thorough QA in GTA.</FONT> 
+      <BR></LI></UL></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([104175]&nbsp; physics)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Instituted a maximum depth that the push 
+    solver is allowed to try to resolve. That is half of the objects size, as 
+    determined roughly through its angular inertia. Beyond that depth, the push 
+    solver is not very good at actually bringing the object up out of 
+    penetration anyway. Instead, just shove the object out of penetration with a 
+    single non-turning push.</FONT> 
+    <LI><FONT face="Times New Roman">The most extreme case where we were asking 
+    the push solver to handle such large penetrations was with CCD. With this 
+    change, the resulting position of the object(s) is usually truly out of 
+    penetration.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([104148]&nbsp; physics) New feature, auto 
+  CCD. This activates CCD automatically whenever the relative velocity is bigger 
+  than half of the thickness of each object in the relative directions.</FONT> 
+  <LI><FONT face="Times New Roman">([104628]&nbsp; phbullet)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Enabled "EDGES_RESOLVE_ALONG_FACE_NORMAL" 
+    by default now. To mimic a situation reported in GTA, I set up a tester to 
+    slide a car-shaped bound along a seam between two different bounds (so there 
+    was no neighboring polygon information). Prior to enabling this, the 
+    car-shaped bound would catch on the exposed edge of the second polygon as it 
+    slid by, causing it either to pop or come to a stop. After enabling this, 
+    the car would slide smoothly past it. </FONT>
+    <LI><FONT face="Times New Roman">Note that enabling this #define will make 
+    it so that you won't get hard collisions with exposed edges of polygons any 
+    more, so perhaps it's debatable that it should be enabled by default in 
+    RAGE. Both MC4 and GTA seem to want this behavior, so maybe it's okay. It's 
+    possible that this problem completely goes away when CCD is in use on the 
+    bound in question so this issue should be be revisited again in the future. 
+    </FONT>
+    <LI><FONT face="Times New Roman">I additionally increased a tolerance 
+    slightly because I was able to find cases where a contact point should have 
+    been considered to be on an edge but it wasn't. </FONT>
+    <LI><FONT face="Times New Roman">These two changes combined (and not 
+    individually) got rid of the popping that would occur occasionally when a 
+    vehicle drove over the seam between two different polygonal bounds (I guess 
+    typically when a car slammed into the ground and bottomed out right over a 
+    seam).</FONT> 
+    <LI><FONT face="Times New Roman">Finally, I also added a few comments to 
+    explain what could be a potentially confusing (seeming) exclusion of the 
+    margin of one of the bounds.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([104633]&nbsp; fragment)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/104604?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>104604</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 104604 by 
+    mkrehan@SANW-MKREHAN on 2007/06/19 11:20:09</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Changed the fragment 
+      manager class so that it can be subclassed to allow managing a different 
+      class than fragTypeStub (however, the class must be derived from 
+      fragTypeStub).</FONT> 
+      <LI><B><FONT face="Times New Roman" color=#000000>API CHANGE</FONT></B> 
+      <UL>
+        <LI><FONT face="Times New Roman" color=#000000>Existing code does not 
+        need any modification. Internally, what used to be fragManager is now 
+        fragManagerBase. The base cannot be instantiated - this must be done by 
+        using the templatized, lightweight fragManagerTemplate. For backwards 
+        compatibility, "fragManager" is now simply a fragManagerTemplate (and it 
+        is still a class so it can be used in forward references).</FONT> 
+        <LI><FONT face="Times New Roman" color=#000000>FRAGMGR now points to 
+        fragManagerBase::GetFragManager().</FONT> 
+        <LI><FONT face="Times New Roman" color=#000000>If a game chooses to 
+        manage subclasses of fragTypeStub, it needs to create a 
+        fragManagerTemplate instead of fragManager. Also, GetType() and 
+        InitAsset() are now virtual and may be overridden. The API itself has 
+        not changed.</FONT> </LI></UL>
+      <LI><FONT face="Times New Roman" color=#000000>appr/ef</FONT> 
+  </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([104731]&nbsp; cylinder_small luxo) New Rage 
+  physics assets - a curved geometry cylinder with 2 vertices, and a Luxo object 
+  with the new cylinder as a composite part</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([104748]&nbsp; sample_physics) 
+  Made articulated physics demo objects set their total angular inertia long 
+  with their mass, so that radius estimates that the contact manager uses to 
+  compute excess pushes in collisions are not too small</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Particles</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([104408]&nbsp; ParticleEditor rmptfx 
+  exes)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">This submit requires new resources to be 
+    constructed!</FONT></B> 
+    <LI><FONT face="Times New Roman">System: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Bumped communication version to 3.16 
+      </FONT>
+      <LI><FONT face="Times New Roman">Added Zoom Min/Max as an emitter event 
+      level property </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman">changed emitinst::rndZoomLevel to u8 
+        table index from float </FONT></LI></UL>
+      <LI><FONT face="Times New Roman">Added ColorTint Min/Max as an emitter 
+      event level property </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman">added rnd table index to emitInst 
+        (alpha/color combined currently) </FONT></LI></UL>
+      <LI><FONT face="Times New Roman">Removed effect level property SizeScale 
+      </FONT>
+      <LI><FONT face="Times New Roman">Added effect level property ColorTintMax 
+      -taking the place of SizeScale (re: evo index) </FONT>
+      <LI><FONT face="Times New Roman">Adjusted effectrule and effectrulestd 
+      padding </FONT>
+      <LI><FONT face="Times New Roman">Removed DurationScalar and TimeScalar 
+      from ptxemitrule </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman">this data was never meant to be saved 
+        or used outside of the start call </FONT>
+        <LI><FONT face="Times New Roman">scalars now passed in via start call 
+        </FONT>
+        <LI><FONT face="Times New Roman">removed it from xml meta data </FONT>
+        <LI><FONT face="Times New Roman">removed it from being used in 
+        spawnpoints</FONT> 
+        <LI><FONT face="Times New Roman">(as it would store the scalar of the 
+        last inst started not the one being updated!) </FONT>
+        <LI><FONT face="Times New Roman">that value is already baked into the 
+        inst invlife </FONT></LI></UL>
+      <LI><FONT face="Times New Roman">Manager remembers the UpdateDeltaTime 
+      passed into update, for use with wind. </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman">we don't want playback rate to affect 
+        amount of wind influencing the particle </FONT></LI></UL>
+      <LI><FONT face="Times New Roman">Fixed spelling error in a ptxrule comment 
+      </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">Interface: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Bumped Communication Version to 3.16 
+      </FONT>
+      <LI><FONT face="Times New Roman">Added interface elements for event level 
+      Zoom and Color Min/max control </FONT>
+      <LI><FONT face="Times New Roman">New Interface Binary created</FONT> 
+    </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([104427]&nbsp; rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added ability to specify the Particle's 
+    DebugCamera to ZUp </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">defaults currently to Y up</FONT> 
+    </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([104555]&nbsp; rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added 2 command line arguments to 
+    FindPtxDeps.py: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">--excludetex=&lt;TEXLIST&gt; excludes all 
+      the textures in TEXLIST from making it into the final .texlist file. 
+      </FONT>
+      <LI><FONT face="Times New Roman">--excludemodel=&lt;MODLIST&gt; same as 
+      above with models instead of textures. </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman">(note that excluding a model will 
+        exclude the textures that model uses too) 
+</FONT></LI></UL></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([104573]&nbsp; rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">EmitterInst Sub frame sampling is on all 
+    the time. </FONT>
+    <LI><FONT face="Times New Roman">Added detection to strategically turn off 
+    sub frame sampling when not emitting particles </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">-this behaviour is preferred when within 
+      a longer looping effectrule </FONT>
+      <LI><FONT face="Times New Roman">-also opens up the ability to tune 
+      "lulls" in the spawn rates </FONT></LI></UL></LI></UL></LI></UL></BODY></HTML>

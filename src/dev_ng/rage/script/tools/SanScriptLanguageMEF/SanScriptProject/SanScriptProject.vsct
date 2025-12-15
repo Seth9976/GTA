@@ -1,0 +1,195 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<CommandTable xmlns="http://schemas.microsoft.com/VisualStudio/2005-10-18/CommandTable">
+  <Extern href="stdidcmd.h" mce_href="stdidcmd.h" />
+  <Extern href="vsshlids.h" mce_href="vsshlids.h" />
+  <Extern href="msobtnid.h" mce_href="msobtnid.h" />
+  
+  <Commands package="guidSanScriptProjectPkg">
+
+    <Menus>
+      <Menu guid="guidSanScriptProjectCmdSet" id="IncrediBuildMenu" priority="0x0000" type="Menu">
+        <Parent guid="guidSHLMainMenu" id="IDG_VS_BUILD_MISC" />
+        <Strings>
+          <CommandName>Incredibuild</CommandName>
+          <ButtonText>IncrediBuild</ButtonText>
+        </Strings>
+      </Menu>
+		<Menu guid="guidSanScriptMenuProjectCmdSet" id="SanScriptMenu" priority="0x0000" type="toolbar">
+			<Parent guid="guidSanScriptMenuProjectCmdSet" id="SanScriptMenu" />
+			<Strings>
+				<CommandName>SanScript</CommandName>
+				<ButtonText>SanScript</ButtonText>
+			</Strings>
+		</Menu>
+		<Menu guid="guidTopLevelMenuCmdSet"
+		id="TopLevelMenu" priority="0x700" type="Menu">
+			<Parent guid="guidSHLMainMenu"
+					id="IDG_VS_MM_TOOLSADDINS" />
+			<Strings>
+				<ButtonText>R* Tools</ButtonText>
+				<CommandName>R* Tools</CommandName>
+			</Strings>
+		</Menu>
+	</Menus>
+
+	  <Groups>
+		  <Group guid="guidSanScriptProjectCmdSet" id="IncrediBuildGroup" priority="0x1000">
+			  <Parent guid="guidSanScriptProjectCmdSet" id="IncrediBuildMenu" />
+		  </Group>
+		  <Group guid="guidSanScriptProjectCmdSet" id="IncrediBuildBuildGroup" priority="0x0600">
+			  <Parent guid="guidSanScriptProjectCmdSet" id="IncrediBuildMenu"/>
+		  </Group>
+		  <Group guid="guidSanScriptProjectCmdSet" id="IncrediBuildStopBuildGroup" priority="0x0700">
+			  <Parent guid="guidSanScriptProjectCmdSet" id="IncrediBuildMenu"/>
+		  </Group>
+		  <Group guid="guidSanScriptMenuProjectCmdSet" id="SanScriptMenuGroup" priority="0x0800">
+			  <Parent guid="guidSHLMainMenu" id="IDM_VS_MENU_TOOLS"/>
+		  </Group>
+		  <Group guid="guidSanScriptMenuProjectCmdSet" id="SanScriptCtxGroup" priority="0x600">
+			  <Parent guid="guidSHLMainMenu" id="IDM_VS_CTXT_CODEWIN"/>
+		  </Group>
+		  <Group guid="guidTopLevelMenuCmdSet" id="RStarMenuGroup" priority="0x0600">
+			  <Parent guid="guidTopLevelMenuCmdSet" id="TopLevelMenu"/>
+		  </Group>
+	  </Groups>
+
+    <Buttons>
+		<Button guid="guidSanScriptProjectCmdSet" id="cmdidBuildFile" priority="0x0000" type="Button">
+        <Parent guid="guidSHLMainMenu" id="IDG_VS_BUILD_MISC" />
+        <!--<Icon guid="guidIncrediBuildImages" id="build" />-->
+        <CommandFlag>DefaultInvisible</CommandFlag>
+        <CommandFlag>DynamicVisibility</CommandFlag>
+        <Strings>
+          <CommandName>cmdidBuildFile</CommandName>
+          <ButtonText>Build Current File</ButtonText>
+        </Strings>
+      </Button>
+      <Button guid="guidSanScriptProjectCmdSet" id="cmdidBuildFileForPreview" priority="0x0000" type="Button">
+        <Parent guid="guidSHLMainMenu" id="IDG_VS_BUILD_MISC" />
+        <!--<Icon guid="guidIncrediBuildImages" id="build" />-->
+        <CommandFlag>DefaultInvisible</CommandFlag>
+        <CommandFlag>DynamicVisibility</CommandFlag>
+        <Strings>
+          <CommandName>cmdidBuildFileForPreview</CommandName>
+          <ButtonText>Build Current File (for Preview)</ButtonText>
+        </Strings>
+      </Button>
+      <Button guid="guidSanScriptProjectCmdSet" id="cmdidBuildProject" priority="0x0101" type="Button">
+        <Parent guid="guidSanScriptProjectCmdSet" id="IncrediBuildBuildGroup" />
+        <Icon guid="guidIncrediBuildImages" id="build" />
+        <CommandFlag>DefaultInvisible</CommandFlag>
+        <CommandFlag>DynamicVisibility</CommandFlag>
+        <Strings>
+          <CommandName>cmdidBuildProject</CommandName>
+          <ButtonText>Build Project</ButtonText>
+        </Strings>
+      </Button>
+      <Button guid="guidSanScriptProjectCmdSet" id="cmdidRebuildProject" priority="0x0102" type="Button">
+        <Parent guid="guidSanScriptProjectCmdSet" id="IncrediBuildBuildGroup" />
+        <Icon guid="guidIncrediBuildImages" id="rebuild" />
+        <CommandFlag>DefaultInvisible</CommandFlag>
+        <CommandFlag>DynamicVisibility</CommandFlag>
+        <Strings>
+          <CommandName>cmdidRebuildProject</CommandName>
+          <ButtonText>Rebuild Project</ButtonText>
+        </Strings>
+      </Button>
+      <Button guid="guidSanScriptProjectCmdSet" id="cmdidCleanProject" priority="0x0103" type="Button">
+        <Parent guid="guidSanScriptProjectCmdSet" id="IncrediBuildBuildGroup" />
+        <Icon guid="guidIncrediBuildImages" id="clean" />
+        <CommandFlag>DefaultInvisible</CommandFlag>
+        <CommandFlag>DynamicVisibility</CommandFlag>
+        <Strings>
+          <CommandName>cmdidCleanProject</CommandName>
+          <ButtonText>Clean Project</ButtonText>
+        </Strings>
+      </Button>
+      <Button guid="guidSanScriptProjectCmdSet" id="cmdidStopBuild" priority="0x0200" type="Button">
+        <Parent guid="guidSanScriptProjectCmdSet" id="IncrediBuildStopBuildGroup" />
+        <Icon guid="guidIncrediBuildImages" id="stopbuild" />
+        <CommandFlag>DefaultInvisible</CommandFlag>
+        <CommandFlag>DynamicVisibility</CommandFlag>
+        <Strings>
+          <CommandName>cmdidStopBuild</CommandName>
+          <ButtonText>Stop Build</ButtonText>
+        </Strings>
+      </Button>
+		<Button guid="guidSanScriptMenuProjectCmdSet" id="cmdidOpenHeaderFile" priority="0x0000" type="Button">
+			<Parent guid="guidSanScriptMenuProjectCmdSet" id="SanScriptMenu" />
+			<!--<Icon guid="guidIncrediBuildImages" id="build" />-->
+			<CommandFlag>DefaultInvisible</CommandFlag>
+			<CommandFlag>DynamicVisibility</CommandFlag>
+			<Strings>
+				<CommandName>cmdidOpenHeaderFile</CommandName>
+				<ButtonText>Open Header File</ButtonText>
+			</Strings>
+		</Button>
+		<Button guid="guidTopLevelMenuCmdSet" id="cmdOpenFileInSolution" type="Button">
+			<Parent guid="guidTopLevelMenuCmdSet" id="RStarMenuGroup" />
+			<CommandFlag>DefaultDisabled</CommandFlag>
+			<Strings>
+				<ButtonText>Open File in Solution</ButtonText>
+				<CommandName>OpenFileInSolution</CommandName>
+			</Strings>
+		</Button>
+	</Buttons>
+
+    <Bitmaps>
+      <Bitmap guid="guidIncrediBuildImages" href="Resources\IncrediBuild.bmp" usedList="build, rebuild, clean, stopbuild" />
+    </Bitmaps>
+    
+  </Commands>
+
+	<CommandPlacements>
+		<CommandPlacement guid="guidSanScriptMenuProjectCmdSet" id="cmdidOpenHeaderFile" priority="0x100">
+			<Parent guid="guidSanScriptMenuProjectCmdSet" id="SanScriptCtxGroup" />
+		</CommandPlacement>
+	</CommandPlacements>
+
+	<KeyBindings>
+		<KeyBinding guid="guidTopLevelMenuCmdSet" id="cmdOpenFileInSolution"
+			key1="F" mod1="S A" editor="guidVSStd97" />
+	</KeyBindings>
+
+	<Symbols>
+    <!-- This is the package guid -->
+    <GuidSymbol name="guidSanScriptProjectPkg" value="{5ABE954E-8464-47C5-9502-7FDBC6F4021F}" />
+    <!-- This is the guid used to group the menu commands together -->
+    <GuidSymbol name="guidSanScriptProjectCmdSet" value="{EB9501FE-EB04-415B-B9D7-27C562C51A11}">
+      <!-- Menus -->
+      <IDSymbol name="IncrediBuildMenu" value="0x1100" />
+      <!-- Groups -->
+      <IDSymbol name="IncrediBuildGroup" value="0x1150" />
+      <IDSymbol name="IncrediBuildBuildGroup" value="0x1010" />
+      <IDSymbol name="IncrediBuildStopBuildGroup" value="0x1020" />
+      <!-- Commands -->
+      <IDSymbol name="cmdidBuildProject" value="0x0100" />
+      <IDSymbol name="cmdidRebuildProject" value="0x0101" />
+      <IDSymbol name="cmdidCleanProject" value="0x0102" />
+      <IDSymbol name="cmdidStopBuild" value="0x0200" />
+      <IDSymbol name="cmdidBuildFile" value="0x300" />
+      <IDSymbol name="cmdidBuildFileForPreview" value="0x301" />
+    </GuidSymbol>
+    <!-- This is the guid used for the icons -->
+    <GuidSymbol name="guidIncrediBuildImages" value="{6C1E87F5-0735-4E0A-AF5A-E1CA0ACCE9FE}" >
+      <IDSymbol name="build" value="1" />
+      <IDSymbol name="rebuild" value="2" />
+      <IDSymbol name="clean" value="3" />
+      <IDSymbol name="stopbuild" value="4" />
+    </GuidSymbol>
+
+	  <GuidSymbol name="guidSanScriptMenuProjectCmdSet" value="{3813439F-4765-4B27-87CD-A1CD48EFAC31}">
+		  <IDSymbol name="SanScriptMenu" value="0x1101" />
+		  <IDSymbol name="SanScriptMenuGroup" value="0x1110" />
+		  <IDSymbol name="SanScriptCtxGroup" value="0x1120" />
+		  <IDSymbol name="cmdidOpenHeaderFile" value="0x302" />
+	  </GuidSymbol>
+
+	  <GuidSymbol name="guidTopLevelMenuCmdSet" value="{77225ee9-0b83-403d-b576-16f04d0ac090}">
+		  <IDSymbol name="TopLevelMenu" value="0x1021" />
+		  <IDSymbol name="cmdOpenFileInSolution" value="0x1026" />
+		  <IDSymbol name="RStarMenuGroup" value="0x1022" />
+		  
+	  </GuidSymbol>
+  </Symbols>
+</CommandTable>

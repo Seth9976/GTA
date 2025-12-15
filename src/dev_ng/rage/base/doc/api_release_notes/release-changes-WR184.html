@@ -1,0 +1,428 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR184 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.2900.2912" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Michael Erickson<BR><B>Sent:</B> Thursday, July 06, 2006 7:48 
+PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> RAGE 
+- WR184 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P><FONT face="Times New Roman">RAGE users,</FONT> </P>
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the WR184 release of RAGE.&nbsp; 
+</FONT><BR><FONT face="Times New Roman" color=#000000>This list is intended to 
+capture changes that end-users of Rage should be aware of – e.g. changes to 
+</FONT><BR><FONT face="Times New Roman" color=#000000>API, functionality, module 
+structure, resource versions, command-lines, code semantics, supported 
+external</FONT><FONT face=Arial color=#0000ff size=2></FONT> <FONT 
+face="Times New Roman" color=#000000>tools, etc.&nbsp; </FONT></P>
+<P><FONT face=Tahoma 
+size=2>_____________________________________________<BR></FONT><BR><B><FONT 
+face=Arial color=#0000ff>Miscellaneous</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(build [important!])</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Significant change to genproj: When 
+    building the TESTERS vcproj files, we "manually" include FILES, CODEONLY, 
+    and HEADONLY into the vcproj file and intentionally *exclude* ARCHIVE from 
+    the final solution's project list.</FONT> 
+    <LI><FONT face="Times New Roman">Many people hate the "two vcproj files in 
+    the same directory" and try to get around it using RESOURCES (which now 
+    needs to be rolled back) and more importantly, version control integration 
+    was getting pissed off because it doesn't like more than one vcproj per 
+    directory being used in the same solution.</FONT> 
+    <LI><FONT face="Times New Roman">Note, however, that the archive's vcproj 
+    file is still created, so that layered sample code (like sample_grcore and 
+    sample_rmcore) will still work properly. The only difference is that the 
+    testers in the same directory also manually include the same files instead 
+    of depending on the separate vcproj file.</FONT> 
+    <LI><FONT face="Times New Roman">This doesn't support the Folder:filename 
+    method used by some libraries, but I don't expect it to be a problem in 
+    practice because mostl y only sample code has testers.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(build) Change to allow REX to grab the 
+  entity name from an attribute named "EntityName" rather than the REX node 
+  name. This modification is used by the GEO tools to export GEO data in a 
+  single pass.<BR>Updates to the 2005 project templates for Maya plugins.</FONT> 
+
+  <LI><FONT face="Times New Roman">(build)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added new libs type; RAGE_CR_LIBS</FONT> 
+    <LI><FONT face="Times New Roman">Currently includes all cr modules in base 
+    and suite (except crSkeleton, as that's a core lib). Will add motion 
+    families, style transfer and new cr libs (like clip) in the future.</FONT> 
+    </LI></UL>
+  <LI><FONT face="Times New Roman">(file)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Merged in Adam's CellFs code into the 
+    default local device since it seems to be the same interface HostFs uses 
+    externally (except without any mounting headaches, so InitClass isn't 
+    necessary here).</FONT> 
+    <LI><FONT face="Times New Roman">Also implemented GetAttributes, 
+    GetFileTime, and SetEndOfFile since they now have reasonable implementations 
+    available.</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Don't need hacky make_file_list.bat file 
+      for PS3 file enumeration any longer. GetAttributes and GetFileTime now 
+      work on PS3, although their matching Set... functions are still not 
+      available.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(build) New env variables 
+  EMBEDDEDLIBS_{WIN32,XENON,PSN} which allow you to specify platform-specific 
+  additional library files which are automatically propagated up to the final 
+  link stage when you use the project.</FONT> 
+  <LI><FONT face="Times New Roman">(bink) Use new "embedded libs" feature to 
+  make the correct bink library magically work without having to #pragma lib 
+  anything in. This avoids path issues for certain external projects, and also 
+  works properly on PS3! Thanks to Matthew P. @ Toronto for the 
+  suggestion.</FONT> <BR><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tester / samples / vewiers</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(rage\suite\tools\styletools\makestyle.sln) - 
+  See Tools</FONT> 
+  <LI><FONT 
+  face="Times New Roman">(suite\samples\sample_styletransfer\sample_styletransfer.sln) 
+  - See Tools</FONT> 
+  <LI><FONT face="Times New Roman">(suite\src\rageLevel\viewRageLevel.sln) - See 
+  Terrain</FONT> 
+  <LI><FONT face="Times New Roman">(sample_wilderness)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added rmportal portalsystems to 
+    sample_wilderness.</FONT> 
+    <LI><FONT face="Times New Roman">Put the list of portalsystem geos into the 
+    XML file like this:</FONT> 
+    <UL>
+      <LI><FONT 
+      face="Times New Roman">&lt;portalsystems&gt;<BR>&lt;Item&gt;saloonII&lt;/Item&gt;<BR>&lt;/portalsystems&gt;</FONT> 
+      </LI></UL>
+    <LI><FONT face="Times New Roman">Still a bit WIP because of some draw 
+    issues.</FONT> <BR><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tools</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(rage\suite\tools\styletools\makestyle.sln) 
+  New makestyle tool framework.</FONT> 
+  <LI><FONT 
+  face="Times New Roman">(suite\samples\sample_styletransfer\sample_styletransfer.sln) 
+  Added intial sample framework for testing style transfer.</FONT> 
+  <LI><FONT face="Times New Roman">(sample_styletransfer) Added mover support to 
+  sample_styletransfer.</FONT> 
+  <LI><FONT face="Times New Roman">(crstyletransfer) Added new style transfer 
+  module to suite.</FONT> 
+  <LI><FONT 
+  face="Times New Roman">(base\tools\rageGEODataSet/rageGEODataSet.sln) Initial 
+  commit of the GEO Data layer components.</FONT> 
+  <LI><FONT face="Times New Roman">(rageShaderMaya) Added a "-listglobals" 
+  command option to list all the available shader globals.</FONT> 
+<BR><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>ATL</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(atl)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Finished implementing the Remove method of 
+    atInUnionFind. Unfortunately, because of the structure of the tree used for 
+    the algorithm, removing an individual item has a 1/N chance of costing O(N) 
+    operations, where N is the size of the island the object is in. Lots more 
+    details and dire warnings are in the documentation for the class, read 
+    carefully if you are planning to Remove items from a union find object 
+    without Resetting first.</FONT> 
+    <LI><FONT face="Times New Roman">Also added a PrintTree debugging 
+    function.</FONT> <BR><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Graphics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(grcore)</FONT><B></B> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added several new functions for iterating 
+    over global variables; only defined on PC builds for now, intended for use 
+    by Maya/Max tools.</FONT><B></B> 
+    <UL>
+      <LI><FONT face="Times New Roman">// PURPOSE: Returns the number of global 
+      variables; only valid after call to ComputeDefaultGlobals<BR>static int 
+      GetGlobalVarCount();<BR><BR>// PURPOSE: Retrieves information about the 
+      specified global variable<BR>// PARAMS: idx - Variable index, between 0 
+      and GetGlobalVarCount-1<BR>// name - Pointer into static storage of the 
+      variable name<BR>// type - variable type<BR>static void 
+      GetGlobalVarDesc(int idx,const char *&amp;name,VarType 
+      &amp;type);<BR><BR>// PURPOSE: Looks up an annotation associated with the 
+      specified global variable<BR>// PARAMS: idx - Variable index, between 0 
+      and GetGlobalVarCount-1<BR>// name - Annotation name to look up<BR>// 
+      defaultValue - Default value to return if annotation wasn't found<BR>// 
+      RETURNS: Value associated with the annoation, or the default value if the 
+      annotation wasn't found.<BR>static const char 
+      *GetGlobalVarAnnotationData(int idx,const char *name,const char 
+      *defaultValue);<BR>static float GetGlobalVarAnnotationData(in t idx,const 
+      char *name,float defaultValue);<BR>static int 
+      GetGlobalVarAnnotationData(int idx,const char *name,int 
+      defaultValue);</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(grcore) added PIXBegin()/PixEnd() around the 
+  Bank widget drawing and Frame time drawing in grcSetup. This collects the 
+  dozens of stray BeginVertices calls for the character blits into nice clean 
+  groups in Pix.</FONT> 
+  <LI><FONT face="Times New Roman">(rmcore)</FONT><B> <FONT 
+  face="Times New Roman">Swapped order of "bucket" and "lod" parameters in the 
+  commandbuffer draw functions, they were inconsistent with the original 
+  API.</FONT></B><FONT face="Times New Roman"> Since they're both int 
+  parameters, unfixed code will silently break! I looked into switching both 
+  over to enumerants but it was a massive chance and command buffers aren't 
+  widely used yet.</FONT> 
+  <LI><FONT face="Times New Roman">(rmcore) API change 
+  (base\samples\sample_rmcore\sample_drawable.cpp)</FONT> 
+  <LI><FONT face="Times New Roman">(shaders)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Hooked up simplewatershader for bumps and 
+    reflection.</FONT> 
+    <LI><FONT face="Times New Roman">Calculated tangent space to modify normal 
+    properly.</FONT> 
+    <LI><FONT face="Times New Roman">Added foam texture fade-in.</FONT> 
+    <BR><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Parser</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(parCodegen) Added a cast to u32 after the 
+  pointer subtraction for 64bit compatibility.</FONT> <BR><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>RAG and Bank</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(ragTreeList, bank, ragCore, rag, 
+  sample_bank)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Intergrated GlacialTreeList control into 
+    Rag</FONT> 
+    <LI><FONT face="Times New Roman">See sample_bank for demonstration of 
+    usage</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(bank) Added methods allowing additions to 
+  groups after creation.</FONT> <BR><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Scripting</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(bank, scriptgui, ragTreeList, bin) Added 
+  drag/drop, copy/paste, and delete operations to ragTreeList. Essentially, 
+  those GUI events fire off a functor in the game code that you've specified. It 
+  is left up to the user to handle the operation in those functors. See 
+  scriptgui/debugger for working examples.</FONT> 
+  <LI><FONT face="Times New Roman">(bin, SanScriptParser, ragScriptEditor, 
+  ragScriptCompiler, ragComponent)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">ragScriptEditor: Added Post-Compile Command 
+    and Start Debug Command executions to a Project Compile whose files are all 
+    up to date.</FONT> 
+    <LI><FONT face="Times New Roman">ragScriptCompiler: Added Post-Compile 
+    Command execution to a Project Compile whose files are all up to 
+    date.</FONT> <BR><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>AI</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(sample_ai)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added a "place constraint" button to 
+    sample_navhiersearch.</FONT> 
+    <LI><FONT face="Times New Roman">At the moment, multi-volume constraints are 
+    not supported, so there's just one constraint box available. Pressing "up" 
+    on the d-pad when there's no active constraint box will activate it and move 
+    it to the camera's focal position. Pressing "up" on the d-pad again will 
+    remove the constraint.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(sample_ai)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">The navNavigationTestbed's 
+    navSampleObstacles can now be created as constraints (aka "inverted 
+    obstacles").</FONT> 
+    <LI><FONT face="Times New Roman">Added one constraint to the testbed, and to 
+    navTestSavedSearchState.</FONT> 
+    <LI><FONT face="Times New Roman">Added PlaceConstraint and ClearConstraint 
+    functions, for testbed client use.</FONT> 
+    <LI><FONT face="Times New Roman">navNavigationTestbed::Draw draws the 
+    constraint with one-quarter alpha, to allow visibility of what's inside 
+    it.</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Added PlaceConstraint and ClearConstraint 
+      functions, for testbed client use.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(ainavigation)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added navConstraintBox, which is an 
+    "inverse obstacle": an oriented bounding box, of which only the</FONT><B> 
+    <FONT face="Times New Roman">interior</FONT></B><FONT 
+    face="Times New Roman"> is considered navigable.</FONT> 
+    <LI><FONT face="Times New Roman">navConstraintBox is derived from 
+    navObstacleBox, and uses the same member data, but overrides several of its 
+    methods:</FONT> 
+    <LI><FONT face="Times New Roman">Its TestSphere and TestPolygon 
+    functionality return false only for spheres and polygons that are fully 
+    inside the box. This is not simply the same as negating the return value of 
+    the equivalent navObstacleBox functions, because calling these functions on 
+    a sphere or polygon that intersects with one or more of the faces of the box 
+    needs to return true for both navObstacleBox and navConstraintBox.</FONT> 
+    <LI><FONT face="Times New Roman">Its UpdateSubgrid function is identical to 
+    that of navObstacleBox, except that it uses MaskRasterizeConvexPolygon 
+    rather than RasterizeConvexPolygon. (Note that this is actually incorrect 
+    for boxes that are not fully upright: the rasterized area will be any point 
+    where a capsule of the actor's width and height can be inside of or touching 
+    the walls of the box. We probably only want to include the region where a 
+    capsule of the actor's width and height can be inside of the box</FONT><B> 
+    <FONT face="Times New Roman">without</FONT></B><FONT face="Times New Roman"> 
+    touching its walls.</FONT> 
+    <LI><FONT face="Times New Roman">Inverse obstacles are effectively infinte 
+    in size (the "obstacle" being omnipresent outside of the box); thus, it's 
+    always relevant to check whether they intersect any mesh polygons we expand. 
+    Added virtual navObstacle function IsAlwaysRelevant, to check this.</FONT> 
+    <LI><FONT face="Times New Roman">In the navObstacleManager, obstacles that 
+    are "always relevant" are kept in the m_ObstaclesNotInHash list, and are 
+    checked prior to checking the normal hashed obstacles in the functions 
+    PolygonHasObstacles, UpdateSubgridObstacles, and CullObstaclesSphere.</FONT> 
+    </LI></UL>
+  <LI><FONT face="Times New Roman">(ainavigation)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added function 
+    navSpaceSubgridChunk::MaskRasterizeConvexPolygon, which is based on 
+    RasterizeConvexPolygon, but differs in that it touches all and only those 
+    subgrid cells which are</FONT><B> <FONT 
+    face="Times New Roman">not</FONT></B><FONT face="Times New Roman"> covered 
+    by the scan-converted polygon.</FONT> 
+    <LI><FONT face="Times New Roman">This is for use in the initial 
+    implementation of an "inverse box obstacle", effectively a navigation 
+    constraint. It's a bit awkward, and may soon be replaced by having the 
+    rasterization process operate directly into a buffer, which can then be 
+    combined via bitwise operations with other buffers. For the moment, though, 
+    this is more direct and less risky.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(ainavigation) Added 
+  navSearchHierarchyGridWorld functions SetDrawMeshChunkNearCamera and 
+  SetDrawMeshChunkNearCameraDist, to allow client access to these tuning 
+  parameters.</FONT> 
+  <LI><FONT face="Times New Roman">(ainavigation, ainav)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">navActorCapabilities can now be told about 
+    a pre-existing (user-allocated) list of "personal obstacles." </FONT>
+    <LI><FONT face="Times New Roman">Navigation query handlers (currently, 
+    HandlePath, HandlePathRandom and HandleFindValidActorPos) will add these 
+    obstacles to the obstacle manager when query processing begins, and remove 
+    them when it ends.</FONT> 
+    <LI><FONT face="Times New Roman">Replaced the m_FlagMoving bool in 
+    navObstacle::State with a bitflag, and added flag manipulation functions 
+    SetObstacleStateFlag, SetAllObstacleStateFlags, MatchesAnyStateFlag and 
+    MatchesAllStateFlags. New flags are in a navObstacleFlags namespace: 
+    STATEFLAG_MOVING and STATEFLAG_PERSONAL.</FONT> 
+    <LI><FONT face="Times New Roman">Added 
+    navObstacleManager::AddPersonalObstacles, for query handlers to use to add 
+    personal obstacles (from the optional list in navActorCapabilities) to the 
+    manager when starting a query. This marks the added obstacles with 
+    STATEFLAG_PERSONAL.</FONT> 
+    <LI><FONT face="Times New Roman">Likewise, added 
+    navObstacleManager::RemovePersonalObstacles, for query handlers to use to 
+    remove personal obstac les from the manager when ending a query. Note that 
+    it removes all obstacles marked with STATEFLAG_PERSONAL (and then 
+    double-checks to see that all the obstacles listed in navActorCapabilities 
+    are not in the manager).</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(sample_ai)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added to sample_navquery a 
+    navConstraintBox, which is connected up to a query via a 
+    navActorCapabilities object, so that the query handler will add the 
+    constraint to the obstacle manager for the duration of query 
+    processing.</FONT> 
+    <LI><FONT face="Times New Roman">Whether to include m_ConstraintBox in the 
+    m_Capabilities list of personal obstacles can be toggled on or off with LUP 
+    (up on the directional pad).</FONT> 
+    <LI><FONT face="Times New Roman">Moved the PARAM definitions from 
+    testnavhiersearch.cpp to sample_navhiersearch.cpp, and brought them in via 
+    XPARAM.</FONT> <BR><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(phbound) Changed a "case" to a "default" so 
+  that the compiler can tell that some variables will always be initialized. 
+  This is a case of the compiler being smart, but not quite smart enough -- the 
+  switch statement already covered all possible values (I assume...) but there 
+  was no default case so the compiler thought there was still a way for some 
+  variables to be uninitialized</FONT> 
+  <LI><FONT face="Times New Roman">(articulated)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added muscle forces to prismatic joints, 
+    for use by suspensions on articulated vehicles</FONT> 
+    <LI><FONT face="Times New Roman">Documented all articulated joint 
+    muscle-related methods and parameters, and moved inline methods for Rage 
+    standards</FONT> 
+    <LI><FONT face="Times New Roman">Changed muscle torque debug drawing to 
+    separate angle-torques and speed-torques</FONT> 
+    <LI><FONT face="Times New Roman">Removed duplicate commented version of 
+    phJoint3Dof::ComputeAndApplyMuscleTorques</FONT> 
+    <LI><FONT face="Times New Roman">Removed unused ResponseToUnitImpulse from 
+    prismatic joints</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(physics level) Added polygon-sphere tests to 
+  physics level shape tests, so that probe/edge and sphere/point tests can share 
+  the same logic and loop over polygons</FONT> 
+  <LI><FONT face="Times New Roman">(sample_physics) Added yet another hotkey to 
+  the physics demo world. "R" now releases all pinned grabs (i.e. the sticky 
+  grabs that you get by clicking the mouse wheel down while grabbing).</FONT> 
+  <LI><FONT face="Times New Roman">(TestEdge) Added exit intersections for 
+  undirected edge tests on composite bounds</FONT> 
+  <LI><FONT face="Times New Roman">(sample_physics)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added a prismatic joint page to 
+    sample_articulated, with a dresser with sliding drawers and a wardrobe with 
+    sliding drawers inside hinged doors</FONT> 
+    <LI><FONT face="Times New Roman">Fixed some sample_physics headers</FONT> 
+    </LI></UL>
+  <LI><FONT face="Times New Roman">(phcore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added phSegment::Localize and Transform, to 
+    untransform and transform itself with a given matrix (the other Localize 
+    untransfoms only from another segment)</FONT> 
+    <LI><FONT face="Times New Roman">Added missing documentation for 
+    segments</FONT> 
+    <LI><FONT face="Times New Roman">Removed phSegment::IsVertical(), because it 
+    violates world-up neutrality and isn't used anywhere in Rage</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(physics level) Made physics level shape 
+  tests use the previous best intersection to get more quick rejects when only 
+  the best intersection is desired</FONT> 
+  <LI><FONT face="Times New Roman">(phbullet, RAGE_PH_LIBS)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Moved Bullet support from being in its own 
+    top level directory to being in a new base\src module, phbullet. Having 
+    something in base\src depend on something outside of there was not working 
+    very well to say the least. Since so many modules at the game level 
+    typically include one or more physics modules, it was not really possible 
+    the way it was to just "turn bullet on" to try it out. Even samples were a 
+    pain in the ass to test with Bullet the way it was before.</FONT> 
+    <LI><FONT face="Times New Roman">Bullet is still optional (via 
+    BULLET_COLLISION in bound.h), but the phbullet module will now be included 
+    automatically by RAGE_PH_LIBS as defined in setenvlibs.bat. The normal 
+    physics modules will still only depend on Bullet at link time if 
+    BULLET_COLLISION is turned on.</FONT> 
+    <LI><FONT face="Times New Roman">Rewizzed everything, since there are 
+    undoubtedly things that depend on RAGE_PH_LIBS in lots of different 
+    places.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(TestSphere) Added depth checks to sphere 
+  tests, so that only the deepest intersection is returned when there are 
+  multiple hits and only one intersection</FONT> 
+  <LI><FONT face="Times New Roman">(vehdyna)</FONT> 
+  <LI><FONT face="Times New Roman">Set the vehicle simulation to the target 
+  velocity: engine, transmission, wheels, etc. NOTE: Does not set input 
+  steering, throttle, etc.</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added void SetState(const Vector3&amp; 
+    velocity, const Vector3&amp; angVelocity)</FONT> <BR><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Terrain</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(mesh)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added new mshMesh::Concatenate() function 
+    for joining two meshes.</FONT> 
+    <LI><FONT face="Times New Roman">Added mshMaterial::AddVertex that takes an 
+    existing mshVertex and mshMaterial::ResetVerts that quickly resets the vert 
+    array.</FONT> 
+    <LI><FONT face="Times New Roman">Sped up mshVertex::operator= and 
+    mshPrimitive::RemoveDegenerates(), </FONT></LI></UL>
+  <LI><FONT 
+  face="Times New Roman">(suite\src\rageLevel\viewRageLevel.sln)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added a new library for deleing with 
+    streamable levels. This library is and will be in charge of cutting and 
+    sewing geometry upon arbitrary streaming boarders. It also contains a viewer 
+    application that allows the viewing of these assets.</FONT> 
+    <LI><FONT face="Times New Roman">Documentation will be added later to 
+    describe how to use this class. Current implementation is for use with MC4 
+    but it should be generic enough that other projects could use to generate 
+    streamable levels.</FONT> 
+    <LI><FONT face="Times New Roman">Future work in this library will include an 
+    LOD system.</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Animation</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(sample_motiontree)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Finally, a motion tree sample! Well, a very 
+    simple one anyway :)</FONT> 
+    <LI><FONT face="Times New Roman">It demonstrates how to play an animation 
+    using a motion tree, then on that animation looping, construct a mirrored 
+    blend between two animations and cross fade to that.</FONT> 
+    <LI><FONT face="Times New Roman">It's a very simple non-interative example 
+    that introduces basic direct manipulation of the tree.</FONT> 
+</LI></UL></LI></UL></BODY></HTML>

@@ -1,0 +1,29 @@
+<?xml version='1.0'?>
+<!-- 
+ 	File: %RS_TOOLSCONFIG%/automation/notifcations/AssetBuilderNotifications.xml
+ 	
+	Author: Luke Openshaw <luke.openshaw@rockstarnorth.com>
+ 	Date: 31 October 2012
+-->
+<recipients>
+	<branches>
+		<branch name="dev">
+			<emailrecipients>
+				<emailrecipient name="$owner" email="" rule="errors,warnings,completed"/>
+				<emailrecipient name="Tools" email="*Tools@rockstarnorth.com" rule="alerts,errors"/>		
+			</emailrecipients>	
+			<emailredirects>
+				<emailredirect redirectpattern="buildernorth@rockstarnorth.com" name="tools" email="*tools@rockstarnorth.com"></emailredirect>
+			</emailredirects>				
+		</branch>
+		<branch name="dev_ng">
+			<emailrecipients>		
+				<emailrecipient name="$owner" email="" rule="errors,warnings,completed"/>
+				<emailrecipient name="Tools" email="*Tools@rockstarnorth.com" rule="alerts,errors"/>		
+			</emailrecipients>
+			<emailredirects>
+				<emailredirect redirectpattern="buildernorth@rockstarnorth.com" name="tools" email="*tools@rockstarnorth.com"></emailredirect>
+			</emailredirects>				
+		</branch>
+	</branches>
+</recipients>

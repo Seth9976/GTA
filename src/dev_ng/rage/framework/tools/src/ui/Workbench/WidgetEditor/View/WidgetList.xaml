@@ -1,0 +1,73 @@
+﻿<UserControl x:Class="WidgetEditor.View.WidgetList"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ctrls="clr-namespace:RSG.Base.Windows.Controls;assembly=RSG.Base.Windows"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006">
+
+    <UserControl.Resources>
+        <ResourceDictionary Source="WidgetListResources.xaml" />
+    </UserControl.Resources>
+
+    
+    
+    <StackPanel VerticalAlignment="Top">
+        <!--    
+        <StackPanel.Style>
+            <Style TargetType="StackPanel">
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding IsExpanded}" Value="True">
+                        <Setter Property="Background">
+                            <Setter.Value>
+                                <LinearGradientBrush MappingMode="Absolute"  StartPoint="0,0" EndPoint="0,100" >
+                                    <GradientStop Color="Transparent" Offset="0.0"/>
+                                    <GradientStop Color="LightCyan" Offset="0.28"/>
+                                    <GradientStop Color="Transparent" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Setter.Value>
+                        </Setter>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </StackPanel.Style>
+        -->
+        
+        <Button 
+            HorizontalAlignment="Stretch"
+            Content="{Binding Path=Model.Path}" 
+            Style="{StaticResource WidgetListTitleStyle}"
+            Command="{Binding Path=ExpandCommand}"
+            />
+
+        <ItemsControl 
+            Margin="20 0 0 10"
+            ItemsSource="{Binding Path=Children}"
+            ItemTemplateSelector="{StaticResource dataTemplateSelector}"
+            Style="{StaticResource WidgetListStyle}"
+            MinHeight="100"
+            >
+        </ItemsControl>
+
+        <!-- 
+        <Label>Widgets table</Label>
+        <ListView 
+            ItemsSource="{Binding Path=Children}"
+            
+            >
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn 
+                        Header="Title"
+                        DisplayMemberBinding="{Binding Path=Title}"                        
+                        Width="Auto"/>
+                        
+                    <GridViewColumn 
+                        Header="Control" 
+                        CellTemplateSelector="{StaticResource dataTemplateSelector}"
+                        />
+                </GridView>
+            </ListView.View>
+        </ListView>
+-->
+    </StackPanel>    
+</UserControl>
+

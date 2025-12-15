@@ -1,0 +1,64 @@
+﻿<tasks xmlns:cb="urn:ccnet.config.builder">
+	<cb:scope logfile="$(log_dir)/$(ip_log_file).log">
+		<exec 	executable="ruby" 	                       
+			buildArgs="$(scripts_dir)\kill_process.rb --process_name=systrayrfs.exe"   
+			description="Killing SysTrayRfs"
+			abortOnFail="true"			
+			buildTimeoutSeconds="60" />
+
+		<exec 	executable="ruby" 	                       
+			buildArgs="$(scripts_dir)\ping.rb --ip_address=$(ip) --retries=10"   
+			description="Pinging devkit"
+			abortOnFail="true"			
+			buildTimeoutSeconds="60"/>
+
+		<exec 	executable="$(RS_TOOLSBIN)\systrayrfs.exe"          
+			buildArgs="-trusted"   
+			description="Starting up SysTrayRfs"
+			abortOnFail="true"
+			buildTimeoutSeconds="-1"/>
+
+		<exec 	executable="cmd.exe"          
+			buildArgs="/C mkdir $(log_dir)"   
+			description="Making log_dir"
+			abortOnFail="true"
+			buildTimeoutSeconds="-1"/>
+
+		<exec 	executable="cmd.exe" 	                       
+			buildArgs="/C copy /Y $(network_dir)\Builders\CruiseControl\live\codebuilder_$(game)_$(buildbranch)_xbox360_build_$(build_config)\builds\latest\game_xenon_$(build_config)*.* $(drive)\$(game)\build\$(buildbranch)\"   
+			description="copy binary from network"
+			abortOnFail="true"			
+			buildTimeoutSeconds="300" />
+
+		<exec 	executable="cmd.exe" 
+			buildArgs="/C dir $(drive)\$(game)\build\$(buildbranch)\game_xenon_$(build_config).xex"  
+			description="Checking XEX Exists"
+			abortOnFail="true"/>
+
+		<exec 	executable="cmd.exe"          
+			buildArgs="/C erase $(logfile)"   
+			description="Erase last log"
+			abortOnFail="false"
+			buildTimeoutSeconds="-1"/>		
+
+		<exec 	executable="cmd.exe"
+		      	buildArgs="/C copy $(drive)\$(game)\build\$(buildbranch)\xbox360\levels\tools_test\_tools_test.rpf $(drive)\$(game)\build\$(buildbranch)\xbox360\levels\tools_test\tools_test.rpf"
+			description="copy built temp files to filename"
+		    	abortOnFail="true"/>
+
+		<exec 	executable="$(RS_TOOLSBIN)\Devkit\Devkit.exe" 
+			buildArgs="-platform $(platform_short) -workingdir $(drive)\$(game)\build\$(buildbranch)// -exe game_xenon_$(build_config).xex -commandline &quot;-level=$(level) -logfile=$(logfile) $(standard_command_line) $(smoke_command_line)&quot; -duration $(duration) -deploydir xE:\$(game) -reboot 0 -ip $(ip)" baseDirectory="$(base_dir)"  
+			description="Smoking Game On Devkit"
+			buildTimeoutSeconds="3000"/>
+
+		<exec 	executable="ruby" 	                       
+			buildArgs="$(scripts_dir)\smoketest\spit_error.rb --filename=$(logfile)  $(errorsarenotfail)"   
+			description="Parsing Logfile And Spitting Errors"
+			buildTimeoutSeconds="500"/>
+
+		<exec 	executable="ruby" 	                       
+			buildArgs="$(scripts_dir)\kill_process.rb --process_name=systrayrfs.exe"  
+			description="Killing SysTrayRfs"
+			buildTimeoutSeconds="60"/>
+	</cb:scope>
+</tasks>

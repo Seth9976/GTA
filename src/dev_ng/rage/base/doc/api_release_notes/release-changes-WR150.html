@@ -1,0 +1,794 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE></TITLE>
+<META http-equiv=Content-Type content="text/html; charset=us-ascii">
+<META content="MSHTML 6.00.2900.2769" name=GENERATOR></HEAD>
+<BODY><B>Subject:</B> RAGE - WR150 API and other changes release notes<BR><!-- Converted from text/plain format --><FONT face=Arial 
+size=2></FONT>
+<DIV id=idOWAReplyText63524 dir=ltr><FONT face="Times New Roman">RAGE 
+users,</FONT> </DIV>
+<P><FONT face="Times New Roman">Below are notes regarding API and other 
+structural changes that are part of the WR150 release of RAGE.&nbsp; This list 
+is intended to capture </FONT><FONT face="Times New Roman" 
+color=#000080>c</FONT><FONT face="Times New Roman">hanges </FONT><FONT 
+face="Times New Roman">that end-users of Rage should be aware of &#8211; e.g. changes 
+to API, functionality, module structure, resource versions, command-lines, code 
+</FONT><FONT face="Times New Roman">semantics, supported external tools, 
+etc.</FONT></P>
+<P><FONT face=Tahoma 
+size=2>_____________________________________________<BR></FONT></P>
+<P><B><FONT face=Arial color=#0000ff>Miscellaneous</FONT></B> 
+<UL>
+  <UL>
+    <LI><FONT face="Times New Roman">(input) Pad support now recognizes the 
+    product name "XBOX 360 Controller For Windows" as a xenon gamepad 
+    type</FONT> 
+    <LI><FONT face="Times New Roman">(input) Changed ""XBOX 360 Controller For 
+    Windows" to "XBOX 360 For Windows (Controller)" (the original string was 
+    actually extracted from the device manager name instead of the game 
+    controller name)</FONT> 
+    <LI><FONT face="Times New Roman">(system) Roughed out new generic tracker 
+    object as discussed over email with various people. Removed previous tracker 
+    that wasn't heavily used but left a suitable dummy version of RageNew for 
+    now to avoid breaking code.</FONT><B></B> 
+    <UL>
+      <LI><FONT face="Times New Roman">In all but FINAL builds, RAGE_TRACKING is 
+      defined as nonzero. RAGE_TRACK is a macro which accepts a single id as a 
+      type name; if a tracker is active, this name will be pushed onto the 
+      stack: RAGE_TRACK(Something_I_Care_About). There is a new sysTracker 
+      virtual base class that can be fleshed out with any of several different 
+      options, this is just the groundwork so that we can start annotating the 
+      rage code itself.</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman">(file) Added virtual bool 
+    SetEndOfFile(fiHandle handle) const;</FONT> </LI></UL></UL>
+<P><B><FONT face=Arial color=#0000ff>Tester / samples / vewiers</FONT></B> </P>
+<UL>
+  <UL>
+    <LI><FONT 
+    face="Times New Roman">base\samples\sample_rmcore\sample_instance.sln - See 
+    Graphics</FONT> 
+    <LI><FONT face="Times New Roman" 
+    color=#000000>base\tools\rageColladaLocator/rageColladaLocator.sln - See 
+    Tools</FONT> <BR></LI></UL></UL>
+<P><B><FONT face=Arial color=#0000ff>Tools</FONT></B> 
+<UL>
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>(fx2cgtranslator) New 
+    exe</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Add float3x3 as a supported 
+      type.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>Implemented render state 
+      support in fx files on PS3. Sampler states there but not hooked up yet. 
+      Now on version 'cgx4'.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>Synched up all render and 
+      sampler states with the versions exposed in effect_typedefs.h. New version 
+      'cgx4' also supports sampler states in the effect file.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>Needs new AB assets 
+      (rage/assets/tune/shaders/lib/*) on PS3 at least.</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman" 
+    color=#000000>base\tools\rageColladaLocator/rageColladaLocator.sln - The 
+    first iteration of a simple Maya locator that can be used to view a collada 
+    file within a Maya scene.</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>(rageToolCommandCenter) Added 
+    the option to launch the simpleworld viewer</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>(prttools) </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>made some prtConvert 
+      functions static</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>enlarged FOV for occlusion 
+      and radiosity renderings\</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>added ability to save out 
+      index map to a texture for debug viewing</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>added the ability to make 
+      the direct lighting pass render fast (just render a solid color) to help 
+      debug radiosity rendering</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>occlusion direct lighting 
+      check turns off backface culling</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>added the ability to reload 
+      geometries for radiosity passes so that the direct lighting pass is used 
+      when rendering the radiosity pass (though this doesn't seem to be working 
+      for some reason)</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman" color=#000000>(rexRAGE, rexMayaRAGE) - 
+    Adding the property "CheckBoundVertexCounts" to the physics bound 
+    serializer. This property is defaulted to disabled, but when enabled this 
+    property will turn on error checking to ensure that the vertex count of 
+    polyhedron bounds is below the "MAX_NUM_VERTS" value defined in 
+    "phBound/boundPolyhedron.h"</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>(rexRAGE) - Print an error 
+    message when the user tries to export a geometry bound with &gt; 32 
+    vertices</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>(rexMax)</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added parameter to export 
+      texture maxscript function to limit texture size</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>Set standard texture size 
+      limit</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman" color=#000000>(rexMaxRage) Override texture 
+    export function so that we can resize textures on export</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>(rexMaxToGeneric) Added 
+    support for exporting user information tracks</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added export property for 
+      exporting octree grids</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>Set full path of export 
+      mesh so fragments get set up correctly</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>Export project data 
+      channels</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman" color=#000000>(rexMaxUtility) Added support 
+    for 2 sided materials</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>(rstMaxMtl) Added 2 sided 
+    material flag for rage shaders</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>(rstMaxMtl)</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added 2 sided 
+      material</FONT> <FONT face="Times New Roman">support in rage 
+      shaders</FONT><B></B><B></B> 
+      <LI><FONT face="Times New Roman">Don't start up the rage renderer 
+      subsystem if there is no preload.list file present</FONT><B></B><B></B> 
+      <BR></LI></UL></LI></UL></UL>
+<P><B><FONT face=Arial color=#0000ff>Vector</FONT></B> 
+<UL>
+  <UL>
+    <LI><FONT face="Times New Roman">Ron (vector) Added DeclareStruct, 
+    DECLARE_PLACE, and IMPLEMENT_PLACE to Matrix44</FONT><B></B><B></B> 
+  <BR></LI></UL></UL>
+<P><B><FONT face=Arial color=#0000ff>Graphics</FONT></B> 
+<UL>
+  <UL>
+    <LI><FONT face="Times New Roman">(grcore)</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Added two-parameter version of 
+      grcState::SetWorld. The specification has changed -- instead of passing 
+      down the world inverse, you pass down the world inverse transpose, which 
+      in many common cases, the original world matrix will suffice. In fact, the 
+      single-parameter version in the viewport code now makes this same 
+      assumption to avoid computing ANY inverse matrices on every SetWorld call. 
+      So WorldInverseTranspose is back from the dead, and WorldInverse and 
+      WorldViewInverse (neither of which had been used anywhere in Pong, RDR2, 
+      or Rage) are now eliminated, along with the global overhead and extra 
+      computations.<BR><BR>Note that if your shaders need the translation 
+      component of the WorldInverseTranspose to be correct (none of the rage 
+      shaders need it), or you have</FONT><B> <FONT 
+      face="Times New Roman">any</FONT></B><FONT face="Times New Roman"> sort of 
+      scale in your world matrix and you want lighting to be absolutely correct, 
+      you are</FONT><B> <FONT face="Times New Roman">now responsible for sending 
+      down the correct inverse transpose matrix yourself</FONT></B><FONT 
+      face="Times New Roman">. I suggest precomputin g it ahead of time for 
+      static objects.</FONT> 
+      <LI><B><FONT face="Times New Roman">I M P O R T A N T</FONT></B><BR><FONT 
+      face="Times New Roman">Note that if your shaders need the translation 
+      component of the WorldInverseTranspose to be correct (none of the rage 
+      shaders need it), or you have</FONT><B> <FONT 
+      face="Times New Roman">any</FONT></B><FONT face="Times New Roman"> sort of 
+      scale in your world matrix and you want lighting to be absolutely correct, 
+      you are</FONT><B> <FONT face="Times New Roman">now responsible for sending 
+      down the correct inverse transpose matrix yourself</FONT></B><FONT 
+      face="Times New Roman">. I suggest precomputing it ahead of time for 
+      static objects.</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman">(shaders)</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Rolled back most of the changes I made 
+      earlier this week -- only difference is that rtsProcessVertLighting still 
+      accepts a float3x3 instead to make it clear that we only need the rotation 
+      part of the matrix (which allows for significant optimizations elsewhere 
+      in the pipeline).</FONT> 
+      <LI><FONT face="Times New Roman">Resurrected gWorldInverseTranspose and 
+      killed of gWorldInverse and gWorldViewInverse, neither of which had been 
+      used anywhere in any SD project.</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman">(grcore) - Since neither WorldInverse nor 
+    WorldViewInverse were ever actually used anywhere, make having them simply 
+    exist be a non-fatal error to avoid migration headaches. (Before 
+    WorldInverseTranspose was definitely in active use and would have caused 
+    shader bugs if we simply ignored the problem). If you</FONT><B> <FONT 
+    face="Times New Roman">had</FONT></B><FONT face="Times New Roman"> been 
+    using them in your shaders, please heed the error!</FONT> 
+    <LI><FONT face="Times New Roman">(grcore) Added abstractions for the 
+    platform-dependent enumerants used by grcEffect::SetDefaultRenderState. In 
+    order to avoid an extra layer of translation these are platform-specific and 
+    we have compile-time assertions in place to make sure they remain correct. 
+    Still need to add sampler states.</FONT> 
+    <LI><FONT face="Times New Roman">(grcore) effect_values.h contains two new 
+    namespaces full of enumerants: rage::grcRSV (for render state values) and 
+    rage::grcSSV (for sample state values). They are named after the Direct3D 
+    equivalents, sans the D3D prefix on each name. Not all values are available 
+    on all platforms, although they are marked accordingly in the header. The 
+    intent is to allow you to use grcEffect::SetDefaultRender/SamperState 
+    effectively without having to include a platform header.</FONT> 
+    <LI><FONT face="Times New Roman">(grmodel) Clamp small weights to zero and 
+    renormalize the primary weight; avoids assertions from our Float16 class 
+    when very small weights get passed in.</FONT> 
+    <LI><FONT face="Times New Roman">(grcore) </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Removed DoSetWorld, now directly call 
+      grcViewport functions. Use new two-parameter version of 
+      grcViewport::SetWorldMtx for SetIdentity, which skips the inversion of the 
+      world matrix.</FONT> 
+      <LI><FONT face="Times New Roman">Added two-parameter version of 
+      SetWorldMtx for when you already know the world inverse matrix (ie 
+      identity case). Compute and store the world matrix in SetWorldMtx when 
+      necessary; now RegenerateDevice only copies matrices and doesn't do any 
+      new math on its own. Also saved a matrix inversion by noting that inv(AB) 
+      = inv(B)inv(A) and we already have the inverse of the view matrix and the 
+      inverse of the world matrix.</FONT> 
+      <LI><FONT face="Times New Roman">Removed a "detect identity matrix" hack I 
+      added a long time ago -- checking the matrix for identity is pretty slow 
+      and the rest of the code path has been substantially optimized since then. 
+      Higher-level code ought to explicitly call grcState::SetIdentity now 
+      anyway for best results when possible.</FONT> 
+      <LI><FONT face="Times New Roman">Currently we use FastInverseScaled to 
+      compute the inverse of the world matrix, which assumes at most uniform 
+      scale. Lighting may be affected for objects with a nonuniform 
+      scale.</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman">(grcore)</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Added a few variants of 
+      grcVertexBuffer::SetUV</FONT> 
+      <LI><FONT face="Times New Roman">Added grcVertexBuffer::SetDiffuse 
+      function</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman">(grlspshadowmap) Converted all matrix 
+    multiplications to the RAGE style. In other words I swaped the parameters to 
+    the matrix.Dot() function to do this.<BR>Additionally added right-handed 
+    functions to the utility class to follow RAGE's right-handed OpenGL like 
+    coordinate system.</FONT><B></B><B></B> 
+    <LI><FONT face="Times New Roman">(grpostfx) Set sm_instance = NULL as 
+    requested by R* Vienna</FONT> 
+    <LI><FONT face="Times New Roman">(grmodel)</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Added a boolean parameter to 
+      grmGeometry::GetVertexBuffer and grmGeometry::GetIndexBuffer to get the 
+      current drawing buffer when using double buffering.</FONT> 
+      <LI><FONT face="Times New Roman">Added grmGeometry::GetPrimitiveType and 
+      grmGeometry::GetPrimitiveCount functions</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman">(shaders) Added a rage_diffuse_instance 
+    shader for default instanced rendering.</FONT> 
+    <LI><FONT face="Times New Roman">(rmcore) Added rmcInstance class. This can 
+    be used for generic instanced rendering of an rmcDrawable. rmcInstance is 
+    derrived from rmcDrawable so provides all the functionality and api of the 
+    rmcDrawable while offering fast instanced rendering capabilities.</FONT> 
+    <LI><FONT face="Times New Roman">(rmcore) Added rmcInstance::Update 
+    function. This can be called to generate a list of visible instances to 
+    render. If this function is not called, a call to Draw or DrawSkinned will 
+    render all instances.</FONT> 
+    <LI><FONT 
+    face="Times New Roman">base\samples\sample_rmcore\sample_instance.sln - 
+    Added instanced rendering sample using the rmcInstance class.</FONT> 
+    <LI><FONT face="Times New Roman">(shaders, grcore) - Removed support for 
+    gWorldInverseTranspose to save the cost of computing it constantly. The 
+    shaders now just use gWorldInverse directly, and swap the parameters in the 
+    mul to implicitly transpose the result; in all cases we are really only 
+    using the upper 3x3 matrix anyway, to transform normals. The viewport code 
+    now issues a fatal abort if it finds a WorldInverseTranspose variable to 
+    help you track down any old code. The signature of rtsProcessVertLighting 
+    also changed for clarity, it specifically expects the float3x3 now.</FONT> 
+    <LI><FONT face="Times New Roman">(grmodel) Added fix so that -cheapshaders 
+    works properly. Finds the DiffuseTex, instead of just assuming it is the 
+    first shader parameter.</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Added new version of LoadSvaFile()</FONT> 
+      </LI></UL>
+    <LI><FONT face="Times New Roman">(grcore) Added GetLockPointer functions to 
+    return the lock pointer of both grcIndexBuffer and grcVertexBuffer.</FONT> 
+    <LI><FONT face="Times New Roman">(grspeedtree_rmDraw, 
+    sample_grspeedtree_rmDraw) Implemented Resourcing of speedtree 
+    objects</FONT> 
+    <LI><FONT face="Times New Roman">(rmworld) Increased the number of movables 
+    in the pool from 1500 to 5000, since I was seeing them run out in 
+    RDR2.</FONT> 
+    <LI><FONT face="Times New Roman">(grcore) Shutdown and recreate the dynamic 
+    vertex buffers used by blits and immediate mode rendering during alt-tab as 
+    well to avoid a hang when changing focus in fullscreen mode. (alt+enter to 
+    switch in and out of fullscreen mode was a different loop and already 
+    worked)</FONT><B></B><B></B> 
+    <LI><FONT face="Times New Roman">(grcore) Added render states SetDepthBias 
+    and SetSlopeScaleDepthBias. Both are useful for shadow mapping.</FONT> 
+    <LI><FONT face="Times New Roman">(grlspshadowmap, spatialdata)</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Changed 
+      LiSPSM::&lt;m_ShadowCasterPoints,m_ShadowReceiverPoints&gt; to be 
+      atArray&lt;&gt;s instead of std::vector&lt;&gt;s</FONT> 
+      <LI><FONT face="Times New Roman">Changed some instances of min() and max() 
+      to use the RAGE Min() and Max()</FONT> 
+      <LI><FONT face="Times New Roman">The spdAABB constructors now take 
+      atArray&lt;&gt; arguments instead of std::vector&lt;&gt; 
+      arguments</FONT><B></B> 
+      <LI><FONT face="Times New Roman">Some functions take references now 
+      instead of pointers</FONT><B></B> </LI></UL>
+    <LI><FONT face="Times New Roman">(grcore) -</FONT> <FONT 
+    face="Times New Roman">Added RAGE</FONT><FONT face="Times New Roman" 
+    color=#000000>_TRACK annotations to several code paths. Everything is 
+    grouped under "Graphics" and then specialized from there as necessary. 
+    Rearranged the five key matrices in the viewport to be stored contiguously 
+    so that a future optimization can transfer them all at once. Use CommitU 
+    instead of Commit in FXLite code (except on &lt;= 1838 XDK's) so that a 
+    future optimization can mark the matrices for manual update.</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>(grcore, shaders)</FONT> 
+    <FONT face="Times New Roman" color=#000000>On Xenon, put all five global 
+    render matrices into fixed registers and mark them as being row_major to 
+    avoid the transpose overhead on the CPU. In the viewport code (only on Xenon 
+    &gt; 1838), mark the render matrices for manual update, and download them 
+    with two batched SetVertex/PixelShaderConstant calls. CPU cost drops from 
+    40.3ms to 37.4ms for MC4 test case, GPU is negligibly faster as well.</FONT> 
+
+    <UL>
+      <LI><FONT face="Times New Roman">No visible changes, except you</FONT><B> 
+      <FONT face="Times New Roman">must</FONT></B><FONT face="Times New Roman"> 
+      update your global matrix definitions to be something like this: (the 
+      names are not important, but the semantics and register bindings 
+      are)<BR></FONT><BR><FONT face="Courier New" size=2>#if !__XENON<BR>shared 
+      float4x4 gWorld : World;<BR>shared float4x4 gWorldInverseTranspose : 
+      WorldInverseTranspose;<BR>shared float4x4 gWorldView : 
+      WorldView;<BR>shared float4x4 gWorldViewProj : 
+      WorldViewProjection;<BR>shared float4x4 gViewInverse : 
+      ViewInverse;<BR>#else<BR>#pragma pack_matrix(row_major)<BR>shared float4x4 
+      gWorld : World : register(c0);<BR>shared float4x4 gWorldInverseTranspose : 
+      WorldInverseTranspose : register(c4);<BR>shared float4x4 gWorldView : 
+      WorldView : register(c8);<BR>shared float4x4 gWorldViewProj : 
+      WorldViewProjection : register(c12);<BR>shared float4x4 gViewInverse : 
+      ViewInverse : register(c16);<BR>#pragma 
+      pack_matrix(column_major)<BR>#endif</FONT><B></B><B></B><B></B> 
+    <BR></LI></UL></LI></UL>
+  <P><B><FONT face=Arial color=#0000ff>Parser</FONT></B> 
+  <UL>
+    <LI><FONT face="Times New Roman">(parser) Added some notes for using 
+    template classes with the parser</FONT><B></B><B></B> <BR></LI></UL>
+  <P><B><FONT face=Arial color=#0000ff>RAG and Bank</FONT></B> 
+  <UL>
+    <LI><FONT face="Times New Roman">(rag) Added a new WidgetBinding class 
+    similar to a class </FONT><A 
+    href="http://www.codeproject.com/csharp/simpledatabinding.asp"><U><FONT 
+    face="Times New Roman" color=#0000ff>here</FONT></U></A><FONT 
+    face="Times New Roman">. This class has a static method Bind that creates a 
+    binding object. This object connects a widget property to an control 
+    property. Whenever the control's value changes, the widget gets updated and 
+    (potentially) vice versa. Right now the binding object's lifetime isn't 
+    being managed correctly.&nbsp; Also, FindWidgetsFromPath can now use "." to 
+    represent the current WidgetGroup.</FONT> 
+    <LI><FONT face="Times New Roman">(rag) </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">WidgetBinding now has two new public 
+      methods: ConnectEvents and DisconnectEvents. Use DisconnectEvents to 
+      remove a binding.</FONT> 
+      <LI><FONT face="Times New Roman">Added new class WidgetPage, that 
+      MainPtxWindow and EmitterProperties inherit from. It provides Bind 
+      functions that maintain a list of binding objects, and a RemoveBindings 
+      method to clear the list. Also has a SetLabel function for setting a label 
+      based on a WidgetSlider value.</FONT> 
+      <LI><FONT face="Times New Roman">Added hook-ups for ptx rule list and 
+      profiling information to EmitterProperties panel.</FONT> 
+      <LI><FONT face="Times New Roman">EmitterProperties and MainWindow now set 
+      the name of the tab in the DockControl that contains them.</FONT> 
+      <LI><FONT face="Times New Roman">WidgetBinding.Bind no longer does the 
+      FindFirstWidget... call, that's now done in WidgetPage.Bind</FONT> 
+</LI></UL>
+    <LI><FONT face="Times New Roman">(ragKeyframeEditor) </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Removed the Leave event handler from 
+      KeyframeCurveEditor to avoid a hang.</FONT> 
+      <LI><FONT face="Times New Roman">Added CurveValues property to 
+      KeyframeEditor. CurveValues is an ArrayList of ArrayLists of Vector2s. The 
+      outer ArrayList is the list of channels, and the inner is the list of 
+      keyframes for that channel.</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman">(ragKeyframeEditor) Added Widget and 
+    WidgetVisible classes for hooking the keyframe editor to rag.</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">The WidgetKeyframeEditor sends and 
+      recieves the same messages that the rmPtfxKeyframeWidget does. If there 
+      are more than 15 keyframes it'll use the partial update instead of the 
+      full update message.</FONT> 
+      <LI><FONT face="Times New Roman">There are also functions ConvertToFloat5 
+      and ConvertFromFloat5.</FONT> 
+      <LI><FONT face="Times New Roman">ConvertToFloat5 takes the list of curves 
+      from the curve editor and builds an array of float5s which contain the T 
+      value and the data from the four channels in the editor. If two channels 
+      have keys that are seperated in T by less than 0.01, the keys are snapped 
+      to the lower T value, so we create fewer key frames</FONT> 
+      <LI><FONT face="Times New Roman">ConvertFromFloat5 does the reverse 
+      process, it takes an array of float5s, builds a list of channels, and then 
+      removes unnecessary keys from those channels (a key is unnecessary if it 
+      has the same value as if you lerped between the prev and next 
+      key)</FONT><B></B> </LI></UL>
+    <LI><FONT face="Times New Roman">(rag) - Refactored the particle editor 
+    pages a bit. We no longer use WidgetViewForm, since it was misnamed and also 
+    unnecessary. WidgetPage now inherits from WidgetViewBase, instead of having 
+    WidgetViewForm inherit from WidgetViewBase and have a WidgetPage contained 
+    inside a WidgetViewForm. This should make creating new WidgetPage classes 
+    easier. Also removed sm_DockControl from the particle editor pages, since 
+    they now have an m_DockControl member. And changed uses of 
+    m_Application.BankPipe to some_approprite_widget.Pipe</FONT> 
+    <LI><FONT face="Times New Roman">(rag) -</FONT> <FONT 
+    face="Times New Roman">Added KeyframeEditor window, containing a keyframe 
+    editor widget and a Use System Time widget.</FONT><B></B> <BR></LI></UL></UL>
+<P><B><FONT face=Arial color=#0000ff>Scripting</FONT></B> 
+<UL>
+  <UL>
+    <LI><FONT face="Times New Roman">(bin, SanScriptParser) </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">INT_TO_ENUM will now show up in 
+      intellisense and be syntax highlighted in the scripting editor</FONT> 
+      <LI><FONT face="Times New Roman">randomState = INT_TO_ENUM(STATE, 
+      RANDOM_RANGE_INT(0, COUNT_OF(STATE)-1)).</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman">(scriptcompiler, script)</FONT> 
+    <LI><FONT face="Times New Roman">Added INT_TO_ENUM for orthogonality. Also 
+    made ENUM_TO_INT work on expressions and not just variables; both use a 
+    unary operator with a NOP opcode to perform the type conversion.</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Added INT_TO_ENUM. This is potentially 
+      dangerous but could be useful for serialization or something like 
+      this:</FONT> </LI></UL>
+    <P>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <FONT 
+    face="Times New Roman">ENUM randomState = INT_TO_ENUM(STATE, 
+    RANDOM_RANGE_INT(0, COUNT_OF(STATE)-1)).</FONT> </P>
+    <LI><FONT face="Times New Roman">(scriptcompiler, script) - Allow the 
+    COUNT_OF operator to be applied to an enumerant type.</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Given ENUM LETTERS A, B, C ENDENUM, 
+      COUNT_OF(LETTERS) will be 3. Strictly speaking the COUNT_OF is the value 
+      of the last member of the enumerant, plus one.</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman">(scriptcompiler, script) - Now that we have 
+    the ability to explicitly cast between enums and ints in either direction, I 
+    was able to tighten up the type-checking in SWITCH statements. Now the type 
+    of the SWITCH expression must match the type of each CASE expressions 
+    (either all integers, or all enumerants of the exact same type). The intent 
+    here is to avoid errors where you accidentally CASE an enumerant of the 
+    wrong type.</FONT> 
+    <LI><FONT face=Arial size=2>(scriptcompiler) -</FONT> <FONT 
+    face="Times New Roman">Support up to 128 break and case statements in a 
+    switch now, up from 32 before.</FONT> <BR></LI></UL></UL>
+<P><B><FONT face=Arial color=#0000ff>AI</FONT></B> 
+<UL>
+  <UL>
+    <LI><FONT face="Times New Roman">(tools/ainavigationbuild) Removed 
+    PARAM(props) and "bool useProps" in navMeshWorldBuilderApp::Init(), as well 
+    as navMeshWorldBuilder::AddBoundsForProps().</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Basically, none of this had an effect 
+      unless useProps=true, which was not the case for 'buildmeshworldapp', and 
+      our game uses the incremental mesh builder (and </FONT><FONT 
+      face="Times New Roman" color=#000000>an upcoming</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>Another solution for props) 
+      instead of navMeshWorldBuilderApp. This change works towards removing some 
+      unnecessary dependencies and makes it easier for me to make.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>Removed some #includes in 
+      'coversave.cpp' that are no longer needed because of the XML system 
+      switch, and made navBuildCoverSaveAiCover::Save() work also in non-__DEV 
+      builds. Before, it just printed a warning in that case because the 
+      underlying XML system didn't support saving from non-__DEV builds.</FONT> 
+      </LI></UL>
+    <LI><FONT face="Times New Roman">(aicore) Added 
+    grcState::SetCullMode(grccmNone) calls to various debug drawing functions 
+    used by AI so they draw as intended even if backface culling was enabled 
+    before. The old value is not preserved, but that's consistent with how these 
+    functions work in regards to other state values (depth, alpha, etc).</FONT> 
+    <LI><FONT face="Times New Roman">(tools/ainavigationbuild) Removed 
+    'ainavigationbuild/buildprop.[h/cpp]'. With my earlier changes to 
+    'buildmeshworldapp', it would no longer use it under any circumstances, and 
+    the incremental mesh builder doesn't use it either. I'm almost ready to 
+    commit a replacement for what the code was doing.</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">I also removed 'buildmeshworldapp' 
+      linking with 'xmldata' and 'idmgr' modules. It still needs some 
+      aGuidGeneral stuff from 'actor' which in turn technically depends on those 
+      modules, but it appears to link fine without it and hopefully we can 
+      remove the 'actor' dependency soon.</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman">(tools/ainavigationbuild) Added 
+    UpdateFromMatrix() and UpdateFromVector() functions to navBuildChecksum, and 
+    made use of those instead of doing something like this: 
+    UpdateFromBuffer((void*)&amp;vec, sizeof(vec)). I also added an 
+    UpdateFromFloat() while I was at it.</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Made navBuildSource derive from datBase. 
+      I was somehow thinking that it being PAR_PARSABLE would give it a virtual 
+      destructor, but it probably only adds a vtable pointer if it doesn't 
+      exist.</FONT> 
+      <LI><FONT face="Times New Roman">This fixes a bug in the incremental nav 
+      mesh builder that was probably introduced with VECTORIZED_PADDING, as it 
+      would include presumably uninitialized data in checksums causing 
+      differences (or rather, lack thereof) to not be properly detected, 
+      observed at least when path objects were involved.</FONT> 
+      <LI><FONT face="Times New Roman">Should fix various memory leaks in the 
+      incremental mesh builder, which I was probably thinking before came from 
+      inside 'rmworld' or 'fragment', and hopefully enable me to shut down 
+      cleanly, before there was some D3D refcount issue which I realize now was 
+      probably because fragTypes were not deleted properly.</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman">(ainav, ainavigation) Made 
+    navPathObjectLinkCache contain a navSpaceParameters* that goes with its 
+    navSpace*. This has to be set through navPathObjectLinkCache::Init() (there 
+    is no default value, but NULL is allowed). Made changes to 
+    navPathObjectManager to match.</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Updated navLevelGridWorld, 
+      navLevelHierarchical, and navSpacePathObjectsNeighborIterator to work with 
+      the new interface, passing in a navSpaceParameters* to 
+      navPathObjectLinkCache and navPathObjectManager functions.</FONT> 
+      <LI><FONT face="Times New Roman">These functions all take a new 
+      navSpaceParameters* 
+      argument:<BR>navPathObjectLinkCache::Init()<BR>navPathObjectManager::InitLinkCache()<BR>navPathObjectManager::ShutdownLinkCache()<BR>navPathObjectManager::GetLinkCache()<BR>This 
+      will typically be hidden to the end user.</FONT> 
+      <LI><FONT face="Times New Roman">Also, navPathObject subclasses that do 
+      node culling should consider calling the new function 
+      navPathObjectLinkCache::GetSpaceParameters() to access the parameters 
+      (actor size, hierarchy depth limit etc) originating from the user's 
+      queries.</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman" color=#000000>(tools/ainavtools) Split off 
+    parts of navBuildMeshPathObjects::RemoveReservedSpace() into a new function 
+    SetupExtrudedReservedSpaceToMesh(), and added some documentation to both of 
+    them.</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Made the nav mesh builder 
+      add the reserved space of path objects to (a copy of) the mesh containing 
+      the cell boundaries that prevent removal of disconnected regions. As a 
+      result, if a path object connects to a region of the mesh, that region 
+      will not be removed. This applies even if two otherwise disconnected 
+      regions are tiny (together smaller than the normal area threshold) but 
+      connect up to the path object, which is a relatively simple solution, but 
+      also reasonable - the presence of placed objects thus take precedence over 
+      an oftentimes quite arbitrary global threshold value.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>Note: this changes the 
+      output of the mesh building process if you're using path objects (beyond 
+      simple dynamic obstacles), so incremental meshes have to be fully rebuilt 
+      when this change is picked up.</FONT><B></B><B></B> 
+      <LI><FONT face="Times New Roman" color=#000000>In our game this fixes 
+      problems with doors having a tendency to create a small disconnected 
+      region of polygons in each room, which would sometimes be removed if 
+      smaller than the threshold with severe effects on pathfinding. It should 
+      not have effect for users that don't use path 
+      objects.</FONT><B></B><B></B> </LI></UL>
+    <LI><FONT face="Times New Roman">(</FONT><FONT face="Times New Roman" 
+    color=#000000>ainavigation) - navSpaceMeshSubgrid::Draw() now calls Setup() 
+    on the local navSpaceSubgrid it uses.</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>(aicover) </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added a note that 
+      bhCombatCoverLocationTypeCorner::m_CornerDirection is now saved out in the 
+      XML files as an int, with the old system it was stored as a string in the 
+      file so you didn't need to worry about making changes to the order or 
+      things like that.</FONT><B></B><B></B> 
+      <LI><FONT face="Times New Roman" color=#000000>Made the 
+      constructors</FONT> <FONT face="Times New Roman">of 
+      bhCombatCoverLocationTypeCorner and bhCombatCoverLocationTypePoint 
+      initialize all member variables. This used to be done from values 
+      specified in the XML templates, but after switching to the new XML system 
+      this wasn't happening anymore. I believe that all attributes were actually 
+      currently set by navBuildCoverSaveAiCover, with two exceptions: m_Height 
+      and m_SurfaceDistance in bhCombatCoverLocationTypeCorner. In our data 
+      files, these attributes seems to have gotten the value of 0 in most cases, 
+      but in some cases "1.#QNAN0" or "-1.#QNAN0" or arbitrary numbers. Not sure 
+      if the invalid numbers would be preserved when loading the data back in or 
+      if they would get set to 0 (or get new uninitialized values, 
+      even).</FONT><B></B><B></B> </LI></UL>
+    <LI><FONT face="Times New Roman">(aicover) Removed some files that don't 
+    belong in the 'aicover' module anymore:</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">XML templates - moved to AB, and not even 
+      needed anymore there either.</FONT><B></B><B></B> 
+      <LI><FONT face="Times New Roman">coversave.[h/cpp] - integrated in 
+      'ainavigationbuild/coversave.[h/cpp]'.</FONT><B></B><B></B> 
+    <BR></LI></UL></LI></UL></UL>
+<P><B><FONT face=Arial color=#0000ff>Resouring / Paging / Streaming</FONT></B> 
+<UL>
+  <UL>
+    <LI><FONT face="Times New Roman">(paging) - Disk cache now gets suspended in 
+    locked mode, so no other threads can resume it during 
+    streaming.</FONT><B></B><B></B> 
+    <LI><FONT face="Times New Roman">(paging) - Added another safe guard spew 
+    against when a cache operation is requested, but fiDiskCache has not been 
+    initialized.</FONT><B></B><B></B> <BR></LI></UL>
+  <P><B><FONT face=Arial color=#0000ff>Networking</FONT></B> 
+  <UL>
+    <LI><FONT face="Times New Roman">(netsynch) - New module to store network 
+    object synchronization layer that optionally sits on top of the core 
+    networking functionality.</FONT> <BR></LI></UL></UL>
+<P><B><FONT face=Arial color=#0000ff>Audio</FONT></B> 
+<UL>
+  <UL>
+    <LI><FONT face="Times New Roman">(audiocommand, audiodriver)</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Split out biquad filter modes and 
+      shelving filter modes into their own enums/string lists.</FONT> 
+      <LI><FONT face="Times New Roman">Added</FONT><B> <FONT 
+      face="Times New Roman">FILTER_MODE_NONE</FONT></B><FONT 
+      face="Times New Roman"> to the ShelvingFilterModes enum and added support 
+      for this mode to the effect. This is quite handy because when used as a 
+      mastering effect, this mode provides a final gain control over the entire 
+      mix (since the gain parameter is still applied) without running any 
+      filters or otherwise "coloring" the sound.</FONT> 
+      <LI><FONT face="Times New Roman">Removed:<BR></FONT><B><FONT 
+      face="Times New Roman">rage::FilterModes</FONT></B><FONT 
+      face="Times New Roman"> enum<BR></FONT><B><FONT 
+      face="Times New Roman">const char* rage::s_FilterModesStr[]</FONT></B> 
+      <LI><FONT face="Times New Roman">Added:<BR></FONT><B><FONT 
+      face="Times New Roman">rage::BiquadFilterModes</FONT></B><FONT 
+      face="Times New Roman"> enum<BR></FONT><B><FONT 
+      face="Times New Roman">rage::ShelvingFilterModes</FONT></B><FONT 
+      face="Times New Roman"> enum<BR></FONT><B><FONT 
+      face="Times New Roman">const char* 
+      rage::s_BiquadFilterModesStr[]</FONT></B><BR><B><FONT 
+      face="Times New Roman">const char* 
+      rage::s_ShelvingFilterModesStr[]</FONT></B> </LI></UL>
+    <LI><FONT face=Arial size=2>(audiodriver)</FONT> <FONT 
+    face="Times New Roman">Changed a few uses of XACTINDEX_INVALID to 
+    XACTVARIABLEINDEX_INVALID to be more correct. Doesn't change anything 
+    functionally since they're both the same value (0xFFFF).</FONT> 
+    <LI><FONT face="Times New Roman">(audiocommand, audiodriver)</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Added status displays for submix, global, 
+      and mastering effects to the audio debug drawing code. Displays a '.' for 
+      unused effects, a 'B' if the effect is being used but in bypass, or an 'A' 
+      if the effect is being used and is currently active.</FONT> 
+      <LI><FONT face="Times New Roman">Added 3 more !__FINAL fields to the 
+      sRageAudStatus struct for holding these fx statuses.</FONT> 
+      <LI><FONT face="Times New Roman">Added:</FONT><B> <FONT 
+      face="Times New Roman">rage::AudioFxStatus</FONT></B><FONT 
+      face="Times New Roman"> enum</FONT> <BR></LI></UL></LI></UL></UL>
+<P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> 
+<UL>
+  <UL>
+    <LI><FONT face="Times New Roman">(Click-to-select fragment tuning)</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">You can now select a fragment type for 
+      tuning by holding down the ALT key and clicking on it in the game window. 
+      You have to click Refresh List in the fragment widgets at least once after 
+      booting for it to work.&nbsp; Give it a try, and let me know if you have 
+      any problems!</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman">(box bounds) Made box-sphere impacts 
+    collide with the nearest box face when a capsule or sphere test returns a 
+    point inside the box bound</FONT> 
+    <LI><FONT face="Times New Roman">(fragment) </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">~fragType() now checks the value of 
+      m_Children before accessing m_Children[0].</FONT> 
+      <LI><FONT face="Times New Roman">Added an assert to ~fragType().</FONT> 
+      </LI></UL>
+    <LI><FONT face="Times New Roman">(fragment) navBuildSourceObjectPhysInst now 
+    checks phConfig::IsRefCountingEnabled(), as the procedure for properly 
+    releasing a phBound object unfortunately is different in that case.</FONT> 
+    <LI><FONT face="Times New Roman">(sample_physics) Added optional block feet 
+    to InitHuman in the physics samples, used by one body in sample_articulated 
+    (asset update required with this)</FONT> 
+    <LI><FONT face="Times New Roman">(fragment) Changed default breaking 
+    strength to 3, by request from Rob Hanson.</FONT> 
+    <LI><FONT face="Times New Roman">(rope - Added maximum displacement and 
+    speed changes for rope vertices in collisions, for more rope 
+    stability</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Added previous position and velocity to 
+      rope vertices</FONT> 
+      <LI><FONT face="Times New Roman">Added sleep to rope, with motion 
+      tolerances set to zero until tuning is done (no rope sleeping for 
+      now)</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman">(instance behavior) Added the colliding 
+    instance behavior as an argument to phInstBehavior::CollideObjects, so that 
+    colliding instance behaviors can allow the other to handle the 
+    collision</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Added IsForceField (liquid and 
+      explosions) to instance behaviors, so that rope and other instance 
+      behaviors can allow the force field to handle the collision</FONT> 
+      <LI><FONT face="Times New Roman">Stopped rope from handling collisions 
+      with force field instance behaviors</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman">(rope) Added a rope instance class, for 
+    applying forces to rope through the physics instance</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Made rope split applied forces between 
+      the two vertices on the rope edge, weighted by distance from the 
+      application point</FONT> 
+      <LI><FONT face="Times New Roman">Added an explosion manager to the first 
+      page in sample_rope, and lowered the swinging rope to be reached by 
+      explosions on the ground</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman">(fragment) Allowed types to add themselves 
+    to the tuning system without the tuning class's AddWidgets being called 
+    first.</FONT> 
+    <LI><FONT face="Times New Roman">(physics) 1. phConstraint::Update(): pass 
+    on impactData to calls to ActivateObjects() the impactData may be used by 
+    instances within the method.</FONT> 
+    <LI><FONT face="Times New Roman">(sample_articulated) Added self-collisions 
+    for feet in sample_articulated ragdolls</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Moved sample_articulated ankle joints to 
+      better positions</FONT> 
+      <LI><FONT face="Times New Roman">Added feet to the hanging ragdoll in 
+      sample_articulated</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman">(articulated) Made contacts try to match 
+    impacts with the same instance in both positions (self-collisions) both 
+    ways, instead of looking only in one order for the colliding parts</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Stopped articulated colliders from 
+      transforming self-collision impacts extra times when there are multiple 
+      self-collisions in the same frame</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman">(fragment, sample_fragment, viewfrag) 
+    Rewrote the fragment tuning type interface. Now, the list of types is kept 
+    sorted in a combo box instead of a large bank of groups. You have to click a 
+    button in the fragment widgets to refresh the sorted list, or if you are 
+    adding your own types you can call RefreshTypeList. When an item is selected 
+    from the list, its widgets open up below.</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Additionally, you can call Update on the 
+      fragment manager, which will search for a fragInst under the mouse cursor 
+      whenever the left mouse button is pressed while the left ALT key is held 
+      down. If it finds one, it activates that type's widgets.</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman">(artlua, art, nmutils, hsm, 
+    fragmentnm)</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Source code from NaturalMotion, 
+      integrated into RAGE build system. Includes fixes to all the NM samples to 
+      work with real NM projects instead of libs.</FONT> 
+      <LI><FONT face="Times New Roman">This version of the source code includes 
+      all the fixes that we worked on today while Simon and Harry were here, 
+      allowing fragmentnm to work completely as intended. A little more testing 
+      is needed before we advise everybody to jump in and start using it, but we 
+      fixed all the bugs we knew of before they got here.</FONT> 
+    <BR></LI></UL></LI></UL></UL>
+<P><B><FONT face=Arial color=#0000ff>Animation</FONT></B> 
+<UL>
+  <UL>
+    <LI><FONT face="Times New Roman">(cranimation) Spruced up the code with some 
+    documentation comments.</FONT><B></B> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>class crDofOpBoneBasic 
+      [ADDED]</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>class 
+      crDofOpBoneMultiWeight [ADDED]</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>class crDofOpBoneLegacy 
+      [ADDED]</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>struct 
+      crAnimFrame::SimpleDofOpData [DEPRECATED]</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman" color=#000000>(cranimation) Clarified 
+    terminology in crDofOpBoneMultiWeight, expanded comments a little (thanks to 
+    Charles Eubanks for feedback and testing).</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman" 
+      color=#000000>crDofOpBoneMultiWeight::GetNumWeights() [REMOVED</FONT> 
+      <LI><FONT face="Times New Roman" 
+      color=#000000>crDofOpBoneMultiWeight::GetNumWeightGroups() [ADDED]</FONT> 
+      </LI></UL>
+    <LI><FONT face="Times New Roman" color=#000000>(cranimation) Split out the 
+    frame callbacks from the crAnimFrame class, moved them to 
+    framecallbacks.cpp/.h. </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added two new callbacks, 
+      crDofOpBoneBasic (which provides a friendlier interface to a simple bone 
+      filtering/weighting system) and crDofOpBoneMultiWeight (which also 
+      provides a friendly</FONT> <FONT face="Times New Roman">interface to a 
+      filter suitable for partial body blending - it allows sets of bones to be 
+      controlled by different central weights).</FONT> 
+      <LI><FONT face="Times New Roman">Finally, crAnimFrame::SimpleDofOpData is 
+      replaced by crDofOpBoneLegacy. The old version will be removed from 
+      crAnimFrame before WR150 (it's kept in at the moment only to allow Pong to 
+      painlessly bump to these changes).</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman">(crbody) Split out much of the code in the 
+    crIKSolverGleicherLimb into a base class crIKSolverLimbBase to make it 
+    easier to create other limb solvers.</FONT> 
+    <LI><FONT face="Times New Roman">(crbody) Added new iterative ik limb 
+    solver.</FONT> 
+    <LI><FONT face="Times New Roman">(cranimation) Removed 
+    crAnimFrame::SimpleDofOpData.</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Please convert to using crDofOpBoneLegacy 
+      in cranimation/framecallbacks.h instead (or you may want to convert to 
+      some of the newer friendlier alternatives also found in 
+      framecallbacks).</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman">crAnimFrame::SimpleDofOpData [REMOVED] 
+    (switch to crDofOpBoneLegacy in framecallbacks.h instead)</FONT> 
+    <LI><FONT face="Times New Roman">(cranimation) Modified 
+    crAnimFrame::InterateNParallel to support weight correction on values 
+    returned by callbacks. (as requested by Gordon Yeoman, R*North).</FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Added assert to 
+      crAnimFrame::IterateNSerial to assert if fix weights and callbacks both 
+      requested - as technically this will return an incorrect response (will 
+      need to think about how to handle this more gracefully).</FONT> 
+      <LI><FONT face="Times New Roman">Started laying some [very] early ground 
+      work for frame signatures - a mechanism for optimizing operations between 
+      structurally identical frames. This is all disabled at the present.</FONT> 
+      <BR></LI></UL></LI></UL></UL>
+<P><B><FONT face=Arial color=#0000ff>Particles</FONT></B> 
+<UL>
+  <UL>
+    <LI><FONT face="Times New Roman">(rmptfx)- Added hookups for a rag keyframe 
+    editor widget.</FONT><B></B> 
+    <UL>
+      <LI><FONT face="Times New Roman">The keyframe widget responds to 4 
+      messages, a FULL_DATA message containing all of the keyframes, and a 
+      PARTIAL_DATA begin, middle, and end message for sending chunks of the 
+      keyframe data (if there were too many keys to fit in one 
+      bkRemotePacket)</FONT> </LI></UL></LI></UL></UL><BR></BODY></HTML>

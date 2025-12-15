@@ -1,0 +1,23 @@
+<!-- NOTE								-->
+<!-- ChangelistSkipThreshold  -1  = never skip. 			-->
+<!-- ChangelistSkipThreshold   0  = always skip. 			-->
+<!-- ChangelistSkipThreshold ~10 is probably a sensible value. 		-->
+
+
+<sourcecontrol xmlns:cb="urn:ccnet.config.builder" 
+	type="incremental_multi"
+	ChangelistSkipThreshold="0">
+
+		<sourceControls>				
+			<p4Incremental>				
+				<view>$(gamep4root)/assets/export/levels/$(game)/.../*.xml,$(gamep4root)/build/$(buildbranch)/.../*.ide,$(gamep4root)/build/$(buildbranch)/.../*.meta,$(gamep4root)/tools/bin/coding/xmlstarlet.exe,$(gamep4root)/tools/bin/mapexport/*.*,$(gamep4root)/tools/lib/util/enum_maker.rb</view>
+				<client>$(gamep4client)</client>
+				<port>$(gamep4port)</port>
+				<applyLabel>false</applyLabel>
+				<autoGetSource>true</autoGetSource>
+				<forceSync>false</forceSync>
+				<p4WebURLFormat>http://$(gamep4server):8080/@md=d&amp;cd=@/{0}?ac=10</p4WebURLFormat>
+			</p4Incremental>
+		</sourceControls>
+</sourcecontrol>
+

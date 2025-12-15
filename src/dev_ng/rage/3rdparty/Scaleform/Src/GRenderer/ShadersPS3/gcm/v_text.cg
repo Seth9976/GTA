@@ -1,0 +1,17 @@
+void main (
+    uniform float4x4 mvp,
+
+    float4 ipos : POSITION,
+    float2 itc0 : TEXCOORD0,
+    float4 icolor : COLOR0,
+
+    out float4 pos : POSITION,
+    out float4 color : COLOR0,
+    out float2 tc0 : TEXCOORD0)
+{
+    pos = mul (mvp, ipos);
+    tc0 = itc0;
+    color = icolor.abgr;
+}
+    
+    

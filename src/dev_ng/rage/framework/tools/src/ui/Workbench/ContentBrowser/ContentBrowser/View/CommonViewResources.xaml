@@ -1,0 +1,849 @@
+﻿<ResourceDictionary x:Class="ArbitraryNameToEliminateBogusGenericsError4"
+                    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:cvm="clr-namespace:ContentBrowser.ViewModel.CharacterViewModels"
+                    xmlns:gvm="clr-namespace:ContentBrowser.ViewModel.GridViewModels"
+                    xmlns:local="clr-namespace:ContentBrowser.View"
+                    xmlns:lvm="clr-namespace:ContentBrowser.ViewModel.LiveEditingViewModels"
+                    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                    xmlns:mvm3="clr-namespace:ContentBrowser.ViewModel.MapViewModels3"
+                    xmlns:pvm="clr-namespace:ContentBrowser.ViewModel.PerforceViewModels"
+                    xmlns:rvm="clr-namespace:ContentBrowser.ViewModel.ReportViewModels"
+                    xmlns:scm="clr-namespace:System.ComponentModel;assembly=WindowsBase"
+                    xmlns:vm="clr-namespace:ContentBrowser.ViewModel"
+                    xmlns:vvm="clr-namespace:ContentBrowser.ViewModel.VehicleViewModels"
+                    xmlns:wvm="clr-namespace:ContentBrowser.ViewModel.WeaponViewModels">
+
+    <!--
+        *******************************************************************************
+        ****                                   Images                                   ***
+        ********************************************************************************
+    -->
+    <BitmapImage x:Key="FolderOpen"
+                 UriSource="/ContentBrowser;component/Resources/Images/FolderOpen.png" />
+    <BitmapImage x:Key="FolderClosed"
+                 UriSource="/ContentBrowser;component/Resources/Images/FolderClosed.png" />
+    <BitmapImage x:Key="TextureMissing"
+                 UriSource="/ContentBrowser;component/Resources/Images/TextureMissing.png" />
+    <BitmapImage x:Key="AssetContainerFolder"
+                 UriSource="/ContentBrowser;component/Resources/Images/AssetContainerFolder.png" />
+    <BitmapImage x:Key="Report"
+                 UriSource="/ContentBrowser;component/Resources/Images/Report.png" />
+    <BitmapImage x:Key="Metadata"
+                 UriSource="/ContentBrowser;component/Resources/Images/Metadata.png" />
+    <BitmapImage x:Key="Vehicle"
+                 UriSource="/ContentBrowser;component/Resources/Images/Vehicle.png" />
+    <BitmapImage x:Key="Weapon"
+                 UriSource="/ContentBrowser;component/Resources/Images/Weapon.png" />
+    <BitmapImage x:Key="Character"
+                 UriSource="/ContentBrowser;component/Resources/Images/Character.png" />
+    <BitmapImage x:Key="MissingItem"
+                 UriSource="/ContentBrowser;component/Resources/Images/MissingItem.png" />
+    <BitmapImage x:Key="DefaultBrowserIcon"
+                 UriSource="/ContentBrowser;component/Resources/Images/DefaultBrowserIcon.png" />
+    <BitmapImage x:Key="ShowPreview"
+                 UriSource="/ContentBrowser;component/Resources/Images/ShowPreview.png" />
+    <BitmapImage x:Key="HidePreview"
+                 UriSource="/ContentBrowser;component/Resources/Images/HidePreview.png" />
+
+    <BitmapImage x:Key="LargeIcons"
+                 UriSource="/ContentBrowser;component/Resources/Images/LargeIcons.png" />
+    <BitmapImage x:Key="MediumIcons"
+                 UriSource="/ContentBrowser;component/Resources/Images/MediumIcons.png" />
+    <BitmapImage x:Key="SmallIcons"
+                 UriSource="/ContentBrowser;component/Resources/Images/SmallIcons.png" />
+    <BitmapImage x:Key="Details"
+                 UriSource="/ContentBrowser;component/Resources/Images/Details.png" />
+
+    <BitmapImage x:Key="DrawableArchetype"
+                 UriSource="/ContentBrowser;component/Resources/Images/drawable_archetype.png" />
+    <BitmapImage x:Key="DrawableEntity"
+                 UriSource="/ContentBrowser;component/Resources/Images/drawable_entity.png" />
+    <BitmapImage x:Key="FragmentArchetype"
+                 UriSource="/ContentBrowser;component/Resources/Images/fragment_archetype.png" />
+    <BitmapImage x:Key="FragmentEntity"
+                 UriSource="/ContentBrowser;component/Resources/Images/fragment_entity.png" />
+    <BitmapImage x:Key="InteriorArchetype"
+                 UriSource="/ContentBrowser;component/Resources/Images/interior_archetype.png" />
+    <BitmapImage x:Key="InteriorEntity"
+                 UriSource="/ContentBrowser;component/Resources/Images/interior_entity.png" />
+    <BitmapImage x:Key="StatedAnimArchetype"
+                 UriSource="/ContentBrowser;component/Resources/Images/stated_anim_archetype.png" />
+    <BitmapImage x:Key="StatedAnimEntity"
+                 UriSource="/ContentBrowser;component/Resources/Images/stated_anim_entity.png" />
+    <BitmapImage x:Key="Room"
+                 UriSource="/ContentBrowser;component/Resources/Images/room.png" />
+    <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+
+    <!--  Perforce Icons  -->
+    <BitmapImage x:Key="P4Workspace"
+                 UriSource="/ContentBrowser;component/Resources/Images/p4v_workspace.png" />
+    <BitmapImage x:Key="P4Depot"
+                 UriSource="/ContentBrowser;component/Resources/Images/p4v_depot.png" />
+
+    <ContextMenu x:Key="AssetContextMenu"
+                 ItemsSource="{Binding Commands}">
+        <ContextMenu.ItemContainerStyle>
+            <Style>
+                <Setter Property="MenuItem.Focusable"
+                        Value="False" />
+                <Setter Property="MenuItem.Header"
+                        Value="{Binding Header}" />
+                <!--  <Setter Property="MenuItem.InputGestureText" Value="{Binding KeyGesture, Converter={StaticResource InputGestureConverter}}" />  -->
+                <Setter Property="MenuItem.ItemsSource"
+                        Value="{Binding Items,
+                                        Mode=OneWay}" />
+                <Setter Property="MenuItem.IsCheckable"
+                        Value="{Binding IsCheckable}" />
+                <Setter Property="MenuItem.IsChecked"
+                        Value="{Binding IsChecked}" />
+                <Setter Property="MenuItem.Command"
+                        Value="{Binding}" />
+                <Setter Property="MenuItem.CommandParameter"
+                        Value="{Binding RelativeSource={RelativeSource Mode=FindAncestor,
+                                                                       AncestorType={x:Type ContextMenu}},
+                                        Path=PlacementTarget.Tag}" />
+                <Setter Property="MenuItem.IsSubmenuOpen"
+                        Value="{Binding IsSubmenuOpen}" />
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding IsSeparator}"
+                                 Value="true">
+                        <Setter Property="MenuItem.Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="{x:Type MenuItem}">
+                                    <Separator Style="{DynamicResource {x:Static MenuItem.SeparatorStyleKey}}" />
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding ImageValid}"
+                                 Value="True">
+                        <Setter Property="MenuItem.Icon"
+                                Value="{Binding Image,
+                                                Mode=OneWay}" />
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding IsDefault}"
+                                 Value="True">
+                        <Setter Property="MenuItem.FontWeight"
+                                Value="Bold" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </ContextMenu.ItemContainerStyle>
+    </ContextMenu>
+
+    <Style x:Key="GridViewModelDockStyle"
+           TargetType="{x:Type DockPanel}">
+        <Setter Property="ContextMenu"
+                Value="{StaticResource AssetContextMenu}" />
+        <Setter Property="Height"
+                Value="Auto" />
+        <Setter Property="HorizontalAlignment"
+                Value="Stretch" />
+        <Setter Property="Tag"
+                Value="{Binding RelativeSource={RelativeSource FindAncestor,
+                                                               AncestorType={x:Type ListBoxItem}},
+                                Path=Tag,
+                                Mode=OneWay,
+                                UpdateSourceTrigger=PropertyChanged}" />
+        <Setter Property="{x:Static local:DoubleClickCommand.DoubleClickCommandProperty}"
+                Value="{Binding DefaultCommand}" />
+        <Setter Property="{x:Static local:DoubleClickCommand.DoubleClickCommandParameterProperty}"
+                Value="{Binding RelativeSource={RelativeSource FindAncestor,
+                                                               AncestorType={x:Type ListBoxItem}},
+                                Path=Tag,
+                                Mode=OneWay,
+                                UpdateSourceTrigger=PropertyChanged}" />
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding Commands}"
+                         Value="{x:Null}">
+                <Setter Property="ContextMenu"
+                        Value="{x:Null}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Commands.Count}"
+                         Value="0">
+                <Setter Property="ContextMenu"
+                        Value="{x:Null}" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="AssetViewModelStackStyle"
+           TargetType="{x:Type StackPanel}">
+        <Setter Property="ContextMenu"
+                Value="{StaticResource AssetContextMenu}" />
+        <Setter Property="Tag"
+                Value="{Binding Model}" />
+        <Setter Property="Orientation"
+                Value="Horizontal" />
+        <Setter Property="Height"
+                Value="18" />
+        <Setter Property="{x:Static local:DoubleClickCommand.DoubleClickCommandProperty}"
+                Value="{Binding DefaultCommand}" />
+        <Setter Property="{x:Static local:DoubleClickCommand.DoubleClickCommandParameterProperty}"
+                Value="{Binding Model}" />
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding Commands}"
+                         Value="{x:Null}">
+                <Setter Property="ContextMenu"
+                        Value="{x:Null}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Commands.Count}"
+                         Value="0">
+                <Setter Property="ContextMenu"
+                        Value="{x:Null}" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <!--
+        ********************************************************************************
+        ****          Converter for Assets with Children (so they are sorter)            ***
+        *********************************************************************************
+    -->
+    <local:SortAssetViewModelConverter x:Key="SortAssetChildrenConverter" />
+
+    <!--
+        ********************************************************************************
+        ****                         AssetContainerViewModelBase                         ***
+        *********************************************************************************
+    -->
+    <HierarchicalDataTemplate DataType="{x:Type vm:ContainerViewModelBase}"
+                              ItemsSource="{Binding AssetChildren,
+                                                    Converter={StaticResource SortAssetChildrenConverter}}">
+        <StackPanel Style="{StaticResource AssetViewModelStackStyle}">
+            <Image>
+                <Image.Style>
+                    <Style TargetType="{x:Type Image}">
+                        <Setter Property="VerticalAlignment"
+                                Value="Center" />
+                        <Setter Property="Height"
+                                Value="16" />
+                        <Setter Property="Width"
+                                Value="16" />
+                        <Setter Property="Source"
+                                Value="{StaticResource FolderClosed}" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsExpanded}"
+                                         Value="True">
+                                <Setter Property="Source"
+                                        Value="{StaticResource FolderOpen}" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Image.Style>
+            </Image>
+            <TextBlock Margin="2,0,0,0"
+                       VerticalAlignment="Center">
+                <TextBlock.Text>
+                    <Binding FallbackValue="Unknown Level"
+                             Path="Name" />
+                </TextBlock.Text>
+            </TextBlock>
+        </StackPanel>
+    </HierarchicalDataTemplate>
+
+    <!--
+        ********************************************************************************
+        ****                       FileAssetContainerViewModelBase                       ***
+        *********************************************************************************
+    -->
+    <HierarchicalDataTemplate DataType="{x:Type vm:FileAssetContainerViewModelBase}"
+                              ItemsSource="{Binding AssetChildren,
+                                                    Converter={StaticResource SortAssetChildrenConverter}}">
+        <StackPanel Style="{StaticResource AssetViewModelStackStyle}">
+            <TextBlock Margin="0,0,0,0"
+                       VerticalAlignment="Center">
+                <TextBlock.Text>
+                    <MultiBinding StringFormat="{}{0}">
+                        <Binding FallbackValue="Unknown Level"
+                                 Path="Name" />
+                    </MultiBinding>
+                </TextBlock.Text>
+            </TextBlock>
+        </StackPanel>
+    </HierarchicalDataTemplate>
+
+    <!--
+        ********************************************************************************
+        ****                             AssetViewModelBase                             ****
+        *********************************************************************************
+    -->
+    <DataTemplate DataType="{x:Type vm:AssetViewModelBase}">
+        <StackPanel Style="{StaticResource AssetViewModelStackStyle}">
+            <TextBlock Margin="0,0,0,0"
+                       VerticalAlignment="Center">
+                <TextBlock.Text>
+                    <Binding FallbackValue="Unknown Dummy Asset"
+                             Path="Name" />
+                </TextBlock.Text>
+            </TextBlock>
+        </StackPanel>
+    </DataTemplate>
+
+    <!--
+        ********************************************************************************
+        ****                           FileAssetViewModelBase                           ****
+        *********************************************************************************
+    -->
+    <DataTemplate DataType="{x:Type vm:FileAssetViewModelBase}">
+        <StackPanel Style="{StaticResource AssetViewModelStackStyle}">
+            <TextBlock Margin="0,0,0,0"
+                       VerticalAlignment="Center">
+                <TextBlock.Text>
+                    <Binding FallbackValue="Unknown Dummy Asset"
+                             Path="Name" />
+                </TextBlock.Text>
+            </TextBlock>
+        </StackPanel>
+    </DataTemplate>
+
+    <!--
+        ********************************************************************************
+        ****                              TextureViewModel                              ****
+        *********************************************************************************
+    -->
+    <DataTemplate DataType="{x:Type mvm3:TextureViewModel}">
+        <StackPanel Style="{StaticResource AssetViewModelStackStyle}">
+            <Image Width="16"
+                   Height="16"
+                   VerticalAlignment="Center"
+                   Source="{Binding Filename,
+                                    TargetNullValue={StaticResource TextureMissing},
+                                    IsAsync=False}" />
+            <TextBlock Margin="2,0,0,0"
+                       VerticalAlignment="Center">
+                <TextBlock.Text>
+                    <Binding FallbackValue="Unknown Dummy Asset"
+                             Path="Name" />
+                </TextBlock.Text>
+            </TextBlock>
+        </StackPanel>
+    </DataTemplate>
+
+    <!--
+        ********************************************************************************
+        ****                           DummyAssetViewModelBase                           ***
+        *********************************************************************************
+    -->
+    <DataTemplate DataType="{x:Type vm:AssetDummyViewModel}">
+        <StackPanel Style="{StaticResource AssetViewModelStackStyle}">
+            <TextBlock Margin="0,0,0,0"
+                       VerticalAlignment="Center">
+                <TextBlock.Text>
+                    <Binding FallbackValue="Unknown Dummy Asset"
+                             Path="Name" />
+                </TextBlock.Text>
+            </TextBlock>
+        </StackPanel>
+    </DataTemplate>
+
+    <!--
+        *******************************************************************************
+        ****                              LevelViewModel                                ***
+        ********************************************************************************
+    -->
+    <DataTemplate x:Key="DropDownLevelTemplate"
+                  DataType="vm:LevelViewModels.LevelViewModel">
+        <StackPanel Style="{StaticResource AssetViewModelStackStyle}">
+            <TextBlock>
+                <TextBlock.Text>
+                    <Binding FallbackValue="Unknown Level"
+                             Path="Name" />
+                </TextBlock.Text>
+            </TextBlock>
+        </StackPanel>
+    </DataTemplate>
+
+    <!--
+        ********************************************************************************
+        ****                              GridViewModelBase                              ***
+        *********************************************************************************
+    -->
+    <DataTemplate DataType="{x:Type gvm:GridViewModelBase}">
+        <DockPanel Style="{StaticResource GridViewModelDockStyle}">
+            <Image DockPanel.Dock="Bottom"
+                   Source="{StaticResource AssetContainerFolder}" />
+        </DockPanel>
+    </DataTemplate>
+
+    <!--
+        ********************************************************************************
+        ****                       AssetContainerGridViewModelBase                       ***
+        *********************************************************************************
+    -->
+    <DataTemplate DataType="{x:Type gvm:AssetContainerGridViewModel}">
+        <DockPanel Style="{StaticResource GridViewModelDockStyle}">
+            <Image DockPanel.Dock="Bottom"
+                   Source="{StaticResource AssetContainerFolder}" />
+        </DockPanel>
+        <!--  </Border>  -->
+    </DataTemplate>
+
+    <!--
+        ********************************************************************************
+        ****                      DummyAssetContainerGridViewModel                      ****
+        *********************************************************************************
+    -->
+    <DataTemplate DataType="{x:Type gvm:DummyAssetContainerGridViewModel}">
+        <DockPanel Style="{StaticResource GridViewModelDockStyle}">
+            <Image DockPanel.Dock="Bottom"
+                   Source="{StaticResource AssetContainerFolder}" />
+        </DockPanel>
+    </DataTemplate>
+
+    <!--
+        ********************************************************************************
+        ****                            TextureGridViewModel                             ***
+        *********************************************************************************
+    -->
+    <DataTemplate DataType="{x:Type gvm:TextureGridViewModel}">
+        <DockPanel Style="{StaticResource GridViewModelDockStyle}">
+            <Image VerticalAlignment="Bottom"
+                   RenderOptions.CacheInvalidationThresholdMaximum="2.0"
+                   RenderOptions.CachingHint="Cache"
+                   Source="{Binding Filename,
+                                    IsAsync=False,
+                                    TargetNullValue={StaticResource MissingItem},
+                                    FallbackValue={StaticResource MissingItem}}" />
+        </DockPanel>
+    </DataTemplate>
+
+    <!--
+        ********************************************************************************
+        ****                            ReportViewModel                                  ***
+        *********************************************************************************
+    -->
+    <DataTemplate DataType="{x:Type rvm:ReportViewModel}">
+        <StackPanel Style="{StaticResource AssetViewModelStackStyle}">
+            <Image Width="16"
+                   Height="16"
+                   Source="{StaticResource Report}" />
+            <TextBlock Text="{Binding Name}" />
+        </StackPanel>
+    </DataTemplate>
+
+    <!--
+        ********************************************************************************
+        ****                            ReportGridViewModel                              ***
+        *********************************************************************************
+    -->
+    <DataTemplate DataType="{x:Type rvm:ReportGridViewModel}">
+        <DockPanel Style="{StaticResource GridViewModelDockStyle}">
+            <Image Source="{StaticResource Report}" />
+        </DockPanel>
+    </DataTemplate>
+
+    <!--
+        ********************************************************************************
+        ****                            ObjectServiceViewModel                           ***
+        *********************************************************************************
+    -->
+    <DataTemplate DataType="{x:Type lvm:ObjectServiceViewModel}">
+        <StackPanel Style="{StaticResource AssetViewModelStackStyle}">
+            <Image Width="16"
+                   Height="16"
+                   Source="{StaticResource Metadata}" />
+            <TextBlock Text="{Binding Name}" />
+        </StackPanel>
+    </DataTemplate>
+
+    <!--
+        ********************************************************************************
+        ****                            ObjectServiceGridViewModel                       ***
+        *********************************************************************************
+    -->
+    <DataTemplate DataType="{x:Type lvm:ObjectServiceGridViewModel}">
+        <DockPanel Style="{StaticResource GridViewModelDockStyle}">
+            <Image Source="{StaticResource Metadata}" />
+        </DockPanel>
+    </DataTemplate>
+
+    <!--
+        ********************************************************************************
+        ****                            CharacterViewModel                                 ***
+        *********************************************************************************
+    -->
+    <HierarchicalDataTemplate DataType="{x:Type cvm:CharacterViewModel}"
+                              ItemsSource="{Binding AssetChildren,
+                                                    Converter={StaticResource SortAssetChildrenConverter}}">
+        <StackPanel Style="{StaticResource AssetViewModelStackStyle}">
+            <Image Source="{StaticResource Character}" />
+            <TextBlock Margin="0,0,0,0"
+                       VerticalAlignment="Center">
+                <TextBlock.Text>
+                    <Binding FallbackValue="Unknown Character Asset"
+                             Path="Name" />
+                </TextBlock.Text>
+            </TextBlock>
+        </StackPanel>
+    </HierarchicalDataTemplate>
+
+    <!--
+        ********************************************************************************
+        ****                            CharacterGridViewModel                           ***
+        *********************************************************************************
+    -->
+    <DataTemplate DataType="{x:Type cvm:CharacterGridViewModel}">
+        <DockPanel Style="{StaticResource GridViewModelDockStyle}">
+            <Image VerticalAlignment="Bottom"
+                   Source="{Binding RenderFilename,
+                                    IsAsync=False,
+                                    TargetNullValue={StaticResource MissingItem},
+                                    FallbackValue={StaticResource MissingItem}}" />
+        </DockPanel>
+    </DataTemplate>
+
+    <!--
+        ********************************************************************************
+        ****                            VehicleViewModel                                 ***
+        *********************************************************************************
+    -->
+    <HierarchicalDataTemplate DataType="{x:Type vvm:VehicleViewModel}"
+                              ItemsSource="{Binding AssetChildren,
+                                                    Converter={StaticResource SortAssetChildrenConverter}}">
+        <StackPanel Style="{StaticResource AssetViewModelStackStyle}">
+            <Image Source="{StaticResource Vehicle}" />
+            <TextBlock Margin="0,0,0,0"
+                       VerticalAlignment="Center">
+                <TextBlock.Text>
+                    <Binding FallbackValue="Unknown Vehicle Asset"
+                             Path="Name" />
+                </TextBlock.Text>
+            </TextBlock>
+        </StackPanel>
+    </HierarchicalDataTemplate>
+
+    <!--
+        ********************************************************************************
+        ****                            VehicleGridViewModel                              ***
+        *********************************************************************************
+    -->
+    <DataTemplate DataType="{x:Type vvm:VehicleGridViewModel}">
+        <DockPanel Style="{StaticResource GridViewModelDockStyle}">
+            <Image VerticalAlignment="Bottom"
+                   Source="{Binding RenderFilename,
+                                    IsAsync=False,
+                                    TargetNullValue={StaticResource MissingItem},
+                                    FallbackValue={StaticResource MissingItem}}" />
+        </DockPanel>
+    </DataTemplate>
+
+    <!--
+        ********************************************************************************
+        ****                            WeaponViewModel                                 ***
+        *********************************************************************************
+    -->
+    <HierarchicalDataTemplate DataType="{x:Type wvm:WeaponViewModel}"
+                              ItemsSource="{Binding AssetChildren,
+                                                    Converter={StaticResource SortAssetChildrenConverter}}">
+        <StackPanel Style="{StaticResource AssetViewModelStackStyle}">
+            <Image Source="{StaticResource Weapon}" />
+            <TextBlock Margin="0,0,0,0"
+                       VerticalAlignment="Center">
+                <TextBlock.Text>
+                    <Binding FallbackValue="Unknown Weapon Asset"
+                             Path="Name" />
+                </TextBlock.Text>
+            </TextBlock>
+        </StackPanel>
+    </HierarchicalDataTemplate>
+
+    <!--
+        ********************************************************************************
+        ****                            WeaponGridViewModel                              ***
+        *********************************************************************************
+    -->
+    <DataTemplate DataType="{x:Type wvm:WeaponGridViewModel}">
+        <DockPanel Style="{StaticResource GridViewModelDockStyle}">
+            <Image VerticalAlignment="Bottom"
+                   Source="{Binding RenderFilename,
+                                    IsAsync=False,
+                                    TargetNullValue={StaticResource MissingItem},
+                                    FallbackValue={StaticResource MissingItem}}" />
+        </DockPanel>
+    </DataTemplate>
+
+    <!--  PERFORCE  -->
+
+    <HierarchicalDataTemplate DataType="{x:Type pvm:WorkspaceViewModel}"
+                              ItemsSource="{Binding AssetChildren,
+                                                    Converter={StaticResource SortAssetChildrenConverter}}">
+        <StackPanel Height="18"
+                    Orientation="Horizontal">
+            <Image Source="{StaticResource P4Workspace}" />
+            <TextBlock Margin="0,0,0,0"
+                       VerticalAlignment="Center">
+                <TextBlock.Text>
+                    <Binding FallbackValue="Unknown Workspace"
+                             Path="Name" />
+                </TextBlock.Text>
+            </TextBlock>
+        </StackPanel>
+    </HierarchicalDataTemplate>
+
+    <HierarchicalDataTemplate DataType="{x:Type pvm:DepotViewModel}"
+                              ItemsSource="{Binding AssetChildren,
+                                                    Converter={StaticResource SortAssetChildrenConverter}}">
+        <StackPanel Height="18"
+                    Orientation="Horizontal">
+            <Image Source="{StaticResource P4Depot}" />
+            <TextBlock Margin="0,0,0,0"
+                       VerticalAlignment="Center">
+                <TextBlock.Text>
+                    <Binding FallbackValue="Unknown Depot"
+                             Path="Name" />
+                </TextBlock.Text>
+            </TextBlock>
+        </StackPanel>
+    </HierarchicalDataTemplate>
+
+
+    <!--
+        ********************************************************************************
+        ****                            TextureDetailsViewModel                         ****
+        *********************************************************************************
+    -->
+    <DataTemplate DataType="{x:Type mvm3:TextureDetailsViewModel}">
+        <DockPanel Style="{StaticResource GridViewModelDockStyle}">
+            <Image Width="256"
+                   Height="256"
+                   RenderOptions.CacheInvalidationThresholdMaximum="2.0"
+                   RenderOptions.CachingHint="Cache"
+                   Source="{Binding Model.Filename,
+                                    IsAsync=False,
+                                    TargetNullValue={StaticResource MissingItem},
+                                    FallbackValue={StaticResource MissingItem}}" />
+        </DockPanel>
+    </DataTemplate>
+
+
+    <!--
+        ********************************************************************************
+        ****                          DrawableArchetypeViewModel                        ****
+        *********************************************************************************
+    -->
+    <HierarchicalDataTemplate DataType="{x:Type mvm3:DrawableArchetypeViewModel}"
+                              ItemsSource="{Binding AssetChildren,
+                                                    Converter={StaticResource SortAssetChildrenConverter}}">
+        <StackPanel Style="{StaticResource AssetViewModelStackStyle}">
+            <Image Width="16"
+                   Height="16"
+                   VerticalAlignment="Center"
+                   Source="{StaticResource DrawableArchetype}" />
+            <TextBlock Margin="0,0,0,0"
+                       VerticalAlignment="Center">
+                <TextBlock.Text>
+                    <Binding FallbackValue="Unknown Drawable Archetype Asset"
+                             Path="Name" />
+                </TextBlock.Text>
+            </TextBlock>
+        </StackPanel>
+    </HierarchicalDataTemplate>
+
+    <!--
+        ********************************************************************************
+        ****                          FragmentArchetypeViewModel                        ****
+        *********************************************************************************
+    -->
+    <HierarchicalDataTemplate DataType="{x:Type mvm3:FragmentArchetypeViewModel}"
+                              ItemsSource="{Binding AssetChildren,
+                                                    Converter={StaticResource SortAssetChildrenConverter}}">
+        <StackPanel Style="{StaticResource AssetViewModelStackStyle}">
+            <Image Width="16"
+                   Height="16"
+                   VerticalAlignment="Center"
+                   Source="{StaticResource FragmentArchetype}" />
+            <TextBlock Margin="0,0,0,0"
+                       VerticalAlignment="Center">
+                <TextBlock.Text>
+                    <Binding FallbackValue="Unknown Fragment Archetype Asset"
+                             Path="Name" />
+                </TextBlock.Text>
+            </TextBlock>
+        </StackPanel>
+    </HierarchicalDataTemplate>
+
+    <!--
+        ********************************************************************************
+        ****                          InteriorArchetypeViewModel                        ****
+        *********************************************************************************
+    -->
+    <HierarchicalDataTemplate DataType="{x:Type mvm3:InteriorArchetypeViewModel}"
+                              ItemsSource="{Binding AssetChildren,
+                                                    Converter={StaticResource SortAssetChildrenConverter}}">
+        <StackPanel Style="{StaticResource AssetViewModelStackStyle}">
+            <Image Width="16"
+                   Height="16"
+                   VerticalAlignment="Center"
+                   Source="{StaticResource InteriorArchetype}" />
+            <TextBlock Margin="0,0,0,0"
+                       VerticalAlignment="Center">
+                <TextBlock.Text>
+                    <Binding FallbackValue="Unknown Interior Archetype Asset"
+                             Path="Name" />
+                </TextBlock.Text>
+            </TextBlock>
+        </StackPanel>
+    </HierarchicalDataTemplate>
+
+    <!--
+        ********************************************************************************
+        ****                          StatedAnimArchetypeViewModel                      ****
+        *********************************************************************************
+    -->
+    <HierarchicalDataTemplate DataType="{x:Type mvm3:StatedAnimArchetypeViewModel}"
+                              ItemsSource="{Binding AssetChildren,
+                                                    Converter={StaticResource SortAssetChildrenConverter}}">
+        <StackPanel Style="{StaticResource AssetViewModelStackStyle}">
+            <Image Width="16"
+                   Height="16"
+                   VerticalAlignment="Center"
+                   Source="{StaticResource StatedAnimArchetype}" />
+            <TextBlock Margin="0,0,0,0"
+                       VerticalAlignment="Center">
+                <TextBlock.Text>
+                    <Binding FallbackValue="Unknown Stated Anim Archetype Asset"
+                             Path="Name" />
+                </TextBlock.Text>
+            </TextBlock>
+        </StackPanel>
+    </HierarchicalDataTemplate>
+
+    <!--
+        ********************************************************************************
+        ****                          RoomViewModel                                     ****
+        *********************************************************************************
+    -->
+    <HierarchicalDataTemplate DataType="{x:Type mvm3:RoomViewModel}"
+                              ItemsSource="{Binding AssetChildren,
+                                                    Converter={StaticResource SortAssetChildrenConverter}}">
+        <StackPanel Style="{StaticResource AssetViewModelStackStyle}">
+            <Image Width="16"
+                   Height="16"
+                   VerticalAlignment="Center"
+                   Source="{StaticResource Room}" />
+            <TextBlock Margin="0,0,0,0"
+                       VerticalAlignment="Center">
+                <TextBlock.Text>
+                    <Binding FallbackValue="Unknown Room"
+                             Path="Name" />
+                </TextBlock.Text>
+            </TextBlock>
+        </StackPanel>
+    </HierarchicalDataTemplate>
+
+    <!--
+        ********************************************************************************
+        ****                          EntityViewModel                                   ****
+        *********************************************************************************
+    -->
+    <HierarchicalDataTemplate DataType="{x:Type mvm3:EntityViewModel}"
+                              ItemsSource="{Binding AssetChildren,
+                                                    Converter={StaticResource SortAssetChildrenConverter}}">
+        <StackPanel Style="{StaticResource AssetViewModelStackStyle}">
+            <Image>
+                <Image.Style>
+                    <Style TargetType="{x:Type Image}">
+                        <Setter Property="VerticalAlignment"
+                                Value="Center" />
+                        <Setter Property="Height"
+                                Value="16" />
+                        <Setter Property="Width"
+                                Value="16" />
+                        <Setter Property="Source"
+                                Value="{StaticResource MissingItem}" />
+
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsDrawableEntity}"
+                                         Value="True">
+                                <Setter Property="Source"
+                                        Value="{StaticResource DrawableEntity}" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding IsFragmentEntity}"
+                                         Value="True">
+                                <Setter Property="Source"
+                                        Value="{StaticResource FragmentEntity}" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding IsInteriorEntity}"
+                                         Value="True">
+                                <Setter Property="Source"
+                                        Value="{StaticResource InteriorEntity}" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding IsStatedAnimEntity}"
+                                         Value="True">
+                                <Setter Property="Source"
+                                        Value="{StaticResource StatedAnimEntity}" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Image.Style>
+            </Image>
+            <TextBlock Margin="0,0,0,0"
+                       VerticalAlignment="Center">
+                <TextBlock.Text>
+                    <Binding FallbackValue="Unknown Entity"
+                             Path="Name" />
+                </TextBlock.Text>
+            </TextBlock>
+        </StackPanel>
+    </HierarchicalDataTemplate>
+
+    <!--
+        ********************************************************************************
+        ****                          ArchetypeGridViewModel                            ****
+        *********************************************************************************
+    -->
+    <DataTemplate DataType="{x:Type gvm:ArchetypeGridViewModel}">
+        <DockPanel Style="{StaticResource GridViewModelDockStyle}">
+            <Image VerticalAlignment="Bottom"
+                   RenderOptions.CacheInvalidationThresholdMaximum="2.0"
+                   RenderOptions.CachingHint="Cache">
+                <Image.Style>
+                    <Style TargetType="{x:Type Image}">
+                        <Setter Property="Source"
+                                Value="{Binding Filename,
+                                                IsAsync=False,
+                                                TargetNullValue={StaticResource MissingItem},
+                                                FallbackValue={StaticResource MissingItem}}" />
+                        <Style.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Source"
+                                        Value="{Binding JaxxFilename,
+                                                        IsAsync=False,
+                                                        TargetNullValue={StaticResource MissingItem},
+                                                        FallbackValue={StaticResource MissingItem}}" />
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </Image.Style>
+            </Image>
+        </DockPanel>
+    </DataTemplate>
+
+    <!--
+        ********************************************************************************
+        ****                          TextureDictionaryViewModel                         ***
+        *********************************************************************************
+    -->
+    <HierarchicalDataTemplate DataType="{x:Type mvm3:TextureDictionaryViewModel}"
+                              ItemsSource="{Binding AssetChildren,
+                                                    Converter={StaticResource SortAssetChildrenConverter}}">
+        <StackPanel Style="{StaticResource AssetViewModelStackStyle}">
+            <TextBlock Margin="0,0,0,0"
+                       VerticalAlignment="Center"
+                       Foreground="{Binding Foreground,
+                                            FallbackValue=Black,
+                                            Mode=OneTime}">
+                <TextBlock.Text>
+                    <PriorityBinding FallbackValue="Unknown Texture Dictionary">
+                        <Binding IsAsync="True"
+                                 Path="DisplayName" />
+                        <Binding Path="Name" />
+                    </PriorityBinding>
+                </TextBlock.Text>
+            </TextBlock>
+        </StackPanel>
+    </HierarchicalDataTemplate>
+
+</ResourceDictionary>

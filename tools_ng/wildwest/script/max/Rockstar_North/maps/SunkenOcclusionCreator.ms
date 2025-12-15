@@ -1,0 +1,1 @@
+filein (RsConfigGetWildWestDir() + "scripts/3dsmax/maps/sunkenocclusioncreator.ms"

@@ -1,0 +1,215 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>10.0.20305</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectTypeGuids>{82b43b9b-a64c-4715-b499-d71e9ca2bd60};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <ProjectGuid>{7BB6B7F3-942D-42F8-9B2F-77F19F75133D}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>SanScriptLanguageMEF</RootNamespace>
+    <AssemblyName>SanScriptLanguageMEF</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <GeneratePkgDefFile>false</GeneratePkgDefFile>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EnvDTE, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="Microsoft.VisualStudio.CoreUtility">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Microsoft.VisualStudio.Editor, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL" />
+    <Reference Include="Microsoft.VisualStudio.Language.Intellisense, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL" />
+    <Reference Include="Microsoft.VisualStudio.OLE.Interop, Version=7.1.40304.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+    <Reference Include="Microsoft.VisualStudio.Shell.10.0, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL" />
+    <Reference Include="Microsoft.VisualStudio.Shell.Immutable.10.0, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL" />
+    <Reference Include="Microsoft.VisualStudio.Shell.Interop, Version=7.1.40304.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+    <Reference Include="Microsoft.VisualStudio.Shell.Interop.10.0, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="Microsoft.VisualStudio.Shell.Interop.8.0, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+    <Reference Include="Microsoft.VisualStudio.Shell.Interop.9.0, Version=9.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+    <Reference Include="Microsoft.VisualStudio.Text.Data">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Microsoft.VisualStudio.Text.Logic">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Microsoft.VisualStudio.Text.UI">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Microsoft.VisualStudio.Text.UI.Wpf">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Microsoft.VisualStudio.TextManager.Interop, Version=7.1.40304.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+    <Reference Include="Microsoft.VisualStudio.TextManager.Interop.10.0, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="System" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Classifier\Classifier.cs" />
+    <Compile Include="Classifier\ClassifierProvider.cs" />
+    <Compile Include="Classifier\ISanScriptClassifier.cs" />
+    <Compile Include="ErrorTagger\ErrorTagger.cs" />
+    <Compile Include="ErrorTagger\ErrorTagProvider.cs" />
+    <Compile Include="IContextMenuActions.cs" />
+    <Compile Include="IDocumentActions.cs" />
+    <Compile Include="ILanguagePreferences.cs" />
+    <Compile Include="Intellisense\AutoCompletion\CommandFilter.cs" />
+    <Compile Include="Intellisense\AutoCompletion\Commenter.cs" />
+    <Compile Include="Intellisense\AutoCompletion\DocumentActions.cs" />
+    <Compile Include="Intellisense\AutoCompletion\Identifier.cs" />
+    <Compile Include="Intellisense\AutoCompletion\TextViewCreationListener.cs" />
+    <Compile Include="Intellisense\AutoCompletion\CompletionSource.cs" />
+    <Compile Include="Intellisense\AutoCompletion\CompletionSourceProvider.cs" />
+    <Compile Include="FileAndContentTypes.cs" />
+    <Compile Include="Intellisense\BraceMatching\BraceMatchingTagger.cs" />
+    <Compile Include="Intellisense\BraceMatching\BraceMatchingTaggerProvider.cs" />
+    <Compile Include="Intellisense\Outlining\OutliningPair.cs" />
+    <Compile Include="Intellisense\Outlining\OutliningTagger.cs" />
+    <Compile Include="Intellisense\Outlining\OutliningTaggerProvider.cs" />
+    <Compile Include="Intellisense\Outlining\PartialRegion.cs" />
+    <Compile Include="Intellisense\Outlining\Region.cs" />
+    <Compile Include="Intellisense\ParameterHelp\DefinitionJumper\Controller.cs" />
+    <Compile Include="Intellisense\ParameterHelp\DefinitionJumper\GotoDefinitionFactory.cs" />
+    <Compile Include="Intellisense\ParameterHelp\DefinitionJumper\GotoDefinitionForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Intellisense\ParameterHelp\DefinitionJumper\GotoDefinitionForm.Designer.cs">
+      <DependentUpon>GotoDefinitionForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Intellisense\ParameterHelp\MethodParameter.cs" />
+    <Compile Include="Intellisense\ParameterHelp\MethodSignature.cs" />
+    <Compile Include="Intellisense\ParameterHelp\ParameterHelpCommandHandler.cs" />
+    <Compile Include="Intellisense\ParameterHelp\ParameterHelpSource.cs" />
+    <Compile Include="Intellisense\ParameterHelp\ParameterHelpSourceProvider.cs" />
+    <Compile Include="Intellisense\QuickInfo\QuickInfoController.cs" />
+    <Compile Include="Intellisense\QuickInfo\QuickInfoControllerProvider.cs" />
+    <Compile Include="Intellisense\QuickInfo\QuickInfoSource.cs" />
+    <Compile Include="Intellisense\QuickInfo\QuickInfoSourceProvider.cs" />
+    <Compile Include="IParamInfoPopup.cs" />
+    <Compile Include="IPopupHelper.cs" />
+    <Compile Include="Irony\SanScript.cs" />
+    <Compile Include="Language.cs" />
+    <Compile Include="MethodCache.cs" />
+    <Compile Include="ParsedIncludeFile.cs" />
+    <Compile Include="PopupHelper.cs" />
+    <Compile Include="PopupParser.cs" />
+    <Compile Include="Popups\ConstValueToolTip.xaml.cs">
+      <DependentUpon>ConstValueToolTip.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Popups\ConstValueViewModel.cs" />
+    <Compile Include="Popups\EnumViewModel.cs" />
+    <Compile Include="Popups\MemberViewModel.cs" />
+    <Compile Include="Popups\StructMembersToolTip.xaml.cs">
+      <DependentUpon>StructMembersToolTip.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Popups\StructuredViewModel.cs" />
+    <Compile Include="Popups\StructViewModel.cs" />
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="SanScriptParser.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Tags\TokenTag.cs" />
+    <Compile Include="Tags\TokenTagger.cs" />
+    <Compile Include="Tags\TokenTaggerProvider.cs" />
+    <Compile Include="Classifier\TokenTypeClassification.cs" />
+    <Compile Include="Classifier\TokenTypeFormat.cs" />
+    <Compile Include="Tags\TokenTypes.cs" />
+    <Compile Include="SanScriptToken.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\scriptcompiler\scr.y">
+      <Link>scr.y</Link>
+    </None>
+    <None Include="source.extension.vsixmanifest">
+      <SubType>Designer</SubType>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\field.png" />
+    <Resource Include="Resources\enumvalue.png" />
+    <Content Include="Untitled.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <IncludeInVSIX>true</IncludeInVSIX>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Irony\Irony.Interpreter\015.Irony.Interpreter.2010.csproj">
+      <Project>{321A7F5D-00C2-4095-9970-075CDEE8C139}</Project>
+      <Name>015.Irony.Interpreter.2010</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Irony\Irony\010.Irony.2010.csproj">
+      <Project>{D81F5C91-D7DB-46E5-BC99-49488FB6814C}</Project>
+      <Name>010.Irony.2010</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Intellisense\ParameterHelp\DefinitionJumper\GotoDefinitionForm.resx">
+      <DependentUpon>GotoDefinitionForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Images\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Include="Popups\ConstValueToolTip.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Popups\StructMembersToolTip.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v10.0\VSSDK\Microsoft.VsSDK.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

@@ -1,0 +1,143 @@
+﻿<UserControl x:Class="Rave.CurveEditor2.Curves.CurveView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:curveEvaluators="clr-namespace:Rave.CurveEditor2.CurveEvaluators"
+             xmlns:curves="clr-namespace:Rave.CurveEditor2.Curves"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             d:DataContext="{d:DesignInstance Type=curveEvaluators:PiecewiseExponentialCurveEvaluator,
+                                              IsDesignTimeCreatable=False}"
+             mc:Ignorable="d">
+	<UserControl.Resources>
+		<DataTemplate x:Key="ControlPointTemplate">
+			<curves:ControlPointView />
+		</DataTemplate>
+
+		<DataTemplate x:Key="ExtendedLineTemplate">
+			<curves:ExtendedLineView />
+		</DataTemplate>
+
+		<Style x:Key="ControlPointsStyle" TargetType="{x:Type ItemsControl}">
+			<Setter Property="ItemTemplate" Value="{StaticResource ControlPointTemplate}" />
+			<Setter Property="ItemsPanel">
+				<Setter.Value>
+					<ItemsPanelTemplate>
+						<Canvas />
+					</ItemsPanelTemplate>
+				</Setter.Value>
+			</Setter>
+			<Setter Property="ItemsSource" Value="{Binding Path=Curve.ControlPoints}" />
+			<Setter Property="Visibility" Value="Visible" />
+
+			<Style.Triggers>
+				<DataTrigger Binding="{Binding Path=Curve.IsSelected, UpdateSourceTrigger=PropertyChanged, PresentationTraceSources.TraceLevel=High}" Value="False">
+					<Setter Property="Visibility" Value="Collapsed" />
+				</DataTrigger>
+			</Style.Triggers>
+
+		</Style>
+
+		<Style x:Key="ExtendedLinesStyle" TargetType="{x:Type ItemsControl}">
+			<Setter Property="ItemTemplate" Value="{StaticResource ExtendedLineTemplate}" />
+			<Setter Property="ItemsSource" Value="{Binding Path=Curve.ExtendedLines}" />
+		</Style>
+
+		<ContextMenu x:Key="CurveContextMenu">
+			<MenuItem Click="OnAddControlPointClick" Header="Add Control Point">
+				<MenuItem.Icon>
+					<Grid>
+						<Rectangle Width="10"
+						           Height="3"
+						           HorizontalAlignment="Center"
+						           VerticalAlignment="Center"
+						           Fill="{Binding Path=Curve.Color}" />
+						<Rectangle Width="3"
+						           Height="10"
+						           HorizontalAlignment="Center"
+						           VerticalAlignment="Center"
+						           Fill="{Binding Path=Curve.Color}" />
+					</Grid>
+				</MenuItem.Icon>
+				<MenuItem.Style>
+					<Style TargetType="{x:Type MenuItem}">
+						<Style.Triggers>
+							<DataTrigger Binding="{Binding Path=Curve.CanAddControlPoint}" Value="False">
+								<Setter Property="IsEnabled" Value="False" />
+							</DataTrigger>
+						</Style.Triggers>
+					</Style>
+				</MenuItem.Style>
+			</MenuItem>
+			<MenuItem Click="StraghtenLine" Header="Straighten Line">
+				<MenuItem.Icon>
+					<Grid>
+						<Rectangle Width="10"
+						           Height="1"
+						           HorizontalAlignment="Center"
+						           VerticalAlignment="Center"
+						           Fill="{Binding Path=Curve.Color}" />
+					</Grid>
+				</MenuItem.Icon>
+			</MenuItem>
+		</ContextMenu>
+	</UserControl.Resources>
+
+
+	<Canvas>
+		<Canvas.Resources>
+			<curves:AxisToMarginConvertor x:Key="AxisToMarginConvertor" />
+		</Canvas.Resources>
+
+		<Path ContextMenu="{StaticResource CurveContextMenu}"
+		      Data="{Binding Path=CurveGeometry}"
+		      Stroke="{Binding Path=Curve.Color}"
+		      StrokeDashArray="{Binding Path=DashArray}"
+		      StrokeThickness="{Binding Path=CurveThickness}"
+		      d:DataContext="{d:DesignInstance curveEvaluators:CurveEvaluator}" />
+
+		<Path ContextMenu="{StaticResource CurveContextMenu}"
+		      Data="{Binding Path=CurveGeometry}"
+		      IsHitTestVisible="True"
+		      Stroke="Transparent"
+		      StrokeThickness="10">
+			<Path.Style>
+				<Style TargetType="Path">
+					<Setter Property="Cursor" Value="Arrow" />
+					<Style.Triggers>
+						<DataTrigger Binding="{Binding IsSelected}" Value="True">
+							<Setter Property="Cursor" Value="SizeAll" />
+						</DataTrigger>
+					</Style.Triggers>
+				</Style>
+			</Path.Style>
+		</Path>
+
+		<ItemsControl x:Name="controlPoints" Style="{StaticResource ControlPointsStyle}">
+			<ItemsControl.ItemContainerStyle>
+				<Style>
+					<Setter Property="Canvas.Left" Value="{Binding Path=XPos}" />
+					<Setter Property="Canvas.Top" Value="{Binding Path=YPos}" />
+					<Setter Property="Canvas.ZIndex" Value="1" />
+				</Style>
+			</ItemsControl.ItemContainerStyle>
+		</ItemsControl>
+
+		<ItemsControl x:Name="ExtendedLines" Style="{StaticResource ExtendedLinesStyle}">
+			<ItemsControl.ItemContainerStyle>
+				<Style>
+					<Setter Property="Canvas.Left" Value="{Binding Path=XPos}" />
+					<Setter Property="Canvas.Top" Value="{Binding Path=YPos}" />
+					<Setter Property="Canvas.ZIndex" Value="1" />
+				</Style>
+			</ItemsControl.ItemContainerStyle>
+		</ItemsControl>
+
+		<Canvas.Margin>
+			<MultiBinding Converter="{StaticResource AxisToMarginConvertor}">
+				<Binding Path="Curve.Parent.Parent.XAxis.Displacement" />
+				<Binding Path="Curve.Parent.Parent.YAxis.Displacement" />
+			</MultiBinding>
+		</Canvas.Margin>
+	</Canvas>
+
+</UserControl>

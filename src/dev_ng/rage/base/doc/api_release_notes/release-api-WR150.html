@@ -1,0 +1,120 @@
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added  Set/GetRender/SamplerState calls (six total including overloads).<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Removed a bool argument in navMeshWorldBuilderApp::Init(). In most cases, the compiler should catch it, but since optional arguments are involved, it's possible that it doesn't. I added an assert so that if an old "false" value gets interpreted as 0.0f for defaultCellSize, it will be caught at runtime.<br><br>navMeshWorldBuilderApp::AddBoundsForProps() is gone. It was public, but probably only used internally.<br><br>
+</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Remove unused class navSpaceWorldChunkLink.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>Spruced up the code with some documentation comments.<br><br>(and remembered to list the API changes from my last commit).</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>class crDofOpBoneBasic [ADDED]<br>class crDofOpBoneMultiWeight [ADDED]<br>class crDofOpBoneLegacy [ADDED]<br><br>struct crAnimFrame::SimpleDofOpData [DEPRECATED]</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Allow the COUNT_OF operator to be applied to an enumerant type.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Removed:<br><b>rage::FilterModes</b> enum<br><b>const char* rage::s_FilterModesStr[]</b><br><br>Added:<br><b>rage::BiquadFilterModes</b> enum<br><b>rage::ShelvingFilterModes</b> enum<br><b>const char* rage::s_BiquadFilterModesStr[]</b><br><b>const char* rage::s_ShelvingFilterModesStr[]</b></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>crDofOpBoneMultiWeight::GetNumWeights() [REMOVED]<br>crDofOpBoneMultiWeight::GetNumWeightGroups() [ADDED]</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added INT_TO_ENUM.  This is potentially dangerous but could be useful for serialization or something like this:<br>ENUM randomState = INT_TO_ENUM(STATE, RANDOM_RANGE_INT(0, COUNT_OF(STATE)-1)<br>).</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>virtual bool SetEndOfFile(fiHandle handle) const;</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>api changes from current release</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added new version of LoadSvaFile()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Type checking in SWITCH and CASE statements is stricter.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>// Helper to explicitly add _N bytes of padding to a class<br>template &lt;unsigned int _N&gt; struct datPadding;</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>WorldInverseTranspose global variable is no longer supported or allowed!<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added:<br><b>rage::AudioFxStatus</b> enum</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Fragment tuning interface reworked, now keeps types sorted by name. New fragType::Update searches for fragInsts under the mouse cursor and selects them for tuning in game.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>crAnimFrame::SimpleDofOpData [REMOVED] (switch to crDofOpBoneLegacy in framecallbacks.h instead)</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>The colliding instance behavior was added as another argument to the virtual phInstBehavior::CollideObjects</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>In all but FINAL builds, RAGE_TRACKING is defined as nonzero.  RAGE_TRACK is a macro which accepts a single id as a type name; if a tracker is active, this name will be pushed onto the stack: RAGE_TRACK(Something_I_Care_About).  There is a new sysTracker virtual base class that can be fleshed out with any of several different options, this is just the groundwork so that we can start annotating the rage code itself.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added two-parameter version of grcState::SetWorld.  WorldInverseTranspose is supported again (same as in WR149) but now WorldInverse and WorldViewInverse are gone instead.<br><br><b> I M P O R T A N T </b><br>Note that if your shaders need the translation component of the WorldInverseTranspose to be correct (none of the rage shaders need it), or you have <b>any</b> sort of scale in your world matrix and you want lighting to be absolutely correct, you are <b>now responsible for sending down the correct inverse transpose matrix yourself</b>.  I suggest precomputing it ahead of time for static objects.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>rtsProcessVertLighting now accepts the world inverse transpose again (like it did in WR149) but it's still a float3x3 for clarity.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Source code from NaturalMotion integrated into RAGE build system.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>No visible changes, except you <b>must</b> update your global matrix definitions to be something like this: (the names are not important, but the semantics and register bindings are)<br><code><br>#if !__XENON<br>shared float4x4 gWorld : World;<br>shared float4x4 gWorldInverseTranspose : WorldInverseTranspose;<br>shared float4x4 gWorldView : WorldView;<br>shared float4x4	gWorldViewProj : WorldViewProjection;<br>shared float4x4 gViewInverse : ViewInverse;<br>#else<br>#pragma pack_matrix(row_major)<br>shared float4x4 gWorld : World : register(c0);<br>shared float4x4 gWorldInverseTranspose : WorldInverseTranspose : register(c4);<br>shared float4x4 gWorldView : WorldView : register(c8);<br>shared float4x4	gWorldViewProj : WorldViewProjection : register(c12);<br>shared float4x4 gViewInverse : ViewInverse : register(c16);<br>#pragma pack_matrix(column_major)<br>#endif<br></code></p>
+<!--END_BLOCK:API CHANGES-->

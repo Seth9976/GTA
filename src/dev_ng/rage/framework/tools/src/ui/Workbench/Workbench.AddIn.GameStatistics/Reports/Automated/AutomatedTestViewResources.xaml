@@ -1,0 +1,730 @@
+﻿<ResourceDictionary x:Class="Workbench.AddIn.GameStatistics.Reports.Automated.AutomatedTestViewResources"
+                    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:clr="clr-namespace:System;assembly=mscorlib"
+                    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                    xmlns:vms="clr-namespace:Workbench.AddIn.GameStatistics.Reports.Automated.ViewModels"
+                    xmlns:mchart="clr-namespace:Workbench.AddIn.GameStatistics.Reports.Automated"
+                    xmlns:toolkit="http://schemas.microsoft.com/wpf/2008/toolkit"
+                    xmlns:charting="clr-namespace:System.Windows.Controls.DataVisualization.Charting;assembly=System.Windows.Controls.DataVisualization.Toolkit">
+
+    <!-- Summary -->
+    <DataTemplate DataType="{x:Type vms:SummaryViewModel}">
+        <StackPanel>
+            <!-- List of all the errors, warnings and messages from running all the smoke tests -->
+            <ItemsControl ItemsSource="{Binding SmokeTestResults}" Grid.IsSharedSizeScope="True">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition SharedSizeGroup="Type" />
+                                <ColumnDefinition SharedSizeGroup="Message" />
+                            </Grid.ColumnDefinitions>
+                            
+                            <TextBlock Grid.Column="0" Text="{Binding Type}" Margin="1" Padding="2">
+                                <TextBlock.Style>
+                                    <Style TargetType="{x:Type TextBlock}">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Type}" Value="Error">
+                                                <Setter Property="Background" Value="Coral" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding Type}" Value="Warning">
+                                                <Setter Property="Background" Value="LightGoldenrodYellow" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                            <TextBlock Grid.Column="1" Text="{Binding Message}" Margin="1" Padding="2" />
+                        </Grid>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            
+            <!-- Chart showing the average fps for all tests -->
+            <mchart:MultiChart Width="Auto" Height="600" Title="Average Fps" LegendTitle="Individual Tests" SeriesSource="{Binding FpsSmokeTest.GroupedFpsInfo}" Margin="0,10,0,0">
+                <mchart:MultiChart.SeriesTemplate>
+                    <DataTemplate>
+                        <charting:LineSeries
+                            Title="{Binding Key}"
+                            ItemsSource="{Binding Value}"
+                            IndependentValueBinding="{Binding Timestamp}"
+                            DependentValueBinding="{Binding Result.Average}" />
+                    </DataTemplate>
+                </mchart:MultiChart.SeriesTemplate>
+
+                <mchart:MultiChart.Axes>
+                    <charting:DateTimeAxis Orientation="X" Title="Date" IntervalType="Days"/>
+                    <charting:LinearAxis Orientation="Y" Title="Fps" ShowGridLines="True" />
+                </mchart:MultiChart.Axes>
+            </mchart:MultiChart>
+        </StackPanel>
+    </DataTemplate>
+    
+    <!-- Fps -->
+    <DataTemplate DataType="{x:Type vms:FpsSmokeTestViewModel}">
+        <StackPanel>
+            <!-- Chart showing min, max, average values -->
+            <charting:Chart Width="Auto" Height="600" Title="{Binding TestResultName}" LegendTitle="Metric">
+                <charting:Chart.Axes>
+                    <charting:DateTimeAxis Orientation="X" Title="Date" IntervalType="Days"/>
+                    <charting:LinearAxis Orientation="Y" Title="Fps" ShowGridLines="True" />
+                </charting:Chart.Axes>
+                
+                <charting:Chart.Series>
+                    <charting:LineSeries
+                            Title="Minimum"
+                            ItemsSource="{Binding FpsResults}"
+                            IndependentValueBinding="{Binding Timestamp}"
+                            DependentValueBinding="{Binding Result.Min}" />
+                    <charting:LineSeries
+                            Title="Average"
+                            ItemsSource="{Binding FpsResults}"
+                            IndependentValueBinding="{Binding Timestamp}"
+                            DependentValueBinding="{Binding Result.Average}" />
+                    <charting:LineSeries
+                            Title="Maximum"
+                            ItemsSource="{Binding FpsResults}"
+                            IndependentValueBinding="{Binding Timestamp}"
+                            DependentValueBinding="{Binding Result.Max}" />
+                </charting:Chart.Series>
+            </charting:Chart>
+
+            <!-- Tabular Data -->
+            <HeaderedItemsControl ItemsSource="{Binding FpsResults}" Grid.IsSharedSizeScope="True" Margin="0,10,0,0">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                
+                <ItemsControl.Template>
+                    <ControlTemplate TargetType="{x:Type HeaderedItemsControl}">
+                        <Border>
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Grid.Row="0" Grid.Column="0" Text="Date" FontWeight="Bold" Margin="1" Padding="2" />
+                                <TextBlock Grid.Row="1" Grid.Column="0" Text="Min" FontWeight="Bold" Margin="1" Padding="2" />
+                                <TextBlock Grid.Row="2" Grid.Column="0" Text="Avg" FontWeight="Bold" Margin="1" Padding="2" />
+                                <TextBlock Grid.Row="3" Grid.Column="0" Text="Max" FontWeight="Bold" Margin="1" Padding="2" />
+                                <TextBlock Grid.Row="4" Grid.Column="0" Text="">
+                                    <TextBlock.Style>
+                                        <Style TargetType="{x:Type TextBlock}">
+                                            <Setter Property="Height" Value="0" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding ElementName=scrollBar, Path=ComputedHorizontalScrollBarVisibility}" Value="Visible">
+                                                    <Setter Property="Height" Value="24" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+
+                                <ScrollViewer Name="scrollBar" Grid.RowSpan="5" Grid.Column="1" VerticalScrollBarVisibility="Disabled" HorizontalScrollBarVisibility="Auto">
+                                    <ItemsPresenter />
+                                </ScrollViewer>
+                            </Grid>
+                        </Border>
+                    </ControlTemplate>
+                </ItemsControl.Template>
+                
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition SharedSizeGroup="Date" />
+                                <RowDefinition SharedSizeGroup="Average" />
+                                <RowDefinition SharedSizeGroup="Minimum" />
+                                <RowDefinition SharedSizeGroup="Maximum" />
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="0" Text="{Binding Timestamp, StringFormat='{}{0:dd/MM/yyyy HH:mm}'}" Margin="1" Padding="2" />
+                            <TextBlock Grid.Row="1" Text="{Binding Result.Min}" Margin="1" Padding="2" />
+                            <TextBlock Grid.Row="2" Text="{Binding Result.Average}" Margin="1" Padding="2" />
+                            <TextBlock Grid.Row="3" Text="{Binding Result.Max}" Margin="1" Padding="2" />
+                        </Grid>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </HeaderedItemsControl>
+        </StackPanel>
+    </DataTemplate>
+
+    <!-- Cpu -->
+    <DataTemplate DataType="{x:Type vms:CpuSmokeTestViewModel}">
+        <StackPanel>
+            <!-- Pie charts showing the results from the latest run (one per set) -->
+            <ItemsControl ItemsSource="{Binding LatestBuildCpuStats}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <charting:Chart Width="500" Height="500" LegendTitle="Metric">
+                            <charting:Chart.Title>
+                                <TextBlock Text="{Binding Key.SetName, StringFormat='{}Latest Cpu Stats Breakdown ({0} Set)'}" />
+                            </charting:Chart.Title>
+                            
+                            <charting:Chart.Series>
+                                <charting:PieSeries ItemsSource="{Binding Value}"
+                                    DependentValueBinding="{Binding Result.Average}"
+                                    IndependentValueBinding="{Binding Result.Name}"
+                                    Title="{Binding Path=Graph.GroupedField}" IsSelectionEnabled="True" />
+                            </charting:Chart.Series>
+                        </charting:Chart>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <!-- Historical line chart (one per set) -->
+            <ItemsControl ItemsSource="{Binding HistoricalCpuStats}" Margin="0,10,0,0">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <mchart:MultiChart Width="1024" Height="600" Margin="0,10,0,0" LegendTitle="Metric"
+                                           SeriesSource="{Binding Value}">
+                            <mchart:MultiChart.Title>
+                                <TextBlock Text="{Binding Key.SetName, StringFormat='Historical Cpu Stats ({0} Set)'}" />
+                            </mchart:MultiChart.Title>
+                            
+                            <mchart:MultiChart.SeriesTemplate>
+                                <DataTemplate>
+                                    <charting:LineSeries
+                                        Title="{Binding Key.MetricName}"
+                                        ItemsSource="{Binding Value}"
+                                        IndependentValueBinding="{Binding Timestamp}"
+                                        DependentValueBinding="{Binding Result.Average}" />
+                                </DataTemplate>
+                            </mchart:MultiChart.SeriesTemplate>
+
+                            <mchart:MultiChart.Axes>
+                                <charting:DateTimeAxis Orientation="X" Title="Date" IntervalType="Days"/>
+                                <charting:LinearAxis Orientation="Y" Title="Milliseconds" ShowGridLines="True" />
+                            </mchart:MultiChart.Axes>
+                        </mchart:MultiChart>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </DataTemplate>
+
+    <!-- Gpu -->
+    <DataTemplate DataType="{x:Type vms:GpuSmokeTestViewModel}">
+        <StackPanel>
+            <!-- Pie charts showing the results from the latest run -->
+            <charting:Chart Width="500" Height="500" LegendTitle="Metric">
+                <charting:Chart.Title>
+                    <TextBlock Text="Latest Gpu Stats Breakdown" />
+                </charting:Chart.Title>
+
+                <charting:Chart.Series>
+                    <charting:PieSeries ItemsSource="{Binding LatestGpuResults}"
+                        DependentValueBinding="{Binding Result.Time}"
+                        IndependentValueBinding="{Binding Result.Name}"
+                        IsSelectionEnabled="True" />
+                </charting:Chart.Series>
+            </charting:Chart>
+
+            <!-- Historical line chart -->
+            <mchart:MultiChart Width="Auto" Height="600" Margin="0,10,0,0" LegendTitle="Metric"
+                               SeriesSource="{Binding HistoricalGpuStats}">
+                <mchart:MultiChart.Title>
+                    <TextBlock Text="Historical Gpu Stats" />
+                </mchart:MultiChart.Title>
+
+                <mchart:MultiChart.SeriesTemplate>
+                    <DataTemplate>
+                        <charting:LineSeries
+                            Title="{Binding Key.MetricName}"
+                            ItemsSource="{Binding Value}"
+                            IndependentValueBinding="{Binding Timestamp}"
+                            DependentValueBinding="{Binding Result.Time}" />
+                    </DataTemplate>
+                </mchart:MultiChart.SeriesTemplate>
+
+                <mchart:MultiChart.Axes>
+                    <charting:DateTimeAxis Orientation="X" Title="Date" IntervalType="Days"/>
+                    <charting:LinearAxis Orientation="Y" Title="Milliseconds" ShowGridLines="True" />
+                </mchart:MultiChart.Axes>
+            </mchart:MultiChart>
+        </StackPanel>
+    </DataTemplate>
+
+    <!-- Script Memory -->
+    <DataTemplate DataType="{x:Type vms:ScriptMemorySmokeTestViewModel}">
+        <StackPanel>
+            <!-- Chart showing min, max, average values for physical memory -->
+            <charting:Chart Width="Auto" Height="600" LegendTitle="Metric">
+                <charting:Chart.Title>
+                    <TextBlock Text="{Binding TestResultName, StringFormat='{}{0} physical Script Memory'}" />
+                </charting:Chart.Title>
+                
+                <charting:Chart.Axes>
+                    <charting:DateTimeAxis Orientation="X" Title="Date" IntervalType="Days"/>
+                    <charting:LinearAxis Orientation="Y" Title="Memory" ShowGridLines="True" />
+                </charting:Chart.Axes>
+
+                <charting:Chart.Series>
+                    <charting:LineSeries
+                            Title="Minimum"
+                            ItemsSource="{Binding ScriptMemResults}"
+                            IndependentValueBinding="{Binding Timestamp}"
+                            DependentValueBinding="{Binding Result.Physical.Min}" />
+                    <charting:LineSeries
+                            Title="Average"
+                            ItemsSource="{Binding ScriptMemResults}"
+                            IndependentValueBinding="{Binding Timestamp}"
+                            DependentValueBinding="{Binding Result.Physical.Average}" />
+                    <charting:LineSeries
+                            Title="Maximum"
+                            ItemsSource="{Binding ScriptMemResults}"
+                            IndependentValueBinding="{Binding Timestamp}"
+                            DependentValueBinding="{Binding Result.Physical.Max}" />
+                </charting:Chart.Series>
+            </charting:Chart>
+
+            <!-- Tabular Data -->
+            <HeaderedItemsControl ItemsSource="{Binding ScriptMemResults}" Grid.IsSharedSizeScope="True" Margin="0,10,0,0">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+
+                <ItemsControl.Template>
+                    <ControlTemplate TargetType="{x:Type HeaderedItemsControl}">
+                        <Border>
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Grid.Row="0" Grid.Column="0" Text="Date" FontWeight="Bold" Margin="1" Padding="2" />
+                                <TextBlock Grid.Row="1" Grid.Column="0" Text="Min" FontWeight="Bold" Margin="1" Padding="2" />
+                                <TextBlock Grid.Row="2" Grid.Column="0" Text="Avg" FontWeight="Bold" Margin="1" Padding="2" />
+                                <TextBlock Grid.Row="3" Grid.Column="0" Text="Max" FontWeight="Bold" Margin="1" Padding="2" />
+                                <TextBlock Grid.Row="4" Grid.Column="0" Text="">
+                                    <TextBlock.Style>
+                                        <Style TargetType="{x:Type TextBlock}">
+                                            <Setter Property="Height" Value="0" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding ElementName=scrollBar, Path=ComputedHorizontalScrollBarVisibility}" Value="Visible">
+                                                    <Setter Property="Height" Value="24" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+
+                                <ScrollViewer Name="scrollBar" Grid.RowSpan="5" Grid.Column="1" VerticalScrollBarVisibility="Disabled" HorizontalScrollBarVisibility="Auto">
+                                    <ItemsPresenter />
+                                </ScrollViewer>
+                            </Grid>
+                        </Border>
+                    </ControlTemplate>
+                </ItemsControl.Template>
+
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition SharedSizeGroup="Date" />
+                                <RowDefinition SharedSizeGroup="Average" />
+                                <RowDefinition SharedSizeGroup="Minimum" />
+                                <RowDefinition SharedSizeGroup="Maximum" />
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="0" Text="{Binding Timestamp, StringFormat='{}{0:dd/MM/yyyy HH:mm}'}" Margin="1" Padding="2" />
+                            <TextBlock Grid.Row="1" Text="{Binding Result.Physical.Min}" Margin="1" Padding="2" />
+                            <TextBlock Grid.Row="2" Text="{Binding Result.Physical.Average}" Margin="1" Padding="2" />
+                            <TextBlock Grid.Row="3" Text="{Binding Result.Physical.Max}" Margin="1" Padding="2" />
+                        </Grid>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </HeaderedItemsControl>
+
+            <!-- Chart showing min, max, average values for virtual memory -->
+            <charting:Chart Width="Auto" Height="600" LegendTitle="Metric" Margin="0,10,0,0">
+                <charting:Chart.Title>
+                    <TextBlock Text="{Binding TestResultName, StringFormat='{}{0} virtual Script Memory'}" />
+                </charting:Chart.Title>
+
+                <charting:Chart.Axes>
+                    <charting:DateTimeAxis Orientation="X" Title="Date" IntervalType="Days"/>
+                    <charting:LinearAxis Orientation="Y" Title="Memory" ShowGridLines="True" />
+                </charting:Chart.Axes>
+
+                <charting:Chart.Series>
+                    <charting:LineSeries
+                            Title="Minimum"
+                            ItemsSource="{Binding ScriptMemResults}"
+                            IndependentValueBinding="{Binding Timestamp}"
+                            DependentValueBinding="{Binding Result.Virtual.Min}" />
+                    <charting:LineSeries
+                            Title="Average"
+                            ItemsSource="{Binding ScriptMemResults}"
+                            IndependentValueBinding="{Binding Timestamp}"
+                            DependentValueBinding="{Binding Result.Virtual.Average}" />
+                    <charting:LineSeries
+                            Title="Maximum"
+                            ItemsSource="{Binding ScriptMemResults}"
+                            IndependentValueBinding="{Binding Timestamp}"
+                            DependentValueBinding="{Binding Result.Virtual.Max}" />
+                </charting:Chart.Series>
+            </charting:Chart>
+
+            <!-- Tabular Data -->
+            <HeaderedItemsControl ItemsSource="{Binding ScriptMemResults}" Grid.IsSharedSizeScope="True" Margin="0,10,0,0">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+
+                <ItemsControl.Template>
+                    <ControlTemplate TargetType="{x:Type HeaderedItemsControl}">
+                        <Border>
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Grid.Row="0" Grid.Column="0" Text="Date" FontWeight="Bold" Margin="1" Padding="2" />
+                                <TextBlock Grid.Row="1" Grid.Column="0" Text="Min" FontWeight="Bold" Margin="1" Padding="2" />
+                                <TextBlock Grid.Row="2" Grid.Column="0" Text="Avg" FontWeight="Bold" Margin="1" Padding="2" />
+                                <TextBlock Grid.Row="3" Grid.Column="0" Text="Max" FontWeight="Bold" Margin="1" Padding="2" />
+                                <TextBlock Grid.Row="4" Grid.Column="0" Text="">
+                                    <TextBlock.Style>
+                                        <Style TargetType="{x:Type TextBlock}">
+                                            <Setter Property="Height" Value="0" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding ElementName=scrollBar, Path=ComputedHorizontalScrollBarVisibility}" Value="Visible">
+                                                    <Setter Property="Height" Value="24" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+
+                                <ScrollViewer Name="scrollBar" Grid.RowSpan="5" Grid.Column="1" VerticalScrollBarVisibility="Disabled" HorizontalScrollBarVisibility="Auto">
+                                    <ItemsPresenter />
+                                </ScrollViewer>
+                            </Grid>
+                        </Border>
+                    </ControlTemplate>
+                </ItemsControl.Template>
+
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition SharedSizeGroup="Date" />
+                                <RowDefinition SharedSizeGroup="Average" />
+                                <RowDefinition SharedSizeGroup="Minimum" />
+                                <RowDefinition SharedSizeGroup="Maximum" />
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="0" Text="{Binding Timestamp, StringFormat='{}{0:dd/MM/yyyy HH:mm}'}" Margin="1" Padding="2" />
+                            <TextBlock Grid.Row="1" Text="{Binding Result.Virtual.Min}" Margin="1" Padding="2" />
+                            <TextBlock Grid.Row="2" Text="{Binding Result.Virtual.Average}" Margin="1" Padding="2" />
+                            <TextBlock Grid.Row="3" Text="{Binding Result.Virtual.Max}" Margin="1" Padding="2" />
+                        </Grid>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </HeaderedItemsControl>
+        </StackPanel>
+    </DataTemplate>
+    
+    <!-- Thread Timings -->
+    <DataTemplate DataType="{x:Type vms:ThreadSmokeTestViewModel}">
+        <!-- Historical line chart (one per thread) -->
+        <ItemsControl ItemsSource="{Binding HistoricalStats}" Margin="0,10,0,0">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <WrapPanel />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <charting:Chart Width="1024" Height="600" Margin="0,10,0,0" LegendTitle="Metric">
+                        <charting:Chart.Title>
+                            <TextBlock Text="{Binding Key.ThreadName, StringFormat='Historical Thread Timing Stats ({0})'}" />
+                        </charting:Chart.Title>
+
+                        <charting:Chart.Series>
+                            <charting:LineSeries
+                                Title="Minimum"
+                                ItemsSource="{Binding Value}"
+                                IndependentValueBinding="{Binding Timestamp}"
+                                DependentValueBinding="{Binding Result.Min}" />
+                            <charting:LineSeries
+                                Title="Average"
+                                ItemsSource="{Binding Value}"
+                                IndependentValueBinding="{Binding Timestamp}"
+                                DependentValueBinding="{Binding Result.Average}" />
+                            <charting:LineSeries
+                                Title="Maximum"
+                                ItemsSource="{Binding Value}"
+                                IndependentValueBinding="{Binding Timestamp}"
+                                DependentValueBinding="{Binding Result.Max}" />
+                        </charting:Chart.Series>
+
+                        <charting:Chart.Axes>
+                            <charting:DateTimeAxis Orientation="X" Title="Date" IntervalType="Days"/>
+                            <charting:LinearAxis Orientation="Y" Title="Milliseconds" ShowGridLines="True" />
+                        </charting:Chart.Axes>
+                    </charting:Chart>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </DataTemplate>
+
+    <!-- Memory -->
+    <DataTemplate DataType="{x:Type vms:MemorySmokeTestViewModel}">
+        <StackPanel>
+            <!-- Chart showing min, max, average values -->
+            <charting:Chart Width="Auto" Height="600" Title="Average Memory Stats Breakdown" LegendTitle="Metric">
+                <charting:Chart.Axes>
+                    <charting:CategoryAxis Orientation="X" Title="Bucket Name" />
+                    <charting:LinearAxis Orientation="Y" Title="Kilobytes" ShowGridLines="True" />
+                </charting:Chart.Axes>
+
+                <charting:Chart.Series>
+                    <charting:ColumnSeries
+                            Title="Game Virtual"
+                            ItemsSource="{Binding LatestResults}"
+                            IndependentValueBinding="{Binding Name}"
+                            DependentValueBinding="{Binding GameVirtual.Average}" />
+                    <charting:ColumnSeries
+                            Title="Game Physical"
+                            ItemsSource="{Binding LatestResults}"
+                            IndependentValueBinding="{Binding Name}"
+                            DependentValueBinding="{Binding GamePhysical.Average}" />
+                    <charting:ColumnSeries
+                            Title="Resource Virtual"
+                            ItemsSource="{Binding LatestResults}"
+                            IndependentValueBinding="{Binding Name}"
+                            DependentValueBinding="{Binding ResourceVirtual.Average}" />
+                    <charting:ColumnSeries
+                            Title="Resource Virtual"
+                            ItemsSource="{Binding LatestResults}"
+                            IndependentValueBinding="{Binding Name}"
+                            DependentValueBinding="{Binding ResourcePhysical.Average}" />
+                </charting:Chart.Series>
+            </charting:Chart>
+        </StackPanel>
+    </DataTemplate>
+    
+    <!-- Pedestrian and Vehicle -->
+    <DataTemplate DataType="{x:Type vms:PedVehicleSmokeTestViewModel}">
+        <StackPanel>
+            <!-- Chart showing min, max, average values -->
+            <charting:Chart Width="Auto" Height="600" Title="Pedestrian and Vehicles" LegendTitle="Metric">
+                <charting:Chart.Axes>
+                    <charting:CategoryAxis Orientation="X" Title="Ped/Vehicle" />
+                    <charting:LinearAxis Orientation="Y" Title="Number" ShowGridLines="True" />
+                </charting:Chart.Axes>
+
+                <charting:Chart.Series>
+                    <charting:ColumnSeries
+                            Title="Peds"
+                            ItemsSource="{Binding LatestResults}"
+                            IndependentValueBinding="{Binding NumPeds.Average}"
+                            DependentValueBinding="{Binding NumPeds.Average}" />
+                    <charting:ColumnSeries
+                            Title="Active Peds"
+                            ItemsSource="{Binding LatestResults}"
+                            IndependentValueBinding="{Binding NumActivePeds.Average}"
+                            DependentValueBinding="{Binding NumActivePeds.Average}" />
+                    <charting:ColumnSeries
+                            Title="Inactive Peds"
+                            ItemsSource="{Binding LatestResults}"
+                            IndependentValueBinding="{Binding NumInactivePeds.Average}"
+                            DependentValueBinding="{Binding NumInactivePeds.Average}" />
+                    <charting:ColumnSeries
+                            Title="Event Scan Hi Peds"
+                            ItemsSource="{Binding LatestResults}"
+                            IndependentValueBinding="{Binding NumEventScanHiPeds.Average}"
+                            DependentValueBinding="{Binding NumEventScanHiPeds.Average}" />
+                    <charting:ColumnSeries
+                            Title="Event Scan Low Peds"
+                            ItemsSource="{Binding LatestResults}"
+                            IndependentValueBinding="{Binding NumEventScanLoPeds.Average}"
+                            DependentValueBinding="{Binding NumEventScanLoPeds.Average}" />
+                    <charting:ColumnSeries
+                            Title="Motion Task Hi Peds"
+                            ItemsSource="{Binding LatestResults}"
+                            IndependentValueBinding="{Binding NumMotionTaskHiPeds.Average}"
+                            DependentValueBinding="{Binding NumMotionTaskHiPeds.Average}" />
+                    <charting:ColumnSeries
+                            Title="Motion Task Lo Peds"
+                            ItemsSource="{Binding LatestResults}"
+                            IndependentValueBinding="{Binding NumMotionTaskLoPeds.Average}"
+                            DependentValueBinding="{Binding NumMotionTaskLoPeds.Average}" />
+                    <charting:ColumnSeries
+                            Title="Physics Hi Peds"
+                            ItemsSource="{Binding LatestResults}"
+                            IndependentValueBinding="{Binding NumPhysicsHiPeds.Average}"
+                            DependentValueBinding="{Binding NumPhysicsHiPeds.Average}" />
+                    <charting:ColumnSeries
+                            Title="Physics Low Peds"
+                            ItemsSource="{Binding LatestResults}"
+                            IndependentValueBinding="{Binding NumPhysicsLoPeds.Average}"
+                            DependentValueBinding="{Binding NumPhysicsLoPeds.Average}" />
+                    <charting:ColumnSeries
+                            Title="Entity Scan Hi Peds"
+                            ItemsSource="{Binding LatestResults}"
+                            IndependentValueBinding="{Binding NumEntityScanHiPeds.Average}"
+                            DependentValueBinding="{Binding NumEntityScanHiPeds.Average}" />
+                    <charting:ColumnSeries
+                            Title="Entity Scan Low Peds"
+                            ItemsSource="{Binding LatestResults}"
+                            IndependentValueBinding="{Binding NumEntityScanLoPeds.Average}"
+                            DependentValueBinding="{Binding NumEntityScanLoPeds.Average}" />
+                    <charting:ColumnSeries
+                            Title="Vehicles"
+                            ItemsSource="{Binding LatestResults}"
+                            IndependentValueBinding="{Binding NumVehicles.Average}"
+                            DependentValueBinding="{Binding NumVehicles.Average}" />
+                    <charting:ColumnSeries
+                            Title="Active Vehicles"
+                            ItemsSource="{Binding LatestResults}"
+                            IndependentValueBinding="{Binding NumActiveVehicles.Average}"
+                            DependentValueBinding="{Binding NumActiveVehicles.Average}" />
+                    <charting:ColumnSeries
+                            Title="Inactive Vehicles"
+                            ItemsSource="{Binding LatestResults}"
+                            IndependentValueBinding="{Binding NumInactiveVehicles.Average}"
+                            DependentValueBinding="{Binding NumInactiveVehicles.Average}" />
+                    <charting:ColumnSeries
+                            Title="Real Vehicles"
+                            ItemsSource="{Binding LatestResults}"
+                            IndependentValueBinding="{Binding NumRealVehicles.Average}"
+                            DependentValueBinding="{Binding NumRealVehicles.Average}" />
+                    <charting:ColumnSeries
+                            Title="Dummy Vehicles"
+                            ItemsSource="{Binding LatestResults}"
+                            IndependentValueBinding="{Binding NumDummyVehicles.Average}"
+                            DependentValueBinding="{Binding NumDummyVehicles.Average}" />
+                    <charting:ColumnSeries
+                            Title="Super Dummy Vehicles"
+                            ItemsSource="{Binding LatestResults}"
+                            IndependentValueBinding="{Binding NumSuperDummyVehicles.Average}"
+                            DependentValueBinding="{Binding NumSuperDummyVehicles.Average}" />
+                    <charting:ColumnSeries
+                            Title="Network Dummy Vehicles"
+                            ItemsSource="{Binding LatestResults}"
+                            IndependentValueBinding="{Binding NumNetworkDummyVehicles.Average}"
+                            DependentValueBinding="{Binding NumNetworkDummyVehicles.Average}" />                   
+                </charting:Chart.Series>
+            </charting:Chart>
+        </StackPanel>
+    </DataTemplate>    
+
+    <!-- Streaming Memory -->
+    <DataTemplate DataType="{x:Type vms:StreamingMemorySmokeTestViewModel}">
+        <!-- Historical line chart (one per thread) -->
+        <ItemsControl ItemsSource="{Binding GroupedResults}" Margin="0,10,0,0">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <WrapPanel />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <charting:Chart Width="1024" Height="600" LegendTitle="Memory Type">
+                        <charting:Chart.Title>
+                            <TextBlock Text="{Binding Key, StringFormat='Streaming Memory Stats Breakdown for ({0} Category)'}" />
+                        </charting:Chart.Title>
+                        
+                        <charting:Chart.Axes>
+                            <charting:CategoryAxis Orientation="X" Title="Category Name" />
+                            <charting:LinearAxis Orientation="Y" Title="Kilobytes" ShowGridLines="True" />
+                        </charting:Chart.Axes>
+
+                        <charting:Chart.Series>
+                            <charting:ColumnSeries
+                                    Title="Game Virtual"
+                                    ItemsSource="{Binding Value}"
+                                    IndependentValueBinding="{Binding Key}"
+                                    DependentValueBinding="{Binding Value.Virtual}" />
+                            <charting:ColumnSeries
+                                    Title="Game Physical"
+                                    ItemsSource="{Binding Value}"
+                                    IndependentValueBinding="{Binding Key}"
+                                    DependentValueBinding="{Binding Value.Physical}" />
+                        </charting:Chart.Series>
+                    </charting:Chart>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </DataTemplate>
+
+    <!-- Memory -->
+    <DataTemplate DataType="{x:Type vms:DrawListSmokeTestViewModel}">
+        <StackPanel>
+            <!-- Chart showing min, max, average values -->
+            <charting:Chart Width="Auto" Height="600" Title="Draw List Breakdown" LegendTitle="Metric">
+                <charting:Chart.Axes>
+                    <charting:CategoryAxis Orientation="X" Title="Draw List Name" />
+                    <charting:LinearAxis Orientation="Y" Title="Count" ShowGridLines="True" />
+                </charting:Chart.Axes>
+
+                <charting:Chart.Series>
+                    <charting:ColumnSeries
+                            Title="Minimum"
+                            ItemsSource="{Binding LatestResults}"
+                            IndependentValueBinding="{Binding Name}"
+                            DependentValueBinding="{Binding Min}" />
+                    <charting:ColumnSeries
+                            Title="Average"
+                            ItemsSource="{Binding LatestResults}"
+                            IndependentValueBinding="{Binding Name}"
+                            DependentValueBinding="{Binding Average}" />
+                    <charting:ColumnSeries
+                            Title="Maximum"
+                            ItemsSource="{Binding LatestResults}"
+                            IndependentValueBinding="{Binding Name}"
+                            DependentValueBinding="{Binding Max}" />
+                </charting:Chart.Series>
+            </charting:Chart>
+        </StackPanel>
+    </DataTemplate>
+
+</ResourceDictionary>

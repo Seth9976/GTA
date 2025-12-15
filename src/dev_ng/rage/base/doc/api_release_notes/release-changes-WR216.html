@@ -1,0 +1,607 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR216 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.2900.3059" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Michael Erickson<BR><B>Sent:</B> Thursday, February 22, 2007 
+5:50 PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> 
+RAGE - WR216 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P><FONT face="Times New Roman">RAGE users,</FONT> </P>
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the WR216 release of RAGE.&nbsp; 
+</FONT><BR><FONT face="Times New Roman" color=#000000>This list is intended to 
+capture changes that end-users of Rage should be aware of – e.g. changes to 
+</FONT><BR><FONT face="Times New Roman" color=#000000>API, functionality, module 
+structure, resource versions, command-lines, code semantics, supported external 
+tools,</FONT><FONT face="Times New Roman" color=#0000ff></FONT> <FONT 
+face="Times New Roman" color=#000000>etc.&nbsp; </FONT></P>
+<P><FONT 
+face="Times New Roman">_____________________________________________<BR></FONT><BR><B><FONT 
+face=Arial color=#0000ff>Miscellaneous</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>(system)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Switched from a sema to a 
+    spinlock to protect the data structure since we never hold it for long. 
+    m_NonEmpty is now just a count of entries available directly, saving some 
+    extra logic. Documented Pop's somewhat weird semantics (returning the 
+    address of the queue entry instead of a copy of the data). Fixed a sema 
+    resource leak in destructor. </FONT>
+    <LI><B><FONT face="Times New Roman" color=#000000>API 
+    CHANGES</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added 
+      sysMessageQueue::PopWait which waits for an entry to become available or a 
+      timeout elapses. </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>(system)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Updated documentation in 
+    main.h. </FONT>
+    <LI><B><FONT face="Times New Roman" color=#000000>NEW 
+    FEATURES</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>You can disable RFS by 
+      using<I> #define DISABLE_RFS</I> before including main.h. You can now 
+      place additional parameters after the response file (which still must be 
+      first on the command line) and they are appended after the response file. 
+      This is intended for things like -localhost which are machine-specific. 
+      </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>(ps3boot)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Very simple standalone 
+    bootloader. Currently uses the ftpserver to do the work; all this code does 
+    is display a boring banner with its IP address. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Note that the exitspawn 
+    functionality apparently doesn't work when the debugger is attached, so 
+    don't waste your time on that. Just use ps3run or the TM directly instead. 
+    </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>(ps3boot)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>ps3boot pc client now figures 
+    out local IP address of the connection we made to the PS3 (so it should work 
+    on PC's with multiple NIC's) and appends special option -ps3boot= as a last 
+    option on the command line. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>This allows people launching 
+    executables via ps3boot to not have to worry about having a valid rfs.dat 
+    since it's impossible to read from a test station. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>(system)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Load system prx's first 
+    before stealing a bunch of memory for the game heap. Instead of leaving a 
+    fixed 16M left for HUD (which doesn't need this memory any longer anyway), 
+    leave MEMORY_CONTAINER_SIZE (default 5) megabytes of space. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>These changes allow our code 
+    to still boot with memsize=console, or, more importantly, on a test station. 
+    </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>I believe SPURS allocates a 
+    megabyte of memory, and the gamedata utility needs a three megabyte 
+    container temporarily, but a reserved size of four megabytes wasn't 
+    sufficient, something else is stealing a meg. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>(ps3boot)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Display version number and 
+    SDK it was compiled against. Status display cycles between the four corners 
+    of the screen to prevent burn-in. (Also verified it still works after 
+    refactoring the code). Cool part is it's far enough along that I can use the 
+    bootloader to iterate on newer versions of the bootloader. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>(Basically the only thing the 
+    bootloader does on its own is bootstrap the RAGE10000 hard disc write area, 
+    and display the status indicater) </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>(ps3boot) Added prebuilt .iso 
+  file. Status display now animates so you can tell it's running (beyond the 
+  corner changing). I had problems with it crashing when using a wireless 
+  network connection, it would hang when a "you've lost the accept point" system 
+  message would pop up. Seems to work great with a wired connection though, 
+  which I expect to be our more common use case. </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>(bin file systrayrfs 
+  exes)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Added "Show TTY" option to 
+    SysTrayRfs so you can see TTY output (mostly for new ps3 bootloader since 
+    there's no other way right now). </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>It kinda sucks, because it 
+    just uses a Win32 console. So while it is actually colorized (and not slower 
+    than shit like every other colorized text control we use), it loses its 
+    memory every time you toggle it back off, and you don't see output that 
+    happened before you turned it on. Even worse, if you click its close box you 
+    shut down SysTrayRfs with no chance to cancel. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>(ps3boot npdrm)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Added an installable version 
+    which you can copy permanently to the test station hard drive, no boot disc 
+    required. Only caveat is that after you launch it you have to hit circle to 
+    clear some hidden dialog box (???) before the loader shows up. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>To install, copy the .pkg 
+    file to a usb / memory stick and then select "Install Package Files" from 
+    the Game menu. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">(file) Minor addendum: new command line 
+  option</FONT><I> <FONT 
+  face="Times New Roman">-fullresourcenames</FONT></I><FONT 
+  face="Times New Roman"> reinstates old behavior; useful for comparing the 
+  memory savings, and also useful if a resource went bad and you really needed 
+  its name.</FONT> 
+  <LI><FONT face="Times New Roman">(flash) Added public accessor to object 
+  properties</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>(ILMerge)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Added a microsoft tool - 
+    ILMerge - a "linker" for C# projects. Combines multilple assemblies into 
+    one. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Check docs for advanced usage 
+    and things it can't do, but basically: </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>ILMerge.exe myApp.exe 
+    uiControls.dll networking.dll /out:myMergedApp.exe</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(system) Switched from spinlocks to critical 
+  sections. The platform *should* implement critical sections fairly optimally 
+  with a spinlock and a sema internally, and spinlocks can easily fail if there 
+  are two threads of different priorities on the same core competing for a 
+  resource. If a lower-priority thread gets the spinlock first and the 
+  higher-priority thread tries a grab, it will starve the lower-priority thread 
+  from making any progress.</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Resource versions</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>Bumped RORC to 49 in 
+  base\src\rmcore\drawable.cpp during weekly build solution tests.</FONT><FONT 
+  face="Times New Roman"></FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tester / samples / vewiers</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>(speedtree)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Integrated speedtree 
+    improvements from RDR2. </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Removed some duplicated 
+      code in forest/forest_grid. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>forest_grids should be 
+      rendering properly now again. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Added a "shadows" parameter 
+      when rendering speedtrees. Shadows is supposed to be used when rendering 
+      the shadows and will always use billboards. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>The tree manager has seen a 
+      major overhaul. It is now possible to request trees and release them at 
+      run-time, a reference counter will keep track of the request status. 
+      </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Added debugging widgets 
+      that allow turning on individual trees and shows information (like name, 
+      straming status, hash value) for each one. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Added some const accessors. 
+      </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>The parameter 
+      "bOfflineCreation" when creating a tree is now "bNoBuffers", and if set, 
+      NO buffers will be created. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>There are additional 
+      functions, but there should be no need to adjust any calls. Everything 
+      should be working like it did before. </FONT></LI></UL>
+    <LI><FONT face="Times New Roman" color=#000000>The tree manager works like 
+    this: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>You can continue to use 
+      speedTreeDataMgr::RequestTreeData. This will automatically request the 
+      tree. However, it will only return a pointer to it if it's already in 
+      memory. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Alternatively, you can call 
+      speedTreeDataMgr::RegisterTreeData to get a hash and call 
+      speedTreeDataMgr::AddRef and speedTreeDataMgr::Release to 
+      request/unrequest this tree. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>The system can handle not 
+      having a tree in memory even though it is supposed to be drawn. 
+      </FONT><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tools</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(rexRAGE) Adding a fix to the bound material 
+  export so that when MTL files are in use, the exported material name includes 
+  the extra set based flags.</FONT> 
+  <LI><FONT face="Times New Roman">(rexMayaToGeneric) Adding a check to make 
+  sure the skeleton has a bind pose stored before issuing the MEL command to 
+  move the skeleton into the bind pose (should help eliminate Maya errors that 
+  pop up when no bind pose is present).</FONT> 
+  <LI><FONT face="Times New Roman">(diag misctools ragMemTracker)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added diagTracker::SetTargetPlatform(...) 
+      </FONT>
+      <LI><FONT face="Times New Roman">Added 
+      diagTrackerFile::SetTargetPlatform(...) </FONT>
+      <LI><FONT face="Times New Roman">Added 
+      diagTrackerLocal::SetTargetPlatform(...) </FONT>
+      <LI><FONT face="Times New Roman">Added 
+      diagTrackerRemote::SetTargetPlatform(...) </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">USER INTERFACE CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">In ragMemTracker: disable Allocations 
+      Tab: Options: Memory Types: Xenon External when the target platform is not 
+      Xenon. </FONT>
+      <LI><FONT face="Times New Roman">In ragMemTracker: don't display the Xenon 
+      External line when the Overview Tab's Show By is Memory Type. </FONT>
+      <LI><FONT face="Times New Roman">In tracker.exe, display the target 
+      platform to the user. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">MISC</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">In a tracker file, Report items (Re;) now 
+      have "True" or "False" at the end of them, depending on whether 
+      TrackDeallocations was enabled or disabled for the timespan of the Report. 
+      </FONT>
+      <LI><FONT face="Times New Roman">In a tracker file, the Target Platform is 
+      stored as the first line as: ;Pl;; where is the TrackDeallocations 
+      setting. </FONT><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Graphics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(grcore) Minimal implementations of 
+  GetWideScreen and GetHiDef (copied from device_d3d) </FONT>
+  <LI><FONT face="Times New Roman">(grcore) Added SetPadIndex() function.</FONT> 
+
+  <LI><FONT face="Times New Roman">(grcore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added support for swizzled rendertargets on 
+    PS3. These are handy for rendertargets which get rendered to infrequently 
+    but get read from a whole lot. </FONT>
+    <LI><FONT face="Times New Roman">Some interesting limitations that I found: 
+    </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Don't work with a depth buffer in tiled 
+      memory (can still use Z culling however). </FONT>
+      <LI><FONT face="Times New Roman">Doesn't work with 16 bit depth buffers - 
+      these might be broken all together. </FONT>
+      <LI><FONT face="Times New Roman">Limitation- color pixel depth size be the 
+      same as depth pixel size. So for a 16 bit color render targets we must use 
+      a 16 bit depth buffer, but that doesn't work. Eg. the shadow collector if 
+      it were to be a 565 render target then it would need a 16bit depth buffer. 
+      </FONT>
+      <LI><FONT face="Times New Roman">Dimensions must be a power of 2. </FONT>
+      <LI><FONT face="Times New Roman">Seems to work fine with a 32bit color 
+      render target and D24S8 depth buffer however. </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">Also added some more handy functions to the 
+    gcm namespace (the first one will remove any normalisation or swizzle flags 
+    from the GCM texture format): </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">int StripTextureFormat(int 
+      format);<BR>bool IsFloatingPointTextureFormat(int format);<BR>bool 
+      IsFloatingPointColorSurfaceFormat(int format); </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">Added a WHOLE load of asserts to 
+    grcDevice::SetRenderTargets on PS3 to catch all the limitations on 
+    combinations of rendertargets, beit color format, size, swizzled etc. There 
+    is a lot in there.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(rmcore grrope)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API CHANGE</FONT></B> 
+    <UL>
+      <LI><FONT face="Times New Roman">When calling 
+      rmcDrawableBase::CreateCommandBuffers, the caller must also specify the 
+      bucket to create the command buffer for. It is likely that each bucket 
+      needs its own set of render states to be set, so having one callback to 
+      set up the render states for a drawable is often insufficient.</FONT> 
+      <LI><FONT face="Times New Roman">Note that 
+      rmcCommandBufferSet::HasBuffers() now also takes the bucket index as a 
+      parameter.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(grcore grshadowmap)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">This is the Slope-based Z culling 
+    algorithm. It calculates the limit values from the Z directional slope of a 
+    primitive. The functionality is available in BeginSlopeBasedZCulling and 
+    EndSlopeBasedZCulling in the device_gcm class. Additionally this update 
+    provides a function called FreezeZCulling(). This function freezes the Z 
+    culling mechanism to keep the existing Z culling data (some holes in the 
+    occluder mask may be filled, but the Z thresholds will not move). </FONT>
+    <LI><FONT face="Times New Roman">This is an important function to optimize Z 
+    culling for a specific renderer. For example a forward renderer might use 
+    </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">1. Clear the depth buffer to far clipping 
+      plane (see fast clear in the miscellaneous section below) </FONT>
+      <LI><FONT face="Times New Roman">2. Set limits calculated from previous 
+      frame with cellGcmSetZcullLimit() </FONT>
+      <LI><FONT face="Times New Roman">3. Render Z pre-pass, sorted 
+      front-to-back </FONT>
+      <LI><FONT face="Times New Roman">4. Freeze Z culling </FONT>
+      <LI><FONT face="Times New Roman">5. Clear and enable reports </FONT>
+      <LI><FONT face="Times New Roman">6. Render Lit Scene, sorted by shader or 
+      a different criteria </FONT>
+      <LI><FONT face="Times New Roman">7. Get reports to calculate new limits 
+      for next frame </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">A deferred renderer might do something 
+    similar and freeze after the G-Buffer is filled up. This way the Z culling 
+    memory does not need to be filled up again and we save some cycles because 
+    we do not need to read the Z buffer.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman"></FONT>&nbsp;<FONT face="Times New Roman" 
+  color=#000000>(grpostfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Here are the changes 
+    necessary to run with a MRT with two 8-bit per channel render targets to 
+    split up color. This is temporary code and I commented out some stuff to not 
+    interfere with any other RAGE examples.</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>The current code uses an 
+    additional full-screen 16-bit fp per channel render target behind the main 
+    "catch-all" MRT. So in this test setup the MRT catches all the rendering 
+    results and then the color values are converted from RGB12A2 to RGBA16. This 
+    is not the most efficient way to do it but easier to debug.</FONT> 
+  <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Scripting</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>(base scripts) Added the 
+  EnableGeosInMaya setting. </FONT><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Networking</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(rline_dev assets sample_snet snet_dev) 
+  Refactored rline stats functionality. What was four different classes used for 
+  reading/writing stats there is now a single class - rlStats.</FONT> 
+  <LI><FONT face="Times New Roman">(net)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added InitWinsock() to StartNetwork() and 
+    ShutdownWinsock() to StopNetwork(). </FONT>
+    <LI><FONT face="Times New Roman">Note that the *Winsock() calls do the right 
+    thing on all platforms (including non-win32). </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">(net sample_snet)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Removed 
+      netInit()/netShutdown()/netIsInitialized(). These functions were 
+      performing tasks that were redundant with other sections of code, 
+      specifically the init/shutdown code in netHardware.</FONT> 
+</LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>(net)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Embellished the 
+    NET_MESSAGE_DECL() macro to permit subclassing message types without 
+    requring implementations of Export()/Import() in the subclass.</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>IOW the subclass will be a 
+    new message type (with a unique ID) but can use the serialization functions 
+    of the super class.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>(sample_rline rline_dev 
+  snet_dev)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Updated sample_match to use 
+    new rlStats interface. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Added 
+    snSession::IsArbitrated() pass-thru to rlSession::IsArbitrated().</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>Regenerated 
+    Pong_Live_Config.schema.h</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Audio</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(audioeffecttypes) Added a hook for platform 
+  specific effect initialization.</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>(audiohardware)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Added support for custom 
+    effect routes on PS3</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>Source biquad filters are 
+    also enabled per voice on PS3</FONT> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(physics) Added profile timers to the 
+  simulator for adding and deleting objects </FONT>
+  <LI><FONT face="Times New Roman">(physics) Added a physics level timer page, 
+  with timers for adding and deleting objects</FONT> 
+  <LI><FONT face="Times New Roman">(physics)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added debugging widget to phLevelNew that 
+    allows dumping all active objects. Instead of calling the static 
+    phLevelBase::AddWidgets, you may now wanna call it on 
+    phLevelNew::GetActiveInstance() if applicable.</FONT> 
+    <LI><FONT face="Times New Roman">Thanks to Justin for the insight and the 
+    bulk of the function.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(phbound phbullet)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Removed the option to not have quantized 
+    extents in the BVH node since that's not really a useful option any more and 
+    it was cluttering up the code. </FONT>
+    <LI><FONT face="Times New Roman">Cleaned up btOptimizedBvh::walkStackless to 
+    have variables declared in enclosed scopes to match where they're actually 
+    used. </FONT>
+    <LI><FONT face="Times New Roman">Also simplified the "number of node 
+    calculations" and made them more general (to support non-power of two 
+    numbers of polygons per node). </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">(grcore grshadowmap)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">This is adaptive Z culling. There are two 
+    functions in the device class BeginAdaptiveZCulling/ EndAdaptiveZCulling 
+    that offer adaptive Z culling. This uses culling data from the previous 
+    frame to adjust the Z culling extrema. It is already build into Cascaded 
+    Shadow Maps now. </FONT>
+    <LI><FONT face="Times New Roman">This is the so called "Adaptive Algorithm" 
+    that is described in Chapter 10 ZCull of the Runtime Library Release 1.50. 
+    The slope based approach is the next one that will be implemented.</FONT> 
+    </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>(physics)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>API 
+    ADDITION</FONT></B><FONT face="Times New Roman" color=#000000> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" 
+      color=#000000>phSimulator::AddActiveObjects </FONT>
+      <LI><FONT face="Times New Roman" 
+      color=#000000>phSimulator::AddFixedObjects </FONT>
+      <LI><FONT face="Times New Roman" 
+      color=#000000>phSimulator::AddInactiveObjects </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Add a batch of physics 
+      objects all at once. This is more efficient compared to a bunch of atomic 
+      adds; O(nlogn) rather than O(n^2) </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>My test: 256 objects 
+      scattered about a flat plane. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Adding 1 object after 
+      removing 1 is 20% slower than the atomic version </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Adding 100 objects after 
+      removing 100 is 300% faster than the atomic version </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Break even point appears to 
+      be 2 objects. So you’ll get some benefit as long as your adding more than 
+      1 object. The 100 object case was 1.5ms on Xenon compared to 5ms with 
+      atomic adds.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>BatchRemove is up 
+      next.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>(sample_physics pharticulated 
+  phbound phbullet SpursGjk SPU_MidPhase phcore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Change which together allow 
+    multiple SPUs to each process composite collisions simultaneously. The 
+    performance improvement when running with 6 SPUs is quite dramatic. The 
+    "dogpile" demo world with 9 ragdolls require about 10 ms to perform 
+    collisions on the PPU, but less than 1 ms when using all 6 SPUs. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>The deepest change throughout 
+    the physics system is the way extra manifolds are allocated for composite 
+    collisions. Previously, there was a "next" pointer in each manifold forming 
+    a singly linked list. Now, the manifold allocated by the broadphase, aka the 
+    "root manifold" has its point cache replaced by a cache of manifolds in an 
+    array. This allows us to match up manifolds from the previous frame with 
+    manifolds from the current, without being required to even DMA manifolds 
+    over to the SPU unless the box vs. box test passes. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>The physics resource version 
+    is increasing, because I added a new member to the phBoundComposite. We now 
+    store a copy of the bounding boxes of each component part within an array 
+    for the entire composite. This is very helpful for the SPU since we can DMA 
+    the bounding boxes over once, which can remain resident until we are done 
+    with the entire composite, while we only need to DMA sub-bounds for which 
+    the box vs. box test passes. On the PPU (and 360 and PC), having those 
+    bounding boxes consolidated in one place means touching less memory when 
+    performing composite collisions. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>On the SPU side, there is a 
+    whole new collision routine for handling composite collisions, which is very 
+    similar to the CollisionIntersection function in the phSimulator, but with 
+    the addition of DMA initiations. It is possible this code could be adapted 
+    to run on the main processor as well at some point, so that we don't 
+    duplicate. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>There is also a new subsystem 
+    for allocating manifolds from the main memory pool. A cellSyncMutex is used 
+    so that multiple SPUs can coordinate access to the shared pool. Each SPU 
+    task maintains its own pool of manifolds so that the main memory pool only 
+    needs to be accessed when the local pool overflows or runs dry. That is 
+    important since each access requires locking the mutex, and several blocking 
+    DMAs in each direction, especially because the pointers in the pool are not 
+    individually 16 byte aligned. In a steady state, new manifolds do not need 
+    to be allocated or released at all. Allocation and releasing happens only 
+    when parts form new or dissolve old "overlapping pairs" (overlapping within 
+    the single composite vs. composite pair).</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>Self-collisions from the SPU 
+    are not yet implemented, but on the PPU they still work.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>(spatialdata) Added the option 
+  to draw a solid shaft with spdShaft::DrawDebug().</FONT> 
+  <LI><FONT face="Times New Roman">(pharticulated) Made articulated body joints 
+  clamp angular accelerations from muscle torques to avoid overshooting the 
+  target angle during the next update</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>(phcore)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>A</FONT><FONT 
+    face="Times New Roman">PU CHANGE</FONT></B><FONT face="Times New Roman"> 
+    </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Turned on physics reference counting by 
+      default. If you weren't calling phConfig::EnableRefCounting(true) before, 
+      you might need to call phConfig::EnableRefCounting(false) now to keep the 
+      same behavior. </FONT><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Animation</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(cranimation)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">First stab at the new templated frame 
+    iterators. </FONT>
+    <LI><FONT face="Times New Roman">Only implemented basic single frame 
+    iterator at the moment... templated class, instantiated by derived 
+    specialized iteration classes passing their own type in as template 
+    argument, all with templated iteration functions (in optimized builds). I 
+    love templates. </FONT>
+    <LI><FONT face="Times New Roman">Hopefully this will ultimately improve 
+    performance a bit, and open frame classes to iteration from external users 
+    (like creature/motion tree etc). Rather than just the current special case 
+    (animation).</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>(cranimation)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Enabled frame iterators for frame 
+    operations. </FONT>
+    <LI><FONT face="Times New Roman">Some very simple timing tests show that 
+    iterators are probably 5-10% faster (on a basket of operations, 
+    composite/blend/pose) than the previous path, which is good considering at 
+    this stage they are really just restructuring and consolidation - things 
+    like pair iterate haven't been templated yet. </FONT>
+    <LI><FONT face="Times New Roman">Should they cause problems, they can 
+    currently be disabled by setting USE_FRAME_ITERATORS at the top of 
+    cranimation/frame.h to 0. </FONT>
+    <LI><FONT face="Times New Roman">To improve performance, animation iterators 
+    will need to support delta and block composite (allowing more cases to be 
+    ported), plus templating will need to be rolled out to pair and anim[N] (and 
+    the use of different template combinations will need profiling to find the 
+    best possible combinations). </FONT><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Particles</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(ParticleEditor rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added two new menu options to 
+    ParticleEditor, Open Effect List and Save Effect List. </FONT>
+    <LI><FONT face="Times New Roman">Open Effect List will open all of the 
+    effects listed in the .fxlist file and add them to the running instance of 
+    the game. Save Effect List will save out a list of all currently loaded 
+    effects.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(rmptfx)</FONT><B></B> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">WIP RMPTFX API CHANGE (REMOVED 
+    ADDWIDGETS)</FONT></B> 
+    <UL>
+      <LI><FONT face="Times New Roman">WIP rmptfx branch </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman">Removed all AddWidget members and 
+        functions from entire rmptfx system. </FONT>
+        <LI><FONT face="Times New Roman">Removed dependencies to bank/bkmgr.h 
+        </FONT>
+        <LI><FONT face="Times New Roman">Changed a bunch of previous 
+        __BANK_RMPTFX to __DEV (stuff that handles missing files etcà) </FONT>
+        <LI><FONT face="Times New Roman">Particle interface is controlled via 
+        the __RMPTFX_INTERFACE flag in ptxconfig.h </FONT>
+        <LI><FONT face="Times New Roman">Interface now allows progressively 
+        limited debugging/profiling and editing up to/including release builds 
+        w/wo the __BANK_RMPTFX flag</FONT> 
+        <LI><FONT face="Times New Roman">Only thing stopping it from working in 
+        final mode is its use of bkMessageBox (too lazy right now to replace 
+        that) </FONT>
+        <LI><FONT face="Times New Roman">Keyframe class is the only class 
+        dependant on __BANK_RMPTFX.</FONT> 
+        <LI><FONT face="Times New Roman">This is because Keyframewidget class 
+        depends on bkWidget which stops it from working in non-bank builds. 
+        </FONT>
+        <LI><FONT face="Times New Roman">There is also direct keyframe widget 
+        access within some of the particle rule classes [specifically in 
+        ::InitClass()] -so those functions still need to contain the 
+        __BANK_RMPTFX flag as well. At some point I will separate this out; and 
+        get the keyframe class out of the particle system entirely.</FONT> 
+      </LI></UL></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">(ParticleEditor)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Instead of running checkoutAndCopy.py as a 
+    post build step, ParticleEditor now uses ILMerge to merge the exe and dlls 
+    into rage\tools\base\exes\ParticleEditor.exe </FONT>
+    <LI><FONT face="Times New Roman">Had to remove a serialized version of the 
+    keyframe editor control's initial value property, because it referenced the 
+    KeyframeEditorControl dll (which wouldn't exist after ILMerge). But we don't 
+    need an initial value anyway. </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">(ParticleEditor) Assert if we're sending a 
+  keyframe packet w/ zero keys</FONT> 
+  <LI><FONT face="Times New Roman">(rmptfx) UI data for keyframes gets set in 
+  c'tor now, instead of in AddWidgets, so ParticleEditor works in combo. with 
+  -notuneparticles</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>(ParticleEditor 
+  RageUserControls rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Added new user control 
+    "ButtonEX" to RageUserControls </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Behaves similar to a normal 
+      button but allows you to procedurally control the up/down state 
+      </FONT></LI></UL>
+    <LI><FONT face="Times New Roman" color=#000000>WIP Particle System </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Dynamically switching 
+      between model and sprite rules is much smoother now. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Any incompatible Evolution 
+      Data is now automatically detected and erased when switching between rule 
+      types </FONT></LI></UL>
+    <LI><FONT face="Times New Roman" color=#000000>WIP Particle Editor </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Hooked up rule type filter 
+      boxes to the ptxrule drop down within the event section. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Filter is automatically 
+      selected for you based on the existing rule type if ptxrule evolution data 
+      is present.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>Editor detects if evolution 
+      data will be lost during a rule type switch and now prompts you to 
+      continue.</FONT> </LI></UL></LI></UL></LI></UL></BODY></HTML>

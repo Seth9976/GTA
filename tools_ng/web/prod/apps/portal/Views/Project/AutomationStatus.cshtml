@@ -1,0 +1,110 @@
+﻿@using RSG.Base.Configuration.Automation
+@model ToolsPortal.ViewModels.BaseViewModel
+
+@{
+    ViewBag.Title = @Model.Title + " :: Services Status";
+    ViewBag.ContentTitle = @Model.Title + " :: Automation :: <span class='last'> Services Status </span>";
+    ViewBag.ContentDescription = @Model.SelectedProject.Name + " :: Automation Services";
+
+    String AutomationStatusId = "automation-status";
+    String ServerClassname = "server";
+    String ServerUrlClassname = "server-url";
+    String WebAliasClassname = "web-alias";
+    String StatusClassname = "status";
+    String TaskStatusClassname = "task-Status";
+    String JobsClassname = "jobs";
+    String ClientsClassname = "clients";
+    String FilterKeyClassname = "filter-key";
+    String FilterValueClassname = "filter-value";
+
+    String GeneratedAtId = "generatedAt";  
+}
+
+@Scripts.Render("~/bundles/AutomationStatus")
+<!-- Import Automation Style -->
+@Styles.Render("~/Content/style/automation")
+
+<table class="title-only">
+    <tbody>
+        <tr>
+            <th class="title">Automation Services Status as of <span id="@GeneratedAtId"></span></th>
+        </tr>
+    </tbody>
+</table>
+
+<table id="@AutomationStatusId">
+    <thead>
+        <tr>
+            <th>Server</th>
+            <th class="status-stats-column">Stats</th>
+            <th>Studio</th>
+            <th>Type</th>
+            <th>Status</th>
+            <th>Task State</th>
+            <th class="status-jobs-column">Jobs</th>
+            <th class="status-clients-column">Clients</th>
+        </tr>
+    </thead>
+    <tbody>
+    @{
+        foreach (IAutomationServiceConfig automationService in Model.AutomationServices)
+        {
+            foreach (IAutomationServiceViewConfig automationServiceView in automationService.Views)
+            {
+            <tr>
+                <td class="@ServerClassname">
+                    <a href="@Url.Action("Automation", new {id = @automationServiceView.WebAlias})" 
+                        title="View @automationService.ServerHost in Automation Client" 
+                        target="_blank">@automationServiceView.Name</a>
+                    <span class="hidden @ServerUrlClassname">@automationService.WebHost</span>
+                    <span class="hidden @WebAliasClassname">@automationServiceView.WebAlias</span>
+                    <span class="hidden @FilterKeyClassname">@automationServiceView.FilterKey</span>
+                    <span class="hidden @FilterValueClassname">@automationServiceView.FilterValue</span>
+                    
+                </td>
+                <td class="status-stats-column middle">
+                    <a href="@Url.Action("AutomationGraphs", new {id = automationServiceView.WebAlias})" 
+                        title="View Usage Graphs of '@automationService.ServerHost'" 
+                        target="_blank">
+                        <img alt="graph-icon" src="@Url.Content("~/Content/images/graph_icon_32.png")" />
+                    </a>
+                </td>
+                <td>@automationService.Studio.FriendlyName</td>
+                <td>@automationService.ServiceType</td>
+                <td class="middle @StatusClassname">
+                    <span class="service-loading"></span>
+                </td>
+                <td class="middle @TaskStatusClassname"></td>
+                <td class="middle @JobsClassname"></td>
+                <td class="middle @ClientsClassname"></td>
+            </tr>
+            }
+        }
+    }
+    </tbody>
+</table>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        var automationStatusObj = {
+            tableId: "@AutomationStatusId", 
+            generatedAtId: "@GeneratedAtId", 
+            serverClassname: "@ServerClassname",
+            serverUrlClassname: "@ServerUrlClassname", 
+            webAliasClassname: "@WebAliasClassname",
+            statusClassname: "@StatusClassname", 
+            taskStatusClassname: "@TaskStatusClassname",
+            jobsClassname: "@JobsClassname", 
+            clientsClassname: "@ClientsClassname",
+            jobFilterKeyClassname: "@FilterKeyClassname",
+            jobFilterValueClassname: "@FilterValueClassname",
+            serviceCount: "@Model.AutomationServices.Count()",
+
+            automationMonitorRest: "@Url.Action("AutomationMonitor")",
+        };
+
+        var automationStatus = new AutomationStatus(automationStatusObj);
+        automationStatus.init();
+    });
+
+</script>

@@ -1,0 +1,1 @@
+filein (RsConfigGetWildwestDir() + "script/3dsmax/maps/M_Flowmapper.ms")

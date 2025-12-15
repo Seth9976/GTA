@@ -1,0 +1,1 @@
+filein (RsConfigGetWildwestDir() + "script/3dsmax/general_tools/createdefaultlayers.ms")

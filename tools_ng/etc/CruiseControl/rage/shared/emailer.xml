@@ -1,0 +1,15 @@
+ <!-- WARNING: Consult Michael Mattes (michael.mattes@rockstarsandiego.com) before using these Smtp Email Server settings anywhere else. -->
+<email 	xmlns:cb="urn:ccnet.config.builder"
+		from="ragebuilds@rockstarsandiego.com"
+		mailhost="rsgsanexg1.rockstar.t2.corp"
+		mailhostUsername="svcrsgsanscriptmaile"
+		mailhostPassword="WhatOfIt?"
+		includeDetails="true">
+  <users>
+	&standardEmails;
+	&buildMasters;
+  </users>
+  <groups>
+	<group name="buildmaster" notification="always"/>
+  </groups>
+</email>

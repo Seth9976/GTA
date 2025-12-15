@@ -1,0 +1,58 @@
+
+material /Evolver-FaceFX-Sample.MESH/_Eye_trans
+{
+	technique
+	{
+		pass
+		{
+			ambient 0 0 0 1
+			diffuse 0.5 0.5 0.5 0.1405
+			specular 0 0 0 1
+			emissive 0 0 0
+
+			scene_blend alpha_blend
+			depth_write off
+		}
+	}
+}
+// Import the Evolver material file, giving us access to /Evolver_FaceFX_Material/Default
+import * from Evolver_FaceFX_Material.MATERIAL
+
+// Derive your new character's material from /Evolver/Default
+material /Evolver-FaceFX-Sample.MESH/_Body_Mid : /Evolver_FaceFX_Material/Default
+{
+    // Shininess determines the "sharpness" of specular highlights.
+    set $shininess 64
+    set_texture_alias diffuseMap Evolver-FaceFX-Sample_color.jpg
+    set_texture_alias specMap Evolver-FaceFX-Sample_spec.jpg
+    set_texture_alias normalMap Evolver-FaceFX-Sample_mid_nm.jpg
+}
+
+// The Evolver sample doesn't have a wig, but if she did, this is how to handle it.
+material /Evolver-FaceFX-Sample.MESH/Hair : /Evolver_FaceFX_Material/Default
+{
+    // Shininess determines the "sharpness" of specular highlights.
+    set $shininess 64
+    set_texture_alias diffuseMap Evolver-FaceFX-Sample_wig_color.jpg
+    set_texture_alias specMap Evolver-FaceFX-Sample_wig_spec.jpg
+    set_texture_alias normalMap Evolver-FaceFX-Sample_wig_nm.jpg
+
+    technique Main
+    {
+      pass Ambient
+      {
+        // Make sure that we can't see through the inside of the wig.
+        cull_hardware none
+      }
+    }
+    
+    // Fallback.
+    technique	
+    {
+      pass Ambient
+      {
+        // Make sure that we can't see through the inside of the wig.
+        cull_hardware none
+      }
+    }	
+}

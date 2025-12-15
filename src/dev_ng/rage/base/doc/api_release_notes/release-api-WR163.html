@@ -1,0 +1,115 @@
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Changed snSession::AcquireHost() to snSession::Migrate().</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>sysMessageQueue::Attach is now gone (it was always a no-op anyway).</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added:<br><br><br>
+</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New RAGE_NEW_TRACK macro which switches the current topmost log item to a new one.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>api changes from current release</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Bumped RORC_VERSION again.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New function sysMemAllocator::GetSizeWithOverhead.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Changed netNotifyDropMessage::DROP_CONNECTION_TIMEOUT to DROP_TIMEOUT.  This message will be delivered when a reliable send times out or when a connection attempt times out.<br><br>Added netNotifyConnectFailedMessage.  This message will be delivered when a connection attempt fails.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>grcTexture::Realize takes a second optional parameter which is the target index to resolve from since the texture itself doesn't seem to know that.  Should not be an externally visible change though.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Temporarily removed APIs related to DEEP_HISTORY.<br><br>Added hsmStateBase::GetHistory() - returns the current history state.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New mechanism to allow fragment cache entries to obtain memory from the main heap in an emergency.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Nothing visible, except that .sco and .scd sizes should be significantly reduced (for certain .sco's that include a lot of user functions, 20-50% savings is not unheard of; also, .scd file size should be much much smaller in many large test cases).<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>g_UnitUp can be used to define the world up direction, but it will be a while before it's used extensively, so anyone setting or accessing it should not assume it's used in other places<br><br>new methods -<br>Matrix34::GetLocalUp()<br>Vector3::GetUp(), GetUpV(), GetHorizontalV(), GetHorizontalMag2() and GetHorizontalMag()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added float cvCurveNurbs&lt;_Vector&gt;::SolveInverseOneDimension(int dim, float u) which solves for the t value that evaluates to u for the curve in dimension dim. </p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>crSkeletonData::GetBoneData [ADDED]<br>crSkeletonData::GetBone [DEPRECATED] misleading name use GetBoneData instead.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added sysSpinLockTryLock() - Does not block, returns true if the lock was acquired.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p><B>*NOTE*</B>  Any classes in your application directly derived from rmcDrawableBase will fail to compile.  You'll have to add empty versions of DrawNoShaders() and DrawNoShadersSkinned(), or define these functions to draw the drawable without shaders if you wish to use these functions in a rendering path.<br><br>- added rmcDrawableBase::&lt;DrawNoShaders(),DrawNoShadersSkinned()&gt;.  These functions are abstract functions.  These are intented to be used by code that needs to set one shader and render all geometry using just one shader (for example, shadowmaps).  This is faster than just setting grmModel::SetForceShader() and rendering the geometry normally (in RDR2, it cuts the CPU shadowmap draw time in 1/2.)  Here's some example code:<br><br><code><br>numPasses = forceShader-&gt;BeginDraw(grmShader::RMC_DRAW, true);<br>		for (int i=0;i&lt;numPasses;i++)<br>		{<br>			forceShader-&gt;Bind(i);<br>		                                         anRmcDrawable.DrawNoShaders(aMatrix,aLod);<br>			forceShader-&gt;UnBind();<br>		}<br><br>		forceShader-&gt;EndDraw();<br></code></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>crSkeletonData::GetCumulativeInverseJointScaleOrient [ADDED]</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>crSkeleton::AttachAuthored [ADDED]</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added bool grcViewport::IsSphereVisible(Vector4Param).<br>Added grcViewport::GetFrustumClipPlane(int whichPlane).</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Overloaded IsSphereVisible returns an int instead of a bool (still really only true or false) to avoid a gratuitous branch that costs a whopping 2us.  May want to revisit this.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Several new wrapped intrinsic types, see math/intrinsics.h.  This will be expanded over time as necessary.<br><br>Use Xenon names where possible for now.  If we have to invent new types for portability, they use a single underscore instead of a double underscore.<br><br>Note that on Xenon, __vector4 is untyped.  On PS3, there are many vector types and there is generally stronger type checking -- for example, __vcmpgefp accepts two vector floats as parameters but returns a vector signed int, while on Xenon it just accepts and returns __vector4 types. This means that we inherit better type checking on Xenon by virtue of getting the code to also build on PS3.<br><br>For example, we define both _vequalfp and  _vequal -- we can't overload based on input because on Xenon the inputs are untyped.  But they are typed on PS3, and use appropriately typed inline functions which can catch more problems at compile time.<br><br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added:<br><br>virtual float swfCONTEXT::MeasureString(const char *fontName, float pointSize, const char *str);<br>float swfFONT::MeasureString(float pointSize, const char *str);</p>
+<!--END_BLOCK:API CHANGES-->

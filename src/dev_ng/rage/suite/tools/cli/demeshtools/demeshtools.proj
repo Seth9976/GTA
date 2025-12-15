@@ -1,0 +1,15 @@
+<Project DefaultTargets="All" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <DemeshTools Include="*.sln"/>
+  </ItemGroup>
+
+  <Target Name="All">
+    <MSBuild Projects="@(DemeshTools)" Targets="Build"/>
+  </Target>
+
+  <Target Name="Clean">
+    <MSBuild Projects="@(DemeshTools)" Targets="Clean"/>
+  </Target>
+
+  <Target Name="Rebuild" DependsOnTargets="Clean;All"/>
+</Project>

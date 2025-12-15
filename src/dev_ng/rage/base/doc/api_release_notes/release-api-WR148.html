@@ -1,0 +1,64 @@
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>phIntersection::VERTEX, phIntersection::EDGE and phIntersection::POLYGON have been removed; use GEOM_VERTEX, GEOM_EDGE and GEOM_POLYGON in vector/geometry.h instead</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Marked the following (unused) functions DEPRECATED:<br><br>DEPRECATED float crIKGoal::GetTwist(void) const;<br>DEPRECATED void crIKGoal::SetTwist(float f);<br>DEPRECATED bool crIKGoal::IsLimp() const;<br>DEPRECATED void crIKGoal::SetLimp(bool b);<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added a crIKBodyQuadruped class which represents the body of a quadruped in the IK solver.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>added bkGroup::AreAnyWidgetsShown().  Jeff Roorda can use this for the vehicle widget banks.  Before, he was using bkBank::IsShown(), but that wasn't working with RAG and wouldn't be quite correct because you can separate a widget from a bank.  This new function allows Jeff to see if any widgets are visible, and then he can decide if the internal values of the application need to be updated.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>No visible API changes, but the master script version was incremented due to changes in the virtual machine opcodes, so all scripts need to be recompiled.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Removed <br><br>void crSkeleton::EnforceJointLimits(const crBoneData* bd);<br><br>as it was a duplicate of crBoneData::ApplyLimits()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New functor callback from the fragment system to receive PartsBrokeOff notification.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>crAnimation::SetDuration() [ADDED]</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added sysIpcSetThreadName, which allows the current thread to set its name as displayed in the debugger thread pane. Main thread now sets name to "[RAGE] <br>Main Application Thread". Currently only implemented on Xenon for non-final builds, it is a no-op on all other platforms.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added Get/SetAttitude() - float<br>Modified Get/SetSpecial() - short to int</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Explicit calls to UpdatePresets should no longer be necessary at the application level.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Changed:<br> Vector4 const * GetBoundSpheres() {return m_BoundSpheres;}<br>to:<br> Vector4 const * GetBoundSpheres() const {return m_BoundSpheres;}</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>grcEffect::GetVarDesc now has a final optional parameter which will receive the real variable name (the semantic is used everywhere else)<br></p>
+<!--END_BLOCK:API CHANGES-->

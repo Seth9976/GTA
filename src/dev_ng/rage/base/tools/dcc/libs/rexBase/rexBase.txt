@@ -1,0 +1,59 @@
+Project rexBase
+ConfigurationType library
+
+IncludePath $(RAGE_DIR)\base\src
+IncludePath $(RAGE_DIR)\base\tools\dcc\max
+IncludePath $(RAGE_DIR)\base\tools\dcc\libs
+IncludePath $(RAGE_DIR)\base\tools\libs
+
+Files { 
+	animExportCtrl.cpp
+	animExportCtrl.h
+	colourQuantizer.cpp
+	colourQuantizer.h
+	converter.h
+	crc.cpp
+	crc.h
+	edgeModel.cpp
+	edgeModel.h
+	filter.h
+	hamsterObject.cpp
+	hamsterObject.h
+	logAndErrorGenerator.cpp
+	logAndErrorGenerator.h
+	mgc.cpp
+	mgc.h
+	module.h
+	object.cpp
+	object.h
+	objectAdapter.cpp
+	objectAdapter.h
+	processor.h
+	property.h
+	result.cpp
+	result.h
+	rexReport.cpp
+	rexReport.h
+	rexTimerLog.cpp
+	rexTimerLog.h
+	serializer.cpp
+	serializer.h
+	shell.cpp
+	shell.h
+	skeleton.h
+	utility.cpp
+	utility.h
+	value.cpp
+	value.h
+	xmlAssetReport.cpp
+	xmlAssetReport.h
+}
+
+Custom {
+	rexReportFile.psc
+}
+
+Parse {
+	animExportCtrl
+	rexReportFile
+}

@@ -1,0 +1,24 @@
+<tasks xmlns:cb="urn:ccnet.config.builder">	
+	<cb:scope
+		build_p4		="$(RS_TOOLSLIB)\util\buildp4.rb"
+		dst_file1		="$(gamep4root)/script/$(scriptbranch)/core/game/data/stats_enum.sch"
+		dst_file2		="$(gamep4root)/script/$(scriptbranch)/multiplayer/include/public/net_stat_generator.sch"
+		checkout		="$(dst_file1) $(dst_file2)"
+		command			="ruby.exe $(RS_TOOLSROOT)\script\gamescript\generate_stats_enum.rb"
+		desc			="Cruise Control p4_build of $(checkout)"
+		build_timeout		 ="3600">
+
+		<exec>
+			<executable>ruby.exe</executable>
+			<buildArgs>$(build_p4) 	--checkout="$(checkout)"
+						--command="$(command)"
+						--desc="$(desc)"
+						--submit_on_error						
+			</buildArgs>
+			<buildTimeoutSeconds>$(build_timeout)</buildTimeoutSeconds>
+			<abortOnFail>false</abortOnFail>
+			<description>$(desc)</description>
+		</exec>
+
+	</cb:scope>
+</tasks>

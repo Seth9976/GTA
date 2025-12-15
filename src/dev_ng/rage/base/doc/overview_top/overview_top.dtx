@@ -1,0 +1,3379 @@
+
+@@Todo
+<INCLUDE ../../../TODO.txt>
+
+@@Overview
+RAGE code provides and supports basic functionality that all projects at Rockstar San Diego can build on. However, no one game takes advantage of all of RAGE’s capabilities. RAGE is intended to provide a cross-platform abstraction layer for many common pieces of functionality that most games will require. Each specific game should select only the RAGE functionality that they need. In turn, RAGE should not contain game-specific code.
+
+RAGE is not intended to be a complete "turn-key" game development engine, though as more general-purpose elements are migrated from games down into RAGE, it could move in this direction.
+
+The qualification for code being part of RAGE is that it provide functionality which most projects need, at least as a starting point. It is strongly recommended that projects link directly with the RAGE modules, rather than taking copies of the RAGE code and putting their own version into their project-specific code hierarchy. 
+* Purpose Of RAGE *
+ RAGE shares nuts-and-bolts functionality, production tools, and advanced solutions commonly needed by all games. RAGE thereby gets new projects started more quickly, minimizes redundant development, standardizes tools and processes, and provides the most advanced game technology to all RSD projects. Also, RAGE supplies an abstraction layer between a project's API and platform-specific hardware, which allows project programmers to work in a mostly platform-independent way despite developing for multiple platforms. 
+ Why not use commercially available middleware instead of RAGE?  
+            1.  RAGE evolves in response to the changing needs of our unique and innovative games, not generic forces in the industry. Because RAGE is in-house, our programmers can quickly target solutions to our specific problems as they arise. 
+            2.  RAGE supports all phases of technological R&D on existing platforms. This allows us to add new technology to actual games ahead of everyone else, and keep a lead from there. For example, we were a leader in the development of a real-time physics subsystem, which led to a vehicular extension and various published racing games to date.  
+            3.  RAGE helps us develop release titles on new platforms, before middleware becomes available or optimized. 
+            4.  RAGE is a resource that Rockstar owns and could leverage in any way it sees fit, without restrictions from a third party middleware license. 
+* Capabilities *
+By design, RAGE provides capabilities that our specific projects can use directly, or as a foundation to build on through inheritance. Hence, most RAGE subsystems are low-level and platform-independent, and provide ubiquitous necessities like matrix transforms and basic rendering. However, some subsystems are mid- or high-level, and provide advanced but commonly needed capabilities like support for vehicles and creatures. 
+ Dependencies between subsystems have been minimized, so RAGE can be used in full or in part, as the needs of your project dictate. This modular approach helps us optimize, extend, or replace subsystems and their components with ease, in direct response to the specific needs of current projects. Also, future projects can get started more quickly by inheriting these ongoing advances. 
+ As a summary of a summary, the following list provides a high altitude snapshot of RAGE's scope and capabilities. The next section, "Highlights of Selected Systems," takes a closer look at the capabilities of a few key components of RAGE:  
+            *  Management of Graphics: 
+            *  Management of texture memory. 
+            *  Management of graphics states (e.g. blend modes, active texture, Z buffer mode, and much more) 
+            *  Management of viewport states (e.g. current transform matrices, view volumes, visual culling techniques, and much more) 
+            *  Management of lighting states (e.g. active material, per-light parameters, and much more) 
+            *  Support of robust shader functionality 
+            *  Management of precomputed display lists 
+            *  Transformation, lighting, clipping, and dynamic re-texturing of precomputed and dynamic geometry 
+            *  Management of input/output for gamepads, memcards, and other devices 
+            *  Support of in-game tuning that can be saved and iterated upon 
+            *  Support of advanced creature functionality (e.g. skinned skeletons, playback of multiple animation channels with blending, inverse kinematics, and forward dynamics) 
+            *  Support of highly optimized physics for general and vehicular applications (e.g. detection of collisions, calculation of impact forces, contact physics, and management of numerous objects) 
+            *  Support of core audio functionality (e.g. multiple audio sample streams, midi, and 2D and 3D sound objects) 
+@@Highlights of Selected Systems
+ A complete description of the capabilities of RAGE would require several hundred pages.  See below for a list of the key capabilities.
+
+@@Retain Mode of Graphics
+<TITLE Retain Mode of Graphics>
+<GROUP Highlights of Selected Systems>
+ Retain Mode (RM) provides faster and more feature-complete lighting, shading, and rendering  
+            *  to let artists create more sophisticated materials, with multi-texture effects and other visual richness, entirely through data; 
+            *  to support the reading of platform-independent "mesh" files that contain robust descriptions of models and their properties, and are easier to experiment with than old-style model files; 
+            *  to add the notion of a more complex, feature-complete model class than RAGE had before. 
+ The classes in RM are layered as follows:  
+            *  A model is a collection of shader indices and geometries. RM provides an extra level of indirection on shader assignment to allow for two important improvements: 
+            *  You can easily render a set of models with a completely different set of materials by swapping only a single pointer. 
+            *  Multiple models (at different levels of detail, or from different parts of a complex object like a car) can all be defined in terms of the same material bindings. 
+            *  An LOD group is a collection of model lists (up to four in total), with encoded LOD switch points. Based on a high-detail base model, each LOD can consist of multiple models at progressively lower levels of detail. Not every LOD needs the same number of models. This capability of RM allows objects like cars to turn off suspensions or even individual wheels, in favor of baking them into the parent model at simpler levels of detail. Skinned objects always have exactly zero or one model per level of detail. 
+            *  A shader group is an array of shaders. The shaders are defined using a simple language that allows you to specify one or more passes per material.
+            *  A drawable is an LOD group combined with a list of shader groups. The drawable knows about all possible variants of the shaders (palette swaps or texture swaps), and also knows about all per-instance CPV data, if any. The drawable is the fundamental unit of loading, which simplifies load-ordering issues because we know all models, instance CPV data, and relevant textures will be loaded at the exact same time. 
+ The state system underlying RM uses lazy evaluation to eliminate unnecessary state changes. Furthermore, since the entire system has a richer notion of a model, it's possible for the implementation to do a global sort by texture (if necessary) to improve rendering performance. 
+@@Shading
+<TITLE Shading>
+<GROUP Highlights of Selected Systems>
+ The PS2, GC, and Xbox have different graphics hardware pipelines and associated APIs. To facilitate the production and display of optimal artwork in this context, RAGE includes a cross-platform shader technology. The goal of this technology is to provide artists with a comprehensive set of shaders, with which to describe the visual aspects of artwork more accurately and provocatively. 
+ From the standpoint of art, the artists only need to define the RAGE shader attributes once in Maya, and not worry about each individual platform. Behind the scenes, each shader is optimized on a per-platform basis to provide the best possible implementation on all hardware.  
+            *  For increased versatility, objects can contain multiple shaders, organized into groups. Shader groups can be swapped during gameplay, allowing for different rendering styles and customized effects. For example, a new off-road vehicle can collect dust, mud, and damage as gameplay progresses. 
+            *  3D modeling packages like Maya have many solutions to accomplish the same rendering task. To cut down on the potential bugs introduced from shader conflicts, RAGE shaders are fully tested, qualified, and stable before introducing them into production. Since there is only a single simple definition of a given shader, and never two solutions for a single rendering effect, the potential for visual bugs is minimized. 
+ From the standpoint of technology, the RAGE shader sets up graphics states as a comprehensive part of the rendering phase. To accomplish this in the most versatile way, the RAGE shader can receive inputs from many sources outside of itself -- including UV animations tied to game input and triggers, lighting values from virtually any source (including hard-coded directly into the shader), and even behavioral scripts.
+ Shaders can be classified by speed, texture count, rendering passes, instruction count, resource usage, and so forth. The RAGE shader allows different categories of effects to be combined simultaneously, so artists can achieve a versatile range of visual effects with less cost. Here is a subset of the types of shading techniques supported by RAGE: 
+            *  Dynamically lit polygons uses global lights, local lights, and specular highlights. Example: vehicles with headlights moving through a crowded city at night. 
+            *  Shadow / light maps simulates the casting of intricate shadows over simple geometry. Example: variable lighting in a forest. 
+            *  Reflection mapping provides realistic metallic and wet surfaces that reflect their surroundings. Example: Player vehicles in MC2. 
+            *  Emboss / Bump mapping simulates 3D variations in surfaces of low LOD objects. Examples: rocky roads, brick buildings, stone walls, alligator skin, wrinkles in clothing. 
+            *  Projected and Self-Shadows allows moving objects to cast shadows dynamically onto complex geometry. 
+            *  Shadow Volumes define an area of shadow that moving objects can pass through. Example: a car going under a bridge. 
+            *  Volumetric Fog: simulates swamp fog that gets thicker closer to the ground, and patches of fog that varies randomly in density. 
+            *  Texture mapping with algorithms: Modifying texture maps dynamically according to polynomial and sinusoidal functions can achieve effects way beyond the simple linear animation of textures. Examples: flowing rivers and lava. 
+            *  Displacement maps are another supported approach to adding 3D surface detail to such things as rocky surfaces and wrinkled faces. 
+            *  Multiple Texture Blending beyond light and shadow mapping. Examples: corrugated effect on metal walls; adding dirt and mud and chipped paint to surface of off-road cars in response to gameplay. 
+@@Physics
+<TITLE Physics>
+<GROUP Highlights of Selected Systems>
+ The RAGE Physics subsystem greatly outperforms commercial middleware, in terms of speed, memory efficiency, features, adaptability, and usability. See the following topics table for summaries of the specific capabilities of RAGE physics.   
+@@Detection of Collisions
+<TITLE Detection of Collisions>
+<GROUP Physics>
+ Collision detection code determines whether or not two objects have come into contact with each other. In addition to detecting dynamic collisions, this code is also commonly used by AI, cameras, and targeting systems for pathfinding, determination of line of sight, and the movement of cameras. 
+ Objects can be made up of one or more of the following types of primitives:  
+            *  Point  
+            *  Line segment  
+            *  Sphere  
+            *  Swept sphere  
+            *  Box  
+            *  Domed cylinder  
+            *  Polygonal geometry (including concave shapes)  
+            *  Polygonal terrain  
+            *  Spline terrain  
+            *  Spline road  
+            *  Cloth  
+            *  Fluid  
+            *  Force field (e.g., explosions) 
+ Additionally, objects may be constrained by joints, springs, and damping forces. Specific objects and types of objects can also be flagged to enable or disable collision detection with other specific objects and types of objects.   
+@@Calculation of Impact Forces
+<TITLE Calculation of Impact Forces>
+<GROUP Physics>
+ A sophisticated set of routines determines how two objects will interact, based on information gained from collision detection, and the answers to the following questions:  
+            *  Where should impact forces be applied? 
+            *  What impact forces should be applied? 
+            *  How do physical properties of the two objects affect impact forces? 
+            *  Is the collision force enough to cause an object to break, and how many pieces will the object break into? 
+            *  If objects are interpenetrating, how should they be separated? 
+ After answering these questions, the code for calculating impacts applies the correct forces to each object involved in the collision.  
+@@Contact Physics
+<TITLE Contact Physics>
+<GROUP Physics>
+ After objects collide, it is necessary to keep track of continuing contacts, in order to allow them to properly come to rest. Contact physics is composed of a series of routines that maintain all information about contacts between active objects, and modify reactions in an appropriate manner. 
+ For example, when a car hits a mailbox, the mailbox bounces down the street according to a series of impact calculations. The force applied by the car to the mailbox starts a series of forces applied by the road to the bouncing mailbox. Due to collision damping, the mailbox eventually comes to rest according to the routines in contact physics code. 
+@@Management of Objects
+<TITLE Management of Objects>
+<GROUP Physics>
+ The Object Manager maintains large numbers of objects efficiently, which involves the following specific responsibilities:  
+            *  Manage interactions between active objects. 
+            *  Ensure that distant objects are not tested against each other.  
+            *  Ensure that inactive objects are not tested against each other.  
+            *  Initialize objects upon activation.  
+            *  Deactivate objects upon coming to rest.  
+            *  Load/save/optimize proprietary object file formats. 
+            *  Break composite objects into individual components.
+@@Vehicles
+<TITLE Vehicles>
+<GROUP Highlights of Selected Systems>
+ The RAGE Vehicle subsystem supports a wide variety of wheeled vehicles, from off-road buggies to street racers, motorcycles, odd-wheeled vehicles, and 18-wheeler trucks. By simulating literally hundreds of components of vehicles, the Vehicle subsystem provides extensive control over in-game tuning. Game designers can achieve results ranging from full simulation to total arcade. The Vehicle subsystem also ties the tunable properties of vehicles to cutting edge graphical and audio effects.  
+@@Tuning Parameters
+<TITLE Tuning Parameters>
+<GROUP Vehicles>
+ The RAGE Vehicle subsystem is architected to provide game designers with extensive access to vehicular properties via tuning parameters. Game designers can access these parameters in real-time on the target platform, via the following hierarchy of widgets, to extensively customize the properties of vehicles, to dramatically affect the player's experience during gameplay:  
+            *  Simulation includes parameters for computing vehicular movements (acceleration, braking, cornering, etc.) based on the physical properties of the vehicle and forces acting upon it. Tunable properties are organized into the following sub-banks of widgets, each of which contains numerous widgets: 
+            *  Car: physical properties like weight and distribution of mass. 
+            *  Aero: aerodynamics forces like drag and damping. 
+            *  Fluid: buoyancy forces, in case the vehicle ends up in the drink! 
+            *  Engine: engine stuff like horsepower and RPMs. 
+            *  Trans: transmission properties like number of gears and gear ratios. 
+            *  Drivetrain: parameters for how efficiently the drivetrain transfers the engine's power to the wheels, etc. 
+            *  Wheel: parameters for the suspension, braking, steering, and tire performance. 
+            *  Axle: simulation of front/rear torsion bars. 
+            *  Gyro includes parameters for orienting a vehicle while it's in the air, drifting in a turn, executing a spin out, and riding a wheelie. If the vehicle has only two wheels, the Gyro parameters apply the gyroscopic effects characterizing a motorcycle in motion. 
+            *  Stuck defines the conditions in which a vehicle is considered stuck, and when the game should get the vehicle un-stuck automatically. 
+            *  Damage includes parameters for tuning a vehicle's durability, and activating visual effects associated with damage (smoke, particles). 
+@@Graphical Effects
+<TITLE Graphical Effects>
+<GROUP Vehicles>
+ Vehicle ties into various graphical effects -- including: suspensions that articulates dynamically, tires that motion blur, particle effects that kick up gravel, and damage effects with visual and functional facets. 
+@@Audio Effects
+<TITLE Audio Effects>
+<GROUP Vehicles>
+ Vehicle ties into various audio effects -- including engine sounds, driving sounds (wind and road noise, for example), tire skidding sounds, and suspension noises. 
+@@Creatures
+<TITLE Creatures>
+<GROUP Highlights of Selected Systems>
+ The RAGE Creature subsystem provides cutting edge power and flexibility to handle all next-gen applications we could imagine. Creature's key capabilities are summarized in the following topic table.
+@@Skeletons and Animation Playback
+<TITLE Skeletons and Animation Playback>
+<GROUP Creatures>
+            *  General-purpose skeletons with rotational, translation, quaternion, scale, and user definable DOFs 
+            *  Formats for flexible animation channels -- including raw floating point data, compressed fixed-point data, or key-framed channel data 
+            *  Animation mapping system capable of easily defining animations that only affect a subset of the DOF in a skeleton 
+            *  Articulated accessories with animations synchronized to main creature animations 
+            *  General-purpose animation blending and state machine -- including guidelines on how to design new game-specific animation drivers 
+@@Inverse Kinematics
+<TITLE Inverse Kinematics>
+<GROUP Creatures>
+            *  General purpose IK solver 
+            *  Optimized limb-specific IK solvers 
+            *  Support in locomotion system for using IK to lock feet on ground 
+            *  Support in environment interaction system for locking hands and other end-effectors to objects in the environment 
+            *  IK goals and blend values can be animated like any other channel 
+@@Rendering
+<TITLE Rendering>
+<GROUP Creatures>
+            *  Skinning (both simple and blended) 
+            *  Level of detail (LOD) 
+            *  Support for textural, palette, and geometric variants 
+            *  High quality lighting and materials 
+            *  Full body morphing (e.g. skeleton, skin, texture) 
+@@Facial Animation
+<TITLE Facial Animation>
+<GROUP Creatures>
+            *  Facial animation using blended morph targets 
+            *  Support for lip-sync 
+            *  Support for facial motion capture 
+            *  Support for animation data generated by Puppet Works' Voice Works, a Maya plugin that analyzes the phonemes of the voice audio file and lays down keys that can easily be edited in Maya by the animator. 
+@@Art Production Process
+<TITLE Art Production Process>
+<GROUP Creatures>
+            *  Standard Maya character rigs and rigging process 
+            *  Support Mel scripts 
+            *  Support the process for incorporating lip-sync and motion capture 
+            *  Robust export process 
+            *  Documentation and examples 
+@@Creature Physics
+<TITLE Creature Physics>
+<GROUP Creatures>
+            *  Collision detection 
+            *  Ragdoll dynamics (including blending to and from animation, and limiting dynamics to a subset of the skeleton) 
+            *  Clothing 
+@@Miscellaneous
+<TITLE Miscellaneous>
+<GROUP Creatures>
+            *  Hooks for audio 
+            *  Standardized approach to using creatures in cinematics 
+@@Audio
+<TITLE Audio>
+<GROUP Highlights of Selected Systems>
+ The RAGE Sound subsystem provides an underlying implementation and low-level interface for audio. This audio API is easy to use and totally cross-platform. Key capabilities:  
+            *  Load wave and midi data to the hardware. 
+            *  Play, stop, pause, resume and query the status of the hardware. 
+            *  Set volume, pitch, pan, and all other basic audio functions for playback on the hardware. 
+ The actual sound data is platform specific, and needs to be created using the appropriate tool for each platform. to keep the application calls from having to be changed from platform to platform, however, the application loads and organizes the data in a similar manner on all platforms, and provides audio programmers with a generic API for accessing and manipulating that data. 
+@@Memory Cards
+<TITLE Memory Cards>
+<GROUP Highlights of Selected Systems>
+ Support for gamepads and joysticks is relatively simple and available, but current middleware has little or no support for memory cards on consoles. The RAGE Input subsystem provides robust support for memory cards, and includes the following capabilities:  
+            *  Uses an asynchronous architecture to store and manage data on memory cards, and provides and easy-to-access data packaging system, to maximize the use of hardware. 
+            *  Insulates programmers from platform-specific oddities, through a high level API that's fully platform-independent. This dramatically simplifies coding for memory card systems on different platforms. 
+            *  Can carry out the save and load process while game levels load and gameplay is taking place, within the constraints of the platform's TRC requirements. This avoids the need for pausing gameplay, and allows game designers to fully utilize the game saving capability that's available for each machine. 
+            *  Supports multi-tap functionality on memory card devices attached to peripherals. 
+            *  Allows for easy customizing of the needs of individual platforms, without influencing the other platforms. To facilitate this need, programmers can derive a specific memcard class and add any custom functions to it. 
+@@Resource Management
+<TITLE Resource Management>
+<GROUP Highlights of Selected Systems>
+ The established RAGE system for resource management has proven itself on many of our recent games, including several of our current projects. For new projects, RAGE created an alternative system using heap resourcing. Both systems have similar benefits:  
+            *  Allows for loading large amounts of resources at once. This saves the time needed to decide which assets to load, and avoids the need to make multiple loading calls. By reducing seek times and consolidating loads, this system speeds up disk access and load times. 
+            *  Supports streaming.   
+@@Traditional Resource Management System
+<TITLE Traditional Resource Management System>
+<GROUP Resource Management>
+ RAGE's traditional approach to resource management allocates resources at the level of individual classes. Its distinctive qualities include:  
+            *  Resources objects in a modular way, allowing you to mix and match the loading of objects as needed to support game testing. For example, you could switch out characters into a given level without having to regenerate large resource files for every combination of characters. 
+            *  Requires an understanding of pointers in low-level code, but doesn't require as much high-level understanding of overall memory layout.   
+@@Alternative Heap Resourcing System
+<TITLE Alternative Heap Resourcing System>
+<GROUP Resource Management>
+ The RAGE Heap Resourcing System tackles the resourcing problem from a very different perspective. It allows a program to redirect all its essential allocations to a specific heap, called a "package." The package has helper methods to save and retrieve the pointers of previous allocations. Restoring this heap on a subsequent run of the program accomplishes everything you did up front in one quick step. In the process, you regain easy access to the contents of a package, should you want to save or manipulate it further. 
+ The heap approach to resourcing has the following distinctive qualities:  
+            *  Does not require rewriting lots of code to gain its benefits. Can be retrofit into existing code quickly and easily. 
+            *  The packaged nature of the resources make swapping packages easier. 
+            *  Does not require a deep understanding of how it works at a low level, but does require an awareness of overall memory layout. Does not work with objects 
+@@The Build System
+
+@@Configurations
+<GROUP The Build System>
+Here's a list of the supported RAGE configurations.
+<table>
+Configuration   \Description                                    \#defines
+ Name                                                            That Are NOT
+                                                                 Zero
+--------------  ----------------------------------------------  ---------------------------------------------------------------------
+Debug           use this configuration if you want to use a     <c>__DEV</c>==1,<c>__BANK</c>==1,<c>__ASSERT==1,__PAGING=1</c>
+                 debugger, see all asserts, and use the widget   
+                 banks. Optimization and inlining code is off.   
+ToolDebug       Almost the same configuration as the Debug      <c>__DEV</c>==1,<c>__BANK</c>==1,<c>__ASSERT</c>==1,<c>__TOOL</c>==1
+                 configuration except that the <c>_TOOL</c>      
+                 \#define is on, and __PAGING is off. Intended   
+                 for offline tools and exporters.                
+Beta            use this configuration if you want to see all   <c>__DEV==1,__BANK==1,__ASSERT==1,__OPTIMIZED==1,__PAGING=1</c>
+                 asserts,use the widget banks, but be able to    
+                 run the game at an acceptable frame rate.       
+                 Optimizations and inlining code are on, which   
+                 makes source-level debugging more difficult.    
+PreRelease      Use this configuration if you want to debug a   <c>__PAGING=1</c>
+                 release build. All debug information is         
+                 available and and optimizations and inlining    
+                 code is off.                                    
+Release         use this configuration if you want to see a     <c>__OPTIMIZED==1,__PAGING=1</c>
+                 \version as close as possible to the final      
+                 build. There is no debug information, and       
+                 \optimizations and code inlining is on.         
+ToolRelease     Almost the same configuration as the Release    <c>__OPTIMIZED</c>==1,<c>__TOOL</c>==1
+                 configuration except that the <c>_TOOL</c>      
+                 \#define is on, and __PAGING is off. Intended   
+                 for offline tools and exporters.                
+Profile         The same configuration as the Release           <c>__OPTIMIZED==1,__PROFILE==1,__PAGING=1</c>
+                 configuration except that the program has       
+                 debug information and the <c>__PROFILE</c>      
+                 \#define is on. It also links with CallCap      
+                 "instrumented" libraries on Xenon.              
+Final           Almost the same configuration as the Release    <c>__OPTIMIZED==1,__FINAL==1,__PAGING=1</c>
+                 configuration except that this configuration    
+                 is intended to be the version that would ship   
+                 \on a gold master game disc. Many ASCII         
+                 loaders and all noncritical TTY output is       
+                 compiled out, and the game engine always        
+                 assumes it's booting from a disc.               
+</table>
+
+@@Files And Variables
+<GROUP The Build System>
+Each RAGE module contains one or more "project" files (filename.vcproj) and "workspace" files (filename.sln), alongside the source code itself. When you check out the version of RAGE code that's appropriate for your project, you also get the project and workspace files that accompany that code.
+* RAGE_DIR *
+You should make sure that you set the environment variable <c>RAGE_DIR</c> if you wish to compile RAGE code.  <c>RAGE_DIR</c> should point to the toplevel RAGE directory itself, not the parent of the /rage/ directory.
+We intentionally don't assume <I>rage</I> is part of RAGE_DIR so that you can have numbered rage releases living next to each other and switch between them easily.
+Rockstar San Diego uses <C>..\\..\\..\\..\\rage</C> for our RAGE_DIR so that we can extract a RAGE tree anywhere and have it just work.
+* Project (vcproj) Files *
+A project (vcproj) file defines standardized build configurations (e.g. Win32 Release and many others) containing the headers and source code you want included in a particular "project."
+<B>Note:</B> The term "project" is used here to refer to a collection of related header and source files, typically in one module, that are meant to build together.
+The directory for each RAGE module generally contains one project file for the whole module, and one project file for each tester with an associated workspace.
+* Workspace (sln) Files *
+A workspace (sln) file lists the dependencies and other environmental variables for a particular tester.
+* Testers are always dependent on the current module, and can be dependent on other RAGE modules and remote modules beyond RAGE. 
+* The dependencies for a tester take the form of links to project (vcproj) files in dependent modules. Since each project file lists the header and source files in that project, a single link to a project file effectively links to potentially numerous header and source files.
+* As with project files, Autowiz generates workspace (sln) files from the data you put in Makefiles.
+* When you wish to edit code, you can open the workspace file for the tester that incorporates that code, instead of opening individual .h and .cpp files. The workspace gives you convenient access to all files that the tester depends on.
+* Updating Project and Workspace Files *
+When you modify existing RAGE code, you usually don't need to update project and workspace files.  You only need to regenerate these files when
+* adding or removing RAGE header, implementation, or tester files 
+* changing the dependencies of a tester 
+* testing your code locally with special build configurations and/or dependencies. 
+Never edit project and workspace files directly, or through Visual Studio! Only update project and workspace files by running Autowiz on a per-module basis. Before running Autowiz, however, you may need to edit the Makefile in each module being updated.
+* Adding and Removing Files to RAGE Modules *
+Use the procedure described in this topic to add (or remove) RAGE modules, header files, implementation files, and testers. You can also use this procedure to define or modify tester dependencies.
+The procedure below creates or updates appropriate project (vcproj) and workspace (sln) files, to incorporate your changes:
+   # Close your workspace.
+   # Edit the <c>makefile.bat</c> file in the module you modified. (For details, see "Editing Makefiles".)
+   # Open a command prompt. Go to the directory of the module containing modified files.  Run <c>aw.bat</c> or <c>..\\..\\build\\genproj.bat</c> in the directory you modified.
+   # If you modified code in more than one module, repeat this procedure for the other modified modules.
+   # If you need to regenerate all project files (usually necessary only when the templates have been updated with a change you want) then run <c>rage/build/genprojall.bat</c>. 
+<B>Note:</B> This procedure assumes you have a <c>c:/pcbuild/bin</c> directory set up on your PC and in your PATH environment variable.
+@@Source Control
+<GROUP The Build System>
+If the environment variable <c>SCCPROVIDER</c> set, Source control is added to the vcproj (in front of the guid line) - 
+as it would be if you add source control in visual studio. If the variable is not set - source control information is not added. 
+This variable should be added to the system-variables.  Do not set this environment variable if you do not have source control integrated into Visual Studio.
+@@Editing Makefiles
+Every active RAGE module contains exactly one <c>makefile.bat</c>
+\file. This Makefile defines the dependencies and
+environmental variables that Autowiz uses to create and
+update project (dsp or vcproj) and workspace (dsw or sln)
+files for that module. Whenever you add or remove RAGE
+modules and files, or need to define or modify tester
+dependencies, edit the following environmental variables in
+the Makefiles for the affected modules:
+<table>
+Environment                             \Description
+ Variable                                
+--------------------------------------  ----------------------------------------------------------------------------------
+<c>ARCHIVE</c>                          State the name of the current module. If the module only
+                                         has a tester and no library, you can omit the <c>ARCHIVE</c>
+                                         variable, and you can name the tester after the module
+                                         instead. Otherwise no tester can have the same name as
+                                         the archive because you'd get two vcproj files with the
+                                         same name.
+<c>ARCHIVE_PREFIX</c>                   if this is set then use that prefix on all static library
+                                         vcproj names. Note that this affects only how the name is
+                                         displayed inside Developer Studio, and does not affect
+                                         any include paths. if it is not set, then genproj will
+                                         check if ..\\setarchiveprefix.bat exists and it will
+                                         execute it if it does (this allows you to quickly set the
+                                         same prefix for several libraries at once).
+<c>CODEEXT</c>                          Defaults to cpp if left unspecified; controls the default
+                                         extension when bootstrapping new files from makefile.bat,
+                                         see descriptions of <c>FILES</c> and <c>CODEONLY</c>
+                                         below.
+<c>CODEONLY</c>                         List the files to include in the project, for which there
+                                         are only source code (.cpp) files. The system will search
+                                         for both <i>whatever</i>.<c>cpp</c> and <i>whatever</i>.<c>c</c>
+                                         (in that order), using whichever it finds first. If it
+                                         finds neither one, it defaults to <i>whatever<c></i>.$CODEEXT</c>
+                                         (creating the file for you) where <c>CODEEXT</c> is an
+                                         environment variable you can set to either c or cpp (no
+                                         dot) in your <c>makefile.bat</c>; it defaults to cpp for
+                                         backward compatibility.
+<c>CUSTOM</c>                           List the files that aren't C or C++ source header files.
+                                         You can include a custom build rule for a file type by
+                                         creating a file prefixed with the file extension (for
+                                         \example,<c>%RAGE_DIR%\\build\\fx.custom</c> would be
+                                         used for adding a custom rule to a .fx file in the
+                                         .vcproj file.)
+<c>FILES</c>                            List the files to include in the project, for which there
+                                         are matching filenames for pairs of header (.h) and
+                                         source (.cpp) files. The system will search for both <i>whatever</i>.<c>cpp</c>
+                                         and <i>whatever</i>.<c>c</c> (in that order), using
+                                         whichever it finds first. If it finds neither one, it
+                                         defaults to <i>whatever<c></i>.$CODEEXT</c> (creating the
+                                         \file for you) where <c>CODEEXT</c> is an environment
+                                         variable you can set to either c or cpp (no dot) in your <c>makefile.bat</c>;
+                                         it defaults to cpp for backward compatibility. If the .h
+                                         \file is missing, it will be created for you as well.
+<c>HEADONLY</c>                         List the files to include in the project, for which there
+                                         are only header (.h) files. If the .h file is missing, it
+                                         will be created for you.
+<c>LIBS</c>                             List the RAGE modules (libraries) that the testers depend
+                                         \on. (Modules can be isolated for different testers - use
+                                         <c>LIBS_<i>testername</c></i> to override (not add) the
+                                         libraries to link with. If you want to add libraries for
+                                         specific testers you can use set <c>LIBS_<i></c>whatever=lib1
+                                         lib2</i> %LIBS%.)
+<c>PRECOMPILED_HEADER</c>               if this is set, the vcproj will use precompiled headers,
+                                         and will create the precompiled header on the precompiled
+                                         heder's cpp file (same name)
+<c>TESTER_BASE</c>                      Causes a different <c>.vcproj</c> file other than <c>rage/build/tester.vcproj</c>
+                                         to be used as the toplevel project file template. The
+                                         \only other example in current use is rex_maya45, which
+                                         causes the output file to become a DLL with an .mll
+                                         extension.
+<c>TESTERS</c>                          List the testers for which you want to create separate
+                                         workspaces.
+<c>XDEFINE</c>                          Additional preprocessor symbols added to command line.
+                                         USING_RAGE, if defined here, will add an implicit "using
+                                         namespace rage" to our forceinclude files to aid in
+                                         porting older code. Rage itself will never use this
+                                         feature.
+<c>XINCLUDE</c>                         List additional include directories for this project
+                                         (like Maya SDK, etc). Items are separated with spaces so
+                                         you can't use spaces in the filenames; use the short
+                                         versions with the tildes in them instead.
+<c>XPROJ</c>                            List the remote modules to search in addition to ".."
+                                         (your sibling directories). As with LIBS, high level
+                                         modules go at the beginning of the list. The local tree
+                                         is always searched first, and then the trees are searched
+                                         in the order listed here. This affects both the toplevel
+                                         .sln file (which has relative paths to all of the
+                                         projects) and the INCLUDE path for each vcproj file. Each
+                                         item in XPROJ must fully specify the path; for example,
+                                         clients of RAGE code will likely want to use <c>$(RAGE_DIR)\\base\\src</c>.
+<c>WARNINGS</c>                         Set the warning level for this project here. These days
+                                         /W4 /WX is the default, but if you have some really old
+                                         crappy code you might explicitly lower the warning level
+                                         (ex. <c>set WARNINGS=/W1</c>)
+<c>FORCE_INCLUDE</c>                    List additional header files to be forced include for
+                                         every file. Each file should be seperated with by a ';'.
+                                         You may use it with Middleware source code to turn off
+                                         warnings in the main force include. Use this sparingly!
+<c>FOR_LOOP_CONFORMANCE_OFF</c>         Set this to TRUE to turn off for loop conformance where
+                                         the for variable's scoop is only within the for body. You
+                                         may use this with Middleware source code.
+<c>POSTBUILD</c>                        Commands specified here (separate multiple commands with
+                                         ;) are added to the post-build section
+<c>EMBEDDEDLIBS_{WIN32,XENON,PSN}</c>   Files specified here are treated as embedded libraries in
+                                         the current project; if the current project is added to a
+                                         solution, these libraries are implicitly added as well;
+                                         more portable version of <c>#pragma lib</c> which also
+                                         happens to operate correctly on PS3.
+<c>EMBEDDEDSHADERS</c>                  Files specified here are embedded shaders that will be
+                                         compiled into the code. They produce shader_<i>filename</i>_win32_30.h,
+                                         _fxl_final.h, and _psn.h, which should be included in the
+                                         code using the shader. genproj will also bootstrap
+                                         matching <i>filename</i>.custom files for you for the
+                                         build system, and create a sample makeembeddedshader.bat
+                                         script which simply calls the standard rage version.
+</table>
+
+The FILES, HEADONLY, and CODEONLY variables also support
+folder creation; place the folder name before the file name,
+separated by a colon. See rage/base/src/system/makefile.bat
+for an example.
+
+
+
+Here's a list of environment variables that are declared in
+build\\genproj.bat that you can use in makefile.bat. These
+are useful for testers, but you should probably explicitly
+list out what RAGE libraries you need in your game project.
+<table>
+Environment             \Description
+ Variable                
+----------------------  -------------------------------------------------
+<c>RAGE_AI_LIBS</c>     Contains a list of RAGE artificial intelligence
+                         libraries such as ainav, aicore, aiveh, etc.
+<c>RAGE_CORE_LIBS</c>   Contains a list of RAGE core libraries that most
+                         libraries are dependent on like file, system,
+                         atl, etc.
+<c>RAGE_GFX_LIBS</c>    Contains a list of RAGE graphics libraries such
+                         as grmodel, grcore, crskeleton, etc.
+<c>RAGE_NET_LIBS</c>    Contains a list of RAGE networking libraries
+                         such as net_engine, net2, etc.
+<c>RAGE_PH_LIBS</c>     Contains a list of RAGE physics libraries such
+                         as physics, phinertia, phbound, etc.
+<c>RAGE_AUD_LIBS</c>    Contains a list of RAGE audio libraries such as
+                         audiocommand, audiocontrol, audiodriver,etc.
+</table>
+
+The following additional environment variables are supported
+in makefile.bat for Xbox builds:
+<table>
+Environment                    \Description
+ Variable                       
+-----------------------------  ------------------------------------------------
+<c>XBOX_SPA_PATH</c>           Adds linker command for all Xenon
+                                configurations when present, where the path
+                                value is either fully-qualified, or relative to
+                                the directory that the .sln file lives in.
+<c>XBOX_TITLE_ID</c>           The hexadecimal title id (defaults to zero)
+<c>XBOX_DEPLOYMENT_FILES</c>   Semicolon-delimited list of additional files to
+                                deploy to the console.
+<c>XBOX_IMAGEXEX_CONFIG</c>    Name of the xml file used to define options in
+                                imagexex (/config on imagexex's command line).
+</table>
+
+To create a title image for Xbox, do this:
+<code>
+bundler titleimage.rdf -h nul -o titleimage.xbx
+</code>
+where titleimage.rdf is a text file something like this:
+<code>
+Texture titleimage
+{
+    Source titleimage.tga
+    Format D3DFMT_DXT1
+    Width 128
+    Height 128
+}
+</code>
+
+@@The ProjBuilder System
+There is a new method of generating workspaces in Rage which
+allows you to combine several different modules.
+
+It is driven by a toplevel configuration file (see
+rage\\base\\src\\RageCore.txt for an example). Furthermore,
+each Directory listed in that file needs to contain a
+makefile.txt file. The system can bootstrap makefile.txt once
+from makefile.bat if it exists, after that they must be
+separately maintained. Also note that if your makefile.bat
+had folder specifications in it (like Folder1:File1) you will
+have to manually repair the makefile.txt by inserting
+appropriate Folder blocks before it will work properly).
+
+The '#' character can be used for single-line comments in the makefile.txt.
+
+The syntax is pretty obvious from existing examples. Every
+verb can either have a single object after it, or it can have
+an opening brace followed by one or more objects, followed by
+a closing brace.
+
+<table>
+Verb                Object
+------------------  -------------------------------------------------------------------
+Project             Name of the vcproj to produce (generally matches the
+                     filename of the configuration file in practice). This
+                     command is ignored in nested files.
+RootDirectory       Specifies the location of the toplevel rage directory; <b>must</b>
+                     end in a trailing backslash. This command is ignored in
+                     nested files.
+ForceInclude        Adds the specified file to the forceinclude list for all
+                     compilations in this vcproj. This command is ignored in
+                     nested files.
+EmbeddedLibWin32,   These all specify a library that is added as an
+ EmbeddedLibWin64,   additional dependency (for example, rage/suite/src/bink
+ EmbeddedLibXenon,   uses this to force the external middleware bink library
+ EmbeddedLibPsn      to be linked into our game). These commands are ignored
+                     in nested files. Currently they only support a single
+                     string.
+IncludePath         Appends the specified item to the global include path
+                     for this proejct. Files in rage\\base\\src typically
+                     \only have "IncludePath ." in them. Files in
+                     rage\\suite\\src and elsewhere typically have both
+                     "IncludePath ." and "IncludePath ..\\..\\base\\src" in
+                     them. These paths <b>must not</b> have a trailing
+                     backslash in them or you'll run into bizarre PS3 compile
+                     problems.
+Define              Appends the specified item to the list of predefined
+                     symbols.
+Directory           Specifies the name of a subdirectory to traverse; this
+                     \file must contain a makefile.txt file (one will be
+                     bootstrapped automatically if there's already a
+                     makefile.bat there). This is almost always used with
+                     braces.
+Files               Appends the specified files (.cpp, .h, or .c only) to
+                     the workspace. You can also specify the special keyword
+                     Folder within a Files list to create folders in the
+                     Workspace view. These don't affect the file's location,
+                     just how it is displayed within DevStudio.
+Custom              Appends the specified files to the workspace, except
+                     that they will use custom build rules if they are of
+                     known types (currently vsi.nul, .fx, and .job). These
+                     blocks can also contain Folder blocks.
+Embedded            Appends the specified files to the workspace, except
+                     that they will use custom build rules that cause them
+                     to be embedded as binary data into a new file with .h.
+Parse               Appends the specified files to the parse list.
+ArchivePrefix       This really isn't too useful any longer but it's still
+                     here for the hell of it.
+</table>
+
+The executable that translates configuration files is
+ProjBuilder.exe in rage\\build. However, it's easier to
+invoke it from ProjBuilderHelper (which is a batch script, so
+make sure to use CALL in other scripts). ProjBuilderHelper
+just accepts a list of config files without the .txt
+extension, and generates the 2005 vcproj files.  It also
+deals with the p4 edit for you.
+
+
+In order to add new files to a project, you need to:
+
+  * \  p4 edit makefile.bat makefile.txt
+  * Add the files to makefile.txt
+  * Run genproj. That will regenerate the "standalone" vcproj
+    files (checking them out from Perforce first)
+  * Go into ..\vcproj\.
+  * ProjBuilderHelper RageWhatever
+
+If you want to add an entirely new module to a megavcproj, or
+create a new megavcproj entirely, you need to make sure any
+makefile.txt files get added properly (after any necessary
+hand repair). There's a script in rage\\build\\add_megaproj_to_p4.bat which will get all of the
+important bits (including the bootstrapped .guid files and
+nested makefile.txt files).
+
+You cannot currently have more than one .vcproj in the same directory
+due to SN ProDG VSI limitations.
+
+You can regenerate all rage megavcproj files by going to the toplevel
+rage directory and running top\genragevcproj.
+
+@@Documentation
+
+@@Generating Documentation
+<GROUP Documentation>
+This section describes HAMSTERS how to generate documentation using the documentation scripts.
+* Requirements *
+* You must have Doc-o-Matic 4.0 installed.  If you are at R* San Diego, you can install Doc-o-Matic from this file: \\\\xena\\setup\\programs\\doc-o-matic\\dom402professionalcom.exe.  Once you've installed it, extract \\\\xena\\setup\\programs\\doc-o-matic\\dom20031028.zip to C:\\Program Files\\Doc-O-Matic 3 Professional\\.  
+* You must also have the Visual Studio Help Integration Kit installed if you wish generate HTML Help 2 files.  HTML Help 2 files are the files used by Developer Studio.  If you are at R* San Diego, you can install it from \\\\xena\\setup\\programs\\doc-o-matic\\VSHIK2003.exe.
+* Help Types *
+RAGE currently supports two types of help files: .chm and help2.  Chm are standalone files that can be double clicked on to view.  Help2 files must be installed on your machine to be viewed in Developer Studio.
+To control what help types get generated, you must edit rage\\base\\doc\\doc_help_types.bat.  By default, both chm and help2 files are generated and installed:
+<CODE>
+set HELP_TYPES=chm help2
+</CODE>
+If you are creating documentation and you would like to quickly build and view help files, you can edit this file so you only generate .chms:
+<CODE>
+set HELP_TYPES=chm
+</CODE>
+* Building Module Documentation *
+The first step in creating documentation is to actually build it from the source code and .dtx files.  To build the documentation, you use the build_all.bat script contained in the rage\\base\\doc directory:
+<CODE>
+build_all.bat [module name] [-nogeneration]
+</CODE>
+You must run build_all.bat in the module's directory.  For example, if you want to generate documentation for the vector library, here's the command line you would use:
+<CODE>
+c:\\soft\\rage\\base\\src\\vector>..\\..\\doc\\build_all.bat vector
+</CODE>
+You should see output similar to this if build_all.bat is successfull:
+<CODE>
+This will build MS-Help 2 files using Doc-O-Matic.
+creating vector_chm.dox ...
+Creating folder 'created_chm' . . .
+removing include guard symbols from vector.chm ...
+Generating vector - chm version ...
+        1 file(s) copied.
+Creating folder 'created_help2' . . .
+removing include guard symbols from vector.help2 ...
+Generating vector - help2 version ...
+        1 file(s) copied.
+</CODE>
+Two directories will be created in your module: created_chm and created_help2.  To view the created documentation, here's the command line you would use (again, we use the vector module as an example):
+<CODE>
+c:\\soft\\rage\\base\\src\\vector>.\\created_chm\\vector.chm
+</CODE>
+You should check that doc_help_types.bat has chm specified in the <c>HELP_TYPES</c> variables if created_chm\\\<module name>.chm does not exist.  If it is in the <c>HELP_TYPES</c> variable, then check the contents of created_chm\\\<module name>.txt for any suspicious errors.
+build_all.bat will create <c>\<module name>.dtx</c> and <c>\<module name>_help2.dox</c> if these files do not exist in the module directory.  These files are created from the templates in rage\\doc\\shared\\templates\\.
+If you want build_all.bat to only create the .dtx and .dox files, then run build_all.bat with the optional parameter "-nogeneration" as the last parameter.
+* Installing Module Documentation *
+<B>NOTE:</B> You should make sure that all instances of Developer Studio are closed at this point if you wish integrate your new help2 files.  Developer Studio may have the previous versions of the files opened if it is running.
+After you are happy with the generated documentation you should install the documentation.
+To install the documentation, you will run the install_all.bat script contained in the rage\\base\\doc directory.  Running the script is similar to the build_all.bat script:
+<CODE>
+install_all.bat [module name]
+</CODE>
+For example, if you want to install the generated documentation for the vector library, here's the command line that you would use:
+<CODE>
+c:\\soft\\rage\\base\\src\\vector>..\\..\\doc\\install_all.bat vector
+</CODE>
+Like build_all.bat, you must run it in the module's directory.  This will copy all help files to their respective directories under rage\\base\\doc (chm,help2,etc).   
+The created_chm and created_help2 directories in the module directory will be deleted after the copy has finished.
+Make sure you commit any changes you made to your .dtx files and the generated documentation that got copied to rage\\base\\doc\\chm or rage\\base\\doc\\help2 after you run install_all.bat!
+* Integrating HTML Help 2 Files Into Developer Studio *
+If you wish to integrate the HTML into Developer Studio, you need to run the help2_install.bat script.  You should first run help2_uninstall.bat as a precaution before you run help2_install.bat.  
+You must run these scripts from the rage\\base\\doc directory.  Note that help2_install.bat will take a significant amount of time to execute, so you should only do this step once you've made all of your documentation changes.
+After you have run the help2_install.bat script you should be able to start up Developer Studio and view your changes integrated into Developer Studio.
+* Building And Installing Section Overviews *
+Building and installing section overviews is just like building and installing module documentation, but there is 1 exception:
+	* You must run build_all.bat in the same rage\\base\\doc\\<i>overview name</i> directory.
+Here's an example of how you would generate and install documentation for overview_top:
+<CODE>
+c:\\soft\\rage\\base\\doc\\overview_top\\>build_all.bat overview_top
+c:\\soft\\rage\\base\\doc\\overview_top\\>install_all.bat overview_top
+c:\\soft\\rage\\base\\doc>help2_install.bat
+</CODE>	
+* Building And Installing Documentation For All Modules and Overviews *
+To generate and install documentation for all modules and overviews, run build_all.bat and install_all.bat without any arguments:
+<CODE>
+c:\\soft\\rage\\base\\doc>build_all.bat
+c:\\soft\\rage\\base\\doc>install_all.bat
+c:\\soft\\rage\\base\\doc>help2_install.bat
+</CODE>	
+@@Documenting Sample Code
+<GROUP Documentation>
+This section explains how to document the samples in the sample tree so that documentation can automatically be generated from the samples.
+* Documenting A Source File *
+The first items you place in your sample documentation are two sections for describing the TITLE of the sample and the PURPOSE of the sample.
+For example, here are the TITLE and PURPOSE sections for the Immediate Mode sample in grcore:
+<CODE>
+// TITLE: Immediate Mode
+// PURPOSE:
+//		This sample shows how to draw immediate mode primitives.
+</CODE>	
+A sample is made up of a steps.  To signify the beginning of a step, use the tag <c>"// STEP #<i>step num</i>."</c>  Here's an example step:
+<CODE>
+// STEP #1. Set our transformation matrix.
+
+//-- Set the matrix that gets applied to all subsequent geometry.
+grcState::SetWorld(Matrix34::I);
+</CODE>
+The step description must fit on the same line as the <c>"// STEP #<i>step num</i>."</c> tag.
+
+A step is usually made up of substeps which are denoted by the <c>"//--"</c> tag.  Any lines that are commented with <c>"//"</c> are included as 
+text within that substep description.  A line break signifies that the comments that follow will be included in the source code part of the substep.
+The <c>"// -STOP"</c> tag specifies that the code in the following lines will NOT be included in the current step.  This resets if another step is encountered.
+
+Let's look at an example.  Here's how the code would look in your source file:
+<CODE>
+	// STEP #2. Setup our graphics state.
+
+	//-- We don't want texturing and lighting since we're a CPV object, 
+	//so we turn both off.
+
+	// notice that this comment is included as part of the example code!
+	grcState::SetTexture(0,grcTexture::None);
+	grcState::SetLightingMode(grclmNone);
+
+	//-STOP (code after this line until the next step doesn't get included with the current step)
+	grcState::Flush();
+</CODE>
+
+Here's how the example would look in the documentation:
+*Setup our graphics state.*
+We don't want texturing and lighting since we're a CPV object, so we turn both off.
+<CODE>
+	// notice that this comment is included as part of the example code!
+	grcState::SetTexture(0,grcTexture::None);
+	grcState::SetLightingMode(grclmNone);
+</CODE>
+@@Coding Guidelines
+<TITLE Coding Guidelines>
+
+@@C/C++
+<GROUP Coding Guidelines>
+At Rockstar San Diego, virtually all code is done in C++ and assembler. We don't necessarily use all of the capabilities of C++, and in fact there are certain things which we intentionally try to avoid.
+
+When creating any code, and particularly shared code like RAGE, please follow the guidelines in this topic, unless you have a good reason not to. Shared code becomes easier to share and maintain if format and usage are consistent throughout. Although we have a very open culture that encourages creative expression, shared code is not the best place to insist on expressing your stylistic idiosyncrasies.
+
+Also, when you edit other people's code, please respect the format and usage that's already in place — unless you're taking responsibility for that code henceforth, in which case you should update it to match these guidelines. Similarly, all code in a module should use a consistent style (ideally in accordance with these guidelines).
+@@General Guidelines
+<TITLE 1. C/C++ General Guidelines>
+<GROUP C/C++>
+Here's a list of general things you should remember when creating or examing RAGE code.
+* Rule #1.1 - Aim for Clarity and Correctness *
+Programming is communication aimed at two audiences.  The first audience is made up of the other programmers on your team.  
+The second audience is the compiler(s).  Your intent must be clear for the rest of the team to be able to work with your code.  
+If your intent is clear but the code is not correct, it can be corrected in your absence.  
+The code must be correct for the compiler(s) to produce the intended behaviour.  
+Correctness includes Standard Compliance where appropriate (i.e. ISO Standard C++), and avoiding compiler extensions.  
+Remember, the code you write today for one platform or compiler may have to be used tomorrow in a different context.
+* Rule #1.2 - Follow Quality Programming Practices *
+See for example, <EXTLINK http://www.amazon.com/exec/obidos/ISBN=0201924889>“Effective C++”</EXTLINK> and <EXTLINK http://www.amazon.com/exec/obidos/ISBN=020163371X>“More Effective C++”</EXTLINK> by Scott Meyers.
+* Rule #1.3 - const Correctness *
+Use const whenever possible. It is preferable to use const in function declarations, parameter lists, local variables, etc.
+
+If you are unclear of how to use const, here's a good introduction on <EXTLINK http://www.parashift.com/c++-faq-lite/const-correctness.html>const correctness</EXTLINK>.
+* Rule #1.4 - Macros *
+Macros are deprecated in favor of inline functions. Use enumerants (class-scoped if possible) instead of non-macro <c>#define</c>s wherever possible.
+* Rule #1.5 - References Verses Pointers *
+<CODE>
+Vector3& gmPlayer::GetPlayersPosition() 
+{
+	Assert(m_PlayersPos); 
+	\return *m_PlayersPos;
+}
+</CODE>
+Use a reference instead of a pointer when you absolutely require a valid object as a function argument.  Accessors should Assert that an object is non-null if returned as a reference.
+
+Here's some more information on <EXTLINK http://www.parashift.com/c++-faq-lite/references.html>references</EXTLINK>.
+* Rule #1.6 - Always Verify That A Pointer Is Non Null *
+<CODE>
+Matrix34* mtx=FindClosestEnemiesMatrix();
+if (mtx)
+{
+	// do something with it
+}
+</CODE>
+If a function returns a pointer, or if a function argument is a pointer, make sure that pointer is not NULL.  If possible, try to account for the case where the value is null;
+otherwise, assert if the value is null:
+<CODE>
+if (numEnemies>1)
+{
+	Matrix34* mtx=FindClosestEnemiesMatrix();
+	Assert(mtx);
+	DoSomething(*mtx);
+}
+</CODE>
+* Rule #1.7 - Assert() and AssertVerify() *
+Use the <c>Assert()</c> and <c><c>AssertVerify()</c></c> functions to check if
+ expressions are true. These checks will be compiled out of the final build of the
+ game.  While the expression in an <c>Assert()</c> macro is compiled out,
+ <c><c>AssertVerify()</c></c> will actually leave the expression in the final build —
+ which can be useful for checking the results of function calls in the debugged version
+ of the executable.  Also, unlike <c>Assert</c>, <c>AssertVerify()</c> can be used in conditional expressions.
+* Rule #1.8 -  Use Of Exceptions Is Not Allowed *
+Do not write code that throws exceptions or uses <c>try/catch</c> blocks.  
+Compiler support for exceptions can incur a large performance penalty, and writing correct code in the presence of exceptions is more complex. 
+* Rule #1.9 - Use Of Goto Should Be Avoided *
+<c>goto statements</c> can violate the idea of structured code. 
+Only in some very few cases (for instance breaking out of deeply nested structures) should goto be considered, and only if the alternative structured counterpart is proven to be less readable.
+* Rule #1.10 -  Multiple Inheritance Should Be Avoided *
+There are only a couple of places in which we use multiple inheritance, and those are pretty minor. An example would be the adding of simple linked list functionality to a class which has a different lineage. In general, try to avoid it unless there’s no other good way to achieve the desired functionality.
+* Rule #1.11 - Operator Overloading Should Be Avoided *
+Try to avoid operator overloading. There are a couple of instances in which it’s useful (e.g., <C>operator==</C>), but depending upon the optimizer’s sophistication it can be a little slower than an equivalent inline function call (e.g., <c>operator+</c> vs. <c>Add()</c>).
+Operator overloading can also be difficult to understand (given two <c>Vector3</c>s v1 and v2, is “v1 % v2” a cross product? A dot product? Something else? What’s the precedence? Better to use an explicit function call).
+When in doubt, use the following rule of thumb: if your type doesn't generally act like a logical, numeric, or string type, you should probably think twice before using operator overloading.
+* Rule #1.12 -  mutable *
+<C>mutable</c> should be used sparingly.  It is useful for reference counting, class statistics - instances where the variable may not directly affect the state of the class.  If you're declaring a lot of member variables as <c>mutable</c>, then you should think about redesigning your class.
+* Rule #1.13 -Do Not Change Class Sizes Via Conditional Compilation For Resourced Objects *
+The release and final versions of your product may crash if the class size changes between the debug and release versions.
+* Rule #1.14 - Warning Levels *
+Warning levels in projects should be set to level 4 (/W4), and all warnings should be treated as errors (/WX).  For code that has been adopted from vendors it's okay to use lesser warning levels. 
+
+Our buildmonkey will fail if it sees any warnings, so disabling the 'treat all warnings as errors' flag is a bad idea.
+* Rule #1.15 - RTTI Is Allowed For Next Generation Games *
+Run-Time Information will be turned on for all next generation consoles (PCs, PS3, Xenon.)  Thus, you are allowed to use RTTI for next generation platform games. 
+* Rule #1.16 - atArray, atRangedArray, and atFixedArray Should Be Used Instead Of Built-In Arrays *
+The set of array classes in atl\array.h are safer to use than built-in arrays mainly because they provide bounds checking in debug builds.
+* Rule # 1.17 - The Principle of Minimum Coupling *
+Code should be written using the weakest relationship possible to achieve the desired functionality. Inheritance should never be used when composition would suffice. 
+Only use inheritance when an object of the derived class must be substitutable for all purposes for a base class object. 
+Public access should never be used when protected would suffice, which should in turn never be used when private would suffice (see Rule #6.6.) 
+Friendship should be used carefully, but can actually decrease coupling when it allows members to be decoupled from non-friends.
+* Rule # 1.18 - Implicit Constructors That Take a Single Argument Should Be Avoided.
+If a constructor takes a single argument, or takes multiple arguments where all but the first have a default value, the constructor should be prefixed
+with the <c>explicit</c> keyword. Without this, the compiler can call the single argument constructor as a way of converting from one type to another
+(for example to match the arguments in a function call with the actual parameter types). This is problematic when the types aren't equivalent, or the
+constructor does non-trivial work. Implicit single argument constructors are allowed for copy constructors (constructors of the form <c>T::T(const T&)</c>), 
+or if the type is intended to be used in place of another type and the constructor does a very small amount of work (for example, <c>Color32::Color32(u32)</c> ).
+
+@@C/C++ Naming Conventions
+<TITLE 2. C/C++ Naming Conventions>
+<GROUP C/C++>
+Here's a list of the naming conventions used in the RAGE libraries.
+* Rule #2.1 - Naming Conventions Table *
+<TABLE>
+Type                                Rule                                                              Examples                                 Exceptions
+---------------------------------   ----------------------------------------------------------------  ------------------------------           ---------------------------------------------------------------------------------------------------------
+File Names (Regular Source)         All lowercase, postfixed with <c>".cpp"</c>, and no underscores)  <c>vector3.cpp</c>
+File Names (Regular Headers)        All lowercase, postfixed with <c>".h"</c>, and no underscores)    <c>vector3.h</c>
+File Names (Platform Specific       All lowercase, postfixed with the platform name, and              <c>texture_pc.cpp,texture_xenon.cpp</c>  
+  Source)                             <c>".cpp"</c>
+File Names (Platform Specific       All lowercase, postfixed with the platform name, and              <c>texture_pc.h,texture_xenon.h</c>
+  Headers)                            <c>".h"</c>
+File Names (Tester Source)          Prefixed with <c>"test_"</c> and then the file name               <c>test_model.cpp</c>
+                                       followed by <c>".cpp"</c>
+File Names (Tester Header)          Prefixed with <c>"test_"</c> and then the file name               <c>test_model.h</c>
+                                       followed by <c>".h"</c>
+File Names (Sample Source)          Prefixed with <c>"sample_"</c> and then the file name             <c>sample_fileio.cpp</c>
+                                       followed by <c>".cpp"</c>
+File Names (Sample Header)          Prefixed with <c>"sample_"</c> and then the file name             <c>sample_fileio.h</c>
+                                       followed by <c>".h"</c>
+Class, Template, or Namespace       Start with 2 to 3 lowercase letters that indicate the             <c>atArray</c>                           items in the <c>core</c> and <c>vector</c> libraries like <c>Vector3</c>, <c>Matrix34</c>, <c>Assert</c>
+                                      originating library, followed by a
+                                      descriptive name starting with a capital letter 
+                                      (must be in mixed case). NOTE that nested classes 
+                                      have a different naming convention.		                                              
+Nested Class, Template, or          Start with a capital letter (must be in mixed case.)              <c>phBound::BoundInst</c>
+  Namespace
+Function Parameters                 Start with lowercase letter and must be in mixed case             <c>fooVar</c>                      
+Local Variables                     Start with lowercase letter and must be in mixed case             <c>fooVar</c>                       
+Static Variables                    Start with <c>“s_”</c> and must be in mixed case                  <c>s_FooVar</c>                      
+Global Variables (includes          Start with <c>“g_”</c> and must be in mixed case                  <c>g_FooVar</c>                       
+  named constants)
+Member Variables                    Start with <c>“m_”</c> and must be in mixed case                  <c>m_FooVar</c>                          some member variables in the <c>Vector</c> and <c>Matrix</c> classes                        
+Member, Static Member, and Static   Starts with uppercase letter and name should be a verb            <c>DoFoo()</C>  
+  Functions                           and must be in mixed case   
+"Out" Parameters of a Function      Prefixed with <c>"out"</c>                                        <c>outVector</c>                      
+"inout" Parameters of a Function    Prefixed with <c>"inout"</c>                                      <c>inoutVector</c>
+Static Member Variables             Start with <c>“sm_”</c> and must be in mixed case                 <c>sm_FooVar</c>                        
+Preprocessor Symbols, Enums,        Must be in all uppercase, using <c>“_”</c> to separate words      <c>FOO_ENUM</c>           
+  Constants and Static Constants
+Template Parameters                 Should start with a <c>“_”</c>, then a capital letter with        <c>template\<blah typename _Type\></c>
+                                      the rest of the word in mixed case
+Include Guards                      Must be in all uppercase, using <c>“_”</c> to separate words,     <c>MATH_VECTOR_H</c>             
+                                      and must include the library 
+                                      name or an agreed upon abbreviation of 
+                                      the library name followed by the header filename
+</TABLE> 
+* Rule #2.2 - Module Prefixes Table *
+<TABLE>
+Module Name               Prefix
+------------------------  ------
+atl                       at
+bank                      bk
+cranimation               cra
+crskeleton                crs
+devcam                    dcam
+diag                      diag
+file                      file
+grcore                    grc
+input                     io
+math                      mth (?)
+mesh                      msh  
+paging                    pg
+profile                   pf
+rmcore                    rmc
+string                    str (?)
+system                    sys (?)
+vector                    vec        
+</TABLE>
+* Rule #2.3 - Startup And Shutdown Functions Should Be Called Init() and Shutdown() *
+<CODE>
+mdlSomeClass classInit;
+
+// class startup/shutdown
+mdlSomeClass::InitClass();		// not StartClass()
+mdlSomeClass::ShutdownClass(); 	// not KillClass()
+
+// class instance startup/shutdown
+classInst.Init();  	// not Begin() or Start()
+classInst.Shutdown();  	// not Kill() or Stop()
+</CODE>
+Class startup and shutdown functions should be named consistently so it is obvious when these operations are occurring. 
+* Rule #2.4 - Abbreviations and Acronyms *
+<CODE>
+ExportHtmlSource();  // NOT: ExportHTMLSource();
+OpenDvdPlayer();  // NOT: OpenDVDPlayer();
+</CODE>
+Using all uppercase for the base name will give conflicts with the naming conventions given above.
+When the name is connected to another, the readability is seriously reduced; the word following the abbreviation does not stand out as it should.
+* Rule #2.5 - Generic Variables Should Have The Same Name As Their Type *
+<CODE>
+void SetTopic(tpcTopic topic) // NOT: void SetTopic(tpcTopic value)
+                              // NOT: void SetTopic(tpcTopic aTopic)
+                              // NOT: void SetTopic(tpcTopic x)
+void Connect(dbDatabase database) // NOT: void Connect(dbDatabase db)
+                                  // NOT: void Connect(dbDatabase oracleDB)
+</CODE>
+Reduce complexity by reducing the number of terms and names used. Also makes it easy to deduce the type given a variable name only. If for some reason this convention doesn't seem to fit it is a strong indication that the type name is badly chosen. 
+
+Non-generic variables have a role. These variables can often be named by combining role and type:
+<CODE>
+gmPoint startingPoint;
+gmPoint centerPoint;
+strName loginName;
+</CODE>
+* Rule #2.6 - All Names Should Be Written In English *
+American English is the company’s official operating language.  English is the preferred language for international development.
+<CODE>
+fileName; // NOT: dateiName
+GetColor(); // NOT: GetColour
+</CODE>
+* Rule #2.7 - Do Not Use Cute Names *
+<CODE>
+ProcessLightCalculation(); // NOT: HankyPankyProcess();
+</CODE>
+* Rule #2.8 - The Name Of The Object Is Implicit And Should Be Avoided In A Method Name *
+<CODE>
+line.GetLength(); // NOT: line.GetLineLength();
+Logic.m_Lib // NOT: LogicLib.m_Lib
+</CODE>
+* Rule #2.9 - The Terms Get/Set Must Be Used Where An Attribute Is Accessed Directly *
+<CODE>
+line.GetLength();
+matrix.GetElement(2, 4);
+line.SetLength(46.7f);
+matrix.SetElement(2, 4, value);
+</CODE>
+common practice in the C++ development community. In Java this convention has become more or less standard.
+* Rule #2.10 - The Term Compute Should Be Used In Methods Where Something Is Computed *
+<CODE>
+line.ComputeLength();
+matrix.ComputeInverse();
+</CODE>
+Give the reader the immediate clue that this is a potential time consuming operation, and if used repeatedly, he 
+might consider caching the result. Consistent use of the term enhances readability.
+* Rule #2.11 - The Term Find Should Be Used In Methods Where Something Is Looked Up *
+<CODE>
+vertex.FindNearestVertex();
+matrix.FindMinElement();
+</CODE>
+Give the reader the immediate clue that this is a simple look up method with a minimum of computations involved. Consistent use of the term enhances readability.
+If the item can't be found, then return a pointer - otherwise, return a reference.
+* Rule #2.12 - It Should Be Clear that A Name Is Representing A Container Of Objects *
+<CODE>
+Vector3 vertex; //(one vertex)   
+Vector3 vertices[10]; //(a list of vertices)
+
+Matrix34 matrix; //(one vertex)   
+Matrix34 matrixArray[10]; //(a list of vertices)
+</CODE>
+Enhances readability since the name gives the user an immediate clue of the type of the variable and the operations that can be performed on the object.
+* Rule #2.13 - The Prefix "Is" Should Be Used For Boolean Variables And Methods *
+<CODE>IsSet, IsVisible, IsFinished, IsFound, IsOpen</CODE>
+Using the is prefix solves a common problem of choosing bad boolean names like status or flag. <c>IsStatus</c> or <c>IsFlag</c> simply doesn't fit, and the programmer is forced to choose more meaningful names. There are a few alternatives to the is prefix that fits better in some situations. These are the "Has", "Can" and "Should" prefixes:
+<CODE>
+bool HasProperty();
+bool CanEvaluate();
+bool ShouldOptimize();
+</CODE>
+* Rule #2.14 - Negated Boolean Variable Names Must Be Avoided *
+<CODE>
+bool isError; // NOT: isNoError 
+bool isFound; // NOT: isNotFound
+</CODE>
+The problem arises when such a name is used in conjunction with the logical negation operator as this results in a double negative. It is not immediately apparent what <c>!isNotFound</c> means.
+* Rule #2.15 - Complementary Names Must Be Used For Complementary Operations *
+get/set, add/remove, create/destroy, start/stop, increment/decrement, begin/end, first/last, up/down, min/max, next/previous, open/close, show/hide, suspend/resume, insert/delete, init/shutdown, etc.
+* Rule #2.16 - The Use Of Magic Values In The Code Must Be Avoided *
+Numbers other than 0 and 1 should be declared as named constants instead. This is also true for any other type, even strings. If the value does not have an obvious meaning by itself, the readability is enhanced by introducing a named constant instead. These named constants should be defined at the top of the file, or near the point of use, depending on scope. This makes it easy to locate and change the constants. A different approach is to introduce a method from which the constant can be accessed.
+* Rule #2.17 - Hungarian Notation Must Not Be Used *
+	# Hungarian Notation is unneccessary and makes variables harder to read.  
+	# In C++, what is often more important to know about a variable is not its type, but its scope.  
+	# If the type of the variable changes, you're forced to rename your variables to reflect the new type.
+@@C/C++ Formatting
+<TITLE 3. C/C++ Formatting>
+<GROUP C/C++>
+This section describes the standards that are followed when formatting RAGE code.
+* Rule #3.1 - Constructors Initialiser List *
+Constructors should be laid out as follows, favouring use of the initialiser list with members in the order they appear in the class declaration:
+<CODE>
+libClassName::libClassName( … ) 
+    : m_Foo( …)
+    , m_Bar( … )
+#ifdef CONDITION
+    , m_Debug( … )
+#endif
+{
+    //body of comment
+}
+</CODE>
+* Rule #3.2 - Initialization In Constructors *
+<CODE>
+Vector3::Vector3( … ) 
+{
+    // x,y,z are NOT initialized for performance reasons
+}
+</CODE>
+All member variables should be initialized in constructors.  If this is not possible, please document where it is initialized or why it is not initialized.
+* Rule #3.3 - Single Statements Should Be Put In Brackets *
+<CODE>
+while (!done)           // NOT: while (!done)
+{                       //          DoSomething();
+    DoSomething();
+}
+</CODE>
+This makes it less error prone to extend the body of loops that first held only a single statement to more than one statement. For <c>if</c> statements, it makes the <c>else</c> statement non ambiguous:
+<CODE>
+if (done)                     // NOT: if (done)
+{                             //          if (condition)
+    if (<i>condition</i>)            //             doSomething();
+    {                         //      else
+        DoSomething();        //          doNotDone(); //gets executed when
+    }                         //                       //(done&&!condition)==true
+}
+else
+{
+    DoNotDone();
+}
+</CODE>
+* Rule #3.4 - <c>switch</c> Statements *
+<CODE>
+switch (condition) 
+{
+case A:
+    <i>statements</i>;
+    // intentional fall through
+
+case B:
+    <i>statements</i>;
+    break;
+
+case C:
+    <i>statements</i>;
+    break;
+
+default:
+    <i>statements</i>;
+    break;
+}
+</CODE>
+Each <c>case</c> block is separated by one line from the next one.
+
+The explicit fall-through comment should be included whenever there is a <c>case</c> statement without a <c>break</c> statement. Leaving the <c>break</c> out is a common error, and it must be made clear that it is intentional when it is not there.
+* Rule #3.5 - A Conditional Should Be Put On A Separate Line *
+<CODE>
+if (isDone)       // NOT:  if (isDone){DoCleanup();}
+{
+    DoCleanup();
+}
+</CODE>
+This is for debugging purposes. When writing on a single line, it is not apparent whether the test is really true or not.   
+* Rule #3.6 - Empty Blocks Of If, While, and For Statements Must Use Brackets *
+<CODE>
+while (<i>condition</i>)       // NOT:  while (<i>condition</i>);
+	{}
+</CODE>
+@@C/C++ Source Files
+<TITLE 4. C/C++ Source Files>
+<GROUP C/C++>
+This section describes the standards for file names and the use of <c>#include</c>s.
+* Rule #4.1 - Class Files *
+Ideally there should be only one set of header, inline and implementation file for one class (there are exceptions to this rule.)
+
+Platform specific files should be postfixed with an "_" and the platform name.  For example:
+<CODE>
+texture_xenon.h 	
+texture_xenon.cpp
+</CODE>
+A class should be declared in a header file and defined in a source file where the name of the files match the name of the class:
+<CODE>
+myclass.h 	// holds the declaration for the class MyClass
+myclass.cpp	// holds the definition for the class MyClass
+</CODE>  
+Makes it easy to find the associated files of a given class.  There are exceptions to this rule (for example, texture handling in rmcore for multiple platforms), but these exceptions should be kept to a minimum.
+* Rule #4.2 - Header Files Must Include A Construction That Prevents Multiple Inclusion *
+<CODE>
+#ifndef MATH_VECTOR_H
+#define MATH_VECTOR_H
+ :
+#endif // MATH_VECTOR_H 
+</CODE>
+The construction is to avoid compilation errors. The name convention is common practice. The construction should appear in the top of the file (before the file header) so file parsing is aborted immediately and compilation time is reduced.  
+* Rule #4.3 - The Contents Of Header Files Should Be Wrapped In A Namespace *
+Pollution of the global namespace should be avoided.  This means wrapping the contents of header files in a namespace, and avoiding the use of the <c>“using”</c> keyword in header files.
+* Rule #4.4 - Separate #includes Into Three Blocks *
+The first block is the header file for the source file (unless the file is a header file.)  You should always put your .h file of declarations as the first entry in your .cpp file of definitions for a class or a set of classes.  This should make the .h file self contained - other users of that .h file should be able to compile without explicitly including other .h files:
+<CODE>
+// my header:
+#include "vector3.h"
+</CODE>
+The second block is the <c>#include</c>s for files in the same directory as the file that's including them.  This block should be alphabetized, and you must NOT include the module name:
+<CODE>
+// the files in the same directory as me:
+#include "matrix34.h"
+#include "vector2.h"
+</CODE>
+The third block is the <c>#include</c>s for files in a different directory than the file that's including them.  This block should be alphabetized and you MUST include the module name:
+<CODE>
+// files out side my directory:
+#include "core/assert.h" 
+#include "core/file.h"
+#include "core/output.h"
+#include "core/types.h"
+</CODE>
+Alphabetizing allows you to easily find a particular header file in a list of header files.
+* Rule #4.5 - Avoid Dependencies Between Classes *
+Only the necessary header files should be included in a header file. Keep portability in mind and never include platform specific (header) files in headers. E.g. you must not include windows.h in header files. The implementation (.cpp) file should include all the necessary and platform dependent headers.
+Always try to forward declare classes when you can instead of including that class' header file!
+* Rule #4.6 - All RAGE Includes Should Use Quotes Instead of Less Than And Greater Than Symbols *
+<CODE>
+#include "core/stream.h" // do NOT use "< >"
+</CODE>
+Do not use "< >" as these are only used for header files from system libraries.
+* Rule #4.7 - Include Statements Must Be Located At The Top Of A File Only *
+Avoid unwanted compilation side effects by "hidden" include statements deep into a source file.
+* Rule #4.8 - Cyclic Inclusion Of Header Should Be Avoided *
+<CODE>
+MyClass.h:
+:
+#include "Base/HisClass.h"
+:
+
+HisClass.h:
+:
+#include "Base/MyClass.h"  // NO! cyclic inclusion!!
+:
+</CODE>
+If necessary, redesign to avoid cyclic inclusion.
+* Rule #4.9 - Conditional #includes Around RAGE Headers Should Be Avoided *
+<CODE>
+#if __BANK                // 
+#include "bank/bank.h"    // don't do this!
+#endif                    //
+</CODE>
+Conditional #includes are unnecessary since every RAGE header file will compile in every configuration.  Platform specific header files in libraries outside of RAGE are exempt from this rule.
+* Rule #4.10 - Conditional #includes Should Be Clearly Commented *
+<CODE>
+#if __BANK                
+	// many lines of code would follow
+	.
+	.
+	.
+#else // __BANK
+	// other code
+	.
+	.
+	.
+#endif // __BANK
+</CODE>
+Code is easier to read if the <c>#else</c> and the <c>#endif</c> parts of a <c>#if</c> conditional are commented.  
+It's also easier to do a text search if you avoid inverting the original test in the <c>#else</c> clause.
+@@C/C++ Types
+<TITLE 5. C/C++ Types>
+<GROUP C/C++>
+This section describes the standards for data types in RAGE code.
+* Rule #5.1 - Always Use Floats Instead Of Doubles *
+Always use floats; never use doubles.  Doubles are almost always slower than floats on any platform.  Also, when specifying floating point constants, always be careful to postfix them with an “f” so that the compiler treats them as floats.
+<CODE>
+float g = 10.5f;      // right
+float g = 10.5;       // wrong!
+</CODE>
+* Rule #5.2 - Try To Use The Predefined Scalar Sizes *
+The build system predefines common types (<C>b8, s8, u8, s16, u16, s32, u32, s64, u64, u128, f32</C>) which are always guaranteed to be exactly that size across all platforms.  Use them where appropriate, particularly in member variables of heavily-instanced classes where correct padding is important.
+* Rule #5.3 - Types That Are Local To One File Only Can Be Declared Inside That File *
+Enforces information hiding.  Placing translation unit local types in an unnamed namespace is also recommended.
+* Rule #5.4 - Favor C++-Style Casts to C Style Casts *
+<CODE>
+ClassB floatValue = static_cast<float>(intValue); // YES! 
+floatValue = (float)(intValue); // NO! 
+</CODE>
+The C++ style casts (<c>static_cast,reinterpret_cast,const_cast</c>) are safer than C style casts.  They also make it easier to search for type conversions in your code.
+You are not required to use C++-style casts for conversions between enums and integers or between floats and integers.
+@@C/C++ Variables
+<TITLE 6. C/C++ Variables>
+<GROUP C/C++>
+This section describes the standards for local and member variables in RAGE code.
+* Rule #6.1 - Variables Should Be Initialized Where They Are Declared *
+This ensures that variables are valid at any time. Sometimes it is impossible to initialize a variable to a valid value where it is declared:
+<CODE>
+int x, y, z;
+GetCenter(&x, &y, &z);
+</CODE>
+In these cases it should be left uninitialized rather than initialized to some phoney value.
+* Rule #6.2 - Class Variables Should Be Declared Private Or Protected *
+The concept of C++ information hiding and encapsulation is violated by public variables, and to a lesser extent by protected member variables. Use private variables and access functions instead.
+Use protected if the derived class needs to access a member variable.
+
+One exception to this rule is when the class is essentially a data structure, with no behaviour.   In this case it is appropriate to use a struct.
+* Rule #6.3 - All Function Arguments Should Be Named *
+All function arguments in a header file must be named, so as to make the header self-documenting.
+* Rule #6.4 - Local Variables Should Have Descriptive Names *
+Local variables should have descriptive names if they are referenced repeatedly in a function.
+* Rule #6.5 - All Non Static Member Variables Should Be Declared Next To Each Other *
+Static member and non-static member variables should not be intermixed.  Grouping non-static member variables allows you to get an idea of the class structure and size.
+* Rule #6.6 - Use '\\0' Instead Of NULL When Assigning Or Comparing Against The Null Character *
+<CODE>
+if (someStr[0]=='\\0') // NOT if (someStr[0]==NULL)
+{
+}
+</CODE>
+Using the <c>'\\0'</c> character instead of <c>NULL</c> makes it clear to the reader that your comparing a character and not a pointer.
+
+@@C/C++ Inlines
+<TITLE 7. C/C++ Inlines>
+<GROUP C/C++>
+This section describes the standards for inline functions.
+* Rule #7.1 - Member Function Inlines Should Be Defined Below The Declaration Of The Enclosing Class *
+This makes the class definition cleaner.
+* Rule #7.2 - Inline Functions That Have One Or More Statements Should Be Not Be On the Same Line As The Function Signature *
+<CODE>
+Vector3& gmPlayer::GetPosition()	// not Vector3& gmPlayer::GetPosition() {return m_PlayerPos;}
+{
+	return m_PlayerPos;			
+}
+</CODE>
+In the debugger the programmer can step into this inline and view that class' member variables if the inline code body is not on the same line.
+
+@@8.C/C++ Documentation
+<TITLE 8. C/C++ Documentation>
+<GROUP C/C++>
+Keeping code documentation consistant is important not only to make the documentation readable in the code, but it is also important in making sure that programs can successfully extract comments from code.
+* Rule #8.1 - Location Of Member Function Documentation Blocks *
+All documentation for member functions must go into the class declaration in the class' header file.  Doing this is important because a function may have one declaration and multiple definitions for various platforms.
+* Rule #8.2 - File Headers *
+Every C++ .cpp or .h file should have a header in this format:
+<CODE>
+//
+// vector/vector3.h
+// 
+// Copyright (C) 1999-2004 Rockstar Games.  All Rights Reserved.
+//
+
+</CODE>
+Make sure that the last <c>"//"</c> is separated via a newline from the next line of text.  This insures that the automatic documentation program doesn't assign this header to whatever comes right after the header.
+* Rule #8.3 - Class and Struct Headers *
+<CODE>
+//
+// PURPOSE
+// 	<i>describe the purpose of the class or struct in a couple of paragraphs.</i>
+// NOTES
+//	<i>(optional) Describe anything that important that the user should know about this function,
+// 	like side effects, platform specific behavior or dependencies on other functions.</i>
+// SEE ALSO
+//	<i>this section can contain class names, function names, or any one word topics that could be automatically linked.
+//     	each topic should be separated by a comment.
+//
+</CODE>
+Make sure this documentation block is the line right before the class declaration.
+
+Here's an example:
+<CODE>
+//
+// PURPOSE
+//	This class handles all file IO between the game and the disc and network filesystem.
+// NOTES
+//	These functions don't work at all on the Gamecube 3000!
+// SEE ALSO
+//	datXMLTokenizer
+//
+class datStream 
+{
+	.
+	.
+	.
+</CODE>
+* Rule #8.4 - Template Headers *
+<CODE>
+//
+// PURPOSE
+// 	<i>describe the purpose of the template in a couple of paragraphs.</i>
+// PARAMS
+//	<i>describe the purpose and caveats of each of the template parameters.</i>
+// NOTES
+//	<i>(optional) Describe anything that important that the user should know about this function,
+// 	like side effects, platform specific behavior or dependencies on other functions.</i>
+// SEE ALSO
+//	<i>this section can contain class names, function names, or any one word topics that could be automatically linked.
+//     	each topic should be separated by a comment.
+//
+</CODE>
+Make sure this documentation block is the line right before the template declaration.
+
+Here's an example:
+<CODE>
+//
+// PURPOSE
+// 	Basically the same as atDerivedPtr but defines smart pointers to 
+//	const instances.
+// PARAMS
+//	_TT                          - The class for which to define a smart
+//      	                      pointer to constant instances.
+// 	_TSPtrToNonConstParentType   - Smart pointer to a NON CONST instance of
+//                                    the class TT is derived from.
+// 	_TSPtrToConstParentType      - Smart pointer to a CONST instance of the
+//                                    class TT is derived from.
+// SEE ALSO
+//	atReferenceCounter, atPtr, atDerivedPtr
+//
+template <typename _TT, typename _TSPtrToNonConstParentType, typename _TSPtrToConstParentType> class atDerivedPtrToConst : public _TSPtrToConstParentType
+{
+	.
+	.
+	.
+</CODE>
+* Rule #8.5 - Function Headers *
+<CODE>
+//
+// PURPOSE
+// 	<i>describe the purpose of the function in a couple of sentences.</i>
+// PARAMS
+//	<i>(optional) describe the purpose and caveats of each of the function parameters.</i>
+// RETURNS
+//	<i>(optional) If it does, describe what values
+// 	the function may return and why.</i>
+// NOTES
+//	<i>(optional) Describe anything that important that the user should know about this function,
+// 	like side effects, platform specific behavior or dependencies on other functions.</i>
+// SEE ALSO
+//	<i>this section can contain class names, function names, or any one word topics that could be automatically linked.
+//     	each topic should be separated by a comment.</i>
+//
+</CODE>
+Make sure this documentation block is the line right before the function declaration.
+
+Here's a specific example:
+<CODE>
+class ioKeyboard 
+{
+	//
+	// PURPOSE
+	//	Return buffered input since last call (suitable for user input)
+	// PARAMS
+	//	dest - Character buffer to fill.  Can be NULL if
+	//	       maxDest is zero, in which case the keyboard is just flushed.
+	//	maxDest - Size of dest, max number of characters we can store
+	// RETURNS
+	//	Number of characters stored
+	// NOTES
+	//	If there are more characters available that can be stored,
+	//	they are simply thrown out.  This guarantees the key buffer can
+	//	be flushed reliably.
+	// 	Only works on PC; for PS2, see ioChat class instead
+	// SEE ALSO
+	//	ioChat
+	//
+	static int GetBufferedInput(char *dest,int maxLen);
+	.
+	.
+	.
+};
+</CODE>
+* Rule #8.6 - Code Keywords *
+Occasionally you need to place tags inside comments within the code to signify that it is in progress or needs eventual modifications.
+Here's a table of acceptable comment keywords:
+<TABLE>
+Keyword          Description
+---------------  -------------------------------------------------------------
+<c>TODO</c>      code which is committed but not yet complete in functionality 
+                   (can also be included in a "TODO" section in the the class, 
+                   template, or function header)
+<c>HACK</c>      if a hack is necessary in the code, please label with this keyword.
+<c>OPTIMIZE</c>  Code which is recognized as being able to be optimized further 
+                   (possibly with a more complex scheme)
+<c>NOTE</c>      important reminder for situations that can't be handled by the 
+                   previous keywords
+</TABLE>
+
+@@Resource System
+The RAGE resourcing system operates by taking snapshots of
+memory during a normal ASCII load and dumping them directly
+to disk. The memory image can then be reloaded and fixed up
+much more quickly than the standard loading paths because
+there's no parsing or reformatting overhead.
+
+Resourcing is a prerequisite for streaming; however, anything
+that has been successfully resourced can usually be made
+streamable with little additional effort. Essentially our
+streaming system is an asynchronous resource loader with a
+fixed page size.
+
+There are several advantages of resourcing:
+  * It's fast. Fixups are typically cheap and your entire
+    level load can be one giant disk read.
+  * It avoids dynamic memory allocation; you can simply stop
+    using an object and load another resource on top of it.
+  * It allows you to eliminate extra loading code and data
+    from your final application (typically a few hundred
+    kilobytes).
+  * Resources can be either loaded asynchronously or
+    streamed.
+  * Resources save a small amount of memory, because there
+    are no internal memory nodes (typically 16 bytes) between
+    each allocation.
+There are, of course, several disadvantages as well:
+  * If you're constantly regenerating resources because
+    you're iterating or tuning data, it's actually a little
+    slower because you pay the round-trip cost of writing the
+    finished resource heap back out to disc and then reading it
+    back in again. Projects typically have special command-line
+    \options to disable portions of resourcing to work around
+    this.
+  * It's fragile if you're not careful. If a programmer makes
+    nontrivial changes to any data structures that were used in a
+    particular resource, they've *got* to remember to bump the
+    resource version number so that the users will automatically
+    regenerate new resources (note that one useful trick is to
+    have the version number be the sum of both a master version
+    number and sizeof several key data structures to make this a
+    little less error-prone). They can also expose asset pipeline
+    \bugs where new data is not propagated properly along with
+    new code.
+* Creating a Resource *
+Here's the basic way to resource a class:
+<code>
+pgPaging::BeginBuild(1 * 1024 * 1024);
+Object *obj = new Object;
+\obj-\>LoadFromAscii(filename);
+pgPaging::SaveBuild(resourceName,resourceVersion);
+  delete obj;
+pgPaging::EndBuild();
+</code>
+When you call <c>BeginBuild</c>, you specify the largest size
+\of the object you intend to resource. It places the system
+in a special mode where all memory allocations go to the top
+\of this resource heap instead of the normal heap. Typically
+the very next thing you want to do is allocate your toplevel
+\object. This object will be the first allocation on the
+resource heap, and a pointer to this object will be what you
+get back when you reload the resource heap. Getting this
+wrong can cause you a big headache, so pay attention -- there
+are some assertions that should protect you, though. Next,
+you invoke the normal loading routine; all memory it
+allocates will go onto the resource heap.
+
+\Note that the resource heap is more of a stack; new
+allocations are simply piled on top, working upward. You can
+delete memory from a resource heap; but unless you're able to
+reuse it for something else quickly, you will be wasting
+memory -- the system will warn you if you're ever wasting
+more than a kilobyte of memory due to gaps.
+
+Often during loading you need to allocate temporary memory to
+hold some intermediate data:
+  * alloca is often useful for small allocations
+  * For larger allocations, call <c>sysMemStartTemp()</c> to
+    temporarily switch back to the "real" heap, perform your
+    allocations, and then call <c>sysMemEndTemp()</c> when you're
+    done to switch back to the resource heap. You also need to
+    bracket your delete calls with these functions as well.
+<b>Note</b> that some global systems (caches or managers)
+\occasionally need to allocate permanent memory that doesn't
+get resourced; they can use these same functions to achive
+this effect, although admittedly their name is misleading.
+
+Call <c>SaveBuild</c> when you're done; give it a filename
+for the resulting resource file (an appropriate
+platform-dependent extension is added automatically) and a
+\version number of your own choosing. The version number is
+used to detect out-of-date resources, so it's important you
+update it appropriately. Consider using the sum of other
+\version numbers or even structure sizes as a way to make
+this less error-prone.
+
+Finally, call <c>EndBuild</c> in order to free the memory
+associated with the resource heap itself and restore the
+memory manager to its previous behavior.
+* Reloading a Resource *
+The high-level code for reloading a resource is trivial:
+<code>
+Object *obj = NULL;
+pgPaging::Load(obj,resourceName,resourceVersion);
+Assert(obj && "object didn't load");
+</code>
+  * You supply the pointer that receives the address of the
+    resource heap, the filename of the resource, and the expected
+    \version number. The version number is important because this
+    allows you to detect outdated assets at loading time instead
+    \of simply crashing later.
+  * This method allocates the memory on your behalf. Call <c>pgPaging::Free(obj)</c>
+    to reclaim this memory when you're done with it.
+  * If you already have an existing memory buffer, you can
+    load a resource into it via <c>pgPaging::Reload(dest,destSize,resourceName,resourceVersion)</c>.
+    This function will return false if the file could not be
+    loaded, or the supplied buffer was not large enough.
+\Note that production code will often want to automate the
+common case of regenerating resources that did not load
+because they were out of date. Here's an extended example:
+<code>
+Object* LoadSomething(const char *srcFile,*rscFile) {
+  Object *obj;
+\#if !__FINAL
+  bool needsRebuild = PARAM_regen.Get() || !pgPaging::CheckBuild(srcFile,rscFile,resourceVersion);
+  if (needsRebuild)
+  {
+    pgPaging::BeginBuild(1 * 1024 * 1024);
+    \obj = new Object;
+    \obj-\>LoadFromAscii(filename);
+    pgPaging::SaveBuild(resourceName,resourceVersion);
+      delete obj;
+    pgPaging::EndBuild();
+  }
+\#endif // __FINAL
+  pgPaging::LoadBuild(obj,rscFile,resourceVersion);
+  \return obj;
+}
+</code>
+  * The first obvious difference is that the resource build
+    and old-style load path is protected by a __FINAL block. This
+    allows us to completely eliminate <c>LoadFromAscii</c> and
+    any of its dependencies from the final version of the game.
+  * We often want to check either a command line parameter or
+    <c>CheckBuild</c>. The command line parameter is useful for
+    the programmer during development so they don't have to keep
+    incrementing the version number every time or deleting the
+    resource file. <c>CheckBuild</c> will return true only if the
+    resource file exists and is at least as new as the source
+    \file (or the source file doesn't exist) and also if the
+    \version number of the resource is what we expected.
+* Understanding Resource Constructors *
+Okay, here's the really ugly secret of the resource system --
+dumping memory to disk and reading it back in again is only
+going to work if the memory is read into the exact same
+address. Some companies handle this by reserving fixed blocks
+in high memory to hold their resources so that they can
+guarantee this address will never change. If we were
+programming in C instead of C++, we could probably stop right
+here and be done with it. But the problem is that classes
+containing any virtual functions will contain a virtual
+pointer, which is a pointer to a table of function pointers;
+even the slightest changes to our code will cause some or all
+virtual pointers to move slightly and invalidate all existing
+resources.
+
+So our solution is to adopt the notion of a resource
+constructor. A resource constructor is a non-default
+constructor which accepts a datResource& object. This object
+contains fixup information (namely, the difference between
+the memory address the resource was originally built at and
+the address it's being relocated to).
+
+So there are two major advantages to having resource
+constructors:
+  * Objects are relocatable across builds or even during
+    runtime.
+  * Virtual functions can work reliably even after code
+    changes. In fact, you can even add additional virtual
+    functions to a class without invalidating existing resources.
+    (Note that if you make a class virtual that was not
+    previously, you'll invalidate existing resources because the
+    size of the class will have changed).
+When you call <c>pgPaging::LoadBuild</c>, internally it does
+something like this:
+<code>
+  void *buffer = new char[size_of_resource];
+  datResource rsc(buffer, (int)buffer-(int)original_address,size_of_resource);
+  Read(buffer,size_of_resource);
+  Object *T = (Object*) buffer;
+  T-\>Place(rsc);
+</code>
+where Place is a function whose typical implementation is
+<code>
+Object::Place(datResource &rsc)
+{
+  \::new (this) Object(rsc);
+}
+</code>
+  * The primary reason for an explicit Place function is that
+    \our build system declares new as a macro, which makes it
+    tricky to invoke placement new properly. The secondary reason
+    is that it's a convenient place to put any additional
+    necessary processing -- in particular, class factories can
+    check variable in the class object to know which subclass to
+    create (and therefore which resource constructor to
+    explicitly invoke).
+  * Placement new syntax like above simply means to invoke a
+    particular constructor at a particular place in memory. As a
+    side effect, invoking a constructor will initialize the
+    virtual table pointer in the class to the correct value to
+    match the current code, replacing whatever had been written
+    \out to disk.
+  * Your resource constructor is responsible for doing fixups
+    \on any of your member variables that are pointers.
+    Furthermore, there is a distinction between merely fixing up
+    the pointer, and fixing up the contents of the pointer as
+    well. You have to think carefully about whether you own an
+    \object or not; if you own the object, you are responsible
+    for fixing up the pointer and its contents. If you do not own
+    the object, merely fixing up your pointer to it is
+    sufficient.
+Here's a more concrete example:
+<code>
+class Object
+{
+public:
+  Object()
+  {
+    m_OwnedObject = new Object;
+    m_ReferencedObject = Object::FindExistingObject();
+  }
+  Object(datResource &rsc);
+private:
+  Object *m_OwnedObject, *m_ReferencedObject;
+  ContainedObject m_ContainedObject;
+};
+
+\#include "data/resourcehelpers.h"
+
+Object::Object(datResource &rsc) : m_ContainedObject(rsc)
+{
+  ObjectFixup(rsc,m_OwnedObject);
+  rsc.PointerFixup(m_ReferencedObject);
+}
+</code>
+The resource constructor demonstrates three common cases:
+  * For contained objects, you need to make sure you
+    explicitly invoke the resource constructor on the contained
+    \object in your resource constructor. If nothing else, this
+    prevents the system from invoking your default constructor,
+    which is likely to blow away all your carefully resourced
+    data. This is a common mistake, so watch out for it. Note
+    that the system does already disable our "initialize to <c>NaN</c>"
+    behvaior during resource construction so you don't need to
+    worry about <c>Vector3</c>'s or <c>Matrix34</c>'s.
+  * If you own an object (ie you created it), you should
+    invoke the <c>ObjectFixup</c> template on it; internally,
+    this function checks against a NULL pointer, and then invokes
+    <c>rsc.PointerFixup</c> on the pointer, and then invokes
+    placement new on the new address so that the contents of the
+    \object can be fixed up as well.
+  * If you only hold a reference to an object (or it's a
+    pointer to a basic type like int or char) just invoke <c>rsc.PointerFixup</c>
+    \on the pointer.
+  * <c>rsc.PointerFixup</c> simply checks against a NULL
+    pointer, and then casts the pointer to an int, adds the fixup
+    value (the difference between the new and original address of
+    the object), and then asserts that the new value is within
+    the expected size of the resource heap. This assert will
+    \often trip if you forgot to bump a version number and are
+    running new code on old assets. It can also trip if you get
+    confused about whether you own an object or not, and you
+    accidentally fix up the contents of an object more than once.
+  * If your class owns a pointer to an array of objects,
+    there's an array version of <c>ObjectFixup</c> that also
+    accepts a count of objects to invoke placement new upon.
+  * If your class owns a standard C array of objects, keep in
+    mind that there is no way to invoke anything other than the
+    default constructor on the array elements, so be careful. You
+    can call the static function <c>datResource::GetCurrent()</c>
+    to see if a resource fixup is in progress to avoid unwanted
+    behavior.
+  * If your class contains an atArray, make sure you invoke
+    the proper resource constructor like you would for any other
+    contained object.
+  * There are some helper template classes in data/struct.h
+    (datOwner and datRef) that in simple cases can automate a lot
+    \of the tedium in resource constructors. They both call <c>datResource::GetCurrent()</c>
+    internally in their default constructor to know whether to
+    initialize to NULL or call <c>datResource::PointerFixup</c>.
+    datOwner is used when your class owns the object, and datRef
+    is used when you only hold a pointer to the object.
+* Resources and Subclassing *
+See the end of <c>rmcore/shader.c</c> for the most common way
+to handle subclassing and resources. In practice, your
+factory object will query an enumerant in the base-class
+\object and switch off of that to invoke one of several
+resource constructors.
+* Debugging Tips *
+  * If you're seeing unexpected things ending up in your
+    resource heaps, consider setting breakpoints on <c>OpNew</c>
+    and <c>OpDelete</c> in <c>data/rscbuilder.cpp</c> and take a
+    look at the resulting call stack when you hit them.
+  * When building resources, you have to be particularly
+    careful about accidentally holding references to objects
+    \outside of the resource system; if you hold direct pointers
+    to these objects, you will not be able to properly fix up
+    these references. Consider referring to them by index or some
+    \other value that will be stable across runs or build
+    configurations.
+@@Setting Up A Class For Resourcing
+<GROUP Resource System>
+If you are working with a new class or an old class that has
+never been resourced before, there are a few steps you need
+to take to be able to save and load your class from a
+resource. Following the steps listed below will prepare your
+class for offline resource generation with rorc as well as
+the older online resource generation system.
+
+
+
+1) Add a resource constructor to your class definition
+<code>
+    cMyClass(datResource& rsc);
+</code>
+
+2) Add a declare place macro reference to your class
+definition
+<code>
+    DECLARE_PLACE(cMyClass);
+</code>
+
+3) Add a DeclareStruct function to your class definition
+<code>
+    void DeclareStruct(datTypeStruct& s);
+</code>
+
+4) Add an empty implementation for your resource constructor
+<code>
+    cMyClass::cMyClass(datResource&)
+    {
+    }
+</code>
+
+5) Add an implement place macro reference
+<code>
+    IMPLEMENT_PLACE(cMyClass);
+</code>
+
+6) Add an empty DeclareStruct implementation
+<code>
+    \#if !__FINAL
+    void cMyClass::DeclareStruct(datTypeStruct& s)
+    {
+    }
+    \#endif
+</code>
+
+7) Change all of the pointers to objects in your class to
+datRef or datOwner as appropriate.
+
+datOwner is for objects owned by your class, datRef is for
+\objects owned by something else.
+
+
+
+8) Put calls to the resource constructor for all atArrays in
+your class
+<code>
+    cMyClass::cMyClass(datResource& rsc) : m_Array1(rsc, 1), m_Array2(rsc, 1), m_Array3(rsc, 1)
+    {
+    }
+</code>
+
+9) Call the base class DeclareStruct function from your
+declareStruct function
+<code>
+    void cMyClass::DeclareStruct(datTypeStruct& s)
+    {
+        cMyBaseClass::DeclareStruct(s);
+    }
+</code>
+
+10) Put an instance of the STRUCT_BEGIN macro in your
+DeclareStruct implementation
+<code>
+    void cMyClass::DeclareStruct(datTypeStruct& s)
+    {
+        cMyBaseClass::DeclareStruct(s);
+        STRUCT_BEGIN(cMyClass);
+    }
+</code>
+
+11) Place the appropriate instances of the STRUCT_FIELD,
+STRUCT_FIELD_VP, STRUCT_CONTAINED_ARRAY_COUNT, and
+STRUCT_DYNAMIC_ARRAY macros in your DeclareStruct
+implementation
+<code>
+    void cMyClass::DeclareStruct(datTypeStruct& s)
+    {
+        cMyBaseClass::DeclareStruct(s);
+        STRUCT_BEGIN(cMyClass);
+
+        STRUCT_FIELD(m_Array1);
+        STRUCT_FIELD(m_Array2);
+        STRUCT_FIElD(m_Array3);
+        STRUCT_FIELD(m_Int1);
+        STRUCT_FIELD(m_Float1);
+    }
+</code>
+
+12) Be sure that every byte in your class is touched by
+one of the STRUCT_ macros, including compiler-inserted
+padding in the middle or at the end of the structure,
+using datPadding, STRUCT_IGNORE, and other macros in
+data/struct.h where necessary 
+<code>
+    void cMyClass::DeclareStruct(datTypeStruct& s)
+    {
+        cMyBaseClass::DeclareStruct(s);
+        STRUCT_BEGIN(cMyClass);
+
+        STRUCT_FIELD(m_Array1);
+        STRUCT_FIELD(m_Array2);
+        STRUCT_FIElD(m_Array3);
+        STRUCT_IGNORE(m_Padding1);
+        STRUCT_FIELD(m_DyanmicArray1, m_Int1);
+        STRUCT_FIELD(m_Int1);
+        STRUCT_FIELD(m_Float1);
+        STRUCT_IGNORE(m_Padding2);
+    }
+</code>
+
+13) Put an instance of the STRUCT_END macro in your
+DeclareStruct implementation
+<code>
+    void cMyClass::DeclareStruct(datTypeStruct& s)
+    {
+        cMyBaseClass::DeclareStruct(s);
+        STRUCT_BEGIN(cMyClass);
+
+        STRUCT_FIELD(m_Array1);
+        STRUCT_FIELD(m_Array2);
+        STRUCT_FIElD(m_Array3);
+        STRUCT_IGNORE(m_Padding1);
+        STRUCT_FIELD(m_DyanmicArray1, m_Int1);
+        STRUCT_FIELD(m_Int1);
+        STRUCT_FIELD(m_Float1);
+        STRUCT_IGNORE(m_Padding2);
+
+        STRUCT_END();
+    }
+</code>
+
+14) Fixup any dynamic array pointers in your resource
+constructor
+<code>
+    cMyClass::cMyClass(datResource& rsc) : m_Array1(rsc, 1), m_Array2(rsc, 1), m_Array3(rsc, 1)
+    {
+        rsc.PointerFixup(m_DynamicArray1);
+    }
+</code>
+@@Memory Management
+RAGE currently uses the standard memory allocation services
+provided by the underlying platform although this will likely
+change in the future.
+
+All Win32 Debug builds will dump leaks to the debug output
+window on shutdown. To diagnose a leak, add <C>-breakonalloc=<I>NNN</C></I>
+(where <I>NNN</I> is the number in curly braces) to the
+command line and run under the debugger. Adding new command
+line switches (including <C>-breakonalloc</C> itself!) will
+throw subsequent allocation id's off (because the Microsoft
+startup code uses malloc) so run with <C>-breakonalloc=0</C>
+first to stabilize the id's.
+
+@@Mel
+@@Mel
+<GROUP Coding Guidelines>
+When creating any MEL code, follow the guidelines here. Mel
+code becomes easier to share and maintain if format and usage
+are consistent throughout all scripts created at the studio.
+Although Rockstar San Diego has a very open culture that
+encourages creative expression, shared code is not the best
+place to insist on expressing your individuality.
+
+MEL coding is communication aimed at two audiences. Your
+first audience is Maya. Your second audience is the other MEL
+programmers at the studio. The code must be correct for Maya
+to produce the intended behavior. Correctness includes proper
+syntax. Additionally, in order for your communication to be
+effective, your design intent must be clear in order for the
+rest of the team to be able to work with your code. If your
+intent is clear but the code is not correct, it can be
+corrected by others as needed. Remember, the code you write
+today may have to be used tomorrow in a different context.
+
+Most of these guidelines have been taken from an earlier version located <EXTLINK alienbrain://ABSERVER/agent/DOC/technical_art/word/MelCodingStandards.doc>here.</EXTLINK>
+
+@@Mel Overview
+<TITLE 1. Mel Overview>
+<GROUP Mel>
+When creating any MEL code, please follow the guidelines in
+this document. Mel code becomes easier to share and maintain
+if format and usage are consistent throughout all scripts
+created at the studio. Although Rockstar San Diego has a very
+\open culture that encourages creative expression, shared
+code is not the best place to insist on expressing your
+individuality.
+
+MEL coding is communication aimed at two audiences. Your
+first audience is Maya. Your second audience is the other MEL
+programmers at the studio. The code must be correct for Maya
+to produce the intended behavior. Correctness includes proper
+syntax. Additionally, in order for your communication to be
+effective, your design intent must be clear in order for the
+rest of the team to be able to work with your code. If your
+intent is clear but the code is not correct, it can be
+corrected by others as needed. Remember, the code you write
+today may have to be used tomorrow in a different context.
+
+@@Mel Naming Conventions
+<TITLE 2. Mel Naming Conventions>
+<GROUP Mel>
+
+* Valid Names *
+Variable and procedure names can contain letters, numbers,
+and underscores “_”. However, the first character of the name
+(after the $ for variables) cannot be a number. Additionally,
+variable names are case sensitive. MEL considers $X and $x to
+be different variables.
+
+Also, Maya automatically sources global procedures that are
+named the same as the script (minus the “.mel” extension)
+upon startup if they are contained in one of Maya’s defined
+script folders.
+* Name Determination *
+To keep your MEL scripts clear and understandable, use names
+that describe the script’s, variable's or procedure’s
+function. Names such as “number” and “thing” are not as
+informative as GetJointName, ComputeVolume and
+ParseRulesFile. Try to be clear, descriptive and concise.
+* Casing *
+Please use an alternating case style in your naming in order
+to increase readability. This casing style is often referred
+to as “Camel Case”. Examples (without “$” and Hungarian
+Notation) include:
+* <c>MyVariable</c>
+* <c>RockstarInitScript</c>
+* <c>CreateExportPanel</c>
+* Language *
+American English is the company’s official operating
+language. English is also the preferred language for
+international development. For example:
+<CODE>
+rageGetColour();//BAD
+rageGetColor(); //GOOD
+</CODE>
+* Cute Names *
+Avoid using “cute” names that do not help to clarify the
+\purpose or function of the script, variable or procedure.
+For example:
+<CODE>
+• _HankyPankyProcess(); //BAD
+• _ProcessLightCalculation(); //GOOD
+</CODE>
+* Array Names *
+When naming arrays, it should be clear that the variable
+contains multiple items. For example:
+<CODE>
+int Vertex; //ONE VERTEX
+int Vertices[10]; //MULTIPLE VERTICES
+</CODE>
+* Namespaces *
+Please prefix all global functions, files, variables and
+plugins with a string related to the name of the module it is
+part of. Such namespaces reduce conflicts when creating Maya
+modules or introducing scripts into the studio code base.
+Namespaces help to ensure that there are no naming conflicts
+which could lead to hard to trace errors due to global
+variables or procedures taking precedence over one another.
+
+Namespaces should precede script names, global procedures and
+global variables. Namespaces should generally be in the three
+to four letter range and be in lowercase. For example:
+* rage = Rage (Rockstar Advanced Game Engine)
+* rage = Rockstar San Diego
+* pong = Pong game
+* mc3 = Midnight Club 3 game
+The following namespaces are depricated and should not be
+used any more:
+* rsd = Rockstar San Diego
+* age = AGE (Angel studios Game Engine)
+* rst = Rockstar Shader Tool
+* rex = Rage EXporter
+* Hungarian Notation *
+In order to further designate a variable type, variables
+should be prefixed with a notation to indicate their type.
+For example:
+* f = float ($fCarLength)
+* i = int ($iNumBuildings)
+* m = matrix ($mWorld)
+* str = string ($strCharName)
+* v = vector ($vFacingDirection)
+* a = array ($afArrayOfFloats)
+* g = global ($gfGlobalFloat)
+Please note that it’s also advisable to use a notation for UI
+controls and optionVars. For example:
+<CODE>
+$gstr_ragestr_rBG_RefUtilsUserDirPref
+</CODE>
+In this example, the variable is being used to reference a
+radioButtonGrp control.
+<CODE>
+$str_oV_RefUtilsUserDirPref
+</CODE>
+In this example, the variable is being used to reference an
+\optionVar.
+* Global Procedures *
+Whenever possible, avoid creating global procedures. Like
+global variables, global procedures are susceptible to being
+modified by any other MEL script that tries to use a global
+procedure with the same name. If you use global procedures,
+be sure to use a unique namespace so that you do not
+\overwrite an existing procedure.
+
+Another potential problem with global procedures is memory
+requirements. Maya stores in memory every global procedure it
+encounters. As a result, the more global procedures you have
+loaded, the more memory Maya uses to store them.
+
+However, you will always have to create some global
+procedures. In those cases, please precede them with your
+namespace and the library or main procedure they reference
+using “Camel Case” convention. For example:
+<CODE>
+rageRefUtilsCreateExportPanelUI();
+mc3BatchManagerBatchExportCars();
+pongAnimControlConvertSkels();
+</CODE>
+* Global Variables *
+In general it’s good practice to avoid using global variables
+whenever possible. This makes it less likely that calling a
+procedure will have unwanted side effects.
+
+Global variables are dangerous to use for the exact reason
+that people use them - they’re visible outside the procedure
+and MEL scripts where they were declared. This visibility
+also makes them susceptible to being modified by any other
+MEL script that tries to use a global variable with the same
+name. While using namespaces can help reduce this risk, when
+conflicts occur they can be very difficult to find.
+
+However, you may occasionally need to create a global
+variable. In those cases, precede them with “g”, followed by
+the Hungarian Notation, the namespace and the variable name
+in “Camel Case” convention. For example:
+<CODE>
+$gstrRageRefUtilsOutputPath;
+</CODE>
+In general it is usually better practice to provide an
+accessor and modifier for globals and never reference the
+global directly. For example:
+<CODE>
+global proc string rageGetTheAnswerToLifeTheUniverseAndEverything()
+{
+     global string $gstrRageTheAnswerToLifeTheUniverseAndEverything;
+     \return $gstrRageTheAnswerToLifeTheUniverseAndEverything;
+}
+
+global proc rageSetTheAnswerToLifeTheUniverseAndEverything(string $strRageTheAnswerToLifeTheUniverseAndEverything)
+{
+     global string $gstrRageTheAnswerToLifeTheUniverseAndEverything;
+     $gstrRageTheAnswerToLifeTheUniverseAndEverything = $strRageTheAnswerToLifeTheUniverseAndEverything;
+}
+
+rageSetTheAnswerToLifeTheUniverseAndEverything("42");
+print("The answer is "+ rageGetTheAnswerToLifeTheUniverseAndEverything() +"\\n");
+</CODE>
+* optionVars *
+In general it’s good practice to avoid using optionVars
+whenever possible (see Best Practices.) However, you may
+\occasionally want to create an optionVar for storing user
+preferences. In those cases, please precede them with “o”,
+followed by appropriate Hungarian Notation, then the
+namespace, the library or main procedure they reference and
+the optionVar name in “Camel Case” convention. For example:
+<CODE>
+ ostrRageRefUtilsShortcutsFile
+</CODE>
+* runTimeCommands *
+You may occasionally want to create runTimeCommands for
+allowing Users to map hotkeys. In those cases, please precede
+them with “rTC_”, followed by the namespace in all caps, the
+library or main procedure they reference and the command name
+in “Camel Case” convention. For example:
+<CODE>
+rTC_rageRefCreateFileRef
+</CODE>
+In the rage example above, the runTimeCommand is a command in
+the context of the Reference tools and creates a file
+reference.
+* Local Variables *
+Please abide by the general rules of Name Determination,
+Hungarian Notation and “Camel Case” when naming local
+variables. For example:
+<CODE>
+• $iNumJoints;
+• $fBuildingHeight;
+</CODE>
+* Constants *
+While Maya does not have the ability to define true
+constants, certain variables can be considered constants for
+usage within a procedure. Values like “pi”, for instance,
+should be identified uniquely. Therefore, numbers other than
+0 and 1 should be declared with a “constant” syntax. This is
+also true for any other type, including strings.
+
+Variables that are to be used as “constants” must be preceded
+by their Hungarian Notation, followed by all uppercase, using
+“_” to separate words. For example:
+<CODE>
+$f_PI;
+$i_TEAM_SIZE;
+$m_IDENTITY;
+</CODE>
+So, if the value does not have an obvious meaning by itself,
+readability is enhanced by using a “constant” syntax. These
+named constants should be defined at the top of the file or
+near the point of use, depending on scope. This makes it easy
+to locate and change the constant value. Another approach
+would be to introduce a procedure from which the constant can
+be accessed.
+* Booleans *
+While Maya does not have a true boolean type, integer
+variables are often used for the same purpose. In those
+cases, the prefix "is" should be used in the naming
+convention. Also 'b' should be used instead of 'i' for the
+Hungarian notation. For example:
+<CODE>
+rageIsReference();
+$bIsVisible;
+</CODE>
+Using the “is” prefix solves a common problem of choosing bad
+boolean names like “Status” or “Flag”. However, there are a
+few alternatives to the “is” prefix that fit better in some
+situations. These are "Has", "Can", “Does”, “Was” and
+"Should". For example:
+<CODE>
+$bHasProperty;
+rageCanEvaluate();
+$bDoesExist;
+$bWasImported;
+_ShouldOptimize();
+</CODE>
+Negated “boolean” variable names must be avoided. For
+\example:
+<CODE>
+$bIsError; //NOT: $bIsNoError
+$bIsFound; //NOT: $bIsNotFound
+</CODE>
+The problem arises when such a name is used in conjunction
+with the logical negation operator. This results in a double
+negative. It’s not immediately apparent what “!$bIsNotFound”
+means.
+* Abbreviations & Acronyms *
+Using all uppercase in a name creates conflicts with the
+naming conventions defined in this section. When a word is
+connected to another, the readability is seriously reduced
+when using all caps. Therefore, all caps should be avoided
+for abbreviations and acronyms. For example:
+<CODE>
+rageExportHtmlSource(); //NOT: rageExportHTMLSource();
+_OpenDvdPlayer(); //NOT: _OpenDVDPlayer();
+</CODE>
+* Looping Exception *
+When using integer values for the purpose of incrementing
+within loops, it’s OK to use $i. For example:
+<CODE>
+//OK
+for($i = 0; $i \< 3; $i++)
+{
+     for($j = 0; $j \< 5; $j++)
+     {
+          \<do something\>
+     }
+}\
+</CODE>
+Please note that the standard is to increment the variable
+letter alphabetically (i.e $i, $j, $k, etc.) when multiple
+increment variables are required.
+
+@@Mel Formatting
+<TITLE 3. Mel Formatting>
+<GROUP Mel>
+
+* General *
+When designing your scripts, it’s always important to think
+about modularity, extensibility and maintenance. With that it
+mind, it’s often a good idea to keep your procedures
+tractable by limiting them to 50 lines. You can, of course,
+exclude any comments or blank lines from this limit. While
+this is not a rigid standard, it’s generally the case that
+procedures can become too convoluted when they are over 50
+lines.
+
+Most MEL scripts contain multiple procedures. For these
+larger script files, it’s a good idea to limit their length
+to 500 lines. If a file exceeds this length, consider
+splitting it into multiple files. This keeps your MEL script
+files manageable.
+* Bracketing *
+When creating code blocks, make sure to put the open bracket
+\on its own line. This increases readability. For example:
+<CODE>
+//BAD
+while (!$bIsDone) {
+     rageDoSomething();
+}
+
+//GOOD
+while (!$bIsDone)
+{
+     rageDoSomething();
+}
+</CODE>
+Also, single statements should be put in brackets in order to
+increase readability. For example:
+<CODE>
+//BAD
+while (!$bIsDone)
+rageDoSomething();
+
+//GOOD
+while (!$bIsDone)
+{
+     rageDoSomething();
+}
+</CODE>
+Additionally, a conditional should be put on a separate line.
+For example:
+<CODE>
+//BAD
+if ($bIsDone){_DoCleanup();}
+
+//GOOD
+if ($bIsDone)
+{
+     _DoCleanup();
+}
+</CODE>
+And finally, empty blocks of “if”, “while” and “for”
+statements must use brackets. For example:
+<CODE>
+//BAD
+while (condition);
+
+//GOOD
+while (condition)
+{}
+</CODE>
+* White Space *
+For proper MEL syntax, you must insert at least one space
+between keywords and variables. Other than that, white space
+is used only to organize your script into a readable format.
+
+White space includes spaces, tab characters and blank lines.
+White space is ignored by MEL except inside strings, of
+course. Therefore, when you add white space to a script, the
+execution of the script is not affected. However, white space
+is an essential part of making your code easier to read and
+understand by others. For example:
+<CODE>
+//BAD
+string $strMyName;for($i=0;$i\<3;$i++){print $strMyName;}
+
+//GOOD
+string $strMyName;
+
+for ($i = 0; $i \< 3; $i++)
+{
+     print $strMyName;
+}
+</CODE>
+* Comments *
+MEL uses C++ style single-line comments preceded by // and
+freeform comments surrounded by /* and */. Use comments to
+document your scripts for yourself and others. Comments can
+act as explanations, reminders, or descriptions in your
+script. Make sure to indicate what variables are for and what
+each section of code is doing. This will make it much easier
+to maintain the code later.
+
+Additionally, adding comments for each MEL file, procedure or
+logical segment enhances the readability of the script. This
+is important because someone, including yourself, akways
+needs to understand or modify your script after it is
+written.
+* Modules *
+In order to create a module for inclusion in the Rage
+toolset, the following requirements must be met:
+      1. A module must be packaged into a folder structure
+         with the following requirements:
+    * The root folder name is the name of the module
+    * The module name can contain letters, numbers, and
+      underscores "_" with the following exceptions:
+i. The first character of the module name cannot be a number
+(Ex: "3moduleName" is invalid)
+ii. The module name cannot contains spaces (Ex: "module Name"
+is invalid)
+    * The module contains (at a minimum, but not limited to)
+      the following sub-directories (case and spelling sensitive):
+i. "icons"
+ii. "plug-ins"
+iii. "scripts"
+      1. The module folder contains a module file with the
+         following requirements:
+    * The module file is named the same as your module folder
+      (Ex: "moduleName")
+    * The module file has no extension
+    * The module file contents use the following syntax for
+      describing the module
+i. Syntax: \<+\> \<moduleName\> \<mayaVersion\> \<modulePath\>
+ii. Ex: " + rockstar 6.0.1
+T:\\agent\\TOOLS\\MAYA\\6.0.1\\modules\\rockstar"
+iii. For now, \<modulePath\> =
+("T:\\agent\\TOOLS\\MAYA\\6.0.1\\modules\\" + \<moduleName\>)
+If the module requires certain procedures be called during
+Maya startup, you must meet these requirements:
+\1. An "init" file must be placed in a specific location and
+with a specific naming convention:
+a. Location/Name: (\<modulePath\> + \<moduleName\> +
+"\\scripts\\" + (\<moduleName\> + "Init.mel"))
+b. Ex:
+"T:\\agent\\TOOLS\\MAYA\\6.0.1\\modules\\moduleName\\scripts\\moduleNameInit.mel"
+\2. The "init" file calls whatever other scripts are needed
+from within its module.
+\3. If the script attempts to create UI elements, you must
+have code in your script to verify that the Maya UI exists
+before attempting to work with the UI. This prevents errors
+\on the startup process when running Maya in batch mode. The
+following code can be used:
+<CODE>
+//Detect the UI.
+if(`window -q -exists "MayaWindow"`)
+{
+     \<ui code\>
+}
+else
+{
+     \<non-ui code\>
+}
+</CODE>
+* Code Template *
+Please use the Rockstar MEL code template file
+(TA_ScriptTemplate.mel) as a starting point for your new
+scripts. This template provides pre-formatted headers that,
+when created and maintained, will make your script more
+understandable during future revisions. Additionally, the
+template has been designed to be able to be printed from
+UltraEdit-32 in landscape format when coding within the
+template’s comment width.
+* Documentation *
+Please use the Rockstar documentation template file
+(TA_HelpDocTemplate.doc) as a starting point for documenting
+your new scripts. This template provides pre-formatted
+sections that will make your documentation more
+understandable to readers while fitting a standard to which
+\other scripts will be documented. This allows User’s to
+become accustomed to a particular format, making it easier
+for them to locate information that is important to them when
+using a particular script. Additionally, this format is based
+\on Maya’s 6.0.1 documentation format, further reinforcing a
+User’s familiarity.
+* Keywords *
+Occasionally you may need to place keywords inside comments
+within your code to signify that it‘s in progress or needs
+eventual modifications. Here is a table of the currently
+acceptable comment keywords:
+* TODO - Code which is not yet complete in functionality
+* HACK - Code that is temporarily necessary but needs to be
+revised using better design
+* OPTIMIZE - Code which is recognized as being able to be
+\optimized further (possibly with a more complex scheme)
+* NOTE - Important reminder for situations that can't be
+handled by the previous keywords
+@@Mel Best Practices
+<TITLE 4. Mel Best Practices>
+<GROUP Mel>
+* Modularity *
+In order to build scripts for optimal modularity, a
+separation should be made between the UI and its associated
+procedures. In short, procedures should be able to be called
+from the command line or in batch mode and not rely on a UI.
+For this reason, the UI should reside in its own file with
+“UI” appended to the main procedure name. For example:
+* mc3BatchExportCars.mel //Main procedure file
+* mc3BatchExportCarsUI.mel //Main procedure UI file
+* Scope *
+Code blocks can be useful to limit the scope of a variable,
+since any local variable declared in a block is only visible
+inside that block. Arrays and other variables are also freed
+when you leave the scope in which they were defined. So, if
+an array is stored in a local variable, it will be
+automatically freed when leaving the procedure, loop or if
+statement in which it was defined. For these reasons, please
+declare variables only within the scope where they are
+needed.
+* Variable Declaration & Assignment *
+Declare variables before using them. Additionally, variables
+should be assigned where they are declared. This ensures that
+variables are valid at any time. However, sometimes it’s
+impossible to assign a variable to a valid value where it is
+declared. For example:
+<CODE>
+float $iX, $iY, $iZ;
+_GetCenter($iX, $iY, $iZ);
+</CODE>
+In these cases, variables should be left unassigned rather
+than assigned to some phony value.
+* optionVars *
+Generally, it’s a good practice to avoid using optionVars.
+\optionVars are stored in the User’s Maya path in the
+userPrefs.mel file and are therefore considered to be in
+uncontrolled code space. Since optionVars are stored between
+sessions of Maya and are not deleted unless done explicitly,
+it’s possible for old or unknown values to remain.
+
+One case where using an optionVar can be valid, however, is
+in the storing of User UI preferences. This usage can be
+valid as long as the UI preference can not adversely affect
+the performance of your script and is important to be exposed
+to the User.
+
+* switch Statements *
+You should always add a “default” case with a “break”
+statement in a switch statement. If none of the case
+statements match the control value, the default statement
+executes.
+
+Also, for historical compatibility with other languages,
+MEL's switch statement includes a bit of strange behavior -
+if you don't add a break statement at the end of the
+expressions under a case statement, MEL will continue to
+evaluate the other expressions in the switch block until it
+reaches a break statement or the end of the block. This is
+known as fall-through.
+
+Here’s a good example:
+<CODE>
+switch (condition)
+{
+     case A:
+     {
+          //NOTE: Intentional fall through
+          statements;
+     }
+     case B:
+     {
+          statements;
+          break;
+     }
+     case C:
+     {
+          statements;
+          break;
+     }
+     default:
+     {
+          statements;
+          break;
+     }
+}
+</CODE>
+Although the last case in a switch statement does not need a
+break statement since the switch is at its end, it’s still a
+good idea to add the break statement. If you add more cases
+to the switch statement, the break statement is already
+there.
+
+Additionally, each case is separated by one line from the
+next and has its code contained in a block. Please note that
+the explicit fall-through comment should be included whenever
+there is a case statement without a break statement. Leaving
+the break out is a common error, so it should be made clear
+that it is intentional when it is not there.
+* ?: Operator *
+While the ?: operator saves space and typing, the if...else
+form is clearly much easier to read. For this reason, please
+avoid using the ?: operator.
+* Error Catching *
+Make sure that your MEL scripts consider User error and
+handle these errors gracefully. Think about the errors and
+boundary conditions that your MEL script might encounter.
+After checking for an error and finding that it is present,
+have a reasonable contingency action in your MEL script for
+that error.
+
+Additionally, make sure to always check for the successful
+\opening of a file for reading or writing. A common practice
+for reading a file is to use the “feof” command to determine
+if an “end of file” has been encountered and to continue
+reading until it has been reached. Alias provides the
+following (bad) example:
+<CODE>
+$iFileId=`fopen $exampleFileName "r"`;
+while ( !`feof $iFileId` )
+{
+     string $strNextWord = `fgetword $fFileId`;
+     if ( size( $strNextWord ) \> 0 )
+     {
+          print ( $strNextWord + "\\n" );
+     }
+}
+fclose $iFileId;
+</CODE>
+In this instance, Alias does not indicate that you should
+verify that a valid file identifier was returned from the
+“fopen” statement. This can lead to Maya encountering an
+endless loop if the file does not exist. A better example
+would be the following:
+<CODE>
+int $iFileId = `fopen $strExampleFileName "r"`;
+
+if ($iFileId) //A positive file ID was returned
+{
+     while (! `feof $iFileId` )
+     {
+          string $strNextWord = `fgetword $iFileId`;
+          if ( size( $strNextWord ) \> 0 )
+          {
+               print ( $strNextWord + "\\n" );
+          }
+     }
+     fclose $iFileId;
+}
+else //A file ID of 0 was returned
+{
+     error statement;
+}
+</CODE>
+To assist with making error handling consistant to the user,
+Rage provides the following MEL functions to give information
+to the user.
+<CODE>global proc rageError(string $strErrorMsg)</CODE>
+Use this function when you wish to indicate something bad has
+happened within your MEL script. In an ideal world errors
+that use this function should never happen. If you find
+yourself using this function, try to think of a way to
+automatically deal with the error or prevent it from
+happening in the first place. Think of this error as the
+equivalent to an assert in C++. If a user sees an error of
+this type, they should report it to whomever wrote the MEL
+script and get them to fix it.
+<CODE>global proc rageUserError(string $strUserErrorMsg)</CODE>
+Use this function when you wish to indicate to the user that
+an error has occured, but that it is their fault and it is
+upto them to sort it out. When using this error method, try
+to provide as much information to the user as possible and if
+possible explain exactly what they need to do to rectify the
+situation. A simple example of this kind of error would be
+\one telling the user they need to select a mesh, for
+\example, before using your mesh editing tool.
+<CODE>global proc rageInfo(string $strMessageMsg)</CODE>
+Use this function when you wish to indicate something to the
+user, that is not an error. An example would be that you wish
+to indicate that a long process has completed successfully.
+<CODE>global proc int rageQuestion(string $strQuestionMsg)</CODE>
+Use this function when you need Yes or No input from the
+user. It returns true if they choose "Yes" and false if they
+choose "No". An example case would be a message like "This
+process is going to take a long time, are you sure you wish
+to continue?".
+<CODE>global proc string rageMsgWindow(string $strErrorMsg,
+string $strTitle, string $astrButtons[])</CODE>
+All the other functions are basically wrappers to this
+function, they are there to provide a standard interface to
+the user. This function is more powerful however and allows
+you to ask arbitary questions. It takes in two strings and a
+string array. The first string is the message that is
+displayed to the user, for example "What is your favourite
+colour?". The second string is used as the message window's
+title, for example "Colour Chooser". The string array allows
+you to provide an arbitary length array of button labels, for
+\example {"red", "blue", "green", "tuscan honey"}. The
+function then returns a string containing the button label
+that was clicked.
+* Array Declaration *
+Using explicit array declaration will produce faster scripts.
+So, whenever possible specify the size of an array in a
+declaration. For example:
+<CODE>
+//OK
+float $afCarArray[];
+
+//BETTER
+float $afCarArray[42];
+</CODE>
+All arrays grow as required, so if you don't know exactly how
+many elements an array might hold but you know a reasonable
+maximum, use it. Without a specified size, MEL uses a default
+size of 16 elements for allocating memory for arrays.
+* Passing Arrays *
+In Maya arrays are passed by reference. If you pass an array
+as an argument to a procedure and modify that argument within
+the procedure, the array will have the modified values upon
+\return from the procedure call. Therefore, take care when
+passing arrays.
+* Flags *
+When calling Maya commands, the option is provided to use
+\long or short names for the associated flags. To make code
+easier to read, always use the long flags. For example:
+<CODE>
+//LONG NAME FLAGS - Good
+string $strNodeList[] = `listRelatives -fullPath -children
+$strDagNode`;
+//SHORT NAME FLAGS - Bad
+string $strNodeList[] = `listRelatives -f -c $strDagNode`;
+</CODE>
+
+@@Mel Conclusions
+<TITLE 5. Mel Conclusions>
+<GROUP Mel>
+
+Please follow the standards set forth in this document when
+creating your MEL code. These standards were created to make
+MEL coding easier to share and maintain. As a result,
+everyone that has to work with your code in the future will
+find it easier to understand – and will be grateful to you
+for it!
+
+Additionally, it’s expected that these standards will evolve.
+With that in mind, please make sure to bring up new cases
+that you encounter that may have been missed or were not in
+place when this document was written. Bringing up these new
+scenarios for discussion will allow for a new standard to be
+set with a best practice in mind.
+
+Thanks and good luck!
+
+@@Porting AGE code to RAGE
+Lots of stuff has moved around; try the following script in
+your source code directory to automate much of the gruntwork:
+<CODE>..\\..\\..\\base\\tools\\batchsub.py
+..\\..\\..\\base\\tools\\agesubs.txt *.cpp *.h</CODE>
+Some of the more common things it cannot catch:
+    * ASSET.Close(S) is gone; just use S-\>Close() instead.
+    * Timer::Time is gone; use sysTimer::GetTime instead.
+    * Functions in math/random changed; Float -\> GetFloat,
+      Range -\> GetRanged, etc.
+    * Vector^Vector becomes Vector.Dot(Vector).
+    * VectorA=VectorB%VectorC becomes
+      VectorA.Cross(VectorB,VectorC).
+    * VectorA.Min(VectorB) is now
+      geomVectors::Min(VectorA,VectorB).
+Consider avoiding "just-in-time" declarations like
+<CODE>
+class someClass {
+public:
+someClass(class datResource&);
+};
+</CODE>
+because the declaration will be in the wrong namespace. Stick
+to grouping your forward declarations at the top of the
+include file.
+
+When adding proper namespaces to rage code, follow this model
+for the header:
+<CODE>
+\#ifndef MODULE_FILE_H
+\#define MODULE_FILE_H
+
+// All includes come first before the namespace
+\#include "somefile.h"
+\#include "someotherfile.h"
+
+namespace rage {
+// All forward declarations here (don't do them in the parameter list of a function)
+class bkBank;
+class Vector;
+
+class Whatever {
+};
+
+} // namespace rage
+
+\#endif // MODULE_FILE_H
+</CODE>
+And follow this model for the implementation of rage code:
+<CODE>
+\#include "file.h" // our own header always comes first
+\#include "otherheader.h"
+
+namespace rage {
+
+Whatever::Whatever() {
+}
+
+} // namespace rage
+</CODE>
+It's also possible to replace the namespace rage block with <C>using
+namespace rage;</C> but you then have to be careful to
+explicitly qualify rage:: on global functions or else you'll
+get link errors. Project-level code that doesn't run it its
+\own namespace should just use <C>using namespace rage;</C>
+after all of the <C>#includes</C>
+
+@@Assertions in RAGE
+Assertions in RAGE are triggered with an <C>Assert</C> macro
+(note uppercase so as not to conflict with the standard one).
+Assertions are enabled whenever the <C>__ASSERT</C> macro is
+defined, which is currently in Debug and Beta builds.
+
+Be careful of assertions with side effects, because you'll
+introduce bugs in your Release builds if you're not careful. Consider
+using the <C>AssertVerify</C> macro, which compiles as either
+an Assert (when assertions are enabled) or original contents
+\of the assertion (when assertions are disabled).  Also, unlike <C>Assert</C>,
+<C>AssertVerify</C> can be used in conditional expressions.
+
+You can also implement more verbose assertions with the
+AssertMsg and AssertMsgf macros.  AssertMsg takes a single
+string constant; AssertMsgf takes a parenthesized printf-style
+arglist (this is necessary so that it can be compiled out properly
+in non-__ASSERT builds; not all compilers we use currently support
+the ... varargs method for #defines).
+<CODE>
+Assert(someFlag == 0);
+AssertMsg(someFlag == 0,"Invalid state encountered.");
+AssertMsgf(someFlag == 0,("Invalid state %d, expected zero",someFlag));
+</CODE>
+
+
+@@Optimizing for Xenon
+<align center>
+<b>Xenon Optimization</b>
+</align>
+
+The Xbox 360 is a very complex machine and optimizing for it
+can be tricky. IBM and Microsoft did a good job at making a
+very fast machine for very specific code. The Xbox 360 is not
+a generic computer. It is not very suitable for running
+traditional PC style code. A lot of 'tricks' that were
+\optimizations on PCs and/or previous consoles may actually
+be slower than just doing it without any tricks. Try to stick
+basic implementations as you are coding, don't try anything
+fancy for speed. Often times the basic code that may be
+viewed as 'slow' is actually the most optimal.
+
+
+
+<b>Threading</b>
+
+The hardware itself is very compartmentalized and is designed
+for several things to function in isolation at the same time.
+There are 3 cores on the Xbox 360 cpu and 2 hardware threads
+\on each core for a total of 6 hardware threads. Each
+hardware thread has its own register set. Each core has its
+\on 32kb L1 data cache and its own 32kb L1 instruction cache.
+All three cores share one 1mb L2 data cache. Take advantage
+\of threads as much as possible. If you can, plan your game
+to use the hardware threads in parallel. If you structure
+your game using the traditional single threaded model you end
+up using only 1/6th of the CPU power on the machine.
+
+@@CPU
+<GROUP Optimizing for Xenon>
+<align center>
+<b>Xenon CPU Optimization</b>
+</align>
+
+<b>Load Hit Stores</b>
+
+Load hit stores are by far the largest waste of time on the
+Xenon. A load-hit store occurs when the CPU loads from an
+address that it wrote to within the last ~40 cycles. When a
+load-hit store occurs the CPU stalls for 40+ cycles. The
+length of the stall is dependent on memory latency to the
+address in question. Load-hit stores can almost always be
+avoided making this a complete waste of 40+ cycles. Now I
+realize that ~40 cycles may not sound like a large cost on a
+CPU with 5.3 million cycles per frame, but when you have
+80,000 load hit stores in your frame you waste 3.2 million
+cycles. For a 16.67 millisecond frame, you would be spending
+about 10 milliseconds stalled on load-hit stores.
+
+
+
+The easiest way to find load-hit stores is using tracedump.
+Most load-hit stores can be removed by simply moving things
+around in the code so the compiler can do a better job at
+scheduling.
+
+
+
+<b>Floating Point Branches</b>
+
+Floating point branches are very costly on the Xenon. This is
+due to no out of order execution, less than top notch branch
+prediction, and long latencies on floating point operations.
+Often times programmers will use a floating point compare to
+avoid doing math. In this case its likely to be cheaper to
+just do the math than it is to do the test to avoid it.
+Floating point branches can sometimes be replaced with vector
+branches or floating point selects.
+
+
+
+<b>Vector Math</b>
+
+Vector math on Xenon is very fast when the compiler is given
+proper room to schedule vector operations. Each vector
+pipeline has a set latency, each instruction has an
+associated pipeline through which it executes. For example:
+vdot3fp always executes in the Vector Dot Pipeline. For more
+information about the vector pipelines and latencies refer to
+the Xbox 360 SDK Documentation. Each hardware thread has its
+\own set of 128 vector registers. The compiler automatically
+decides which registers to use based on the code its
+compiling, it is very hard to get the compiler to use up all
+\of the registers even with a large number of vector
+\operations. Most of the functionality of the Xenon vector
+pipelines is exposed via the Vector3 and Vector4 classes,
+these should always be used instead of the Microsoft
+__vector4 structure.
+
+
+
+<b>Integer/Float/Vector Conversions</b>
+
+The Xenon does not have any direct pathways between register
+sets. This means that any time you want to move data from any
+register set to another it has to be saved to memory then
+loaded into the destination. When this happens, this triggers
+a load-hit store. Once its transferred to the correct
+register set, it may also need to be converted to the
+appropriate type (ex: integer -\> float). This conversion can
+be very slow in some cases.
+
+
+
+The largest offenders here are the float/integer conversions
+and the float/vector conversions. Float/Integer conversions
+need to be evaluated to see if they are really necessary, if
+so can they be pipelined better. Float/Vector conversions are
+mostly wasteful. Some care must be taken when using vector
+functions to keep all of the math in the vector pipeline.
+Always use the Vector3 functions that return Vector3s over
+the versions that return floats (ex: DotV, MagV, etc). This
+may seem wasteful to the average programmer but its actually
+far more efficient.
+
+
+
+This code would be much much slower than the vector version
+<code>
+Vector3 A;
+Vector3 B;
+if( A.Dot(B) \< 0.0f )
+{
+     // Do Something
+}
+</code>
+
+The fast vector version would look like this
+<code>
+Vector3 A;
+Vector3 B;
+if( A.DotV(B) \< VEC3_ZERO )
+{
+     // Do Something
+}
+</code>
+
+In the old floating point version of the function we are
+doing a dot product then moving the result into a floating
+point register. This causes a load-hit store. We are then
+doing a floating point branch wasting even more time. The
+vector version does the dot product and leaves the result in
+a vector register. We then do a vector compare and an integer
+branch which is much faster than a floating point branch.
+
+
+
+<b>Loop Unrolling</b>
+
+Due to the deep pipelines of the Xenon CPU, it is very common
+for the CPU to stall after every instruction. If one
+instruction requires the data output from the previous
+instruction, the CPU will stall for several cycles until the
+data becomes available. This is obviously less than optimal.
+This is unavoidable in some cases. Loops are one place where
+this does not have to happen however. If you unroll the loop
+to do more operations in one pass then you are basically
+doing iterations for free since the CPU is not just idle
+waiting for data to become available. This is a huge win and
+where most of the power on the system comes from.
+
+
+
+When unrolling loops you should pad out your data structures
+to avoid complicated exit conditions from your loop. For
+\example, say you had an array of 30 vectors that needed some
+vector operations done on them. Now if you process 8 vectors
+at a time, you would have to test on each iteration to make
+sure you don't write past the end of the array. This can be
+very costly and less than optimal since the compiler wont be
+able to schedule around the branches. However, if you were to
+pad the array out to 32 vectors then you can let your loop
+execute with no extra branches. The memory to performance
+trade off here is very large in most cases, you get a lot of
+speed for a small amount of memory.
+
+
+
+Should a loop be unrolled? How many times should you unroll a
+loop?
+
+A loop should be unrolled if it is a performance bottleneck
+and if there are data pipeline stalls. You can find data
+pipeline stalls by using the pipeline simulator in the
+compiler. A loop should be unrolled as many times as needed
+for the compiler to generate properly pipelined code. This
+can be a bit tricky since the various pipelines have
+different depths. For instances, integer operations are very
+fast and vector operations are longer. It is very easy to
+'choke' the CPU by feeding to many instructions down one
+pipeline. The compiler does not currently do a very good job
+with scheduling, you will need to move things around in your
+unrolled loop to get the best performance.
+
+@@Tools
+<GROUP Optimizing for Xenon>
+<align center>
+<b>Xenon Performance Tools</b>
+
+
+
+</align>
+<b>Tracedump</b>
+
+Tracedump is one of the most useful performance tools for the
+CPU. Tracedump records all of the instructions executed
+within a block of code and spits out useful information about
+them. Tracedump is very good at locating load-hit stores,
+floating point branches, and expensive heavily used
+instructions.
+
+
+
+To use Tracedump you need to add a couple of calls to your
+source code around the section of code you want to profile.
+
+Add this line before the code you want to profile
+<code>
+XTraceStartRecording("game:\\\\trace.bin");
+</code>
+You can use any filename you want here. If you use trace.bin,
+you can use the rage xenon_trace_dump.bat file out of the box
+
+
+
+Add this line after the code you want to profile
+<code>
+XTraceStopRecording();
+</code>
+
+I typically wrap these two calls with a button press test so
+they only get activated when I press a button on the
+controller. This is very handy since you can let the game run
+to wherever you need to profile then capture the frame you
+want.
+<code>
+\#if __XENON
+            if (ioPad::GetPad(0).GetPressedDebugButtons() & ioPad::R1 )
+            {
+                XTraceStartRecording("game:\\\\trace.bin");
+            }
+\#endif
+            context-\>Update(playing? fTime : 0.0f);
+\#if __XENON
+            if( ioPad::GetPad(0).GetPressedDebugButtons() & ioPad::R1 )
+            {
+                XTraceStopRecording();
+            }
+\#endif
+</code>
+
+Once you have captured the section of code you want to
+profile you will need to copy the trace file from the xenon
+to your PC and invoke tracedump.exe. This can be done using
+the xenon_trace_dump.bat file in rage\\base\\bin, or you can
+do it manually. I personally have an external tool setup in
+Visual Studio that dumps the report to my output window. If
+you are using this method, you should highlight your main
+project in the solution explorer window before invoking the
+tool. You can also specify the path to the executable file on
+the tracedump command line. If you give tracedump your
+executable file, it will give you file and line numbers in
+the output which can be clicked on in Visual Studio to take
+you directly to the code. If you do not provide an executable
+\file, it will only print out addresses and you will need to
+go to that address using the disassembly window.
+
+
+
+<b>Pix</b>
+
+Pix is very useful for GPU profiling and somewhat useful for
+CPU profiling. Pix requires function calls to be added to
+your code anywhere you want timing to show up in Pix. Rage
+and Direct3D currently do this under the hood for all
+graphics calls so GPU profiling is pretty much automatic. For
+CPU profiling, you will have to put the PixEvents in your
+code in the areas you want to profile.
+
+
+
+Pix on the CPU is not very accurate, but it can give you a
+very good higher level picture of what is going on in your
+frame. If you place enough PixEvents in important areas, Pix
+provides a good window into where your code is spending its
+time.
+
+
+
+<b>xbPerfView</b>
+
+\xbPerfView can be used to capture some timing data from your
+game. This method of capturing is not accurate and is very
+invasive but can give you a good overall picture of what is
+going on. To capture information from your code using
+\xbPerfView you must compile your code with either /callcap
+\or /fastcap (refer to the Xenon SDK documenation for the
+differences). You can compile individual modules with these
+flags for faster execution, but only the modules compiled
+with these flags will show up in the capture.
+
+
+
+\xbPerfView can also display tracedump output. This just
+gives you a GUI grid view of the data.
+
+
+
+<b>Pipeline Simulator / Cod viewer</b>
+
+The pipeline simulator is a very hard to find tool. It is a
+compiler setting that spits out pipeline timing information. Its
+not completely accurate but pretty close.
+
+
+
+To use the pipeline simulator you must specify /QXSTALLS and
+/FAcs (or any of the other assembly listing flags) on the
+compiler command line. You can do this on a per file basis if
+you wish. The pipeline simulator adds extra output to the
+assembly listing put out by the compiler. The default
+assembly listing file name is \<inputFileName\>.cod and
+should be in the same directory as the input file.
+
+
+
+To view the results of the pipeline simulator either open the
+.cod file in visual studio and find the function(s) you are
+interested in or use the rage cod viewer
+(rage\\base\\bin\\codViewer.exe). The rage cod viewer will
+automatically refresh when you recompile the file so you can
+make and see changes very quickly.
+
+
+
+You can get more information about the pipeline simulator
+from the Xbox 360 SDK Documentation in the article entitled
+"Visual C++ for Xbox 360: Pipeline Simulator (/QXSTALLS)"
+
+
+
+<b>sysPerformanceTimer</b>
+
+sysPerformanceTimer is a high frequency timer. Its basically
+a wrapper around QueryPerformanceCounter and
+QueryPerformanceFrequency that prints output to the console. This
+is the most accurate method of timing that I have found for
+profiling code.
+
+
+
+To use the class, first create the sysPerformanceTimer
+\object. The constructor takes a string which will be used
+when this timer is printed out.
+<code>
+   sysPerformanceTimer myTimer("My Timer");
+</code>
+
+Next add calls to Start and Stop around the code you want to
+time. Calls to start and stop simply add time to the timer so
+you can call start and stop multiple times before resetting
+the timer to time usage of a function in a loop for instance.
+<code>
+   myTimer.Start();
+
+   CallExpensiveFunction();
+
+   myTimer.Stop();
+</code>
+
+Finally print out the results. The PrintReset function resets
+the timer so it can be used cleanly afterwards. The
+PrintReset function also takes a boolean parameter to add a
+newline after printing the timer or not, this can be useful
+for printing multiple timers on one output line.
+<code>
+   myTimer.PrintReset(true).
+</code>
+
+Remember to remove timers from the code before committing
+your changes, you will likely cause a bigger performance hit
+by leaving them in than you avoided with any optimizations
+you put in.
+
+
+
+<b>Release and Profile builds</b>
+
+Profile builds are compiled with /callcap by default and do
+not use link-time code generation. Also profile builds have
+all of the default rage timers enabled. The only real use for
+profile builds is retrieving Pix captures and xbPerfView
+captures. The timing numbers in profile builds is not what
+they would be in the final product.
+
+
+
+Release builds have link-time code generation enabled by
+default and all of the default rage timers are disabled. This
+is the optimal build for performance timing. Timing in other
+builds doesn't really mean anything, these are the only real
+numbers. Iteration in a release build can be quite painful
+since link-time code generation takes several minutes on a
+large project. This can be quite frustrating but the
+\optimizations it provides are well worth the time spent.
+@@Conceptual Organization of RAGE
+* Core *
+The Core subsystem is the heart of RAGE. Every other
+subsystem in RAGE depends on Core for its basic data
+structures, string output, assertions, file handling, vector
+/ matrix arithmetic, etc. The Core subsystem includes the
+following modules:
+    * atl: A Template Library (intended to be used instead of
+      STL, and contains unique items NOT in STL; we will be
+      migrating over to STL over time and deprecating components
+      here as appropriate).
+    * diag: Assertion support, TTY output, memory usage
+      tracking.
+    * file: File input and output; token parsing and
+      serialization.
+    * math: Scalar math, curve fitting, and random number
+      generation
+    * paging: Support for asychronous loading of baked data
+      and construction of resource heaps
+    * string: Basic string hashing and unicode support.
+    * system: semaphore and thread management, time
+      management, low-level timers, command-line parameter
+      processing, and startup code.
+    * vector: Provides linear-algebra functionality, first
+      level of 3-D graphics methods (e.g. intersections, distances,
+      resolving collisions, etc.), vector and matrix and quaternion
+      classes.
+    * zlib: Port of zlib 1.2.1
+* Input *
+Contains the following modules to manage input from various
+devices:
+    * Input: Manages keyboard, mouse, joystick, and gamepad.
+* Bank *
+Contains only the bank module, which supports the creation of
+widgets (the interface for in-game tuning).
+* AI (not in 0.1) *
+(not on flowchart yet) Provides game-independent support of
+AI via AI-related math functions, data structures, and
+pathfinding. Includes the following modules:
+    * aicore
+    * ainav
+* Net2 (not in 0.1) *
+Supports low level networking.
+* Graphics, low level *
+The non-private components of the Graphics (low level)
+subsystem provide texture management, viewports, and the
+drawing of geometry ranging from dynamic objects to pre-built
+levels. The low-level Graphics subsystem includes the
+following modules:
+    * grcore: setup and teardown, immediate mode rendering,
+      viewports (with sphere culling), fonts, texture management
+    * grmodel: shaders and models
+* Graphics, high level *
+The non-private components of the high-level Graphics
+subsystem provide particle systems and in-game text
+rendering. The high-level Graphics subsystem includes the
+following modules:
+    * devcam: simple development cameras for viewing scenes
+    * rmcore: Drawables, which are complex objects with
+      multiple levels of detail, with each level of detail
+      consisting of either a single skinned object or one or more
+      non-skinned objects all attached to arbitrary bones.
+* Audio *
+The non-private components of the Audio sub-system provide a
+low-level, cross-platform API. The Audio sub-system includes the following modules:
+    * audiocommand
+    * audiocontrol
+    * audiodriver
+    * sample_audiocontrol
+* Physics *
+The non-private components of the Physics subsystem provide
+collision detection and response at levels ranging from
+individual polygons to whole objects. The Physics subsystem
+includes the following modules:
+    * crphysics
+    * phcore
+    * phbound
+    * phinertia
+    * physics
+    * pheffects
+    * phtest
+* Vehicle (not in 0.1 or 0.2) *
+The non-private components of the Vehicle subsystem are used
+to simulate wheeled vehicles. Vehicle is dependent on
+Physics. The Vehicle subsystem includes the following
+modules:
+    * veh_base
+    * veh_car
+    * veh_ctrl
+    * veh_dyna
+    * veh_gfx
+    * veh_cam
+    * veh_aud
+* Creature *
+The Creature subsystem provides all the functions to load
+skeleton data from files into game tools; to
+locate skeleton with animation data or IK solutions; and to
+compute local and global transformation matrices. Creature
+has all functions to load animation data from files into game
+tools; to generate new animation data with
+a blender; to pose the skeleton with the animation data; and
+to save the animation data as resources into files. The
+Creature subsystem includes the following modules:
+    * crskeleton: Skeleton management
+    * cranimation: Animation playback
+@@RAGE Releases
+
+Using RAGE effectively is one of the most important things a project can do to achieve success. However, changes to RAGE can sometimes be disruptive if they are incomplete, buggy, or change an interface that project-specific code depends upon. To minimize these and other problems that haunt shared code, a system using CVS tags has been set up.
+* Tags for Stable Releases *
+To lessen delays from bugs and inefficiencies in shared code, RAGE code is put through a battery of tests on a weekly basis. If the code proves to be stable and free of internal bugs, it is tagged, documented, and released to the company. This release of RAGE code is frozen in time, so it can be retrieved by using the Getage script for each project.
+
+The primary release tag takes the following form:
+* <C>WR</C><i>number</i>
+* Example: <C>WR107</C> (WR stands for weekly release)
+* All release numbers are three digits long (we start at 100 for simplicity).
+Individual projects also have tags created on a weekly basis:
+* <C>WR</C><i>tag-revision-project</i>
+* Example: <C>WR107-MEOW</C> for the MEOW project.
+* Only internal San Diego projects will have these tags; external studios are assumed to maintain their own tags in their own version control system.
+* Tags for Bug Fixes *
+If, after a release has been made, a serious bug is still found, notify the RAGE team immediately. The RAGE team will generally handle the fix, but under certain conditions you can fix the bug yourself.
+
+If a critical bug fix avoids changes that could break any project (e.g. no change to the API), and you test the code adequately, have the RAGE team bump the primary release tag. Less critical bug fixes can be checked into the RAGE codebase, and will be tested and integrated into the next primary release. The project can still benefit immediately from the bug fix by bumping the project tag for the affected files.
+* Project Tags *
+Sometimes a game project needs RAGE optimizations, feature changes, and API changes right away, before the RAGE team has a chance to test and tag the next major release. Because they are not fully tested, these intermediate files should not have their primary release tag bumped. Instead, these files should be made accessible to the project's programmers by bumping the project-specific tag. Any fixes committed to the RAGE codebase in this manner will be tested and, if they pass, will be incorporated into the next release of RAGE.
+* Getting the Right Release *
+In principle, you can check out any version of RAGE components, past or present, that has been committed to the repository. You can also choose to use some RAGE components but not others — with the obvious provision that if you use a high level subsystem, you must also buy into all the lower level modules upon which it depends. Although you can mix and match RAGE components from different releases, doing so is a bad idea, since those combinations are not tested by the RAGE team.
+
+Each project using RAGE has its own <c>getage.bat</c> script for checking out the specific versions of RAGE components that provide stability and functionality needed by that project. The Getage script for a project is where the correct tags should be specified, so programmers on that project can "get" the correct versions of RAGE components and files.
+
+For example, your project could use <C>"WR107"</C> for all RAGE except
+* the Creature subsystem, which you don't use at all 
+* the Input subsystem, for which you use <C>WR108</C> to take advantage of a major bug fix 
+The technical lead on a project is responsible for deciding which versions of RAGE components to use for his project. Over time, the lead may decide to use a different (typically more recent) major release of RAGE. If you're a programmer on a project, all code that you commit to the project's shared repository must work with the versions of RAGE components that you lead has specified in Getage for your project. However, you are free to test your code locally with any other versions of RAGE.
+@@Prefined Symbols
+Every build configuration has a master include file which is
+processed by the compiler before any source code is compiled.
+These files live in <c>rage/base/src/forceinclude</c> and
+follow the name of the output directory (win32_debug.h,
+psn_beta.h, etc). These master headers are constructed from
+several pieces by <c>rage/build/mkheaders.bat</c>.
+  * Basic scalar types <c>u8, u16, u32, u64, u128, s8, s16,
+    s32, s64, b8, f32</c>,<c> and cchar (const char*)</c> are
+    predefined here.
+The following symbols are defined in the master headers; note
+that they are ALWAYS defined, so use #if, not #ifdef.
+* Platform Specific Symbols *
+<table>
+Symbol Name        \Description
+-----------------  --------------------------------------------
+<c>__BE</c>        is nonzero on bigendian machines (Xenon and
+                    PSN)
+<c>__CONSOLE</c>   is nonzero on consoles (anything but a
+                    Windows PC)
+<c>__WIN32</c>     is nonzero on Windows PC, Xbox, and Xenon
+<c>__PSN</c>       is nonzero on PlayStation3
+<c>__XENON</c>     is nonzero on Xenon
+<c>__LINUX</c>     is nonzero on Linux (deprecated)
+<c>__WIN32PC</c>   is nonzero on Windows PC
+</table>
+* Build Configuration *
+There are several symbols tied to the particular build
+configuration:
+<table>
+Symbol Name          \Description
+-------------------  ---------------------------------------------
+<c>__DEV</c>         is nonzero on Debug and Beta configurations.
+<c>__OPTIMIZED</c>   is nonzero on all but Debug configurations.
+<c>__BANK</c>        is nonzero on builds with the bank library
+                      enabled (currently shadows <c>__DEV</c>).
+<c>__ASSERT</c>      is nonzero on builds with assertions enabled
+                      (currently shadows <c>__DEV</c>).
+<c>__FINAL</c>       is nonzero on Final configurations.
+<c>__EDITOR</c>      is not currently used.
+<c>__TOOL</c>        is nonzero on Tool... configurations.
+<c>__EXPORTER</c>    is not currently used although it could be
+                      available for exporters if necessary.
+<c>__PROFILE</c>     is nonzero on Profile configurations.
+<c>__PAGING</c>      is nonzero on builds with paging enabled
+</table>
+* Other Symbols *
+<table>
+Symbol Name                   \Description
+----------------------------  ------------------------------------------------------------------
+<c>NULL</c>                   is defined as __null under gcc, or 0 otherwise.
+<c>UNUSED_PARAM(x)</c>        is a macro defined as nothing to document
+                               unused parameters.
+<c>BUILD_SYSTEM_VERSION</c>   is the constant 0x200 to disambiguate the VC7
+                               build system from the older VC6 one. You'll
+                               usually see <c>#ifndef BUILD_SYSTEM_VERSION</c>
+                               tests in older code because the old build
+                               system didn't predefined placement new like
+                               this build system does.
+<c>IS_CONSOLE</c>             is an alias for <c>__CONSOLE</c>; it is off on <c>__WIN32PC</c>
+                               builds, otherwise it's on.
+<c>PSN_ONLY(x)</c>,           expand to their parameter only when appropriate
+ <c>WIN32_ONLY(x)</c>,         and are particularly convenient for function
+ <c>PSP_ONLY(x)</c>,           \parameters which are used on some
+ <c>XENON_ONLY(x)</c>,         configurations but not others.
+ <c>LINUX_ONLY(x)</c>,         
+ <c>WIN32PC_ONLY(x)</c>        
+<c>BEGIN_ALIGNED(x)</c>       (<c>__WIN32</c> only) is used on Win32 builds
+                               to enforce alignment (it expands to <c>__declspec(align(x)))</c>;
+                               it is a no-op on other platforms.
+<c>ALIGNED(x)</c>             (<c>__PSN</c> only) is used on PSN builds as a
+                               post-type modifier to declare alignment on a
+                               variable; it is a no-op on other platforms.
+<c>DEV_ONLY(x)</c>,           are defined appropriately and are useful for
+ <c>BANK_ONLY(x)</c>,          \optional parameters to functions. Since we
+ <c>ASSERT_ONLY(x)</c>,        usually need code on everything but Final
+ <c>EDITOR_ONLY(x)</c>,        builds, that macro is NOTFINAL_ONLY(x).
+ <c>TOOL_ONLY(x)</c>,          
+ <c>EXPORTER_ONLY(x)</c>,      
+ <c>PAGING_ONLY(x)</c>         
+<c>__RTTI</c>                 is defined on builds with C++ RTTI enabled
+                               (currently <c>__DEV</c> builds only); <c>SafeCast(type,ptr)</c>
+                               and <c>AssertType(type,ptr)</c> are also
+                               defined appropriately.
+<c>Assert(x)</c>              is our assert macro.
+AssertMsg(x,msg)              assertion with human-readable error string:
+                               AssertMsg(bad,"Something bad!");
+AssertMsgf(x,msg)             assertion with printf-style string; need extra
+                               parentheses: AssertMsgf(!bad,("bad ==
+                               %d",bad));
+<c>DebugAssert(x)</c>         is a special assert variant that only triggers
+                               a breakpoint in the debugger if one is running.
+<c>AssertVerify(x)</c>        is an assert that still evaluates its parameter
+                               \on non-<c>__ASSERT</c> builds. Also, unlike <c>Assert</c>,
+                               <c>AssertVerify</c> can be used in conditional
+                               expressions.
+</table>

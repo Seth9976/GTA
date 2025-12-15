@@ -1,0 +1,87 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2012
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{D74EED03-C1C8-78DA-931C-14DD09493188}"
+	ProjectSection(SolutionItems) = preProject
+		..\..\..\..\..\projgen\cpp.props = ..\..\..\..\..\projgen\cpp.props
+		..\..\..\..\..\Directory.Build.props = ..\..\..\..\..\Directory.Build.props
+		..\..\..\..\..\..\..\tools_ng\etc\projgen\game.build = ..\..\..\..\..\..\..\tools_ng\etc\projgen\game.build
+		..\..\..\..\..\..\..\tools_ng\etc\projgen\game.exporters = ..\..\..\..\..\..\..\tools_ng\etc\projgen\game.exporters
+		..\..\..\..\..\..\..\tools_ng\etc\projgen\game.rules = ..\..\..\..\..\..\..\tools_ng\etc\projgen\game.rules
+		..\..\..\..\..\..\..\tools_ng\etc\projgen\game.targets = ..\..\..\..\..\..\..\tools_ng\etc\projgen\game.targets
+		makeposedb.slndef = makeposedb.slndef
+		..\..\..\..\..\projgen\projgen.props = ..\..\..\..\..\projgen\projgen.props
+		..\..\..\..\..\..\..\tools_ng\script\coding\autoexp\rage.natvis = ..\..\..\..\..\..\..\tools_ng\script\coding\autoexp\rage.natvis
+		..\..\..\..\..\..\..\tools_ng\etc\projgen\rageTools.slnRules = ..\..\..\..\..\..\..\tools_ng\etc\projgen\rageTools.slnRules
+		..\..\..\..\..\..\..\tools_ng\etc\projgen\rageTools.slnTargets = ..\..\..\..\..\..\..\tools_ng\etc\projgen\rageTools.slnTargets
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "makeposedb", "makeposedb_2012.vcxproj", "{043ACA81-267C-47A7-9276-3DE000C54AF9}"
+	ProjectSection(ProjectDependencies) = postProject
+		{48867384-16CE-4E98-8AA4-030493F86C73} = {48867384-16CE-4E98-8AA4-030493F86C73}
+		{A332A45A-30D2-4007-96DD-E20799ED8CC6} = {A332A45A-30D2-4007-96DD-E20799ED8CC6}
+		{87834A69-1407-4CB3-87E6-09A08C76FF28} = {87834A69-1407-4CB3-87E6-09A08C76FF28}
+		{6D33C039-C826-4279-B051-90A336BE26F7} = {6D33C039-C826-4279-B051-90A336BE26F7}
+		{B06EB37A-C98A-469E-A624-E6DFBB6872AF} = {B06EB37A-C98A-469E-A624-E6DFBB6872AF}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "crposedb", "..\..\..\src\crposedb\crposedb_2012.vcxproj", "{48867384-16CE-4E98-8AA4-030493F86C73}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "RageCore", "..\..\..\..\base\src\vcproj\RageCore\RageCore_2012.vcxproj", "{A332A45A-30D2-4007-96DD-E20799ED8CC6}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "RageCreature", "..\..\..\..\base\src\vcproj\RageCreature\RageCreature_2012.vcxproj", "{87834A69-1407-4CB3-87E6-09A08C76FF28}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "RageGraphics", "..\..\..\..\base\src\vcproj\RageGraphics\RageGraphics_2012.vcxproj", "{6D33C039-C826-4279-B051-90A336BE26F7}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "RageSuiteCreature", "..\..\..\src\vcproj\RageSuiteCreature\RageSuiteCreature_2012.vcxproj", "{B06EB37A-C98A-469E-A624-E6DFBB6872AF}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		ToolBeta|x64 = ToolBeta|x64
+		ToolDebug|x64 = ToolDebug|x64
+		ToolRelease|x64 = ToolRelease|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{043ACA81-267C-47A7-9276-3DE000C54AF9}.ToolBeta|x64.ActiveCfg = ToolBeta|x64
+		{043ACA81-267C-47A7-9276-3DE000C54AF9}.ToolBeta|x64.Build.0 = ToolBeta|x64
+		{043ACA81-267C-47A7-9276-3DE000C54AF9}.ToolDebug|x64.ActiveCfg = ToolDebug|x64
+		{043ACA81-267C-47A7-9276-3DE000C54AF9}.ToolDebug|x64.Build.0 = ToolDebug|x64
+		{043ACA81-267C-47A7-9276-3DE000C54AF9}.ToolRelease|x64.ActiveCfg = ToolRelease|x64
+		{043ACA81-267C-47A7-9276-3DE000C54AF9}.ToolRelease|x64.Build.0 = ToolRelease|x64
+		{48867384-16CE-4E98-8AA4-030493F86C73}.ToolBeta|x64.ActiveCfg = ToolBeta|x64
+		{48867384-16CE-4E98-8AA4-030493F86C73}.ToolBeta|x64.Build.0 = ToolBeta|x64
+		{48867384-16CE-4E98-8AA4-030493F86C73}.ToolDebug|x64.ActiveCfg = ToolDebug|x64
+		{48867384-16CE-4E98-8AA4-030493F86C73}.ToolDebug|x64.Build.0 = ToolDebug|x64
+		{48867384-16CE-4E98-8AA4-030493F86C73}.ToolRelease|x64.ActiveCfg = ToolRelease|x64
+		{48867384-16CE-4E98-8AA4-030493F86C73}.ToolRelease|x64.Build.0 = ToolRelease|x64
+		{A332A45A-30D2-4007-96DD-E20799ED8CC6}.ToolBeta|x64.ActiveCfg = ToolBeta|x64
+		{A332A45A-30D2-4007-96DD-E20799ED8CC6}.ToolBeta|x64.Build.0 = ToolBeta|x64
+		{A332A45A-30D2-4007-96DD-E20799ED8CC6}.ToolDebug|x64.ActiveCfg = ToolDebug|x64
+		{A332A45A-30D2-4007-96DD-E20799ED8CC6}.ToolDebug|x64.Build.0 = ToolDebug|x64
+		{A332A45A-30D2-4007-96DD-E20799ED8CC6}.ToolRelease|x64.ActiveCfg = ToolRelease|x64
+		{A332A45A-30D2-4007-96DD-E20799ED8CC6}.ToolRelease|x64.Build.0 = ToolRelease|x64
+		{87834A69-1407-4CB3-87E6-09A08C76FF28}.ToolBeta|x64.ActiveCfg = ToolBeta|x64
+		{87834A69-1407-4CB3-87E6-09A08C76FF28}.ToolBeta|x64.Build.0 = ToolBeta|x64
+		{87834A69-1407-4CB3-87E6-09A08C76FF28}.ToolDebug|x64.ActiveCfg = ToolDebug|x64
+		{87834A69-1407-4CB3-87E6-09A08C76FF28}.ToolDebug|x64.Build.0 = ToolDebug|x64
+		{87834A69-1407-4CB3-87E6-09A08C76FF28}.ToolRelease|x64.ActiveCfg = ToolRelease|x64
+		{87834A69-1407-4CB3-87E6-09A08C76FF28}.ToolRelease|x64.Build.0 = ToolRelease|x64
+		{6D33C039-C826-4279-B051-90A336BE26F7}.ToolBeta|x64.ActiveCfg = ToolBeta|x64
+		{6D33C039-C826-4279-B051-90A336BE26F7}.ToolBeta|x64.Build.0 = ToolBeta|x64
+		{6D33C039-C826-4279-B051-90A336BE26F7}.ToolDebug|x64.ActiveCfg = ToolDebug|x64
+		{6D33C039-C826-4279-B051-90A336BE26F7}.ToolDebug|x64.Build.0 = ToolDebug|x64
+		{6D33C039-C826-4279-B051-90A336BE26F7}.ToolRelease|x64.ActiveCfg = ToolRelease|x64
+		{6D33C039-C826-4279-B051-90A336BE26F7}.ToolRelease|x64.Build.0 = ToolRelease|x64
+		{B06EB37A-C98A-469E-A624-E6DFBB6872AF}.ToolBeta|x64.ActiveCfg = ToolBeta|x64
+		{B06EB37A-C98A-469E-A624-E6DFBB6872AF}.ToolBeta|x64.Build.0 = ToolBeta|x64
+		{B06EB37A-C98A-469E-A624-E6DFBB6872AF}.ToolDebug|x64.ActiveCfg = ToolDebug|x64
+		{B06EB37A-C98A-469E-A624-E6DFBB6872AF}.ToolDebug|x64.Build.0 = ToolDebug|x64
+		{B06EB37A-C98A-469E-A624-E6DFBB6872AF}.ToolRelease|x64.ActiveCfg = ToolRelease|x64
+		{B06EB37A-C98A-469E-A624-E6DFBB6872AF}.ToolRelease|x64.Build.0 = ToolRelease|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {742084DD-5A95-9BFA-D3AB-D78210A6C11F}
+	EndGlobalSection
+EndGlobal

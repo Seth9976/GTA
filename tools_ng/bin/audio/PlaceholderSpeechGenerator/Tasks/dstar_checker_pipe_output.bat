@@ -1,0 +1,3 @@
+p4 sync -q //depot/gta5/assets/Dialogue/...
+DStarChecker.exe X:\gta5\assets\Dialogue\American\ X:\gta5\assets\Dialogue\Config\Configurations.xml > .\dstar_checker_output.txt
+pause

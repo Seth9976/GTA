@@ -1,0 +1,238 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="3.5" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.30729</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{277B4CF8-960D-4725-A21B-14065FB47F80}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Rockstar.MoVE.Framework</RootNamespace>
+    <AssemblyName>Rockstar.MoVE.Framework</AssemblyName>
+    <TargetFrameworkVersion>v3.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="PresentationCore">
+      <RequiredTargetFramework>3.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="PresentationFramework">
+      <RequiredTargetFramework>3.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.Composition, Version=2009.26.8.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\bin\System.ComponentModel.Composition.dll</HintPath>
+    </Reference>
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Core">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Xml.Linq">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data.DataSetExtensions">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="WindowsBase">
+      <RequiredTargetFramework>3.0</RequiredTargetFramework>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="CurveCollection.cs" />
+    <Compile Include="DataModel\Converters\MotionTreeConverter.cs" />
+    <Compile Include="DataModel\Converters\StateMachineConverter.cs" />
+    <Compile Include="DataModel\Converters\TransitionConverter.cs" />
+    <Compile Include="DataModel\Prototypes\AddPrototypeConverter.cs" />
+    <Compile Include="DataModel\Prototypes\AnimationPrototypeConverter.cs" />
+    <Compile Include="DataModel\Prototypes\BlendPrototypeConverter.cs" />
+    <Compile Include="DataModel\Prototypes\CapturePrototypeConverter.cs" />
+    <Compile Include="DataModel\Prototypes\ClipPrototypeConverter.cs" />
+    <Compile Include="DataModel\Prototypes\CurveDescriptor.cs" />
+    <Compile Include="DataModel\Prototypes\CurvePrototype.cs" />
+    <Compile Include="DataModel\Prototypes\CurvePrototypeConverter.cs" />
+    <Compile Include="DataModel\Prototypes\CurveStackItem.cs" />
+    <Compile Include="DataModel\Prototypes\ExpressionPrototypeConverter.cs" />
+    <Compile Include="DataModel\Prototypes\ExtrapolatePrototypeConverter.cs" />
+    <Compile Include="DataModel\Prototypes\FilterPrototypeConverter.cs" />
+    <Compile Include="DataModel\Prototypes\FramePrototypeConverter.cs" />
+    <Compile Include="DataModel\Prototypes\JointLimitPrototypeConverter.cs" />
+    <Compile Include="DataModel\Prototypes\MergePrototypeConverter.cs" />
+    <Compile Include="DataModel\Prototypes\NWayAddPrototypeConverter.cs" />
+    <Compile Include="DataModel\Prototypes\NWayBlendPrototypeConverter.cs" />
+    <Compile Include="DataModel\Prototypes\NWayMergePrototypeConverter.cs" />
+    <Compile Include="DataModel\Prototypes\ParameterizedMotionPrototypeConverter.cs" />
+    <Compile Include="DataModel\Prototypes\PosePrototypeConverter.cs" />
+    <Compile Include="DataModel\RealOutputArray.cs" />
+    <Compile Include="Descriptors.cs" />
+    <Compile Include="IValueConverter.cs" />
+    <Compile Include="IValueConverterMetadata.cs" />
+    <Compile Include="DataModel\Prototypes\AddOperatorDescriptor.cs" />
+    <Compile Include="DataModel\Prototypes\AddOperatorPrototype.cs" />
+    <Compile Include="DataModel\Prototypes\AddOperatorStackItem.cs" />
+    <Compile Include="DataModel\Prototypes\AddPrototype.cs" />
+    <Compile Include="DataModel\Prototypes\AddDescriptor.cs" />
+    <Compile Include="DataModel\Prototypes\AnimationPrototype.cs" />
+    <Compile Include="DataModel\Prototypes\AnimationDescriptor.cs" />
+    <Compile Include="DataModel\Prototypes\AtEventCondition.cs" />
+    <Compile Include="DataModel\Prototypes\AtEventDescriptor.cs" />
+    <Compile Include="DataModel\Prototypes\BlendPrototype.cs" />
+    <Compile Include="DataModel\Prototypes\BlendDescriptor.cs" />
+    <Compile Include="DataModel\Prototypes\BoolEqualCondition.cs" />
+    <Compile Include="DataModel\Prototypes\BoolEqualDescriptor.cs" />
+    <Compile Include="DataModel\Prototypes\CapturePrototype.cs" />
+    <Compile Include="DataModel\Prototypes\CaptureDescriptor.cs" />
+    <Compile Include="DataModel\Prototypes\ClipPrototype.cs" />
+    <Compile Include="DataModel\Prototypes\ClipDescriptor.cs" />
+    <Compile Include="DataModel\FrameworkModel.cs" />
+    <Compile Include="DataModel\DescriptorMetadata.cs" />
+    <Compile Include="DataModel\Prototypes\ExpressionPrototype.cs" />
+    <Compile Include="DataModel\Prototypes\ExpressionDescriptor.cs" />
+    <Compile Include="DataModel\Prototypes\ExtrapolatePrototype.cs" />
+    <Compile Include="DataModel\Prototypes\ExtrapolateDescriptor.cs" />
+    <Compile Include="DataModel\Prototypes\FilterPrototype.cs" />
+    <Compile Include="DataModel\Prototypes\FilterDescriptor.cs" />
+    <Compile Include="DataModel\Prototypes\FramePrototype.cs" />
+    <Compile Include="DataModel\Prototypes\FrameDescriptor.cs" />
+    <Compile Include="DataModel\IDataModel.cs" />
+    <Compile Include="DataModel\Prototypes\GreaterThanCondition.cs" />
+    <Compile Include="DataModel\Prototypes\GreaterThanDescriptor.cs" />
+    <Compile Include="DataModel\Prototypes\GreaterThanEqualCondition.cs" />
+    <Compile Include="DataModel\Prototypes\GreaterThanEqualDescriptor.cs" />
+    <Compile Include="DataModel\Prototypes\IdentityPrototype.cs" />
+    <Compile Include="DataModel\Prototypes\IdentityDescriptor.cs" />
+    <Compile Include="DataModel\IDescriptorMetadata.cs" />
+    <Compile Include="DataModel\Prototypes\InlineDescriptor.cs" />
+    <Compile Include="DataModel\Prototypes\InRangeCondition.cs" />
+    <Compile Include="DataModel\Prototypes\InRangeDescriptor.cs" />
+    <Compile Include="DataModel\Prototypes\InvalidPrototype.cs" />
+    <Compile Include="DataModel\Prototypes\InvalidDescriptor.cs" />
+    <Compile Include="DataModel\Prototypes\JointLimitPrototype.cs" />
+    <Compile Include="DataModel\Prototypes\JointLimitDescriptor.cs" />
+    <Compile Include="DataModel\Prototypes\LeafDescriptor.cs" />
+    <Compile Include="DataModel\Prototypes\LessThanCondition.cs" />
+    <Compile Include="DataModel\Prototypes\LessThanDescriptor.cs" />
+    <Compile Include="DataModel\Prototypes\LessThanEqualCondition.cs" />
+    <Compile Include="DataModel\Prototypes\LessThanEqualDescriptor.cs" />
+    <Compile Include="DataModel\Prototypes\MergePrototype.cs" />
+    <Compile Include="DataModel\Prototypes\MergeDescriptor.cs" />
+    <Compile Include="DataModel\Prototypes\MotionTreeDescriptor.cs" />
+    <Compile Include="DataModel\Prototypes\MultiplyOperatorDescriptor.cs" />
+    <Compile Include="DataModel\Prototypes\MultiplyOperatorPrototype.cs" />
+    <Compile Include="DataModel\Prototypes\MultiplyOperatorStackItem.cs" />
+    <Compile Include="DataModel\Prototypes\NetworkDescriptor.cs" />
+    <Compile Include="DataModel\Prototypes\NotInRangeDescriptor.cs" />
+    <Compile Include="DataModel\Prototypes\NotInRangeCondition.cs" />
+    <Compile Include="DataModel\Prototypes\NWayAddPrototype.cs" />
+    <Compile Include="DataModel\Prototypes\NWayAddDescriptor.cs" />
+    <Compile Include="DataModel\Prototypes\NWayBlendPrototype.cs" />
+    <Compile Include="DataModel\Prototypes\NWayBlendDescriptor.cs" />
+    <Compile Include="DataModel\Prototypes\NWayMergePrototype.cs" />
+    <Compile Include="DataModel\Prototypes\NWayMergeDescriptor.cs" />
+    <Compile Include="DataModel\Prototypes\OnFlagCondition.cs" />
+    <Compile Include="DataModel\Prototypes\OnFlagDescriptor.cs" />
+    <Compile Include="DataModel\Prototypes\OnRequestCondition.cs" />
+    <Compile Include="DataModel\Prototypes\OnRequestDescriptor.cs" />
+    <Compile Include="DataModel\Prototypes\ParameterizedMotionPrototype.cs" />
+    <Compile Include="DataModel\Prototypes\ParameterizedMotionDescriptor.cs" />
+    <Compile Include="DataModel\Prototypes\PosePrototype.cs" />
+    <Compile Include="DataModel\Prototypes\PoseDescriptor.cs" />
+    <Compile Include="DataModel\Prototypes\StateMachineDescriptor.cs" />
+    <Compile Include="DataModel\Transition.cs" />
+    <Compile Include="PropertyCategory.cs" />
+    <Compile Include="PropertyCollection.cs" />
+    <Compile Include="Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="ValueConverterMetadata.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Base.ConfigParser\RSG.Base.ConfigParser_2008.vcproj">
+      <Project>{F5CA99F1-D627-44CC-8D26-B74FF0BFD153}</Project>
+      <Name>RSG.Base.ConfigParser</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Move\Core\Move.Core.csproj">
+      <Project>{88FB0049-6E2E-4173-96E2-83B52AD63453}</Project>
+      <Name>Move.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Move\Utils\Move.Utils.csproj">
+      <Project>{5B4BA0D3-661C-4942-B95F-62BC8EC302E7}</Project>
+      <Name>Move.Utils</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Media\MotionTree.png" />
+    <EmbeddedResource Include="Media\State0.png" />
+    <EmbeddedResource Include="Media\State1.png" />
+    <EmbeddedResource Include="Media\StateMachine.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Media\Add.png" />
+    <EmbeddedResource Include="Media\Animation.png" />
+    <EmbeddedResource Include="Media\Behavior.png" />
+    <EmbeddedResource Include="Media\Blend.png" />
+    <EmbeddedResource Include="Media\Capture.png" />
+    <EmbeddedResource Include="Media\Clip.png" />
+    <EmbeddedResource Include="Media\Expression.png" />
+    <EmbeddedResource Include="Media\Extrapolate.png" />
+    <EmbeddedResource Include="Media\Filter.png" />
+    <EmbeddedResource Include="Media\Frame.png" />
+    <EmbeddedResource Include="Media\Identity.png" />
+    <EmbeddedResource Include="Media\IK.png" />
+    <EmbeddedResource Include="Media\Invalid.png" />
+    <EmbeddedResource Include="Media\JointLimit.png" />
+    <EmbeddedResource Include="Media\Merge.png" />
+    <EmbeddedResource Include="Media\Mirror.png" />
+    <EmbeddedResource Include="Media\Mover.png" />
+    <EmbeddedResource Include="Media\NWayAdd.png" />
+    <EmbeddedResource Include="Media\NWayBlend.png" />
+    <EmbeddedResource Include="Media\NWayMerge.png" />
+    <EmbeddedResource Include="Media\ParameterizedMotion.png" />
+    <EmbeddedResource Include="Media\Pose.png" />
+    <EmbeddedResource Include="Media\Proxy.png" />
+    <EmbeddedResource Include="Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Media\AddConstantOperator.png" />
+    <EmbeddedResource Include="Media\AddOperator.png" />
+    <EmbeddedResource Include="Media\MultiplyConstantOperator.png" />
+    <EmbeddedResource Include="Media\MultiplyOperator.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Media\Curve.png" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

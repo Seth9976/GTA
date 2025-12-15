@@ -1,0 +1,281 @@
+﻿<UserControl x:Class="RSG.Text.View.DialogueProjectPropertiesControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:rsg="http://schemas.rockstargames.com/2013/xaml/editor"
+             d:DesignHeight="500"
+             d:DesignWidth="1000"
+             mc:Ignorable="d">
+
+    <ScrollViewer>
+        <StackPanel Margin="8,3,12,12"
+                    Grid.IsSharedSizeScope="True">
+
+            <DockPanel Margin="0,5,0,0">
+                <TextBlock Text="General" />
+                <Rectangle Height="1"
+                           Margin="7,0,0,0"
+                           HorizontalAlignment="Stretch"
+                           VerticalAlignment="Center"
+                           Fill="{rsg:ThemeResource ContentBorderKey}" />
+            </DockPanel>
+            <CheckBox Width="Auto"
+                      Margin="25,5,0,0"
+                      HorizontalAlignment="Left"
+                      Content="Build Singleplayer Files"
+                      IsChecked="{Binding BuildSingleplayer}" />
+            <CheckBox Width="Auto"
+                      Margin="25,5,0,0"
+                      HorizontalAlignment="Left"
+                      Content="Build Multiplayer Files"
+                      IsChecked="{Binding BuildMultiplayer}" />
+            <CheckBox Width="Auto"
+                      Margin="25,5,0,0"
+                      HorizontalAlignment="Left"
+                      Content="Build Ambient Files"
+                      IsChecked="{Binding BuildAmbient}" />
+            <CheckBox Width="Auto"
+                      Margin="25,5,0,0"
+                      HorizontalAlignment="Left"
+                      Content="Build Placeholder Conversations"
+                      IsChecked="{Binding BuildPlaceholder}" />
+            <CheckBox Width="Auto"
+                      Margin="25,5,0,0"
+                      HorizontalAlignment="Left"
+                      Content="Build NonPlaceholder Conversations"
+                      IsChecked="{Binding BuildNonPlaceholder}" />
+
+            <DockPanel Margin="0,15,0,0">
+                <TextBlock Text="Convesation PSO Data Settings" />
+                <Rectangle Height="1"
+                           Margin="7,0,0,0"
+                           HorizontalAlignment="Stretch"
+                           VerticalAlignment="Center"
+                           Fill="{rsg:ThemeResource ContentBorderKey}" />
+            </DockPanel>
+            <Grid Margin="25,0,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"
+                                      SharedSizeGroup="LabelColumn" />
+                    <ColumnDefinition Width="380" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+
+                <TextBlock Grid.Row="0"
+                           Grid.Column="0"
+                           Margin="0,5,15,0"
+                           VerticalAlignment="Center"
+                           Text="Build PSO Data:" />
+                
+                <CheckBox Name="ExportPsoDataCheck"
+                          Grid.Row="0"
+                          Grid.Column="1"
+                          Margin="0,5,0,0"
+                          HorizontalAlignment="Left"
+                          IsChecked="{Binding BuildPsoData,
+                                              UpdateSourceTrigger=PropertyChanged,
+                                              Mode=TwoWay}" />
+
+                <TextBlock Grid.Row="1"
+                           Grid.Column="0"
+                           Margin="0,5,15,0"
+                           VerticalAlignment="Center"
+                           Text="Data Output Path" />
+
+                <TextBox Grid.Row="1"
+                         Name="PsoDataOutputPath"
+                         Grid.Column="1"
+                         Margin="0,5,0,0"
+                         IsEnabled="{Binding ElementName=ExportPsoDataCheck, Path=IsChecked}"
+                         Text="{Binding PsoDataOutputPath,
+                                        UpdateSourceTrigger=PropertyChanged,
+                                        Mode=TwoWay}" />
+                
+                <Button Grid.Row="1"
+                        Grid.Column="3"
+                        Margin="7,5,0,0"
+                        IsEnabled="{Binding ElementName=ExportPsoDataCheck, Path=IsChecked}"
+                        Click="BrowsePsoDataPath"
+                        Content="Browse..." />
+
+                <TextBlock Grid.Row="2"
+                           Grid.Column="0"
+                           Margin="0,5,15,0"
+                           VerticalAlignment="Center"
+                           Text="EDL Timings Directory:" />
+
+                <TextBox Grid.Row="2"
+                         Name="EdlTimingsDirectory"
+                         Grid.Column="1"
+                         Margin="0,5,0,0"
+                         IsEnabled="{Binding ElementName=ExportPsoDataCheck, Path=IsChecked}"
+                         Text="{Binding EdlTimingsDirectory,
+                                        UpdateSourceTrigger=PropertyChanged,
+                                        Mode=TwoWay}" />
+
+                <Button Grid.Row="2"
+                        Grid.Column="3"
+                        Margin="7,5,0,0"
+                        IsEnabled="{Binding ElementName=ExportPsoDataCheck, Path=IsChecked}"
+                        Click="BrowseEdlTimingsPath"
+                        Content="Browse..." />
+            </Grid>
+
+
+            <DockPanel Margin="0,15,0,0">
+                <TextBlock Text="Configurations" />
+                <Rectangle Height="1"
+                           Margin="7,0,0,0"
+                           HorizontalAlignment="Stretch"
+                           VerticalAlignment="Center"
+                           Fill="{rsg:ThemeResource ContentBorderKey}" />
+            </DockPanel>
+            <Grid Margin="25,0,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"
+                                      SharedSizeGroup="LabelColumn" />
+                    <ColumnDefinition Width="380" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0"
+                           Grid.Column="0"
+                           Margin="0,5,15,0"
+                           VerticalAlignment="Center"
+                           Text="Configuration Path:" />
+                <TextBox Grid.Row="0"
+                         Name="ConfigurationPath"
+                         Grid.Column="1"
+                         Margin="0,5,0,0"
+                         Text="{Binding ConfigurationPath,
+                                        UpdateSourceTrigger=PropertyChanged,
+                                        Mode=TwoWay}" />
+                <Button Grid.Row="0"
+                        Grid.Column="3"
+                        Margin="7,5,0,0"
+                        Click="BrowseConfigurationPath"
+                        Content="Browse..." />
+
+                <TextBlock Grid.Row="1"
+                           Grid.Column="0"
+                           Margin="0,5,15,0"
+                           VerticalAlignment="Center"
+                           Text="Audio Path:" />
+                <TextBox Grid.Row="1"
+                         Name="AudioPath"
+                         Grid.Column="1"
+                         Margin="0,5,0,0"
+                         Text="{Binding AudioPath,
+                                        UpdateSourceTrigger=PropertyChanged,
+                                        Mode=TwoWay}" />
+                <Button Grid.Row="1"
+                        Grid.Column="3"
+                        Margin="7,5,0,0"
+                        Click="BrowseAudioPath"
+                        Content="Browse..." />
+            </Grid>
+
+            <DockPanel Margin="0,15,0,0">
+                <TextBlock Text="Output" />
+                <Rectangle Height="1"
+                           Margin="7,0,0,0"
+                           HorizontalAlignment="Stretch"
+                           VerticalAlignment="Center"
+                           Fill="{rsg:ThemeResource ContentBorderKey}" />
+            </DockPanel>
+            <Grid Margin="25,0,0,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition />
+                    <RowDefinition />
+                    <RowDefinition />
+                    <RowDefinition />
+                    <RowDefinition />
+                    <RowDefinition />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"
+                                      SharedSizeGroup="LabelColumn" />
+                    <ColumnDefinition Width="380" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Row="0"
+                           Grid.Column="0"
+                           Margin="0,5,15,0"
+                           VerticalAlignment="Center"
+                           Text="Output Path:" />
+                <TextBox Grid.Row="0"
+                         Name="OutputPath"
+                         Grid.Column="1"
+                         Margin="0,5,0,0"
+                         Text="{Binding OutputPath,
+                                        UpdateSourceTrigger=PropertyChanged,
+                                        Mode=TwoWay}" />
+                <Button Grid.Row="0"
+                        Grid.Column="3"
+                        Margin="7,5,0,0"
+                        Click="BrowseOutputPath"
+                        Content="Browse..." />
+
+                <TextBlock Grid.Row="1"
+                           Grid.Column="0"
+                           Margin="0,11,15,0"
+                           VerticalAlignment="Center"
+                           Text="Dialogue Data Filename:" />
+                <TextBox Grid.Row="1"
+                         Grid.Column="1"
+                         Margin="0,11,0,0"
+                         Text="{Binding DialogueDataFilename,
+                                        UpdateSourceTrigger=PropertyChanged,
+                                        Mode=TwoWay}" />
+
+                <TextBlock Grid.Row="2"
+                           Grid.Column="0"
+                           Margin="0,11,15,0"
+                           VerticalAlignment="Center"
+                           Text="Dialogue Net Data Filename:" />
+                <TextBox Grid.Row="2"
+                         Grid.Column="1"
+                         Margin="0,11,0,0"
+                         Text="{Binding DialogueNetDataFilename,
+                                        UpdateSourceTrigger=PropertyChanged,
+                                        Mode=TwoWay}" />
+
+                <TextBlock Grid.Row="3"
+                           Grid.Column="0"
+                           Margin="0,11,15,0"
+                           VerticalAlignment="Center"
+                           Text="Dialogue Subtitle Filename:" />
+                <TextBox Grid.Row="3"
+                         Grid.Column="1"
+                         Margin="0,11,0,0"
+                         Text="{Binding DialogueFilename,
+                                        UpdateSourceTrigger=PropertyChanged,
+                                        Mode=TwoWay}" />
+
+                <TextBlock Grid.Row="4"
+                           Grid.Column="0"
+                           Margin="0,11,15,0"
+                           VerticalAlignment="Center"
+                           Text="Dialogue Net Subtitle Filename:" />
+                <TextBox Grid.Row="4"
+                         Grid.Column="1"
+                         Margin="0,11,0,0"
+                         Text="{Binding DialogueNetFilename,
+                                        UpdateSourceTrigger=PropertyChanged,
+                                        Mode=TwoWay}" />
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,764 @@
+
+@@Overview
+
+* Origin Of Module Name *
+CrAnimation stands for "CReature ANIMATION", though the library is not limited to storing 
+and blending animations for creature objects.
+
+* Overview *
+Animation data poses crSkeleton's matrices every frame to give the illusion of motion. A
+crAnimation is composed of a set of crAnimTracks.  A track represents the change in a value
+(quaternion, vector3, float etc) over time.  Internally tracks compress the data using one
+or more crAnimChannels.  There are a wide variety of channel types that provide a range of
+different compression techniques for different data types.
+
+Data is retrieved from animations by using an crAnimFrame.  Frames contain a set of crAnimDofs
+which match up with the tracks in animations.  This way frames can be configured to retrieve a
+subset of data from an animation.  Frames also provide a range of manipulation operations, and 
+though the use of crFrameFilters these operations can all be controlled on per dof granularity.
+
+Tracks and Dofs are indexed by both a Track Index (which is an enumerated type, with a number of
+pre-defined values for built in types ie bone rotation, translation etc), and an ID.  The
+meaning of the ID is dependent of the Track Index, but in the case of tracks dealing with bones
+the ID will be a Bone Index or Bone ID.  Bone Indices are simply the index of the bone in a 
+flattened traversal of the skeleton hierarchy (as in the crSkeleton).  Bone IDs on the other
+hand are often derived from a hashing of the bone name.  They provide a way of specifying
+animations so that they can be replayed on different skeleton configurations (within reason).
+
+
+
+
+Other facilities are supplied by this module, such as blending (through crAnimBlender), 
+compression (through crAnimCompressor), and object management (through crAnimPoolManager).
+
+@@Components
+Here's a table listing the primary components of this module.
+
+@@Relationships
+Insert text with inheritance and dependency info for the
+classes in this library.  Ideally, include UML diagrams
+(as a GIF) followed by any additional explanations.
+
+##BEGIN COMMAND-LINE-SECTION is automatically generated - do not edit this section!
+##END COMMAND-LINE-SECTION is automatically generated - do not edit this section!
+
+@@Working Examples
+##BEGIN SAMPLES-SECTION is automatically generated - do not edit this section!
+@@Animation Sample
+<GROUP Working Examples>
+
+This sample shows how to load an animation, pose a skeleton, and render a skinned model.
+The purpose of this sample is to demonstrate the lowest level steps involved in animation
+playback.
+In reality, it is easier to use a medium or higher level class to play animations, such as
+the simple animation player <c>crSimpleAnimPlayer</c> or motion trees <c>crmtMotionTree</c>.
+The sample is broken into several steps:
+1. Load our animation.
+2. Initialize our animation frame.
+3. Request frame data from the animation.
+4. Pose the skeleton.
+5. Compute the global matrices of the skeleton bones.
+6. Advance time.
+
+* Load our animation. *
+Call <c>crAnimation::AllocateAndLoad()</c> with the
+animation name and it'll return you a loaded animation.
+<CODE>
+
+m_Animation=crAnimation::AllocateAndLoad(animName);
+
+</CODE>
+
+
+* Initialize our animation frame. *
+If we need to get a single frame from the animation, we must have a data
+structure that will store it.  We create an instance of <c>crAnimFrame</c>
+to store this data.
+<CODE>
+
+m_Frame=new crAnimFrame;
+
+</CODE>
+Initialize the animation frame based on the degrees of freedom
+found in the skeleton data.
+<CODE>
+
+const crSkeletonData& skelData = GetSkeleton().GetSkeletonData();
+m_Frame->InitCreateBoneAndMoverDofs(skelData, false);
+
+</CODE>
+Initialize the values of the degrees of freedom in the newly created
+frame to identity.
+<CODE>
+
+m_Frame->IdentityFromSkel(skelData);
+
+</CODE>
+
+* Request frame data from the animation. *
+To retrieve a frame from an animation we call <c>crAnimation::CompositeFrame()</c>.
+We pass in the time index (in seconds) of the animation we wish to access as the first
+parameter, and a reference to the frame buffer where the degrees-of-freedom will be
+stored.
+<CODE>
+
+m_Animation->CompositeFrame(m_AnimTime, *m_Frame);
+
+</CODE>
+
+* Pose the skeleton. *
+Now we take the frame data and pose the bones in the skeleton.  To do this, just pass the
+a reference to the skeleton to be posed.
+Posing sets the local matrices in skeleton.
+<CODE>
+
+m_Frame->Pose(skeleton);
+
+</CODE>
+
+* Compute the global matrices of the skeleton bones. *
+Updating the skeleton will compute the global matrices which will be used for rendering the skinned object.
+<CODE>
+
+skeleton.Update();
+
+</CODE>
+
+* Advance time. *
+Advance time in the animation.
+We do this by multiplying the game clock with the playback rate.
+<CODE>
+
+m_AnimTime += TIME.GetSeconds() * GetPlaybackRate();
+
+</CODE>
+
+
+@@Animation blending (pairs) Sample
+<GROUP Working Examples>
+
+This sample shows how to blend a pair of animations together, pose the result
+on a skeleton, and render this using a skinned model.
+The sample is broken into several steps:
+1. Load our animations.
+2. Initialize the simple animation players.
+3. Initialize our animation frame.
+4. Request frame data from the player.
+5. Pose the skeleton.
+6. Compute the global matrices of the skeleton bones.
+7. Update the players.
+
+* Load our animations. *
+Call <c>crAnimation::AllocateAndLoad()</c> with the
+animation name and it'll return you a loaded animation.
+<CODE>
+
+m_Animation0=crAnimation::AllocateAndLoad(animName0);
+m_Animation1=crAnimation::AllocateAndLoad(animName1);
+
+
+</CODE>
+
+
+* Initialize the simple animation players. *
+Force the players to loop the animations.
+<CODE>
+
+m_Player0->SetLooped(true, true);
+m_Player1->SetLooped(true, true);
+
+</CODE>
+
+* Initialize our animation frame. *
+If we need to get a single frame from the animation, we must have a data
+structure that will store it.  We create an instance of <c>crAnimFrame</c>
+to store this data.
+<CODE>
+
+m_Frame=new crAnimFrame;
+
+</CODE>
+Initialize the animation frame based on the degrees of freedom
+found in the skeleton data.
+<CODE>
+
+const crSkeletonData& skelData = GetSkeleton().GetSkeletonData();
+m_Frame->InitCreateBoneAndMoverDofs(skelData, false);
+
+</CODE>
+Initialize the values of the degrees of freedom in the newly created
+frame to identity.
+<CODE>
+
+m_Frame->IdentityFromSkel(skelData);
+
+</CODE>
+
+* Request frame data from the player. *
+To retrieve a frame from animation 0 we call
+<c>crAnimFrame::Composite()</c>.  We pass in a reference
+to the animation, and the time index (in seconds) of the point
+in the animation we wish to retrieve.
+<CODE>
+
+m_Frame->Composite(*m_Animation0, m_Player0->GetTime());
+
+</CODE>
+Next, we want to retrieve a frame from animation 1, and
+blend this with the frame already retrieved from animation 0.
+We could do this with a composite using a second intermediate
+frame, and then blending together the two frames, but there is
+a call that combines these two operations for us more efficiently
+<c>crAnimFrame::CompositeBlend()</c>.
+As with <c>crAnimFrame::Composite()</c> we pass in an animation and
+time index, but we also supply a weight parameter.  This controls the
+blend amount of blending between the data already in the frame, and
+the new data coming from the composite with animation 1.
+<CODE>
+
+m_Frame->CompositeBlend(m_Weight, *m_Animation1, m_Player1->GetTime());
+
+</CODE>
+
+* Pose the skeleton. *
+Now we take the frame data and pose the bones in the skeleton.
+To do this, just pass the frame a reference to the skeleton to be posed.
+Posing sets the local matrices in skeleton.
+<CODE>
+
+m_Frame->Pose(skeleton);
+
+</CODE>
+
+* Compute the global matrices of the skeleton bones. *
+Updating the skeleton will compute the global matrices which will be used for rendering the skinned object.
+<CODE>
+
+skeleton.Update();
+
+</CODE>
+
+* Update the players. *
+First we ensure that the players are updated with the current playback rate.
+<CODE>
+
+m_Player0->SetRate(GetPlaybackRate());
+m_Player1->SetRate(GetPlaybackRate());
+
+</CODE>
+Now we advance time in the player by passing in the game clock delta.
+The player automatically takes care of looping the animation for us.
+<CODE>
+
+m_Player0->Update(TIME.GetSeconds());
+m_Player1->Update(TIME.GetSeconds());
+}
+}
+
+#if __BANK
+void AddWidgetsBlend()
+{
+bkBank &blendBank = BANKMGR.CreateBank("Blend", 50, 500);
+blendBank.AddSlider("Weight", &m_Weight, 0.f, 1.f, 0.001f);
+}
+#endif // __BANK
+
+private:
+crAnimation* m_Animation0;
+crAnimation* m_Animation1;
+crAnimFrame* m_Frame;
+crSimpleAnimPlayer* m_Player0;
+crSimpleAnimPlayer* m_Player1;
+float m_Weight;
+};
+
+
+// main application
+int Main()
+{
+craSampleBlend sampleCraBlend;
+sampleCraBlend.Init("sample_cranimation\\\\NewSkel");
+
+sampleCraBlend.UpdateLoop();
+
+sampleCraBlend.Shutdown();
+
+return 0;
+}
+</CODE>
+
+
+@@Animation blending (N-way) Sample
+<GROUP Working Examples>
+
+This sample shows how to blend multiple animations together, pose the result
+on a skeleton, and render this using a skinned model.
+There are many different ways to blend multiple animations or frames of
+data together.  This sample demonstrates how to use one of the N-way operations,
+crAnimFrame::CompositeBlendN to both composite and blend multiple animations
+simulatenously, whilst using only a single intermediate frame.
+The sample is broken into several steps:
+1. Load the animations, set up the players.
+2. Initialize our single intermediate animation frame.
+3. Composite the frame using n-way compositing.
+4. Pose the skeleton.
+5. Compute the global matrices of the skeleton bones.
+6. Update the animation players.
+
+* Load the animations, set up the players. *
+animations are specified as a comma seperated parameter
+<CODE>
+
+int numAnims = PARAM_anims.GetArray(animNames, maxAnimNames, animNameBuf, animNameBufSize);
+if(!numAnims)
+{
+</CODE>
+or use default animations, if none provided on the command line
+<CODE>
+
+numAnims = NELEM(DefaultAnims);
+for(int i=0; i<numAnims; i++)
+{
+animNames[i] = DefaultAnims[i];
+}
+}
+
+</CODE>
+a helper class, Constituent, takes care of allocation, loading and playback
+<CODE>
+
+m_Constituents.Resize(numAnims);
+for(int i=0; i<numAnims; i++)
+{
+Constituent& c = m_Constituents[i];
+c.Init(animNames[i]);
+c.SetWeight(1.f / float(numAnims));
+}
+
+</CODE>
+
+* Initialize our single intermediate animation frame. *
+
+* Composite the frame using n-way compositing. *
+The N-way composite operation on the animation frame needs
+arrays of weights, animation pointers and time indexes as parameters.
+So we allocate some temporary buffers on the stack for this.
+<CODE>
+
+float* weights = Alloca(float, numConstituents);
+const crAnimation** anims = Alloca(const crAnimation*, numConstituents);
+float* times = Alloca(float, numConstituents);
+
+</CODE>
+Setup the temporary arrays with the values retrieved from the
+Constituent classes
+<CODE>
+
+for(int i=0; i<numConstituents; i++)
+{
+const Constituent& c = m_Constituents[i];
+
+weights[i] = c.GetWeight();
+anims[i] = c.GetAnimation();
+times[i] = c.GetTime();
+}
+
+</CODE>
+Call the n-way composite and blend frame function on the destination
+intermediate frame.
+- In addition to the number of animations we are compositing and blending,
+we pass in the the temporary weight, animation pointer and time index arrays.
+- The percentage weights parameter controls how the weights are interpreted,
+they can either be considered as expressing percentages of the final frame, or
+directly as raw weights that will be used in sequence when applying the blends.
+Whilst the latter method gives more control, allowing more complex blend operations,
+typically the former, weights as percentages, is the method you will want to use.
+- There's more detailed discussion of this on the notes to the N-way function calls.
+<CODE>
+
+m_Frame->CompositeBlendN(numConstituents, weights, anims, times, m_PercentageWeights);
+
+</CODE>
+
+* Pose the skeleton. *
+
+* Compute the global matrices of the skeleton bones. *
+Updating the skeleton will compute the global matrices which will be used for rendering the skinned object.
+<CODE>
+
+skeleton.Update();
+
+</CODE>
+
+* Update the animation players. *
+
+
+@@Animation Sample
+<GROUP Working Examples>
+
+This sample shows how to use the low level IK and body systems.
+The sample is broken into several steps:
+1. Load our animation.
+2. Set up our animation player
+3. Initialize our animation frame.
+4. Initialize the kinematics class
+5. Update the animation player.
+6. Compute the global matrices of the skeleton bones.
+7. Update the kinematics
+
+* Load our animation. *
+
+* Set up our animation player *
+
+* Initialize our animation frame. *
+
+* Initialize the kinematics class *
+
+* Update the animation player. *
+
+* Compute the global matrices of the skeleton bones. *
+
+* Update the kinematics *
+
+
+@@Animation frame filters Sample
+<GROUP Working Examples>
+
+This sample shows how to use a basic frame filter.
+Frame filters are optional parameters that can be passed into almost any operation
+performed on a an animation frame (intializing, setting, blending, posing etc).
+They provide control of the frame operation on a per degree-of-freedom level.
+As each of the dofs within the frame(s) are iterated, the filter
+receives a callback.  It can use this call to control whether the operation
+will take place on that dof (and also in non-binary operations, provide a
+multiplier to the weight used in the operation).
+In this sample, a filter is used to control which dofs participate in a set
+operation between two frames.
+The sample is broken into several steps:
+1. Load our animations.
+2. Initialize the simple animation players.
+3. Initialize our animation frames.
+4. Intialize the frame filter.
+5. Request frame data from the players.
+6. Perform the set operation between the frames.
+7. Pose the skeleton.
+8. Compute the global matrices of the skeleton bones.
+9. Update the players.
+
+* Load our animations. *
+Call <c>crAnimation::AllocateAndLoad()</c> with the
+animation name and it'll return you a loaded animation.
+<CODE>
+
+m_Animation0=crAnimation::AllocateAndLoad(animName0);
+m_Animation1=crAnimation::AllocateAndLoad(animName1);
+
+
+</CODE>
+
+
+* Initialize the simple animation players. *
+Force the players to loop the animations.
+<CODE>
+
+m_Player0->SetLooped(true, true);
+m_Player1->SetLooped(true, true);
+
+</CODE>
+
+* Initialize our animation frames. *
+If we need to get a single frame from the animation, we must have a data
+structure that will store it.  We create an instance of <c>crAnimFrame</c>
+to store this data.
+<CODE>
+
+m_Frame0=new crAnimFrame;
+m_Frame1=new crAnimFrame;
+
+</CODE>
+Initialize the animation frame based on the degrees of freedom
+found in the skeleton data.
+<CODE>
+
+const crSkeletonData& skelData = GetSkeleton().GetSkeletonData();
+m_Frame0->InitCreateBoneAndMoverDofs(skelData, false);
+m_Frame1->InitCreateBoneAndMoverDofs(skelData, false);
+
+</CODE>
+Initialize the values of the degrees of freedom in the newly created
+frame to identity.
+<CODE>
+
+m_Frame0->IdentityFromSkel(skelData);
+m_Frame1->IdentityFromSkel(skelData);
+
+</CODE>
+
+* Intialize the frame filter. *
+Modify the filter to accept upper body bones.
+This is accomplished by finding the start of the spine,
+and adding this (and all it's children) to the filter.
+This will cause all the upper body bones to be added, whilst
+excluding all the lower body bones (as they are parented off the
+pelvis, not the spine).
+<CODE>
+
+const crBoneData* bd = skelData.FindBoneData("spine00");
+if(bd)
+{
+// - The second parameter ensures all child bones are added as well.
+m_Filter->AddBoneIndex(bd->GetIndex(), true);
+}
+
+</CODE>
+
+* Request frame data from the players. *
+Retrieve the current frames from the players by calling
+<c>crSimpleAnimPlayer::Composite()</c> passing in a reference
+to the frame structure.
+<CODE>
+
+m_Player0->Composite(*m_Frame0);
+m_Player1->Composite(*m_Frame1);
+
+
+</CODE>
+
+
+* Perform the set operation between the frames. *
+Set the contents of frame 0 from frame 1 using <c>crAnimFrame::Set()</c>.
+The contents of frame 0 would usually be completely replaced
+by those in frame 1 (assuming the dofs in frame 1 match or are a superset of
+those in frame 0).  However, the filter controls the set operation on a per
+dof level, allowing selected dofs in frame 0 to survive the set operation.
+<CODE>
+
+m_Frame0->Set(*m_Frame1, m_Filter);
+
+
+</CODE>
+
+
+* Pose the skeleton. *
+Now we take the frame data and pose the bones in the skeleton.
+To do this, just pass the frame a reference to the skeleton to be posed.
+Posing sets the local matrices in skeleton.
+<CODE>
+
+m_Frame0->Pose(skeleton);
+
+</CODE>
+
+* Compute the global matrices of the skeleton bones. *
+Updating the skeleton will compute the global matrices which will be used for rendering the skinned object.
+<CODE>
+
+skeleton.Update();
+
+</CODE>
+
+* Update the players. *
+First we ensure that the players are updated with the current playback rate.
+<CODE>
+
+m_Player0->SetRate(GetPlaybackRate());
+m_Player1->SetRate(GetPlaybackRate());
+
+</CODE>
+Now we advance time in the player by passing in the game clock delta.
+The player automatically takes care of looping the animation for us.
+<CODE>
+
+m_Player0->Update(TIME.GetSeconds());
+m_Player1->Update(TIME.GetSeconds());
+}
+}
+
+#if __BANK
+void AddWidgetsFilter()
+{
+bkBank &filterBank = BANKMGR.CreateBank("Filter", 50, 500);
+if(m_Filter)
+{
+m_Filter->AddWidgets(filterBank);
+}
+}
+#endif // __BANK
+
+private:
+crAnimation* m_Animation0;
+crAnimation* m_Animation1;
+crAnimFrame* m_Frame0;
+crAnimFrame* m_Frame1;
+crSimpleAnimPlayer* m_Player0;
+crSimpleAnimPlayer* m_Player1;
+crFrameFilterBoneBasic* m_Filter;
+};
+
+
+// main application
+int Main()
+{
+craSampleFilter sampleCraFilter;
+sampleCraFilter.Init("sample_cranimation\\\\NewSkel");
+
+sampleCraFilter.UpdateLoop();
+
+sampleCraFilter.Shutdown();
+
+return 0;
+}
+</CODE>
+
+
+@@IK Body North Sample
+<GROUP Working Examples>
+
+This sample shows how to use the IK system to look at and pick up objects
+using the R* North skeleton.
+
+
+@@Animation player Sample
+<GROUP Working Examples>
+
+This sample demonstrates how to play an animation using the simple animation player.
+The sample is broken into several steps:
+1. Load our animation.
+2. Initialize the simple animation player.
+3. Initialize our animation frame.
+4. Request frame data from the player.
+5. Pose the skeleton.
+6. Compute the global matrices of the skeleton bones.
+7. Update the player.
+
+* Load our animation. *
+Call <c>crAnimation::AllocateAndLoad()</c> with the
+animation name and it'll return you a loaded animation.
+<CODE>
+
+m_Animation=crAnimation::AllocateAndLoad(animName);
+
+
+</CODE>
+
+
+* Initialize the simple animation player. *
+Pass the animation into the player
+<CODE>
+
+m_Player->SetAnimation(m_Animation);
+
+</CODE>
+Force the player to loop the animation.
+By default the player will use the animation's own looping flag to determine
+the looping status of the animation.
+<CODE>
+
+m_Player->SetLooped(true, true);
+
+</CODE>
+
+* Initialize our animation frame. *
+If we need to get a single frame from the animation, we must have a data
+structure that will store it.  We create an instance of <c>crAnimFrame</c>
+to store this data.
+<CODE>
+
+m_Frame=new crAnimFrame;
+
+</CODE>
+Initialize the animation frame based on the degrees of freedom
+found in the skeleton data.
+<CODE>
+
+const crSkeletonData& skelData = GetSkeleton().GetSkeletonData();
+m_Frame->InitCreateBoneAndMoverDofs(skelData, false);
+
+</CODE>
+Initialize the values of the degrees of freedom in the newly created
+frame to identity.
+<CODE>
+
+m_Frame->IdentityFromSkel(skelData);
+
+</CODE>
+
+* Request frame data from the player. *
+To retrieve a frame from the player we call <c>crSimplePlayer::Composite()</c>.
+<CODE>
+
+m_Player->Composite(*m_Frame);
+
+</CODE>
+
+* Pose the skeleton. *
+Now we take the frame data and pose the bones in the skeleton.
+To do this, just pass the frame a reference to the skeleton to be posed.
+Posing sets the local matrices in skeleton.
+<CODE>
+
+m_Frame->Pose(skeleton);
+
+</CODE>
+
+* Compute the global matrices of the skeleton bones. *
+Updating the skeleton will compute the global matrices which will be used for rendering the skinned object.
+<CODE>
+
+skeleton.Update();
+
+</CODE>
+
+* Update the player. *
+First we ensure that the player is updated with the current playback rate.
+<CODE>
+
+m_Player->SetRate(GetPlaybackRate());
+
+</CODE>
+Now we advance time in the player by passing in the game clock delta.
+The player automatically takes care of looping the animation for us.
+<CODE>
+
+m_Player->Update(TIME.GetSeconds());
+}
+}
+
+#if __BANK
+void AddWidgetsPlayer()
+{
+bkBank &playerBank = BANKMGR.CreateBank("Player", 50, 500);
+m_Player->AddWidgets(playerBank);
+}
+#endif // __BANK
+
+const char* GetDefaultFile()
+{
+const char* defaultFile = DEFAULT_FILE;
+PARAM_file.Get(defaultFile);
+return defaultFile;
+}
+
+private:
+crAnimation* m_Animation;
+crAnimFrame* m_Frame;
+crSimpleAnimPlayer* m_Player;
+};
+
+
+// main application
+int Main()
+{
+craSamplePlayer sampleCraPlayer;
+sampleCraPlayer.Init("sample_cranimation\\\\NewSkel");
+
+sampleCraPlayer.UpdateLoop();
+
+sampleCraPlayer.Shutdown();
+
+return 0;
+}
+</CODE>
+
+
+##END SAMPLES-SECTION is automatically generated - do not edit this section!

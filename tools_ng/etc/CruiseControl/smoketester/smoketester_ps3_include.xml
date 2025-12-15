@@ -1,0 +1,90 @@
+<cb:scope xmlns:cb="urn:ccnet.config.builder">
+	<cb:include href="$(RS_TOOLSCONFIG)\CruiseControl\smoketester\smoketester_base_defs.xml"/>
+	
+	<cb:scope 	platform  		="ps3"
+			platform_short       	="ps3"
+			ip                   	="$(smoketester_ip_ps3)"
+			ip_log_file          	="$(smoketester_ip_log_file_ps3)"
+			publishers_file       	="$(game_include_dir)\$(function)\$(function)_publishers$(dev_blanking_underbar).xml"
+			errorsarenotfail	= ""
+			>
+			
+		<cb:scope 	level="$(main_level)">
+			<cb:include href="$(game_include_dir)\$(function)\$(function)_each_level_smokes.xml"/>				
+			<cb:include href="$(game_include_dir)\$(function)\$(function)_one_level_smokes.xml"/>				
+		</cb:scope>
+		
+		<cb:scope 	level="cptestbed">
+			<cb:scope	project_suffix="_day"				
+					publishers_file ="$(game_include_dir)\$(function)\$(function)_publishers_pedpics$(dev_blanking_underbar).xml" 
+					smoke="pedPics" 		
+					smoke_command_line="-smoketest=pedpics -smokeDuration=2000 -pedpiccampos=-3.28,170.61,9.52 -pedpicstartidx=0 -pedpicdisttocrowd=5.0 -pedpicheading=0.0 -pedpicpitch=-0.4 -pedpichour=11 -pedpicminute=0 -pedpicsecond=0 -pedpicfov=60" 
+					duration="2400" 
+					errorsarenotfail="--errorsarenotfail">	
+														
+				<cb:include href="$(base_file)"/>
+			</cb:scope>
+			
+			<cb:scope	project_suffix="_night"				
+					publishers_file ="$(game_include_dir)\$(function)\$(function)_publishers_pedpics$(dev_blanking_underbar).xml" 
+					smoke="pedPics" 		
+					smoke_command_line="-smoketest=pedpics -smokeDuration=2000 -pedpiccampos=88.15,121.51,9.5  -pedpicstartidx=0 -pedpicdisttocrowd=5.0 -pedpicheading=3.5 -pedpicpitch=-0.4 -pedpichour=23 -pedpicminute=0 -pedpicsecond=0 -pedpicfov=60" 
+					duration="2400" 
+					errorsarenotfail="--errorsarenotfail">	
+														
+				<cb:include href="$(base_file)"/>
+			</cb:scope>						
+		</cb:scope>					
+
+		<cb:scope build_state_config = "_$(build_config)" build_config_ffs="beta">
+			<cb:scope level="$(main_level)"
+				smoke="buildstate" 
+				smoke_command_line="-smoketest=buildstate  -smokeDuration=1600 -startupscript=test_startup -rootdir=$(drive)/$(game)/build/dev/" 
+				standard_command_line ="-noprofilesignin -noIdleCam -disablecacheloader -nopopups -randomseed=1"
+				tasks_file = "$(RS_TOOLSROOT)\etc\CruiseControl\smoketester\smoketester_ps3_build_state_tasks.xml"
+
+				duration="2000" 
+				post_script_args="$(scripts_dir)\smoketest\update_build_state.rb 
+							--memvis=$(drive)\$(game)\docs\code\Buildstate\$(build_config_ffs)\ps3\memvisualize\*.*
+							--xlsfilename=$(drive)\$(game)\docs\code\buildstate\$(build_config_ffs)\ps3\memory.xls 
+							--datafilename=$(logfile) 
+							--versionfilename=$(drive)\$(game)\build\dev\common\data\version.txt 
+							--ps3bin=$(SCE_PS3_ROOT)\host-win32\sn\bin\ps3bin.exe 
+							--bin=$(drive)\$(game)\build\$(buildbranch)\game_psn_$(build_config_ffs)_snc.self
+							--deltas"
+				triggers_file ="$(game_include_dir)\$(function)\$(function)_$(smoke)_triggers.xml"
+				users_file ="$(game_include_dir)\$(function)\$(function)_$(smoke)_users.xml"
+				queue_priority="2">					
+				<cb:include href="$(base_file)"/>
+			</cb:scope>
+		</cb:scope>
+
+		<cb:scope 	build_config="release"
+				build_state_config = "_release"
+				build_config_ffs="release">
+			<cb:scope 	level="$(main_level)"
+					smoke="buildstate" 
+					build_config="release"
+					smoke_command_line="-smoketest=buildstate  -smokeDuration=800 -startupscript=test_startup -rootdir=$(drive)/$(game)/build/dev/" 
+					standard_command_line ="-noprofilesignin -output -noIdleCam -disablecacheloader -nopopups -randomseed=1"
+					tasks_file = "$(RS_TOOLSROOT)\etc\CruiseControl\smoketester\smoketester_ps3_build_state_tasks.xml"
+
+					duration="2000" 
+					post_script_args="$(scripts_dir)\smoketest\update_build_state.rb 
+								--memvis=$(drive)\$(game)\docs\code\Buildstate\$(build_config_ffs)\ps3\memvisualize\*.*
+								--xlsfilename=$(drive)\$(game)\docs\code\buildstate\release\ps3\memory.xls 
+								--datafilename=$(logfile) 
+								--versionfilename=$(drive)\$(game)\build\dev\common\data\version.txt 
+								--ps3bin=$(SCE_PS3_ROOT)\host-win32\sn\bin\ps3bin.exe 
+								--bin=$(drive)\$(game)\build\$(buildbranch)\game_psn_release_snc.self
+								--deltas"
+					triggers_file ="$(game_include_dir)\$(function)\$(function)_$(smoke)_triggers.xml"
+					users_file ="$(game_include_dir)\$(function)\$(function)_$(smoke)_users.xml"
+					queue_priority="2">	
+
+					<cb:include href="$(base_file)"/>
+			</cb:scope>	
+		</cb:scope>	
+		
+	</cb:scope>
+</cb:scope>

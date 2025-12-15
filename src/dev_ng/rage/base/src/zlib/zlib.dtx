@@ -1,0 +1,39 @@
+
+@@Overview
+* Origin Of Module Name *
+Zlib stands for "Zip compression LIBrary".
+
+* Overview *
+This module contains a minimal port of zlib 1.2.1.  It is compiled with minimal warning levels and is C code instead of C++.  The zlib library is a general purpose data compression library.
+
+The code is thread safe.
+It provides in-memory compression and decompression functions,
+including integrity checks of the uncompressed data.
+This version of the library supports only one compression method (deflation)
+but other algorithms will be added later
+and will have the same stream interface.
+
+Compression can be done in a single step if the buffers are large enough
+(for example if an input file is mmap'ed),
+or can be done by repeated calls of the compression function.
+In the latter case,
+the application must provide more input and/or consume the output
+(providing more output space) before each call.
+
+Please read the zlib FAQ at:
+<EXTLINK=http://www.gzip.org/zlib/zlib_faq.html>
+
+@@Components
+Here's a table listing the primary components of this module.
+
+@@Relationships
+Insert text with inheritance and dependency info for the
+classes in this library.  Ideally, include UML diagrams
+(as a GIF) followed by any additional explanations.
+
+##BEGIN COMMAND-LINE-SECTION is automatically generated - do not edit this section!
+##END COMMAND-LINE-SECTION is automatically generated - do not edit this section!
+
+@@Working Examples
+##BEGIN SAMPLES-SECTION is automatically generated - do not edit this section!
+##END SAMPLES-SECTION is automatically generated - do not edit this section!

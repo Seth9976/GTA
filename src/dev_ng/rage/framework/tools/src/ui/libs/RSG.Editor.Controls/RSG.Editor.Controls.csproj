@@ -1,0 +1,857 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{46A3D480-2E10-4FE7-9437-DD296CABAE1A}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RSG.Editor.Controls</RootNamespace>
+    <AssemblyName>RSG.Editor.Controls</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <DocumentationFile>bin\Debug\RSG.Editor.Controls.xml</DocumentationFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <CodeAnalysisRuleSet>rules.ruleset</CodeAnalysisRuleSet>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <DocumentationFile>
+    </DocumentationFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject />
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Runtime.Remoting" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.XML" />
+    <Reference Include="UIAutomationProvider" />
+    <Reference Include="UIAutomationTypes" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="ApplicationTheme.cs" />
+    <Compile Include="AttachedDependencyProperties\CheckBoxProperties.cs" />
+    <Compile Include="AttachedDependencyProperties\ComboBoxProperties.cs" />
+    <Compile Include="AttachedDependencyProperties\ContextMenuProperties.cs" />
+    <Compile Include="AttachedDependencyProperties\DataGridProperties.cs" />
+    <Compile Include="AttachedDependencyProperties\EnhancedFocusScope.cs" />
+    <Compile Include="AttachedDependencyProperties\UniformPanelMarginSetter.cs" />
+    <Compile Include="AttachedDependencyProperties\PopupProperties.cs" />
+    <Compile Include="AttachedDependencyProperties\ScrollInfoProperties.cs" />
+    <Compile Include="AttachedDependencyProperties\TabControlProperties.cs" />
+    <Compile Include="AttachedDependencyProperties\TextBoxProperties.cs" />
+    <Compile Include="AttachedDependencyProperties\InputBindingProperties.cs" />
+    <Compile Include="AttachedDependencyProperties\SerialisationProperties.cs" />
+    <Compile Include="AttachedDependencyProperties\ThemeProperties.cs" />
+    <Compile Include="Chromes\DirectionalDropAdorner.cs" />
+    <Compile Include="Chromes\SystemDropShadowChrome.cs" />
+    <Compile Include="CommandFocusManager.cs" />
+    <Compile Include="Commands\RsCommandStrip\RsCommandStrip.cs" />
+    <Compile Include="Commands\RsContextMenu\RsContextMenu.cs" />
+    <Compile Include="Commands\RsMenuItem\RsMenuItem.cs" />
+    <Compile Include="Commands\RsMenuItem\RsMenuItemAutomationPeer.cs" />
+    <Compile Include="Commands\RsMenu\RsMenu.cs" />
+    <Compile Include="Commands\RsMenu\RsMenuAutomationPeer.cs" />
+    <Compile Include="Commands\RsToolBarItem\RsToolBarItem.cs" />
+    <Compile Include="Commands\RsToolBarTray\RsToolBarTray.cs" />
+    <Compile Include="Commands\RsToolBar\RsToolBar.cs" />
+    <Compile Include="Converters\ColourToSolidBrushConverter.cs" />
+    <Compile Include="Converters\ElementToErrorStringConverter.cs" />
+    <Compile Include="Converters\EnumValueToDisplayNameConverter.cs" />
+    <Compile Include="Converters\FilepathToCachedBitmapSourceConverter.cs" />
+    <Compile Include="Converters\IntegerToVisibilityConverter.cs" />
+    <Compile Include="Converters\InvertedBooleanToVisibilityConverter.cs" />
+    <Compile Include="Converters\BitmapSourceThemeConverter.cs" />
+    <Compile Include="Converters\BooleanToVisibilityConverter.cs" />
+    <Compile Include="Converters\BrushToColourConverter.cs" />
+    <Compile Include="Converters\BrushToSolidColourConverter.cs" />
+    <Compile Include="Converters\LogicalOrConverter.cs" />
+    <Compile Include="Converters\MultiValueConverter{TSource,TTarget}.cs" />
+    <Compile Include="Converters\NullableIntToNullableLongConverter.cs" />
+    <Compile Include="Converters\ObjectToEnumerableConverter.cs" />
+    <Compile Include="Converters\OvertypeModeToTextConverter.cs" />
+    <Compile Include="Converters\ProgressValueConverter.cs" />
+    <Compile Include="Converters\StringCollectionToStringConverter.cs" />
+    <Compile Include="Converters\CategoryToDefinitionsConverter.cs" />
+    <Compile Include="Converters\DefinitionToIconConverter.cs" />
+    <Compile Include="Converters\IsNullOrEmptyConverter.cs" />
+    <Compile Include="Converters\LogicalNotConverter.cs" />
+    <Compile Include="Converters\MultiCommandParameterConverter.cs" />
+    <Compile Include="Converters\NotNullConverter.cs" />
+    <Compile Include="Converters\StringCollectionToSingleLineStringConverter.cs" />
+    <Compile Include="Converters\ToggleCommandParameterConverter.cs" />
+    <Compile Include="Converters\UppercaseConverter.cs" />
+    <Compile Include="Converters\ValueConverter{TSource,TTarget}.cs" />
+    <Compile Include="Converters\ValueConverter{TSource1,TSource2,TSource3,TSource4,TTarget}.cs" />
+    <Compile Include="Converters\ValueConverter{TSource1,TSource2,TSource3,TTarget}.cs" />
+    <Compile Include="Converters\ValueConverter{TSource1,TSource2,TTarget}.cs" />
+    <Compile Include="Converters\VisibilityToBooleanConverter.cs" />
+    <Compile Include="Customisation\AddCommandWindow.xaml.cs">
+      <DependentUpon>AddCommandWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Customisation\AddCommandWindowDataContext.cs">
+      <DependentUpon>AddCommandWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Customisation\ContainerCollectionEditor.xaml.cs">
+      <DependentUpon>ContainerCollectionEditor.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Customisation\ContainerEditor.xaml.cs">
+      <DependentUpon>ContainerEditor.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Customisation\CommandContainerViewModel.cs" />
+    <Compile Include="Customisation\CommandInstanceEditor.xaml.cs">
+      <DependentUpon>CommandInstanceEditor.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Customisation\CommandInstanceViewModel.cs" />
+    <Compile Include="Customisation\CommandToolBarViewModel.cs" />
+    <Compile Include="Customisation\CommandViewModel.cs" />
+    <Compile Include="Customisation\CustomCommandStyle.cs" />
+    <Compile Include="Customisation\CustomViewCommands.cs" />
+    <Compile Include="Customisation\CommandMenuViewModel.cs" />
+    <Compile Include="Customisation\MenuBarViewModel.cs" />
+    <Compile Include="Customisation\QuickContainerEditor.xaml.cs">
+      <DependentUpon>QuickContainerEditor.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Customisation\RootContainerViewModel.cs" />
+    <Compile Include="Customisation\RsCustomiseWindowDataContext.cs">
+      <DependentUpon>RsCustomiseWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Customisation\ToolBarTrayViewModel.cs" />
+    <Compile Include="Exceptions\ExceptionWindowButtons.cs" />
+    <Compile Include="Extensions\ThemePropertyExtension.cs" />
+    <Compile Include="Extensions\ThemeResourceExtension.cs" />
+    <Compile Include="Helpers\AssemblyInfo.cs" />
+    <Compile Include="Helpers\BackgroundDispatcher.cs" />
+    <Compile Include="Helpers\ColourUtilities.cs" />
+    <Compile Include="Helpers\DirectionalDropArea.cs" />
+    <Compile Include="Helpers\GetContextMenuIdDelegate.cs" />
+    <Compile Include="Helpers\HsvColour.cs" />
+    <Compile Include="Helpers\IInitialFocusStealer.cs" />
+    <Compile Include="Helpers\ManualValidation.cs" />
+    <Compile Include="Helpers\ManualValidationAdorner.cs" />
+    <Compile Include="Helpers\ManualValidatonAdornedPlaceholder.cs" />
+    <Compile Include="Helpers\RsDataGridDragEventArgs.cs" />
+    <Compile Include="Helpers\RsDragEventArgs.cs" />
+    <Compile Include="Helpers\DragState.cs" />
+    <Compile Include="Helpers\ElementExtensions.cs" />
+    <Compile Include="Helpers\IToolTipVisibilityController.cs" />
+    <Compile Include="Helpers\SelectionAction.cs" />
+    <Compile Include="Helpers\SpinnerValueChangedEventArgs{T}.cs" />
+    <Compile Include="Helpers\ToolTipVisibilityManager.cs" />
+    <Compile Include="Helpers\VirtualisedTreeNode.cs" />
+    <Compile Include="InitialisationResult.cs" />
+    <Compile Include="Presenters\CustomPresenterBase.cs" />
+    <Compile Include="Presenters\PresenterPart.cs" />
+    <Compile Include="Presenters\TreeItemPresenter.cs" />
+    <Compile Include="Presenters\TreeListItemPresenter.cs" />
+    <Compile Include="Resources\AboutControlResources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>AboutControlResources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Resources\CustomisationResources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>CustomisationResources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Resources\ErrorStringTable.cs">
+      <DependentUpon>ErrorStringTable.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Resources\ExceptionWindowResources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ExceptionWindowResources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Extensions\MenuPopupPositionerExtension.cs" />
+    <Compile Include="ApplicationManager.cs" />
+    <Compile Include="Helpers\LayoutSerialisationExtensions.cs" />
+    <Compile Include="Helpers\VisualAndLogicTreeExtensions.cs" />
+    <Compile Include="INonClientArea.cs" />
+    <Compile Include="Customisation\RsCustomiseWindow.xaml.cs">
+      <DependentUpon>RsCustomiseWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Exceptions\ExceptionCommands.cs" />
+    <Compile Include="Exceptions\RsExceptionWindow.xaml.cs">
+      <DependentUpon>RsExceptionWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Resources\LoginWindowResources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>LoginWindowResources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Resources\MessageBoxResources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>MessageBoxResources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Resources\StringTable.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>StringTable.resx</DependentUpon>
+    </Compile>
+    <Compile Include="RsAboutWindow\RsAboutBox.cs" />
+    <Compile Include="RsAboutWindow\RsAboutWindow.xaml.cs">
+      <DependentUpon>RsAboutWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="RsColourPicker\ColourUpdateMode.cs" />
+    <Compile Include="RsColourPicker\HsvColourSliderComponent.cs" />
+    <Compile Include="RsColourPicker\IColourSlider.cs" />
+    <Compile Include="RsColourPicker\RgbaColourSliderComponent.cs" />
+    <Compile Include="RsColourPicker\RsColourPalette.cs" />
+    <Compile Include="RsColourPicker\RsColourPaletteItem.cs" />
+    <Compile Include="RsColourPicker\RsColourWheel.cs" />
+    <Compile Include="RsColourPicker\RsDropDownColourPicker.cs" />
+    <Compile Include="RsColourPicker\RsHsvColourSlider.cs" />
+    <Compile Include="RsColourPicker\RsRgbaColourSlider.cs" />
+    <Compile Include="RsDataGridRowHeader\RsDataGridRowHeader.cs" />
+    <Compile Include="RsDataGrid\RsDataGridIntegerSpinnerColumn.cs" />
+    <Compile Include="RsDropDownControl\RsDropDownControl.cs" />
+    <Compile Include="RsRenameTreeViewItem\RsRenameTreeViewItem.cs" />
+    <Compile Include="RsRenameTreeView\RsRenameTreeView.cs" />
+    <Compile Include="RsSpinners\RsNullableIntegerSpinner.cs" />
+    <Compile Include="RsSpinners\UpdateValueFromTextChangeMode.cs" />
+    <Compile Include="RsTaskbarIcon\BalloonIcon.cs" />
+    <Compile Include="RsTaskbarIcon\MouseEvent.cs" />
+    <Compile Include="RsTaskbarIcon\RsTaskbarIconUtil.cs" />
+    <Compile Include="RsTaskbarIcon\PopupActivationMode.cs" />
+    <Compile Include="RsTaskbarIcon\RoutedEventHelper.cs" />
+    <Compile Include="RsTaskbarIcon\RsTaskbarIcon.cs" />
+    <Compile Include="RsTaskbarIcon\WindowMessageSink.cs" />
+    <Compile Include="RsSpinners\RsUnsignedIntegerSpinner.cs" />
+    <Compile Include="RsConsoleApplicaiton\RsConsoleApplication.cs" />
+    <Compile Include="RsInteractiveConsoleApplication\ConsoleCommand.cs" />
+    <Compile Include="RsInteractiveConsoleApplication\ConsoleCommandResult.cs" />
+    <Compile Include="RsInteractiveConsoleApplication\RsInteractiveConsoleApplication.cs" />
+    <Compile Include="RsTreeListViewItem\RsTreeListViewItem.cs" />
+    <Compile Include="RsTreeListView\RsTreeListView.cs" />
+    <Compile Include="RsCountdownButton\RsCountdownButton.cs" />
+    <Compile Include="RsDataGrid\RsDataGridCheckBoxColumn.cs" />
+    <Compile Include="RsDataGrid\RsDataGridComboBoxColumn.cs" />
+    <Compile Include="RsDataGrid\RsDataGridTextColumn.cs" />
+    <Compile Include="RsDraggableListBoxItem\RsDraggableListBoxItem.cs" />
+    <Compile Include="RsDraggableListBox\RsDraggableListBox.cs" />
+    <Compile Include="RsDropDownContextMenu\RsDropDownContextMenu.cs" />
+    <Compile Include="RsGameViewportHost\RsGameViewportHost.cs" />
+    <Compile Include="RsHighlightTextBlock\RsHighlightTextBlock.cs" />
+    <Compile Include="RsLoginWindow\LoginAttemptData.cs" />
+    <Compile Include="RsLoginWindow\LoginAttemptDelegate.cs" />
+    <Compile Include="RsLoginWindow\RsLoginInternalWindow.xaml.cs">
+      <DependentUpon>RsLoginInternalWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="RsLoginWindow\RsLoginWindow.cs" />
+    <Compile Include="RsMessageBox\CustomMessageBoxButton.cs" />
+    <Compile Include="RsMessageBox\RsMessageBox.cs" />
+    <Compile Include="RsMessageBox\RsMessageBoxWindow.xaml.cs">
+      <DependentUpon>RsMessageBoxWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="RsOvertypeModeBox\RsOvertypeModeBox.cs" />
+    <Compile Include="RsSearchControlItem\RsSearchControlItem.cs" />
+    <Compile Include="RsSearchControl\RsSearchControl.cs" />
+    <Compile Include="RsSelectFolderDialog\RsSelectFolderDialog.cs" />
+    <Compile Include="RsSpinAnimationControl\RsSpinAnimationControl.cs" />
+    <Compile Include="RsSpinners\RsDoubleSpinner.cs" />
+    <Compile Include="RsSpinners\RsFloatSpinner.cs" />
+    <Compile Include="RsSpinners\RsIntegerSpinner.cs" />
+    <Compile Include="RsThemeImage\RsThemeImage.cs" />
+    <Compile Include="RsToggleComboBoxItem\RsToggleComboBoxItem.cs" />
+    <Compile Include="RsToggleComboBox\RsToggleComboBox.cs" />
+    <Compile Include="RsUserControl\RsUserControl.cs" />
+    <Compile Include="RsVirtualisedTreeViewItem\RsVirtualisedTreeViewItem.cs" />
+    <Compile Include="RsVirtualisedTreeView\RsVirtualisedTreeView.cs" />
+    <Compile Include="Themes\ThemeProperties.cs" />
+    <Compile Include="Themes\ThemeRelativePathAttribute.cs" />
+    <Compile Include="TypeOverwriteManager.cs" />
+    <Page Include="Commands\RsCommandStrip\RsCommandStrip.generic.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="ErrorTemplate.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="FocusVisualStyle.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="RsColourPicker\RsColourPalette.generic.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="RsColourPicker\RsColourPaletteItem.generic.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="RsColourPicker\RsColourWheel.generic.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="RsColourPicker\RsDropDownColourPicker.generic.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="RsColourPicker\RsHsvColourSlider.generic.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="RsColourPicker\RsRgbaColourSlider.generic.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="RsDataGridRowHeader\RsDataGridRowHeader.generic.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="RsDropDownControl\RsDropDownControl.generic.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="RsSpinners\RsNullableIntegerSpinner.generic.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="RsSpinners\RsUnsignedIntegerSpinner.generic.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="RsTreeListViewItem\RsTreeListViewItem.generic.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="RsTreeListView\RsTreeListView.generic.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="RsCountdownButton\RsCountdownButton.generic.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="RsDropDownContextMenu\RsDropDownContextMenu.generic.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="RsLoginWindow\RsLoginInternalWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="RsOvertypeModeBox\RsOvertypeModeBox.generic.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="RsSearchControlItem\RsSearchControlItem.generic.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="RsSpinners\RsDoubleSpinner.generic.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="RsSpinners\RsFloatSpinner.generic.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="RsSpinners\RsIntegerSpinner.generic.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="RsVirtualisedTreeViewItem\RsVirtualisedTreeViewItem.generic.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="RsVirtualisedTreeView\RsVirtualisedTreeView.generic.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Compile Include="Screen.cs" />
+    <Compile Include="Helpers\ThemeBitmapArguments.cs" />
+    <Compile Include="Helpers\ThemeHelper.cs" />
+    <Compile Include="Helpers\DpiHelper.cs" />
+    <Compile Include="StyleKey{T}.cs" />
+    <Compile Include="Helpers\LogicTreeExtensions.cs" />
+    <Compile Include="Helpers\VisualTreeExtensions.cs" />
+    <Compile Include="Media\CachedBitmapInfo.cs" />
+    <Compile Include="Media\GlowBitmap.cs" />
+    <Compile Include="Media\GlowBitmapPart.cs" />
+    <Compile Include="Media\GlowDrawingContext.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <AppDesigner Include="Properties\" />
+    <Compile Include="Resources\WindowResources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>WindowResources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="ApplicationMode.cs" />
+    <Compile Include="RsApplication\RsApplication.cs" />
+    <Compile Include="RsComboBoxItem\RsComboBoxItem.cs" />
+    <Compile Include="RsComboBox\RsComboBox.cs" />
+    <Compile Include="RsGlyphButton\RsGlyphButton.cs" />
+    <Compile Include="RsSystemMenu\RsSystemMenu.cs" />
+    <Compile Include="RsWindowTitleBarButton\RsWindowTitleBarButton.cs" />
+    <Compile Include="RsWindowTitleBar\RsWindowTitleBar.cs" />
+    <Compile Include="GlowWindow.cs" />
+    <Compile Include="NativeKeyDownEventArgs.cs" />
+    <Compile Include="RsMainWindow\RsMainWindow.cs" />
+    <Compile Include="RsWindow\RsWindow.cs" />
+    <Compile Include="Themes\ThemeBrushes.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\libs\RSG.Base\RSG.Base.csproj">
+      <Project>{b7441053-e1c0-47de-b9b1-3b1e8f1f46ee}</Project>
+      <Name>RSG.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\libs\RSG.Configuration\RSG.Configuration.csproj">
+      <Project>{b1b3a5e2-b31a-4801-86f9-561fd0c3f873}</Project>
+      <Name>RSG.Configuration</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\libs\RSG.Interop.Bugstar\RSG.Interop.Bugstar.csproj">
+      <Project>{abef8fcc-bb7e-4498-9fb4-a0e5126e2545}</Project>
+      <Name>RSG.Interop.Bugstar</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\libs\RSG.Interop.Microsoft\RSG.Interop.Microsoft.csproj">
+      <Project>{d60a927e-ab34-4307-b06f-c075f349ad0d}</Project>
+      <Name>RSG.Interop.Microsoft</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Libs\RSG.Services.Configuration\RSG.Services.Configuration.csproj">
+      <Project>{327d8793-55e0-4a47-a6ff-2ea2648a0b8e}</Project>
+      <Name>RSG.Services.Configuration</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Libs\RSG.Services.Statistics.Consumers\RSG.Services.Statistics.Consumers.csproj">
+      <Project>{dc1f565c-57a4-4b67-ae49-6d6008e75cfe}</Project>
+      <Name>RSG.Services.Statistics.Consumers</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Libs\RSG.Services.Statistics.Contracts\RSG.Services.Statistics.Contracts.csproj">
+      <Project>{dc49629e-11f4-4c53-bb90-a93e6655a4f8}</Project>
+      <Name>RSG.Services.Statistics.Contracts</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RSG.Editor\RSG.Editor.csproj">
+      <Project>{98738eba-2919-433a-a584-94f074cd463a}</Project>
+      <Name>RSG.Editor</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Include="Chromes\DirectionalDropAdorner.generic.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Commands\RsContextMenu\RsContextMenu.generic.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Commands\RsMenuItem\RsMenuItem.generic.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Commands\RsMenu\RsMenu.generic.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Commands\CommonCommandTemplates.generic.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Commands\RsToolBarItem\RsToolBarItem.generic.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Commands\RsToolBarTray\RsToolBarTray.generic.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Commands\RsToolBar\RsToolBar.generic.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Converters.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Customisation\AddCommandWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Customisation\ContainerCollectionEditor.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Customisation\ContainerEditor.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Customisation\CommandInstanceEditor.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Customisation\QuickContainerEditor.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Geometry.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="RsAboutWindow\RsAboutBox.generic.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="RsAboutWindow\RsAboutWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="RsComboBox\RsComboBox.generic.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Customisation\RsCustomiseWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Exceptions\RsExceptionWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="RsGlyphButton\RsGlyphButton.generic.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="RsHighlightTextBlock\RsHighlightTextBlock.generic.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="RsMessageBox\RsMessageBoxWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="RsSearchControl\RsSearchControl.generic.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="RsThemeImage\RsThemeImage.generic.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="RsToggleComboBoxItem\RsToggleComboBoxItem.generic.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="RsToggleComboBox\RsToggleComboBox.generic.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="RsWindowTitleBarButton\RsWindowTitleBarButton.generic.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="RsWindowTitleBar\RsWindowTitleBar.generic.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="RsMainWindow\RsMainWindow.generic.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="RsWindow\RsWindow.generic.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\DarkAlternative\theme.darkalternative.brushes.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\DarkAlternative\theme.darkalternative.properties.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\Dark\theme.dark.brushes.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\Dark\theme.dark.properties.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\LightAlternative\theme.lightalternative.brushes.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\LightAlternative\theme.lightalternative.properties.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Light\theme.light.brushes.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\Light\theme.light.properties.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\Standard\Button.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\Standard\CheckBox.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\Standard\ComboBox.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\Standard\ComboBoxItem.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\Standard\DataGrid.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\Standard\DataGridCell.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Standard\DataGridCellsPresenter.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Standard\DataGridColumnHeader.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Standard\DataGridColumnHeadersPresenter.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Standard\DataGridRow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Standard\DataGridRowHeader.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Standard\Expander.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Standard\GridSplitter.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\Standard\GridViewColumnHeader.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\Standard\GroupBox.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\Standard\Hyperlink.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\Standard\Label.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Standard\ListBox.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\Standard\ListBoxItem.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\Standard\ListView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\Standard\ListViewItem.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\Standard\PasswordBox.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\Standard\ProgressBar.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\Standard\RadioButton.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\Standard\RepeatButton.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\Standard\ScrollBar.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\Standard\ScrollViewer.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\Standard\Slider.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\Standard\TabControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\Standard\TabItem.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\Standard\TextBox.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\Standard\ToggleButton.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\Standard\TreeView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\Standard\TreeViewItem.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\theme.dark.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\theme.darkalternative.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\theme.light.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\generic.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\theme.lightalternative.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\theme.standard.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\AboutControlResources.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>AboutControlResources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\CustomisationResources.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>CustomisationResources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\ErrorStringTable.resx" />
+    <EmbeddedResource Include="Resources\ExceptionWindowResources.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>ExceptionWindowResources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\LoginWindowResources.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>LoginWindowResources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\MessageBoxResources.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>MessageBoxResources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\StringTable.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>StringTable.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\WindowResources.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>WindowResources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\GlowBorders\bottom.png" />
+    <Resource Include="Resources\GlowBorders\bottomleft.png" />
+    <Resource Include="Resources\GlowBorders\bottomright.png" />
+    <Resource Include="Resources\GlowBorders\cornerbottomleft.png" />
+    <Resource Include="Resources\GlowBorders\cornerbottomright.png" />
+    <Resource Include="Resources\GlowBorders\cornertopleft.png" />
+    <Resource Include="Resources\GlowBorders\cornertopright.png" />
+    <Resource Include="Resources\GlowBorders\left.png" />
+    <Resource Include="Resources\GlowBorders\leftbottom.png" />
+    <Resource Include="Resources\GlowBorders\lefttop.png" />
+    <Resource Include="Resources\GlowBorders\right.png" />
+    <Resource Include="Resources\GlowBorders\rightbottom.png" />
+    <Resource Include="Resources\GlowBorders\righttop.png" />
+    <Resource Include="Resources\GlowBorders\top.png" />
+    <Resource Include="Resources\GlowBorders\topleft.png" />
+    <Resource Include="Resources\GlowBorders\topright.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Include="RsComboBoxItem\RsComboBoxItem.generic.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Include="RsSystemMenu\RsSystemMenu.generic.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\exception96.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\colourSwatch.png" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

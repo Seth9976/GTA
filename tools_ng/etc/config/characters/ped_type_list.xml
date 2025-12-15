@@ -1,0 +1,150 @@
+<?xml version = "1.0" encoding = "utf-8"?>
+
+<!--
+Add peds to this specifying their file path from the <projectdir>/art/peds/ directory, e.g. something like:
+
+<PedTypes>
+	<streamedpeds>
+		<file asset_name="A_F_M_BevHills_01">Ped_Models/A_F_M_BevHills_01/A_F_M_BevHills_01.max</file>
+	</streamedpeds>
+	<componentpeds>	
+
+	</componentpeds>
+	<cutspeds>
+
+	</cutspeds>
+</PedTypes>
+
+NOTE: Player characters cannot be made to be exported as component or CS, but if they are added here then it will be later used 
+for when doing batch exports.
+
+All Streamed and Cutscene peds have streamedpedprops.  If you want to make a componentped specified here have streamedpedprops then add an attribute:
+
+<file streamedProps="true">Ped_Models/S_M_M_Armoured_01/MP_S_M_Armoured_01.max</file>
+-->
+
+<PedTypes>
+	<streamedpeds>
+		<file asset_name="HC_Driver">Ped_Models/Ped_Models/HC_Driver/HC_Driver.max</file>
+		<file asset_name="HC_Gunman">Ped_Models/Ped_Models/HC_Gunman/HC_Gunman.max</file>
+		<file asset_name="HC_Hacker">Ped_Models/Ped_Models/HC_Hacker/HC_Hacker.max</file>
+		<file asset_name="MP_F_BankCashier_01">Ped_Models/MP_F_BankCashier_01/MP_F_BankCashier_01.max</file>
+		<file asset_name="MP_F_BikerChick_01">Ped_Models/MP_F_BikerChick_01/MP_F_BikerChick_01.max</file>
+		<file asset_name="MP_F_Cop_01">Ped_Models/Ped_Models/MP_F_Cop_01/MP_F_Cop_01.max</file>
+		<file asset_name="MP_F_DeadHooker" splitSkel="true">Ped_Models/MP_F_DeadHooker/MP_F_DeadHooker.max</file>
+		<file asset_name="MP_F_Freemode_01">Ped_Models/MP_F_Freemode_01/MP_F_Freemode_01.max</file>
+		<file asset_name="MP_F_Freemode_01_Beach">mpPacks/MP_Beach/art/peds/MP_F_Beach_01/MP_F_Freemode_01_Beach.max</file>
+		<file asset_name="MP_F_Freemode_01_Business">mpPacks/MPBusiness/art/peds/MP_F_Business_01/MP_F_Freemode_01_Business.max</file>
+		<file asset_name="MP_F_Misty_01">Ped_Models/Ped_Models/MP_F_Misty/MP_F_Misty_01.max</file>
+		<file asset_name="MP_F_StripperLite">Ped_Models/Ped_Models/MP_F_StripperLite/MP_F_StripperLite.max</file>
+		<file asset_name="MP_G_F_Biker_01">Ped_Models/Ped_Models/MP_G_F_Biker_01/MP_G_F_Biker_01.max</file>
+		<file asset_name="MP_G_F_Vagos_01">Ped_Models/Ped_Models/MP_G_F_Vagos_01/MP_G_F_Vagos_01.max</file>
+		<file asset_name="MP_G_M_Biker_01">Ped_Models/Ped_Models/MP_G_M_Biker_01/MP_G_M_Biker_01.max</file>
+		<file asset_name="MP_G_M_Vagos_01">Ped_Models/Ped_Models/MP_G_M_Vagos_01/MP_G_M_Vagos_01.max</file>
+		<file asset_name="MP_Heads" useBlendWriteBuffer="true">Multiplayer/MP_Heads/MP_Heads.max</file>
+		<file asset_name="MP_HeadTargets">Ped_Models/MP_HeadTargets/MP_HeadTargets.max</file>
+		<file asset_name="MP_M_CarSales_01">Ped_Models/MP_M_CarSales_01/MP_M_CarSales_01.max</file>
+		<file asset_name="MP_M_Claude_01">Ped_Models/MP_M_Claude_01/MP_M_Claude_01.max</file>
+		<file asset_name="MP_M_Cop_01">Ped_Models/MP_M_Cop_01/MP_M_Cop_01.max</file>
+		<file asset_name="MP_M_DeadBiker_01">Ped_Models/MP_M_DeadBiker_01/MP_M_DeadBiker_01.max</file>
+		<file asset_name="MP_M_FamDD_01">Ped_Models/MP_M_FamDD_01/MP_M_FamDD_01.max</file>
+		<file asset_name="MP_M_FIBSec_01">Ped_Models/MP_M_FIBSec_01/MP_M_FIBSec_01.max</file>
+		<file asset_name="MP_M_Freemode_01">Ped_Models/MP_M_Freemode_01/MP_M_Freemode_01.max</file>
+		<file asset_name="MP_M_Freemode_01_Beach">mpPacks/MP_Beach/art/peds/MP_M_Beach_01/MP_M_Freemode_01_Beach.max</file>
+		<file asset_name="MP_M_Freemode_01_Business">mpPacks/MPBusiness/art/peds/MP_M_Business_01/MP_M_Freemode_01_Business.max</file>
+		<file asset_name="MP_M_GenWit_01">Ped_Models/MP_M_GenWit_01/MP_M_GenWit_01.max</file>
+		<file asset_name="MP_M_Niko_01">Ped_Models/MP_M_Niko_01/MP_M_Niko_01.max</file>
+		<file asset_name="MP_M_Marston_01">Ped_Models/MP_M_Marston_01/MP_M_Marston_01.max</file>
+		<file asset_name="MP_M_LostLieut_01">Ped_Models/MP_M_LostLieut_01/MP_M_LostLieut_01.max</file>
+		<file asset_name="MP_M_ShopKeep_01">Ped_Models/MP_M_ShopKeep_01/MP_M_ShopKeep_01.max</file>
+		<file asset_name="MP_M_VagosThug_01">Ped_Models/MP_M_VagosThug_01/MP_M_VagosThug_01.max</file>
+		<file asset_name="MP_M_VIP">Ped_Models/MP_M_VIP/MP_M_VIP.max</file>
+		<file asset_name="MP_PrisonGuard_01">Ped_Models/Ped_Models/MP_PrisonGuard_01/MP_PrisonGuard_01.max</file>
+		<file asset_name="MP_S_M_Armoured_01">Ped_Models/S_M_M_Armoured_01/MP_S_M_Armoured_01.max</file>
+		<file asset_name="IG_AmandaTownley">Story_Characters/CS_AmandaTownley/IG_AmandaTownley.max</file>
+		<file asset_name="IG_Andreas">Story_Characters/CS_Andreas/IG_Andreas.max</file>
+		<file asset_name="IG_BallasOG">Story_Characters/CS_BallasOG/IG_BallasOG.max</file>
+		<file asset_name="IG_Denise">Story_Characters/CS_Denise/IG_Denise.max</file>
+		<file asset_name="IG_Devin">Story_Characters/CS_Devin/IG_Devin.max</file>
+		<file asset_name="IG_Dom">Story_Characters/CS_Dom/IG_Dom.max.max</file>
+		<file asset_name="IG_DrFriedlander">Story_Characters/CS_DrFriedlander/IG_DrFriedlander.max</file>
+		<file asset_name="IG_Brad">Story_Characters/CS_Brad/IG_Brad.max</file>
+		<file asset_name="IG_DaveNorton">Story_Characters/IG_DaveNorton/IG_DaveNorton.max</file>
+		<file asset_name="IG_Floyd">Story_Characters/IG_Floyd/IG_Floyd.max</file>
+		<file asset_name="IG_JimmyDiSanto">Story_Characters/CS_JimmyDiSanto/IG_JimmyDiSanto.max</file>
+		<file asset_name="IG_LamarDavis">Story_Characters/CS_LamarDavis/IG_LamarDavis.max</file>
+		<file asset_name="IG_LesterCrest">Story_Characters/CS_LesterCrest/IG_LesterCrest.max</file>
+		<file asset_name="IG_MrK">Story_Characters/CS_MrK/IG_MrK.max</file>
+		<file asset_name="IG_Patricia">Story_Characters/CS_Patricia/IG_Patricia.max</file>
+		<file asset_name="IG_SteveHains">Story_Characters/IG_SteveHains/IG_SteveHains.max</file>
+		<file asset_name="IG_TaoCheng">Story_Characters/CS_TaoCheng/IG_TaoCheng.max</file>
+		<file asset_name="IG_TracyDiSanto" splitSkel="true">Story_Characters/CS_TracyDiSanto/IG_TracyDiSanto.max</file>
+		<file asset_name="IG_Wade" splitSkel="true">Story_Characters/CS_Wade/IG_Wade.max</file>		
+		<file asset_name="player_zero" splitSkel="true">Player/MICHAEL/P_Michael.max</file>
+		<file asset_name="player_one" splitSkel="true">player_one</file>
+		<file asset_name="player_two" splitSkel="true">Player/TREVOR/P_Trevor.max</file>
+		<file asset_name="P_SkinHead">Player/skinhead/P_SkinHead.max</file>
+		<file asset_name="S_M_M_GenDel_01">Ped_Models/S_M_M_GenDel_01/S_M_M_GenDel_01.max</file>
+		<file asset_name="S_M_Y_ClownStream">Ped_Models/S_M_Y_ClownStream/S_M_Y_ClownStream.max</file>
+		<file asset_name="Z_Z_TestFace">Ped_Models/Z_Z_MPHeadBlend/Z_Z_TestFace.max</file>
+		<file asset_name="Z_Z_16CompTest">Ped_Models/Z_Z_16CompTest/Z_Z_16CompTest.max</file>
+		<file asset_name="MP_M_Freemode_01_clown">Ped_Models/MP_M_Freemode_01_clown/MP_M_Freemode_01_clown.max</file>
+		
+		
+		<file asset_name="IG_Fabien">Story_Characters/CS_Fabien/IG_Fabien.max</file>
+		<file asset_name="IG_Jay_Norris">Story_Characters/CS_Jay_Norris/IG_Jay_Norris.max</file>
+		<file asset_name="IG_Lazlow">Story_Characters/CS_Lazlow/IG_Lazlow.max</file>
+		<file asset_name="IG_Milton">Story_Characters/CS_Milton/IG_Milton.max</file>
+		<file asset_name="IG_Molly">Story_Characters/CS_Molly/IG_Molly.max</file>
+		<file asset_name="IG_NervousRon">Story_Characters/CS_NervousRon/IG_NervousRon.max</file>
+		<file asset_name="IG_Omega">Story_Characters/CS_Omega/IG_Omega.max</file>
+		<file asset_name="IG_Orleans">Story_Characters/CS_Orleans/IG_Orleans.max</file>
+		
+		
+		<file asset_name="IG_Agent">CSB_Agent/IG_Agent.max</file>
+		<file asset_name="IG_Karen_Daniels">CS_Karen_Daniels/IG_Karen_Daniels.max</file>
+		<file asset_name="CSB_MP_Agent14">CSB_MP_Agent14/CSB_MP_Agent14.max</file>
+		<file asset_name="IG_MP_Agent14">CSB_MP_Agent14/IG_Agent14.max</file>
+		
+		<file asset_name="IG_SiemonYetarian">Story_Characters/CS_SiemonYetarian/IG_SiemonYetarian.max</file>
+		<file asset_name="IG_Solomon">Story_Characters/CS_Solomon/IG_Solomon.max</file>
+		<file asset_name="IG_Stretch">Story_Characters/CS_Stretch/IG_Stretch.max</file>
+		<file asset_name="IG_TaosTranslator">Story_Characters/CS_TaosTranslator/IG_TaosTranslator.max</file>
+		<file asset_name="IG_TennisCoach">Story_Characters/CS_TennisCoach/IG_TennisCoach.max</file>
+		
+		<file asset_name="MP_M_ExecPA_01">MP_M_PA_01/MP_M_ExecPA_01.max</file>
+		<file asset_name="MP_F_ExecPA_01">MP_F_PA_01/MP_F_ExecPA_01.max</file>
+		<file asset_name="MP_F_ExecStrip_01">MP_F_ExecStrip_01/MP_F_ExecStrip_01.max</file>
+		<!--<file asset_name="MP_F_ExecStrip_01">MP_F_ExecStrip_01/JP_MP_F_ExecStrip_01.max</file>-->
+		<file asset_name="MP_F_ExecPA_02">MP_F_PA_02/MP_F_ExecPA_02.max</file>
+
+		
+		<file asset_name="A_C_Chop">Animals/A_C_Chop/A_C_Chop.max</file>
+		<file asset_name="A_C_MtLion">Animals/A_C_MtLion/A_C_MtLion.max</file>
+		<file asset_name="A_C_Retriever">Animals/A_C_Retriever/A_C_Retriever.max</file>
+		<file asset_name="A_C_Rottweiler">Animals/A_C_Rottweiler/A_C_Rottweiler.max</file>
+		<file asset_name="A_C_SharkTiger">Animals/A_C_SharkTiger/A_C_SharkTiger.max</file>
+		<file asset_name="A_C_Husky">Animals/A_C_Husky/A_C_Husky.max</file>
+		<file asset_name="A_C_Shepherd">Animals/A_C_Shepherd/A_C_Shepherd.max</file>
+		
+		<file asset_name="IG_TaosTranslator2">CS_TaosTranslator2/IG_TaosTranslator2.max</file>
+		<file asset_name="IG_TaoCheng2">CS_TaoCheng2/IG_TaoCheng2.max</file>
+		<file asset_name="IG_Patricia_02">CS_Patricia_02/IG_Patricia_02.max</file>
+		<file asset_name="A_C_Panther">Animals/A_C_MtLion/A_C_Panther.max</file>
+
+		<file asset_name="IG_LamarDavis_02">Story_Characters/CS_LamarDavis_02/IG_LamarDavis_02.max</file>
+		<file asset_name="P_Franklin_02" splitSkel="true">player_one</file>
+	</streamedpeds>
+	<componentpeds>	
+
+	</componentpeds>
+	<cutspeds>
+		<file asset_name="CS_Stretch" splitSkel="true">Story_Characters/CS_Stretch/CS_Stretch.max</file>
+		<file asset_name="CS_Wade" splitSkel="true">Story_Characters/CS_Wade/CS_Wade_NG.max</file>
+	</cutspeds>
+
+	<multiplayerpeds>
+		<file asset_name="MP_M_Freemode_01">Ped_Models/MP_M_Freemode_01/MP_M_Freemode_01.max</file>
+		<file asset_name="MP_F_Freemode_01">Ped_Models/MP_F_Freemode_01/MP_F_Freemode_01.max</file>
+	</multiplayerpeds>
+</PedTypes>

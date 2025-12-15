@@ -1,0 +1,184 @@
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>api changes from current release</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New estimated size contained in fragType's. It does not require regeneration of type data, but you might want to do so to get better cache memory utilization.<br><br>New section of the help file covering the fragment cache.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>- added ragWidgetPage.ShowOnActivation that allows the derived WidgetPage to decide if the widget page is shown on top and has focus when activated (defaults to false which was previous behavior)</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New helper macros CONSOLE_ARG_LIST and CONSOLE_HELP_TEXT.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Functions previously marked BITBUF_DEPRECATED are now marked DEPRECATED and will generate warnings if used.<br><br>Changed datBitBuffer::SetWriteBuffer() to SetWriteBytes() to remove ambiquity with other functions.<br><br>Changed datBitBuffer::SetReadBuffer() to SetReadBytes() to remove ambiquity with other functions.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Functions previously marked NETPKT_DEPRECATED are now marked DEPRECATED and will generate warnings if used.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Functions previously marked NETMSG_DEPRECATED are now marked DEPRECATED and will generate warnings if used.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added rlGamerProfile::IsVibrationOn()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added rlGamerProfile::SetVibrationOn()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added atFixedBitset::NUM_BITS.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added atFixedBitset::NUM_BITS</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added rlGamerProfile::SetVibrationOn().</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added navLevelHierarchical::UnloadData() which unloads a hierarchy without completely shutting down the navLevel.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Changed vehTransmissionTune::Get/SetGearChangeTime()  to  Get/SetGearChangeDelay() - The time delay between subsequent gear changes.<br><br>Changed vehTransmissionTune::m_GearChangeThreshold to m_GearChangeDelay which means XML token changed from GearChangeThreshold to GearChangeDelay.<br><br>Added vehTransmissionTune::Set/GetGearChangeInertia() - Engine angular inertia applied to the drivetrain during a gear change.<br><br>Added vehEngineTune::Set/GetGearChangeMatchRPM() - Offset from RPM that represents a perfect speed match between the engine/transmission. This will cause the gears to be engaged early, producing additional torque from the clutch.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added LiveManager::HostOfflineSession()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Added LiveManager::HostOfflineSession()</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>crAnimCompressionTolerance [ADDED]<br>crAnimCompressionToleranceSimple [ADDED]<br>crAnimTrack::Create*() [CHANGED PARAMETERS]<br>crAnimation::CreateFromFrames*() [CHANGED PARAMETERS]<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Two new classes, pgBasicScheduler and pgQueueScheduler. Header files have basic documentation.<br><br>Instead of pgStreamable::Update(), users should now call pgBasicScheduler::GetScheduler().Update(). The pgStreamable call is still existent as to not break existing code, but should be replaced.<br><br>pgStreamables still behave the way they do, but users might want to consider using pgStreamableRef objects instead of call Schedule().<br><br>The schedulers (even pgBasicScheduler) can also automatically place a pgStreamable after it has been loaded. pgStreamable::Schedule() now has an additional optional parameter for that. There is also a pgStreamable&lt;_T&gt;::ScheduleAndPlace which does the same thing.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>fragType is no longer a pgAsset. There is no more JIT fragment creation.<br><br>fragTypeStub has no client list anymore, and the member functions to control that are gone. This should now be done by creating pgStreamableRef&lt;fragType&gt; objects (or fragInst) and using the pgStreamable::AddRef and ::Release functionality.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>api changes from current release</p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>APPEND_STRING, APPEND_TEXT_LABEL, and APPEND_INT native functions are now gone, and should be eliminated from your local copy of rage_builtins.sch.<br><br>New types TEXT_LABEL_8, TEXT_LABEL_16 (same as TEXT_LABEL), TEXT_LABEL_24, TEXT_LABEL_32, and TEXT_LABEL_64 exist and are supported as expected by the debugger.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New annotations <br><br>"UvSetIndex" - Uv set index for the given sampler.<br>"UvSetName" - Expected uv set name.  If this name is not found in the scene the default behavior is to copy the UVs from the first UV set into the missing set.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>float GetDistanceThreshold() const<br>float GetTimerDistance() const</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Sound type code should now call FindAndSetVariableValue instead of SetVariableValue, game code should cast to a audVariableBlockSound and call SetVariableValue directly.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>grmGeometry::Init and ComputeFVF changed signature.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Various changes may be needed when it comes to which files are included when using the 'aicover' module. In particular, you may need to #include 'aicover/hotspotmanager.h' or any of the new files, and in many cases you can remove #includes of 'aicover/cover.h' and 'aicover/covermanager.h', as they were frequently included to get access to secondary classes that have been moved now. Also 'aicover/coverfinder.h' no longer exists, so if you included that you may now need to include 'coverfindercontext.h' and/or 'finder.h' manually. No classes were renamed and there were no functional changes.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New functions grmModel::Get/SetGlobal<br>ChannelMask</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>crAnimDofInt [NEW]<br>crAnimFrame::SetInt [ADDED]<br>crAnimFrame::GetInt [ADDED]</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Several new scrThread static member <br>functions:<br><br>	// PURPOSE:	Loads global variable information<br>	static bool LoadGlobalVariableInfo(const char *filename);<br><br>	// RETURNS:	Number of global variables<br>	static int GetGlobalVariableCount() { return sm_Globals.GetCount(); }<br><br>	// PURPOSE:	Look up a global variable by name<br>	// PARAMS:	name - Name to look up<br>	// RETURNS:	Index of global variable, or -1 if not found.<br>	static int LookupGlobalVariable(const char *name);<br><br>	// PURPOSE: Returns the type of a global variable<br>	// PARAMS:	index - As returned by LookupGlobalVariable<br>	// RETURNS:	Variable type (scrValue enumerant)<br>	static int GetGlobalVariableType(int index) { return sm_Globals[index].BasicType; }<br>												  <br>	// PURPOSE: Returns the address of the global variable<br>	// PARAMS:	index - As returned by LookupGlobalVariable<br>	// RETURNS:	Pointer to global storage<br>	static scrValue* GetGlobalVariableAddress(int index);<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>bhCoverManager::DebugDraw() has a new optional parameter.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>The "string" parameters know take a "UiWidget" value "menu" which will create a drop down menu filled with data from the given file in the "UiHint" annotation.  This will be used for any string attributes that want to give the user a list of available strings.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>New keyword FALLTHRU added to scripting language.  It's basically a no-op that disables a warning about potentially accidentally falling through one CASE block into another one.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p><b> Removed grcState::Set/GetTexture; replace with grcBindTexture and grcGetTexture.</b>  This is the single biggest user-visible change but is trivial to fix with a search and replace.<br><br>Removed fog, basecolor, forcecolor, and some ps2-specific states.  None of these have actually worked in a long time.<br><br>Removed "state backup" class, saving and restoring state this way is slow and will soon become impossible anway; use grcState::Default instead.<br><br>grcState::Dirty is now the same as grcState::Default.  grcState::Flush still exists but is a no-op.<br><br>state.h no longer requires texture.h, which is better for dependencies but will likely break some code.</p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>API changes<br></p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>Tons of qabuild fixes due to recent grcState api changes.  More to follow if necessary, win32_debug compiles and links again.<br></p>
+<!--END_BLOCK:GENERAL COMMENTS-->
+
+<h5>API CHANGES</h5>
+<!--BEGIN_BLOCK:API CHANGES-->
+<p>Removed grcTexture::Set/GetClamp/Filter and Bind.  None of these had actually done anything for some time now.<br></p>
+<!--END_BLOCK:API CHANGES-->
+
+<h5>GENERAL COMMENTS</h5>
+<!--BEGIN_BLOCK:GENERAL COMMENTS-->
+<p>Added missing include exposed by api changes<br></p>
+<!--END_BLOCK:GENERAL COMMENTS-->

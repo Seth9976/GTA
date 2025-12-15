@@ -1,0 +1,278 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR250 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.2900.3157" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Michael Erickson<BR><B>Sent:</B> Thursday, October 11, 2007 
+3:53 PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> 
+RAGE - WR250 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the WR250 release of RAGE.&nbsp; 
+</FONT><BR><FONT face="Times New Roman" color=#000000>This list is intended to 
+capture changes that end-users of Rage should be aware of – e.g. changes to 
+</FONT><BR><FONT face="Times New Roman" color=#000000>API, functionality, module 
+structure, resource versions, command-lines, code semantics, supported external 
+tools,</FONT><FONT face="Times New Roman" color=#0000ff></FONT> <FONT 
+face="Times New Roman" color=#000000>etc.&nbsp; </FONT></P>
+<P><FONT 
+face="Times New Roman">_____________________________________________</FONT> </P>
+<P><B><FONT face=Arial color=#0000ff>Tools</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([118891]&nbsp; FCollada LibXML FArchiveXML 
+  event rageAssetBuild rageColladaCompileLib )</FONT> <FONT 
+  face="Times New Roman">added mesh merging to the helpers and a mesh merge 
+  conditioner. the conditioner doesn't really work properly yet because of a 
+  'problem' with fcollada and the way we're trying to use it.</FONT> 
+<BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Graphics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([118740]&nbsp; grcore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Changed function prototype for 
+    grcDevice::GetOcclusionQueryData to return success bool rather than 
+    asserting internally. </FONT>
+    <UL>
+      <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+      href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/118733?ac=10"><B><U><FONT 
+      face="Times New Roman" 
+      color=#0000ff>118733</FONT></U></B></A><B><U></U></B><U></U><U></U> 
+      <LI><U><FONT face="Times New Roman" color=#000000>Change 118733 by 
+      tjohnstone@sanw-tjohnstone on 2007/10/09 11:19:48</FONT></U> 
+      <UL>
+        <LI><FONT face="Times New Roman" color=#000000>Added complete versions 
+        of grcTextureXenon::Lock/UnlockRect()</FONT> 
+        <LI><FONT face="Times New Roman" color=#000000>Mipped render targets on 
+        360 can now create full mip chains without packed mip tails.</FONT> 
+      </LI></UL></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([118700]&nbsp; grcore)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/118696?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>118696</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 118696 by 
+    andrzej.madajczyk@RageSD on 2007/10/09 07:22:00</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" 
+      color=#000000>grcTextureXenon::SetupAsFakeStencilTexture() added.</FONT> 
+      </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([118576]&nbsp; grcore)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/118469?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>118469</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 118469 by 
+    tjohnstone@sanw-tjohnstone on 2007/10/05 14:27:21</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added full support for 
+      locking/unlocking textures on 360 (now supports cube maps and volume 
+      textures).</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>Also added flags to 
+      untile</FONT><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>RAG and Bank</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([118497]&nbsp; overview_rag rag chm)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">USER INTERFACE CHANGES</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Added File -&gt; Preferences -&gt; Append 
+      Timestamp to Output File Name option. Default is on. It's value is stored 
+      in your .ragpreferences file.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([118485]&nbsp; sample_bank rag 
+  ragCore)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">The Favorites and Find Views did not 
+    perform well when a large number of widgets were destroyed and replaced with 
+    placeholders (and vice versa). Instead of essentially rebuilding the Widget 
+    Views, they are now being added and, when necessary, moved to the correct 
+    index. </FONT>
+    <LI><FONT face="Times New Roman">(I wish I could just add them at the 
+    desired index, but Rag was not architected with that in mind. It will be for 
+    Rag 2.0.) </FONT>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Changed IWidgetView.SetIndexForWidget( 
+      Widget, int ) to ( WidgetVisible, int ) so I can get at both the 
+      WidgetVisible, and its Widget (if any). </FONT>
+      <LI><FONT face="Times New Roman">In WidgetVisible, changed both 
+      GetParentIndex() and MoveVisible(...) from protected to public so they can 
+      be used by the Views to re-order items. </FONT>
+      <LI><FONT face="Times New Roman">Added WidgetViewPlaceholder as a base 
+      class for FavoritesView and FindView. This class contains all of the 
+      functionality for swapping WidgetPlaceholders in and out. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">MISC</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Changed Sample Widgets to give the 
+      Buttons an index in the Dynamic Widgets bank. 
+  </FONT><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Events</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([118880]&nbsp; event)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">names of event instances now take the name 
+    of the instance rather than just the generic tag "Instance" to help identify 
+    them better in rag/widget banks.</FONT> 
+    <LI><FONT face="Times New Roman">delete instances from a set. this is a bit 
+    of a hack since this instance needs to set pointer to remove it.</FONT> 
+    <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Networking</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([118345]&nbsp; xlast2c exes) XLAST2C Atlas 
+  XML fixes: Updated to Gamespy's new format, added reference validation, added 
+  rules to update NUM_GAMES_PLAYED stat when either team or FFA skill rules are 
+  run.</FONT> 
+  <LI><FONT face="Times New Roman">([119022]&nbsp; avchat)</FONT><U></U><U></U> 
+  <UL>
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 119021 by 
+    kbaca@KEVINBACA-001 on 2007/10/11 05:03:55</FONT></U> 
+    <LI><B><FONT face="Times New Roman" color=#000000>API CHANGES</FONT></B> 
+    <UL>
+      <LI><FONT face="Times New Roman" 
+      color=#000000>VoiceChat<BR>=========<BR>Added IsAboutToTalk(), 
+      IsAnyAboutToTalk(), IsAnyLocalAboutToTalk(), 
+      IsAnyRemoteAboutToTalk().</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>Each of these returns true 
+      if a voice packet has been received but audio has yet to be played due to 
+      the jitter buffer delay between receiving a packet and playing the 
+      audio.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>This permits the app to, 
+      e.g., reduce volume on background audio when a talker is about to 
+      talk.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([118991]&nbsp; data net rline system 
+  xlsprluploadproxy xlsprluploadproxystress)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added sysMemAllocator::EnableQuitOnFail() 
+    to allow globally disabling the quit on fail behavior with allocators. This 
+    was necessary for server apps where a failed allocation (perhaps caused by a 
+    corrupted packet asking for a huge chunk of mem) is possible and needs to be 
+    handled gracefully. This does not impact apps that do not ust it. </FONT>
+    <LI><FONT face="Times New Roman">Re-added xlsprluploadproxystress.cpp. 
+    Somehow the source in the file got wiped. </FONT>
+    <LI><FONT face="Times New Roman">Removed AssertVerify() in 
+    NET_MESSAGE_IMPORT_COMMON macro, since it would cause a corrupt packet to 
+    crash a server (debug &amp; beta builds). It now simply reports as failure 
+    to Import(), which apps should handle in any event. </FONT>
+    <LI><FONT face="Times New Roman">Commented out AssertVerifys from 
+    datBitBuffer reading and peeking functions, because they would crash 
+    debug/beta servers that received corrupt data. Apps should be checking for 
+    these failures already. </FONT>
+    <LI><FONT face="Times New Roman">Added checks in 
+    rlUploadReadRecordsByGamer/RankReply messages that we are not receiving more 
+    records than we have space to store. </FONT>
+    <LI><FONT face="Times New Roman">Added ability to set % chance a request 
+    sent by stress test client will contain a corrupt byte. This helped find 
+    several crashes. </FONT>
+    <LI><FONT face="Times New Roman">Added disconnectrangems param to stress 
+    test client. When nonzero, it will disconnect from server a random time 
+    after connecting. So far this hasn't caused any problems with the 
+    server.</FONT> 
+    <LI><FONT face="Times New Roman">Added StressManager::Config, and moved vars 
+    previously in StressClient to there.</FONT> <BR><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([118719]&nbsp; vehdyna)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/118718?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>118718</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 118718 by 
+    roorda@JROOR-mc4soft on 2007/10/09 10:31:49</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Camber a function of the 
+      normalized suspension value (i.e. Camber is CamberLimit @ 
+      SuspensionLimit)</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([118443]&nbsp; vehdyna)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">INTEGRATED CHANGESET </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/118441?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>118441</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 118441 by 
+    roorda@JROOR-mc4soft on 2007/10/05 12:51:58</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added wheel OnGround() - 
+      number of drivetrain wheels in contact with an object.</FONT> 
+  </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([118404]&nbsp; sample_physics)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added x-up option to physics demo world's 
+    pyramid construction</FONT> 
+    <LI><FONT face="Times New Roman">Made physics demo world's object creation 
+    able to re-use an existing archetype that was created from code instead of 
+    loaded</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([118387]&nbsp; sample_physics)</FONT> <FONT 
+  face="Times New Roman">Added sphere creation to physics demo world and demo 
+  object</FONT> 
+  <LI><FONT face="Times New Roman">([118311]&nbsp; phbound phcore) Added slider 
+  to determine how many samples to take when using support points profile 
+  drawing. </FONT>
+  <LI><FONT face="Times New Roman">([118927]&nbsp; physics)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added maximum speed and maximum angular 
+    speed to physics archetypes </FONT>
+    <LI><FONT face="Times New Roman">Moved default max speed and angular speed 
+    definitions from collider to archtype</FONT> 
+    <LI><FONT face="Times New Roman">Made colliders initialize maximum speed and 
+    angular speed from the physics archetype when setting the instance</FONT> 
+    <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Animation</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([118807]&nbsp; 
+  crskeleton)</FONT> <FONT face="Times New Roman">Added transform and partial 
+  transform calls to crSkeleton.</FONT> <BR><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Particles</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([118706]&nbsp; rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added ability to manually draw effect 
+    instances so they can be draw sorted within the scene </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">broke up draw into pre, draw and post 
+      </FONT>
+      <LI><FONT face="Times New Roman">added a ManualDraw(ptxEffectInst*) 
+      function which only draws that one instance </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">to manually draw an instance at any point 
+    within the scene just call: RMPTFXMGR.ManualDraw(ptxEffectInst *) </FONT>
+    <LI><FONT face="Times New Roman">the inst must be gotten via the DRAW_MANUAL 
+    flag</FONT> 
+    <LI><FONT face="Times New Roman">Original Behaviour of RMPTFXMGR.Draw is 
+    unchanged</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([118327]&nbsp; ptcore ParticleEditor rmptfx 
+  exes)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added a trim corners option to ptxSprite to 
+    use the new hexagonal drawing technique to save pixel fill.</FONT> 
+    <LI><FONT face="Times New Roman" color=#0000ff>NOTE: Particle resource 
+    version number _AND_ interface version number have been bumped with this 
+    commit</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([118910]&nbsp; ParticleEditor rmptfx 
+  exes)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">Breaks Particle Resources</FONT></B> 
+    <LI><FONT face="Times New Roman">Interface version bumped to 3.29 </FONT>
+    <LI><FONT face="Times New Roman">Added a dynamic section to the interface 
+    for storage of game specific data. </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Currently supporting 8 flags (via bitset) 
+      within the ptxEffectRule </FONT>
+      <LI><FONT face="Times New Roman">Game level can set the names of these 
+      tick boxes displayed via: </FONT></LI></UL>
+    <LI><FONT 
+    face="Times New Roman">RMPTFXMGR.AddGameSpecificDataEffectRuleFlagString("GameSpecificFlag_01"); 
+    </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Programmer can get the state of the flag 
+      via ptxEffectRule: </FONT></LI></UL>
+    <LI><FONT face="Times New Roman">bool GetGameFlag(const unsigned bit)</FONT> 
+
+    <LI><FONT face="Times New Roman">This technology has been set up in a way to 
+    make it easy to add any type of gamespecific data</FONT> 
+<BR></LI></UL></LI></UL></BODY></HTML>

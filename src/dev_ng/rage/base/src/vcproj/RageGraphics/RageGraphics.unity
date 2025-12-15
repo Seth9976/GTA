@@ -1,0 +1,34 @@
+# Unity config file - v1.0 
+# - defines 'unity' compilation units for a project/solution.
+#
+# Top Tips
+#  Regex
+#   - Regexs can be of a form that include folders and exclude specific files / file patterns.
+#      - eg. ^(((\.*|\w:)\/)*)(ai|animation)\/(((?!exclusions_can\.|go_here\.).)*)(\.)(cpp|c)$
+#      - Interactive regexp help? :- http://www.rubular.com/
+#  Commands
+#   - In addition to regexs global exclusions are supported making it easy to see what is being excluded.
+#   - Ideally nothing should need to be excluded, too many exclusions will lead to a slow build.
+#   - Leave a comment why something is excluded.
+#   - Comment out 'set enabled' to disable the unity build.
+#  Design
+#   - Coupling related systems within each compilation unit can lead to better build speed.
+#   - Evenly balancing the number of matched files across each compilation is also good practice.
+# https://devstar.rockstargames.com/wiki/index.php/Unity_Build
+
+set enabled
+
+set exclude jcmarker.cpp jchuff.cpp jctrans.cpp jdcoefct.cpp jdcolor.cpp jdhuff.cpp jdmainct.cpp jdmaster.cpp jdphuff.cpp jdsample.cpp jdmerge.cpp jfdctfst.cpp jfdctint.cpp jfdctint.cpp jidctfst.cpp jidctint.cpp jquant2.cpp jidctred.cpp jmemmgr.cpp
+set exclude mesh.cpp xbstrip.cpp primitive.cpp
+set exclude indexbuffer_d3d.cpp texturexenon.cpp device_win32.cpp
+set exclude libedgegeomtool_partitioner.cpp libedgegeomtool_kcacheoptimizer.cpp device_gcm.cpp edge_callbacks.cpp edge_callbacks_gta4.cpp
+
+# compilation units ( unity files ) : unity_id, regexp, regexps_option
+winrt_files.winrt                       ^.*\.winrt\.(cpp|c)$                                                    i
+crmetadata_crskeleton                   ^(((\.*|\w:)\/)*)(crmetadata|crskeleton)\/(.*)(\.)(cpp|c)$              i
+edge                                    ^(((\.*|\w:)\/)*)(edge)\/(.*)(\.)(cpp|c)$                               i
+grblendshapes_grmodel_grprofile         ^(((\.*|\w:)\/)*)(grblendshapes|grmodel|grprofile)\/(.*)(\.)(cpp|c)$    i
+grcore                                  ^.*\/grcore\/.*(?<!.*\/gnmx\/.*)\.(cpp|c)$                              i
+input_jpeg_mesh                         ^(((\.*|\w:)\/)*)(input|jpeg|mesh)\/(.*)(\.)(cpp|c)$                    i
+output
+rmcore_shaderlib_spatialdata            ^(((\.*|\w:)\/)*)(rmcore|shaderlib|spatialdata)\/(.*)(\.)(cpp|c)$       i

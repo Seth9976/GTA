@@ -1,0 +1,33 @@
+Project DataSync
+
+IncludePath $(RAGE_DIR)\suite\src
+IncludePath $(RAGE_DIR)\base\src
+
+Files {
+	Folder DataSyncCore {
+		synchrules.cpp
+		synchrules.h
+		synchelements.cpp
+		synchelements.h
+		synchpresent.cpp
+		synchpresent.h
+		synchserialize.cpp
+		synchserialize.h
+		synchdebug.cpp
+		synchdebug.h
+		synchpriority.cpp
+		synchpriority.h
+		syncmovable.cpp
+		syncmovable.h
+		quantizers.cpp
+		quantizers.h
+	}
+	Folder DataSync {
+		netpresent.cpp
+		netpresent.h
+		synchobject.cpp
+		synchobject.h
+		synchmsg.cpp
+		synchmsg.h
+	}
+}

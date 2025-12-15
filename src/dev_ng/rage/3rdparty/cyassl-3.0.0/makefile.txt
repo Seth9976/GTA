@@ -1,0 +1,63 @@
+Project cyassl_rage
+
+#Define OPENSSL_EXTRA
+#Define CYASSL_RIPEMD
+Define CYASSL_SHA512
+Define NO_PSK
+Define CYASSL_GAME_BUILD
+#Define DEBUG_CYASSL
+
+IncludePath $(RAGE_DIR)\3rdParty\cyassl-3.0.0
+IncludePath $(RAGE_DIR)\3rdParty\cyassl-3.0.0\cyassl
+IncludePath $(RAGE_DIR)\3rdParty\cyassl-3.0.0\cyassl\openssl
+
+Files {
+	Folder ctaocrypt {
+		.\ctaocrypt\src\aes.c
+		.\ctaocrypt\src\arc4.c
+		.\ctaocrypt\src\asm.c
+		.\ctaocrypt\src\asn.c
+		.\ctaocrypt\src\blake2b.c
+		.\ctaocrypt\src\camellia.c
+		.\ctaocrypt\src\coding.c
+		.\ctaocrypt\src\compress.c
+		.\ctaocrypt\src\des3.c
+		.\ctaocrypt\src\dh.c
+		.\ctaocrypt\src\dsa.c
+		.\ctaocrypt\src\ecc.c
+		.\ctaocrypt\src\ecc_fp.c
+		.\ctaocrypt\src\error.c
+		.\ctaocrypt\src\fips.c
+		.\ctaocrypt\src\fips_test.c
+		.\ctaocrypt\src\hc128.c
+		.\ctaocrypt\src\hmac.c
+		.\ctaocrypt\src\integer.c
+		.\ctaocrypt\src\logging.c
+		.\ctaocrypt\src\md2.c
+		.\ctaocrypt\src\md4.c
+		.\ctaocrypt\src\md5.c
+		.\ctaocrypt\src\memory.c
+		.\ctaocrypt\src\misc.c
+		.\ctaocrypt\src\pkcs7.c
+		.\ctaocrypt\src\port.c
+		.\ctaocrypt\src\pwdbased.c
+		.\ctaocrypt\src\rabbit.c
+		.\ctaocrypt\src\random.c
+		.\ctaocrypt\src\ripemd.c
+		.\ctaocrypt\src\rsa.c
+		.\ctaocrypt\src\sha.c
+		.\ctaocrypt\src\sha256.c
+		.\ctaocrypt\src\sha512.c
+		.\ctaocrypt\src\tfm.c
+	}
+	Folder src {
+		.\src\crl.c
+		.\src\internal.c
+		.\src\io.c
+		.\src\keys.c
+		.\src\ocsp.c
+		.\src\sniffer.c
+		.\src\ssl.c
+		.\src\tls.c
+	}
+}

@@ -1,0 +1,585 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR227 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.2900.3059" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Michael Erickson<BR><B>Sent:</B> Thursday, May 10, 2007 4:48 
+PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> RAGE 
+- WR227 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P><FONT face="Times New Roman">RAGE users,</FONT> </P>
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the WR227 release of RAGE.&nbsp; 
+</FONT><BR><FONT face="Times New Roman" color=#000000>This list is intended to 
+capture changes that end-users of Rage should be aware of – e.g. changes to 
+</FONT><BR><FONT face="Times New Roman" color=#000000>API, functionality, module 
+structure, resource versions, command-lines, code semantics, supported external 
+tools,</FONT><FONT face="Times New Roman" color=#0000ff></FONT> <FONT 
+face="Times New Roman" color=#000000>etc.&nbsp; </FONT></P>
+<P><FONT 
+face="Times New Roman">_____________________________________________<BR></FONT><BR><B><FONT 
+face=Arial color=#0000ff>Miscellaneous</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([99446]&nbsp; sampleBuilder) QuickBuild 
+  gives a fast way of checking that the files you have checked out will build 
+  across all three<BR>platforms. It finds any projects that the files you have 
+  checked out are in and then builds then on xbox, win32 release<BR>and PS3. It 
+  doesn't perform any linking just compilation. </FONT>
+  <LI><FONT face="Times New Roman">([99448]&nbsp; sampleBuilder)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">QuickBuildCheck is a wrapper for a 
+    powershell quick code checking script.</FONT> 
+    <LI><FONT face="Times New Roman">CommitCheck is a batch file which runs a 
+    series of quick checks on your local machine so you can be more secure in 
+    that you won't break the build.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([99437]&nbsp; bin fx2cgtranslator) Add 
+  support for passing in uniforms, as parameters to technique shaders</FONT> 
+  <LI><FONT face="Times New Roman">([99522]&nbsp; system)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Add alternate entry point for passing SPURS 
+    context and job objects to SPU tasks.</FONT> 
+    <LI><FONT face="Times New Roman">#define PASS_SPURS_ARGS (1) before 
+    including task_spu.h into your job file.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([99582]&nbsp; qa) Checkheaders now supports 
+  checking a single file at a time. This makes it a big more manageable.</FONT> 
+  <LI><FONT face="Times New Roman">([99583]&nbsp; sampleBuilder) quickBuild can 
+  now take in a command line param -checkheaders and it will also run check 
+  headers on any modified files.</FONT> 
+  <LI><FONT face="Times New Roman">([99641]&nbsp; system)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added 
+      sysMemAllocator::SetQuitOnFailure(). This is a virtual function whose 
+      default behavior (i.e. if it is not implemented by a subclass) is to 
+      assert. </FONT>
+      <LI><FONT face="Times New Roman">The purpose of SetQuitOnFailure() is to 
+      control the behavior of an allocator in the face of an allocation failure. 
+      The default behavior is to Quitf(). This doesn't permit the calling code 
+      to attempt to recover, e.g. by freeing up memory elsewhere. </FONT>
+      <LI><FONT face="Times New Roman">Now, if QuitOnFailure is false, 
+      sysMemAllocator::Allocate() will return NULL on failure, but won't call 
+      Quitf(). </FONT>
+      <LI><FONT face="Times New Roman">Currently this is only implemented for 
+      sysMemSimpleAllocator.</FONT> 
+      <LI><FONT face="Times New Roman">The default behavior of 
+      sysMemSimpleAllocator remains unchanged, i.e. Quitf() on failure.</FONT> 
+      </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([99640]&nbsp; sampleBuilder)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">CommitCheck.bat - added lots of 
+    documentation to allow for easy customization of what it does. </FONT>
+    <LI><FONT face="Times New Roman">CommitFullCheck.bat - script which runs 
+    more in depth tests before commiting ( currently runs checkheaders as well ) 
+    </FONT>
+    <LI><FONT face="Times New Roman">quickBuild.ps1 - added checkheaders option 
+    which runs checkheaders on changed files.</FONT> 
+    <LI><FONT face="Times New Roman">samplesHTABuilder.proj - added targets for 
+    runing p4v and p4win.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([99069]&nbsp; mesh)</FONT><FONT 
+  face="Times New Roman" color=#000000></FONT> <FONT 
+  face="Times New Roman">Added support to use Edge Geom's 'K Cache Reorder' 
+  vertex cache optimiser. It works, but I haven't yet had a chance to do any 
+  performace timings. It is therefore currently #ifdefed out. Set KCACHEREORDER 
+  to (1) in mesh/material.cpp to enable it.</FONT> <BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Tools</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">(98976]&nbsp; rageGTABuilder 
+  rageUsefulCSharpToolClasses)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added a new rageNXN.GetLatest override 
+      that takes in a boolean parameter indicating whether you want to see those 
+      pesky AB prompt dialogs or not. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">BUGS FIXED</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">After the move to ragesecure, AB prompts 
+      started appearing. Using the new rageNXN.GetLatest function.</FONT> 
+      <BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>ATL</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([99527]&nbsp; atl)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added atFixedBitSet resource c'tor. </FONT>
+    <LI><FONT face="Times New Roman">Made atBitSet resource c'tor explicit. 
+    </FONT><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Graphics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([99103]&nbsp; grpostfx grshadowmap)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added to postfx.cpp some brackets to 
+    restrict high-precision alpha blending on the case where HDR rendering is 
+    switched on.</FONT> 
+    <LI><FONT face="Times New Roman">Added to cascadedshadowmap.cpp the half 
+    pixel offset so that all shadow map fetches happen from 0.0 following the 
+    OpenGL convention. </FONT>
+    <LI><FONT face="Times New Roman">Added an edge filter to the blur kernel so 
+    that the expensive texture fetches only happen on an edge. This was about a 
+    0.5ms improvement. Need to look up the new HLSL keywords to speed up 
+    predication and conditions tomorrow.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([99101]&nbsp; grshadowmap) Added a size 
+  calculation for the blurred depth buffer.</FONT> 
+  <LI><FONT face="Times New Roman">([99080]&nbsp; grcore grshadowmap shaderlib 
+  sample_simpleworld)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">This is an update on cascaded shadow maps. 
+    This code can track now the top, right and left plane of each light view 
+    frustum in the vertex or pixel shader and jump into the previous or next map 
+    depending on the result. To do this it takes three dot products and three 
+    subtractions. Then there are three more additions and four conditionals in 
+    rage_blendshadows.fxh. This shader is still not optimized so far ... </FONT>
+    <LI><FONT face="Times New Roman">Additionally this commit adds modified 
+    patch functions for the PS3 developed by Andrzej Madajczyk from 
+    North.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([99133]&nbsp; shaderlib)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added soft particles function library, 
+    which uses </FONT>
+    <LI><FONT face="Times New Roman">vpos - to get exact lookup into depth 
+    texture thus getting rid of artifacts<BR>optimized expressinon 
+    </FONT><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>RAG and Bank</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([99078]&nbsp; rag)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">USER INTERFACE CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added "Sort Bank View" option to File 
+      -&gt; Preferences. Checking it will sort the items in all Bank Views 
+      alphabetically. Unchecking it allows new items to be added to the Bank 
+      View at the end, and the next time Rag is started everything will appear 
+      in the order they are added. Default is unchecked. </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Added BankTreeView.Sort property</FONT> 
+      </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([99063]&nbsp; sample_bank bank rag 
+  Properties Resources)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added user-defined output message windows. 
+    See base/src/bank/bkmgr.h and base/samples/sample_bank/sample_widgets.cpp 
+    for usage information. </FONT>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added bkManager::CreateOutputWindow 
+      function </FONT>
+      <LI><FONT face="Times New Roman">Added MainWindow.CreateOutputWindow 
+      functions </FONT>
+      <LI><FONT face="Times New Roman">Changed MainWindow.MultiColorTextBox 
+      class to MainWindow.MultiColorInfo and changed Name property to 
+      CommandLine. </FONT>
+      <LI><FONT face="Times New Roman">Changed MainWindow.MultiColorTextBoxes to 
+      MainWindow.MultiColorOutputInfo </FONT>
+      <LI><FONT face="Times New Roman">Added MainWindow.OutputTextBoxInfo class 
+      </FONT></LI></UL>
+    <LI><B><FONT face="Times New Roman">MISC</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Changed the format of the MainWindow 
+      section in the .raglayout file to store more information regarding the 
+      various output windows. Still able to read old format.</FONT> 
+    <BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Scripting</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([99209]&nbsp; script) Added support for 
+  script function WaitUnpaused(int i) to allow scripts to wait but not count 
+  time when the game is paused. Game must call scrThread::SetIsPaused(bool b) 
+  when the pause state changes. </FONT><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>AI</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([99066]&nbsp; ainav ainavigation)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated change #98837 from RDR2 branch: 
+    </FONT>
+    <LI><FONT face="Times New Roman">Extended navPathObject with a class 
+    identification system. This is similar to what's used for the navSpace class 
+    hierarchy, using a u16 in a way so you can quickly do proper "is a" queries 
+    without limiting the number of subclasses to 16. </FONT>
+    <LI><FONT face="Times New Roman">I also changed navPathObject::m_ManagerSlot 
+    to be a u16 instead of an int, so that there is no memory increase from the 
+    new class identification variable. Before, -1 was used to indicate an 
+    invalid slot, which I changed to 0xffff, partly to not waste a full bit and 
+    partly to avoid unnecessary sign extension instructions being generated. 
+    </FONT>
+    <LI><FONT face="Times New Roman">By the way, one reason why type 
+    identification is important for navPathObject is that users would typically 
+    need it to make AI actors actually use the objects after they have been 
+    added to navigation paths, as virtual functions wouldn't be suitable in that 
+    case. </FONT>
+    <LI><B><FONT face="Times New Roman">API changes:</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">The constructors of navPathObject, 
+      navPropBase, and navPropInst now take a class identification parameter. 
+      This is optional for now, but will probably be required in the future for 
+      navPathObject and navPropBase (which must be subclassed to be used). 
+      </FONT>
+      <LI><FONT face="Times New Roman">Added functions IsA(), IsExactlyA(), 
+      GetClassIdBits(), and SetClassIdBits() to navPathObject. </FONT>
+      <LI><FONT face="Times New Roman">Renamed GetId() in navPathObject to 
+      GetInstanceId(), to match how the private member variable m_Id was 
+      renamed. The reason for the renaming is to make the distinction between 
+      instance and class identification more clear. However, I kept the old 
+      GetId() accessor too, so existing code should continue to compile and work 
+      like before. </FONT>
+      <LI><FONT face="Times New Roman">The number of spatial hash slots in 
+      navPathObjectManager is now limited to 65534 or so. </FONT>
+      <LI><FONT face="Times New Roman">A namespace navPathObjectClassId was 
+      added, containing identification values for the RAGE subclasses of 
+      navPathObject.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([99238]&nbsp; ainav ainavigation)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated change #99236 from RDR2 branch: 
+    </FONT>
+    <LI><FONT face="Times New Roman">Added an option to draw all static links to 
+    path objects.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([99274]&nbsp; ainav)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated change #99267 from RDR2 branch: 
+    </FONT>
+    <LI><FONT face="Times New Roman">Added an option to draw the "reserved 
+    space" volumes of path objects.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([99661]&nbsp; ainavigationbuild)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated change #99303 from RDR2 branch: 
+    </FONT>
+    <LI><FONT face="Times New Roman">Added a virtual function to 
+    navBuildSourceEntityLevel which gets called after the initial load of level 
+    data, but before the path objects are expected to be fully set up. 
+    </FONT></LI></UL>
+  <LI><FONT face="Times New Roman">([99662]&nbsp; ainav ainavigation 
+  ainavigationbuild)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated change #99460 from RDR2 branch: 
+    </FONT>
+    <LI><FONT face="Times New Roman">Added a class 
+    navPathObjectStaticExtraInstanceData. navPathObjectStaticInstanceData now 
+    has an optional pointer to these objects. If present, they can contain 
+    additional precomputed data about static path object instances. Before, the 
+    only static data was for links between the navigation space and the path 
+    objects. </FONT>
+    <LI><FONT face="Times New Roman">Added a virtual function to navPathObject, 
+    which optionally can create a subclassed object of 
+    navPathObjectStaticExtraInstanceData. It is called by the nav mesh builder, 
+    and if it returns an object its data will get saved out in the 
+    'navobj_*.xml' files. </FONT>
+    <LI><FONT face="Times New Roman">Switched a few classes related to static 
+    path object data away from using PAR_PARSABLE and deriving from datBase, in 
+    favor of non-virtual PAR_SIMPLE_PARSABLEs. </FONT>
+    <LI><FONT face="Times New Roman">Added an accessor to navLevelGridWorld for 
+    getting to its navPathObjectStaticInstanceDataSetMapped object, if any. 
+    </FONT>
+    <LI><B><FONT face="Times New Roman">Increased the resource version for AI 
+    navigation data.</FONT></B> <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Resourcing / Paging / Streaming</FONT><FONT 
+face="Times New Roman" color=#0000ff></FONT> </B>
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([98995]&nbsp; rorc)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>INTEGRATED CHANGESET 
+    </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/98994?ac=10"><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>98994</FONT></U></B></A><B><U></U></B><U></U><U></U> 
+    <LI><U><FONT face="Times New Roman" color=#000000>Change 98994 by 
+    mkrehan@SANW-MKREHAN on 2007/05/03 12:03:33</FONT></U> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added support in rorc for 
+      individual textures. Rorc now detects files with a .dds extension and 
+      creates a grcTexture resource with a #tx extension.</FONT> 
+    <BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Networking</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([99039]&nbsp; net)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Heavy rework of how connections handle 
+    receipt of frames. The code is quite a bit simpler. </FONT>
+    <LI><FONT face="Times New Roman">Reworked how connections handle events. 
+    Each connection now has a pointer to an event queue to which it queues 
+    events. The event queue is owned by the connection manager. </FONT>
+    <LI><FONT face="Times New Roman">Thus, all connections queue events to the 
+    same queue.</FONT> 
+    <LI><FONT face="Times New Roman">This is much more efficient than the old 
+    way where each connection had its own queue and the connection manager 
+    needed to iterate over all connections to retrieve their events.</FONT> 
+  </LI></UL>
+  <LI><FONT face="Times New Roman">([99038]&nbsp; net)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Added netEventQueue which is used 
+      internally by netConnection and netConnectionManager.</FONT> 
+  </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([99286]&nbsp; rline)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Prefixed all debug output with 
+    [rline:GS].</FONT> 
+    <LI><FONT face="Times New Roman">Added STATE_NP_WAIT_FOR_ONLINE. This is the 
+    state in which gamespy waits if it's service checks have succeeded, but it 
+    still needs to authenticate with NP.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([99037]&nbsp; net)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman">Removed NET_SEND_UNORDERED. Unorderd 
+      frames are no longer supported.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([99283]&nbsp; sample_snet) "Host Online" and 
+  "Search Online" are now always enabled. Is the user is not online when 
+  selected the sign-in UI will be presented.</FONT> 
+  <LI><FONT face="Times New Roman">([99285]&nbsp; rline)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Changed prefix for debug output to 
+    [rline:np] </FONT>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added rlNp::IsOnline() - returns true if 
+      the console is connected and the user is logged in to NP.</FONT> 
+    </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([99368]&nbsp; net RageNet)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Factored netBandwidthRecorder into its own 
+    file for clarity. </FONT>
+    <LI><FONT face="Times New Roman">Optimized packing of packets in the 
+    connection manager. Packets may now contain data from multiple connections 
+    if those connections have the same destination address. </FONT>
+    <LI><FONT face="Times New Roman">This can significantly reduce bandwidth 
+    usage by reducing the number of packets sent and the associated overhead per 
+    packet. </FONT>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Added netPacketRecorder::Update(). 
+</FONT>
+      <LI><FONT face="Times New Roman">Added 
+      netConnectionManager::RegisterChannelPacketRecorder()/UnregisterChannelPacketRecorder(). 
+      </FONT>
+      <LI><FONT face="Times New Roman">Packet recorders can be registered per 
+      channel and will be notified of every bundle sent/received on every 
+      connection over the channel on which they're registered. </FONT>
+      <LI><FONT face="Times New Roman">This permits, for example, collecting 
+      bandwidth statistics per channel, further encouraging segregation of 
+      network data into different channels. </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([99538]&nbsp; net)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Implemented an optimization such that when 
+    a packet is received it resets the timeout timers on all connections that 
+    are connected to the same sender. </FONT>
+    <LI><FONT face="Times New Roman">Implemented the same optimization for 
+    keepalives, i.e. when a frame is sent on a connection it resets the 
+    keepalive timers on all connections that are connected to the same 
+    destination. </FONT>
+    <LI><FONT face="Times New Roman">These optimizations should reduce the 
+    number of keepalives sent on channels with little traffic. </FONT>
+    <LI><FONT face="Times New Roman">Optimized searching for connections by 
+    channel id.<BR></FONT><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Audio</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([99667]&nbsp; audrave rave)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added audwavelib project to this solution, 
+    and referenced it in the rave project, because I was tired of seeing this 
+    build error. </FONT>
+    <UL>
+      <LI><B><FONT face="Times New Roman">BEST PRACTICE</FONT></B><FONT 
+      face="Times New Roman"> </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman">It's never a good idea to rely on 
+        another solution to build your DLL for you, unless the DLL is put in a 
+        common place (rage/base/bin or rage/tools/base/exes, for example) and 
+        added to Perforce. Therefore, always include all dependent project(s) in 
+        your solution, and add the project(s) as references, rather than 
+        referencing a DLL that may or may not be where you say it is.</FONT> 
+        </LI></UL></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([99619]&nbsp; audwaveslotbuilder) A 
+  long-overdue update that was never integrated across from dev_north_gta, which 
+  correctly sizes streaming wave slots. These slots are now sized by (2 x 
+  streamingBlockBytes) + maxHeaderSize, instead of (3 x streamingBlockBytes) + 
+  (4 x maxHeaderSize). As a result this will save around a 3rd of the current 
+  memory allocation for streams. This saving will be achieved on the first 
+  successful wave build after updating your build pipeline. </FONT><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([99113]&nbsp; phbullet physics)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added a new tunable value to the physics, 
+    the "minimum concave thickness". A project should not to make any two-sided 
+    walls thinner than this distance, which is 10 cm by default. This seems a 
+    little fragile to me, but it solves a problem I've been looking at in GTA. 
+    If a project doesn't want to use it, they can set it to a large value to 
+    effectively disable it. </FONT>
+    <LI><FONT face="Times New Roman">The idea is, when moving at high speeds, we 
+    start disabling collision with concave polygons that face away from the 
+    direction of motion. So, it is a kind of cheap CCD. However, I think we will 
+    actually still need this even when we enable CCD for world 
+    collisions.</FONT> 
+    <LI><FONT face="Times New Roman">This feature is important when there is a 
+    very thin two-sided wall. We need to prevent collisions with the far side of 
+    the wall from being detected when we move fast enough to reach it in one 
+    frame.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([99195]&nbsp; pheffects)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">API ADDITION</FONT></B><FONT 
+    face="Times New Roman"></FONT> 
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>provide abillity to disable 
+      environmental cloth updates</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([99276]&nbsp; fragment) Add 
+  "restore computed CG" button to fragment tuning</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([99281]&nbsp; fragment)</FONT> 
+
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>INTEGRATED CHANGESET 
+    </FONT></B><A 
+    href="http://10.0.16.75:8080/@md=d&amp;cd=//&amp;c=7FM@/99093?ac=10"><B></B><B><U><FONT 
+    face="Times New Roman" 
+    color=#0000ff>99093</FONT></U></B><B></B></A><B></B><B><U></U></B><U></U><U></U> 
+
+    <UL>
+      <LI><U><FONT face="Times New Roman" color=#000000>Change 99093 by 
+      jgierach@JGIER2 on 2007/05/03 19:07:21</FONT></U> 
+      <UL>
+        <LI><FONT face="Times New Roman" color=#000000>added ability to set a 
+        client specific placement new override to the fragType class.</FONT> 
+        <LI><FONT face="Times New Roman" color=#000000>also added a client 
+        specific classID member variable, which will be used to determine the 
+        correct placement new contructor.</FONT> </LI></UL></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([99423]&nbsp; sample_physics phbullet 
+  physics)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Integrated Erwin's latest changes to the 
+    GJK pair detector. Erwin demonstrated for me some penetration cases it 
+    fixes. This brings it in parity with the SPU version. </FONT>
+    <LI><FONT face="Times New Roman">Also added a "num deep penetrations" widget 
+    display.</FONT> 
+    <LI><FONT face="Times New Roman">In the "bullet house" demo world, I had to 
+    make the roof rails slightly heavier to keep the roof from collapsing for 
+    some reason with this change. That could be bad, but it could also mean that 
+    the roof was being help up by a bug before.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([99689]&nbsp; pharticulated) Renamed 
+  articulated body's HandleJointLimitsWithTorques to EnforceSoftJointLimits, and 
+  removed articulated collider's vague and unneeded EnforceJointLimits </FONT>
+  <LI><FONT face="Times New Roman">([99690]&nbsp; physics) Added tracking of the 
+  last known centroid offset, the final missing ingredient in determining what 
+  has changed if/when you get an assert about an object having been moved 
+  without the level being informed.</FONT> 
+  <LI><FONT face="Times New Roman">([99618]&nbsp; physics) Added EKG timers to 
+  measure the cost of instance callbacks, and simulator widgets to disable 
+  them.</FONT> 
+  <LI><FONT face="Times New Roman">([99762]&nbsp; physics)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Removed ShouldComputeImpacts 
+    callbacks.</FONT> 
+    <LI><FONT face="Times New Roman">Added PreComputeAllImpacts and 
+    PreApplyAllImpacts. This gives the project the ability to get a single 
+    notification of all the contacts within an island. That is particularly 
+    useful if they find they need to spend a lot of time in PreApplyImpacts or 
+    PreComputeImpacts trying not to process the same contact twice.</FONT> 
+    <BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Animation</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([99221]&nbsp; cranimation)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Changes to memory allocation system inside 
+    packed animations. </FONT>
+    <LI><FONT face="Times New Roman">Instead of a single packed buffer, into 
+    which all blocks are contiguously packed, each block is now packed into its 
+    own buffer. This results in more waste, but means that the maximum 
+    allocation size is the same as the maximum block size (usually 64k), 
+    regardless of the length of the animation/number of blocks. </FONT>
+    <LI><FONT face="Times New Roman">Removed packed block pointer, size. Added 
+    packed flag to animation header. Resourcing layout unchanged. Animation 
+    version unchanged. No explicit pointer is retained to per block packed 
+    buffers as crAnimBlock for each block always resides at start of contiguous 
+    block allocation. Size of allocation can be found in 
+    crAnimBlock::m_BlockSize. crAnimTracks are now allocated outside of packed 
+    buffer space (increasing fragmentation). Track, Block and Track Chunk 
+    pointer array space are also outside packed buffers. Packed block 
+    allocations contain blocks, block chunk pointer array space, chunks and all 
+    channels and associated data contained within them. </FONT>
+    <LI><FONT face="Times New Roman">Benefit only seen in animations with more 
+    than one block. This also means benefit will only be seen with version 7 
+    animations (which have been exported with resonable frames per chunk values, 
+    or have been exported with a valid and sensible the maximum block size 
+    parameter). Older animations will continue to place the entire animation in 
+    a single block, resulting in a potentially large single allocation. </FONT>
+    <LI><FONT face="Times New Roman">Large temporary allocations will be seen at 
+    resourcing time (not on resource heap), final resourced allocations and 
+    those at runtime will all be &lt;= maximum block size. </FONT>
+    <LI><FONT face="Times New Roman">Warning: Not fully tested yet. Have tried 
+    only limited tests on basic animation playback, tools and resource 
+    generation only. </FONT>
+    <LI><FONT face="Times New Roman">Requested as high priority task by Adam 
+    Fowler, R*North.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([99057]&nbsp; cranimation)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added accessor to reference count value on 
+    crAnimation. </FONT>
+    <LI><FONT face="Times New Roman">Requested by Tom Shepherd R*SD. </FONT>
+    <LI><B><FONT face="Times New Roman">API CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">crAnimation::GetRef() [ADDED]</FONT> 
+    </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([99570]&nbsp; crmotiontree) Added combining 
+  filters to filter pushdown code. Allows multiple filters to be collapsed to a 
+  single leaf node (often occurs in project code when overall lod filter is 
+  combined with a partial body filter). Produced good performance gains in test 
+  cases. </FONT><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Particles</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([99175]&nbsp; rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Disabled "Stop Updating" for finite effects 
+    </FONT>
+    <LI><FONT face="Times New Roman">these effects were causing performance 
+    spikes when reappearing on screen (and they would never go away) </FONT>
+    <LI><FONT face="Times New Roman">gunshots and other finite effects all try 
+    to "catch up" the frame they become visible -because they'd been tuned to be 
+    update culled. </FONT>
+    <LI><FONT face="Times New Roman">it is better to let finite effects play 
+    out, maintaining constant performance and freeing up particles/instances 
+    sooner. </FONT>
+    <LI><FONT face="Times New Roman">Infinite effects can still update cull -it 
+    is assumed that they will continue where they left off. (smoke plumes, water 
+    fountains etcà) </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">(I'm considering making this default 
+      behavior -removing the "Stop Updating" tick box from the interface) -for a 
+      later discussion.</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman">([99544]&nbsp; rmptfx) FindPtxDeps.py now 
+  find all the textures used by any models referenced in the fxlist, and copies 
+  them into the ..\modeltex directory. It also adds these textures to the 
+  texlist</FONT> 
+  <LI><FONT face="Times New Roman">([99564]&nbsp; rmptfx)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">Resource version numbers have 
+    changed</FONT></B><FONT face="Times New Roman"> </FONT>
+    <LI><FONT face="Times New Roman">Added some helper objects to 
+    ResourcedFxList that would set the texture dictionary to the m_Textures 
+    dictionary before calling the resource constructor for m_Models, then unset 
+    it afterwards.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">([99701]&nbsp; sample_rmptfx rmptfx)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added collision modifiers allowing for 
+    collision to affect GPU particles in a generic way. </FONT>
+    <LI><FONT face="Times New Roman">Add dual phase shader for rain. </FONT>
+    <LI><FONT face="Times New Roman">Add setting double textures </FONT>
+    <LI><FONT face="Times New Roman">Added selection of tehniques in shader 
+    </FONT>
+    <LI><FONT face="Times New Roman">Added Rain animation start on collision 
+    using life collision modifiers.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman">(rage submit: [99615]&nbsp; ParticleEditor 
+  exes)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Added CurrCellDirtyStateChanged and 
+    CellValueChanged events for the ptx keyframe list to match the emitter 
+    keyframe list (so that evolution blend mode changes get saved) 
+  </FONT></LI></UL></LI></UL></BODY></HTML>

@@ -1,0 +1,90 @@
+﻿<local:RsWindow x:Class="RSG.Editor.Controls.RsMessageBoxWindow"
+                xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:ext="clr-namespace:RSG.Editor.Controls.Extensions"
+                xmlns:local="clr-namespace:RSG.Editor.Controls"
+                xmlns:res="clr-namespace:RSG.Editor.Controls.Resources"
+                Width="600"
+                Height="200"
+                MaxHeight="800"
+                DontDelayGlow="True"
+                ResizeMode="NoResize"
+                SizeToContent="WidthAndHeight"
+                SnapsToDevicePixels="True"
+                SupportCoerceTitle="False"
+                TextOptions.TextFormattingMode="Display"
+                WindowStartupLocation="CenterOwner"
+                x:ClassModifier="internal">
+
+    <Grid Grid.IsSharedSizeScope="True">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <DockPanel Margin="4,0,0,0"
+                   HorizontalAlignment="Stretch"
+                   VerticalAlignment="Stretch">
+            <Image Name="MessageIcon"
+                   Width="32"
+                   Height="32"
+                   Margin="25,15,0,0"
+                   VerticalAlignment="Top" />
+            <DockPanel HorizontalAlignment="Stretch"
+                       VerticalAlignment="Center">
+                <CheckBox Margin="8,0,0,0"
+                          Content="{x:Static res:MessageBoxResources.DontShowMessage}"
+                          DockPanel.Dock="Bottom"
+                          Visibility="Collapsed" />
+                <ScrollViewer Margin="8,15,0,17"
+                              Background="{ext:ThemeResource WindowBackgroundKey}"
+                              DockPanel.Dock="Top"
+                              HorizontalScrollBarVisibility="Disabled"
+                              Padding="0"
+                              VerticalScrollBarVisibility="Auto">
+                    <TextBlock Name="TextMessage"
+                               MaxWidth="550"
+                               Margin="0,0,100,0"
+                               TextWrapping="Wrap" />
+                </ScrollViewer>
+            </DockPanel>
+        </DockPanel>
+
+        <Grid Grid.Row="1">
+            <ItemsControl Name="ButtonList"
+                          Grid.Row="1"
+                          Focusable="False"
+                          Margin="84,12,0,11"
+                          HorizontalAlignment="Right"
+                          HorizontalContentAlignment="Right">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"
+                                                  SharedSizeGroup="ButtonWidth" />
+                            </Grid.ColumnDefinitions>
+                            <Button Width="Auto"
+                                    Height="Auto"
+                                    MinWidth="87"
+                                    Margin="0,0,8,0"
+                                    Loaded="OnButtonLoaded"
+                                    Click="OnButtonPressed"
+                                    Content="{Binding Content}"
+                                    IsCancel="{Binding IsCancel}"
+                                    IsDefault="{Binding IsDefault}"
+                                    Padding="25,2,25,3"/>
+                        </Grid>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </Grid>
+
+
+    </Grid>
+</local:RsWindow>

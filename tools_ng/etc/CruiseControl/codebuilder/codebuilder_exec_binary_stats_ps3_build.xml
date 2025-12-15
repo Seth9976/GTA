@@ -1,0 +1,9 @@
+<cb:scope xmlns:cb="urn:ccnet.config.builder">
+	
+  <exec
+	executable="cmd.exe"          
+	buildArgs="/C ruby $(scripts_dir)\binary_stats.rb --show_symbol_deltas --mods=$(artifacts_dir)\modifications.xml --1stbinary=$(artifacts_dir)\builds\mapfiles\previous\game_$(platform_type)_$(build_config)_snc.self --2ndbinary=$(artifacts_dir)\builds\mapfiles\built\game_$(platform_type)_$(build_config)_snc.self --disassembler='$(SCE_PS3_ROOT)\host-win32\sn\bin\ps3bin.exe'"
+	description="Run stats on executable"
+	abortOnFail="false"/> 
+
+</cb:scope>

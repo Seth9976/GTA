@@ -1,0 +1,29 @@
+HKCR
+{
+	RockstarGames.RockstarShellFolder.1 = s 'Rockstar Games'
+	{
+		CLSID = s '{03AA3F77-3ECB-49E7-B451-8B0167D2DC0E}'
+	}
+	RockstarGames.RockstarShellFolder = s 'Rockstar Games'
+	{
+		CLSID = s '{03AA3F77-3ECB-49E7-B451-8B0167D2DC0E}'
+	}
+	NoRemove CLSID
+	{
+		ForceRemove {03AA3F77-3ECB-49E7-B451-8B0167D2DC0E} = s 'Rockstar Games'
+		{
+			DefaultIcon = s '%MODULE%,-203'
+			ForceRemove Programmable
+			InprocServer32 = s '%MODULE%'
+			{
+				val ThreadingModel = s 'Apartment'
+			}
+			TypeLib = s '{77613898-4E2F-457B-AC05-BA84678B55A1}'
+			Version = s '1.0'
+
+			ShellFolder
+			{
+			}
+		}
+	}
+}

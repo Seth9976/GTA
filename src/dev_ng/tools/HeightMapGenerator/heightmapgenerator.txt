@@ -1,0 +1,51 @@
+rem set XPROJ=%RAGE_DIR%\base\src %RAGE_DIR%\suite\src %RAGE_DIR%\script\src %RAGE_DIR%\framework\src
+set XPROJ=%RAGE_DIR%\base\src %RAGE_DIR%\suite\src %RAGE_DIR%\script\src %RAGE_DIR%\framework\src %RAGE_DIR%\naturalmotion\src %RAGE_DIR%\framework\tools\src\cli
+set XPROJ=%XPROJ% %RAGE_DIR%\stlport\STLport-5.0RC5\src
+set XPROJ=%XPROJ% ..\..\game
+set TESTERS=heightmapgenerator
+set FILES=config.h config.cpp exportcollision.h exportcollision.cpp exportcollisionvehicles.h exportcollisionvehicles.cpp main.cpp materialinterface.cpp materialinterface.h navmeshgenapp.h navmeshgenapp.cpp heightmapgenerator.h heightmapgenerator.cpp
+set PARSE=config
+
+rem set XBOX_TITLE_ID=54540840
+rem set XBOX_SPA_PATH=..\..\..\..\xlast\Fuzzy.spa
+set FORCE_INCLUDE=;..\..\game\basetypes.h;..\..\game\game_config.h
+set OUTPUT_NAME_PATTERN=$(RS_BUILDBRANCH)/heightmapgenerator_PLATFORM_CONFIG.EXT
+
+rem ===========================================================================
+rem Rage libraries
+rem ===========================================================================
+set LIBS_AUDIO=%RAGE_DIR%/base/src/vcproj/RageAudio/RageAudio.vcproj
+set LIBS_CORE=%RAGE_DIR%/base/src/vcproj/RageCore/RageCore.vcproj stlport
+set LIBS_CREATURE=%RAGE_DIR%/base/src/vcproj/RageCreature/RageCreature.vcproj 
+set LIBS_CREATURE=%LIBS_CREATURE% %RAGE_DIR%/suite/src/vcproj/RageSuiteCreature/RageSuiteCreature.vcproj 
+set LIBS_GFX=%RAGE_DIR%/base/src/vcproj/RageGraphics/RageGraphics.vcproj 
+set LIBS_NETWORK=%RAGE_DIR%/base/src/vcproj/RageNet/RageNet.vcproj 
+set LIBS_NM=%RAGE_DIR%/naturalmotion/vcproj/NaturalMotion/NaturalMotion.vcproj
+set LIBS_PHYSICS=%RAGE_DIR%/base/src/vcproj/RagePhysics/RagePhysics.vcproj
+set LIBS_SCRIPTING=%RAGE_DIR%/script/src/vcproj/RageScript/RageScript.vcproj
+set LIBS_FRAMEWORK=%RAGE_DIR%/framework/src/vcproj/RageFramework/RageFramework.vcproj
+set LIBS_SCALEFORM=%RAGE_DIR%/scaleform/src/vcproj/ScaleformGfx/ScaleformGfx.vcproj
+set LIBS_NAVGEN=%RAGE_DIR%/framework/tools/src/cli/fwnavgen/fwnavgen.vcproj
+set LIBS_RAGE=%LIBS_AUDIO% %LIBS_CORE% %LIBS_CREATURE% %LIBS_GFX% %LIBS_NETWORK% %LIBS_NM% %LIBS_PHYSICS% %LIBS_SCRIPTING% %LIBS_FRAMEWORK% %LIBS_SCALEFORM% %LIBS_NAVGEN%
+
+rem ===========================================================================
+rem Game libraries
+rem ===========================================================================
+set GAME_LIBS=..\..\game\VS_Project1_lib\game1_lib.vcproj
+set GAME_LIBS=%GAME_LIBS% ..\..\game\VS_Project2_lib\game2_lib.vsproj
+set GAME_LIBS=%GAME_LIBS% ..\..\game\VS_Project3_lib\game3_lib.vsproj
+set GAME_LIBS=%GAME_LIBS% ..\..\game\VS_Project4_lib\game4_lib.vsproj
+set GAME_LIBS=%GAME_LIBS% ..\..\game\VS_Project_network\network.vcproj
+set GAME_LIBS=%GAME_LIBS% ..\..\game\shader_source\VS_Project\shaders.vcproj
+set GAME_LIBS=%GAME_LIBS% ..\..\game\VS_Project\RageMisc\RageMisc.vcproj
+
+rem ===========================================================================
+rem Game specifics
+rem ==========================================================================
+
+set LIBS=%GAME_LIBS% %LIBS_RAGE% 
+
+set IGNORE_GUIDS=757D18DA-B1EA-414D-A19D-BC584734BB48
+
+set XPROJ=%RAGE_DIR%\base\src %RAGE_DIR%\suite\src %RAGE_DIR%\script\src %RAGE_DIR%\framework\src %RAGE_DIR%\naturalmotion\src %RAGE_DIR%\naturalmotion\include %RAGE_DIR%\framework\tools\src\cli
+set XPROJ=%XPROJ% %RAGE_DIR%\stlport\STLport-5.0RC5\src

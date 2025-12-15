@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<hibernate-mapping assembly="RSG.Statistics.Domain" namespace="RSG.Statistics.Domain.Entities.GameAssets" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="Archetype" abstract="true" discriminator-value="x">
+    <!-- DomainEntityBase Properties -->
+    <id name="Id" generator="native" />
+    <discriminator column="SubType" type="Char" />
+    <property name="CreatedOn" not-null="true" />
+
+    <!-- GameAssetBase Properties -->
+    <property name="ModifiedOn" not-null="true" />
+    <property name="Name" not-null="false" />
+    <property name="Identifier" not-null="true" index="identifier_idx" />
+
+    <!-- Sub classes -->
+    <subclass name="DrawableArchetype" discriminator-value="d" />
+    <subclass name="FragmentArchetype" discriminator-value="f" />
+    <subclass name="InteriorArchetype" discriminator-value="i" />
+    <subclass name="StatedAnimArchetype" discriminator-value="a" />
+  </class>
+</hibernate-mapping>

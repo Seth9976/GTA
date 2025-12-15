@@ -1,0 +1,20 @@
+<cb:scope xmlns:cb="urn:ccnet.config.builder">
+	<cb:include href="$(RS_TOOLSCONFIG)\CruiseControl\perftester\perftester_base_defs.xml"/>
+
+	<cb:scope 	platform  		="ps3"
+			platform_short       	="ps3"
+			ip                   	="$(perftester_ip_ps3)"
+			ip_log_file          	="$(perftester_ip_log_file_ps3)"
+			publishers_file       	="$(game_include_dir)\$(function)\$(function)_publishers$(dev_blanking_underbar).xml"
+			source_control_file   	="$(game_include_dir)\$(function)\$(function)_source_control.xml"			
+			tasks_file            	="$(game_include_dir)\$(function)\$(function)_$(platform)_tasks.xml"
+			errorsarenotfail	= ""
+			build_name		= "psn_bankrelease"
+			queue_priority		="4"
+			level			="$(main_level)">
+			
+		<cb:include href="$(game_include_dir)\$(function)\$(function)_one_level_smokes.xml"/>				
+		<cb:include href="$(game_include_dir)\$(function)\$(function)_emailer.xml"/>
+
+	</cb:scope>
+</cb:scope>

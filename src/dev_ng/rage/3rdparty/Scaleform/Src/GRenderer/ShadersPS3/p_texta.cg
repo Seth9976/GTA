@@ -1,0 +1,13 @@
+void main (
+    uniform sampler2D   tex,
+    uniform float4      cadd,
+    uniform float4      cmul,
+
+    float4          color : COLOR,
+    float2          tc0 : TEXCOORD0,
+
+    out float4      ocolor : COLOR)
+{
+    ocolor = (color.gbar * cmul + cadd);
+    ocolor.a *= tex2D (tex, tc0).a;
+}

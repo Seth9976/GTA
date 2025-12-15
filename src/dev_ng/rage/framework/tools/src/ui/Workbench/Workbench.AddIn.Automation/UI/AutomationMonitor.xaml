@@ -1,0 +1,629 @@
+﻿<layout:ToolWindowBase x:Class="Workbench.AddIn.Automation.UI.AutomationMonitor"
+                       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                       xmlns:controls="clr-namespace:RSG.Base.Windows.Controls;assembly=RSG.Base.Windows"
+                       xmlns:converters="clr-namespace:RSG.Base.Windows.Converters;assembly=RSG.Base.Windows"
+                       xmlns:layout="clr-namespace:Workbench.AddIn.UI.Layout;assembly=Workbench.AddIn"
+                       xmlns:local="clr-namespace:Workbench.AddIn.Automation.UI"
+                       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                       xmlns:sys="clr-namespace:System;assembly=mscorlib"
+                       Title="Automation Monitor"
+                       x:ClassModifier="internal"
+                       x:TypeArguments="local:AutomationMonitorViewModel">
+
+    <Grid Name="RootGrid">
+        <Grid.Resources>
+
+            <BitmapImage x:Key="Abort"
+                         UriSource="../Resources/Images/Abort.png" />
+            <BitmapImage x:Key="Download"
+                         UriSource="../Resources/Images/Download.png" />
+            <BitmapImage x:Key="HighPriority"
+                         UriSource="../Resources/Images/HighPriority.png" />
+            <BitmapImage x:Key="Refresh"
+                         UriSource="../Resources/Images/Refresh.png" />
+            <BitmapImage x:Key="UniversalLog"
+                         UriSource="../Resources/Images/UniversalLog.png" />
+
+            <Style x:Key="alternatingListViewItemStyle"
+                   TargetType="{x:Type ListViewItem}">
+                <Setter Property="IsSelected"
+                        Value="{Binding Path=IsSelected,
+                                        Mode=TwoWay}" />
+                <Setter Property="Height"
+                        Value="30" />
+                <Style.Triggers>
+                    <!--  setting up triggers for alternate background colors  -->
+                    <Trigger Property="ItemsControl.AlternationIndex" Value="1">
+                        <Setter Property="Background"
+                                Value="LightGray" />
+                    </Trigger>
+                    <Trigger Property="ItemsControl.AlternationIndex" Value="2">
+                        <Setter Property="Background"
+                                Value="White" />
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="TabItemStyle"
+                   TargetType="{x:Type TabItem}">
+                <Setter Property="IsSelected"
+                        Value="{Binding Path=IsSelected,
+                                        Mode=TwoWay}" />
+            </Style>
+            <converters:StringCollectionToStringConverter x:Key="StringCollectionToStringConverter" />
+            <converters:StringCollectionToStringOneLineConverter x:Key="StringCollectionToStringOneLineConverter" />
+            <local:ChangelistToUrlConverter x:Key="ChangelistToUrlConverter" />
+
+            <!--  Task Tab DataTemplate  -->
+            <DataTemplate DataType="{x:Type local:AutomationTaskViewModel}">
+                <DataGrid AlternatingRowBackground="LightGray"
+                          AlternationCount="1"
+                          AutoGenerateColumns="False"
+                          CanUserReorderColumns="True"
+                          CanUserSortColumns="True"
+                          HeadersVisibility="Column"
+                          HorizontalGridLinesBrush="Transparent"
+                          IsSynchronizedWithCurrentItem="True"
+                          ItemsSource="{Binding Jobs}"
+                          ScrollViewer.CanContentScroll="True"
+                          SelectedIndex="-1"
+                          SelectionMode="Extended"
+                          VerticalGridLinesBrush="Transparent">
+                    <DataGrid.ItemContainerStyle>
+                        <Style TargetType="DataGridRow">
+                            <Setter Property="IsSelected"
+                                    Value="{Binding IsSelected,
+                                                    Mode=TwoWay,
+                                                    UpdateSourceTrigger=PropertyChanged}" />
+                            <Setter Property="Visibility"
+                                    Value="Visible" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsVisible}"
+                                             Value="False">
+                                    <Setter Property="Visibility"
+                                            Value="Collapsed" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </DataGrid.ItemContainerStyle>
+                    <DataGrid.Columns>
+                        <DataGridTemplateColumn Header="Job ID"
+                                                IsReadOnly="True">
+
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Path=Job.ID}">
+                                        <TextBlock.Style>
+                                            <Style TargetType="{x:Type TextBlock}">
+
+                                                <Setter Property="FontWeight"
+                                                        Value="Normal" />
+
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsCurrentUser}"
+                                                                 Value="True">
+                                                        <Setter Property="FontWeight"
+                                                                Value="Bold" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Header="State"
+                                                IsReadOnly="True"
+                                                SortMemberPath="Job.State">
+
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock>
+                                        <TextBlock.Style>
+                                            <Style TargetType="{x:Type TextBlock}">
+
+                                                <Setter Property="FontWeight"
+                                                        Value="Normal" />
+
+                                                <Setter Property="Text"
+                                                        Value="{Binding Path=Job.State}" />
+
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsCurrentUser}"
+                                                                 Value="True">
+                                                        <Setter Property="FontWeight"
+                                                                Value="Bold" />
+                                                    </DataTrigger>
+
+                                                    <DataTrigger Binding="{Binding IsDownloading}"
+                                                                 Value="True">
+                                                        <Setter Property="Text"
+                                                                Value="Downloading" />
+                                                        <Setter Property="Foreground"
+                                                                Value="Orange" />
+                                                        <Setter Property="FontWeight"
+                                                                Value="Bold" />
+                                                    </DataTrigger>
+
+                                                    <DataTrigger Binding="{Binding IsDownloaded}"
+                                                                 Value="True">
+                                                        <Setter Property="Text"
+                                                                Value="Downloaded" />
+                                                        <Setter Property="Foreground"
+                                                                Value="Green" />
+                                                        <Setter Property="FontWeight"
+                                                                Value="Bold" />
+                                                    </DataTrigger>
+
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Header="Priority"
+                                                IsReadOnly="True">
+
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Path=Job.Priority}">
+                                        <TextBlock.Style>
+                                            <Style TargetType="{x:Type TextBlock}">
+
+                                                <Setter Property="FontWeight"
+                                                        Value="Normal" />
+
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsCurrentUser}"
+                                                                 Value="True">
+                                                        <Setter Property="FontWeight"
+                                                                Value="Bold" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Header="Changelist"
+                                                IsReadOnly="True"
+                                                SortMemberPath="Job.Trigger.Changelist">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Path=Job.Trigger.Changelist}">
+                                        <!--  DHM TODO: make this changelist a URI link using ChangelistToUrlConverter  -->
+                                        <Hyperlink NavigateUri="{Binding Path=Job.Trigger.Changelist, Converter={StaticResource ChangelistToUrlConverter}}" />
+
+                                        <!--  Changelist Tooltip; displays changelist description and summary header  -->
+                                        <TextBlock.ToolTip>
+                                            <ToolTip>
+                                                <StackPanel Orientation="Vertical">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <TextBlock FontWeight="Bold"
+                                                                   Text="{Binding Job.Trigger.Changelist}" />
+                                                        <TextBlock Text=" by " />
+                                                        <TextBlock Text="{Binding Job.Trigger.Username}" />
+                                                        <TextBlock Text="@" />
+                                                        <TextBlock Text="{Binding Job.Trigger.Client}" />
+                                                    </StackPanel>
+                                                    <Separator />
+                                                    <TextBlock Text="{Binding Job.Trigger.Description}" />
+                                                </StackPanel>
+                                            </ToolTip>
+                                        </TextBlock.ToolTip>
+
+                                        <TextBlock.Style>
+                                            <Style TargetType="{x:Type TextBlock}">
+
+                                                <Setter Property="FontWeight"
+                                                        Value="Normal" />
+
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsCurrentUser}"
+                                                                 Value="True">
+                                                        <Setter Property="FontWeight"
+                                                                Value="Bold" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+
+                                    </TextBlock>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Header="Username"
+                                                IsReadOnly="True"
+                                                SortMemberPath="Job.Trigger.Username">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Job.Trigger.Username}">
+
+                                        <!--  Username Tooltip: username image and email link.  -->
+                                        <TextBlock.ToolTip>
+                                            <ToolTip>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Image Source="{Binding User.Image}" />
+                                                    <Separator />
+                                                    <StackPanel Orientation="Vertical">
+                                                        <TextBlock Text="{Binding Job.Trigger.Username}" />
+                                                        <TextBlock Text="{Binding User.Email}" />
+                                                    </StackPanel>
+                                                </StackPanel>
+                                            </ToolTip>
+                                        </TextBlock.ToolTip>
+
+                                        <TextBlock.Style>
+                                            <Style TargetType="{x:Type TextBlock}">
+
+                                                <Setter Property="FontWeight"
+                                                        Value="Normal" />
+
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsCurrentUser}"
+                                                                 Value="True">
+                                                        <Setter Property="FontWeight"
+                                                                Value="Bold" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+
+                                    </TextBlock>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Header="Submitted At"
+                                                IsReadOnly="True"
+                                                SortMemberPath="Job.Trigger.TriggeredAt">
+
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Path=Job.Trigger.TriggeredAt}">
+                                        <TextBlock.Style>
+                                            <Style TargetType="{x:Type TextBlock}">
+
+                                                <Setter Property="FontWeight"
+                                                        Value="Normal" />
+
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsCurrentUser}"
+                                                                 Value="True">
+                                                        <Setter Property="FontWeight"
+                                                                Value="Bold" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Header="Files"
+                                                IsReadOnly="True"
+                                                SortMemberPath="Job.Trigger.Files[0]">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Path=Job.Trigger.Files, Converter={StaticResource StringCollectionToStringOneLineConverter}}">
+                                        <TextBlock.ToolTip>
+                                            <ToolTip>
+                                                <TextBlock Text="{Binding Path=Job.Trigger.Files, Converter={StaticResource StringCollectionToStringConverter}}" />
+                                            </ToolTip>
+                                        </TextBlock.ToolTip>
+
+                                        <TextBlock.Style>
+                                            <Style TargetType="{x:Type TextBlock}">
+
+                                                <Setter Property="FontWeight"
+                                                        Value="Normal" />
+
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsCurrentUser}"
+                                                                 Value="True">
+                                                        <Setter Property="FontWeight"
+                                                                Value="Bold" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+
+                                    </TextBlock>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Header="Processed At"
+                                                IsReadOnly="True"
+                                                SortMemberPath="Job.ProcessedAt">
+
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock>
+                                        <TextBlock.Style>
+                                            <Style TargetType="{x:Type TextBlock}">
+
+                                                <Setter Property="FontWeight"
+                                                        Value="Normal" />
+
+                                                <Setter Property="Text"
+                                                        Value="{Binding Path=Job.ProcessedAt}" />
+
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsCurrentUser}"
+                                                                 Value="True">
+                                                        <Setter Property="FontWeight"
+                                                                Value="Bold" />
+                                                    </DataTrigger>
+
+                                                    <DataTrigger Binding="{Binding Path=Job.ProcessedAt}"
+                                                                 Value="{x:Static sys:DateTime.MaxValue}">
+                                                        <Setter Property="Text"
+                                                                Value="N/A" />
+                                                    </DataTrigger>
+
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Header="Processing Time"
+                                                IsReadOnly="True">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock>
+                                        <TextBlock.Text>
+                                            <MultiBinding StringFormat="{}{0:D2}:{1:D2}:{2:D2}">
+                                                <Binding Path="Job.ProcessingTime.Hours" />
+                                                <Binding Path="Job.ProcessingTime.Minutes" />
+                                                <Binding Path="Job.ProcessingTime.Seconds" />
+                                            </MultiBinding>
+                                        </TextBlock.Text>
+
+                                        <TextBlock.Style>
+                                            <Style TargetType="{x:Type TextBlock}">
+
+                                                <Setter Property="FontWeight"
+                                                        Value="Normal" />
+
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsCurrentUser}"
+                                                                 Value="True">
+                                                        <Setter Property="FontWeight"
+                                                                Value="Bold" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+
+                                    </TextBlock>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DataTemplate>
+
+            <!--  Client Tab DataTemplate  -->
+            <DataTemplate DataType="{x:Type local:AutomationClientsViewModel}">
+                <!--  ListView for Jobs within ITask  -->
+                <DataGrid AlternatingRowBackground="LightGray"
+                          AlternationCount="1"
+                          AutoGenerateColumns="False"
+                          CanUserReorderColumns="True"
+                          CanUserSortColumns="True"
+                          HeadersVisibility="Column"
+                          HorizontalGridLinesBrush="Transparent"
+                          IsSynchronizedWithCurrentItem="True"
+                          ItemsSource="{Binding ClientsView}"
+                          SelectionMode="Single"
+                          VerticalGridLinesBrush="Transparent">
+                    <DataGrid.ItemContainerStyle>
+                        <Style TargetType="DataGridRow">
+                            <Setter Property="IsSelected"
+                                    Value="{Binding IsSelected,
+                                                    Mode=TwoWay}" />
+                            <Setter Property="Visibility"
+                                    Value="Visible" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsVisible}"
+                                             Value="False">
+                                    <Setter Property="Visibility"
+                                            Value="Collapsed" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </DataGrid.ItemContainerStyle>
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Binding="{Binding Status.ID}"
+                                            Header="Client ID"
+                                            IsReadOnly="True" />
+                        <DataGridTextColumn Binding="{Binding Status.State}"
+                                            Header="State"
+                                            IsReadOnly="True" />
+                        <DataGridTextColumn Binding="{Binding Status.ServiceConnection}"
+                                            Header="Host"
+                                            IsReadOnly="True" />
+                        <DataGridTextColumn Binding="{Binding Status.AssignedJob}"
+                                            Header="Assigned Job"
+                                            IsReadOnly="True" />
+                        <DataGridTextColumn Binding="{Binding Status.Capability.Type}"
+                                            Header="Capability"
+                                            IsReadOnly="True" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DataTemplate>
+        </Grid.Resources>
+        <DockPanel>
+            <ToolBar DockPanel.Dock="Top">
+                <TextBlock Margin="2,2,2,2"
+                           VerticalAlignment="Center"
+                           Text="Studio:" />
+                <ComboBox Width="Auto"
+                          Margin="2,2,2,2"
+                          ItemsSource="{Binding Studios}"
+                          SelectedValue="{Binding SelectedStudio,
+                                                  Mode=TwoWay}">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{Binding FriendlyName}" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                    <ComboBox.ToolTip>
+                        <ToolTip>
+                            <TextBlock Text="Select the studio." />
+                        </ToolTip>
+                    </ComboBox.ToolTip>
+                </ComboBox>
+                <TextBlock Margin="2,2,2,2"
+                           VerticalAlignment="Center"
+                           Text="Automation Service:" />
+                <ComboBox x:Name="cbAutomationService"
+                          Width="Auto"
+                          Margin="2,2,2,2"
+                          ItemsSource="{Binding AutomationServices}"
+                          SelectedValue="{Binding Service,
+                                                  Mode=TwoWay}">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel x:Name="stkPanel"
+                                        Orientation="Horizontal">
+                                <TextBlock Text="{Binding FriendlyName}" />
+                                <TextBlock Text=" (" />
+                                <TextBlock FontStyle="Oblique"
+                                           Text="{Binding AutomationServiceConnection}" />
+                                <TextBlock Text=")" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                    <ComboBox.ToolTip>
+                        <ToolTip>
+                            <TextBlock Text="Select Automation Service being monitored." />
+                        </ToolTip>
+                    </ComboBox.ToolTip>
+                </ComboBox>
+                <Button Height="22"
+                        Margin="2,2,2,2"
+                        Click="RefreshButton_Click">
+                    <Image Source="{StaticResource Refresh}" />
+                    <Button.ToolTip>
+                        <ToolTip>
+                            <TextBlock Text="Refresh status information from selected service." />
+                        </ToolTip>
+                    </Button.ToolTip>
+                </Button>
+                <Separator />
+                <Button Height="22"
+                        Margin="2,2,2,2"
+                        Command="{Binding RelativeSource={RelativeSource AncestorType=layout:IToolWindowBase},
+                                          Path=DownloadCommand}">
+                    <controls:GreyableImage Source="{StaticResource Download}" />
+                    <Button.ToolTip>
+                        <ToolTip>
+                            <TextBlock Text="Download map network export and build files (if available)." />
+                        </ToolTip>
+                    </Button.ToolTip>
+                </Button>
+                <Button Height="22"
+                        Margin="2,2,2,2"
+                        Command="{Binding RelativeSource={RelativeSource AncestorType=layout:IToolWindowBase},
+                                          Path=OpenUlogCommand}">
+                    <controls:GreyableImage Source="{StaticResource UniversalLog}" />
+                    <Button.ToolTip>
+                        <ToolTip>
+                            <TextBlock Text="Download and view job Universal Log." />
+                        </ToolTip>
+                    </Button.ToolTip>
+                </Button>
+                <Button Height="22"
+                        Margin="2,2,2,2"
+                        Click="HighPriority_Click"
+                        IsEnabled="False">
+                    <controls:GreyableImage Source="{StaticResource HighPriority}" />
+                    <Button.ToolTip>
+                        <ToolTip>
+                            <TextBlock Text="Flag selected job as being high priority." />
+                        </ToolTip>
+                    </Button.ToolTip>
+                </Button>
+                <CheckBox Name="OnlyMyCompleted"
+                          Margin="0,0,5,0"
+                          Content="Show Only My Completed Jobs"
+                          IsChecked="{Binding OnlyMyCompleted}" />
+                <TextBlock Margin="0,0,5,0"
+                           VerticalAlignment="Center">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Visibility"
+                                    Value="Visible" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding ElementName=OnlyMyCompleted,
+                                                               Path=IsChecked}"
+                                             Value="True">
+                                    <Setter Property="Visibility"
+                                            Value="Collapsed" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                    Filter Username:
+                </TextBlock>
+                <TextBox Width="200"
+                         Text="{Binding FilterUsername,
+                                        Mode=TwoWay,
+                                        UpdateSourceTrigger=PropertyChanged}">
+                    <TextBox.Style>
+                        <Style TargetType="TextBox">
+                            <Setter Property="Visibility"
+                                    Value="Visible" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding ElementName=OnlyMyCompleted,
+                                                               Path=IsChecked}"
+                                             Value="True">
+                                    <Setter Property="Visibility"
+                                            Value="Collapsed" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBox.Style>
+                </TextBox>
+            </ToolBar>
+
+            <StatusBar DockPanel.Dock="Bottom">
+                <StatusBarItem>
+                    <TextBlock Text="{Binding LastUpdated}" />
+                </StatusBarItem>
+            </StatusBar>
+
+            <TabControl x:Name="tabControl"
+                        ItemContainerStyle="{StaticResource TabItemStyle}"
+                        ItemsSource="{Binding TabsView}"
+                        SelectedItem="{Binding SelectedTab,
+                                               Mode=OneWayToSource}">
+                <TabControl.ItemTemplate>
+                    <!--  TabControl Header Template  -->
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Header}" />
+                    </DataTemplate>
+                </TabControl.ItemTemplate>
+                <TabControl.ContentTemplate>
+                    <DataTemplate>
+                        <Grid>
+                            <ContentControl Content="{Binding}" />
+                        </Grid>
+                    </DataTemplate>
+                </TabControl.ContentTemplate>
+            </TabControl>
+
+        </DockPanel>
+    </Grid>
+</layout:ToolWindowBase>

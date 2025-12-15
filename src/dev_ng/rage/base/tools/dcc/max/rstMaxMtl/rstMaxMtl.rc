@@ -1,0 +1,256 @@
+// Microsoft Visual C++ generated resource script.
+//
+#include "resource.h"
+
+// Generated Help ID header file
+#define APSTUDIO_HIDDEN_SYMBOLS
+#include "resource.hm"
+#undef APSTUDIO_HIDDEN_SYMBOLS
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#include "afxres.h"
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// English (U.S.) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
+#ifdef _WIN32
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+#pragma code_page(1252)
+#endif //_WIN32
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE 
+BEGIN
+    "#include ""afxres.h""\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE 
+BEGIN
+    "\r\n"
+    "\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+#endif    // English (U.S.) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+/////////////////////////////////////////////////////////////////////////////
+// English (U.K.) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENG)
+#ifdef _WIN32
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_UK
+#pragma code_page(1252)
+#endif //_WIN32
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog
+//
+
+IDD_DLG_MATEDIT DIALOGEX 0, 0, 218, 123
+STYLE DS_SETFONT | DS_FIXEDSYS | WS_CHILD | WS_SYSMENU
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "Preset",IDC_RDO_PRESET,"Button",BS_AUTORADIOBUTTON,7,13,37,10
+    CONTROL         "Custom",IDC_RDO_CUSTOM,"Button",BS_AUTORADIOBUTTON,7,29,40,10
+    COMBOBOX        IDC_CBO_SHADERNAME,53,27,161,202,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    CONTROL         "Two Sided",IDC_CHK_TWOSIDED,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,6,96,46,10
+    PUSHBUTTON      "?",IDC_BTN_ABOUT,199,109,12,14
+    PUSHBUTTON      "Click to select preset",IDC_BTN_PRESET,53,10,130,14
+    COMBOBOX        IDC_CBO_TEX_SCALE,53,58,53,68,CBS_DROPDOWN | CBS_SORT | CBS_DISABLENOSCROLL | WS_DISABLED | WS_VSCROLL | WS_TABSTOP
+    CONTROL         "Tex Scale",IDC_CHK_TEXSCALE,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,6,60,46,9
+    CONTROL         "Enable Lighting",IDC_CHK_LIGHTING,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,6,72,64,10
+    CONTROL         "Enable Ambient Lighting",IDC_CHK_AMB_LIGHTING,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,6,84,92,9
+    CONTROL         "Use alpha channel of diffuse map",IDC_CHK_DIFFUSEALPHA,
+                    "Button",BS_AUTOCHECKBOX | WS_TABSTOP,6,108,120,10
+    PUSHBUTTON      "Reload",IDC_BUTT_RELOAD_PRESET,184,10,32,14
+    LTEXT           "",IDC_EDT_COMMENT,53,43,158,13
+END
+
+IDD_DLG_DBCHOOSER DIALOGEX 0, 0, 206, 243
+STYLE DS_SETFONT | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_THICKFRAME
+CAPTION "Shader Preset Database"
+MENU IDR_MNU_DBCHOOSER
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",IDC_TREE_DATA,"SysTreeView32",TVS_HASBUTTONS | TVS_HASLINES | TVS_LINESATROOT | WS_TABSTOP,0,0,205,242
+END
+
+IDD_DLG_INPUTTEXT DIALOGEX 0, 0, 244, 82
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION
+CAPTION "Input"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    DEFPUSHBUTTON   "OK",IDOK,66,60,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,132,60,50,14
+    CTEXT           "A message to the user",IDC_STC_INPUTMESSAGE,6,12,234,18
+    EDITTEXT        IDC_EDT_INPUTTEXT,6,36,234,14,ES_AUTOHSCROLL
+END
+
+IDD_DLG_OPTIONS DIALOGEX 0, 0, 108, 116
+STYLE DS_SETFONT | DS_FIXEDSYS | WS_CHILD | WS_SYSMENU
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    LTEXT           "Shader Directory:",IDC_STATIC,6,6,58,8
+    CONTROL         "...",IDC_BTN_DIR,"CustButton",WS_TABSTOP,90,18,12,12,0,HIDC_BTN_DIR
+    EDITTEXT        IDC_EDT_DIR,6,18,84,12,ES_AUTOHSCROLL | ES_READONLY
+    LTEXT           "Default Shader Name:",IDC_STATIC,6,42,90,8
+    LTEXT           "Default Alpha Shader Name:",IDC_STATIC,6,78,96,8
+    CONTROL         "Custom1",IDC_EDT_SHADERNAME,"CustEdit",WS_TABSTOP,6,54,84,12
+    CONTROL         "Custom2",IDC_EDT_ALPHA_NAME,"CustEdit",WS_TABSTOP,6,90,84,12
+END
+
+IDD_DLG_ABOUT DIALOGEX 0, 0, 126, 149
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "About"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    DEFPUSHBUTTON   "OK",IDOK,42,126,48,14
+    CTEXT           "Rage Shader Template for Max",IDC_STATIC,6,42,120,8
+    CTEXT           "Rockstar Games 2005",IDC_STATIC,6,108,120,8
+    CTEXT           "version",IDC_STC_VERSION,6,60,120,8
+    CTEXT           "rage",IDC_STC_RAGE,6,72,120,8
+    CTEXT           "build time",IDC_STC_BUILDTIME,6,84,120,8
+    CONTROL         102,IDC_STATIC,"Static",SS_BITMAP,48,6,32,30
+END
+
+IDD_DLG_MTLPRESETS DIALOGEX 0, 0, 218, 46
+STYLE DS_SETFONT | DS_FIXEDSYS | WS_CHILD | WS_SYSMENU
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    PUSHBUTTON      "Save Preset",IDC_BTN_SAVE_MATPRESET,7,7,204,14
+    PUSHBUTTON      "Unlock Values",IDC_BTN_UNLOCK_MATPRESET,7,22,204,14
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// DESIGNINFO
+//
+
+#ifdef APSTUDIO_INVOKED
+GUIDELINES DESIGNINFO 
+BEGIN
+    IDD_DLG_MATEDIT, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 211
+        VERTGUIDE, 53
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 115
+    END
+
+    IDD_DLG_INPUTTEXT, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 237
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 75
+    END
+
+    IDD_DLG_OPTIONS, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 101
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 109
+    END
+
+    IDD_DLG_ABOUT, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 119
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 142
+    END
+
+    IDD_DLG_MTLPRESETS, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 211
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 39
+    END
+END
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Bitmap
+//
+
+IDB_BMP_ILCHOOSER       BITMAP                  "bitmap1.bmp"
+IDB_BMP_ROCKSTAR        BITMAP                  "rockstar.bmp"
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Menu
+//
+
+IDR_MNU_DBCHOOSER MENU 
+BEGIN
+    POPUP "&File"
+    BEGIN
+        MENUITEM "&Close",                      IDOK
+    END
+    POPUP "&Entry"
+    BEGIN
+        MENUITEM "Edit Preset &Type",           ID_ENTRY_EDITPRESETTYPE
+        MENUITEM "E&dit Preset Vars",           ID_ENTRY_EDITPRESETVARS
+        MENUITEM "&Add Preset",                 ID_ENTRY_ADD
+        MENUITEM "Add &Group",                  ID_ENTRY_ADDGROUP
+        MENUITEM "&Remove",                     ID_ENTRY_REMOVE
+    END
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog Info
+//
+
+IDD_DLG_MATEDIT DLGINIT
+BEGIN
+    IDC_CBO_TEX_SCALE, 0x403, 4, 0
+0x2e31, 0x0030, 
+    0
+END
+
+#endif    // English (U.K.) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+
+
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+

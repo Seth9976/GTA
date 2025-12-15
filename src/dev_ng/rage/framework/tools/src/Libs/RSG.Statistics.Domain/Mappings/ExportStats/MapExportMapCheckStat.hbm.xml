@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping assembly="RSG.Statistics.Domain" namespace="RSG.Statistics.Domain.Entities.ExportStats" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="MapExportMapCheckStat">
+    <!-- DomainEntityBase Properties -->
+    <id name="Id" generator="native" />
+    <property name="CreatedOn" not-null="true" />
+
+    <!-- MapExportSubStat Properties -->
+    <many-to-one name="MapExportStat" column="MapExportStatId" not-null="true" unique="true" />
+    <property name="Start" not-null="true" index="StartIdx" />
+    <property name="End" index="EndIdx" />
+    <property name="Success" />
+  </class>
+</hibernate-mapping>

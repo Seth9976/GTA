@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+  <cb:scope xmlns:cb="urn:ccnet.config.builder" 
+  	project="LightExtractor" 
+  	le_executable="LightExtractionTool_win64_beta.exe" 
+  	build_output_folder="win64_beta_unity_2010" 
+  	platform_compiler="Beta" 
+  	build_config="x64" 
+  	lightextractiontool_owner_email="derek.ward@rockstarnorth.com" 
+  	standard_email="" 
+  	incredicmd="/build" 
+  	task_exec_file="x:/gta5/tools/etc/cruisecontrol/lightextractiontool/lightextractiontool_task_incredibuild.xml" 
+  	targets="Beta|x64" 
+  	solution_file="$(RS_CODEBRANCH)\tools\LightExtractionTool\LightExtractionTool_2010_unity.sln">
+  <cb:include href="$(base_file)"/>
+</cb:scope>

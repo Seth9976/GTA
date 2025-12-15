@@ -1,0 +1,65 @@
+﻿<#@ template language="C#" #>
+<#@ assembly name="System.Core" #>
+<#@ import namespace="System.Linq" #>
+<#@ import namespace="System.Text" #>
+<#@ import namespace="System.Collections.Generic" #>
+
+
+   <!-- DLC - <#=PackName#> Pack -->
+    <MetadataFile>
+      <Name><#=PackName#>_GameObjects</Name>
+      <Type>GameObjects</Type>
+      <DataPath>DLC_<#=PackName#>\GameObjects</DataPath>  
+      <OutputFile>\gta5\audio\dev_ng\runtime\{Platform}\Config\dlc<#=PackName#>_game.dat</OutputFile>
+      <Episode>dlc<#=PackName#></Episode>
+    </MetadataFile>
+        
+    <MetadataFile>
+      <Name><#=PackName#>_Sounds</Name>
+      <Type>Sounds</Type>      
+      <DataPath>DLC_<#=PackName#>\Sounds</DataPath>	  
+	  <OutputFile>\gta5\audio\dev_ng\runtime\{Platform}\Config\dlc<#=PackName#>_sounds.dat</OutputFile>
+      <Episode>dlc<#=PackName#></Episode>
+    </MetadataFile>
+	
+	<MetadataFile>
+      <Name><#=PackName#>_DynamicMixer</Name>
+      <Type>DynamicMixer</Type>
+	  <DataPath>DLC_<#=PackName#>\DynamicMixer</DataPath>
+      <OutputFile>\gta5\audio\dev_ng\runtime\{Platform}\Config\dlc<#=PackName#>_mix.dat</OutputFile>      
+      <Episode>dlc<#=PackName#></Episode>            	  
+    </MetadataFile>
+		
+	<MetadataFile>
+      <Name><#=PackName#>_ModularSynth</Name>
+      <Type>ModularSynth</Type>
+      <OutputFile>\gta5\audio\dev_ng\runtime\{Platform}\Config\dlc<#=PackName#>_amp.dat</OutputFile>
+      <DataPath>DLC_<#=PackName#>\ModularSynth</DataPath>
+      <Episode>dlc<#=PackName#></Episode>
+    </MetadataFile>
+		
+	
+	<!-- Note: this data is required by AMP but not by the game itself, hence the file name -->
+    <MetadataFile>
+      <Name>Amp<#=PackName#>_ModularSynth</Name>
+      <Type>ModularSynth</Type>
+      <OutputFile>\gta5\audio\dev_ng\runtime\{Platform}\Config\amp_dlc<#=PackName#>_modsynth.dat</OutputFile>
+      <DataPath>DLC_<#=PackName#>\ModularSynth</DataPath>
+      <ShouldTransform>false</ShouldTransform>
+      <Episode>amp<#=PackName#></Episode>
+      <ShowInBrowser>false</ShowInBrowser>
+    </MetadataFile>
+	
+
+    <MetadataFile>
+      <Name><#=PackName#>_Speech</Name>
+      <Type>Speech</Type>
+      <OutputFile>\gta5\audio\dev_ng\runtime\{Platform}\config\dlc<#=PackName#>_speech.dat</OutputFile>
+      <DataPath>DLC_<#=PackName#>\Speech</DataPath>	  
+      <Episode>dlc<#=PackName#></Episode>            	        
+	 	<GenerateMetadata name="Speech" target="{Type=&quot;rage.SpeechGenerator, SpeechGenerator, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null&quot;}">
+						<Input type="Waves" filemask="^dlc_<#=PackName#>.*$"/>
+	  	</GenerateMetadata>
+    </MetadataFile>	
+	
+<!-- End of DLC <#=PackName#> Pack -->

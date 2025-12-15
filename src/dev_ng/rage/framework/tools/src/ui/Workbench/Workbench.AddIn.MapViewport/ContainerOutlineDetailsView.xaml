@@ -1,0 +1,54 @@
+﻿<UserControl x:Class="Workbench.AddIn.MapViewport.ContainerOutlineDetailsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="500" d:DesignWidth="1500">
+    
+    <UserControl.Resources>
+    </UserControl.Resources>
+    
+    <DockPanel>
+        <DockPanel DockPanel.Dock="Top">
+            <DockPanel DockPanel.Dock="Top" Margin="5, 5, 0, 0">
+                <RadioButton GroupName="Type" Content="Show Map Containers" DockPanel.Dock="Left" IsChecked="True"/>
+                <RadioButton GroupName="Type" Content="Show Prop Containers" Margin="5,0,0,0" DockPanel.Dock="Left" IsChecked="{Binding ShowPropGroups}"/>
+            </DockPanel>
+            <DockPanel DockPanel.Dock="Left">
+                <CheckBox Name="Filter" Content="Only show continers with the following attributes on them:" DockPanel.Dock="Top" IsChecked="{Binding AttributeFilter}" Margin="5,5,0,0"/>
+                <ListBox ItemsSource="{Binding Filters}" DockPanel.Dock="Top" Margin="10,0,0,0" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <CheckBox IsChecked="{Binding IsSelected}" Content="{Binding Name}" IsEnabled="{Binding ElementName=Filter, Path=IsChecked}"/>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+            <DockPanel DockPanel.Dock="Left" Margin="5,0,0,0" LastChildFill="False" HorizontalAlignment="Left">
+                <DockPanel DockPanel.Dock="Top">
+                    <CheckBox Name="DateFilter" Content="Filter containers by export date:" Height="Auto" DockPanel.Dock="Top" Margin="0,5,0,0" IsChecked="{Binding FilterByDate}"/>
+                    <RadioButton Name="DateAfterFilter" Content="Only show containers exported on or after:" Height="Auto" DockPanel.Dock="Top" Margin="5,5,0,0"
+                             IsEnabled="{Binding ElementName=DateFilter, Path=IsChecked}"
+                             IsChecked="{Binding FilterAfterDate}"/>
+                    <DatePicker DockPanel.Dock="Top" IsEnabled="{Binding ElementName=DateAfterFilter, Path=IsChecked}" Margin="10,2,0,0" Width="200"
+                            SelectedDate="{Binding SelectedDateAfter}"/>
+                    <RadioButton Name="DateBeforeFilter" Content="Only show containers exported on or before:" Height="Auto" DockPanel.Dock="Top" Margin="5,5,0,0"
+                             IsEnabled="{Binding ElementName=DateFilter, Path=IsChecked}"
+                             IsChecked="{Binding FilterBeforeDate}"/>
+                    <DatePicker DockPanel.Dock="Top" IsEnabled="{Binding ElementName=DateBeforeFilter, Path=IsChecked}" Margin="10,2,0,0" Width="200"
+                            SelectedDate="{Binding SelectedDateBefore}"/>
+                </DockPanel>
+                <DockPanel DockPanel.Dock="Top">
+                    <CheckBox Name="UserFilter" Content="Filter containers by export user:" Height="Auto" DockPanel.Dock="Top" Margin="0,5,0,0" IsChecked="{Binding FilterByUser}"/>
+                    <ComboBox Height="Auto" DockPanel.Dock="Top" Margin="5,5,0,0"
+                              IsEnabled="{Binding ElementName=UserFilter, Path=IsChecked}" ItemsSource="{Binding Users}"
+                              SelectedItem="{Binding SelectedUser}"/>
+                </DockPanel>
+                <Button Height="Auto" DockPanel.Dock="Bottom"  Content="Refresh Filtering" Width="100" HorizontalAlignment="Left" Margin="5"
+                        Command="{Binding Refresh}"/>
+            </DockPanel>
+        </DockPanel>
+    </DockPanel>
+    
+</UserControl>

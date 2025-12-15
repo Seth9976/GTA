@@ -1,0 +1,37 @@
+<!-- NOTE								-->
+<!-- ChangelistSkipThreshold  -1  = never skip. 			-->
+<!-- ChangelistSkipThreshold   0  = always skip. 			-->
+<!-- ChangelistSkipThreshold ~10 is probably a sensible value. 		-->
+
+
+<sourcecontrol xmlns:cb="urn:ccnet.config.builder" 
+	type="incremental_multi"
+	ChangelistSkipThreshold="$(changelist_skip)">
+	<cb:scope>
+		<cb:define path1="/..."/>
+		<!-- add other paths as required - for now it's everything under the root, a lot of shit included unless your workspace excludes it -->
+	
+		<sourceControls>				
+			<p4Incremental>
+				<view>$(game_integration_report_head_p4root)$(path1)</view>
+				<client>$(game_integration_report_head_p4client)</client>
+				<port>$(game_integration_report_head_p4port)</port>
+				<applyLabel>false</applyLabel>
+				<autoGetSource>true</autoGetSource>
+				<forceSync>false</forceSync>
+				<p4WebURLFormat>http://$(game_integration_report_head_p4server):8080/@md=d&amp;cd=@/{0}?ac=10</p4WebURLFormat>
+			</p4Incremental>
+
+			<p4Incremental>
+				<view>$(game_integration_report_non_head_p4root)$(path1)</view>
+				<client>$(game_integration_report_non_head_p4client)</client>
+				<port>$(game_integration_report_non_head_p4port)</port>
+				<applyLabel>false</applyLabel>
+				<autoGetSource>true</autoGetSource>
+				<forceSync>false</forceSync>
+				<p4WebURLFormat>http://$(game_integration_report_non_head_p4server):8080/@md=d&amp;cd=@/{0}?ac=10</p4WebURLFormat>
+			</p4Incremental>
+		</sourceControls>
+	</cb:scope>
+</sourcecontrol>
+

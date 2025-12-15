@@ -1,0 +1,423 @@
+﻿<UserControl x:Class="Rave.ObjectSetEditor.ObjectSetEditorView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+             xmlns:local="clr-namespace:Rave.ObjectSetEditor"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             xmlns:tagEditor="clr-namespace:Rave.TagEditor;assembly=Rave.TagEditor"
+             xmlns:toolLib="http://www.galasoft.ch/mvvmlight"
+             xmlns:viewModel="clr-namespace:Rave.ObjectSetEditor.ViewModel"
+             xmlns:wpfToolLib="clr-namespace:WPFToolLib;assembly=WPFToolLib"
+             VerticalAlignment="Stretch"
+             HorizontalContentAlignment="Stretch"
+             Loaded="ObjectSetEditorView_OnLoaded"
+             Unloaded="ObjectSetEditorView_OnUnloaded"
+             d:DataContext="{d:DesignInstance viewModel:DesignViewModel}"
+             d:DesignHeight="300"
+             d:DesignWidth="300"
+             mc:Ignorable="d">
+
+	<ScrollViewer HorizontalAlignment="Stretch"
+	              VerticalAlignment="Top"
+	              HorizontalScrollBarVisibility="Disabled"
+	              VerticalScrollBarVisibility="Visible">
+		<Grid Height="Auto"
+		      Margin="10"
+		      AllowDrop="True"
+		      Background="White">
+
+			<Grid.RowDefinitions>
+				<RowDefinition Height="Auto" />
+				<RowDefinition Height="Auto" />
+				<RowDefinition Height="Auto" />
+			</Grid.RowDefinitions>
+
+
+			<Border Grid.Row="0"
+			        HorizontalAlignment="Stretch"
+			        ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+
+
+				<DataGrid x:Name="MainGrid"
+				          HorizontalAlignment="Stretch"
+				          VerticalAlignment="Top"
+				          HorizontalContentAlignment="Stretch"
+				          AlternatingRowBackground="WhiteSmoke"
+				          AlternationCount="2"
+				          AutoGenerateColumns="False"
+				          Background="#FFE8E8E8"
+				          CanUserAddRows="False"
+				          HeadersVisibility="Column"
+				          HorizontalGridLinesBrush="Transparent"
+				          IsReadOnly="{Binding Path=IsReadOnly,
+				                               UpdateSourceTrigger=PropertyChanged}"
+				          ItemsSource="{Binding Path=Items,
+				                                UpdateSourceTrigger=LostFocus,
+				                                Mode=TwoWay}"
+				          SelectionMode="Single">
+					<DataGrid.Resources>
+						<wpfToolLib:BindingProxy x:Key="proxy" Data="{Binding}" />
+						<Style x:Key="SingleClickEditing" TargetType="{x:Type DataGridCell}">
+							<EventSetter Event="PreviewMouseLeftButtonDown" Handler="DataGridCell_PreviewMouseLeftButtonDown" />
+						</Style>
+						<SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="Transparent" />
+						<SolidColorBrush x:Key="{x:Static SystemColors.HighlightTextBrushKey}" Color="Black" />
+					</DataGrid.Resources>
+
+					<DataGrid.Columns>
+						<DataGridTemplateColumn x:Name="NameColumn"
+						                        Width="Auto"
+						                        MinWidth="30"
+						                        CellStyle="{StaticResource SingleClickEditing}"
+						                        Header="Name"
+						                        IsReadOnly="{Binding Path=Data.IsReadOnly,
+						                                             Source={StaticResource proxy}}">
+
+							<DataGridTemplateColumn.CellTemplate>
+								<DataTemplate>
+									<TextBox AllowDrop="False"
+									         BorderThickness="0"
+									         Focusable="True"
+									         IsReadOnly="{Binding Path=Data.IsReadOnly,
+									                              Source={StaticResource proxy}}"
+									         Text="{Binding Path=Name,
+									                        Mode=TwoWay,
+									                        NotifyOnSourceUpdated=True,
+									                        UpdateSourceTrigger=LostFocus}"
+									         TextAlignment="Left"
+									         Visibility="Visible">
+										<TextBox.Style>
+											<Style TargetType="TextBox">
+												<Setter Property="TextBox.Background" Value="Transparent" />
+												<Setter Property="TextBox.Foreground" Value="Black" />
+												<Setter Property="TextBox.Text" Value="{Binding Path=Name}" />
+												<Style.Triggers>
+
+													<DataTrigger Binding="{Binding Path=Name}" Value="{x:Null}">
+														<Setter Property="Text" Value="Click here to edit..." />
+														<Setter Property="TextBox.Foreground" Value="Red" />
+													</DataTrigger>
+
+													<DataTrigger Binding="{Binding Path=Name}" Value="{x:Static sys:String.Empty}">
+														<Setter Property="Text" Value="Click here to edit..." />
+														<Setter Property="TextBox.Foreground" Value="Red" />
+													</DataTrigger>
+												</Style.Triggers>
+											</Style>
+										</TextBox.Style>
+									</TextBox>
+								</DataTemplate>
+
+							</DataGridTemplateColumn.CellTemplate>
+
+						</DataGridTemplateColumn>
+						<DataGridTemplateColumn x:Name="ObjectColumn"
+						                        Width="Auto"
+						                        MinWidth="60"
+						                        Header="{Binding Source={StaticResource proxy},
+						                                         Path=Data.SetType}">
+
+
+							<DataGridTemplateColumn.CellTemplate>
+
+								<DataTemplate>
+									<Border x:Name="BorderObject" HorizontalAlignment="Stretch">
+										<Border.BorderBrush>
+											<VisualBrush>
+												<VisualBrush.Visual>
+													<Rectangle x:Name="BorderRect"
+													           Width="{Binding RelativeSource={RelativeSource AncestorType={x:Type Border}},
+													                           Path=ActualWidth}"
+													           Height="{Binding RelativeSource={RelativeSource AncestorType={x:Type Border}},
+													                            Path=ActualHeight}"
+													           RadiusX="{Binding RelativeSource={RelativeSource AncestorType={x:Type Border}},
+													                             Path=CornerRadius.TopRight}"
+													           RadiusY="{Binding RelativeSource={RelativeSource AncestorType={x:Type Border}},
+													                             Path=CornerRadius.BottomLeft}"
+													           Stroke="#39FF14"
+													           StrokeDashArray="4 2"
+													           StrokeDashOffset="1"
+													           StrokeThickness="2">
+														<Rectangle.Triggers>
+															<EventTrigger RoutedEvent="FrameworkElement.Loaded">
+																<BeginStoryboard>
+																	<Storyboard>
+																		<DoubleAnimation By="2"
+																		                 Duration="0:0:10"
+																		                 RepeatBehavior="Forever"
+																		                 Storyboard.TargetName="BorderRect"
+																		                 Storyboard.TargetProperty="StrokeDashOffset"
+																		                 To="200" />
+																	</Storyboard>
+																</BeginStoryboard>
+															</EventTrigger>
+														</Rectangle.Triggers>
+													</Rectangle>
+												</VisualBrush.Visual>
+											</VisualBrush>
+										</Border.BorderBrush>
+
+										<TextBlock AllowDrop="True"
+										           Background="Transparent"
+										           Cursor="Hand"
+										           Foreground="DarkRed"
+										           Text="{Binding Path=Object,
+										                          Mode=TwoWay}"
+										           TextAlignment="Center"
+										           TextDecorations="Underline">
+											<TextBlock.InputBindings>
+												<MouseBinding Command="{Binding Path=DataContext.FindObjectCommand,
+												                                ElementName=MainGrid}"
+												              CommandParameter="{Binding Path=Object}"
+												              Gesture="LeftClick" />
+											</TextBlock.InputBindings>
+
+
+											<i:Interaction.Triggers>
+												<i:EventTrigger EventName="Drop">
+													<toolLib:EventToCommand Command="{Binding Path=DataContext.DroppedWav, ElementName=MainGrid}" PassEventArgsToCommand="True" />
+												</i:EventTrigger>
+											</i:Interaction.Triggers>
+										</TextBlock>
+
+										<Border.Style>
+
+											<Style TargetType="Border">
+
+												<Setter Property="BorderThickness" Value="0" />
+
+
+											</Style>
+										</Border.Style>
+
+										<Border.Triggers>
+											<EventTrigger RoutedEvent="Border.DragEnter">
+												<BeginStoryboard>
+													<Storyboard>
+														<ThicknessAnimation Duration="0:0:0.3"
+														                    FillBehavior="HoldEnd"
+														                    From="0"
+														                    Storyboard.TargetProperty="BorderThickness"
+														                    To="1.5" />
+													</Storyboard>
+												</BeginStoryboard>
+											</EventTrigger>
+
+											<EventTrigger RoutedEvent="Border.DragLeave">
+												<BeginStoryboard>
+													<Storyboard>
+														<ThicknessAnimation Duration="0:0:0.3"
+														                    FillBehavior="HoldEnd"
+														                    From="1.5"
+														                    Storyboard.TargetProperty="BorderThickness"
+														                    To="0" />
+													</Storyboard>
+												</BeginStoryboard>
+											</EventTrigger>
+
+											<EventTrigger RoutedEvent="Border.Drop">
+												<BeginStoryboard>
+													<Storyboard>
+														<ThicknessAnimation Duration="0:0:0.3"
+														                    FillBehavior="HoldEnd"
+														                    From="1.5"
+														                    Storyboard.TargetProperty="BorderThickness"
+														                    To="0" />
+													</Storyboard>
+												</BeginStoryboard>
+											</EventTrigger>
+
+										</Border.Triggers>
+
+
+									</Border>
+								</DataTemplate>
+							</DataGridTemplateColumn.CellTemplate>
+						</DataGridTemplateColumn>
+						<DataGridTextColumn x:Name="CommentColumn"
+						                    Width="*"
+						                    Binding="{Binding Path=Comments,
+						                                      Mode=TwoWay}"
+						                    Header="Comments"
+						                    IsReadOnly="{Binding Path=Data.IsReadOnly,
+						                                         Source={StaticResource proxy}}" />
+						<!--
+							<DataGridTemplateColumn Header="Tags">
+							<DataGridTemplateColumn.CellTemplate>
+							<DataTemplate>
+							<tagEditor:TagListView FieldName="{Binding Path=Type,
+							Mode=OneWay}"
+							Node="{Binding Path=Node,
+							Mode=OneWay}"
+							ObjectInstance="{Binding Path=DataContext.ObjectToEdit,
+							ElementName=MainGrid}" />
+							</DataTemplate>
+							</DataGridTemplateColumn.CellTemplate>
+							</DataGridTemplateColumn>
+						-->
+						<DataGridTemplateColumn x:Name="DeleteButtonColoumn"
+						                        Width="Auto"
+						                        MaxWidth="30"
+						                        Header="Del">
+							<DataGridTemplateColumn.CellTemplate>
+								<DataTemplate>
+									<Button Command="{Binding Path=DataContext.RemoveItem, ElementName=MainGrid}" CommandParameter="{Binding}">
+										<Button.Template>
+											<ControlTemplate>
+												<Image Stretch="None">
+													<Image.Style>
+														<Style TargetType="Image">
+															<Style.Triggers>
+																<DataTrigger Binding="{Binding Source={StaticResource proxy}, Path=Data.IsReadOnly}" Value="True">
+																	<Setter Property="Image.Source" Value="pack://application:,,,/Rave.ObjectSetEditor;component/Resources/trashCanGray.png" />
+																	<Setter Property="Image.Cursor" Value="Arrow" />
+																</DataTrigger>
+																<DataTrigger Binding="{Binding Source={StaticResource proxy}, Path=Data.IsReadOnly}" Value="False">
+																	<Setter Property="Image.Source" Value="pack://application:,,,/Rave.ObjectSetEditor;component/Resources/trashcan.png" />
+																	<Setter Property="Image.Cursor" Value="Hand" />
+																</DataTrigger>
+															</Style.Triggers>
+														</Style>
+													</Image.Style>
+												</Image>
+											</ControlTemplate>
+										</Button.Template>
+									</Button>
+								</DataTemplate>
+							</DataGridTemplateColumn.CellTemplate>
+						</DataGridTemplateColumn>
+
+					</DataGrid.Columns>
+
+				</DataGrid>
+
+			</Border>
+
+			<Button x:Name="AddRowButton"
+			        Grid.Row="2"
+			        Width="100"
+			        Height="20"
+			        HorizontalAlignment="Right"
+			        VerticalAlignment="Top"
+			        AllowDrop="True"
+			        Command="{Binding Path=AddNewObject}"
+			        Content="Add New Entry">
+				<i:Interaction.Triggers>
+					<i:EventTrigger EventName="Drop">
+						<toolLib:EventToCommand Command="{Binding Path=DataContext.DroppedWav, ElementName=MainGrid}" PassEventArgsToCommand="True" />
+					</i:EventTrigger>
+
+				</i:Interaction.Triggers>
+
+				<Button.Style>
+
+					<Style TargetType="Button">
+						<Setter Property="Visibility" Value="Visible" />
+						<Style.Triggers>
+							<DataTrigger Binding="{Binding ElementName=MainGrid, Path=DataContext.IsDrag}" Value="True">
+								<Setter Property="Visibility" Value="Collapsed" />
+							</DataTrigger>
+
+							<DataTrigger Binding="{Binding ElementName=MainGrid, Path=DataContext.IsDrag}" Value="False">
+								<Setter Property="Visibility" Value="Visible" />
+							</DataTrigger>
+						</Style.Triggers>
+					</Style>
+				</Button.Style>
+
+			</Button>
+
+			<Border Grid.Row="1"
+			        Margin="4"
+			        CornerRadius="3">
+
+
+				<Border.BorderBrush>
+					<VisualBrush>
+						<VisualBrush.Visual>
+							<Rectangle x:Name="Border"
+							           Width="{Binding RelativeSource={RelativeSource AncestorType={x:Type Border}},
+							                           Path=ActualWidth}"
+							           Height="{Binding RelativeSource={RelativeSource AncestorType={x:Type Border}},
+							                            Path=ActualHeight}"
+							           RadiusX="{Binding RelativeSource={RelativeSource AncestorType={x:Type Border}},
+							                             Path=CornerRadius.TopRight}"
+							           RadiusY="{Binding RelativeSource={RelativeSource AncestorType={x:Type Border}},
+							                             Path=CornerRadius.BottomLeft}"
+							           Stroke="LightGray"
+							           StrokeDashArray="6 4"
+							           StrokeDashOffset="1"
+							           StrokeThickness="2">
+								<Rectangle.Triggers>
+									<EventTrigger RoutedEvent="FrameworkElement.Loaded">
+										<BeginStoryboard>
+											<Storyboard>
+												<DoubleAnimation By="2"
+												                 Duration="0:0:10"
+												                 RepeatBehavior="Forever"
+												                 Storyboard.TargetName="Border"
+												                 Storyboard.TargetProperty="StrokeDashOffset"
+												                 To="200" />
+											</Storyboard>
+										</BeginStoryboard>
+									</EventTrigger>
+								</Rectangle.Triggers>
+							</Rectangle>
+						</VisualBrush.Visual>
+					</VisualBrush>
+				</Border.BorderBrush>
+
+				<Image x:Name="AddObjectImage"
+				       MaxWidth="200"
+				       AllowDrop="True"
+				       Opacity="100"
+				       OpacityMask="Black"
+				       Source="pack://application:,,,/Rave.ObjectSetEditor;component/Resources/DropSoundsHere.png"
+				       Stretch="Fill" />
+				<i:Interaction.Triggers>
+					<i:EventTrigger EventName="Drop">
+						<toolLib:EventToCommand Command="{Binding Path=DataContext.DroppedWav, ElementName=MainGrid}" PassEventArgsToCommand="True" />
+					</i:EventTrigger>
+
+				</i:Interaction.Triggers>
+
+				<Border.Style>
+
+					<Style TargetType="Border">
+						<Setter Property="Height" Value="0" />
+						<Setter Property="BorderThickness" Value="0" />
+						<Style.Triggers>
+							<DataTrigger Binding="{Binding ElementName=MainGrid, Path=DataContext.IsDrag}" Value="True">
+								<Setter Property="BorderThickness" Value="5" />
+								<Setter Property="Height" Value="150" />
+							</DataTrigger>
+
+							<DataTrigger Binding="{Binding ElementName=MainGrid, Path=DataContext.IsDrag}" Value="False">
+								<Setter Property="Height" Value="0" />
+								<Setter Property="BorderThickness" Value="0" />
+							</DataTrigger>
+						</Style.Triggers>
+					</Style>
+				</Border.Style>
+
+			</Border>
+
+			<i:Interaction.Triggers>
+				<i:EventTrigger EventName="DragEnter">
+					<toolLib:EventToCommand Command="{Binding Path=DataContext.DragEnter, ElementName=MainGrid}" />
+				</i:EventTrigger>
+
+				<i:EventTrigger EventName="DragLeave">
+					<toolLib:EventToCommand Command="{Binding Path=DataContext.DragLeave, ElementName=MainGrid}" />
+				</i:EventTrigger>
+
+				<i:EventTrigger EventName="Drop">
+					<toolLib:EventToCommand Command="{Binding Path=DataContext.DragLeave, ElementName=MainGrid}" />
+				</i:EventTrigger>
+			</i:Interaction.Triggers>
+
+		</Grid>
+	</ScrollViewer>
+</UserControl>

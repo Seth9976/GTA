@@ -1,0 +1,423 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{4676B7A2-D5A1-42A8-B346-742301442B45}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RSG.Statistics.Domain</RootNamespace>
+    <AssemblyName>RSG.Statistics.Domain</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Config\DomainConfig.cs" />
+    <Compile Include="Config\IDomainConfig.cs" />
+    <Compile Include="Entities\Captures\CaptureCpuMetric.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Entities\Captures\CaptureCpuResult.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Entities\Captures\CaptureCpuSet.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Entities\Captures\CaptureDrawListResult.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Entities\Captures\CaptureFpsResult.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Entities\Captures\CaptureFrametimeResult.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Entities\Captures\CaptureGpuResult.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Entities\Captures\CaptureMemoryBucketName.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Entities\Captures\CaptureMemoryResult.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Entities\Captures\CapturePedAndVehicleResult.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Entities\Captures\CaptureResultBase.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Entities\Captures\CaptureScriptMemoryResult.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Entities\Captures\CaptureSession.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Entities\Captures\CaptureStreamingMemoryCategoryName.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Entities\Captures\CaptureStreamingMemoryModuleName.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Entities\Captures\CaptureStreamingMemoryResult.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Entities\Captures\CaptureThreadName.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Entities\Captures\CaptureThreadResult.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Entities\Captures\CaptureZone.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Entities\DomainEntityBase.cs" />
+    <Compile Include="Entities\ExportStats\MapExportImageBuildStat.cs" />
+    <Compile Include="Entities\ExportStats\MapExportMapCheckStat.cs" />
+    <Compile Include="Entities\ExportStats\MapExportSectionExportStat.cs" />
+    <Compile Include="Entities\ExportStats\MapExportSectionExportSubStat.cs" />
+    <Compile Include="Entities\ExportStats\MapExportStat.cs" />
+    <Compile Include="Entities\ExportStats\MapExportSubStat.cs" />
+    <Compile Include="Entities\ExportStats\MapNetworkExportStat.cs" />
+    <Compile Include="Entities\GameAssetStats\Animation\AnimationStat.cs" />
+    <Compile Include="Entities\GameAssetStats\Animation\ClipStat.cs" />
+    <Compile Include="Entities\GameAssetStats\Animation\CutscenePartStat.cs" />
+    <Compile Include="Entities\GameAssetStats\Animation\CutscenePlatformSectionStat.cs" />
+    <Compile Include="Entities\GameAssetStats\Animation\CutsceneStat.cs" />
+    <Compile Include="Entities\GameAssetStats\ArchetypeStat.cs" />
+    <Compile Include="Entities\GameAssetStats\CarGenStat.cs" />
+    <Compile Include="Entities\GameAssetStats\CharacterPlatformStat.cs" />
+    <Compile Include="Entities\GameAssetStats\CharacterStat.cs" />
+    <Compile Include="Entities\GameAssetStats\Animation\ClipDictionaryStat.cs" />
+    <Compile Include="Entities\GameAssetStats\DrawableArchetypeStat.cs" />
+    <Compile Include="Entities\GameAssetStats\EntityStat.cs" />
+    <Compile Include="Entities\GameAssetStats\FragmentArchetypeStat.cs" />
+    <Compile Include="Entities\GameAssetStats\GameAssetPlatformStatBase.cs" />
+    <Compile Include="Entities\GameAssetStats\GameAssetStatBase.cs" />
+    <Compile Include="Entities\GameAssetStats\IGameAssetPlatformStat.cs" />
+    <Compile Include="Entities\GameAssetStats\IGameAssetStat.cs" />
+    <Compile Include="Entities\GameAssetStats\InteriorArchetypeStat.cs" />
+    <Compile Include="Entities\GameAssetStats\LevelImage.cs" />
+    <Compile Include="Entities\GameAssetStats\LevelStat.cs" />
+    <Compile Include="Entities\GameAssetStats\MapAreaStat.cs" />
+    <Compile Include="Entities\GameAssetStats\DrawableLodStat.cs" />
+    <Compile Include="Entities\GameAssetStats\MapNodeStatBase.cs" />
+    <Compile Include="Entities\GameAssetStats\CollisionPolyStat.cs" />
+    <Compile Include="Entities\GameAssetStats\MapSectionAggregateStat.cs" />
+    <Compile Include="Entities\GameAssetStats\MapSectionAttributeStat.cs" />
+    <Compile Include="Entities\GameAssetStats\MapSectionPlatformStat.cs" />
+    <Compile Include="Entities\GameAssetStats\MapSectionStat.cs" />
+    <Compile Include="Entities\GameAssetStats\PortalStat.cs" />
+    <Compile Include="Entities\GameAssetStats\RoomStat.cs" />
+    <Compile Include="Entities\GameAssetStats\ShaderStat.cs" />
+    <Compile Include="Entities\GameAssetStats\SimpleMapArchetype.cs" />
+    <Compile Include="Entities\GameAssetStats\SpawnPointStat.cs" />
+    <Compile Include="Entities\GameAssetStats\StatedAnimArchetypeStat.cs" />
+    <Compile Include="Entities\GameAssetStats\TextureStat.cs" />
+    <Compile Include="Entities\GameAssetStats\TxdExportSizeStat.cs" />
+    <Compile Include="Entities\GameAssetStats\VehiclePlatformStat.cs" />
+    <Compile Include="Entities\GameAssetStats\VehicleStat.cs" />
+    <Compile Include="Entities\GameAssetStats\WeaponPlatformStat.cs" />
+    <Compile Include="Entities\GameAssetStats\WeaponStat.cs" />
+    <Compile Include="Entities\GameAssets\Animation.cs" />
+    <Compile Include="Entities\GameAssets\Archetype.cs" />
+    <Compile Include="Entities\GameAssets\Build.cs" />
+    <Compile Include="Entities\GameAssets\CashPack.cs" />
+    <Compile Include="Entities\GameAssets\Character.cs" />
+    <Compile Include="Entities\GameAssets\Clip.cs" />
+    <Compile Include="Entities\GameAssets\ClipDictionary.cs" />
+    <Compile Include="Entities\GameAssets\Cutscene.cs" />
+    <Compile Include="Entities\GameAssets\DrawList.cs" />
+    <Compile Include="Entities\GameAssets\Entity.cs" />
+    <Compile Include="Entities\GameAssets\XPCategory.cs" />
+    <Compile Include="Entities\GameAssets\XPType.cs" />
+    <Compile Include="Entities\GameAssets\GameAssetBase.cs" />
+    <Compile Include="Entities\GameAssets\IGameAsset.cs" />
+    <Compile Include="Entities\GameAssets\Level.cs" />
+    <Compile Include="Entities\GameAssets\MapArea.cs" />
+    <Compile Include="Entities\GameAssets\MapSection.cs" />
+    <Compile Include="Entities\GameAssets\MemoryHeap.cs" />
+    <Compile Include="Entities\GameAssets\MemoryPool.cs" />
+    <Compile Include="Entities\GameAssets\MemoryStore.cs" />
+    <Compile Include="Entities\GameAssets\MiniGameVariant.cs" />
+    <Compile Include="Entities\GameAssets\Mission.cs" />
+    <Compile Include="Entities\GameAssets\MissionCheckpoint.cs" />
+    <Compile Include="Entities\GameAssets\Movie.cs" />
+    <Compile Include="Entities\GameAssets\Property.cs" />
+    <Compile Include="Entities\GameAssets\Rank.cs" />
+    <Compile Include="Entities\GameAssets\Room.cs" />
+    <Compile Include="Entities\GameAssets\RadioStation.cs" />
+    <Compile Include="Entities\GameAssets\Shader.cs" />
+    <Compile Include="Entities\GameAssets\Shop.cs" />
+    <Compile Include="Entities\GameAssets\ShopItem.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Entities\GameAssets\Texture.cs" />
+    <Compile Include="Entities\GameAssets\TVShow.cs" />
+    <Compile Include="Entities\GameAssets\Unlock.cs" />
+    <Compile Include="Entities\GameAssets\Vehicle.cs" />
+    <Compile Include="Entities\GameAssets\Weapon.cs" />
+    <Compile Include="Entities\GameAssets\WebSite.cs" />
+    <Compile Include="Entities\IDomainEntity.cs" />
+    <Compile Include="Entities\IHasCreatedInformation.cs" />
+    <Compile Include="Entities\IHasModifiedInformation.cs" />
+    <Compile Include="Entities\EnumReference.cs" />
+    <Compile Include="Entities\NameHashBase.cs" />
+    <Compile Include="Entities\Playthrough\PlaythroughCheckpointAttempt.cs" />
+    <Compile Include="Entities\Playthrough\PlaythroughComment.cs" />
+    <Compile Include="Entities\Playthrough\PlaythroughMissionAttempt.cs" />
+    <Compile Include="Entities\Playthrough\PlaythroughSession.cs" />
+    <Compile Include="Entities\Playthrough\PlaythroughUser.cs" />
+    <Compile Include="Entities\Profile\ProfileStatDefinition.cs" />
+    <Compile Include="Entities\Reports\ReportPreset.cs" />
+    <Compile Include="Entities\Reports\ReportPresetParameter.cs" />
+    <Compile Include="Entities\ResourceStats\ResourceBucket.cs" />
+    <Compile Include="Entities\ResourceStats\ResourceName.cs" />
+    <Compile Include="Entities\ResourceStats\ResourceStat.cs" />
+    <Compile Include="Entities\SceneXml\Attribute.cs" />
+    <Compile Include="Entities\SceneXml\Parameter.cs" />
+    <Compile Include="Entities\SceneXml\Scene.cs" />
+    <Compile Include="Entities\SceneXml\Material.cs" />
+    <Compile Include="Entities\SceneXml\Object.cs" />
+    <Compile Include="Entities\SceneXml\Texture.cs" />
+    <Compile Include="Entities\SocialClub\SocialClubCountry.cs" />
+    <Compile Include="Entities\GameAssets\FreemodeMatchType.cs" />
+    <Compile Include="Entities\Vertica\VerticaGamer.cs" />
+    <Compile Include="Entities\Vertica\VerticaGamerGroup.cs" />
+    <Compile Include="Entities\Vertica\VerticaUser.cs" />
+    <Compile Include="Entities\Vertica\VerticaUserGroup.cs" />
+    <Compile Include="Listeners\AuditEventListener.cs" />
+    <EmbeddedResource Include="Mappings\GameAssets\Rank.hbm.xml">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\..\..\..\..\..\3rdParty\dev\libs\geoapi-1.2\GeoAPI\GeoAPI.csproj">
+      <Project>{FFB69466-79DE-466A-ADA7-5C47C5C5CA3A}</Project>
+      <Name>GeoAPI</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\..\..\..\3rdParty\dev\libs\nettopologysuite-1.8\NetTopologySuite\NetTopologySuite.csproj">
+      <Project>{5770DAA9-84E5-4770-AF43-F6B815894368}</Project>
+      <Name>NetTopologySuite</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\..\..\..\3rdParty\dev\libs\nhibernate-nhibernate-core-61d471d\src\Iesi.Collections\Iesi.Collections.csproj">
+      <Project>{4c251e3e-6ea1-4a51-bbcb-f9c42ae55344}</Project>
+      <Name>Iesi.Collections</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\..\..\..\3rdParty\dev\libs\nhibernate-nhibernate-core-61d471d\src\NHibernate\NHibernate.csproj">
+      <Project>{5909BFE7-93CF-4E5F-BE22-6293368AF01D}</Project>
+      <Name>NHibernate</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\..\..\..\3rdParty\dev\libs\nhibernate.spatial-2.1.2\src\NHibernate.Spatial.MySQL\NHibernate.Spatial.MySQL.vs2010.csproj">
+      <Project>{2A41BF37-ACD3-4F0B-804A-C8EC6517D51A}</Project>
+      <Name>NHibernate.Spatial.MySQL.vs2010</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\..\..\..\..\3rdParty\dev\libs\nhibernate.spatial-2.1.2\src\NHibernate.Spatial\NHibernate.Spatial.vs2010.csproj">
+      <Project>{50868B60-AC38-47E1-BD09-B4A4AA06B6F2}</Project>
+      <Name>NHibernate.Spatial.vs2010</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Base.Configuration\RSG.Base.Configuration.csproj">
+      <Project>{7ff0f5e8-a94b-49a4-b659-9e3e5fc34cf7}</Project>
+      <Name>RSG.Base.Configuration</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Base\RSG.Base.csproj">
+      <Project>{B7441053-E1C0-47DE-B9B1-3B1E8F1F46EE}</Project>
+      <Name>RSG.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.Platform\RSG.Platform.csproj">
+      <Project>{275ACB60-6C3D-4BF1-A0E0-EA2475E3F2B4}</Project>
+      <Name>RSG.Platform</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\base\tools\libs\RSG.ROS\RSG.ROS.csproj">
+      <Project>{e1821c90-d309-46bf-9d71-5f574a5b5d16}</Project>
+      <Name>RSG.ROS</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Models\RSG.Model.Common\RSG.Model.Common.csproj">
+      <Project>{655A3C0A-4114-4490-84F0-63DB23932A25}</Project>
+      <Name>RSG.Model.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Models\RSG.Model.Statistics\RSG.Model.Statistics.csproj">
+      <Project>{491a6e0c-19be-4d29-8357-2e6293020972}</Project>
+      <Name>RSG.Model.Statistics</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RSG.SceneXml\RSG.SceneXml.csproj">
+      <Project>{e4058f19-0739-47bb-baae-fc094c7ec4a9}</Project>
+      <Name>RSG.SceneXml</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RSG.Statistics.Common\RSG.Statistics.Common.csproj">
+      <Project>{35AE14CC-A3D8-4596-A3E6-CC647ABD885A}</Project>
+      <Name>RSG.Statistics.Common</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Mappings\Enums.hbm.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="db_updates.sql" />
+    <EmbeddedResource Include="Mappings\SceneXml\Attribute.hbm.xml">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Mappings\SceneXml\Parameters.hbm.xml">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Mappings\SceneXml\Scene.hbm.xml">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Mappings\SceneXml\Material.hbm.xml" />
+    <EmbeddedResource Include="Mappings\SceneXml\Object.hbm.xml">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Mappings\SceneXml\Texture.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssets\XPCategory.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssets\XPType.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssets\Shop.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssets\CashPack.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssets\Movie.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssets\MiniGameVariant.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssets\Property.hbm.xml" />
+    <EmbeddedResource Include="Mappings\Profile\ProfileStatDefinition.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssetStats\Animation\CutscenePartStat.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssetStats\Animation\CutscenePlatformSectionStat.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssetStats\Animation\CutsceneStat.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssets\Unlock.hbm.xml">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Mappings\Vertica\VerticaUser.hbm.xml" />
+    <EmbeddedResource Include="Mappings\Vertica\VerticaUserGroup.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssets\TVShow.hbm.xml" />
+    <EmbeddedResource Include="Mappings\Vertica\VerticaGamer.hbm.xml" />
+    <EmbeddedResource Include="Mappings\Vertica\VerticaGamerGroup.hbm.xml">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Mappings\GameAssets\WebSite.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssetStats\Animation\AnimationStat.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssetStats\Animation\ClipDictionaryStat.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssetStats\Animation\ClipStat.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssets\MemoryHeap.hbm.xml" />
+    <EmbeddedResource Include="Mappings\Playthrough\PlaythroughComment.hbm.xml" />
+    <EmbeddedResource Include="Mappings\Playthrough\PlaythroughCheckpointAttempt.hbm.xml" />
+    <EmbeddedResource Include="Mappings\Playthrough\PlaythroughMissionAttempt.hbm.xml" />
+    <EmbeddedResource Include="Mappings\ExportStats\MapNetworkExportStat.hbm.xml" />
+    <EmbeddedResource Include="Mappings\ResourceStats\ResourceBucket.hbm.xml" />
+    <EmbeddedResource Include="Mappings\ResourceStats\ResourceName.hbm.xml" />
+    <EmbeddedResource Include="Mappings\ResourceStats\ResourceStat.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssets\ShopItem.hbm.xml" />
+    <EmbeddedResource Include="Mappings\SocialClub\SocialClubCountry.hbm.xml" />
+    <EmbeddedResource Include="Mappings\Reports\ReportPreset.hbm.xml" />
+    <EmbeddedResource Include="Mappings\Reports\ReportPresetParameter.hbm.xml" />
+    <EmbeddedResource Include="Mappings\Captures\CaptureFrametimeResult.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssets\FreemodeMatchType.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssets\MemoryPool.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssets\MemoryStore.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssets\Animation.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssets\Clip.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssets\ClipDictionary.hbm.xml" />
+    <EmbeddedResource Include="Mappings\Playthrough\PlaythroughSession.hbm.xml">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Mappings\Playthrough\PlaythroughUser.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssets\MissionCheckpoint.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssetStats\MapSectionAggregateCollisionPolyStat.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssetStats\MapSectionAggregateStat.hbm.xml" />
+    <EmbeddedResource Include="Mappings\Captures\CaptureSession.hbm.xml" />
+    <EmbeddedResource Include="Mappings\ExportStats\MapExportSectionExportSubStat.hbm.xml" />
+    <EmbeddedResource Include="Mappings\ExportStats\MapExportMapCheckStat.hbm.xml" />
+    <EmbeddedResource Include="Mappings\ExportStats\MapExportImageBuildStat.hbm.xml" />
+    <EmbeddedResource Include="Mappings\ExportStats\MapExportSectionExportStat.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssetStats\SpawnPointStat.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssetStats\DrawableLodStat.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssetStats\MapSectionAttributeStat.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssetStats\RoomTxdExportSizeStat.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssets\Entity.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssetStats\EntityStat.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssetStats\PortalStat.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssetStats\RoomCollisionPolyStat.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssetStats\ArchetypeCollisionPolyStat.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssetStats\ArchetypeTxdExportSizeStat.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssets\Room.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssets\Archetype.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssets\RadioStation.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssetStats\CharacterPlatformStat.hbm.xml">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Mappings\GameAssetStats\GameAssetStats.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssetStats\LevelImage.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssetStats\LevelStat.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssetStats\MapNodeStatBase.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssetStats\ShaderStat.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssetStats\TextureStat.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssetStats\VehiclePlatformStat.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssetStats\WeaponPlatformStat.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssets\Build.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssets\Character.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssets\Cutscene.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssets\DrawList.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssets\Level.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssets\MapArea.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssets\MapSection.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssets\Mission.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssets\Shader.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssets\Texture.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssets\Vehicle.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssets\Weapon.hbm.xml" />
+    <EmbeddedResource Include="Mappings\GameAssetStats\MapSectionPlatformStat.hbm.xml">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Mappings\GameAssetStats\CarGenStat.hbm.xml">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Mappings\GameAssetStats\MapSectionCollisionPolyStat.hbm.xml" />
+    <EmbeddedResource Include="Mappings\Captures\CaptureCpuResult.hbm.xml" />
+    <EmbeddedResource Include="Mappings\Captures\CaptureDrawListResult.hbm.xml" />
+    <EmbeddedResource Include="Mappings\Captures\CaptureFpsResult.hbm.xml" />
+    <EmbeddedResource Include="Mappings\Captures\CaptureGpuResult.hbm.xml" />
+    <EmbeddedResource Include="Mappings\Captures\CaptureMemoryResult.hbm.xml" />
+    <EmbeddedResource Include="Mappings\Captures\CapturePedAndVehicleResult.hbm.xml" />
+    <EmbeddedResource Include="Mappings\Captures\CaptureScriptMemoryResult.hbm.xml" />
+    <EmbeddedResource Include="Mappings\Captures\CaptureStreamingMemoryResult.hbm.xml" />
+    <EmbeddedResource Include="Mappings\Captures\CaptureThreadResult.hbm.xml" />
+    <EmbeddedResource Include="Mappings\NameHash.hbm.xml" />
+    <EmbeddedResource Include="Mappings\ExportStats\MapExportStat.hbm.xml">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

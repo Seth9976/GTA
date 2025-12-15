@@ -1,0 +1,20 @@
+﻿<%@ Master Language="C#" MasterPageFile="~/MasterPage.Master" AutoEventWireup="true" CodeBehind="TitleMgr.master.cs" Inherits="Rockstar.Rockon.TitleMgr" %>
+<%@ MasterType VirtualPath="~/MasterPage.Master"%>
+<asp:Content ID="NavBar" ContentPlaceHolderID="NavBarPlaceHolder" runat="server">
+    <ul id="nav-global">
+        <li id="nav-home" class="nav-home"><a href="Default.aspx">Home</a></li>
+        <li id="nav-titleconfig" class="nav-titleconfig"><a href="TitleConfig.aspx">Xlast Submission</a></li>
+        <li id="nav-leaderboards" class="nav-leaderboards"><a href="Leaderboards.aspx">Leaderboards</a></li>
+        <li id="nav-titlebootstrap" class="nav-titlebootstrap"><a href="Bootstrap.aspx">Title Bootstrap</a></li>
+    </ul>
+</asp:Content>
+<asp:Content ID="Content2" ContentPlaceHolderID="UnprotectedContent" runat="server">
+    <div>
+        <asp:LinkButton ID="LogOutButton" runat="server" onclick="LogOutButton_Click" 
+            PostBackUrl="~/login.aspx" CssClass="logout">Log Out</asp:LinkButton>
+    </div>
+</asp:Content>
+<asp:Content ID="Content1" ContentPlaceHolderID="ProtectedContent" runat="server">
+    <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+    </asp:ContentPlaceHolder>
+</asp:Content>

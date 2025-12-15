@@ -1,0 +1,224 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{C8896290-3443-4730-ABA3-1C6E481BAC45}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RSG.Metadata.Model</RootNamespace>
+    <AssemblyName>RSG.Metadata.Model</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <DocumentationFile>bin\Debug\RSG.Metadata.Model.xml</DocumentationFile>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Converters\ConverterBase{T}.cs" />
+    <Compile Include="Converters\ConverterCollection.cs" />
+    <Compile Include="Definitions\Constant.cs" />
+    <Compile Include="Definitions\EnumConstant.cs" />
+    <Compile Include="Definitions\Enumeration.cs" />
+    <Compile Include="Definitions\EnumerationSortMethod.cs" />
+    <Compile Include="Definitions\IConstant.cs" />
+    <Compile Include="Definitions\MemberInfo.cs" />
+    <Compile Include="Definitions\MemberOrderInfo.cs" />
+    <Compile Include="Definitions\Members\ArrayMember.cs" />
+    <Compile Include="Definitions\Members\ArrayType.cs" />
+    <Compile Include="Definitions\Members\BaseIntegerMember{T}.cs" />
+    <Compile Include="Definitions\Members\BaseMatrixMember.cs" />
+    <Compile Include="Definitions\Members\BaseVectorMember.cs" />
+    <Compile Include="Definitions\Members\BitsetMember.cs" />
+    <Compile Include="Definitions\Members\BitsetType.cs" />
+    <Compile Include="Definitions\Members\BoolMember.cs" />
+    <Compile Include="Definitions\Members\BoolVectorMember.cs" />
+    <Compile Include="Definitions\Members\BoolVMember.cs" />
+    <Compile Include="Definitions\Members\CharMember.cs" />
+    <Compile Include="Definitions\Members\ColourMember.cs" />
+    <Compile Include="Definitions\Members\DoubleMember.cs" />
+    <Compile Include="Definitions\Members\EnumMember.cs" />
+    <Compile Include="Definitions\Members\Float16Member.cs" />
+    <Compile Include="Definitions\Members\FloatMember.cs" />
+    <Compile Include="Definitions\Members\FloatType.cs" />
+    <Compile Include="Definitions\Members\HInsertMember.cs" />
+    <Compile Include="Definitions\Members\IHasDecimalPlace.cs" />
+    <Compile Include="Definitions\Members\IHasInitialValue{T}.cs" />
+    <Compile Include="Definitions\Members\IHasPrecision.cs" />
+    <Compile Include="Definitions\Members\IHasRange.cs" />
+    <Compile Include="Definitions\Members\IHasRange{T}.cs" />
+    <Compile Include="Definitions\Members\IHasStep{T}.cs" />
+    <Compile Include="Definitions\Members\IntegerType.cs" />
+    <Compile Include="Definitions\Members\IntMember.cs" />
+    <Compile Include="Definitions\Members\IScalarMember.cs" />
+    <Compile Include="Definitions\Members\KeyType.cs" />
+    <Compile Include="Definitions\Members\MapMember.cs" />
+    <Compile Include="Definitions\Members\MapType.cs" />
+    <Compile Include="Definitions\Members\Mat33VMember.cs" />
+    <Compile Include="Definitions\Members\Mat34VMember.cs" />
+    <Compile Include="Definitions\Members\Mat44VMember.cs" />
+    <Compile Include="Definitions\Members\Matrix34Member.cs" />
+    <Compile Include="Definitions\Members\Matrix44Member.cs" />
+    <Compile Include="Definitions\Members\MemberBase.cs" />
+    <Compile Include="Definitions\Members\MemberFactory.cs" />
+    <Compile Include="Definitions\Members\PadMember.cs" />
+    <Compile Include="Definitions\Members\PointerMember.cs" />
+    <Compile Include="Definitions\Members\PointerPolicy.cs" />
+    <Compile Include="Definitions\Members\PtrDiffMember.cs" />
+    <Compile Include="Definitions\Members\ScalarVMember.cs" />
+    <Compile Include="Definitions\Members\ShortMember.cs" />
+    <Compile Include="Definitions\Members\Signed16Member.cs" />
+    <Compile Include="Definitions\Members\Signed32Member.cs" />
+    <Compile Include="Definitions\Members\Signed64Member.cs" />
+    <Compile Include="Definitions\Members\Signed8Member.cs" />
+    <Compile Include="Definitions\Members\SizeTMember.cs" />
+    <Compile Include="Definitions\Members\StringMember.cs" />
+    <Compile Include="Definitions\Members\StringType.cs" />
+    <Compile Include="Definitions\Members\StructMember.cs" />
+    <Compile Include="Definitions\Members\UnknownMember.cs" />
+    <Compile Include="Definitions\Members\Unsigned16Member.cs" />
+    <Compile Include="Definitions\Members\Unsigned32Member.cs" />
+    <Compile Include="Definitions\Members\Unsigned64Member.cs" />
+    <Compile Include="Definitions\Members\Unsigned8Member.cs" />
+    <Compile Include="Definitions\Members\Vec2VMember.cs" />
+    <Compile Include="Definitions\Members\Vec3VMember.cs" />
+    <Compile Include="Definitions\Members\Vec4VMember.cs" />
+    <Compile Include="Definitions\Members\Vector2Member.cs" />
+    <Compile Include="Definitions\Members\Vector3Member.cs" />
+    <Compile Include="Definitions\Members\Vector4Member.cs" />
+    <Compile Include="Definitions\Members\VectorType.cs" />
+    <Compile Include="Helpers\Extensions.cs" />
+    <Compile Include="Converters\IConverter{T}.cs" />
+    <Compile Include="Converters\Methods.cs" />
+    <Compile Include="Converters\NumericalConstants.cs" />
+    <Compile Include="Converters\NumericalConstantType.cs" />
+    <Compile Include="Converters\NumericalConverter{T}.cs" />
+    <Compile Include="Converters\StringToBoolConverter.cs" />
+    <Compile Include="Converters\StringToDoubleConverter.cs" />
+    <Compile Include="Converters\StringToFloatConverter.cs" />
+    <Compile Include="Converters\StringToGuidConverter.cs" />
+    <Compile Include="Converters\StringToInt16Converter.cs" />
+    <Compile Include="Converters\StringToInt32Converter.cs" />
+    <Compile Include="Converters\StringToInt64Converter.cs" />
+    <Compile Include="Converters\StringToInt8Converter.cs" />
+    <Compile Include="Converters\StringToUnsignedInt16Converter.cs" />
+    <Compile Include="Converters\StringToUnsignedInt32Converter.cs" />
+    <Compile Include="Converters\StringToUnsignedInt64Converter.cs" />
+    <Compile Include="Converters\StringToUnsignedInt8Converter.cs" />
+    <Compile Include="Definitions\DefinitionBase.cs" />
+    <Compile Include="Definitions\DefinitionDictionary.cs" />
+    <Compile Include="Definitions\EnumValueGenerator.cs" />
+    <Compile Include="Definitions\IDefinition.cs" />
+    <Compile Include="Definitions\IDefinitionDictionary.cs" />
+    <Compile Include="Definitions\IEnumConstant.cs" />
+    <Compile Include="Definitions\IEnumeration.cs" />
+    <Compile Include="Definitions\IStructure.cs" />
+    <Compile Include="Definitions\Members\IMember.cs" />
+    <Compile Include="Definitions\Structure.cs" />
+    <Compile Include="Inheritance\MetadataInheritanceHierarchy.cs" />
+    <Compile Include="Inheritance\ParentStreamResolver.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Resources\StringTable.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>StringTable.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Tunables\ArrayTunable.cs" />
+    <Compile Include="Tunables\BitsetItem.cs" />
+    <Compile Include="Tunables\BitsetTunable.cs" />
+    <Compile Include="Tunables\BoolTunable.cs" />
+    <Compile Include="Tunables\BoolVectorTunable.cs" />
+    <Compile Include="Tunables\BoolVTunable.cs" />
+    <Compile Include="Tunables\CharTunable.cs" />
+    <Compile Include="Tunables\ColourTunable.cs" />
+    <Compile Include="Tunables\DoubleTunable.cs" />
+    <Compile Include="Tunables\EnumTunable.cs" />
+    <Compile Include="Tunables\Float16Tunable.cs" />
+    <Compile Include="Tunables\FloatTunable.cs" />
+    <Compile Include="Tunables\IDynamicTunableParent.cs" />
+    <Compile Include="Tunables\IntTunable.cs" />
+    <Compile Include="Tunables\ITunable.cs" />
+    <Compile Include="Tunables\ITunableParent.cs" />
+    <Compile Include="Tunables\KeyLookupItem.cs" />
+    <Compile Include="Tunables\MapTunable.cs" />
+    <Compile Include="Tunables\Mat33VTunable.cs" />
+    <Compile Include="Tunables\Mat34VTunable.cs" />
+    <Compile Include="Tunables\Mat44VTunable.cs" />
+    <Compile Include="Tunables\Matrix34Tunable.cs" />
+    <Compile Include="Tunables\Matrix44Tunable.cs" />
+    <Compile Include="Tunables\MetadataException.cs" />
+    <Compile Include="Tunables\PointerTunable.cs" />
+    <Compile Include="Tunables\PtrDiffTunable.cs" />
+    <Compile Include="Tunables\ScalarVTunable.cs" />
+    <Compile Include="Tunables\ShortTunable.cs" />
+    <Compile Include="Tunables\Signed16Tunable.cs" />
+    <Compile Include="Tunables\Signed32Tunable.cs" />
+    <Compile Include="Tunables\Signed64Tunable.cs" />
+    <Compile Include="Tunables\Signed8Tunable.cs" />
+    <Compile Include="Tunables\SizeTTunable.cs" />
+    <Compile Include="Tunables\StringTunable.cs" />
+    <Compile Include="Tunables\StructTunable.cs" />
+    <Compile Include="Tunables\TunableBase.cs" />
+    <Compile Include="Tunables\TunableFactory.cs" />
+    <Compile Include="Tunables\TunableStructure.cs" />
+    <Compile Include="Tunables\Unsigned16Tunable.cs" />
+    <Compile Include="Tunables\Unsigned32Tunable.cs" />
+    <Compile Include="Tunables\Unsigned64Tunable.cs" />
+    <Compile Include="Tunables\Unsigned8Tunable.cs" />
+    <Compile Include="Tunables\Vec2VTunable.cs" />
+    <Compile Include="Tunables\Vec3VTunable.cs" />
+    <Compile Include="Tunables\Vec4VTunable.cs" />
+    <Compile Include="Tunables\Vector2Tunable.cs" />
+    <Compile Include="Tunables\Vector3Tunable.cs" />
+    <Compile Include="Tunables\Vector4Tunable.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\..\..\base\tools\libs\RSG.Base\RSG.Base.csproj">
+      <Project>{b7441053-e1c0-47de-b9b1-3b1e8f1f46ee}</Project>
+      <Name>RSG.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\ui\libs\RSG.Editor\RSG.Editor.csproj">
+      <Project>{98738eba-2919-433a-a584-94f074cd463a}</Project>
+      <Name>RSG.Editor</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\StringTable.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>StringTable.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

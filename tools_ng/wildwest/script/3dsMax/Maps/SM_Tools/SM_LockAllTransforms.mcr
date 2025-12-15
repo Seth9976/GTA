@@ -1,0 +1,8 @@
+
+
+(
+
+setTransformLockFlags selection #all
+
+)
+

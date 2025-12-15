@@ -1,0 +1,550 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tags to use 
+
+	Submenu:
+	Create a new submenu, ExecutableTask or other ItemGroups can be placed inside.
+
+	<ItemGroup name="ItemGroup Name">
+		<Items>
+			...
+		</Items>
+	</ItemGroup>
+
+	Item:
+	Adding new ItemGroup to a menu.
+
+	<ExecutableTask name="notepad" command="notepad.exe" /> - will launch notepad.exe when clicked
+	<ExecutableTask name="X drive" command="x:\" /> - will open an explorer window to x:\
+	<ExecutableTask name="X drive" command="x:\test.txt" /> - will open text.txt with the default program for txt files
+	<ExecutableTask name ="Edit Menu" command="notepad.exe" args="x:\shortcuts.xml" /> - will open notepad to edit x:\shortcuts.xml
+-->
+<ShortcutMenu xmlns:xi="http://www.w3.org/2003/XInclude" name="GTA V">
+  <Items>
+    <ItemGroup name="GTA5 NG dev_ng (mpSum2/Patchday27NG)">
+      <Items>
+        <ExecutableTask name="Get Tools"
+          command="x:\gta5\tools_ng\script\util\data_get_current_tools.bat"/>
+        <ExecutableTask name="Get TU Build"
+          command="x:\gta5\tools_ng\script\util\data_get_current_NG_TU.bat"/>
+         <ExecutableTask name="Get GTA5 Base and TU Build - PS4"
+          command="x:\gta5\tools_ng\script\util\data_get_current_ps4_build.bat" background_color="#003791"
+          foreground_color="White" icon="$(toolsconfig)\shortcutMenu\icons\playstation16.png"/>
+          <ExecutableTask name="Get GTA5 Base and TU Build - XB1"
+          command="x:\gta5\tools_ng\script\util\data_get_current_xboxone_build.bat" background_color="#117D10"
+          foreground_color="White" icon="$(toolsconfig)\shortcutMenu\icons\xbox16.png"/>
+		  <ExecutableTask name="Get GTA5 Base and TU Build - X64 PC"
+          command="x:\gta5\tools_ng\script\util\data_get_current_x64_build.bat" background_color="#898A8C"
+          foreground_color="White" icon="$(toolsconfig)\shortcutMenu\icons\windows16.png"/>
+      <SeparatorItem/>
+        <!--ExecutableTask name="Edit Cmd Line Args"
+          command="x:\gta5\tools_ng\etc\shortcutmenu\editcmdline.bat"
+          args="x:\gta5\titleupdate\dev_ng"/-->
+        <SeparatorItem/>
+        <ExecutableTask name="Start Beta"
+          command="x:\gta5\titleupdate\dev_ng\game_orbis_beta.bat" background_color="#003791"
+          foreground_color="White" icon="$(toolsconfig)\shortcutMenu\icons\playstation16.png"/>
+        <ExecutableTask name="Start Bankrelease"
+          command="x:\gta5\titleupdate\dev_ng\game_orbis_bankrelease.bat" background_color="#003791"
+          foreground_color="White"/>
+        <ExecutableTask name="Start Release"
+          command="x:\gta5\titleupdate\dev_ng\game_orbis_release.bat" background_color="#003791"
+          foreground_color="White"/>
+        <ExecutableTask name="Start Beta"
+          command="x:\gta5\titleupdate\dev_ng\game_durango_beta.bat" background_color="#117D10"
+          foreground_color="White" icon="$(toolsconfig)\shortcutMenu\icons\xbox16.png"/>
+        <ExecutableTask name="Start Bankrelease"
+          command="x:\gta5\titleupdate\dev_ng\game_durango_bankrelease.bat"
+          background_color="#117D10" foreground_color="White"/>
+        <ExecutableTask name="Start Release"
+          command="x:\gta5\titleupdate\dev_ng\game_durango_release.bat"
+          background_color="#117D10" foreground_color="White"/>
+        <ExecutableTask name="Start Beta"
+          command="x:\gta5\titleupdate\dev_ng\game_win64_beta.bat" background_color="#898A8C"
+          foreground_color="White" icon="$(toolsconfig)\shortcutMenu\icons\windows16.png"/>
+        <ExecutableTask name="Start BankRelease"
+          command="x:\gta5\titleupdate\dev_ng\game_win64_bankrelease.bat" background_color="#898A8C"
+          foreground_color="White"/>
+        <ExecutableTask name="Start Release"
+          command="x:\gta5\titleupdate\dev_ng\game_win64_release.bat" background_color="#898A8C"
+          foreground_color="White"/>
+      </Items>
+    </ItemGroup>
+   <ItemGroup name="GTA5 NG dev_ng_Live (mpSum2/Patchday27NG)">
+      <Items>
+        <ExecutableTask name="Get Tools"
+          command="x:\gta5\tools_ng\script\util\data_get_current_tools.bat"/>
+        <ExecutableTask name="Get Dev NG Live TU Build"
+          command="x:\gta5\tools_ng\script\util\data_get_current_NG_Live_TU.bat"/>
+        <SeparatorItem/>
+        <!--ExecutableTask name="Edit Cmd Line Args"
+          command="x:\gta5\tools_ng\etc\shortcutmenu\editcmdline.bat"
+          args="x:\gta5\titleupdate\dev_ng"/-->
+        <SeparatorItem/>
+        <ExecutableTask name="Start Beta"
+          command="x:\gta5\titleupdate\dev_ng_Live\game_orbis_beta.bat" background_color="#003791"
+          foreground_color="White" icon="$(toolsconfig)\shortcutMenu\icons\playstation16.png"/>
+        <ExecutableTask name="Start Bankrelease"
+          command="x:\gta5\titleupdate\dev_ng_Live\game_orbis_bankrelease.bat" background_color="#003791"
+          foreground_color="White"/>
+        <ExecutableTask name="Start Release"
+          command="x:\gta5\titleupdate\dev_ng_Live\game_orbis_release.bat" background_color="#003791"
+          foreground_color="White"/>
+        <ExecutableTask name="Start Beta"
+          command="x:\gta5\titleupdate\dev_ng_Live\game_durango_beta.bat" background_color="#117D10"
+          foreground_color="White" icon="$(toolsconfig)\shortcutMenu\icons\xbox16.png"/>
+        <ExecutableTask name="Start Bankrelease"
+          command="x:\gta5\titleupdate\dev_ng_Live\game_durango_bankrelease.bat"
+          background_color="#117D10" foreground_color="White"/>
+        <ExecutableTask name="Start Release"
+          command="x:\gta5\titleupdate\dev_ng_Live\game_durango_release.bat"
+          background_color="#117D10" foreground_color="White"/>
+        <ExecutableTask name="Start Beta"
+          command="x:\gta5\titleupdate\dev_ng_Live\game_win64_beta.bat" background_color="#898A8C"
+          foreground_color="White" icon="$(toolsconfig)\shortcutMenu\icons\windows16.png"/>
+        <ExecutableTask name="Start BankRelease"
+          command="x:\gta5\titleupdate\dev_ng_Live\game_win64_bankrelease.bat" background_color="#898A8C"
+          foreground_color="White"/>
+        <ExecutableTask name="Start Release"
+          command="x:\gta5\titleupdate\dev_ng_Live\game_win64_release.bat" background_color="#898A8C"
+          foreground_color="White"/>
+      </Items>
+    </ItemGroup> 
+	<ItemGroup name="GTA5 NG dev_temp">
+      <Items>
+        <ExecutableTask name="Get Tools"
+          command="x:\gta5\tools_ng\script\util\data_get_current_tools.bat"/>
+        <ExecutableTask name="Get Build"
+          command="x:\gta5\tools_ng\script\util\data_get_current_ng_tu.bat"/>
+        <SeparatorItem/>
+        <!--ExecutableTask name="Edit Cmd Line Args"
+          command="x:\gta5\tools_ng\etc\shortcutmenu\editcmdline.bat"
+          args="x:\gta5\titleupdate\dev_temp"/-->
+        <SeparatorItem/>
+ <!--   <ExecutableTask name="Start Beta"
+          command="x:\gta5\titleupdate\dev_temp\game_orbis_beta.bat" background_color="#003791"
+          foreground_color="White" icon="$(toolsconfig)\shortcutMenu\icons\playstation16.png"/>
+        <ExecutableTask name="Start BankRelease"
+          command="x:\gta5\titleupdate\dev_temp\game_orbis_bankrelease.bat"
+          background_color="#003791" foreground_color="White"/>
+        <ExecutableTask name="Start Release"
+          command="x:\gta5\titleupdate\dev_temp\game_orbis_release.bat" background_color="#003791"
+          foreground_color="White"/>
+        <ExecutableTask name="Start Beta"
+          command="x:\gta5\titleupdate\dev_temp\game_durango_beta.bat" background_color="#117D10"
+          foreground_color="White" icon="$(toolsconfig)\shortcutMenu\icons\xbox16.png"/>
+        <ExecutableTask name="Start BankRelease"
+          command="x:\gta5\titleupdate\dev_temp\game_durango_bankrelease.bat"
+          background_color="#117D10" foreground_color="White"/>
+        <ExecutableTask name="Start Release"
+          command="x:\gta5\titleupdate\dev_temp\game_durango_release.bat" background_color="#117D10"
+          foreground_color="White"/>
+-->		  
+        <ExecutableTask name="Start Beta"
+          command="x:\gta5\titleupdate\dev_temp\game_win64_beta.bat" background_color="#898A8C"
+          foreground_color="White" icon="$(toolsconfig)\shortcutMenu\icons\windows16.png"/>
+        <ExecutableTask name="Start BankRelease"
+          command="x:\gta5\titleupdate\dev_temp\game_win64_bankrelease.bat" background_color="#898A8C"
+          foreground_color="White"/>
+        <ExecutableTask name="Start Release"
+          command="x:\gta5\titleupdate\dev_temp\game_win64_release.bat" background_color="#898A8C"
+          foreground_color="White"/>
+        <ExecutableTask name="Start SteamBeta"
+          command="x:\gta5\titleupdate\dev_temp\game_win64_steambeta.bat" background_color="#424242"
+          foreground_color="White" icon="$(toolsconfig)\shortcutMenu\icons\steam16.png"/>
+      </Items>
+    </ItemGroup>
+	<!--
+    <ItemGroup name="GTA5 NG dev_ng (Clifford TU)">
+      <Items>
+         <ExecutableTask name="Get Tools"
+          command="x:\gta5\tools_ng\script\util\data_get_current_tools.bat"/>
+          <SeparatorItem/>
+          <ExecutableTask name="Start Beta"
+          command="x:\gta5\titleupdate\dev_ng\game_orbis_beta_clifford.bat" background_color="#003791"
+          foreground_color="White" icon="$(toolsconfig)\shortcutMenu\icons\playstation16.png"/>
+        <ExecutableTask name="Start Bankrelease"
+          command="x:\gta5\titleupdate\dev_ng\game_orbis_bankrelease_clifford.bat" background_color="#003791"
+          foreground_color="White"/>
+        <ExecutableTask name="Start Release"
+          command="x:\gta5\titleupdate\dev_ng\game_orbis_release_clifford.bat" background_color="#003791"
+          foreground_color="White"/>
+          <ExecutableTask name="Start Beta"
+          command="x:\gta5\titleupdate\dev_ng\game_durango_beta_clifford.bat" background_color="#117D10"
+          foreground_color="White" icon="$(toolsconfig)\shortcutMenu\icons\xbox16.png"/>
+        <ExecutableTask name="Start Bankrelease"
+          command="x:\gta5\titleupdate\dev_ng\game_durango_bankrelease_clifford.bat"
+          background_color="#117D10" foreground_color="White"/>
+        <ExecutableTask name="Start Release"
+          command="x:\gta5\titleupdate\dev_ng\game_durango_release_clifford.bat"
+          background_color="#117D10" foreground_color="White"/>
+        <ExecutableTask name="Start Beta"
+          command="x:\gta5\titleupdate\dev_ng\game_win64_beta_clifford.bat" background_color="#898A8C"
+          foreground_color="White" icon="$(toolsconfig)\shortcutMenu\icons\windows16.png"/>
+        <ExecutableTask name="Start BankRelease"
+          command="x:\gta5\titleupdate\dev_ng\game_win64_bankrelease_clifford.bat" background_color="#898A8C"
+          foreground_color="White"/>
+        <ExecutableTask name="Start Release"
+          command="x:\gta5\titleupdate\dev_ng\game_win64_release_clifford.bat" background_color="#898A8C"
+          foreground_color="White"/>
+      </Items>
+    </ItemGroup>
+	-->
+    <ItemGroup name="GTA5 NG dev_ng (MapWorking)">
+      <Items>
+        <ExecutableTask name="Get Tools"
+          command="x:\gta5\tools_ng\script\util\data_get_current_tools.bat"/>
+        <ExecutableTask name="Get Build"
+          command="X:\gta5\tools_ng\script\util\data_get_current_NG_TU_MapWorking.bat"/>
+        <SeparatorItem/>
+        <!--ExecutableTask name="Edit Cmd Line Args"
+          command="x:\gta5\tools_ng\etc\shortcutmenu\editcmdline.bat"
+          args="x:\gta5\titleupdate\dev_ng"/-->
+        <SeparatorItem/>
+        <ExecutableTask name="Start Beta"
+          command="x:\gta5\titleupdate\dev_ng\game_orbis_beta_mapworking.bat" background_color="#003791"
+          foreground_color="White" icon="$(toolsconfig)\shortcutMenu\icons\playstation16.png"/>
+        <ExecutableTask name="Start Bankrelease"
+          command="x:\gta5\titleupdate\dev_ng\game_orbis_bankrelease_mapworking.bat" background_color="#003791"
+          foreground_color="White"/>
+        <ExecutableTask name="Start Release"
+          command="x:\gta5\titleupdate\dev_ng\game_orbis_release_mapworking.bat" background_color="#003791"
+          foreground_color="White"/>
+        <ExecutableTask name="Start Beta"
+          command="x:\gta5\titleupdate\dev_ng\game_durango_beta_mapworking.bat" background_color="#117D10"
+          foreground_color="White" icon="$(toolsconfig)\shortcutMenu\icons\xbox16.png"/>
+        <ExecutableTask name="Start Bankrelease"
+          command="x:\gta5\titleupdate\dev_ng\game_durango_bankrelease_mapworking.bat"
+          background_color="#117D10" foreground_color="White"/>
+        <ExecutableTask name="Start Release"
+          command="x:\gta5\titleupdate\dev_ng\game_durango_release_mapworking.bat"
+          background_color="#117D10" foreground_color="White"/>
+        <ExecutableTask name="Start Beta"
+          command="x:\gta5\titleupdate\dev_ng\game_win64_beta_mapworking.bat" background_color="#898A8C"
+          foreground_color="White" icon="$(toolsconfig)\shortcutMenu\icons\windows16.png"/>
+        <ExecutableTask name="Start BankRelease"
+          command="x:\gta5\titleupdate\dev_ng\game_win64_bankrelease_mapworking.bat" background_color="#898A8C"
+          foreground_color="White"/>
+        <ExecutableTask name="Start Release"
+          command="x:\gta5\titleupdate\dev_ng\game_win64_release_mapworking.bat" background_color="#898A8C"
+          foreground_color="White"/>
+      </Items>
+    </ItemGroup>
+	<!--
+    <ItemGroup name="GTA5 NG Liberty">
+      <Items>
+        <ExecutableTask name="Get Tools"
+          command="X:\gta5_liberty\tools\dev\script\util\data_get_current_tools.bat"/>
+        <ExecutableTask name="Get Build"
+          command="x:\gta5\tools_ng\script\util\data_get_current_all_build+liberty.bat"/>
+        <SeparatorItem/>
+		-->
+        <!--ExecutableTask name="Edit Cmd Line Args"
+          command="x:\gta5\tools_ng\etc\shortcutmenu\editcmdline.bat"
+          args="X:\gta5_liberty\build\dev_ng"/-->
+		  <!--
+        <SeparatorItem/>
+        <ExecutableTask name="Start Beta"
+          command="x:\gta5_liberty\build\dev_ng\game_orbis_beta.bat" background_color="#003791"
+          foreground_color="White" icon="$(toolsconfig)\shortcutMenu\icons\playstation16.png"/>
+        <ExecutableTask name="Start BankRelease"
+          command="x:\gta5_liberty\build\dev_ng\game_orbis_bankrelease.bat"
+          background_color="#003791" foreground_color="White"/>
+        <ExecutableTask name="Start Beta"
+          command="x:\gta5_liberty\build\dev_ng\game_durango_beta.bat" background_color="#117D10"
+          foreground_color="White" icon="$(toolsconfig)\shortcutMenu\icons\xbox16.png"/>
+        <ExecutableTask name="Start BankRelease"
+          command="x:\gta5_liberty\build\dev_ng\game_durango_bankrelease.bat"
+          background_color="#117D10" foreground_color="White"/>
+        <ExecutableTask name="Start Beta"
+          command="x:\gta5_liberty\build\dev_ng\game_win64_beta.bat" background_color="#898A8C"
+          foreground_color="White" icon="$(toolsconfig)\shortcutMenu\icons\windows16.png"/>
+        <ExecutableTask name="Start BankRelease"
+          command="x:\gta5_liberty\build\dev_ng\game_win64_bankrelease.bat"
+          background_color="#898A8C" foreground_color="White"/>
+      </Items>
+    </ItemGroup>
+	-->
+    <SeparatorItem/>
+    <ItemGroup name="GTA5 LG dev_live (Luxe2 TU)">
+      <Items>
+        <ExecutableTask name="Get Tools"
+          command="x:\gta5\tools_ng\script\util\data_get_current_tools.bat"/>
+        <ExecutableTask name="Get Build"
+          command="x:\gta5\tools_ng\script\util\data_get_current_LG.bat"/>
+        <SeparatorItem/>
+        <!--ExecutableTask name="Edit Cmd Line Args"
+          command="x:\gta5\tools_ng\etc\shortcutmenu\editcmdline.bat"
+          args="x:\gta5\build\dev_live\"/-->
+        <SeparatorItem/>
+        <ExecutableTask name="Start Beta"
+          command="x:\gta5\titleupdate\dev_Live\game_psn_beta_SNC.bat"
+          args="@x:\gta5\build\dev\args.txt" background_color="#003791" foreground_color="White"
+          icon="$(toolsconfig)\shortcutMenu\icons\playstation16.png"/>
+        <ExecutableTask name="Start Bankrelease"
+          command="x:\gta5\titleupdate\dev_Live\game_psn_bankrelease_SNC.bat"
+          args="@x:\gta5\build\dev\args.txt" background_color="#003791" foreground_color="White"/>
+        <ExecutableTask name="Start Release"
+          command="x:\gta5\titleupdate\dev_Live\game_psn_release_SNC.bat"
+          args="@x:\gta5\build\dev\args.txt" background_color="#003791" foreground_color="White"/>
+        <ExecutableTask name="Start Bankrelease"
+          command="x:\gta5\titleupdate\dev_Live\game_xenon_bankrelease.bat"
+          args="@x:\gta5\build\dev\args.txt" background_color="#117D10" foreground_color="White"
+          icon="$(toolsconfig)\shortcutMenu\icons\xbox16.png"/>
+        <ExecutableTask name="Start Release"
+          command="x:\gta5\titleupdate\dev_Live\game_xenon_release.bat"
+          args="@x:\gta5\build\dev\args.txt" background_color="#117D10" foreground_color="White"/>
+      </Items>
+    </ItemGroup>
+    <ItemGroup name="GTA5 LG dev_network">
+      <Items>
+        <ExecutableTask name="Get Tools"
+          command="x:\gta5\tools_ng\script\util\data_get_current_tools.bat"/>
+        <ExecutableTask name="Get Build"
+          command="x:\gta5\tools_ng\script\util\data_get_current_LG.bat"/>
+        <SeparatorItem/>
+        <!--ExecutableTask name="Edit Cmd Line Args"
+          command="x:\gta5\tools_ng\etc\shortcutmenu\editcmdline.bat"
+          args="x:\gta5\build\dev_network\"/-->
+        <SeparatorItem/>
+        <ExecutableTask name="Start Beta"
+          command="x:\gta5\titleupdate\dev\game_psn_beta_SNC.bat" args="@x:\gta5\build\dev\args.txt"
+          background_color="#003791" foreground_color="White"
+          icon="$(toolsconfig)\shortcutMenu\icons\playstation16.png"/>
+        <ExecutableTask name="Start Bankrelease"
+          command="x:\gta5\titleupdate\dev\game_psn_bankrelease_SNC.bat"
+          args="@x:\gta5\build\dev\args.txt" background_color="#003791" foreground_color="White"/>
+        <ExecutableTask name="Start Release"
+          command="x:\gta5\titleupdate\dev\game_psn_release_SNC.bat"
+          args="@x:\gta5\build\dev\args.txt" background_color="#003791" foreground_color="White"/>
+        <ExecutableTask name="Start Bankrelease"
+          command="x:\gta5\titleupdate\dev\game_xenon_bankrelease.bat"
+          args="@x:\gta5\build\dev\args.txt" background_color="#117D10" foreground_color="White"
+          icon="$(toolsconfig)\shortcutMenu\icons\xbox16.png"/>
+        <ExecutableTask name="Start Release"
+          command="x:\gta5\titleupdate\dev\game_xenon_release.bat"
+          args="@x:\gta5\build\dev\args.txt" background_color="#117D10" foreground_color="White"/>
+      </Items>
+    </ItemGroup>
+	<!--
+    <ItemGroup name="GTA5 LG dev_network (MapWorking TU)">
+      <Items>
+        <ExecutableTask name="Get Tools"
+          command="x:\gta5\tools_ng\script\util\data_get_current_tools.bat"/>
+        <ExecutableTask name="Get Build"
+          command="x:\gta5\tools_ng\script\util\data_get_current_TU_MapWorking.bat"/>
+        <SeparatorItem/>
+		-->
+        <!--ExecutableTask name="Edit Cmd Line Args"
+          command="x:\gta5\tools_ng\etc\shortcutmenu\editcmdline.bat"
+          args="x:\gta5\build\dev_network\"/-->
+		  <!--
+        <SeparatorItem/>
+        <ExecutableTask name="Start Beta"
+          command="x:\gta5\titleupdate\dev\game_psn_beta_SNC.bat"
+          args="@x:\gta5\build\dev\args.txt -sc_noPrologueCheckForMP -mpavailable -extracontent=x:\gta5_dlc\mpPacks\mpMapWorking\" background_color="#003791" foreground_color="White"
+          icon="$(toolsconfig)\shortcutMenu\icons\playstation16.png"/>
+        <ExecutableTask name="Start Bankrelease"
+          command="x:\gta5\titleupdate\dev\game_psn_bankrelease_SNC.bat"
+          args="@x:\gta5\build\dev\args.txt -sc_noPrologueCheckForMP -mpavailable -extracontent=x:\gta5_dlc\mpPacks\mpMapWorking\" background_color="#003791" foreground_color="White"/>
+        <ExecutableTask name="Start Release"
+          command="x:\gta5\titleupdate\dev\game_psn_release_SNC.bat"
+          args="@x:\gta5\build\dev\args.txt -sc_noPrologueCheckForMP -mpavailable -extracontent=x:\gta5_dlc\mpPacks\mpMapWorking\" background_color="#003791" foreground_color="White"/>
+        <ExecutableTask name="Start Bankrelease"
+          command="x:\gta5\titleupdate\dev\game_xenon_bankrelease.bat"
+          args="@x:\gta5\build\dev\args.txt -sc_noPrologueCheckForMP -mpavailable -extracontent=x:\gta5_dlc\mpPacks\mpMapWorking\" background_color="#117D10" foreground_color="White"
+          icon="$(toolsconfig)\shortcutMenu\icons\xbox16.png"/>
+        <ExecutableTask name="Start Release"
+          command="x:\gta5\titleupdate\dev\game_xenon_release.bat"
+          args="@x:\gta5\build\dev\args.txt -sc_noPrologueCheckForMP -mpavailable -extracontent=x:\gta5_dlc\mpPacks\mpMapWorking\" background_color="#117D10" foreground_color="White"/>
+      </Items>
+    </ItemGroup>
+	-->
+    <SeparatorItem/>
+    <ExecutableTask name="Pack Game" command="x:\gta5\build\disk_images\_PackGame.exe"/>
+    <SeparatorItem/>
+    <ExecutableTask name="Command Prompt" command="cmd"
+      args="/k x:\gta5\tools_ng\bin\setenv.bat&amp;&amp;cd /d x:\gta5&amp;&amp;title GTA5/NextGen"/>
+    <ItemGroup name="PS4">
+      <Items>
+        <ExecutableTask name="Reboot default PS4"
+          command="%SCE_ROOT_DIR%\orbis\tools\target manager server\bin\orbis-ctrl.exe"
+          args="reboot"/>
+        <SeparatorItem/>
+        <ExecutableTask name="Error Code Viewer"
+          command="%SCE_ORBIS_SDK_DIR%\host_tools\debugging\error_code\ps4_error_code_viewer.exe"/>
+        <SeparatorItem/>
+        <ExecutableTask name="New Razor GPU"
+          command="%SCE_ROOT_DIR%\orbis\tools\new razor gpu\bin\ps4razorgpu.exe"/>
+        <SeparatorItem/>
+        <ExecutableTask name="Trophy Pack File Utility"
+          command="%SCE_ROOT_DIR%\orbis\tools\publishing tools\bin\orbis-pub-trp.exe"/>
+        <ExecutableTask name="Param File Editor"
+          command="%SCE_ROOT_DIR%\orbis\tools\publishing tools\bin\orbis-pub-sfo.exe"/>
+        <ExecutableTask name="Package Generator"
+          command="%SCE_ROOT_DIR%\orbis\tools\publishing tools\bin\orbis-pub-gen.exe"/>
+        <ExecutableTask name="Image Checker"
+          command="%SCE_ROOT_DIR%\orbis\tools\publishing tools\bin\orbis-pub-chk.exe"/>
+      </Items>
+    </ItemGroup>
+    <ItemGroup name="Xbox One">
+      <Items>
+        <ExecutableTask name="Reboot default Xbox One" command="%DurangoXDK%\bin\xbreboot.exe"/>
+        <ExecutableTask name="Get status of default Xbox"
+          command="x:\gta5\build\dev_ng\xbo_scripts\show_status.bat"/>
+        <SeparatorItem/>
+        <ExecutableTask name="XDK Command Prompt" command="cmd"
+          args="/k &quot;%DurangoXDK%\xdk\DurangoVars.cmd&quot; XDK"/>
+        <SeparatorItem/>
+        <ExecutableTask name="Uninstall GTA5 from default Xbox"
+          command="x:\gta5\build\dev_ng\xbo_scripts\remove_from_console.bat"/>
+        <ExecutableTask name="Sanitize default Xbox"
+          command="x:\gta5\build\dev_ng\xbo_scripts\sanitize_console.bat"/>
+      </Items>
+    </ItemGroup>
+    <ItemGroup name="Code">
+      <Items>
+        <ExecutableTask name="RFS" command="x:\gta5\tools_ng\bin\systrayrfs.exe"
+          args="-trusted -nofocus"/>
+        <ExecutableTask name="RAG" command="x:\gta5\tools_ng\bin\rag\rag.exe"/>
+        <SeparatorItem/>
+        <ExecutableTask name="Launch Visual Studio" command="x:\gta5\tools_ng\bin\vslaunch.exe"/>
+        <ExecutableTask name="Batch Build Game" command="x:\gta5\tools_ng\bin\batchbuildgame.exe"/>
+        <ItemGroup name="Project Generation">
+          <Items>
+            <ExecutableTask name="Generate game Projects"
+              command="x:\gta5\src\dev_ng\game\rebuild_game_vcprojs.bat"/>
+            <ExecutableTask name="Generate rage Projects"
+              command="x:\gta5\src\dev_ng\rage\rebuild_rage_vcprojs.bat"/>
+          </Items>
+        </ItemGroup>
+      </Items>
+    </ItemGroup>
+    <ItemGroup name="Script">
+      <Items>
+        <ExecutableTask name="Script Editor"
+          command="x:\gta5\tools_ng\bin\ragescripteditor\ragscripteditor.exe"/>
+        <SeparatorItem/>
+        <ExecutableTask name="Rebuild Scripts (debug)" command="cmd"
+          args="/c x:\gta5\tools_ng\bin\setenv.bat&amp;&amp;cd /d X:\&amp;&amp;x:\gta5\tools_ng\bin\ragescripteditor\incredibuildscriptproject.exe debug x:\gta5\script\dev_ng\singleplayer\gta5_sp.scproj -fullbuild"/>
+        <ExecutableTask name="Rebuild Scripts (release)" command="cmd"
+          args="/c x:\gta5\tools_ng\bin\setenv.bat&amp;&amp;cd /d X:\&amp;&amp;x:\gta5\tools_ng\bin\ragescripteditor\incredibuildscriptproject.exe release x:\gta5\script\dev_ng\singleplayer\gta5_sp.scproj -fullbuild"/>
+        <SeparatorItem/>
+        <ExecutableTask name="Randomize Natives" command="cmd"
+          args="/c x:\gta5\tools_ng\bin\setenv.bat&amp;&amp;cd /d x:\gta5\script\dev_ng&amp;&amp;x:\gta5\script\dev_ng\run_randomizenatives.bat"
+        />
+      </Items>
+    </ItemGroup>
+    <ItemGroup name="Animation">
+      <Items>
+        <ExecutableTask name="MoVE" command="x:\gta5\tools_ng\bin\move\tool\move.exe"/>
+      </Items>
+    </ItemGroup>
+    <ItemGroup name="Cutscene">
+      <Items>
+        <ExecutableTask name="Sync Latest PS4 Fat Cuts"
+          command="x:\gta5\tools_ng\script\util\data_get_current_ps4_fatcuts.bat"/>
+      </Items>
+    </ItemGroup>
+    <ItemGroup name="Audio">
+      <Items>
+        <ExecutableTask name="RAVE" command="x:\gta5\tools_ng\bin\audio\rave\rave.bat"/>
+      </Items>
+    </ItemGroup>
+    <ItemGroup name="Particles">
+      <Items>
+        <ExecutableTask name="Particle Editor"
+          command="x:\gta5\tools_ng\bin\particleeditor\particleeditor.exe"/>
+      </Items>
+    </ItemGroup>
+    <ItemGroup name="Text">
+      <Items>
+        <ExecutableTask name="DialogueStar"
+          command="x:\gta5\tools_ng\bin\dialoguestar\dialoguestar.exe"/>
+        <SeparatorItem/>
+        <ItemGroup name="Build main text (dev_ng)">
+          <Items>
+            <ExecutableTask name="All Languages" command="cmd"
+              args="/c x:\gta5\tools_ng\bin\setenv.bat&amp;&amp;cd /d x:\gta5\assets_ng\gametext\dev_ng&amp;&amp;for /d %a in (*) do @if exist %a\%a.bat pushd %a&amp;&amp;%a.bat&amp;&amp;popd"/>
+            <SeparatorItem/>
+            <ExecutableTask name="American"
+              command="x:\gta5\assets_ng\gametext\dev_ng\american\american.bat"/>
+            <ExecutableTask name="Chinese"
+              command="x:\gta5\assets_ng\gametext\dev_ng\chinese\chinese.bat"/>
+            <ExecutableTask name="French"
+              command="x:\gta5\assets_ng\gametext\dev_ng\french\french.bat"/>
+            <ExecutableTask name="German"
+              command="x:\gta5\assets_ng\gametext\dev_ng\german\german.bat"/>
+            <ExecutableTask name="Italian"
+              command="x:\gta5\assets_ng\gametext\dev_ng\italian\italian.bat"/>
+            <ExecutableTask name="Japanese"
+              command="x:\gta5\assets_ng\gametext\dev_ng\japanese\japanese.bat"/>
+            <ExecutableTask name="Korean"
+              command="x:\gta5\assets_ng\gametext\dev_ng\korean\korean.bat"/>
+            <ExecutableTask name="Mexican"
+              command="x:\gta5\assets_ng\gametext\dev_ng\mexican\mexican.bat"/>
+            <ExecutableTask name="Polish"
+              command="x:\gta5\assets_ng\gametext\dev_ng\polish\polish.bat"/>
+            <ExecutableTask name="Portuguese"
+              command="x:\gta5\assets_ng\gametext\dev_ng\portuguese\portuguese.bat"/>
+            <ExecutableTask name="Russian"
+              command="x:\gta5\assets_ng\gametext\dev_ng\russian\russian.bat"/>
+            <ExecutableTask name="Spanish"
+              command="x:\gta5\assets_ng\gametext\dev_ng\spanish\spanish.bat"/>
+          </Items>
+        </ItemGroup>
+        <ItemGroup name="Build Day1 TU text (dev_temp)">
+          <Items>
+            <ExecutableTask name="All Languages" command="cmd"
+              args="/c x:\gta5\tools_ng\bin\setenv.bat&amp;&amp;cd /d x:\gta5\assets_ng\gametext\dev_temp&amp;&amp;for /d %a in (*) do @if exist %a\%a.bat pushd %a&amp;&amp;%a.bat&amp;&amp;popd"/>
+            <SeparatorItem/>
+            <ExecutableTask name="American"
+              command="x:\gta5\assets_ng\gametext\dev_temp\american\american.bat"/>
+            <ExecutableTask name="Chinese"
+              command="x:\gta5\assets_ng\gametext\dev_temp\chinese\chinese.bat"/>
+            <ExecutableTask name="French"
+              command="x:\gta5\assets_ng\gametext\dev_temp\french\french.bat"/>
+            <ExecutableTask name="German"
+              command="x:\gta5\assets_ng\gametext\dev_temp\german\german.bat"/>
+            <ExecutableTask name="Italian"
+              command="x:\gta5\assets_ng\gametext\dev_temp\italian\italian.bat"/>
+            <ExecutableTask name="Japanese"
+              command="x:\gta5\assets_ng\gametext\dev_temp\japanese\japanese.bat"/>
+            <ExecutableTask name="Korean"
+              command="x:\gta5\assets_ng\gametext\dev_temp\korean\korean.bat"/>
+            <ExecutableTask name="Mexican"
+              command="x:\gta5\assets_ng\gametext\dev_temp\mexican\mexican.bat"/>
+            <ExecutableTask name="Polish"
+              command="x:\gta5\assets_ng\gametext\dev_temp\polish\polish.bat"/>
+            <ExecutableTask name="Portuguese"
+              command="x:\gta5\assets_ng\gametext\dev_temp\portuguese\portuguese.bat"/>
+            <ExecutableTask name="Russian"
+              command="x:\gta5\assets_ng\gametext\dev_temp\russian\russian.bat"/>
+            <ExecutableTask name="Spanish"
+              command="x:\gta5\assets_ng\gametext\dev_temp\spanish\spanish.bat"/>
+          </Items>
+        </ItemGroup>
+        <ItemGroup name="Build Japan SKU text">
+          <Items>
+            <ExecutableTask name="All Languages" command="cmd"
+              args="/c x:\gta5\tools_ng\bin\setenv.bat&amp;&amp;cd /d x:\gta5\assets_ng\gametext\japanese_ng&amp;&amp;for /d %a in (*) do @if exist %a\%a.bat pushd %a&amp;&amp;%a.bat&amp;&amp;popd"/>
+            <SeparatorItem/>
+            <ExecutableTask name="American"
+              command="x:\gta5\assets_ng\gametext\japanese_ng\american\american.bat"/>
+            <ExecutableTask name="Japanese"
+              command="x:\gta5\assets_ng\gametext\japanese_ng\japanese\japanese.bat"/>
+          </Items>
+        </ItemGroup>
+      </Items>
+    </ItemGroup>
+
+    <SeparatorItem/>
+    <xi:include href="shortcuts_tools.xml" xpointer="xpointer(/ShortcutMenu/*)"/>
+    
+    <SeparatorItem/>
+    <xi:include href="shortcuts_studio.xml" xpointer="xpointer(/ShortcutMenu/*)"/>
+
+    <SeparatorItem/>
+    <xi:include href="personal_shortcuts.xml" xpointer="xpointer(/ShortcutMenu/*)"/>
+
+  </Items>
+</ShortcutMenu>

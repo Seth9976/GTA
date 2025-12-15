@@ -1,0 +1,168 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping assembly="RSG.Statistics.Domain" namespace="RSG.Statistics.Domain.Entities" xmlns="urn:nhibernate-mapping-2.2">
+  
+  <!-- ResourceBucketTypes -->
+  <class name="EnumReference`1[RSG.Model.Statistics.Platform.ResourceBucketType,RSG.Model.Statistics]" table="ResourceBucketType">
+    <id name="Id" generator="native" />
+    <property name="CreatedOn" not-null="true" />
+    <property name="Name" not-null="true" unique="true" />
+    <property name="Value" not-null="false" />
+  </class>
+
+  <!-- Platforms -->
+  <class name="EnumReference`1[RSG.Platform.Platform,RSG.Platform]" table="Platform">
+    <id name="Id" generator="native" />
+    <property name="CreatedOn" not-null="true" />
+    <property name="Name" not-null="true" unique="true" />
+    <property name="Value" not-null="false" />
+
+    <set name="MapExportStats" table="MapExportStat_Platform" inverse="true" lazy="true">
+      <key column="PlatformId" not-null="true"/>
+      <many-to-many class="RSG.Statistics.Domain.Entities.ExportStats.MapExportStat" column="MapExportStatId"/>
+    </set>
+  </class>
+  
+  <!-- GameTypes -->
+  <class name="EnumReference`1[RSG.Statistics.Common.GameType,RSG.Statistics.Common]" table="GameType">
+    <id name="Id" generator="native" />
+    <property name="CreatedOn" not-null="true" />
+    <property name="Name" not-null="true" unique="true" />
+    <property name="Value" not-null="false" />
+  </class>
+
+  <!-- BuildConfigs -->
+  <class name="EnumReference`1[RSG.Statistics.Common.BuildConfig,RSG.Statistics.Common]" table="BuildConfig">
+    <id name="Id" generator="native" />
+    <property name="CreatedOn" not-null="true" />
+    <property name="Name" not-null="true" unique="true" />
+    <property name="Value" not-null="false" />
+  </class>
+  
+  <!-- FileTypes -->
+  <class name="EnumReference`1[RSG.Platform.FileType,RSG.Platform]" table="FileType">
+    <id name="Id" generator="native" />
+    <property name="CreatedOn" not-null="true" />
+    <property name="Name" not-null="true" unique="true" />
+    <property name="Value" not-null="false" />
+  </class>
+  
+  <!-- Entity Lod Levels -->
+  <class name="EnumReference`1[RSG.Model.Common.Map.LodLevel,RSG.Model.Common]" table="LodLevel">
+    <id name="Id" generator="native" />
+    <property name="CreatedOn" not-null="true" />
+    <property name="Name" not-null="true" unique="true" />
+    <property name="Value" not-null="false" />
+  </class>
+
+  <!-- Map Drawable Lod Levels -->
+  <class name="EnumReference`1[RSG.Model.Common.Map.MapDrawableLODLevel,RSG.Model.Common]" table="MapDrawableLodLevel">
+    <id name="Id" generator="native" />
+    <property name="CreatedOn" not-null="true" />
+    <property name="Name" not-null="true" unique="true" />
+    <property name="Value" not-null="false" />
+  </class>
+
+  <!-- Spawn Point Availability Modes -->
+  <class name="EnumReference`1[RSG.Model.Common.Map.SpawnPointAvailableModes,RSG.Model.Common]" table="SpawnPointAvailableMode">
+    <id name="Id" generator="native" />
+    <property name="CreatedOn" not-null="true" />
+    <property name="Name" not-null="true" unique="true" />
+    <property name="Value" not-null="false" />
+  </class>
+  
+  <!-- Section Export Sub Steps -->
+  <class name="EnumReference`1[RSG.Statistics.Common.SectionExportSubTask,RSG.Statistics.Common]" table="SectionExportSubTask">
+    <id name="Id" generator="native" />
+    <property name="CreatedOn" not-null="true" />
+    <property name="Name" not-null="true" unique="true" />
+    <property name="Value" not-null="false" />
+  </class>
+
+  <!-- Collision Primitive Types -->
+  <class name="EnumReference`1[RSG.Model.Common.Map.CollisionPrimitiveType,RSG.Model.Common]" table="CollisionPrimitiveType">
+    <id name="Id" generator="native" />
+    <property name="CreatedOn" not-null="true" />
+    <property name="Name" not-null="true" unique="true" />
+    <property name="Value" not-null="false" />
+  </class>
+
+  <!-- Stat Groups -->
+  <class name="EnumReference`1[RSG.Model.Common.Map.StatGroup,RSG.Model.Common]" table="StatGroup">
+    <id name="Id" generator="native" />
+    <property name="CreatedOn" not-null="true" />
+    <property name="Name" not-null="true" unique="true" />
+    <property name="Value" not-null="false" />
+  </class>
+
+  <!-- Stat Lod Level -->
+  <class name="EnumReference`1[RSG.Model.Common.Map.StatLodLevel,RSG.Model.Common]" table="StatLodLevel">
+    <id name="Id" generator="native" />
+    <property name="CreatedOn" not-null="true" />
+    <property name="Name" not-null="true" unique="true" />
+    <property name="Value" not-null="false" />
+  </class>
+
+  <!-- Stat Entity Types -->
+  <class name="EnumReference`1[RSG.Model.Common.Map.StatEntityType,RSG.Model.Common]" table="StatEntityType">
+    <id name="Id" generator="native" />
+    <property name="CreatedOn" not-null="true" />
+    <property name="Name" not-null="true" unique="true" />
+    <property name="Value" not-null="false" />
+  </class>
+
+  <!-- MatchTypes -->
+  <class name="EnumReference`1[RSG.Statistics.Common.MatchType,RSG.Statistics.Common]" table="MatchType">
+    <id name="Id" generator="native" />
+    <property name="CreatedOn" not-null="true" />
+    <property name="Name" not-null="true" unique="true" />
+    <property name="Value" not-null="false" />
+  </class>
+
+  <!-- Mission Attempt Result -->
+  <class name="EnumReference`1[RSG.Model.Common.Mission.MissionAttemptResult,RSG.Model.Common]" table="MissionAttemptResult">
+    <id name="Id" generator="native" />
+    <property name="CreatedOn" not-null="true" />
+    <property name="Name" not-null="true" unique="true" />
+    <property name="Value" not-null="false" />
+  </class>
+
+  <!-- Mission Categories -->
+  <class name="EnumReference`1[RSG.Model.Common.Mission.MissionCategory,RSG.Model.Common]" table="MissionCategory">
+    <id name="Id" generator="native" />
+    <property name="CreatedOn" not-null="true" />
+    <property name="Name" not-null="true" unique="true" />
+    <property name="Value" not-null="false" />
+  </class>
+
+  <!-- Clip Dictionary Categories -->
+  <class name="EnumReference`1[RSG.Model.Common.Animation.ClipDictionaryCategory,RSG.Model.Common]" table="ClipDictionaryCategory">
+    <id name="Id" generator="native" />
+    <property name="CreatedOn" not-null="true" />
+    <property name="Name" not-null="true" unique="true" />
+    <property name="Value" not-null="false" />
+  </class>
+
+  <!-- ROS Platforms -->
+  <class name="EnumReference`1[RSG.ROS.ROSPlatform,RSG.ROS]" table="ROSPlatform">
+    <id name="Id" generator="native" />
+    <property name="CreatedOn" not-null="true" />
+    <property name="Name" not-null="true" unique="true" />
+    <property name="Value" not-null="false" />
+  </class>
+
+  <!-- UnlockTypes -->
+  <class name="EnumReference`1[RSG.Statistics.Common.UnlockType,RSG.Statistics.Common]" table="UnlockType">
+    <id name="Id" generator="native" />
+    <property name="CreatedOn" not-null="true" />
+    <property name="Name" not-null="true" unique="true" />
+    <property name="Value" not-null="false" />
+  </class>
+
+  <!-- ShopTypes -->
+  <class name="EnumReference`1[RSG.Statistics.Common.ShopType,RSG.Statistics.Common]" table="ShopType">
+    <id name="Id" generator="native" />
+    <property name="CreatedOn" not-null="true" />
+    <property name="Name" not-null="true" unique="true" />
+    <property name="Value" not-null="false" />
+  </class>
+</hibernate-mapping>

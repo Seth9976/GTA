@@ -1,0 +1,452 @@
+﻿<UserControl x:Class="Workbench.AddIn.MapStatistics.LodDistanceOverlayDetailsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:m="clr-namespace:RSG.Model.Map3;assembly=RSG.Model.Map3"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             xmlns:ctrls="clr-namespace:RSG.Base.Windows.Controls;assembly=RSG.Base.Windows"
+             xmlns:converters="clr-namespace:RSG.Base.Windows.Converters;assembly=RSG.Base.Windows"
+             xmlns:local="clr-namespace:Workbench.AddIn.MapStatistics"
+             xmlns:local_enum="clr-namespace:Workbench.AddIn.MapStatistics.Overlays"
+             xmlns:enum="clr-namespace:Workbench.AddIn.MapStatistics.Overlays"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="500">
+    
+    <UserControl.Resources>
+        <Style x:Key="RadioButtonListItem" TargetType="{x:Type ListBoxItem}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <DockPanel LastChildFill="True" Background="{TemplateBinding Background}" HorizontalAlignment="Stretch" VerticalAlignment="Center" >
+
+                            <RadioButton IsChecked="{TemplateBinding IsSelected}" Focusable="False"
+                                         IsHitTestVisible="False" VerticalAlignment="Center" Margin="0,0,4,0" />
+
+                            <ContentPresenter Content="{TemplateBinding ContentControl.Content}"
+                                              ContentTemplate="{TemplateBinding ContentControl.ContentTemplate}"
+                                              ContentStringFormat="{TemplateBinding ContentControl.ContentStringFormat}"
+                                              HorizontalAlignment="{TemplateBinding Control.HorizontalContentAlignment}"
+                                              VerticalAlignment="{TemplateBinding Control.VerticalContentAlignment}"
+                                              SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" />
+                        </DockPanel>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="RadioButtonList" TargetType="ListBox">
+            <Style.Resources>
+                <Style TargetType="Label">
+                    <Setter Property="Padding" Value="0" />
+                </Style>
+            </Style.Resources>
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="ItemContainerStyle" Value="{StaticResource RadioButtonListItem}" />
+            <Setter Property="Control.Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type ListBox}">
+                        <ItemsPresenter SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" />
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="TextBlock.Foreground" Value="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="RadioStyle" TargetType="{x:Type ToggleButton}" xmlns:mwt="clr-namespace:Microsoft.Windows.Themes;assembly=PresentationFramework.Aero">
+            <Style.BasedOn>
+                <Style TargetType="{x:Type ButtonBase}">
+                    <Style.Resources>
+                        <ResourceDictionary />
+                    </Style.Resources>
+                    <Setter Property="FrameworkElement.FocusVisualStyle">
+                        <Setter.Value>
+                            <Style TargetType="{x:Type IFrameworkInputElement}">
+                                <Style.Resources>
+                                    <ResourceDictionary />
+                                </Style.Resources>
+                                <Setter Property="Control.Template">
+                                    <Setter.Value>
+                                        <ControlTemplate>
+                                            <Rectangle Stroke="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}" 
+                                                       StrokeThickness="1" 
+                                                       StrokeDashArray="1 2" 
+                                                       Margin="2,2,2,2" 
+                                                       SnapsToDevicePixels="True" />
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </Setter.Value>
+                    </Setter>
+                    <Setter Property="Panel.Background">
+                        <Setter.Value>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                <LinearGradientBrush.GradientStops>
+                                    <GradientStop Color="#FFF3F3F3" Offset="0" />
+                                    <GradientStop Color="#FFEBEBEB" Offset="0.5" />
+                                    <GradientStop Color="#FFDDDDDD" Offset="0.5" />
+                                    <GradientStop Color="#FFCDCDCD" Offset="1" />
+                                </LinearGradientBrush.GradientStops>
+                            </LinearGradientBrush>
+                        </Setter.Value>
+                    </Setter>
+                    <Setter Property="Border.BorderBrush">
+                        <Setter.Value>
+                            <SolidColorBrush>
+                                #FF707070</SolidColorBrush>
+                        </Setter.Value>
+                    </Setter>
+                    <Setter Property="Border.BorderThickness">
+                        <Setter.Value>
+                            <Thickness>
+                                1,1,1,1</Thickness>
+                        </Setter.Value>
+                    </Setter>
+                    <Setter Property="TextElement.Foreground">
+                        <Setter.Value>
+                            <DynamicResource ResourceKey="{x:Static SystemColors.ControlTextBrushKey}" />
+                        </Setter.Value>
+                    </Setter>
+                    <Setter Property="Control.HorizontalContentAlignment">
+                        <Setter.Value>
+                            <x:Static Member="HorizontalAlignment.Center" />
+                        </Setter.Value>
+                    </Setter>
+                    <Setter Property="Control.VerticalContentAlignment">
+                        <Setter.Value>
+                            <x:Static Member="VerticalAlignment.Center" />
+                        </Setter.Value>
+                    </Setter>
+                    <Setter Property="Control.Padding">
+                        <Setter.Value>
+                            <Thickness>
+                                1,1,1,1</Thickness>
+                        </Setter.Value>
+                    </Setter>
+                    <Setter Property="Control.Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="{x:Type ButtonBase}">
+                                <mwt:ButtonChrome Background="{TemplateBinding Panel.Background}" 
+                                                  BorderBrush="{TemplateBinding Border.BorderBrush}" 
+                                                  RenderDefaulted="{TemplateBinding Button.IsDefaulted}" 
+                                                  RenderMouseOver="{TemplateBinding UIElement.IsMouseOver}" 
+                                                  RenderPressed="{TemplateBinding ButtonBase.IsPressed}" 
+                                                  Name="Chrome" 
+                                                  SnapsToDevicePixels="True">
+                                    <ContentPresenter RecognizesAccessKey="False" 
+                                                      Content="{TemplateBinding ContentControl.Content}" 
+                                                      ContentTemplate="{TemplateBinding ContentControl.ContentTemplate}" 
+                                                      ContentStringFormat="{TemplateBinding ContentControl.ContentStringFormat}" 
+                                                      Margin="{TemplateBinding Control.Padding}" 
+                                                      HorizontalAlignment="{TemplateBinding Control.HorizontalContentAlignment}" 
+                                                      VerticalAlignment="{TemplateBinding Control.VerticalContentAlignment}" 
+                                                      SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" />
+                                </mwt:ButtonChrome>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="ToggleButton.IsChecked">
+                                        <Setter Property="mwt:ButtonChrome.RenderPressed" TargetName="Chrome">
+                                            <Setter.Value>
+                                                True
+                                            </Setter.Value>
+                                        </Setter>
+                                        <Trigger.Value>
+                                            True
+                                        </Trigger.Value>
+                                    </Trigger>
+                                    <Trigger Property="UIElement.IsEnabled">
+                                        <Setter Property="TextElement.Foreground">
+                                            <Setter.Value>
+                                                <SolidColorBrush>
+                                                    #FFADADAD</SolidColorBrush>
+                                            </Setter.Value>
+                                        </Setter>
+                                        <Trigger.Value>
+                                            False
+                                        </Trigger.Value>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </Style.BasedOn>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding ElementName=SelectedSection, Path=SelectedItem}" Value="{x:Null}">
+                    <Setter Property="Visibility" Value="Collapsed"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <local:StatValueConverter x:Key="StatValueConverter"/>
+        <local:EnumToBooleanConverter x:Key="enumBoolConverter"/>
+        <!--
+        <local:CombinedStatisticsConverter x:Key="CombinedStatisticsConverter"/>
+        -->
+        <local:CombinedStatisticsContentConverter x:Key="CombinedStatisticsContentConverter"/>
+        <converters:BoolToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+        <converters:BoolToVisibilityConverter InvertVisibility="True" x:Key="InverseBoolToVisibilityConverter"/>
+
+        <Style x:Key="TextBlockStyle" TargetType="TextBlock">
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="VerticalAlignment" Value="Stretch"/>
+            <Setter Property="TextAlignment" Value="Left"/>
+            <Setter Property="MinWidth" Value="100"/>
+            <Style.Triggers>
+                <Trigger Property="Text" Value="n/a">
+                    <Setter Property="TextAlignment" Value="Center"/>
+                    <Setter Property="Background">
+                        <Setter.Value>
+                            <SolidColorBrush>
+                                <SolidColorBrush.Color>
+                                    <Color A="255" R="165" B="165" G="165"/>
+                                </SolidColorBrush.Color>
+                            </SolidColorBrush>
+                        </Setter.Value>
+                    </Setter>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <DataTemplate x:Key="NameItemTemplate">
+            <Border Name="Bd" BorderThickness="0" Background="Transparent">
+                <TextBlock Text="{Binding Name}" Style="{StaticResource TextBlockStyle}"/>
+            </Border>
+        </DataTemplate>
+
+        <DataTemplate x:Key="TotalItemTemplate">
+            <Border Name="Bd" BorderThickness="0" Background="Transparent">
+                <TextBlock Text="{Binding FallbackValue=n/a, TargetNullValue=n/a, Converter={StaticResource StatValueConverter}, ConverterParameter='Total'}" Style="{StaticResource TextBlockStyle}"/>
+            </Border>
+        </DataTemplate>
+
+        <DataTemplate x:Key="HighStatisticItemTemplate">
+            <Border Name="Bd" BorderThickness="0" Background="Transparent">
+                <TextBlock Text="{Binding FallbackValue=n/a, TargetNullValue=n/a, Converter={StaticResource StatValueConverter}, ConverterParameter='High'}" Style="{StaticResource TextBlockStyle}"/>
+            </Border>
+        </DataTemplate>
+
+        <DataTemplate x:Key="LodStatisticItemTemplate">
+            <Border Name="Bd" BorderThickness="0" Background="Transparent">
+                <TextBlock Text="{Binding FallbackValue=n/a, TargetNullValue=n/a, Converter={StaticResource StatValueConverter}, ConverterParameter='Lod'}" Style="{StaticResource TextBlockStyle}"/>
+            </Border>
+        </DataTemplate>
+
+        <DataTemplate x:Key="SLodStatisticItemTemplate">
+            <Border Name="Bd" BorderThickness="0" Background="Transparent">
+                <TextBlock Text="{Binding FallbackValue=n/a, TargetNullValue=n/a, Converter={StaticResource StatValueConverter}, ConverterParameter='SLod'}" Style="{StaticResource TextBlockStyle}"/>
+            </Border>
+        </DataTemplate>
+
+        <DataTemplate x:Key="ReferencedStatisticItemTemplate">
+            <Border Name="Bd" BorderThickness="0" Background="Transparent">
+                <TextBlock Text="{Binding FallbackValue=n/a, TargetNullValue=n/a, Converter={StaticResource StatValueConverter}, ConverterParameter='Referenced'}" Style="{StaticResource TextBlockStyle}"/>
+            </Border>
+        </DataTemplate>
+
+        <DataTemplate x:Key="InteriorStatisticItemTemplate">
+            <Border Name="Bd" BorderThickness="0" Background="Transparent">
+                <TextBlock Text="{Binding FallbackValue=n/a, TargetNullValue=n/a, Converter={StaticResource StatValueConverter}, ConverterParameter='Interior'}" Style="{StaticResource TextBlockStyle}"/>
+            </Border>
+        </DataTemplate>
+
+        <DataTemplate x:Key="DynamicStatisticItemTemplate">
+            <Border Name="Bd" BorderThickness="0" Background="Transparent">
+                <TextBlock Text="{Binding FallbackValue=n/a, TargetNullValue=n/a, Converter={StaticResource StatValueConverter}, ConverterParameter='Dynamic'}" Style="{StaticResource TextBlockStyle}"/>
+            </Border>
+        </DataTemplate>
+
+        <DataTemplate x:Key="NonDynamicStatisticItemTemplate">
+            <Border Name="Bd" BorderThickness="0" Background="Transparent">
+                <TextBlock Text="{Binding FallbackValue=n/a, TargetNullValue=n/a, Converter={StaticResource StatValueConverter}, ConverterParameter='NonDynamic'}" Style="{StaticResource TextBlockStyle}"/>
+            </Border>
+        </DataTemplate>
+
+        <DataTemplate x:Key="AllPropsStatisticItemTemplate">
+            <Border Name="Bd" BorderThickness="0" Background="Transparent">
+                <TextBlock Text="{Binding FallbackValue=n/a, TargetNullValue=n/a, Converter={StaticResource StatValueConverter}, ConverterParameter='AllProps'}" Style="{StaticResource TextBlockStyle}"/>
+            </Border>
+        </DataTemplate>
+
+        <DataTemplate x:Key="UniqueStatisticItemTemplate">
+            <Border Name="Bd" BorderThickness="0" Background="Transparent">
+                <TextBlock Text="{Binding FallbackValue=n/a, TargetNullValue=n/a, Converter={StaticResource StatValueConverter}, ConverterParameter='Unique'}" Style="{StaticResource TextBlockStyle}"/>
+            </Border>
+        </DataTemplate>
+
+        <Style TargetType="{x:Type GridViewColumnHeader}">
+            <Setter Property="HorizontalContentAlignment" Value="Left"></Setter>
+        </Style>
+
+        <Style x:Key="ListViewStyle" TargetType="{x:Type ListView}">
+            <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Visible"/>
+            <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Visible"/>
+            <Setter Property="ItemContainerStyle">
+                <Setter.Value>
+                    <Style TargetType="{x:Type ListViewItem}">
+                        <Setter Property="ToolTip" Value="{Binding Path=Description}" />
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                    </Style>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+    
+    <Grid>
+        <DockPanel LastChildFill="True">
+            <TextBlock Text="Overlay Options:" FontWeight="Bold" DockPanel.Dock="Top"/>
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Top">
+                <ListBox Margin="5,5,0,0" Style="{StaticResource RadioButtonList}" SelectedValue="{Binding InstanceTypeChoice}" SelectedValuePath="Tag" DockPanel.Dock="Top">
+                    <ListBoxItem Tag="{x:Static enum:EntityType.Both}"                  >Both</ListBoxItem>
+                    <ListBoxItem Tag="{x:Static enum:EntityType.DrawableEntity}"        >Drawable Instances</ListBoxItem>
+                    <ListBoxItem Tag="{x:Static enum:EntityType.NonDrawableEntity}"     >Non Drawable Instances</ListBoxItem>
+                </ListBox>
+                <ListBox Margin="5,5,0,0" Style="{StaticResource RadioButtonList}" SelectedValue="{Binding DynamicTypeChoice}" SelectedValuePath="Tag" DockPanel.Dock="Top">
+                    <ListBoxItem Tag="{x:Static enum:EntityDynamicType.Both}"         >Both</ListBoxItem>
+                    <ListBoxItem Tag="{x:Static enum:EntityDynamicType.Dynamic}"      >Dynamic</ListBoxItem>
+                    <ListBoxItem Tag="{x:Static enum:EntityDynamicType.NonDynamic}"   >Non-Dynamic</ListBoxItem>
+                </ListBox>
+                <ListBox Margin="5,5,0,0" Style="{StaticResource RadioButtonList}" SelectedValue="{Binding LodDistanceChoice}" SelectedValuePath="Tag" DockPanel.Dock="Top">
+                    <ListBoxItem Tag="{x:Static enum:LodDistanceType.Hd}"         >HD</ListBoxItem>
+                    <ListBoxItem Tag="{x:Static enum:LodDistanceType.Lod}"        >LOD</ListBoxItem>
+                    <ListBoxItem Tag="{x:Static enum:LodDistanceType.SLod1}"      >Slod1</ListBoxItem>
+                </ListBox>
+            </StackPanel>
+            <DockPanel DockPanel.Dock="Top" Margin="5,0,0,0" LastChildFill="False">
+                <CheckBox Content="Show only the worst" DockPanel.Dock="Left" IsChecked="{Binding OnlyWorstCases}"/>
+                <ctrls:IntegerUpDown Maximum="{Binding MaximumGeometryCount}" Minimum="1" Margin="5,0,0,0" Width="50" DockPanel.Dock="Left" Value="{Binding WorstCaseCount}"></ctrls:IntegerUpDown>
+                <TextBlock Margin="5,0,0,0" Text="offenders"/>
+            </DockPanel>
+            <DockPanel DockPanel.Dock="Top" Margin="5,0,0,0" LastChildFill="False">
+                <CheckBox Content="Show only if over the limit" DockPanel.Dock="Left" IsChecked="{Binding OnlyGreaterThan}"/>
+                <ctrls:FloatUpDown Margin="5,0,0,0" Width="100" DockPanel.Dock="Left" Value="{Binding GreaterThanLimit}"></ctrls:FloatUpDown>
+            </DockPanel>
+            <DockPanel DockPanel.Dock="Top" Margin="5,0,0,0" LastChildFill="False">
+                <CheckBox Content="Show only if greater than average." DockPanel.Dock="Left" IsChecked="{Binding OnlyGreaterThanAverage}"/>
+                <Label Margin="5,-6,0,0" Content="{Binding Average, UpdateSourceTrigger=PropertyChanged}" ContentStringFormat="({0})" DockPanel.Dock="Left"/>
+            </DockPanel>
+            
+            <TextBlock Text="Selection Details:" FontWeight="Bold" DockPanel.Dock="Top"/>
+            <ComboBox Name="SelectedSection" Margin="0,2,0,0" ItemsSource="{Binding MapViewport.SelectedOverlayGeometry}" HorizontalAlignment="Stretch" Height="22"
+                      DockPanel.Dock="Top">
+
+                <ComboBox.Style>
+                    <Style TargetType="{x:Type ComboBox}">
+                        <Setter Property="Visibility" Value="Visible"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Items.Count}" Value="1">
+                                <Setter Property="SelectedIndex" Value="0"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ComboBox.Style>
+
+                <ComboBox.Resources>
+
+                    <DataTemplate DataType="{x:Type m:MapSection}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock FontFamily="Segoe UI Symbol" FontSize="11">
+                                <TextBlock.Inlines>                                    
+                                    <Run FontWeight="Bold" Text="{Binding Path=Name, Mode=OneWay, UpdateSourceTrigger=PropertyChanged}" />
+                                    <Run FontStyle="Normal" FontWeight="Normal" Text="(Map Section Statistics) "/>
+                                    <Run FontStyle="Normal" FontWeight="Normal" Text="Exported By: "/>
+                                    <Run FontStyle="Normal" FontWeight="Normal" Text="{Binding Path=LastExportUser, Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                    <Run FontStyle="Normal" FontWeight="Normal" Text=" On: "/>
+                                    <Run FontStyle="Normal" FontWeight="Normal" Text="{Binding Path=LastExportTime, Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                </TextBlock.Inlines>
+                            </TextBlock>
+                        </StackPanel>
+                    </DataTemplate>
+
+                </ComboBox.Resources>
+
+            </ComboBox>
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Top" Margin="5">
+                <RadioButton Name="SectionStats" Content="{Binding ElementName=SelectedSection, Path=SelectedItem.Name}"
+                             ContentStringFormat="Show Stats Table For ({0})"
+                             IsChecked="{Binding Path=SectionStatsType, Converter={StaticResource enumBoolConverter}, ConverterParameter={x:Static local_enum:SectionStatsType.Section}}"
+                             Style="{StaticResource RadioStyle}" />
+
+                <RadioButton Name="PropGroupStats" Margin="0,0,5,0" Content="{Binding ElementName=SelectedSection, Path=SelectedItem.PropGroup.Name}"
+                             ContentStringFormat="Show Stats Table For ({0})"
+                             IsChecked="{Binding Path=SectionStatsType, Converter={StaticResource enumBoolConverter}, ConverterParameter={x:Static local_enum:SectionStatsType.PropGroup}}"
+                             Style="{StaticResource RadioStyle}" />
+
+                <RadioButton Name="CombineStats" Margin="0,0,5,0"
+                             IsChecked="{Binding Path=SectionStatsType, Converter={StaticResource enumBoolConverter}, ConverterParameter={x:Static local_enum:SectionStatsType.Combined}}"
+                             Style="{StaticResource RadioStyle}">
+                    <RadioButton.Content>
+                        <MultiBinding Converter="{StaticResource CombinedStatisticsContentConverter}">
+                            <Binding ElementName="SelectedSection" Path="SelectedItem.Name"/>
+                            <Binding ElementName="SelectedSection" Path="SelectedItem.PropGroup.Name"/>
+                        </MultiBinding>
+                    </RadioButton.Content>
+                </RadioButton>
+            </StackPanel>
+            
+            <Grid DockPanel.Dock="Top">
+                <ListView ClipToBounds="False" Style="{StaticResource ListViewStyle}" ItemsSource="{Binding StatsViewModel.StatisticsViewModels}">
+                    <ListView.View>
+                        <GridView>
+                            <GridViewColumn Width="Auto" Header="Statistic" CellTemplate="{StaticResource NameItemTemplate}"/>
+                            <GridViewColumn Width="Auto" Header="Total" CellTemplate="{StaticResource TotalItemTemplate}"/>
+                            <GridViewColumn Width="Auto" Header="High" CellTemplate="{StaticResource HighStatisticItemTemplate}"/>
+                            <GridViewColumn Width="Auto" Header="Lod" CellTemplate="{StaticResource LodStatisticItemTemplate}"/>
+                            <GridViewColumn Width="Auto" Header="SLod" CellTemplate="{StaticResource SLodStatisticItemTemplate}"/>
+                            <GridViewColumn Width="Auto" Header="Interior" CellTemplate="{StaticResource InteriorStatisticItemTemplate}"/>
+                            <GridViewColumn Width="Auto" Header="Dynamic Props" CellTemplate="{StaticResource DynamicStatisticItemTemplate}"/>
+                            <GridViewColumn Width="125" Header="Non Dynamic Props" CellTemplate="{StaticResource NonDynamicStatisticItemTemplate}"/>
+                            <GridViewColumn Width="Auto" Header="All Props" CellTemplate="{StaticResource AllPropsStatisticItemTemplate}"/>
+                            <GridViewColumn Width="Auto" Header="Unique" CellTemplate="{StaticResource UniqueStatisticItemTemplate}"/>
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+
+                <Grid Background="White">
+                    <TextBlock Text="[Select to see either the section stats table or the prop group stats table or the two combined using the toggle buttons above]" 
+                               VerticalAlignment="Center" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"
+                           FontSize="14" FontWeight="Bold"/>
+                    <Grid.Style>
+                        <Style TargetType="{x:Type Grid}">
+                            <Setter Property="Visibility" Value="Visible"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding ElementName=SectionStats, Path=IsChecked}" Value="True">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding ElementName=PropGroupStats, Path=IsChecked}" Value="True">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding ElementName=CombineStats, Path=IsChecked}" Value="True">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Grid.Style>
+                </Grid>
+
+                <Grid Background="White">
+                    <TextBlock Text="[Select a map section(s) in the viewport and combo box above to see it's statistic table here]" 
+                               VerticalAlignment="Center" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"
+                           FontSize="14" FontWeight="Bold"/>
+                    <Grid.Style>
+                        <Style TargetType="{x:Type Grid}">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding ElementName=SelectedSection, Path=SelectedItem}" Value="{x:Null}">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Grid.Style>
+                </Grid>
+            </Grid>
+        </DockPanel>
+
+    </Grid>
+    
+</UserControl>

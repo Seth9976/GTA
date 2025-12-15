@@ -1,0 +1,8 @@
+<tasks xmlns:cb="urn:ccnet.config.builder">	
+	<exec 	executable="cmd.exe" 	                       
+		buildArgs="/C %RS_TOOLSROOT%/script/stats/gamestats_populate_profilestats.bat"   
+		description="Running gamestats_populate_profilestats.bat"
+		abortOnFail="true"			
+		buildTimeoutSeconds="3600" />
+</tasks>
+

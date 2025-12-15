@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.2"
+                   assembly="RSG.Statistics.Domain"
+                   namespace="RSG.Statistics.Domain.Entities.SceneXml"
+                   auto-import="false">
+  <class name="Texture"
+         table="SceneXmlTexture">
+
+    <!-- DomainEntityBase Properties -->
+    <id name="Id"
+        generator="native" />
+    <property name="CreatedOn" />
+
+    <!-- Texture Properties -->
+    <property name="Filename" />
+    <property name="AlphaFilename" />
+    <property name="Type"
+              type="NHibernate.Type.EnumStringType`1[[RSG.SceneXml.Material.TextureTypes, RSG.SceneXml]], NHibernate" />
+    <many-to-one name="Material"
+                 column="MaterialId" />
+    <many-to-one name="Scene"
+                 column="SceneId" />
+  </class>
+</hibernate-mapping>

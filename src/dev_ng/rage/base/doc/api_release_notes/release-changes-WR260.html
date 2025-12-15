@@ -1,0 +1,282 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>RAGE - WR260 API and other changes release notes</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="MSHTML 6.00.2900.3243" name=GENERATOR></HEAD>
+<BODY><B>From:</B> Michael Erickson<BR><B>Sent:</B> Thursday, January 10, 2008 
+3:53 PM<BR><B>To:</B> rage1technology2group@rockstargames.com<BR><B>Subject:</B> 
+RAGE - WR260 API and other changes release notes<BR><!-- Converted from text/rtf format -->
+<P><FONT face="Times New Roman">RAGE users,</FONT> </P>
+<P><FONT face="Times New Roman" color=#000000>Below are notes regarding API and 
+other structural changes that are part of the WR260 release of RAGE.&nbsp; This 
+list is intended to capture changes that end-users of Rage should be aware of – 
+e.g. changes to API, functionality, module structure, resource versions, 
+command-lines, code semantics, supported external tools, etc.</FONT></P>
+<P><FONT 
+face="Times New Roman">_____________________________________________</FONT> </P>
+<P><B><FONT face=Arial color=#0000ff>Miscellaneous</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([127910]&nbsp; build)</FONT> 
+  <FONT face="Times New Roman">Handle the border case where there is a 
+  makefile.bat but not ARCHIVE definition in it (like in atl).</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([127870]&nbsp; forceinclude 
+  build)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Idea from Tom Shepherd: Now that all our 
+    platforms support variadic macros, add a version of AssergMsgf (called 
+    Assertf) which doesn't require "escaping" the string part with an extra set 
+    of parentheses. </FONT>
+    <LI><FONT face="Times New Roman">Note that we couldn't hijack any existing 
+    macros without breaking code, so it had to be a new macro. </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Assertf(found,"Node %s was never 
+      found!",pNode-&gt;getName()); </FONT>
+      <LI><FONT face="Times New Roman">instead of</FONT> 
+      <LI><FONT face="Times New Roman">AssertfMsg(found,("Node %s was never 
+      found!",pNode-&gt;getName())); </FONT></LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([128056]&nbsp; 
+  math)</FONT><FONT face="Times New Roman" color=#000000></FONT> <FONT 
+  face="Times New Roman" color=#000000>Rewrote IsFinite. On SPU, always do the 
+  bitwise test because that's all that will work (but the unified register file 
+  makes it fast). On other platforms, multiply by zero and see if the result is 
+  zero. The code previously checked both ways and asserted they matched for at 
+  least half a year with no mismatches except on SPU. </FONT>
+  <LI><FONT face="Times New Roman" color=#000000>([128566]&nbsp; system)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 128558 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 128558 by 
+    klaas.schilstra@klaas.schilstra on 2008/01/10 03:16:18 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added 
+      ParseMapFileSymbolFromCompressedFile and modified the exception handler to 
+      display names.</FONT> <BR><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Graphics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([128454]&nbsp; geom 
+  grmodel)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">Snap positions and normals near zero TO 
+    zero to allow EDGE to avoid storing the packet data at all, saving some 
+    memory.</FONT> 
+    <LI><FONT face="Times New Roman">This had been causing some inexpplicable 
+    seams which are now... expliciable. We were shoving nonzero alpha (blend 
+    factor) into a driver struct, and the edge runtime was then "processing" the 
+    missing packets by doing a zero-byte DMA from address zero (which does 
+    nothing) and then blending in old data. So now I don't write the alpha value 
+    at all if there's no matching blendshape packet (so that the alpha always 
+    remains zero), and the edge runtime now skips any packet if the alpha value 
+    is 0.0f.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([128315]&nbsp; grmodel)</FONT> 
+
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Another change RDR2 did a 
+    long time ago to allow for ingame MTL tuning. </FONT>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 110075 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 110075 by 
+    mkrehan@SANW-MKREHAN on 2007/08/01 18:41:13 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added AddMtlToReload() back 
+      into to ReloadMtlFile() which RDR2 had for a while. This is necessary to 
+      allow for ingame MTL tuning when using resourced drawables. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Will now assert every time 
+      a user tries to save a read-only MTL file, not just the first time. 
+</FONT>
+      <LI><FONT face="Times New Roman" color=#000000>Added a NULL check for 
+      m_MtlFileName which can very well be NULL when SPS files are used.</FONT> 
+      <LI><FONT face="Times New Roman" color=#000000>&lt;strike&gt;- MTL 
+      reloading (and loading right away) still doesn't work.&lt;/strike&gt; (The 
+      other changeset should have addressed that)</FONT> </LI></UL></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([128300]&nbsp; grmodel)</FONT> 
+
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Integrated two changes from 
+    RDR2: </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>1. When trying to save an 
+      MTL and that save failed (typically because it is not checked out in 
+      Alienbrain), there will be an error message box in every instance that 
+      happens, not just the first one. This is an important enough error - 
+      artists will lose their changes if they miss that notification. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>2. Use PushFolder/PopFolder 
+      instead of SetPath. Much cleaner and gets rid of some TTY spew at the same 
+      time. </FONT></LI></UL>
+    <LI><FONT face="Times New Roman" color=#000000>appr/de </FONT></LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([128310]&nbsp; grmodel)</FONT> 
+
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 110229 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 110229 by 
+    mkrehan@SANW-MKREHAN on 2007/08/02 13:01:39 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Put a block of code back in 
+      that Gabe apparently removed before he left, for reasons unknown. This 
+      block of code was necessary to load and reload MTLs ingame. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>I don't know if RAGE wants 
+      this back in the trunk, but RDR2 definitely needs it. </FONT>
+      <UL>
+        <LI><FONT face="Times New Roman" color=#000000>This change is required 
+        for us, and reloading MTLs (mostly via -loadmaterials) simply doesn't 
+        work without it.</FONT> 
+        <LI><FONT face="Times New Roman" color=#000000>As per David's 
+        suggestion, I am pulling this to head of RAGE. The only other team 
+        affected by this would be MC4, who are not likely to integrate this. 
+        (Besides, this code shouldn't break anything.)</FONT> 
+    <BR></LI></UL></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>RAG and Bank</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([127871]&nbsp; rag)</FONT> 
+  <UL>
+    <LI><B><FONT face="Times New Roman">CHANGES</FONT></B><FONT 
+    face="Times New Roman"> </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman">Consolidate Input commands before sending 
+      </FONT>
+      <LI><FONT face="Times New Roman">Added an event handler to 
+      NamedPipeSocket.ReadWriteFailure.</FONT> <BR><BR></LI></UL></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Audio</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([128122]&nbsp; 
+  audiohardware)</FONT> 
+  <UL>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Integrated a change from 
+      RDR2: Instead of using PushFolder() to get the proper path, FullReadPath() 
+      is now used instead. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>PushFolder() is not 
+      thread-safe and broke MC4. </FONT>
+      <LI><FONT face="Times New Roman" color=#000000>FullReadPath() will have 
+      the same effect and allow for having multiples paths. </FONT></LI></UL>
+    <LI><FONT face="Times New Roman" color=#000000>appr/ef</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>(As for formatf instead of 
+    safecpy - I simply reverted that part to what it was before PushFolder() had 
+    been introduced.)</FONT> <BR><BR></LI></UL></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Physics</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman">([127817]&nbsp; physics)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman">When a group contains no breakable insts, 
+    perform sleep tests and apply the contacts to the colliders while 
+    multithreading. This eliminates the "apply contacts" phase from the solver, 
+    distributing that work between the cores.</FONT> 
+    <LI><FONT face="Times New Roman">Although it does good things for the 
+    physics demos (my test case went from 18 ms down to 13 ms), this is not 
+    immediately useful for any current project. Why? Because most objects in 
+    current projects are breakable. In order to use this concept for them, 
+    either the fragment breaking code needs to run within the threads, or we 
+    need some other criterion. I was thinking of adding the concept of a "min 
+    breaking impulse" that each inst would report, which would allow the early 
+    application of forces most of the time.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([127776]&nbsp; 
+  fragmentnm)</FONT> <FONT face="Times New Roman">Call down to 
+  fragInst::PreComputeImpacts in fragInstNM::PreComputeImpacts (instead of 
+  fragInst::PreApplyImpacts).</FONT> 
+  <LI><FONT face="Times New Roman">([127800]&nbsp; fragmentnm) Added 
+  HasCollidedWithWorld() accessor.</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([128444]&nbsp; phspurs)</FONT> 
+
+  <UL>
+    <LI><FONT face="Times New Roman">Contact filtering now on SPU! This 
+    implements version '0' of the contact filtering (the non-SPU code has a 
+    #define controlling what version to use and is set to 0).</FONT> 
+    <LI><FONT face="Times New Roman">I noticed that, for exposed edges on 
+    polygons, the neighbor normal is set to be the face normal (along with the 
+    edge normal). I think that this is incorrect because it would result in 
+    almost all contacts with that exposed edge getting filtered. Nonetheless, I 
+    left it that way to match what the non-SPU code is doing, but I think both 
+    should be changed.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([128140]&nbsp; phspurs)</FONT> 
+
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Made ComputeEdgeNormal() take 
+    the edge normal as a parameter and return a bit mask indicating whether or 
+    not a neighbor was present on that edge. This is going to be needed for 
+    having contact filtering and normal clamping happening within 
+    ProcessTriangle() and also makes it more like to the way the non-SPU code 
+    does it.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([128186]&nbsp; pheffects) 
+  Added SetLength function, this sets the length for each section of rope 
+  allowing changes to be made on the fly.</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([128077]&nbsp; pharticulated 
+  fragment) Added ZeroLinksForComponents to articulated collider, and made the 
+  fragment system initialize articulated objects with zero link index for each 
+  bound component without accessing nested bound components, since it's 
+  initializing with no articulated body parts instead of the default of one part 
+  per bound component</FONT> 
+  <LI><FONT face="Times New Roman" color=#000000>([128059]&nbsp; pheffects 
+  physics fragment)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Instances that can break can 
+    now be part of groups that can have their forces applied from within the 
+    solver threads. We allow that by having each inst report during contact 
+    initialization what force would need to be applied for that contact to cause 
+    a break. Then if none of the contacts in a group exceeds those impulse 
+    thresholds, the break is not even considered.</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>Note that this does slightly 
+    change the criteria for breaking. When forces on two parts of an object 
+    added together would have been necessary to cause a break, that break may 
+    not occur. My guess is that those circumstances are relatively rare and we 
+    won't notice a difference. I'm checking this in now partly so I can try it 
+    out within game projects to see how it plays. There is a boolean widget for 
+    turning this new system off in case we suspect it of causing a 
+    problem.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([128035]&nbsp; vehdyna)</FONT> 
+
+  <UL>
+    <LI><B><FONT face="Times New Roman" color=#000000>==== INTEGRATED 128030 
+    ====</FONT></B> 
+    <LI><FONT face="Times New Roman" color=#000000>Change 128030 by jlink@JLINK 
+    on 2008/01/07 10:18:20 </FONT>
+    <UL>
+      <LI><FONT face="Times New Roman" color=#000000>Added a new 
+      vehChassis::MakeWheels() that takes a crSkeletonData instead of a 
+      crSkeleton. This is because it doesn't really need a crSkeleton (it's just 
+      getting initial bone positions relative to the root) and it's useful when 
+      you're initializing and don't necessarily have an actual crSkeleton 
+      handy.</FONT> </LI></UL>
+    <LI><FONT face="Times New Roman" color=#000000>&lt;Approved by Eric since 
+    this is in the RDR2 depot.&gt;</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([128569]&nbsp; physics)</FONT> 
+  <FONT face="Times New Roman">Added versions of AddMovingInstance and 
+  AddActiveInstance to the simulator that take optional instance pointers</FONT> 
+
+  <LI><FONT face="Times New Roman" color=#000000>([128489]&nbsp; art bspy 
+  include NaturalMotion)</FONT> <FONT face="Times New Roman">Integrated bSpy 
+  support.</FONT> <BR><BR></LI></UL>
+<P><B><FONT face=Arial color=#0000ff>Animation</FONT></B> 
+<UL>
+  <LI><FONT face="Times New Roman" color=#000000>([128297]&nbsp; cranimation 
+  crtools crmotiontree)</FONT> 
+  <UL>
+    <LI><FONT face="Times New Roman" color=#000000>Two new improvements to 
+    animation compression; common channel compression and track stripping. 
+    </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Common channel compression 
+    looks for identical channels within an animation block, and reorganizes them 
+    so that they all share a single channel of data. This saves on animation 
+    storage, and improves performance (due to reduced cache misses). Works well 
+    on all animations, but most dramatic gains are on very short animations 
+    (with higher proportion of static channels). May extend this in future to 
+    support non-identical channels, but for the moment limited to sharing 
+    between channels that are identical (within specified animation compression 
+    error tolerance). Saves up to 15% on typical small animation. </FONT>
+    <LI><FONT face="Times New Roman" color=#000000>Track stripping is already 
+    implemented in compact animations (for the PS3), but now provided as an 
+    option (default is enabled) for regular packed animations. When an animation 
+    is packed, the track structures are removed, leaving blocks, chunks and 
+    channels as the only remaining structures. Track access is rarely required 
+    at runtime in most projects, they are more typically used in tools when 
+    editing animations. In short animations tracks can account for as much as 
+    25% of all memory use, and since they are held outside the packed block 
+    memory, they cause significant fragmentation too.</FONT> 
+    <LI><FONT face="Times New Roman" color=#000000>Both changes have caused a 
+    bump in the .anim file format (now version 11). Please rebuild all tools, 
+    runtime and exporter to take advantage of these changes. All modifications 
+    are backwards compatible, can still read all ani8 files and ani1 .anim files 
+    (going back more than 3.5 years). Resource versions also changed, please 
+    regenerate any resources containing crAnimation structures.</FONT> </LI></UL>
+  <LI><FONT face="Times New Roman" color=#000000>([128515]&nbsp; cranimation 
+  rexRAGE)</FONT> <FONT face="Times New Roman">Added support for raw (lossless) 
+  flag being set by Rex if compression &lt;= SMALL_FLT is specified on all 
+  tracks.</FONT> </LI></UL></BODY></HTML>

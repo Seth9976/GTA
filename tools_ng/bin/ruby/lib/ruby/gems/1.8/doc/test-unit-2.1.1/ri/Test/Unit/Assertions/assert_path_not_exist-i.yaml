@@ -1,0 +1,16 @@
+--- !ruby/object:RI::MethodDescription 
+aliases: []
+
+block_params: 
+comment: 
+- !ruby/struct:SM::Flow::P 
+  body: Passes if <tt>path</tt> doesn't exist.
+- !ruby/struct:SM::Flow::P 
+  body: "Example:"
+- !ruby/struct:SM::Flow::VERB 
+  body: "  assert_path_not_exist(&quot;/nonexistent&quot;)  # -&gt; pass\n  assert_path_not_exist(&quot;/tmp&quot;)          # -&gt; fail\n  assert_path_not_exist(&quot;/bin/sh&quot;)       # -&gt; fail\n"
+full_name: Test::Unit::Assertions#assert_path_not_exist
+is_singleton: false
+name: assert_path_not_exist
+params: (path, message=nil)
+visibility: public

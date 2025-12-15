@@ -1,0 +1,21 @@
+﻿<UserControl x:Class="MetadataEditor.AddIn.KinoEditor.Subtitle_Editor.ScriptView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" Height="Auto" Width="Auto">
+    <Grid Width="202">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="8*" />
+            <ColumnDefinition Width="194*" />
+        </Grid.ColumnDefinitions>
+        <TabControl Height="Auto" HorizontalAlignment="Stretch" Name="tabControl1" VerticalAlignment="Stretch" Width="Auto" Grid.ColumnSpan="2" Margin="0,1" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" TabStripPlacement="Bottom">
+            <TabItem Header="Script" Name="tabItem1">
+                <TextBox Height="Auto" Name="textBox1" Width="Auto" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Text="{Binding Path=Script}" TextWrapping="Wrap" />
+            </TabItem>
+            <TabItem Header="Output" Name="tabItem2">
+                <TextBox Height="Auto" Name="textBox2" Width="Auto" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Text="{Binding Path=Log}" TextWrapping="Wrap" />
+            </TabItem>
+        </TabControl>
+    </Grid>
+</UserControl>

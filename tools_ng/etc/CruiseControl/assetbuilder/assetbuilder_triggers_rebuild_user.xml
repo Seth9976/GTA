@@ -1,0 +1,7 @@
+<triggers xmlns:cb="urn:ccnet.config.builder">
+	
+	<projectTrigger project="$(rebuildall_projectname)">
+		<innerTrigger type="intervalTrigger" seconds="180" buildCondition="ForceBuild"/>
+	</projectTrigger>
+	
+</triggers>

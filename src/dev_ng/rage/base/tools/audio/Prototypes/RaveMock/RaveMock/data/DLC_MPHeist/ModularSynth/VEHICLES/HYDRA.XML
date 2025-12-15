@@ -1,0 +1,2257 @@
+<Objects>
+  <ModularSynth name="SYNTH_HYDRA_VERTICAL_THRUST_ROAR_PITCHED_NEW">
+    <ExportForGame>yes</ExportForGame>
+    <Module>
+      <TypeId>0</TypeId>
+      <!-- Audio Out -->
+      <PosX>-40.405945</PosX>
+      <!--  -->
+      <PosY>232.057663</PosY>
+      <!--  -->
+      <PosZ>0.000000</PosZ>
+      <!--  -->
+      <IsCollapsed>0.000000</IsCollapsed>
+      <!--  -->
+      <ProcessingStage>16</ProcessingStage>
+      <!--  -->
+      <InputPin>
+        <OtherPin>0</OtherPin>
+        <!-- Input -->
+        <OtherModule>37</OtherModule>
+        <!-- Input -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Input -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- StopTrigger -->
+      </InputPin>
+    </Module>
+    <Module>
+      <TypeId>20</TypeId>
+      <!-- Noise -->
+      <PosX>93.548782</PosX>
+      <!--  -->
+      <PosY>219.893173</PosY>
+      <!--  -->
+      <PosZ>0.000000</PosZ>
+      <!--  -->
+      <IsCollapsed>0.000000</IsCollapsed>
+      <!--  -->
+      <ProcessingStage>8</ProcessingStage>
+      <!--  -->
+      <GroupId>0</GroupId>
+      <!--  -->
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>1.000000</StaticValue>
+        <!-- Amplitude -->
+      </InputPin>
+      <OutputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Noise -->
+      </OutputPin>
+    </Module>
+    <Module>
+      <TypeId>4</TypeId>
+      <!-- BiquadFilter -->
+      <PosX>64.308441</PosX>
+      <!--  -->
+      <PosY>207.559250</PosY>
+      <!--  -->
+      <PosZ>0.000000</PosZ>
+      <!--  -->
+      <IsCollapsed>0.000000</IsCollapsed>
+      <!--  -->
+      <ProcessingStage>11</ProcessingStage>
+      <!--  -->
+      <GroupId>0</GroupId>
+      <!--  -->
+      <FieldValue>
+        <Value>0.000000</Value>
+        <!-- MinFreq -->
+      </FieldValue>
+      <FieldValue>
+        <Value>1.000000</Value>
+        <!-- MaxFreq -->
+      </FieldValue>
+      <FieldValue>
+        <Value>0.070000</Value>
+        <!-- MinReso -->
+      </FieldValue>
+      <FieldValue>
+        <Value>10.000000</Value>
+        <!-- MaxReso -->
+      </FieldValue>
+      <FieldValue>
+        <Value>1.000000</Value>
+        <!-- MinWidth -->
+      </FieldValue>
+      <FieldValue>
+        <Value>20000.000000</Value>
+        <!-- MaxWidth -->
+      </FieldValue>
+      <FieldValue>
+        <Value>6</Value>
+        <!-- Mode -->
+      </FieldValue>
+      <InputPin>
+        <OtherPin>0</OtherPin>
+        <!-- Input -->
+        <OtherModule>1</OtherModule>
+        <!-- Input -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Input -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>6.000000</StaticValue>
+        <!-- Gain -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>0</OtherPin>
+        <!-- Cutoff -->
+        <OtherModule>23</OtherModule>
+        <!-- Cutoff -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Cutoff -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.073200</StaticValue>
+        <!-- Bandwidth -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.141500</StaticValue>
+        <!-- Resonance -->
+      </InputPin>
+      <OutputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Output -->
+      </OutputPin>
+    </Module>
+    <Module>
+      <TypeId>19</TypeId>
+      <!-- Multiplier -->
+      <PosX>13.593734</PosX>
+      <!--  -->
+      <PosY>222.803741</PosY>
+      <!--  -->
+      <PosZ>0.000000</PosZ>
+      <!--  -->
+      <IsCollapsed>0.000000</IsCollapsed>
+      <!--  -->
+      <ProcessingStage>14</ProcessingStage>
+      <!--  -->
+      <GroupId>0</GroupId>
+      <!--  -->
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.363017</StaticValue>
+        <!-- In -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>0</OtherPin>
+        <!-- In -->
+        <OtherModule>31</OtherModule>
+        <!-- In -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- In -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>0</OtherPin>
+        <!-- In -->
+        <OtherModule>34</OtherModule>
+        <!-- In -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- In -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>1.000000</StaticValue>
+        <!-- In -->
+      </InputPin>
+      <OutputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Result -->
+      </OutputPin>
+    </Module>
+    <Module>
+      <TypeId>3</TypeId>
+      <!-- 1PoleFilter -->
+      <PosX>78.083557</PosX>
+      <!--  -->
+      <PosY>239.794601</PosY>
+      <!--  -->
+      <PosZ>0.000000</PosZ>
+      <!--  -->
+      <IsCollapsed>0.000000</IsCollapsed>
+      <!--  -->
+      <ProcessingStage>9</ProcessingStage>
+      <!--  -->
+      <GroupId>0</GroupId>
+      <!--  -->
+      <FieldValue>
+        <Value>205.000076</Value>
+        <!-- MinFreq -->
+      </FieldValue>
+      <FieldValue>
+        <Value>295.000153</Value>
+        <!-- MaxFreq -->
+      </FieldValue>
+      <FieldValue>
+        <Value>0</Value>
+        <!-- IsHighpass -->
+      </FieldValue>
+      <InputPin>
+        <OtherPin>0</OtherPin>
+        <!-- Input -->
+        <OtherModule>1</OtherModule>
+        <!-- Input -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Input -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>4.000000</StaticValue>
+        <!-- Gain -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>0</OtherPin>
+        <!-- Cutoff -->
+        <OtherModule>13</OtherModule>
+        <!-- Cutoff -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Cutoff -->
+      </InputPin>
+      <OutputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Output -->
+      </OutputPin>
+    </Module>
+    <Module>
+      <TypeId>4</TypeId>
+      <!-- BiquadFilter -->
+      <PosX>5.561915</PosX>
+      <!--  -->
+      <PosY>239.790146</PosY>
+      <!--  -->
+      <PosZ>0.000000</PosZ>
+      <!--  -->
+      <IsCollapsed>0.000000</IsCollapsed>
+      <!--  -->
+      <ProcessingStage>16</ProcessingStage>
+      <!--  -->
+      <GroupId>0</GroupId>
+      <!--  -->
+      <FieldValue>
+        <Value>0.000000</Value>
+        <!-- MinFreq -->
+      </FieldValue>
+      <FieldValue>
+        <Value>6720.000977</Value>
+        <!-- MaxFreq -->
+      </FieldValue>
+      <FieldValue>
+        <Value>0.070000</Value>
+        <!-- MinReso -->
+      </FieldValue>
+      <FieldValue>
+        <Value>10.000000</Value>
+        <!-- MaxReso -->
+      </FieldValue>
+      <FieldValue>
+        <Value>1.000000</Value>
+        <!-- MinWidth -->
+      </FieldValue>
+      <FieldValue>
+        <Value>20000.000000</Value>
+        <!-- MaxWidth -->
+      </FieldValue>
+      <FieldValue>
+        <Value>2</Value>
+        <!-- Mode -->
+      </FieldValue>
+      <InputPin>
+        <OtherPin>0</OtherPin>
+        <!-- Input -->
+        <OtherModule>17</OtherModule>
+        <!-- Input -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Input -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>0</OtherPin>
+        <!-- Gain -->
+        <OtherModule>29</OtherModule>
+        <!-- Gain -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Gain -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>0</OtherPin>
+        <!-- Cutoff -->
+        <OtherModule>38</OtherModule>
+        <!-- Cutoff -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Cutoff -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.200500</StaticValue>
+        <!-- Bandwidth -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.707000</StaticValue>
+        <!-- Resonance -->
+      </InputPin>
+      <OutputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Output -->
+      </OutputPin>
+    </Module>
+    <Module>
+      <TypeId>23</TypeId>
+      <!-- Randomizer -->
+      <PosX>183.386734</PosX>
+      <!--  -->
+      <PosY>220.757828</PosY>
+      <!--  -->
+      <PosZ>0.000000</PosZ>
+      <!--  -->
+      <IsCollapsed>0.000000</IsCollapsed>
+      <!--  -->
+      <ProcessingStage>0</ProcessingStage>
+      <!--  -->
+      <GroupId>1</GroupId>
+      <!--  -->
+      <FieldValue>
+        <Value>0</Value>
+        <!-- IsQuantised -->
+      </FieldValue>
+      <FieldValue>
+        <Value>0</Value>
+        <!-- Mode -->
+      </FieldValue>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>1.000000</StaticValue>
+        <!-- Trigger -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- MinOutput -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>1.000000</StaticValue>
+        <!-- MaxOutput -->
+      </InputPin>
+      <OutputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Output -->
+      </OutputPin>
+    </Module>
+    <Module>
+      <TypeId>37</TypeId>
+      <!-- Trigger -->
+      <PosX>171.753098</PosX>
+      <!--  -->
+      <PosY>219.230164</PosY>
+      <!--  -->
+      <PosZ>0.000000</PosZ>
+      <!--  -->
+      <IsCollapsed>0.000000</IsCollapsed>
+      <!--  -->
+      <ProcessingStage>1</ProcessingStage>
+      <!--  -->
+      <GroupId>1</GroupId>
+      <!--  -->
+      <FieldValue>
+        <Value>1</Value>
+        <!-- Mode -->
+      </FieldValue>
+      <InputPin>
+        <OtherPin>0</OtherPin>
+        <!-- Input -->
+        <OtherModule>6</OtherModule>
+        <!-- Input -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Input -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.980950</StaticValue>
+        <!-- Threshold -->
+      </InputPin>
+      <OutputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Output -->
+      </OutputPin>
+    </Module>
+    <Module>
+      <TypeId>23</TypeId>
+      <!-- Randomizer -->
+      <PosX>158.502548</PosX>
+      <!--  -->
+      <PosY>211.714752</PosY>
+      <!--  -->
+      <PosZ>0.000000</PosZ>
+      <!--  -->
+      <IsCollapsed>0.000000</IsCollapsed>
+      <!--  -->
+      <ProcessingStage>3</ProcessingStage>
+      <!--  -->
+      <GroupId>1</GroupId>
+      <!--  -->
+      <FieldValue>
+        <Value>0</Value>
+        <!-- IsQuantised -->
+      </FieldValue>
+      <FieldValue>
+        <Value>0</Value>
+        <!-- Mode -->
+      </FieldValue>
+      <InputPin>
+        <OtherPin>0</OtherPin>
+        <!-- Trigger -->
+        <OtherModule>12</OtherModule>
+        <!-- Trigger -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Trigger -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- MinOutput -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>1.000000</StaticValue>
+        <!-- MaxOutput -->
+      </InputPin>
+      <OutputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Output -->
+      </OutputPin>
+    </Module>
+    <Module>
+      <TypeId>9</TypeId>
+      <!-- EnvelopeFollower -->
+      <PosX>97.902290</PosX>
+      <!--  -->
+      <PosY>203.963516</PosY>
+      <!--  -->
+      <PosZ>0.000000</PosZ>
+      <!--  -->
+      <IsCollapsed>0.000000</IsCollapsed>
+      <!--  -->
+      <ProcessingStage>8</ProcessingStage>
+      <!--  -->
+      <FieldValue>
+        <Value>0</Value>
+        <!-- Mode -->
+      </FieldValue>
+      <InputPin>
+        <OtherPin>0</OtherPin>
+        <!-- Input -->
+        <OtherModule>14</OtherModule>
+        <!-- Input -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Input -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.412500</StaticValue>
+        <!-- Attack -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.570000</StaticValue>
+        <!-- Release -->
+      </InputPin>
+      <OutputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Envelope -->
+      </OutputPin>
+    </Module>
+    <Module>
+      <TypeId>19</TypeId>
+      <!-- Multiplier -->
+      <PosX>143.793503</PosX>
+      <!--  -->
+      <PosY>217.170746</PosY>
+      <!--  -->
+      <PosZ>0.000000</PosZ>
+      <!--  -->
+      <IsCollapsed>0.000000</IsCollapsed>
+      <!--  -->
+      <ProcessingStage>4</ProcessingStage>
+      <!--  -->
+      <GroupId>1</GroupId>
+      <!--  -->
+      <InputPin>
+        <OtherPin>0</OtherPin>
+        <!-- In -->
+        <OtherModule>12</OtherModule>
+        <!-- In -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- In -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>0</OtherPin>
+        <!-- In -->
+        <OtherModule>8</OtherModule>
+        <!-- In -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- In -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>1.000000</StaticValue>
+        <!-- In -->
+      </InputPin>
+      <OutputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Result -->
+      </OutputPin>
+    </Module>
+    <Module>
+      <TypeId>9</TypeId>
+      <!-- EnvelopeFollower -->
+      <PosX>130.345139</PosX>
+      <!--  -->
+      <PosY>214.421661</PosY>
+      <!--  -->
+      <PosZ>0.000000</PosZ>
+      <!--  -->
+      <IsCollapsed>0.000000</IsCollapsed>
+      <!--  -->
+      <ProcessingStage>5</ProcessingStage>
+      <!--  -->
+      <GroupId>1</GroupId>
+      <!--  -->
+      <FieldValue>
+        <Value>0</Value>
+        <!-- Mode -->
+      </FieldValue>
+      <InputPin>
+        <OtherPin>0</OtherPin>
+        <!-- Input -->
+        <OtherModule>10</OtherModule>
+        <!-- Input -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Input -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Attack -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.247500</StaticValue>
+        <!-- Release -->
+      </InputPin>
+      <OutputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Envelope -->
+      </OutputPin>
+    </Module>
+    <Module>
+      <TypeId>39</TypeId>
+      <!-- Junction -->
+      <PosX>164.360275</PosX>
+      <!--  -->
+      <PosY>219.028000</PosY>
+      <!--  -->
+      <PosZ>0.000000</PosZ>
+      <!--  -->
+      <IsCollapsed>0.000000</IsCollapsed>
+      <!--  -->
+      <ProcessingStage>2</ProcessingStage>
+      <!--  -->
+      <GroupId>1</GroupId>
+      <!--  -->
+      <InputPin>
+        <OtherPin>0</OtherPin>
+        <!-- In -->
+        <OtherModule>7</OtherModule>
+        <!-- In -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- In -->
+      </InputPin>
+      <OutputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Out -->
+      </OutputPin>
+    </Module>
+    <Module>
+      <TypeId>9</TypeId>
+      <!-- EnvelopeFollower -->
+      <PosX>93.408813</PosX>
+      <!--  -->
+      <PosY>234.172913</PosY>
+      <!--  -->
+      <PosZ>0.000000</PosZ>
+      <!--  -->
+      <IsCollapsed>0.000000</IsCollapsed>
+      <!--  -->
+      <ProcessingStage>8</ProcessingStage>
+      <!--  -->
+      <GroupId>0</GroupId>
+      <!--  -->
+      <FieldValue>
+        <Value>0</Value>
+        <!-- Mode -->
+      </FieldValue>
+      <InputPin>
+        <OtherPin>0</OtherPin>
+        <!-- Input -->
+        <OtherModule>14</OtherModule>
+        <!-- Input -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Input -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.679500</StaticValue>
+        <!-- Attack -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>1.759500</StaticValue>
+        <!-- Release -->
+      </InputPin>
+      <OutputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Envelope -->
+      </OutputPin>
+    </Module>
+    <Module>
+      <TypeId>39</TypeId>
+      <!-- Junction -->
+      <PosX>106.150177</PosX>
+      <!--  -->
+      <PosY>214.061600</PosY>
+      <!--  -->
+      <PosZ>0.000000</PosZ>
+      <!--  -->
+      <IsCollapsed>0.000000</IsCollapsed>
+      <!--  -->
+      <ProcessingStage>7</ProcessingStage>
+      <!--  -->
+      <GroupId>2</GroupId>
+      <!--  -->
+      <InputPin>
+        <OtherPin>0</OtherPin>
+        <!-- In -->
+        <OtherModule>20</OtherModule>
+        <!-- In -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- In -->
+      </InputPin>
+      <OutputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Out -->
+      </OutputPin>
+    </Module>
+    <Module>
+      <TypeId>19</TypeId>
+      <!-- Multiplier -->
+      <PosX>51.997040</PosX>
+      <!--  -->
+      <PosY>223.080627</PosY>
+      <!--  -->
+      <PosZ>0.000000</PosZ>
+      <!--  -->
+      <IsCollapsed>0.000000</IsCollapsed>
+      <!--  -->
+      <ProcessingStage>13</ProcessingStage>
+      <!--  -->
+      <GroupId>0</GroupId>
+      <!--  -->
+      <InputPin>
+        <OtherPin>0</OtherPin>
+        <!-- In -->
+        <OtherModule>16</OtherModule>
+        <!-- In -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- In -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>0</OtherPin>
+        <!-- In -->
+        <OtherModule>1</OtherModule>
+        <!-- In -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- In -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.278500</StaticValue>
+        <!-- In -->
+      </InputPin>
+      <OutputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Result -->
+      </OutputPin>
+    </Module>
+    <Module>
+      <TypeId>9</TypeId>
+      <!-- EnvelopeFollower -->
+      <PosX>51.842800</PosX>
+      <!--  -->
+      <PosY>233.100876</PosY>
+      <!--  -->
+      <PosZ>0.000000</PosZ>
+      <!--  -->
+      <IsCollapsed>0.000000</IsCollapsed>
+      <!--  -->
+      <ProcessingStage>12</ProcessingStage>
+      <!--  -->
+      <GroupId>0</GroupId>
+      <!--  -->
+      <FieldValue>
+        <Value>0</Value>
+        <!-- Mode -->
+      </FieldValue>
+      <InputPin>
+        <OtherPin>0</OtherPin>
+        <!-- Input -->
+        <OtherModule>36</OtherModule>
+        <!-- Input -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Input -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.005400</StaticValue>
+        <!-- Attack -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.340500</StaticValue>
+        <!-- Release -->
+      </InputPin>
+      <OutputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Envelope -->
+      </OutputPin>
+    </Module>
+    <Module>
+      <TypeId>2</TypeId>
+      <!-- Add -->
+      <PosX>31.951582</PosX>
+      <!--  -->
+      <PosY>236.745941</PosY>
+      <!--  -->
+      <PosZ>0.000000</PosZ>
+      <!--  -->
+      <IsCollapsed>0.000000</IsCollapsed>
+      <!--  -->
+      <ProcessingStage>15</ProcessingStage>
+      <!--  -->
+      <GroupId>0</GroupId>
+      <!--  -->
+      <InputPin>
+        <OtherPin>0</OtherPin>
+        <!-- In -->
+        <OtherModule>36</OtherModule>
+        <!-- In -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- In -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>0</OtherPin>
+        <!-- In -->
+        <OtherModule>18</OtherModule>
+        <!-- In -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- In -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- In -->
+      </InputPin>
+      <OutputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Result -->
+      </OutputPin>
+    </Module>
+    <Module>
+      <TypeId>3</TypeId>
+      <!-- 1PoleFilter -->
+      <PosX>41.129086</PosX>
+      <!--  -->
+      <PosY>223.570404</PosY>
+      <!--  -->
+      <PosZ>0.000000</PosZ>
+      <!--  -->
+      <IsCollapsed>0.000000</IsCollapsed>
+      <!--  -->
+      <ProcessingStage>14</ProcessingStage>
+      <!--  -->
+      <GroupId>0</GroupId>
+      <!--  -->
+      <FieldValue>
+        <Value>0.000000</Value>
+        <!-- MinFreq -->
+      </FieldValue>
+      <FieldValue>
+        <Value>1000.000000</Value>
+        <!-- MaxFreq -->
+      </FieldValue>
+      <FieldValue>
+        <Value>0</Value>
+        <!-- IsHighpass -->
+      </FieldValue>
+      <InputPin>
+        <OtherPin>0</OtherPin>
+        <!-- Input -->
+        <OtherModule>15</OtherModule>
+        <!-- Input -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Input -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>4.000000</StaticValue>
+        <!-- Gain -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>0</OtherPin>
+        <!-- Cutoff -->
+        <OtherModule>38</OtherModule>
+        <!-- Cutoff -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Cutoff -->
+      </InputPin>
+      <OutputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Output -->
+      </OutputPin>
+    </Module>
+    <Module>
+      <TypeId>15</TypeId>
+      <!-- Variable In -->
+      <PosX>79.719658</PosX>
+      <!--  -->
+      <PosY>267.369934</PosY>
+      <!--  -->
+      <PosZ>0.000000</PosZ>
+      <!--  -->
+      <IsCollapsed>0.000000</IsCollapsed>
+      <!--  -->
+      <ProcessingStage>10</ProcessingStage>
+      <!--  -->
+      <FieldValue>
+        <Value>605592323</Value>
+        <!-- ExportedKey -->
+      </FieldValue>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>1.000000</StaticValue>
+        <!-- Input -->
+      </InputPin>
+      <OutputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Output -->
+      </OutputPin>
+    </Module>
+    <Module>
+      <TypeId>25</TypeId>
+      <!-- Rescaler -->
+      <PosX>118.531845</PosX>
+      <!--  -->
+      <PosY>216.068680</PosY>
+      <!--  -->
+      <PosZ>0.000000</PosZ>
+      <!--  -->
+      <IsCollapsed>0.000000</IsCollapsed>
+      <!--  -->
+      <ProcessingStage>6</ProcessingStage>
+      <!--  -->
+      <GroupId>1</GroupId>
+      <!--  -->
+      <FieldValue>
+        <Value>0</Value>
+        <!-- ClampInput -->
+      </FieldValue>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- MinInput -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>1.000000</StaticValue>
+        <!-- MaxInput -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>0</OtherPin>
+        <!-- Input -->
+        <OtherModule>11</OtherModule>
+        <!-- Input -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Input -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.160500</StaticValue>
+        <!-- MinOutput -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.331000</StaticValue>
+        <!-- MaxOutput -->
+      </InputPin>
+      <OutputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Output -->
+      </OutputPin>
+    </Module>
+    <Module>
+      <TypeId>15</TypeId>
+      <!-- Variable In -->
+      <PosX>148.909668</PosX>
+      <!--  -->
+      <PosY>172.242966</PosY>
+      <!--  -->
+      <PosZ>0.000000</PosZ>
+      <!--  -->
+      <IsCollapsed>0.000000</IsCollapsed>
+      <!--  -->
+      <ProcessingStage>6</ProcessingStage>
+      <!--  -->
+      <FieldValue>
+        <Value>838802376</Value>
+        <!-- ExportedKey -->
+      </FieldValue>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>1.000000</StaticValue>
+        <!-- Input -->
+      </InputPin>
+      <OutputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Output -->
+      </OutputPin>
+    </Module>
+    <Module>
+      <TypeId>25</TypeId>
+      <!-- Rescaler -->
+      <PosX>82.799835</PosX>
+      <!--  -->
+      <PosY>200.427246</PosY>
+      <!--  -->
+      <PosZ>0.000000</PosZ>
+      <!--  -->
+      <IsCollapsed>0.000000</IsCollapsed>
+      <!--  -->
+      <ProcessingStage>9</ProcessingStage>
+      <!--  -->
+      <FieldValue>
+        <Value>1</Value>
+        <!-- ClampInput -->
+      </FieldValue>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- MinInput -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>1.000000</StaticValue>
+        <!-- MaxInput -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>0</OtherPin>
+        <!-- Input -->
+        <OtherModule>9</OtherModule>
+        <!-- Input -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Input -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>60.000000</StaticValue>
+        <!-- MinOutput -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>150.000000</StaticValue>
+        <!-- MaxOutput -->
+      </InputPin>
+      <OutputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Output -->
+      </OutputPin>
+    </Module>
+    <Module>
+      <TypeId>19</TypeId>
+      <!-- Multiplier -->
+      <PosX>70.332321</PosX>
+      <!--  -->
+      <PosY>191.731781</PosY>
+      <!--  -->
+      <PosZ>0.000000</PosZ>
+      <!--  -->
+      <IsCollapsed>0.000000</IsCollapsed>
+      <!--  -->
+      <ProcessingStage>10</ProcessingStage>
+      <!--  -->
+      <InputPin>
+        <OtherPin>0</OtherPin>
+        <!-- In -->
+        <OtherModule>22</OtherModule>
+        <!-- In -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- In -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>0</OtherPin>
+        <!-- In -->
+        <OtherModule>38</OtherModule>
+        <!-- In -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- In -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>1.000000</StaticValue>
+        <!-- In -->
+      </InputPin>
+      <OutputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Result -->
+      </OutputPin>
+    </Module>
+    <Module>
+      <TypeId>10</TypeId>
+      <!-- EG -->
+      <PosX>242.460403</PosX>
+      <!--  -->
+      <PosY>159.959900</PosY>
+      <!--  -->
+      <PosZ>0.000000</PosZ>
+      <!--  -->
+      <IsCollapsed>0.000000</IsCollapsed>
+      <!--  -->
+      <ProcessingStage>13</ProcessingStage>
+      <!--  -->
+      <GroupId>3</GroupId>
+      <!--  -->
+      <FieldValue>
+        <Value>0</Value>
+        <!-- ReleaseType -->
+      </FieldValue>
+      <FieldValue>
+        <Value>0</Value>
+        <!-- TriggerMode -->
+      </FieldValue>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Predelay -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>1.000000</StaticValue>
+        <!-- Attack -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.502500</StaticValue>
+        <!-- Decay -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.758500</StaticValue>
+        <!-- Sustain -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Hold -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>2.449002</StaticValue>
+        <!-- Release -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>1.000000</StaticValue>
+        <!-- Trigger -->
+      </InputPin>
+      <OutputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Envelope -->
+      </OutputPin>
+      <OutputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- AttackActive -->
+      </OutputPin>
+      <OutputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- DecayActive -->
+      </OutputPin>
+      <OutputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- HoldActive -->
+      </OutputPin>
+      <OutputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- ReleaseActive -->
+      </OutputPin>
+      <OutputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Finished -->
+      </OutputPin>
+    </Module>
+    <Module>
+      <TypeId>25</TypeId>
+      <!-- Rescaler -->
+      <PosX>220.673584</PosX>
+      <!--  -->
+      <PosY>176.407074</PosY>
+      <!--  -->
+      <PosZ>0.000000</PosZ>
+      <!--  -->
+      <IsCollapsed>0.000000</IsCollapsed>
+      <!--  -->
+      <ProcessingStage>16</ProcessingStage>
+      <!--  -->
+      <GroupId>3</GroupId>
+      <!--  -->
+      <FieldValue>
+        <Value>1</Value>
+        <!-- ClampInput -->
+      </FieldValue>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- MinInput -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>1.000000</StaticValue>
+        <!-- MaxInput -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>0</OtherPin>
+        <!-- Input -->
+        <OtherModule>24</OtherModule>
+        <!-- Input -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Input -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>60.000000</StaticValue>
+        <!-- MinOutput -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- MaxOutput -->
+      </InputPin>
+      <OutputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Output -->
+      </OutputPin>
+    </Module>
+    <Module>
+      <TypeId>25</TypeId>
+      <!-- Rescaler -->
+      <PosX>64.749924</PosX>
+      <!--  -->
+      <PosY>267.194275</PosY>
+      <!--  -->
+      <PosZ>0.000000</PosZ>
+      <!--  -->
+      <IsCollapsed>0.000000</IsCollapsed>
+      <!--  -->
+      <ProcessingStage>11</ProcessingStage>
+      <!--  -->
+      <FieldValue>
+        <Value>1</Value>
+        <!-- ClampInput -->
+      </FieldValue>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- MinInput -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>50.000000</StaticValue>
+        <!-- MaxInput -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>0</OtherPin>
+        <!-- Input -->
+        <OtherModule>19</OtherModule>
+        <!-- Input -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Input -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>1.000000</StaticValue>
+        <!-- MinOutput -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- MaxOutput -->
+      </InputPin>
+      <OutputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Output -->
+      </OutputPin>
+    </Module>
+    <Module>
+      <TypeId>25</TypeId>
+      <!-- Rescaler -->
+      <PosX>190.318939</PosX>
+      <!--  -->
+      <PosY>161.724686</PosY>
+      <!--  -->
+      <PosZ>0.000000</PosZ>
+      <!--  -->
+      <IsCollapsed>0.000000</IsCollapsed>
+      <!--  -->
+      <ProcessingStage>16</ProcessingStage>
+      <!--  -->
+      <GroupId>3</GroupId>
+      <!--  -->
+      <FieldValue>
+        <Value>1</Value>
+        <!-- ClampInput -->
+      </FieldValue>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- MinInput -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>1.000000</StaticValue>
+        <!-- MaxInput -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>0</OtherPin>
+        <!-- Input -->
+        <OtherModule>28</OtherModule>
+        <!-- Input -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Input -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.747500</StaticValue>
+        <!-- MinOutput -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>1.233500</StaticValue>
+        <!-- MaxOutput -->
+      </InputPin>
+      <OutputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Output -->
+      </OutputPin>
+    </Module>
+    <Module>
+      <TypeId>9</TypeId>
+      <!-- EnvelopeFollower -->
+      <PosX>217.685272</PosX>
+      <!--  -->
+      <PosY>158.829132</PosY>
+      <!--  -->
+      <PosZ>0.000000</PosZ>
+      <!--  -->
+      <IsCollapsed>0.000000</IsCollapsed>
+      <!--  -->
+      <ProcessingStage>15</ProcessingStage>
+      <!--  -->
+      <GroupId>3</GroupId>
+      <!--  -->
+      <FieldValue>
+        <Value>0</Value>
+        <!-- Mode -->
+      </FieldValue>
+      <InputPin>
+        <OtherPin>0</OtherPin>
+        <!-- Input -->
+        <OtherModule>30</OtherModule>
+        <!-- Input -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Input -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Attack -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>2.000000</StaticValue>
+        <!-- Release -->
+      </InputPin>
+      <OutputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Envelope -->
+      </OutputPin>
+    </Module>
+    <Module>
+      <TypeId>48</TypeId>
+      <!-- Power -->
+      <PosX>32.073544</PosX>
+      <!--  -->
+      <PosY>264.573517</PosY>
+      <!--  -->
+      <PosZ>0.000000</PosZ>
+      <!--  -->
+      <IsCollapsed>0.000000</IsCollapsed>
+      <!--  -->
+      <ProcessingStage>15</ProcessingStage>
+      <!--  -->
+      <InputPin>
+        <OtherPin>0</OtherPin>
+        <!-- Input -->
+        <OtherModule>26</OtherModule>
+        <!-- Input -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Input -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>2.500000</StaticValue>
+        <!-- Power -->
+      </InputPin>
+      <OutputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Result -->
+      </OutputPin>
+    </Module>
+    <Module>
+      <TypeId>2</TypeId>
+      <!-- Add -->
+      <PosX>228.683472</PosX>
+      <!--  -->
+      <PosY>159.964615</PosY>
+      <!--  -->
+      <PosZ>0.000000</PosZ>
+      <!--  -->
+      <IsCollapsed>0.000000</IsCollapsed>
+      <!--  -->
+      <ProcessingStage>14</ProcessingStage>
+      <!--  -->
+      <GroupId>3</GroupId>
+      <!--  -->
+      <InputPin>
+        <OtherPin>1</OtherPin>
+        <!-- In -->
+        <OtherModule>24</OtherModule>
+        <!-- In -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- In -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>2</OtherPin>
+        <!-- In -->
+        <OtherModule>24</OtherModule>
+        <!-- In -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- In -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>3</OtherPin>
+        <!-- In -->
+        <OtherModule>24</OtherModule>
+        <!-- In -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- In -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- In -->
+      </InputPin>
+      <OutputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Result -->
+      </OutputPin>
+    </Module>
+    <Module>
+      <TypeId>4</TypeId>
+      <!-- BiquadFilter -->
+      <PosX>26.451544</PosX>
+      <!--  -->
+      <PosY>207.170090</PosY>
+      <!--  -->
+      <PosZ>0.000000</PosZ>
+      <!--  -->
+      <IsCollapsed>0.000000</IsCollapsed>
+      <!--  -->
+      <ProcessingStage>13</ProcessingStage>
+      <!--  -->
+      <GroupId>0</GroupId>
+      <!--  -->
+      <FieldValue>
+        <Value>0.000000</Value>
+        <!-- MinFreq -->
+      </FieldValue>
+      <FieldValue>
+        <Value>256.000214</Value>
+        <!-- MaxFreq -->
+      </FieldValue>
+      <FieldValue>
+        <Value>0.070000</Value>
+        <!-- MinReso -->
+      </FieldValue>
+      <FieldValue>
+        <Value>10.000000</Value>
+        <!-- MaxReso -->
+      </FieldValue>
+      <FieldValue>
+        <Value>1.000000</Value>
+        <!-- MinWidth -->
+      </FieldValue>
+      <FieldValue>
+        <Value>20000.000000</Value>
+        <!-- MaxWidth -->
+      </FieldValue>
+      <FieldValue>
+        <Value>9</Value>
+        <!-- Mode -->
+      </FieldValue>
+      <InputPin>
+        <OtherPin>0</OtherPin>
+        <!-- Input -->
+        <OtherModule>32</OtherModule>
+        <!-- Input -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Input -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>1.000000</StaticValue>
+        <!-- Gain -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>0</OtherPin>
+        <!-- Cutoff -->
+        <OtherModule>38</OtherModule>
+        <!-- Cutoff -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Cutoff -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>1.000000</StaticValue>
+        <!-- Bandwidth -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.028250</StaticValue>
+        <!-- Resonance -->
+      </InputPin>
+      <OutputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Output -->
+      </OutputPin>
+    </Module>
+    <Module>
+      <TypeId>39</TypeId>
+      <!-- Junction -->
+      <PosX>32.678974</PosX>
+      <!--  -->
+      <PosY>211.859924</PosY>
+      <!--  -->
+      <PosZ>0.000000</PosZ>
+      <!--  -->
+      <IsCollapsed>0.000000</IsCollapsed>
+      <!--  -->
+      <ProcessingStage>12</ProcessingStage>
+      <!--  -->
+      <GroupId>0</GroupId>
+      <!--  -->
+      <InputPin>
+        <OtherPin>0</OtherPin>
+        <!-- In -->
+        <OtherModule>2</OtherModule>
+        <!-- In -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- In -->
+      </InputPin>
+      <OutputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Out -->
+      </OutputPin>
+    </Module>
+    <Module>
+      <TypeId>48</TypeId>
+      <!-- Power -->
+      <PosX>48.089203</PosX>
+      <!--  -->
+      <PosY>262.148651</PosY>
+      <!--  -->
+      <PosZ>0.000000</PosZ>
+      <!--  -->
+      <IsCollapsed>0.000000</IsCollapsed>
+      <!--  -->
+      <ProcessingStage>12</ProcessingStage>
+      <!--  -->
+      <InputPin>
+        <OtherPin>0</OtherPin>
+        <!-- Input -->
+        <OtherModule>26</OtherModule>
+        <!-- Input -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Input -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>1.500000</StaticValue>
+        <!-- Power -->
+      </InputPin>
+      <OutputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Result -->
+      </OutputPin>
+    </Module>
+    <Module>
+      <TypeId>39</TypeId>
+      <!-- Junction -->
+      <PosX>37.855572</PosX>
+      <!--  -->
+      <PosY>259.765442</PosY>
+      <!--  -->
+      <PosZ>0.000000</PosZ>
+      <!--  -->
+      <IsCollapsed>0.000000</IsCollapsed>
+      <!--  -->
+      <ProcessingStage>13</ProcessingStage>
+      <!--  -->
+      <InputPin>
+        <OtherPin>0</OtherPin>
+        <!-- In -->
+        <OtherModule>33</OtherModule>
+        <!-- In -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- In -->
+      </InputPin>
+      <OutputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Out -->
+      </OutputPin>
+    </Module>
+    <Module>
+      <TypeId>48</TypeId>
+      <!-- Power -->
+      <PosX>64.038635</PosX>
+      <!--  -->
+      <PosY>241.255798</PosY>
+      <!--  -->
+      <PosZ>0.000000</PosZ>
+      <!--  -->
+      <IsCollapsed>0.000000</IsCollapsed>
+      <!--  -->
+      <ProcessingStage>10</ProcessingStage>
+      <!--  -->
+      <InputPin>
+        <OtherPin>0</OtherPin>
+        <!-- Input -->
+        <OtherModule>4</OtherModule>
+        <!-- Input -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Input -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>5.000000</StaticValue>
+        <!-- Power -->
+      </InputPin>
+      <OutputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Result -->
+      </OutputPin>
+    </Module>
+    <Module>
+      <TypeId>39</TypeId>
+      <!-- Junction -->
+      <PosX>55.649708</PosX>
+      <!--  -->
+      <PosY>241.796371</PosY>
+      <!--  -->
+      <PosZ>0.000000</PosZ>
+      <!--  -->
+      <IsCollapsed>0.000000</IsCollapsed>
+      <!--  -->
+      <ProcessingStage>11</ProcessingStage>
+      <!--  -->
+      <GroupId>0</GroupId>
+      <!--  -->
+      <InputPin>
+        <OtherPin>0</OtherPin>
+        <!-- In -->
+        <OtherModule>35</OtherModule>
+        <!-- In -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- In -->
+      </InputPin>
+      <OutputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Out -->
+      </OutputPin>
+    </Module>
+    <Module>
+      <TypeId>5</TypeId>
+      <!-- Clipper -->
+      <PosX>1.462922</PosX>
+      <!--  -->
+      <PosY>221.241302</PosY>
+      <!--  -->
+      <PosZ>0.000000</PosZ>
+      <!--  -->
+      <IsCollapsed>0.000000</IsCollapsed>
+      <!--  -->
+      <ProcessingStage>15</ProcessingStage>
+      <!--  -->
+      <GroupId>0</GroupId>
+      <!--  -->
+      <FieldValue>
+        <Value>1</Value>
+        <!-- Mode -->
+      </FieldValue>
+      <InputPin>
+        <OtherPin>0</OtherPin>
+        <!-- Input -->
+        <OtherModule>3</OtherModule>
+        <!-- Input -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Input -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>1.000000</StaticValue>
+        <!-- Threshold -->
+      </InputPin>
+      <OutputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Output -->
+      </OutputPin>
+    </Module>
+    <Module>
+      <TypeId>39</TypeId>
+      <!-- Junction -->
+      <PosX>74.338730</PosX>
+      <!--  -->
+      <PosY>169.944138</PosY>
+      <!--  -->
+      <PosZ>0.000000</PosZ>
+      <!--  -->
+      <IsCollapsed>0.000000</IsCollapsed>
+      <!--  -->
+      <ProcessingStage>9</ProcessingStage>
+      <!--  -->
+      <InputPin>
+        <OtherPin>0</OtherPin>
+        <!-- In -->
+        <OtherModule>39</OtherModule>
+        <!-- In -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- In -->
+      </InputPin>
+      <OutputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Out -->
+      </OutputPin>
+    </Module>
+    <Module>
+      <TypeId>19</TypeId>
+      <!-- Multiplier -->
+      <PosX>88.008118</PosX>
+      <!--  -->
+      <PosY>170.162125</PosY>
+      <!--  -->
+      <PosZ>0.000000</PosZ>
+      <!--  -->
+      <IsCollapsed>0.000000</IsCollapsed>
+      <!--  -->
+      <ProcessingStage>8</ProcessingStage>
+      <!--  -->
+      <InputPin>
+        <OtherPin>0</OtherPin>
+        <!-- In -->
+        <OtherModule>40</OtherModule>
+        <!-- In -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- In -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>3.800000</StaticValue>
+        <!-- In -->
+      </InputPin>
+      <OutputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Result -->
+      </OutputPin>
+    </Module>
+    <Module>
+      <TypeId>25</TypeId>
+      <!-- Rescaler -->
+      <PosX>113.432129</PosX>
+      <!--  -->
+      <PosY>171.550369</PosY>
+      <!--  -->
+      <PosZ>0.000000</PosZ>
+      <!--  -->
+      <IsCollapsed>0.000000</IsCollapsed>
+      <!--  -->
+      <ProcessingStage>7</ProcessingStage>
+      <!--  -->
+      <FieldValue>
+        <Value>1</Value>
+        <!-- ClampInput -->
+      </FieldValue>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.500000</StaticValue>
+        <!-- MinInput -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>2.000000</StaticValue>
+        <!-- MaxInput -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>0</OtherPin>
+        <!-- Input -->
+        <OtherModule>21</OtherModule>
+        <!-- Input -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Input -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.500000</StaticValue>
+        <!-- MinOutput -->
+      </InputPin>
+      <InputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>2.000000</StaticValue>
+        <!-- MaxOutput -->
+      </InputPin>
+      <OutputPin>
+        <OtherPin>-1</OtherPin>
+        <!-- NC -->
+        <OtherModule>-1</OtherModule>
+        <!-- NC -->
+        <StaticValue>0.000000</StaticValue>
+        <!-- Output -->
+      </OutputPin>
+    </Module>
+    <ModuleGroup>
+      <Name>Brighter_Cheaper_Fire</Name>
+      <Colour>
+        <R>63</R>
+        <G>123</G>
+        <B>127</B>
+      </Colour>
+    </ModuleGroup>
+    <ModuleGroup>
+      <Name>Group0</Name>
+      <Colour>
+        <R>127</R>
+        <G>84</G>
+        <B>63</B>
+      </Colour>
+    </ModuleGroup>
+    <ModuleGroup>
+      <Name>FireControl</Name>
+      <Colour>
+        <R>127</R>
+        <G>63</G>
+        <B>106</B>
+      </Colour>
+      <ParentGroupId>0</ParentGroupId>
+    </ModuleGroup>
+    <ModuleGroup>
+      <Name>3</Name>
+      <Colour>
+        <R>63</R>
+        <G>101</G>
+        <B>127</B>
+      </Colour>
+    </ModuleGroup>
+    <ExposedVariable>
+      <Key>DFL</Key>
+      <ModuleId>19</ModuleId>
+    </ExposedVariable>
+    <ExposedVariable>
+      <Key>frequency</Key>
+      <ModuleId>21</ModuleId>
+    </ExposedVariable>
+    <CameraPosition>
+      <PosX>-0.736632</PosX>
+      <PosY>237.440399</PosY>
+      <PosZ>-105.793381</PosZ>
+    </CameraPosition>
+    <CameraPosition>
+      <PosX>0.000000</PosX>
+      <PosY>0.000000</PosY>
+      <PosZ>-25.000000</PosZ>
+    </CameraPosition>
+    <CameraPosition>
+      <PosX>0.000000</PosX>
+      <PosY>0.000000</PosY>
+      <PosZ>-25.000000</PosZ>
+    </CameraPosition>
+    <CameraPosition>
+      <PosX>0.000000</PosX>
+      <PosY>0.000000</PosY>
+      <PosZ>-25.000000</PosZ>
+    </CameraPosition>
+    <CameraPosition>
+      <PosX>0.000000</PosX>
+      <PosY>0.000000</PosY>
+      <PosZ>-25.000000</PosZ>
+    </CameraPosition>
+    <CameraPosition>
+      <PosX>0.000000</PosX>
+      <PosY>0.000000</PosY>
+      <PosZ>-25.000000</PosZ>
+    </CameraPosition>
+    <CameraPosition>
+      <PosX>0.000000</PosX>
+      <PosY>0.000000</PosY>
+      <PosZ>-25.000000</PosZ>
+    </CameraPosition>
+    <CameraPosition>
+      <PosX>0.000000</PosX>
+      <PosY>0.000000</PosY>
+      <PosZ>-25.000000</PosZ>
+    </CameraPosition>
+    <CameraPosition>
+      <PosX>0.000000</PosX>
+      <PosY>0.000000</PosY>
+      <PosZ>-25.000000</PosZ>
+    </CameraPosition>
+    <CameraPosition>
+      <PosX>0.000000</PosX>
+      <PosY>0.000000</PosY>
+      <PosZ>-25.000000</PosZ>
+    </CameraPosition>
+    <CameraPosition>
+      <PosX>0.000000</PosX>
+      <PosY>0.000000</PosY>
+      <PosZ>-25.000000</PosZ>
+    </CameraPosition>
+  </ModularSynth>
+</Objects>

@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="tools_ng\etc\projgen">
+      <UniqueIdentifier>{C3FD447F-C90D-6CF0-75B0-C1EC4BCE7A67}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="app.h" />
+    <ClInclude Include="exporter.h" />
+    <ClInclude Include="ToolScene.h" />
+    <ClInclude Include="LightDataCollector.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="app.cpp" />
+    <ClCompile Include="exporter.cpp" />
+    <ClCompile Include="ToolScene.cpp" />
+    <ClCompile Include="LightDataCollector.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="LightDataCollector.psc" />
+  </ItemGroup>
+</Project>
